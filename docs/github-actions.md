@@ -63,4 +63,4 @@ node scripts/deploy-vps.mjs
 
 ## 验证状态
 
-工作流 YAML 已解析检查，所有 actions 引用和服务配置已核对；尚未在 GitHub runner 上触发运行。生产部署是否完成，应看实际执行结果，不能根据工作流文件存在就判定。
+2026-09-06，代码提交 `6940a2a` 的 [GitHub CI](https://github.com/milo417/MouseLab/actions/runs/34022596950) 已通过，耗时 1 分 22 秒。干净 runner 上完成依赖安装、类型检查、两种测试构建、32 项测试（含 PostgreSQL 18）和 Cloudflare SSR 构建。专用 Cloudflare token 尚未配置，因此 GitHub 手动部署没有运行；本机 Wrangler 已完成正式站点发布。

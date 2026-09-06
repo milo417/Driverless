@@ -1,6 +1,8 @@
 # MouseLab 当前部署
 
-当前入口：[https://mouselab.preludia.net](https://mouselab.preludia.net)。前端 Worker、VPS API 和 PostgreSQL 已从本机部署；GitHub 自动验证与手动前端发布文件已准备，GitHub 专用 Cloudflare token 尚未配置。
+当前入口：[https://mouselab.preludia.net](https://mouselab.preludia.net)。前端 Worker、VPS API 和 PostgreSQL 已从本机部署；[GitHub CI](https://github.com/milo417/MouseLab/actions/runs/34022596950) 已通过，手动前端发布仍待配置 GitHub 专用 Cloudflare token。
+
+2026-09-06 验证：线上目录 SSR、接口和 HTTPS 正常；本地及 GitHub 的 32 项测试通过；私有 R2 备份经重新下载校验并恢复出全部 589 条目录记录。Worker 发布版本为 `144ff8c7-73ae-4379-8a6b-239decb3f7b7`。
 
 正式域名使用当前 Cloudflare 账户中的 `preludia.net`，站点为 `mouselab.preludia.net`。旧 `https://mouselab.litheria.workers.dev` 的页面请求以 308 跳转到正式域名；内部 API 和备份路径保留兼容入口。
 
