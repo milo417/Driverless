@@ -1,0 +1,98 @@
+import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { once } from 'node:events';
+import { createServer as createPortProbe } from 'node:net';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const host = '127.0.0.1';
+const requestedPort = Number(process.env.MOUSELAB_DEV_PORT || 4173);
+if (!Number.isInteger(requestedPort) || requestedPort < 1 || requestedPort > 65535) {
+  throw new Error('MOUSELAB_DEV_PORT must be a port between 1 and 65535.');
+}
+
+// Find an available UI port before configuring the API's exact origin check.
+async function choosePort() {
+  for (let port = requestedPort; port <= Math.min(requestedPort + 20, 65535); port++) {
+    const probe = createPortProbe();
+    try {
+      probe.listen(port, host);
+      await once(probe, 'listening');
+      await new Promise((resolveClose) => probe.close(resolveClose));
+      return port;
+    } catch (error) {
+      if (error.code !== 'EADDRINUSE' || process.env.MOUSELAB_DEV_PORT) throw error;
+    }
+  }
+  throw new Error('No free local UI port. Set MOUSELAB_DEV_PORT to an available port.');
+}
+
+const port = await choosePort();
+const origin = `http://${host}:${port}`;
+const api = spawn(process.execPath, ['server/vps.mjs'], {
+  cwd: root,
+  env: {
+    ...process.env,
+    // Local development must never inherit production database/origin access.
+    DATABASE_URL: '',
+    API_ONLY: '0',
+    ORIGIN_SHARED_SECRET: '',
+    HOST: host,
+    PORT: '0',
+    PUBLIC_ORIGIN: origin,
+    DB_PATH: resolve(root, '.mouselab-local/mouselab.sqlite'),
+    ADMIN_TOKEN: randomBytes(32).toString('hex'),
+    RATE_LIMIT_SALT: randomBytes(32).toString('hex'),
+    TRUST_PROXY: '0',
+  },
+  stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
+});
+
+let vite;
+let stopping = false;
+async function stop(code = 0) {
+  if (stopping) return;
+  stopping = true;
+  await vite?.close();
+  if (api.exitCode === null && api.signalCode === null) {
+    const exited = once(api, 'exit');
+    api.kill('SIGTERM');
+    const timeout = setTimeout(() => api.kill('SIGKILL'), 5000);
+    timeout.unref();
+    await exited;
+    clearTimeout(timeout);
+  }
+  process.exit(code);
+}
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => void stop());
+api.on('exit', (code) => { if (!stopping) void stop(code || 1); });
+
+try {
+  const ready = await new Promise((resolveReady, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Local API startup timed out.')), 10000);
+    api.once('error', reject);
+    api.once('exit', () => reject(new Error('Local API stopped before it was ready.')));
+    api.once('message', (message) => {
+      clearTimeout(timeout);
+      if (message?.type === 'ready') resolveReady(message);
+      else reject(new Error('Unexpected local API startup response.'));
+    });
+  });
+  vite = await createServer({
+    configFile: resolve(root, 'vite.vps.config.ts'),
+    server: {
+      host,
+      port,
+      strictPort: true,
+      proxy: { '/api': { target: `http://${host}:${ready.port}` } },
+    },
+  });
+  await vite.listen();
+  console.log(`MouseLab local: ${origin}`);
+  console.log('Storage: .mouselab-local/mouselab.sqlite. Local admin credentials are ephemeral.');
+} catch (error) {
+  console.error(error.message);
+  await stop(1);
+}

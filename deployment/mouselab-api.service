@@ -1,0 +1,25 @@
+[Unit]
+Description=MouseLab API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mouselab
+Group=mouselab
+WorkingDirectory=/opt/mouselab/current
+EnvironmentFile=/etc/mouselab/api.env
+ExecStart=/usr/bin/node server/vps.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mouselab
+UMask=0077
+LimitNOFILE=4096
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

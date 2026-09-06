@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-06T08:16:32+00:00",
+  "scope": "Public source repositories, published vendor pages and page-linked static assets only. No private database access; no endpoint guessing, login bypass, vendor JavaScript execution or HID writes.",
+  "upstream": {
+    "url": "https://github.com/OpenMouse-Project/mouse-protocol",
+    "commit": "eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf"
+  },
+  "sources": [
+    {
+      "id": "ninjutso",
+      "brand": "Ninjutso",
+      "panelUrl": "https://www.ninjaforce.co/",
+      "evidenceKind": "vendor-panel-and-static-javascript",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/README.md",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/ninjutso/index.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://www.ninjaforce.co/_nuxt/BaQmt-m2.js",
+          "finalUrl": "https://www.ninjaforce.co/_nuxt/BaQmt-m2.js",
+          "status": 200,
+          "decodedBytes": 1616768,
+          "sha256": "8abb473763ef20e555dc97b648ac1c59073d474b5f3691e1b3c754ece52c336a",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 0,
+            "productId": 0,
+            "sendFeatureReport": 0,
+            "receiveFeatureReport": 0,
+            "sendReport": 0,
+            "requestDevice": 0
+          }
+        },
+        {
+          "url": "https://www.ninjaforce.co/_nuxt/CwUwSHOT.js",
+          "finalUrl": "https://www.ninjaforce.co/_nuxt/CwUwSHOT.js",
+          "status": 200,
+          "decodedBytes": 26063,
+          "sha256": "043fd0e1c8b0657768bc67062f084726392c78b583380361ebb630cd084292a3",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        },
+        {
+          "url": "https://www.ninjaforce.co/_nuxt/aVVT3wpv.js",
+          "finalUrl": "https://www.ninjaforce.co/_nuxt/aVVT3wpv.js",
+          "status": 200,
+          "decodedBytes": 23866,
+          "sha256": "a33ba433f2b7891c1adfec3b9cb8186b83e5193df817f08dfee92adf19535c78",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        },
+        {
+          "url": "https://www.ninjaforce.co/_nuxt/BiYPX5p0.js",
+          "finalUrl": "https://www.ninjaforce.co/_nuxt/BiYPX5p0.js",
+          "status": 200,
+          "decodedBytes": 4856,
+          "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 0,
+            "productId": 0,
+            "sendFeatureReport": 25,
+            "receiveFeatureReport": 9,
+            "sendReport": 0,
+            "requestDevice": 0
+          }
+        },
+        {
+          "url": "https://www.ninjaforce.co/_nuxt/DnKJfvde.js",
+          "finalUrl": "https://www.ninjaforce.co/_nuxt/DnKJfvde.js",
+          "status": 200,
+          "decodedBytes": 18329,
+          "sha256": "9090ae81702564a0b3bf0f4361a6b8a9b3ec991f94b71dfc12cf85aeb81bb738",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        }
+      ],
+      "findings": "直接取得 14 个 HID 过滤器；公开代码包含 report 5 的旧协议调用。型号名以 OpenMouse 映射补充并单独注明。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": [
+        "https://ninjutso.com/pages/download"
+      ]
+    },
+    {
+      "id": "lamzu",
+      "brand": "LAMZU",
+      "panelUrl": "https://www.lamzu.net/",
+      "evidenceKind": "vendor-public-json",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/lamzu/index.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/docs/lamzu-inca-testing.md"
+      ],
+      "artifacts": [
+        {
+          "url": "https://www.lamzu.net/",
+          "finalUrl": "https://www.lamzu.net/",
+          "status": 200,
+          "decodedBytes": 2900,
+          "sha256": "2909438e5076eb583732291bf8546963d333490601b76d669d2eb429fa0cef31",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        },
+        {
+          "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+          "finalUrl": "https://www.lamzu.net/static/js/index-93e057a1.js",
+          "status": 200,
+          "decodedBytes": 1727122,
+          "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 13,
+            "productId": 12,
+            "sendFeatureReport": 2,
+            "receiveFeatureReport": 2,
+            "sendReport": 1,
+            "requestDevice": 22
+          }
+        },
+        {
+          "url": "https://www.lamzu.net/Config/env-models.json",
+          "finalUrl": "https://www.lamzu.net/Config/env-models.json",
+          "status": 200,
+          "decodedBytes": 45237,
+          "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        }
+      ],
+      "findings": "LAMZU 中国官网链接到 Aurora；取得 23 条型号配置及 wired / 1K / 4K8K 接收器标识。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": [
+        "https://lamzu.com.cn/h-col-102.html",
+        "https://lamzu.com/blogs/faq/what-is-aurora"
+      ]
+    },
+    {
+      "id": "crdrako",
+      "brand": "CRDRAKO",
+      "panelUrl": null,
+      "evidenceKind": "upstream-source-only",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/lamzu/index.ts"
+      ],
+      "artifacts": [],
+      "findings": "上游明确列出 KO-ONE 的 373e:006a 与 373e:006b；本轮未建立可验证的厂商 Web 驱动入口，不能把 Lamzu 官网称作 CRDRAKO 官方站。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": []
+    },
+    {
+      "id": "atk",
+      "brand": "ATK / VXE",
+      "panelUrl": "https://v3-hub.atk.store/",
+      "evidenceKind": "vendor-panel-partial-static-javascript",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/atk/index.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/atk/products.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/docs/atk-testing.md"
+      ],
+      "artifacts": [
+        {
+          "url": "https://v3-hub.atk.store/static/index-B8IY-pzt.js",
+          "finalUrl": "https://v3-hub.atk.store/static/index-B8IY-pzt.js",
+          "status": 200,
+          "decodedBytes": 12000000,
+          "sha256": "3170c29182ea380a3b0ebeeb5ae608b83e2e80dad3c1b4390f87c3f989087381",
+          "sha256Basis": "local decoded response bytes",
+          "partial": true,
+          "staticTermCounts": {
+            "vendorId": 0,
+            "productId": 0,
+            "sendFeatureReport": 1,
+            "receiveFeatureReport": 0,
+            "sendReport": 3,
+            "requestDevice": 0
+          }
+        }
+      ],
+      "findings": "官方 ATK 网站有 Web HUB 指引；主 bundle 仅读取前 12,000,000 bytes，存在 sendReport/sendFeatureReport；未从不完整文件生成设备候选。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": [
+        "https://www.atk.store/pages/atk-hub",
+        "https://www.atk.store/en-kr/blogs/news/atk-v-hub-web-version-instructions"
+      ]
+    },
+    {
+      "id": "vgn",
+      "brand": "VGN",
+      "panelUrl": "https://hub.vgnlab.com.cn/",
+      "evidenceKind": "vendor-static-javascript-ast",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/vgn/index.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/vgn/hid.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://hub.vgnlab.com.cn/",
+          "finalUrl": "https://hub.vgnlab.com.cn/",
+          "status": 200,
+          "decodedBytes": 765,
+          "sha256": "df528a84a8c8f3774e9ed316ab8d7f6a0ffe9af7d7dac6b9fcb4f72192b321fd",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        },
+        {
+          "url": "https://hub.vgnlab.com.cn/assets/index-BKhMPvyo.js",
+          "finalUrl": "https://hub.vgnlab.com.cn/assets/index-BKhMPvyo.js",
+          "status": 200,
+          "decodedBytes": 3115802,
+          "sha256": "a7ff1232d4530e9458759cd3bcd86acfed493f1370c4cc1c6e1c102e90369b85",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 248,
+            "productId": 292,
+            "sendFeatureReport": 11,
+            "receiveFeatureReport": 8,
+            "sendReport": 49,
+            "requestDevice": 19
+          }
+        }
+      ],
+      "findings": "对公开 bundle 进行 AST 静态解析，提取 customDeviceController=deviceMouse 且有 productName 的 literal 对象，排除键盘及无名称过滤器。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": [
+        "https://www.vgnlab.com.cn/h5/",
+        "https://download.vgnlab.com.cn/"
+      ]
+    },
+    {
+      "id": "mchose",
+      "brand": "MCHOSE",
+      "panelUrl": "https://www.mchose.com.cn/",
+      "evidenceKind": "vendor-panel-and-static-javascript",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/docs/mchose-protocol.md",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/mchose/index.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://www.mchose.com.cn/assets/main-cE9n9ncj.js",
+          "finalUrl": "https://www.mchose.com.cn/assets/main-cE9n9ncj.js",
+          "status": 200,
+          "decodedBytes": 177409,
+          "sha256": "436a4d774d9bba235dd1e89fe62ef99a05fef9f4a121ceda0a13f269114ea235",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 34,
+            "productId": 36,
+            "sendFeatureReport": 2,
+            "receiveFeatureReport": 2,
+            "sendReport": 2,
+            "requestDevice": 4
+          }
+        },
+        {
+          "url": "https://www.mchose.com.cn/assets/purify.es-DfJclCKp.js",
+          "finalUrl": "https://www.mchose.com.cn/assets/purify.es-DfJclCKp.js",
+          "status": 200,
+          "decodedBytes": 7739072,
+          "sha256": "ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 409,
+            "productId": 457,
+            "sendFeatureReport": 16,
+            "receiveFeatureReport": 6,
+            "sendReport": 20,
+            "requestDevice": 4
+          }
+        }
+      ],
+      "findings": "直接确认当前主 bundle 仍引用 purify.es-DfJclCKp.js；该文件含鼠标命令表和多个不同产品线，不能以 VID 统一适配。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": []
+    },
+    {
+      "id": "gwolves",
+      "brand": "G-Wolves",
+      "panelUrl": "https://www.mouse.fit/",
+      "evidenceKind": "vendor-public-json",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/gwolves/index.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/gwolves/products.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://www.mouse.fit/static/js/index-BvT4fMO1.js",
+          "finalUrl": "https://www.mouse.fit/static/js/index-BvT4fMO1.js",
+          "status": 200,
+          "decodedBytes": 1828413,
+          "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 9,
+            "productId": 9,
+            "sendFeatureReport": 3,
+            "receiveFeatureReport": 3,
+            "sendReport": 1,
+            "requestDevice": 22
+          }
+        },
+        {
+          "url": "https://www.mouse.fit/Config/env-models.json",
+          "status": 200,
+          "decodedBytes": 64849,
+          "sha256": "b49278c4f1806ea79226188f1245a458daeac1ea86dc30a635f7d384ef8155d7",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        }
+      ],
+      "findings": "取得 32 条型号配置；发现 IsNewProtocol 存在 0/1 两类，且 33e4:3854 被多个型号共用。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": []
+    },
+    {
+      "id": "ksnake",
+      "brand": "KSnake",
+      "panelUrl": "https://x1a11.yjx2012.com/",
+      "evidenceKind": "vendor-attributed-static-javascript",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/ksnake/index.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/ksnake/hid.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://x1a11.yjx2012.com/_next/static/chunks/app/page-8b304dfc1e30859a.js",
+          "finalUrl": "https://x1a11.yjx2012.com/_next/static/chunks/app/page-8b304dfc1e30859a.js",
+          "status": 200,
+          "decodedBytes": 82330,
+          "sha256": "a89666eef4b6376c9fee27abf3adbc3743efc2c2b34416da7cea80592ffafaf1",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 16,
+            "productId": 14,
+            "sendFeatureReport": 1,
+            "receiveFeatureReport": 2,
+            "sendReport": 2,
+            "requestDevice": 3
+          }
+        }
+      ],
+      "findings": "来源归属由 OpenMouse 的源码明确指向；当前页面 chunk 内直接确认 a8a4/a8a5:2255，usagePage ff01 / usage 10。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": []
+    },
+    {
+      "id": "zaunkoenig",
+      "brand": "Zaunkoenig",
+      "panelUrl": "https://zaunkoenig.co/zaunkoenfigurator",
+      "evidenceKind": "vendor-inline-javascript",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/docs/zaunkoenig-protocol.md",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/zaunkoenig/index.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://zaunkoenig.co/zaunkoenfigurator",
+          "finalUrl": "https://zaunkoenig.co/zaunkoenfigurator",
+          "status": 200,
+          "decodedBytes": 38470,
+          "sha256": "ca20bc2da6cadc02b2f9d0e1e2ad45d2a6ffb5b3f2875344c129a406784fb188",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        }
+      ],
+      "findings": "官方页面内联 JS 可直接读取 M3K/M2K 标识、DPI 范围和 feature-report 配置逻辑。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": []
+    },
+    {
+      "id": "lingbao-odm",
+      "brand": "Lingbao / GearHub ODM",
+      "panelUrl": "https://www.qmk.top/",
+      "evidenceKind": "upstream-attributed-odm-static-javascript",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/lingbao/hid.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://www.qmk.top/js/index.BdiCnJCK.js",
+          "finalUrl": "https://www.qmk.top/js/index.BdiCnJCK.js",
+          "status": 200,
+          "decodedBytes": 2664270,
+          "sha256": "312a711a47519b23ef5bf6f54539d665d1c7c2f34602460f7ef10fd297656b29",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 413,
+            "productId": 414,
+            "sendFeatureReport": 6,
+            "receiveFeatureReport": 1,
+            "sendReport": 1,
+            "requestDevice": 4
+          }
+        }
+      ],
+      "findings": "上游将其标注为 Lingbao M5 Pro 使用的 GearHub ODM。公开 bundle 含多品牌和键盘/鼠标/音频；未把所有产品当作 Lingbao。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": []
+    },
+    {
+      "id": "razer",
+      "brand": "Razer",
+      "panelUrl": "https://synapse.razer.com/dashboard/",
+      "evidenceKind": "vendor-official-support-and-entry",
+      "upstreamEvidence": [
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/razer/v4.ts",
+        "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/razer/devices.ts"
+      ],
+      "artifacts": [
+        {
+          "url": "https://synapse.razer.com/dashboard/",
+          "finalUrl": "https://synapse.razer.com/dashboard/",
+          "status": 200,
+          "decodedBytes": 5061,
+          "sha256": "de019590a1c54efd34a9bce42e657f7be0fbb8aa456a847137dd521e414c7bd7",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false
+        },
+        {
+          "url": "https://synapse.razer.com/dashboard/entry-main.js",
+          "finalUrl": "https://synapse.razer.com/dashboard/entry-main.js",
+          "status": 200,
+          "decodedBytes": 5630,
+          "sha256": "153eb3d51f09f496b462ad3c831da00826994a1d85a66955300f51f23b7310b3",
+          "sha256Basis": "local decoded response bytes",
+          "partial": false,
+          "staticTermCounts": {
+            "vendorId": 0,
+            "productId": 0,
+            "sendFeatureReport": 0,
+            "receiveFeatureReport": 0,
+            "sendReport": 0,
+            "requestDevice": 0
+          }
+        }
+      ],
+      "findings": "Razer 官方 2026-08-26 公告确认 DeathAdder V4 Pro 与已有 Viper V4 Pro；本轮只读取公开入口，未继续追加载器或登录接口。",
+      "hardwareVerifiedByMouseLab": false,
+      "driverImplementationImported": false,
+      "licenseAssessment": "public access observed; no vendor JavaScript redistribution authorization assessed",
+      "officialReferences": [
+        "https://www.razer.com/blog/razer-deathadder-v4-pro-now-supported-on-razer-synapse-web"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "gwolves-new-protocol-flag",
+      "severity": "compatibility",
+      "sourceId": "gwolves",
+      "vendorUrl": "https://www.mouse.fit/Config/env-models.json",
+      "upstreamUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/gwolves/products.ts",
+      "observation": "Upstream comment says its transcribed entries all IsNewProtocol=1; current vendor JSON contains IsNewProtocol=0 for multiple of those named models. This is a metadata discrepancy, not proof of incompatibility.",
+      "modelsWithZeroFlag": [
+        "Fenir Max",
+        "Fenrir",
+        "HSK Lite",
+        "HSK Plus",
+        "HSK Plus ACE",
+        "HSK Pro",
+        "HSK Pro ACE",
+        "HT-S2",
+        "HT-S2 Pro",
+        "HTR",
+        "HTR Pro",
+        "HTS Plus",
+        "HTS Plus ACE",
+        "HTS Ultra",
+        "HTX",
+        "HTX ACE",
+        "HTX Mini",
+        "VUK"
+      ],
+      "action": "Keep candidates unverified; require captures/model-specific validation before writes."
+    },
+    {
+      "id": "shared-receiver-identities",
+      "severity": "identity-ambiguity",
+      "observation": "A vendor/product identity can be shared by multiple model records. In particular 33e4:3854 and 37b0:0036 are not unique model names.",
+      "action": "Store relationships and read paired mouse identity with a reviewed protocol; do not first-match a retail model."
+    }
+  ],
+  "candidateFile": "vendor-device-candidates.json"
+}

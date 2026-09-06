@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mouselab",
+  "account_id": "6696965ac96896c1bc2b55ee53132bbf",
+  "main": "worker/edge.ts",
+  "compatibility_date": "2026-09-05",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "mouselab-files"
+    }
+  ],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://mouselab.preludia.net",
+    "BACKEND_ORIGIN": "http://mouselab-api.internal",
+    "LEGACY_PUBLIC_ORIGIN": "https://mouselab.litheria.workers.dev"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  },
+  "vpc_services": [
+    {
+      "binding": "BACKEND",
+      "service_id": "01a075ca-2f74-74c3-a7a8-ea5585d781bc",
+      "remote": true
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "mouselab.preludia.net",
+      "custom_domain": true,
+      "zone_id": "14dae6f82653d717bb0a1c12edfe88d5"
+    }
+  ]
+}

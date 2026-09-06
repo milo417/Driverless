@@ -1,0 +1,22 @@
+[Unit]
+Description=MouseLab PostgreSQL backup to private Cloudflare R2
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=mouselab
+Group=mouselab
+EnvironmentFile=/etc/mouselab/backup.env
+ExecStart=/usr/bin/flock --nonblock /var/lib/mouselab/backups/.backup.lock /usr/bin/node /opt/mouselab/bin/backup-database.mjs
+TimeoutStartSec=8min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mouselab/backups
+UMask=0077
+MemoryMax=256M
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

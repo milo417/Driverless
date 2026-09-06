@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily MouseLab PostgreSQL backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+Unit=mouselab-backup.service
+
+[Install]
+WantedBy=timers.target
