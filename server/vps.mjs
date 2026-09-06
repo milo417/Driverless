@@ -55,7 +55,7 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
 });
 server.listen(Number(process.env.PORT||3000),process.env.HOST||'0.0.0.0',()=>{
   const address=server.address();
-  console.log(`MouseLab listening on port ${address.port}; storage=${storage}`);
+  console.log(`Driverless listening on port ${address.port}; storage=${storage}`);
   process.send?.({type:'ready',port:address.port});
 });
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(async()=>{await DB.close();process.exit(0);}));

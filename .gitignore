@@ -40,7 +40,7 @@ next-env.d.ts
 /.sites-runtime/
 /outputs/
 /work/
-# MouseLab local data, portable build output and deployment secrets
+# Driverless local data, portable build output and deployment secrets
 /dist-vps/
 *.sqlite
 *.sqlite-wal

@@ -110,7 +110,7 @@ export async function handleApi(request,env) {
     }
     return json({error:'接口不存在。'},404);
   } catch(error) {
-    if(!error.status) console.error('MouseLab API failure',error.name,error.message);
+    if(!error.status) console.error('Driverless API failure',error.name,error.message);
     return json({error:error.status?error.message:'服务暂时不可用，已保留你的输入，请稍后重试。'},error.status||503);
   }
 }

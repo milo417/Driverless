@@ -306,3 +306,11 @@ body { background: #fff; }
   .device-session__actions {gap:16px;}
   .device-technical__facts {grid-template-columns:1fr;row-gap:14px;}
 }
+
+/* A quiet, persistent language control. */
+.language-switch{margin-left:auto;flex-shrink:0;border:0;background:transparent;color:var(--muted-foreground);padding:8px;font-size:12px;cursor:pointer;border-radius:6px}
+.language-switch:hover{color:var(--foreground);background:var(--muted)}
+.language-switch:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[lang="en"] .device-welcome__copy p{max-width:300px}
+html[lang="en"] .device-session__description{max-width:580px}
+@media(max-width:520px){.product-header{gap:10px}.product-header nav{gap:12px}.product-header nav button{font-size:12px}.language-switch{padding:8px 4px}.product-brand{gap:6px}}

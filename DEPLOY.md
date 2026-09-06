@@ -1,10 +1,12 @@
-# MouseLab 当前部署
+# Driverless 当前部署
 
-当前入口：[https://mouselab.preludia.net](https://mouselab.preludia.net)。前端 Worker、VPS API 和 PostgreSQL 已从本机部署；[GitHub CI](https://github.com/milo417/MouseLab/actions/runs/34022596950) 已通过，手动前端发布仍待配置 GitHub 专用 Cloudflare token。
+当前入口：[https://driverless.click](https://driverless.click)。前端 Worker、VPS API 和 PostgreSQL 已从本机部署；[GitHub CI](https://github.com/milo417/Driverless/actions/runs/34022596950) 已通过，手动前端发布仍待配置 GitHub 专用 Cloudflare token。
 
-2026-09-06 验证：线上目录 SSR、接口和 HTTPS 正常；本地及 GitHub 的 32 项测试通过；私有 R2 备份经重新下载校验并恢复出全部 589 条目录记录。Worker 发布版本为 `144ff8c7-73ae-4379-8a6b-239decb3f7b7`。
+2026-09-06 验证：线上目录 SSR、接口和 HTTPS 正常；本地及 GitHub 的 32 项测试通过；私有 R2 备份经重新下载校验并恢复出全部 589 条目录记录。该次基础部署的 Worker 版本为 `144ff8c7-73ae-4379-8a6b-239decb3f7b7`；后续品牌与双语更新以 Git 提交及 Cloudflare 发布历史为准。
 
-正式域名使用当前 Cloudflare 账户中的 `preludia.net`，站点为 `mouselab.preludia.net`。旧 `https://mouselab.litheria.workers.dev` 的页面请求以 308 跳转到正式域名；内部 API 和备份路径保留兼容入口。
+正式域名为 `driverless.click`。旧 `https://mouselab.preludia.net` 和 `https://mouselab.litheria.workers.dev` 的页面请求以 308 跳转到新域名，保留路径和查询参数；内部 API 和备份路径保留兼容入口。
+
+项目与 GitHub 仓库已由 MouseLab 更名为 Driverless。现有 Worker、VPC、数据库、系统账号、备份文件名及 API 字段保留 `mouselab` / `mouseLabStatus` 内部标识，以兼容已存数据和定时备份。
 
 ## 1. 生产资源与请求路径
 
@@ -39,7 +41,7 @@
 
 合计 **589 条来源记录**，不是 589 款独立型号，也不是 589 款已适配鼠标。重复来源、接收器、固件 PID、键盘和演示身份分别保留。8 条上游身份来自协议回复，不能作为 USB PID 直接匹配；厂商资料还包含多型号共用 VID/PID 的情况。
 
-所有记录均保持 `mouseLabStatus: "catalog-only"`。上游的 16 条明确验证声明是上游的证据，不是 MouseLab 的实机验证。本版没有 DPI、回报率或按键等控制驱动。
+所有记录均保持 `mouseLabStatus: "catalog-only"`。上游的 16 条明确验证声明是上游的证据，不是 Driverless 的实机验证。本版没有 DPI、回报率或按键等控制驱动。
 
 公开目录放在 `compatibility_sources`、`compatibility_devices`、`compatibility_identifiers`；真实用户上报与人工审核放在 `reports`、`devices`、`review_events`。导入不会修改用户上报次数或把候选提升为已验证。具体 schema、复现和授权记录见 [公开数据说明](docs/upstream-data.md)。
 
@@ -51,7 +53,7 @@ Worker Secrets 与 VPS 的 `/etc/mouselab/api.env` 保存服务凭证，不写�
 
 ```dotenv
 DATABASE_URL=postgresql://mouselab:数据库密码@127.0.0.1:5432/mouselab
-PUBLIC_ORIGIN=https://mouselab.preludia.net
+PUBLIC_ORIGIN=https://driverless.click
 ADMIN_TOKEN=独立管理员随机密钥
 RATE_LIMIT_SALT=独立随机盐值
 ORIGIN_SHARED_SECRET=与Worker一致的独立服务密钥
@@ -79,8 +81,8 @@ npm run deploy:edge
 这条入口不会将 `dist-vps` 当作生产 SSR 产物。不要用旧 Sites 发布入口替换当前 Worker 配置。发布后可检查公开健康入口与目录：
 
 ```sh
-curl --fail https://mouselab.preludia.net/api/v1/health
-curl --fail https://mouselab.preludia.net/api/v1/compatibility
+curl --fail https://driverless.click/api/v1/health
+curl --fail https://driverless.click/api/v1/compatibility
 ```
 
 在浏览器打开 `/devices` 检查服务端内容和分页，再验证设备授权与上报预览。页面能打开只说明服务可达，不代表真实鼠标协议已经适配。
@@ -116,7 +118,7 @@ ssh CX23 'systemctl is-active mouselab-api mouselab-tunnel'
 
 ## 6. GitHub CI 与手动发布
 
-[私有仓库](https://github.com/milo417/MouseLab) 中已提供：
+[私有仓库](https://github.com/milo417/Driverless) 中已提供：
 
 - `CI`：push/PR 验证类型、VPS 构建、现有预览 HTML 测试构建、全部 Node 测试、临时 PostgreSQL 18 和生产 SSR 构建。
 - `Deploy frontend manually`：仅手动触发，对所选版本通过 CI 后部署 Worker。

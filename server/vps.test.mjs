@@ -18,7 +18,7 @@ test('VPS production static routes, API authentication, reporting and live backu
   try{
     await Promise.race([once(child.stdout,'data'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('startup timeout')),5000);t.unref();})]);
     const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);assert.equal((await health.json()).storage,'vps-sqlite');
-    const page=await fetch(origin);assert.equal(page.status,200);const html=await page.text();assert.ok(html.includes('MouseLab'));assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
+    const page=await fetch(origin);assert.equal(page.status,200);const html=await page.text();assert.ok(html.includes('Driverless'));assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
     for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)){assert.equal((await fetch(origin+match[1])).status,200);}
     assert.equal((await fetch(origin+'/admin')).status,200);
     assert.equal((await fetch(origin+'/.env')).status,404);

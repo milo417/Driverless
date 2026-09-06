@@ -19,9 +19,10 @@
     }
   ],
   "vars": {
-    "PUBLIC_ORIGIN": "https://mouselab.preludia.net",
+    "PUBLIC_ORIGIN": "https://driverless.click",
     "BACKEND_ORIGIN": "http://mouselab-api.internal",
-    "LEGACY_PUBLIC_ORIGIN": "https://mouselab.litheria.workers.dev"
+    "LEGACY_PUBLIC_ORIGIN": "https://mouselab.litheria.workers.dev",
+    "LEGACY_PUBLIC_ORIGINS": "https://mouselab.preludia.net"
   },
   "observability": {
     "enabled": true,
@@ -39,6 +40,11 @@
       "pattern": "mouselab.preludia.net",
       "custom_domain": true,
       "zone_id": "14dae6f82653d717bb0a1c12edfe88d5"
+    },
+    {
+      "pattern": "driverless.click",
+      "custom_domain": true,
+      "zone_id": "2e3f30d2e46046427c6e7db0ead56ac2"
     }
   ]
 }

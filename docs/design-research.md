@@ -1,8 +1,8 @@
-# MouseLab UI 参考与决策
+# Driverless UI 参考与决策
 
 研究日期：2026-09-05。参考用于理解排版、信息结构与交互，不复制品牌资产。
 
-| 已核实的事实 | MouseLab 的设计决策 |
+| 已核实的事实 | Driverless 的设计决策 |
 | --- | --- |
 | [OneKey 官方字体源码](https://raw.githubusercontent.com/OneKeyHQ/app-monorepo/x/packages/components/src/hocs/Provider/web-fonts.css) 使用 Roobert 400–700、Geist Mono，并全局开启等宽数字。 | 使用自托管 Geist 与系统中文回退；USB 标识用等宽字体，数据数字启用 `tabular-nums`。未复制 Roobert 字体文件。 |
 | [OneKey 导航源码](https://raw.githubusercontent.com/OneKeyHQ/app-monorepo/x/packages/components/src/layouts/Navigation/Tab/TabBar/DesktopLeftSideBar.tsx) 区分当前页面、悬停与按下状态，图标配合文字标签。 | 稳定侧栏、简短页面名称；不在标题旁堆叠英文小标签或宣传徽章。 |
@@ -26,7 +26,7 @@
 | Transitions 首页 `#components` | 24px，三列各 320px | 外层 24px，预览区 14px | card-meta gap 6px |
 | Componentry 文档 `#text-animations` | 16px，三列 | 16px | 文字区 8px 16px 16px，标题/说明 gap 6px |
 
-MouseLab 采用 24px 主网格、16px 次级网格、24px 卡片内边距、16px 圆角；关系紧密的文本间隔 6–8px。此处为实测与实施选择，不把两者混称。
+Driverless 采用 24px 主网格、16px 次级网格、24px 卡片内边距、16px 圆角；关系紧密的文本间隔 6–8px。此处为实测与实施选择，不把两者混称。
 
 
 ## 2026-09-05：界面精简

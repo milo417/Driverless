@@ -24,7 +24,7 @@
 | WebHID 选择器规则 | 357 |
 | 驱动注册项 | 47 |
 
-**340 是目录身份记录数，不是 340 款已适配鼠标。** 同一型号的有线、接收器、固件 PID 可能分别列出。目录还包括共享接收器、配件、键盘、一个上游演示 PID，以及一个无固定 PID 的接口协议家族。MouseLab 没有对其中任何设备进行实机验证，全部保留 `mouseLabStatus: "catalog-only"`。
+**340 是目录身份记录数，不是 340 款已适配鼠标。** 同一型号的有线、接收器、固件 PID 可能分别列出。目录还包括共享接收器、配件、键盘、一个上游演示 PID，以及一个无固定 PID 的接口协议家族。Driverless 没有对其中任何设备进行实机验证，全部保留 `mouseLabStatus: "catalog-only"`。
 
 覆盖品牌：ATK、Attack Shark、CRDRAKO、Endgame Gear、Fantech、Finalmouse、G-Wolves、Glorious、K-snake、Keychron、Lamzu、Lingbao、Logitech、MCHOSE、Ninjutso、Orbital、Pulsar、Razer、SteelSeries、Teevolution、VGN、VXE、WALLHACK、WLMouse、Wooting、Zaunkoenig、moddoMOUSE。
 
@@ -43,7 +43,7 @@
 - MCHOSE 的型号表注明来自 M HUB 网页包。
 - SteelSeries 各协议家族引用 rivalcfg、libratbag、OpenRGB 的实现与差异。
 
-这些来源说明属于上游的陈述。源码能表明实现意图，不能代替 MouseLab 的设备测试。
+这些来源说明属于上游的陈述。源码能表明实现意图，不能代替 Driverless 的设备测试。
 
 ## 复现与更新
 
@@ -64,7 +64,7 @@ node scripts/import-openmouse-catalog.mjs \
 
 可用 `--out /path/to/output` 输出到隔离目录；用 `--fetched-at <ISO时间>` 固定抓取时间以比较输出。`--source` 的版本应由调用者保证与 `--commit` 一致；输出仍逐文件记录 SHA-256。默认网络路径会固定 Git SHA 后下载 GitHub codeload 归档，检查路径范围，在临时目录中解析后清理。
 
-更新后的数据要保留原有用户报告和人工审核状态。上游目录应该通过独立的 compatibility 表导入，并按来源＋记录 ID 更新；不能填充或伪造用户上报数量、测试证据或 MouseLab 适配成功状态。
+更新后的数据要保留原有用户报告和人工审核状态。上游目录应该通过独立的 compatibility 表导入，并按来源＋记录 ID 更新；不能填充或伪造用户上报数量、测试证据或 Driverless 适配成功状态。
 
 ## 关键字段
 
@@ -90,7 +90,7 @@ node scripts/import-openmouse-catalog.mjs \
 
 - `upstreamVerifiedField` 保留数据表原始布尔值；没有字段就是 `null`。
 - `upstreamVerified` 可以额外反映源代码注释中对**确切条目**的验证声明，`verificationBasis` 区分字段与注释。当前 ATK ZERO 两项、Lamzu Inca 两项按确切注释标记；没有扩大到同品牌其他型号。
-- `capabilities` 是上游声明的数据，不是 MouseLab 已开放的控制项，也不是可直接发送的命令。
+- `capabilities` 是上游声明的数据，不是 Driverless 已开放的控制项，也不是可直接发送的命令。
 - `identityKind: protocol-identity` 的 8 项包括 ATK CID/MID、Teevolution CID、MCHOSE 协议内型号 ID。它们没有可直接用于 USB 匹配的 PID。
 - Glorious classic 的四组 VID 是上游匹配器候选，使用 `identifierRelationship: upstream-matcher-candidates`；不能把候选组合当成实测 USB 身份。上游还注明 PID `0x2011` 的 Model O / Model D 命名存在来源分歧。
 - MCHOSE 的 `0x4018` 等型号 ID 来自协议回复；USB 端实际可能是共享的 `0x100b` / `0x100a` / `0x1020` 链路。二者分别保存。
@@ -108,7 +108,7 @@ node scripts/import-openmouse-catalog.mjs \
 
 - 所有生成记录的 ID 唯一，USB 数值均为有效的 16 位整数。
 - 固定提交的网络导入与本地源码导入比较一致（忽略抓取时间等元数据）。
-- `verified` 缺失、共享 USB PID、协议内 ID、键盘与演示 PID 分别检查，没有提升为 MouseLab 已验证。
+- `verified` 缺失、共享 USB PID、协议内 ID、键盘与演示 PID 分别检查，没有提升为 Driverless 已验证。
 - 导出来源文件 SHA-256，可复核本次提取对应的内容。
 - 未运行上游驱动、未对真实鼠标进行读写或设置测试。
 
@@ -125,7 +125,7 @@ node scripts/import-vendor-catalog.mjs
 - 249 条厂商传输声明，涉及 6 个品牌、98 个不同品牌＋型号标签、205 组不同 VID/PID。
 - 3 组 USB 身份对应多个型号：`33e4:3854`、`37b0:0036`、`37b0:0048`。保留所有候选和 `matchingAmbiguity`，不自动取第一条。
 - 所有厂商候选均为 `upstreamVerified: null`、`upstreamStatus: "not-stated"`、`mouseLabStatus: "catalog-only"`。厂商产品表不是硬件验证记录。
-- `protocol` 保持 `not-declared`。厂商内部控制器名称、`IsNewProtocol` 标志和报文代际保存于原始声明，不冒充 MouseLab 已实现的协议标识。
+- `protocol` 保持 `not-declared`。厂商内部控制器名称、`IsNewProtocol` 标志和报文代际保存于原始声明，不冒充 Driverless 已实现的协议标识。
 - 每条记录有厂商配置/脚本的确切 URL、SHA-256 与原始提取位置；部分型号名称引用 OpenMouse 时另列证据。
 - 该来源不是 Git 仓库，因此 `repository` 与 `commit` 为 `null`；使用输入文件真实字节的 `revision: "sha256:…"`，没有伪造提交号。
 - 大小写品牌名仅对 `LAMZU → Lamzu`、`KSnake → K-snake` 统一，原厂商标签保留在 `source.declaredBrand`。

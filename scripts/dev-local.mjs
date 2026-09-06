@@ -90,7 +90,7 @@ try {
     },
   });
   await vite.listen();
-  console.log(`MouseLab local: ${origin}`);
+  console.log(`Driverless local: ${origin}`);
   console.log('Storage: .mouselab-local/mouselab.sqlite. Local admin credentials are ephemeral.');
 } catch (error) {
   console.error(error.message);

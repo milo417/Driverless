@@ -1,5 +1,5 @@
 [Unit]
-Description=MouseLab PostgreSQL backup to private Cloudflare R2
+Description=Driverless PostgreSQL backup to private Cloudflare R2
 After=network-online.target postgresql.service
 Wants=network-online.target
 

@@ -1,5 +1,5 @@
 [Unit]
-Description=Daily MouseLab PostgreSQL backup
+Description=Daily Driverless PostgreSQL backup
 
 [Timer]
 OnCalendar=*-*-* 03:30:00 UTC

@@ -11,6 +11,7 @@ export interface EdgeEnv {
   };
   PUBLIC_ORIGIN: string;
   LEGACY_PUBLIC_ORIGIN?: string;
+  LEGACY_PUBLIC_ORIGINS?: string;
   BACKEND_ORIGIN: string;
   ORIGIN_SHARED_SECRET: string;
   BACKUP_TOKEN: string;
@@ -104,7 +105,7 @@ const edge = {
   async fetch(request: Request, env: EdgeEnv, ctx: {waitUntil(p: Promise<unknown>): void; passThroughOnException(): void}) {
     const url = new URL(request.url);
     const path = url.pathname;
-    if (url.origin === env.LEGACY_PUBLIC_ORIGIN && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
+    if ([env.LEGACY_PUBLIC_ORIGIN, ...(env.LEGACY_PUBLIC_ORIGINS || "").split(",")].includes(url.origin) && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
       return Response.redirect(new URL(path + url.search, env.PUBLIC_ORIGIN), 308);
     }
     let response: Response;

@@ -7,7 +7,7 @@
 - [来源索引与快照哈希](../data/vendor-sources.json)
 - [可导入的设备候选记录](../data/vendor-device-candidates.json)
 
-所有候选均为 `status: candidate`、`hardwareVerified: false`、`driverReady: false`。没有给鼠标发送命令，也没有把厂商 JavaScript 打包进 MouseLab。源文件仅用于静态分析；交付内容是字段事实、来源及校验信息。
+所有候选均为 `status: candidate`、`hardwareVerified: false`、`driverReady: false`。没有给鼠标发送命令，也没有把厂商 JavaScript 打包进 Driverless。源文件仅用于静态分析；交付内容是字段事实、来源及校验信息。
 
 ## 本次实际取得的资料
 

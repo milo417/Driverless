@@ -77,7 +77,7 @@ const records = snapshot.candidates.map((candidate) => {
     mouseLabStatus: 'catalog-only',
     capabilities: { declaredConnection: candidate.declaredConnection, vendorDeclaration: candidate.vendorDeclaration },
     evidence,
-    note: 'Vendor-declared research candidate. No MouseLab driver or hardware validation; a USB identity match alone is not sufficient for setting writes.',
+    note: 'Vendor-declared research candidate. No Driverless driver or hardware validation; a USB identity match alone is not sufficient for setting writes.',
   };
 }).sort((a, b) => a.brand.localeCompare(b.brand, 'en') || a.model.localeCompare(b.model, 'en') || a.id.localeCompare(b.id, 'en'));
 assert.equal(new Set(records.map((record) => record.id)).size, records.length, 'Duplicate source record ID');

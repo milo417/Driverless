@@ -83,3 +83,19 @@ test('private backups require a strong token, enforce actual stream length and r
   assert.equal(downloaded.status,200);assert.equal(downloaded.headers.get('cache-control'),'no-store');
   assert.deepEqual(new Uint8Array(await downloaded.arrayBuffer()),bytes);
 });
+
+
+test('legacy page origins redirect to the canonical domain while API and backups remain compatible', async () => {
+  const {env,calls}=fixture();
+  env.LEGACY_PUBLIC_ORIGIN='https://legacy.workers.dev';
+  env.LEGACY_PUBLIC_ORIGINS='https://old.example';
+  for(const legacy of [env.LEGACY_PUBLIC_ORIGIN,env.LEGACY_PUBLIC_ORIGINS]) {
+    const response=await worker.fetch(new Request(legacy+'/devices?brand=ATK'),env,ctx);
+    assert.equal(response.status,308);
+    assert.equal(response.headers.get('location'),origin+'/devices?brand=ATK');
+    assert.equal((await worker.fetch(new Request(legacy+'/api/v1/health'),env,ctx)).status,200);
+    assert.equal((await worker.fetch(new Request(legacy+'/internal/backups/mouselab-20260906T000000Z.dump'),env,ctx)).status,401);
+  }
+  assert.equal(calls.length,2);
+  assert.equal((await worker.fetch(new Request(origin+'/'),env,ctx)).status,200);
+});

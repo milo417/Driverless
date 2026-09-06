@@ -41,7 +41,7 @@ node server/vps.mjs
 | `compatibility_devices` | 型号、协议、上游验证声明、原始公开记录 |
 | `compatibility_identifiers` | USB VID/PID 查询索引，一个标识可以对应多个候选型号 |
 
-导入目录不会生成用户上报、修改已有审核记录，也不会把上游的 `verified` 当作 MouseLab 实机验证。
+导入目录不会生成用户上报、修改已有审核记录，也不会把上游的 `verified` 当作 Driverless 实机验证。
 
 ## 导入公开快照
 

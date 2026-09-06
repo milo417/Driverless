@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/lib/i18n";
 
 import { useState, useEffect, useCallback, useRef, type FormEvent } from 'react';
 import { Search, RefreshCw, Database, Fingerprint, ClipboardList, CheckCircle2, Download, LockKeyhole, LoaderCircle, ChevronRight, AlertCircle, LogOut, X } from 'lucide-react';
@@ -18,7 +19,7 @@ export interface DeviceRecord {fingerprint:string;vendor_id:number;product_id:nu
 interface CatalogData {devices:DeviceRecord[];stats:{devices:number;reports:number;pending:number;validated:number};limit:number}
 interface Report {id:string;product_name:string;model:string;connection:keyof typeof CONNECTIONS;firmware:string;notes:string;created_at:string}
 interface Audit {id:string;from_status:Status;to_status:Status;evidence:string;created_at:string}
-const date = (value:string) => new Date(value).toLocaleDateString('zh-CN', {year:'numeric',month:'2-digit',day:'2-digit'});
+
 const statistics = [
   {key:'devices', label:'设备结构', icon:Fingerprint, note:'按 USB 标识与 HID 结构归并'},
   {key:'reports', label:'有效上报', icon:ClipboardList, note:'上报次数，非独立用户数'},
@@ -33,6 +34,8 @@ function descriptorText(value?:string) {
 }
 
 export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:number}) {
+  const { t, locale } = useI18n();
+  const date = (value:string) => new Date(value).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {year:'numeric',month:'short',day:'numeric'});
   const [data,setData] = useState<CatalogData|null>(null);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState('');
@@ -135,7 +138,7 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
     setExportBusy(true);
     try {
       const body = await api('/admin/export', {headers:{Authorization:`Bearer ${token}`}});
-      downloadJson(body, 'mouselab-devices.json');
+      downloadJson(body, 'driverless-devices.json');
       setNotice('已导出设备记录，最多 1,000 条，不含原始上报。');
     } catch (e) { setError((e as Error).message); }
     finally { setExportBusy(false); }
@@ -150,92 +153,92 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
   if (admin && !token) return (
     <section className="admin-gate panel" aria-labelledby="admin-gate-title">
       <span className="gate-icon"><LockKeyhole size={22} aria-hidden="true"/></span>
-      <h2 id="admin-gate-title">支持后台</h2>
-      <p>查看上报、记录协议与审核设备。</p>
+      <h2 id="admin-gate-title">{t("支持后台")}</h2>
+      <p>{t("查看上报、记录协议与审核设备。")}</p>
       <form onSubmit={login} aria-busy={authBusy}>
-        <Label htmlFor="admin-token">管理员密钥</Label>
-        <Input type="password" id="admin-token" autoComplete="current-password" placeholder="输入管理员密钥" value={draftToken} onChange={event=>setDraftToken(event.target.value)} required minLength={32} aria-describedby="admin-token-hint"/>
-        {error && <p className="form-error" role="alert">{error}</p>}
-        <Button type="submit" disabled={authBusy || draftToken.length<32}>{authBusy && <LoaderCircle className="animate-spin" aria-hidden="true"/>}{authBusy?'正在验证…':'进入后台'}</Button>
+        <Label htmlFor="admin-token">{t("管理员密钥")}</Label>
+        <Input type="password" id="admin-token" autoComplete="current-password" placeholder={t("输入管理员密钥")} value={draftToken} onChange={event=>setDraftToken(event.target.value)} required minLength={32} aria-describedby="admin-token-hint"/>
+        {error && <p className="form-error" role="alert">{t(error)}</p>}
+        <Button type="submit" disabled={authBusy || draftToken.length<32}>{authBusy && <LoaderCircle className="animate-spin" aria-hidden="true"/>}{authBusy?t("正在验证…"):t("进入后台")}</Button>
       </form>
-      <p className="admin-session-note" id="admin-token-hint"><LockKeyhole size={14} aria-hidden="true"/>密钥仅保留在本页，刷新后需重新登录。</p>
+      <p className="admin-session-note" id="admin-token-hint"><LockKeyhole size={14} aria-hidden="true"/>{t("密钥仅保留在本页，刷新后需重新登录。")}</p>
     </section>
   );
 
   return (
-    <section className="catalog" aria-label={admin?'设备支持队列':'社区设备库'}>
-      <div className="stats-grid" aria-label="设备统计" aria-busy={loading}>
+    <section className="catalog" aria-label={admin?t("设备支持队列"):t("社区设备库")}>
+      <div className="stats-grid" aria-label={t("设备统计")} aria-busy={loading}>
         {statistics.map(({key,label,icon:Icon,note}) => (
           <div className="stat-card" key={key}>
-            <span>{label}<Icon size={17} aria-hidden="true"/></span>
-            <strong aria-label={data?`${label} ${data.stats[key]}`:`${label}暂不可用`}>{data?data.stats[key].toLocaleString('zh-CN'):'—'}</strong>
-            <p>{note}</p>
+            <span>{t(label)}<Icon size={17} aria-hidden="true"/></span>
+            <strong aria-label={data?`${t(label)} ${data.stats[key]}`:`${t(label)}暂不可用`}>{data?data.stats[key].toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US'):'—'}</strong>
+            <p>{t(note)}</p>
           </div>
         ))}
       </div>
       <div className="table-panel">
         <div className="table-heading">
-          <div><h2>{admin?'设备支持队列':'社区设备库'}</h2><p>{admin?'查看用户上报，维护适配进度。':'查看已上报的鼠标与适配进度。'}</p></div>
+          <div><h2>{admin?t("设备支持队列"):t("社区设备库")}</h2><p>{admin?t("查看用户上报，维护适配进度。"):t("查看已上报的鼠标与适配进度。")}</p></div>
           <div className="toolbar-actions">
-            <Button variant="outline" size="sm" onClick={refresh} disabled={loading} aria-label="刷新设备库"><RefreshCw className={loading?'animate-spin':''} aria-hidden="true"/>刷新</Button>
+            <Button variant="outline" size="sm" onClick={refresh} disabled={loading} aria-label={t("刷新设备库")}><RefreshCw className={loading?'animate-spin':''} aria-hidden="true"/>{t("刷新")}</Button>
             {admin && <>
-              <Button variant="outline" size="sm" onClick={exportRecords} disabled={exportBusy} aria-label="导出设备记录">{exportBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<Download aria-hidden="true"/>}导出</Button>
-              <Button variant="ghost" size="sm" aria-label="退出支持后台" onClick={()=>{setToken('');setData(null);setSelected(null);setReports([]);setHistory([]);setNotice('');setError('');}}><LogOut aria-hidden="true"/>退出</Button>
+              <Button variant="outline" size="sm" onClick={exportRecords} disabled={exportBusy} aria-label={t("导出设备记录")}>{exportBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<Download aria-hidden="true"/>}{t("导出")}</Button>
+              <Button variant="ghost" size="sm" aria-label={t("退出支持后台")} onClick={()=>{setToken('');setData(null);setSelected(null);setReports([]);setHistory([]);setNotice('');setError('');}}><LogOut aria-hidden="true"/>{t("退出")}</Button>
             </>}
           </div>
         </div>
         <div className="table-toolbar">
-          <div className="search-input"><Search size={17} aria-hidden="true"/><Input aria-label="搜索型号、USB 标识或协议" placeholder="搜索型号、VID:PID 或协议" value={search} onChange={event=>setSearch(event.target.value)}/>{search && <button className="search-clear" type="button" aria-label="清除搜索" onClick={()=>setSearch('')}><X size={14}/></button>}</div>
-          <Select value={filter} onValueChange={setFilter}><SelectTrigger className="filter-select" aria-label="按适配阶段筛选"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">全部阶段</SelectItem>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{label}</SelectItem>)}</SelectContent></Select>
+          <div className="search-input"><Search size={17} aria-hidden="true"/><Input aria-label={t("搜索型号、USB 标识或协议")} placeholder={t("搜索型号、VID:PID 或协议")} value={search} onChange={event=>setSearch(event.target.value)}/>{search && <button className="search-clear" type="button" aria-label={t("清除搜索")} onClick={()=>setSearch('')}><X size={14}/></button>}</div>
+          <Select value={filter} onValueChange={setFilter}><SelectTrigger className="filter-select" aria-label={t("按适配阶段筛选")}><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">{t("全部阶段")}</SelectItem>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select>
         </div>
-        {error && data && <div className="inline-error" role="alert"><AlertCircle size={17} aria-hidden="true"/><span>{error} · 当前显示上次加载的数据</span><button type="button" onClick={refresh}>重试</button></div>}
-        {notice && <p className="success-notice" role="status"><CheckCircle2 size={16} aria-hidden="true"/>{notice}<button type="button" aria-label="关闭通知" onClick={()=>setNotice('')}><X size={14}/></button></p>}
-        <Table aria-label={admin?'设备审核列表':'已上报设备列表'} aria-busy={loading}>
-          <TableHeader><TableRow><TableHead scope="col">设备</TableHead><TableHead scope="col">适配阶段</TableHead><TableHead scope="col">上报次数</TableHead><TableHead scope="col">最近发现</TableHead><TableHead scope="col" className="text-right">操作</TableHead></TableRow></TableHeader>
+        {error && data && <div className="inline-error" role="alert"><AlertCircle size={17} aria-hidden="true"/><span>{t(error)} {t("· 当前显示上次加载的数据")}</span><button type="button" onClick={refresh}>{t("重试")}</button></div>}
+        {notice && <p className="success-notice" role="status"><CheckCircle2 size={16} aria-hidden="true"/>{t(notice)}<button type="button" aria-label={t("关闭通知")} onClick={()=>setNotice('')}><X size={14}/></button></p>}
+        <Table aria-label={admin?t("设备审核列表"):t("已上报设备列表")} aria-busy={loading}>
+          <TableHeader><TableRow><TableHead scope="col">{t("设备")}</TableHead><TableHead scope="col">{t("适配阶段")}</TableHead><TableHead scope="col">{t("上报次数")}</TableHead><TableHead scope="col">{t("最近发现")}</TableHead><TableHead scope="col" className="text-right">{t("操作")}</TableHead></TableRow></TableHeader>
           <TableBody>{filtered.map(device => (
             <TableRow key={device.fingerprint}>
               <TableCell><div className="device-cell"><span className="device-avatar"><Fingerprint size={18} aria-hidden="true"/></span><div><strong>{device.display_name}</strong><code>{hex(device.vendor_id)}:{hex(device.product_id)} <span>· {device.fingerprint.slice(0,8)}</span></code></div></div></TableCell>
-              <TableCell><span className={`status-badge status-${device.status}`}><span aria-hidden="true"/>{STATUSES[device.status]}</span></TableCell>
-              <TableCell className="mono">{device.reports_count.toLocaleString('zh-CN')}</TableCell>
+              <TableCell><span className={`status-badge status-${device.status}`}><span aria-hidden="true"/>{t(STATUSES[device.status])}</span></TableCell>
+              <TableCell className="mono">{device.reports_count.toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')}</TableCell>
               <TableCell className="muted">{date(device.last_seen)}</TableCell>
-              <TableCell className="text-right"><Button size="sm" variant="ghost" onClick={()=>open(device)} aria-label={`${admin?'审核':'查看'} ${device.display_name}`}>{admin?'审核':'详情'}<ChevronRight aria-hidden="true"/></Button></TableCell>
+              <TableCell className="text-right"><Button size="sm" variant="ghost" onClick={()=>open(device)} aria-label={`${admin?t("审核"):t("查看")} ${device.display_name}`}>{admin?t("审核"):t("详情")}<ChevronRight aria-hidden="true"/></Button></TableCell>
             </TableRow>
           ))}</TableBody>
         </Table>
         {loading && !data ? (
-          <div className="empty-state" role="status"><LoaderCircle className="animate-spin" size={24} aria-hidden="true"/><h3>正在加载设备库</h3><p>请稍候。</p></div>
+          <div className="empty-state" role="status"><LoaderCircle className="animate-spin" size={24} aria-hidden="true"/><h3>{t("正在加载设备库")}</h3><p>{t("请稍候。")}</p></div>
         ) : error && !data ? (
-          <div className="empty-state error-state" role="alert"><span className="empty-icon"><AlertCircle size={24} aria-hidden="true"/></span><h3>设备库暂时无法加载</h3><p>{error}</p><Button variant="outline" onClick={refresh}><RefreshCw aria-hidden="true"/>重新加载</Button></div>
+          <div className="empty-state error-state" role="alert"><span className="empty-icon"><AlertCircle size={24} aria-hidden="true"/></span><h3>{t("设备库暂时无法加载")}</h3><p>{t(error)}</p><Button variant="outline" onClick={refresh}><RefreshCw aria-hidden="true"/>{t("重新加载")}</Button></div>
         ) : !error && data && !filtered.length ? (
-          <div className="empty-state" role="status"><span className="empty-icon">{hasFilter?<Search size={24} aria-hidden="true"/>:<Database size={24} aria-hidden="true"/>}</span><h3>{hasFilter?'没有匹配的设备':'还没有设备上报'}</h3><p>{hasFilter?'试试其他型号、USB 标识或适配阶段。':'在「我的设备」中连接鼠标，确认资料后即可提交。'}</p>{hasFilter && <Button variant="outline" onClick={()=>{setSearch('');setFilter('all');}}>清除筛选</Button>}</div>
+          <div className="empty-state" role="status"><span className="empty-icon">{hasFilter?<Search size={24} aria-hidden="true"/>:<Database size={24} aria-hidden="true"/>}</span><h3>{hasFilter?t("没有匹配的设备"):t("还没有设备上报")}</h3><p>{hasFilter?t("试试其他型号、USB 标识或适配阶段。"):t("在「我的设备」中连接鼠标，确认资料后即可提交。")}</p>{hasFilter && <Button variant="outline" onClick={()=>{setSearch('');setFilter('all');}}>{t("清除筛选")}</Button>}</div>
         ) : null}
-        <div className="table-foot"><span>{data?`显示 ${filtered.length} 条 · 最多读取最近 ${data.limit} 条`:'尚未加载数据'}</span><span>上报资料需经实机验证</span></div>
+        <div className="table-foot"><span>{data?locale === 'en' ? `Showing ${filtered.length} · latest ${data.limit} records maximum` : `显示 ${filtered.length} 条 · 最多读取最近 ${data.limit} 条`:t("尚未加载数据")}</span><span>{t("上报资料需经实机验证")}</span></div>
       </div>
 
       <Dialog open={!!selected} onOpenChange={value=>{if(!value && !saveBusy)closeDetail();}}>
         <DialogContent className="catalog catalog-review review-dialog" showCloseButton={false}>
-          <DialogHeader><DialogTitle>{selected?.display_name}</DialogTitle><DialogDescription>指纹 {selected?.fingerprint.slice(0,24)}<br/>首次发现 {selected?date(selected.first_seen):''}</DialogDescription></DialogHeader>
-          {detailBusy ? <p className="loading-copy" role="status"><LoaderCircle className="animate-spin" aria-hidden="true"/>正在加载上报详情…</p> : detailLoaded && <>
+          <DialogHeader><DialogTitle>{selected?.display_name}</DialogTitle><DialogDescription>{t("指纹")}{selected?.fingerprint.slice(0,24)}<br/>{t("首次发现")}{selected?date(selected.first_seen):''}</DialogDescription></DialogHeader>
+          {detailBusy ? <p className="loading-copy" role="status"><LoaderCircle className="animate-spin" aria-hidden="true"/>{t("正在加载上报详情…")}</p> : detailLoaded && <>
             {admin ? <>
               <div className="form-grid">
-                <div className="field"><Label htmlFor="display-name">公开名称</Label><Input id="display-name" value={edit.displayName} maxLength={120} onChange={event=>setEdit({...edit,displayName:event.target.value})}/></div>
-                <div className="field"><Label htmlFor="review-status">审核阶段</Label><Select value={edit.status} onValueChange={value=>setEdit({...edit,status:value})}><SelectTrigger id="review-status" aria-label="审核阶段"><SelectValue/></SelectTrigger><SelectContent>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{label}</SelectItem>)}</SelectContent></Select></div>
-                <div className="field"><Label htmlFor="protocol">协议 / 适配器</Label><Input id="protocol" maxLength={120} value={edit.protocol} onChange={event=>setEdit({...edit,protocol:event.target.value})} placeholder="尚未明确可留空"/></div>
-                <div className="field"><Label htmlFor="tested-firmware">实测固件版本</Label><Input id="tested-firmware" maxLength={100} value={edit.testedFirmware} onChange={event=>setEdit({...edit,testedFirmware:event.target.value})}/></div>
-                <div className="field"><Label htmlFor="tested-connection">实测连接方式</Label><Select value={edit.testedConnection} onValueChange={value=>setEdit({...edit,testedConnection:value})}><SelectTrigger id="tested-connection" aria-label="实测连接方式"><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key,label])=><SelectItem key={key} value={key}>{label}</SelectItem>)}</SelectContent></Select></div>
+                <div className="field"><Label htmlFor="display-name">{t("公开名称")}</Label><Input id="display-name" value={edit.displayName} maxLength={120} onChange={event=>setEdit({...edit,displayName:event.target.value})}/></div>
+                <div className="field"><Label htmlFor="review-status">{t("审核阶段")}</Label><Select value={edit.status} onValueChange={value=>setEdit({...edit,status:value})}><SelectTrigger id="review-status" aria-label={t("审核阶段")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
+                <div className="field"><Label htmlFor="protocol">{t("协议 / 适配器")}</Label><Input id="protocol" maxLength={120} value={edit.protocol} onChange={event=>setEdit({...edit,protocol:event.target.value})} placeholder={t("尚未明确可留空")}/></div>
+                <div className="field"><Label htmlFor="tested-firmware">{t("实测固件版本")}</Label><Input id="tested-firmware" maxLength={100} value={edit.testedFirmware} onChange={event=>setEdit({...edit,testedFirmware:event.target.value})}/></div>
+                <div className="field"><Label htmlFor="tested-connection">{t("实测连接方式")}</Label><Select value={edit.testedConnection} onValueChange={value=>setEdit({...edit,testedConnection:value})}><SelectTrigger id="tested-connection" aria-label={t("实测连接方式")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
               </div>
-              <div className="field"><Label htmlFor="evidence">测试证据与分析记录</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>setEdit({...edit,evidence:event.target.value})} placeholder="记录复现步骤、测试结果与已知限制。" aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">标记验证完成需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。</p></div>
-              <details className="payload-details"><summary>最近上报 · {reports.length}</summary><div className="report-list">{reports.length?reports.map(report=><article key={report.id}><strong>{report.model||report.product_name||'未填写型号'}</strong><span>{CONNECTIONS[report.connection]} · 固件 {report.firmware||'未知'} · {date(report.created_at)}</span>{report.notes&&<p>{report.notes}</p>}<code>{report.id}</code></article>):<p>暂无上报记录</p>}</div></details>
-              <details className="payload-details"><summary>HID 描述结构</summary><pre>{descriptorText(selected?.descriptor_json)}</pre></details>
-              <details className="payload-details"><summary>审核历史 · {history.length}</summary><div className="report-list">{history.length?history.map(item=><article key={item.id}><strong>{STATUSES[item.from_status]} → {STATUSES[item.to_status]}</strong><span>{date(item.created_at)}</span><p>{item.evidence}</p></article>):<p>暂无审核记录</p>}</div></details>
+              <div className="field"><Label htmlFor="evidence">{t("测试证据与分析记录")}</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>setEdit({...edit,evidence:event.target.value})} placeholder={t("记录复现步骤、测试结果与已知限制。")} aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">{t("标记验证完成需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。")}</p></div>
+              <details className="payload-details"><summary>{t("最近上报 ·")}{reports.length}</summary><div className="report-list">{reports.length?reports.map(report=><article key={report.id}><strong>{report.model||report.product_name||t("未填写型号")}</strong><span>{t(CONNECTIONS[report.connection])} {t("· 固件")}{report.firmware||t("未知")} · {date(report.created_at)}</span>{report.notes&&<p>{report.notes}</p>}<code>{report.id}</code></article>):<p>{t("暂无上报记录")}</p>}</div></details>
+              <details className="payload-details"><summary>{t("HID 描述结构")}</summary><pre>{t(descriptorText(selected?.descriptor_json))}</pre></details>
+              <details className="payload-details"><summary>{t("审核历史 ·")}{history.length}</summary><div className="report-list">{history.length?history.map(item=><article key={item.id}><strong>{t(STATUSES[item.from_status])} → {t(STATUSES[item.to_status])}</strong><span>{date(item.created_at)}</span><p>{item.evidence}</p></article>):<p>{t("暂无审核记录")}</p>}</div></details>
             </> : <>
-              <div className="support-steps" aria-label="适配阶段">{Object.entries(STATUSES).map(([key,label],index)=><div key={key} className={selected?.status===key?'active':''} aria-current={selected?.status===key?'step':undefined}><span>{index+1}</span><strong>{label}</strong></div>)}</div>
-              <dl className="detail-facts"><div><dt>USB 标识</dt><dd>{selected?`${hex(selected.vendor_id)}:${hex(selected.product_id)}`:''}</dd></div><div><dt>关联上报</dt><dd>{selected?.reports_count} 次</dd></div><div><dt>协议线索</dt><dd>{selected?.protocol||'尚待分析'}</dd></div><div><dt>实测固件</dt><dd>{selected?.tested_firmware||'尚未实测'}</dd></div><div><dt>实测连接</dt><dd>{selected?CONNECTIONS[selected.tested_connection]:''}</dd></div><div><dt>硬件设置</dt><dd>尚未开放</dd></div></dl>
+              <div className="support-steps" aria-label={t("适配阶段")}>{Object.entries(STATUSES).map(([key,label],index)=><div key={key} className={selected?.status===key?'active':''} aria-current={selected?.status===key?'step':undefined}><span>{index+1}</span><strong>{t(label)}</strong></div>)}</div>
+              <dl className="detail-facts"><div><dt>{t("USB 标识")}</dt><dd>{selected?`${hex(selected.vendor_id)}:${hex(selected.product_id)}`:''}</dd></div><div><dt>{t("关联上报")}</dt><dd>{selected?.reports_count} {t("次")}</dd></div><div><dt>{t("协议线索")}</dt><dd>{selected?.protocol||t("尚待分析")}</dd></div><div><dt>{t("实测固件")}</dt><dd>{selected?.tested_firmware||t("尚未实测")}</dd></div><div><dt>{t("实测连接")}</dt><dd>{selected?t(CONNECTIONS[selected.tested_connection]):''}</dd></div><div><dt>{t("硬件设置")}</dt><dd>{t("尚未开放")}</dd></div></dl>
             </>}
-            <div className="privacy-notice"><LockKeyhole size={16} aria-hidden="true"/><span>验证记录不代表已开放硬件控制。当前版本仅收集设备资料。</span></div>
+            <div className="privacy-notice"><LockKeyhole size={16} aria-hidden="true"/><span>{t("验证记录不代表已开放硬件控制。当前版本仅收集设备资料。")}</span></div>
           </>}
-          {detailError && <p className="form-error" role="alert">{detailError}</p>}
-          <DialogFooter><Button variant="outline" onClick={closeDetail} disabled={saveBusy}>关闭</Button>{admin && !detailLoaded && !detailBusy && selected && <Button variant="outline" onClick={()=>open(selected)}>重试</Button>}{admin && <Button onClick={save} disabled={saveBusy||detailBusy||!detailLoaded}>{saveBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<CheckCircle2 aria-hidden="true"/>}保存审核</Button>}</DialogFooter>
+          {detailError && <p className="form-error" role="alert">{t(detailError)}</p>}
+          <DialogFooter><Button variant="outline" onClick={closeDetail} disabled={saveBusy}>{t("关闭")}</Button>{admin && !detailLoaded && !detailBusy && selected && <Button variant="outline" onClick={()=>open(selected)}>{t("重试")}</Button>}{admin && <Button onClick={save} disabled={saveBusy||detailBusy||!detailLoaded}>{saveBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<CheckCircle2 aria-hidden="true"/>}{t("保存审核")}</Button>}</DialogFooter>
         </DialogContent>
       </Dialog>
     </section>
