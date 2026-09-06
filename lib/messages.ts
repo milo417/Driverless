@@ -1,4 +1,8 @@
 export const english: Record<string, string> = {
+  "服务尚未配置。": "The service is not configured yet.",
+  "服务器连接暂时不可用，请稍后重试。": "Cannot reach the server. Please try again later.",
+  "搜索内容过长。": "The search query is too long.",
+  "limit 至少为 1。": "The limit must be at least 1.",
   "我的设备": "My device",
   "设备库": "Device library",
   "使用指南": "Guide",

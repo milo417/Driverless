@@ -19,6 +19,8 @@ export function translate(text: string | null | undefined, locale: Locale): stri
   if (!text) return '';
   if (locale === 'zh') return text;
   if (english[text]) return english[text];
+  const parameter = text.match(/^(\w+) 参数(无效|超出范围|过长)。$/);
+  if (parameter) return `${parameter[1]} ${parameter[2] === '无效' ? 'is invalid' : parameter[2] === '超出范围' ? 'is out of range' : 'is too long'}.`;
   if (text.includes(' · ')) return text.split(' · ').map(part => english[part] || part).join(' · ');
   if (text.startsWith('数据校验失败：')) return english['数据校验失败：'] + ' ' + text.slice('数据校验失败：'.length).split('含有非法控制字符').join(english['含有非法控制字符']);
   if (/^请求失败 \(\d+\)$/.test(text)) return text.replace('请求失败', 'Request failed');
