@@ -250,3 +250,59 @@ body { background: #fff; }
   .device-grid.is-empty .stage-top { padding: 0 16px; }
   .device-grid.is-empty .stage-footer { margin: 0 16px; }
 }
+
+/* Keep the connection task visible; disclose diagnostic material on demand. */
+.device-workspace--quiet {width:100%;max-width:780px;margin:44px auto 0;gap:24px;}
+.device-welcome {display:grid;grid-template-columns:1.1fr 1fr;column-gap:40px;align-items:center;padding:0 32px;}
+.device-welcome__copy h2,.device-session>h2 {color:#202322;font-size:24px;font-weight:550;line-height:1.4;letter-spacing:-.45px;}
+.device-welcome__copy>p {max-width:280px;margin:12px 0 28px;color:#737876;font-size:13px;line-height:1.8;}
+.device-welcome__image {height:310px;}
+.device-text-action {display:inline-flex;align-items:center;gap:7px;min-height:36px;color:#737876;font-size:12px;}
+.device-text-action:hover {color:#252a27;}
+.device-text-action:disabled {opacity:.45;cursor:default;}
+.device-demo {display:flex;margin-top:12px;}
+.device-welcome__help {grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;margin-top:26px;padding-top:18px;border-top:1px solid #efefef;color:#777c79;font-size:12px;}
+.device-welcome__help button {display:inline-flex;align-items:center;gap:6px;min-height:32px;}
+.device-session {padding:0 32px;min-width:0;}
+.device-session__status {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:36px;margin-bottom:28px;}
+.device-session__identity {margin-top:10px;color:#737876;font-size:12px;}
+.device-session__identity code {margin-left:6px;font-size:12px;}
+.device-session__description {max-width:520px;margin-top:22px;color:#737876;font-size:13px;line-height:1.85;}
+.device-session__actions {display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:26px;}
+.device-interface {max-width:320px;margin-top:20px;}
+.device-technical {margin-top:44px;border-top:1px solid #eaecea;}
+.device-technical>summary {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;list-style:none;cursor:pointer;color:#535a55;font-size:13px;}
+.device-technical>summary::-webkit-details-marker {display:none;}
+.device-technical>summary svg {transition:transform 160ms ease;}
+.device-technical[open]>summary svg {transform:rotate(90deg);}
+.device-technical__body {padding:4px 0 20px;}
+.device-technical__facts {display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:15px;margin:0 0 32px;font-size:12px;}
+.device-technical__facts>div {display:flex;justify-content:space-between;gap:12px;}
+.device-technical__facts dt {color:#797e7b;}
+.device-technical__facts dd {color:#424944;font-variant-numeric:tabular-nums;}
+.device-fingerprint h3,.device-descriptors>h3 {font-size:13px;font-weight:500;color:#444c46;}
+.device-fingerprint>p,.device-descriptors>p {font-size:12px;line-height:1.8;color:#7b817d;margin:7px 0 12px;}
+.device-fingerprint .fingerprint-value {min-width:0;}
+.device-fingerprint .fingerprint-value code {overflow-wrap:anywhere;}
+.device-descriptors {margin-top:30px;}
+.device-collection {padding:17px 0;border-bottom:1px solid #eff0ef;font-size:12px;}
+.device-collection>div,.device-collection>p {display:flex;justify-content:space-between;gap:16px;line-height:1.8;}
+.device-collection strong {font-weight:500;color:#5d655f;}
+.device-collection code {font-size:11px;color:#757c77;overflow-wrap:anywhere;text-align:right;}
+.device-collection>p {margin-top:7px;color:#929792;}
+.device-technical__actions {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.device-workspace--quiet button:focus-visible,.device-technical>summary:focus-visible {outline:2px solid #606a63;outline-offset:4px;}
+@media(max-width:700px) {
+  .device-workspace--quiet {margin-top:16px;}
+  .device-welcome {grid-template-columns:minmax(0,1fr);padding:0 16px;column-gap:0;}
+  .device-welcome__image {grid-row:1;height:240px;width:100%;max-width:320px;margin:0 auto 20px;}
+  .device-welcome__copy {text-align:center;}
+  .device-welcome__copy h2,.device-session>h2 {font-size:22px;}
+  .device-welcome__copy>p {max-width:280px;margin:10px auto 24px;}
+  .device-demo {margin:10px auto 0;}
+  .device-welcome__help {margin-top:30px;flex-wrap:wrap;}
+  .device-session {padding:0 8px;}
+  .device-session__status {margin-bottom:22px;}
+  .device-session__actions {gap:16px;}
+  .device-technical__facts {grid-template-columns:1fr;row-gap:14px;}
+}

@@ -75,8 +75,10 @@ test("server-renders device rows through the configured backend binding", async 
   }
   const html = await response.text();
   // Assert a real HTML table cell, not only the serialized hydration payload.
-  assert.match(html, new RegExp(`<td[^>]*><button[^>]*>${fixtureModel}</button>`));
-  assert.match(html, /1234:5678/);
+  const renderedRows = html.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/)?.[1] || "";
+  const renderedText = renderedRows.replace(/<[^>]*>/g, "");
+  assert.ok(renderedText.includes(fixtureModel));
+  assert.match(renderedText, /1234:5678/);
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
 });
 

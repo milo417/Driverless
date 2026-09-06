@@ -4,7 +4,7 @@ import './catalog-guide.css';
 
 const steps = [
   {icon:Usb,title:'连接鼠标',copy:'在「我的设备」中选择连接，并在浏览器弹窗中授权鼠标或无线接收器。'},
-  {icon:ClipboardCheck,title:'确认设备资料',copy:'查看读取到的 USB 标识与 HID 结构，补充鼠标型号、连接方式和固件版本。'},
+  {icon:ClipboardCheck,title:'确认设备资料',copy:'核对鼠标型号和连接方式。固件版本不知道可以留空。'},
   {icon:Database,title:'提交到设备库',copy:'预览上报内容并确认提交。相同设备结构会合并，适配进度可在设备库中查看。'},
 ];
 
