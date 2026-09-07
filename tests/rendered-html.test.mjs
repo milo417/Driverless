@@ -93,3 +93,61 @@ test("backend failure leaves a usable server-rendered device catalog shell", asy
   assert.match(html, /aria-label="公开型号目录"/);
   assert.doesNotMatch(html, /fixture-backend-unavailable|fixture-only-origin-secret/);
 });
+
+test('home, demo and documentation have distinct server-rendered entry points', async () => {
+  const home = await render('/');
+  const homeHtml = await home.text();
+  assert.equal(home.status, 200);
+  assert.match(homeHtml, /href="\/app\?demo=1"/);
+  assert.match(homeHtml, /logitech-pro-x-superlight-2-se-white\.png/);
+  assert.doesNotMatch(homeHtml, /role="tablist" aria-label="设置分类"/);
+
+  const demo = await render('/app?demo=1');
+  const demoHtml = await demo.text();
+  assert.equal(demo.status, 200);
+  assert.match(demoHtml, /配置演示/);
+  assert.match(demoHtml, /DPI/);
+  assert.match(demoHtml, /应用到演示/);
+  assert.match(demoHtml, /role="tablist"/);
+
+  for (const path of ['/docs', '/docs/settings', '/docs/compatibility', '/docs/privacy', '/docs/contributing', '/docs/about']) {
+    const page = await render(path);
+    assert.equal(page.status, 200, path);
+    assert.match(await page.text(), /<article\b/, path);
+  }
+  const missing = await render('/docs/no-such-chapter');
+  assert.equal(missing.status, 404);
+});
+
+test('catalog search uses the same query in SSR and the hydrated search field', async () => {
+  const requests = [];
+  env.BACKEND_ORIGIN = 'http://mouselab-api.test';
+  env.ORIGIN_SHARED_SECRET = 'fixture-only-origin-secret-32-characters';
+  env.BACKEND = { async fetch(input, init) {
+    const request = new Request(input, init);
+    requests.push(request);
+    const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
+    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
+  }};
+  const response = await render('/devices?query=Finalmouse');
+  assert.equal(response.status, 200);
+  assert.ok(requests.length);
+  // vinext may render a preliminary pass before resolving request props.
+  // Verify the filtered backend call and the actual HTML returned to the browser.
+  assert.ok(requests.some(request => new URL(request.url).searchParams.get('query') === 'Finalmouse'));
+  const html = await response.text();
+  assert.match(html, /<input[^>]*value="Finalmouse"/);
+  const rows = html.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/)?.[1] || '';
+  assert.match(rows, /Filtered SSR result/);
+  assert.doesNotMatch(rows, /Unfiltered fixture/);
+
+  requests.length = 0;
+  const usb = await render('/devices?query=373E%3A006B');
+  assert.equal(usb.status, 200);
+  assert.ok(requests.length);
+  assert.ok(requests.some(request => {
+    const params = new URL(request.url).searchParams;
+    return params.get('vendorId') === '0x373E' && params.get('productId') === '0x006B' && !params.has('query');
+  }));
+  assert.match(await usb.text(), /value="373E:006B"/);
+});

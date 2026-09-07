@@ -1,2 +1,2 @@
-import { Workbench } from "@/components/workbench";
-export default function Home() { return <Workbench />; }
+import { Landing } from '@/components/site/landing';
+export default function Home() { return <Landing/>; }

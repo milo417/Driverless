@@ -1,6 +1,6 @@
 # Driverless
 
-多品牌鼠标 Web 驱动聚合平台的当前基础版本：用户在浏览器中识别鼠标、查询设备资料，并主动上报未知设备。已上线 [Driverless](https://driverless.click)；[设备目录](https://driverless.click/devices) 由 Cloudflare Worker 服务端渲染。
+多品牌鼠标配置工作台：用户在浏览器中识别鼠标、查询设备资料、体验完整配置控件，并主动上报未知设备。已上线 [Driverless](https://driverless.click)；[设备目录](https://driverless.click/devices) 由 Cloudflare Worker 服务端渲染。
 
 **当前有 589 条来源资料，尚无真实鼠标配置写入驱动。** 340 条来自 OpenMouse 公开目录，249 条来自厂商公开网页配置。同一鼠标可能有有线、接收器、固件或不同来源记录，不能把行数当成已适配型号数。上游验证声明与 Driverless 实机验证分开保存。
 
@@ -27,9 +27,12 @@ Cloudflare 处理页面和入口；VPS 保存结构化业务数据。鼠标授�
 - 独立的用户上报、管理员审核、测试证据及审核历史。
 - PostgreSQL 迁移和事务；Worker 到 VPS 的私有隧道与服务认证；私有 R2 备份通道。
 - 界面支持中文和英文，首次按浏览器语言选择，可在右上角切换并记住偏好。切换语言保留设备连接、筛选和表单输入，原始设备数据不翻译。
-- 首页使用一张静态鼠标图和连接入口。连接后显示真实设备摘要，指纹、HID 结构和导出按需展开；不提供材质切换或尚未可用的设置入口。
+- 独立首页、配置工作台 `/app`、设备目录 `/devices` 与六章中英文文档 `/docs`；官方产品照片及来源署名。
+- 完整本地配置演示 `/app?demo=1`：DPI 档位、回报率、LOD、Motion Sync、直线修正、去抖、按键映射、宏步骤、RGB 与休眠设置。
+- 演示草稿校验、修改对照、撤销、恢复默认值与 JSON 导出。宏仅编辑，不在电脑上执行；配置刷新后重置。
+- 独立能力模型按功能描述范围和状态；KO-ONE、ULX Sakura 提供待验证能力清单，不填入虚构实机读数。
 
-DPI、回报率、按键映射、宏、灯效及固件更新尚未接入。识别设备或导入公开资料不会自动启用硬件写入。本轮没有真实鼠标测试；上游目录与厂商声明也不能代替实机验证。来源与许可证记录见 [公开数据导入](docs/upstream-data.md) 和 [厂商网页研究](docs/vendor-sources.md)。
+实机参数读取、设置写入和固件更新尚未接入；目前可操作控件用于本地演示。识别设备或导入公开资料不会自动启用硬件写入。本轮没有真实鼠标测试；上游目录与厂商声明也不能代替实机验证。功能拆分与芯片、固件、接收器差异见 [能力调研](docs/mouse-capabilities-research.md)，照片与字体依据见 [素材来源](docs/product-image-sources.md) 和 [设计参考](docs/design-reference-notes.md)。来源与许可证记录见 [公开数据导入](docs/upstream-data.md) 和 [厂商网页研究](docs/vendor-sources.md)。
 
 ## 本地开发
 
@@ -69,7 +72,9 @@ npm run build:edge
 
 | 位置 | 用途 |
 | --- | --- |
-| `app/devices/page.tsx` | 设备目录 SSR 页面 |
+| `app/page.tsx`, `components/site/` | 首页、共享导航与中英文文档 |
+| `app/app/page.tsx`, `components/mouse-controls/`, `lib/mouse-config.ts` | 配置工作台、可复用控件与能力校验 |
+| `app/devices/page.tsx` | 设备目录 SSR 页面与服务端搜索 |
 | `components/device-panel.tsx`, `lib/hid.ts` | 浏览器授权、HID 结构与上报预览 |
 | `worker/edge.ts`, `wrangler.jsonc` | Cloudflare SSR、API 代理、VPC 与 R2 bindings |
 | `server/api.mjs`, `server/vps.mjs` | 共用业务 API 与 VPS HTTP 服务 |

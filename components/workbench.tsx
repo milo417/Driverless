@@ -1,7 +1,7 @@
 "use client";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { useEffect, useRef, useState } from 'react';
-import { Mouse } from 'lucide-react';
+import { SiteHeader } from '@/components/site/site-header';
 import { DevicePanel } from '@/components/device-panel';
 import { Catalog } from '@/components/catalog';
 import { CompatibilityCatalog, type CompatibilityData } from '@/components/compatibility-catalog';
@@ -14,8 +14,8 @@ const pages = [
   { id: 'guide' as const, name: '使用指南' },
   { id: 'admin' as const, name: '支持后台' },
 ];
-function WorkbenchContent({ initialTab = 'device', initialCatalog = null }: { initialTab?: Tab; initialCatalog?: CompatibilityData | null }) {
-  const { t, locale, setLocale } = useI18n();
+function WorkbenchContent({ initialTab = 'device', initialCatalog = null, initialQuery = '', initialDemo = false }: { initialTab?: Tab; initialCatalog?: CompatibilityData | null; initialQuery?: string; initialDemo?: boolean }) {
+  const { t, locale } = useI18n();
   const [tab, setTab] = useState<Tab>(initialTab);
   const [revision, setRevision] = useState(0);
   const searchRequested = useRef(false);
@@ -37,18 +37,14 @@ function WorkbenchContent({ initialTab = 'device', initialCatalog = null }: { in
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳转到主要内容")}</a>
     <div className="main-shell">
-      <header className="product-header">
-        <a className="product-brand" href="#device" onClick={() => navigate('device')} aria-label={t("Driverless 首页")}><Mouse size={23}/><span>Driverless</span></a>
-        <nav aria-label={t("主导航")}>{pages.slice(0, 3).map(({id, name}) => <button key={id} onClick={() => navigate(id)} aria-current={tab === id ? 'page' : undefined}>{t(name)}</button>)}</nav>
-        <button className="language-switch" type="button" onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')} aria-label={locale === 'zh' ? 'Switch to English' : '切换为中文'} lang={locale === 'zh' ? 'en' : 'zh-CN'}>{locale === 'zh' ? 'EN' : '中文'}</button>
-      </header>
-      <main className="workspace" id="main-content" tabIndex={-1}><h1 className="sr-only">{t(current.name)}</h1><div hidden={tab !== 'device'}><DevicePanel active={tab === 'device'} onSubmitted={() => setRevision(value => value + 1)} onNavigate={navigate}/></div>{tab === 'catalog' && <><div className="catalog-view-tabs"><button aria-pressed={catalogView === 'models'} onClick={() => setCatalogView('models')}>{t("型号目录")}</button><button aria-pressed={catalogView === 'community'} onClick={() => setCatalogView('community')}>{t("用户上报")}</button></div>{catalogView === 'models' ? <CompatibilityCatalog initialData={initialCatalog}/> : <Catalog revision={revision}/>}</>}{tab === 'guide' && <Guide/>}{tab === 'admin' && <Catalog admin revision={revision}/>}</main>
+      <SiteHeader active={tab === 'catalog' ? 'devices' : tab === 'guide' ? 'docs' : 'app'} onWorkspaceNavigate={navigate}/>
+      <main className="workspace" id="main-content" tabIndex={-1}><h1 className="sr-only">{t(current.name)}</h1><div hidden={tab !== 'device'}><DevicePanel initialDemo={initialDemo} active={tab === 'device'} onSubmitted={() => setRevision(value => value + 1)} onNavigate={navigate}/></div>{tab === 'catalog' && <><div className="workspace-heading"><h2>{locale === 'en' ? 'Device library' : '设备目录'}</h2><p>{locale === 'en' ? 'Search public records or browse community reports.' : '查询公开型号资料，或查看用户提交的设备记录。'}</p></div><div className="catalog-view-tabs"><button aria-pressed={catalogView === 'models'} onClick={() => setCatalogView('models')}>{t("型号目录")}</button><button aria-pressed={catalogView === 'community'} onClick={() => setCatalogView('community')}>{t("用户上报")}</button></div>{catalogView === 'models' ? <CompatibilityCatalog initialData={initialCatalog} initialQuery={initialQuery}/> : <Catalog revision={revision}/>}</>}{tab === 'guide' && <Guide/>}{tab === 'admin' && <Catalog admin revision={revision}/>}</main>
 
     </div>
 
   </div>;
 }
 
-export function Workbench(props: { initialTab?: Tab; initialCatalog?: CompatibilityData | null }) {
+export function Workbench(props: { initialTab?: Tab; initialCatalog?: CompatibilityData | null; initialQuery?: string; initialDemo?: boolean }) {
   return <I18nProvider><WorkbenchContent {...props}/></I18nProvider>;
 }

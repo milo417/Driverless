@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://driverless.click"),
   title: "Driverless · 鼠标兼容性工作台",
-  description: "连接鼠标、匿名贡献设备信息，共同建立可验证的鼠标兼容性数据库。",
+  description: "在浏览器中识别鼠标、体验 DPI 与按键配置，查询设备兼容性资料。",
   other: {
     "codex-preview": "development",
   },

@@ -31,11 +31,11 @@ const hex = (n: number) => n.toString(16).padStart(4, '0').toUpperCase();
 const recordKey = (device: CompatibilityRecord) => JSON.stringify([device.sourceId || 'catalog', device.id]);
 const sourceNames: Record<string, string> = {'openmouse-mouse-protocol': 'OpenMouse 公开目录', 'vendor-public-catalog': '厂商公开目录'};
 const connectionNames: Record<string, string> = {wired: '有线', wireless: '无线', receiver: '接收器'};
-export function CompatibilityCatalog({initialData = null}: {initialData?: CompatibilityData | null}) {
+export function CompatibilityCatalog({initialData = null, initialQuery = ''}: {initialData?: CompatibilityData | null; initialQuery?: string}) {
   const { t, locale } = useI18n();
   const catalogId = useId();
   const [data, setData] = useState<CompatibilityData | null>(initialData);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [verified, setVerified] = useState('all');
   const [offset, setOffset] = useState(0);
   const [busy, setBusy] = useState(!initialData);

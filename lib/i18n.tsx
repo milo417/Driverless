@@ -38,7 +38,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
     document.title = locale === 'zh' ? 'Driverless · 鼠标兼容性工作台' : 'Driverless · Mouse compatibility workspace';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', locale === 'zh' ? '连接鼠标、匿名贡献设备信息，共同建立可验证的鼠标兼容性数据库。' : 'Connect your mouse, explore compatibility records and contribute device details.');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', locale === 'zh' ? '在浏览器中识别鼠标、体验 DPI 与按键配置，查询设备兼容性资料。' : 'Identify your mouse, explore DPI and button controls, and browse compatibility records.');
   }, [locale]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

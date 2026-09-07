@@ -1,4 +1,6 @@
 "use client";
+/* Native images serve the same optimized public assets in both Cloudflare SSR and the local Vite client. */
+/* eslint-disable @next/next/no-img-element */
 import { useI18n } from "@/lib/i18n";
 import { useState, useEffect, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Usb, ArrowRight, ShieldCheck, Upload, Download, Info, Unplug, LoaderCircle, CheckCircle2, FlaskConical, FileJson, Mouse, ChevronRight, Check, Copy, RotateCcw } from 'lucide-react';
@@ -8,19 +10,20 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
-import { MousePreview } from '@/components/mouse-preview';
+import { MouseControls } from '@/components/mouse-controls';
 import { getHid, snapshotDevice, api, downloadJson, type HidDevice, type DeviceSnapshot } from '@/lib/hid';
 import { DEMO_DEVICE, CONNECTIONS, hex, canonicalDevice, sha256 } from '@/shared/device-schema.mjs';
 
 const subscribeToEnvironment = () => () => {};
 const readHidSupport = () => !!getHid() && window.isSecureContext;
 
-export function DevicePanel({ active, onSubmitted, onNavigate }: { active: boolean; onSubmitted: () => void; onNavigate: (tab: 'catalog' | 'guide') => void }) {
-  const { t } = useI18n();
-  const [snapshot, setSnapshot] = useState<DeviceSnapshot | null>(null);
+export function DevicePanel({ active, onSubmitted, onNavigate, initialDemo = false }: { initialDemo?: boolean; active: boolean; onSubmitted: () => void; onNavigate: (tab: 'catalog' | 'guide') => void }) {
+  const { t, locale } = useI18n();
+  const en = locale === 'en';
+  const [snapshot, setSnapshot] = useState<DeviceSnapshot | null>(initialDemo ? DEMO_DEVICE as DeviceSnapshot : null);
   const [devices, setDevices] = useState<HidDevice[]>([]);
   const [selected, setSelected] = useState(0);
-  const [demo, setDemo] = useState(false);
+  const [demo, setDemo] = useState(initialDemo);
   const supported = useSyncExternalStore(subscribeToEnvironment, readHidSupport, () => null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -31,7 +34,7 @@ export function DevicePanel({ active, onSubmitted, onNavigate }: { active: boole
   const [connection, setConnection] = useState('unknown');
   const [firmware, setFirmware] = useState('');
   const [notes, setNotes] = useState('');
-  const [submissionId, setSubmissionId] = useState('');
+  const [submissionId, setSubmissionId] = useState(initialDemo ? 'demo-local-preview' : '');
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -85,7 +88,7 @@ export function DevicePanel({ active, onSubmitted, onNavigate }: { active: boole
   const reportCount = snapshot?.collections.reduce((total, collection) => total + collection.input.length + collection.output.length + collection.feature.length, 0) || 0;
   const stateLabel = demo ? '演示设备' : disconnected ? '已断开' : snapshot ? '已连接' : '未连接';
 
-  return <div className="device-workspace device-workspace--quiet">
+  return <div className={`device-workspace ${snapshot ? 'device-workspace--configured' : 'device-workspace--quiet'}`}>
     {!snapshot ? <section className="device-welcome" aria-labelledby="connect-title">
       <div className="device-welcome__copy">
         <h2 id="connect-title">{t("连接你的鼠标")}</h2>
@@ -93,16 +96,17 @@ export function DevicePanel({ active, onSubmitted, onNavigate }: { active: boole
         <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/></Button>
         <button className="device-text-action device-demo" onClick={explore}>{t("体验演示")}<ArrowRight size={13}/></button>
       </div>
-      <div className="device-welcome__image"><MousePreview/></div>
+      <figure className="device-welcome__image"><img src="/images/devices/logitech-pro-x-superlight-2-se-white.png" alt="Logitech G PRO X SUPERLIGHT 2 SE" width={500} height={432}/><figcaption>{en ? 'Logitech G PRO X SUPERLIGHT 2 SE · Product photograph' : 'Logitech G PRO X SUPERLIGHT 2 SE · 产品图示'}</figcaption></figure>
       <div className="device-welcome__help"><button onClick={() => onNavigate('guide')}>{t("连接遇到问题？")}</button>{knownDevices > 0 && <button onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}</div>
     </section> : <section className="device-session" aria-labelledby="device-name">
       <div className="device-session__status"><span className={`connection-status ${!demo && !disconnected ? 'connected' : ''}`}><span/>{t(stateLabel)}</span>{demo && <button className="device-text-action" onClick={clear}>{t("退出演示")}</button>}</div>
-      <h2 id="device-name">{demo ? t(snapshot.productName) : snapshot.productName || t("未命名设备")}</h2>
-      <p className="device-session__identity">USB <code>{hex(snapshot.vendorId)}:{hex(snapshot.productId)}</code></p>
-      <p className="device-session__description">{demo ? t("演示资料，不会提交。当前版本只能读取资料，暂不能修改设置。") : submitted ? t("资料已提交，可在设备库查看后续适配进度。") : t("设备资料已读取。当前型号尚未适配，暂不能修改设置。")}</p>
+      <h2 id="device-name">{demo ? en ? "Configuration demo" : "配置演示" : snapshot.productName || t("未命名设备")}</h2>
+      {!demo && <p className="device-session__identity">USB <code>{hex(snapshot.vendorId)}:{hex(snapshot.productId)}</code></p>}
+      <p className="device-session__description">{demo ? (en ? "Try every setting with a local configuration. Changes stay on this page." : "用一份本地配置体验各项设置，修改只在当前页面生效。") : submitted ? t("资料已提交，可在设备库查看后续适配进度。") : t("设备资料已读取。当前型号尚未适配，暂不能修改设置。")}</p>
       {devices.length > 1 && <div className="field device-interface"><Label htmlFor="hid-interface">{t("设备接口")}</Label><Select value={String(selected)} onValueChange={value => { try { choose(devices, Number(value)); } catch (error) { setMessage((error as Error).message); } }}><SelectTrigger id="hid-interface"><SelectValue/></SelectTrigger><SelectContent>{devices.map((device, index) => <SelectItem value={String(index)} key={index}>{t("接口")}{index + 1} · {hex(device.productId)}</SelectItem>)}</SelectContent></Select></div>}
-      <div className="device-session__actions"><Button className="connect-button" onClick={() => { setSubmitError(''); setModal(true); }} disabled={disconnected || submitted}>{submitted ? <CheckCircle2/> : <Upload/>}{submitted ? t("资料已提交") : demo ? t("预览上报") : t("贡献设备资料")}{!submitted && <ArrowRight/>}</Button><button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false}>{busy ? t("正在连接") : t("连接其他设备")}</button></div>
-      <details className="device-technical" key={submissionId}>
+      <div className="device-session__actions"><Button variant="outline" className="report-button" onClick={() => { setSubmitError(''); setModal(true); }} disabled={disconnected || submitted}>{submitted ? <CheckCircle2/> : <Upload/>}{submitted ? t("资料已提交") : demo ? t("预览上报") : t("贡献设备资料")}{!submitted && <ArrowRight/>}</Button><button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false}>{busy ? t("正在连接") : t("连接其他设备")}</button></div>
+      <MouseControls key={`controls-${submissionId}`} demo={demo} connected={!disconnected} deviceName={snapshot.productName}/>
+      <details className="device-technical" key={`technical-${submissionId}`}>
         <summary>{t("技术资料")}<ChevronRight size={15}/></summary>
         <div className="device-technical__body">
           <dl className="device-technical__facts"><div><dt>{t("厂商 ID")}</dt><dd><code>0x{hex(snapshot.vendorId)}</code></dd></div><div><dt>{t("产品 ID")}</dt><dd><code>0x{hex(snapshot.productId)}</code></dd></div><div><dt>{t("HID 集合")}</dt><dd>{snapshot.collections.length}</dd></div><div><dt>{t("报告定义")}</dt><dd>{reportCount}</dd></div></dl>
