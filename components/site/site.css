@@ -16,9 +16,45 @@
 .site-button--primary:hover{background:#343831}
 .site-text-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
 .site-text-link:hover{color:#627653}
+.home-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;padding:64px 0 56px}
+.home-intro h1{font-size:48px;line-height:1.22;font-weight:600;letter-spacing:-1.3px}
+html[lang=zh-CN] .home-intro h1{font-size:44px;letter-spacing:0;line-height:1.35}
+.home-intro__copy>p{max-width:420px;font-size:16px;line-height:1.9;color:#666c67;margin-top:24px}
+.home-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:32px}
+.home-actions .site-button{min-height:44px;padding:0 20px}
+.home-intro__copy>.home-availability{max-width:400px;font-size:12px;line-height:1.8;margin-top:20px;color:#777c76}
+.home-product{text-align:center;min-width:0}
+.home-product__image{position:relative;height:340px;display:grid;place-items:center;overflow:hidden}
+.home-product__image img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.home-product__choices{display:flex;gap:24px;justify-content:center;margin-top:16px}
+.home-product__choices button{padding:8px 0;border-bottom:1px solid transparent;font-size:13px;color:#787d77}
+.home-product__choices button[aria-pressed=true]{border-color:#262b25;color:#262b25}
+.home-product>p{font-size:12px;margin-top:14px;color:#4a5149}
+.home-product>p span{display:block;font-size:11px;color:#898d87;margin-top:5px}
+.home-settings{padding:32px 0 56px;border-top:1px solid var(--border)}
+.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px}
+.site-container h2{font-size:24px;line-height:1.45;font-weight:600;letter-spacing:0}
+.home-setting-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.home-setting{display:flex;flex-direction:column;padding:0 0 20px;border-bottom:1px solid var(--border)}
+.home-setting__number{font-size:12px;color:#93988e;font-variant-numeric:tabular-nums;margin-bottom:16px}
+.home-setting h3{font-size:17px;font-weight:500;margin-bottom:12px}
+.home-setting p{font-size:14px;color:#70766e;line-height:1.9;max-width:300px}
+.home-setting>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;margin-top:24px;color:#5e665b}
+.home-setting:hover{border-bottom-color:#53614d}
+.home-library{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:40px 0 64px;align-items:start}
+.home-library p,.home-contribute p{font-size:14px;color:#6c7369;line-height:1.9;margin-top:16px;max-width:470px}
+.home-search{display:flex;flex-direction:column;gap:10px}
+.home-search label{font-size:13px;color:#555d51}
+.home-search>div{display:flex;align-items:center;gap:12px;border:1px solid #d8ddd4;border-radius:7px;padding:0 12px;height:48px}
+.home-search>div:focus-within{outline:2px solid var(--ring);outline-offset:2px}
+.home-search input{width:100%;min-width:0;outline:none;font-size:14px}
+.home-search button{display:grid;place-items:center;width:32px;height:32px}
+.home-search>a{display:flex;align-items:center;gap:4px;align-self:flex-start;font-size:12px;margin-top:4px;color:#646d5f}
+.home-contribute{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:40px 0;border-top:1px solid var(--border)}
+.home-contribute p{max-width:670px}
 .site-footer{max-width:1120px;margin:24px auto 0;padding:24px 0 32px;border-top:1px solid var(--border);display:flex;align-items:center;gap:24px;font-size:12px;color:#767d71}
 .site-footer__brand{font-size:14px;font-weight:600;color:#353d31}
 .site-footer nav{display:flex;gap:24px;margin-left:auto}
 .site-footer a:hover{color:var(--foreground)}
-@media(max-width:900px){.site-header__inner{gap:32px}.site-header__open{display:none}.site-footer{margin-inline:32px}}
-@media(max-width:640px){.site-container{width:calc(100% - 40px)}.site-header{height:58px}.site-header__inner{padding:0 20px;gap:24px}.site-brand{font-size:17px;gap:6px}.site-brand svg{display:none}.site-header nav{gap:16px}.site-header nav a{font-size:13px}.site-header__actions{gap:0}.site-header .language-switch{padding:8px 0}.nav-wide{display:none}.nav-short{display:inline}.site-footer{margin:16px 20px 0;padding-top:24px;flex-wrap:wrap;gap:12px 20px}.site-footer p{display:none}.site-footer nav{gap:20px}}
+@media(max-width:900px){.site-header__inner{gap:32px}.site-header__open{display:none}.home-intro{gap:32px;padding-top:40px}.home-intro h1,html[lang=zh-CN] .home-intro h1{font-size:36px}.home-product__image{height:290px}.home-library{gap:40px}.site-footer{margin-inline:32px}.home-setting-list{gap:24px}}
+@media(max-width:640px){.site-container{width:calc(100% - 40px)}.site-header{height:58px}.site-header__inner{padding:0 20px;gap:24px}.site-brand{font-size:17px;gap:6px}.site-brand svg{display:none}.site-header nav{gap:16px}.site-header nav a{font-size:13px}.site-header__actions{gap:0}.site-header .language-switch{padding:8px 0}.nav-wide{display:none}.nav-short{display:inline}.home-intro{grid-template-columns:1fr;gap:32px;padding:40px 0 32px}.home-intro h1,html[lang=zh-CN] .home-intro h1{font-size:36px;line-height:1.35}.home-intro__copy>p{font-size:15px;margin-top:16px}.home-actions{margin-top:24px;gap:20px}.home-product__image{height:250px}.home-product__choices{margin-top:8px}.home-section-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:24px}.site-container h2{font-size:22px}.home-settings{padding:32px 0}.home-setting-list{grid-template-columns:1fr;gap:24px}.home-setting{display:grid;grid-template-columns:24px 1fr;column-gap:16px;padding-bottom:24px}.home-setting__number{grid-row:1/4;margin:4px 0 0}.home-setting h3{font-size:16px;margin-bottom:8px}.home-setting p{max-width:none}.home-setting>div{grid-column:2;margin-top:16px}.home-library{grid-template-columns:1fr;gap:24px;padding:24px 0 40px}.home-contribute{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 0}.site-footer{margin:16px 20px 0;padding-top:24px;flex-wrap:wrap;gap:12px 20px}.site-footer p{display:none}.site-footer nav{gap:20px}}
