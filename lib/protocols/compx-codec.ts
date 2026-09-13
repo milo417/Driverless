@@ -21,7 +21,7 @@ function specification(query:CompxQuery):readonly [number, number, number] {
   if (query.operation === 'mouse-identity' ? query.target !== 1 || query.dialect === 'koone-r11' : query.target !== 0 && query.target !== 2) throw new Error('Unknown CompX read target.');
   if (query.dialect !== undefined && !['lamzu','wlmouse','koone-r11','gwolves'].includes(query.dialect)) throw new Error('Unknown CompX dialect.');
   const advanced = ['hyper-mode','tracking-mode','lod','debounce','motion-sync','angle-snapping','ripple-control','dpi-xy','angle-tuning','sleep-timeout','sensor-model','switch-mode','competitive-mode','lift-off-debounce','wheel-settings','dpi-colors','button-mapping','dpi-lighting','light-brightness'].includes(query.operation);
-  if (advanced && (query.target !== 2 || !['lamzu','wlmouse','gwolves'].includes(query.dialect ?? ''))) throw new Error('Unsupported CompX advanced read dialect.');
+  if (advanced && (query.target !== 2 || (!['lamzu','wlmouse','gwolves'].includes(query.dialect ?? '') && !(query.dialect === 'koone-r11' && query.operation === 'sensor-model')))) throw new Error('Unsupported CompX advanced read dialect.');
   if(['switch-mode','competitive-mode','lift-off-debounce','wheel-settings','dpi-lighting','light-brightness'].includes(query.operation)&&query.dialect!=='gwolves')throw new Error('Unsupported G-Wolves-only read.');
   if(query.dialect==='gwolves'&&['sensor-model','profile'].includes(query.operation))throw new Error('G-Wolves uses fixed settings index 1 and no sensor-model query.');
   if(query.dialect==='gwolves'&&['ripple-control','dpi-xy','hyper-mode','tracking-mode'].includes(query.operation))throw new Error('G-Wolves ripple control is not established.');
