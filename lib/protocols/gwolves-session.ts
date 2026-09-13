@@ -1,7 +1,7 @@
 import { createHidCloser } from './hid-close';
 import type {HidApi,HidDevice,HidReport} from '../hid';
 import {GWOLVES_CANDIDATES,GWOLVES_SOURCE} from './gwolves-candidates';
-import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpi,type GWolvesProfile} from './gwolves-codec';
+import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfile} from './gwolves-codec';
 
 export interface GwolvesAdapterMatch {
   adapterId:'gwolves-htx-config'; model:string; vendorId:number; productId:number;
@@ -11,15 +11,16 @@ export interface GwolvesDeviceState {
   adapterId:'gwolves-htx-config'; model:string; protocolVersion:string; connection:'wired';
   hardwareVerified:false; identityVerified:false; writeMode:'experimental-device';
   evidenceLevel:'source-reviewed-synthetic-tested';
-  dpi:{current:number; min:number; max:number; step:number; axes:'xy'; editableStages:number[]};
+  dpi:{current:number; min:number; max:number; step:number; axes:'x'; editableStages:number[]};
   pollingRate:{current:number; options:number[]};
   telemetry:{dpiX:number; dpiY:number; dpiStages:{x:number; y:number}[]; activeStage:number; pollingRateHz:number};
 }
 export interface GwolvesSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
 export interface GwolvesSession extends EventTarget {
   connect():Promise<GwolvesDeviceState>; read():Promise<GwolvesDeviceState>;
-  setDpi(value:number,consent?:{confirm:true}):Promise<GwolvesDeviceState>;
-  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<GwolvesDeviceState>;
+  /** Scalar controls edit X only; {x,y} explicitly sets both axes. */
+  setDpi(value:GWolvesDpiValue,consent?:{confirm:true}):Promise<GwolvesDeviceState>;
+  setDpiStage(stage:number,value:GWolvesDpiValue,consent?:{confirm:true}):Promise<GwolvesDeviceState>;
   setPollingRate(value:number,consent?:{confirm:true}):Promise<GwolvesDeviceState>;
   cancel():void; disconnect():Promise<void>;
 }
@@ -183,24 +184,26 @@ class Session extends EventTarget implements GwolvesSession {
   private publish(profile:GWolvesProfile):GwolvesDeviceState {
     this.connected(); const active = profile.stages[profile.activeStage];
     const state:GwolvesDeviceState = {adapterId:'gwolves-htx-config',model:this.match.model,protocolVersion:'G-Wolves EEPROM report 8',connection:'wired',hardwareVerified:false,identityVerified:false,writeMode:'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
-      dpi:{current:active.x,...GWOLVES_DPI_LIMITS,axes:'xy',editableStages:profile.stages.map((_,index)=>index+1)},pollingRate:{current:profile.pollingRateHz,options:[...GWOLVES_RATES]},
+      dpi:{current:active.x,...GWOLVES_DPI_LIMITS,axes:'x',editableStages:profile.stages.map((_,index)=>index+1)},pollingRate:{current:profile.pollingRateHz,options:[...GWOLVES_RATES]},
       telemetry:{dpiX:active.x,dpiY:active.y,dpiStages:profile.stages.map(stage => ({...stage})),activeStage:profile.activeStage+1,pollingRateHz:profile.pollingRateHz}};
     this.state = structuredClone(state); this.published = Uint8Array.from(profile.bytes);
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)})); return structuredClone(state);
   }
   connect():Promise<GwolvesDeviceState> {return this.enqueue(async () => {if (!this.state) await this.open(); return this.publish(await this.stableProfile());});}
   read():Promise<GwolvesDeviceState> {return this.enqueue(async () => this.publish(await this.stableProfile()));}
-  private setValue(operation:'dpi' | 'polling',value:number,consent?:{confirm:true},stage?:number):Promise<GwolvesDeviceState> {
+  private setValue(operation:'dpi' | 'polling',value:GWolvesDpiValue,consent?:{confirm:true},stage?:number):Promise<GwolvesDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for G-Wolves writes.'));
-    if (operation === 'dpi' ? !validGWolvesDpi(value) : !GWOLVES_RATES.some(rate => rate === value)) return Promise.reject(new Error('Unsupported G-Wolves setting value.'));
+    if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value)) return Promise.reject(new Error('Unsupported G-Wolves setting value.'));
     if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the G-Wolves device first.'));
     if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage))) return Promise.reject(new Error('G-Wolves DPI stage is not enabled.'));
+    // Capture explicit axes before queuing so caller mutation cannot change a SET.
+    const captured = typeof value === 'number' ? value : {x:value.x,y:value.y};
     const shown = this.published ? Uint8Array.from(this.published) : undefined;
     return this.enqueue(async () => {
       if (!shown || !this.published || !sameGWolvesProfile(shown,this.published)) throw new Error('G-Wolves displayed configuration changed while this edit was queued. Refresh before editing again.');
       const before = await this.stableProfile();
       if (!sameGWolvesProfile(before.bytes,shown)) throw new Error('G-Wolves configuration changed since it was displayed. Reconnect to refresh before editing.');
-      const {frame,expected} = operation === 'dpi' ? encodeGWolvesDpi(before,value,stage) : encodeGWolvesPolling(before,value);
+      const {frame,expected} = operation === 'polling' && typeof captured === 'number' ? encodeGWolvesPolling(before,captured) : encodeGWolvesDpi(before,captured,stage);
       if (sameGWolvesProfile(before.bytes,expected)) return this.publish(before);
       await this.exchange(frame);
       const after = await this.stableProfile();
@@ -208,8 +211,8 @@ class Session extends EventTarget implements GwolvesSession {
       return this.publish(after);
     });
   }
-  setDpi(value:number,consent?:{confirm:true}):Promise<GwolvesDeviceState> {return this.setValue('dpi',value,consent);}
-  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<GwolvesDeviceState> {
+  setDpi(value:GWolvesDpiValue,consent?:{confirm:true}):Promise<GwolvesDeviceState> {return this.setValue('dpi',value,consent);}
+  setDpiStage(stage:number,value:GWolvesDpiValue,consent?:{confirm:true}):Promise<GwolvesDeviceState> {
     if (!Number.isInteger(stage)) return Promise.reject(new Error('G-Wolves DPI stage is not enabled.'));
     return this.setValue('dpi',value,consent,stage);
   }
