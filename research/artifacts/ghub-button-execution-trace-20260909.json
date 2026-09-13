@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-09-09T14:16:40.685830+00:00",
+  "kind": "button-execution-static-trace",
+  "modelScope": "PRO X SUPERLIGHT 2 resource/UI entry from prior trace; native feature discovery on that physical model remains unverified.",
+  "build": "G HUB 2026.5.939708 / 824196",
+  "conclusion": {
+    "confirmed": "The traced native path processes incoming button edges on the host and emits a MacroPlayback request to /macro/playback. Feature 0x8110 also accepts a 16-byte per-button mapping/routing table.",
+    "notEstablished": "No full macro payload or nonvolatile/onboard storage operation is established in this path. Table survival across reboot/power loss and the final macro executor/OS injection are not established.",
+    "classification": "host-assisted button handling with a device table; persistence unresolved",
+    "hardwareVerified": false,
+    "runtimePromotion": false
+  },
+  "scope": {
+    "vendorCodeExecuted": false,
+    "hardwareAccessed": false,
+    "networkRequests": 0,
+    "productionOrTestsModified": false,
+    "previousTraceModified": false,
+    "completeVendorSourceIncluded": false,
+    "secretsIncluded": false
+  },
+  "previousTrace": {
+    "path": "research/artifacts/ghub-next-control-trace-20260909.json",
+    "sha256": "f051b40a55627f5805d9a2e7c3691a2ce36f11831b45bd2a13a3cd152cf89f26"
+  },
+  "originalBinary": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/LGHUB/lghub_agent.exe",
+    "bytes": 89707672,
+    "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2"
+  },
+  "feature8110": {
+    "coordinateSystem": "Fn values are arguments to the shared native Request method; request/response bytes below are its payload vectors. Event vector offsets are the native callback vector, not a newly verified full HID report layout.",
+    "methods": [
+      {
+        "fn": 0,
+        "entryVa": "0x141a4e0c0",
+        "direction": "host request -> device reply",
+        "requestBytes": 0,
+        "replyMinimumBytes": 1,
+        "observed": "Copies reply[0] to caller uint32; used as a count-like input in the wrapper. No new user label is assigned."
+      },
+      {
+        "fn": 1,
+        "entryVa": "0x1419aeed0",
+        "direction": "host command -> device reply",
+        "requestBytes": 0,
+        "replyMinimumBytes": 1,
+        "observed": "Called from wrapper start via native-interface vtable+0x10. Success checks reply length, not a semantic ACK value."
+      },
+      {
+        "fn": 2,
+        "entryVa": "0x141a4e1e0",
+        "direction": "host command -> device reply",
+        "requestBytes": 0,
+        "replyMinimumBytes": 1,
+        "observed": "Called from wrapper stop via vtable+0x18. Success checks reply length, not a semantic ACK value."
+      },
+      {
+        "fn": 3,
+        "entryVa": "0x141a4e2f0",
+        "direction": "host read request -> device table reply",
+        "requestBytes": 0,
+        "replyMinimumBytes": 16,
+        "observed": "Copies exactly reply[0..15] into a 16-byte vector. Start calls it via vtable+0x20 before Fn1."
+      },
+      {
+        "fn": 4,
+        "entryVa": "0x141a4e550",
+        "direction": "host table write -> device reply",
+        "requestBytes": 16,
+        "replyMinimumBytes": 16,
+        "observed": "Allocates 16 zero bytes and copies caller table bytes before Request(function=4). Does not compare returned table contents. Native assumes its caller vector fits 16 bytes; this is not a safe arbitrary-length setter contract."
+      }
+    ],
+    "incomingEvent": {
+      "entryVa": "0x141a4e6c0",
+      "direction": "device event -> native subscribers",
+      "eventFunctionArgument": 0,
+      "minimumCallbackVectorBytes": 8,
+      "decodedState": "BE16(callback[0], callback[1])",
+      "observed": "Rejects nonzero event function or callback vector shorter than 8. Constructs an onButtonReport subscriber callback carrying that uint16 state.",
+      "sourceRangeNote": "The 272-byte pinned interval covers the complete branch target and padding to the next function; .pdata splits this routine into unwind fragments."
+    },
+    "wrapperState": {
+      "currentButtonBitmapOffset": "0x190",
+      "desiredTableVectorOffset": "0x198",
+      "appliedTableVectorOffset": "0x1b0",
+      "nativeInterfacePointerOffset": "0x158"
+    },
+    "wrapperBehavior": [
+      "Start: Fn3 -> retain returned table -> Fn1 -> subscribe to reports. Stop: unsubscribe -> clear host state -> Fn2.",
+      "Mapping update 0x141493860 initially constructs table bytes 1..N. Some mapping branches retain/directly set a byte; others set the corresponding byte to zero. The macro ID parsing branches are not relabeled as specific mouse actions here.",
+      "Mapping update saves desired bytes, keeps applied bytes for currently held buttons, and calls Fn4 only if the candidate table differs. An incoming release can apply the deferred entry through Fn4.",
+      "For each changed bit in the 16-bit state, inputId is bit index + 1. Applied table entry zero calls the observer dispatcher 0x141489460; nonzero calls only the /trigger_event reporter 0x141488da0 in this branch.",
+      "Fn4 carries a short per-button table, not the macro UUID, complete InputConfiguration, or macro event sequence. These observations do not prove whether the firmware stores the table nonvolatily."
+    ]
+  },
+  "hostExecutionChain": [
+    {
+      "stage": "worker creation",
+      "evidence": "InputPresetWorkerMouseButtons primary vtable+8 is 0x14145ee60. This method installs callback vtable 0x143886680; its +0x10 callback 0x14145edd0 calls allocator 0x14145e5b0 -> constructor 0x1427dc1d0 of ButtonInputEntry<input,device_utils>."
+    },
+    {
+      "stage": "button edge delivery",
+      "evidence": "Observer dispatch invokes registered event callbacks; mouse worker callback 0x14148cf30 looks up inputId in host map+0x130 via 0x1427d8560 and calls 0x141e550d0 with the edge state."
+    },
+    {
+      "stage": "state machine",
+      "evidence": "0x141e550d0 suppresses duplicate states, records a host high-resolution timestamp on press, and invokes entry vtable+0x10. ButtonInputEntry device_utils resolves that slot to 0x1427dd170."
+    },
+    {
+      "stage": "event selection",
+      "evidence": "0x1427dd170 branches over button event kinds 1..11, including timed branches. Case1 calls ButtonEventEntry 0x1427dbff0 with current pressed state; this path calls 0x1427dbd80 after mapping pressed/released to raw event values 1/2. Enum labels beyond this observed mapping remain unassigned."
+    },
+    {
+      "stage": "local macro request",
+      "evidence": "0x1427dbd80 conditionally creates a message with vtable 0x14380e4c0. Its COL/type descriptor proves MacroPlayback<triggers,protocol,logi>. It fills fields from the event entry, uses the raw press/release value, and calls dispatcher 0x14173cae0 with exact path /macro/playback at 0x1427dbf27."
+    }
+  ],
+  "configurationBoundary": {
+    "entryVa": "0x141fe61a0",
+    "observed": "LoadLayerAssignmentMap is a real pinned configuration parse entry. This pass inspected its layer-map traversal but did not join every map entry to the specific active InputManagerMouse instance or to the renderer unified-assignment RPC handler.",
+    "remaining": [
+      "Concrete /unified_profiles/assignments native handler -> active model configuration -> worker update remains open.",
+      "Default macro IDs from the device resource remain opaque references; suffixes are not decoded into left/right/back/forward semantics.",
+      "The /macro/playback consumer and final OS output are not followed in this bounded pass.",
+      "No original-mouse hardware feature discovery, readback, descriptor eligibility, or power-cycle persistence observation exists."
+    ]
+  },
+  "nativeCodeAndDataRanges": [
+    {
+      "id": "Fn0-read-byte",
+      "va": "0x141a4e0c0",
+      "fileOffset": 27579584,
+      "byteLength": 283,
+      "sha256": "9d869c1ba7722f241b425ff4cad4e95774d1ae85898c9e3dcebe6993b6de3a79"
+    },
+    {
+      "id": "Fn1-start-command",
+      "va": "0x1419aeed0",
+      "fileOffset": 26927824,
+      "byteLength": 258,
+      "sha256": "ab8bdb756b61cea952e29f5d6e807006d1d23e162ab49c96d5faebc8dd0a59cd"
+    },
+    {
+      "id": "Fn2-stop-command",
+      "va": "0x141a4e1e0",
+      "fileOffset": 27579872,
+      "byteLength": 258,
+      "sha256": "10846ae0301e8102e6e09612b94cd45c7b6007287ee7fa4e85754ef4bf9c164c"
+    },
+    {
+      "id": "Fn3-read-table",
+      "va": "0x141a4e2f0",
+      "fileOffset": 27580144,
+      "byteLength": 603,
+      "sha256": "2830eb3b309905500ddba10b1cbbbafbb50f06b921bf3cb7189340192864fd8d"
+    },
+    {
+      "id": "Fn4-write-table",
+      "va": "0x141a4e550",
+      "fileOffset": 27580752,
+      "byteLength": 356,
+      "sha256": "19a192aa143517018db866e379e5fe7c249298347540297266ec26fb048cf9f7"
+    },
+    {
+      "id": "event0-receiver",
+      "va": "0x141a4e6c0",
+      "fileOffset": 27581120,
+      "byteLength": 272,
+      "sha256": "5b4161b1f31932ac83eaa368eb744304c20a685a3317c4f1ec7789204c76dc6a"
+    },
+    {
+      "id": "wrapper-start",
+      "va": "0x141493fb0",
+      "fileOffset": 21574576,
+      "byteLength": 230,
+      "sha256": "e3c4ef6abcd1767f41695204d32740a4a77974bac582e3aa84e66af13d265358"
+    },
+    {
+      "id": "wrapper-stop",
+      "va": "0x1414940a0",
+      "fileOffset": 21574816,
+      "byteLength": 186,
+      "sha256": "358f22cc2183d780278268433d1dee8dd88f0ecc71949c241e50eae958d79159"
+    },
+    {
+      "id": "wrapper-build-mapping-table",
+      "va": "0x141493860",
+      "fileOffset": 21572704,
+      "byteLength": 1199,
+      "sha256": "78d6d0a60565624529870a4be5a204b730adfe603efc74fb6024b8818dbbe0fa"
+    },
+    {
+      "id": "wrapper-button-report",
+      "va": "0x141493d20",
+      "fileOffset": 21573920,
+      "byteLength": 644,
+      "sha256": "05cb96938584175c5102464eccaa3628e45d03f542481342d625a462ba65c97f"
+    },
+    {
+      "id": "reporter-observer-dispatch",
+      "va": "0x141489460",
+      "fileOffset": 21530720,
+      "byteLength": 768,
+      "sha256": "29dbe10498a8b9a6628038d22f65b0fc9fe4ede4c1f881831558f207fe72fe99"
+    },
+    {
+      "id": "reporter-trigger-event",
+      "va": "0x141488da0",
+      "fileOffset": 21528992,
+      "byteLength": 384,
+      "sha256": "81dc890388081f030db687099b308d6ead34389e4b3746d8f79ce2fcd0800400"
+    },
+    {
+      "id": "mouse-worker-button-report",
+      "va": "0x14148cf30",
+      "fileOffset": 21545776,
+      "byteLength": 207,
+      "sha256": "d0f6f3e61db4de65cc99c15144d1bc9dd0a8bd4de1d4e353266d4248e878880f"
+    },
+    {
+      "id": "worker-entry-lookup",
+      "va": "0x1427d8560",
+      "fileOffset": 41777504,
+      "byteLength": 140,
+      "sha256": "321199ac516b4c9b54a47b37c7a20a02cd9b323dc9b875177e7319e081f28207"
+    },
+    {
+      "id": "entry-change-state",
+      "va": "0x141e550d0",
+      "fileOffset": 31802576,
+      "byteLength": 248,
+      "sha256": "18868860b0dd119d874325511efb4ce6f914515f0c7c705eea4c361b4012faf4"
+    },
+    {
+      "id": "worker-setup-entry-factory",
+      "va": "0x14145ee60",
+      "fileOffset": 21357152,
+      "byteLength": 1220,
+      "sha256": "7b4d921f04ed965bb30dbe662c754df3d66188244b3a06bc784ff4aea6fa2cbc"
+    },
+    {
+      "id": "entry-factory-thunk",
+      "va": "0x14145edd0",
+      "fileOffset": 21357008,
+      "byteLength": 27,
+      "sha256": "397a3cfaa419cf70ff0c45a6f10ac6971ed6d79e33855d124e6c3aeec0530a48"
+    },
+    {
+      "id": "entry-factory-allocation",
+      "va": "0x14145e5b0",
+      "fileOffset": 21354928,
+      "byteLength": 282,
+      "sha256": "81ec10574bbbc5b5684eccf156993876dfa0a899d8a8ed48d546d4929c239735"
+    },
+    {
+      "id": "button-input-constructor",
+      "va": "0x1427dc1d0",
+      "fileOffset": 41792976,
+      "byteLength": 94,
+      "sha256": "8ba5b9f3a2b89a548a30d03272669a99618c1316b08e6089750b8527db8700f2"
+    },
+    {
+      "id": "button-input-event-selection",
+      "va": "0x1427dd170",
+      "fileOffset": 41796976,
+      "byteLength": 804,
+      "sha256": "1a13f3f0a1ec7afdcaf8b1791bc72e52bba78bac29fe31760b03aed952256a71"
+    },
+    {
+      "id": "button-event-change-state",
+      "va": "0x1427dbff0",
+      "fileOffset": 41792496,
+      "byteLength": 124,
+      "sha256": "cac288c8a9d1fb212e1c346cb01fb2c133413c8c048239208e080961c3bef627"
+    },
+    {
+      "id": "macro-playback-message-builder",
+      "va": "0x1427dbd80",
+      "fileOffset": 41791872,
+      "byteLength": 463,
+      "sha256": "d0a71f882914fb7408abe10b12ae14d02aa1109651aa47f5b3f7fff022ac30c8"
+    },
+    {
+      "id": "configuration-load-layer-map",
+      "va": "0x141fe61a0",
+      "fileOffset": 33445280,
+      "byteLength": 3572,
+      "sha256": "f8fa2fbc268bac3c3529b975c9aab4d71f96aa55c22637a962f1fcb0825997e9"
+    },
+    {
+      "id": "8110-native-interface-vtable",
+      "va": "0x1439137d8",
+      "fileOffset": 59844568,
+      "byteLength": 48,
+      "sha256": "8890f48b06372c41c173bd192116dedc7095004255030d84068937ebe43ca984",
+      "entryVas": [
+        "0x141a4da38",
+        "0x141a4e0c0",
+        "0x1419aeed0",
+        "0x141a4e1e0",
+        "0x141a4e2f0",
+        "0x141a4e550"
+      ]
+    },
+    {
+      "id": "mouse-worker-event-vtable",
+      "va": "0x14388a638",
+      "fileOffset": 59283000,
+      "byteLength": 8,
+      "sha256": "4c9fd092943925ff9df23a2d989ed2c203d9a68ae3e582f5aaa3349a849f42b4",
+      "entryVas": [
+        "0x14148cf30"
+      ]
+    },
+    {
+      "id": "button-input-vtable",
+      "va": "0x143c7d0c8",
+      "fileOffset": 63422664,
+      "byteLength": 32,
+      "sha256": "2cf10a377a4b338810f1c31a5921ef602a13fd7f47dca9980fa6c12268575989",
+      "entryVas": [
+        "0x14145e900",
+        "0x1427dcc40",
+        "0x1427dd170",
+        "0x1427e0000"
+      ]
+    },
+    {
+      "id": "worker-entry-factory-vtable",
+      "va": "0x143886680",
+      "fileOffset": 59266688,
+      "byteLength": 24,
+      "sha256": "cf7ee5d0094d9cc37cf8fdf7185b44c5b2bde8ea8c5007a03a80534870a4d6e1",
+      "entryVas": [
+        "0x14145ec30",
+        "0x14145ec30",
+        "0x14145edd0"
+      ]
+    },
+    {
+      "id": "MacroPlayback-vtable-and-COL-pointer",
+      "va": "0x14380e4b8",
+      "fileOffset": 58774712,
+      "byteLength": 24,
+      "sha256": "0ca1d38cdce5ea3d1fc1e893e95e004112bf531063061f18f0816b1d88ecd700"
+    },
+    {
+      "id": "MacroPlayback-COL",
+      "va": "0x143ca02f8",
+      "fileOffset": 63566584,
+      "byteLength": 24,
+      "sha256": "8f83013b6939281e98a77d2c07b446161c1403b514d62c165a5af2962a5c6575"
+    }
+  ],
+  "nativeStrings": [
+    {
+      "id": "macro-playback-route",
+      "va": "0x144d1dd40",
+      "fileOffset": 80857920,
+      "byteLength": 15,
+      "sha256": "8c5485809c32342515c7ce650263bae363ced5a209b3444e121cc3477409ca84",
+      "value": "/macro/playback"
+    },
+    {
+      "id": "trigger-event-route",
+      "va": "0x144241b60",
+      "fileOffset": 69470560,
+      "byteLength": 14,
+      "sha256": "e07f7b6cde467d5cafc253b829301f903eab035973b511e9344b8a1b20ccf238",
+      "value": "/trigger_event"
+    },
+    {
+      "id": "macro-playback-message-rtti",
+      "va": "0x144e78a60",
+      "fileOffset": 82278496,
+      "byteLength": 42,
+      "sha256": "18d1164556cd8a1bba1dee1358ba3804510660b659ac93def323443c7e31b2cf",
+      "value": ".?AVMacroPlayback@triggers@protocol@logi@@"
+    },
+    {
+      "id": "button-input-rtti",
+      "va": "0x144e5c808",
+      "fileOffset": 82163208,
+      "byteLength": 46,
+      "sha256": "75f637e6f84b5cf141f34cf38300468a9241ffbcdc9299fa992d68aa270b726f",
+      "value": ".?AVButtonInputEntry@input@device_utils@logi@@"
+    }
+  ],
+  "directCallEdges": [
+    {
+      "callVa": "0x141493dc4",
+      "targetVa": "0x141489460",
+      "fileOffset": 21574084,
+      "sha256": "c43d3cbe8971c2f700b041a599a7d2c43a4d05b9b8b8242b39b7ea43c1ecf713"
+    },
+    {
+      "callVa": "0x141493dcb",
+      "targetVa": "0x141488da0",
+      "fileOffset": 21574091,
+      "sha256": "c0ef20ec0722be84bb65dc8616080da997b56e33c8e214593197264e0806aed5"
+    },
+    {
+      "callVa": "0x14148cf94",
+      "targetVa": "0x1427d8560",
+      "fileOffset": 21545876,
+      "sha256": "1b767e1f8fd942647e9616ef51fa1f7edf3794050b8eb1e20d9c12a4f4362840"
+    },
+    {
+      "callVa": "0x14148cfa8",
+      "targetVa": "0x141e550d0",
+      "fileOffset": 21545896,
+      "sha256": "e04a8c76a3ee15d04b2e1ede0cf64de5833a6862abdc974225f904019c282d8e"
+    },
+    {
+      "callVa": "0x14145eddd",
+      "targetVa": "0x14145e5b0",
+      "fileOffset": 21357021,
+      "sha256": "a1c77569da7f906e4c11da17d88cc5dc502c521248619558f1eac0521ef116a6"
+    },
+    {
+      "callVa": "0x14145e60d",
+      "targetVa": "0x1427dc1d0",
+      "fileOffset": 21355021,
+      "sha256": "e43d128f011d0feb33f04fa353c00ae2cfedd0e35a4ecab517bb413cc894c0ac"
+    },
+    {
+      "callVa": "0x1427dc03b",
+      "targetVa": "0x1427dbd80",
+      "fileOffset": 41792571,
+      "sha256": "5e3b4e8c8678b258a00b6f6e9f80279721bc26de2bd02fc09a9149532cf6004f"
+    },
+    {
+      "callVa": "0x1427dbf27",
+      "targetVa": "0x14173cae0",
+      "fileOffset": 41792295,
+      "sha256": "5c47c50bf34b255e92cb2300ce51c20c3f3999baec066eccd75d6d740d903a4b"
+    }
+  ],
+  "analysisDirectory": ".mouselab-local/native-drivers-20260909/ghub-button-execution-trace"
+}

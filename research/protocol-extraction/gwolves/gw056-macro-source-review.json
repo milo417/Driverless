@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-09",
+  "scope": "GW_056 nXVI=1 Feature-0 cm SDK/UI only, not report-8 Die EEPROM macros. Static reads only; no HID or vendor execution.",
+  "sources": {
+    "sdk": {
+      "url": "https://www.mouse.fit/static/js/index-BvT4fMO1.js",
+      "bytes": 1828413,
+      "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3"
+    },
+    "ui": {
+      "url": "https://www.mouse.fit/static/js/index-BM3jT5ry.js",
+      "bytes": 220115,
+      "sha256": "bc0525c09f6fd756175cfb28693f807ea79fc00aba855c418969502b0190b7e4"
+    }
+  },
+  "anchors": [
+    {
+      "source": "sdk",
+      "label": "cm feature-0 transport",
+      "start": 1375817,
+      "end": 1376290,
+      "sha256": "0641b9c266df56ddf1c9529e52fffae568b7d9f635fcc06251025d73061e8aba"
+    },
+    {
+      "source": "sdk",
+      "label": "macro allocate",
+      "start": 1409383,
+      "end": 1409815,
+      "sha256": "55eefda14934683fe78147f787f4f74eaa0fc646fa36eb066f607f04f7eda9d6"
+    },
+    {
+      "source": "sdk",
+      "label": "macro chunk SET",
+      "start": 1409815,
+      "end": 1410286,
+      "sha256": "0836c2a24f1f10c7791fd8c48eeffff9046624e80d76cfb9476bceccc5b98d6c"
+    },
+    {
+      "source": "sdk",
+      "label": "macro size GET and retry",
+      "start": 1410286,
+      "end": 1411583,
+      "sha256": "9f28819a98ccc301c33d8287d7fd1a850a23b12d5064a8ac85fe9c3b4d0d3565"
+    },
+    {
+      "source": "sdk",
+      "label": "macro chunk GET",
+      "start": 1411583,
+      "end": 1412194,
+      "sha256": "cf416938b3e2a58ee4860ea3f5b8d22febda81e42816aaefb51105a344665b25"
+    },
+    {
+      "source": "sdk",
+      "label": "macro DELETE",
+      "start": 1414019,
+      "end": 1414423,
+      "sha256": "fa5dab6259d843e3c808f1cfe59db9cb2dc3c6d8abdb0801abc80a9521928650"
+    },
+    {
+      "source": "sdk",
+      "label": "integer encoders",
+      "start": 1423882,
+      "end": 1424113,
+      "sha256": "0d3b2b251b6717b2be8d609d4f524d6da25a773850eb1cce4902b161fd93c064"
+    },
+    {
+      "source": "sdk",
+      "label": "macro completion status and command only",
+      "start": 1418184,
+      "end": 1418450,
+      "sha256": "e264e17e5760bfc28cfd9ec31b4b1d747080ae3bd474d53a4383103a58825a87"
+    },
+    {
+      "source": "ui",
+      "label": "three slot UI",
+      "start": 69151,
+      "end": 69360,
+      "sha256": "b1acf2ef49a4f5699f801a9d02e30a870ffde15a9f11009330c4b309bda75f46"
+    },
+    {
+      "source": "ui",
+      "label": "enumerates all three",
+      "start": 133548,
+      "end": 133967,
+      "sha256": "6e5d306579a9b1d5ec91ec3bf8072a38083971a13221b89e5287c316b93512ee"
+    },
+    {
+      "source": "ui",
+      "label": "delete and current-profile button repair",
+      "start": 137551,
+      "end": 139095,
+      "sha256": "3166c2692c7811ed1431bbd2cd1f71a9227147ad57b13d30bd279011d6ccaaa4"
+    },
+    {
+      "source": "ui",
+      "label": "macro allocation/chunk writes",
+      "start": 141864,
+      "end": 143173,
+      "sha256": "46bd2ff17d17951766e248eee2f48f2b62dbbd67cc37933f7d6336910baf236e"
+    },
+    {
+      "source": "ui",
+      "label": "macro size/chunk reads",
+      "start": 143173,
+      "end": 144872,
+      "sha256": "08caebc34ce3566e8d564793f258a15ffeac4122303bbfc102ab3c96556b4b18"
+    },
+    {
+      "source": "ui",
+      "label": "DPI setter then explicit fresh read",
+      "start": 96668,
+      "end": 97171,
+      "sha256": "caf17ad4b4faa93e471d682a90a3b0a627f554d32b42026d2dadf95eb2d7bed5"
+    },
+    {
+      "source": "ui",
+      "label": "Motion Sync direct setter",
+      "start": 96398,
+      "end": 96668,
+      "sha256": "3dfea937ed39b20ad52b87e3b48a6becd45fa6854e2de0bc927bf75619128e7c"
+    }
+  ],
+  "facts": {
+    "requests": "64 byte Feature report 0 payloads; normal target field [2]=2 is rewritten by setReport to wiredMouseDeviceID; page [4]=4. All macro IDs BE16 and offsets/sizes BE32.",
+    "operations": {
+      "sizeGet": {
+        "command": 129,
+        "declaredLength": 6,
+        "macroIdBytes": [
+          6,
+          7
+        ],
+        "replySizeVendorIndices": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "chunkGet": {
+        "command": 131,
+        "declaredLength": "7+count",
+        "macroIdBytes": [
+          6,
+          7
+        ],
+        "offsetBytes": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "countByte": 12,
+        "replyDataStartVendorIndex": 14,
+        "uiReadChunkBytes": 50
+      },
+      "allocate": {
+        "command": 1,
+        "declaredLength": 6,
+        "macroIdBytes": [
+          6,
+          7
+        ],
+        "sizeBytes": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "destructiveSemantics": "not established by host code"
+      },
+      "chunkSet": {
+        "command": 3,
+        "declaredLength": "7+count",
+        "macroIdBytes": [
+          6,
+          7
+        ],
+        "offsetBytes": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "countByte": 12,
+        "dataStart": 13,
+        "uiWriteChunkBytes": 51
+      },
+      "delete": {
+        "command": 2,
+        "declaredLength": 2,
+        "macroIdBytes": [
+          6,
+          7
+        ]
+      }
+    },
+    "replyIndexConvention": "Listed vendor reply indices are reduced by hidIndex (0 with extra leading report ID, 1 without). SDK getReport returns Uint8Array(DataView.buffer) without asserting full physical response length.",
+    "slots": "UI explicitly enumerates 1,2,3. BE16 packet ID width is not evidence other slots exist.",
+    "macroStore": "Macro packets have no profile field; GetButton has profile. UI DeleteMacro runs once then repairs only five buttons in currently selected profile. Firmware cleanup in other profiles is unknown.",
+    "readLoop": "UI Math.floor(size/50)+1 sends unnecessary zero-count last GET when size is divisible by 50; do not reproduce.",
+    "commit": "Reviewed settings handlers SET then optionally GET refresh, with no separate commit. Power-cycle persistence unknown; no configuration import/export found in this model UI. Text log download and firmware links are separate flows."
+  },
+  "unknowns": [
+    "Device total/per-slot macro byte capacity; UI trusts uint32 size without upper bound.",
+    "Allocation resize/zero/relocation/preservation and interruption recovery.",
+    "Exact declared response length and macro ID/offset/count echo guarantees are not checked by SDK/UI.",
+    "Cross-profile references and firmware DELETE cleanup.",
+    "Reconnect/power-cycle persistence."
+  ],
+  "readOnlyNextStep": [
+    "Fixed macro IDs1..3, page4 commands81/83 only, current identity/descriptor/queue protection.",
+    "Size GET then explicit client budget (e.g.4096 bytes/slot, not claimed device capacity); oversize is unavailable, never empty.",
+    "Read exactly ceil(size/50) chunks1..50, no zero-count; preserve opaque bytes until token decoding reviewed.",
+    "Bracket with size reads and repeat full contents; abort on identity movement, size/data changes, malformed/incomplete frames or deadline. Source guarantees only status/command correlation.",
+    "Do not add allocation, chunkSET, DELETE, binding or cross-profile repair until bounds/destructive semantics independently established."
+  ],
+  "reviewerAttribution": {
+    "kind": "Codex independent static source review",
+    "fableProduced": false,
+    "hardwareUsed": false
+  }
+}

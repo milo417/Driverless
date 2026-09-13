@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-07",
+  "brand": "LAMZU",
+  "hardwareVerified": false,
+  "pairingEnabled": false,
+  "primarySources": [
+    "https://lamzu.com/pages/maya-download",
+    "https://lamzu.com/pages/download",
+    "https://lamzu.com/blogs/faq/mouse-wireless-mode-pairing",
+    "https://www.lamzu.net/"
+  ],
+  "method": "Downloaded public official artifacts; inspected bytes, PE/CLR metadata, managed IL and text. No vendor code executed; no firmware flashed; raw vendor artifacts excluded from source delivery.",
+  "artifacts": [
+    {
+      "id": "web-index.html",
+      "url": "https://www.lamzu.net/",
+      "sizeBytes": 2900,
+      "sha256": "2909438e5076eb583732291bf8546963d333490601b76d669d2eb429fa0cef31",
+      "executed": false
+    },
+    {
+      "id": "index-93e057a1.js",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "sizeBytes": 1727122,
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "executed": false
+    },
+    {
+      "id": "env-models.json",
+      "url": "https://www.lamzu.net/Config/env-models.json",
+      "sizeBytes": 45237,
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "executed": false
+    },
+    {
+      "id": "LAMZU-v1.4.0.4.zip",
+      "url": "https://cdn.shopify.com/s/files/1/0581/9675/4466/files/LAMZU_LAMZU_v1.4.0.4_2023.11.24_setup_1.zip?v=1705039964",
+      "sizeBytes": 5904672,
+      "sha256": "06b3d3849675e54ca1a58f9e3245b39ff981e00b72ff6a6b8d72c378f7937a50",
+      "executed": false
+    },
+    {
+      "id": "MAYA-Tools-2024.01.19.zip",
+      "url": "https://cdn.shopify.com/s/files/1/0581/9675/4466/files/MAYA_Tools_2024.01.19.zip?v=1709798060",
+      "sizeBytes": 16477039,
+      "sha256": "e6f9645db5e5e3f2edfd1a7708ac12487f75b3ce4f74004b7ce31183e1a7a4ce",
+      "executed": false
+    },
+    {
+      "id": "LAMZU-v1.4.0.4-setup.exe",
+      "extractedFrom": "LAMZU-v1.4.0.4.zip",
+      "sizeBytes": 6470525,
+      "sha256": "9bf8ffa6f9c3ec31df3cace3891218efc75ce79b1a5bc43f3286da83b76c1e47",
+      "executed": false
+    },
+    {
+      "id": "1K-Receiver-1.21.exe",
+      "extractedFrom": "MAYA-Tools-2024.01.19.zip",
+      "sizeBytes": 12562944,
+      "sha256": "d3fe5b9b72d997587e4e69cd851333972a4f305b2912e5170dd96f27d6ca7eb4",
+      "executed": false
+    },
+    {
+      "id": "4K-Receiver-1.28.exe",
+      "extractedFrom": "MAYA-Tools-2024.01.19.zip",
+      "sizeBytes": 12587520,
+      "sha256": "2b213fab0daf72fcc3df97449b7caca19d01dee8c6b3c900ca716984e88982da",
+      "executed": false
+    },
+    {
+      "id": "MAYA-V1.24.exe",
+      "extractedFrom": "MAYA-Tools-2024.01.19.zip",
+      "sizeBytes": 11742208,
+      "sha256": "62cba44c1fa948aebc04af95aac30455e7d5da945d0f35aee9b4fef6a8f584ab",
+      "executed": false
+    },
+    {
+      "id": "MAYA.exe",
+      "extractedFrom": "MAYA-Tools-2024.01.19.zip",
+      "sizeBytes": 12083200,
+      "sha256": "25dd6d4a385dc09812b4be2fc209bdf49281d9f52471e5b77bec5056a8722e4c",
+      "executed": false
+    }
+  ],
+  "locators": [
+    {
+      "artifact": "MAYA.exe",
+      "encoding": "ascii",
+      "byteOffset": 10799095,
+      "needle": "PairVidOnlyDevice=GenericStandard^3554^f50d"
+    },
+    {
+      "artifact": "MAYA.exe",
+      "encoding": "ascii",
+      "byteOffset": 10799221,
+      "needle": "PairVidPidDevice=GenericStandard^3554^f510"
+    },
+    {
+      "artifact": "MAYA.exe",
+      "encoding": "ascii",
+      "byteOffset": 5029183,
+      "needle": "CS_UsbServer_EnterDonglePair"
+    },
+    {
+      "artifact": "MAYA.exe",
+      "encoding": "ascii",
+      "byteOffset": 5083791,
+      "needle": "CS_UsbFinder_EnterPairByFeature"
+    },
+    {
+      "artifact": "MAYA.exe",
+      "encoding": "ascii",
+      "byteOffset": 5083823,
+      "needle": "CS_UsbFinder_GetPairStatusByFeature"
+    }
+  ],
+  "officialManifestModels": [
+    {
+      "ModelEN": "Maya X",
+      "VIDWired": "373E",
+      "PIDWired": "001C",
+      "VIDWireless": "373E",
+      "PIDWireless": "001D",
+      "VIDWireless4K8K": "373E",
+      "PIDWireless4K8K": "001E",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "TACHI",
+      "VIDWired": "37B0",
+      "PIDWired": "0005",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000B",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "000C",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "INCA",
+      "VIDWired": "37B0",
+      "PIDWired": "0009",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000F",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0010",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "Maya",
+      "VIDWired": "37B0",
+      "PIDWired": "0011",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0013",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0015",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "PARO",
+      "VIDWired": "37B0",
+      "PIDWired": "0007",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000D",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "000E",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "THORN",
+      "VIDWired": "37B0",
+      "PIDWired": "0017",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0019",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "001B",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "THORN V2",
+      "VIDWired": "37B0",
+      "PIDWired": "0021",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0003",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0023",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "Tachi Lite",
+      "VIDWired": "37B0",
+      "PIDWired": "001C",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "001E",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "MayaX V2",
+      "VIDWired": "37B0",
+      "PIDWired": "001F",
+      "VIDWireless": "37B0",
+      "PIDWireless": "00ff",
+      "VIDWireless4K8K": "373E",
+      "PIDWireless4K8K": "0016",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "Atlantis",
+      "VIDWired": "3554",
+      "PIDWired": "F50F",
+      "VIDWireless": "3554",
+      "PIDWireless": "F50D",
+      "VIDWireless4K8K": "3554",
+      "PIDWireless4K8K": "F510",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "Atlantis OG Champion",
+      "VIDWired": "37B0",
+      "PIDWired": "0025",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0027",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "Atlantis Mini",
+      "VIDWired": "37B0",
+      "PIDWired": "0028",
+      "VIDWireless": "37B0",
+      "PIDWireless": "002B",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "002A",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "MAYA M(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "002C",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "002E",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "THORN V2(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "0030",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0032",
+      "IsNewProtocol": "1",
+      "DPIMax": "50000"
+    },
+    {
+      "ModelEN": "THORN V2(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "0040",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0032",
+      "IsNewProtocol": "1",
+      "DPIMax": "50000"
+    },
+    {
+      "ModelEN": "DM198(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "0034",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0036",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "DM198_OP(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "0038",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0036",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "MAYA X(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "003A",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "003B",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "MAYA (54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "003C",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0036",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "Atlantis Mini(54H20)",
+      "VIDWired": "37B0",
+      "PIDWired": "003E",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "003F",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000"
+    },
+    {
+      "ModelEN": "ORCUS",
+      "VIDWired": "37B0",
+      "PIDWired": "0042",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0036",
+      "IsNewProtocol": "1",
+      "DPIMax": "50000"
+    },
+    {
+      "ModelEN": "Maya X(LM20)",
+      "VIDWired": "37B0",
+      "PIDWired": "0044",
+      "VIDWireless": "",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0048",
+      "IsNewProtocol": "1",
+      "DPIMax": "50000"
+    },
+    {
+      "ModelEN": "Mini(LM20)",
+      "VIDWired": "37B0",
+      "PIDWired": "0046",
+      "VIDWireless": "",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0048",
+      "IsNewProtocol": "1",
+      "DPIMax": "50000"
+    }
+  ],
+  "findings": [
+    {
+      "result": "web-protocol-reviewed",
+      "scope": "Maya X 373e:001c/001d/001e",
+      "detail": "Aurora 1.0.32 manifest distinguishes wired, 1K receiver and 8K receiver. Bootloader identities are separate. 64-byte Feature report 0 and target/profile queries are present in the web bundle. Existing independent CompX read-only adapter remains restricted to its established descriptor gates."
+    },
+    {
+      "result": "desktop-static-inspected",
+      "scope": "MAYA pairing tool",
+      "detail": "PE32 CLR executable contains 3554:f50d and 3554:f510 pairing configuration and native SDK calls for EnterPair/GetPairStatus. Managed IL delegates 32/64-bit paths to native SDK. Full native RF payload not decoded."
+    },
+    {
+      "result": "web-pairing-reviewed",
+      "scope": "legacy versus new protocol branches",
+      "detail": "Legacy 16-byte branch exposes command 5 pair and command 6 status. New 64-byte branches differ. One GetDevicePID implementation returns a constant, so it is unsuitable as proof of receiver-attached identity."
+    }
+  ],
+  "limitations": [
+    "Same brand/model label does not establish transport compatibility.",
+    "Manifest DPI maximum is a vendor declaration, not a queried device capability.",
+    "Not all listed models were individually downloaded or decoded.",
+    "No RF pairing implementation or physical hardware validation.",
+    "Offline setup installer inner payload was not fully unpacked.",
+    "No raw binaries, vendor application source or firmware are redistributed."
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "mchose-round2",
+  "brand": "MCHOSE",
+  "checkedAt": "2026-09-08",
+  "researchStage": "official-browser-protocol-reviewed-runtime-gated",
+  "downloaded": true,
+  "reverseEngineered": true,
+  "hardwareVerified": false,
+  "writeEnabled": false,
+  "source": {
+    "url": "https://www.mchose.com.cn/assets/purify.es-DfJclCKp.js",
+    "bytes": 7739072,
+    "sha256": "ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7",
+    "localPath": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.js",
+    "prettyPath": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.pretty.js",
+    "execution": "Static text and parser-control-flow inspection only; no vendor JavaScript execution or HID operations"
+  },
+  "candidate": {
+    "model": "MCHOSE A7 V2 Pro",
+    "transport": "wired-only future candidate",
+    "vendorId": "0x3837",
+    "productId": "0x4018",
+    "usagePages": [
+      "0xff01",
+      "0xff0b"
+    ],
+    "usbEvidence": {
+      "locators": [
+        "pretty:102912-102919",
+        "pretty:57535",
+        "pretty:57610"
+      ],
+      "kind": "Explicit USB productId/vendorId picker and getDevices filter, independent of protocol model table"
+    },
+    "modelTable": {
+      "locator": "pretty:68056-68062",
+      "pidsDecimal": [
+        "16408",
+        "4106",
+        "4107",
+        "4128"
+      ],
+      "wiredRatesHz": [
+        125,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "dpiMax": 26000
+    },
+    "excluded": [
+      "USB receiver 0x100a",
+      "USB receiver 0x100b",
+      "shared 0x1020 link",
+      "A7 V2 Pro+ / Ultra and all other models"
+    ],
+    "identityCaveat": "Protocol VID/PID and USB VID/PID are distinct evidence classes. Current official bundle independently lists USB 4018, but does not assert expected GET06 values per exact model."
+  },
+  "transport": {
+    "request": "sendFeatureReport(reportId,payload); payload bytes XOR 0xff",
+    "featureReports": [
+      {
+        "reportId": "0x11",
+        "payloadBytes": 20
+      },
+      {
+        "reportId": "0x12",
+        "payloadBytes": 64
+      }
+    ],
+    "featureResponse": "receiveFeatureReport(RID); official code assumes DataView.buffer[0] is RID, XOR-decodes echoed command at byte1, parses body from byte2",
+    "responseLengthInference": "0x11 likely21 bytes including report ID; 0x12 likely65. Source checks command but does not validate total length or view offset. These lengths must be verified against HID descriptor/capture.",
+    "locators": [
+      "pretty:57813-57844",
+      "pretty:57882-57918",
+      "pretty:58619-58641"
+    ],
+    "notification": {
+      "decodedPrefix": "e5 command",
+      "wireDataPrefix": "1a (command XOR ff)",
+      "isHidReportIdE5": false,
+      "semantics": "Queue readiness/completion notification; feature reply carries GET data",
+      "locators": [
+        "pretty:57923-57964",
+        "pretty:104930-104936"
+      ],
+      "inputReportId": null,
+      "inputPayloadBytes": null,
+      "collectionUsage": null,
+      "statusField": null,
+      "sourceBehavior": "Skips input report IDs44/45, decodes all other IDs/lengths, matches command substring in queued task ID. No strict report identity or size check."
+    }
+  },
+  "identityGet": {
+    "reportId": "0x11",
+    "command": "0x06",
+    "bodyBytesParsed": 11,
+    "locator": "pretty:57709-57710",
+    "fields": [
+      {
+        "offset": 0,
+        "name": "vid",
+        "type": "uint16le"
+      },
+      {
+        "offset": 2,
+        "name": "pid",
+        "type": "uint16le"
+      },
+      {
+        "offset": 4,
+        "name": "fwVersion",
+        "type": "uint32le"
+      },
+      {
+        "offset": 8,
+        "name": "connectMode",
+        "bits": "0..2"
+      },
+      {
+        "offset": 8,
+        "name": "connectStatus",
+        "bits": "3"
+      },
+      {
+        "offset": 8,
+        "name": "inReserved",
+        "bits": "4..7"
+      },
+      {
+        "offset": 9,
+        "name": "batteryLevel",
+        "type": "uint8"
+      },
+      {
+        "offset": 10,
+        "name": "chargeStatus",
+        "type": "uint8"
+      }
+    ],
+    "wiredMode": 0,
+    "wirelessMode": 1,
+    "validationGap": "Initialization104974-104984 stores any nonzero pid. Exact model tuple/firmware/connectStatus expectations not established."
+  },
+  "settingsGet": {
+    "reportId": "0x12",
+    "command": "0x67",
+    "bodyBytes": 63,
+    "locator": "pretty:57711-57735",
+    "fields": [
+      {
+        "offset": 0,
+        "name": "profileIndex"
+      },
+      {
+        "offset": 1,
+        "name": "gDpiIndex",
+        "bits": "0..3"
+      },
+      {
+        "offset": 1,
+        "name": "gRateIndex",
+        "bits": "4..7"
+      },
+      {
+        "offset": 2,
+        "name": "usbDpiIndex",
+        "bits": "0..3"
+      },
+      {
+        "offset": 2,
+        "name": "usbRateIndex",
+        "bits": "4..7"
+      },
+      {
+        "offset": 3,
+        "name": "reserved"
+      },
+      {
+        "offset": 4,
+        "bytes": 12,
+        "name": "dpi0..5",
+        "type": "uint16le[6]"
+      },
+      {
+        "offset": 16,
+        "name": "dpiSum"
+      },
+      {
+        "offset": 17,
+        "name": "sensor"
+      },
+      {
+        "offset": 18,
+        "name": "keyDebounce"
+      },
+      {
+        "offset": 19,
+        "name": "sleep"
+      },
+      {
+        "offset": 20,
+        "bytes": 24,
+        "name": "six packed button records"
+      },
+      {
+        "offset": 44,
+        "bytes": 5,
+        "name": "reserved1..5"
+      },
+      {
+        "offset": 49,
+        "name": "rotateVal"
+      },
+      {
+        "offset": 50,
+        "name": "val"
+      },
+      {
+        "offset": 51,
+        "bytes": 12,
+        "name": "dpiVal0..5",
+        "type": "uint16le[6]"
+      }
+    ],
+    "bitOrderEvidence": "pretty:24388-24419 generateBit uses low-bit-first extraction when parser endian is little",
+    "fullHardwareReadback": "Protocol supports fresh settings GET; localStorage snapshots in UI must not replace it"
+  },
+  "setters": [
+    {
+      "name": "DPI tables",
+      "reportId": "0x12",
+      "command": "0x40",
+      "serializerLocator": "pretty:58011-58088",
+      "writerLocator": "pretty:99121-99136",
+      "decodedFields": "command usbDpiIndex gDpiIndex reserved X[6]uint16le count diff Y[6]uint16le; pad to64 before XORff",
+      "diff": 255,
+      "risk": "UI sets both active indices equal and overwrites Y from X when local axisY preference is false. A preserving adapter must retain both indices and all X/Y bytes from hardware, and change only selected requested coordinate(s).",
+      "unresolved": "Meaning of outgoing diff255 vs incoming val50, allowable values and effects across firmware; axisY is local UI state, not hardware truth"
+    },
+    {
+      "name": "Polling",
+      "reportId": "0x11",
+      "command": "0x41",
+      "serializerLocator": "pretty:58126-58136",
+      "writerLocator": "pretty:102397-102429",
+      "decodedFields": "command usbRate freeRate; pad to20 before XORff",
+      "rateIndex": "zero-based index in model/connection rate list",
+      "risk": "Official UI explicitly zeros inactive-connection rate. A preserving adapter must use current gRateIndex while changing wired usbRateIndex; not copy that reset behavior."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "E5-descriptor",
+      "reason": "Exact E5 input report ID, payload size and collection association absent. FF01/FF0B picker pages and feature send lengths are insufficient for a unique strict descriptor matcher."
+    },
+    {
+      "id": "reply-framing",
+      "reason": "Official readers ignore DataView.byteOffset/byteLength and assume native RID prefix. Descriptor or capture needed to verify exact framing and reject malformed/stale replies without adopting permissive vendor behavior."
+    },
+    {
+      "id": "model-identity",
+      "reason": "GET06 reply parsed but no exact A7 V2 Pro VID/PID tuple and firmware expectation established. Nonzero pid is not exact model validation."
+    },
+    {
+      "id": "preservation-semantics",
+      "reason": "DPI diff255/val relationship and inactive-index behavior need confirmation. Whole63-byte compare can detect an unwanted mutation only after it occurred; it cannot justify an unproved setter."
+    }
+  ],
+  "decision": "Research-only; no runtime module or registry entry added. Next evidence should be exact USB HID report descriptor plus one identity/GET67/E5 trace from official wired A7 V2 Pro interaction, or equivalent official firmware disassembly. No native bridge requirement established; blocker is evidence completeness, not WebHID protection.",
+  "selfReview": {
+    "completed": true,
+    "checks": [
+      "Source raw hash verified",
+      "USB4018 corroborated in explicit picker and filter independent of model table",
+      "Feature request lengths calculated from literal packets and serializer",
+      "Bit-order confirmed from embedded parser generator",
+      "Settings field widths sum to63",
+      "No code execution or physical HID operation"
+    ],
+    "runtimeTests": "not applicable: no runtime implementation"
+  }
+}

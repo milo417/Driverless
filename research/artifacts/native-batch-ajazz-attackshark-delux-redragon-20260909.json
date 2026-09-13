@@ -1,0 +1,3591 @@
+{
+  "format": "driverless-native-batch-evidence",
+  "version": 1,
+  "observedAt": "2026-09-09",
+  "brands": [
+    "AJAZZ",
+    "Attack Shark",
+    "Delux",
+    "Redragon"
+  ],
+  "hardwareVerified": false,
+  "productionRuntimePromoted": false,
+  "method": "Fresh official HTTP acquisition, static archive extraction, static JavaScript inspection, radare2 read-only disassembly. No installer/vendor executable execution; no physical HID access.",
+  "downloads": [
+    {
+      "filename": "attackshark-x3.zip",
+      "brand": "Attack Shark",
+      "modelLabel": "X3 original",
+      "officialLandingUrl": "https://attackshark.com/pages/driver-download",
+      "linkedUrl": "https://download.attackshark.pro/ATTACKSHARK/X3/ATTACKSHARKX3.zip",
+      "requestUrl": "https://download.attackshark.pro/ATTACKSHARK/X3/ATTACKSHARKX3.zip",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:53Z",
+      "finalUrl": "https://download.attackshark.pro/ATTACKSHARK/X3/ATTACKSHARKX3.zip",
+      "status": 200,
+      "contentType": "application/zip",
+      "lastModified": "Fri, 17 Apr 2026 08:55:19 GMT",
+      "etag": "\"69e1f577-2dfd19\"",
+      "outcome": "acquired",
+      "bytes": 3013913,
+      "sha256": "e7da2e8fa705ecaa0e8aede71daaa5e83984ea78c9fbbddbd5f65f917ec201dd",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/attackshark-x3.zip"
+    },
+    {
+      "filename": "ajazz-aj159-aj159p-dual.zip",
+      "brand": "AJAZZ",
+      "modelLabel": "AJ159 / AJ159P dual-mode PAW3395",
+      "officialLandingUrl": "https://ajazzstore.com/blogs/software/ajazz-aj159-series-driver",
+      "linkedUrl": "https://cdn.shopify.com/s/files/1/0554/6678/6869/files/AJ159_AJ159P_Dual_modes_PAW3395_Win_Mouse_Driver.zip",
+      "requestUrl": "https://cdn.shopify.com/s/files/1/0554/6678/6869/files/AJ159_AJ159P_Dual_modes_PAW3395_Win_Mouse_Driver.zip",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:53Z",
+      "finalUrl": "https://cdn.shopify.com/s/files/1/0554/6678/6869/files/AJ159_AJ159P_Dual_modes_PAW3395_Win_Mouse_Driver.zip",
+      "status": 200,
+      "contentType": "application/zip",
+      "lastModified": "Wed, 09 Sep 2026 23:03:54 GMT",
+      "etag": null,
+      "outcome": "acquired",
+      "bytes": 6020626,
+      "sha256": "1cf903d533659963c187c66e28996150c47f749e1830f8216ed59f4642126123",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/ajazz-aj159-aj159p-dual.zip"
+    },
+    {
+      "filename": "redragon-m995-pro.rar",
+      "brand": "Redragon",
+      "modelLabel": "FYZU M995 Tri-mode / M995-PRO",
+      "officialLandingUrl": "https://redragonshop.com/blogs/product-download/fyzu-m995",
+      "linkedUrl": "https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_M995-PRO_Setup.rar?v=1711444402",
+      "requestUrl": "https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_M995-PRO_Setup.rar?v=1711444402",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:59Z",
+      "finalUrl": "https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_M995-PRO_Setup.rar?v=1711444402",
+      "status": 200,
+      "contentType": "application/x-rar-compressed",
+      "lastModified": "Mon, 07 Sep 2026 11:34:23 GMT",
+      "etag": null,
+      "outcome": "acquired",
+      "bytes": 2553152,
+      "sha256": "e369389a35809e547da7613d68c6fbe8a7a9b67849dfdb1e03aa8f5d93195719",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/redragon-m995-pro.rar"
+    },
+    {
+      "filename": "redragon-m995-wired.rar",
+      "brand": "Redragon",
+      "modelLabel": "FYZU M995 Wired",
+      "officialLandingUrl": "https://redragonshop.com/blogs/product-download/fyzu-m995",
+      "linkedUrl": "https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_M995_Wired.rar?v=1711444524",
+      "requestUrl": "https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_M995_Wired.rar?v=1711444524",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:59Z",
+      "finalUrl": "https://cdn.shopify.com/s/files/1/0012/4957/4961/files/Redragon_M995_Wired.rar?v=1711444524",
+      "status": 200,
+      "contentType": "application/x-rar-compressed",
+      "lastModified": "Mon, 07 Sep 2026 11:44:03 GMT",
+      "etag": null,
+      "outcome": "acquired",
+      "bytes": 11932607,
+      "sha256": "c68d856e97a096834f4d1a94946d41ef1a8a4b35aaf75af4fcce88720e36d7e8",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/redragon-m995-wired.rar"
+    },
+    {
+      "filename": "attackshark-x11-pro-v2.zip",
+      "brand": "Attack Shark",
+      "modelLabel": "X11 Pro V2",
+      "officialLandingUrl": "https://attackshark.com/pages/driver-download",
+      "linkedUrl": "https://download.attackshark.pro/ATTACKSHARK/X11PRO/ATTACKSHARKX11PROV2.zip",
+      "requestUrl": "https://download.attackshark.pro/ATTACKSHARK/X11PRO/ATTACKSHARKX11PROV2.zip",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:53Z",
+      "finalUrl": "https://download.attackshark.pro/ATTACKSHARK/X11PRO/ATTACKSHARKX11PROV2.zip",
+      "status": 200,
+      "contentType": "application/zip",
+      "lastModified": "Thu, 30 Jul 2026 07:11:52 GMT",
+      "etag": "\"6a6af938-8532424\"",
+      "outcome": "acquired",
+      "bytes": 139666468,
+      "sha256": "22780bd0f759d6655cd1b53b463a65ac38c533b763b0cded99de2e5800d24ee3",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/attackshark-x11-pro-v2.zip"
+    },
+    {
+      "filename": "delux-m900pro-8k.zip",
+      "brand": "Delux",
+      "modelLabel": "M900PRO 8K",
+      "officialLandingUrl": "https://www.deluxworld.com/en-service-12.html?title=m900",
+      "linkedUrl": "https://www.deluxworld.com/uploads/admin/file/20251219/DELUX M900Pro.zip",
+      "requestUrl": "https://www.deluxworld.com/uploads/admin/file/20251219/DELUX%20M900Pro.zip",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:53Z",
+      "finalUrl": "https://www.deluxworld.com/uploads/admin/file/20251219/DELUX%20M900Pro.zip",
+      "status": 200,
+      "contentType": "application/zip",
+      "lastModified": "Fri, 19 Dec 2025 08:59:04 GMT",
+      "etag": "\"694513d8-6ef8dd\"",
+      "outcome": "acquired",
+      "bytes": 7272669,
+      "sha256": "28222be2dbd6ea9cf28c7dc751586e4ca600d1e5205c567c9f0f4765786950b0",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/delux-m900pro-8k.zip"
+    },
+    {
+      "filename": "delux-m900se.zip",
+      "brand": "Delux",
+      "modelLabel": "M900SE (2026-08-04 catalog entry)",
+      "officialLandingUrl": "https://www.deluxworld.com/en-service-12.html?title=m900",
+      "linkedUrl": "https://www.deluxworld.com/uploads/admin/file/20260804/DELUX Gaming Driver 20240325.zip",
+      "requestUrl": "https://www.deluxworld.com/uploads/admin/file/20260804/DELUX%20Gaming%20Driver%2020240325.zip",
+      "redirects": [],
+      "method": "read-only HTTP GET; no installer execution",
+      "fetchedAt": "2026-09-09T23:03:55Z",
+      "finalUrl": "https://www.deluxworld.com/uploads/admin/file/20260804/DELUX%20Gaming%20Driver%2020240325.zip",
+      "status": 200,
+      "contentType": "application/zip",
+      "lastModified": "Tue, 04 Aug 2026 01:07:21 GMT",
+      "etag": "\"6a713b49-4063c5\"",
+      "outcome": "acquired",
+      "bytes": 4219845,
+      "sha256": "a43208518342894f724354e15995e2de8cb76624873ab6e4f0b3b74a138bca8b",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/delux-m900se.zip"
+    }
+  ],
+  "installers": [
+    {
+      "family": "redragon-m995-pro",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/redragon-m995-pro/Redragon M995-PRO Setup v1.0 20231108.exe",
+      "bytes": 2673400,
+      "sha256": "7d521b72c8e6cee10bc11c375a43c37fdb58e1a4dec93d6af1f2dd335eaccab6",
+      "innoInfo": "Inspecting \"{cm:MyAppVerName}\" - setup data version 5.3.3 (unicode)\n\nLanguages:\n - en: English\n - Portuguese: Português (Portugal)\n - Spanish: Español\n\nNo GOG.com game ID found!\n\nSetup is not passworded!\n\nDone.",
+      "innoInfoError": ""
+    },
+    {
+      "family": "attackshark-x3",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/attackshark-x3/ATTACK SHARK X3 SOFT.exe",
+      "bytes": 3936072,
+      "sha256": "1c56d7c5cede525d6b47827898baa664fa8fa61ca1ad9e4e21df29ec1bbc4c07",
+      "innoInfo": "Inspecting \"Attack SharkX3Mouse\" - setup data version 6.1.0 (unicode)\n\nLanguages:\n - EN: English\n\nNo GOG.com game ID found!\n\nSetup is not passworded!\n\nDone.",
+      "innoInfoError": ""
+    },
+    {
+      "family": "attackshark-x11-pro-v2",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/attackshark-x11-pro-v2/Attack Shark-Setup-1.0.0.exe",
+      "bytes": 139661256,
+      "sha256": "b2d31e6ee141257fccaa25d525278588b8616bb83c6924e0abc262e99408f774",
+      "innoInfo": "Done with 1 error.",
+      "innoInfoError": "Not a supported Inno Setup installer!"
+    },
+    {
+      "family": "redragon-m995-wired",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/redragon-m995-wired/M995 Gaming Mouse.exe",
+      "bytes": 12252699,
+      "sha256": "590011245de1c971fce69d19cddea5b1567485f7a6a5312cae5b3d8dd75135d4",
+      "innoInfo": "Inspecting \"{cm:MyAppVerName}\" - setup data version 5.6.0 (unicode)\n\nLanguages:\n - en: English\n - sc: 中文（简体）\n - tc: 繁體中文\n\nNo GOG.com game ID found!\n\nSetup is not passworded!\n\nDone.",
+      "innoInfoError": ""
+    },
+    {
+      "family": "ajazz-aj159-aj159p-dual",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/ajazz-aj159-aj159p-dual/【AJ159】【AJ159P】(双模_PAW3395)_Win_鼠标驱动/AJAZZ Driver (X)-V1.0.5.3.exe",
+      "bytes": 5673303,
+      "sha256": "c5610da5ddff71df502871e6562dc9d3c93404c969dc70d0bfcefd8030a42345",
+      "innoInfo": "Inspecting \"AJAZZ Driver (X)\" - setup data version 6.1.0 (unicode)\n\nLanguages:\n - english: English\n - chinesesimplified: 简体中文\n\nNo GOG.com game ID found!\n\nSetup is not passworded!\n\nDone.",
+      "innoInfoError": ""
+    },
+    {
+      "family": "delux-m900se",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/delux-m900se/DELUX Gaming Driver 20240325/DELUX Gaming Driver.exe",
+      "bytes": 5175909,
+      "sha256": "dc1ed9036024934629b185010479f2de3b3109ca068555b5a1378ee824f61d43",
+      "innoInfo": "Inspecting \"DELUX Gaming Driver\" - setup data version 6.1.0 (unicode)\n\nLanguages:\n - CN: 简体中文\n - EN: English\n\nNo GOG.com game ID found!\n\nSetup is not passworded!\n\nDone.",
+      "innoInfoError": ""
+    },
+    {
+      "family": "delux-m900pro-8k",
+      "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/unpacked/delux-m900pro-8k/DELUX M900Pro/DELUX Gaming Driver.exe",
+      "bytes": 8262608,
+      "sha256": "c2c6924de48cc6d8c33b95aa8b05a55f55bee26d2bad47c2c18369e0f2a49f2b",
+      "innoInfo": "Inspecting \"DELUX Gaming Driver\" - setup data version 6.1.0 (unicode)\n\nLanguages:\n - EN: English\n - CN: 简体中文\n\nNo GOG.com game ID found!\n\nSetup is not passworded!\n\nDone.",
+      "innoInfoError": ""
+    }
+  ],
+  "summary": {
+    "downloadedPackages": 7,
+    "successfullyUnpackedPackages": 7,
+    "nativeInstallers": 6,
+    "electronInstallers": 1,
+    "ajazzLogicalModels": 8,
+    "ajazzConfigDefinitions": 12,
+    "ajazzModeDefinitions": 50,
+    "attackDesktopCatalogModels": 11,
+    "attackCurrentWebCatalogModels": 21
+  },
+  "attackShark": {
+    "officialLanding": "https://attackshark.com/pages/driver-download",
+    "officialWebUrl": "https://inputdrv.com/Attack-Shark/",
+    "webAcquisition": {
+      "url": "https://inputdrv.com/Attack-Shark/",
+      "finalUrl": "https://inputdrv.com/Attack-Shark/",
+      "bytes": 46876,
+      "sha256": "690248582f45cdafce4f38fa4fbf967e44386c67eb9a88245796e609632f38ba",
+      "chunks": [
+        {
+          "url": "https://inputdrv.com/Attack-Shark/_next/static/chunks/app/page-967f5cf48fdb6950.js",
+          "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/page-967f5cf48fdb6950.js",
+          "bytes": 468460,
+          "sha256": "a28c8030387f01cec0eaf334aefff448f4983f03d10f05380bb79547ec884f69"
+        }
+      ]
+    },
+    "sources": {
+      "desktop": {
+        "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/apps/attackshark-x11-pro-v2/asar/_next/static/chunks/app/page-67bb99aaf17ae929.js",
+        "bytes": 396848,
+        "sha256": "b5b610f9dc09a063196439382a30b0ac73f95a31ecfb1011a4724b227e8c6410",
+        "catalogUtf8ByteOffset": 85334,
+        "products": [
+          {
+            "deviceId": 229,
+            "productType": 101,
+            "productPic": "./products/mouse_V3Pro.png",
+            "productDesc": "V3 PRO",
+            "devices": [
+              {
+                "deviceId": 229,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2155",
+                "productName": "V3 PRO",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 229,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "V3 PRO",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 78,
+            "productType": 101,
+            "productPic": "./products/mouse_X3V2.png",
+            "productDesc": "X3Max",
+            "devices": [
+              {
+                "deviceId": 78,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x201C",
+                "productName": "X3Max",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 78,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X3Max",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 85,
+            "productType": 101,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11",
+            "devices": [
+              {
+                "deviceId": 85,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0xFA55",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 85,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 16,
+            "productType": 103,
+            "productPic": "./products/R1.png",
+            "productDesc": "R1",
+            "devices": [
+              {
+                "deviceId": 16,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0xFA61",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 16,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 7,
+            "productType": 102,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11 SE",
+            "devices": [
+              {
+                "deviceId": 7,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2125",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 7,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 232,
+            "productType": 102,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11 SE",
+            "devices": [
+              {
+                "deviceId": 232,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2158",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 232,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 166,
+            "productType": 101,
+            "productPic": "./products/mouse_X3V2.png",
+            "productDesc": "INNO X3V2",
+            "devices": [
+              {
+                "deviceId": 166,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x22A6",
+                "productName": "INNO X3V2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 166,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 169,
+            "productType": 101,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11PRO V2",
+            "devices": [
+              {
+                "deviceId": 169,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x22A9",
+                "productName": "X11PRO V2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 169,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X11PRO V2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 2,
+            "productType": 106,
+            "productPic": "./products/X8SE.png",
+            "productDesc": "X8SE",
+            "devices": [
+              {
+                "deviceId": 2,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2120",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 2,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 151,
+            "productType": 101,
+            "productPic": "./products/mouse_V2SE.png",
+            "productDesc": "V2SE",
+            "devices": [
+              {
+                "deviceId": 151,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2297",
+                "productName": "V2SE",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 151,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 36,
+            "productType": 101,
+            "productPic": "./products/mouse_V6.png",
+            "productDesc": "V6",
+            "devices": [
+              {
+                "deviceId": 36,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2224",
+                "productName": "V6",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 36,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          }
+        ],
+        "modelDefaults": [
+          {
+            "utf8ByteOffset": 38454,
+            "name": "X11",
+            "deviceId": 85,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 42692,
+            "name": "R1",
+            "deviceId": 16,
+            "type": 103,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 47147,
+            "name": "X11 SE",
+            "deviceId": 7,
+            "type": 102,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 51387,
+            "name": "X11 SE V2",
+            "deviceId": 232,
+            "type": 102,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 55632,
+            "name": "INNO X3V2",
+            "deviceId": 166,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 30000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 59880,
+            "name": "X11PRO V2",
+            "deviceId": 169,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 30000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 64128,
+            "name": "X8SE",
+            "deviceId": 2,
+            "type": 106,
+            "dpiConfig": {
+              "min": 50,
+              "max": 26000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 68361,
+            "name": "V2SE",
+            "deviceId": 151,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 30000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 72608,
+            "name": "X3Max",
+            "deviceId": 78,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 42000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 76846,
+            "name": "V6",
+            "deviceId": 36,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 25000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 81085,
+            "name": "V3 PRO",
+            "deviceId": 229,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 25000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ],
+        "methodOffsets": {
+          "async getConfig(": 26663,
+          "async getProfileId(": 27499,
+          "async setReportRate(": 31800,
+          "async setDpiData(": 31970,
+          "async getDpiConfig(": 28689,
+          "async hid_send_feature_report(": 12358
+        }
+      },
+      "web": {
+        "path": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/page-967f5cf48fdb6950.js",
+        "bytes": 468460,
+        "sha256": "a28c8030387f01cec0eaf334aefff448f4983f03d10f05380bb79547ec884f69",
+        "catalogUtf8ByteOffset": 133530,
+        "products": [
+          {
+            "deviceId": 4,
+            "productType": 101,
+            "productPic": "./products/mouse_G3.png",
+            "productDesc": "G3",
+            "devices": [
+              {
+                "deviceId": 4,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2122",
+                "productName": "G3",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 4,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "G3",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 14,
+            "productType": 101,
+            "productPic": "./products/mouse_G3.png",
+            "productDesc": "G3Pro",
+            "devices": [
+              {
+                "deviceId": 14,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x212C",
+                "productName": "G3Pro",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 14,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "G3Pro",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 18,
+            "productType": 101,
+            "productPic": "./products/mouse_X2PRO.png",
+            "productDesc": "X2PRO",
+            "devices": [
+              {
+                "deviceId": 18,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2412",
+                "productName": "X2PRO",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 18,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X2PRO",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 229,
+            "productType": 101,
+            "productPic": "./products/mouse_V3Pro.png",
+            "productDesc": "V3 PRO",
+            "devices": [
+              {
+                "deviceId": 229,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2155",
+                "productName": "V3 PRO",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 229,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "V3 PRO",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 234,
+            "productType": 101,
+            "productPic": "./products/mouse_V3Pro.png",
+            "productDesc": "V3",
+            "devices": [
+              {
+                "deviceId": 234,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x215A",
+                "productName": "V3",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 234,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "V3",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 78,
+            "productType": 101,
+            "productPic": "./products/mouse_X3V2.png",
+            "productDesc": "X3Max",
+            "devices": [
+              {
+                "deviceId": 78,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x201C",
+                "productName": "X3Max",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 78,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X3Max",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 85,
+            "productType": 101,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11",
+            "devices": [
+              {
+                "deviceId": 85,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0xFA55",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 85,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 16,
+            "productType": 103,
+            "productPic": "./products/R1.png",
+            "productDesc": "R1",
+            "devices": [
+              {
+                "deviceId": 16,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0xFA61",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 16,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 128,
+            "productType": 103,
+            "productPic": "./products/mouse_X3.png",
+            "productDesc": "X3",
+            "devices": [
+              {
+                "deviceId": 128,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0xFA61",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 128,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 129,
+            "productType": 101,
+            "productPic": "./products/mouse_X6.png",
+            "productDesc": "X6",
+            "devices": [
+              {
+                "deviceId": 129,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0xFA61",
+                "productName": "X6",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 129,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X6 2.4G",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 7,
+            "productType": 102,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11 SE",
+            "devices": [
+              {
+                "deviceId": 7,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2125",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 7,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 20,
+            "productType": 102,
+            "productPic": "./products/mouse_X11_line.png",
+            "productDesc": "X11SE contour lines",
+            "devices": [
+              {
+                "deviceId": 20,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2414",
+                "productName": "X11SE contour lines",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 20,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X11SE contour lines",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 232,
+            "productType": 102,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11 SE",
+            "devices": [
+              {
+                "deviceId": 232,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2158",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 232,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 166,
+            "productType": 101,
+            "productPic": "./products/mouse_X3V2.png",
+            "productDesc": "INNO X3V2",
+            "devices": [
+              {
+                "deviceId": 166,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x22A6",
+                "productName": "INNO X3V2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 166,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 169,
+            "productType": 101,
+            "productPic": "./products/mouse.png",
+            "productDesc": "X11PRO V2",
+            "devices": [
+              {
+                "deviceId": 169,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x22A9",
+                "productName": "X11PRO V2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 169,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X11PRO V2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 8,
+            "productType": 101,
+            "productPic": "./products/mouse_X8.png",
+            "productDesc": "X8Pro",
+            "devices": [
+              {
+                "deviceId": 8,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2126",
+                "productName": "X8Pro",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 8,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA65",
+                "productName": "X8Pro",
+                "productUsagePage": "0xFF01",
+                "productUsage": "0x0002",
+                "listenerUsagePage": "0xFF00",
+                "listenerUsage": "0x0001",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 6,
+            "productType": 101,
+            "productPic": "./products/mouse_X8.png",
+            "productDesc": "X8Plus",
+            "devices": [
+              {
+                "deviceId": 6,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2124",
+                "productName": "X8Plus",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 6,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "X8Plus",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 2,
+            "productType": 106,
+            "productPic": "./products/mouse_X8.png",
+            "productDesc": "X8SE",
+            "devices": [
+              {
+                "deviceId": 2,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2120",
+                "productName": "USB Gaming Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 2,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 151,
+            "productType": 101,
+            "productPic": "./products/mouse_V2SE.png",
+            "productDesc": "V2SE",
+            "devices": [
+              {
+                "deviceId": 151,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2297",
+                "productName": "V2SE",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 151,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 44,
+            "productType": 101,
+            "productPic": "./products/M2.png",
+            "productDesc": "M2",
+            "devices": [
+              {
+                "deviceId": 44,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x222C",
+                "productName": "M2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 44,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "M2",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          },
+          {
+            "deviceId": 36,
+            "productType": 101,
+            "productPic": "./products/mouse_V6.png",
+            "productDesc": "V6",
+            "devices": [
+              {
+                "deviceId": 36,
+                "deviceMode": 0,
+                "vendorId": "0x1D57",
+                "productId": "0x2224",
+                "productName": "V6",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              },
+              {
+                "deviceId": 36,
+                "deviceMode": 1,
+                "vendorId": "0x1D57",
+                "productId": "0xFA60",
+                "productName": "2.4G Wireless Mouse",
+                "protocol": "hid",
+                "connect_status": 0,
+                "online_status": 0,
+                "battery_value": 100,
+                "charge_flag": 0
+              }
+            ]
+          }
+        ],
+        "modelDefaults": [
+          {
+            "utf8ByteOffset": 48429,
+            "name": "X11",
+            "deviceId": 85,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 52667,
+            "name": "X2PRO",
+            "deviceId": 18,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 12800,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 58051,
+            "name": "X11SE contour lines",
+            "deviceId": 20,
+            "type": 102,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 62310,
+            "name": "R1",
+            "deviceId": 16,
+            "type": 103,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 66765,
+            "name": "X3",
+            "deviceId": 128,
+            "type": 103,
+            "dpiConfig": {
+              "min": 50,
+              "max": 26000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 71002,
+            "name": "X6",
+            "deviceId": 129,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 26000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 75901,
+            "name": "X11 SE",
+            "deviceId": 7,
+            "type": 102,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 80141,
+            "name": "X11 SE V2",
+            "deviceId": 232,
+            "type": 102,
+            "dpiConfig": {
+              "min": 50,
+              "max": 22000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 84386,
+            "name": "INNO X3V2",
+            "deviceId": 166,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 30000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 88634,
+            "name": "X11PRO V2",
+            "deviceId": 169,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 30000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 92881,
+            "name": "X8SE",
+            "deviceId": 2,
+            "type": 106,
+            "dpiConfig": {
+              "min": 50,
+              "max": 26000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 97118,
+            "name": "V2SE",
+            "deviceId": 151,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 30000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 101365,
+            "name": "X3Max",
+            "deviceId": 78,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 42000,
+              "step": 50,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 105603,
+            "name": "V6",
+            "deviceId": 36,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 25000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 10000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 109883,
+            "name": "V3 PRO",
+            "deviceId": 229,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 25000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 10000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 114173,
+            "name": "V3",
+            "deviceId": 234,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 25000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 10000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 119558,
+            "name": "G3Pro",
+            "deviceId": 14,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 25000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 10000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 123841,
+            "name": "X8Pro",
+            "deviceId": 8,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 40000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 26000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 1
+                },
+                {
+                  "name": "250Hz",
+                  "value": 2
+                },
+                {
+                  "name": "500Hz",
+                  "value": 3
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 4
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 1
+                },
+                {
+                  "name": "250Hz",
+                  "value": 2
+                },
+                {
+                  "name": "500Hz",
+                  "value": 3
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 4
+                },
+                {
+                  "name": "2000Hz",
+                  "value": 5
+                },
+                {
+                  "name": "4000Hz",
+                  "value": 6
+                },
+                {
+                  "name": "8000Hz",
+                  "value": 7
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 127129,
+            "name": "X8Plus",
+            "deviceId": 6,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 40000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 26000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "utf8ByteOffset": 130334,
+            "name": "M2",
+            "deviceId": 44,
+            "type": 101,
+            "dpiConfig": {
+              "min": 50,
+              "max": 40000,
+              "step": 50,
+              "highStep": 100,
+              "highStepThreshold": 26000,
+              "maxLevels": 6,
+              "enableColorSetting": false,
+              "enableYAxis": false
+            },
+            "supportedReportRate": {
+              "usb": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ],
+              "dongle": [
+                {
+                  "name": "125Hz",
+                  "value": 8
+                },
+                {
+                  "name": "250Hz",
+                  "value": 4
+                },
+                {
+                  "name": "500Hz",
+                  "value": 2
+                },
+                {
+                  "name": "1000Hz",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ],
+        "methodOffsets": {
+          "async getConfig(": 32691,
+          "async getProfileId(": 34711,
+          "async setReportRate(": 40055,
+          "async setDpiData(": 40275,
+          "async getDpiConfig(": 36079,
+          "async hid_send_feature_report(": 13452
+        }
+      }
+    },
+    "x11ProV2": {
+      "internalDeviceId": 169,
+      "wired": {
+        "vendorId": 7511,
+        "productId": 8873
+      },
+      "receiver": {
+        "vendorId": 7511,
+        "productId": 64096,
+        "requiresInternalDeviceId": true
+      },
+      "communicationUsage": {
+        "usagePage": 11,
+        "usage": 0
+      },
+      "listenerUsage": {
+        "usagePage": 10,
+        "usage": 0
+      },
+      "inputReportId": "not established by source; do not assert a physical descriptor ID",
+      "identity": "input payload byte 0 = 169; status payload byte 1 classifies event",
+      "inputEvents": {
+        "0x10": "DPI active stage; device 169 uses high nibble of byte 2, 1-based",
+        "0x20": "rate code in byte 2",
+        "0x40/0x41": "charge state byte 2 (1 discharge, 2 full, 3 charging); battery byte 3",
+        "0x50": "write ACK status byte 2 (0 success), optional command byte 3",
+        "0x70": "profile in byte 2"
+      },
+      "polling": {
+        "125": 8,
+        "250": 4,
+        "500": 2,
+        "1000": 1
+      },
+      "dpi": {
+        "min": 50,
+        "max": 30000,
+        "step": 50,
+        "uiStages": 6,
+        "wireCapacity": 8,
+        "encoding": "raw uint16 value split across full-frame offsets 8+i (low) and 16+i (high); no scale multiplication",
+        "maskOffset": 5,
+        "activeOffset": 24,
+        "activeBase": 1,
+        "rgbOffset": 25,
+        "rgbStride": 3,
+        "checksum": "sum full-frame bytes 3..49, BE16 at 50..51",
+        "fullFrameBytes": 56,
+        "featureId": 4,
+        "writePayloadBytes": 55
+      },
+      "readFlow": "sendFeatureReport(0xA0,[targetReportId,lengthLo,lengthHi,profile,0,0,0]); poll receiveFeatureReport(0xA0) up to 6 times at 160ms; after ready delay120ms; receiveFeatureReport(target). Source retries full read up to6.",
+      "profileVersionConflict": {
+        "desktop": "full report[3], no inverse check",
+        "currentWeb": "full report[2] in1..5, full report[3]==(~profile&255)"
+      },
+      "rateWrite": "Feature6 payload [9,profile,rateCode,(~rateCode)&255,0,0,0,0]",
+      "readReplyFramingConflict": {
+        "desktop": "expects target report ID in raw DataView[0] and ready[A0,01]",
+        "currentWeb": "accepts with/without ID; ready[A0,01] or [01]; normalizes target ID"
+      },
+      "onlineTimeoutMs": 20000,
+      "onlineCheckIntervalMs": 10000,
+      "supportClaim": "source-confirmed X11PRO V2 protocol candidate, not hardware validated"
+    }
+  },
+  "ajazz": {
+    "routes": {
+      "source": ".mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/apps/ajazz-aj159-aj159p-dual/app/config.xml",
+      "sha256": "bfe43f294ca96e3e534a54dda64482e8d8b2e2ee554a00370db234871768eb98",
+      "parseMethod": "lexical XML attribute extraction; source has unescaped ampersands",
+      "definitions": [
+        {
+          "name": "AJ139 PRO",
+          "device_type": "101",
+          "device_attr": "mouse_aj139pro",
+          "image": "mouse_aj139pro.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M129",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M129",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "M129",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "M129",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "M129",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "M129",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ159",
+          "device_type": "102",
+          "device_attr": "mouse_aj159",
+          "image": "mouse_aj159.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "M620",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ159 MC",
+          "device_type": "103",
+          "device_attr": "mouse_aj159mc",
+          "image": "mouse_aj159mc.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M630",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "M630",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "M630",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "M630",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "M630",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ179",
+          "device_type": "105",
+          "device_attr": "mouse_aj179",
+          "image": "mouse_aj179.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M179",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M603",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "M179",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "M179",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "M179",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "M179",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "M603",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ139 V2 PRO",
+          "device_type": "106",
+          "device_attr": "mouse_aj139 v2 pro",
+          "image": "mouse_aj139 v2 pro.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "M139",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "M139",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "M139",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "M139",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ179 V2",
+          "device_type": "107",
+          "device_attr": "mouse_aj179 v2",
+          "image": "mouse_aj179 v2.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "N624",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "N624",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "N624",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "N624",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "N624",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ179 V2 MAX",
+          "device_type": "108",
+          "device_attr": "mouse_aj179 v2 max",
+          "image": "mouse_aj179 v2 max.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "N625",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "N625",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "N625",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "N625",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "N625",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ159P MC",
+          "device_type": "109",
+          "device_attr": "mouse_aj159p mc",
+          "image": "mouse_aj159p mc.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5C2E",
+              "dev_id": "N620",
+              "hid_interface": "VID_248A&PID_5C2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5D2E",
+              "dev_id": "N620",
+              "hid_interface": "VID_248A&PID_5D2E&MI_02"
+            },
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5E2E",
+              "dev_id": "N620",
+              "hid_interface": "VID_248A&PID_5E2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5C2F",
+              "dev_id": "N620",
+              "hid_interface": "VID_248A&PID_5C2F&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "249A",
+              "pid": "5C2F",
+              "dev_id": "N620",
+              "hid_interface": "VID_249A&PID_5C2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ139 Pro",
+          "device_type": "201",
+          "device_attr": "mouse_aj139pro",
+          "image": "mouse_aj139pro.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5B2E",
+              "dev_id": "M139",
+              "hid_interface": "VID_248A&PID_5B2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5B2F",
+              "dev_id": "M139",
+              "hid_interface": "VID_248A&PID_5B2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ159",
+          "device_type": "202",
+          "device_attr": "mouse_aj159",
+          "image": "mouse_aj159.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5B2E",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5B2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5B2F",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5B2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ159 MC",
+          "device_type": "203",
+          "device_attr": "mouse_aj159mc",
+          "image": "mouse_aj159mc.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5B2E",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5B2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5B2F",
+              "dev_id": "M620",
+              "hid_interface": "VID_248A&PID_5B2F&MI_02"
+            }
+          ]
+        },
+        {
+          "name": "AJ179",
+          "device_type": "204",
+          "device_attr": "mouse_aj179",
+          "image": "mouse_aj179.png",
+          "modes": [
+            {
+              "value": "0",
+              "desc": "USB",
+              "vid": "248A",
+              "pid": "5B2E",
+              "dev_id": "M184",
+              "hid_interface": "VID_248A&PID_5B2E&MI_02"
+            },
+            {
+              "value": "1",
+              "desc": "2.4G",
+              "vid": "248A",
+              "pid": "5B2F",
+              "dev_id": "M184",
+              "hid_interface": "VID_248A&PID_5B2F&MI_02"
+            }
+          ]
+        }
+      ]
+    },
+    "identityProtocol": {
+      "executable": "apps/ajazz-aj159-aj159p-dual/app/AJAZZ Driver (X).exe",
+      "sha256": "aaa76f4b0ef0f09ca43b3e4990d087223ffcc8d66987ebf2a5eca59a6b697d46",
+      "setFeatureSymbolResolution": "VA0x44d35e..0x44d36b resolves HidD_SetFeature into global0x589618",
+      "identityRequestFunction": "VA0x44b250",
+      "setFeatureTransport": "VA0x44dc30 passes 33 bytes to HidD_SetFeature",
+      "nativeFullRequest": "0C 01 20 00 sequence [28 zero bytes]; sequence increments modulo255",
+      "responseTransport": "VA0x44b2f3..0x44b304 invokes DeviceIoControl0xB0192 with33-byte input/output",
+      "identityBytes": "full response offsets8..11 converted to four-character dev_id at VA0x44c187..0x44c1af; matched with VID/PID at0x44c222",
+      "readiness": "response byte8>0; initial16ms wait, max2 reads separated16ms; enumeration retries identity after100ms",
+      "limitations": [
+        "Source contains shared VID/PID and variant-specific dev_id.",
+        "Exact settings packet semantics, report descriptor and preservation requirements remain unverified.",
+        "One source AJ179 M603 receiver route uses vid249A with hid_interface VID248A; preserve as source inconsistency."
+      ]
+    },
+    "readyForProduction": false
+  },
+  "redragon": {
+    "m995Pro": {
+      "title": "Redragon M995-PRO",
+      "configPath": "apps/redragon-m995-pro/app/Cfg.ini",
+      "vendorId": 9639,
+      "productIds": [
+        64123,
+        64124
+      ],
+      "configIdentity": {
+        "CID": 51,
+        "MID": 6,
+        "Sensor": "0x3395"
+      },
+      "defaultDpi": [
+        1000,
+        2000,
+        4000,
+        8000,
+        26000
+      ],
+      "defaultDpiIsNotWireEncoding": true,
+      "blocker": "native command/response framing and bit preservation need further disassembly"
+    },
+    "m995Wired": {
+      "path": "apps/redragon-m995-wired/app/RDCfg.exe",
+      "backend": "Qt5 / HIDApi.dll / HidDevice.dll",
+      "shippedConfig": {
+        "declaredProductName": "G881-B",
+        "vendorId": 1241,
+        "productId": 64625,
+        "usagePage": 65440,
+        "usage": 1,
+        "releaseMin": 256,
+        "releaseMax": 511
+      },
+      "blocker": "package is official M995 Wired but shipped VID/PID config names G881-B; not enough to assert exact M995 runtime mapping"
+    }
+  },
+  "delux": {
+    "m900se": {
+      "backend": "native DuiLib + HIDAPI, 5 mouse UI branches",
+      "application": "apps/delux-m900se/app/Mouse.exe",
+      "blocker": "requires native enumeration/constructor cross-reference to map exact M900SE branch and settings frames"
+    },
+    "m900pro8k": {
+      "backend": "native DuiLib + HIDAPI, 24 mouse UI branches",
+      "application": "apps/delux-m900pro-8k/app/DELUX.exe",
+      "blocker": "1D57/FA60/FA65 strings and per-model DLLs are not sufficient for exact M900PRO 8K identity; no promotion"
+    }
+  },
+  "acquisitionNotes": [
+    "Initial7z could not decompress RAR5 members; unar then successfully extracted both Redragon archives before Inno extraction.",
+    "AJAZZ config.xml has unescaped ampersands; lexical attribute extraction preserves source values.",
+    "Inno setup-format version is not the application version.",
+    "Online Attack Shark now includes21 models vs11 in downloaded Electron; online and packaged profile layouts differ."
+  ]
+}

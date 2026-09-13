@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "brand": "Razer",
+  "interpretation": "Static symbol candidates and literal locations only; names do not prove reachable device operations or supported hardware.",
+  "files": [
+    {
+      "url": "https://synapse.razer.com/dashboard/",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/a8472a235f09-index.html",
+      "sha256": "de019590a1c54efd34a9bce42e657f7be0fbb8aa456a847137dd521e414c7bd7",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "CopyButton",
+          "byteOffset": 1765
+        },
+        {
+          "name": "UserProfileMenu",
+          "byteOffset": 2984
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/entry-main.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/fe45ec20bee3-entry-main.js",
+      "sha256": "153eb3d51f09f496b462ad3c831da00826994a1d85a66955300f51f23b7310b3",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "UserProfileMenu",
+          "byteOffset": 2164
+        },
+        {
+          "name": "CopyButton",
+          "byteOffset": 2309
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/vendor-BBP0Hmo-.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/121e728e90e4-vendor-BBP0Hmo-.js",
+      "sha256": "06df65b1068146f40b7f77f5e1db39078539b57cd2eb1b32b3d87db3022c9287",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "colorProfile",
+          "byteOffset": 114274
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/comp-AddDeviceTile.tsx-BC42gb90.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/9a353480ad0e-comp-AddDeviceTile.tsx-BC42gb90.js",
+      "sha256": "d90dc41628df2a4455dbe97b69b8620524469bd88e62710adb5137c826908cad",
+      "hidCallSites": [
+        {
+          "name": "getDevices",
+          "byteOffset": 8593
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 8784
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 34030
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 34071
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "NoCharge_BatteryFull",
+          "byteOffset": 2048
+        },
+        {
+          "name": "activeProfileName",
+          "byteOffset": 3418
+        },
+        {
+          "name": "_deviceProfiles",
+          "byteOffset": 5052
+        },
+        {
+          "name": "freezeProfiles",
+          "byteOffset": 5666
+        },
+        {
+          "name": "attachProfilesAccessor",
+          "byteOffset": 7333
+        },
+        {
+          "name": "_deviceProfiles",
+          "byteOffset": 7502
+        },
+        {
+          "name": "attachProfilesAccessor",
+          "byteOffset": 7749
+        },
+        {
+          "name": "_deviceProfiles",
+          "byteOffset": 7845
+        },
+        {
+          "name": "_deviceProfiles",
+          "byteOffset": 7874
+        },
+        {
+          "name": "_deviceProfiles",
+          "byteOffset": 9355
+        },
+        {
+          "name": "updateDeviceProfiles",
+          "byteOffset": 9624
+        },
+        {
+          "name": "_deviceProfiles",
+          "byteOffset": 9852
+        },
+        {
+          "name": "freezeProfiles",
+          "byteOffset": 9879
+        },
+        {
+          "name": "setDeviceBatteryState",
+          "byteOffset": 32716
+        },
+        {
+          "name": "setDeviceBatteryState",
+          "byteOffset": 33127
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/comp-DeviceTile.tsx-BHYAHuM4.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/d146c92cef94-comp-DeviceTile.tsx-BHYAHuM4.js",
+      "sha256": "70000e8d8e0b3502553f3fe786b9fe6ca1ab7ee15d9d8b5710d4796f4fcf67d2",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "activeProfileName",
+          "byteOffset": 10196
+        },
+        {
+          "name": "activeProfileName",
+          "byteOffset": 10217
+        },
+        {
+          "name": "activeProfileName",
+          "byteOffset": 10246
+        },
+        {
+          "name": "activeProfileName",
+          "byteOffset": 10306
+        },
+        {
+          "name": "activeProfileName",
+          "byteOffset": 10361
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/comp-CopyButton.tsx-D3GUxmc5.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/4ec15ec14de5-comp-CopyButton.tsx-D3GUxmc5.js",
+      "sha256": "c8579c3beba027fb9a9fddf39c2fac98ab2f6e9feb222aee3fca83509a95fab4",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "CopyButton",
+          "byteOffset": 1528
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/comp-DeviceTileTournamentMode.tsx-BnzkYFwG.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/da2a1a8d70f3-comp-DeviceTileTournamentMode.tsx-BnzkYFwG.js",
+      "sha256": "611a4cc86139212bba42ac51425cde08852c6c2d44d05ca2ce6cab0dbe6fc349",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "CopyButton",
+          "byteOffset": 284
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/page-UserProfileMenu.tsx-D-GxBTCB.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/bcaf810e07cf-page-UserProfileMenu.tsx-D-GxBTCB.js",
+      "sha256": "bd74a641ebe2ec09301086e4c981b10eb73fe9e730e2a6cbb8b6cf24ee993e75",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "UserProfileMenu",
+          "byteOffset": 3484
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/comp-NavigationBar.tsx-Cc6J__wF.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/eda43aa11696-comp-NavigationBar.tsx-Cc6J__wF.js",
+      "sha256": "5e0fb0c644ed6c0a4b613ef8b8ba895e1835796e8d5b0f47e161872087e0fd33",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "UserProfileMenu",
+          "byteOffset": 331
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/chunks/page-Layout.tsx-Cn5Wfqf6.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/012a6d5dd7b5-page-Layout.tsx-Cn5Wfqf6.js",
+      "sha256": "4796b5a781d4a7368d52a8f139e3bbd1a9dc17026bccfac48a40eb94801cca1c",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "hasBattery",
+          "byteOffset": 2506
+        },
+        {
+          "name": "hasBattery",
+          "byteOffset": 2539
+        },
+        {
+          "name": "hasBattery",
+          "byteOffset": 2561
+        },
+        {
+          "name": "updateDeviceProfiles",
+          "byteOffset": 3104
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://synapse.razer.com/dashboard/sw.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/razer/eb26b70035c8-sw.js",
+      "sha256": "1cee93963e811bee845200f450e8fbc8dbfc9b6a2890f0f14d69d18e857f187c",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "CopyButton",
+          "byteOffset": 23869
+        },
+        {
+          "name": "UserProfileMenu",
+          "byteOffset": 27316
+        }
+      ],
+      "numericIdentityLiterals": []
+    }
+  ]
+}

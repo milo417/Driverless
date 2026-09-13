@@ -1,0 +1,5101 @@
+{
+  "schemaVersion": 1,
+  "brand": "EWEADN",
+  "interpretation": "Static symbol candidates and literal locations only; names do not prove reachable device operations or supported hardware.",
+  "files": [
+    {
+      "url": "https://hub.eweadn.cn/assets/index-DYNLTg1s.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/eweadn/befb12e044d6-index-DYNLTg1s.js",
+      "sha256": "233e00b497e0515cd04b137a8a9acd46735f016565e7ed7f594ec23d37b33d7d",
+      "hidCallSites": [
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1676156
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1676226
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1677022
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1677074
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1677453
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1677588
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1677774
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1677826
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1678276
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1678346
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1681444
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1681496
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1681620
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1681851
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1685379
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1685700
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1685763
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1687496
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1720056
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1720112
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1720267
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1720394
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1721693
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1722408
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1722491
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 1722677
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1722762
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 1722945
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1725310
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1734131
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1734270
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1734457
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1734613
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1734734
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1739145
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1740307
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1745365
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1747515
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1750727
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1774231
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1774527
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1774612
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1774678
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1789887
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1790246
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1792492
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1792716
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1862440
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1862813
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 96956
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 156499
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 157716
+        },
+        {
+          "name": "AButtonGroup",
+          "byteOffset": 427828
+        },
+        {
+          "name": "AButton",
+          "byteOffset": 428502
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 428656
+        },
+        {
+          "name": "ADropdownButton",
+          "byteOffset": 440107
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 441670
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 441683
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 441733
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 441747
+        },
+        {
+          "name": "needConfirmButton",
+          "byteOffset": 530718
+        },
+        {
+          "name": "needConfirmButton",
+          "byteOffset": 535430
+        },
+        {
+          "name": "needConfirmButton",
+          "byteOffset": 558037
+        },
+        {
+          "name": "radioButtonBg",
+          "byteOffset": 564061
+        },
+        {
+          "name": "radioButtonColor",
+          "byteOffset": 566402
+        },
+        {
+          "name": "radioButtonPaddingHorizontal",
+          "byteOffset": 566530
+        },
+        {
+          "name": "radioButtonBg",
+          "byteOffset": 566572
+        },
+        {
+          "name": "radioButtonCheckedBg",
+          "byteOffset": 566718
+        },
+        {
+          "name": "radioButtonHoverColor",
+          "byteOffset": 566741
+        },
+        {
+          "name": "radioButtonActiveColor",
+          "byteOffset": 566765
+        },
+        {
+          "name": "radioDisabledButtonCheckedColor",
+          "byteOffset": 566862
+        },
+        {
+          "name": "radioDisabledButtonCheckedBg",
+          "byteOffset": 566896
+        },
+        {
+          "name": "radioButtonFocusShadow",
+          "byteOffset": 569636
+        },
+        {
+          "name": "radioButtonBg",
+          "byteOffset": 569780
+        },
+        {
+          "name": "radioButtonCheckedBg",
+          "byteOffset": 569796
+        },
+        {
+          "name": "radioButtonColor",
+          "byteOffset": 569819
+        },
+        {
+          "name": "radioButtonHoverColor",
+          "byteOffset": 569838
+        },
+        {
+          "name": "radioButtonActiveColor",
+          "byteOffset": 569862
+        },
+        {
+          "name": "radioButtonPaddingHorizontal",
+          "byteOffset": 569887
+        },
+        {
+          "name": "radioDisabledButtonCheckedBg",
+          "byteOffset": 569918
+        },
+        {
+          "name": "radioDisabledButtonCheckedColor",
+          "byteOffset": 569949
+        },
+        {
+          "name": "ARadioButton",
+          "byteOffset": 573331
+        },
+        {
+          "name": "AddButton",
+          "byteOffset": 617477
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 655414
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 655613
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 656024
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 657587
+        },
+        {
+          "name": "ASkeletonButton",
+          "byteOffset": 659707
+        },
+        {
+          "name": "notificationCloseButtonSize",
+          "byteOffset": 835369
+        },
+        {
+          "name": "notificationCloseButtonSize",
+          "byteOffset": 835406
+        },
+        {
+          "name": "notificationCloseButtonSize",
+          "byteOffset": 836165
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 844991
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 845042
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 846615
+        },
+        {
+          "name": "AFloatButtonContent",
+          "byteOffset": 894935
+        },
+        {
+          "name": "floatButtonGroupContext",
+          "byteOffset": 895375
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 895520
+        },
+        {
+          "name": "antFloatButtonMoveDownIn",
+          "byteOffset": 895609
+        },
+        {
+          "name": "antFloatButtonMoveDownOut",
+          "byteOffset": 895799
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 896249
+        },
+        {
+          "name": "floatButtonBodyPadding",
+          "byteOffset": 896324
+        },
+        {
+          "name": "floatButtonInsetInlineEnd",
+          "byteOffset": 896518
+        },
+        {
+          "name": "floatButtonInsetBlockEnd",
+          "byteOffset": 896560
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 897590
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 897619
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 897807
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 897836
+        },
+        {
+          "name": "floatButtonBodyPadding",
+          "byteOffset": 897914
+        },
+        {
+          "name": "floatButtonIconSize",
+          "byteOffset": 897939
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 897961
+        },
+        {
+          "name": "floatButtonInsetInlineEnd",
+          "byteOffset": 898231
+        },
+        {
+          "name": "floatButtonInsetBlockEnd",
+          "byteOffset": 898273
+        },
+        {
+          "name": "floatButtonBackgroundColor",
+          "byteOffset": 899320
+        },
+        {
+          "name": "floatButtonBackgroundColor",
+          "byteOffset": 899433
+        },
+        {
+          "name": "FloatButton",
+          "byteOffset": 900153
+        },
+        {
+          "name": "floatButtonBackgroundColor",
+          "byteOffset": 900345
+        },
+        {
+          "name": "floatButtonColor",
+          "byteOffset": 900374
+        },
+        {
+          "name": "floatButtonHoverBackgroundColor",
+          "byteOffset": 900393
+        },
+        {
+          "name": "floatButtonFontSize",
+          "byteOffset": 900427
+        },
+        {
+          "name": "floatButtonIconSize",
+          "byteOffset": 900449
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 900475
+        },
+        {
+          "name": "floatButtonInsetBlockEnd",
+          "byteOffset": 900493
+        },
+        {
+          "name": "floatButtonInsetInlineEnd",
+          "byteOffset": 900520
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 900548
+        },
+        {
+          "name": "floatButtonBodyPadding",
+          "byteOffset": 900574
+        },
+        {
+          "name": "AFloatButton",
+          "byteOffset": 901099
+        },
+        {
+          "name": "AFloatButtonGroup",
+          "byteOffset": 902053
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 917845
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 918884
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 918906
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 919212
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 919347
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 919644
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 1008107
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 1008317
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 1008930
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 1016029
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 1020074
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 1059393
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 1059412
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 1060458
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 1060562
+        },
+        {
+          "name": "ActionButton",
+          "byteOffset": 1061807
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 1063001
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 1063017
+        },
+        {
+          "name": "autoFocusButton",
+          "byteOffset": 1063121
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 1063528
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 1063544
+        },
+        {
+          "name": "autoFocusButton",
+          "byteOffset": 1064045
+        },
+        {
+          "name": "autoFocusButton",
+          "byteOffset": 1064073
+        },
+        {
+          "name": "TransButton",
+          "byteOffset": 1075601
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 1084226
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 1084245
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 1085312
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 1085328
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 1085694
+        },
+        {
+          "name": "okButton",
+          "byteOffset": 1085709
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1484175
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1484205
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1484448
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1484603
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1484880
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1484900
+        },
+        {
+          "name": "DropdownButton",
+          "byteOffset": 1495360
+        },
+        {
+          "name": "FloatButton",
+          "byteOffset": 1495396
+        },
+        {
+          "name": "FloatButtonGroup",
+          "byteOffset": 1495411
+        },
+        {
+          "name": "RadioButton",
+          "byteOffset": 1495921
+        },
+        {
+          "name": "SkeletonButton",
+          "byteOffset": 1496080
+        },
+        {
+          "name": "RESET_DPI",
+          "byteOffset": 1691014
+        },
+        {
+          "name": "GET_DPI",
+          "byteOffset": 1691357
+        },
+        {
+          "name": "ANOTHER_DPI",
+          "byteOffset": 1691384
+        },
+        {
+          "name": "handleDpiChange",
+          "byteOffset": 1700821
+        },
+        {
+          "name": "handleProfileChange",
+          "byteOffset": 1700888
+        },
+        {
+          "name": "handleBatteryChange",
+          "byteOffset": 1700953
+        },
+        {
+          "name": "currentDpiProfile",
+          "byteOffset": 1701202
+        },
+        {
+          "name": "maxDpi",
+          "byteOffset": 1702379
+        },
+        {
+          "name": "maxProfile",
+          "byteOffset": 1702466
+        },
+        {
+          "name": "currentProfile",
+          "byteOffset": 1702479
+        },
+        {
+          "name": "encodeSetMacroOfMouseKey",
+          "byteOffset": 1703736
+        },
+        {
+          "name": "currentDpiProfile",
+          "byteOffset": 1706564
+        },
+        {
+          "name": "maxDpiProfile",
+          "byteOffset": 1706584
+        },
+        {
+          "name": "currentProfile",
+          "byteOffset": 1706792
+        },
+        {
+          "name": "encodeSetDPI",
+          "byteOffset": 1707265
+        },
+        {
+          "name": "encodeResetDpi",
+          "byteOffset": 1707792
+        },
+        {
+          "name": "encodeBatchMacroCRCSUM",
+          "byteOffset": 1708000
+        },
+        {
+          "name": "encodeGetDPI",
+          "byteOffset": 1708070
+        },
+        {
+          "name": "encodeSetMouseKeyWithMacro",
+          "byteOffset": 1708269
+        },
+        {
+          "name": "handleBatteryChange",
+          "byteOffset": 1708298
+        },
+        {
+          "name": "generateDPIVal",
+          "byteOffset": 1708320
+        },
+        {
+          "name": "encodeReportRate",
+          "byteOffset": 1708661
+        },
+        {
+          "name": "handleProfileChange",
+          "byteOffset": 1708770
+        },
+        {
+          "name": "handleDpiChange",
+          "byteOffset": 1708800
+        },
+        {
+          "name": "RESET_DPI",
+          "byteOffset": 1709040
+        },
+        {
+          "name": "encodeMacroData",
+          "byteOffset": 1709286
+        },
+        {
+          "name": "GET_DPI",
+          "byteOffset": 1709534
+        },
+        {
+          "name": "encodeSetDPI",
+          "byteOffset": 1710124
+        },
+        {
+          "name": "generateDPIVal",
+          "byteOffset": 1710153
+        },
+        {
+          "name": "encodeSetAnotherDPI",
+          "byteOffset": 1710170
+        },
+        {
+          "name": "ANOTHER_DPI",
+          "byteOffset": 1711017
+        },
+        {
+          "name": "onChangeDpi",
+          "byteOffset": 1726581
+        },
+        {
+          "name": "parseBatteryStatus",
+          "byteOffset": 1728280
+        },
+        {
+          "name": "parseBatteryStatus",
+          "byteOffset": 1729077
+        },
+        {
+          "name": "isLowBattery",
+          "byteOffset": 1729258
+        },
+        {
+          "name": "setKeyboardMacro",
+          "byteOffset": 1733039
+        },
+        {
+          "name": "getBatteryStatus",
+          "byteOffset": 1733434
+        },
+        {
+          "name": "isLowBattery",
+          "byteOffset": 1733720
+        },
+        {
+          "name": "maxDpiStage",
+          "byteOffset": 1735898
+        },
+        {
+          "name": "CurrentDPI",
+          "byteOffset": 1735912
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1737299
+        },
+        {
+          "name": "supportChangeProfile",
+          "byteOffset": 1737439
+        },
+        {
+          "name": "maxDpiStage",
+          "byteOffset": 1737532
+        },
+        {
+          "name": "currentDpi",
+          "byteOffset": 1737546
+        },
+        {
+          "name": "importingProfile",
+          "byteOffset": 1738563
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1742822
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1742875
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1742928
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1742965
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1743002
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1743041
+        },
+        {
+          "name": "CurrentDPI",
+          "byteOffset": 1743884
+        },
+        {
+          "name": "supportChangeProfile",
+          "byteOffset": 1744559
+        },
+        {
+          "name": "supportChangeProfile",
+          "byteOffset": 1745120
+        },
+        {
+          "name": "updateMouseDpi",
+          "byteOffset": 1752016
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1752184
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1752226
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1752274
+        },
+        {
+          "name": "maxDpiStage",
+          "byteOffset": 1752366
+        },
+        {
+          "name": "maxDpiStage",
+          "byteOffset": 1752384
+        },
+        {
+          "name": "currentDpi",
+          "byteOffset": 1752409
+        },
+        {
+          "name": "CurrentDPI",
+          "byteOffset": 1752426
+        },
+        {
+          "name": "maxDpiStage",
+          "byteOffset": 1754830
+        },
+        {
+          "name": "CurrentDPI",
+          "byteOffset": 1754912
+        },
+        {
+          "name": "currentDpi",
+          "byteOffset": 1754938
+        },
+        {
+          "name": "CurrentDPI",
+          "byteOffset": 1754986
+        },
+        {
+          "name": "Set_MS_DPIValue",
+          "byteOffset": 1755601
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1763256
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1763298
+        },
+        {
+          "name": "maxReportRate",
+          "byteOffset": 1763346
+        },
+        {
+          "name": "importingProfile",
+          "byteOffset": 1768803
+        },
+        {
+          "name": "importingProfile",
+          "byteOffset": 1770844
+        },
+        {
+          "name": "Set_MS_MacroName",
+          "byteOffset": 1771200
+        },
+        {
+          "name": "Set_MS_MacroContext",
+          "byteOffset": 1771221
+        },
+        {
+          "name": "Set_MS_Macro",
+          "byteOffset": 1771245
+        },
+        {
+          "name": "Restore_MS_Macro",
+          "byteOffset": 1771262
+        },
+        {
+          "name": "Set_MS_ReportRate",
+          "byteOffset": 1771283
+        },
+        {
+          "name": "Set_MS_MaxDPI",
+          "byteOffset": 1771305
+        },
+        {
+          "name": "Set_MS_CurrentDPI",
+          "byteOffset": 1771323
+        },
+        {
+          "name": "Set_MS_DPIValue",
+          "byteOffset": 1771345
+        },
+        {
+          "name": "Set_MS_DPIColor",
+          "byteOffset": 1771365
+        },
+        {
+          "name": "Set_MS_DPILightMode",
+          "byteOffset": 1771534
+        },
+        {
+          "name": "Set_MS_DPILightBrightness",
+          "byteOffset": 1771558
+        },
+        {
+          "name": "Set_MS_DPILightSpeed",
+          "byteOffset": 1771588
+        },
+        {
+          "name": "Set_MS_DPILightOff",
+          "byteOffset": 1771613
+        },
+        {
+          "name": "Set_KB_ReportRate",
+          "byteOffset": 1772235
+        },
+        {
+          "name": "Set_KB_Macro",
+          "byteOffset": 1772505
+        },
+        {
+          "name": "Restore_KB_Macro",
+          "byteOffset": 1772521
+        },
+        {
+          "name": "Import_KB_Profile",
+          "byteOffset": 1772542
+        },
+        {
+          "name": "Get_Device_Battery",
+          "byteOffset": 1772615
+        },
+        {
+          "name": "Set_Device_Profile",
+          "byteOffset": 1772782
+        },
+        {
+          "name": "Index_To_DPILightBrightness",
+          "byteOffset": 1772832
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://new-hub.eweadn.cn/main.826fe5253f9685b61a5c.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/eweadn/6de7230384d3-main.826fe5253f9685b61a5c.js",
+      "sha256": "8fd0fcc3ec6463688170003cf1aca739b83070cd9b901d714c5ca0a818bceb8e",
+      "hidCallSites": [
+        {
+          "name": "sendReport",
+          "byteOffset": 81202
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 88950
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 162439
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 167924
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 210139
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 210768
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 249280
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 422424
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 422999
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 447337
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 460513
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 469060
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 469391
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 470449
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 472415
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 488815
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 489446
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 490242
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 492346
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 525861
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 564068
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 564117
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 564749
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 564942
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 565000
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 588010
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 592827
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 593022
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 593895
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 594557
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 594698
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 596182
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 597198
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 597321
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 597894
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 598226
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 608970
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 622250
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 622329
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 622740
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 624659
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 624744
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 625164
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 625822
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 625893
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 626337
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 626408
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 626848
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 626919
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 627350
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 627421
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 627958
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 628029
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 847188
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 847388
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 847455
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 847743
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 847776
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 847859
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 847886
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 848782
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 851041
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 851086
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 851155
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 851224
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 851368
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 851612
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 851678
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 852702
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 858775
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 859848
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 872943
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 877761
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 877797
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 966806
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 967006
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 967073
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 967360
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 967393
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 967476
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 967503
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 968399
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 970664
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 970709
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 970778
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 970847
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 970991
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 971235
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 971301
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 972325
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 1032944
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1033299
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1033348
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 1033433
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1034712
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1053263
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1053386
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1053405
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 1053444
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1056933
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 1056969
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "generateMacroKeycode",
+          "byteOffset": 65298
+        },
+        {
+          "name": "buildMacroCommands",
+          "byteOffset": 66707
+        },
+        {
+          "name": "decodeMacroKeycode",
+          "byteOffset": 109633
+        },
+        {
+          "name": "setMacros",
+          "byteOffset": 109787
+        },
+        {
+          "name": "buildMacroCommands",
+          "byteOffset": 109851
+        },
+        {
+          "name": "getMacroHeaderLength",
+          "byteOffset": 109879
+        },
+        {
+          "name": "isMacroKeycode",
+          "byteOffset": 109925
+        },
+        {
+          "name": "getMacroHeaders",
+          "byteOffset": 109981
+        },
+        {
+          "name": "getMacroMaxStorageSize",
+          "byteOffset": 110121
+        },
+        {
+          "name": "encodeMacroKeycode",
+          "byteOffset": 110175
+        },
+        {
+          "name": "getMacros",
+          "byteOffset": 110243
+        },
+        {
+          "name": "IMacroService",
+          "byteOffset": 110401
+        },
+        {
+          "name": "buildMacroCommands",
+          "byteOffset": 112747
+        },
+        {
+          "name": "getProfile",
+          "byteOffset": 141364
+        },
+        {
+          "name": "setProfileName",
+          "byteOffset": 142430
+        },
+        {
+          "name": "getProfileName",
+          "byteOffset": 142457
+        },
+        {
+          "name": "changeProfile",
+          "byteOffset": 142595
+        },
+        {
+          "name": "getProfileNames",
+          "byteOffset": 142627
+        },
+        {
+          "name": "getPollingRate",
+          "byteOffset": 147190
+        },
+        {
+          "name": "setPollingRate",
+          "byteOffset": 148486
+        },
+        {
+          "name": "getBatteryStatus",
+          "byteOffset": 150856
+        },
+        {
+          "name": "getProfile",
+          "byteOffset": 172696
+        },
+        {
+          "name": "getLcdProfile",
+          "byteOffset": 172824
+        },
+        {
+          "name": "getProfileLength",
+          "byteOffset": 173442
+        },
+        {
+          "name": "_getProfile",
+          "byteOffset": 173902
+        },
+        {
+          "name": "getProfileLength",
+          "byteOffset": 177256
+        },
+        {
+          "name": "_getProfile",
+          "byteOffset": 178078
+        },
+        {
+          "name": "_getProfile",
+          "byteOffset": 178137
+        },
+        {
+          "name": "setPollingRate",
+          "byteOffset": 214663
+        },
+        {
+          "name": "getBatteryStatus",
+          "byteOffset": 214752
+        },
+        {
+          "name": "getPollingRate",
+          "byteOffset": 215080
+        },
+        {
+          "name": "maxPollingRate",
+          "byteOffset": 217844
+        },
+        {
+          "name": "FloatButton",
+          "byteOffset": 297517
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 326535
+        },
+        {
+          "name": "floatButton",
+          "byteOffset": 327442
+        },
+        {
+          "name": "floatButtonGroup",
+          "byteOffset": 327457
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 328479
+        },
+        {
+          "name": "floatButton",
+          "byteOffset": 329309
+        },
+        {
+          "name": "floatButtonGroup",
+          "byteOffset": 329324
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 367012
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 367030
+        },
+        {
+          "name": "parseKeyboardProfile",
+          "byteOffset": 421881
+        },
+        {
+          "name": "getKeyBoardMacroKeySpace",
+          "byteOffset": 422023
+        },
+        {
+          "name": "getKeyBoardMacroKeyList",
+          "byteOffset": 422772
+        },
+        {
+          "name": "getKeyBoardMacroIndex",
+          "byteOffset": 422856
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 423039
+        },
+        {
+          "name": "setKeyBoardMacroKey",
+          "byteOffset": 423347
+        },
+        {
+          "name": "lightColorProfilelightColorProfile",
+          "byteOffset": 423439
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 424425
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 424447
+        },
+        {
+          "name": "deleteKeyBoardMacroKey",
+          "byteOffset": 424522
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 424608
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 426463
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 434834
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 436458
+        },
+        {
+          "name": "setKeyBoardMacroIndependent",
+          "byteOffset": 441545
+        },
+        {
+          "name": "getKeyBoardMacroKeySpace",
+          "byteOffset": 441664
+        },
+        {
+          "name": "setMacroIndependentKey",
+          "byteOffset": 445067
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 448930
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 460328
+        },
+        {
+          "name": "setKeyBoardMacroIndependent",
+          "byteOffset": 460376
+        },
+        {
+          "name": "getKeyBoardMacroIndex",
+          "byteOffset": 460463
+        },
+        {
+          "name": "setKeyBoardMacroKey",
+          "byteOffset": 460947
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 461032
+        },
+        {
+          "name": "setMacroIndependentKey",
+          "byteOffset": 461300
+        },
+        {
+          "name": "parseKeyboardProfile",
+          "byteOffset": 461624
+        },
+        {
+          "name": "getKeyBoardMacroKeyList",
+          "byteOffset": 461704
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 463045
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 465567
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 466010
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 470241
+        },
+        {
+          "name": "setKeyBoardMacroKey",
+          "byteOffset": 470479
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 470525
+        },
+        {
+          "name": "getKeyBoardMacroKeyList",
+          "byteOffset": 470668
+        },
+        {
+          "name": "getKeyBoardMacroKeySpace",
+          "byteOffset": 470794
+        },
+        {
+          "name": "setKeyBoardMacroIndependent",
+          "byteOffset": 471247
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 471457
+        },
+        {
+          "name": "parseKeyboardProfile",
+          "byteOffset": 472196
+        },
+        {
+          "name": "deleteKeyBoardMacroKey",
+          "byteOffset": 472364
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 472445
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 472467
+        },
+        {
+          "name": "parseKeyboardProfile",
+          "byteOffset": 473905
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 473976
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 474970
+        },
+        {
+          "name": "getKeyBoardMacroIndex",
+          "byteOffset": 476856
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 477103
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 478041
+        },
+        {
+          "name": "getKeyBoardMacroKeySpace",
+          "byteOffset": 478843
+        },
+        {
+          "name": "setMacroIndependentKey",
+          "byteOffset": 486670
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 492244
+        },
+        {
+          "name": "setKeyBoardMacroIndependent",
+          "byteOffset": 492446
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 492476
+        },
+        {
+          "name": "getKeyBoardMacroKeyList",
+          "byteOffset": 492860
+        },
+        {
+          "name": "getKeyBoardMacroKeySpace",
+          "byteOffset": 493596
+        },
+        {
+          "name": "parseKeyboardProfile",
+          "byteOffset": 493680
+        },
+        {
+          "name": "setMacroIndependentKey",
+          "byteOffset": 493997
+        },
+        {
+          "name": "deleteKeyBoardMacroKey",
+          "byteOffset": 494228
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 494576
+        },
+        {
+          "name": "setKeyBoardMacroKey",
+          "byteOffset": 494598
+        },
+        {
+          "name": "getKeyBoardMacroIndex",
+          "byteOffset": 508126
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 508347
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 509317
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 510572
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 515216
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 520915
+        },
+        {
+          "name": "getKeyBoardMacroKeyList",
+          "byteOffset": 525095
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 525619
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 525703
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 525730
+        },
+        {
+          "name": "getKeyBoardMacroKeySpace",
+          "byteOffset": 525940
+        },
+        {
+          "name": "parseKeyboardProfile",
+          "byteOffset": 526863
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 527063
+        },
+        {
+          "name": "setMacroIndependentKey",
+          "byteOffset": 527115
+        },
+        {
+          "name": "deleteKeyBoardMacroKey",
+          "byteOffset": 527325
+        },
+        {
+          "name": "setKeyBoardMacroIndependent",
+          "byteOffset": 528181
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 530229
+        },
+        {
+          "name": "getKeyboardProfile",
+          "byteOffset": 530499
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 545266
+        },
+        {
+          "name": "parseKeyboardMacroKey",
+          "byteOffset": 545467
+        },
+        {
+          "name": "getKeyBoardMacroIndex",
+          "byteOffset": 545743
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 545972
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 548157
+        },
+        {
+          "name": "setKeyBoardMacroKey",
+          "byteOffset": 548241
+        },
+        {
+          "name": "getKeyBoardMacroNameList",
+          "byteOffset": 548289
+        },
+        {
+          "name": "getKeyBoardMacroKey",
+          "byteOffset": 553161
+        },
+        {
+          "name": "getMacroData",
+          "byteOffset": 616903
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 617742
+        },
+        {
+          "name": "HighPollingRateReset",
+          "byteOffset": 676129
+        },
+        {
+          "name": "HighPollingRateReset",
+          "byteOffset": 676155
+        },
+        {
+          "name": "GetMacroMode",
+          "byteOffset": 682871
+        },
+        {
+          "name": "GetMacroMode",
+          "byteOffset": 682888
+        },
+        {
+          "name": "SetMacroMode",
+          "byteOffset": 682906
+        },
+        {
+          "name": "SetMacroMode",
+          "byteOffset": 682923
+        },
+        {
+          "name": "GetMacro",
+          "byteOffset": 682941
+        },
+        {
+          "name": "GetMacro",
+          "byteOffset": 682954
+        },
+        {
+          "name": "SetMacro",
+          "byteOffset": 682968
+        },
+        {
+          "name": "SetMacro",
+          "byteOffset": 682981
+        },
+        {
+          "name": "DeleteAllKeyMapping",
+          "byteOffset": 684716
+        },
+        {
+          "name": "DeleteAllKeyMapping",
+          "byteOffset": 684740
+        },
+        {
+          "name": "DeleteKeyMapping",
+          "byteOffset": 684765
+        },
+        {
+          "name": "DeleteKeyMapping",
+          "byteOffset": 684786
+        },
+        {
+          "name": "GetMacro",
+          "byteOffset": 723326
+        },
+        {
+          "name": "SetMacro",
+          "byteOffset": 723338
+        },
+        {
+          "name": "GetMacroMode",
+          "byteOffset": 723350
+        },
+        {
+          "name": "SetMacroMode",
+          "byteOffset": 723366
+        },
+        {
+          "name": "GFSMacroSpaceInfoGet",
+          "byteOffset": 735019
+        },
+        {
+          "name": "GFSMacroSpaceInfoGetResult",
+          "byteOffset": 735058
+        },
+        {
+          "name": "GFSHighPollingRateReset",
+          "byteOffset": 737958
+        },
+        {
+          "name": "HighPollingRateReset",
+          "byteOffset": 738024
+        },
+        {
+          "name": "GFSHighPollingRateResetResult",
+          "byteOffset": 738083
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 739930
+        },
+        {
+          "name": "getMacroData",
+          "byteOffset": 739981
+        },
+        {
+          "name": "setMacroMode",
+          "byteOffset": 740057
+        },
+        {
+          "name": "DeleteKeyMapping",
+          "byteOffset": 751094
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 829060
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 832985
+        },
+        {
+          "name": "setMacroMode",
+          "byteOffset": 833105
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 833255
+        },
+        {
+          "name": "getMacroSpaceInfo",
+          "byteOffset": 834915
+        },
+        {
+          "name": "GFSMacroSpaceInfoGet",
+          "byteOffset": 834978
+        },
+        {
+          "name": "GFSMacroSpaceInfoGetResult",
+          "byteOffset": 835007
+        },
+        {
+          "name": "highPollingRateReset",
+          "byteOffset": 837899
+        },
+        {
+          "name": "GFSHighPollingRateReset",
+          "byteOffset": 837965
+        },
+        {
+          "name": "GFSHighPollingRateResetResult",
+          "byteOffset": 837997
+        },
+        {
+          "name": "getMacroData",
+          "byteOffset": 844029
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 844130
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 844189
+        },
+        {
+          "name": "getMacroMode",
+          "byteOffset": 844234
+        },
+        {
+          "name": "setMacroMode",
+          "byteOffset": 844339
+        },
+        {
+          "name": "setMacroMode",
+          "byteOffset": 844398
+        },
+        {
+          "name": "getMacroSpaceInfo",
+          "byteOffset": 882072
+        },
+        {
+          "name": "getMacroSpaceInfo",
+          "byteOffset": 882128
+        },
+        {
+          "name": "highPollingRateReset",
+          "byteOffset": 884327
+        },
+        {
+          "name": "highPollingRateReset",
+          "byteOffset": 884386
+        },
+        {
+          "name": "getMacroMode",
+          "byteOffset": 885782
+        },
+        {
+          "name": "getMacroMode",
+          "byteOffset": 885825
+        },
+        {
+          "name": "setMacroMode",
+          "byteOffset": 885841
+        },
+        {
+          "name": "setMacroMode",
+          "byteOffset": 885884
+        },
+        {
+          "name": "getMacroData",
+          "byteOffset": 885900
+        },
+        {
+          "name": "getMacroData",
+          "byteOffset": 885943
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 885959
+        },
+        {
+          "name": "setMacroData",
+          "byteOffset": 886002
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 959824
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 961314
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 964646
+        },
+        {
+          "name": "Layout_MacroAddr",
+          "byteOffset": 978712
+        },
+        {
+          "name": "Layout_MacroAddr",
+          "byteOffset": 978734
+        },
+        {
+          "name": "Layout_MacroSize",
+          "byteOffset": 978756
+        },
+        {
+          "name": "Layout_MacroSize",
+          "byteOffset": 978778
+        },
+        {
+          "name": "Layout_MacroAddr",
+          "byteOffset": 1015781
+        },
+        {
+          "name": "Layout_MacroAddr",
+          "byteOffset": 1015803
+        },
+        {
+          "name": "Layout_MacroSize",
+          "byteOffset": 1015825
+        },
+        {
+          "name": "Layout_MacroSize",
+          "byteOffset": 1015847
+        },
+        {
+          "name": "cmdMacro",
+          "byteOffset": 1021363
+        },
+        {
+          "name": "modeMacro",
+          "byteOffset": 1021653
+        },
+        {
+          "name": "getModeMacro",
+          "byteOffset": 1021801
+        },
+        {
+          "name": "getMacro",
+          "byteOffset": 1041617
+        },
+        {
+          "name": "modeMacro",
+          "byteOffset": 1041640
+        },
+        {
+          "name": "getModeMacro",
+          "byteOffset": 1041712
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 1041753
+        },
+        {
+          "name": "cmdMacro",
+          "byteOffset": 1042017
+        },
+        {
+          "name": "cmdMacro",
+          "byteOffset": 1042099
+        },
+        {
+          "name": "modeMacro",
+          "byteOffset": 1042346
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 1060584
+        },
+        {
+          "name": "setMacro",
+          "byteOffset": 1060627
+        },
+        {
+          "name": "getMacro",
+          "byteOffset": 1060643
+        },
+        {
+          "name": "getMacro",
+          "byteOffset": 1060680
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 248148
+        },
+        {
+          "field": "productId",
+          "literal": "0",
+          "byteOffset": 248188
+        }
+      ]
+    },
+    {
+      "url": "https://new-hub.eweadn.cn/main.66d2c500cd8954e27056.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/eweadn/1da0c3964405-main.66d2c500cd8954e27056.js",
+      "sha256": "cf907070f22ab6544b30968411a0ea7cbd9ccc9950a7e0ff6885f9aa89ff4fd4",
+      "hidCallSites": [
+        {
+          "name": "requestDevice",
+          "byteOffset": 3209
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 3225
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 3258
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 3387
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 3408
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 3503
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 9471
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 88583
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 89147
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 90902
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 90989
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 91599
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92045
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92137
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92303
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92328
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92352
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92441
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 92465
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92551
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92708
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92778
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92802
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 92889
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "getMacros",
+          "byteOffset": 11271
+        },
+        {
+          "name": "getBattery",
+          "byteOffset": 17593
+        },
+        {
+          "name": "maxDpiStage",
+          "byteOffset": 23384
+        },
+        {
+          "name": "currentDpi",
+          "byteOffset": 23480
+        },
+        {
+          "name": "onboardProfile",
+          "byteOffset": 44731
+        },
+        {
+          "name": "mouseButtons",
+          "byteOffset": 50373
+        },
+        {
+          "name": "onboardProfile",
+          "byteOffset": 50452
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 54699
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 54740
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 54782
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 54902
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 54943
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 54985
+        },
+        {
+          "name": "encodeZhanliMacroSlot",
+          "byteOffset": 55541
+        },
+        {
+          "name": "clearButton",
+          "byteOffset": 253554
+        },
+        {
+          "name": "clearButton_KOkFy",
+          "byteOffset": 253572
+        },
+        {
+          "name": "clearButton",
+          "byteOffset": 253953
+        },
+        {
+          "name": "onboardProfileData",
+          "byteOffset": 262048
+        },
+        {
+          "name": "setProfile",
+          "byteOffset": 263575
+        },
+        {
+          "name": "setProfile",
+          "byteOffset": 263611
+        },
+        {
+          "name": "arrowButtons_e0_XR",
+          "byteOffset": 302907
+        },
+        {
+          "name": "showPolling",
+          "byteOffset": 397877
+        },
+        {
+          "name": "showPolling",
+          "byteOffset": 398138
+        },
+        {
+          "name": "showPolling",
+          "byteOffset": 398254
+        },
+        {
+          "name": "showPolling",
+          "byteOffset": 398370
+        },
+        {
+          "name": "showPolling",
+          "byteOffset": 401429
+        },
+        {
+          "name": "selectedButtonId",
+          "byteOffset": 405133
+        },
+        {
+          "name": "onButtonSelect",
+          "byteOffset": 405152
+        },
+        {
+          "name": "highlightedButtonIds",
+          "byteOffset": 405186
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 405479
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 405518
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 405558
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 409474
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 409527
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 409581
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 409737
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 409790
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 409844
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 415922
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 415961
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 416001
+        },
+        {
+          "name": "selectedButtonId",
+          "byteOffset": 417030
+        },
+        {
+          "name": "onButtonSelect",
+          "byteOffset": 417052
+        },
+        {
+          "name": "highlightedButtonIds",
+          "byteOffset": 417091
+        },
+        {
+          "name": "maxDpiValue",
+          "byteOffset": 417202
+        },
+        {
+          "name": "minDpiValue",
+          "byteOffset": 417221
+        },
+        {
+          "name": "colorButtonRef",
+          "byteOffset": 417413
+        },
+        {
+          "name": "deleteDpi",
+          "byteOffset": 418554
+        },
+        {
+          "name": "maxDpiValue",
+          "byteOffset": 419885
+        },
+        {
+          "name": "minDpiValue",
+          "byteOffset": 419899
+        },
+        {
+          "name": "colorButtonRef",
+          "byteOffset": 420061
+        },
+        {
+          "name": "deleteDpi",
+          "byteOffset": 421038
+        },
+        {
+          "name": "maxDpiValue",
+          "byteOffset": 427924
+        },
+        {
+          "name": "minDpiValue",
+          "byteOffset": 427938
+        },
+        {
+          "name": "colorButtonRef",
+          "byteOffset": 428103
+        },
+        {
+          "name": "maxDpiValue",
+          "byteOffset": 428224
+        },
+        {
+          "name": "minDpiValue",
+          "byteOffset": 428238
+        },
+        {
+          "name": "colorButtonRef",
+          "byteOffset": 428432
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 433783
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 433813
+        },
+        {
+          "name": "selectedButton",
+          "byteOffset": 436100
+        },
+        {
+          "name": "selectedButton",
+          "byteOffset": 436172
+        },
+        {
+          "name": "onReportRateChange",
+          "byteOffset": 436548
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 436569
+        },
+        {
+          "name": "fixedReportRateHz",
+          "byteOffset": 436587
+        },
+        {
+          "name": "setMacros",
+          "byteOffset": 438274
+        },
+        {
+          "name": "estimatedBatteryTime",
+          "byteOffset": 444177
+        },
+        {
+          "name": "onReportRateChange",
+          "byteOffset": 460540
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 460566
+        },
+        {
+          "name": "showClearButton",
+          "byteOffset": 490269
+        },
+        {
+          "name": "modeButton",
+          "byteOffset": 496307
+        },
+        {
+          "name": "modeButton_IUC2d",
+          "byteOffset": 496324
+        },
+        {
+          "name": "modeButtonActive",
+          "byteOffset": 496342
+        },
+        {
+          "name": "modeButtonActive_OuYeT",
+          "byteOffset": 496365
+        },
+        {
+          "name": "modeButton",
+          "byteOffset": 499793
+        },
+        {
+          "name": "modeButtonActive",
+          "byteOffset": 499820
+        },
+        {
+          "name": "modeButton",
+          "byteOffset": 499941
+        },
+        {
+          "name": "modeButtonActive",
+          "byteOffset": 499968
+        },
+        {
+          "name": "editButton",
+          "byteOffset": 501772
+        },
+        {
+          "name": "editButton_iyLIV",
+          "byteOffset": 501789
+        },
+        {
+          "name": "editButton",
+          "byteOffset": 505292
+        },
+        {
+          "name": "editButton",
+          "byteOffset": 506007
+        },
+        {
+          "name": "getBatteryStatus",
+          "byteOffset": 533757
+        },
+        {
+          "name": "getBatteryStatus",
+          "byteOffset": 533791
+        },
+        {
+          "name": "getBattery",
+          "byteOffset": 533889
+        },
+        {
+          "name": "beiyingMacroKeyData",
+          "byteOffset": 605748
+        },
+        {
+          "name": "beiyingMacroKeyData",
+          "byteOffset": 608957
+        },
+        {
+          "name": "hfdMacroKeyData",
+          "byteOffset": 674579
+        },
+        {
+          "name": "hfdMacroKeyData",
+          "byteOffset": 674693
+        },
+        {
+          "name": "hfdMacroKeyData",
+          "byteOffset": 674726
+        },
+        {
+          "name": "hfdMacroKeyData",
+          "byteOffset": 674756
+        },
+        {
+          "name": "hfdMacroKeyData",
+          "byteOffset": 675280
+        },
+        {
+          "name": "editProfile",
+          "byteOffset": 721265
+        },
+        {
+          "name": "shareSwitchProfileHint",
+          "byteOffset": 723631
+        },
+        {
+          "name": "setDynamicButton",
+          "byteOffset": 730711
+        },
+        {
+          "name": "downloadButton",
+          "byteOffset": 764670
+        },
+        {
+          "name": "updateButtonLabel",
+          "byteOffset": 766843
+        },
+        {
+          "name": "dpiButtons",
+          "byteOffset": 772852
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 773262
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 773489
+        },
+        {
+          "name": "mouseButtons",
+          "byteOffset": 773540
+        },
+        {
+          "name": "mustKeepLeftButton",
+          "byteOffset": 773623
+        },
+        {
+          "name": "onboardProfile",
+          "byteOffset": 773878
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 774638
+        },
+        {
+          "name": "scrollCannotBindProfileCycle",
+          "byteOffset": 774683
+        },
+        {
+          "name": "scrollCannotBindMacro",
+          "byteOffset": 774860
+        },
+        {
+          "name": "selectButton",
+          "byteOffset": 775090
+        },
+        {
+          "name": "addProfileFailed",
+          "byteOffset": 778734
+        },
+        {
+          "name": "customDpi",
+          "byteOffset": 778807
+        },
+        {
+          "name": "deleteDpi",
+          "byteOffset": 778865
+        },
+        {
+          "name": "effectiveDpi",
+          "byteOffset": 779693
+        },
+        {
+          "name": "g2seaWakeupButton",
+          "byteOffset": 787445
+        },
+        {
+          "name": "estimatedBatteryTime",
+          "byteOffset": 789849
+        },
+        {
+          "name": "setReportRateError",
+          "byteOffset": 790771
+        },
+        {
+          "name": "setReportRateFailed",
+          "byteOffset": 790840
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 792743
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 793133
+        },
+        {
+          "name": "selectButton",
+          "byteOffset": 793156
+        },
+        {
+          "name": "deviceKeyMap",
+          "byteOffset": 902494
+        },
+        {
+          "name": "deviceKeyMap",
+          "byteOffset": 903903
+        },
+        {
+          "name": "deviceKeyMap",
+          "byteOffset": 904420
+        },
+        {
+          "name": "deviceKeyMap",
+          "byteOffset": 904519
+        },
+        {
+          "name": "deviceKeyMap",
+          "byteOffset": 904632
+        },
+        {
+          "name": "getBattery",
+          "byteOffset": 928407
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1022274
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1023864
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1024078
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1024294
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1024514
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1024708
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1024926
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1025147
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1025368
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1025586
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1025804
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1026037
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1026270
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1026505
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1026740
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1026978
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1027216
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1027447
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1027678
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1027927
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1028176
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1028410
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1028644
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1028862
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1029080
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1029298
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1029516
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1029731
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1029946
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1030154
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1030362
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1030580
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1030798
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1031023
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1031248
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1031485
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1031722
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1031947
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1032172
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1032400
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1032628
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1032868
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1033108
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1033334
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1033571
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1033808
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1034034
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1034242
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1034450
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1034666
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1034882
+        },
+        {
+          "name": "maxReportRateHz",
+          "byteOffset": 1035121
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "productId",
+          "literal": "0",
+          "byteOffset": 6917
+        },
+        {
+          "field": "vendorId",
+          "literal": "0",
+          "byteOffset": 6963
+        },
+        {
+          "field": "productId",
+          "literal": "0",
+          "byteOffset": 7710
+        },
+        {
+          "field": "vendorId",
+          "literal": "0",
+          "byteOffset": 7756
+        },
+        {
+          "field": "vendorId",
+          "literal": "0",
+          "byteOffset": 545098
+        },
+        {
+          "field": "productId",
+          "literal": "0",
+          "byteOffset": 545109
+        },
+        {
+          "field": "vendorId",
+          "literal": "0",
+          "byteOffset": 545285
+        },
+        {
+          "field": "productId",
+          "literal": "0",
+          "byteOffset": 545296
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 879284
+        },
+        {
+          "field": "productId",
+          "literal": "441",
+          "byteOffset": 879298
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 879314
+        },
+        {
+          "field": "productId",
+          "literal": "563",
+          "byteOffset": 879328
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 899155
+        },
+        {
+          "field": "productId",
+          "literal": "32955",
+          "byteOffset": 899169
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 899218
+        },
+        {
+          "field": "productId",
+          "literal": "65273",
+          "byteOffset": 899232
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1000846
+        },
+        {
+          "field": "productId",
+          "literal": "7178",
+          "byteOffset": 1000860
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1000990
+        },
+        {
+          "field": "productId",
+          "literal": "7230",
+          "byteOffset": 1001004
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1001158
+        },
+        {
+          "field": "productId",
+          "literal": "7230",
+          "byteOffset": 1001172
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1001327
+        },
+        {
+          "field": "productId",
+          "literal": "7188",
+          "byteOffset": 1001341
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1001482
+        },
+        {
+          "field": "productId",
+          "literal": "7186",
+          "byteOffset": 1001496
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1001632
+        },
+        {
+          "field": "productId",
+          "literal": "7199",
+          "byteOffset": 1001646
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1001782
+        },
+        {
+          "field": "productId",
+          "literal": "7211",
+          "byteOffset": 1001796
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1001942
+        },
+        {
+          "field": "productId",
+          "literal": "7211",
+          "byteOffset": 1001956
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1002102
+        },
+        {
+          "field": "productId",
+          "literal": "7228",
+          "byteOffset": 1002116
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1002251
+        },
+        {
+          "field": "productId",
+          "literal": "7194",
+          "byteOffset": 1002265
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1002400
+        },
+        {
+          "field": "productId",
+          "literal": "7229",
+          "byteOffset": 1002414
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1002550
+        },
+        {
+          "field": "productId",
+          "literal": "7203",
+          "byteOffset": 1002564
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1002708
+        },
+        {
+          "field": "productId",
+          "literal": "7212",
+          "byteOffset": 1002722
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1002866
+        },
+        {
+          "field": "productId",
+          "literal": "7204",
+          "byteOffset": 1002880
+        },
+        {
+          "field": "vendorId",
+          "literal": "6790",
+          "byteOffset": 1003035
+        },
+        {
+          "field": "productId",
+          "literal": "65153",
+          "byteOffset": 1003049
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1003191
+        },
+        {
+          "field": "productId",
+          "literal": "7215",
+          "byteOffset": 1003205
+        },
+        {
+          "field": "vendorId",
+          "literal": "6790",
+          "byteOffset": 1003352
+        },
+        {
+          "field": "productId",
+          "literal": "65153",
+          "byteOffset": 1003366
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1003514
+        },
+        {
+          "field": "productId",
+          "literal": "7242",
+          "byteOffset": 1003528
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1003667
+        },
+        {
+          "field": "productId",
+          "literal": "7244",
+          "byteOffset": 1003681
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1003832
+        },
+        {
+          "field": "productId",
+          "literal": "24065",
+          "byteOffset": 1003846
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1003976
+        },
+        {
+          "field": "productId",
+          "literal": "268",
+          "byteOffset": 1003990
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1004211
+        },
+        {
+          "field": "productId",
+          "literal": "64009",
+          "byteOffset": 1004226
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1004466
+        },
+        {
+          "field": "productId",
+          "literal": "7213",
+          "byteOffset": 1004480
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1004628
+        },
+        {
+          "field": "productId",
+          "literal": "7223",
+          "byteOffset": 1004642
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1004811
+        },
+        {
+          "field": "productId",
+          "literal": "7223",
+          "byteOffset": 1004825
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1004981
+        },
+        {
+          "field": "productId",
+          "literal": "9993",
+          "byteOffset": 1004995
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1005148
+        },
+        {
+          "field": "productId",
+          "literal": "32774",
+          "byteOffset": 1005162
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1005406
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1005420
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1005730
+        },
+        {
+          "field": "productId",
+          "literal": "32955",
+          "byteOffset": 1005744
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1005997
+        },
+        {
+          "field": "productId",
+          "literal": "65273",
+          "byteOffset": 1006011
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1006329
+        },
+        {
+          "field": "productId",
+          "literal": "32774",
+          "byteOffset": 1006343
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1006594
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1006608
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1006916
+        },
+        {
+          "field": "productId",
+          "literal": "32774",
+          "byteOffset": 1006930
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1007181
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1007195
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1007512
+        },
+        {
+          "field": "productId",
+          "literal": "32978",
+          "byteOffset": 1007526
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1007789
+        },
+        {
+          "field": "productId",
+          "literal": "65274",
+          "byteOffset": 1007803
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1008113
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1008127
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1008444
+        },
+        {
+          "field": "productId",
+          "literal": "32777",
+          "byteOffset": 1008458
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1008739
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1008753
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1009080
+        },
+        {
+          "field": "productId",
+          "literal": "32774",
+          "byteOffset": 1009094
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1009336
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1009350
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1009661
+        },
+        {
+          "field": "productId",
+          "literal": "10001",
+          "byteOffset": 1009675
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1009945
+        },
+        {
+          "field": "productId",
+          "literal": "65278",
+          "byteOffset": 1009959
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1010272
+        },
+        {
+          "field": "productId",
+          "literal": "32946",
+          "byteOffset": 1010286
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1010520
+        },
+        {
+          "field": "productId",
+          "literal": "65274",
+          "byteOffset": 1010534
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1010830
+        },
+        {
+          "field": "productId",
+          "literal": "32896",
+          "byteOffset": 1010844
+        },
+        {
+          "field": "vendorId",
+          "literal": "3141",
+          "byteOffset": 1011127
+        },
+        {
+          "field": "productId",
+          "literal": "32837",
+          "byteOffset": 1011141
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1011419
+        },
+        {
+          "field": "productId",
+          "literal": "4279",
+          "byteOffset": 1011434
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1011595
+        },
+        {
+          "field": "productId",
+          "literal": "4204",
+          "byteOffset": 1011610
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1011779
+        },
+        {
+          "field": "productId",
+          "literal": "4204",
+          "byteOffset": 1011794
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1011972
+        },
+        {
+          "field": "productId",
+          "literal": "4272",
+          "byteOffset": 1011987
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1012150
+        },
+        {
+          "field": "productId",
+          "literal": "4204",
+          "byteOffset": 1012165
+        },
+        {
+          "field": "vendorId",
+          "literal": "14621",
+          "byteOffset": 1012336
+        },
+        {
+          "field": "productId",
+          "literal": "8203",
+          "byteOffset": 1012351
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1012514
+        },
+        {
+          "field": "productId",
+          "literal": "727",
+          "byteOffset": 1012528
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1012716
+        },
+        {
+          "field": "productId",
+          "literal": "441",
+          "byteOffset": 1012730
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1012877
+        },
+        {
+          "field": "productId",
+          "literal": "563",
+          "byteOffset": 1012891
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1013051
+        },
+        {
+          "field": "productId",
+          "literal": "268",
+          "byteOffset": 1013065
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1013265
+        },
+        {
+          "field": "productId",
+          "literal": "64009",
+          "byteOffset": 1013280
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1013506
+        },
+        {
+          "field": "productId",
+          "literal": "268",
+          "byteOffset": 1013520
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1013722
+        },
+        {
+          "field": "productId",
+          "literal": "268",
+          "byteOffset": 1013736
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1013938
+        },
+        {
+          "field": "productId",
+          "literal": "64009",
+          "byteOffset": 1013953
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1014174
+        },
+        {
+          "field": "productId",
+          "literal": "268",
+          "byteOffset": 1014188
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1014405
+        },
+        {
+          "field": "productId",
+          "literal": "64009",
+          "byteOffset": 1014420
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1014656
+        },
+        {
+          "field": "productId",
+          "literal": "4331",
+          "byteOffset": 1014671
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1014857
+        },
+        {
+          "field": "productId",
+          "literal": "7213",
+          "byteOffset": 1014871
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1015013
+        },
+        {
+          "field": "productId",
+          "literal": "7213",
+          "byteOffset": 1015027
+        },
+        {
+          "field": "vendorId",
+          "literal": "9610",
+          "byteOffset": 1015180
+        },
+        {
+          "field": "productId",
+          "literal": "728",
+          "byteOffset": 1015194
+        },
+        {
+          "field": "vendorId",
+          "literal": "7334",
+          "byteOffset": 1015385
+        },
+        {
+          "field": "productId",
+          "literal": "7180",
+          "byteOffset": 1015399
+        },
+        {
+          "field": "vendorId",
+          "literal": "12625",
+          "byteOffset": 1015547
+        },
+        {
+          "field": "productId",
+          "literal": "20521",
+          "byteOffset": 1015562
+        },
+        {
+          "field": "vendorId",
+          "literal": "12625",
+          "byteOffset": 1015766
+        },
+        {
+          "field": "productId",
+          "literal": "20521",
+          "byteOffset": 1015781
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1015985
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1016000
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1016162
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1016177
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1016339
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1016354
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1016541
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1016556
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1016735
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1016750
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1016931
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1016946
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1017121
+        },
+        {
+          "field": "productId",
+          "literal": "64310",
+          "byteOffset": 1017136
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1017342
+        },
+        {
+          "field": "productId",
+          "literal": "64309",
+          "byteOffset": 1017357
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1017563
+        },
+        {
+          "field": "productId",
+          "literal": "64310",
+          "byteOffset": 1017578
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1017753
+        },
+        {
+          "field": "productId",
+          "literal": "64309",
+          "byteOffset": 1017768
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1017945
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1017960
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1018142
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1018157
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1018333
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1018348
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1018537
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1018552
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1018746
+        },
+        {
+          "field": "productId",
+          "literal": "64327",
+          "byteOffset": 1018761
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1018965
+        },
+        {
+          "field": "productId",
+          "literal": "64325",
+          "byteOffset": 1018980
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1019184
+        },
+        {
+          "field": "productId",
+          "literal": "64328",
+          "byteOffset": 1019199
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1019403
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1019418
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1019671
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1019686
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1019929
+        },
+        {
+          "field": "productId",
+          "literal": "62741",
+          "byteOffset": 1019944
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1020156
+        },
+        {
+          "field": "productId",
+          "literal": "62743",
+          "byteOffset": 1020171
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1020372
+        },
+        {
+          "field": "productId",
+          "literal": "64310",
+          "byteOffset": 1020387
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1020575
+        },
+        {
+          "field": "productId",
+          "literal": "64309",
+          "byteOffset": 1020590
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1020778
+        },
+        {
+          "field": "productId",
+          "literal": "64310",
+          "byteOffset": 1020793
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1020981
+        },
+        {
+          "field": "productId",
+          "literal": "64309",
+          "byteOffset": 1020996
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1021184
+        },
+        {
+          "field": "productId",
+          "literal": "64310",
+          "byteOffset": 1021199
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1021402
+        },
+        {
+          "field": "productId",
+          "literal": "64309",
+          "byteOffset": 1021417
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1021617
+        },
+        {
+          "field": "productId",
+          "literal": "64310",
+          "byteOffset": 1021632
+        },
+        {
+          "field": "vendorId",
+          "literal": "13652",
+          "byteOffset": 1021856
+        },
+        {
+          "field": "productId",
+          "literal": "64309",
+          "byteOffset": 1021871
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1022095
+        },
+        {
+          "field": "productId",
+          "literal": "4137",
+          "byteOffset": 1022110
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1022311
+        },
+        {
+          "field": "productId",
+          "literal": "4190",
+          "byteOffset": 1022326
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1022507
+        },
+        {
+          "field": "productId",
+          "literal": "4237",
+          "byteOffset": 1022522
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1022711
+        },
+        {
+          "field": "productId",
+          "literal": "4135",
+          "byteOffset": 1022726
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1022911
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1022926
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1023103
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1023118
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1023295
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1023310
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1023489
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1023504
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1023687
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1023702
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1023901
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1023916
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1024115
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1024130
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1024331
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1024346
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1024551
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1024566
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1024769
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1024784
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1024987
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1025002
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1025208
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1025223
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1025429
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1025444
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1025647
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1025662
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1025865
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1025880
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1026098
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1026113
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1026331
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1026346
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1026566
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1026581
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1026801
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1026816
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1027039
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1027054
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1027277
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1027292
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1027508
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1027523
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1027739
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1027754
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1027988
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1028003
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1028237
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1028252
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1028471
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1028486
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1028705
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1028720
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1028923
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1028938
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1029141
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1029156
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1029359
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1029374
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1029577
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1029592
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1029792
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1029807
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1030007
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1030022
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1030215
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1030230
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1030423
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1030438
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1030641
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1030656
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1030859
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1030874
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1031084
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1031099
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1031309
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1031324
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1031546
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1031561
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1031783
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1031798
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1032008
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1032023
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1032233
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1032248
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1032461
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1032476
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1032689
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1032704
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1032929
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1032944
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1033169
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1033184
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1033395
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1033410
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1033632
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1033647
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1033869
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1033884
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1034095
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1034110
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1034303
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1034318
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1034511
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1034526
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1034727
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1034742
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1034943
+        },
+        {
+          "field": "productId",
+          "literal": "4219",
+          "byteOffset": 1034958
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1035158
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1035173
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1035353
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1035368
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1035548
+        },
+        {
+          "field": "productId",
+          "literal": "4220",
+          "byteOffset": 1035563
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1035743
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1035758
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1035938
+        },
+        {
+          "field": "productId",
+          "literal": "4206",
+          "byteOffset": 1035953
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1036133
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1036148
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1036328
+        },
+        {
+          "field": "productId",
+          "literal": "4234",
+          "byteOffset": 1036343
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1036529
+        },
+        {
+          "field": "productId",
+          "literal": "4157",
+          "byteOffset": 1036544
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1036730
+        },
+        {
+          "field": "productId",
+          "literal": "4206",
+          "byteOffset": 1036745
+        },
+        {
+          "field": "vendorId",
+          "literal": "14126",
+          "byteOffset": 1036931
+        },
+        {
+          "field": "productId",
+          "literal": "4134",
+          "byteOffset": 1036946
+        },
+        {
+          "field": "vendorId",
+          "literal": "1267",
+          "byteOffset": 1037132
+        },
+        {
+          "field": "productId",
+          "literal": "622",
+          "byteOffset": 1037146
+        },
+        {
+          "field": "vendorId",
+          "literal": "1267",
+          "byteOffset": 1037313
+        },
+        {
+          "field": "productId",
+          "literal": "623",
+          "byteOffset": 1037327
+        },
+        {
+          "field": "vendorId",
+          "literal": "2189",
+          "byteOffset": 1037494
+        },
+        {
+          "field": "productId",
+          "literal": "1582",
+          "byteOffset": 1037508
+        },
+        {
+          "field": "vendorId",
+          "literal": "2205",
+          "byteOffset": 1037658
+        },
+        {
+          "field": "productId",
+          "literal": "1583",
+          "byteOffset": 1037672
+        },
+        {
+          "field": "vendorId",
+          "literal": "4617",
+          "byteOffset": 1037830
+        },
+        {
+          "field": "productId",
+          "literal": "14983",
+          "byteOffset": 1037844
+        },
+        {
+          "field": "vendorId",
+          "literal": "4617",
+          "byteOffset": 1038043
+        },
+        {
+          "field": "productId",
+          "literal": "14984",
+          "byteOffset": 1038057
+        },
+        {
+          "field": "vendorId",
+          "literal": "4617",
+          "byteOffset": 1038239
+        },
+        {
+          "field": "productId",
+          "literal": "14984",
+          "byteOffset": 1038253
+        },
+        {
+          "field": "vendorId",
+          "literal": "4617",
+          "byteOffset": 1038438
+        },
+        {
+          "field": "productId",
+          "literal": "14983",
+          "byteOffset": 1038452
+        },
+        {
+          "field": "vendorId",
+          "literal": "4617",
+          "byteOffset": 1038640
+        },
+        {
+          "field": "productId",
+          "literal": "14984",
+          "byteOffset": 1038654
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1038822
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1038837
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1039008
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1039023
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1039194
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1039209
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1039371
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1039386
+        },
+        {
+          "field": "vendorId",
+          "literal": "46756",
+          "byteOffset": 1039548
+        },
+        {
+          "field": "productId",
+          "literal": "16576",
+          "byteOffset": 1039563
+        },
+        {
+          "field": "vendorId",
+          "literal": "46756",
+          "byteOffset": 1039737
+        },
+        {
+          "field": "productId",
+          "literal": "16577",
+          "byteOffset": 1039752
+        },
+        {
+          "field": "vendorId",
+          "literal": "43172",
+          "byteOffset": 1039931
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1039946
+        },
+        {
+          "field": "vendorId",
+          "literal": "43173",
+          "byteOffset": 1040098
+        },
+        {
+          "field": "productId",
+          "literal": "8789",
+          "byteOffset": 1040113
+        },
+        {
+          "field": "vendorId",
+          "literal": "3468",
+          "byteOffset": 1040276
+        },
+        {
+          "field": "productId",
+          "literal": "897",
+          "byteOffset": 1040290
+        },
+        {
+          "field": "vendorId",
+          "literal": "3468",
+          "byteOffset": 1040486
+        },
+        {
+          "field": "productId",
+          "literal": "898",
+          "byteOffset": 1040500
+        },
+        {
+          "field": "vendorId",
+          "literal": "3468",
+          "byteOffset": 1040699
+        },
+        {
+          "field": "productId",
+          "literal": "896",
+          "byteOffset": 1040713
+        },
+        {
+          "field": "vendorId",
+          "literal": "13058",
+          "byteOffset": 1040902
+        },
+        {
+          "field": "productId",
+          "literal": "5046",
+          "byteOffset": 1040917
+        },
+        {
+          "field": "vendorId",
+          "literal": "13058",
+          "byteOffset": 1041088
+        },
+        {
+          "field": "productId",
+          "literal": "8998",
+          "byteOffset": 1041103
+        }
+      ]
+    }
+  ]
+}

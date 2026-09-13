@@ -1,0 +1,1118 @@
+{
+  "reviewedAt": "2026-09-09T16:08:28.566776+00:00",
+  "method": "Root reread local complete official artifacts and independently recalculated complete-file and exact UTF-8 span SHA-256 values. Semantic review is recorded separately. No source code executed by this check.",
+  "hardwareVerified": false,
+  "manifestCount": 11,
+  "uniqueSourceCount": 25,
+  "sourceReferences": 33,
+  "spanReferences": 138,
+  "records": [
+    {
+      "manifestLocation": "research/artifacts/ninjutso-desktop-angle-20260909.json.files[0]",
+      "path": ".mouselab-local/ninjutso-round5/asar/out/renderer/assets/createSoraV2-DL6g5ddD.js",
+      "bytes": 27146,
+      "sha256": "a04312a6c3e45d6dfdea26abaf1e8e01096965175f5c87adb857af516ae7f116",
+      "spans": [
+        {
+          "startByte": 8822,
+          "endByteExclusive": 8962,
+          "sha256": "7e15aa4e3ab1df7e3d58a561cd060e747a941ab864af2c60418291b5de4a04c5",
+          "fact": "Exact four 3950 USB endpoint IDs."
+        },
+        {
+          "startByte": 15909,
+          "endByteExclusive": 16049,
+          "sha256": "1b7a247cdedd041fd2a0456327593475a37c9dc8235351e85c471f04607f3c29",
+          "fact": "3950 branch selected from device USB PID."
+        },
+        {
+          "startByte": 12671,
+          "endByteExclusive": 12903,
+          "sha256": "71909058b82a63ed8166d84a71f7f00b413e22796a378cddf4883b2d2ae62a7a",
+          "fact": "Command 45 writes signed degree through Uint8Array; profile preserved."
+        },
+        {
+          "startByte": 20116,
+          "endByteExclusive": 20256,
+          "sha256": "ddfac79edc7aa0857d9ed2a522c0787fe39cb45e68f0deb95598009e6322096c",
+          "fact": "Independent desktop getter explicitly sign-extends configuration body byte 26."
+        },
+        {
+          "startByte": 11606,
+          "endByteExclusive": 11856,
+          "sha256": "9b086f08c22677b6a2f0f6923b2925d1b0632dae682178e5f8818c7a5a76caf7",
+          "fact": "SystemMode remains ambiguous: this source writes true 2 / false 1."
+        },
+        {
+          "startByte": 19833,
+          "endByteExclusive": 19973,
+          "sha256": "134cbe15e8b48449bdfac5214dbad74ad170ce00178598f40bd67c2155ab5bc1",
+          "fact": "This source still reads code 1 as true; no runtime promotion for SystemMode."
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/ninjutso-desktop-angle-20260909.json.files[1]",
+      "path": ".mouselab-local/ninjutso-round5/asar/out/renderer/assets/per-oRFOUQm_.js",
+      "bytes": 32248,
+      "sha256": "fc09ead45caba5834deec0f89a0df2d58825411e018bbc83d09592e0e9660d75",
+      "spans": [
+        {
+          "startByte": 23511,
+          "endByteExclusive": 23651,
+          "sha256": "2a7ca7f09dbb623b780bcc5e39bb9955bff0275cbbe96360f185486f408aa258",
+          "fact": "Angle UI lower and upper degree bounds."
+        },
+        {
+          "startByte": 9793,
+          "endByteExclusive": 9933,
+          "sha256": "2209c20f57352e25d3800e7fcaf401461421210c64e4c8dccc96130f67569f86",
+          "fact": "Angle UI invokes source setter."
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/pulsar-angles-sensor-mode-20260909.json.source",
+      "path": ".mouselab-local/pulsar-ninjutso-write-support/pulsar-vmouse.js",
+      "bytes": 253467,
+      "sha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+      "spans": [
+        {
+          "startByte": 97735,
+          "endByteExclusive": 97984,
+          "sha256": "0a57912fcd5a3b33395741d6e408446522fdcfa11307a5c710e27baf0e3b4567",
+          "fact": "Angle snapping command 28, GET length 1, SET strict boolean."
+        },
+        {
+          "startByte": 96913,
+          "endByteExclusive": 97277,
+          "sha256": "11f5fe6092e3240d5666b9fcd09f33bce2543403790252b4a9612375339a6a43",
+          "fact": "Angle tuning command 24, two-byte payload: enable then signed 8-bit degrees."
+        },
+        {
+          "startByte": 94419,
+          "endByteExclusive": 94714,
+          "sha256": "2c01d84da2b26c54703715d59f5dceb9b3c27c47a781fd8bb0c4ab30b9c12ecd",
+          "fact": "Sensor mode and MotionSync share command 8, two-byte payload; mode 0 standard, mode 1 gaming."
+        },
+        {
+          "startByte": 215487,
+          "endByteExclusive": 215655,
+          "sha256": "a1c5f3c7a33af5bfda22523213fc0aa1cb3925ae8cc40f419711119e4e7fe2af",
+          "fact": "Rotation UI clamps integer degrees to -30 through 30."
+        },
+        {
+          "startByte": 125396,
+          "endByteExclusive": 125477,
+          "sha256": "fe89152e91643eb3ee714f279349c0d8d5d2a57fe5a65c6c47d95264b0c0ba08",
+          "fact": "UI enables angle tuning iff degree is nonzero."
+        },
+        {
+          "startByte": 215939,
+          "endByteExclusive": 216114,
+          "sha256": "42dfbf15e53c9cd94dfb5199c6b821940db3c240834ee6870817d46283562e84",
+          "fact": "UI exposes angle snapping and turboMode independently."
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/pulsar-dpi-colors-20260909.json.source",
+      "path": ".mouselab-local/pulsar-ninjutso-write-support/pulsar-vmouse.js",
+      "bytes": 253467,
+      "sha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+      "spans": [
+        {
+          "startByte": 92065,
+          "endByteExclusive": 92469,
+          "sha256": "8c5b1bbfa3f4370f07dce6b7a8ea15218a05cb677876badedeb496d8ee39a946",
+          "fact": "Command 3 GET/SET length 4 with stage index and exact RGB bytes."
+        },
+        {
+          "startByte": 117586,
+          "endByteExclusive": 117744,
+          "sha256": "b93b60a996f104e469633634320b719284c3dcea1bcce949c88d767b3fd08c4f",
+          "fact": "Per-stage getter independently obtains the stage color."
+        },
+        {
+          "startByte": 123136,
+          "endByteExclusive": 123209,
+          "sha256": "106b84d7c4a1bf47cedeb057b302b65ad1e20d79f8a8517365c712b2fb458925",
+          "fact": "Store color update directly invokes only the independent color setter."
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/razer-rotation-firmware-source-20260909.json.sources[0]",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "spans": [
+        {
+          "startByte": 230199,
+          "endByteExclusive": 231450,
+          "sha256": "5bad7adb592a939e4f65aea4f8a62521a44dbc55c3f9cdb53f8de0abde65fb24",
+          "fact": "Exact 229/230 product scope and mouse category"
+        },
+        {
+          "startByte": 266932,
+          "endByteExclusive": 270000,
+          "sha256": "fa09001d6d46f95d68599bbca7c844a840cf8294621ee716598d5f7bff9e5bdb",
+          "fact": "Extended mouse firmware GET 00/87 length4 versus dock GET 00/93 length4"
+        },
+        {
+          "startByte": 1078450,
+          "endByteExclusive": 1079900,
+          "sha256": "e1cb5dc05ebc42e6f2197482d5d7222ef518c095fbd1cf9540e5b9c2f62ba809",
+          "fact": "Common firmware helpers decode major/minor/internal/reserved independently for mouse and dock"
+        },
+        {
+          "startByte": 397000,
+          "endByteExclusive": 397800,
+          "sha256": "a8f83ac740fa645e51d9e4dd2ee611d59ced9aef1f65bc05ed8c89d3d78221d8",
+          "fact": "Protocol25 caches full first80 raw IC bytes separately for mouse and dock"
+        },
+        {
+          "startByte": 363700,
+          "endByteExclusive": 364050,
+          "sha256": "44d2e196a5f8e515ad2d555dd7cf349722cabc1d51634f08a628247510eaafa0",
+          "fact": "Angle tune reply profile/state/raw angle decoder"
+        },
+        {
+          "startByte": 417760,
+          "endByteExclusive": 418640,
+          "sha256": "de879f73b40181c60b1bd68fb9ca34442f60a23d06f08e148e5985018944f7bc",
+          "fact": "Angle tune GET and SET implementations, profile selector and three payload bytes"
+        },
+        {
+          "startByte": 2375300,
+          "endByteExclusive": 2375600,
+          "sha256": "7507f41dde3cbf3ab878dc95abb78e639d4c1b4ac2fe8c197b642a1df78a7960",
+          "fact": "Angle tune GET/SET exact class11 opcodes148/20 size3"
+        },
+        {
+          "startByte": 1908540,
+          "endByteExclusive": 1908990,
+          "sha256": "4dd3d3cbe8b20fb57dffc65d016d966673c8d3af351d6847dddbcd2e284e36b3",
+          "fact": "Angle tune wrapper uses currentProfile.id and independent state/value"
+        },
+        {
+          "startByte": 2522300,
+          "endByteExclusive": 2522700,
+          "sha256": "27c43e983a86897c99d5868833b0080114e2a24d64ba405b4b637092a9a17c5d",
+          "fact": "Signed angle UI mapping 212..255 to -44..-1"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/razer-rotation-firmware-source-20260909.json.sources[1]",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "bytes": 5706106,
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "spans": [
+        {
+          "startByte": 4847419,
+          "endByteExclusive": 4848419,
+          "sha256": "dfa671b84d8d42bae93c8c230c7c624a5de6fdb0ac602eda6b86ea354181979b",
+          "fact": "Product229 ADVANCED_TAB_FW_VERSION constant 0.0.18.8"
+        },
+        {
+          "startByte": 126545,
+          "endByteExclusive": 127010,
+          "sha256": "2ab3e5b1a7bba93be9e2cbc43e79b50093bb51c027452ea5e4a66e4ed836c039",
+          "fact": "Exact U5 comparator is strict and compares fourth string components when first three match"
+        },
+        {
+          "startByte": 5459022,
+          "endByteExclusive": 5460986,
+          "sha256": "de72d90876408c57778656425ec04588b3f951965f992336d441ef9124f5aa7e",
+          "fact": "Native rotation enabled/value and -44..44 step1 UI, currentFWVersion gate"
+        },
+        {
+          "startByte": 4982719,
+          "endByteExclusive": 4985119,
+          "sha256": "00db195f758f2ad4121db894288ae44ba5a936e7daccd3f4b6e32ded1ef9026a",
+          "fact": "device/firmwareInfo reducer publishes payload.currentFWVersion"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/razer-rotation-firmware-source-20260909.json.sources[2]",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/6259.141ba832625a163d2a51.js",
+      "bytes": 2327798,
+      "sha256": "e9371f69bd9b0e86f1323c453e09be4c69924198bff8d5a999740ba558a119ba",
+      "spans": [
+        {
+          "startByte": 639514,
+          "endByteExclusive": 640914,
+          "sha256": "d35b36bf0465cabf3195807cfbf1d93a3c085678dbc4ed96ad65ddd2625fe5ad",
+          "fact": "Native firmware header constants distinguish mouse00/87 and dock00/93"
+        },
+        {
+          "startByte": 787164,
+          "endByteExclusive": 787964,
+          "sha256": "092c9199a4ad67445fb1079507ed6ac3e9d90761917c7efd4a2652849ae73a6b",
+          "fact": "Protocol25 keeps raw response data and caches separate mouse/dock80-byte IC arrays"
+        },
+        {
+          "startByte": 2231429,
+          "endByteExclusive": 2232529,
+          "sha256": "68f095d2c59169eb23c51d70701da1ae2f7609518002a38571f30f9a6725ea17",
+          "fact": "Product connection chooses ordinary rzDevice25 unless explicit dual-link feature"
+        },
+        {
+          "startByte": 2256429,
+          "endByteExclusive": 2258679,
+          "sha256": "9c8692a171e0c2097205f075cb082a28d0e74d31df6fbe429606cd0c6b6eecf8",
+          "fact": "Native qe firmware hydration on230 reads dock separately, then mouse; assigns mouse to currentFWVersion"
+        },
+        {
+          "startByte": 1150664,
+          "endByteExclusive": 1151014,
+          "sha256": "e76e26efd4708907f2e1e82e2a342803e4d1ffb3ab17b7df4a689707f2233344",
+          "fact": "Runtime firmwareInfo sent directly to UI SET_FIRMWARE_INFO"
+        },
+        {
+          "startByte": 1797259,
+          "endByteExclusive": 1798359,
+          "sha256": "cda8e66bfe5bef424efa7fb10adbebaf44b52095153e20b5f618efdfc31c8b7b",
+          "fact": "Native rotation writer keeps enabled and signed value independent on profile1"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/razer-rotation-firmware-source-20260909.json.sources[3]",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.24850cff313f320ff46e.js",
+      "bytes": 169483,
+      "sha256": "f6275eb65c76033cbbe36e50eef73bd8cb390714ebc2f4b5cfcb7cc76cd86b05",
+      "spans": [
+        {
+          "startByte": 168539,
+          "endByteExclusive": 169403,
+          "sha256": "c8ffc7337cd0bd7930223c75f68f01b4faa690259fe911e97f6e3e2a008c42e8",
+          "fact": "Product229 entry selects rzDevice25 with isDualLinkDevice false and loads6259 chunk"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json.sources[0]",
+      "path": ".mouselab-local/vendor-virtual-hid-20260909/index-93e057a1.js",
+      "bytes": 1727122,
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json.sources[1]",
+      "path": ".mouselab-local/vendor-virtual-hid-20260909/index-61ff7ef5.js",
+      "bytes": 403,
+      "sha256": "ee13860dd20cfe54b4338c6866ca9538fcab9c5a5e132afb723310185b8a9e50",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json.sources[2]",
+      "path": ".mouselab-local/vendor-virtual-hid-20260909/index-76e1f65f.js",
+      "bytes": 7402,
+      "sha256": "d658d1d1ffd7e507de702a6b806bd3552e4b263ba5144bbed159483c18cc116e",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json.sources[3]",
+      "path": ".mouselab-local/vendor-virtual-hid-20260909/icon-6cf6dc37.js",
+      "bytes": 70856,
+      "sha256": "94023ab5df45779395352ea6d6ca2a9512b0314458c33578ba156c272182922a",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json.sources[4]",
+      "path": ".mouselab-local/vendor-virtual-hid-20260909/index-bcd8cc15.js",
+      "bytes": 895464,
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json.sources[5]",
+      "path": ".mouselab-local/vendor-virtual-hid-20260909/index.vue_vue_type_script_setup_true_lang-200965a0.js",
+      "bytes": 370726,
+      "sha256": "ae0de5935ad691d888352a4625c0676a8a78e12d3c8d3e4d6bb4e89e6cae7dbd",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/compx/classic-performance-buttons-source-facts.json.sources[0]",
+      "path": ".mouselab-local/official-web-full-20260909/compx-lamzu/5d8b1b793c0f.js",
+      "bytes": 1727122,
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "spans": [
+        {
+          "startByte": 1415613,
+          "endByteExclusive": 1416613,
+          "sha256": "0741a48aab2d0fd0c92f0af5cd28ef6233bfe484b8b7846c64964e394440c701",
+          "fact": "\"getHyperMode\""
+        },
+        {
+          "startByte": 1415951,
+          "endByteExclusive": 1416951,
+          "sha256": "f59078da927465b249d7222c6f6a33c99d22359fb79b2ec46a1d330de8e20cc5",
+          "fact": "\"setHyperMode\""
+        },
+        {
+          "startByte": 1413860,
+          "endByteExclusive": 1414860,
+          "sha256": "104d7c5765fbdac90a1b5da938641fbf649793538042936985bcdb9c3a842771",
+          "fact": "\"getTrackingMode\""
+        },
+        {
+          "startByte": 1414201,
+          "endByteExclusive": 1415201,
+          "sha256": "9f42906db3299389bdf1c1606d3349100aa6437694f684c76ae0c868c4f6493f",
+          "fact": "\"setTrackingMode\""
+        },
+        {
+          "startByte": 1426042,
+          "endByteExclusive": 1427042,
+          "sha256": "6f16df18d34c1406ded19c365cdf5566ff637444f513806c3b804789410a28e0",
+          "fact": "\"GetButton\""
+        },
+        {
+          "startByte": 1425705,
+          "endByteExclusive": 1426705,
+          "sha256": "d1bce3c731e05295ecd1ab71bd9492421bc3c9c1b6a828ac011d4e2cb9d2e5d2",
+          "fact": "\"SetButton\""
+        },
+        {
+          "startByte": 1645138,
+          "endByteExclusive": 1646138,
+          "sha256": "e1870f486352fd509830bd5c046871cce44eb081025a0cef40dbacee5758dbe5",
+          "fact": "hpe=(e=>"
+        },
+        {
+          "startByte": 1645616,
+          "endByteExclusive": 1646616,
+          "sha256": "b63be65e044a0fe980923be522bb4f15af0959d938fc04130ffff52aee5c026d",
+          "fact": "ppe=(e=>"
+        },
+        {
+          "startByte": 1646648,
+          "endByteExclusive": 1647648,
+          "sha256": "4547e877ccc4b32a3647a8437cc1c45f9ca1568b3c0612a836743a85b504af3c",
+          "fact": "xpe=(e=>"
+        },
+        {
+          "startByte": 1659932,
+          "endByteExclusive": 1662078,
+          "sha256": "418ae6e4dc82286cf341a3c13afcb96c011982bac04359cf62f93c4f0044b352",
+          "fact": "pve="
+        },
+        {
+          "startByte": 1662078,
+          "endByteExclusive": 1663078,
+          "sha256": "43efb417dc67e607564cbb4fe23a3e14af4f75176dcac30c7473be4bdd4c3a47",
+          "fact": "vve="
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/compx/classic-performance-buttons-source-facts.json.sources[1]",
+      "path": ".mouselab-local/official-web-full-20260909/compx-lamzu/72374adedeee.js",
+      "bytes": 895464,
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "spans": [
+        {
+          "startByte": 751966,
+          "endByteExclusive": 752966,
+          "sha256": "f92220e8522883cd6fc8f7c7dfbc8613807872dd6e760355d68fba59bccd20d4",
+          "fact": "yC=n=>"
+        },
+        {
+          "startByte": 818881,
+          "endByteExclusive": 819881,
+          "sha256": "d93a1ecd07cca09ffbd8c3c80fa2cc514300322c6210d71668f3f8101691a010",
+          "fact": "D>=16||e.cardData._20KFPS"
+        },
+        {
+          "startByte": 743941,
+          "endByteExclusive": 746441,
+          "sha256": "19f66821f83c5f003c3b7cde81431741894a324cbd6cbfe57d8f209064708f04",
+          "fact": "KeyOptions:["
+        },
+        {
+          "startByte": 763179,
+          "endByteExclusive": 767179,
+          "sha256": "59eafe89f917d7c8c02376be6dd617c3fc3ef8b5251d88e1bc1e9507404e13f8",
+          "fact": "cC=n=>"
+        },
+        {
+          "startByte": 774279,
+          "endByteExclusive": 775279,
+          "sha256": "c28504da06e532e8d45e1ef3f69e825d92c53384687aeec45f32ae0d485d1380",
+          "fact": "fr=(n,i,o)=>"
+        },
+        {
+          "startByte": 776343,
+          "endByteExclusive": 777343,
+          "sha256": "72138e700f02490a46bcb0a850a6a10df563e309d8cb20cbc5ce560ac0f061aa",
+          "fact": "br="
+        },
+        {
+          "startByte": 776050,
+          "endByteExclusive": 777050,
+          "sha256": "24c656d937444072b9cb596da8a338b92bb0e3e8f5508b6e75cf2d79a511b8d7",
+          "fact": "Fb="
+        },
+        {
+          "startByte": 834665,
+          "endByteExclusive": 835665,
+          "sha256": "f594846333a7587192693e5f09a97edeab8c09b66ae917ab152ac8e275547cd8",
+          "fact": "Cb(n.keyCode,n.location)"
+        },
+        {
+          "startByte": 857640,
+          "endByteExclusive": 858640,
+          "sha256": "9123997f8753004e251cb9ce66be663d300cff92f3b692d49b7a25a32e123c43",
+          "fact": "readonly:\"\",style:{\"text-align\":\"center\",width:\"150px\"},value:c(e).bindKeyCodeValue"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/compx/classic-performance-buttons-source-facts.json.sources[2]",
+      "path": ".mouselab-local/official-web-full-20260909/linked/compx-wlmouse-panel/6b1d32de072b.js",
+      "bytes": 1872171,
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "spans": [
+        {
+          "startByte": 1541979,
+          "endByteExclusive": 1542979,
+          "sha256": "004e91e9d6ffd087173cbe70da6b6c13beb0d9657c112783e2feda219613383b",
+          "fact": "\"getHyperMode\""
+        },
+        {
+          "startByte": 1542317,
+          "endByteExclusive": 1543317,
+          "sha256": "295c00fe49b0c59642940b257f7b3f2e4760104a4e42f0ea869ea8e0394665b1",
+          "fact": "\"setHyperMode\""
+        },
+        {
+          "startByte": 1541346,
+          "endByteExclusive": 1542346,
+          "sha256": "a9698850d068d2f45b04c2cc58abc8b86679d691c6af4a7afb0fba37023bc9fe",
+          "fact": "\"getTrackingMode\""
+        },
+        {
+          "startByte": 1541687,
+          "endByteExclusive": 1542687,
+          "sha256": "b2fbec7f566ef7bb93806f5abed3510833c72faa703aa73e03f3d9ca11994604",
+          "fact": "\"setTrackingMode\""
+        },
+        {
+          "startByte": 1553930,
+          "endByteExclusive": 1554930,
+          "sha256": "631978b2e51e18e7ae2c8ca68f5017624a31a94133abef9ae4aba3a8f89bcb98",
+          "fact": "\"GetButton\""
+        },
+        {
+          "startByte": 1553563,
+          "endByteExclusive": 1554563,
+          "sha256": "0d497f0c4ef0d3c564a72f0301d2586ed299d1ae045c2d5f3555d1a9005d0588",
+          "fact": "\"SetButton\""
+        },
+        {
+          "startByte": 1746952,
+          "endByteExclusive": 1747952,
+          "sha256": "e8b17d9fc410d25626c0971e57d67679ec1ce75101e0852160f0643e64334aa3",
+          "fact": "vCe=(e=>"
+        },
+        {
+          "startByte": 1747742,
+          "endByteExclusive": 1748742,
+          "sha256": "3d9c460979af240452c0457dfb74ba9e411579923bdacb5cf29e3705c446876c",
+          "fact": "bCe=(e=>"
+        },
+        {
+          "startByte": 1748774,
+          "endByteExclusive": 1749774,
+          "sha256": "504217999b67f91e964ea3982ff1dacf6730298d0256ad4a71621cf7a0c87a6b",
+          "fact": "wCe=(e=>"
+        },
+        {
+          "startByte": 1760342,
+          "endByteExclusive": 1762488,
+          "sha256": "a2e7bc44a9c3abe573cf93a0fb9ab3268c1a2b1f9a391f7f7cd38a6c0cc36616",
+          "fact": "yxe="
+        },
+        {
+          "startByte": 1762488,
+          "endByteExclusive": 1764634,
+          "sha256": "5f2d105df0fa7150cdb9c4999568e3390053f0c79529c24c06063ca0d73605a6",
+          "fact": "wxe="
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/compx/classic-performance-buttons-source-facts.json.sources[3]",
+      "path": ".mouselab-local/official-web-full-20260909/linked/compx-wlmouse-panel/6dc1f6ef35df.js",
+      "bytes": 710237,
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "spans": [
+        {
+          "startByte": 525895,
+          "endByteExclusive": 526895,
+          "sha256": "97c790f85f9a672cb2b905d5d9239997c265be7fa14867e5c242ede15e95c7dc",
+          "fact": "Bf=l=>"
+        },
+        {
+          "startByte": 579283,
+          "endByteExclusive": 580283,
+          "sha256": "2c2fb97602f499da1064fe27b542f1bd5859f3beb3ef1e9d4b3c9c280419b887",
+          "fact": "getTrackingMode(e.profileSelectValue)"
+        },
+        {
+          "startByte": 484367,
+          "endByteExclusive": 486879,
+          "sha256": "4f3b3a3c8b88ee762f3d7190f4e9b7b944e7996ed76d1380da2b43fa6b21219d",
+          "fact": "KeyOptions:["
+        },
+        {
+          "startByte": 533124,
+          "endByteExclusive": 537124,
+          "sha256": "2525996b2f788243358cbc6635decc766d9c89dd76e7e90b2fa40cea6c46e3f5",
+          "fact": "ku=l=>"
+        },
+        {
+          "startByte": 540376,
+          "endByteExclusive": 541376,
+          "sha256": "aa7c10da958adc6dab5d848057f0d706c4250a0783e14bd66b9a19414747a46a",
+          "fact": "Hd=(l,i,o)=>"
+        },
+        {
+          "startByte": 541553,
+          "endByteExclusive": 542553,
+          "sha256": "7fb4000b0971702b13d9f951a38f0d191d890e68efe86405d7c44d8de70391f4",
+          "fact": "Bd="
+        },
+        {
+          "startByte": 586734,
+          "endByteExclusive": 587734,
+          "sha256": "6b4369532419ee1148d50b9a1a34b92a1e19b282b0c55d846fd195bd0a2afe6c",
+          "fact": "wC(l.keyCode,l.location)"
+        },
+        {
+          "startByte": 700509,
+          "endByteExclusive": 701509,
+          "sha256": "fd0a78fe3f2bd04cefc11a6cfd4189cc0927d87131f03bc7323f7d844fc39f6d",
+          "fact": "readonly:\"\",class:\"cssInputDPILock\",value:t(e).bindKeyCodeValue"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/compx/classic-performance-buttons-source-facts.json.sources[4]",
+      "path": ".mouselab-local/official-web-full-20260909/compx-lamzu/4ff9fafef545.json",
+      "bytes": 45237,
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/compx/classic-performance-buttons-source-facts.json.sources[5]",
+      "path": ".mouselab-local/official-web-full-20260909/linked/compx-wlmouse-panel/e2bb98a9108b.json",
+      "bytes": 29537,
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/eeprom16/control-facts.json.sources[0]",
+      "path": ".mouselab-local/official-web-full-20260909/expanded/atk-legacy/41835541a8a1ea56.js",
+      "bytes": 16366976,
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "spans": [
+        {
+          "startByte": 12207192,
+          "endByteExclusive": 12207711,
+          "sha256": "2708f028df7f3568eb26b4b28ad9c5402d06a1bf95ab9acfbfb3ffb3794683c1",
+          "fact": "scalar LOD packet"
+        },
+        {
+          "startByte": 12213012,
+          "endByteExclusive": 12214361,
+          "sha256": "214b3e4ce111cc9f294ffed535ff912ab5545761c191894f48e4dc2c6b0ed63b",
+          "fact": "control row packet"
+        },
+        {
+          "startByte": 12214361,
+          "endByteExclusive": 12215316,
+          "sha256": "d4bd39782c7607ae011f9084d494764137f03080bb0f94377d735b8ffe073c1b",
+          "fact": "performance row packet"
+        },
+        {
+          "startByte": 12260923,
+          "endByteExclusive": 12261121,
+          "sha256": "cb92a7bee1dd84cb899c01be46feac78a14bc6fe77d74dcc37dbfd20e39bacc2",
+          "fact": "coupled sleep method"
+        },
+        {
+          "startByte": 14740588,
+          "endByteExclusive": 14740757,
+          "sha256": "1b7bfab0aec1a5330098bb850064944eaf5b4f1b62d9aa2856278a68c002eba9",
+          "fact": "sensor-dependent UI routing"
+        },
+        {
+          "startByte": 14743208,
+          "endByteExclusive": 14743729,
+          "sha256": "17c00caff5fac5215f00870d14105aee1f944005041163507d3422c134e704b0",
+          "fact": "debounce and sleep option tables"
+        },
+        {
+          "startByte": 14818025,
+          "endByteExclusive": 14819890,
+          "sha256": "e3d50959e0ace5dfa41ddc8566d4ed02dc04ab5c70af39d878aa25870d941b87",
+          "fact": "ordinary LOD UI"
+        },
+        {
+          "startByte": 14819890,
+          "endByteExclusive": 14821456,
+          "sha256": "e68ec4c5c9cc1b074e8a12fc824641eaa1758319c739cda877ca4c0c86164562",
+          "fact": "Ultra LOD UI"
+        },
+        {
+          "startByte": 12293030,
+          "endByteExclusive": 12293117,
+          "sha256": "91e8fbd0dc7452490c8143cb3894258dfa4a1abb752c03ecde7a6618310e19fb",
+          "fact": "noZeroKeyDebounce CID/MID 1,6"
+        },
+        {
+          "startByte": 12293253,
+          "endByteExclusive": 12293341,
+          "sha256": "f2a98daead118e3bfbeb7773552d80938748f8ba2546c6f823fcf7e635710c50",
+          "fact": "noZeroKeyDebounce CID/MID 1,15"
+        },
+        {
+          "startByte": 12306645,
+          "endByteExclusive": 12306733,
+          "sha256": "6a79cae406a172be6eb66d7012e23a31ffe0adf6d2cb35c1203858de9ca05536",
+          "fact": "noZeroKeyDebounce CID/MID 1,37"
+        },
+        {
+          "startByte": 12306860,
+          "endByteExclusive": 12306948,
+          "sha256": "66d0cf5d75da83a1df1cf72082cb417c95c95ac32bfd46625bcda0b4b0ebcfcd",
+          "fact": "noZeroKeyDebounce CID/MID 1,38"
+        },
+        {
+          "startByte": 12308900,
+          "endByteExclusive": 12308975,
+          "sha256": "a9bcfafe79021628949ba2dd8193b5cc5d84d3426738df133a3c31f26a2240cf",
+          "fact": "noZeroKeyDebounce CID/MID 2,132"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/eeprom16/control-facts.json.sources[1]",
+      "path": ".mouselab-local/protocol-extraction-20260908/eeprom-refresh/vgn.js",
+      "bytes": 3115240,
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "spans": [
+        {
+          "startByte": 1292485,
+          "endByteExclusive": 1293126,
+          "sha256": "e0a2b07ed71ae3e9f7aff801472d602a27ccdc29ce8578da88b6e42aaaecd38f",
+          "fact": "LOD and sleep options"
+        },
+        {
+          "startByte": 1324914,
+          "endByteExclusive": 1325570,
+          "sha256": "7d0db24bde385b06c89b3ee460adb39710def53b6199482a9bf91a30e9dcec15",
+          "fact": "individual scalar setters"
+        },
+        {
+          "startByte": 1301753,
+          "endByteExclusive": 1302290,
+          "sha256": "e8e183bb525b18b7344108f630b47c75b9188b68bfb485aca87a5f404499e760",
+          "fact": "identity-specific sensor mapping"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/eeprom16/control-facts.json.vgnAdditionalControls.sources[0]",
+      "path": ".mouselab-local/protocol-extraction-20260908/eeprom-refresh/vgn.js",
+      "bytes": 3115240,
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "spans": [
+        {
+          "startByte": 1325570,
+          "endByteExclusive": 1326270,
+          "sha256": "49a97c90e239a0efd32a13b7d99c10da5a064cd2267e544fdb911222f8ffa389",
+          "fact": "async setMsRipple("
+        },
+        {
+          "startByte": 1325035,
+          "endByteExclusive": 1325735,
+          "sha256": "756a6ea9caea651c9c95f1718fd3fbae099befc07431a80be9ae291bac14ccd6",
+          "fact": "async setMsDebounceTime("
+        },
+        {
+          "startByte": 1299006,
+          "endByteExclusive": 1299706,
+          "sha256": "3f016a2ac12e22b1f4b150d9ef1cd0a199d7c398c015d5c5609d70f16607a3d2",
+          "fact": "async setDeviceEepromValue("
+        },
+        {
+          "startByte": 1295628,
+          "endByteExclusive": 1296328,
+          "sha256": "c72cd258a57e180aa2e940e19b2470f7bd471570b7413574676023aff4b4fbd4",
+          "fact": "serveProvider:\"jm\""
+        },
+        {
+          "startByte": 1296790,
+          "endByteExclusive": 1297490,
+          "sha256": "dbe61beb23fa1906998bf9151a127d90c24d2f6ee7d2d29f2ea303d98ce26975",
+          "fact": "wavyLineState:!0"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/eeprom16/control-facts.json.atkAdditionalControls.source",
+      "path": ".mouselab-local/official-web-full-20260909/expanded/atk-legacy/41835541a8a1ea56.js",
+      "bytes": 16366976,
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "spans": [
+        {
+          "startByte": 12214361,
+          "endByteExclusive": 12215338,
+          "sha256": "ba38df2e2d7d23252f65163cecec8b8d6c30dcddc65add9991f8752214d947f6",
+          "fact": "Performance row 181/6: paired-checksum sleep enable, sleep timer, sensor mode."
+        },
+        {
+          "startByte": 12256643,
+          "endByteExclusive": 12256764,
+          "sha256": "d7c9206446e912624025c52988752c9783bcdac803e60623c42c974b3cb9a998",
+          "fact": "Compx performance setter passes complete current configuration to d5t."
+        },
+        {
+          "startByte": 12270344,
+          "endByteExclusive": 12270499,
+          "sha256": "00e89e372923ce2c5b51a68a03a7ac1810a7ece61455a02fdec7e5ab3323fac2",
+          "fact": "Independent Compx performance getter reads same row."
+        },
+        {
+          "startByte": 11801714,
+          "endByteExclusive": 11801827,
+          "sha256": "dfb3fd02351befd95920446cd899e4e8241ac5cfedb61f0a3996dcabc4edc554",
+          "fact": "Public mode enumeration 0 Basic, 1 Competitive, 2 Competitive MAX."
+        },
+        {
+          "startByte": 14735607,
+          "endByteExclusive": 14736826,
+          "sha256": "0827f9f5bda574082c9565fb3e8e3c9a16218222858de0ed097d6b442ae04bd9",
+          "fact": "Performance UI MAX gate: Compx CID1 unconditional, other CIDs require external model firmware table; Basic/Competitive always in Compx options."
+        },
+        {
+          "startByte": 14737733,
+          "endByteExclusive": 14737813,
+          "sha256": "2e644554e717197238681a269a42f61cf70fded27516faf023d7a4b9db47268b",
+          "fact": "Performance UI forwards selected enum to Compx setter."
+        },
+        {
+          "startByte": 12261220,
+          "endByteExclusive": 12261359,
+          "sha256": "cbe171850c801cad69d3d30d7f26f46362a4110a2f49f978a0a0a3dc01804ae0",
+          "fact": "Ripple setter writes function row with complete current configuration."
+        },
+        {
+          "startByte": 14796376,
+          "endByteExclusive": 14798137,
+          "sha256": "536125c12ee105075f1b2fe3cfa944329a10c280cb0108961996f34ed6fb5239",
+          "fact": "GeneralConfig ripple UI and boolean setter dispatch, without ripple-specific model gate."
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/keychron/m6-lod-source-review.json.sources[0]",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "bytes": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "spans": [
+        {
+          "startByte": 1768900,
+          "endByteExclusive": 1769210,
+          "sha256": "75cc0fabb98783e8277473bddaa874c91104ef73c3244a140711a8c2ec954dfc",
+          "fact": "M-series setSysFeature dispatch"
+        },
+        {
+          "startByte": 1780838,
+          "endByteExclusive": 1782550,
+          "sha256": "2b30cffeee86c312b67b7f06be0dbd110e04a27f04753700a705d25529e64beb",
+          "fact": "default 8k status parser including M6 LOD and preserved sensor fields"
+        },
+        {
+          "startByte": 1846000,
+          "endByteExclusive": 1846800,
+          "sha256": "44680bb726bca83b57db83634c29015b2bb5a20e9c73bc9c0575142730385e69",
+          "fact": "kc_lite B3/42 system setter and dispatch"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/keychron/m6-lod-source-review.json.sources[1]",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+      "bytes": 2450,
+      "sha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/keychron/nape-orientation-source-review.json.sources[0]",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "bytes": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "spans": [
+        {
+          "startByte": 1894028,
+          "endByteExclusive": 1895177,
+          "sha256": "f8abc4948795b77af4715df2fff756dc45a4fd4d57d09172da0544c3f9815a59",
+          "fact": "layer count/current getters and command-specific layer setter"
+        },
+        {
+          "startByte": 1899001,
+          "endByteExclusive": 1900625,
+          "sha256": "6154cd80c52ddfc8c51711da7b421222d7b824769d4bd1d5a0ab6091949c08af",
+          "fact": "orientation codec and zero-versus-higher-layer wrapper"
+        },
+        {
+          "startByte": 1922153,
+          "endByteExclusive": 1923900,
+          "sha256": "2715c4707ecac31ba927ebed6cb3a9dc607afd2eeb818368d257c97734e583f2",
+          "fact": "trackball switchAngle passes currentLayer into wrapper"
+        },
+        {
+          "startByte": 2966100,
+          "endByteExclusive": 2967600,
+          "sha256": "456828669141cac43a92efb30cce44f2bcc63e70baa4842b937a580cbfd9a7cb",
+          "fact": "Nape orientation command constants"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/koone-dpi-lock-source-facts.json.sources[0]",
+      "path": ".mouselab-local/official-web-full-20260909/koone/f635560f42de.js",
+      "bytes": 259487,
+      "sha256": "f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831",
+      "spans": [
+        {
+          "startByte": 162014,
+          "endByteExclusive": 164214,
+          "sha256": "ca370396ee030641ddde1c47c256f1e239a2baf30b4df154ec4a323847101510",
+          "fact": "KeyOptions:["
+        },
+        {
+          "startByte": 172781,
+          "endByteExclusive": 175881,
+          "sha256": "3b8bab23f00d936b5a589d50c935b1432be13e3e024eff80ad1a019bb769934b",
+          "fact": "Ct=a=>"
+        },
+        {
+          "startByte": 180296,
+          "endByteExclusive": 180796,
+          "sha256": "0365225893cb636180e465fdec55d2d2397bd556df66ca45d1abdda3157481ab",
+          "fact": "yi="
+        },
+        {
+          "startByte": 188836,
+          "endByteExclusive": 188909,
+          "sha256": "c297d01f2e2fa2979647b5cc085e4e2fe0a8d9f4a5039b655ecae54ace93df64",
+          "fact": "function Ie("
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/koone-dpi-lock-source-facts.json.sources[1]",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "bytes": 1617373,
+      "sha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "spans": [
+        {
+          "startByte": 1373848,
+          "endByteExclusive": 1374228,
+          "sha256": "151d9a4c564b46cea58299336dea2c9085c32f9030679418a3e9d6f58cb7ff93",
+          "fact": "\"SetButton\""
+        },
+        {
+          "startByte": 1374215,
+          "endByteExclusive": 1374595,
+          "sha256": "4527376b674c71c36b36f2751e6faf85dc12ffdb54636f84f9f479bc5bf9191e",
+          "fact": "\"GetButton\""
+        },
+        {
+          "startByte": 1558091,
+          "endByteExclusive": 1558311,
+          "sha256": "45f1684e82edb0a8ac3d68d39c0b41af5d9d2dba96272c13cf724c8ba97ef27a",
+          "fact": "Xfe=(e=>"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/koone-dpi-lock-source-facts.json.sources[2]",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0b74c19fdbff.json",
+      "bytes": 2404,
+      "sha256": "0b74c19fdbffba0fd7a640ffc00e971677b4085841089f9855987c45ac5c1586",
+      "spans": []
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/razer/product229-power-indicators-dpi.json.sources[0]",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "spans": [
+        {
+          "startByte": 230000,
+          "endByteExclusive": 231700,
+          "sha256": "53b8667cb9727b8dd6bd70d08b22fab8f1194c5c091f10365acb11c21f026dbd",
+          "fact": "Exact Viper V4 product IDs and XY support"
+        },
+        {
+          "startByte": 2036000,
+          "endByteExclusive": 2037000,
+          "sha256": "1d04feb96c446ac301d52ee108d82f4e8529437a8fd3b5662d316f7b9bd6c450",
+          "fact": "Actual product DPI bounds and unit step"
+        },
+        {
+          "startByte": 385326,
+          "endByteExclusive": 385746,
+          "sha256": "85deffe0015b863031cca286b38f25e8b499dcacfe757956fc52a41595315f0c",
+          "fact": "Protocol25 length-limited 90-byte packet writer"
+        },
+        {
+          "startByte": 494900,
+          "endByteExclusive": 495550,
+          "sha256": "3abf7deb2a1389a4583b88eaadc64bdf3cdc71c86e3471bc41102e6d2d326d47",
+          "fact": "Profile-selected high-speed polling getter and setter"
+        },
+        {
+          "startByte": 1795800,
+          "endByteExclusive": 1798000,
+          "sha256": "bec8ca939ee4fb1d95ec478c589d49ba7fa879a8360c59c732b12585e07e08be",
+          "fact": "Visible DPI stage mapping and X/Y encoding"
+        },
+        {
+          "startByte": 1447750,
+          "endByteExclusive": 1449850,
+          "sha256": "8c1c391cb21a5d10fd58ae748b3f38d11e65f013da26c70c1bcc7062822f9bca",
+          "fact": "Battery threshold floor/ceil conversion and sleep BE16 encoding"
+        },
+        {
+          "startByte": 1454200,
+          "endByteExclusive": 1455050,
+          "sha256": "67a408a68e2ddbd6f8aecbb10ae4345e47908a3e4cb762d0a810f4b24a3e6880",
+          "fact": "Three-light GET decoder and three-byte SET"
+        },
+        {
+          "startByte": 1802140,
+          "endByteExclusive": 1805140,
+          "sha256": "be3bcf743e9c2637f0c44328d0221de09be64a1de270e6bd9a3e86512f0fc94a",
+          "fact": "Power/indicator header constants"
+        },
+        {
+          "startByte": 888900,
+          "endByteExclusive": 889750,
+          "sha256": "7d5f248f0b8c0503a9a0b574e806e33d5b03ed62e0e65035629205dcd9a1712a",
+          "fact": "Minutes to seconds UI action"
+        },
+        {
+          "startByte": 2522694,
+          "endByteExclusive": 2523344,
+          "sha256": "9ca360d787917b55215786a862ca0f580b8bf6bb735987274acb044d0f0cf2f6",
+          "fact": "Receiver-only indicator hydration gate"
+        },
+        {
+          "startByte": 1901600,
+          "endByteExclusive": 1904000,
+          "sha256": "45701e422d230e3cedbd8f6f963be021f0216ee05c9d55651d803e4d098ca6ee",
+          "fact": "Indicator menu values 0 through 4"
+        },
+        {
+          "startByte": 1943700,
+          "endByteExclusive": 1944600,
+          "sha256": "ff77b590d5b12c074325503fa4f9b00dfa768bbb225678a9bc66b0a378bd1301",
+          "fact": "LED and indication enum definitions"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/razer/product229-power-indicators-dpi.json.sources[1]",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "bytes": 5706106,
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "spans": [
+        {
+          "startByte": 4737219,
+          "endByteExclusive": 4737919,
+          "sha256": "67f8637a17e790cfaa1c1352c1743f6d7b54fb3b6090b6cb69b1f066e5670ecd",
+          "fact": "DPI stage count choices two through five"
+        },
+        {
+          "startByte": 4848619,
+          "endByteExclusive": 4850319,
+          "sha256": "a3b50225cd8ca4a4906da808ddaffb4a29e3b63fe99ca0083a7674a948cc173d",
+          "fact": "Product DPI bounds, XY support and unit step"
+        },
+        {
+          "startByte": 5396182,
+          "endByteExclusive": 5399682,
+          "sha256": "12b7bc23479cea5da3cb5aeaf85832e2dedc1b3942d0da482646cf3b481b0ec7",
+          "fact": "Independent X/Y stage editor"
+        },
+        {
+          "startByte": 5408582,
+          "endByteExclusive": 5409882,
+          "sha256": "1b01fb10c789c002d2fdfd84a4bbb2d0747ef0e70f4e26a41aff02e7fcbca4cc",
+          "fact": "Visible stage count change mapping"
+        },
+        {
+          "startByte": 5461086,
+          "endByteExclusive": 5464386,
+          "sha256": "a6a45c580ddc4f27245713d0c415d1ba26a12dd1fb6f79feefdfc36009ab7398",
+          "fact": "Sleep 1\u201315 minutes and battery threshold 5\u2013100 percent in steps of 5, polling dependent"
+        }
+      ]
+    },
+    {
+      "manifestLocation": "research/protocol-extraction/eeprom16/control-facts.json.vgnAdditionalControls.sources[1]",
+      "path": ".mouselab-local/work-review/final/Driverless/.mouselab-local/pipelines/eloshapes-20260907/web/vgn/javascript/036e15990fb6-index-DlPRjJI1.js",
+      "bytes": 63556,
+      "sha256": "7a98107fb9a03672596b9c445b1e19720d37ff80cf245d078e4b074260e1bf1d",
+      "spans": [
+        {
+          "startByte": 34922,
+          "endByteExclusive": 35622,
+          "sha256": "8e03c9b4f34f78eab6509d371960da9771679e073cf16dd19a0eb1873a73f461",
+          "fact": "let W="
+        },
+        {
+          "startByte": 39299,
+          "endByteExclusive": 39999,
+          "sha256": "010c5de7ac58c662895d74aefc747cb07f2d2daecfa1b3123910d58f09c665b6",
+          "fact": "case\"rippleControlEnable\""
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "semanticReview": [
+    {
+      "scope": "Pulsar angle/snapping/sensor mode and stage RGB",
+      "result": "Checked independent GET and SET signed conversion, canonical UI enable iff nonzero, coupled MotionSync byte and exact stage/RGB setter. The final snapshot peer fix independently verified full trailing identity/DPI/rate readback."
+    },
+    {
+      "scope": "Ninjutso 3950 angle",
+      "result": "Checked desktop four-PID selection, report5 opcode45, signed configuration getter and -30..30 UI bounds. The separate System Mode getter/setter contradiction remains unresolved and does not gain a control."
+    },
+    {
+      "scope": "Razer 229/230 firmware and rotation",
+      "result": "Checked Protocol25 angle decoder/writer and3-byte headers; native0.0.18.8 threshold and string-fourth-component comparator; native hydration assigns mouse00/87 firmware to currentFWVersion and dock00/93 to a separate field; native UI and writer preserve enabled and signed angle independently."
+    },
+    {
+      "scope": "Endgame XM2 8k v2 Force max Sensor fps",
+      "result": "Root reproduced native checkbox/control-map/strict boolean packing evidence in a separately hashed disassembly artifact.",
+      "artifact": "research/artifacts/xm2-force-fps-root-native-verification-20260909.json"
+    },
+    {
+      "scope": "LAMZU classic commands",
+      "result": "Actual official UI emitted10 SET frames for6 edits. All10 exactly match independent Driverless encoding. Official reentry decoded modeled GET replies to the persisted virtual state. These outbound bytes are vendor-generated; inbound values are emulated.",
+      "artifact": "research/artifacts/vendor-virtual-hid-lamzu-20260909.json"
+    }
+  ]
+}

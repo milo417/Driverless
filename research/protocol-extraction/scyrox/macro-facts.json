@@ -1,0 +1,84 @@
+{
+  "source": {
+    "url": "https://www.scyrox.net/assets/index-DUfu8aky.js",
+    "path": ".mouselab-local/eloshapes-other-brands-20260909/scyrox-app.js",
+    "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+    "bytes": 753055
+  },
+  "locations": {
+    "address": {
+      "characterOffset": 98281,
+      "byteOffset": 98383,
+      "token": "Macro:768"
+    },
+    "read_loop": {
+      "characterOffset": 125007,
+      "byteOffset": 125125,
+      "token": "async function p5"
+    },
+    "decode": {
+      "characterOffset": 126046,
+      "byteOffset": 126164,
+      "token": "function n6"
+    },
+    "set_macro": {
+      "characterOffset": 134926,
+      "byteOffset": 135044,
+      "token": "async function ny"
+    },
+    "delete_macro": {
+      "characterOffset": 135108,
+      "byteOffset": 135226,
+      "token": "async function ay"
+    },
+    "event_serializer": {
+      "characterOffset": 135671,
+      "byteOffset": 135789,
+      "token": "async function oy"
+    },
+    "whole_serializer": {
+      "characterOffset": 135983,
+      "byteOffset": 136101,
+      "token": "async function u6"
+    },
+    "binding": {
+      "characterOffset": 712622,
+      "byteOffset": 712758,
+      "token": "_e=(be<<8)+parseInt(Le.cycleTimes)"
+    },
+    "repeat_limit": {
+      "characterOffset": 729470,
+      "byteOffset": 729606,
+      "token": "O.value>250"
+    },
+    "record_limit": {
+      "characterOffset": 726487,
+      "byteOffset": 726623,
+      "token": "contexts.length>=70"
+    }
+  },
+  "confirmed": {
+    "slotBase": 768,
+    "slotStride": 384,
+    "slots": 6,
+    "slotSelection": "physical button index; binding high param byte equals zero-based button index",
+    "headerBytes": 31,
+    "eventCountOffset": 31,
+    "maxNativeRecords": 70,
+    "eventBytes": 5,
+    "valueEndian": "little",
+    "delayEndian": "big",
+    "eventTag": "type | (pressed ? 0x80 : 0x40)",
+    "checksum": "event count + records + checksum sum modulo256 == 0x55",
+    "repeat": [
+      1,
+      250
+    ],
+    "holdCode": 254,
+    "toggleCode": 253,
+    "unrepresentedMode255": "cycle until any key is pressed; preserved as opaque binding",
+    "wheelMenu": false,
+    "delete": "zero all384bytes"
+  },
+  "implementation": "Uses independently equivalent VGN event serializer only; Scyrox-specific ranges, binding and vocabulary remain separate."
+}

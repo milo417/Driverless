@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-09T21:54:13.137722+00:00",
+  "scope": "ASUS/ROCCAT/Rapoo other-brand integration, fresh EloShapes brand-source discovery",
+  "runtimeFamilies": 22,
+  "usbCandidates": 378,
+  "runtimeFamiliesAdded": 3,
+  "usbEndpointsAdded": 7,
+  "tests": {
+    "files": 10,
+    "passed": 175,
+    "failed": 0,
+    "skipped": 0,
+    "concurrency": 2,
+    "newAdapterTests": {
+      "asus": 13,
+      "roccat": 16,
+      "rapoo": 42
+    }
+  },
+  "checks": {
+    "typescript": "passed",
+    "targetedEslint": "passed",
+    "vpsBuild": "passed",
+    "coverageDerived": "passed",
+    "researchDerived": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "browser": {
+    "implementation": "actual Driverless workbench with source-derived synthetic HID",
+    "scenarios": 4,
+    "dpiPreservationPassed": 4,
+    "activeStageChangesPassed": 3,
+    "rapoo8000HzPassed": true,
+    "cleanup": [
+      {
+        "url": "http://127.0.0.1:4173/app?fixture=asus-keris",
+        "opened": false,
+        "opens": 1,
+        "closes": 1
+      },
+      {
+        "url": "http://127.0.0.1:4173/app?fixture=asus-gladius",
+        "opened": false,
+        "opens": 1,
+        "closes": 1
+      },
+      {
+        "url": "http://127.0.0.1:4173/app?fixture=roccat",
+        "opened": false,
+        "opens": 1,
+        "closes": 1
+      },
+      {
+        "url": "http://127.0.0.1:4173/app?fixture=rapoo-final",
+        "opened": false,
+        "opens": 1,
+        "closes": 1
+      }
+    ],
+    "physicalHid": false,
+    "artifacts": "output/browser/eloshapes-other-brands-20260909/"
+  },
+  "hardwareVerified": false,
+  "deployed": false,
+  "implementationFingerprints": [
+    {
+      "path": "lib/protocols/asus-candidates.ts",
+      "sha256": "17f3b17d6bff506db62e1956855e2ba390f1a753cee67ab5472d792aa6d01c02"
+    },
+    {
+      "path": "lib/protocols/asus-codec.ts",
+      "sha256": "147abb0a7983ffbe1a7c0414bc2de01d2245f238eabb79b12778e67473c8370d"
+    },
+    {
+      "path": "lib/protocols/asus-session.ts",
+      "sha256": "9bfa490abe620c7359b0f6d42eb21eaaf223cfdfac92c2a498b8b87d1a87aac0"
+    },
+    {
+      "path": "tests/hid-asus.test.mjs",
+      "sha256": "3864b8364cbeaaf079b5a9f380fb7b39bde440d783a9a431690663198e6b0a4b"
+    },
+    {
+      "path": "lib/protocols/roccat-candidates.ts",
+      "sha256": "8125d6f329a92bcc991f63819d1e45a3cc4ef96129346fe02953144e822e3343"
+    },
+    {
+      "path": "lib/protocols/roccat-codec.ts",
+      "sha256": "d782e055042be85d45b0e77ecb0d5c62d7b1851833d0d0f4a165507a1aa281a7"
+    },
+    {
+      "path": "lib/protocols/roccat-session.ts",
+      "sha256": "e366f48950cc24d969761e2a7543210f098043e0e9c86240482dd24be97dba46"
+    },
+    {
+      "path": "tests/hid-roccat.test.mjs",
+      "sha256": "9fadd40a725f194e62433079cfc7957e01947f2e7973fd29e664f173aae68b30"
+    },
+    {
+      "path": "lib/protocols/rapoo-candidates.ts",
+      "sha256": "2231bea954627e858b40a8f82a2af769d6e658d72054363e7253fba97df74b6a"
+    },
+    {
+      "path": "lib/protocols/rapoo-codec.ts",
+      "sha256": "e3649886b4694f4512fe2e577c4d2adee6f25ef279251dbad89a142a80e78336"
+    },
+    {
+      "path": "lib/protocols/rapoo-session.ts",
+      "sha256": "3fb22a4c686a4c07aa7cc950259e767aa7d3045cb74956579386fa243d37cd1f"
+    },
+    {
+      "path": "tests/hid-rapoo.test.mjs",
+      "sha256": "66d6d12f5c10362668d63a80120a235f7f8668ff566fdc458e789621385abd40"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "sha256": "bae6077d6cf08b99017d2c77fe018197ef66f83369ca2abda0e17cb3c2680934"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "f7b58d51aa854de58e8e7071e61db8fa48b4d31e61b676e2b14fade1d6d5d20c"
+    },
+    {
+      "path": "scripts/driver-coverage.mjs",
+      "sha256": "5f81491e457e65f833eec68bf4f209373f50fea295a911f0f079fff048c10a7b"
+    },
+    {
+      "path": "scripts/research/harness-families.mjs",
+      "sha256": "efe31e7f27ff01c37e44c125809e0cdf64de5e2ec60fcd633304db164d791564"
+    },
+    {
+      "path": "tests/catalog-support.test.mjs",
+      "sha256": "412fb9e49eb6c0338f96cb7e1915a0137ab2f0dfeb044d59fcb7721336a21db2"
+    }
+  ],
+  "logs": {
+    "tests-final": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/tests-final.log",
+      "sha256": "9ba67f0a622f35feea6651bdc8a59730788178d314f763afa6a8b05caf14cd7b"
+    },
+    "types-final": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/types-final.log",
+      "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+    },
+    "lint-final": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-final": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/build-final.log",
+      "sha256": "4e550bff31136580d1d019ae14b9e45f12a9ed821483295c44e47eb8b0b25593"
+    },
+    "coverage-check": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/coverage-check.log",
+      "sha256": "8c9533e3939a75ba1a1884df20cae1f94e681ec589c19532cf0d9cd253c5976f"
+    },
+    "research-check": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/research-check.log",
+      "sha256": "d691e072fc61b45a2694a8145e558f6c67e6ca1bd6527695210009bb943eb0eb"
+    }
+  }
+}

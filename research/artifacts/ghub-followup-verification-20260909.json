@@ -1,0 +1,73 @@
+{
+  "verifiedAt": "2026-09-09T06:58:07.828962+00:00",
+  "method": "Independent local bytes, SHA-256 and exact parent archive span comparison",
+  "downloadedResponses": [
+    {
+      "url": "https://updates.ghub.logitechg.com/pipeline/v2/update/ghub13/win/public/update.json",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/f6034d0114c010a2.body",
+      "bytes": 190,
+      "sha256": "e86c09d914efa550ad877566a392ec90c56da73e5b9e1db1aa39e52346e7301f"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/pipeline/v2/update/ghub13/win/public/details.json",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/804efeb1d3b0d04d.body",
+      "bytes": 1106793,
+      "sha256": "d13de547c368aef8defbc0436de39daba1dc4d7e11cee9f1417e312b1b9af595"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/f11032fa-a4e6-4b0c-84b3-c739f9bb0517/core_assets.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/d7979fee89f9ceab.body",
+      "bytes": 21728942,
+      "sha256": "b43578d835cb885ad75ddefc23b5b3df3ba43cd678e226ec98d8967b0b964176"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/3be14a3f-df28-4ee7-b992-20465f9b54f5/driver_hid_mouse.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/74f29314eaf94b1c.body",
+      "bytes": 1857003,
+      "sha256": "3126e9042fa04cf1790f74d2c21767bb567bfbf76d57cc0df4089c70a5ec633a"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/c18bc616-5738-49bf-89af-be003ef2924a/pro_mouse_hero.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/a05d5dbc29ac90c2.body",
+      "bytes": 1684183,
+      "sha256": "6fc47722a17e2c2afd7704c669cbe69f12eefb13d7d4b438796ef735a3a5c6cf"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/136ad854-ee04-4e9c-a9e8-ca5107f9cc3b/pro_wireless_mouse_depot.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/7cbd376ad523cae3.body",
+      "bytes": 7520683,
+      "sha256": "7ffa362c5d1421ece21617b218382d8d18004e0428dfa254820ed18e018566e1"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/7fc4db8d-96b6-4d26-87e4-19bb409c83f8/pro_x_wireless_mouse.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/e7ff62b4cd8cbd73.body",
+      "bytes": 17726905,
+      "sha256": "49130fa5e45c123fd99b34b6959f97755f6a940c73e0bdfbc8d70f240f2ef4d6"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/41f27af0-7104-4dd6-981b-569156978c0a/gl_resources.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/5d305caf5d3d65e8.body",
+      "bytes": 3656715,
+      "sha256": "8c67585a4a9192c4d7249dc89763990b6baba94ac026b438790301b599e22bcf"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/6834d2ec-ff9a-4873-96d9-46b544d8bfab/gl.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/10f00ae1753cc53e.body",
+      "bytes": 14642896,
+      "sha256": "1f47cdfabb88a6d5ec48b430cafc830b294739b1003136c5d76849b08bedbcbd"
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/379e8483-c504-4005-b070-323d04affa54/core.depot",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/282d8e10ece89c47.body",
+      "bytes": 323998395,
+      "sha256": "9005c3f8e5f04e2f9d5de7bd97cbc1d986c506b7a3ff5fb5778704c5b9cabe3f"
+    }
+  ],
+  "depots": 8,
+  "extractedFiles": 865,
+  "extractedBytes": 392754292,
+  "allMatched": true,
+  "localRoot": ".mouselab-local/native-drivers-20260909/ghub-followup",
+  "report": "docs/reverse-engineering/ghub-followup-20260909.md",
+  "hardwareWritesEnabled": false
+}

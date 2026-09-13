@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T06:03:59.226164+00:00",
+  "reviewerAttribution": {
+    "agent": "Codex independent source check",
+    "fableProduced": false,
+    "fableTask": "model-specific.md READY-1 firmware gate supplement"
+  },
+  "scope": "Static source only. No vendor execution or HID.",
+  "sources": [
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Do-R1UTi.js",
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "bytes": 33830,
+      "spans": [
+        {
+          "anchor": "function ae(e){return s(e,i,12)}",
+          "startByte": 10212,
+          "endByte": 10612,
+          "spanSha256": "5ea05050642878dfc18b1fd57b80abfd9bd19edb1b6b8751f8fc1ebbac3c4206",
+          "text": "function ae(e){return s(e,i,12)}function Sn(e){return s(e,i,14)}function hn(e){return s(e,i,15)}function Rn(e){return s(e,i,51)}function On(e){return s(e,i,52)}var we=12,Ln=12,An=\"OTPP\";function pn(e){return s(e,i,50)}function gn(e,t,r){const n=p(4+we+Ln);return $(An,n,0),$(t,n,4),$(r,n,4+we),s(e,i,50,n)}function Cn(e){return s(e,i,96)}function x(e,t){return s(e,i,48,t)}function ne(e,t=5e3){return"
+        },
+        {
+          "anchor": "function W(e){",
+          "startByte": 12330,
+          "endByte": 12730,
+          "spanSha256": "cd19d950307e49d9d97e9fdcb0cbbb44310dbecc0d872f5e40b17c1c5d58fb49",
+          "text": "function W(e){return e.length>0?Xe(e,0):null}function ye(e){return e.length>0?Xe(e,0):null}function C(e){return e.length>=1?e[0]:null}function Vn(e){return e>127?e-256:e}var xn=15e3,Wn=15e3,Kn=2e4,Xn=500,Yn=2e3,jn=3e3,Qn=2532554813,Jn=32;function zn(e){if(e.length<Jn)return null;const t=new DataView(e.buffer,e.byteOffset,e.byteLength);return t.getUint32(0,!0)!==Qn?null:{headerSize:t.getUint16(8,!0"
+        },
+        {
+          "anchor": "function Xe(e,t=0){",
+          "startByte": 4855,
+          "endByte": 5255,
+          "spanSha256": "87f4b26a4a0429fdf964cedf667c51955bc4d117530ed5128d7755fd7752119d",
+          "text": "function Xe(e,t=0){let r=t;for(;r<e.length&&e[r]!==0;)r++;return zt(e,t,r)}function Zt(e,t=0){t=(t^4294967295)>>>0;for(let r=0;r<e.length;r++){t=(t^e[r])>>>0;for(let n=0;n<8;n++)t=t&1?(t>>>1^3988292384)>>>0:t>>>1>>>0}return(t^4294967295)>>>0}var er=200,tr=class{constructor(e,t){this.transport=e,this.deviceType=t,this.closed=!1,this.subscribers=new Set,this.verbose=!1,this.pump()}subscribe(e){retur"
+        },
+        {
+          "anchor": "function zt(e,t=0,r=e.length){",
+          "startByte": 4443,
+          "endByte": 4843,
+          "spanSha256": "11c7333f19cca01b898282b378a1382cba138ceaa62be8b3d5c24ec75bbd403e",
+          "text": "function zt(e,t=0,r=e.length){const n=e.subarray(t,r);if(Ue)return Ue.decode(n);let u=\"\";for(let o=0;o<n.length;o++)u+=String.fromCharCode(n[o]);return u}function $(e,t,r=0){for(let n=0;n<e.length;n++)t[r+n]=e.charCodeAt(n)&255}function Ht(e){return(e instanceof Uint8Array?Array.from(e):e).map(r=>\"0x\"+r.toString(16).padStart(2,\"0\")).join(\" \")}function R(e){return Jt(e)}function h(e,t=0){return e[t"
+        },
+        {
+          "anchor": "case D.CMD_ID_MOUSE_FW_VERSION:",
+          "startByte": 27418,
+          "endByte": 27818,
+          "spanSha256": "df31b8a8fb24fdf6016ad1d9c4798b45e7947fc5041bddc742ae4864012f6610",
+          "text": "case D.CMD_ID_MOUSE_FW_VERSION:{const n=W(r);return n==null?null:{...t,messageType:c.MOUSE_FW_VERSION,version:n}}case D.CMD_ID_DONGLE_RF_FW_VERSION:{const n=W(r);return n==null?null:{...t,messageType:c.DONGLE_RF_FW_VERSION,version:n}}case D.CMD_ID_DONGLE_USB_FW_VERSION:{const n=W(r);return n==null?null:{...t,messageType:c.DONGLE_USB_FW_VERSION,version:n}}case D.CMD_ID_MOUSE_SERIAL:{const n=ye(r);r"
+        },
+        {
+          "anchor": "case c.MOUSE_FW_VERSION:",
+          "startByte": 30316,
+          "endByte": 30716,
+          "spanSha256": "ee4fc9a2510ddd4fd63e6a7bd6e8f84a42164ebd14b5d2937e37e2b43e56ab18",
+          "text": "case c.MOUSE_FW_VERSION:{gt(e.version);break}case c.DONGLE_RF_FW_VERSION:{pt(e.version);break}case c.DONGLE_USB_FW_VERSION:{const{version:t}=e;t&&t.length>0?(At(t),_e=!0,lt(!1)):_e=!1;break}case c.TSCROLL_MODE:{Lt(e.mode);break}case c.TSCROLL_TIMEOUT:{Ot(e.timeout);break}case c.CLICK_MODE:{const{modeL:t,modeR:r}=e;ie(`click mode readback: L=${t} R=${r} (0=mechanical, 1=analog)`),Rt(t,r);break}case"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BC8pvWOt.js",
+      "sha256": "98eebe1314e911eda342b3485a655cdb7a745398ff01a3c1a0f96b04654ad7a5",
+      "bytes": 3216,
+      "spans": [
+        {
+          "anchor": "function y(e){C.set(e)}",
+          "startByte": 347,
+          "endByte": 747,
+          "spanSha256": "17f4fb8dc3a7fdd5719f134f589537250687cd0e56f96898dfb0efa2b8be23d5",
+          "text": "function y(e){C.set(e)}function N(e){P.set(e)}function _(e){v.set(e)}function I(e){M.set(e)}function O(e){h.set(e)}function X(e){U.set(e)}function $(e){A.set(e)}function K(e){D.set(e)}function j(e){L.set(e)}function q(e){b.set(e)}const m=l(null),p=l({l:null,r:null}),T=l({l:null,r:null});function z(e){m.set(e)}function B(e,t){p.set({l:e>0?e:null,r:t>0?t:null})}function G(e,t){T.set({l:e,r:t})}funct"
+        },
+        {
+          "anchor": "C as k",
+          "startByte": 3098,
+          "endByte": 3216,
+          "spanSha256": "65688c324518da2392301b2bcacc576f3f93de5a140ffc70b862f9bfd27db0c1",
+          "text": "C as k,d as l,a as m,P as n,v as o,f as p,ee as q,H as r,ae as s,x as t,r as u,Z as v,E as w,w as x,fe as y,le as z};\n"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/20.3PJEcLB7.js",
+      "sha256": "10d1cf9c44c8816f744a58bb577aaef408059a1f5b4c75e1cd4ef88afa998668",
+      "bytes": 5407,
+      "spans": [
+        {
+          "anchor": "function V(e,s){",
+          "startByte": 4384,
+          "endByte": 4784,
+          "spanSha256": "aba6f462402dff5be050da82efff21c3591ce9c0033cce3a85763975ba9b7f72",
+          "text": "function V(e,s){if(e==null)return!1;const[a]=e.split(\"-\"),o=String(a).replaceAll(\".\",\"\"),t=s.replaceAll(\".\",\"\");return o>=t}const G=Q(()=>i(C)||V(i(_),\"8.0.3\")),P=[0,1,2,3].map(e=>ie[e]),D=[100,500,1e3,1500];function F(e){i(h)!==e&&re(e)}function R(e){i(f)!==e&&ae(e)}var y=ce(),S=l(y),x=l(S);{var W=e=>{var s=le();d(e,s)};H(x,e=>{i(G)||e(W)})}var k=v(x,2);j(k,21,()=>P,E,(e,s,a)=>{var o=ne(),t=l(o);"
+        },
+        {
+          "anchor": "const G=Q(()=>i(C)||V(i(_),\"8.0.3\"))",
+          "startByte": 4508,
+          "endByte": 4908,
+          "spanSha256": "a18b523c3468715f880bb636583b51de22c29ebdff48e1aaf3cf635043f02b4f",
+          "text": "const G=Q(()=>i(C)||V(i(_),\"8.0.3\")),P=[0,1,2,3].map(e=>ie[e]),D=[100,500,1e3,1500];function F(e){i(h)!==e&&re(e)}function R(e){i(f)!==e&&ae(e)}var y=ce(),S=l(y),x=l(S);{var W=e=>{var s=le();d(e,s)};H(x,e=>{i(G)||e(W)})}var k=v(x,2);j(k,21,()=>P,E,(e,s,a)=>{var o=ne(),t=l(o);let m;var K=l(t,!0);r(t),r(o),L(()=>{m=I(t,1,\"mode-button svelte-4k4wye\",null,m,{active:i(h)===a}),A(K,i(s))}),B(\"click\",t,("
+        },
+        {
+          "anchor": "k as te",
+          "startByte": 410,
+          "endByte": 810,
+          "spanSha256": "3825574b2b3fdbde362948141273d42b0ba45ea2feb8f5f4ab590349add59baf",
+          "text": "k as te}from\"../chunks/BC8pvWOt.js\";import{l as se,r as oe,T as ie}from\"../chunks/ZBMmZATE.js\";import{j as re,k as ae}from\"../chunks/Do-R1UTi.js\";var le=u('<div class=\"disabled-overlay svelte-4k4wye\"><span class=\"disabled-text svelte-4k4wye\">Need firmware version 8.0.3 or higher</span></div>'),ne=u('<div class=\"mode-button-wrapper svelte-4k4wye\"><button> </button></div>'),de=u(`<div class=\"tooltip"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ZBMmZATE.js",
+      "sha256": "e1f84f6a019215e037628b13786cf64a4b28e7bab390bedd9aade5cb5b23977e",
+      "bytes": 1989,
+      "spans": [
+        {
+          "anchor": "function K(s){return s===null||r(s)}",
+          "startByte": 265,
+          "endByte": 665,
+          "spanSha256": "c37439189335349fe98e8ccf40c76719ce099453f1121ba373d437f37af346ed",
+          "text": "function K(s){return s===null||r(s)}function b(s){return s===\"ulx_dongle\"||s===\"slx_dongle\"}var i=(s=>(s[s.OK=0]=\"OK\",s[s.ERR_UNLOCK=1]=\"ERR_UNLOCK\",s[s.ERR_LENGTH=2]=\"ERR_LENGTH\",s[s.ERR_STORAGE=3]=\"ERR_STORAGE\",s))(i||{});const k={DONGLE_RF_LATEST:\"8.0.3\",DONGLE_USB_LATEST:\"8.0.3\",DONGLE_RF_BETA_LATEST:\"8.0.4\",DONGLE_USB_BETA_LATEST:\"8.0.4\",MOUSE_LATEST:\"8.0.3\",MOUSE_BETA_LATEST:\"8.0.4\"},O={OFF:"
+        },
+        {
+          "anchor": "K as r",
+          "startByte": 1924,
+          "endByte": 1989,
+          "spanSha256": "28887662085a3d786142d836d51ff2035df0ca188e681581707a340530965d64",
+          "text": "K as r,q as s,u as t,M as u,w as v,_ as w,f as x,I as y,V as z};\n"
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "mouseFirmwareRead": {
+      "command": 12,
+      "requestPayloadPrefix": [
+        2,
+        140,
+        0
+      ],
+      "reply": "Existing XPanel frame envelope; value is nonempty byte string terminated at first NUL or payload end, decoded UTF8. Do not reuse one-byte advanced decoder.",
+      "stateTrace": "CMD_ID_MOUSE_FW_VERSION → W → Xe → zt; dispatcher gt aliases BC8pvWOt.y, sets C; C exported k, Bhop imports k as te."
+    },
+    "bhopGate": "ULX requires observed mouse firmware >= 8.0.3. Official SLX types bypass this version requirement. Unknown/unparseable ULX firmware must not publish Bhop writes.",
+    "implementationAdvice": [
+      "Use a semantic numeric major/minor/patch version comparison; vendor concatenates dots away and compares strings, which is not a safe general version comparator.",
+      "Do not replace firmware gating with successful 0x17/0x18 probes.",
+      "An unknown/null official device type bypass is an optimistic UI default; Driverless must continue exact family and descriptor matching.",
+      "Pin firmware raw data in the session preservation state and probe existing optional fields with resolved-send-only bounded missing replies.",
+      "Mode and pass-through remain separate one-SET semantic groups. No firmware update code is necessary."
+    ]
+  },
+  "implementationVerification": {
+    "status": "Codex implementation complete, root independent code review pending",
+    "date": "2026-09-09",
+    "syntheticTests": {
+      "passed": 53,
+      "failed": 0,
+      "command": "node --test tests/hid-finalmouse.test.mjs"
+    },
+    "typescript": "npx tsc --noEmit passed",
+    "eslint": "targeted finalmouse codec/session/test passed",
+    "sourceSpanIntegrity": "All four complete source hashes and every recorded UTF8 byte-span hash checked against fresh acquisition bytes",
+    "hardwareVerified": false
+  }
+}

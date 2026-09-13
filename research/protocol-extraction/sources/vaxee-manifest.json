@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "brand": "VAXEE",
+    "entry": [
+      "https://vcc.vaxee.co/"
+    ],
+    "official": [
+      "https://www.vaxee.co/en/feature.php?c=usermanual",
+      "https://www.vaxee.co/en/news.php?act=view&id=229"
+    ],
+    "hosts": [
+      "vcc.vaxee.co"
+    ]
+  },
+  "files": [
+    {
+      "url": "https://www.vaxee.co/en/feature.php?c=usermanual",
+      "parentUrl": null,
+      "depth": 0,
+      "kind": "official-source-page",
+      "fetchedAt": "2026-09-08T05:18:23.601876+00:00",
+      "result": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.vaxee.co/en/news.php?act=view&id=229",
+      "parentUrl": null,
+      "depth": 0,
+      "kind": "official-source-page",
+      "fetchedAt": "2026-09-08T05:18:23.602015+00:00",
+      "result": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://vcc.vaxee.co/",
+      "parentUrl": "https://www.vaxee.co/en/feature.php?c=usermanual",
+      "depth": 0,
+      "kind": "web-entry",
+      "fetchedAt": "2026-09-08T05:18:23.602124+00:00",
+      "result": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "deferred": [],
+  "execution": "static-download-only",
+  "hardwareVerified": false
+}

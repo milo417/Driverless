@@ -1,0 +1,113 @@
+{
+  "captureId": "e98580c2-4c0b-428e-9f71-76d04dfeef27",
+  "frames": 184,
+  "statuses": [
+    "ok"
+  ],
+  "operations": [
+    "receiveFeatureReport",
+    "sendFeatureReport"
+  ],
+  "sourceOrigin": "http://127.0.0.1:4173",
+  "writeAndRestoreOperations": [
+    {
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "command": [
+        0,
+        0,
+        2,
+        26,
+        1,
+        1,
+        1,
+        5
+      ],
+      "table": [
+        1,
+        194,
+        1,
+        194,
+        3,
+        32,
+        3,
+        32,
+        6,
+        64,
+        6,
+        64,
+        12,
+        128,
+        12,
+        128,
+        25,
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "command": [
+        0,
+        0,
+        2,
+        26,
+        1,
+        1,
+        1,
+        5
+      ],
+      "table": [
+        1,
+        144,
+        1,
+        144,
+        3,
+        32,
+        3,
+        32,
+        6,
+        64,
+        6,
+        64,
+        12,
+        128,
+        12,
+        128,
+        25,
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "command": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        8,
+        1,
+        135
+      ],
+      "table": null
+    },
+    {
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "command": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        8,
+        1,
+        1
+      ],
+      "table": null
+    }
+  ],
+  "sha256": "18f847e19cf68a76d196485c9a7c1c8906cec999241b5e7befaf7246d72b0b20"
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T12:43:00Z",
+  "reviewerAttribution": {
+    "agent": "Codex independent static source review",
+    "fableProduced": false
+  },
+  "scope": "Finalmouse receiver indicator only; static official XPanel text, no vendor execution or HID.",
+  "findings": {
+    "commands": "CMD20 indicator mode uses an empty GET and one-byte SET. CMD54 indicator color uses an empty GET and an RGB three-byte SET. The official fn decoder maps the first three reply bytes to r/g/b.",
+    "exactGate": {
+      "ulxReceiver": [
+        "361d:0100"
+      ],
+      "slxReceivers": [
+        "361d:0300",
+        "361d:0301"
+      ],
+      "excludedWired": [
+        "361d:0310",
+        "361d:0311"
+      ]
+    },
+    "modes": {
+      "ulx": {
+        "0": "Off",
+        "1": "Battery level",
+        "2": "Solid white"
+      },
+      "slx": {
+        "0": "Off",
+        "1": "Battery level",
+        "2": "Custom RGB",
+        "4": "TMR-DS status"
+      }
+    },
+    "routeEvidence": "The /dongle-led route requires a dongle. The connection manager maps 0100 to ULX dongle, 0300/0301 to SLX dongle and 0310/0311 to SLX mouse. The LED page offers mode 4 only for SLX and an RGB picker only for SLX custom mode.",
+    "admissionPolicy": "Driverless probes CMD20 only on the three exact receiver identities and CMD54 only on the two exact SLX receivers. Missing first replies hide the field; established replies are strict. Unknown values remain in preservation snapshots."
+  },
+  "implementation": {
+    "status": "implemented and synthetic-tested",
+    "files": [
+      "lib/protocols/finalmouse-codec.ts",
+      "lib/protocols/finalmouse-session.ts",
+      "tests/hid-finalmouse.test.mjs"
+    ],
+    "syntheticTests": {
+      "passed": 64,
+      "failed": 0
+    },
+    "hardwareVerified": false
+  },
+  "sources": [
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Do-R1UTi.js",
+      "bytes": 33830,
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "spans": [
+        {
+          "anchor": "function Ar(e,t)",
+          "startByte": 7190,
+          "endByte": 8670,
+          "spanSha256": "9f29093044081a7fc3d5933cac2267de939cf9b5c08e781066f09d88367dbcbf",
+          "text": "ll:{soc:e[0],voltage_mv:h(e,1)}}function hr(e,t){return s(e,i,18,[t?1:0])}function Rr(e){return s(e,i,18)}function Or(e,t){return s(e,i,21,[t&255])}function Lr(e){return s(e,i,21)}function Ar(e,t){return s(e,i,20,[t&255])}function pr(e,t){return s(e,i,23,[t&255])}function gr(e,t){return s(e,i,24,[Math.round(t/100)&255])}function Cr(e,t,r){return s(e,i,31,[t&1,r&1])}function Nr(e){return s(e,i,31)}function Pr(e){return e.length<2?null:{modeR:e[0],modeL:e[1]}}function Ge(e,t=2e3){return s(e,i,29,R(t))}function vr(e){return s(e,i,29,R(0))}function br(e){if(e.length<6)return null;const t={r_um:h(e,0),l_um:h(e,2),r_valid:e[4]!==0,l_valid:e[5]!==0};return e.length>=12&&(t.r_state=e[6]!==0,t.l_state=e[7]!==0,t.r_reldyn_um=h(e,8),t.l_reldyn_um=h(e,10)),t}var Ur={R:0,L:1,both:255},Fr={start:0,stop:1,clear:2,commit:3,status:4};function Gr(e,t,r,n){const u=[Ur[t],Fr[r]];return r===\"start\"&&n!==void 0&&u.push(n&255),s(e,i,27,u)}function wr(e){return s(e,i,28)}function yr(e){return s(e,i,53)}function kr(e,t,r,n,u){const o=[...R(r),...R(t)];return n!==void 0&&u!==void 0&&o.push(...R(u),...R(n)),s(e,i,53,o)}function Br(e){return e.length<8?null:{thrR:h(e,0),thrL:h(e,2),hystR:h(e,4),hystL:h(e,6)}}function $r(e){return s(e,i,55)}function mr(e,t,r){return s(e,i,55,[...R(r),...R(t)])}function qr(e){return e.length<4?null:{mspR:h(e,0),mspL:h(e,2)}}function Vr(e){return s(e,i,56)}var Qe=32;function xr(e){return[...R(e.dpi),e.lod&255,e.motionSync&255,e.jscrollMode&255,e.jscroll"
+        },
+        {
+          "anchor": "case D.CMD_ID_INDICATOR_MODE",
+          "startByte": 26380,
+          "endByte": 27280,
+          "spanSha256": "e870b4207703f65dadca8bba0267d880152e1dce634562c2abc51ae8146883bd",
+          "text": "LLING_RATE:{const n=fr(r);return n==null?null:{...t,messageType:c.POLLING_RATE,pollingRate:n}}case D.CMD_ID_HW_MOTION_SYNC:{const n=C(r);return n==null?null:{...t,messageType:c.MOTION_SYNC,enabled:n}}case D.CMD_ID_INDICATOR_MODE:{const n=C(r);return n==null?null:{...t,messageType:c.INDICATOR_MODE,mode:n}}case D.CMD_ID_INDICATOR_COLOR:{const n=fn(r);return n==null?null:{...t,messageType:c.INDICATOR_COLOR,...n}}case D.CMD_ID_LOD:case D.CMD_ID_PAW_LOD:{const n=C(r);return n==null?null:{...t,messageType:c.LOD,lod:n}}case D.CMD_ID_VBAT:{const n=Mr(r);return n==null?null:{...t,messageType:c.VBAT,voltage:n}}case D.CMD_ID_BATTERY_STATUS:{const n=Sr(r);return n==null?null:{...t,messageType:c.BATTERY_STATUS,soc:n.soc,voltage:n.voltage_mv}}case D.CMD_ID_BATTERY_CHARGING:{const n=C(r);return n==null?null:{...t,messageType:c.BATTERY_CHARGING,charging:n}}case D.CMD_ID_LINK_STATE:{const n=C(r);return n"
+        },
+        {
+          "anchor": "requestIndicatorMode(){",
+          "startByte": 20024,
+          "endByte": 20664,
+          "spanSha256": "5b7cca41d1c48c0cd59509059fe3290efabc52ca797820693abb7b571364a6dd",
+          "text": ")}requestPawLod(){return sn(this.conn)}requestMotionSync(){return Rr(this.conn)}requestClickMode(){return Nr(this.conn)}requestIndicatorMode(){return _n(this.conn)}requestIndicatorColor(){return ln(this.conn)}requestTScrollMode(){return In(this.conn)}requestTScrollTimeout(){return Tn(this.conn)}requestLedBrightness(){return un(this.conn)}requestSqual(){return an(this.conn)}requestBatteryStatus(){return dr(this.conn)}requestBatteryVoltage(){return Tr(this.conn)}requestBatteryCharging(){return Er(this.conn)}requestRssi(){return En(this.conn)}requestLinkState(){return dn(this.conn)}requestUptime(){return Mn(this.conn)}requestMouseFwVer"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ZBMmZATE.js",
+      "bytes": 1989,
+      "sha256": "e1f84f6a019215e037628b13786cf64a4b28e7bab390bedd9aade5cb5b23977e",
+      "spans": [
+        {
+          "anchor": "_={OFF:0,BATTERY:1,CUSTOM:2,TMR_DS:4}",
+          "startByte": 543,
+          "endByte": 1383,
+          "spanSha256": "adae78a561945b198dbe601ecf8f3fe242597da00e6ce8167a5c262f6662716c",
+          "text": ".0.3\",DONGLE_RF_BETA_LATEST:\"8.0.4\",DONGLE_USB_BETA_LATEST:\"8.0.4\",MOUSE_LATEST:\"8.0.3\",MOUSE_BETA_LATEST:\"8.0.4\"},O={OFF:0,UP:1,DOWN:2,BOTH:3},Y={[O.OFF]:\"OFF\",[O.UP]:\"SCROLL UP\",[O.DOWN]:\"SCROLL DOWN\",[O.BOTH]:\"BOTH\"},_={OFF:0,BATTERY:1,CUSTOM:2,TMR_DS:4},L={[_.OFF]:\"Off\",[_.BATTERY]:\"Battery Level\",[_.CUSTOM]:\"Custom Color\",[_.TMR_DS]:\"TMR-DS\"},U={...L,[_.CUSTOM]:\"Solid White\"};function w(s,a){return(a?L:U)[s]}const u=n(null),C=n(null),S=n(null),M=n(!1),f=n(null),I=n(null);function j(s){u.set(s),s&&S.set(null)}function q(s){S.set(s)}function z(s){M.set(s)}function J(s){C.set(s)}function Q(s){f.set(s)}function Z(s){I.set(s)}const N=n(0),A=n(null),G=n(null),d=n(0);function $(s){N.set(s)}function V(s){A.set(s)}function ss(s){G.set(s)}function es(s){d.set(s)}function ns(s){const a=(e,E=0,l=1)=>Math.min(l,Math.max(E,e)),T=(e,E,l)="
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/8.doANAXBT.js",
+      "bytes": 4283,
+      "sha256": "1caeb9212b30c1d37cd78951a9451ee2c85437e8458f377904713433660e40e2",
+      "spans": [
+        {
+          "anchor": "const T=x.CUSTOM",
+          "startByte": 1211,
+          "endByte": 2845,
+          "spanSha256": "10733dfc454b2d970e66efbb456a7549f79bc1f4d86bfcafb179642063560caf",
+          "text": "n> </button> <!></div>'),Me=h('<!> <div class=\"led-buttons svelte-1f1kwvy\"></div>',1);function Oe(I,y){le(y,!0);let a=p(null),E=p(!1),w=p(null),d=p(null),b=p(!0),L=p(!1),M=p(null);const T=x.CUSTOM,X=x.TMR_DS,Z=[{mode:x.OFF,info:\"All dongle LEDs stay off.\"},{mode:x.BATTERY,info:\"The five LEDs form a battery bar for the mouse: 5 green LEDs when full, down to a single red LED that pulses when the battery is nearly empty. While charging, the empty LEDs fill up one by one. The bar fades out when the mouse disconnects.\"},{mode:T,info:\"The same battery bar, painted in a color of your choice. This color belongs to the active profile: each profile has its own, and it is the color the dongle pulses when you cycle profiles with the hotkey.\"},{mode:X,info:\"The two LEDs on each side light up for a click that is in TMR Analog mode — left side for the left click, right side for the right click — and stay off for a click in Mechanical mode. The middle LED keeps showing the battery level.\",slxOnly:!0}],ee=F(()=>Z.filter(t=>e(b)||!t.slxOnly).map(t=>({...t,label:_e(t.mode,e(b))??`Mode ${t.mode}`})));K(()=>{const t=ue.subscribe(l=>{i(a,l.value,!0),i(E,l.trackClick,!0)}),o=me.subscribe(l=>{i(d,l.value,!0)}),u=pe.subscribe(l=>{i(w,l,!0)}),R=he.subscribe(l=>{i(b,be(l),!0)});return()=>{t(),o(),u(),R()}}),K(()=>{if(!e(L))return;function t(o){e(M)&&!e(M).contains(o.target)&&i(L,!1)}return document.addEventListener(\"click\",t),()=>document.removeEventListener(\"click\",t)});function N(t){if(t===T&&e(b)){i(L,!0),e(a)!==T&&(Q(T),J());return}i(L,!1),e(a)!==t&&(Q(t),J())}let U=0;function te(t,o){i(d,t,!0);const u=performance.now();!o&&u"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/2.DoOFwEnu.js",
+      "bytes": 23819,
+      "sha256": "6b97d50ee38ea7137d6fc47bfb1d93e622ff2bca3d0d88da59af3eacb75419bd",
+      "spans": [
+        {
+          "anchor": "{link:\"/dongle-led\"",
+          "startByte": 4040,
+          "endByte": 5292,
+          "spanSha256": "58c479a31afea8f5bf07c979b4bf9751034178e16bae9a41bf7a74ea30602c82",
+          "text": "\",icon:\"tmr-ds\",family:\"slx\"},{link:\"/perfect-polling\",name:\"PerfectPolling™\",icon:\"perfect-polling\",family:\"slx\"},{link:\"/polling-rate\",name:\"Polling Rate\",icon:\"polling\",family:\"ulx\"},{link:\"/lod\",name:\"LOD\",icon:\"lod\"},{link:\"/motion-sync\",name:\"Motion Sync\",icon:\"motion\",family:\"ulx\"},{link:\"/tournament-scroll\",name:\"Bhop Mode\",icon:\"tscroll\"},{link:\"/dongle-led\",name:\"Dongle LED\",icon:\"led\",needsDongle:!0},{link:\"/firmware\",name:\"Firmware\",icon:\"firmware\",noDevice:\"desktop\"},{link:\"/desktop\",name:\"Xpanel Desktop\",icon:\"desktop\",family:\"ulx\",noDevice:\"always\"},{link:\"/firmware-beta\",name:\"Firmware (beta)\",noDevice:\"desktop\",hidden:!0},{link:\"/account\",name:\"Account\",noDevice:\"always\",hidden:!0},{link:\"/pairing\",name:\"Pairing\",family:\"slx\",hidden:!0}];function w1(c){let i=null;for(const n of f1)c!==n.link&&!c.startsWith(n.link+\"/\")||(!i||n.link.length>i.link.length)&&(i=n);return i}function i2(c){return f1.filter(i=>!i.hidden&&(!i.family||i.family===c))}function n2(c,i,n){const r=w1(c);return(r==null?void 0:r.noDevice)===\"always\"||(r==null?void 0:r.noDevice)===\"desktop\"&&!n?\"ok\":i===null?\"no-device\":(r==null?void 0:r.family)===\"slx\"&&!s1(i)||(r==null?void 0:r.family)===\"ulx\"&&s1(i)?\"wrong-family\":r!=null&&r.needsDongle&&!z1(i)?"
+        },
+        {
+          "anchor": "function n2(c,i,n)",
+          "startByte": 4893,
+          "endByte": 5633,
+          "spanSha256": "105af6dfcfbc5db1f3ca21ad3a48bfe813041af375a171eb6a8c4bee8318bf89",
+          "text": "||n.link.length>i.link.length)&&(i=n);return i}function i2(c){return f1.filter(i=>!i.hidden&&(!i.family||i.family===c))}function n2(c,i,n){const r=w1(c);return(r==null?void 0:r.noDevice)===\"always\"||(r==null?void 0:r.noDevice)===\"desktop\"&&!n?\"ok\":i===null?\"no-device\":(r==null?void 0:r.family)===\"slx\"&&!s1(i)||(r==null?void 0:r.family)===\"ulx\"&&s1(i)?\"wrong-family\":r!=null&&r.needsDongle&&!z1(i)?\"needs-dongle\":\"ok\"}const d1={slx:\"Starlight X\",ulx:\"Ultralight X\"};function s2(c){return c===J.SLX_MOUSE?\"Starlight X (mouse)\":c===J.SLX_DONGLE?\"Starlight X (dongle)\":\"Ultralight X\"}var l2=m('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2L2 7V9H22V7L12 2Z\"></path><path"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "command": "node --test tests/hid-finalmouse.test.mjs",
+    "passed": 64,
+    "failed": 0,
+    "eslint": "passed for Finalmouse codec, session, and tests",
+    "typescript": "whole-project check passed",
+    "hardwareUsed": false
+  }
+}

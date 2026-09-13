@@ -1,0 +1,2046 @@
+{
+  "schemaVersion": 1,
+  "id": "openmouse-supported-list",
+  "repository": "https://github.com/OpenMouse-Project/openmouse",
+  "commit": "02cfaebae97f42f09c201aa881e74a0965230279",
+  "commitDate": "2026-09-07T09:18:29Z",
+  "commitVerification": "GitHub REST /commits/control-panel .sha; tree SHA d68f3906d2d490ef3d1d2ff0e8b6e561d462ad0a excluded",
+  "sourcePath": "src/supported-mice.ts",
+  "sourceUrl": "https://github.com/OpenMouse-Project/openmouse/blob/02cfaebae97f42f09c201aa881e74a0965230279/src/supported-mice.ts",
+  "license": "AGPL-3.0; extracted factual model/status/PID declarations only; no driver or application source included",
+  "scope": "Static source list, not live request counts. Historical baseline requests are never used as live demand.",
+  "records": [
+    {
+      "brand": "Logitech",
+      "model": "G502 (all variants)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 42,
+      "pids": [
+        49277,
+        49291
+      ],
+      "line": 67
+    },
+    {
+      "brand": "Logitech",
+      "model": "G203 LIGHTSYNC",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        49298
+      ],
+      "line": 70
+    },
+    {
+      "brand": "Logitech",
+      "model": "G203 PRODIGY",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        49284
+      ],
+      "line": 73
+    },
+    {
+      "brand": "Logitech",
+      "model": "G102 LIGHTSYNC",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        49289
+      ],
+      "line": 76
+    },
+    {
+      "brand": "Logitech",
+      "model": "G402 Hyperion Fury",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        49278
+      ],
+      "line": 79
+    },
+    {
+      "brand": "Logitech",
+      "model": "G303 Daedalus Apex",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        49280
+      ],
+      "line": 82
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro (2017)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        49285
+      ],
+      "line": 85
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 HERO (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        49291
+      ],
+      "line": 88
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro Hero",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        49292
+      ],
+      "line": 91
+    },
+    {
+      "brand": "Logitech",
+      "model": "G903 HERO (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        49294
+      ],
+      "line": 94
+    },
+    {
+      "brand": "Logitech",
+      "model": "G403 HERO (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        49295
+      ],
+      "line": 97
+    },
+    {
+      "brand": "Logitech",
+      "model": "G703 (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 100
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro X Superlight",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 4,
+      "pids": [
+        49300
+      ],
+      "line": 102
+    },
+    {
+      "brand": "Logitech",
+      "model": "G305",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 8,
+      "pids": [],
+      "line": 105
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 3S",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 8,
+      "pids": [
+        50504
+      ],
+      "line": 107
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 X (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 31,
+      "pids": [
+        49305
+      ],
+      "line": 110
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 X PLUS (wireless)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 27,
+      "pids": [
+        49301
+      ],
+      "line": 113
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 X LIGHTSPEED",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        49304
+      ],
+      "line": 116
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Vertical",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 9,
+      "pids": [],
+      "line": 119
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 4",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 8,
+      "pids": [],
+      "line": 121
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 4S",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 8,
+      "pids": [],
+      "line": 123
+    },
+    {
+      "brand": "Logitech",
+      "model": "G304",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 7,
+      "pids": [],
+      "line": 125
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 6,
+      "pids": [],
+      "line": 127
+    },
+    {
+      "brand": "Logitech",
+      "model": "G300s",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 4,
+      "pids": [],
+      "line": 129
+    },
+    {
+      "brand": "Logitech",
+      "model": "G600",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 4,
+      "pids": [],
+      "line": 131
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro 2 Lightspeed",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 133
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 Lightspeed",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 135
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 2S",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 137
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Anywhere 3",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        50504
+      ],
+      "line": 139
+    },
+    {
+      "brand": "Logitech",
+      "model": "G309 Lightspeed",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 142
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Ergo S",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        50504
+      ],
+      "line": 144
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Anywhere 2",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 147
+    },
+    {
+      "brand": "Logitech",
+      "model": "Compact Wireless",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 149
+    },
+    {
+      "brand": "Logitech",
+      "model": "G700s",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 151
+    },
+    {
+      "brand": "Logitech",
+      "model": "M171 Wireless",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 153
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone Pro Air",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 39,
+      "pids": [],
+      "line": 157
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone XP Air",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 159
+    },
+    {
+      "brand": "Roccat",
+      "model": "Tyon",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 161
+    },
+    {
+      "brand": "Roccat",
+      "model": "Nyth",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 163
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kain 100 AIMO",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 165
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 167
+    },
+    {
+      "brand": "Redragon",
+      "model": "M725 Honeycomb",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 32,
+      "pids": [],
+      "line": 171
+    },
+    {
+      "brand": "Redragon",
+      "model": "Impact Elite M913",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 18,
+      "pids": [],
+      "line": 173
+    },
+    {
+      "brand": "Redragon",
+      "model": "PREDATOR M612",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 175
+    },
+    {
+      "brand": "Redragon",
+      "model": "K1ng M916 Pro 4K",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 177
+    },
+    {
+      "brand": "Redragon",
+      "model": "M711 Cobra",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 179
+    },
+    {
+      "brand": "Redragon",
+      "model": "M917 Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 181
+    },
+    {
+      "brand": "Redragon",
+      "model": "M991",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 183
+    },
+    {
+      "brand": "Redragon",
+      "model": "M703",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 185
+    },
+    {
+      "brand": "Redragon",
+      "model": "TAIPAN PRO M810",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 187
+    },
+    {
+      "brand": "Redragon",
+      "model": "Ranger Lite",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 189
+    },
+    {
+      "brand": "Redragon",
+      "model": "Infernal Dragon",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 191
+    },
+    {
+      "brand": "Redragon",
+      "model": "M696 Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 193
+    },
+    {
+      "brand": "Redragon",
+      "model": "M721 Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 195
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X3",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 15,
+      "pids": [],
+      "line": 199
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X11",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 10,
+      "pids": [],
+      "line": 201
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R5 Ultra",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 7,
+      "pids": [
+        70,
+        71
+      ],
+      "line": 203
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X6",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 206
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R3",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 4,
+      "pids": [],
+      "line": 208
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R1",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 210
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X8 Ultra",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 212
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X8 SE",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 214
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X1",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 216
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "V3 Pro",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 218
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X3 Pro",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 220
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X11 SE",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 222
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X8 PLUS",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 224
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X12",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 226
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R6",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 228
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "G3",
+      "upstreamStatus": "bridge",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 230
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R2",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 232
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V3 (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 9,
+      "pids": [],
+      "line": 236
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V2 (wired)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        132
+      ],
+      "line": 238
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V2 Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        124,
+        125
+      ],
+      "line": 241
+    },
+    {
+      "brand": "Razer",
+      "model": "Cobra",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        163
+      ],
+      "line": 244
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V3 Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        192,
+        193
+      ],
+      "line": 247
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V2 Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        165,
+        166
+      ],
+      "line": 250
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V2 Pro (HyperPolling 8000 Hz)",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        179
+      ],
+      "line": 253
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder Essential",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        110,
+        113,
+        152
+      ],
+      "line": 256
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper Mini",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        138
+      ],
+      "line": 259
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V3 HyperSpeed",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        184
+      ],
+      "line": 262
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V4 Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        229,
+        230
+      ],
+      "line": 265
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 (wired)",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 13,
+      "pids": [],
+      "line": 268
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 Pro",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 13,
+      "pids": [],
+      "line": 270
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper Ultimate",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 272
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 X HyperSpeed",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 274
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V2 X HyperSpeed",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 276
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper 8KHz",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 278
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga V2 Pro",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 280
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V3 Pro",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 282
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V4 Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        190,
+        191
+      ],
+      "line": 284
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V4 Pro Carbon Fiber Edition",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        239,
+        240
+      ],
+      "line": 287
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga Trinity",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 290
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga X",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 292
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk Essential",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 294
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 HyperSpeed",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 296
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 298
+    },
+    {
+      "brand": "Razer",
+      "model": "Orochi V2",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 300
+    },
+    {
+      "brand": "Razer",
+      "model": "Cobra HyperSpeed",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 302
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V3 Pro SE",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        222,
+        223
+      ],
+      "line": 304
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk X HyperSpeed",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 307
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga V2 HyperSpeed",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 309
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk Ultimate",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 311
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder Elite",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        92
+      ],
+      "line": 313
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Haste 2",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 10,
+      "pids": [],
+      "line": 318
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Haste 2 Wireless",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 4,
+      "pids": [],
+      "line": 320
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire FPS Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 322
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Fuse",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 324
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 9 Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 5,
+      "pids": [
+        6234,
+        6262,
+        6232,
+        6260
+      ],
+      "line": 328
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Sensei Ten",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 4,
+      "pids": [
+        6194,
+        6196
+      ],
+      "line": 331
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 5",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        6224,
+        6228,
+        6238,
+        6242,
+        6226,
+        6236,
+        6240
+      ],
+      "line": 334
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 3 Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        6192
+      ],
+      "line": 337
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 650 Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        5931,
+        5926
+      ],
+      "line": 340
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 3",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        6198
+      ],
+      "line": 343
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Prime+",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        6188
+      ],
+      "line": 346
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 310",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        5920,
+        5918,
+        5942
+      ],
+      "line": 349
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Prime Mini Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        6218,
+        6216
+      ],
+      "line": 352
+    },
+    {
+      "brand": "Corsair",
+      "model": "NIGHTSWORD RGB",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        7004
+      ],
+      "line": 357
+    },
+    {
+      "brand": "Corsair",
+      "model": "Harpoon RGB Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 360
+    },
+    {
+      "brand": "Corsair",
+      "model": "Katar Pro",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 4,
+      "pids": [],
+      "line": 362
+    },
+    {
+      "brand": "Corsair",
+      "model": "M65 Pro RGB",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 364
+    },
+    {
+      "brand": "Corsair",
+      "model": "Sabre V2 Pro Ultralight",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 366
+    },
+    {
+      "brand": "Corsair",
+      "model": "Scimitar Elite Wireless SE",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 368
+    },
+    {
+      "brand": "Corsair",
+      "model": "M65 RGB Elite",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 370
+    },
+    {
+      "brand": "Corsair",
+      "model": "Scimitar RGB Elite",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 372
+    },
+    {
+      "brand": "Corsair",
+      "model": "Ironclaw RGB",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 374
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O 2 Pro Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 5,
+      "pids": [
+        8243
+      ],
+      "line": 390
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [
+        8209,
+        8226
+      ],
+      "line": 393
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D Wireless",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        8210,
+        8227
+      ],
+      "line": 396
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        8210
+      ],
+      "line": 399
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O2 Pro 4K/8K",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 2,
+      "pids": [
+        8219,
+        8245
+      ],
+      "line": 402
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        8213,
+        8231
+      ],
+      "line": 405
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D2 Pro Wireless 8K",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        8220,
+        8246
+      ],
+      "line": 408
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O3 Wireless",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 5,
+      "pids": [
+        41746,
+        41728
+      ],
+      "line": 411
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "XM2w 4K",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 416
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1we",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        6497,
+        6498
+      ],
+      "line": 418
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1w 4K v2",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 7,
+      "pids": [],
+      "line": 421
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1 8K",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        6500,
+        6518,
+        6520
+      ],
+      "line": 423
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "XM2 8K",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        6502,
+        6528
+      ],
+      "line": 426
+    },
+    {
+      "brand": "ATK",
+      "model": "F1 V2 Ultra Max",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 431
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE Dragonfly R1 Pro",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 433
+    },
+    {
+      "brand": "VXE",
+      "model": "R1 SE+",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 9,
+      "pids": [
+        62862,
+        62863
+      ],
+      "line": 435
+    },
+    {
+      "brand": "ATK",
+      "model": "X1 V2 Ultimate",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 438
+    },
+    {
+      "brand": "ATK",
+      "model": "A9 Air",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 440
+    },
+    {
+      "brand": "ATK",
+      "model": "F1 Ultimate",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 442
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE Mad R Major",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 444
+    },
+    {
+      "brand": "ATK",
+      "model": "ZERO",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        4436,
+        4437
+      ],
+      "line": 446
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE Zero Normal",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 449
+    },
+    {
+      "brand": "VGN",
+      "model": "Dragonfly F2 Master+",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        64342,
+        64343
+      ],
+      "line": 451
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast X",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        43139,
+        43140
+      ],
+      "line": 456
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast Mini",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        43141,
+        43142
+      ],
+      "line": 459
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast X Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        43120,
+        43121
+      ],
+      "line": 462
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Sword X",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        43128,
+        43129
+      ],
+      "line": 465
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast Max",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        43136,
+        43137
+      ],
+      "line": 468
+    },
+    {
+      "brand": "Pulsar",
+      "model": "Tenz Signature",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 6,
+      "pids": [],
+      "line": 473
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2h",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 475
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2 V3 ES Mini",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 477
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X3 Medium",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        13321,
+        13328,
+        21506,
+        21507
+      ],
+      "line": 479
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2F",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 482
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Maya X",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        28,
+        29,
+        30
+      ],
+      "line": 486
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Inca",
+      "upstreamStatus": "pr",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        9,
+        15,
+        16
+      ],
+      "line": 489
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Thorn",
+      "upstreamStatus": "quickwin",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 492
+    },
+    {
+      "brand": "CRDRAKO",
+      "model": "KO-ONE",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        106,
+        107
+      ],
+      "line": 494
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora V2",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        44561,
+        44562,
+        44563,
+        44564,
+        44565,
+        44566
+      ],
+      "line": 499
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora V3",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        57360
+      ],
+      "line": 502
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "TEN",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        57376,
+        59905
+      ],
+      "line": 505
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 508
+    },
+    {
+      "brand": "Teevolution",
+      "model": "Terra Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        62752,
+        62755,
+        62907,
+        62754
+      ],
+      "line": 512
+    },
+    {
+      "brand": "WALLHACK",
+      "model": "M-001",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        4368,
+        2055
+      ],
+      "line": 517
+    },
+    {
+      "brand": "Finalmouse",
+      "model": "Starlight-12 / ULX",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        256
+      ],
+      "line": 522
+    },
+    {
+      "brand": "Zaunkoenig",
+      "model": "M3K",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        42082
+      ],
+      "line": 527
+    },
+    {
+      "brand": "Zaunkoenig",
+      "model": "M2K",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        41935
+      ],
+      "line": 530
+    },
+    {
+      "brand": "moddoMOUSE",
+      "model": "moddoMOUSE",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 535
+    },
+    {
+      "brand": "Orbital",
+      "model": "Ghost / Pathfinder V2",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        2060
+      ],
+      "line": 537
+    },
+    {
+      "brand": "Microsoft",
+      "model": "Pro Intellimouse",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 0,
+      "pids": [
+        2090
+      ],
+      "line": 542
+    },
+    {
+      "brand": "Microsoft",
+      "model": "Classic Intellimouse",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 0,
+      "pids": [
+        2083
+      ],
+      "line": 545
+    },
+    {
+      "brand": "Keychron",
+      "model": "Nape Pro",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        1088
+      ],
+      "line": 550
+    },
+    {
+      "brand": "Keychron",
+      "model": "M6",
+      "upstreamStatus": "quickwin",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 553
+    },
+    {
+      "brand": "Asus",
+      "model": "Harpe Ace Aim Lab",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 557
+    },
+    {
+      "brand": "Asus",
+      "model": "TUF Gaming M5",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 559
+    },
+    {
+      "brand": "Asus",
+      "model": "Gladius II Core",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 561
+    },
+    {
+      "brand": "Asus",
+      "model": "Strix Impact III",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 563
+    },
+    {
+      "brand": "Asus",
+      "model": "TUF Gaming M3 Gen 1",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 565
+    },
+    {
+      "brand": "Bloody",
+      "model": "Max W95",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 569
+    },
+    {
+      "brand": "Fantech",
+      "model": "THOR II X16",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 571
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MasterMouse MM720",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 574
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MM711",
+      "upstreamStatus": "driver",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 576
+    },
+    {
+      "brand": "K-snake",
+      "model": "X11",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 1,
+      "pids": [
+        8789
+      ],
+      "line": 578
+    },
+    {
+      "brand": "Hitscan",
+      "model": "Hyperlight",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 583
+    },
+    {
+      "brand": "RAWM",
+      "model": "Leviathan V4",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 585
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ159 Apex",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 587
+    },
+    {
+      "brand": "Furycube",
+      "model": "G11",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 589
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Ultra+",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 0,
+      "pids": [
+        16417,
+        4107
+      ],
+      "line": 591
+    },
+    {
+      "brand": "Mchose",
+      "model": "MagDock (charging base)",
+      "upstreamStatus": "supported",
+      "historicalBaselineRequests": 0,
+      "pids": [
+        4114
+      ],
+      "line": 594
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Ultra",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 0,
+      "pids": [],
+      "line": 597
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Pro+",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 0,
+      "pids": [],
+      "line": 599
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Pro",
+      "upstreamStatus": "likely",
+      "historicalBaselineRequests": 0,
+      "pids": [],
+      "line": 601
+    },
+    {
+      "brand": "Mchose",
+      "model": "K7 Ultra",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 5,
+      "pids": [],
+      "line": 603
+    },
+    {
+      "brand": "Mchose",
+      "model": "L7 Ultra+",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 605
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTX Mini 8K",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 607
+    },
+    {
+      "brand": "Angry Miao",
+      "model": "Infinity .97",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 3,
+      "pids": [],
+      "line": 609
+    },
+    {
+      "brand": "Dark Project",
+      "model": "Novus SE",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 611
+    },
+    {
+      "brand": "Scyrox",
+      "model": "V8",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 613
+    },
+    {
+      "brand": "Incott",
+      "model": "G23 V2 Pro",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 615
+    },
+    {
+      "brand": "Mchose",
+      "model": "AX5",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 2,
+      "pids": [],
+      "line": 617
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ139 Pro",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 619
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ199",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 621
+    },
+    {
+      "brand": "Gravastar",
+      "model": "Mercury X Pro",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 623
+    },
+    {
+      "brand": "Gravastar",
+      "model": "M1",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 625
+    },
+    {
+      "brand": "Gravastar",
+      "model": "M2",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 627
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HT-M-H ACE Wireless",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 629
+    },
+    {
+      "brand": "Angry Miao",
+      "model": "Infinity Mouse",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 631
+    },
+    {
+      "brand": "VortexSeries",
+      "model": "IGNIX F3",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 633
+    },
+    {
+      "brand": "Darmoshark",
+      "model": "M3S",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 635
+    },
+    {
+      "brand": "RAWM",
+      "model": "MH01 Pro",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 637
+    },
+    {
+      "brand": "Swiftpoint",
+      "model": "Z2",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 639
+    },
+    {
+      "brand": "Swiftpoint",
+      "model": "Z3",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 641
+    },
+    {
+      "brand": "Kreo",
+      "model": "Chimera V2 Wireless",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 643
+    },
+    {
+      "brand": "Kreo",
+      "model": "Harpy",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 645
+    },
+    {
+      "brand": "ipi",
+      "model": "Float 3950",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 647
+    },
+    {
+      "brand": "Solakaka",
+      "model": "SM802 Pro",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 649
+    },
+    {
+      "brand": "E-YOOSO",
+      "model": "X-44 Lite",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 651
+    },
+    {
+      "brand": "HAVIT",
+      "model": "Gamenote",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 653
+    },
+    {
+      "brand": "Empire Gaming",
+      "model": "RF906 Wireless",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 655
+    },
+    {
+      "brand": "DeadSkull",
+      "model": "Orbit Wired",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 657
+    },
+    {
+      "brand": "ISY",
+      "model": "IGM-6000",
+      "upstreamStatus": "unknown",
+      "historicalBaselineRequests": 1,
+      "pids": [],
+      "line": 659
+    }
+  ]
+}

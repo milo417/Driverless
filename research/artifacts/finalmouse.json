@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "finalmouse-xpanel-static-2026-09-07",
+  "brand": "Finalmouse",
+  "reviewedAt": "2026-09-07",
+  "entryUrl": "https://xpanel.finalmouse.com/",
+  "method": "Static download of official HTML and its referenced same-origin JavaScript graph; independent protocol implementation; no downloaded code execution.",
+  "downloadSummary": {
+    "assetCount": 95,
+    "totalBytes": 1232338,
+    "allSucceeded": true
+  },
+  "upstreamCodeExecuted": false,
+  "upstreamCodeRedistributed": false,
+  "hardwareVerified": false,
+  "identityVerified": false,
+  "writeEnabled": false,
+  "pairingImplemented": false,
+  "supportStatus": "experimental-read-only-candidate",
+  "artifacts": [
+    {
+      "role": "entry-html",
+      "url": "https://xpanel.finalmouse.com/",
+      "bytes": 2183,
+      "sha256": "d7fcaa1a52b7918a00554d14ac1f658c05811ca15ad77360d4bd11e432cb67b2"
+    },
+    {
+      "role": "route-manifest",
+      "url": "https://xpanel.finalmouse.com/_app/immutable/entry/app.BoCp82MW.js",
+      "bytes": 16918,
+      "sha256": "4997a7759a25750090dea651f38dc5a0c049d36fa6ee312edac66ace030374e7"
+    },
+    {
+      "role": "device-constants",
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ZBMmZATE.js",
+      "bytes": 1989,
+      "sha256": "e1f84f6a019215e037628b13786cf64a4b28e7bab390bedd9aade5cb5b23977e"
+    },
+    {
+      "role": "hid-connection-manager",
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/B8wiu7R1.js",
+      "bytes": 6313,
+      "sha256": "069164397e5bd4f7a75c071be389273968250f0a446ef2be64ecb83647f81664"
+    },
+    {
+      "role": "mouse-control-protocol",
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Do-R1UTi.js",
+      "bytes": 33830,
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6"
+    },
+    {
+      "role": "slx-pairing-page",
+      "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/15.CqNdzww1.js",
+      "bytes": 7904,
+      "sha256": "a58fb6bcfafb0628abfb53e433652797e817eaaf919b47f0417a24f161fa6212"
+    },
+    {
+      "role": "firmware-transports-and-urls",
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DW2CroSM.js",
+      "bytes": 468602,
+      "sha256": "63d2f2e206f13f9d8294b7f60abfd5d67615ac9219e3fdeda2445679b1506a7a"
+    }
+  ],
+  "transport": {
+    "configuration": "WebHID output reports and inputreport events",
+    "featureReportsObserved": false,
+    "webUsbObserved": false,
+    "webSerialObserved": "firmware module only",
+    "outputPayloadBytes": 63,
+    "framing": {
+      "lengthOffset": 0,
+      "lengthIncludes": 2,
+      "commandOffset": 1,
+      "requestCommandMask": 128,
+      "responseCommandMask": 127,
+      "payloadLengthOffset": 2,
+      "payloadOffset": 3
+    },
+    "responseLengthRule": "Driverless conservatively requires 63 report bytes, byte 0 equal to byte 2 plus 2, and exactly 2 value bytes. Physical descriptor and header capture pending."
+  },
+  "devices": [
+    {
+      "vendorId": 13853,
+      "productId": 256,
+      "family": "ulx",
+      "kind": "receiver",
+      "retailModel": null,
+      "officialUsagePage": null,
+      "outputReportId": 4,
+      "inputReportId": 5
+    },
+    {
+      "vendorId": 13853,
+      "productId": 768,
+      "family": "slx",
+      "kind": "receiver",
+      "retailModel": null,
+      "officialUsagePage": 65280,
+      "outputReportId": 1,
+      "inputReportId": 2
+    },
+    {
+      "vendorId": 13853,
+      "productId": 769,
+      "family": "slx",
+      "kind": "receiver",
+      "retailModel": null,
+      "officialUsagePage": 65280,
+      "outputReportId": 1,
+      "inputReportId": 2
+    },
+    {
+      "vendorId": 13853,
+      "productId": 784,
+      "family": "slx",
+      "kind": "wired",
+      "retailModel": null,
+      "officialUsagePage": 65280,
+      "outputReportId": 1,
+      "inputReportId": 2
+    },
+    {
+      "vendorId": 13853,
+      "productId": 785,
+      "family": "slx",
+      "kind": "wired",
+      "retailModel": null,
+      "officialUsagePage": 65280,
+      "outputReportId": 1,
+      "inputReportId": 2
+    }
+  ],
+  "admissionRule": "Exact VID/PID; one unprotected vendor collection with a unique 63-byte output and 63-byte input report of the specified IDs; SLX usagePage 0xFF00; ULX usagePage at least 0xFF00. No exact usage value is established by the bundle.",
+  "reads": [
+    {
+      "operation": "dpi",
+      "ulxCommand": 3,
+      "slxCommand": 16,
+      "requestPayloadBytes": 0,
+      "responsePayloadBytes": 2,
+      "encoding": "uint16-le",
+      "unit": "DPI"
+    },
+    {
+      "operation": "polling-rate",
+      "ulxCommand": 4,
+      "slxCommand": 17,
+      "requestPayloadBytes": 0,
+      "responsePayloadBytes": 2,
+      "encoding": "uint16-le",
+      "unit": "Hz"
+    }
+  ],
+  "pairingEvidence": {
+    "family": "slx",
+    "twoEndpoints": [
+      "wired mouse",
+      "receiver"
+    ],
+    "getCommand": 40,
+    "setCommand": 41,
+    "clearCommand": 42,
+    "keyBits": 32,
+    "requestEncoding": "Set uses a four-byte marker and uint32-le key; clear uses a separate four-byte marker.",
+    "workflow": "Read state; explicitly write the same chosen key to both endpoints; handle result and reboot-required flag; reconnect.",
+    "hardwareValidation": "not performed",
+    "driverlessSendsTheseCommands": false
+  },
+  "excludedIdentities": [
+    {
+      "vendorId": 13853,
+      "productId": 258,
+      "role": "ULX mouse HID update path"
+    },
+    {
+      "vendorId": 13853,
+      "productId": 273,
+      "role": "serial DFU path"
+    },
+    {
+      "vendorId": 13853,
+      "productId": 257,
+      "role": "ULX dongle update path"
+    },
+    {
+      "vendorId": 8137,
+      "productId": 34,
+      "role": "dongle update filter"
+    },
+    {
+      "vendorId": 13853,
+      "productId": 512,
+      "role": "Centerpiece keyboard"
+    },
+    {
+      "vendorId": 13853,
+      "productId": 514,
+      "role": "Centerpiece keyboard daemon"
+    }
+  ],
+  "discoveredFirmware": [
+    {
+      "downloaded": false,
+      "versionClaim": "8.0.3",
+      "role": "ULX mouse",
+      "url": "https://rrpgevvq9igugcdn.public.blob.vercel-storage.com/ulx/ulx_mouse_dfu_8.0.3-l3DnTCa9WpZPHHc5ENH32H2vlZa488.zip"
+    },
+    {
+      "downloaded": false,
+      "versionClaim": "8.0.3",
+      "role": "ULX dongle USB",
+      "url": "https://rrpgevvq9igugcdn.public.blob.vercel-storage.com/ulx/ulx_dongle_usb_8.0.3-2PtXMBtXhus7Yj6ealr9FLAAhDqeKy.bin"
+    },
+    {
+      "downloaded": false,
+      "versionClaim": "8.0.3",
+      "role": "ULX dongle RF",
+      "url": "https://rrpgevvq9igugcdn.public.blob.vercel-storage.com/ulx/ulx_dongle_rf_dfu_8.0.3-Ei0eYNVU2OLKkmtR98GNXOXScXkAdc.zip"
+    }
+  ],
+  "implementation": {
+    "adapterId": "finalmouse-xpanel-readonly",
+    "files": [
+      "lib/protocols/finalmouse-codec.ts",
+      "lib/protocols/finalmouse-session.ts"
+    ],
+    "testFile": "tests/hid-finalmouse.test.mjs",
+    "syntheticTestsPassedWhenIntroduced": 20,
+    "physicalTests": 0,
+    "telemetry": [
+      "dpiX",
+      "dpiY",
+      "pollingRateHz"
+    ]
+  },
+  "advancedControlReview": {
+    "reviewedAt": "2026-09-08",
+    "adapterId": "finalmouse-xpanel-config",
+    "supportStatus": "experimental-device-candidate",
+    "documentation": "docs/reverse-engineering/finalmouse-advanced-controls.md",
+    "hardwareVerified": false,
+    "identityVerified": false,
+    "upstreamCodeExecuted": false,
+    "operations": [
+      {
+        "operation": "lift-off-distance",
+        "ulxCommand": 21,
+        "slxCommand": 21,
+        "getPayloadBytes": 0,
+        "setPayloadBytes": 1,
+        "responsePayloadBytes": 1,
+        "values": [
+          1,
+          2
+        ],
+        "unit": "mm"
+      },
+      {
+        "operation": "motion-sync",
+        "ulxCommand": 18,
+        "slxCommand": 18,
+        "getPayloadBytes": 0,
+        "setPayloadBytes": 1,
+        "responsePayloadBytes": 1,
+        "values": [
+          0,
+          1
+        ],
+        "excludedPollingRateHz": 8000
+      }
+    ],
+    "optionalProbePolicy": "A missing or malformed first reply hides that capability only after sendReport succeeds; failed or hanging transport still fails closed. Established replies are strict. Unknown raw scalars remain private and preservation-checked.",
+    "writeVerification": "Displayed full snapshot, complete matching preflight GET, one SET, independent target GET and complete final GET snapshot preserving every other established field.",
+    "sleepControlImplemented": false,
+    "sleepExclusion": "Command 0x18 is Tournament Scroll timeout, not mouse sleep.",
+    "excludedAdvancedCommands": [
+      24,
+      25,
+      57,
+      58
+    ],
+    "syntheticTestsPassed": 40,
+    "physicalTests": 0,
+    "artifacts": [
+      {
+        "role": "lod-settings-page",
+        "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/12.B5ZVtrSU.js",
+        "bytes": 1549,
+        "sha256": "f9359d3188b03997ae9937dc82491e86b0d2970b1f9af2cbf1ea0eb238247110"
+      },
+      {
+        "role": "motion-sync-settings-page",
+        "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/13.jxY4tEc-.js",
+        "bytes": 3185,
+        "sha256": "d0612d9226021578aa35768d9134f8cac1843bfc150ce9cb06850b150b1e6fc3"
+      }
+    ]
+  }
+}

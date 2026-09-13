@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "kind": "driver-coverage-review",
+  "reviews": [
+    {
+      "id": "razer-viper-v4-pro-static-review",
+      "stage": "source-located",
+      "outcome": "candidate",
+      "source": {
+        "kind": "official-web-driver",
+        "url": "https://synapse.razer.com/products/229/manifest.json",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-live-observation:d6e1bdb3a49b4131:row-82",
+          "brand": "Razer",
+          "model": "Viper V4 Pro",
+          "locator": "research/artifacts/razer.json: devices and downloads entry ending /products/229/manifest.json; official name is Razer Viper V4 Pro; catalog label matched; transport remains unspecified"
+        },
+        {
+          "sourceRowId": "openmouse-supported-list:02cfaebae97f42f09c201aa881e74a0965230279:row-82",
+          "brand": "Razer",
+          "model": "Viper V4 Pro",
+          "locator": "research/artifacts/razer.json: devices and downloads entry ending /products/229/manifest.json; official name is Razer Viper V4 Pro; catalog label matched; transport remains unspecified"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-279",
+          "brand": "Razer",
+          "model": "Viper V4 Pro",
+          "locator": "research/artifacts/razer.json: devices and downloads entry ending /products/229/manifest.json; official name is Razer Viper V4 Pro; exact 1532:e6 identity retained"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-280",
+          "brand": "Razer",
+          "model": "Viper V4 Pro",
+          "locator": "research/artifacts/razer.json: devices and downloads entry ending /products/229/manifest.json; official name is Razer Viper V4 Pro; exact 1532:e5 identity retained"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Official product manifest was downloaded and its name checked. Original SHA256 65ea205bdfaaf05317efc23cb032576684b099a94dc2427d4b738e27f6177ee5 was rechecked locally. research/artifacts/razer.json records separate public USB capture analysis and a bounded read-only codec for 1532:00e5 wired and 1532:00e6 receiver. The unrelated native installer PID00be in that ledger is not attributed to this model. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "finalmouse-ulx-receiver-static-review",
+      "stage": "source-located",
+      "outcome": "candidate",
+      "source": {
+        "kind": "official-web-driver",
+        "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ZBMmZATE.js",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-25",
+          "brand": "Finalmouse",
+          "model": "ULX receiver",
+          "locator": "research/artifacts/finalmouse.json: devices entry vendorId=13853, productId=256, family=ulx, kind=receiver; artifacts roles device-constants and mouse-control-protocol"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Official constants and control module were downloaded and inspected. Original constants SHA256 e1f84f6a019215e037628b13786cf64a4b28e7bab390bedd9aade5cb5b23977e and control SHA256 5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6 were rechecked locally. Review covers the ULX receiver family and control framing. Combined Starlight-12 / ULX and ambiguous UltraX retail labels are intentionally omitted. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "endgame-op1-8k-original-static-review",
+      "stage": "source-located",
+      "outcome": "not-enough-evidence",
+      "source": {
+        "kind": "official-support",
+        "url": "https://github.com/EndgameGear/OP1-8k/releases",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-live-observation:d6e1bdb3a49b4131:row-285",
+          "brand": "Endgame Gear",
+          "model": "OP1 8K",
+          "locator": "research/artifacts/endgame-glorious.json: endgame.devices model OP1 8k, VID 3367/PID 1964; original tool vendorCheck VA 0x4041bb, productIdCaller VA 0x4117cd, usagePageCheck VA 0x40421d"
+        },
+        {
+          "sourceRowId": "openmouse-supported-list:02cfaebae97f42f09c201aa881e74a0965230279:row-138",
+          "brand": "Endgame Gear",
+          "model": "OP1 8K",
+          "locator": "research/artifacts/endgame-glorious.json: endgame.devices model OP1 8k, VID 3367/PID 1964; original tool vendorCheck VA 0x4041bb, productIdCaller VA 0x4117cd, usagePageCheck VA 0x40421d"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-10",
+          "brand": "Endgame Gear",
+          "model": "Endgame Gear OP1 8K",
+          "locator": "research/artifacts/endgame-glorious.json: endgame.devices model OP1 8k, VID 3367/PID 1964; original tool vendorCheck VA 0x4041bb, productIdCaller VA 0x4117cd, usagePageCheck VA 0x40421d"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Original Endgame_Gear_OP1_8k_Configuration_Tool_V1.12.exe was downloaded and native code statically inspected. Its SHA256 128478d3df9fba11971972aa8beeb8a80592dc31da04546feca6138737127069 was rechecked locally. Device selection checks 3367:1964 and FF01/0002. One unresolved single-byte read is recorded; complete configuration semantics remain unknown. Purple Frost, v2 and wireless variants are excluded. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "endgame-xm2-8k-v2-static-review",
+      "stage": "source-located",
+      "outcome": "not-enough-evidence",
+      "source": {
+        "kind": "official-support",
+        "url": "https://endgamegear.com/pages/xm2-8k-v2-downloads",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-16",
+          "brand": "Endgame Gear",
+          "model": "Endgame Gear XM2 8K v2",
+          "locator": "research/artifacts/endgame-glorious.json: endgame.devices model XM2 8k v2; vendorCheck VA 0x403738, productIdCaller VA 0x41308c, usagePageCheck VA 0x403777"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Official tool v1.07 ZIP and extracted PE were downloaded and statically inspected. Original PE SHA256 57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195 was rechecked locally. Static device filter selects 3367:1980, FF01/0002. Full configuration report semantics remain unknown. This review excludes first-generation XM2 8K and XM2we. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "glorious-model-o-wireless-pairing-source",
+      "stage": "source-located",
+      "outcome": "not-enough-evidence",
+      "source": {
+        "kind": "official-support",
+        "url": "https://www.gloriousgaming.com/pages/legacy-software",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-live-observation:d6e1bdb3a49b4131:row-180",
+          "brand": "Glorious",
+          "model": "Model O Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[0]; Config.ini section [Model O Wireless]; only VID 258A with mouse PID 2011 or receiver PID 2022 is evidenced"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-91",
+          "brand": "Glorious",
+          "model": "Model O Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[0]; Config.ini section [Model O Wireless]; only VID 258A with mouse PID 2011 or receiver PID 2022 is evidenced; other VID alternatives in this source row remain unreviewed"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-92",
+          "brand": "Glorious",
+          "model": "Model O Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[0]; Config.ini section [Model O Wireless]; only VID 258A with mouse PID 2011 or receiver PID 2022 is evidenced; other VID alternatives in this source row remain unreviewed"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Glorious Pairing Utility 3.0.0.7 and extracted Config.ini were downloaded and statically inspected. Original Config.ini SHA256 2559042a556cea7dc586ba847e6111b135610ec02063fd07872e4371fc6de91e was rechecked locally. The explicit model section relates one mouse and receiver identity; matching .NET methods expose pairing state queries and RF identity mutation. research/artifacts/endgame-glorious.json contains native method RVAs and extracted facts. No general CompX compatibility follows. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "glorious-model-d-wireless-pairing-source",
+      "stage": "source-located",
+      "outcome": "not-enough-evidence",
+      "source": {
+        "kind": "official-support",
+        "url": "https://www.gloriousgaming.com/pages/legacy-software",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-live-observation:d6e1bdb3a49b4131:row-181",
+          "brand": "Glorious",
+          "model": "Model D Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[2]; Config.ini section [Model D Wireless]; only VID 258A with mouse PID 2012 or receiver PID 2023 is evidenced"
+        },
+        {
+          "sourceRowId": "openmouse-supported-list:02cfaebae97f42f09c201aa881e74a0965230279:row-129",
+          "brand": "Glorious",
+          "model": "Model D Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[2]; Config.ini section [Model D Wireless]; only VID 258A with mouse PID 2012 or receiver PID 2023 is evidenced"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-74",
+          "brand": "Glorious",
+          "model": "Model D Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[2]; Config.ini section [Model D Wireless]; only VID 258A with mouse PID 2012 or receiver PID 2023 is evidenced; other VID alternatives in this source row remain unreviewed"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-75",
+          "brand": "Glorious",
+          "model": "Model D Wireless",
+          "locator": "research/artifacts/endgame-glorious.json: glorious.modelPairs[2]; Config.ini section [Model D Wireless]; only VID 258A with mouse PID 2012 or receiver PID 2023 is evidenced; other VID alternatives in this source row remain unreviewed"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Glorious Pairing Utility 3.0.0.7 and extracted Config.ini were downloaded and statically inspected. Original Config.ini SHA256 2559042a556cea7dc586ba847e6111b135610ec02063fd07872e4371fc6de91e was rechecked locally. The explicit model section relates one mouse and receiver identity; matching .NET methods expose pairing state queries and RF identity mutation. research/artifacts/endgame-glorious.json contains native method RVAs and extracted facts. No general CompX compatibility follows. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "pulsar-3710-5405-official-route",
+      "stage": "source-located",
+      "outcome": "not-enough-evidence",
+      "source": {
+        "kind": "official-web-driver",
+        "url": "https://bbb.pulsar.gg/cfg.json",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-163",
+          "brand": "Pulsar",
+          "model": "Pro protocol receiver",
+          "locator": "research/artifacts/pulsar.json: extractedFacts.homeMouseRoutes entry with vendorId 0x3710, productId 0x5405 and router /zywoo"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Official cfg.json was downloaded and its source route inspected. Original SHA256 d1f9316e7cbee61173a98da701ea0a5cd1afab3400578435152df245d2ad52fc was rechecked locally. This exact receiver routes to /zywoo. The separately reviewed vMouse protocol applies to different identities and is not transferred to this row. A retail model and the /zywoo packet protocol remain unresolved. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    },
+    {
+      "id": "lamzu-maya-x-original-web-review",
+      "stage": "source-located",
+      "outcome": "candidate",
+      "source": {
+        "kind": "official-web-driver",
+        "url": "https://www.lamzu.net/Config/env-models.json",
+        "language": "en",
+        "sha256": null,
+        "localPath": null
+      },
+      "models": [
+        {
+          "sourceRowId": "openmouse-live-observation:d6e1bdb3a49b4131:row-373",
+          "brand": "Lamzu",
+          "model": "Maya X",
+          "locator": "research/artifacts/lamzu.json: officialManifestModels entry ModelEN=Maya X; VID 373E, PIDWired 001C, PIDWireless 001D, PIDWireless4K8K 001E; findings scope Maya X 373e:001c/001d/001e"
+        },
+        {
+          "sourceRowId": "openmouse-supported-list:02cfaebae97f42f09c201aa881e74a0965230279:row-160",
+          "brand": "Lamzu",
+          "model": "Maya X",
+          "locator": "research/artifacts/lamzu.json: officialManifestModels entry ModelEN=Maya X; VID 373E, PIDWired 001C, PIDWireless 001D, PIDWireless4K8K 001E; findings scope Maya X 373e:001c/001d/001e"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-110",
+          "brand": "Lamzu",
+          "model": "Maya X",
+          "locator": "research/artifacts/lamzu.json: officialManifestModels entry ModelEN=Maya X; VID 373E, PIDWired 001C, PIDWireless 001D, PIDWireless4K8K 001E; findings scope Maya X 373e:001c/001d/001e"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-111",
+          "brand": "Lamzu",
+          "model": "Maya X",
+          "locator": "research/artifacts/lamzu.json: officialManifestModels entry ModelEN=Maya X; VID 373E, PIDWired 001C, PIDWireless 001D, PIDWireless4K8K 001E; findings scope Maya X 373e:001c/001d/001e"
+        },
+        {
+          "sourceRowId": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-112",
+          "brand": "Lamzu",
+          "model": "Maya X",
+          "locator": "research/artifacts/lamzu.json: officialManifestModels entry ModelEN=Maya X; VID 373E, PIDWired 001C, PIDWireless 001D, PIDWireless4K8K 001E; findings scope Maya X 373e:001c/001d/001e"
+        }
+      ],
+      "observedAt": "2026-09-07T00:00:00Z",
+      "notes": "Official env-models.json and index-93e057a1.js were downloaded and inspected. Original manifest SHA256 4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad and bundle SHA256 5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21 are recorded in research/artifacts/lamzu.json. Review covers the 373E wired/receiver family and 64-byte Feature report 0 queries. MayaX V2, 54H20 and LM20 entries have different identities and are excluded. Raw vendor bytes are excluded from this source delivery. Stage is source-located because this sidecar does not archive the original artifact under research/artifacts; it must not count an authored manifest as downloaded vendor bytes. No hardware validation, identity verification, writes or pairing are established."
+    }
+  ]
+}

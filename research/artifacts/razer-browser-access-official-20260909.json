@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "scope": "Static official-source verification; no hardware I/O or vendor execution",
+  "hardwareVerified": false,
+  "chromiumCommit": "0c382c678b8fd1e58d390fa5713b81be9851c569",
+  "featureUnblockCommit": "129b5c2d851cd10d7cac8a9c72d5191af40ebe11",
+  "featureUnblockDate": "2023-05-03",
+  "officialMouseEntries": [
+    {
+      "productId": 229,
+      "dongleId": 230,
+      "name": "Viper V4 Pro",
+      "category": "MOUSE"
+    },
+    {
+      "productId": 239,
+      "dongleId": 240,
+      "name": "DeathAdder V4 Pro Carbon Fiber Edition",
+      "category": "MOUSE"
+    },
+    {
+      "productId": 190,
+      "dongleId": 191,
+      "name": "DeathAdder V4 Pro",
+      "category": "MOUSE"
+    }
+  ],
+  "findings": [
+    "Chromium Generic Desktop Mouse input/output are protected; Feature reports are not always protected.",
+    "The current embedded Chromium HID blocklist contains no Razer VID 0x1532 rule; dynamic policy can add rules.",
+    "Blink retains Mouse Feature metadata, removing protected input/output metadata.",
+    "Official dashboard accepts exact live PIDs on usage pages 12 and 1.",
+    "Product190 explicitly selects Generic Desktop Mouse usage 1:2. Product239 defaults to usage page12.",
+    "WebUSB protects HID interface class3 and rejects interface-recipient control transfers to protected interfaces.",
+    "Known-protocol Mouse transport candidates still need actual successful GET replies before settings can be shown."
+  ],
+  "files": [
+    {
+      "name": "AvailableDevices.json",
+      "url": "https://synapse.razer.com/dashboard/AvailableDevices.json",
+      "finalUrl": "https://synapse.razer.com/dashboard/AvailableDevices.json",
+      "bytes": 1076,
+      "sha256": "6f7269df62668f5e9921004fce3470e69f8122898dc158cec6bd4204fcd0cd6f",
+      "retrievedAt": "2026-09-09T17:43:22.829540+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/AvailableDevices.json"
+    },
+    {
+      "name": "dashboard-add-device.js",
+      "url": "https://synapse.razer.com/dashboard/chunks/comp-AddDeviceTile.tsx-BC42gb90.js",
+      "finalUrl": "https://synapse.razer.com/dashboard/chunks/comp-AddDeviceTile.tsx-BC42gb90.js",
+      "bytes": 38011,
+      "sha256": "d90dc41628df2a4455dbe97b69b8620524469bd88e62710adb5137c826908cad",
+      "retrievedAt": "2026-09-09T17:44:42.283181+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/dashboard-add-device.js"
+    },
+    {
+      "name": "product190-main.js",
+      "url": "https://synapse.razer.com/products/190/static/js/main.ba7463e3.js",
+      "finalUrl": "https://synapse.razer.com/products/190/static/js/main.ba7463e3.js",
+      "bytes": 2620761,
+      "sha256": "68b1c270b52090bfc7ccc4f08789e3b3c11620bd8db0706d1548d495c413a8c1",
+      "retrievedAt": "2026-09-09T17:44:42.581781+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/product190-main.js"
+    },
+    {
+      "name": "product239-main.js",
+      "url": "https://synapse.razer.com/products/239/static/js/main.70a4f175.js",
+      "finalUrl": "https://synapse.razer.com/products/239/static/js/main.70a4f175.js",
+      "bytes": 2603911,
+      "sha256": "b9cb8d0b1875cfac4a72e5a1fc03df377e1d66507db95598b63cc3c00a0d3902",
+      "retrievedAt": "2026-09-09T17:44:42.854215+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/product239-main.js"
+    },
+    {
+      "name": "pinned-hid_report_utils.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/public/cpp/hid/hid_report_utils.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/public/cpp/hid/hid_report_utils.cc",
+      "bytes": 5205,
+      "sha256": "bac36856a3535287efb29ae1dc160cbee36e88e195ce07a3e1dfcff0d0875bd1",
+      "retrievedAt": "2026-09-09T17:45:29.064272+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/pinned-hid_report_utils.cc"
+    },
+    {
+      "name": "pinned-hid_device.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/third_party/blink/renderer/modules/hid/hid_device.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/third_party/blink/renderer/modules/hid/hid_device.cc",
+      "bytes": 22529,
+      "sha256": "beda34c63f69df55745b11935bb1955a66273d7522b6657de3b61ef6e802ae29",
+      "retrievedAt": "2026-09-09T17:45:28.997863+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/pinned-hid_device.cc"
+    },
+    {
+      "name": "pinned-hid_blocklist.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/public/cpp/hid/hid_blocklist.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/public/cpp/hid/hid_blocklist.cc",
+      "bytes": 14641,
+      "sha256": "2962ad479ee83c5d4e64a8585ce09ad8f000e1a8ee64621699299aa0617298ca",
+      "retrievedAt": "2026-09-09T17:45:28.998374+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/pinned-hid_blocklist.cc"
+    },
+    {
+      "name": "pinned-hid_connection.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/hid/hid_connection.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/hid/hid_connection.cc",
+      "bytes": 9216,
+      "sha256": "e50e0e6be932b67a1621527fc27eabbf9fcf67161ca88422252d1725ef6ce60d",
+      "retrievedAt": "2026-09-09T17:45:29.401834+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/pinned-hid_connection.cc"
+    },
+    {
+      "name": "pinned-hid_service_win.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/hid/hid_service_win.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/hid/hid_service_win.cc",
+      "bytes": 29006,
+      "sha256": "016977a8d104bc80f1c35822d433d2e1b888c75bc3f9f9ae300d69b0bbaef16a",
+      "retrievedAt": "2026-09-09T17:45:29.105712+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/pinned-hid_service_win.cc"
+    },
+    {
+      "name": "pinned-hid_connection_win.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/hid/hid_connection_win.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/0c382c678b8fd1e58d390fa5713b81be9851c569/services/device/hid/hid_connection_win.cc",
+      "bytes": 14280,
+      "sha256": "8d35a96aff4305ec77b5096ed284b01eb8230da836b57e4d86c3614336a41a82",
+      "retrievedAt": "2026-09-09T17:45:29.118519+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/pinned-hid_connection_win.cc"
+    },
+    {
+      "name": "hid-report-utils-chrome120.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/120.0.6099.109/services/device/public/cpp/hid/hid_report_utils.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/120.0.6099.109/services/device/public/cpp/hid/hid_report_utils.cc",
+      "bytes": 3504,
+      "sha256": "b1a1a6676808f1fffc3866824b96494436566d7d84f892eaaff8f75fb2595179",
+      "retrievedAt": "2026-09-09T17:44:41.580072+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/hid-report-utils-chrome120.cc"
+    },
+    {
+      "name": "hid-report-utils-chrome130.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/130.0.6723.58/services/device/public/cpp/hid/hid_report_utils.cc",
+      "finalUrl": "https://raw.githubusercontent.com/chromium/chromium/130.0.6723.58/services/device/public/cpp/hid/hid_report_utils.cc",
+      "bytes": 3504,
+      "sha256": "b1a1a6676808f1fffc3866824b96494436566d7d84f892eaaff8f75fb2595179",
+      "retrievedAt": "2026-09-09T17:44:41.580163+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/hid-report-utils-chrome130.cc"
+    },
+    {
+      "name": "unblock-feature-commit.json",
+      "url": "https://api.github.com/repos/chromium/chromium/commits/129b5c2d851cd10d7cac8a9c72d5191af40ebe11",
+      "finalUrl": "https://api.github.com/repos/chromium/chromium/commits/129b5c2d851cd10d7cac8a9c72d5191af40ebe11",
+      "bytes": 84650,
+      "sha256": "abc07d7c738c46b96bdcebdcd8948357b113477ed0288bc75cd63621b67df387",
+      "retrievedAt": "2026-09-09T17:45:29.510421+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/unblock-feature-commit.json"
+    },
+    {
+      "name": "webhid-blocklist.txt",
+      "url": "https://raw.githubusercontent.com/WICG/webhid/main/blocklist.txt",
+      "finalUrl": "https://raw.githubusercontent.com/WICG/webhid/main/blocklist.txt",
+      "bytes": 2205,
+      "sha256": "e0b3c7178d819b49a70998ad050cb90315a0530a4486d4b780e3c82e8987c672",
+      "retrievedAt": "2026-09-09T17:43:51.366803+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/webhid-blocklist.txt"
+    },
+    {
+      "name": "webusb-spec.html",
+      "url": "https://wicg.github.io/webusb/",
+      "finalUrl": "https://wicg.github.io/webusb/",
+      "bytes": 871342,
+      "sha256": "095c43b9423c44702382304ec1839270372c0609f94f14ea24d869683edc28cd",
+      "retrievedAt": "2026-09-09T17:43:22.766969+00:00",
+      "localPath": ".mouselab-local/razer-browser-access-official-20260909/webusb-spec.html"
+    }
+  ],
+  "anchors": [
+    {
+      "file": "dashboard-add-device.js",
+      "startByte": 4732,
+      "endByte": 4758,
+      "sha256": "9bcccd8c53f60040ef722db50c421a8fac11e18a10e70a20fe37fec5c838cd6d"
+    },
+    {
+      "file": "product190-main.js",
+      "startByte": 230975,
+      "endByte": 230994,
+      "sha256": "4185772c4fa952c75d00077a4adc3af5bd9b979af00202be8f50c23670e60782"
+    },
+    {
+      "file": "product190-main.js",
+      "startByte": 393110,
+      "endByte": 393156,
+      "sha256": "5a2b5a624e80a6a050491d3cb26bfb66a3ed2aa40904e05529aa029c87e35e92"
+    },
+    {
+      "file": "product239-main.js",
+      "startByte": 503228,
+      "endByte": 503236,
+      "sha256": "e5b78eb8d9f76c7c0508c62740a5821ffd2ae24d63b3eeb16b73c9aec92c549e"
+    },
+    {
+      "file": "product239-main.js",
+      "startByte": 503365,
+      "endByte": 503394,
+      "sha256": "ba44b309fb9373cd112a5137528001cda187dff0b1553a3c1bd6c0af492b9edd"
+    },
+    {
+      "file": "pinned-hid_report_utils.cc",
+      "startByte": 1620,
+      "endByte": 1666,
+      "sha256": "f47ba91bc651c36dc51fc150ce9465626f13ce659e14b729a0ebf709ef7488a3"
+    },
+    {
+      "file": "pinned-hid_device.cc",
+      "startByte": 2778,
+      "endByte": 2821,
+      "sha256": "269c7be895dc7054f4db6a5b1a3a168efa071885e1e2ff861a0cb2ea5462e8c2"
+    },
+    {
+      "file": "pinned-hid_device.cc",
+      "startByte": 15252,
+      "endByte": 15284,
+      "sha256": "02e8b6d0e635f4ffd1247ea84b1ef7c5e35f2c4b8ee7f25df51d86e23d0caa8c"
+    },
+    {
+      "file": "pinned-hid_service_win.cc",
+      "startByte": 28235,
+      "endByte": 28272,
+      "sha256": "6d4ee488bfd7c8963cd9999fc9df1daef19e782cb709ea481b6dee1f92763cc0"
+    },
+    {
+      "file": "pinned-hid_connection_win.cc",
+      "startByte": 8576,
+      "endByte": 8610,
+      "sha256": "ad240650522e2121bf907a5d13a8b1245c41aa055f3fc683acd643dbac1e51d3"
+    }
+  ]
+}

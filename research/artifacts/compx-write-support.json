@@ -1,0 +1,1390 @@
+{
+  "schemaVersion": 1,
+  "id": "compx-write-support",
+  "hardwareVerified": false,
+  "method": "Fresh official downloads, byte/hash verification and independent protocol implementation; vendor scripts not executed.",
+  "sources": [
+    {
+      "id": "L",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "finalUrl": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "bytes": 1727122,
+      "path": ".mouselab-local/protocol-extraction-20260908/compx-write-refresh/L.js",
+      "fetchedAt": "2026-09-08T17:09:53.837824+00:00",
+      "matchesPrior": true
+    },
+    {
+      "id": "LU",
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "finalUrl": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "bytes": 895464,
+      "path": ".mouselab-local/protocol-extraction-20260908/compx-write-refresh/LU.js",
+      "fetchedAt": "2026-09-08T17:09:54.476763+00:00",
+      "matchesPrior": true
+    },
+    {
+      "id": "LM",
+      "url": "https://www.lamzu.net/Config/env-models.json",
+      "finalUrl": "https://www.lamzu.net/Config/env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "bytes": 45237,
+      "path": ".mouselab-local/protocol-extraction-20260908/compx-write-refresh/LM-models.json",
+      "fetchedAt": "2026-09-08T17:09:54.738542+00:00",
+      "matchesPrior": true
+    },
+    {
+      "id": "W",
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "finalUrl": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "bytes": 1872171,
+      "path": ".mouselab-local/protocol-extraction-20260908/compx-write-refresh/W.js",
+      "fetchedAt": "2026-09-08T17:09:55.318198+00:00",
+      "matchesPrior": true
+    },
+    {
+      "id": "WU",
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "finalUrl": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "bytes": 710237,
+      "path": ".mouselab-local/protocol-extraction-20260908/compx-write-refresh/WU.js",
+      "fetchedAt": "2026-09-08T17:09:55.731937+00:00",
+      "matchesPrior": true
+    },
+    {
+      "id": "WM",
+      "url": "https://gm.wlmouse.gg/Config/env-models.json",
+      "finalUrl": "https://gm.wlmouse.gg/Config/env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "bytes": 29537,
+      "path": ".mouselab-local/protocol-extraction-20260908/compx-write-refresh/WM-models.json",
+      "fetchedAt": "2026-09-08T17:09:55.978940+00:00",
+      "matchesPrior": true
+    }
+  ],
+  "locators": [
+    {
+      "id": "C001",
+      "source": "L",
+      "byteOffset": 1401872,
+      "byteLength": 214,
+      "segmentSha256": "aae064dae13f58d29fcd66baed7cd08ae4c22eba6158efa3b225aff71ce1c3d0",
+      "anchor": "de(this,\"setReport\"",
+      "meaning": "Feature report ID 0 sends 64-byte frames."
+    },
+    {
+      "id": "C002",
+      "source": "L",
+      "byteOffset": 1407026,
+      "byteLength": 290,
+      "segmentSha256": "f825912d89e54d706ea36324601d57e5c7ed32c22582d02149350c8d0cff412c",
+      "anchor": "de(this,\"setPollingRate\"",
+      "meaning": "New protocol target2/page1/cmd0/length2 parameters profile, rate code."
+    },
+    {
+      "id": "C003",
+      "source": "L",
+      "byteOffset": 1418250,
+      "byteLength": 303,
+      "segmentSha256": "24a75ac7ea37d0a08cbdb34f34b1a80872d38a836f1a0a61f422daef4008e921",
+      "anchor": "de(this,\"setDPIStageInfo\"",
+      "meaning": "Target2/page1/cmd1 fixed length26; profile, stage count, BE16 X/Y table."
+    },
+    {
+      "id": "C004",
+      "source": "L",
+      "byteOffset": 1419411,
+      "byteLength": 711,
+      "segmentSha256": "3e037cb9d9d04532e1a15b3706b94bad2d35800e7c41b6aab3c3e395413c7cda",
+      "anchor": "de(this,\"setActiveDPIValue\"",
+      "meaning": "GET original table, replace one 1-based stage X/Y, SET table preserving count and other stages."
+    },
+    {
+      "id": "C005",
+      "source": "L",
+      "byteOffset": 1417696,
+      "byteLength": 554,
+      "segmentSha256": "649083af53d2f20412c9c16e771617e7fc304ebd77a0304ab91cb1179e0c96d5",
+      "anchor": "de(this,\"getDPIStageInfo\"",
+      "meaning": "GET target2/page1/cmd81 length10, profile and count6; decode X/Y big endian."
+    },
+    {
+      "id": "C006",
+      "source": "L",
+      "byteOffset": 1418553,
+      "byteLength": 308,
+      "segmentSha256": "e26435b2d4b5de68a6c330f9d417b1e5bae25597df08799c1d4e50f2ff87fec9",
+      "anchor": "de(this,\"getActiveDPI\"",
+      "meaning": "GET active 1-based stage under current profile."
+    },
+    {
+      "id": "C007",
+      "source": "L",
+      "byteOffset": 1407410,
+      "byteLength": 420,
+      "segmentSha256": "5d6a3ef3acdac8ec539d9f5c8231cb2285aad1a7d8f986f8abe1cfdaf62bc315",
+      "anchor": "de(this,\"getPollingRate\"",
+      "meaning": "GET new layout rate under profile; normalize code16 to code1."
+    },
+    {
+      "id": "C008",
+      "source": "L",
+      "byteOffset": 1402401,
+      "byteLength": 379,
+      "segmentSha256": "fbb4a41cab3979d55a38a52761e11bfc67a03b6ae806c5385cd1dd30a0edabb9",
+      "anchor": "de(this,\"getFirmwareVersion\"",
+      "meaning": "Firmware response and source settle delay (LAMZU100ms, WLMOUSE200ms)."
+    },
+    {
+      "id": "C009",
+      "source": "L",
+      "byteOffset": 1405704,
+      "byteLength": 326,
+      "segmentSha256": "e0ac73a34cdbce35564f4bff64c4745785b9c1f2fd3dc27d6549b985e873f960",
+      "anchor": "de(this,\"getBatPer\"",
+      "meaning": "Battery getter uses100ms settle delay."
+    },
+    {
+      "id": "C010",
+      "source": "L",
+      "byteOffset": 1406717,
+      "byteLength": 309,
+      "segmentSha256": "96ae55a1e8df1e7bb598b965efceee997060e3612d652a9926b77cd9e87a7219",
+      "anchor": "de(this,\"getProfileID\"",
+      "meaning": "GET active profile target2/page0/cmd85 length1."
+    },
+    {
+      "id": "C011",
+      "source": "L",
+      "byteOffset": 1427532,
+      "byteLength": 373,
+      "segmentSha256": "f83fc237b898d8e0efd5dcfa525f411381081f96b307f9953f5a205a7d6e2769",
+      "anchor": "de(this,\"GetDevicePID\"",
+      "meaning": "GET receiver-associated mouse identity target1/page0/cmd8b length6, parameter2."
+    },
+    {
+      "id": "C012",
+      "source": "L",
+      "byteOffset": 1429906,
+      "byteLength": 669,
+      "segmentSha256": "23e82a255274a2c9ba4a541148c6033877edda17394924b8973a7a0c9fa57f33",
+      "anchor": "de(this,\"retrySetGet\"",
+      "meaning": "Official retry returns A1 without requiring any full request echo; independent GET required by Driverless."
+    },
+    {
+      "id": "C013",
+      "source": "W",
+      "byteOffset": 1527834,
+      "byteLength": 214,
+      "segmentSha256": "611a51b24f4b0b619370ed925a6778f50cb7c252fe2d4a644b15f91c8f34da41",
+      "anchor": "Ae(this,\"setReport\"",
+      "meaning": "Feature report ID 0 sends 64-byte frames."
+    },
+    {
+      "id": "C014",
+      "source": "W",
+      "byteOffset": 1534482,
+      "byteLength": 290,
+      "segmentSha256": "851df57ade1d53bd9abebe839117a54f34f5a9488be4c14c7b350dd30603670f",
+      "anchor": "Ae(this,\"setPollingRate\"",
+      "meaning": "New protocol target2/page1/cmd0/length2 parameters profile, rate code."
+    },
+    {
+      "id": "C015",
+      "source": "W",
+      "byteOffset": 1544616,
+      "byteLength": 326,
+      "segmentSha256": "5682b9e7910f7bf75657a5c1eb35a644fa57108413346a7257174df9da04c6bf",
+      "anchor": "Ae(this,\"setDPIStageInfo\"",
+      "meaning": "Target2/page1/cmd1 fixed length26; profile, stage count, BE16 X/Y table."
+    },
+    {
+      "id": "C016",
+      "source": "W",
+      "byteOffset": 1546582,
+      "byteLength": 711,
+      "segmentSha256": "a177425dc0a2e3a411577ec2297f468333a4f1faf75ca84d3d0cd5cdc2cc2b17",
+      "anchor": "Ae(this,\"setActiveDPIValue\"",
+      "meaning": "GET original table, replace one 1-based stage X/Y, SET table preserving count and other stages."
+    },
+    {
+      "id": "C017",
+      "source": "W",
+      "byteOffset": 1544062,
+      "byteLength": 554,
+      "segmentSha256": "a24d9bb5d7910b6c6d068b54b6c9f0576c535e770141fc202e6a008dd3458b63",
+      "anchor": "Ae(this,\"getDPIStageInfo\"",
+      "meaning": "GET target2/page1/cmd81 length10, profile and count6; decode X/Y big endian."
+    },
+    {
+      "id": "C018",
+      "source": "W",
+      "byteOffset": 1544942,
+      "byteLength": 308,
+      "segmentSha256": "7bb3f90dab14a431b36d6437ac2ea02f51f11bdb043fef1dc572d252e2d66591",
+      "anchor": "Ae(this,\"getActiveDPI\"",
+      "meaning": "GET active 1-based stage under current profile."
+    },
+    {
+      "id": "C019",
+      "source": "W",
+      "byteOffset": 1534772,
+      "byteLength": 432,
+      "segmentSha256": "daf0b81645cea342c90c2fba738a58cb6338411ec229fe9ea819f24e520efa11",
+      "anchor": "Ae(this,\"getPollingRate\"",
+      "meaning": "GET new layout rate under profile; normalize code16 to code1."
+    },
+    {
+      "id": "C020",
+      "source": "W",
+      "byteOffset": 1528363,
+      "byteLength": 379,
+      "segmentSha256": "51885894f56cb1466dd6595d96991f0cbdceda435447538c5bf53a2326bbb83b",
+      "anchor": "Ae(this,\"getFirmwareVersion\"",
+      "meaning": "Firmware response and source settle delay (LAMZU100ms, WLMOUSE200ms)."
+    },
+    {
+      "id": "C021",
+      "source": "W",
+      "byteOffset": 1532147,
+      "byteLength": 326,
+      "segmentSha256": "088845d7b9babcd21f0862e3b37528f3bd142ba7c16586329a9c1627ac9ce5be",
+      "anchor": "Ae(this,\"getBatPer\"",
+      "meaning": "Battery getter uses100ms settle delay."
+    },
+    {
+      "id": "C022",
+      "source": "W",
+      "byteOffset": 1533103,
+      "byteLength": 309,
+      "segmentSha256": "5c6f1d0211fb9ff236d5d98875b16de2a1a3f18a2fc26266beade8aaa0edd6bf",
+      "anchor": "Ae(this,\"getProfileID\"",
+      "meaning": "GET active profile target2/page0/cmd85 length1."
+    },
+    {
+      "id": "C023",
+      "source": "W",
+      "byteOffset": 1555420,
+      "byteLength": 323,
+      "segmentSha256": "4442d60a38fbec7dcda8c4253c3827111c85fb6f7973555a3239e04eaff7d213",
+      "anchor": "Ae(this,\"GetDevicePID\"",
+      "meaning": "GET receiver-associated mouse identity target1/page0/cmd8b length6, parameter2."
+    },
+    {
+      "id": "C024",
+      "source": "W",
+      "byteOffset": 1557348,
+      "byteLength": 705,
+      "segmentSha256": "0db782ba521ddf9a1f1a1c69c62466f23735cd28d3d514613fe450b408803e86",
+      "anchor": "Ae(this,\"retrySetGet\"",
+      "meaning": "Official retry returns A1 without requiring any full request echo; independent GET required by Driverless."
+    },
+    {
+      "id": "C025",
+      "source": "W",
+      "byteOffset": 1555743,
+      "byteLength": 322,
+      "segmentSha256": "74147670c7f873c89da47028cf03143bd8c25582299a5ae694a5d81d0e6eb57e",
+      "anchor": "Ae(this,\"GetDeviceVID\"",
+      "meaning": "The same identity response contains VID at payload[2..3]; PID at payload[4..5]."
+    },
+    {
+      "id": "C026",
+      "source": "L",
+      "byteOffset": 1652762,
+      "byteLength": 33,
+      "segmentSha256": "0b4f5143647df7869b12d08de9898dca46c2f096f26906f12db0859104690d35",
+      "anchor": "J==14256&&le==28&&(J=14142)",
+      "meaning": "Exact source normalization: Maya X firmware-reported 37b0:001c maps to 373e:001c."
+    },
+    {
+      "id": "C027",
+      "source": "LU",
+      "byteOffset": 738173,
+      "byteLength": 214,
+      "segmentSha256": "410380d77879345c2c2779942e20196bcccdd4a36eef7f9163fc0e1d7e1a38c9",
+      "anchor": "profileSelect:d([",
+      "meaning": "Source UI offers profiles1,2,3."
+    },
+    {
+      "id": "C028",
+      "source": "WU",
+      "byteOffset": 476233,
+      "byteLength": 147,
+      "segmentSha256": "2e65e26f35360f5ab8e73dbfef709a1bca22f339fd30818db5bf6c33b946bfee",
+      "anchor": "profileSelect:d([",
+      "meaning": "Source UI offers profiles1,2,3."
+    },
+    {
+      "id": "C029",
+      "source": "LU",
+      "byteOffset": 740840,
+      "byteLength": 13,
+      "segmentSha256": "e07d95d964318b1d97cf944247176243e8fe3ddd98c8fb5d5f220846388700de",
+      "anchor": "DPIStep:d(50)",
+      "meaning": "Default DPI step50; selected candidates capped by their model JSON."
+    },
+    {
+      "id": "C030",
+      "source": "WU",
+      "byteOffset": 477080,
+      "byteLength": 19,
+      "segmentSha256": "0f4e3f0299b5ba7e241f316bb2ce6a62fd9a1d6502ec1424335177bc2b215c03",
+      "anchor": "DPISliderStep:d(50)",
+      "meaning": "DPI step50 for selected standard-table models."
+    },
+    {
+      "id": "C031",
+      "source": "LU",
+      "byteOffset": 754614,
+      "byteLength": 160,
+      "segmentSha256": "321fcb644c45f463012573e237468bb5d589970ec5fecbf6dd4f772b6b338610",
+      "anchor": "if(Number(i)<50)",
+      "meaning": "Minimum DPI50 in input handler."
+    },
+    {
+      "id": "C032",
+      "source": "WU",
+      "byteOffset": 652071,
+      "byteLength": 89,
+      "segmentSha256": "16d54e34c0612bce3a7f148c272918f8621edc60ca3648bedae72dc473334d24",
+      "anchor": "min:50",
+      "meaning": "Minimum DPI50 in standard-table slider."
+    },
+    {
+      "id": "C033",
+      "source": "L",
+      "byteOffset": 1434526,
+      "byteLength": 16,
+      "segmentSha256": "f7f355d83796804aa670cf40c7634d78efb6378501e9475f5dc444f98fe99c2d",
+      "anchor": "t.commonDelay=15",
+      "meaning": "LAMZU page helper common delay15ms; firmware/battery/table have100ms waits."
+    },
+    {
+      "id": "C034",
+      "source": "W",
+      "byteOffset": 1569105,
+      "byteLength": 16,
+      "segmentSha256": "bc9d75a9818e3e1fd99e0e149fc67d333718d82c92e35b824b06cbb18654c459",
+      "anchor": "t.commonDelay=30",
+      "meaning": "WLMOUSE page helper common delay30ms; firmware200ms, battery/table100ms."
+    },
+    {
+      "id": "C035",
+      "source": "LU",
+      "byteOffset": 748017,
+      "byteLength": 351,
+      "segmentSha256": "3cfaba102f5028219be21ed5c028c35178845883755c6ba8a80e535bd5aaad4e",
+      "anchor": "Of=n=>{let i;switch(n)",
+      "meaning": "New page protocol rate encoding125/250/500/1000/2000/4000/8000 to8/4/2/1/32/64/128; distinct from preceding old-dialect helper."
+    },
+    {
+      "id": "C036",
+      "source": "WU",
+      "byteOffset": 516166,
+      "byteLength": 362,
+      "segmentSha256": "6a0797383a2e8c679b32512d1b48a75f219b4f397f78d3b00953a94a82ec3bca",
+      "anchor": "Db=l=>{let i;switch(l)",
+      "meaning": "Rate picker maps to8/4/2/1/32/64/128."
+    },
+    {
+      "id": "C037",
+      "source": "L",
+      "byteOffset": 1652236,
+      "byteLength": 130,
+      "segmentSha256": "5370d9000a3c7a14c09aef0e9b3e29098747578dee62c71cbe2756e2d693587f",
+      "anchor": "if(u==13652?Er=new Fde:Er=new dm",
+      "meaning": "USB VID3554 selects the separate EEPROM driver; other admitted Aurora rows use page-command helper dm."
+    },
+    {
+      "id": "C038",
+      "source": "L",
+      "byteOffset": 1648645,
+      "byteLength": 390,
+      "segmentSha256": "559587150706a478054bd7ac3e790b1f598ffe654c2973bc53927ede5c4a723f",
+      "anchor": "const o=(u,f)=>",
+      "meaning": "Model resolver matches both wired VID and PID in the official declaration."
+    },
+    {
+      "id": "C039",
+      "source": "L",
+      "byteOffset": 1652762,
+      "byteLength": 150,
+      "segmentSha256": "6663a97dab4bc37c2ed7bdb594d42fb8086b5362968dee819894fdb2bd85bfea",
+      "anchor": "J==14256&&le==28&&(J=14142)",
+      "meaning": "Historical Maya X VID alias now collides with declared Tachi Lite; runtime rejects this ambiguous alias."
+    },
+    {
+      "id": "C040",
+      "source": "LU",
+      "byteOffset": 815322,
+      "byteLength": 430,
+      "segmentSha256": "9a5e438424ce1fa02f7476ed96af9773427b8b8460f194a1aadf58bc1925bfc3",
+      "anchor": "e.SensorType=\"3955\"",
+      "meaning": "3955 sensor-dependent max and DPI step require separate capability work for newer models."
+    },
+    {
+      "id": "C041",
+      "source": "L",
+      "byteOffset": 1418869,
+      "byteLength": 278,
+      "segmentSha256": "4439a4d8821b0f2a96c0898b2de535c369e5499bd20f7243a7257542456fb388",
+      "anchor": "\"setActiveDPI\",",
+      "meaning": "Shared active-stage setter uses target2/page1/cmd2/length2 with profile and one-based stage; readback is required."
+    },
+    {
+      "id": "C042",
+      "source": "W",
+      "byteOffset": 1545258,
+      "byteLength": 323,
+      "segmentSha256": "b81688d36fa56e551737f770b15f4c8de839a501d19c0b82487ba5fa73af989d",
+      "anchor": "\"setActiveDPI\",",
+      "meaning": "WLMOUSE classic active-stage setter uses identical target/page/command/profile/stage frame; HUAN special path remains excluded."
+    },
+    {
+      "id": "C043",
+      "source": "L",
+      "byteOffset": 1409329,
+      "byteLength": 317,
+      "segmentSha256": "c42c62c010d819880766335b4dc6129f65c3c1a2965a92be7bea51f7d97a46ce",
+      "anchor": "\"getLOD\",",
+      "meaning": "Official new-protocol getLOD frame fields and returned payload positions."
+    },
+    {
+      "id": "C044",
+      "source": "L",
+      "byteOffset": 1409655,
+      "byteLength": 399,
+      "segmentSha256": "fc3b43f4f2c5cd5dd37f031e4a077d5665acffbc2db6e9ecd658f8312a3a65f0",
+      "anchor": "\"setLOD\",",
+      "meaning": "Official new-protocol setLOD frame fields and returned payload positions."
+    },
+    {
+      "id": "C045",
+      "source": "L",
+      "byteOffset": 1407838,
+      "byteLength": 264,
+      "segmentSha256": "05b034d9ff1ca11a609379d710ae19d441c6a5fd3414114dca8b5a475da649e6",
+      "anchor": "\"getDebounceTime\",",
+      "meaning": "Official new-protocol getDebounceTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C046",
+      "source": "L",
+      "byteOffset": 1408111,
+      "byteLength": 250,
+      "segmentSha256": "806ced079555a944f3de08d08b71b9202217de06aaa12a82492a04efac0c994b",
+      "anchor": "\"setDebounceTime\",",
+      "meaning": "Official new-protocol setDebounceTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C047",
+      "source": "L",
+      "byteOffset": 1413232,
+      "byteLength": 330,
+      "segmentSha256": "4076cb5b3e905a8cb7b493b83dc7ba97c86950b0145d528843506629e532f190",
+      "anchor": "\"getMotionSync\",",
+      "meaning": "Official new-protocol getMotionSync frame fields and returned payload positions."
+    },
+    {
+      "id": "C048",
+      "source": "L",
+      "byteOffset": 1413571,
+      "byteLength": 280,
+      "segmentSha256": "2e1e8c7d2474ee35da600c685ed42af54a6249a4f9bbe3e040a067d8eea1fd99",
+      "anchor": "\"setMotionSync\",",
+      "meaning": "Official new-protocol setMotionSync frame fields and returned payload positions."
+    },
+    {
+      "id": "C049",
+      "source": "L",
+      "byteOffset": 1412606,
+      "byteLength": 329,
+      "segmentSha256": "dafe610c0a55e54201162e52e2d79facb82fc8b87556466c8dde37a77a932f5f",
+      "anchor": "\"getAngleSnap\",",
+      "meaning": "Official new-protocol getAngleSnap frame fields and returned payload positions."
+    },
+    {
+      "id": "C050",
+      "source": "L",
+      "byteOffset": 1412944,
+      "byteLength": 279,
+      "segmentSha256": "2a2f90adbccfa977612841a8cdc6daf59228b8aee1515f87e6f62d9aae5aa66c",
+      "anchor": "\"setAngleSnap\",",
+      "meaning": "Official new-protocol setAngleSnap frame fields and returned payload positions."
+    },
+    {
+      "id": "C051",
+      "source": "L",
+      "byteOffset": 1411958,
+      "byteLength": 323,
+      "segmentSha256": "12f31f560a34ade082d9880fe1f95e122d2bca3c38c7a9e96fd3ee324e3af505",
+      "anchor": "\"getAngleTune\",",
+      "meaning": "Official new-protocol getAngleTune frame fields and returned payload positions."
+    },
+    {
+      "id": "C052",
+      "source": "L",
+      "byteOffset": 1412290,
+      "byteLength": 307,
+      "segmentSha256": "481ad1069b42888261737501af762aa2a5eaffc0136868fac01b7d4e2e17529d",
+      "anchor": "\"setAngleTune\",",
+      "meaning": "Official new-protocol setAngleTune frame fields and returned payload positions."
+    },
+    {
+      "id": "C053",
+      "source": "L",
+      "byteOffset": 1408370,
+      "byteLength": 358,
+      "segmentSha256": "f7b1aa5c31766106017397b642e449cf4f553e0872aac6761982a172272c586b",
+      "anchor": "\"getSleepTime\",",
+      "meaning": "Official new-protocol getSleepTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C054",
+      "source": "L",
+      "byteOffset": 1408737,
+      "byteLength": 310,
+      "segmentSha256": "7d280f44c65765bb809712e5fcf096a7dd6eae00bbaec5814842fd7564cdd9f3",
+      "anchor": "\"setSleepTime\",",
+      "meaning": "Official new-protocol setSleepTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C055",
+      "source": "L",
+      "byteOffset": 1409056,
+      "byteLength": 264,
+      "segmentSha256": "50d20a580f5e8eca6d669e6a995b7767154816899e5f73aab5737ae77182e285",
+      "anchor": "\"getSensorModel\",",
+      "meaning": "Official new-protocol getSensorModel frame fields and returned payload positions."
+    },
+    {
+      "id": "C056",
+      "source": "W",
+      "byteOffset": 1536749,
+      "byteLength": 365,
+      "segmentSha256": "5addfcf5e0351225630cb85a8a299bed72e49a8728a4dc40c73a86b255dbaae1",
+      "anchor": "\"getLOD\",",
+      "meaning": "Official new-protocol getLOD frame fields and returned payload positions."
+    },
+    {
+      "id": "C057",
+      "source": "W",
+      "byteOffset": 1537123,
+      "byteLength": 417,
+      "segmentSha256": "c5c9b29027fdc2476064c7e89a113e23354f49a6ed3abaf12ba5a932b896d2ad",
+      "anchor": "\"setLOD\",",
+      "meaning": "Official new-protocol setLOD frame fields and returned payload positions."
+    },
+    {
+      "id": "C058",
+      "source": "W",
+      "byteOffset": 1535212,
+      "byteLength": 264,
+      "segmentSha256": "2b13b056bf2f4609934fb9a411508531c3ce45d20f855e945e8f3f670b93cad4",
+      "anchor": "\"getDebounceTime\",",
+      "meaning": "Official new-protocol getDebounceTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C059",
+      "source": "W",
+      "byteOffset": 1535485,
+      "byteLength": 273,
+      "segmentSha256": "0e9df9b910b5c8d46750b3aa6335c897a217d8a9077f037a2f30cf13a3076680",
+      "anchor": "\"setDebounceTime\",",
+      "meaning": "Official new-protocol setDebounceTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C060",
+      "source": "W",
+      "byteOffset": 1540718,
+      "byteLength": 330,
+      "segmentSha256": "c0d565715f5bdb62af1203324c2547ed8cdda30a74e690528db60e835ebf82a6",
+      "anchor": "\"getMotionSync\",",
+      "meaning": "Official new-protocol getMotionSync frame fields and returned payload positions."
+    },
+    {
+      "id": "C061",
+      "source": "W",
+      "byteOffset": 1541057,
+      "byteLength": 280,
+      "segmentSha256": "5fc4a2a83d3ccfc2afe94b9d2a1650e52faba01a8a68da562968ca81ad9358f9",
+      "anchor": "\"setMotionSync\",",
+      "meaning": "Official new-protocol setMotionSync frame fields and returned payload positions."
+    },
+    {
+      "id": "C062",
+      "source": "W",
+      "byteOffset": 1540092,
+      "byteLength": 329,
+      "segmentSha256": "b4b12b0201036f52994634efaf0ff902de81d091aaf68cca8a8589aa40ee59c8",
+      "anchor": "\"getAngleSnap\",",
+      "meaning": "Official new-protocol getAngleSnap frame fields and returned payload positions."
+    },
+    {
+      "id": "C063",
+      "source": "W",
+      "byteOffset": 1540430,
+      "byteLength": 279,
+      "segmentSha256": "e127128392615d36362cb04329530bae2856f76401caea7a4da5682f7f0cbb78",
+      "anchor": "\"setAngleSnap\",",
+      "meaning": "Official new-protocol setAngleSnap frame fields and returned payload positions."
+    },
+    {
+      "id": "C064",
+      "source": "W",
+      "byteOffset": 1539444,
+      "byteLength": 323,
+      "segmentSha256": "f263f63ae4a840c36a872c99844ec93402b2fd37d55ffb48d2db4b85570336d3",
+      "anchor": "\"getAngleTune\",",
+      "meaning": "Official new-protocol getAngleTune frame fields and returned payload positions."
+    },
+    {
+      "id": "C065",
+      "source": "W",
+      "byteOffset": 1539776,
+      "byteLength": 307,
+      "segmentSha256": "cb8c285077f7fe5c16fc247948c2372623ef8d62f7da6d25bf6240a7dac48413",
+      "anchor": "\"setAngleTune\",",
+      "meaning": "Official new-protocol setAngleTune frame fields and returned payload positions."
+    },
+    {
+      "id": "C066",
+      "source": "W",
+      "byteOffset": 1535767,
+      "byteLength": 381,
+      "segmentSha256": "5c03a38aa0748ef6560c0a1a4ab7bcd0b0ed419adbde11881620786114a8b4b9",
+      "anchor": "\"getSleepTime\",",
+      "meaning": "Official new-protocol getSleepTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C067",
+      "source": "W",
+      "byteOffset": 1536157,
+      "byteLength": 310,
+      "segmentSha256": "eed6f5d295de1328aa36f637fc86d60852c6b6389fb0054c261112c56ed448b1",
+      "anchor": "\"setSleepTime\",",
+      "meaning": "Official new-protocol setSleepTime frame fields and returned payload positions."
+    },
+    {
+      "id": "C068",
+      "source": "W",
+      "byteOffset": 1536476,
+      "byteLength": 264,
+      "segmentSha256": "eec9f7aa926e3e17e9f06a6625cfabeced1557121ef362963f49ea223b361e51",
+      "anchor": "\"getSensorModel\",",
+      "meaning": "Official new-protocol getSensorModel frame fields and returned payload positions."
+    },
+    {
+      "id": "C069",
+      "source": "LU",
+      "byteOffset": 749244,
+      "byteLength": 260,
+      "segmentSha256": "650712fb61edb4ded6b0c1cfce7e84d4b2b16cb8f742957592d0fba0725f5158",
+      "anchor": "i<0||i>15||",
+      "meaning": "Classic debounce setter permits integer UI steps from0 through15ms."
+    },
+    {
+      "id": "C070",
+      "source": "WU",
+      "byteOffset": 689128,
+      "byteLength": 180,
+      "segmentSha256": "5966a30e4a6180608ad1f132f3953575eab6ff53781653f62416f9575b125d80",
+      "anchor": "max:15,min:0,onDragend:",
+      "meaning": "Debounce slider bounds0..15ms step1."
+    },
+    {
+      "id": "C071",
+      "source": "LU",
+      "byteOffset": 894761,
+      "byteLength": 140,
+      "segmentSha256": "851e6bdf1f35babad7d145d021806685e96a1e4250f992c8183ff127fc261021",
+      "anchor": "max:30,min:-30,onDragend:",
+      "meaning": "Angle slider bounds\u221230..30degrees step1."
+    },
+    {
+      "id": "C072",
+      "source": "WU",
+      "byteOffset": 690290,
+      "byteLength": 160,
+      "segmentSha256": "715212028e270f7b5aa084109f57a8216ef704e49aa13bf9d5a86d49f9a03624",
+      "anchor": "max:30,min:-30,onDragend:",
+      "meaning": "Angle slider bounds\u221230..30degrees step1."
+    },
+    {
+      "id": "C073",
+      "source": "LU",
+      "byteOffset": 815156,
+      "byteLength": 530,
+      "segmentSha256": "11769ca770d467878ab726711a70fe67fff9bcce415010fb4de821c57f54c0c4",
+      "anchor": "w==0||(w==1?",
+      "meaning": "Sensor3395 overridesLOD1,2 andDPI26000;3950 usesLOD.7,1,2/DPI30000;3955 usesdifferentcapabilities."
+    },
+    {
+      "id": "C074",
+      "source": "WU",
+      "byteOffset": 523934,
+      "byteLength": 140,
+      "segmentSha256": "558cd081323c1adb3ef36533af97a8c48367ff43e29f8710fdb19282c552d5a4",
+      "anchor": "pd=()=>",
+      "meaning": "Classic nonHUAN LODsetter sends extra mode0."
+    },
+    {
+      "id": "C075",
+      "source": "WU",
+      "byteOffset": 686567,
+      "byteLength": 130,
+      "segmentSha256": "47a2b4fd1ed8125df454fb51be99e4861b80b24de386349dc042c40834813c81",
+      "anchor": "onClick:pd,options:",
+      "meaning": "NonHUAN LODdropdown calls classicmode0setter."
+    },
+    {
+      "id": "C076",
+      "source": "WU",
+      "byteOffset": 692955,
+      "byteLength": 150,
+      "segmentSha256": "d56199843dd3e416e93a356246acf3aaae1884e62578175c344386f89d001134",
+      "anchor": "max:30,min:1,onDragend:",
+      "meaning": "Sleep slider has1..30minutes step1."
+    },
+    {
+      "id": "C077",
+      "source": "WU",
+      "byteOffset": 523504,
+      "byteLength": 100,
+      "segmentSha256": "9acc5efcec70ad46449f0b58eea04b1cb9ef726250264abbb1a9ba9df9a5cbe5",
+      "anchor": "setSleepTime(e.profileSelectValue,e.sleepTimeSelectValue*60)",
+      "meaning": "Sleep setting converts UI minutes toseconds."
+    },
+    {
+      "id": "C078",
+      "source": "WU",
+      "byteOffset": 525611,
+      "byteLength": 120,
+      "segmentSha256": "5fa5b04af5f8196b7086790d51c93fac3aa2c9f1f4a8296609a38d4adb910302",
+      "anchor": "setSleepTime(e.profileSelectValue,65535)",
+      "meaning": "Explicit disable sendsFFFFseconds."
+    },
+    {
+      "id": "C079",
+      "source": "WU",
+      "byteOffset": 525334,
+      "byteLength": 220,
+      "segmentSha256": "d528a68dff8b0c4c55d38dcf26b2d3426b44a5f89c874081b4b18b3e58b817c2",
+      "anchor": "setSleepTime(e.profileSelectValue,1*60)",
+      "meaning": "Enable sends60seconds; getter is seconds."
+    },
+    {
+      "id": "C080",
+      "source": "LU",
+      "byteOffset": 749538,
+      "byteLength": 200,
+      "segmentSha256": "1e08a2c11f561e57fa1b2f8cb08b0869013756702cf12a5ac77bfcbee0a512b9",
+      "anchor": "setSleepTime(e.profileSelectValue,e.sleepTimeSelectValue)",
+      "meaning": "LAMZU discrete sleep selection directly sends source seconds."
+    },
+    {
+      "id": "C081",
+      "source": "LU",
+      "byteOffset": 815858,
+      "byteLength": 280,
+      "segmentSha256": "1db19ea0ab2ca87510faa4d5b9025146b97b594f8d73f4479243e758942913f7",
+      "anchor": "l==65535||l==65280||l==0?",
+      "meaning": "Disabled sleep sentinels recognized; enabled nonempty SleepTimeGrade values remain rawseconds."
+    },
+    {
+      "id": "C082",
+      "source": "LU",
+      "byteOffset": 827732,
+      "byteLength": 250,
+      "segmentSha256": "17daad1101ff46345a3831a3408b5045e4ebda32d65bf5ee978eae9cbf1c625e",
+      "anchor": "function FC(n)",
+      "meaning": "SleepTimeGrade parser multiplies min by60, retains seconds, and builds exact source selection values."
+    }
+  ],
+  "selectedModels": [
+    {
+      "source": "LM",
+      "row": 1,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "Maya X",
+        "UIFolder": "MayaX",
+        "VIDWired": "373E",
+        "PIDWired": "001C",
+        "VIDWireless": "373E",
+        "PIDWireless": "001D",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "001E",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 2,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "TACHI",
+        "UIFolder": "TACHI",
+        "VIDWired": "37B0",
+        "PIDWired": "0005",
+        "VIDWireless": "37B0",
+        "PIDWireless": "000B",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "000C",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 3,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "INCA",
+        "UIFolder": "INCA",
+        "VIDWired": "37B0",
+        "PIDWired": "0009",
+        "VIDWireless": "37B0",
+        "PIDWireless": "000F",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "0010",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 4,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "Maya",
+        "UIFolder": "Maya",
+        "VIDWired": "37B0",
+        "PIDWired": "0011",
+        "VIDWireless": "37B0",
+        "PIDWireless": "0013",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "0015",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 5,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "PARO",
+        "UIFolder": "PARO",
+        "VIDWired": "37B0",
+        "PIDWired": "0007",
+        "VIDWireless": "37B0",
+        "PIDWireless": "000D",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "000E",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 6,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "THORN",
+        "UIFolder": "THORN",
+        "VIDWired": "37B0",
+        "PIDWired": "0017",
+        "VIDWireless": "37B0",
+        "PIDWireless": "0019",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "001B",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 7,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "THORN V2",
+        "UIFolder": "THORN",
+        "VIDWired": "37B0",
+        "PIDWired": "0021",
+        "VIDWireless": "37B0",
+        "PIDWireless": "0003",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "0023",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 8,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "Tachi Lite",
+        "UIFolder": "TACHI_LITE",
+        "VIDWired": "37B0",
+        "PIDWired": "001C",
+        "VIDWireless": "37B0",
+        "PIDWireless": "",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "001E",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 9,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "MayaX V2",
+        "UIFolder": "MayaXV2",
+        "VIDWired": "37B0",
+        "PIDWired": "001F",
+        "VIDWireless": "37B0",
+        "PIDWireless": "00ff",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0016",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 11,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "Atlantis OG Champion",
+        "UIFolder": "AtlantisOG",
+        "VIDWired": "37B0",
+        "PIDWired": "0025",
+        "VIDWireless": "37B0",
+        "PIDWireless": "",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "0027",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "LM",
+      "row": 12,
+      "brand": "LAMZU",
+      "fields": {
+        "ModelEN": "Atlantis Mini",
+        "UIFolder": "AtlantisMini",
+        "VIDWired": "37B0",
+        "PIDWired": "0028",
+        "VIDWireless": "37B0",
+        "PIDWireless": "002B",
+        "VIDWireless4K8K": "37B0",
+        "PIDWireless4K8K": "002A",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "5",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "10s;30s;1min;5min;10min;30min",
+        "IsSensorModelCmd": "1"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 3,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST MIAO",
+        "UIFolder": "WLX_MIAO",
+        "VIDWired": "36A7",
+        "PIDWired": "A867",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A866",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 4,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "STRIDER",
+        "UIFolder": "WLX_STRIDER",
+        "VIDWired": "36A7",
+        "PIDWired": "A873",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A872",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 5,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "YING",
+        "UIFolder": "WL_YING",
+        "VIDWired": "36A7",
+        "PIDWired": "A875",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A874",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 6,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "SWORD X",
+        "UIFolder": "WL_SWORD_X",
+        "VIDWired": "36A7",
+        "PIDWired": "A879",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A878",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 7,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST MINI",
+        "UIFolder": "WL",
+        "VIDWired": "36A7",
+        "PIDWired": "A886",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A885",
+        "DPIMax": "26000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 8,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST MINI PRO",
+        "UIFolder": "WL_MINI_PRO",
+        "VIDWired": "36A7",
+        "PIDWired": "A869",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A868",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 9,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST MAX",
+        "UIFolder": "WLX_MAX",
+        "VIDWired": "36A7",
+        "PIDWired": "A881",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A880",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 10,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST X",
+        "UIFolder": "WLX_EID",
+        "VIDWired": "36A7",
+        "PIDWired": "A884",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A883",
+        "DPIMax": "26000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 11,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST X PRO",
+        "UIFolder": "WL_X_PRO",
+        "VIDWired": "36A7",
+        "PIDWired": "A871",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A870",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    },
+    {
+      "source": "WM",
+      "row": 12,
+      "brand": "WLMOUSE",
+      "fields": {
+        "ModelEN": "BEAST G",
+        "UIFolder": "WL_G",
+        "VIDWired": "36A7",
+        "PIDWired": "A861",
+        "VIDWireless": "36A7",
+        "PIDWireless": "A882",
+        "VIDWireless4K8K": "36A7",
+        "PIDWireless4K8K": "A860",
+        "DPIMax": "30000",
+        "DPIMaxStageNum": "6",
+        "IsNewProtocol": "1",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "LOD": "0.7;1;2",
+        "AngleTuneEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "IsSensorModelCmd": "0"
+      }
+    }
+  ],
+  "implementedWireWrites": [
+    {
+      "operation": "dpi-table",
+      "target": 2,
+      "page": 1,
+      "command": 1,
+      "declaredLength": 26,
+      "parameters": "profile,count,BE16 X/Y pairs; zero unused slots; count and other stages preserved"
+    },
+    {
+      "operation": "polling-rate",
+      "target": 2,
+      "page": 1,
+      "command": 0,
+      "declaredLength": 2,
+      "parameters": "profile,code",
+      "codes": {
+        "125": 8,
+        "250": 4,
+        "500": 2,
+        "1000": 1,
+        "2000": 32,
+        "4000": 64,
+        "8000": 128
+      }
+    }
+  ],
+  "ackPolicy": "A1 and correlated 64-byte envelope only. Payload is opaque; no request echo is assumed. A separate complete GET snapshot must equal the requested delta.",
+  "scope": "LAMZU existing five USB identities plus twenty unique standard-table WLMOUSE wired/8K identities. Shared 1K receivers, HUAN special DPI, legacy16-byte dialects and bootloaders excluded. Profile1..3 only. Receiver mouse VID/PID checked before and after writes.",
+  "limitations": [
+    "No new physical device validation or power-cycle persistence measurement.",
+    "Source model limits are not sensor discovery or a claim that all firmware versions were tested.",
+    "Receiver logical identity is not cryptographic identity; unknown or differently reported companion identities fail closed."
+  ]
+}

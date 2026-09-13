@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-08",
+  "method": "offline static extraction; no vendor JS/EXE execution; no HID I/O",
+  "officialLandingUrl": "https://attackshark.com/pages/driver-download",
+  "sources": {
+    "attackshark-main.js": {
+      "bytes": 834303,
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "url": "https://controlhub.top/AttackShark/assets/index-BLQzAg-a.js",
+      "origin": "download"
+    },
+    "attackshark.html": {
+      "bytes": 1324526,
+      "sha256": "369796beca97322cd17b36d2bac1b6b7d6335a5ed1d8d2d2f963248f8922c46f",
+      "url": "https://attackshark.com/pages/driver-download",
+      "origin": "download"
+    },
+    "attackshark-cfg.json": {
+      "bytes": 57323,
+      "sha256": "5fe005f5289ce6e318553b6a8b34ecc67531f8162d6476bd32ec580edadd0734",
+      "url": "https://controlhub.top/AttackShark/cfg.json",
+      "origin": "download"
+    },
+    "attackshark-sensor.json": {
+      "bytes": 19778,
+      "sha256": "41f211ceff796ab0b529552e9df2617824fd3c8995862fe92455a64b8d3f7242",
+      "url": "https://controlhub.top/AttackShark/sensor.json",
+      "origin": "download"
+    },
+    "attackshark-web.html": {
+      "bytes": 647,
+      "sha256": "d0f691596c95e1a520acdf22ae8457071907b0152b3bf3da36cb2ad559a82ced",
+      "url": "https://controlhub.top/AttackShark/",
+      "origin": "download"
+    },
+    "attackshark-x3pro.zip": {
+      "bytes": 108000166,
+      "sha256": "80d4bd198fbc70b4ea9e3382079c1d990a3385d8f1e1ab4231d08d0022cd9867",
+      "url": "https://download.attackshark.pro/ATTACKSHARK/X3PRO/ATTACKSHARKX3PRO.zip",
+      "origin": "download"
+    },
+    "attackshark-x3pro/Attack Shark_v4_setup_3.2.24_WIN2026088.exe": {
+      "bytes": 108117480,
+      "sha256": "c9a093f3a4b906f5dd5e7bc95cc3d10a4d2444885a9017dc64f75ad3976a5d0f",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/native/$PLUGINSDIR/app-32.7z": {
+      "bytes": 107608789,
+      "sha256": "c308c11a2f23b4e715a58d6e1b0c86f79b27748991631f74a9cabd9f3ed5779d",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/index.90ab6ab4.js": {
+      "bytes": 2601126,
+      "sha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/1fab3f27.js": {
+      "bytes": 27110,
+      "sha256": "a4ed3f976c05bc8797f5b77c12f34c4fef425b41129bf61332a2eaae7b760c82",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/3df375c2.js": {
+      "bytes": 16219,
+      "sha256": "753069ef5049ab9780973f0a567dbd2403536729fed94867013d4b03da2ff3e5",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/39e222d4.js": {
+      "bytes": 307,
+      "sha256": "6a93842b873a9849dc8caccf40e21958e7c1dea1b94b637ff2450846ab05c6c9",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/4fe874ad.js": {
+      "bytes": 312,
+      "sha256": "2ec99af839b5e67015a983c684b4738fab8b3f0d7ebef435362680212611adee",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/65d74469.js": {
+      "bytes": 15269,
+      "sha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/a47b73c8.js": {
+      "bytes": 910,
+      "sha256": "521b640476ad66e5a9df187da13b186a63d09f5f29c950ca57caf44e1f8db289",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    },
+    "attackshark/app/resources/app/dist/js/e433cdfc.js": {
+      "bytes": 12628,
+      "sha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+      "url": null,
+      "origin": "statically extracted from official X3PRO ZIP"
+    }
+  },
+  "evidenceSpans": [
+    {
+      "id": "controlhub-commands",
+      "source": "attackshark-main.js",
+      "byteStart": 160546,
+      "byteEndExclusive": 161311,
+      "sha256": "ce57da8aa0cc337f9305a2d714cd4f3a15791a8d538ab712012433577ba56247"
+    },
+    {
+      "id": "controlhub-eeprom-layout",
+      "source": "attackshark-main.js",
+      "byteStart": 161386,
+      "byteEndExclusive": 162208,
+      "sha256": "eea44a931a2afcd1dce54653c8a0fe9e3eadac5faf9486c8be71240695ad709d"
+    },
+    {
+      "id": "controlhub-report-id",
+      "source": "attackshark-main.js",
+      "byteStart": 163727,
+      "byteEndExclusive": 163731,
+      "sha256": "c3901cc5a47202c5b1cc7ced87be62f99270a4f540ef77d5f6caf3b5944aebbd"
+    },
+    {
+      "id": "controlhub-collection-gate",
+      "source": "attackshark-main.js",
+      "byteStart": 168339,
+      "byteEndExclusive": 168762,
+      "sha256": "53a56bd15d76f463bae5a06ad0d3c3c328e98cf7f113411c6d894c4567fdbb14"
+    },
+    {
+      "id": "controlhub-input-parser",
+      "source": "attackshark-main.js",
+      "byteStart": 173000,
+      "byteEndExclusive": 181182,
+      "sha256": "d9ca4d31558329d53020ab728e2dbd2f54fab83d7fee86d88afb6005ad0e9c78"
+    },
+    {
+      "id": "controlhub-checksum",
+      "source": "attackshark-main.js",
+      "byteStart": 181563,
+      "byteEndExclusive": 181643,
+      "sha256": "caa622de3c6a5ce9c7ab1105fffb25e3a4694f9ab9e0c2df927b6b62bc35ee25"
+    },
+    {
+      "id": "controlhub-command-builder",
+      "source": "attackshark-main.js",
+      "byteStart": 181785,
+      "byteEndExclusive": 182097,
+      "sha256": "04377933c9fea9f636a68826aa0c8e29842c9276013cb930bfad4c4ad1c4a4b1"
+    },
+    {
+      "id": "controlhub-identity-request",
+      "source": "attackshark-main.js",
+      "byteStart": 182778,
+      "byteEndExclusive": 183111,
+      "sha256": "304bf7ade73e84c65ed3a497d4c5249b05dcf75975e31537d5e9a68b6383cc44"
+    },
+    {
+      "id": "controlhub-eeprom-io",
+      "source": "attackshark-main.js",
+      "byteStart": 197047,
+      "byteEndExclusive": 197776,
+      "sha256": "f0a7f9a9466d9c003bb642d4bc9b28bc57b261b2ea3e96f989700120b50e952b"
+    },
+    {
+      "id": "controlhub-dpi-read",
+      "source": "attackshark-main.js",
+      "byteStart": 200539,
+      "byteEndExclusive": 202119,
+      "sha256": "a0d2f6cdd493bab0c7c0de3f1aa2c2dcbca793d37f3c5188cc3a5c787bf2937d"
+    },
+    {
+      "id": "controlhub-dpi-write",
+      "source": "attackshark-main.js",
+      "byteStart": 208351,
+      "byteEndExclusive": 210692,
+      "sha256": "7c90023701f792cb2c481ca49c396a78aa27a477c5875c11035cbcc509168fb9"
+    },
+    {
+      "id": "x3pro-1660-model",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 520703,
+      "byteEndExclusive": 520937,
+      "sha256": "21aa95eff4ce702c17a302b5e2d9619f96ad2808aa0f7c28b638e662535bb174"
+    },
+    {
+      "id": "x3pro-3015-model",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 547016,
+      "byteEndExclusive": 547304,
+      "sha256": "d7f8a14a5e709634dc4a54b3ed1d32a4fe55f22d55b123f239e36aabd0c41c8f"
+    },
+    {
+      "id": "x3pro-16426-interface",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 1173166,
+      "byteEndExclusive": 1173267,
+      "sha256": "70fa6d07cdb5c801e2d8be043de63a02c1e0170be4033f8444b12ea609008449"
+    },
+    {
+      "id": "x3pro-20538-interface",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 1173475,
+      "byteEndExclusive": 1173576,
+      "sha256": "61bb146af979de11b92a68cd7f9bca2592ae05cb7d75448cd025df0d5a018fcc"
+    },
+    {
+      "id": "native-default-report",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 1702603,
+      "byteEndExclusive": 1703054,
+      "sha256": "e430c023cf770b4b789cd809265397e9a675bd5dcee37558b6162572e0b715d7"
+    },
+    {
+      "id": "native-whoami",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 1723110,
+      "byteEndExclusive": 1723328,
+      "sha256": "b400c817b221a094485baf1432a5d199642d0cce4e8c8540f94c9a8902244b30"
+    },
+    {
+      "id": "native-command-encode",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 1714118,
+      "byteEndExclusive": 1714348,
+      "sha256": "6775a0b4529c273eca9cc82b3f9101593ded259ff913b356d1ad0202df45e672"
+    },
+    {
+      "id": "native-24g-gating",
+      "source": "attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+      "byteStart": 1710025,
+      "byteEndExclusive": 1714348,
+      "sha256": "10a77643f6ebde9edaecfdf18c177cce710d224c8977cd7d5c62f4a23ed89be8"
+    },
+    {
+      "id": "native-1660-route",
+      "source": "attackshark/app/resources/app/dist/js/3df375c2.js",
+      "byteStart": 456,
+      "byteEndExclusive": 672,
+      "sha256": "7858d4e295c737296dedb078a462d1deabb3d895f3512ef09e7f115588cd84af"
+    },
+    {
+      "id": "native-3015-route",
+      "source": "attackshark/app/resources/app/dist/js/1fab3f27.js",
+      "byteStart": 239,
+      "byteEndExclusive": 481,
+      "sha256": "96907ba0d5b3151c2800d4be8ea786ec596c5ce96a720d7532b8aef0ea90cf51"
+    },
+    {
+      "id": "native-inheritance-39e222d4.js",
+      "source": "attackshark/app/resources/app/dist/js/39e222d4.js",
+      "byteStart": 0,
+      "byteEndExclusive": 307,
+      "sha256": "6a93842b873a9849dc8caccf40e21958e7c1dea1b94b637ff2450846ab05c6c9"
+    },
+    {
+      "id": "native-inheritance-4fe874ad.js",
+      "source": "attackshark/app/resources/app/dist/js/4fe874ad.js",
+      "byteStart": 0,
+      "byteEndExclusive": 312,
+      "sha256": "2ec99af839b5e67015a983c684b4738fab8b3f0d7ebef435362680212611adee"
+    },
+    {
+      "id": "ch585-commands",
+      "source": "attackshark/app/resources/app/dist/js/65d74469.js",
+      "byteStart": 143,
+      "byteEndExclusive": 1419,
+      "sha256": "fb12ce54337e2653077405cc6787d462534fcba4b8f50119f7c4e9b5084fab55"
+    },
+    {
+      "id": "ch585-dpi",
+      "source": "attackshark/app/resources/app/dist/js/65d74469.js",
+      "byteStart": 8712,
+      "byteEndExclusive": 9422,
+      "sha256": "12f69e5f21867b65487fab2ecd0844dcde01e3dcf780272102b96b9563a754ba"
+    },
+    {
+      "id": "ch585-rate",
+      "source": "attackshark/app/resources/app/dist/js/65d74469.js",
+      "byteStart": 6777,
+      "byteEndExclusive": 7107,
+      "sha256": "a543cb83f338afcac0e64a747040d8f8d0766f0a7d9c86d940278ad25c2b532d"
+    },
+    {
+      "id": "pan1080-commands",
+      "source": "attackshark/app/resources/app/dist/js/e433cdfc.js",
+      "byteStart": 130,
+      "byteEndExclusive": 2403,
+      "sha256": "a1d3cf0b0bb3cea27de536d56d54d85a07e3481f8fbc80307e33710475d1cac8"
+    },
+    {
+      "id": "pan1080-rate",
+      "source": "attackshark/app/resources/app/dist/js/e433cdfc.js",
+      "byteStart": 7563,
+      "byteEndExclusive": 7843,
+      "sha256": "387beda3ed55dc0777bfdebb6141b767df86ba141303030358d25634bfc8e940"
+    }
+  ],
+  "controlhub": {
+    "vid": [
+      "0x3554"
+    ],
+    "mousePids": {
+      "wireless": [
+        "0xFB43",
+        "0xFB44",
+        "0xF517",
+        "0xF50D",
+        "0xF510"
+      ],
+      "wired": [
+        "0xF5F6",
+        "0xF515",
+        "0xF50E",
+        "0xF516"
+      ]
+    },
+    "models": [
+      {
+        "cid": 124,
+        "mid": 1,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 2,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 3,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 4,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 5,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 10,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 11,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 12,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 13,
+        "sensor": "3955",
+        "maxDpi": 52000
+      },
+      {
+        "cid": 124,
+        "mid": 14,
+        "sensor": "3955",
+        "maxDpi": 52000
+      },
+      {
+        "cid": 124,
+        "mid": 15,
+        "sensor": "3955",
+        "maxDpi": 52000
+      },
+      {
+        "cid": 124,
+        "mid": 16,
+        "sensor": "3955",
+        "maxDpi": 52000
+      },
+      {
+        "cid": 124,
+        "mid": 17,
+        "sensor": "3955",
+        "maxDpi": 52000
+      },
+      {
+        "cid": 124,
+        "mid": 18,
+        "sensor": "3950",
+        "maxDpi": 42000
+      },
+      {
+        "cid": 124,
+        "mid": 19,
+        "sensor": "3955",
+        "maxDpi": 60000
+      },
+      {
+        "cid": 124,
+        "mid": 20,
+        "sensor": "3955",
+        "maxDpi": 60000
+      },
+      {
+        "cid": 124,
+        "mid": 21,
+        "sensor": "3955",
+        "maxDpi": 52000
+      },
+      {
+        "cid": 124,
+        "mid": 22,
+        "sensor": "3955",
+        "maxDpi": 60000
+      }
+    ],
+    "sensorRanges": {
+      "3950": [
+        {
+          "min": 50,
+          "max": 30000,
+          "step": 50,
+          "DPIex": 0
+        },
+        {
+          "min": 30100,
+          "max": 60000,
+          "step": 100,
+          "DPIex": 17
+        }
+      ],
+      "3955": [
+        {
+          "min": 1,
+          "max": 42000,
+          "step": 1,
+          "DPIex": 0
+        },
+        {
+          "min": 42002,
+          "max": 84000,
+          "step": 2,
+          "DPIex": 17
+        }
+      ]
+    },
+    "reportId": 8,
+    "payloadBytes": 16,
+    "checksumTotalIncludingReportId": 85,
+    "identityResponseOffsetsExcludingReportId": {
+      "cid": 9,
+      "mid": 10,
+      "type": 11
+    },
+    "runtimeEnabled": false
+  },
+  "x3pro": {
+    "variants": [
+      {
+        "internalId": 1660,
+        "vid": 12625,
+        "pid": 16426,
+        "family": "Pan1080-8K",
+        "class": "Mouse_x3_8k"
+      },
+      {
+        "internalId": 3015,
+        "vid": 12625,
+        "pid": 20538,
+        "family": "CH585/RY6608",
+        "class": "Mouse_ry6608_qfn48_x3pro_3395_8k"
+      }
+    ],
+    "usagePage": 65535,
+    "usage": 2,
+    "interfaceNumber": 2,
+    "reportId": 0,
+    "featureReportBytes": 64,
+    "identityCommand": 143,
+    "identityResponseUint32LEOffset": 1,
+    "runtimeEnabled": false
+  },
+  "syntheticChecks": {
+    "readRate": "08000000020000000000000000000043",
+    "identityZeroChallenge": "01000000080000000000000000000044",
+    "dpi3950_800": "0f0f0037",
+    "dpi3950_42000": "a3a355ba",
+    "dpi3955_800": "1f031f030011",
+    "dpi3955_52000": "8f658f65115c"
+  },
+  "blockers": [
+    "Controlhub does not prove usage page, usage or descriptor report lengths; verify collection before any command.",
+    "Controlhub CID/MID rows have no marketing model names; page links to hub do not bind a name to MID.",
+    "X3PRO has at least two command families despite same marketing name; require internal identity and transport classification.",
+    "Native 24G requires F6/F7/FC/FE synchronization; do not treat it as direct USB feature send/read.",
+    "No device descriptor, capture or hardware readback was obtained; no live support claim."
+  ]
+}

@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "vendor": "Ninjutso",
+  "productFamily": "Sora V2 / NinjaForce",
+  "researchedAt": "2026-09-07",
+  "method": "Static official JavaScript and product-page inspection, independently recorded protocol facts; no vendor script imported or executed and no HID calls made.",
+  "sourceCopy": false,
+  "hardwareVerified": false,
+  "runtimeReadEnabled": false,
+  "runtimeWriteEnabled": false,
+  "runtimePairingEnabled": false,
+  "firmwareWriteEnabled": false,
+  "decision": "offline-only codec: descriptor/variant admission and response-correlation evidence is incomplete; no session, matcher or registry entry added.",
+  "artifacts": [
+    {
+      "id": "download",
+      "url": "https://ninjutso.com/pages/download",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/source-page/42605a2ab946-download.html",
+      "sha256": "81ae2e8a779317830905099c383ed24530acf2b8e8cc9e0e88388e643bca6a48",
+      "bytes": 500965,
+      "fetchedAt": "2026-09-07T23:53:40.955Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "snappyfire",
+      "url": "https://ninjutso.com/products/snappyfire-8k-receiver",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/source-page/b24044e7b731-snappyfire-8k-receiver.html",
+      "sha256": "b6ae6540618eba3398defa67fb7d278cf0b8a96c9428c3a2d5439bfcbd1e7dfa",
+      "bytes": 522611,
+      "fetchedAt": "2026-09-08T00:32:01.264Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "routes",
+      "url": "https://www.ninjaforce.co/_nuxt/BaQmt-m2.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/ce3b3e2ff64e-BaQmt-m2.js",
+      "sha256": "8abb473763ef20e555dc97b648ac1c59073d474b5f3691e1b3c754ece52c336a",
+      "bytes": 1616768,
+      "fetchedAt": "2026-09-08T00:32:02.348Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "home",
+      "url": "https://www.ninjaforce.co/_nuxt/CwUwSHOT.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/d33c1bda009b-CwUwSHOT.js",
+      "sha256": "043fd0e1c8b0657768bc67062f084726392c78b583380361ebb630cd084292a3",
+      "bytes": 26063,
+      "fetchedAt": "2026-09-08T00:32:02.348Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "devices",
+      "url": "https://www.ninjaforce.co/_nuxt/DnKJfvde.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/4c16bcbab7e6-DnKJfvde.js",
+      "sha256": "9090ae81702564a0b3bf0f4361a6b8a9b3ec991f94b71dfc12cf85aeb81bb738",
+      "bytes": 18329,
+      "fetchedAt": "2026-09-08T00:32:02.353Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "controls",
+      "url": "https://www.ninjaforce.co/_nuxt/BiYPX5p0.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/4ea05dade42a-BiYPX5p0.js",
+      "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+      "bytes": 4856,
+      "fetchedAt": "2026-09-08T00:32:02.354Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "layout",
+      "url": "https://www.ninjaforce.co/_nuxt/BLpTb2ES.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/1df0eee1cb3f-BLpTb2ES.js",
+      "sha256": "4c5def26f6038ad64445d8c9ebb9ad8eaedf3cf997421f2f622dfe4c13ad69b1",
+      "bytes": 7714,
+      "fetchedAt": "2026-09-08T00:32:03.242Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "configuration",
+      "url": "https://www.ninjaforce.co/_nuxt/C1GOt8qE.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/20602df8f40a-C1GOt8qE.js",
+      "sha256": "0ce0d958864149cc7d77c40ba728a0d4f1d6c5d5a4bcf02dbff8edb9e2b51b8c",
+      "bytes": 1937,
+      "fetchedAt": "2026-09-08T00:32:03.442Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "performance",
+      "url": "https://www.ninjaforce.co/_nuxt/wgi1tQam.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/c6f443f7464c-wgi1tQam.js",
+      "sha256": "acfebcf4b26f7fe9cd00dc361d1a1554fd187d05e9614c0f1eb1fa8321aa3f07",
+      "bytes": 12799,
+      "fetchedAt": "2026-09-08T00:32:04.298Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "settings",
+      "url": "https://www.ninjaforce.co/_nuxt/DZfmsZpk.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/fd2d2a6eb1e8-DZfmsZpk.js",
+      "sha256": "8a48625dbf73b291bfb601171b5547225a4a12d6ca1d4d7477abcb14070e0214",
+      "bytes": 7573,
+      "fetchedAt": "2026-09-08T00:32:04.495Z",
+      "executed": false,
+      "redistributed": false
+    },
+    {
+      "id": "customization",
+      "url": "https://www.ninjaforce.co/_nuxt/3AYeNCtZ.js",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/web/ninjutso/javascript/fc29e3d693b0-3AYeNCtZ.js",
+      "sha256": "767c08cae6fc0341f14ca9ee8288e6891880b4c22064615a7ba9e3cd4d3ebccb",
+      "bytes": 17303,
+      "fetchedAt": "2026-09-08T00:32:04.298Z",
+      "executed": false,
+      "redistributed": false
+    }
+  ],
+  "locators": [
+    {
+      "id": "official-pair-page",
+      "artifact": "snappyfire",
+      "utf8ByteOffset": 2000,
+      "utf8ByteLength": 32,
+      "anchor": "\"name\": \"SnappyFire 8K Receiver\"",
+      "meaning": "Product structured data describes Sora V2 wired NinjaForce pairing after mouse/receiver firmware update."
+    },
+    {
+      "id": "family-filter",
+      "artifact": "devices",
+      "utf8ByteOffset": 5431,
+      "utf8ByteLength": 17,
+      "anchor": "const oe={soraV2:",
+      "meaning": "Mixed chooser filters; 0x1915 Sora V2 family and distinct 0x093a devices."
+    },
+    {
+      "id": "v2-variant",
+      "artifact": "devices",
+      "utf8ByteOffset": 6191,
+      "utf8ByteLength": 60,
+      "anchor": "async function n(k){w.value=k===44564||k===44565||k===44566}",
+      "meaning": "d8k3950 variant flag set from wired or paired mouse PID."
+    },
+    {
+      "id": "firmware-minimum",
+      "artifact": "devices",
+      "utf8ByteOffset": 6341,
+      "utf8ByteLength": 25,
+      "anchor": "m=\"ae010105\",N=\"ae110102\"",
+      "meaning": "Sora V2 ordinary and 8K minimum firmware strings; caller compares trailing 16 bits."
+    },
+    {
+      "id": "home-choice",
+      "artifact": "home",
+      "utf8ByteOffset": 6073,
+      "utf8ByteLength": 40,
+      "anchor": "navigator.hid.requestDevice({filters:H})",
+      "meaning": "Chooser uses VID/PID filter and first device with any feature report; productName routes Sora V2."
+    },
+    {
+      "id": "wireless-identity",
+      "artifact": "layout",
+      "utf8ByteOffset": 2381,
+      "utf8ByteLength": 33,
+      "anchor": "const o=F(),P=[44572,44684,44682]",
+      "meaning": "Receiver classification, PID getter, online check, firmware checks."
+    },
+    {
+      "id": "firmware-target",
+      "artifact": "layout",
+      "utf8ByteOffset": 3826,
+      "utf8ByteLength": 23,
+      "anchor": "async function D(e,t=0)",
+      "meaning": "Receiver firmware target 4 and attached mouse target 0; wired firmware target 4."
+    },
+    {
+      "id": "firmware-read",
+      "artifact": "layout",
+      "utf8ByteOffset": 4168,
+      "utf8ByteLength": 23,
+      "anchor": "async function A(e,t=0)",
+      "meaning": "Report 5 / opcode 9 / parameter 0 or 4; version from raw offsets 12..9, little-endian rendered as hex."
+    },
+    {
+      "id": "profile-read",
+      "artifact": "configuration",
+      "utf8ByteOffset": 816,
+      "utf8ByteLength": 19,
+      "anchor": "async function b(e)",
+      "meaning": "Report 5 / opcode 13; profile at raw offset 9; zero causes one repeated query."
+    },
+    {
+      "id": "configuration-read",
+      "artifact": "configuration",
+      "utf8ByteOffset": 1098,
+      "utf8ByteLength": 21,
+      "anchor": "async function D(e,t)",
+      "meaning": "Report 4 / opcode 38, profile at request payload byte 5; productName selects 73 versus 703 outgoing bytes."
+    },
+    {
+      "id": "configuration-checksum",
+      "artifact": "configuration",
+      "utf8ByteOffset": 1355,
+      "utf8ByteLength": 24,
+      "anchor": "p=r?s.slice(0,71).reduce",
+      "meaning": "Source sums raw [0,71) or [0,701), compares raw [72,74) or [702,704) as LE16; one gap byte."
+    },
+    {
+      "id": "configuration-fields",
+      "artifact": "configuration",
+      "utf8ByteOffset": 423,
+      "utf8ByteLength": 12,
+      "anchor": "n.value=a[7]",
+      "meaning": "Configuration telemetry starts at raw offset 9; source telemetry field decoding."
+    },
+    {
+      "id": "dpi-conversion",
+      "artifact": "configuration",
+      "utf8ByteOffset": 1632,
+      "utf8ByteLength": 19,
+      "anchor": "async function C(e)",
+      "meaning": "Four little-endian 16-bit DPI words, (value + 1) * 50."
+    },
+    {
+      "id": "battery-read",
+      "artifact": "controls",
+      "utf8ByteOffset": 4025,
+      "utf8ByteLength": 19,
+      "anchor": "async function q(e)",
+      "meaning": "Report 5 / opcode 21 / parameter 4; battery and charging raw offsets 9 and 10."
+    },
+    {
+      "id": "paired-pid-read",
+      "artifact": "controls",
+      "utf8ByteOffset": 4324,
+      "utf8ByteLength": 17,
+      "anchor": "const L=async e=>",
+      "meaning": "Report 5 / opcode 40 / parameter 2; paired PID raw offsets 9..10 LE16; retry response is discarded by source."
+    },
+    {
+      "id": "pair-command",
+      "artifact": "controls",
+      "utf8ByteOffset": 2194,
+      "utf8ByteLength": 20,
+      "anchor": "async function C(e){",
+      "meaning": "Report 5 / opcode 41, remaining zeros except payload byte 3 = 1."
+    },
+    {
+      "id": "reset-command",
+      "artifact": "controls",
+      "utf8ByteOffset": 2077,
+      "utf8ByteLength": 22,
+      "anchor": "async function K(e,a){",
+      "meaning": "Report 5 / opcode 25, profile byte 5, parameter 22 and payload byte 8 = 1; excluded write."
+    },
+    {
+      "id": "pair-workflow",
+      "artifact": "settings",
+      "utf8ByteOffset": 2009,
+      "utf8ByteLength": 19,
+      "anchor": "async function j(){",
+      "meaning": "Starts pairing, suppresses disconnect handling, runs UI countdown then returns home; no protocol success check."
+    },
+    {
+      "id": "pair-wired-only",
+      "artifact": "settings",
+      "utf8ByteOffset": 7118,
+      "utf8ByteLength": 32,
+      "anchor": "disabled:t(l).wireless,onClick:j",
+      "meaning": "Official pairing action is disabled for receivers; starts from wired mouse."
+    },
+    {
+      "id": "pair-human-result",
+      "artifact": "settings",
+      "utf8ByteOffset": 5502,
+      "utf8ByteLength": 41,
+      "anchor": "4. Wait for the receiver light to turn on",
+      "meaning": "Official success is determined by receiver light and moving pointer, not a protocol acknowledgement."
+    },
+    {
+      "id": "profile-indices",
+      "artifact": "customization",
+      "utf8ByteOffset": 10397,
+      "utf8ByteLength": 13,
+      "anchor": "K([1,2,3],l=>",
+      "meaning": "Three UI profiles translated to wire indices 0,1,2."
+    },
+    {
+      "id": "dpi-stage-index",
+      "artifact": "performance",
+      "utf8ByteOffset": 4427,
+      "utf8ByteLength": 20,
+      "anchor": "async function oe(l)",
+      "meaning": "Selected DPI stage is zero based and used to index the four-element DPI table."
+    },
+    {
+      "id": "dpi-constraints",
+      "artifact": "performance",
+      "utf8ByteOffset": 4647,
+      "utf8ByteLength": 53,
+      "anchor": "Math.min(Math.max(parseInt(a,10),0),Z.value?3e4:26e3)",
+      "meaning": "UI maximum 30000 for d8k3950 and 26000 otherwise; applied only as source UI behavior."
+    },
+    {
+      "id": "polling-3950",
+      "artifact": "performance",
+      "utf8ByteOffset": 7968,
+      "utf8ByteLength": 20,
+      "anchor": "w([{label:\"8K\",val:3",
+      "meaning": "Polling codes 3/2/1/0 correspond to 8K/4K/2K/1K; above 1K only enabled on PID 44682 in this branch."
+    },
+    {
+      "id": "polling-regular",
+      "artifact": "performance",
+      "utf8ByteOffset": 10059,
+      "utf8ByteLength": 19,
+      "anchor": "w([1,2,4,8],(s,i)=>",
+      "meaning": "Polling code is array index; above 1K only enabled on PID 44684 in this branch."
+    },
+    {
+      "id": "later-family",
+      "artifact": "devices",
+      "utf8ByteOffset": 7080,
+      "utf8ByteLength": 14,
+      "anchor": "dt=ue(\"pixart\"",
+      "meaning": "Separate 0x093a model family uses report 6 with 15-byte payload; do not apply Sora V2 protocol."
+    },
+    {
+      "id": "profile-name-framing",
+      "artifact": "layout",
+      "utf8ByteOffset": 4676,
+      "utf8ByteLength": 65,
+      "anchor": "const t=[44561,44562,44563],a=i.device.productName.includes(\"8K\")",
+      "meaning": "Source also uses productName 8K distinction for initial Sora V2 mouse PIDs when selecting firmware metadata."
+    }
+  ],
+  "identity": {
+    "chooser": "VID/PID filters then first device having any feature report; Sora V2 route chosen by productName.includes(\"Sora V2\")",
+    "vendorId": 6421,
+    "vendorIdHex": "0x1915",
+    "mousePids": [
+      {
+        "productId": 44561,
+        "productIdHex": "0xae11",
+        "color": "black",
+        "d8k3950Flag": false
+      },
+      {
+        "productId": 44562,
+        "productIdHex": "0xae12",
+        "color": "white",
+        "d8k3950Flag": false
+      },
+      {
+        "productId": 44563,
+        "productIdHex": "0xae13",
+        "color": "pink",
+        "d8k3950Flag": false
+      },
+      {
+        "productId": 44564,
+        "productIdHex": "0xae14",
+        "color": "black",
+        "d8k3950Flag": true
+      },
+      {
+        "productId": 44565,
+        "productIdHex": "0xae15",
+        "color": "white",
+        "d8k3950Flag": true
+      },
+      {
+        "productId": 44566,
+        "productIdHex": "0xae16",
+        "color": "pink",
+        "d8k3950Flag": true
+      }
+    ],
+    "receiverPids": [
+      {
+        "productId": 44572,
+        "productIdHex": "0xae1c"
+      },
+      {
+        "productId": 44684,
+        "productIdHex": "0xae8c"
+      },
+      {
+        "productId": 44682,
+        "productIdHex": "0xae8a"
+      }
+    ],
+    "receiver8kPids": [
+      44684,
+      44682
+    ],
+    "receiverAttachedMouseIdentification": "opcode 40 returns only PID; no serial or unique device identity, and no strict family allowlist checked by source caller",
+    "normalVs8kFramingSelector": "exact productName === \"Ninjutso Sora V2 8K\", not solely VID/PID",
+    "usagePage": null,
+    "usage": null,
+    "capturedDescriptors": 0,
+    "separateLaterFamily": {
+      "vendorId": 2362,
+      "productIds": [
+        57376,
+        57360,
+        59905,
+        60161,
+        60162
+      ],
+      "featureReportId": 6,
+      "payloadBytes": 15,
+      "includedInAuditImplementation": false
+    },
+    "evidence": [
+      "family-filter",
+      "v2-variant",
+      "home-choice",
+      "wireless-identity",
+      "profile-name-framing",
+      "later-family"
+    ]
+  },
+  "transport": {
+    "control": {
+      "kind": "feature",
+      "reportId": 5,
+      "payloadBytes": 31,
+      "sourceRawResponseConvention": "32 bytes including report ID is implied by source offsets; not checked by official client and not captured"
+    },
+    "configuration": {
+      "kind": "feature",
+      "reportId": 4,
+      "payloadBytes": [
+        73,
+        703
+      ],
+      "sourceRawResponseBytes": [
+        74,
+        704
+      ]
+    },
+    "requestFields": {
+      "0": "opcode",
+      "1": "chunk index, zero for listed reads",
+      "2": "zero",
+      "3": "chunk count, one for listed reads",
+      "4": "zero",
+      "5": "profile for profile-scoped operations, otherwise zero",
+      "6": "operation-specific size/selector, not a universal target field",
+      "7": "zero for listed control reads",
+      "8+": "command data or zero padding"
+    },
+    "requestChecksum": "none calculated in the reviewed Sora V2 control/configuration read builders",
+    "concurrency": "official call sites await sequential I/O but have no shared command correlation/ownership layer; periodic battery query also exists",
+    "deviceDescriptorScan": {
+      "artifactCount": 34,
+      "absentTerms": [
+        "usagePage",
+        "usage:",
+        "reportSize",
+        "reportCount",
+        "bootloader",
+        "sendReport("
+      ],
+      "scope": "all downloaded global ninjaforce.co JavaScript entries in original manifest"
+    },
+    "evidence": [
+      "profile-read",
+      "configuration-read",
+      "firmware-read",
+      "battery-read",
+      "paired-pid-read"
+    ]
+  },
+  "readCommands": [
+    {
+      "operation": "current-profile",
+      "reportId": 5,
+      "payloadBytes": 31,
+      "opcode": 13,
+      "requestParameters": {
+        "6": 22
+      },
+      "response": {
+        "rawOffsets": [
+          9
+        ],
+        "meaning": "profile index 0..2 from UI association"
+      },
+      "requestHex": "0d 00 00 01 00 00 16 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "evidence": [
+        "profile-read",
+        "profile-indices"
+      ]
+    },
+    {
+      "operation": "battery-and-link",
+      "reportId": 5,
+      "payloadBytes": 31,
+      "opcode": 21,
+      "requestParameters": {
+        "6": 4
+      },
+      "response": {
+        "batteryRawOffset": 9,
+        "chargingRawOffset": 10,
+        "chargingTrueValue": 1,
+        "onlineRawOffset": 12
+      },
+      "requestHex": "15 00 00 01 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "evidence": [
+        "battery-read",
+        "wireless-identity"
+      ]
+    },
+    {
+      "operation": "receiver-attached-mouse-pid",
+      "reportId": 5,
+      "payloadBytes": 31,
+      "opcode": 40,
+      "requestParameters": {
+        "6": 2
+      },
+      "response": {
+        "rawOffsets": [
+          9,
+          10
+        ],
+        "endianness": "little",
+        "zeroMeaning": "unpaired according to caller"
+      },
+      "requestHex": "28 00 00 01 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "evidence": [
+        "paired-pid-read",
+        "wireless-identity"
+      ]
+    },
+    {
+      "operation": "firmware",
+      "reportId": 5,
+      "payloadBytes": 31,
+      "opcode": 9,
+      "requestParameters": {
+        "6": [
+          0,
+          4
+        ]
+      },
+      "response": {
+        "rawOffsets": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "encoding": "four-byte little-endian hexadecimal string, most significant byte 0xae checked before one retry"
+      },
+      "targetRules": {
+        "wiredMouse": 4,
+        "receiverItself": 4,
+        "mouseBehindReceiver": 0
+      },
+      "requestVectors": {
+        "target0": "09 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+        "target4": "09 00 00 01 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+      },
+      "evidence": [
+        "firmware-read",
+        "firmware-target"
+      ]
+    },
+    {
+      "operation": "configuration",
+      "reportId": 4,
+      "payloadBytesBySourceName": {
+        "exact Ninjutso Sora V2 8K": 73,
+        "all other names in Sora V2 path": 703
+      },
+      "opcode": 38,
+      "requestParameters": {
+        "5": "profile index 0..2"
+      },
+      "response": {
+        "sourceRawBytesByName": [
+          74,
+          704
+        ],
+        "dataStartsAtRawOffset": 9
+      },
+      "requestPrefixHex": "26 00 00 01 00 00 00 00",
+      "zeroPadding": true,
+      "evidence": [
+        "configuration-read",
+        "configuration-checksum"
+      ]
+    }
+  ],
+  "configurationLayout": {
+    "offsetConvention": "raw = complete source DataView bytes including the report-ID position; body = raw.slice(9)",
+    "fields": [
+      {
+        "name": "battery",
+        "bodyOffset": 7,
+        "rawOffset": 16,
+        "bytes": 1,
+        "meaning": "percentage-like raw value assigned without a range check"
+      },
+      {
+        "name": "charging",
+        "bodyOffset": 8,
+        "rawOffset": 17,
+        "bytes": 1,
+        "meaning": "equals 1 for AE1C/AE8C; source forces true for other device PIDs in configuration loader"
+      },
+      {
+        "name": "fullCharge",
+        "bodyOffset": 9,
+        "rawOffset": 18,
+        "bytes": 1,
+        "meaning": "stored without interpretation"
+      },
+      {
+        "name": "online",
+        "bodyOffset": 10,
+        "rawOffset": 19,
+        "bytes": 1,
+        "meaning": "stored; separate status command treats nonzero as online"
+      },
+      {
+        "name": "dpiStageCount",
+        "bodyOffset": 11,
+        "rawOffset": 20,
+        "bytes": 1,
+        "meaning": "UI exposes up to four stages"
+      },
+      {
+        "name": "dpiWords",
+        "bodyOffset": 12,
+        "rawOffset": 21,
+        "bytes": 8,
+        "meaning": "four LE16 values converted with (raw + 1) * 50"
+      },
+      {
+        "name": "activeDpiStage",
+        "bodyOffset": 20,
+        "rawOffset": 29,
+        "bytes": 1,
+        "meaning": "zero-based DPI table index"
+      },
+      {
+        "name": "systemMode",
+        "bodyOffset": 21,
+        "rawOffset": 30,
+        "bytes": 1,
+        "meaning": "boolean true when 1"
+      },
+      {
+        "name": "lod",
+        "bodyOffset": 22,
+        "rawOffset": 31,
+        "bytes": 1,
+        "meaning": "raw enum; source UI differs by d8k3950 flag"
+      },
+      {
+        "name": "motionSync",
+        "bodyOffset": 23,
+        "rawOffset": 32,
+        "bytes": 1,
+        "meaning": "boolean true when 1"
+      },
+      {
+        "name": "pollingRateCode",
+        "bodyOffset": 24,
+        "rawOffset": 33,
+        "bytes": 1,
+        "meaning": "0=1000,1=2000,2=4000,3=8000 Hz; source only uses this field for AE8C/AE8A, sets 0 otherwise"
+      },
+      {
+        "name": "buttonDelay",
+        "bodyOffset": 25,
+        "rawOffset": 34,
+        "bytes": 1,
+        "meaning": "raw enum"
+      },
+      {
+        "name": "angle",
+        "bodyOffset": 26,
+        "rawOffset": 35,
+        "bytes": 1,
+        "meaning": "only read when d8k3950.value true; sign/range not established in this audit"
+      }
+    ],
+    "evidence": [
+      "configuration-fields",
+      "dpi-conversion",
+      "dpi-stage-index",
+      "polling-3950",
+      "polling-regular"
+    ]
+  },
+  "configurationIntegrity": {
+    "sourceAlgorithm": {
+      "short": {
+        "rawLength": 74,
+        "sumRangeInclusive": [
+          0,
+          70
+        ],
+        "uncoveredByte": 71,
+        "checksumOffsets": [
+          72,
+          73
+        ]
+      },
+      "long": {
+        "rawLength": 704,
+        "sumRangeInclusive": [
+          0,
+          700
+        ],
+        "uncoveredByte": 701,
+        "checksumOffsets": [
+          702,
+          703
+        ]
+      },
+      "checksumEncoding": "uint16 little-endian",
+      "sumUsesModulo": false,
+      "reportIdIncludedInSum": true
+    },
+    "unknowns": [
+      "Whether the excluded byte is deliberate reserved padding or an off-by-one bug",
+      "Whether firmware wraps large sums to 16 bits; source compares an unmasked JavaScript sum",
+      "Exact response header echo semantics for opcode, profile, page and target",
+      "Busy, stale, not-paired, sleep and error response layouts"
+    ],
+    "sourceChecksAbsent": [
+      "DataView byteLength",
+      "report ID",
+      "opcode echo",
+      "profile echo",
+      "page echo",
+      "status code",
+      "generation/transaction ID",
+      "before/after profile or attachment stability"
+    ],
+    "evidence": [
+      "configuration-checksum",
+      "configuration-read"
+    ]
+  },
+  "sourceReliabilityNotes": [
+    {
+      "issue": "paired PID retry discards the second response and returns values extracted from the first response",
+      "evidence": [
+        "paired-pid-read"
+      ]
+    },
+    {
+      "issue": "profile 0 is a valid UI index but the getter treats zero as a reason for one retry",
+      "evidence": [
+        "profile-read",
+        "profile-indices"
+      ]
+    },
+    {
+      "issue": "configuration initializer sets charging true for identities other than AE1C/AE8C instead of consistently decoding the raw byte",
+      "evidence": [
+        "configuration-fields"
+      ]
+    },
+    {
+      "issue": "button mapping branch tests a ref object r rather than r.value; it is truthy for both sensor variants. Macro-state offsets also overlap the shifted button region. These fields are not proposed for implementation.",
+      "evidence": [
+        "configuration-fields"
+      ]
+    },
+    {
+      "issue": "firmware getter checks opcode 9 and high version byte 0xae before one retry, but does not reject a still-invalid second reply",
+      "evidence": [
+        "firmware-read"
+      ]
+    }
+  ],
+  "pairing": {
+    "implemented": false,
+    "reportId": 5,
+    "payloadBytes": 31,
+    "opcode": 41,
+    "requestPrefixHex": "29 00 00 01 00 00 00 00",
+    "remainingBytes": "zero",
+    "startsFrom": "wired mouse only, according to UI gate",
+    "steps": [
+      "turn mouse ON",
+      "unplug mouse USB cable",
+      "connect receiver within 30 seconds",
+      "wait for receiver light and successful pointer movement"
+    ],
+    "sourceUiTimer": "first delay 500ms then 28 delays of 1000ms; UI labels this 30 seconds",
+    "successEvidence": "human-observed light and pointer movement only; no receiver identity readback or final status packet in this flow",
+    "cancelEvidence": "close action navigates home and clears device state; no abort command found",
+    "bindingOverwriteSemantics": "not established",
+    "powerLossRecovery": "not established",
+    "evidence": [
+      "pair-command",
+      "pair-workflow",
+      "pair-wired-only",
+      "pair-human-result",
+      "official-pair-page"
+    ]
+  },
+  "excludedWrites": {
+    "report5Opcodes": {
+      "1": "button mapping chunks",
+      "5": "DPI table/stage count",
+      "6": "polling rate",
+      "10": "LOD",
+      "11": "system mode",
+      "12": "profile selection",
+      "14": "active DPI stage",
+      "23": "MotionSync",
+      "25": "reset",
+      "36": "button delay",
+      "41": "pairing",
+      "45": "angle"
+    },
+    "report4Opcodes": {
+      "7": "macro write"
+    },
+    "firmware": "No update packets, package handling or bootloader admission implemented; minimum-version check is not firmware validation."
+  },
+  "minimumNextEvidence": [
+    "A read-only descriptor export for one exact supported target: vendorId/productId/productName, complete collection tree with usagePage/usage, all feature report IDs and bit sizes; exclude serials.",
+    "Record read-only NinjaForce initialization in a controlled browser for that same device and firmware: full sendFeatureReport/receiveFeatureReport arguments, raw DataView byteOffset/byteLength and packet bytes, with pairing/reset/update left untouched.",
+    "For a receiver, capture attached-mouse PID, online status and both firmware targets before and after one configuration read; capture offline/sleep/unpaired state without issuing pairing commands.",
+    "Compare distinct read-only captures from existing user-selected profiles to determine response profile echo and checksum coverage. Do not change profiles through an unreviewed command.",
+    "Only after the exact response contract is established, independently implement an allowlisted codec and a uniquely matched descriptor-gated session, then test wrong report/length/command/profile/attachment, timeout and disconnect paths."
+  ],
+  "validation": {
+    "artifactSha256Verified": 11,
+    "byteAnchorsVerified": 27,
+    "vendorCodeExecuted": false,
+    "hardwareReportsCaptured": 0,
+    "testSuiteRequired": "node --test tests/hid-ninjutso.test.mjs; all vectors are independently constructed synthetic data, never hardware captures",
+    "offlineCodecAdded": true,
+    "registeredRuntimeFilesChanged": false,
+    "syntheticTests": {
+      "command": "node --test tests/hid-ninjutso.test.mjs",
+      "passed": 11,
+      "failed": 0
+    },
+    "typeCheck": {
+      "command": "npm run check:types",
+      "passed": true
+    }
+  }
+}

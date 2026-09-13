@@ -1,0 +1,1305 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-07",
+  "scope": "Brand-level official driver discovery for the OpenMouse research backlog. Entries are source routes, not compatibility records.",
+  "method": "English-language international vendor pages and primary source repositories were checked through web search and readable pages. No installer or driver bundle was downloaded by this inventory pass.",
+  "sourcePolicy": {
+    "chineseLanguageSourcesUsed": false,
+    "domesticDomainTargetsNotVisited": true,
+    "thirdPartyMirrorsUsed": false
+  },
+  "counts": {
+    "brands": 19,
+    "webRoutesDescribed": 13,
+    "desktopRoutesDescribed": 19,
+    "artifactsDownloaded": 0,
+    "protocolsReverseEngineered": 0
+  },
+  "interpretation": {
+    "brandAliasMatching": "Aliases locate research sources only. They never merge model identity or grant support.",
+    "entrypointVerification": "Vendor-linked entries establish provenance but not endpoint availability or WebHID implementation.",
+    "hostOnlyEntries": "A host-only entry is insufficient for automated download; resolve the model-specific link first.",
+    "unresolved": "Not found in this pass is not proof that no such driver exists."
+  },
+  "brands": [
+    {
+      "id": "logitech",
+      "researchStage": "official-source-discovered",
+      "brand": "Logitech",
+      "aliases": [
+        "Logitech G",
+        "Logi"
+      ],
+      "primarySources": [
+        {
+          "title": "G HUB",
+          "url": "https://www.logitechg.com/en-us/software/ghub",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Logitech software",
+          "url": "https://www.logitech.com/en-us/software",
+          "role": "official-driver-entry",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-suite"
+      ],
+      "web": {
+        "status": "not-confirmed-for-gaming-mice",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "This pass verified G HUB desktop software. A general gaming-mouse web configuration endpoint was not established."
+      },
+      "packaging": {
+        "mode": "shared-suite",
+        "notes": "G HUB supports multiple gaming device families; model and receiver feature compatibility still need exact checks."
+      },
+      "modelScope": [
+        "G HUB-compatible gaming mice"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "source-reference",
+          "url": "https://github.com/libratbag/libratbag",
+          "reason": "HID++ and per-device definitions offer a starting point for exact model research.",
+          "evidenceLevel": "research-lead-only"
+        },
+        {
+          "kind": "source-reference",
+          "url": "https://github.com/pwr-Solaar/Solaar",
+          "reason": "Receiver families and pairing paths must remain distinct.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "G HUB installer and modules were not downloaded in this pass.",
+        "Do not generalize the existing G102/G203 adapter to every Logitech mouse or receiver."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "steelseries",
+      "researchStage": "official-source-discovered",
+      "brand": "SteelSeries",
+      "aliases": [
+        "Steelseries"
+      ],
+      "primarySources": [
+        {
+          "title": "Engine",
+          "url": "https://steelseries.com/gg/engine",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Legacy software",
+          "url": "https://support.steelseries.com/hc/en-us/articles/10710796259853-Where-can-I-find-the-software-for-my-old-SteelSeries-device",
+          "role": "official-driver-entry",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-suite",
+        "legacy-model-software"
+      ],
+      "web": {
+        "status": "not-found",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official Engine and legacy download pages were identified; a browser driver was not established."
+      },
+      "packaging": {
+        "mode": "shared-suite-and-legacy",
+        "notes": "Current Engine is distributed through GG; older products have legacy software choices."
+      },
+      "modelScope": [
+        "Current Engine-compatible mice",
+        "Legacy Kinzu, Ikari, Kana and Xai families require their own selection"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "source-reference",
+          "url": "https://github.com/libratbag/libratbag",
+          "reason": "Inspect the matching SteelSeries backend and device definition, then compare the exact generation.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "GG and legacy installers remain undownloaded.",
+        "A legacy device name does not prove current GG support."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "corsair",
+      "researchStage": "official-source-discovered",
+      "brand": "Corsair",
+      "aliases": [
+        "CORSAIR"
+      ],
+      "primarySources": [
+        {
+          "title": "CORSAIR downloads",
+          "url": "https://www.corsair.com/us/en/s/downloads",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Official Web Hub supported devices",
+          "url": "https://help.corsair.com/hc/en-us/articles/41336737122961-Corsair-Web-Hub",
+          "role": "official-driver-entry",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-suite",
+        "web-configurator"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://www.corsair.com/web-hub",
+            "evidenceUrl": "https://help.corsair.com/hc/en-us/articles/41336737122961-Corsair-Web-Hub",
+            "verification": "vendor-linked",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "not-required-for-basic-configuration-vendor-claim",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "shared-suite-and-web",
+        "notes": "iCUE desktop distribution coexists with a restricted Web Hub model list."
+      },
+      "modelScope": [
+        "SCIMITAR SE",
+        "SABRE V2 PRO WIRELESS",
+        "SABRE V2 PRO MG",
+        "SABRE V2 PRO CF",
+        "NIGHTSWORD v2 WIRELESS SD"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "source-reference",
+          "url": "https://github.com/ckb-next/ckb-next",
+          "reason": "Compare model-specific mouse handling in ckb-next; newer wireless IDs can use different paths.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Web Hub bundles and iCUE installers were not downloaded in this pass.",
+        "The official Web Hub list is narrower than all CORSAIR mice."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "asus",
+      "researchStage": "official-source-discovered",
+      "brand": "ASUS",
+      "aliases": [
+        "ROG",
+        "ASUS ROG"
+      ],
+      "primarySources": [
+        {
+          "title": "Gear Link",
+          "url": "https://gearlink.asus.com/en",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Gear Link FAQ",
+          "url": "https://www.asus.com/ca-en/support/faq/1054795/",
+          "role": "official-technical-guide",
+          "language": "en"
+        },
+        {
+          "title": "Armoury Crate Gear FAQ",
+          "url": "https://www.asus.com/us/support/faq/1053019/",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-model-package",
+        "desktop-suite"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://gearlink.asus.com/en",
+            "evidenceUrl": "https://gearlink.asus.com/en",
+            "verification": "primary-page-read",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "conditional-companion",
+        "transportEvidence": "Basic browser configuration is documented. The FAQ also documents Companion integration for additional functions; its transport was not inspected."
+      },
+      "packaging": {
+        "mode": "hybrid",
+        "notes": "Armoury Crate Gear downloads are selected from each product support page; full Armoury Crate and Gear Link have different feature scopes."
+      },
+      "modelScope": [
+        "ROG HARPE II ACE",
+        "ROG HARPE ACE MINI",
+        "ROG HARPE ACE EXTREME",
+        "ROG HARPE ACE AIM LAB EDITION",
+        "ROG KERIS II ACE",
+        "ROG KERIS II ORIGIN",
+        "ROG GLADIUS III CORE"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Separate direct browser requests from Companion requests before deriving a portable implementation.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Some older receiver firmware must be upgraded to OMNI specification for Gear Link recognition.",
+        "No Companion binary, Gear package or web bundle was inspected here."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "hyperx",
+      "researchStage": "official-source-discovered",
+      "brand": "HyperX",
+      "aliases": [
+        "Hyper X"
+      ],
+      "primarySources": [
+        {
+          "title": "NGENUITY",
+          "url": "https://hyperx.com/pages/ngenuity",
+          "role": "official-driver-entry",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-suite",
+        "legacy-desktop-suite"
+      ],
+      "web": {
+        "status": "not-found",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "NGENUITY desktop and legacy generations were verified; a mouse web configurator was not established."
+      },
+      "packaging": {
+        "mode": "suite-generations",
+        "notes": "Current NGENUITY and Legacy use different supported-device lists; select the software generation explicitly."
+      },
+      "modelScope": [
+        "NGENUITY-compatible Pulsefire mice",
+        "Legacy products require the legacy compatibility list"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Start with the correct NGENUITY generation and its model-specific HID modules.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "No installer or device module was downloaded.",
+        "Do not assume a shared Pulsefire name implies a shared protocol."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "roccat-turtle-beach",
+      "researchStage": "official-source-discovered",
+      "brand": "ROCCAT / Turtle Beach",
+      "aliases": [
+        "ROCCAT",
+        "Roccat",
+        "Turtle Beach",
+        "TurtleBeach"
+      ],
+      "primarySources": [
+        {
+          "title": "Downloads",
+          "url": "https://support.turtlebeach.com/s/downloads",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Swarm II installation",
+          "url": "https://support.turtlebeach.com/s/article/installing-swarm-ii",
+          "role": "official-technical-guide",
+          "language": "en"
+        },
+        {
+          "title": "Migrating ROCCAT Swarm devices",
+          "url": "https://support.turtlebeach.com/s/article/migrating-devices-from-roccat-swarm-to-swarm-ii",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-suite",
+        "legacy-desktop-suite"
+      ],
+      "web": {
+        "status": "not-found",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official Swarm and Swarm II desktop routes were identified; a mouse web driver was not established."
+      },
+      "packaging": {
+        "mode": "suite-with-device-modules",
+        "notes": "Swarm II installs device modules. Migrating a compatible device changes whether old Swarm controls it."
+      },
+      "modelScope": [
+        "Swarm-compatible ROCCAT mice",
+        "Swarm II-compatible Turtle Beach and migrated ROCCAT devices"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "source-reference",
+          "url": "https://github.com/libratbag/libratbag",
+          "reason": "Use the exact Roccat device entry and backend as a reference; migration is not proof of unchanged packet layout.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Swarm installers and device modules were not downloaded.",
+        "The iOS Swarm II headset app is outside mouse-driver scope."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "cooler-master",
+      "researchStage": "official-source-discovered",
+      "brand": "Cooler Master",
+      "aliases": [
+        "CoolerMaster"
+      ],
+      "primarySources": [
+        {
+          "title": "MasterPlus+",
+          "url": "https://www.coolermaster.com/en-global/masterplus.html",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Official FAQ",
+          "url": "https://www.coolermaster.com/en-us/faq.html",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-suite"
+      ],
+      "web": {
+        "status": "not-found",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "The official FAQ directs mouse configuration to installed MasterPlus+; no mouse web endpoint was established."
+      },
+      "packaging": {
+        "mode": "shared-suite",
+        "notes": "MasterPlus+ is a Windows 10/11 suite. Product-specific download selection remains necessary for older models."
+      },
+      "modelScope": [
+        "MasterPlus+-compatible mice"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Inspect device modules and exact USB declarations in MasterPlus+, keeping legacy software separate.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "The suite was not downloaded.",
+        "MasterCTRL or MasterHUB existence does not establish support for every mouse."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "g-wolves",
+      "researchStage": "official-source-discovered",
+      "brand": "G-Wolves",
+      "aliases": [
+        "G Wolves",
+        "Gwolves"
+      ],
+      "primarySources": [
+        {
+          "title": "Wired software downloads",
+          "url": "https://shop.g-wolves.com/pages/download",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "Wireless driver software",
+          "url": "https://shop.g-wolves.com/pages/driver-software-for-g-wolves-wireless-mouse",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "HTR 8K support",
+          "url": "https://shop.g-wolves.com/pages/g-wolves-htr-8k-wireless-mouse",
+          "role": "official-model-download",
+          "language": "en"
+        },
+        {
+          "title": "HTX 8K support",
+          "url": "https://shop.g-wolves.com/pages/g-wolves-htx-8k-wireless-mouse",
+          "role": "official-model-download",
+          "language": "en"
+        },
+        {
+          "title": "HT-S2 8K support",
+          "url": "https://shop.g-wolves.com/pages/g-wolves-ht-s2-8k-wireless-mouse",
+          "role": "official-model-download",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-model-package",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://www.mouse.xyz",
+            "evidenceUrl": "https://shop.g-wolves.com/pages/g-wolves-htr-8k-wireless-mouse",
+            "verification": "vendor-linked",
+            "binaryDownloaded": false
+          },
+          {
+            "url": "https://www.mouse.wiki",
+            "evidenceUrl": "https://shop.g-wolves.com/pages/g-wolves-htr-8k-wireless-mouse",
+            "verification": "vendor-linked",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "model-and-receiver-generation",
+        "notes": "Support pages separate wired, wireless, 4K and 8K packages; some 8K migrations require matching receiver hardware and firmware."
+      },
+      "modelScope": [
+        "HTR 8K",
+        "HT-S2 8K",
+        "HTX 8K",
+        "HTS Plus 8K"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Review the shared official web driver while preserving receiver generation and firmware requirements.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Web endpoints were vendor-linked but their bundles were not downloaded.",
+        "Do not run published firmware/reset sequences as discovery commands."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "attack-shark",
+      "researchStage": "official-source-discovered",
+      "brand": "Attack Shark",
+      "aliases": [
+        "ATTACK SHARK",
+        "AttackShark"
+      ],
+      "primarySources": [
+        {
+          "title": "Driver download catalog",
+          "url": "https://attackshark.com/pages/driver-download",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "X3 PRO software and web links",
+          "url": "https://attackshark.com/products/attack-shark-x3pro-8k-mouse",
+          "role": "official-model-download",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-model-package",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://qmk.top",
+            "evidenceUrl": "https://attackshark.com/products/attack-shark-x3pro-8k-mouse",
+            "verification": "vendor-linked-host-only",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "model-specific",
+        "notes": "The catalog selects downloads per model. X3 PRO exposes separate desktop software and web-driver links."
+      },
+      "modelScope": [
+        "X3 PRO has a verified web-driver link",
+        "Other models require their individual download entry"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "qmk.top is also linked by the AJAZZ AJ159 Pro/APEX page; shared hosting is a lead, not a shared-protocol conclusion.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "The exact qmk.top path was not resolved and the target was not visited.",
+        "Desktop packages were not downloaded.",
+        "Avoid assuming the X3, X3 PRO and X3 MAX are interchangeable."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "atk",
+      "researchStage": "official-source-discovered",
+      "brand": "ATK",
+      "aliases": [
+        "ATK Gear",
+        "ATK GEAR"
+      ],
+      "primarySources": [
+        {
+          "title": "ATK HUB",
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "ATK V HUB web instructions",
+          "url": "https://www.atk.store/blogs/news/atk-v-hub-web-version-instructions",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-suite",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+            "evidenceUrl": "https://www.atk.store/pages/atk-hub",
+            "verification": "primary-linked-iframe-read",
+            "binaryDownloaded": false
+          },
+          {
+        "url": "https://hub.atk.pro",
+            "evidenceUrl": "https://www.atk.store/blogs/news/atk-v-hub-web-version-instructions",
+            "verification": "vendor-documented-legacy-endpoint",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "The official 2024 guide describes browser device authorization and captions a HID chooser containing VXE NordicMouse Dongle, followed by Dragonfly R1 Pro settings. Current JavaScript calls and report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "shared-hub-with-model-firmware",
+        "notes": "The current English store embeds desktop.atkgear.com. Older official guidance names hub.atk.pro; endpoints must retain observation dates."
+      },
+      "modelScope": [
+        "ATK mice selected by current HUB",
+        "Legacy instructions do not prove all newer models are supported"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Inspect the current hub device table and preserve per-model firmware identifiers before considering reuse across VXE.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "The embedded page returned no readable device table in this pass.",
+        "Current bundles, installers and firmware were not downloaded."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "ajazz",
+      "researchStage": "official-source-discovered",
+      "brand": "AJAZZ",
+      "aliases": [
+        "Ajazz",
+        "A-JAZZ"
+      ],
+      "primarySources": [
+        {
+          "title": "AJAZZ official download entry",
+          "url": "https://ajazzbrand.com/pages/drives",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "AJAZZ branded store software catalog",
+          "url": "https://ajazzstore.com/blogs/software",
+          "role": "branded-store-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "AJ159 driver variants",
+          "url": "https://ajazzstore.com/blogs/software/ajazz-aj159-series-driver",
+          "role": "branded-store-model-download",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-model-package"
+      ],
+      "web": {
+        "status": "vendor-store-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://qmk.top",
+            "evidenceUrl": "https://ajazzstore.com/blogs/software/ajazz-aj159-series-driver",
+            "verification": "vendor-store-linked-host-only",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "model-and-variant-specific",
+        "notes": "AJ159/AJ159 P, AJ159 Pro and AJ159 APEX have separate Windows downloads. The online link is explicitly scoped to Pro/APEX."
+      },
+      "modelScope": [
+        "AJ159",
+        "AJ159 P",
+        "AJ159 Pro",
+        "AJ159 APEX"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Compare exact variant packages; the AJ159 Pro/APEX shared online entry does not identify a universal AJAZZ protocol.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "ajazzstore.com packages include Epomaker-hosted links; preserve this distribution provenance.",
+        "No package or web bundle was downloaded and the qmk.top path remains unresolved."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "mchose",
+      "researchStage": "official-source-discovered",
+      "brand": "MCHOSE",
+      "aliases": [
+        "Mchose",
+        "MChose"
+      ],
+      "primarySources": [
+        {
+          "title": "MCHOSE HUB international page",
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "M HUB getting started",
+          "url": "https://support.mchose.store/hc/en-us/articles/49078340935700-Getting-Started-with-MCHOSE-M-HUB",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-suite",
+        "legacy-model-package"
+      ],
+      "web": {
+        "status": "vendor-confirmed-excluded-endpoint",
+        "entrypoints": [],
+        "bridgeRequirement": "not-required-for-basic-configuration-vendor-claim",
+        "transportEvidence": "English official pages describe Chromium-browser configuration. The linked domestic web endpoint was excluded from inspection."
+      },
+      "excludedTargets": [
+        {
+          "host": "www.mchose.com.cn",
+          "reason": "Domestic-domain destination observed on the English international source; not visited or used as a source."
+        }
+      ],
+      "packaging": {
+        "mode": "shared-hub-and-legacy-models",
+        "notes": "M HUB coexists with legacy A5, AX5 and G3 packages. Audio remains desktop-only; mouse configuration requires USB or a receiver."
+      },
+      "modelScope": [
+        "K7",
+        "A7",
+        "M7",
+        "L7",
+        "G7",
+        "selected G3 variants",
+        "selected A5 variants",
+        "AX5 V2"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Use the international page to select the exact legacy package; do not infer packet compatibility from M HUB branding.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Web transport and domestic-hosted sources were not inspected.",
+        "Google Drive desktop links were identified but packages were not downloaded."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "wlmouse",
+      "researchStage": "official-source-discovered",
+      "brand": "WLMouse",
+      "aliases": [
+        "WLMOUSE",
+        "WL Mouse"
+      ],
+      "primarySources": [
+        {
+          "title": "Official model downloads",
+          "url": "https://www.wlmouse.com/pages/download",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "WL MOUSE HUB",
+          "url": "https://gm.wlmouse.gg/",
+          "role": "official-web-driver",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-model-package"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://gm.wlmouse.gg/",
+            "evidenceUrl": "https://www.wlmouse.com/pages/download",
+            "verification": "vendor-linked",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "legacy-plus-shared-hub",
+        "notes": "Beast X 4K has its own desktop entry; newer mouse families link to the shared mouse hub. Keyboard hubs are separate."
+      },
+      "modelScope": [
+        "Beast X Mini / Mini Pro",
+        "Beast X 8K / X Pro",
+        "Beast X Max",
+        "Sword X",
+        "Strider",
+        "Beast Miao",
+        "YING",
+        "HUAN / HUAN M",
+        "Beast G"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Inspect the mouse hub device table and separate the legacy Beast X 4K generation.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "The chn.wlmouse.com desktop target was not visited.",
+        "No web bundle or desktop package was downloaded."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "ninjutso",
+      "researchStage": "official-source-discovered",
+      "brand": "Ninjutso",
+      "aliases": [
+        "NINJUTSO"
+      ],
+      "primarySources": [
+        {
+          "title": "Official downloads",
+          "url": "https://ninjutso.com/pages/download",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "SnappyFire 8K pairing instructions",
+          "url": "https://ninjutso.com/products/snappyfire-8k-receiver",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-model-package",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed-url-unresolved",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "The official receiver page describes NinjaForce web software. Its actual web endpoint was not established from the readable pages."
+      },
+      "packaging": {
+        "mode": "model-and-receiver-generation",
+        "notes": "Downloads distinguish Sora, Sora 4K and NinjaForce/updater. Receiver pairing instructions require the specified mouse and dongle firmware."
+      },
+      "modelScope": [
+        "Sora",
+        "Sora 4K",
+        "Sora V2 with SnappyFire 8K"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "The official wired-mode Settings pairing flow is a concrete next target for source and packet analysis.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "NinjaForce endpoint unresolved; unrelated sites using the same name were excluded.",
+        "No updater or mouse software was downloaded.",
+        "Pairing packet commands remain unknown."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "vgn",
+      "researchStage": "official-source-discovered",
+      "brand": "VGN",
+      "aliases": [
+        "VGN Lab",
+        "VGN Dragonfly"
+      ],
+      "primarySources": [
+        {
+          "title": "VGN HUB international page",
+          "url": "https://vgnlab.com/pages/vgn-hub",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "VGN web hub",
+          "url": "https://hub.vgnlab.com/",
+          "role": "official-web-driver",
+          "language": "en"
+        },
+        {
+          "title": "Dragonfly F1 basic driver guide",
+          "url": "https://vgnlab.com/blogs/guides/vgn-dragonfly-f1-basic-version-driver-usage",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-suite",
+        "legacy-model-package"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://hub.vgnlab.com/",
+            "evidenceUrl": "https://hub.vgnlab.com/",
+            "verification": "search-indexed-primary",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "shared-hub-and-model-firmware",
+        "notes": "The public web hub lists Dragonfly generations while the older F1 basic guide describes a downloaded driver."
+      },
+      "modelScope": [
+        "Dragonfly F1",
+        "F2",
+        "F3",
+        "F1 SE",
+        "Y2",
+        "King series"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Keep VGN hub records separate from ATK/VXE until exact device filters and command layouts agree.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Live bundles, desktop installers and firmware were not downloaded.",
+        "The listed web models do not prove every VGN product is supported."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "vxe",
+      "researchStage": "official-source-discovered",
+      "brand": "VXE",
+      "aliases": [
+        "VXE Dragonfly"
+      ],
+      "primarySources": [
+        {
+          "title": "VXE R1 on ATK official store",
+          "url": "https://www.atk.store/products/vxe-dragonfly-r1-series-wireless-mouse",
+          "role": "official-model-page",
+          "language": "en"
+        },
+        {
+          "title": "ATK HUB entry",
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "ATK V HUB web instructions",
+          "url": "https://www.atk.store/blogs/news/atk-v-hub-web-version-instructions",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-suite",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+            "evidenceUrl": "https://www.atk.store/pages/atk-hub",
+            "verification": "primary-linked-iframe-read",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "The official 2024 guide describes browser device authorization and captions a HID chooser containing VXE NordicMouse Dongle, followed by Dragonfly R1 Pro settings. Current JavaScript calls and report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "shared-atk-hub-with-model-selection",
+        "notes": "The ATK international store lists VXE R1, V3 and MAD R families alongside the HUB entry. Model mapping remains separate."
+      },
+      "modelScope": [
+        "Dragonfly R1 Pro demonstrated in the official 2024 web guide",
+        "Other R1 variants and current V3/MAD R entries require exact mapping"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "A shared ATK distribution route can guide source collection; it does not imply every VXE receiver uses one protocol.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "The exact current hub model table was not readable in this pass.",
+        "No package or web bundle was downloaded."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "scyrox",
+      "researchStage": "official-source-discovered",
+      "brand": "Scyrox",
+      "aliases": [
+        "SCYROX"
+      ],
+      "primarySources": [
+        {
+          "title": "Scyrox downloads",
+          "url": "https://scyrox.com/pages/download",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "S-Center",
+          "url": "https://www.scyrox.net/",
+          "role": "official-web-driver",
+          "language": "en"
+        },
+        {
+          "title": "Scyrox FAQ",
+          "url": "https://scyrox.com/pages/faq",
+          "role": "official-technical-guide",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-suite",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://www.scyrox.net/",
+            "evidenceUrl": "https://scyrox.com/pages/download",
+            "verification": "vendor-linked",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "shared-center-plus-model-updaters",
+        "notes": "The English download page lists S-Center and distinct V8/V6 update tools."
+      },
+      "modelScope": [
+        "V8",
+        "V6",
+        "Newer V8S/V6S require separate current model verification"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "The official FAQ documents a pairing mode in S-Center; analyze that flow only after identifying the exact receiver protocol.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "The domestic-hosted desktop S-Center download was not visited.",
+        "Web bundle and model updater files were not downloaded.",
+        "Pairing commands remain unverified."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "keychron",
+      "researchStage": "official-source-discovered",
+      "brand": "Keychron",
+      "aliases": [
+        "KEYCHRON"
+      ],
+      "primarySources": [
+        {
+          "title": "Keychron Launcher",
+          "url": "https://launcher.keychron.com/",
+          "role": "official-web-driver",
+          "language": "en"
+        },
+        {
+          "title": "Mouse software guide",
+          "url": "https://www.keychron.com/pages/learn-more-how-to-use-keychron-mouse-software",
+          "role": "official-technical-guide",
+          "language": "en"
+        },
+        {
+          "title": "M6 product and web support",
+          "url": "https://www.keychron.com/products/keychron-m6-wireless-mouse",
+          "role": "official-model-page",
+          "language": "en"
+        },
+        {
+          "title": "M1 wired-only driver",
+          "url": "https://www.keychron.com/pages/m1-mouse-driver",
+          "role": "official-model-download",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "web-configurator",
+        "desktop-suite",
+        "legacy-model-package",
+        "model-firmware-updater"
+      ],
+      "web": {
+        "status": "vendor-confirmed",
+        "entrypoints": [
+          {
+            "url": "https://launcher.keychron.com/",
+            "evidenceUrl": "https://www.keychron.com/products/keychron-m6-wireless-mouse",
+            "verification": "vendor-linked",
+            "binaryDownloaded": false
+          }
+        ],
+        "bridgeRequirement": "not-required-for-basic-configuration-vendor-claim",
+        "transportEvidence": "Official web configuration is described; WebHID calls and HID report layouts were not inspected."
+      },
+      "packaging": {
+        "mode": "launcher-engine-and-legacy",
+        "notes": "Launcher coexists with Windows/macOS Engine and an explicitly M1-wired-only driver. Model name and 1K/4K/8K generation matter."
+      },
+      "modelScope": [
+        "M6 web configuration confirmed by product page",
+        "M1 wired driver explicitly excludes M1 wireless",
+        "Other Launcher mice require their current model entry"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Separate Launcher mouse commands from keyboard VIA/QMK commands before reusing infrastructure.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "No Launcher bundle, Engine installer or updater was downloaded.",
+        "The shared Launcher UI does not establish a shared keyboard/mouse packet protocol."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "redragon",
+      "researchStage": "official-source-discovered",
+      "brand": "Redragon",
+      "aliases": [
+        "REDRAGON"
+      ],
+      "primarySources": [
+        {
+          "title": "Official software catalog",
+          "url": "https://redragonshop.com/pages/software",
+          "role": "official-driver-entry",
+          "language": "en"
+        },
+        {
+          "title": "FYZU M995 product software entry",
+          "url": "https://redragonshop.com/products/fyzu-m995",
+          "role": "official-model-download",
+          "language": "en"
+        }
+      ],
+      "driverTypes": [
+        "desktop-model-package"
+      ],
+      "web": {
+        "status": "not-confirmed-for-mice",
+        "entrypoints": [],
+        "bridgeRequirement": "unresolved",
+        "transportEvidence": "The mouse catalog documents Windows configuration packages. Web-driver claims for keyboards were not generalized to mice."
+      },
+      "packaging": {
+        "mode": "model-and-variant-specific",
+        "notes": "The catalog separates many exact variants, including M916 PRO 1K and 4K. The FAQ describes RAR packages with setup.exe."
+      },
+      "modelScope": [
+        "Mouse software catalog entries only",
+        "M916 variants require exact suffix and polling-rate matching",
+        "FYZU M995"
+      ],
+      "protocolLeads": [
+        {
+          "kind": "next-static-review",
+          "url": null,
+          "reason": "Download one exact model package, inspect archive magic and HID literals, then compare only verified sibling variants.",
+          "evidenceLevel": "research-lead-only"
+        }
+      ],
+      "unresolved": [
+        "Mouse web configuration endpoint not established.",
+        "No installer was downloaded; RAR classification here is vendor documentation, not local magic inspection."
+      ],
+      "downloaded": false,
+      "reverseEngineered": false,
+      "hardwareVerified": false,
+      "writeEnabled": false
+    }
+  ]
+}

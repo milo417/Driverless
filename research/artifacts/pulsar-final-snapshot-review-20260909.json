@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-09",
+  "reviewScope": "Independent read-only source/contract audit of Pulsar vMouse DPI colors, angle/sensor controls and Ninjutso signed angle; Pulsar snapshot fix authorized after reproducing the defect.",
+  "sourceVerification": {
+    "manifests": [
+      "research/artifacts/pulsar-dpi-colors-20260909.json",
+      "research/artifacts/pulsar-angles-sensor-mode-20260909.json",
+      "research/artifacts/ninjutso-desktop-angle-20260909.json"
+    ],
+    "result": "Full local file and every declared byte-span SHA256 independently recomputed and matched. Read source text supports each declared opcode, field, signed conversion and UI bound. No vendor code executed."
+  },
+  "finding": {
+    "severity": "P1",
+    "location": "lib/protocols/pulsar-vmouse-session.ts readState",
+    "trigger": "Device state changes immediately after returning the last optional color GET, after initial firmware, non-target DPI and polling samples.",
+    "preflight": "The old snapshot returned stale values and allowed one SET before the later readback caught the unrelated drift.",
+    "readback": "The old post-write snapshot published one success event even though firmware, non-target DPI or polling had changed before it completed.",
+    "independentProbe": "Six temporary transport probes varied preflight/readback and firmware/DPI/rate. They used independent mutable fixture storage and command-return timing, without changing session internals.",
+    "before": [
+      {
+        "phase": "preflight",
+        "field": "firmware",
+        "armed": true,
+        "writes": 1,
+        "published": 0,
+        "outcome": "Pulsar color write readback did not match. Reconnect to inspect the device."
+      },
+      {
+        "phase": "preflight",
+        "field": "dpi",
+        "armed": true,
+        "writes": 1,
+        "published": 0,
+        "outcome": "Pulsar color write readback did not match. Reconnect to inspect the device."
+      },
+      {
+        "phase": "preflight",
+        "field": "rate",
+        "armed": true,
+        "writes": 1,
+        "published": 0,
+        "outcome": "Pulsar color write readback did not match. Reconnect to inspect the device."
+      },
+      {
+        "phase": "readback",
+        "field": "firmware",
+        "armed": true,
+        "writes": 1,
+        "published": 1,
+        "outcome": "success"
+      },
+      {
+        "phase": "readback",
+        "field": "dpi",
+        "armed": true,
+        "writes": 1,
+        "published": 1,
+        "outcome": "success"
+      },
+      {
+        "phase": "readback",
+        "field": "rate",
+        "armed": true,
+        "writes": 1,
+        "published": 1,
+        "outcome": "success"
+      }
+    ],
+    "after": [
+      {
+        "phase": "preflight",
+        "field": "firmware",
+        "armed": true,
+        "writes": 0,
+        "published": 0,
+        "outcome": "Pulsar firmware changed during the read."
+      },
+      {
+        "phase": "preflight",
+        "field": "dpi",
+        "armed": true,
+        "writes": 0,
+        "published": 0,
+        "outcome": "Pulsar DPI values changed during the read."
+      },
+      {
+        "phase": "preflight",
+        "field": "rate",
+        "armed": true,
+        "writes": 0,
+        "published": 0,
+        "outcome": "Pulsar polling rate changed during the read."
+      },
+      {
+        "phase": "readback",
+        "field": "firmware",
+        "armed": true,
+        "writes": 1,
+        "published": 0,
+        "outcome": "Pulsar firmware changed during the read."
+      },
+      {
+        "phase": "readback",
+        "field": "dpi",
+        "armed": true,
+        "writes": 1,
+        "published": 0,
+        "outcome": "Pulsar DPI values changed during the read."
+      },
+      {
+        "phase": "readback",
+        "field": "rate",
+        "armed": true,
+        "writes": 1,
+        "published": 0,
+        "outcome": "Pulsar polling rate changed during the read."
+      }
+    ]
+  },
+  "correction": {
+    "file": "lib/protocols/pulsar-vmouse-session.ts",
+    "order": [
+      "all existing first-pass fields",
+      "repeated optional sensor/LOD/angle/color reads",
+      "battery and charging",
+      "all enabled DPI stages including X/Y/bound flag",
+      "polling",
+      "profile",
+      "DPI selection",
+      "attachment and wireless link",
+      "firmware"
+    ],
+    "newCommands": [],
+    "newCandidates": 0,
+    "unknownPolicy": "Unchanged: optional malformed/unavailable replies hide only their capability; completed known raw values remain in every preservation comparison; unsettled transport is terminal.",
+    "failurePolicy": "Preflight drift: zero SET. Post-write drift: one SET may have applied, zero success publication, close without retry or rollback."
+  },
+  "verification": {
+    "suite": "tests/hid-pulsar.test.mjs",
+    "passCount": 80,
+    "failCount": 0,
+    "newMatrix": {
+      "endpoints": [
+        "3710:5602",
+        "3710:9604"
+      ],
+      "controls": [
+        "DPI color",
+        "angle tuning",
+        "sensor mode"
+      ],
+      "fields": [
+        "firmware",
+        "non-target DPI",
+        "polling"
+      ],
+      "phases": [
+        "preflight",
+        "readback"
+      ],
+      "cases": 36
+    },
+    "independentProbeCases": 6,
+    "postFixProbeResult": "All preflight variants zero SET/zero publish; all post-write variants one SET/zero publish."
+  },
+  "ninjutsoReview": {
+    "result": "No actionable signed-angle defect found in this bounded source and snapshot inspection.",
+    "basis": "Both report-prefix formats are normalized before raw35 access. Unknown raw35 stays inside configurationSettings preservation; repeated configuration GET is followed by final profile and identity, including endpoint and mouse firmware. Desktop source defines signed8, the four 3950 endpoint IDs and -30..30 UI bounds.",
+    "limitation": "Read-only inspection and source hash checks; no new device observations."
+  },
+  "limits": {
+    "hardwareVerified": false,
+    "vendorCodeExecuted": false,
+    "physicalPersistenceVerified": false
+  }
+}

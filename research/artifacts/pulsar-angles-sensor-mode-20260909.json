@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "method": "Static text inspection of pinned official JavaScript; independent codec/session implementation and synthetic device tests. No vendor code was executed.",
+  "source": {
+    "url": "https://bbb.pulsar.gg/vMouse/assets/index--Ohq-9Y9.js",
+    "byteLength": 253467,
+    "sha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+    "spans": [
+      {
+        "fact": "Angle snapping command 28, GET length 1, SET strict boolean.",
+        "startByte": 97735,
+        "endByteExclusive": 97984,
+        "sha256": "0a57912fcd5a3b33395741d6e408446522fdcfa11307a5c710e27baf0e3b4567"
+      },
+      {
+        "fact": "Angle tuning command 24, two-byte payload: enable then signed 8-bit degrees.",
+        "startByte": 96913,
+        "endByteExclusive": 97277,
+        "sha256": "11f5fe6092e3240d5666b9fcd09f33bce2543403790252b4a9612375339a6a43"
+      },
+      {
+        "fact": "Sensor mode and MotionSync share command 8, two-byte payload; mode 0 standard, mode 1 gaming.",
+        "startByte": 94419,
+        "endByteExclusive": 94714,
+        "sha256": "2c01d84da2b26c54703715d59f5dceb9b3c27c47a781fd8bb0c4ab30b9c12ecd"
+      },
+      {
+        "fact": "Rotation UI clamps integer degrees to -30 through 30.",
+        "startByte": 215487,
+        "endByteExclusive": 215655,
+        "sha256": "a1c5f3c7a33af5bfda22523213fc0aa1cb3925ae8cc40f419711119e4e7fe2af"
+      },
+      {
+        "fact": "UI enables angle tuning iff degree is nonzero.",
+        "startByte": 125396,
+        "endByteExclusive": 125477,
+        "sha256": "fe89152e91643eb3ee714f279349c0d8d5d2a57fe5a65c6c47d95264b0c0ba08"
+      },
+      {
+        "fact": "UI exposes angle snapping and turboMode independently.",
+        "startByte": 215939,
+        "endByteExclusive": 216114,
+        "sha256": "42dfbf15e53c9cd94dfb5199c6b821940db3c240834ee6870817d46283562e84"
+      }
+    ]
+  },
+  "scope": {
+    "vendorId": 14096,
+    "productIds": [
+      22018,
+      38404
+    ],
+    "expectedMouseProductId": 38404,
+    "hardwareVerified": false,
+    "newUsbCandidates": 0
+  },
+  "controls": [
+    {
+      "id": "angleSnapping",
+      "command": 28,
+      "payloadBytes": 1,
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "angleTuning",
+      "command": 24,
+      "payloadBytes": 2,
+      "layout": [
+        "enable 0/1",
+        "signed8 degrees"
+      ],
+      "range": {
+        "min": -30,
+        "max": 30,
+        "step": 1
+      },
+      "admission": "Only enable == Number(degrees != 0), range valid; every other raw pair remains preserved and unavailable."
+    },
+    {
+      "id": "sensorMode",
+      "field": "mode",
+      "command": 8,
+      "payloadBytes": 2,
+      "layout": [
+        "mode 0 standard / 1 gaming",
+        "MotionSync 0/1"
+      ],
+      "preservation": "Both values must be known; setting either preserves the other."
+    }
+  ],
+  "verification": "Angle optional reads repeated; all raw new fields compared at invocation, preflight and independent readback. No-op avoids SET; malformed/unavailable current values hide only affected settings.",
+  "limits": [
+    "No cMouse identity or command mapping is borrowed.",
+    "No debounce mapping is admitted from its inconsistent getter/setter interpretations.",
+    "No physical-device or persistence claim."
+  ]
+}

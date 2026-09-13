@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T15:12:42.908613+00:00",
+  "evidenceKind": "independent-source-and-synthetic-code-review",
+  "hardwareVerified": false,
+  "noVendorCodeExecuted": true,
+  "scope": "Razer Viper V4 product IDs 229/230: power, receiver indicators, independent X/Y DPI table; review only, implementation owned by parent.",
+  "reviewedFiles": [
+    {
+      "path": "lib/protocols/razer-codec.ts",
+      "bytes": 13434,
+      "sha256": "a3486b64277f45bc0db15fc2bc9ee4bb279c6790612dd3cca448d7ef695524f9"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "bytes": 28325,
+      "sha256": "bf848a3102a3d282a9d4b2be5eea050010fcfcfb284b5162ceeb474fa44dc120"
+    },
+    {
+      "path": "tests/hid-razer.test.mjs",
+      "bytes": 57761,
+      "sha256": "5d79403250cb34cb4f07449ed03a15ac490b1b263fdb0bf48bfcfd025b85b86f"
+    },
+    {
+      "path": "research/protocol-extraction/razer/product229-power-indicators-dpi.json",
+      "bytes": 8904,
+      "sha256": "1639e107836682477f7def4e800610bd55a82d9915d7f5ceae04b9f192ba3d57"
+    },
+    {
+      "path": "docs/reverse-engineering/razer-product229-power-indicators-dpi.md",
+      "bytes": 4287,
+      "sha256": "769379336fc229a9c4ad6890dfb302b10f5669867c57a676efa2d02b8d542dd9"
+    }
+  ],
+  "sourceVerification": [
+    {
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "url": "https://synapse.razer.com/products/229/static/js/main.a022140a.js",
+      "verifiedSpanCount": 12
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "bytes": 5706106,
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "url": "https://apps.razer.com/synapse/products/229/ui/static/js/main.cf16b04c.js",
+      "verifiedSpanCount": 5
+    }
+  ],
+  "singleStageXY": {
+    "source": ".mouselab-local/razer-web229-lift-20260909/main.js",
+    "chain": [
+      {
+        "fact": "Module 58112 exports AV=m: visible rows preserve X and Y independently; disabled stages selects one existing row",
+        "startByte": 1792860,
+        "endByte": 1796319,
+        "spanSha256": "bbbb1ca92b33d9164a5a0277b47c50955830a2d67f13a09019628e017b23f23a"
+      },
+      {
+        "fact": "Module 39222 setter l: invokes AV(true, activeStage, stages), then setDPIStages(currentProfile.id, active, count, rows)",
+        "startByte": 1087736,
+        "endByte": 1088438,
+        "spanSha256": "96c20e198563b13033969db15ac09e09e4b6821f7375ee1f3fa750e6cda34e53"
+      },
+      {
+        "fact": "Selected Protocol25 module 17937 writer E: count-dependent 3+7*count payload, independent BE16 X and Y",
+        "startByte": 355532,
+        "endByte": 356165,
+        "spanSha256": "ccbdfe6ea8c92ec26fc49eafe866785898300654c24937860cb054e03925c10a"
+      }
+    ],
+    "nativeCorroboration": {
+      "source": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "startByte": 5396182,
+      "endByte": 5399682,
+      "fact": "AO.changeDpiValueX, changeDpiValueY and toggleY each explicitly handle dpiStages.length===1 through selectedStage-1; product 229 bounds are 100..50000 with step 1 and supportXYDPI=true."
+    },
+    "conclusion": "Single-stage independent X/Y has direct source support beyond a captured equal-axis single-stage frame."
+  },
+  "confirmedChecks": [
+    "Official product IDs, exact descriptor gate and receiver-only LED hydration scope agree with implementation.",
+    "Sleep uses BE16 seconds and UI minutes 1..15; unknown seconds remain raw and hide only editing.",
+    "Threshold uses floor(raw/255*100) and ceil(percent/100*255), range 5..100 step 5, enabled only at current polling <=1000 Hz.",
+    "Receiver indicator commands declare exactly 3 bytes despite source helper allocating an 80-byte temporary input; enums 0..4 match the source.",
+    "Independent GET readback checks target and preserved DPI, active stage, polling, smart tracking opaque configuration and power/LED values.",
+    "Public session rejects sparse DPI input, detaches caller drafts, retains invocation snapshot in queue and hides unsupported raw setting values without normalizing them."
+  ],
+  "resolvedFindings": [
+    {
+      "priority": "P2",
+      "title": "Preflight polling snapshot preceded dependent power reads",
+      "before": "Independent probe changed polling 1000 to 2000 Hz during first threshold GET. A threshold SET was still issued and changed raw 77 to 13; mismatch was detected only after mutation.",
+      "fix": "Final DPI and polling reads now follow all repeated calibration, power and LED GETs. Read hydration uses the same end checks.",
+      "verifiedAfter": {
+        "thresholdSetCount": 0,
+        "rawThresholdAfter": 77,
+        "error": "Razer settings changed since they were displayed. Read settings again before applying."
+      }
+    },
+    {
+      "priority": "P3",
+      "title": "Codec accepted a sparse DPI row array",
+      "before": "encodeRazerWrite with stages:Array(2), activeStage:1 emitted count 2 and zero row bytes because Array.some/forEach skipped holes. Public session already rejected this input.",
+      "fix": "Codec validates Array.from(query.stages) so holes become invalid undefined entries.",
+      "verifiedAfter": "The same direct-codec probe throws Invalid Razer DPI write table before producing a packet."
+    }
+  ],
+  "validation": [
+    {
+      "command": "node --test .mouselab-local/razer-round5-review-probe-final.mjs",
+      "passed": 2,
+      "failed": 0,
+      "log": {
+        "path": ".mouselab-local/razer-round5-review-probe-final.tap",
+        "bytes": 747,
+        "sha256": "ce7060da76a832478fd9f4ce86a680f999916d70366da9568d0fed48ae579243"
+      }
+    },
+    {
+      "command": "node --test --test-name-pattern='V4 power and receiver vectors|V4 preflight rechecks|V4 polling changes during' tests/hid-razer.test.mjs",
+      "passed": 3,
+      "failed": 0,
+      "log": {
+        "path": ".mouselab-local/razer-round5-final-fix-validation.tap",
+        "bytes": 909,
+        "sha256": "6c6674308c16fae13325c02c78d6880e7baec47015af91763efb35535680a2f9"
+      }
+    },
+    {
+      "command": "node --test tests/hid-razer.test.mjs",
+      "passed": 62,
+      "failed": 0,
+      "coverageVersion": "Suite loaded after the preflight repair and before the isolated sparse codec guard change; the final codec guard and final test file were separately exercised by the two validation entries above.",
+      "log": {
+        "path": ".mouselab-local/razer-round5-independent-audit-tests.tap",
+        "bytes": 14822,
+        "sha256": "99ed50f599ec41c097df630e63d185cc9256db605c5dbc5c463c747383a218b5"
+      }
+    }
+  ],
+  "openFindings": [],
+  "limits": [
+    "No physical Razer device was used; source-reviewed and synthetic-tested only.",
+    "Readback confirms immediate state, not persistence across reconnect or power cycle."
+  ]
+}

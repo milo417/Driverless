@@ -1,0 +1,105 @@
+{
+  "reviewedAt": "2026-09-09T16:06:52.822471+00:00",
+  "method": "Root static PE/resource inspection; vendor executable never run",
+  "hardwareVerified": false,
+  "source": {
+    "path": ".mouselab-local/xm2-force-review/Endgame Gear XM2 8k v2 Configuration Tool v1.07.exe",
+    "sha256": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195"
+  },
+  "spans": [
+    {
+      "startVa": "0x40415f",
+      "endVaExclusive": "0x40416a",
+      "fileOffset": 13663,
+      "sha256": "3921159c85b00176bad887eff0dd3ed858aebf2690ec1c7ba4a43b7c052e5869",
+      "instructions": [
+        "0x40415f: movzx edx, byte ptr [0x57f3b1]",
+        "0x404166: mov byte ptr [eax + 0x2d], dl"
+      ]
+    },
+    {
+      "startVa": "0x4045cf",
+      "endVaExclusive": "0x4045d6",
+      "fileOffset": 14799,
+      "sha256": "213dc3156231c3755819544d9722e3818a51756821a13f7b3d84ee334217db6e",
+      "instructions": [
+        "0x4045cf: movzx edx, byte ptr [ecx + 0x2d]",
+        "0x4045d3: mov byte ptr [eax + 0x71], dl"
+      ]
+    },
+    {
+      "startVa": "0x411948",
+      "endVaExclusive": "0x41195b",
+      "fileOffset": 68936,
+      "sha256": "6175231fad80f5d059fd46c156e4ccdae70ed936be959b58b204eeccae061dad",
+      "instructions": [
+        "0x411948: lea ecx, [esi + 0x300]",
+        "0x41194e: push ecx",
+        "0x41194f: push 0x408",
+        "0x411954: push edi",
+        "0x411955: call 0x4207fb"
+      ]
+    },
+    {
+      "startVa": "0x411ff0",
+      "endVaExclusive": "0x412020",
+      "fileOffset": 70640,
+      "sha256": "ea61f7ef3b9746714475db7afd4d0432d87a0612c31c5d88ba08c2536349804f",
+      "instructions": [
+        "0x411ff0: mov eax, dword ptr [ecx + 0x320]",
+        "0x411ff6: push 0",
+        "0x411ff8: push 0",
+        "0x411ffa: push 0xf0",
+        "0x411fff: push eax",
+        "0x412000: call dword ptr [0x52d880]",
+        "0x412006: test eax, eax",
+        "0x412008: setne cl",
+        "0x41200b: mov byte ptr [0x57f23d], cl",
+        "0x412011: jmp 0x4144b0",
+        "0x412016: int3 ",
+        "0x412017: int3 ",
+        "0x412018: int3 ",
+        "0x412019: int3 ",
+        "0x41201a: int3 ",
+        "0x41201b: int3 ",
+        "0x41201c: int3 ",
+        "0x41201d: int3 ",
+        "0x41201e: int3 ",
+        "0x41201f: int3 "
+      ]
+    },
+    {
+      "startVa": "0x411c1a",
+      "endVaExclusive": "0x411c3a",
+      "fileOffset": 69658,
+      "sha256": "f0e9a44984d5ed991a412cacb58e037b53c36febf96b80ab7ac75c1eac3dbc96",
+      "instructions": [
+        "0x411c1a: mov eax, dword ptr [esi + 0x320]",
+        "0x411c20: xor edx, edx",
+        "0x411c22: cmp byte ptr [0x57f23d], 1",
+        "0x411c29: push 0",
+        "0x411c2b: sete dl",
+        "0x411c2e: push edx",
+        "0x411c2f: push 0xf1",
+        "0x411c34: push eax",
+        "0x411c35: call edi"
+      ]
+    },
+    {
+      "startVa": "0x558240",
+      "fileOffset": 1403968,
+      "bytes": 28,
+      "sha256": "01153512b0b533a8f0b34c0b30decf2844b107450c7c033a49c0deac4de28948",
+      "hex": "1101000000000000080400000804000039000000f01f410011010000",
+      "kind": "commandMap"
+    },
+    {
+      "startVa": "0x59dc4c",
+      "fileOffset": 1649740,
+      "bytes": 42,
+      "sha256": "6f4d404db2bc6b7006bda450ac503a03e8800fae23cb03a4b5d4d14b567610c4",
+      "hex": "46006f0072006300650020006d00610078002000530065006e0073006f00720020006600700073000000",
+      "kind": "label"
+    }
+  ]
+}

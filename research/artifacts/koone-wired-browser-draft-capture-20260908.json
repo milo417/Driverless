@@ -1,0 +1,1150 @@
+{
+  "format": "driverless-hid-capture",
+  "version": 1,
+  "captureId": "f8d3bdcf-7006-4719-9029-e05fb2e8cc52",
+  "startedAt": "2026-09-08T07:33:18.513Z",
+  "sourceOrigin": "http://127.0.0.1:4173",
+  "device": {
+    "vendorId": 14142,
+    "productId": 106,
+    "collections": [
+      {
+        "path": "0",
+        "usagePage": 65535,
+        "usage": 0,
+        "input": [],
+        "output": [],
+        "feature": [
+          {
+            "id": 0,
+            "items": [
+              {
+                "size": 8,
+                "count": 64
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "manual",
+  "frames": [
+    {
+      "sequence": 0,
+      "elapsedMs": 355,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 1,
+      "elapsedMs": 464,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 2,
+      "elapsedMs": 464,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 3,
+      "elapsedMs": 486,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 4,
+      "elapsedMs": 486,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 5,
+      "elapsedMs": 589,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 6,
+      "elapsedMs": 611,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 7,
+      "elapsedMs": 633,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 8,
+      "elapsedMs": 655,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 9,
+      "elapsedMs": 678,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 10,
+      "elapsedMs": 678,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 11,
+      "elapsedMs": 783,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a10002020083015d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 12,
+      "elapsedMs": 783,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 13,
+      "elapsedMs": 806,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 14,
+      "elapsedMs": 806,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 15,
+      "elapsedMs": 828,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 16,
+      "elapsedMs": 828,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 17,
+      "elapsedMs": 851,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 18,
+      "elapsedMs": 851,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 19,
+      "elapsedMs": 873,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 20,
+      "elapsedMs": 873,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 21,
+      "elapsedMs": 895,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 22,
+      "elapsedMs": 895,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 23,
+      "elapsedMs": 917,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 24,
+      "elapsedMs": 917,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 25,
+      "elapsedMs": 1021,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 26,
+      "elapsedMs": 1042,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 27,
+      "elapsedMs": 1065,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 28,
+      "elapsedMs": 1086,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 29,
+      "elapsedMs": 1109,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 30,
+      "elapsedMs": 1110,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202010901010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 31,
+      "elapsedMs": 1216,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202010901010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 32,
+      "elapsedMs": 1216,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 33,
+      "elapsedMs": 1319,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 34,
+      "elapsedMs": 1319,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 35,
+      "elapsedMs": 1342,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 36,
+      "elapsedMs": 1342,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 37,
+      "elapsedMs": 1446,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 38,
+      "elapsedMs": 1467,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 39,
+      "elapsedMs": 1491,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 40,
+      "elapsedMs": 1512,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 41,
+      "elapsedMs": 1535,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 42,
+      "elapsedMs": 1535,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 43,
+      "elapsedMs": 1639,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a10002020083015d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 44,
+      "elapsedMs": 1639,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 45,
+      "elapsedMs": 1662,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 46,
+      "elapsedMs": 1662,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 47,
+      "elapsedMs": 1685,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 48,
+      "elapsedMs": 1685,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 49,
+      "elapsedMs": 1708,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018901010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 50,
+      "elapsedMs": 1709,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 51,
+      "elapsedMs": 1732,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 52,
+      "elapsedMs": 1732,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 53,
+      "elapsedMs": 1757,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 54,
+      "elapsedMs": 1757,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 55,
+      "elapsedMs": 1783,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 56,
+      "elapsedMs": 1783,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 57,
+      "elapsedMs": 1886,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 58,
+      "elapsedMs": 1907,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 59,
+      "elapsedMs": 1934,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 60,
+      "elapsedMs": 1956,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 61,
+      "elapsedMs": 1983,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 62,
+      "elapsedMs": 14001,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 63,
+      "elapsedMs": 14108,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 64,
+      "elapsedMs": 14108,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 65,
+      "elapsedMs": 14131,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 66,
+      "elapsedMs": 14131,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 67,
+      "elapsedMs": 14234,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 68,
+      "elapsedMs": 14255,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 69,
+      "elapsedMs": 14279,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 70,
+      "elapsedMs": 14301,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 71,
+      "elapsedMs": 14325,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 72,
+      "elapsedMs": 14325,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 73,
+      "elapsedMs": 14430,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a10002020083015d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 74,
+      "elapsedMs": 14430,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 75,
+      "elapsedMs": 14453,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 76,
+      "elapsedMs": 14454,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 77,
+      "elapsedMs": 14477,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 78,
+      "elapsedMs": 14477,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 79,
+      "elapsedMs": 14505,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018901010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 80,
+      "elapsedMs": 14505,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 81,
+      "elapsedMs": 14527,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 82,
+      "elapsedMs": 14527,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 83,
+      "elapsedMs": 14553,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 84,
+      "elapsedMs": 14554,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 85,
+      "elapsedMs": 14579,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 86,
+      "elapsedMs": 14579,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 87,
+      "elapsedMs": 14682,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 88,
+      "elapsedMs": 14703,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 89,
+      "elapsedMs": 14728,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 90,
+      "elapsedMs": 14748,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 91,
+      "elapsedMs": 14773,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 92,
+      "elapsedMs": 14774,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202010901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 93,
+      "elapsedMs": 14877,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202010901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 94,
+      "elapsedMs": 14877,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 95,
+      "elapsedMs": 14982,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 96,
+      "elapsedMs": 14983,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 97,
+      "elapsedMs": 15009,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 98,
+      "elapsedMs": 15009,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 99,
+      "elapsedMs": 15112,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 100,
+      "elapsedMs": 15133,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 101,
+      "elapsedMs": 15166,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 102,
+      "elapsedMs": 15187,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 103,
+      "elapsedMs": 15210,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 104,
+      "elapsedMs": 15210,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 105,
+      "elapsedMs": 15314,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a10002020083015d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 106,
+      "elapsedMs": 15314,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 107,
+      "elapsedMs": 15338,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 108,
+      "elapsedMs": 15338,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 109,
+      "elapsedMs": 15362,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 110,
+      "elapsedMs": 15363,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 111,
+      "elapsedMs": 15389,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 112,
+      "elapsedMs": 15389,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 113,
+      "elapsedMs": 15415,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 114,
+      "elapsedMs": 15415,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 115,
+      "elapsedMs": 15440,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 116,
+      "elapsedMs": 15440,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 117,
+      "elapsedMs": 15464,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 118,
+      "elapsedMs": 15465,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 119,
+      "elapsedMs": 15568,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 120,
+      "elapsedMs": 15591,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 121,
+      "elapsedMs": 15616,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 122,
+      "elapsedMs": 15637,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 123,
+      "elapsedMs": 15661,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Motion Sync 0 → 1 → 0; reload draft recovery",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

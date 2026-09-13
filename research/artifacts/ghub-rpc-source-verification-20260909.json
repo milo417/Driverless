@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "ghub-local-rpc-source-review",
+  "sourceRoot": ".mouselab-local/native-drivers-20260909/ghub-followup",
+  "sources": [
+    {
+      "path": "unpacked-asar/app.min.js",
+      "bytes": 6981503,
+      "sha256": "c8166820472cc608058b6b6d1425719fd436114f3b3126f4ead9259a87fb746e"
+    },
+    {
+      "path": "unpacked-asar/main.js",
+      "bytes": 814662,
+      "sha256": "50f54b44e6e7235b2a2866ef498c74e38ad77d41d4ac99032dec037b40deb89f"
+    },
+    {
+      "path": "unpacked-asar/preload.bundle.js",
+      "bytes": 11373,
+      "sha256": "e17250fa6cc8ec9690ff3340baf4aaff591497e321992755f3225ec95ca86c36"
+    }
+  ],
+  "byteSpansChecked": 66,
+  "indexSha256": "d4db0c0c3b4cacba8fab5473fa53a6043e1134c4a95a598445eae9861aee21fe",
+  "factsSha256": "94e1f133f4767078467140b61f57072ddd24c00bef6b6bc7b72d743f74febf87",
+  "allMatched": true,
+  "scope": "UI to local agent RPC only. IPC framing is not HID framing. No runtime promotion.",
+  "sourceIndex": ".mouselab-local/native-drivers-20260909/ghub-followup/rpc-source-index.json",
+  "factsPath": ".mouselab-local/native-drivers-20260909/ghub-followup/mouse-rpc-followup-facts.json"
+}

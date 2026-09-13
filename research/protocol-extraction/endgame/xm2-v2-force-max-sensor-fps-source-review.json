@@ -1,0 +1,61 @@
+{
+  "reviewedAt": "2026-09-09",
+  "method": "Static PE32 resource and disassembly review only; neither the vendor executable nor a HID device was executed.",
+  "source": {
+    "model": "Endgame Gear XM2 8k v2",
+    "vendorId": "0x3367",
+    "productId": "0x1980",
+    "archiveUrl": "https://img.endgamegear.com/downloads/Endgame_Gear_XM2_8k_v2_Configuration_Tool_v1.07.zip",
+    "archiveSha256": "2d15d5861abc9d67d8383ee57055765ff1925eb9121faca063feb4e6f9ca2320",
+    "member": "Endgame Gear XM2 8k v2 Configuration Tool v1.07.exe",
+    "memberSha256": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195"
+  },
+  "configurationBody": {
+    "offset": 113,
+    "storedValues": {
+      "0": false,
+      "1": true
+    }
+  },
+  "evidenceSpans": [
+    {
+      "virtualAddress": "0x40415f-0x404166",
+      "finding": "The full-configuration unpacker copies source body byte 113 to structure member +0x2d."
+    },
+    {
+      "virtualAddress": "0x4045cf-0x4045d3",
+      "finding": "The full-configuration packer copies structure member +0x2d back to destination body byte 113."
+    },
+    {
+      "virtualAddress": "0x59dc4c",
+      "finding": "The exact UTF-16 dialog resource label is 'Force max Sensor fps'."
+    },
+    {
+      "virtualAddress": "0x411948-0x411955",
+      "finding": "Dialog binding attaches resource control 0x408 to UI member +0x300; its window handle is at +0x320."
+    },
+    {
+      "virtualAddress": "0x558240-0x55825b",
+      "finding": "The MFC command-map entry for control 0x408 routes its click command to handler 0x411ff0."
+    },
+    {
+      "virtualAddress": "0x411ff0-0x412011",
+      "finding": "The click handler reads checkbox state, normalizes it with setne, and stores strict 0/1 at configuration member 0x57f23d."
+    },
+    {
+      "virtualAddress": "0x411c1a-0x411c35",
+      "finding": "Dialog initialization checks whether the same configuration member equals 1 and sets the checkbox from that result."
+    }
+  ],
+  "admissionPolicy": [
+    "Expose the setting only on exact XM2 8k v2 PID 0x1980 over the already reviewed FF01:0002 A0/A1 configuration channel.",
+    "Expose it only when body byte 113 is exactly 0 or 1.",
+    "Preserve unknown byte 113 values during unrelated writes.",
+    "Change only body byte 113 and verify the complete 1024-byte body after the store."
+  ],
+  "limitations": [
+    "No physical XM2 8k v2 was accessed.",
+    "Descriptor compatibility, persistence, and physical sensor behavior remain hardware-unverified.",
+    "No claim is made for other Endgame Gear models or USB identities."
+  ]
+}

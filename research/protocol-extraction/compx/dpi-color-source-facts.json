@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-09",
+  "scope": "49 existing classic LAMZU/WLMOUSE USB endpoints; KO-ONE is a separate session; no added identities",
+  "provenance": "Fable 5.1 structured T3 execution package, independently checked against downloaded inert official source bytes. No vendor JavaScript or physical HID executed.",
+  "sources": [
+    {
+      "id": "sdkLamzu",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "bytes": 1727122,
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "anchors": [
+        {
+          "symbol": "\"GetDPIStageColors\"",
+          "startByte": 1421589,
+          "endByteExclusive": 1421869,
+          "sha256": "2c0bd0e040d964bd5e132781d2f6b722202a696d1676ba77687da0e963613c7b"
+        },
+        {
+          "symbol": "\"SetDPIStageColors\"",
+          "startByte": 1421874,
+          "endByteExclusive": 1422170,
+          "sha256": "00967d0d912cb73eb0ebafac770cf9c9501009d99db2c8298198a5de3f6d4e6e"
+        }
+      ]
+    },
+    {
+      "id": "uiLamzu",
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "bytes": 895464,
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "anchors": [
+        {
+          "symbol": "GetDPIStageColors(e.profileSelectValue,6)",
+          "startByte": 784939,
+          "endByteExclusive": 785569,
+          "sha256": "967aac913abf741a759722d1ed8d7c232d3296b4ef2e32d3484e8f8f454e08d0"
+        }
+      ]
+    },
+    {
+      "id": "sdkWlmouse",
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "bytes": 1872171,
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "anchors": [
+        {
+          "symbol": "\"GetDPIStageColors\"",
+          "startByte": 1548760,
+          "endByteExclusive": 1549018,
+          "sha256": "8351058894c09ad5dd5291b0037ed4d145a2c732b17b2194ab8261aaccdc5b50"
+        },
+        {
+          "symbol": "\"SetDPIStageColors\"",
+          "startByte": 1549023,
+          "endByteExclusive": 1549319,
+          "sha256": "9bb24410db87ada22164aebe3ead90bb1930bbdf765c936e90c1b1842ac0bb82"
+        }
+      ]
+    },
+    {
+      "id": "uiWlmouse",
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "bytes": 710237,
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "anchors": [
+        {
+          "symbol": "GetDPIStageColors(e.profileSelectValue,6)",
+          "startByte": 546174,
+          "endByteExclusive": 546804,
+          "sha256": "64ea6662505b98dd753c8b9f0a989ffd997b723ef139881988653fddba78e83f"
+        }
+      ]
+    }
+  ],
+  "wire": {
+    "reportId": 0,
+    "bytes": 64,
+    "target": 2,
+    "settingsIndex": "existing hardware-read profile 1..3",
+    "get": {
+      "page": 2,
+      "command": 129,
+      "length": 19
+    },
+    "set": {
+      "page": 2,
+      "command": 1,
+      "length": 19
+    },
+    "payload": "profile then all six R/G/B triples; unused/dormant stage colors are retained",
+    "settleMs": {
+      "lamzu": 30,
+      "wlmouse": 100
+    },
+    "ack": "A1 alone does not prove changed settings"
+  },
+  "verification": "Invocation snapshot, full fresh preflight, one full color table SET, independent full GET readback; receiver identity checked around transactions. Color table participates in preservation for every setting. Unknown reply length/profile rejects session.",
+  "hardwareVerified": false
+}

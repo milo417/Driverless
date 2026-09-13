@@ -1,0 +1,3790 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-09T16:25:55.429Z",
+  "scope": "Static adapter metadata candidates; descriptor, internal identity, firmware and live field admission remain mandatory. Not a hardware-supported-model list.",
+  "hardwareVerified": false,
+  "candidateRows": 202,
+  "uniqueUsbIdentities": 202,
+  "rows": [
+    {
+      "adapterId": "logitech-hidpp20-wired",
+      "candidateRows": 3,
+      "usbIdentities": [
+        "46d:c084",
+        "46d:c092",
+        "46d:c09d"
+      ],
+      "models": [
+        "Logitech G102 / G203 Prodigy",
+        "Logitech G102 / G203 LIGHTSYNC",
+        "Logitech G102 / G103 / G203"
+      ],
+      "connections": [
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "koone-wired-config",
+      "candidateRows": 1,
+      "usbIdentities": [
+        "373e:6a"
+      ],
+      "models": [
+        "CRDRAKO KO-ONE"
+      ],
+      "connections": [
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "koone-receiver-config",
+      "candidateRows": 1,
+      "usbIdentities": [
+        "373e:6b"
+      ],
+      "models": [
+        "CRDRAKO KO-ONE"
+      ],
+      "connections": [
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "compx-page-config",
+      "candidateRows": 51,
+      "usbIdentities": [
+        "33e4:5608",
+        "33e4:5617",
+        "373e:1c",
+        "373e:1d",
+        "373e:1e",
+        "37b0:5",
+        "37b0:b",
+        "37b0:c",
+        "37b0:9",
+        "37b0:f",
+        "37b0:10",
+        "37b0:11",
+        "37b0:13",
+        "37b0:15",
+        "37b0:7",
+        "37b0:d",
+        "37b0:e",
+        "37b0:17",
+        "37b0:19",
+        "37b0:1b",
+        "37b0:21",
+        "37b0:23",
+        "37b0:1c",
+        "37b0:1e",
+        "37b0:1f",
+        "373e:16",
+        "37b0:25",
+        "37b0:27",
+        "37b0:28",
+        "37b0:2b",
+        "37b0:2a",
+        "36a7:a867",
+        "36a7:a866",
+        "36a7:a873",
+        "36a7:a872",
+        "36a7:a875",
+        "36a7:a874",
+        "36a7:a879",
+        "36a7:a878",
+        "36a7:a886",
+        "36a7:a885",
+        "36a7:a869",
+        "36a7:a868",
+        "36a7:a881",
+        "36a7:a880",
+        "36a7:a884",
+        "36a7:a883",
+        "36a7:a871",
+        "36a7:a870",
+        "36a7:a861",
+        "36a7:a860"
+      ],
+      "models": [
+        "G-Wolves HTX Ultra 8K",
+        "LAMZU Maya X",
+        "LAMZU TACHI",
+        "LAMZU INCA 8K",
+        "LAMZU Maya",
+        "LAMZU PARO",
+        "LAMZU THORN",
+        "LAMZU THORN V2",
+        "LAMZU Tachi Lite",
+        "LAMZU MayaX V2",
+        "LAMZU Atlantis OG Champion",
+        "LAMZU Atlantis Mini",
+        "WLMOUSE BEAST MIAO",
+        "WLMOUSE STRIDER",
+        "WLMOUSE YING",
+        "WLMOUSE SWORD X",
+        "WLMOUSE BEAST MINI",
+        "WLMOUSE BEAST MINI PRO",
+        "WLMOUSE BEAST MAX",
+        "WLMOUSE BEAST X",
+        "WLMOUSE BEAST X PRO",
+        "WLMOUSE BEAST G"
+      ],
+      "connections": [
+        "wired",
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "finalmouse-xpanel-config",
+      "candidateRows": 5,
+      "usbIdentities": [
+        "361d:100",
+        "361d:300",
+        "361d:301",
+        "361d:310",
+        "361d:311"
+      ],
+      "models": [
+        "Finalmouse ULX",
+        "Finalmouse SLX"
+      ],
+      "connections": [
+        "receiver",
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "razer-viper-v4-config",
+      "candidateRows": 2,
+      "usbIdentities": [
+        "1532:e5",
+        "1532:e6"
+      ],
+      "models": [
+        "Razer Viper V4 Pro"
+      ],
+      "connections": [
+        "wired",
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling",
+        "read-battery"
+      ]
+    },
+    {
+      "adapterId": "pulsar-vmouse-config",
+      "candidateRows": 2,
+      "usbIdentities": [
+        "3710:5602",
+        "3710:9604"
+      ],
+      "models": [
+        "Pulsar eS Xlite"
+      ],
+      "connections": [
+        "receiver",
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "ninjutso-sora-v2",
+      "candidateRows": 9,
+      "usbIdentities": [
+        "1915:ae11",
+        "1915:ae12",
+        "1915:ae13",
+        "1915:ae14",
+        "1915:ae15",
+        "1915:ae16",
+        "1915:ae1c",
+        "1915:ae8c",
+        "1915:ae8a"
+      ],
+      "models": [
+        "Ninjutso Sora V2",
+        "Ninjutso Sora V2 receiver"
+      ],
+      "connections": [
+        "wired",
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "candidateRows": 118,
+      "usbIdentities": [
+        "3554:f502",
+        "3554:f506",
+        "3554:f50a",
+        "373b:103f",
+        "373b:104b",
+        "373b:113e",
+        "373b:1106",
+        "373b:1115",
+        "373b:110d",
+        "373b:115b",
+        "373b:114a",
+        "373b:1117",
+        "373b:1158",
+        "373b:11ab",
+        "373b:11dd",
+        "373b:11f2",
+        "373b:11ed",
+        "373b:11ec",
+        "373b:11f7",
+        "373b:1014",
+        "373b:1015",
+        "373b:1016",
+        "373b:1017",
+        "373b:1018",
+        "373b:1019",
+        "373b:1086",
+        "373b:10ac",
+        "373b:10fd",
+        "373b:103e",
+        "373b:104c",
+        "373b:12ff",
+        "373b:102e",
+        "373b:102f",
+        "373b:1030",
+        "373b:103c",
+        "373b:103d",
+        "373b:1045",
+        "373b:104a",
+        "373b:105b",
+        "373b:1087",
+        "373b:10e9",
+        "373b:1119",
+        "373b:11f3",
+        "373b:11b6",
+        "373b:120a",
+        "373b:11cf",
+        "373b:11e4",
+        "373b:11e7",
+        "373b:11a6",
+        "373b:1230",
+        "373b:11cc",
+        "373b:11e5",
+        "373b:120b",
+        "373b:11e3",
+        "373b:11f0",
+        "373b:11f6",
+        "373b:1201",
+        "373b:11f5",
+        "373b:120d",
+        "373b:120e",
+        "373b:124e",
+        "373b:1256",
+        "373b:1266",
+        "373b:1274",
+        "373b:126e",
+        "373b:1270",
+        "373b:126f",
+        "373b:126c",
+        "373b:125a",
+        "373b:126d",
+        "373b:12d7",
+        "373b:12fa",
+        "373b:132b",
+        "373b:131a",
+        "3554:f503",
+        "3554:f505",
+        "3554:f50b",
+        "3554:f58a",
+        "3554:f58d",
+        "3554:f58e",
+        "373b:104d",
+        "3554:fb12",
+        "373b:1085",
+        "373b:1067",
+        "373b:1068",
+        "373b:1069",
+        "373b:106a",
+        "373b:10c9",
+        "373b:10ca",
+        "373b:10cb",
+        "373b:10cc",
+        "373b:101a",
+        "373b:101b",
+        "373b:111a",
+        "373b:111b",
+        "373b:11a7",
+        "373b:11a9",
+        "373b:1040",
+        "373b:1031",
+        "373b:1159",
+        "373b:115e",
+        "373b:11c8",
+        "373b:11ce",
+        "373b:11cd",
+        "373b:11d8",
+        "373b:11d9",
+        "373b:1278",
+        "373b:11fe",
+        "373b:127a",
+        "373b:11fd",
+        "373b:1279",
+        "373b:11f4",
+        "373b:1246",
+        "373b:12cc",
+        "373b:11b3",
+        "373b:12e9",
+        "373b:1303",
+        "373b:12da"
+      ],
+      "models": [
+        "ATK Dragonfly F1 PRO",
+        "ATK / VXE shared mouse identity",
+        "MAD R",
+        "MAD R +",
+        "ATK X1 Lite",
+        "ATK X1 S NK",
+        "ATK A9 Plus NK",
+        "ATK U2 Plus NK",
+        "ATK Y9 Plus NK",
+        "DRAGONFLY F1 V2 Plus NK",
+        "ATK A9 Pro Max",
+        "ATK U2 Pro Max",
+        "DRAGONFLY F1 V2 PRO MAX",
+        "ATK A9 Ultra Max 2.0",
+        "ATK A9 Ultra Max 2.0 Tri-Mode",
+        "ATK F1 Ultra Max 2.0",
+        "ATK X1 Ultra Max 2.0",
+        "ATK U2 Ultra Max 2.0",
+        "ATK F1 PRO",
+        "ATK F1 PRO MAX",
+        "ATK X1 PRO",
+        "ATK X1 PRO MAX",
+        "ATK Z1 PRO",
+        "ATK Z1 PRO MAX",
+        "ATK U2 MINI",
+        "ATK U2 Ultra",
+        "ATK Y9 PRO MAX",
+        "MAD R MAJOR",
+        "MAD R MAJOR+",
+        "ATK F1 Ultimate",
+        "ATK X1 Ultra",
+        "ATK FIERCE X",
+        "ATK F1 Ultra",
+        "ATK X1 Ultimate",
+        "ATK F1 EXTREME",
+        "ATK Z1 Ultra",
+        "ATK F1 LEVIATAN",
+        "ATK U2 Ultimate",
+        "ATK X1 EXTREME",
+        "ATK A9 Ultra",
+        "ATK A9 NB ULTRA",
+        "ATK A9 Ultimate",
+        "ATK A9 Air",
+        "ATK Y9 Ultimate",
+        "ATK F1 Ultimate 2.0",
+        "ATK X1 Ultimate 2.0",
+        "ATK Duckbill Ultra",
+        "ATK Duckbill EXTREME",
+        "ATK ZERO EX",
+        "ATK X1 EXTREME 2.0",
+        "ATK X1 EXTREME GT",
+        "ATK F1 EXTREME 2.0",
+        "ATK F1 LEVIATAN 2.0",
+        "ATK U2 Mini 2.0",
+        "ATK Z1 Ultimate 2.0",
+        "ATK U2 Ultimate 2.0",
+        "ATK Ghost EXTREME",
+        "ATK Ghost Ultimate",
+        "ATK ZERO",
+        "ATK A9 Mini",
+        "ATK X EXTREME",
+        "Flow 7",
+        "ATK F1 V3 ULTIMATE",
+        "ATK / VXE Mouse 1K Dongle",
+        "ATK / VXE Mouse 4K Dongle",
+        "ATK / VXE MAD 1K Dongle",
+        "ATK / VXE VXE Mouse 1K Dongle",
+        "ATK / VXE Wireless mouse 1k dongle",
+        "ATK / VXE R1 NK",
+        "ATK / VXE NK Mouse Dongle",
+        "ATK / VXE ATK Mouse 1K Dongle",
+        "ATK / VXE ATK Mouse 8K Dongle",
+        "ATK / VXE Wireless mouse -8K NANO dongle",
+        "ATK / VXE Wireless mouse 4k dongle",
+        "ATK / VXE MAD 8K Dongle",
+        "ATK / VXE ATK 8K Dongle Light Version",
+        "ATK / VXE Wireless mouse 8k dongle",
+        "ATK / VXE Wireless mouse -8K TypeC dongle",
+        "ATK / VXE Wireless mouse-8K NANO dongle",
+        "ATK / VXE Wireless mouse 8k dongle-H",
+        "ATK / VXE Wireless mouse 8k dongle-L",
+        "ATK / VXE Wireless mouse 8k NANO dongle-L",
+        "ATK / VXE Wireless mouse -8K TOWER dongle",
+        "ATK / VXE Wireless mouse -1K TOWER dongle",
+        "ATK / VXE Flow 7",
+        "ATK / VXE Wireless mouse 8k NANO dongle-M",
+        "ATK / VXE Wireless mouse 8k dongle-M",
+        "ATK / VXE ATK Wireless Charging dongle"
+      ],
+      "connections": [
+        "wired",
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "vgn-eeprom-config",
+      "candidateRows": 2,
+      "usbIdentities": [
+        "3554:fb56",
+        "3554:fb57"
+      ],
+      "models": [
+        "VGN Dragonfly F2 Master"
+      ],
+      "connections": [
+        "receiver",
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "endgame-op1-config",
+      "candidateRows": 2,
+      "usbIdentities": [
+        "3367:1964",
+        "3367:1980"
+      ],
+      "models": [
+        "Endgame Gear OP1 8k",
+        "Endgame Gear XM2 8k v2"
+      ],
+      "connections": [
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "keychron-m6-config",
+      "candidateRows": 2,
+      "usbIdentities": [
+        "3434:d060",
+        "3434:d029"
+      ],
+      "models": [
+        "Keychron M6",
+        "Keychron M6 / Link-KM receiver candidate"
+      ],
+      "connections": [
+        "wired",
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "gwolves-htx-config",
+      "candidateRows": 1,
+      "usbIdentities": [
+        "33e4:5618"
+      ],
+      "models": [
+        "G-Wolves HTX Ultra wired"
+      ],
+      "connections": [
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "steelseries-rival3",
+      "candidateRows": 1,
+      "usbIdentities": [
+        "1038:1824"
+      ],
+      "models": [
+        "SteelSeries Rival 3"
+      ],
+      "connections": [
+        "wired"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "adapterId": "keychron-nape-pro",
+      "candidateRows": 2,
+      "usbIdentities": [
+        "3434:440",
+        "3434:d026"
+      ],
+      "models": [
+        "Keychron Nape Pro",
+        "Keychron Nape Pro receiver candidate"
+      ],
+      "connections": [
+        "wired",
+        "receiver"
+      ],
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "vendorId": 1133,
+      "productId": 49284,
+      "model": "Logitech G102 / G203 Prodigy",
+      "connection": "wired",
+      "adapterId": "logitech-hidpp20-wired",
+      "writeMode": "experimental-volatile",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 1133,
+      "productId": 49298,
+      "model": "Logitech G102 / G203 LIGHTSYNC",
+      "connection": "wired",
+      "adapterId": "logitech-hidpp20-wired",
+      "writeMode": "experimental-volatile",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 1133,
+      "productId": 49309,
+      "model": "Logitech G102 / G103 / G203",
+      "connection": "wired",
+      "adapterId": "logitech-hidpp20-wired",
+      "writeMode": "experimental-volatile",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14142,
+      "productId": 106,
+      "model": "CRDRAKO KO-ONE",
+      "connection": "wired",
+      "adapterId": "koone-wired-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14142,
+      "productId": 107,
+      "model": "CRDRAKO KO-ONE",
+      "connection": "receiver",
+      "adapterId": "koone-receiver-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22024,
+      "model": "G-Wolves HTX Ultra 8K",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22039,
+      "model": "G-Wolves HTX Ultra 8K",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14142,
+      "productId": 28,
+      "model": "LAMZU Maya X",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14142,
+      "productId": 29,
+      "model": "LAMZU Maya X",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14142,
+      "productId": 30,
+      "model": "LAMZU Maya X",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 5,
+      "model": "LAMZU TACHI",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 11,
+      "model": "LAMZU TACHI",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 12,
+      "model": "LAMZU TACHI",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 9,
+      "model": "LAMZU INCA 8K",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 15,
+      "model": "LAMZU INCA 8K",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 16,
+      "model": "LAMZU INCA 8K",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 17,
+      "model": "LAMZU Maya",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 19,
+      "model": "LAMZU Maya",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 21,
+      "model": "LAMZU Maya",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 7,
+      "model": "LAMZU PARO",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 13,
+      "model": "LAMZU PARO",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 14,
+      "model": "LAMZU PARO",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 23,
+      "model": "LAMZU THORN",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 25,
+      "model": "LAMZU THORN",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 27,
+      "model": "LAMZU THORN",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 33,
+      "model": "LAMZU THORN V2",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 35,
+      "model": "LAMZU THORN V2",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 28,
+      "model": "LAMZU Tachi Lite",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 30,
+      "model": "LAMZU Tachi Lite",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 31,
+      "model": "LAMZU MayaX V2",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14142,
+      "productId": 22,
+      "model": "LAMZU MayaX V2",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 37,
+      "model": "LAMZU Atlantis OG Champion",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 39,
+      "model": "LAMZU Atlantis OG Champion",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 40,
+      "model": "LAMZU Atlantis Mini",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 43,
+      "model": "LAMZU Atlantis Mini",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14256,
+      "productId": 42,
+      "model": "LAMZU Atlantis Mini",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43111,
+      "model": "WLMOUSE BEAST MIAO",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43110,
+      "model": "WLMOUSE BEAST MIAO",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43123,
+      "model": "WLMOUSE STRIDER",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43122,
+      "model": "WLMOUSE STRIDER",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43125,
+      "model": "WLMOUSE YING",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43124,
+      "model": "WLMOUSE YING",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43129,
+      "model": "WLMOUSE SWORD X",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43128,
+      "model": "WLMOUSE SWORD X",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43142,
+      "model": "WLMOUSE BEAST MINI",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43141,
+      "model": "WLMOUSE BEAST MINI",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43113,
+      "model": "WLMOUSE BEAST MINI PRO",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43112,
+      "model": "WLMOUSE BEAST MINI PRO",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43137,
+      "model": "WLMOUSE BEAST MAX",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43136,
+      "model": "WLMOUSE BEAST MAX",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43140,
+      "model": "WLMOUSE BEAST X",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43139,
+      "model": "WLMOUSE BEAST X",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43121,
+      "model": "WLMOUSE BEAST X PRO",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43120,
+      "model": "WLMOUSE BEAST X PRO",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43105,
+      "model": "WLMOUSE BEAST G",
+      "connection": "wired",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13991,
+      "productId": 43104,
+      "model": "WLMOUSE BEAST G",
+      "connection": "receiver",
+      "adapterId": "compx-page-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13853,
+      "productId": 256,
+      "model": "Finalmouse ULX",
+      "connection": "receiver",
+      "adapterId": "finalmouse-xpanel-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13853,
+      "productId": 768,
+      "model": "Finalmouse SLX",
+      "connection": "receiver",
+      "adapterId": "finalmouse-xpanel-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13853,
+      "productId": 769,
+      "model": "Finalmouse SLX",
+      "connection": "receiver",
+      "adapterId": "finalmouse-xpanel-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13853,
+      "productId": 784,
+      "model": "Finalmouse SLX",
+      "connection": "wired",
+      "adapterId": "finalmouse-xpanel-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13853,
+      "productId": 785,
+      "model": "Finalmouse SLX",
+      "connection": "wired",
+      "adapterId": "finalmouse-xpanel-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 5426,
+      "productId": 229,
+      "model": "Razer Viper V4 Pro",
+      "connection": "wired",
+      "adapterId": "razer-viper-v4-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling",
+        "read-battery"
+      ]
+    },
+    {
+      "vendorId": 5426,
+      "productId": 230,
+      "model": "Razer Viper V4 Pro",
+      "connection": "receiver",
+      "adapterId": "razer-viper-v4-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling",
+        "read-battery"
+      ]
+    },
+    {
+      "vendorId": 14096,
+      "productId": 22018,
+      "model": "Pulsar eS Xlite",
+      "connection": "receiver",
+      "adapterId": "pulsar-vmouse-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14096,
+      "productId": 38404,
+      "model": "Pulsar eS Xlite",
+      "connection": "wired",
+      "adapterId": "pulsar-vmouse-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44561,
+      "model": "Ninjutso Sora V2",
+      "connection": "wired",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44562,
+      "model": "Ninjutso Sora V2",
+      "connection": "wired",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44563,
+      "model": "Ninjutso Sora V2",
+      "connection": "wired",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44564,
+      "model": "Ninjutso Sora V2",
+      "connection": "wired",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44565,
+      "model": "Ninjutso Sora V2",
+      "connection": "wired",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44566,
+      "model": "Ninjutso Sora V2",
+      "connection": "wired",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44572,
+      "model": "Ninjutso Sora V2 receiver",
+      "connection": "receiver",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44684,
+      "model": "Ninjutso Sora V2 receiver",
+      "connection": "receiver",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44682,
+      "model": "Ninjutso Sora V2 receiver",
+      "connection": "receiver",
+      "adapterId": "ninjutso-sora-v2",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62722,
+      "model": "ATK Dragonfly F1 PRO",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62726,
+      "model": "ATK / VXE shared mouse identity",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62730,
+      "model": "ATK / VXE shared mouse identity",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4159,
+      "model": "MAD R",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4171,
+      "model": "MAD R +",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4414,
+      "model": "ATK X1 Lite",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4358,
+      "model": "ATK X1 S NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4373,
+      "model": "ATK A9 Plus NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4365,
+      "model": "ATK U2 Plus NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4443,
+      "model": "ATK Y9 Plus NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4426,
+      "model": "DRAGONFLY F1 V2 Plus NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4375,
+      "model": "ATK A9 Pro Max",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4440,
+      "model": "ATK U2 Pro Max",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4523,
+      "model": "DRAGONFLY F1 V2 PRO MAX",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4573,
+      "model": "ATK A9 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4594,
+      "model": "ATK A9 Ultra Max 2.0 Tri-Mode",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4589,
+      "model": "ATK F1 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4588,
+      "model": "ATK X1 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4599,
+      "model": "ATK U2 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4116,
+      "model": "ATK F1 PRO",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4117,
+      "model": "ATK F1 PRO MAX",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4118,
+      "model": "ATK X1 PRO",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4119,
+      "model": "ATK X1 PRO MAX",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4120,
+      "model": "ATK Z1 PRO",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4121,
+      "model": "ATK Z1 PRO MAX",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4230,
+      "model": "ATK U2 MINI",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4268,
+      "model": "ATK U2 Ultra",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4349,
+      "model": "ATK Y9 PRO MAX",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4158,
+      "model": "MAD R MAJOR",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4172,
+      "model": "MAD R MAJOR+",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4863,
+      "model": "ATK X1 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4142,
+      "model": "ATK F1 Ultimate",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4143,
+      "model": "ATK X1 Ultra",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4144,
+      "model": "ATK FIERCE X",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4156,
+      "model": "ATK F1 Ultra",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4157,
+      "model": "ATK X1 Ultimate",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4165,
+      "model": "ATK F1 EXTREME",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4170,
+      "model": "ATK Z1 Ultra",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4187,
+      "model": "ATK F1 LEVIATAN",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4231,
+      "model": "ATK U2 Ultimate",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4329,
+      "model": "ATK X1 EXTREME",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4377,
+      "model": "ATK A9 Ultra",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4595,
+      "model": "ATK A9 NB ULTRA",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4534,
+      "model": "ATK A9 Ultimate",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4618,
+      "model": "ATK A9 Air",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4559,
+      "model": "ATK Y9 Ultimate",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4580,
+      "model": "ATK F1 Ultimate 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4583,
+      "model": "ATK X1 Ultimate 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4518,
+      "model": "ATK Duckbill Ultra",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4656,
+      "model": "ATK Duckbill EXTREME",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4556,
+      "model": "ATK ZERO EX",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4581,
+      "model": "ATK X1 EXTREME 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4619,
+      "model": "ATK X1 EXTREME GT",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4579,
+      "model": "ATK F1 EXTREME 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4592,
+      "model": "ATK F1 LEVIATAN 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4598,
+      "model": "ATK U2 Mini 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4609,
+      "model": "ATK Z1 Ultimate 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4597,
+      "model": "ATK U2 Ultimate 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4621,
+      "model": "ATK Ghost EXTREME",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4622,
+      "model": "ATK Ghost Ultimate",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4686,
+      "model": "ATK ZERO",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4694,
+      "model": "ATK A9 Mini",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4710,
+      "model": "ATK X EXTREME",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4724,
+      "model": "ATK X1 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4718,
+      "model": "ATK F1 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4720,
+      "model": "ATK A9 Ultra Max 2.0 Tri-Mode",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4719,
+      "model": "ATK A9 Ultra Max 2.0",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4716,
+      "model": "ATK U2 Plus NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4698,
+      "model": "ATK A9 Mini",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4717,
+      "model": "ATK U2 Pro Max",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4823,
+      "model": "Flow 7",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4858,
+      "model": "ATK F1 V3 ULTIMATE",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4907,
+      "model": "MAD R",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4890,
+      "model": "ATK X1 S NK",
+      "connection": "wired",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62723,
+      "model": "ATK / VXE Mouse 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62725,
+      "model": "ATK / VXE Mouse 4K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62731,
+      "model": "ATK / VXE Mouse 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62858,
+      "model": "ATK / VXE Mouse 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62861,
+      "model": "ATK / VXE Mouse 4K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62862,
+      "model": "ATK / VXE Mouse 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4173,
+      "model": "ATK / VXE MAD 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 64274,
+      "model": "ATK / VXE VXE Mouse 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4229,
+      "model": "ATK / VXE Wireless mouse 1k dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4199,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4200,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4201,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4202,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4297,
+      "model": "ATK / VXE NK Mouse Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4298,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4299,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4300,
+      "model": "ATK / VXE R1 NK",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4122,
+      "model": "ATK / VXE ATK Mouse 1K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4123,
+      "model": "ATK / VXE ATK Mouse 8K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4378,
+      "model": "ATK / VXE Wireless mouse -8K NANO dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4379,
+      "model": "ATK / VXE Wireless mouse -8K NANO dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4519,
+      "model": "ATK / VXE ATK Mouse 8K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4521,
+      "model": "ATK / VXE Wireless mouse 4k dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4160,
+      "model": "ATK / VXE MAD 8K Dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4145,
+      "model": "ATK / VXE ATK 8K Dongle Light Version",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4441,
+      "model": "ATK / VXE ATK 8K Dongle Light Version",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4446,
+      "model": "ATK / VXE Wireless mouse 8k dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4552,
+      "model": "ATK / VXE Wireless mouse -8K TypeC dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4558,
+      "model": "ATK / VXE Wireless mouse-8K NANO dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4557,
+      "model": "ATK / VXE Wireless mouse -8K TypeC dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4568,
+      "model": "ATK / VXE Wireless mouse 8k dongle-H",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4569,
+      "model": "ATK / VXE Wireless mouse 8k dongle-L",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4728,
+      "model": "ATK / VXE Wireless mouse 8k dongle-L",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4606,
+      "model": "ATK / VXE Wireless mouse 8k NANO dongle-L",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4730,
+      "model": "ATK / VXE Wireless mouse 8k NANO dongle-L",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4605,
+      "model": "ATK / VXE Wireless mouse 8k NANO dongle-L",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4729,
+      "model": "ATK / VXE Wireless mouse 8k NANO dongle-L",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4596,
+      "model": "ATK / VXE Wireless mouse -8K TOWER dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4678,
+      "model": "ATK / VXE Wireless mouse -1K TOWER dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4812,
+      "model": "ATK / VXE Wireless mouse 8k dongle-H",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4531,
+      "model": "ATK / VXE Flow 7",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4841,
+      "model": "ATK / VXE Wireless mouse 8k NANO dongle-M",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4867,
+      "model": "ATK / VXE Wireless mouse 8k dongle-M",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4826,
+      "model": "ATK / VXE ATK Wireless Charging dongle",
+      "connection": "receiver",
+      "adapterId": "atk-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 64342,
+      "model": "VGN Dragonfly F2 Master",
+      "connection": "receiver",
+      "adapterId": "vgn-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13652,
+      "productId": 64343,
+      "model": "VGN Dragonfly F2 Master",
+      "connection": "wired",
+      "adapterId": "vgn-eeprom-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13159,
+      "productId": 6500,
+      "model": "Endgame Gear OP1 8k",
+      "connection": "wired",
+      "adapterId": "endgame-op1-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13159,
+      "productId": 6528,
+      "model": "Endgame Gear XM2 8k v2",
+      "connection": "wired",
+      "adapterId": "endgame-op1-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53344,
+      "model": "Keychron M6",
+      "connection": "wired",
+      "adapterId": "keychron-m6-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53289,
+      "model": "Keychron M6 / Link-KM receiver candidate",
+      "connection": "receiver",
+      "adapterId": "keychron-m6-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-battery",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22040,
+      "model": "G-Wolves HTX Ultra wired",
+      "connection": "wired",
+      "adapterId": "gwolves-htx-config",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6180,
+      "model": "SteelSeries Rival 3",
+      "connection": "wired",
+      "adapterId": "steelseries-rival3",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13364,
+      "productId": 1088,
+      "model": "Keychron Nape Pro",
+      "connection": "wired",
+      "adapterId": "keychron-nape-pro",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53286,
+      "model": "Keychron Nape Pro receiver candidate",
+      "connection": "receiver",
+      "adapterId": "keychron-nape-pro",
+      "writeMode": "experimental-device",
+      "hardwareVerified": false,
+      "features": [
+        "read-dpi",
+        "read-polling",
+        "read-firmware",
+        "write-dpi",
+        "write-polling"
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "4e8e2a2fdd897495c16dbae460b2031d59d971edff79e3888c05024503f613cc"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "sha256": "93d5e818f61f47f8628376d1e6ca7886034c65092d8e0ee01585a7ba6a32b222"
+    }
+  ]
+}

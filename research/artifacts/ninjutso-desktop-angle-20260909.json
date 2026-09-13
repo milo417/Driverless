@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-09",
+  "provenance": {
+    "officialDownloadPage": "https://ninjutso.com/pages/download",
+    "officialLinkedDownload": "https://drive.google.com/file/d/1zICU2B6rccIQnEXSCI6smF2XjX-iY_t2/view?usp=sharing",
+    "downloadedFilename": "ninjaforce-1.0.8-setup.exe",
+    "byteLength": 166662958,
+    "sha256": "a5f43d784f6053df40004590a52e1da2872d74a918d39d9bd02964015d7397c4",
+    "packageVersion": "1.0.8",
+    "extraction": "NSIS app-64.7z -> resources/app.asar -> passive ASAR JSON-header slicing",
+    "asarSha256": "915b33d1f90024573f8ef278e8073525ae72b6dcae16d9b134caf842215e056d"
+  },
+  "files": [
+    {
+      "pathInAsar": "out/renderer/assets/createSoraV2-DL6g5ddD.js",
+      "byteLength": 27146,
+      "sha256": "a04312a6c3e45d6dfdea26abaf1e8e01096965175f5c87adb857af516ae7f116",
+      "spans": [
+        {
+          "fact": "Exact four 3950 USB endpoint IDs.",
+          "startByte": 8822,
+          "endByteExclusive": 8962,
+          "sha256": "7e15aa4e3ab1df7e3d58a561cd060e747a941ab864af2c60418291b5de4a04c5",
+          "line": 305
+        },
+        {
+          "fact": "3950 branch selected from device USB PID.",
+          "startByte": 15909,
+          "endByteExclusive": 16049,
+          "sha256": "1b7a247cdedd041fd2a0456327593475a37c9dc8235351e85c471f04607f3c29",
+          "line": 535
+        },
+        {
+          "fact": "Command 45 writes signed degree through Uint8Array; profile preserved.",
+          "startByte": 12671,
+          "endByteExclusive": 12903,
+          "sha256": "71909058b82a63ed8166d84a71f7f00b413e22796a378cddf4883b2d2ae62a7a",
+          "line": 436
+        },
+        {
+          "fact": "Independent desktop getter explicitly sign-extends configuration body byte 26.",
+          "startByte": 20116,
+          "endByteExclusive": 20256,
+          "sha256": "ddfac79edc7aa0857d9ed2a522c0787fe39cb45e68f0deb95598009e6322096c",
+          "line": 652
+        },
+        {
+          "fact": "SystemMode remains ambiguous: this source writes true 2 / false 1.",
+          "startByte": 11606,
+          "endByteExclusive": 11856,
+          "sha256": "9b086f08c22677b6a2f0f6923b2925d1b0632dae682178e5f8818c7a5a76caf7",
+          "line": 396
+        },
+        {
+          "fact": "This source still reads code 1 as true; no runtime promotion for SystemMode.",
+          "startByte": 19833,
+          "endByteExclusive": 19973,
+          "sha256": "134cbe15e8b48449bdfac5214dbad74ad170ce00178598f40bd67c2155ab5bc1",
+          "line": 645
+        }
+      ]
+    },
+    {
+      "pathInAsar": "out/renderer/assets/per-oRFOUQm_.js",
+      "byteLength": 32248,
+      "sha256": "fc09ead45caba5834deec0f89a0df2d58825411e018bbc83d09592e0e9660d75",
+      "spans": [
+        {
+          "fact": "Angle UI lower and upper degree bounds.",
+          "startByte": 23511,
+          "endByteExclusive": 23651,
+          "sha256": "2a7ca7f09dbb623b780bcc5e39bb9955bff0275cbbe96360f185486f408aa258",
+          "line": 514
+        },
+        {
+          "fact": "Angle UI invokes source setter.",
+          "startByte": 9793,
+          "endByteExclusive": 9933,
+          "sha256": "2209c20f57352e25d3800e7fcaf401461421210c64e4c8dccc96130f67569f86",
+          "line": 210
+        }
+      ]
+    }
+  ],
+  "angleContract": {
+    "vendorId": 6421,
+    "endpointProductIds": [
+      44564,
+      44565,
+      44566,
+      44682
+    ],
+    "rawConfigurationOffset": 35,
+    "bodyOffset": 26,
+    "encoding": "signed8 two's complement",
+    "min": -30,
+    "max": 30,
+    "step": 1,
+    "set": {
+      "reportId": 5,
+      "payloadBytes": 31,
+      "prefix": [
+        "45",
+        "0",
+        "0",
+        "1",
+        "0",
+        "profile",
+        "22",
+        "0",
+        "degrees & 255"
+      ]
+    },
+    "unknownValuePolicy": "Hide angleTuning, retain raw byte in full snapshot and compare on every unrelated SET. Older endpoint branches remain uninterpreted.",
+    "newGetCommands": 0,
+    "newUsbCandidates": 0
+  },
+  "systemMode": "Not implemented: independent official desktop source repeats SET true=2,false=1 versus GET code1=true. Another authoritative source or hardware observations are still needed to resolve the contract.",
+  "verification": {
+    "hardwareVerified": false,
+    "vendorCodeExecuted": false,
+    "syntheticSuite": "tests/hid-ninjutso.test.mjs",
+    "suitePassCount": 93
+  }
+}

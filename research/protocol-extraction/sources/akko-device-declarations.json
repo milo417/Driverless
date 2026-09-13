@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "status": "official-source-declarations-only",
+  "devices": [
+    {
+      "sourceFile": "M0006-8762_3395-CH7dXlsF.js",
+      "url": "https://driver.akkogear.com/assets/M0006-8762_3395-CH7dXlsF.js",
+      "sha256": "ffa9f45d6b3de9338ded6fa6645da1eba375d29d571100a10ded8319f101eec9",
+      "models": [
+        {
+          "vendorId": 14574,
+          "productId": 16,
+          "cid": 3,
+          "connectionType": 1,
+          "byteOffset": 177
+        },
+        {
+          "vendorId": 14574,
+          "productId": 17,
+          "cid": 3,
+          "connectionType": 2,
+          "byteOffset": 219
+        }
+      ],
+      "declaredCapabilities": {
+        "profileTotalNumber": 1,
+        "profileSize": 128,
+        "matrixSize": 33,
+        "dpigear": 8,
+        "dpigearMax": 42000,
+        "dpigearMin": 50,
+        "dpigearStep": 50,
+        "macroMaxLenght": 128
+      },
+      "hardwareVerified": false
+    },
+    {
+      "sourceFile": "M0016-8762-V9Max-C2niXDzi.js",
+      "url": "https://driver.akkogear.com/assets/M0016-8762-V9Max-C2niXDzi.js",
+      "sha256": "3394a17111e28c9cb4231ccd3260143879f79c3b643c86369969e216d744458a",
+      "models": [
+        {
+          "vendorId": 14574,
+          "productId": 35,
+          "cid": 5,
+          "connectionType": 1,
+          "byteOffset": 175
+        },
+        {
+          "vendorId": 14574,
+          "productId": 36,
+          "cid": 5,
+          "connectionType": 2,
+          "byteOffset": 217
+        }
+      ],
+      "declaredCapabilities": {
+        "profileTotalNumber": 1,
+        "profileSize": 128,
+        "matrixSize": 33,
+        "dpigear": 8,
+        "dpigearMax": 42000,
+        "dpigearMin": 50,
+        "dpigearStep": 50,
+        "macroMaxLenght": 128
+      },
+      "hardwareVerified": false
+    },
+    {
+      "sourceFile": "M54L-3950-V9Ultra-D8sDJFxE.js",
+      "url": "https://driver.akkogear.com/assets/M54L-3950-V9Ultra-D8sDJFxE.js",
+      "sha256": "2879270a625cfa4ea913cc2dce7c17b62440708422fb530af9914f480e2759c9",
+      "models": [
+        {
+          "vendorId": 14574,
+          "productId": 13,
+          "cid": 0,
+          "connectionType": 1,
+          "byteOffset": 176
+        },
+        {
+          "vendorId": 14574,
+          "productId": 15,
+          "cid": 0,
+          "connectionType": 2,
+          "byteOffset": 218
+        }
+      ],
+      "declaredCapabilities": {
+        "profileTotalNumber": 1,
+        "profileSize": 128,
+        "matrixSize": 33,
+        "dpigear": 8,
+        "dpigearMax": 42000,
+        "dpigearMin": 50,
+        "dpigearStep": 50,
+        "macroMaxLenght": 128
+      },
+      "hardwareVerified": false
+    },
+    {
+      "sourceFile": "M54L15-mouse-yTG1DFsb.js",
+      "url": "https://driver.akkogear.com/assets/M54L15-mouse-yTG1DFsb.js",
+      "sha256": "85df8417b1d0f5c62f370aa951be74523f6ea0991b799ea8eca533c56cbedb5d",
+      "models": [
+        {
+          "vendorId": 14574,
+          "productId": 13,
+          "cid": 4,
+          "connectionType": 1,
+          "byteOffset": 178
+        },
+        {
+          "vendorId": 14574,
+          "productId": 15,
+          "cid": 4,
+          "connectionType": 2,
+          "byteOffset": 220
+        }
+      ],
+      "declaredCapabilities": {
+        "profileTotalNumber": 1,
+        "profileSize": 128,
+        "matrixSize": 33,
+        "dpigear": 8,
+        "dpigearMax": 42000,
+        "dpigearMin": 50,
+        "dpigearStep": 50,
+        "macroMaxLenght": 128
+      },
+      "hardwareVerified": false
+    }
+  ]
+}

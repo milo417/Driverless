@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-07",
+  "vendor": "Razer",
+  "adapterId": "razer-viper-v4-readonly",
+  "evidenceLevel": "source-reviewed-synthetic-tested",
+  "hardwareVerified": false,
+  "identityVerified": false,
+  "writeEnabled": false,
+  "runtimeReadEnabled": true,
+  "devices": [
+    {"model": "Razer Viper V4 Pro", "vendorId": 5426, "productId": 229, "connection": "wired"},
+    {"model": "Razer Viper V4 Pro", "vendorId": 5426, "productId": 230, "connection": "receiver"}
+  ],
+  "descriptor": {
+    "hex": "050c0901a1010600ff0902150025017508955ab102c0",
+    "topLevelUsagePage": 12,
+    "topLevelUsage": 1,
+    "featureReportId": 0,
+    "featureReportBytes": 90,
+    "featureItemUsageHex": "ff000002",
+    "evidence": ["https://github.com/openrazer/openrazer/issues/2760", "wireless enumeration PCAP packet 44"]
+  },
+  "reads": [
+    {"operation": "dpi-stages", "commandClass": 4, "commandId": 134, "payloadBytes": 80},
+    {"operation": "polling-rate", "commandClass": 0, "commandId": 192, "payloadBytes": 2},
+    {"operation": "battery", "commandClass": 7, "commandId": 128, "payloadBytes": 2},
+    {"operation": "charging", "commandClass": 7, "commandId": 132, "payloadBytes": 2}
+  ],
+  "downloads": [
+    {"url": "https://synapse.razer.com/dashboard/", "kind": "official-web-html", "bytes": 5061, "sha256": "de019590a1c54efd34a9bce42e657f7be0fbb8aa456a847137dd521e414c7bd7", "downloaded": true, "executed": false, "redistributed": false},
+    {"url": "https://synapse.razer.com/dashboard/entry-main.js", "kind": "official-web-javascript", "bytes": 5630, "sha256": "153eb3d51f09f496b462ad3c831da00826994a1d85a66955300f51f23b7310b3", "downloaded": true, "executed": false, "redistributed": false},
+    {"url": "https://synapse.razer.com/dashboard/chunks/comp-AddDeviceTile.tsx-BC42gb90.js", "kind": "official-web-javascript", "bytes": 38011, "sha256": "d90dc41628df2a4455dbe97b69b8620524469bd88e62710adb5137c826908cad", "downloaded": true, "executed": false, "redistributed": false},
+    {"url": "https://synapse.razer.com/dashboard/AvailableDevices.json", "kind": "official-device-catalog", "bytes": 1076, "sha256": "6f7269df62668f5e9921004fce3470e69f8122898dc158cec6bd4204fcd0cd6f", "downloaded": true, "executed": false, "redistributed": false},
+    {"url": "https://synapse.razer.com/products/229/manifest.json", "kind": "official-product-manifest", "bytes": 9746, "sha256": "65ea205bdfaaf05317efc23cb032576684b099a94dc2427d4b738e27f6177ee5", "downloaded": true, "executed": false, "redistributed": false},
+    {"url": "https://app-assets.razer.com/files/synapse/devices/190/1.0.0.0/PID00beDrv_v24.0.0.50_Beta_r20231106.exe", "kind": "official-native-driver-installer", "bytes": 1114424, "sha256": "385fe8f960dacb9031af1c707a27f95871a51c72f29740b3730d10edc54aa1d2", "downloaded": true, "executed": false, "redistributed": false, "manifestHashMatched": true, "authenticodeVerified": false, "staticFormat": "PE32 x86 Nullsoft installer", "payloadUnpacked": false},
+    {"url": "https://github.com/user-attachments/files/29881488/viper-v4-pro-openrazer-2760-2026-07-10.zip", "kind": "public-device-control-captures", "bytes": 36975, "sha256": "746a881e02604cab1145ca6cbe1c7165720a102cb7bd62aad17b867dd9fc3411", "downloaded": true, "executed": false, "redistributed": false, "matchedInternalFileHashes": 14}
+  ],
+  "captureValidation": {
+    "source": "https://github.com/openrazer/openrazer/issues/2760#issuecomment-4933462400",
+    "captureFirmware": "1.1.1.0",
+    "captureSoftware": "Synapse 4.0.662",
+    "pcapScenarios": 7,
+    "decodedReports": 695,
+    "validChecksums": 695,
+    "reportsByScenario": {"wired-dpi-stages": 60, "wired-polling": 48, "wired-power": 42, "wireless-config": 59, "wireless-dongle-indicators": 19, "wireless-enumeration": 278, "wireless-reconnect": 189},
+    "originalCaptureBytesIncluded": false,
+    "unitIdentifiersIncluded": false
+  },
+  "sourceReference": {"repository": "https://github.com/openrazer/openrazer", "commit": "6820f9da169d354bc7e6e93a0aa8683a6bb75792", "license": "GPL-2.0-or-later", "implementationCopied": false},
+  "validation": {"command": "node --test tests/hid-razer.test.mjs", "passed": 18, "physicalHardwareTested": false},
+  "limitations": ["No settings writes or pairing", "No runtime firmware or profile query", "Only the captured single Consumer collection and vendor feature item are accepted", "Other Razer models and report formats remain unsupported", "Browser and OS device permissions are required"]
+}

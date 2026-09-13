@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-09-09T14:22:40.840995+00:00",
+  "analysisAuthor": "Codex root direct static analysis",
+  "method": "Own byte-level investigation without reverse-engineering skill workflow. Fable independent answer has not been read. Earlier team navigation addresses were known; novel analysis followed the built-in macro decoder directly.",
+  "source": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/LGHUB/lghub_agent.exe",
+    "bytes": 89707672,
+    "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2"
+  },
+  "defaultConfiguration": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/prox2-unpacked/default_configurations.json",
+    "sha256": "3f7ca9e97c55910f7ff595c81d21bc0cb0ba2b457589d0380acdfe6ec09a1f04"
+  },
+  "functions": [
+    {
+      "va": "0x141493860",
+      "endVa": "0x141493d0f",
+      "fileOffset": 21572704,
+      "byteLength": 1199,
+      "sha256": "78d6d0a60565624529870a4be5a204b730adfe603efc74fb6024b8818dbbe0fa"
+    },
+    {
+      "va": "0x141493d20",
+      "endVa": "0x141493fa4",
+      "fileOffset": 21573920,
+      "byteLength": 644,
+      "sha256": "05cb96938584175c5102464eccaa3628e45d03f542481342d625a462ba65c97f"
+    },
+    {
+      "va": "0x1411d1870",
+      "endVa": "0x1411d19f7",
+      "fileOffset": 18680944,
+      "byteLength": 391,
+      "sha256": "b6894de871d188399db600a152042947b51a5fa3bf50e3664811dccebbca7d7b"
+    },
+    {
+      "va": "0x1411d0000",
+      "endVa": "0x1411d10f0",
+      "fileOffset": 18674688,
+      "byteLength": 4336,
+      "sha256": "da9129017da7bbd9097501c8301bc1d1fb7e5c15240bdaaa13b6202a1c1b558e"
+    },
+    {
+      "va": "0x1411d1bb0",
+      "endVa": "0x1411d1bce",
+      "fileOffset": 18681776,
+      "byteLength": 30,
+      "sha256": "f2079a67ed23c3d51e19f441db173964f76a9601cf657771e74fc8c501d62317"
+    },
+    {
+      "va": "0x142657ea0",
+      "endVa": "0x142657ec8",
+      "fileOffset": 40202912,
+      "byteLength": 40,
+      "sha256": "570224f62c63030432e28254734786dbf384282933c2394151a516f01a41cc23"
+    },
+    {
+      "va": "0x142657f40",
+      "endVa": "0x142657f5a",
+      "fileOffset": 40203072,
+      "byteLength": 26,
+      "sha256": "df226874e0a2ca7ed01287910a6ce7576bac30984391f8e98bcedec000ec7a36"
+    },
+    {
+      "va": "0x142657f60",
+      "endVa": "0x1426580a9",
+      "fileOffset": 40203104,
+      "byteLength": 329,
+      "sha256": "cad5cf8fcb8ed295ab6f9cf9970ceea87cbbe764d0bc5524bfde60eef27de9cb"
+    },
+    {
+      "va": "0x140eff0e0",
+      "endVa": "0x140eff150",
+      "fileOffset": 15721696,
+      "byteLength": 112,
+      "sha256": "5882703a2eb7fb7e2e31adf72d4fe3541729a676cf8f5b855fce56eb942d9075"
+    }
+  ],
+  "spans": [
+    {
+      "id": "UUID-byte-reader",
+      "va": "0x142657f40",
+      "fileOffset": 40203072,
+      "byteLength": 20,
+      "sha256": "06123b700828038975c5a7ab128e88a9a3fe78145f4dd7901dad9ebf86bac7e8"
+    },
+    {
+      "id": "UUID-hex-parser",
+      "va": "0x142657f60",
+      "fileOffset": 40203104,
+      "byteLength": 259,
+      "sha256": "25e48c25084a88709e018e46c85c8041f88d69fc1d26211412b90cf5fdad5575"
+    },
+    {
+      "id": "macro-kind-from-byte-10",
+      "va": "0x1411d0219",
+      "fileOffset": 18675225,
+      "byteLength": 90,
+      "sha256": "95f339bb3436faa36ce58effb574c26ee795ad228e4edfac605f4f6dcf69a7bc"
+    },
+    {
+      "id": "mouse-event-kind-and-button",
+      "va": "0x1411d078f",
+      "fileOffset": 18676623,
+      "byteLength": 92,
+      "sha256": "b1a13e0b1aaba523dae4c4ebdef1a67f3447e81f1b8165dc19ec6a52965a6687"
+    },
+    {
+      "id": "button-label-branches",
+      "va": "0x1411d07eb",
+      "fileOffset": 18676715,
+      "byteLength": 289,
+      "sha256": "362a38bccbb36114d03728b514db00a38606d414706e0f62b0f6b1595fd7a839"
+    },
+    {
+      "id": "mapping-decodes-builtin-mouse",
+      "va": "0x141493a46",
+      "fileOffset": 21573190,
+      "byteLength": 127,
+      "sha256": "d5967dfdee99eb7e9176d1c389d4509a46ee87efc12735a744dddf8d3a0d7920"
+    },
+    {
+      "id": "mapping-starts-identity",
+      "va": "0x1414938e8",
+      "fileOffset": 21572840,
+      "byteLength": 53,
+      "sha256": "189d7ce10f8500b4438762ddb752267895486f5ea5ce10b2ed7052c7e07c336e"
+    },
+    {
+      "id": "table-write-only-if-different",
+      "va": "0x141493be5",
+      "fileOffset": 21573605,
+      "byteLength": 105,
+      "sha256": "3f8e7941cd21345b81ab0518c0d479abdc564c4e519c3abc2f241e163eb241c9"
+    }
+  ],
+  "mouseButtonLabels": [
+    {
+      "code": 1,
+      "branchVa": "0x1411d08fb",
+      "labelVa": "0x143854068",
+      "fileOffset": 59060328,
+      "label": "Primary Click",
+      "sha256": "6a2d3c409e371a03217bd8f824ae3f65659c1174a0b7054725ba4fbe9a7061f3"
+    },
+    {
+      "code": 2,
+      "branchVa": "0x1411d08f2",
+      "labelVa": "0x143854078",
+      "fileOffset": 59060344,
+      "label": "Secondary Click",
+      "sha256": "cf9b3ecbe8acb0403270fca124ff4f801732b0a235dc39bf00aaa7d42c386771"
+    },
+    {
+      "code": 3,
+      "branchVa": "0x1411d08e9",
+      "labelVa": "0x143854088",
+      "fileOffset": 59060360,
+      "label": "Middle Click",
+      "sha256": "3fd256357792ad9f103cca45ad9350e9788c0612a7836c58b943a831d5390fb7"
+    },
+    {
+      "code": 4,
+      "branchVa": "0x1411d08e0",
+      "labelVa": "0x143854098",
+      "fileOffset": 59060376,
+      "label": "Back",
+      "sha256": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769"
+    },
+    {
+      "code": 5,
+      "branchVa": "0x1411d08d7",
+      "labelVa": "0x1438540a0",
+      "fileOffset": 59060384,
+      "label": "Forward",
+      "sha256": "f1c65e14817efef2b77973a4f63446a7d462cd2636bbe721207107b7d126a001"
+    }
+  ],
+  "decodedDefaultAssignments": [
+    {
+      "inputId": 1,
+      "macroId": "0f82f693-5b78-4cf5-867e-020100000000",
+      "decodedTypeByte": 2,
+      "decodedButtonByte": 1,
+      "nativeLabel": "Primary Click"
+    },
+    {
+      "inputId": 2,
+      "macroId": "0f82f693-5b78-4cf5-867e-020200000000",
+      "decodedTypeByte": 2,
+      "decodedButtonByte": 2,
+      "nativeLabel": "Secondary Click"
+    },
+    {
+      "inputId": 3,
+      "macroId": "0f82f693-5b78-4cf5-867e-020300000000",
+      "decodedTypeByte": 2,
+      "decodedButtonByte": 3,
+      "nativeLabel": "Middle Click"
+    },
+    {
+      "inputId": 4,
+      "macroId": "0f82f693-5b78-4cf5-867e-020400000000",
+      "decodedTypeByte": 2,
+      "decodedButtonByte": 4,
+      "nativeLabel": "Back"
+    },
+    {
+      "inputId": 5,
+      "macroId": "0f82f693-5b78-4cf5-867e-020500000000",
+      "decodedTypeByte": 2,
+      "decodedButtonByte": 5,
+      "nativeLabel": "Forward"
+    }
+  ],
+  "conclusions": [
+    {
+      "claim": "Some macro IDs encode built-in mouse-button actions instead of identifying a stored multi-event macro.",
+      "evidence": "UUID parser preserves hex-pair order, byte 10 dispatches case 2 to mouse branch, byte 11 becomes event field and selects explicit native mouse labels."
+    },
+    {
+      "claim": "The native mapping builder can place a built-in mouse-button code directly into the device mapping vector.",
+      "evidence": "141493a46 calls built-in ID predicate and 1411d0000 decoder; event oneof 0x20 and kind 6 allow its button byte into table[inputId-1]; other parsed actions take the zero path. Macro-kind names are grounded by label strings and generated accessor writes, not inferred from UUID suffix alone."
+    },
+    {
+      "claim": "Basic remapping, host macro dispatch, and persistent onboard configuration need separate contracts.",
+      "evidence": "Mapping routine initializes identity 1..N, sends the vector only when changed, and does not contain full macro event serialization. Existing independently located host playback path is separate; this pass does not establish its final executor."
+    }
+  ],
+  "unresolved": [
+    "Macro-ID predicate includes runtime-initialized globals; complete namespace-acceptance initialization is not reconstructed here.",
+    "Not every assignment necessarily takes this 8110 path; physical feature availability is unverified.",
+    "The device mapping write does not prove storage across reset or power loss.",
+    "Host playback request is not proof of final OS injection or execution success."
+  ],
+  "nextBestStep": "Trace an exact basic mouse-button remap through the 8110 vector path separately from multi-event macro playback; then establish active buttons, reports and readback before runtime implementation.",
+  "hardwareVerified": false,
+  "runtimePromotion": false,
+  "vendorCodeExecuted": false
+}

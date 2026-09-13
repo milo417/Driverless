@@ -1,0 +1,1967 @@
+{
+  "schemaVersion": 1,
+  "status": "official-source-declarations-only",
+  "sourceProductCountIncludingNonMice": 61,
+  "sourceReceiverMappingCountIncludingNonMice": 57,
+  "mouseDeclarationCount": 58,
+  "lineage": [
+    {
+      "url": "https://hub.rapoo.com/enc.data",
+      "encryptedSha256": "3781423d7097527688f00f926879e5df69f7fc2b89b11c423bb86ab0ef5724a9",
+      "decodedSha256": "f2e51e92a1e039caf8e1b6091dbcfaa5883502bd04c1b26c8ff1b060e4f60e28",
+      "decodedLocalPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/703d45d8cc5a-enc.data.decoded.json",
+      "keyDerivationEvidence": {
+        "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+        "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+        "byteOffset": 449988,
+        "needle": "Z0.AES.decrypt(s,\"your-secret-key-here\")",
+        "byteLength": 40,
+        "segmentSha256": "546905f6d6af861310f5a8afe6fc2f31747a38bdc7d09b22d6d0a9cdbead5485",
+        "locatorKind": "source-segment",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code."
+      }
+    },
+    {
+      "url": "https://hub.rapoo.com/enc-map.data",
+      "encryptedSha256": "703f1122fd0829d001438e7ff5f6e169bf809d496c2b9280ea06638724bfc21e",
+      "decodedSha256": "260f6d6781893f1b224626327106f53774b9b742232f66da72d322e98d78a125",
+      "decodedLocalPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/27f7d187f08f-enc-map.data.decoded.json",
+      "keyDerivationEvidence": {
+        "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+        "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+        "byteOffset": 449988,
+        "needle": "Z0.AES.decrypt(s,\"your-secret-key-here\")",
+        "byteLength": 40,
+        "segmentSha256": "546905f6d6af861310f5a8afe6fc2f31747a38bdc7d09b22d6d0a9cdbead5485",
+        "locatorKind": "source-segment",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code."
+      }
+    }
+  ],
+  "devices": [
+    {
+      "model": "VT0",
+      "vendorId": 9390,
+      "wiredProductId": 17936,
+      "receiverProductIds": [
+        5136
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3S",
+      "vendorId": 9390,
+      "wiredProductId": 17937,
+      "receiverProductIds": [
+        5137
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3",
+      "vendorId": 9390,
+      "wiredProductId": 17938,
+      "receiverProductIds": [
+        5138
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7",
+      "vendorId": 9390,
+      "wiredProductId": 17939,
+      "receiverProductIds": [
+        5139
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9",
+      "vendorId": 9390,
+      "wiredProductId": 17940,
+      "receiverProductIds": [
+        5140
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT1",
+      "vendorId": 9390,
+      "wiredProductId": 17941,
+      "receiverProductIds": [
+        5141
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17942,
+      "receiverProductIds": [
+        5142
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17943,
+      "receiverProductIds": [
+        5143
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17944,
+      "receiverProductIds": [
+        5144
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7Air",
+      "vendorId": 9390,
+      "wiredProductId": 17945,
+      "receiverProductIds": [
+        5145
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 50,
+        "max": 26000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3Air",
+      "vendorId": 9390,
+      "wiredProductId": 17946,
+      "receiverProductIds": [
+        5146
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 50,
+        "max": 26000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9Air",
+      "vendorId": 9390,
+      "wiredProductId": 17947,
+      "receiverProductIds": [
+        5147
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 50,
+        "max": 26000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7Air MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17948,
+      "receiverProductIds": [
+        5148
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": false,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3Air MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17949,
+      "receiverProductIds": [
+        5149
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9Air MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17950,
+      "receiverProductIds": [
+        5150
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT0 MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17952,
+      "receiverProductIds": [
+        5152
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": false,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3S MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17953,
+      "receiverProductIds": [
+        5153
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": false,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT2",
+      "vendorId": 9390,
+      "wiredProductId": 17954,
+      "receiverProductIds": [
+        5154
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 50,
+        "max": 26000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT2 MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17955,
+      "receiverProductIds": [
+        5155
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT1 MAX",
+      "vendorId": 9390,
+      "wiredProductId": 17988,
+      "receiverProductIds": [
+        5188
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        }
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT0Air MAX MASTER",
+      "vendorId": 9390,
+      "wiredProductId": 17991,
+      "receiverProductIds": [
+        5191
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3SAir MAX MASTER",
+      "vendorId": 9390,
+      "wiredProductId": 17992,
+      "receiverProductIds": [],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT0 MAX MASTER",
+      "vendorId": 9390,
+      "wiredProductId": 17994,
+      "receiverProductIds": [
+        5194
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3S MAX MASTER",
+      "vendorId": 9390,
+      "wiredProductId": 17995,
+      "receiverProductIds": [
+        5195
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT6",
+      "vendorId": 9390,
+      "wiredProductId": 18001,
+      "receiverProductIds": [
+        5201
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 50,
+        "max": 26000,
+        "step": 50,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT6MAX",
+      "vendorId": 9390,
+      "wiredProductId": 18002,
+      "receiverProductIds": [
+        5202
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9S V2",
+      "vendorId": 9390,
+      "wiredProductId": 18003,
+      "receiverProductIds": [
+        5203
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7S V2",
+      "vendorId": 9390,
+      "wiredProductId": 18009,
+      "receiverProductIds": [
+        5209
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT4 V2",
+      "vendorId": 9390,
+      "wiredProductId": 18011,
+      "receiverProductIds": [
+        5211
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": false,
+        "min": 10,
+        "max": 45000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT2S V2",
+      "vendorId": 9390,
+      "wiredProductId": 18013,
+      "receiverProductIds": [
+        5213
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": false,
+        "min": 10,
+        "max": 45000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7 V2",
+      "vendorId": 9390,
+      "wiredProductId": 18016,
+      "receiverProductIds": [
+        5216
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3 V2",
+      "vendorId": 9390,
+      "wiredProductId": 18018,
+      "receiverProductIds": [
+        5218
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3S V2",
+      "vendorId": 9390,
+      "wiredProductId": 18020,
+      "receiverProductIds": [
+        5220
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9 V2",
+      "vendorId": 9390,
+      "wiredProductId": 18022,
+      "receiverProductIds": [
+        5222
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT2 V2",
+      "vendorId": 9390,
+      "wiredProductId": 18024,
+      "receiverProductIds": [
+        5224
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "entity": true,
+        "min": 10,
+        "max": 45000,
+        "step": 50
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3 MAX MASTER V2",
+      "vendorId": 9390,
+      "wiredProductId": 18029,
+      "receiverProductIds": [
+        5229
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3S MAX MASTER V2",
+      "vendorId": 9390,
+      "wiredProductId": 18030,
+      "receiverProductIds": [
+        5230
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7 MAX MASTER V2",
+      "vendorId": 9390,
+      "wiredProductId": 18032,
+      "receiverProductIds": [
+        5232
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7S MAX MASTER V2",
+      "vendorId": 9390,
+      "wiredProductId": 18033,
+      "receiverProductIds": [
+        5233
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9 MAX MASTER V2",
+      "vendorId": 9390,
+      "wiredProductId": 18035,
+      "receiverProductIds": [
+        5235
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9S MAX MASTER V2",
+      "vendorId": 9390,
+      "wiredProductId": 18036,
+      "receiverProductIds": [
+        5236
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT0Air MAX",
+      "vendorId": 9390,
+      "wiredProductId": 18081,
+      "receiverProductIds": [
+        5281
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3SAir MAX",
+      "vendorId": 9390,
+      "wiredProductId": 18082,
+      "receiverProductIds": [
+        5282
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT2K MAX",
+      "vendorId": 9390,
+      "wiredProductId": 18084,
+      "receiverProductIds": [
+        5284
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 45000,
+        "step": {
+          "10": [
+            10,
+            10050
+          ],
+          "50": [
+            10050,
+            45000
+          ]
+        },
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3PRO V2",
+      "vendorId": 9390,
+      "wiredProductId": 18085,
+      "receiverProductIds": [
+        5285
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3S PRO V2",
+      "vendorId": 9390,
+      "wiredProductId": 18086,
+      "receiverProductIds": [
+        5286
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7PRO V2",
+      "vendorId": 9390,
+      "wiredProductId": 18087,
+      "receiverProductIds": [
+        5287
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7S PRO V2",
+      "vendorId": 9390,
+      "wiredProductId": 18088,
+      "receiverProductIds": [
+        5288
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9PRO V2",
+      "vendorId": 9390,
+      "wiredProductId": 18089,
+      "receiverProductIds": [
+        5289
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9S PRO V2",
+      "vendorId": 9390,
+      "wiredProductId": 18090,
+      "receiverProductIds": [
+        5290
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7K Air MAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 18091,
+      "receiverProductIds": [
+        5291
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 1,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT2K Air MAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 18092,
+      "receiverProductIds": [
+        5292
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 1,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3Air MAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 19212,
+      "receiverProductIds": [
+        6924
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT3SAir MAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 19213,
+      "receiverProductIds": [
+        6925
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7Air MAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 19214,
+      "receiverProductIds": [
+        6926
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT7SAir MAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 19215,
+      "receiverProductIds": [
+        6927
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9AirMAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 19216,
+      "receiverProductIds": [
+        6928
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": true
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    },
+    {
+      "model": "VT9SAirMAX V2",
+      "vendorId": 9390,
+      "wiredProductId": 19217,
+      "receiverProductIds": [
+        6929
+      ],
+      "protocolType": "1",
+      "featureReportId": 8,
+      "outputReportId": 6,
+      "dpi": {
+        "min": 10,
+        "max": 60000,
+        "step": 1,
+        "entity": false
+      },
+      "buttonPositions": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13
+      ],
+      "hardwareVerified": false
+    }
+  ]
+}

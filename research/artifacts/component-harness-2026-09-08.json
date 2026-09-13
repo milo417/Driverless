@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "id": "component-harness-2026-09-08",
+  "runId": "2026-09-09T00-49-54-853Z-7dd75067",
+  "runPath": ".mouselab-local/harness/2026-09-09T00-49-54-853Z-7dd75067",
+  "reportSha256": "2ec8308f48606f085f9b4fa18a545aaabd1dba89c73f45af0afa117c45a4a6e6",
+  "scope": "All retained current catalog and local adapter rows, historical OpenMouse snapshots, and the acquired EloShapes discovery index. These overlapping source records are not unique physical mice or a claim that every driver is implemented.",
+  "executionScope": "Local metadata, pinned source bytes, offline fixtures and mocked sessions only. No vendor program execution, physical HID, downloads, uploads or runtime promotion.",
+  "counts": {
+    "rows": 3283,
+    "sourceRows": 3159,
+    "mappedSourceRows": 3159,
+    "omittedSourceRows": 0,
+    "currentRows": 718,
+    "currentSourceRows": 594,
+    "localAdapterRows": 124,
+    "historicalRows": 894,
+    "liveObservationRows": 668,
+    "staticListRows": 226,
+    "discoveryRows": 1671,
+    "bySource": {
+      "driverless-adapters": 124,
+      "eloshapes-mouse-discovery": 1671,
+      "openmouse-live-observation": 668,
+      "openmouse-mouse-protocol": 345,
+      "openmouse-supported-list": 226,
+      "vendor-public-catalog": 249
+    },
+    "byClassification": {
+      "mouse-candidate": 2385,
+      "non-mouse": 2,
+      "unknown": 896
+    },
+    "plannedRows": 3283,
+    "plannedSourceRows": 3159,
+    "exactNormalizedModelLabels": 2354,
+    "implementedMouseComponents": 17,
+    "sourceDeclaredProtocolLabels": 57,
+    "checkedComponents": 17,
+    "rowsWithRuntimeCandidate": 194,
+    "sourceRowsWithRuntimeCandidate": 70,
+    "rowsWithResearchEvidenceLinks": 48,
+    "rowsNeedingProtocolOrIdentity": 2190,
+    "stages": {
+      "classification-needed": 896,
+      "identity-needed": 1680,
+      "non-mouse-retained": 2,
+      "offline-codec-unverified": 1,
+      "protocol-review-needed": 463,
+      "runtime-candidate-unverified": 194,
+      "source-evidence-unresolved": 47
+    },
+    "newHardwareVerifiedModels": 0,
+    "runtimePromotions": 0
+  },
+  "currentCatalogCounts": {
+    "sourceRows": 594,
+    "localAdapterRows": 124,
+    "entries": 718,
+    "groups": 435,
+    "options": 743,
+    "usbOptions": 730,
+    "identityOnlyOptions": 13,
+    "distinctUsbIdentities": 664,
+    "optionsWithRuntimeCandidates": 181,
+    "groupsWithRuntimeCandidates": 121,
+    "groupsWithoutRuntimeCandidates": 314
+  },
+  "verification": {
+    "protocolComponents": 17,
+    "protocolTests": 403,
+    "harnessRegressionTests": 24,
+    "totalTests": 427,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "passed",
+    "scopedEslint": "passed",
+    "runtimeFamilyExecutions": 13,
+    "reusedResearchCodecResults": 4,
+    "initialRunNote": "Initial all-inventory run exceeded the 120-second KO-ONE deadline. After setting only that family to 240 seconds, the complete final run passed."
+  },
+  "implementation": [
+    {
+      "path": "scripts/research-harness.mjs",
+      "sha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11"
+    },
+    {
+      "path": "scripts/research/harness-core.mjs",
+      "sha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27"
+    },
+    {
+      "path": "scripts/research/harness-components.mjs",
+      "sha256": "a42ee5a7f28fb3e188ada85aef623bffc152c32eb99393b05f046a1daf0257e3"
+    },
+    {
+      "path": "scripts/research/harness-cases.mjs",
+      "sha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6"
+    },
+    {
+      "path": "scripts/research/harness-families.mjs",
+      "sha256": "c3613e34f778729e141de6ec2a4a0423b57e1f5e7c4f333876ed0a21d5397a9c"
+    },
+    {
+      "path": "scripts/research/harness-inventory.mjs",
+      "sha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965"
+    },
+    {
+      "path": "scripts/research/harness-report.mjs",
+      "sha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91"
+    },
+    {
+      "path": "scripts/research/harness-research-links.mjs",
+      "sha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "sha256": "db7e975714cf27c0d13b3fcb680694955e22f832688e9458000c6b79fa262da4"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "3cbb5f1d14db48d4f5cd7988ae118ccd4674cfd79f516d18ac276b32c77cfba4"
+    },
+    {
+      "path": "lib/hid.ts",
+      "sha256": "911501d2f8a9d2dbc9b4bcf5c20023e8753469738760913d4d6584b326cae61a"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7"
+    }
+  ],
+  "inventoryLineage": [
+    {
+      "path": "data/upstream/openmouse-catalog.json",
+      "kind": "current-catalog",
+      "bytes": 513182,
+      "sha256": "ca8c624bb6237dcb7b1f0c4cb2f690ab06f38db5e2d8f8d5176e7c4e128d3833"
+    },
+    {
+      "path": "data/upstream/vendor-catalog.json",
+      "kind": "current-catalog",
+      "bytes": 588760,
+      "sha256": "19ab4d93873be33d2daf93d6767f9d8e4d32be550fb212c8f5a206bc2cbb6991"
+    },
+    {
+      "path": "research/openmouse-live-observation.json",
+      "kind": "historical-live",
+      "bytes": 88819,
+      "sha256": "5c5f952386f77f33f5952a327a94d9916c12d9cf805620add36bdcde96ba3ffa"
+    },
+    {
+      "path": "research/sources/openmouse-supported.json",
+      "kind": "historical-static",
+      "bytes": 44021,
+      "sha256": "edc9a49b42fb5c02153f75460245ab4418977cd7a66c9dceb8f0f3eaeac94f52"
+    },
+    {
+      "path": ".mouselab-local/pipelines/eloshapes-20260907/discovery/catalog.json",
+      "kind": "discovery",
+      "bytes": 9927427,
+      "sha256": "30a43378b295bf686c3946ae5d3194be5463c7fbed80b903edff04796f170192"
+    },
+    {
+      "path": "lib/catalog-view.ts",
+      "kind": "catalog-view-source",
+      "bytes": 17601,
+      "sha256": "90a4549a77df5ee92b197c2ce7b93333e18c1e0093b416cb3d2ea3162e22e7f0"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "kind": "catalog-view-source",
+      "bytes": 11688,
+      "sha256": "3cbb5f1d14db48d4f5cd7988ae118ccd4674cfd79f516d18ac276b32c77cfba4"
+    },
+    {
+      "path": "lib/protocols/atk-eeprom-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 87992,
+      "sha256": "0e07c678bc2d71e955cb3a5b67a37f0d0396e8038466d5c53758b9767f213e86"
+    },
+    {
+      "path": "lib/protocols/compx-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 2344,
+      "sha256": "de86276e51667e414e5d2db6ba47d0d54cf19903e2773cb2d6c2cf3a3d975435"
+    },
+    {
+      "path": "lib/protocols/endgame-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 2056,
+      "sha256": "c1e0e92354c1dad1b1e0cd8af78419815fdd62be1dd44a9ed185828462ae10c4"
+    },
+    {
+      "path": "lib/protocols/gwolves-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 642,
+      "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
+    },
+    {
+      "path": "lib/protocols/keychron-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 476,
+      "sha256": "6b6107309a40a0461233b745813d872605d516c7815ecc553d2490bd35affe19"
+    },
+    {
+      "path": "lib/protocols/nape-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 1207,
+      "sha256": "ede9de5972720f00c4aa63406b8713983761e1ab9653ab11ec3548a59557b03d"
+    },
+    {
+      "path": "lib/protocols/steelseries-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 1037,
+      "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
+    },
+    {
+      "path": "lib/protocols/vgn-candidates.ts",
+      "kind": "catalog-view-source",
+      "bytes": 250,
+      "sha256": "962a7faed7ca3d68db678e5e8ce31b93ae0d1b3b708651c1e46c3858c5e33da9"
+    }
+  ],
+  "components": [
+    {
+      "id": "hidpp",
+      "label": "Logitech HID++ 2.0 wired",
+      "kind": "runtime-implementation",
+      "linkedRows": 3,
+      "status": "passed",
+      "tests": 46,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/runtime.ts",
+          "sha256": "15043146c04b71d799f1e959317c257ab9f24928b78869ca4d98f24885be4eb1"
+        },
+        {
+          "path": "lib/protocols/hidpp-codec.ts",
+          "sha256": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769"
+        },
+        {
+          "path": "lib/protocols/hidpp-discovery.ts",
+          "sha256": "90f0d9c2d1b31531cc722d6396d5f85a2a0573e17ee231f5313d75bea8ff4252"
+        },
+        {
+          "path": "tests/hid-runtime.test.mjs",
+          "sha256": "8c3ee53948d0e955ca069f905efcba9547ba0953794d23bdfba730a2447a201e"
+        }
+      ]
+    },
+    {
+      "id": "koone",
+      "label": "CRDRAKO KO-ONE",
+      "kind": "runtime-implementation",
+      "linkedRows": 2,
+      "status": "passed",
+      "tests": 36,
+      "timeoutMs": 240000,
+      "lineage": [
+        {
+          "path": "lib/protocols/koone-session.ts",
+          "sha256": "43f7911ca5c5ee5bb93a15c97b1d569ef10faf2aa991e3aaa946c71b9cc4894f"
+        },
+        {
+          "path": "lib/protocols/compx-session.ts",
+          "sha256": "12b36cf24f4a9fb546da30ee0876bfcd0c392edacd7676c1001c6b2d8949c46d"
+        },
+        {
+          "path": "lib/protocols/compx-codec.ts",
+          "sha256": "36844d3d39ed02a235fa148ab45b33a1ccd4a32c7d559f81231a4940bcd18a6c"
+        },
+        {
+          "path": "lib/protocols/compx-candidates.ts",
+          "sha256": "de86276e51667e414e5d2db6ba47d0d54cf19903e2773cb2d6c2cf3a3d975435"
+        },
+        {
+          "path": "tests/hid-koone.test.mjs",
+          "sha256": "06fea2b560d678d30780503ae04acb7219b6056aa39a4a09acdccb4dfde177fe"
+        }
+      ]
+    },
+    {
+      "id": "compx",
+      "label": "CompX page configuration",
+      "kind": "runtime-implementation",
+      "linkedRows": 30,
+      "status": "passed",
+      "tests": 52,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/compx-session.ts",
+          "sha256": "12b36cf24f4a9fb546da30ee0876bfcd0c392edacd7676c1001c6b2d8949c46d"
+        },
+        {
+          "path": "lib/protocols/compx-codec.ts",
+          "sha256": "36844d3d39ed02a235fa148ab45b33a1ccd4a32c7d559f81231a4940bcd18a6c"
+        },
+        {
+          "path": "lib/protocols/compx-candidates.ts",
+          "sha256": "de86276e51667e414e5d2db6ba47d0d54cf19903e2773cb2d6c2cf3a3d975435"
+        },
+        {
+          "path": "tests/hid-compx.test.mjs",
+          "sha256": "0f361dc39da232c7e3a3fb3bf6973219a9b9573b13528871d21da7732deecb86"
+        }
+      ]
+    },
+    {
+      "id": "finalmouse",
+      "label": "Finalmouse XPanel",
+      "kind": "runtime-implementation",
+      "linkedRows": 5,
+      "status": "passed",
+      "tests": 26,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/finalmouse-session.ts",
+          "sha256": "f2a549dcf689f0397121bfbf104d4065ce9c038dd7653d7f3544abce1dcda4ae"
+        },
+        {
+          "path": "lib/protocols/finalmouse-codec.ts",
+          "sha256": "db3959e67d782f9147cef838aec367ce35153aa4a5565e830f564cdd23df53f5"
+        },
+        {
+          "path": "tests/hid-finalmouse.test.mjs",
+          "sha256": "ef7e1ae5c02976244c935b26ad19fd7993d6b05718f7ce5e1a8d0e6e4d31773b"
+        }
+      ]
+    },
+    {
+      "id": "razer",
+      "label": "Razer Viper V4 Pro",
+      "kind": "runtime-implementation",
+      "linkedRows": 2,
+      "status": "passed",
+      "tests": 32,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/razer-session.ts",
+          "sha256": "e5637ea09983202be2d1f04b998fe55b29c3ef74ada45ceae8ccfc11edbe17b1"
+        },
+        {
+          "path": "lib/protocols/razer-codec.ts",
+          "sha256": "dc3381315c654aa879f40131894aa53ab8c85b483f021f26c410b707cc8bc555"
+        },
+        {
+          "path": "tests/hid-razer.test.mjs",
+          "sha256": "8fd3ec610f6f14b62ca647c6ba0c0b589e71494bd1f361535c7570f99304abfe"
+        }
+      ]
+    },
+    {
+      "id": "pulsar",
+      "label": "Pulsar VMOUSE",
+      "kind": "runtime-implementation",
+      "linkedRows": 2,
+      "status": "passed",
+      "tests": 28,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/pulsar-vmouse-session.ts",
+          "sha256": "f507e12932d25eef7362c6c13a7c1d2a4e4a1bc0bb7209fc305bb5a462980ef3"
+        },
+        {
+          "path": "lib/protocols/pulsar-vmouse-codec.ts",
+          "sha256": "5c6ed35fc0be4f9bb6c8a822da3bc7d8990c8c5c0b84e23513f337670434f4f9"
+        },
+        {
+          "path": "tests/hid-pulsar.test.mjs",
+          "sha256": "64f5bcae72b8c10e5ea3df384d8068cff2f31f48a88e29cd43d007ba6c87b808"
+        }
+      ]
+    },
+    {
+      "id": "ninjutso",
+      "label": "Ninjutso Sora V2",
+      "kind": "runtime-implementation",
+      "linkedRows": 18,
+      "status": "passed",
+      "tests": 30,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/ninjutso-session.ts",
+          "sha256": "fe33617d1608077fc31dd7202001211a59cc03c4cf01ddb6745b707df8535269"
+        },
+        {
+          "path": "lib/protocols/ninjutso-codec.ts",
+          "sha256": "0e5bca121e1b1fdcf14edf122674e37410919ed8e33ced9ec4e92571e63fba74"
+        },
+        {
+          "path": "tests/hid-ninjutso.test.mjs",
+          "sha256": "f5756148aa1c0f5fc3637a811f10593ff858ca099b29a0813fcf15d90406b869"
+        }
+      ]
+    },
+    {
+      "id": "eeprom16",
+      "label": "ATK and VGN EEPROM report 8",
+      "kind": "runtime-implementation",
+      "linkedRows": 122,
+      "status": "passed",
+      "tests": 44,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/eeprom16-session.ts",
+          "sha256": "dee7592ef6f5923dd4c41bb5eb2e3bbb025105fcfae7e21982d09989361a65ea"
+        },
+        {
+          "path": "lib/protocols/eeprom16-codec.ts",
+          "sha256": "66aac8ff14a5ce711704466754864a68312c5310e8fc3d0509bd5e75feedd489"
+        },
+        {
+          "path": "lib/protocols/atk-eeprom-candidates.ts",
+          "sha256": "0e07c678bc2d71e955cb3a5b67a37f0d0396e8038466d5c53758b9767f213e86"
+        },
+        {
+          "path": "lib/protocols/vgn-candidates.ts",
+          "sha256": "962a7faed7ca3d68db678e5e8ce31b93ae0d1b3b708651c1e46c3858c5e33da9"
+        },
+        {
+          "path": "tests/hid-eeprom16.test.mjs",
+          "sha256": "8e23ad99ce4a8c7b0c6ca0049fcc813e168a5e41bf1c11ca8fa5206f708ef870"
+        }
+      ]
+    },
+    {
+      "id": "endgame",
+      "label": "Endgame Gear OP1/XM2 configuration",
+      "kind": "runtime-implementation",
+      "linkedRows": 2,
+      "status": "passed",
+      "tests": 15,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/endgame-session.ts",
+          "sha256": "5e0ef0bdf90834a0c528fa67875cfaa583e2c0ba4924d27f926b67a9d08a0b59"
+        },
+        {
+          "path": "lib/protocols/endgame-codec.ts",
+          "sha256": "16a086ac688a201eef7ce9dd769d0ff35d52782254d776af9f396ea4c7e70980"
+        },
+        {
+          "path": "lib/protocols/endgame-candidates.ts",
+          "sha256": "c1e0e92354c1dad1b1e0cd8af78419815fdd62be1dd44a9ed185828462ae10c4"
+        },
+        {
+          "path": "tests/hid-endgame.test.mjs",
+          "sha256": "764024c5d6527d0fd603e285ad101ca07bffc35ba53f22d53c5e71440c1a063f"
+        }
+      ]
+    },
+    {
+      "id": "keychron-m6",
+      "label": "Keychron M6",
+      "kind": "runtime-implementation",
+      "linkedRows": 3,
+      "status": "passed",
+      "tests": 32,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/keychron-session.ts",
+          "sha256": "f539b03881903ef00ebeeb9a895e81a4d564bc29d868a63111855ecefc2b8930"
+        },
+        {
+          "path": "lib/protocols/keychron-codec.ts",
+          "sha256": "77e5bab967e20d01344f62d4c6f5fbaf377ef191e41d956d4607d2ec2ed536cd"
+        },
+        {
+          "path": "lib/protocols/keychron-candidates.ts",
+          "sha256": "6b6107309a40a0461233b745813d872605d516c7815ecc553d2490bd35affe19"
+        },
+        {
+          "path": "tests/hid-keychron.test.mjs",
+          "sha256": "8db762bc68ea87a2a3cefc94ca7813c09eb2fb42a2efef566b2f65194eec5d76"
+        }
+      ]
+    },
+    {
+      "id": "gwolves",
+      "label": "G-Wolves HTX Ultra wired",
+      "kind": "runtime-implementation",
+      "linkedRows": 2,
+      "status": "passed",
+      "tests": 16,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/gwolves-session.ts",
+          "sha256": "0886d099f0af0850df04e187f68de28562b01f5fed90f830148a37ec095b57cd"
+        },
+        {
+          "path": "lib/protocols/gwolves-codec.ts",
+          "sha256": "bb6f8f2938b64ab7cd5a2321797e2d9f3c618283c8222ff2db4425d2953669fa"
+        },
+        {
+          "path": "lib/protocols/gwolves-candidates.ts",
+          "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
+        },
+        {
+          "path": "tests/hid-gwolves.test.mjs",
+          "sha256": "07d3677482542c6b91a8ff71aafdf93c91202e2aeb369d9018ab1879116d4ff1"
+        }
+      ]
+    },
+    {
+      "id": "steelseries-rival3",
+      "label": "SteelSeries Rival 3",
+      "kind": "runtime-implementation",
+      "linkedRows": 1,
+      "status": "passed",
+      "tests": 11,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/steelseries-session.ts",
+          "sha256": "47bf14d74dc701b07761114fd59ea37cf91f457eb96ed740f0aa409e53948fce"
+        },
+        {
+          "path": "lib/protocols/steelseries-codec.ts",
+          "sha256": "44e522751075712a8e787793785ae6c4012022d18bc87d78984bbc781fb30575"
+        },
+        {
+          "path": "lib/protocols/steelseries-candidates.ts",
+          "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
+        },
+        {
+          "path": "tests/hid-steelseries.test.mjs",
+          "sha256": "458f3d2eb178d0ae54a42afcfac6690ada942a79262180446cd1e8e0e3fab4f5"
+        }
+      ]
+    },
+    {
+      "id": "keychron-nape",
+      "label": "Keychron Nape Pro",
+      "kind": "runtime-implementation",
+      "linkedRows": 2,
+      "status": "passed",
+      "tests": 13,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/nape-session.ts",
+          "sha256": "57bed68b1ffbb9baaadb165048980b8312f1218957ace9948084d48099bbf5dc"
+        },
+        {
+          "path": "lib/protocols/nape-codec.ts",
+          "sha256": "6d3dd4f4d5613a407ddaeab927245b1058d327812fe0e3f5d2af0c32226f3ea5"
+        },
+        {
+          "path": "lib/protocols/nape-candidates.ts",
+          "sha256": "ede9de5972720f00c4aa63406b8713983761e1ab9653ab11ec3548a59557b03d"
+        },
+        {
+          "path": "tests/hid-nape.test.mjs",
+          "sha256": "345a393d89998cfefc79fb02d6debcba0c21bd58ad3adb10317764c3758511a3"
+        }
+      ]
+    },
+    {
+      "id": "glorious-eternal",
+      "label": "Glorious Model O Eternal offline decoder",
+      "kind": "research-codec",
+      "linkedRows": 0,
+      "status": "passed",
+      "tests": 5,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/glorious-codec.ts",
+          "sha256": "ac4e0f47aa3904efa262808b85f87958e0675ab3f97728dab77fe7f44095ae04"
+        },
+        {
+          "path": "lib/protocols/glorious-candidates.ts",
+          "sha256": "9f35b3f8e04161888997cf18a2161786eb82dca7770a21f396c7edd7138ee974"
+        },
+        {
+          "path": "tests/hid-glorious.test.mjs",
+          "sha256": "72a456dd5e964766261b02c9318354db16e62c13bbe97c0b01f73065ac6c0347"
+        }
+      ]
+    },
+    {
+      "id": "mchose-a7-v2-pro",
+      "label": "MCHOSE A7 V2 Pro offline decoder",
+      "kind": "research-codec",
+      "linkedRows": 1,
+      "status": "passed",
+      "tests": 4,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/mchose-codec.ts",
+          "sha256": "8582da8a8c8034ff83b2352b0a44e40903f8638f818aeec33589cdd8b4c576ad"
+        },
+        {
+          "path": "tests/hid-mchose.test.mjs",
+          "sha256": "f126b8b92ccefce7350e238006306a98f3bfaaf55c3de270d292f8a6bf2ed373"
+        }
+      ]
+    },
+    {
+      "id": "attackshark-ch585",
+      "label": "Attack Shark X3 Pro CH585 offline decoder",
+      "kind": "research-codec",
+      "linkedRows": 0,
+      "status": "passed",
+      "tests": 7,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/attackshark-codec.ts",
+          "sha256": "cf358d7a9f08617e0e7e7b14ba4306ce3f30b661a33ef996be6ae9f4f84f88ad"
+        },
+        {
+          "path": "tests/hid-attackshark.test.mjs",
+          "sha256": "2e2187824b29dd99d474a2aceae6e8c038d25c179eec35a4a3d0e4613eb09236"
+        }
+      ]
+    },
+    {
+      "id": "attackshark-pan1080",
+      "label": "Attack Shark X3 Pro Pan1080 offline decoder",
+      "kind": "research-codec",
+      "linkedRows": 0,
+      "status": "passed",
+      "tests": 6,
+      "timeoutMs": 120000,
+      "lineage": [
+        {
+          "path": "lib/protocols/attackshark-pan1080-codec.ts",
+          "sha256": "720bd99be704ccb50e3057a8c5bf558d72048508133f230f470f584f67078819"
+        },
+        {
+          "path": "tests/hid-attackshark-pan1080.test.mjs",
+          "sha256": "5356d885de4dce6fc957fe5aea2c093d3f8f9a4d68eae2be69ee167f35a68417"
+        }
+      ]
+    }
+  ],
+  "researchCases": [
+    {
+      "id": "mchose-a7-v2-pro",
+      "model": "MCHOSE A7 V2 Pro",
+      "stage": "codec-exercised",
+      "sourceFiles": 1,
+      "uniqueSpans": 3,
+      "codecStatus": "passed",
+      "blockers": [
+        "Exact E5 input report ID, payload size and collection association absent. FF01/FF0B picker pages and feature send lengths are insufficient for a unique strict descriptor matcher.",
+        "Official readers ignore DataView.byteOffset/byteLength and assume native RID prefix. Descriptor or capture needed to verify exact framing and reject malformed/stale replies without adopting permissive vendor behavior.",
+        "GET06 reply parsed but no exact A7 V2 Pro VID/PID tuple and firmware expectation established. Nonzero pid is not exact model validation.",
+        "DPI diff255/val relationship and inactive-index behavior need confirmation. Whole63-byte compare can detect an unwanted mutation only after it occurred; it cannot justify an unproved setter."
+      ],
+      "next": "Verify the wired descriptor, GET06 model identity and GET67/E5 response association; then compare an actual captured body with the decoder."
+    },
+    {
+      "id": "glorious-model-o-eternal",
+      "model": "Glorious Model O Eternal",
+      "stage": "codec-exercised",
+      "sourceFiles": 3,
+      "uniqueSpans": 30,
+      "codecStatus": "passed",
+      "blockers": [
+        "Actual WebHID report descriptor and framing/capture verification.",
+        "Hardware active-profile query or explicitly designed profile selection.",
+        "Safe physical association of the required endpoints with duplicate devices present.",
+        "Complete response identity/status and record-length validation; independent preservation readback."
+      ],
+      "next": "Native Windows report-ID removal is confirmed. Resolve WebHID framing and exact profile targeting, then validate physical association of the query and profile-data endpoints."
+    },
+    {
+      "id": "attackshark-x3-pro-ch585",
+      "model": "Attack Shark X3 Pro / CH585 (3151:503A)",
+      "stage": "codec-exercised",
+      "sourceFiles": 7,
+      "uniqueSpans": 18,
+      "codecStatus": "passed",
+      "blockers": [
+        "Source-declared descriptor facts have not been checked against a physical descriptor or capture.",
+        "Native and WebHID raw report-ID normalization has not been independently measured.",
+        "The 2.4 GHz path requires F6/F7/FC/FE routing and readiness synchronization and is outside this component.",
+        "No hardware acknowledgement, independent readback or persistence trace exists."
+      ],
+      "next": "Bind internal ID 3015 to the exact device and classify direct USB versus receiver routing before adding transport."
+    },
+    {
+      "id": "attackshark-x3-pro-pan1080",
+      "model": "Attack Shark X3 Pro / Pan1080 (3151:402A)",
+      "stage": "codec-exercised",
+      "sourceFiles": 8,
+      "uniqueSpans": 21,
+      "codecStatus": "passed",
+      "blockers": [
+        "The report ID, report count and interface are source declarations, not a measured physical descriptor.",
+        "Native/WebHID raw response normalization is not independently verified.",
+        "D3/D4 response command echoes are not checked by the official readers and are not asserted here.",
+        "Receiver operation requires F6/F7/FC/FE routing and readiness synchronization.",
+        "No physical capture, acknowledgement, independent readback or persistence evidence exists."
+      ],
+      "next": "Bind internal ID 1660 to an exact descriptor and capture associated D3/D4 replies; response framing and correlation require independent evidence."
+    },
+    {
+      "id": "gwolves-shared-receiver",
+      "model": "G-Wolves shared receiver 33E4:3854",
+      "stage": "source-only",
+      "sourceFiles": 1,
+      "uniqueSpans": 10,
+      "codecStatus": "not-implemented",
+      "blockers": [
+        "This package uses native 65-byte Feature reports with report ID zero. It cannot establish the current mouse.fit report8/16-byte checksum protocol or shared receiver 3854 identity. Neither 3854 nor 5618 appears in the examined product tables.",
+        "Do not use this package to promote runtime support or sensor/model identity for 33e4:3854 or 33e4:5618. Preserve it as evidence for an independent legacy protocol family; require current generation official driver or live packet/model identity evidence."
+      ],
+      "next": "Obtain current-generation receiver identity and routing evidence. The checked 2024 package belongs to a different protocol family."
+    },
+    {
+      "id": "steelseries-aerox-3",
+      "model": "SteelSeries Aerox 3 (1038:1836)",
+      "stage": "source-only",
+      "sourceFiles": 1,
+      "uniqueSpans": 1,
+      "codecStatus": "not-implemented",
+      "blockers": [
+        "Complete DPI settings GET and preservation path are not established.",
+        "Polling GET AB is source-declared, but reply semantics require independent firmware control-flow validation.",
+        "No physical descriptor, response capture or readback validation exists for this case."
+      ],
+      "next": "Trace polling GET AB and locate a complete DPI GET in the pinned Aerox firmware before implementing response decoders."
+    }
+  ],
+  "runtimePromotions": 0,
+  "newHardwareVerifiedModels": 0
+}

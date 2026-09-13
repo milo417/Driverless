@@ -1,0 +1,231 @@
+{
+  "generatedAt": "2026-09-09T12:40:28.033597+00:00",
+  "scope": "Official public content, offline decoding and static native analysis; no vendor execution or HID access.",
+  "sourceVersion": {
+    "appId": "ghub13",
+    "platform": "win",
+    "channel": "public",
+    "buildId": 824196,
+    "version": "2026.5.939708",
+    "branch": "staging/2026_5",
+    "lastModified": "2026-08-11T14:36:47Z"
+  },
+  "downloads": [
+    {
+      "url": "https://updates.ghub.logitechg.com/pipeline/v2/access/20d0dda2-4c0c-4f5a-98d0-f9cf0819544b/iat.json",
+      "status": 200,
+      "sha256": "2893d5f99b7cbebf0b9d9f05d16ab760accdc3238beee9d505633b0c0cae48e0",
+      "bytes": 32
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/pipeline/v2/access/20d0dda2-4c0c-4f5a-98d0-f9cf0819544b/content.json",
+      "status": 200,
+      "sha256": "f8c2ac20d71c8013855a13ebbc0f4432830013fa7b3388a8a368ca968e82231a",
+      "bytes": 13468
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/depots/b2f9f97a-9fcd-4aa7-bd41-1590e7f1fa37/a61bf574-f5f1-4bb6-b971-12e369cb0b92.depot",
+      "status": 200,
+      "sha256": "2fffbbe969bdb12f28e4e70feed14082c7f240475972ab12ff7d6b9b09b4ecd8",
+      "bytes": 11196406
+    },
+    {
+      "url": "https://updates.ghub.logitechg.com/pipeline/v2/update/ghub13/win/public/update.json",
+      "status": 200,
+      "sha256": "e86c09d914efa550ad877566a392ec90c56da73e5b9e1db1aa39e52346e7301f",
+      "bytes": 190
+    }
+  ],
+  "resourceContainers": {
+    "total": 65,
+    "decodedWithExactSha256": 52,
+    "missingKey": 13,
+    "availableKeyCount": 83,
+    "cipher": {
+      "key": "base64-decode(Key.key), 16 bytes",
+      "iv": "PBKDF2-HMAC-SHA512(password=header.file-sha UTF-8 hex text, salt=Key.name UTF-8 UUID text, iterations=1000, output=32 bytes)",
+      "cipher": "AES-128-GCM decryption update",
+      "acceptance": "exact plaintext SHA-256 equals header.file-sha, then parse JSON",
+      "gcmAuthenticationTagVerified": false
+    },
+    "actualMouseDefinitions": [
+      {
+        "modelId": "g705",
+        "displayName": "G705",
+        "source": "unpacked/core/data/devices/devices_0009.json",
+        "plaintextSha256": "088578b03a09eb913ba055f36d204336877294cdff6577ab47d943648d98dc6a",
+        "interfaces": [
+          "046d_b02e",
+          "046d_ab10",
+          "046d_409d",
+          "046d_c096"
+        ],
+        "dpiVersion": null
+      },
+      {
+        "modelId": "pro_x_2_compact_wireless_mouse",
+        "displayName": "PRO X SUPERLIGHT 2c",
+        "source": "unpacked/core/data/devices/devices_0048.json",
+        "plaintextSha256": "cced3663aa34159bbe4685aba02db72dd9114376e105874e6bc29ce8c4d5e08b",
+        "interfaces": [
+          "046d_40b7",
+          "046d_c09f",
+          "046d_ab35"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "g502x_wl",
+        "displayName": "G502 X PLUS MILLENNIUM FALCON\u2122",
+        "source": "unpacked/core/data/devices/devices_0025.json",
+        "plaintextSha256": "bd5a8cacb5df31daa057ad61fcc37454557f9d68d973ee6d769db62c1841f6e3",
+        "interfaces": [
+          "046d_40b2",
+          "046d_abd2",
+          "046d_c09e"
+        ],
+        "dpiVersion": null
+      },
+      {
+        "modelId": "g502x_plus",
+        "displayName": "G502 X PLUS",
+        "source": "unpacked/core/data/devices/devices_0004.json",
+        "plaintextSha256": "06724fcb54bcebd05df6f2a2326fa8e1e8b1ca8a0254eb1bc9b7c6a1e6819969",
+        "interfaces": [
+          "046d_4099",
+          "046d_c095"
+        ],
+        "dpiVersion": null
+      },
+      {
+        "modelId": "g502x_lightspeed",
+        "displayName": "G502 X LIGHTSPEED",
+        "source": "unpacked/core/data/devices/devices_0004.json",
+        "plaintextSha256": "06724fcb54bcebd05df6f2a2326fa8e1e8b1ca8a0254eb1bc9b7c6a1e6819969",
+        "interfaces": [
+          "046d_409f",
+          "046d_c098"
+        ],
+        "dpiVersion": null
+      },
+      {
+        "modelId": "g502x",
+        "displayName": "G502 X",
+        "source": "unpacked/core/data/devices/devices_0004.json",
+        "plaintextSha256": "06724fcb54bcebd05df6f2a2326fa8e1e8b1ca8a0254eb1bc9b7c6a1e6819969",
+        "interfaces": [
+          "046d_c099"
+        ],
+        "dpiVersion": null
+      },
+      {
+        "modelId": "g304x",
+        "displayName": "G304 X LIGHTSPEED",
+        "source": "unpacked/core/data/devices/devices_0054.json",
+        "plaintextSha256": "8ff0f41f6795df8cd336a038afc6fcefdc94ec2ec5035c47cff086a0818a1665",
+        "interfaces": [
+          "046d_40bc",
+          "046d_abe5",
+          "046d_c0a7"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "pro_x_r_wireless_mouse",
+        "displayName": "PRO X SUPERLIGHT 2 DEX",
+        "source": "unpacked/core/data/devices/devices_0039.json",
+        "plaintextSha256": "b91f55b6b7009bc5ee60119c45d4243ad7c859a8e474d0588afc0c8e039c67b7",
+        "interfaces": [
+          "046d_40b8",
+          "046d_ab36",
+          "046d_c0a0"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "pro_2_wireless_mouse",
+        "displayName": "PRO 2 LIGHTSPEED",
+        "source": "unpacked/core/data/devices/devices_0037.json",
+        "plaintextSha256": "a931eb57127c3d319286c94efaf67497d111fdb7dddaa14c23409434427d0213",
+        "interfaces": [
+          "046d_c09a",
+          "046d_ab1b",
+          "046d_40a8"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "g305_x",
+        "displayName": "G305 X SUPERLIGHT",
+        "source": "unpacked/core/data/devices/devices_0056.json",
+        "plaintextSha256": "04713ace02ddde9a88f06034b072e5c5f9cc68fb09fc84da21a67db6350bcfec",
+        "interfaces": [
+          "046d_b046",
+          "046d_ab37",
+          "046d_40bb",
+          "046d_c0a4"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "pro_x_2_superstrike_wireless_mouse",
+        "displayName": "PRO X2 SUPERSTRIKE",
+        "source": "unpacked/core/data/devices/devices_0057.json",
+        "plaintextSha256": "9a32e00c0cc3c9f57ac52cd2a4bbb15587e7658351962f03f9eb41ed8cb18df9",
+        "interfaces": [
+          "046d_40bd",
+          "046d_c0a8",
+          "046d_ab39"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "pro_x_2_wireless_mouse",
+        "displayName": "PRO X SUPERLIGHT 2",
+        "source": "unpacked/core/data/devices/devices_0016.json",
+        "plaintextSha256": "2c0f5b85c970faf593e0f4b91e99604da1cebfc906898770a609bc002c0e2442",
+        "interfaces": [
+          "046d_c09b",
+          "046d_ab1c",
+          "046d_40a9"
+        ],
+        "dpiVersion": 2
+      },
+      {
+        "modelId": "g309",
+        "displayName": "G309 LIGHTSPEED",
+        "source": "unpacked/core/data/devices/devices_0027.json",
+        "plaintextSha256": "28221d513dc631c1ac7f2df2ff7f48ae76c544fa11472c7d7106367a51a535b6",
+        "interfaces": [
+          "046d_b03c",
+          "046d_40b1"
+        ],
+        "dpiVersion": 2
+      }
+    ]
+  },
+  "targetDepot": {
+    "modelId": "pro_x_2_wireless_mouse",
+    "sha256": "2fffbbe969bdb12f28e4e70feed14082c7f240475972ab12ff7d6b9b09b4ecd8",
+    "fileCount": 17,
+    "allPlaintextSha256Verified": true,
+    "completeConsumption": true,
+    "nestedIndividualResourceCount": 8
+  },
+  "scripts": [
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/decode-resources.cjs",
+      "sha256": "767974e801529c1777d2f931af379e461c87a9bf62d808a5a0d36072363fcf86"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/unpack-prox2.cjs",
+      "sha256": "adb66ec5b3eae3ab7eaaed214bc7fa82e660f4718bc6429e264a4a8f37c02c16"
+    }
+  ],
+  "localEvidenceDirectory": ".mouselab-local/native-drivers-20260909/ghub-round4-1228",
+  "limits": [
+    "13 containers have key IDs absent from the returned current official access group; their model identities remain unknown.",
+    "Plaintext acceptance uses SHA-256 from the container/depot metadata, not GCM authentication-tag verification.",
+    "Decoded model metadata establishes identity/capabilities, not hardware write validation."
+  ]
+}

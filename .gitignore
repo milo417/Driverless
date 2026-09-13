@@ -63,6 +63,8 @@ next-env.d.ts
 /.playwright-cli/
 __pycache__/
 
-# Analysis artifacts and research output (large, local-only)
+# Analysis artifacts (21 GB, still being written to by running jobs)
 /output/
-/research/
+# Research run logs. The rest of research/ holds fixtures the test suite
+# reads, so it stays tracked.
+/research/runs/

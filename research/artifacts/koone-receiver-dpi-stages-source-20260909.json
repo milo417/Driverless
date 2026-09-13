@@ -1,0 +1,156 @@
+{
+  "kind": "source-backed synthetic receiver DPI-stage fixture",
+  "date": "2026-09-09",
+  "usb": "373e:006b",
+  "reportId": 0,
+  "physicalHidAccess": false,
+  "hardwareVerification": "No new hardware operation. Existing receiver capture covers the whole-table transport; existing wired capture covers inactive-slot behavior. New receiver inactive-slot cases are synthetic regression tests, not a hardware capture.",
+  "sources": [
+    {
+      "kind": "sdk",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "bytes": 1617373,
+      "sha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "url": "https://panel.crdrako.com/static/js/index-fc0939af.js",
+      "anchors": {
+        "setDPIStageInfo": [
+          1366894,
+          1367220
+        ],
+        "setActiveDPIValue": [
+          1368107,
+          1368880
+        ],
+        "setReport": [
+          1347917,
+          1348187
+        ],
+        "modelRouting": [
+          1562415,
+          1565210
+        ]
+      },
+      "offsetUnit": "zero-based UTF-8 bytes; end exclusive"
+    },
+    {
+      "kind": "receiver-live-write",
+      "path": "research/artifacts/koone-live-write-verified-20260908.json",
+      "bytes": 27459,
+      "sha256": "be1739a800d35bac0a7cfbab68eb4c4993ab9b2c42a105ec718029cf956d2058"
+    },
+    {
+      "kind": "wired-inactive-write",
+      "path": "research/artifacts/koone-wired-inactive-dpi-verified-20260908.json",
+      "bytes": 31074,
+      "sha256": "fb69fca6a657185b23022212234d4e9c8c986b3b3ad0d0262ab0c6352d57a02d"
+    },
+    {
+      "kind": "ui",
+      "path": ".mouselab-local/official-web-full-20260909/koone/f635560f42de.js",
+      "bytes": 259487,
+      "sha256": "f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831",
+      "url": "https://panel.crdrako.com/static/js/index-473cc18d.js",
+      "anchors": {
+        "editedStageInput": [
+          167422,
+          168294
+        ],
+        "activeStageSelection": [
+          169747,
+          170488
+        ]
+      },
+      "offsetUnit": "zero-based UTF-8 bytes; end exclusive"
+    },
+    {
+      "kind": "model-config",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0b74c19fdbff.json",
+      "bytes": 2404,
+      "sha256": "0b74c19fdbffba0fd7a640ffc00e971677b4085841089f9855987c45ac5c1586"
+    }
+  ],
+  "scope": {
+    "firmwarePayload": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": 1,
+    "target": 2,
+    "featureReportBytes": 64,
+    "dpiRange": {
+      "min": 50,
+      "max": 30000,
+      "step": 50
+    },
+    "stageSelectionExposed": false
+  },
+  "fixtureDerivation": "Baseline receiver capture with active slot changed to 2 and non-target Y values changed to 1650/3250. Hand-reviewed complete SET vectors use the official fixed 26-byte payload header, five big-endian XY records, and zero padding. No Driverless encoder is used to derive expected vectors.",
+  "baseline": {
+    "firmware": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": [
+      1
+    ],
+    "table": [
+      1,
+      5,
+      1,
+      144,
+      1,
+      144,
+      3,
+      32,
+      3,
+      32,
+      6,
+      64,
+      6,
+      114,
+      12,
+      128,
+      12,
+      178,
+      25,
+      0,
+      25,
+      0
+    ],
+    "stage": [
+      1,
+      2
+    ],
+    "rate": [
+      1,
+      1
+    ],
+    "battery": [
+      0,
+      25
+    ]
+  },
+  "vectors": [
+    {
+      "label": "first-inactive-slot",
+      "stage": 1,
+      "value": 450,
+      "expectedRequestHex": "0000021a0101010501c201c203200320064006720c800cb219001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "last-inactive-slot",
+      "stage": 5,
+      "value": 6500,
+      "expectedRequestHex": "0000021a0101010501c201c203200320064006720c800cb219641964000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "testPath": "tests/hid-koone.test.mjs"
+}

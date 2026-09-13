@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "brands": [
+    "Corsair",
+    "Turtle Beach"
+  ],
+  "scope": "Official current native downloads and static installer extraction; this lane does not claim mouse packet semantics.",
+  "downloads": [
+    {
+      "filename": "corsair-icue-installer.exe",
+      "sourcePage": "https://www.corsair.com/uk/en/s/downloads",
+      "downloadUrl": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe",
+      "retrievedAt": "2026-09-09T23:17:39.310188+00:00",
+      "status": 200,
+      "finalUrl": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe",
+      "contentType": "application/octet-stream",
+      "bytes": 3392176,
+      "sha256": "7fc57cd8d658ef703e36c1d4eee3c27b21e66dc12cc240ae8840f1a50387a9fe",
+      "localPath": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/corsair-icue-installer.exe"
+    },
+    {
+      "filename": "turtlebeach-swarm2.zip",
+      "sourcePage": "https://support.turtlebeach.com/s/downloads?language=en_US#/319/Swarm-II",
+      "downloadUrl": "https://acpv.prod.turtlebeach.com/support/v2/software/us/449/Swarm-II.zip",
+      "retrievedAt": "2026-09-09T23:17:40.666813+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.turtlebeach.com/device/software-standalone/swarm-ii/Swarm_II_1.0.0.54.zip",
+      "contentType": "application/zip",
+      "bytes": 86550080,
+      "sha256": "57596e773dcd1ac4e527fc3fe0cb54e8d0b89ecafa2468d02ce7a01279fcf6c1",
+      "localPath": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/turtlebeach-swarm2.zip"
+    }
+  ],
+  "extractedFiles": [
+    {
+      "member": "Turtle Beach Swarm II.exe",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Turtle Beach Swarm II.exe",
+      "bytes": 13500368,
+      "sha256": "11d6933df35cce173f2bbe2d0abf905ebcd502732807ee61cbdf9f937297361b"
+    },
+    {
+      "member": "Turtle Beach Swarm II Updater.exe",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Turtle Beach Swarm II Updater.exe",
+      "bytes": 598992,
+      "sha256": "979e7b7a8a8b4f8d37c2bd5579af131297656b43b51a736534abfa4bacfcfbdb"
+    },
+    {
+      "member": "Turtle Beach Device Service.exe",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Turtle Beach Device Service.exe",
+      "bytes": 319440,
+      "sha256": "f9681b92881187758b351ff17aa650313bbae946c3c816f8904ba0cd57961444"
+    },
+    {
+      "member": "Utility.dll",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Utility.dll",
+      "bytes": 805328,
+      "sha256": "d3f03cc45291eeeea7844d5cbe40c5141f1b09a1bcf4bc7c468718bf9728419f"
+    },
+    {
+      "member": "Plugin/PluginManager.dll",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/PluginManager.dll",
+      "bytes": 1469904,
+      "sha256": "367cf2f92aa39d0effc0b2a515d8cadcc132d3b3366eef5196a59a6ef9eaab1a"
+    },
+    {
+      "member": "Data/Devices/SWARM_II/version.ini",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/version.ini",
+      "bytes": 1052,
+      "sha256": "15f3b9cf6b5083eb96b49cc4256bba5500e6dcae957141404d99130d558b653d"
+    },
+    {
+      "member": "Data/VirtualHID/VirtualHID.inf",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/VirtualHID.inf",
+      "bytes": 2526,
+      "sha256": "53bb952908c6b1f9ef21d5695692c60f450889f0ed9fac0363e0309b78d1eca6"
+    },
+    {
+      "member": "Data/VirtualHID/VirtualHID.sys",
+      "path": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/VirtualHID.sys",
+      "bytes": 26768,
+      "sha256": "6bd8f1e1b56a900da171f3e27ea372c62b6f74dadddbb77a31f82416b0403cc5"
+    }
+  ],
+  "corsair": {
+    "installerVersion": "1.22.14.0",
+    "installerClass": "PE x64 online bootstrap",
+    "moduleRootObservedInBinary": "https://www3.corsair.com/software/CUE_V5/public/modules",
+    "mousePluginObtained": false
+  },
+  "turtleBeach": {
+    "version": "1.0.0.54",
+    "released": "2026-08-28",
+    "installerClass": "ZIP > NSIS > Qt6 native application",
+    "officialSupportedMousePages": [
+      {
+        "text": "Command Series MC7",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/454/Command-Series-MC7"
+      },
+      {
+        "text": "Command Series MC5",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/453/Command-Series-MC5"
+      },
+      {
+        "text": "Command Series MC3",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/452/Command-Series-MC3"
+      },
+      {
+        "text": "Burst II Air",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/330/Burst-II-Air"
+      },
+      {
+        "text": "Burst II Pro",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/428/Burst-II-Pro"
+      },
+      {
+        "text": "Command Series MC3",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/452/Command-Series-MC3"
+      },
+      {
+        "text": "Command Series MC7",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/454/Command-Series-MC7"
+      },
+      {
+        "text": "Kone II",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/383/Kone-II"
+      },
+      {
+        "text": "Kone II Air",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/384/Kone-II-Air"
+      },
+      {
+        "text": "Roccat Kone XP Air",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/255/Roccat/Kone-XP-Air"
+      },
+      {
+        "text": "Kone XP Air",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/340/Kone-XP-Air"
+      },
+      {
+        "text": "Pure Air",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/336/Pure-Air"
+      },
+      {
+        "text": "Pure SEL",
+        "url": "https://support.turtlebeach.com/s/downloads?language=en_US#/337/Pure-SEL"
+      }
+    ],
+    "virtualHidDriver": {
+      "inf": "Data/VirtualHID/VirtualHID.inf",
+      "hardwareId": "TurtleBeach\\VirtualHID",
+      "version": "1.0.0.2",
+      "driverDate": "2019-12-24",
+      "claim": "Bundled vendor KMDF HID component; its presence does not make it a mouse configuration emulator. Not installed or executed."
+    },
+    "perDevicePluginsObtained": false,
+    "rsdsRecords": [
+      {
+        "file": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Turtle Beach Swarm II.exe",
+        "rsdsOffset": 12875912,
+        "guidBytes": "a46c9b6a24aaad43981cbf66abcad8e9",
+        "age": 95,
+        "path": "D:\\Project\\TbTaiwan\\Swarm2\\product_application\\execute\\Turtle Beach Swarm II.pdb"
+      },
+      {
+        "file": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Turtle Beach Swarm II Updater.exe",
+        "rsdsOffset": 335628,
+        "guidBytes": "8a4de69b46c1a64db01201c80ccd1d97",
+        "age": 5,
+        "path": "D:\\Project\\TbTaiwan\\Swarm2\\product_application\\execute\\Turtle Beach Swarm II Updater.pdb"
+      },
+      {
+        "file": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Turtle Beach Device Service.exe",
+        "rsdsOffset": 67960,
+        "guidBytes": "2a83236f65b3c9469a1630de9dd42289",
+        "age": 7,
+        "path": "D:\\Project\\TbTaiwan\\Swarm2\\product_application\\execute\\Turtle Beach Device Service.pdb"
+      },
+      {
+        "file": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/Utility.dll",
+        "rsdsOffset": 634976,
+        "guidBytes": "e5dcceeba172d044b144920218ae5d8f",
+        "age": 16,
+        "path": "D:\\Project\\TbTaiwan\\Swarm2\\product_application\\execute\\Utility.pdb"
+      },
+      {
+        "file": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/swarm2-extracted/VirtualHID.sys",
+        "rsdsOffset": 6340,
+        "guidBytes": "83256a79b416eb4698cce9453eccf0f3",
+        "age": 1,
+        "path": "c:\\virtualhid_win7\\objfre_win7_amd64\\amd64\\VirtualHID.pdb"
+      }
+    ]
+  },
+  "verification": {
+    "officialPackagesDownloaded": 2,
+    "selectedMembersExtracted": 8,
+    "vendorInstallerExecuted": false,
+    "physicalHidIo": false,
+    "hardwareVerified": false,
+    "newRuntimeAdapters": 0
+  }
+}

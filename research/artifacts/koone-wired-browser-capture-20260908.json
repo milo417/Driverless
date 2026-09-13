@@ -1,0 +1,1690 @@
+{
+  "format": "driverless-hid-capture",
+  "version": 1,
+  "captureId": "e98580c2-4c0b-428e-9f71-76d04dfeef27",
+  "startedAt": "2026-09-08T06:46:20.456Z",
+  "sourceOrigin": "http://127.0.0.1:4173",
+  "device": {
+    "vendorId": 14142,
+    "productId": 106,
+    "collections": [
+      {
+        "path": "0",
+        "usagePage": 65535,
+        "usage": 0,
+        "input": [],
+        "output": [],
+        "feature": [
+          {
+            "id": 0,
+            "items": [
+              {
+                "size": 8,
+                "count": 64
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "manual",
+  "frames": [
+    {
+      "sequence": 0,
+      "elapsedMs": 18716,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 1,
+      "elapsedMs": 18824,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 2,
+      "elapsedMs": 18824,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 3,
+      "elapsedMs": 18847,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 4,
+      "elapsedMs": 18847,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 5,
+      "elapsedMs": 18949,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 6,
+      "elapsedMs": 18970,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 7,
+      "elapsedMs": 18993,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 8,
+      "elapsedMs": 19014,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 9,
+      "elapsedMs": 19081,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 10,
+      "elapsedMs": 19081,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 11,
+      "elapsedMs": 19200,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202008301300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 12,
+      "elapsedMs": 19200,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 13,
+      "elapsedMs": 19223,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 14,
+      "elapsedMs": 19223,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 15,
+      "elapsedMs": 19246,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 16,
+      "elapsedMs": 19246,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 17,
+      "elapsedMs": 19349,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 18,
+      "elapsedMs": 19370,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 19,
+      "elapsedMs": 19393,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 20,
+      "elapsedMs": 19415,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 21,
+      "elapsedMs": 19442,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 22,
+      "elapsedMs": 19443,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "0000021a0101010501c201c203200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 23,
+      "elapsedMs": 19546,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a100021a0101010501c201c203200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 24,
+      "elapsedMs": 19548,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 25,
+      "elapsedMs": 19652,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 26,
+      "elapsedMs": 19652,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 27,
+      "elapsedMs": 19675,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 28,
+      "elapsedMs": 19675,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 29,
+      "elapsedMs": 19778,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a10002160181010501c201c203200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 30,
+      "elapsedMs": 19798,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 31,
+      "elapsedMs": 19822,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 32,
+      "elapsedMs": 19843,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 33,
+      "elapsedMs": 19865,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 34,
+      "elapsedMs": 19865,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 35,
+      "elapsedMs": 19968,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202008301300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 36,
+      "elapsedMs": 19968,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 37,
+      "elapsedMs": 19992,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 38,
+      "elapsedMs": 19992,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 39,
+      "elapsedMs": 20015,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 40,
+      "elapsedMs": 20015,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 41,
+      "elapsedMs": 20118,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a10002160181010501c201c203200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 42,
+      "elapsedMs": 20139,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 43,
+      "elapsedMs": 20165,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 44,
+      "elapsedMs": 20186,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 45,
+      "elapsedMs": 20211,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: stage 1 DPI 400 to 450",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 46,
+      "elapsedMs": 54786,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 47,
+      "elapsedMs": 54893,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 48,
+      "elapsedMs": 54893,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 49,
+      "elapsedMs": 54915,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 50,
+      "elapsedMs": 54915,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 51,
+      "elapsedMs": 55018,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a10002160181010501c201c203200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 52,
+      "elapsedMs": 55039,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 53,
+      "elapsedMs": 55063,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 54,
+      "elapsedMs": 55083,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 55,
+      "elapsedMs": 55108,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 56,
+      "elapsedMs": 55109,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 57,
+      "elapsedMs": 55212,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202008301310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 58,
+      "elapsedMs": 55212,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 59,
+      "elapsedMs": 55234,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 60,
+      "elapsedMs": 55234,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 61,
+      "elapsedMs": 55258,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 62,
+      "elapsedMs": 55258,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 63,
+      "elapsedMs": 55362,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a10002160181010501c201c203200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 64,
+      "elapsedMs": 55382,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 65,
+      "elapsedMs": 55409,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 66,
+      "elapsedMs": 55430,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 67,
+      "elapsedMs": 55453,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 68,
+      "elapsedMs": 55453,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "0000021a010101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 69,
+      "elapsedMs": 55558,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a100021a010101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 70,
+      "elapsedMs": 55558,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 71,
+      "elapsedMs": 55661,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 72,
+      "elapsedMs": 55661,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 73,
+      "elapsedMs": 55686,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 74,
+      "elapsedMs": 55686,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 75,
+      "elapsedMs": 55793,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 76,
+      "elapsedMs": 55814,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 77,
+      "elapsedMs": 55836,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 78,
+      "elapsedMs": 55857,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 79,
+      "elapsedMs": 55880,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 80,
+      "elapsedMs": 55880,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 81,
+      "elapsedMs": 55983,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202008301310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 82,
+      "elapsedMs": 55983,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 83,
+      "elapsedMs": 56009,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 84,
+      "elapsedMs": 56009,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 85,
+      "elapsedMs": 56035,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 86,
+      "elapsedMs": 56035,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 87,
+      "elapsedMs": 56138,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 88,
+      "elapsedMs": 56158,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 89,
+      "elapsedMs": 56183,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 90,
+      "elapsedMs": 56205,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 91,
+      "elapsedMs": 56229,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore stage 1 DPI 450 to 400",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 92,
+      "elapsedMs": 134802,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 93,
+      "elapsedMs": 134911,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 94,
+      "elapsedMs": 134911,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 95,
+      "elapsedMs": 134933,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 96,
+      "elapsedMs": 134933,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 97,
+      "elapsedMs": 135035,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 98,
+      "elapsedMs": 135056,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 99,
+      "elapsedMs": 135079,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 100,
+      "elapsedMs": 135100,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 101,
+      "elapsedMs": 135125,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 102,
+      "elapsedMs": 135125,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 103,
+      "elapsedMs": 135228,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202008301330000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 104,
+      "elapsedMs": 135228,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 105,
+      "elapsedMs": 135252,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 106,
+      "elapsedMs": 135252,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 107,
+      "elapsedMs": 135275,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 108,
+      "elapsedMs": 135275,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 109,
+      "elapsedMs": 135377,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 110,
+      "elapsedMs": 135398,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 111,
+      "elapsedMs": 135427,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 112,
+      "elapsedMs": 135448,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 113,
+      "elapsedMs": 135470,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 114,
+      "elapsedMs": 135470,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202010801870000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 115,
+      "elapsedMs": 135577,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202010801870000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 116,
+      "elapsedMs": 135578,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 117,
+      "elapsedMs": 135680,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 118,
+      "elapsedMs": 135681,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 119,
+      "elapsedMs": 135704,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 120,
+      "elapsedMs": 135704,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 121,
+      "elapsedMs": 135806,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 122,
+      "elapsedMs": 135827,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 123,
+      "elapsedMs": 135850,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 124,
+      "elapsedMs": 135871,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 125,
+      "elapsedMs": 135898,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 126,
+      "elapsedMs": 135898,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 127,
+      "elapsedMs": 136000,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202008301330000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 128,
+      "elapsedMs": 136000,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 129,
+      "elapsedMs": 136023,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 130,
+      "elapsedMs": 136023,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 131,
+      "elapsedMs": 136045,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018801870000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 132,
+      "elapsedMs": 136046,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 133,
+      "elapsedMs": 136148,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 134,
+      "elapsedMs": 136169,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 135,
+      "elapsedMs": 136192,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 136,
+      "elapsedMs": 136213,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 137,
+      "elapsedMs": 136238,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: LOD 1 to 0.7 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 138,
+      "elapsedMs": 167726,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 139,
+      "elapsedMs": 167833,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 140,
+      "elapsedMs": 167833,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 141,
+      "elapsedMs": 167856,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 142,
+      "elapsedMs": 167857,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 143,
+      "elapsedMs": 167959,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 144,
+      "elapsedMs": 167980,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 145,
+      "elapsedMs": 168003,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 146,
+      "elapsedMs": 168024,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 147,
+      "elapsedMs": 168050,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 148,
+      "elapsedMs": 168050,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 149,
+      "elapsedMs": 168154,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202008301340000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 150,
+      "elapsedMs": 168154,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 151,
+      "elapsedMs": 168178,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 152,
+      "elapsedMs": 168178,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 153,
+      "elapsedMs": 168202,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018801870000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 154,
+      "elapsedMs": 168202,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 155,
+      "elapsedMs": 168309,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 156,
+      "elapsedMs": 168330,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 157,
+      "elapsedMs": 168353,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 158,
+      "elapsedMs": 168374,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 159,
+      "elapsedMs": 168401,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 160,
+      "elapsedMs": 168401,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202010801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 161,
+      "elapsedMs": 168504,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202010801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 162,
+      "elapsedMs": 168504,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 163,
+      "elapsedMs": 168609,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 164,
+      "elapsedMs": 168610,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 165,
+      "elapsedMs": 168632,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 166,
+      "elapsedMs": 168633,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 167,
+      "elapsedMs": 168738,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 168,
+      "elapsedMs": 168759,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 169,
+      "elapsedMs": 168786,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 170,
+      "elapsedMs": 168808,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 171,
+      "elapsedMs": 168831,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 172,
+      "elapsedMs": 168831,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 173,
+      "elapsedMs": 168938,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202008301340000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 174,
+      "elapsedMs": 168938,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 175,
+      "elapsedMs": 168961,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 176,
+      "elapsedMs": 168961,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 177,
+      "elapsedMs": 168984,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 178,
+      "elapsedMs": 168984,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 179,
+      "elapsedMs": 169090,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 180,
+      "elapsedMs": 169110,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 181,
+      "elapsedMs": 169133,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 182,
+      "elapsedMs": 169154,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 183,
+      "elapsedMs": 169180,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "KO-ONE wired: restore LOD 0.7 to 1 mm",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

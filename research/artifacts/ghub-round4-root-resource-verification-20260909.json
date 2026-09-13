@@ -1,0 +1,338 @@
+{
+  "checkedAt": "2026-09-09T13:20:21.410552+00:00",
+  "reviewer": "Root independent output hash and JSON verification",
+  "resourceContainers": [
+    {
+      "path": "decoded/core/data/devices/devices_0052.json",
+      "sha256": "7222af4551a29efe95da269d0084f4adc0c8c0790176b3a2cb92666f35f01417",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0044.json",
+      "sha256": "5296c06a8f8cd309a0b22bcc568fc833bd75a13ae7df0ad0f73bda66891e21b8",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0013.json",
+      "sha256": "89cbf29568260ea73a0c3d23113ff2521cb47da800f1e068f267ef24369d026b",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0029.json",
+      "sha256": "33d3b1ea6aeb338e2db4d04868767ac1188164aed736cbd654e741c0bee1c0d2",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0009.json",
+      "sha256": "088578b03a09eb913ba055f36d204336877294cdff6577ab47d943648d98dc6a",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0048.json",
+      "sha256": "cced3663aa34159bbe4685aba02db72dd9114376e105874e6bc29ce8c4d5e08b",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/wheels_win.json",
+      "sha256": "5a04c77a68deae869abf0954778c519606188fc62919d4eee49ee62a862af87d",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0033.json",
+      "sha256": "32cfc0542f8f02e2f2d780c18a2e1a6333b3b465dddcd7dbe7c851ed17489e44",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0025.json",
+      "sha256": "bd5a8cacb5df31daa057ad61fcc37454557f9d68d973ee6d769db62c1841f6e3",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0024.json",
+      "sha256": "0e809302c6771a0a5ac41dc4feafd02211e12fa5c2db9ec8354977e68ccf1859",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0032.json",
+      "sha256": "3984100e5f480b2fe8c8602cb617280774b6a5d629988ae21f1427049fc366a5",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0049.json",
+      "sha256": "aa8d1d9a964baa3fca1fecfdd47c1d78a7a30057514aea523d6c4bbff815aff8",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0008.json",
+      "sha256": "0494ecc41b6b0729f26de0de9f12893728e578dd9197ed2fd4d8b870285f5f55",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0028.json",
+      "sha256": "aa45e57459c9077c927d8d4590dea453ad496d5639331d1b522ed1c03a1f2ce9",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0012.json",
+      "sha256": "e106d2241230ddc96310615a4925d0b00569b0e3a52cbddfa71939afb2578f4d",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0045.json",
+      "sha256": "a47481ad1948aceac7a6bfe7ba633e26555648be84764f17d7923826083e459b",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0053.json",
+      "sha256": "84393395c2b97db9b21dc6ee7f04d2f4083b3a374026f0b4d438594ad981203d",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0004.json",
+      "sha256": "06724fcb54bcebd05df6f2a2326fa8e1e8b1ca8a0254eb1bc9b7c6a1e6819969",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0019.json",
+      "sha256": "d00f294d54fd1ba354783b5ec296cbe37b60d1019a8bb87d5a00e94cbd0d0c9b",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0035.json",
+      "sha256": "b0e92c179b8ed9714ddb334ce88190fef9bbe102a6364e435deb818ae5daa4e6",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0023.json",
+      "sha256": "98466e698dcd310b7e5462f9ae81c8f58789b375052d8eba4d89add93a096644",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0003.json",
+      "sha256": "5c719a571749e10d9b3b8e81cd792477a9d6ddae25bf6e22e6cfbcdb8924e702",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0054.json",
+      "sha256": "8ff0f41f6795df8cd336a038afc6fcefdc94ec2ec5035c47cff086a0818a1665",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0042.json",
+      "sha256": "a2d6458c97f1aaa7ba51ad6df6e8c561965c40efa982170069948021c1aa7f03",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0015.json",
+      "sha256": "b2d0f18d6ca0e77430e55f118876442a3563078c75c9cf851e0de32b7c89d39c",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0039.json",
+      "sha256": "b91f55b6b7009bc5ee60119c45d4243ad7c859a8e474d0588afc0c8e039c67b7",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0038.json",
+      "sha256": "d4dcfd025500b6f3841879cd62682c7644e188c7a2303923afc96db8feb340dc",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0014.json",
+      "sha256": "9da5a188485ec6d8559c1b7adc4214dc93f7d96b0160838e732f68d74da53ec9",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0043.json",
+      "sha256": "ea2edd66d11748a1ca8118a8161d71293211b3239f2eb802b4d50c87320fc7c2",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0022.json",
+      "sha256": "144bbca8d1bb2c416f4fb7437740eaf19e1dcf6a5c5d37fa6f6cb9576525d868",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0034.json",
+      "sha256": "a0dd55a9b48a260164255c4f38457f3a579ed8bb5db15da8b70aad5140a01ea1",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0063.json",
+      "sha256": "8ec2f21cef3ded5f2ed879286eeea192e85df9e723c515eb90ba776495046126",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0018.json",
+      "sha256": "c6386233be4f969c6d2083764c0ca6c3afe7c908c70b6be70f5bb0f2bcc4a370",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0059.json",
+      "sha256": "1d94de48ec38b01c813b9c9e5f2b921bd4bbc4b14d6e5bada1836c6888568630",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0021.json",
+      "sha256": "1a629dcd7e10654f983839f1c7ca7213548d4cfd82f34fe0bf472644c7628afc",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0037.json",
+      "sha256": "a931eb57127c3d319286c94efaf67497d111fdb7dddaa14c23409434427d0213",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0060.json",
+      "sha256": "64360c69be359d7c17e51d97aae75350db5742789bd2aeaeb9ea82f066d6f534",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0017.json",
+      "sha256": "a65395d1dd2cea4de289197483879a924c8be167a3dc2f5e14cb8a274ffdb2f8",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0040.json",
+      "sha256": "b514105d8036d2656b562226eb377be8fce82ebf1939caf5f1bd3cbde5e8a8c0",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0056.json",
+      "sha256": "04713ace02ddde9a88f06034b072e5c5f9cc68fb09fc84da21a67db6350bcfec",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0057.json",
+      "sha256": "9a32e00c0cc3c9f57ac52cd2a4bbb15587e7658351962f03f9eb41ed8cb18df9",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0016.json",
+      "sha256": "2c0f5b85c970faf593e0f4b91e99604da1cebfc906898770a609bc002c0e2442",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0036.json",
+      "sha256": "9c3a91c4bcbb42771ab8abdfd9aa732963b875d8492d79bca45934c569803065",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0011.json",
+      "sha256": "43f7c8c8ed37f68cc2390680f2e3dfdd56802bdb8897adee4750243ba9ed9b8b",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0046.json",
+      "sha256": "6246e68e26394d0fc8f869e945db8d6cc390995512a7e0fd25a6cc0bfcd60961",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0050.json",
+      "sha256": "18326de4fd2cef7e8d223c932a90d98e1de784d35c82d1ea2a92f178dc760e01",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0027.json",
+      "sha256": "28221d513dc631c1ac7f2df2ff7f48ae76c544fa11472c7d7106367a51a535b6",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0031.json",
+      "sha256": "3bf607129033b5db5ae28e2a3d27e2336ce9db3fabe3f372803d030329ad3daf",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0030.json",
+      "sha256": "0bcb367e936f39a82c5bafad5c4a4aa3104ac57514846cbf57ccd460f9fb6b1e",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0026.json",
+      "sha256": "150a5b39cda9dccd94e8552c90454e6c70ff8bf1656ab557d0e0a20087d74820",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0051.json",
+      "sha256": "9ffb894a124e0c2d0ffd3bbcb266490b0855477a5a3fbdde28f137882ca898e5",
+      "jsonValid": true
+    },
+    {
+      "path": "decoded/core/data/devices/devices_0047.json",
+      "sha256": "e5f3f7603af0c7f09e4424de539f39f1402b263a350f4f89609f839003d1a435",
+      "jsonValid": true
+    }
+  ],
+  "targetDepotFiles": [
+    {
+      "path": "defaults_override.json",
+      "sha256": "cb3b2ac3fbc0937a2fdb085674467588f42be2d0ef573fa1a5f56bab4edc805e"
+    },
+    {
+      "path": "images/device/45a9d07d-91e8-47d6-92b3-f3827d951246",
+      "sha256": "cf6f4b1a6d8f8985dd240a49b1a0529375437829ce4297c3254a0f933d3d802d"
+    },
+    {
+      "path": "images/device/ea612523-1a2b-414e-8c7a-915bc58dcd58",
+      "sha256": "f13fd554a217327eb1c698d066741f14ee7ba89c1ffd11fdb7e153af1b3d4a5d"
+    },
+    {
+      "path": "images/device/a1af527c-7332-4224-9f33-fd5289cebbd9",
+      "sha256": "3cc0262b2dfdfd8f61a83c3a805a73e98a122d06f5d313c000940d69127e4def"
+    },
+    {
+      "path": "images/device/c7fd288e-801d-4348-97f5-8ec8907f7af7",
+      "sha256": "0977c8034b5a65053bc0167d82cd5cf97cd302ecf7cdd0979a145e1e3eb6fa1e"
+    },
+    {
+      "path": "images/device/67732b2d-8054-4492-bdff-bde4c0678d94",
+      "sha256": "1ace013d4c32303760884bff3eb146ef2ac6af42679aa122d24e0dbf1ca7551c"
+    },
+    {
+      "path": "metadata.json",
+      "sha256": "2846581164d0a1105a6220f0e4d54673dcb863e7a68f108ff821ade8526daec1"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "c5da8fe4baa069122437d9099909b55265c02a05388a2e303227c8ba68d8f79c"
+    },
+    {
+      "path": "battery/battery.xml",
+      "sha256": "ac17d86aadbc0566c26b7fe269f8bdab8921410cd9016818b707db502900f51a"
+    },
+    {
+      "path": "splash_1.json",
+      "sha256": "275bab2d6c0a8432d51078a4a639d87d13e6d71c32fd64adf4cfca8614b5874f"
+    },
+    {
+      "path": "splash_2.json",
+      "sha256": "a79830f3296402e6719fedc68b51614ba0069c6413ece2288ee1b4420bed2c34"
+    },
+    {
+      "path": "splash_image_1.png",
+      "sha256": "1e0117332866cde7e1037d9770ffc0a872e8beed6489dd1c5cf4857901e1e0e0"
+    },
+    {
+      "path": "splash_image_5.png",
+      "sha256": "afc4d749eaf52c58debd98ff3d34c8ab25a9502dfe49c132a640a96c62d7fe7a"
+    },
+    {
+      "path": "3329cc0f-27e3-4f57-bbef-35c35636f3f7",
+      "sha256": "cb7f7293c0863b1dbc9b4b3db4084ed14318cf8fb0c498771ce6548784498607"
+    },
+    {
+      "path": "972b054e-7465-46ca-9d1b-d7bfa884db49",
+      "sha256": "4587351bb852805e5173dee1be25c095c5ccab4027945f53bb441a233396acb6"
+    },
+    {
+      "path": "aa92f759-e685-43c7-b264-d6c135c9d372",
+      "sha256": "282cd34ba6e530a68b47aabe5bab47bc4fb872d5041434ea9e7d4dd1ecf21af9"
+    },
+    {
+      "path": "default_configurations.json",
+      "sha256": "3f7ca9e97c55910f7ff595c81d21bc0cb0ba2b457589d0380acdfe6ec09a1f04"
+    }
+  ],
+  "hardwareVerified": false,
+  "scope": "Decoded files match reported vendor plaintext hashes; no claim of GCM tag authentication."
+}

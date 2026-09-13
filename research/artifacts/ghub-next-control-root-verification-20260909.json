@@ -1,0 +1,215 @@
+{
+  "checkedAt": "2026-09-09T14:05:12.676107+00:00",
+  "artifactSha256": "f051b40a55627f5805d9a2e7c3691a2ce36f11831b45bd2a13a3cd152cf89f26",
+  "staticOnly": true,
+  "hardwareVerified": false,
+  "runtimePromotion": false,
+  "checks": [
+    {
+      "item": "model",
+      "sha256": "2c0f5b85c970faf593e0f4b91e99604da1cebfc906898770a609bc002c0e2442"
+    },
+    {
+      "item": "manifest",
+      "sha256": "c5da8fe4baa069122437d9099909b55265c02a05388a2e303227c8ba68d8f79c"
+    },
+    {
+      "item": "imageMetadata",
+      "sha256": "2846581164d0a1105a6220f0e4d54673dcb863e7a68f108ff821ade8526daec1"
+    },
+    {
+      "item": "defaults",
+      "sha256": "3f7ca9e97c55910f7ff595c81d21bc0cb0ba2b457589d0380acdfe6ec09a1f04"
+    },
+    {
+      "item": "renderer",
+      "sha256": "c8166820472cc608058b6b6d1425719fd436114f3b3126f4ead9259a87fb746e"
+    },
+    {
+      "item": "native",
+      "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2"
+    },
+    {
+      "item": "input-type-and-layer-enums",
+      "sha256": "fcafcae52be4d08a505de9cc44b33ffeac5f6a9963234cf6a41f9e1559987b1f"
+    },
+    {
+      "item": "assignment-builder",
+      "sha256": "ab9001af438caba88669d16f6f98c38bd19a8e67fad189c5fd45787a09d8c904"
+    },
+    {
+      "item": "apply-button-assignment-and-event-builder",
+      "sha256": "1b56fb5f274712a471789f74ed33debfeb668e950b1af6c33d09c3ec1dd539ae"
+    },
+    {
+      "item": "layer-preset-selection",
+      "sha256": "a3d0137c7a9179bf91b4693c28147362d6e26cbfd9df75a1b4b3a20f43299c24"
+    },
+    {
+      "item": "assignment-rpc-handler",
+      "sha256": "cd06e78e364caeaa9a06a3e5012c61564fcb74b5f86615cfbdab87a6a3e1becc"
+    },
+    {
+      "item": "assignment-rpc-path",
+      "sha256": "c5633822976096c1482ff81de41a34cbf2b4fd37c25718c7952103603fa887ab"
+    },
+    {
+      "item": "InputManagerMouse-constructor",
+      "sha256": "5644f527711ad6dbf207a23f5bee46270cd79758e62757e0ff90dc65b6a5ac4c"
+    },
+    {
+      "item": "InputManagerMouse-start-entry",
+      "sha256": "7ed774d98a4df9c769f3251d1015fa71e16ebafbc2032aca17aa2d737ba76a44"
+    },
+    {
+      "item": "8110-wrapper-factory",
+      "sha256": "3c946fdb47d05ce5f0bb9df6920f5b6ec43c8cc52d11d77a9ba3b6ee75d6e2d3"
+    },
+    {
+      "item": "8110-wrapper-allocation",
+      "sha256": "a16ee963ae7ce7076da5d47e50b3e815bfcbd11b28eec662c4eea8e146454217"
+    },
+    {
+      "item": "8110-wrapper-constructor",
+      "sha256": "842a64e937aec66ff4827bd1895b63176a91baaeae28d1f8c496107f543ee561"
+    },
+    {
+      "item": "8110-interface-lookup",
+      "sha256": "bfe64a165732591d1e5d75f2e6d21bdb38c2ee204ac0b4a97eb202807da186eb"
+    },
+    {
+      "item": "InputPresetWorkerMouseButtons-constructor",
+      "sha256": "708a46aa2ecc39176a3c7761e4835c76a79ee117068fd31e7875b51d0816d510"
+    },
+    {
+      "item": "8110-native-constructor",
+      "sha256": "eef1e0963634575a7347e609eff8c8f822630428e725ba7321ae09045e49aae5"
+    },
+    {
+      "item": "8110-native-Fn0-read-entry",
+      "sha256": "9d869c1ba7722f241b425ff4cad4e95774d1ae85898c9e3dcebe6993b6de3a79"
+    },
+    {
+      "item": "8110-registration-factory",
+      "sha256": "78cd1b39a2a30845d38aacd4a49844e96d0af1f6af872cf0d725237994c1eb45"
+    },
+    {
+      "item": "8110-native-allocation",
+      "sha256": "7b7af6e6a2b053a23cd0881c3452c91b9dae09d52255fc5c3d760a46bb480f79"
+    },
+    {
+      "item": "8110-registration",
+      "sha256": "2f311d061a8fcc44482caa2e20e414dd44b54d489b34f82cda69c9d09d607976"
+    },
+    {
+      "item": ".?AVInputManagerMouse@input_mapping@devices@logi@@",
+      "sha256": "9bc32e152f408ceac4eea0a947d4a2ac07c08be5b6e7031dd6299da0414b130c"
+    },
+    {
+      "item": ".?AVInputManagerMouse@input_mapping@devices@logi@@ vtable",
+      "sha256": "880b2ef26ec56be9f964f8569c370da6e99dbb6365fd0221505cdd328b9d4316"
+    },
+    {
+      "item": ".?AVInputPresetWorkerMouseButtons@input_mapping@devices@logi@@",
+      "sha256": "05d41b18b2066c69034ef5e654caa6289ca50357a0a3a18f1f0a6b2d6624f9fe"
+    },
+    {
+      "item": ".?AVInputPresetWorkerMouseButtons@input_mapping@devices@logi@@ vtable",
+      "sha256": "c4855f4e859e9017bd581ec11f5f787c89d5182b36dff34c53e38ddb72ab8349"
+    },
+    {
+      "item": ".?AVFeature8110MouseButtonSpy@input_mapping@devices@logi@@",
+      "sha256": "4208a7757ffb62143ff10d608136ab824a1dff954ab52e10cec16c3b5a053d4a"
+    },
+    {
+      "item": ".?AVFeature8110MouseButtonSpy@input_mapping@devices@logi@@ vtable",
+      "sha256": "6a1c259b0a1d7f1c0af73c8c8913827ee14885dc3ad2cb1d9a313c15c982ccb9"
+    },
+    {
+      "item": ".?AVFeature8110MouseButtonSpy@devio@@",
+      "sha256": "193088c44edd8e10d92a1509d1290c8e6621f26c7b58af2207ac35eb08d49c51"
+    },
+    {
+      "item": ".?AVFeature8110MouseButtonSpy@devio@@ vtable",
+      "sha256": "2b5a5184f8b9d948c10f82347d40845e2ec8bd6edf8e98f5571d33da313ee987"
+    },
+    {
+      "item": ".?AVIFeature8110MouseButtonSpy@devio@@",
+      "sha256": "3a8a6258a7a94ff502d44b22b14c1f77ecc9f246ce60f3f492cbbb3e9368683b"
+    },
+    {
+      "item": "0x14146ee8a direct call",
+      "sha256": "0f7445dd167014d8919a6829085efc06b737d3c17cd671334ffa323d1b63671e"
+    },
+    {
+      "item": "0x141493777 direct call",
+      "sha256": "68fdd90bd2c0be251a49cc161f38eb68fda462b9dcbb8e5622d63f65b9d9c727"
+    },
+    {
+      "item": "0x141492e4f direct call",
+      "sha256": "f50b4134587607b611748ed91c8b5a2952397e109042236b7bfbcc0ca6baea2d"
+    },
+    {
+      "item": "0x14146f34f direct call",
+      "sha256": "66511dbe2abc7ad9cb638adccb0070a4b43f155983f76a926d0d8fffa4864933"
+    },
+    {
+      "item": "0x141493756 direct call",
+      "sha256": "23d466607478ff84bfc74302aab8466e7ad89380e45237eb55adf8b73b32cd18"
+    },
+    {
+      "item": "0x141a4eed6 direct call",
+      "sha256": "6aff0be2ad53811ddb90fecb840d34706a5180ad2b3559edc1b7521a2708e15b"
+    },
+    {
+      "item": "0x141a4e8e8 direct call",
+      "sha256": "2def5d1a205a0de5003807c01c2ebbf3ed0aaf111703d30ddfce0b919b7c7217"
+    }
+  ],
+  "decodedDirectCallEdges": [
+    {
+      "from": "0x14146ee8a",
+      "target": "0x141493710",
+      "decoded": "call 0x141493710"
+    },
+    {
+      "from": "0x141493777",
+      "target": "0x141492dc0",
+      "decoded": "call 0x141492dc0"
+    },
+    {
+      "from": "0x141492e4f",
+      "target": "0x141492f10",
+      "decoded": "call 0x141492f10"
+    },
+    {
+      "from": "0x14146f34f",
+      "target": "0x141494160",
+      "decoded": "call 0x141494160"
+    },
+    {
+      "from": "0x141493756",
+      "target": "0x1413c7c90",
+      "decoded": "call 0x1413c7c90"
+    },
+    {
+      "from": "0x141a4eed6",
+      "target": "0x141a4e840",
+      "decoded": "call 0x141a4e840"
+    },
+    {
+      "from": "0x141a4e8e8",
+      "target": "0x141a4e9b0",
+      "decoded": "call 0x141a4e9b0"
+    }
+  ],
+  "scopeLimit": "Confirms bytes, PE addresses and direct native calls; does not bridge the missing renderer RPC to native configuration consumer or establish physical device feature discovery.",
+  "resourceAssertions": [
+    "exact model ID and display name",
+    "input capabilities",
+    "five visual slots",
+    "InputConfiguration header",
+    "both layer names",
+    "all ten default input/modifier/event/macro bindings"
+  ]
+}

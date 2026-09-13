@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-07",
+  "hardwareVerified": false,
+  "uiReferences": [
+    "https://www.qwertykeys.com/pages/fw",
+    "https://www.keychron.com/blogs/news/how-to-use-launcher-to-program-your-keyboard",
+    "https://docs.qmk.fm/keycodes_basic"
+  ],
+  "definitionCheck": {
+    "name": "Vento80 625U",
+    "url": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/vento80_625u.json?v=1709265393",
+    "officialLinkSource": "https://www.qwertykeys.com/pages/fw",
+    "downloadedBytes": 8320,
+    "sha256": "713aa0f98668c58c175719a48a40c28b9bd5c1764cebf1072d21fad9b09374fa",
+    "vendorId": 20307,
+    "productId": 20534,
+    "matrix": {"rows": 6, "cols": 17},
+    "parsedGeometry": {"kind": "physical", "positions": 88, "widthUnits": 18.25, "heightUnits": 6},
+    "originalDefinitionRedistributed": false,
+    "physicalHardwareTested": false
+  },
+  "implementation": {
+    "builtInDemo": "Independent 61-key 60 percent local layout with no hardware access",
+    "supportedGeometry": ["matrix coordinates", "x/y spacing", "w/h rectangular key sizes"],
+    "matrixFallback": ["missing layout", "rotation", "layout options", "alternate shapes", "overlapping keys", "invalid or duplicate coordinates"],
+    "importSizeLimitBytes": 262144,
+    "writes": "One basic QMK keycode, explicit persistent-storage consent, expected previous value, device readback",
+    "assetsCopied": false
+  }
+}

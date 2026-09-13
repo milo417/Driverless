@@ -1,0 +1,127 @@
+{
+  "date": "2026-09-09",
+  "adapterId": "valkyrie-m5-config",
+  "method": "Independent source-informed TypeScript implementation; vendor files read as inert text",
+  "hardwareValidated": false,
+  "vendorCodeExecuted": false,
+  "sourceArtifacts": [
+    {
+      "name": "valkyrie-app",
+      "url": "https://vkhub.valkyrie.com.cn/js/index.a72343d0.js",
+      "bytes": 2802232,
+      "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+      "localPath": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-app.js"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/0e6106a9.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-0e6106a9.js",
+      "bytes": 14958,
+      "sha256": "ee13070b3b6e3bba3e1c45a5c04a467f277860cb03cdbe239b9b5bb22747fb88"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/835d2000.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-835d2000.js",
+      "bytes": 13243,
+      "sha256": "dfa43b566625e444ed589bf6ca98948e35469c616e6d5bdb549608e55b81541a"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/1d94c81b.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-1d94c81b.js",
+      "bytes": 462,
+      "sha256": "932ab73fcffdc688bcbe2cb5c73b5a117879157ce9f18202618e8377fb5f4892"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/54f33508.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-54f33508.js",
+      "bytes": 15311,
+      "sha256": "75e727d663293b6f86d5dea0b47094e00d0dca2e3e9988dc1874cdb8619e8ca6"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/3476358e.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-3476358e.js",
+      "bytes": 302,
+      "sha256": "e426a73c41b981a489ac3d998aafb1b878699760f8f1a84c6fdf17e23ce2c795"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/c6f861b0.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-c6f861b0.js",
+      "bytes": 301,
+      "sha256": "4a8f15e3e1463ee858d5d7cd8e7c0859c39af8f64d75fdb667fcbaba31aaa414"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/e1fedabf.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-e1fedabf.js",
+      "bytes": 308,
+      "sha256": "030c7be7eae8c596d6ff9343e74c77bc5516c36c86795152736602b036408de2"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/813096a0.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-813096a0.js",
+      "bytes": 317,
+      "sha256": "43d9b48aa207c5489014c550a21b4758d0bfd369de5e997e29aae99c3cce5269"
+    },
+    {
+      "url": "https://vkhub.valkyrie.com.cn/js/66507183.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-66507183.js",
+      "bytes": 11937,
+      "sha256": "4a762fb35fa15e04768428ac86acfeb9643cd7e62400a0063546958cd12124d7"
+    }
+  ],
+  "scope": [
+    {
+      "usb": "374a:a321",
+      "runtimeIds": [
+        2914
+      ],
+      "model": "Valkyrie VK M5"
+    },
+    {
+      "usb": "374a:a318",
+      "runtimeIds": [
+        3090
+      ],
+      "model": "Valkyrie VK M5 Lite"
+    },
+    {
+      "usb": "374a:a328",
+      "runtimeIds": [
+        3395,
+        3572
+      ],
+      "model": "Valkyrie VK M5 Pro"
+    }
+  ],
+  "features": [
+    "current DPI",
+    "existing enabled stage DPI",
+    "active stage",
+    "wired polling",
+    "source-scoped optional lift-off/angle snapping/motion sync",
+    "firmware telemetry"
+  ],
+  "tests": {
+    "command": "node --test tests/hid-valkyrie.test.mjs",
+    "passed": 13,
+    "failed": 0,
+    "lint": "passed",
+    "types": "passed"
+  },
+  "files": [
+    {
+      "path": "lib/protocols/valkyrie-candidates.ts",
+      "sha256": "8ae3f1ad4a46f670a77edd7c58a0418d60b709b03a3f9c02109cbb75f45bfe50"
+    },
+    {
+      "path": "lib/protocols/valkyrie-codec.ts",
+      "sha256": "c8ac267f80c5ae40771b0a919533b3b61accf6248af3a88d212b2dafbd5cf8af"
+    },
+    {
+      "path": "lib/protocols/valkyrie-session.ts",
+      "sha256": "df9b4bb7bcc49756f5ed188d5a6ba79b8b3225093c5c7968b7f51312a0f3c314"
+    },
+    {
+      "path": "tests/hid-valkyrie.test.mjs",
+      "sha256": "98d4cf396f645a24c8517f5cbf602e51930ac9899a0215b5ae22c305f80256b9"
+    }
+  ]
+}

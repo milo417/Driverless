@@ -1,0 +1,4018 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://openmouse.app/supported",
+  "observedAt": "2026-09-07T18:52:09.025Z",
+  "observationType": "public-rendered-dom",
+  "upstreamClaimsOnly": true,
+  "rows": [
+    {
+      "brand": "Logitech",
+      "model": "G502 (all variants)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 42
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 3S",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 32
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 X (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 31
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 X PLUS (wireless)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 31
+    },
+    {
+      "brand": "Logitech",
+      "model": "G305",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 27
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro X Superlight",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 18
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 4",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 17
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 14
+    },
+    {
+      "brand": "Logitech",
+      "model": "G304",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Logitech",
+      "model": "G203 LIGHTSYNC",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 X LIGHTSPEED",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 HERO (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro 2 Lightspeed",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Ergo S",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Logitech",
+      "model": "G402 Hyperion Fury",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Logitech",
+      "model": "G203 PRODIGY",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro (2017)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G Pro Hero",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G903 HERO (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 Lightspeed",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Anywhere 3",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G102 LIGHTSYNC",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G303 Daedalus Apex",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G403 HERO (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G703 (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G309 Lightspeed",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 4S",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Vertical",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Logitech",
+      "model": "G600",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Logitech",
+      "model": "G300s",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 2S",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G700s",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Anywhere 2",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "M171 Wireless",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "Compact Wireless",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 77
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502 x",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 39
+    },
+    {
+      "brand": "Logitech",
+      "model": "G502X Plus",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 23
+    },
+    {
+      "brand": "Logitech",
+      "model": "G402",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 13
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master 3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Logitech",
+      "model": "X2 SUPERSTRIKE",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Logitech",
+      "model": "G102",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Logitech",
+      "model": "M510",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Logitech",
+      "model": "G903 Lightspeed",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Logitech",
+      "model": "Pebble M350s",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Logitech",
+      "model": "MR0083",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Logitech",
+      "model": "M90",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Logitech",
+      "model": "M650L",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Logitech",
+      "model": "G602",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "PRO X 2 DEX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "Lift Vertical Ergonomical",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "G604",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "signature m650",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Logitech",
+      "model": "M330",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "Super Ligth",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G700",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "ERGO M575S",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "M220",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G703",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "m590",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "MK705",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "T650",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "M170",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G900",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "G303 Shroud Edition",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "Compact Wireless Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "M-R0057",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Logitech",
+      "model": "MX Master",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Logitech",
+      "model": "M550 L",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Logitech",
+      "model": "m317",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Logitech",
+      "model": "M705",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Logitech",
+      "model": "m185",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Logitech",
+      "model": "M190",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V4 Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V3 (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper Mini",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V2 Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V3 HyperSpeed",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V3 Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Razer",
+      "model": "Cobra",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V2 (wired)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V4 Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V2 Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder Essential",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V4 Pro Carbon Fiber Edition",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga Trinity",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 70
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 Pro",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 42
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper Ultimate",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 18
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 (wired)",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 13
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 X HyperSpeed",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 13
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk X HyperSpeed",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga V2 HyperSpeed",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga V2 Pro",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V2 X HyperSpeed",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder V3 Pro",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V3 Pro SE",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga X",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk Ultimate",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder Elite",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "Cobra HyperSpeed",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper V2 Pro (HyperPolling 8000 Hz)",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper 8KHz",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk Essential",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk V3 HyperSpeed",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Basilisk",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Orochi V2",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "BASILISK V3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 77
+    },
+    {
+      "brand": "Razer",
+      "model": "Deathadder V3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 20
+    },
+    {
+      "brand": "Razer",
+      "model": "Deathadder V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 14
+    },
+    {
+      "brand": "Razer",
+      "model": "V3 Pro 35k",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Razer",
+      "model": "DeathAdder Essential (2021)",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Razer",
+      "model": "Naga Pro RZ01-0342",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Razer",
+      "model": "V2 X Hyperspeed",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Razer",
+      "model": "Atheris",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "rorchi v2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Razer",
+      "model": "Mamba Tournament Edition",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Razer",
+      "model": "Viper Mini Signature Edition",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Razer",
+      "model": "Mamba Elite",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Tartarus Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "basilisk v2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "RC30-030501",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razer",
+      "model": "Razer Pro Click V2 Horizontal",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Razer",
+      "model": "viper 8k",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R5 Ultra",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 11
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R2",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X3",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 56
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X11",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 53
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X6",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 23
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X8 SE",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "V3 Pro",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 11
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R1",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R3",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R6",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X3 Pro",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X11 SE",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X8 Ultra",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X1",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "G3",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X8 PLUS",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X12",
+      "upstreamStatus": "Needs Bridge",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X3 MAX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "G3 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "x11 ultra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "V6",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "R11 Ultra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "V3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Attack Shark",
+      "model": "X5",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Redragon",
+      "model": "M725 Honeycomb",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 37
+    },
+    {
+      "brand": "Redragon",
+      "model": "Impact Elite M913",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 24
+    },
+    {
+      "brand": "Redragon",
+      "model": "K1ng M916 Pro 4K",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Redragon",
+      "model": "TAIPAN PRO M810",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Redragon",
+      "model": "M711 Cobra",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Redragon",
+      "model": "PREDATOR M612",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "M917 Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "M991",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "M703",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "Ranger Lite",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "Infernal Dragon",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M696 Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M721 Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M724",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Redragon",
+      "model": "M917GB-PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Redragon",
+      "model": "Phaser M609",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "M612",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "M607",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "M913",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Redragon",
+      "model": "K1NG 1K",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M908",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "m811-rgb",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M919-ULT",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M916 PRO (1K Hz)",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M994",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "Infernal Dragon Ryu",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "m712-rgb",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "m998-ult",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "Pls Add PREDATOR M612 RGB Wired Gaming Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redragon",
+      "model": "M808-KS",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 54
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O 2 Pro Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model I 2 Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O 2 Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O 2 Bluetooth",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O 2 Mini Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O V2 Wired",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Series One Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model I",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model I 2 Wired",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D 2 PRO 4K/8KHz Edition",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O3 Wireless",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model O2 Pro 4K/8K",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D2 Pro Wireless 8K",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Glorious",
+      "model": "D",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Glorious",
+      "model": "O3 Wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Glorious",
+      "model": "O2 pro 4K/8K",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Glorious",
+      "model": "I",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Glorious",
+      "model": "O2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Glorious",
+      "model": "Model D2 wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Glorious",
+      "model": "Glorious Model O Classic",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "O Wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Glorious",
+      "model": "D Minus",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone Pro Air",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 89
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone XP Air",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Roccat",
+      "model": "Tyon",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Roccat",
+      "model": "Nyth",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kain 100 AIMO",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Roccat",
+      "model": "Kone AIMO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Roccat",
+      "model": "XP",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Ultra+",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Mchose",
+      "model": "MagDock (charging base)",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Ultra",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Pro+",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7 V2 Pro",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Mchose",
+      "model": "L7 Ultra+",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 81
+    },
+    {
+      "brand": "Mchose",
+      "model": "K7 Ultra",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Mchose",
+      "model": "AX5",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Mchose",
+      "model": "A7X Ultra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Mchose",
+      "model": "G3 V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Mchose",
+      "model": "G7",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Sensei Ten",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 13
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 3",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 13
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Prime+",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 9 Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 5",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 650 Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 310",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 3 Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Prime Mini Wireless",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 3 Gen 2 & Gen 1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 15
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 3 Wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 5",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Aerox 3 Wireless Gen 2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "m-00029",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "aerox 5 wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "SteelSeries",
+      "model": "Rival 600",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Corsair",
+      "model": "NIGHTSWORD RGB",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Corsair",
+      "model": "Katar Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Corsair",
+      "model": "Harpoon RGB Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "Corsair",
+      "model": "M65 Pro RGB",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "Corsair",
+      "model": "Sabre V2 Pro Ultralight",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Corsair",
+      "model": "Scimitar Elite Wireless SE",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Corsair",
+      "model": "Scimitar RGB Elite",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Corsair",
+      "model": "Ironclaw RGB",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Corsair",
+      "model": "M65 RGB Elite",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Corsair",
+      "model": "Harpoon RGB Wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Corsair",
+      "model": "SABRE RGB PRO CHAMPION SERIES",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "F1 V2 Ultra Max",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "ZERO",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE Dragonfly R1 Pro",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE Mad R Major",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "ATK",
+      "model": "X1 V2 Ultimate",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "ATK",
+      "model": "A9 Air",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "ATK",
+      "model": "F1 Ultimate",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE Zero Normal",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "R1 Pro Max",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "ATK",
+      "model": "ZERO NORMAL",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "ATK",
+      "model": "A9 Ultimate+",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "ATK",
+      "model": "A9",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "ATK",
+      "model": "G3 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "ATK",
+      "model": "Blazing Sky X1 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "Ghost",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "MAD R MAJOR+",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "VXE R1 PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "X3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ATK",
+      "model": "X1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ159 Apex",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ199",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ139 Pro",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ139 V2 MC",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ159PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "nj08",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ159P MC",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AM3 MAX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ179 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "179 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "AJ159 V2 MC",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "AJAZZ",
+      "model": "NJ07",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "XM2w 4K",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 12
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1we",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1 8K",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "XM2 8K",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1w 4K v2",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 17
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1w 4k",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1 8K v2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "XM1r",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1 8k Purple Frost Limited Edition, OP1 8k V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "XM2w 4k v2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Endgame Gear",
+      "model": "OP1 RGB",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Haste 2",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 19
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Haste 2 Wireless",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire FPS Pro",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Fuse",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsfire Haste 2 (wireless version)",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "HyperX",
+      "model": "HyperX Pulsefire FPS Pro HX-MC003B or 4P4F7AA",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "HyperX",
+      "model": "HXMS235",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "HyperX",
+      "model": "Pulsefire Haste 2 Mini Wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "HyperX",
+      "model": "HXMS231",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Pulsar",
+      "model": "Tenz Signature",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2h",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X3 Medium",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2 V3 ES Mini",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2F",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Pulsar",
+      "model": "x2a v3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Pulsar",
+      "model": "TenZ Signature Edition",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Pulsar",
+      "model": "x3 crazylight",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Pulsar",
+      "model": "x2h v3 es",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2 mini",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2N CrazyLight",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Pulsar",
+      "model": "X2H V1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Asus",
+      "model": "Harpe Ace Aim Lab",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Asus",
+      "model": "Strix Impact III",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Asus",
+      "model": "TUF Gaming M5",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Asus",
+      "model": "TUF Gaming M3 Gen 1",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Asus",
+      "model": "Gladius II Core",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Asus",
+      "model": "ROG HARPE ACE AIM LAB EDITION",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "Asus",
+      "model": "ROG HARPE ACE MINI",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Asus",
+      "model": "P709",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Asus",
+      "model": "ROG Gladius II Core",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Asus",
+      "model": "harpe II ace",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Asus",
+      "model": "P513",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Asus",
+      "model": "Keris Wireless Aimpoint Gaming Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Asus",
+      "model": "GLADIUS 2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Scyrox",
+      "model": "V8",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 11
+    },
+    {
+      "brand": "Scyrox",
+      "model": "v6",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "Fenrir Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTX Ultra",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTM Plus",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HSK Pro 2.0",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTXU",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "VUK",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HT-S2",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "Fenir Max",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTS Ultra",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTR",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "Fenrir",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HT-S2 Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTS Plus",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTX",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HSK Plus",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTR Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HSK Pro ACE",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTS Plus ACE",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTX ACE",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTX Mini 8K",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HT-M-H ACE Wireless",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "LYCAN 8K",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "WARG",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "Lycan",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "HTX 4k and 8k",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "fenrir asym",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "G-Wolves",
+      "model": "lycan 8k wireless mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Hitscan",
+      "model": "Hyperlight",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 17
+    },
+    {
+      "brand": "Rexus",
+      "model": "TP10",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 13
+    },
+    {
+      "brand": "Rexus",
+      "model": "Daxa Air II Wired",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Rexus",
+      "model": "RX-115",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rexus",
+      "model": "DX-V1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rexus",
+      "model": "Clif II",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Rexus",
+      "model": "Daxa Air Mini",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Fantech",
+      "model": "WG14P Yari Pro Wireless 8K Gaming Mouse",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Fantech",
+      "model": "THOR II X16",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Fantech",
+      "model": "Crypto II VX7V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Fantech",
+      "model": "x9 thor",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Fantech",
+      "model": "venom I WGC",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Fantech",
+      "model": "PHANTOM II VX6",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Fantech",
+      "model": "ZEUS X5s",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Fantech",
+      "model": "venom II WGC2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Maya X",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Inca",
+      "upstreamStatus": "PR pending",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Thorn",
+      "upstreamStatus": "Quick Win",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Maya",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Thorn V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Atlantis OG V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Maya Champion Edition",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lamzu",
+      "model": "Atlantis Mini V1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Gravastar",
+      "model": "Mercury X Pro",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Gravastar",
+      "model": "M2",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Gravastar",
+      "model": "M1",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Bloody",
+      "model": "Max W95",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Bloody",
+      "model": "A70",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Bloody",
+      "model": "X5MAX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Bloody",
+      "model": "P90 pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Bloody",
+      "model": "ES7",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Furycube",
+      "model": "G11",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 8
+    },
+    {
+      "brand": "Furycube",
+      "model": "G13 PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora V2",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora V3",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "TEN",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora",
+      "upstreamStatus": "Test Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Ninjutso",
+      "model": "Sora V1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "RAWM",
+      "model": "Leviathan V4",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 10
+    },
+    {
+      "brand": "RAWM",
+      "model": "MH01 Pro",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "RAWM",
+      "model": "SH01PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Angry Miao",
+      "model": "Infinity .97",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 7
+    },
+    {
+      "brand": "Angry Miao",
+      "model": "Infinity Mouse",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MM711",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MasterMouse MM720",
+      "upstreamStatus": "Driver Needed",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MM730",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MM310 SF6 Chun Li",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kreo",
+      "model": "Harpy",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Kreo",
+      "model": "Chimera V2 Wireless",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kreo",
+      "model": "hawk",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kreo",
+      "model": "CHIMERA V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kreo",
+      "model": "ikarus",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kreo",
+      "model": "Pegasus",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Kreo",
+      "model": "chimera v1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "VortexSeries",
+      "model": "IGNIX F3",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "VortexSeries",
+      "model": "Oni R1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "VortexSeries",
+      "model": "Ignix F7",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "VortexSeries",
+      "model": "ignix f5 pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "VortexSeries",
+      "model": "Inno X3 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Dune Voyager",
+      "model": "DV-GE4",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Dune Voyager",
+      "model": "GE4",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "VXE",
+      "model": "R1 SE+",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 9
+    },
+    {
+      "brand": "Kysona",
+      "model": "Mercury Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Kysona",
+      "model": "Aztec",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kysona",
+      "model": "M600 V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Zowie",
+      "model": "ZA13-DW",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Zowie",
+      "model": "EC1-CW",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "ipi",
+      "model": "Float 3950",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "ipi",
+      "model": "Float 88",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "ipi",
+      "model": "QI PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "ipi",
+      "model": "Fly",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Rapoo",
+      "model": "VT9 PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Rapoo",
+      "model": "VT7 Air MAX V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rapoo",
+      "model": "M1620",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rapoo",
+      "model": "MT760 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rapoo",
+      "model": "VT200",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Rapoo",
+      "model": "VT7 Max",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Rapoo",
+      "model": "v25",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Rapoo",
+      "model": "v25s",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Trust",
+      "model": "GXT 111 Neebo",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Trust",
+      "model": "GXT 109 Felox",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Trust",
+      "model": "GST 170",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Trust",
+      "model": "Rexx GXT 144",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Trust",
+      "model": "21090",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast X",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast Mini",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast X Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Sword X",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast Max",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast G",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Huan",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast Miao",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Beast Mini Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Strider",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "WLMouse",
+      "model": "Ying",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Evofox",
+      "model": "Shadow X Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Evofox",
+      "model": "Banshee 3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Evofox",
+      "model": "Banshee",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Solakaka",
+      "model": "SM802 Pro",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Solakaka",
+      "model": "SM809 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Solakaka",
+      "model": "Sm600",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Solakaka",
+      "model": "E9 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Solakaka",
+      "model": "SM822",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "ZEBRONICS",
+      "model": "ZEB-TRANSFORMER-M",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 6
+    },
+    {
+      "brand": "Darmoshark",
+      "model": "M3S",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Darmoshark",
+      "model": "M5 V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Darmoshark",
+      "model": "M3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Darmoshark",
+      "model": "M3 4K",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Darmoshark",
+      "model": "M3 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "HAVIT",
+      "model": "Gamenote",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "HAVIT",
+      "model": "MS1035",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "HAVIT",
+      "model": "MS974WB",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "HAVIT",
+      "model": "KB501CM",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "HAVIT",
+      "model": "MS966",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "inphic",
+      "model": "IN9 PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "inphic",
+      "model": "A9 Explorer V2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Kensington",
+      "model": "Expert Wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Kensington",
+      "model": "Orbit Trackball with Scroll Ring",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Turtle Beach",
+      "model": "Kone XP Air",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 5
+    },
+    {
+      "brand": "A4Tech",
+      "model": "Bloody W95Max",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "A4Tech",
+      "model": "ES7",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Acer",
+      "model": "Predator Cestus 353",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Acer",
+      "model": "Wireless Optical Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Acer",
+      "model": "Easy fit",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "CyberPower",
+      "model": "MO-131-302",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Dark Project",
+      "model": "Novus SE",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Dark Project",
+      "model": "Novus Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Dark Project",
+      "model": "Nexus",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "DELL",
+      "model": "MS116",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "DELL",
+      "model": "MS900",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Delux",
+      "model": "M900 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 4
+    },
+    {
+      "brand": "Delux",
+      "model": "M900 Mini",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "HXSJ",
+      "model": "J900",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "HXSJ",
+      "model": "A869",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Keychron",
+      "model": "Nape Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Keychron",
+      "model": "M6",
+      "upstreamStatus": "Quick Win",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Keychron",
+      "model": "M7 8K",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "MSI",
+      "model": "Clutch GM41 Lightweight Wireless Stalker 2 Edition Gaming Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "MSI",
+      "model": "CLUTCH GM08",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "MSI",
+      "model": "GM340",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "MSI",
+      "model": "versa 300",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "acer",
+      "model": "omw950",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "acer",
+      "model": "nitro mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "alienware",
+      "model": "m610",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "arbiterstudio",
+      "model": "akitsu-carbon-fiber-8k-wireless-gaming-mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Aula",
+      "model": "SC900 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Battletron",
+      "model": "3218230",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Cosmic Byte",
+      "model": "Firestorm",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Cosmic Byte",
+      "model": "Kilonova 3389IC",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "epomaker",
+      "model": "NEX lite",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "epomaker",
+      "model": "carbon x",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Finalmouse",
+      "model": "Starlight-12 / ULX",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Finalmouse",
+      "model": "Starlight Pro Tenz",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Finalmouse",
+      "model": "UltraX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "G302",
+      "model": "Daedalus Prime",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "G302",
+      "model": "G302",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Incott",
+      "model": "G23 V2 Pro",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Incott",
+      "model": "HPC02 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Lenovo",
+      "model": "Ideapad Gaming m100",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lenovo",
+      "model": "Legion M410",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lenovo",
+      "model": "Legion M600s",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Mambasnake",
+      "model": "M3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "Mambasnake",
+      "model": "M2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "onikuma",
+      "model": "CW921",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "onikuma",
+      "model": "dm02",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "onikuma",
+      "model": "CW917",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Royal Kludge",
+      "model": "M3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 3
+    },
+    {
+      "brand": "T-WOLF",
+      "model": "G590",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "T-WOLF",
+      "model": "Q13",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "T-WOLF",
+      "model": "X9",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "VGN",
+      "model": "Dragonfly F2 Master+",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "VGN",
+      "model": "F2 PRO MAX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "VGN",
+      "model": "Y2 Ultra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "VGN",
+      "model": "F1 MOBA",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Xtrfy",
+      "model": "MZ1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Xtrfy",
+      "model": "M8",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Amkette",
+      "model": "XS Series Flow Plus",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Amkette",
+      "model": "EvoFox Blaze Programmable Gaming Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ant esports",
+      "model": "gm320",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "AQIRYS",
+      "model": "NYX",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "AULA",
+      "model": "SC620",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "delux",
+      "model": "m700 ultra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "DELUX",
+      "model": "Seeker (m618xsd)",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Empire Gaming",
+      "model": "RF906 Wireless",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Empire Gaming",
+      "model": "RF906",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Eweadn",
+      "model": "S9 Ultra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Eweadn",
+      "model": "L1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "genesis",
+      "model": "Krypton 750",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "genesis",
+      "model": "krypton 555",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "genesis",
+      "model": "krypton 290",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "ISY",
+      "model": "IGM-6000",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "ISY",
+      "model": "IWM 1000",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Mad Catz",
+      "model": "MMO TE",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Mad Catz",
+      "model": "RAT 4+",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Mloong",
+      "model": "MX302",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "MLOONG",
+      "model": "MX301",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Shenzhen Xiangchuang Electronics Technology Co., Ltd",
+      "model": "HXSJ J900",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Swiftpoint",
+      "model": "Z2",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Swiftpoint",
+      "model": "Z3",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Tecknet",
+      "model": "TK-MS009",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Tecknet",
+      "model": "UM013",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Urage (Hama)",
+      "model": "Reaper 410",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "vaxee",
+      "model": "AX Wireless 4K",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Wraith",
+      "model": "W1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "yeah magic",
+      "model": "Tyrfig v1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 2
+    },
+    {
+      "brand": "Zaopin",
+      "model": "Z1 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Zaopin",
+      "model": "Z1 Pro Max",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Zaopin",
+      "model": "Z2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Zaunkoenig",
+      "model": "M3K",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Zaunkoenig",
+      "model": "M2K",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "2E Gaming",
+      "model": "MG355 WL",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Andowl",
+      "model": "Q-144",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Ant Esports",
+      "model": "GM40",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Aorus",
+      "model": "M5",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "aula",
+      "model": "sc380Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "aula",
+      "model": "sc680",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "cosmic byte",
+      "model": "Raptor",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "CRDRAKO",
+      "model": "KO-ONE",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "dareu",
+      "model": "em901",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "DAREU",
+      "model": "A950 PRO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "DeadSkull",
+      "model": "Orbit Wired",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "DEXP",
+      "model": "DGSAdept 66662",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Drakar",
+      "model": "Asgard",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "E-YOOSO",
+      "model": "X-44 Lite",
+      "upstreamStatus": "Unknown",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Endorfy",
+      "model": "EY6A016",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "EWEADN",
+      "model": "GS01",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "EWEADN",
+      "model": "S9 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Fnatic",
+      "model": "Bolt",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "gamen",
+      "model": "gm1200",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Genesis",
+      "model": "Zircon XIII",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Gigabyte",
+      "model": "AORUS M6",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "hator",
+      "model": "3 ultra 4k wireless",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "INPHIC",
+      "model": "09 Tri-wireless gaming mouse (China)",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "INPHIC",
+      "model": "F9-MECHA",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "INPHIC",
+      "model": "F9",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "JLab",
+      "model": "GO",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "K-snake",
+      "model": "X11",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Lenovo Legion",
+      "model": "M600",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Madlions",
+      "model": "MAD G + 8k Receiver",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Marvo",
+      "model": "G912W",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "moddoMOUSE",
+      "model": "moddoMOUSE",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Monka",
+      "model": "M1 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Noir Gear",
+      "model": "S1 Series",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "nos",
+      "model": "M800",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "NOS",
+      "model": "M750",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Orbital",
+      "model": "Ghost / Pathfinder V2",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Orbital",
+      "model": "Pathfinder V1",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Pichau",
+      "model": "Netuno Rainbow 01",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "pictek",
+      "model": "t7",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Pictek",
+      "model": "T18",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Portronics",
+      "model": "Vader Max",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "pwnage",
+      "model": "symm 3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "rakk",
+      "model": "dasig",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rakk",
+      "model": "Gahum",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Raptor",
+      "model": "Storm Grip Wireless 24000Dpi",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rapture",
+      "model": "All",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "razor",
+      "model": "RZ01-0385",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Razor",
+      "model": "Basilisk V3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redgear",
+      "model": "x12 v2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Redgear",
+      "model": "F-15",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Redgear",
+      "model": "A20",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "REDGEAR",
+      "model": "A10",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "RedThunder",
+      "model": "M10 Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Renew Force",
+      "model": "Viper Wireless BM-800",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Rokytop",
+      "model": "TA1726492",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Sades",
+      "model": "Raiden Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Sades Ryunix",
+      "model": "Kojin MX10",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Shenzhen",
+      "model": "DZK01",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Skyshiu",
+      "model": "M3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "smailwolf",
+      "model": "M3+",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "smailwolf",
+      "model": "m3pro+",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "T-Dagger",
+      "model": "T-TGM205",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Tecware",
+      "model": "EX2",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Teevolution",
+      "model": "Terra Pro",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "The G lab",
+      "model": "kult170",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "TIETI",
+      "model": "M01R",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "TRONIC",
+      "model": "HG06607E",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Turbo-X",
+      "model": "Erebus EM10",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Typhoon",
+      "model": "ULT WL TKL BUNDLE",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "Unctrl",
+      "model": "M1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "UtechSmart",
+      "model": "Wired Venus Gaming Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "UtechSmart",
+      "model": "Wireless VenusPro Gaming Mouse",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "VGUARD",
+      "model": "V6",
+      "upstreamStatus": "Requested",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "WALLHACK",
+      "model": "M-001",
+      "upstreamStatus": "Supported",
+      "displayedVotes": 1
+    },
+    {
+      "brand": "A4TECH",
+      "model": "J90S",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Armaggeddon",
+      "model": "Textron Scorpion 7",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "attshark",
+      "model": "r5 ulra",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Baracuda",
+      "model": "BGM-121",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "cepter",
+      "model": "cepter falco pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "cepter",
+      "model": "cepter falco",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "DarkFlash",
+      "model": "DFM80",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "DEVO",
+      "model": "SOLIS BLACK",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "EVGA",
+      "model": "X12",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Firefox browser please",
+      "model": "latest",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Garuda Gear",
+      "model": "Hawk 1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "GLODIOUS",
+      "model": "MODEL O WIRELESS",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "KeepOut",
+      "model": "X9 Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Krux",
+      "model": "KRX0115",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "madlions",
+      "model": "Madlions Professional MAD 60 HE RGB",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Microsoft",
+      "model": "Pro Intellimouse",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Microsoft",
+      "model": "Classic Intellimouse",
+      "upstreamStatus": "Supported",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Mistel",
+      "model": "Md750 Delight",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Monster Notebook",
+      "model": "Pusat One Shot Pro",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Nemesis",
+      "model": "Razor MQ-11",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "NK",
+      "model": "1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "novotek",
+      "model": "ma-120",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "NYK",
+      "model": "NEMESIS NEON MQ-32",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "rapoo",
+      "model": "vt3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "Sprime",
+      "model": "PM1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "T-Wolf",
+      "model": "X3",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    },
+    {
+      "brand": "urx",
+      "model": "m1",
+      "upstreamStatus": "Requested",
+      "displayedVotes": null
+    }
+  ],
+  "notice": "Public page observations only. Row counts, votes and upstream statuses are not Driverless hardware validation. Notes omitted."
+}

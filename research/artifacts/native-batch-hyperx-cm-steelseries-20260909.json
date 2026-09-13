@@ -1,0 +1,790 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "scope": "Official installer acquisition and offline native static analysis; no installer/DLL execution, physical HID I/O, or runtime adapter change.",
+  "counts": {
+    "brands": 3,
+    "distinctPackagesPresent": 4,
+    "newCompletePackageDownloads": 1,
+    "reusedCompletePackageCaches": 3,
+    "newRuntimeAdapters": 0
+  },
+  "officialPages": [
+    {
+      "kind": "official-page",
+      "name": "hyperx-page",
+      "requestedUrl": "https://hyperx.com/pages/ngenuity",
+      "finalUrl": "https://hyperx.com/pages/ngenuity",
+      "bytes": 694776,
+      "sha256": "030ecf99984d23967d6aa81ef1064cf0c134325e955cf1f0371a23cb340acf0d",
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/hyperx-page.html"
+    },
+    {
+      "kind": "official-page",
+      "name": "masterplus-page",
+      "requestedUrl": "https://www.coolermaster.com/en-global/masterplus.html",
+      "finalUrl": "https://www.coolermaster.com/en-global/masterplus.html",
+      "bytes": 144735,
+      "sha256": "211bed6068f27c07751d2e90529b736c5ef58c47b2b1a7a670871f15343a4834",
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus-page.html"
+    },
+    {
+      "kind": "official-page",
+      "name": "steelseries-page",
+      "requestedUrl": "https://steelseries.com/gg/download",
+      "finalUrl": "https://steelseries.com/gg/download",
+      "bytes": 539696,
+      "sha256": "5f892e0c111fbd29fece7bf0cc6476421f350ab37c0f9c2b1581c5fde8677569",
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/steelseries-page.html"
+    },
+    {
+      "kind": "official-page",
+      "name": "steelseries-legacy-page",
+      "requestedUrl": "https://support.steelseries.com/hc/en-us/articles/10710796259853-Where-can-I-find-the-software-for-my-old-SteelSeries-device",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "downloadHeads": [
+    {
+      "name": "hyperx-current",
+      "requestedUrl": "https://files.hyperx.com/software-installers/ngenuity/stable/3.0.0/HyperX_NGENUITY_Installer.exe",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>"
+    },
+    {
+      "name": "hyperx-legacy",
+      "requestedUrl": "https://files.hyperx.com/software-installers/Ngenuity_Installer/HyperX_NGENUITY_Installer_2.38.0.0.exe",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>"
+    },
+    {
+      "name": "masterplus",
+      "requestedUrl": "https://linkto.cm/masterplus",
+      "finalUrl": "https://coolermaster.egnyte.com/dd/J3FzMxaWXr",
+      "status": 200,
+      "headers": {
+        "content-type": "application/zip;charset=UTF-8",
+        "Content-Length": "366120507",
+        "content-disposition": "attachment;filename*=UTF-8=''Installer_MasterPlus_v1.9.6.zip",
+        "etag": "546118ce-2e76-4a29-bbff-935594a6a42a",
+        "last-modified": "Tue, 25 Mar 2025 07:37:11 GMT"
+      }
+    },
+    {
+      "name": "steelseries-current",
+      "requestedUrl": "https://steelseries.com/gg/downloads/gg/latest/windows",
+      "finalUrl": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/x-msdownload",
+        "Content-Length": "430429552",
+        "Last-Modified": "Tue, 25 Aug 2026 13:40:59 GMT",
+        "etag": "\"34ed497a9e8802fc75350bfb63d9eb30-52\""
+      }
+    }
+  ],
+  "hyperxTlsFallbackHeads": [
+    {
+      "name": "hyperx-current",
+      "transport": "system curl; normal TLS verification",
+      "statusLines": [
+        "HTTP/2 200 "
+      ],
+      "headers": {
+        "content-type": "application/x-msdownload",
+        "content-length": "523288688",
+        "last-modified": "Tue, 11 Aug 2026 23:39:34 GMT",
+        "etag": "\"88cfd01980fd1e9fc2c894edb166a2a0-31\""
+      }
+    },
+    {
+      "name": "hyperx-legacy",
+      "transport": "system curl; normal TLS verification",
+      "statusLines": [
+        "HTTP/2 200 "
+      ],
+      "headers": {
+        "content-type": "application/x-msdownload",
+        "content-length": "435177264",
+        "last-modified": "Mon, 22 Jun 2026 06:46:08 GMT",
+        "etag": "\"abcbfe3b3495a612465d13f6fb2b39f5-26\""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "brand": "HyperX",
+      "version": "3.0.0",
+      "acquisition": "reused-existing-complete-cache",
+      "url": "https://files.hyperx.com/software-installers/ngenuity/stable/3.0.0/HyperX_NGENUITY_Installer.exe",
+      "path": ".mouselab-local/pipelines/eloshapes-20260907/native/packages/hyperx-ngenuity-3.0.0.exe",
+      "bytes": 523288688,
+      "sha256": "b6f8187056e81cb8a7d5dacd493104e4b94b4feb06cd5bcb80fcd94c4c39d0c3"
+    },
+    {
+      "brand": "HyperX",
+      "version": "2.38.0.0 Legacy",
+      "acquisition": "new-complete-download",
+      "url": "https://files.hyperx.com/software-installers/Ngenuity_Installer/HyperX_NGENUITY_Installer_2.38.0.0.exe",
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/HyperX_NGENUITY_Installer_2.38.0.0.exe",
+      "bytes": 435177264,
+      "sha256": "19d5744a6781130f9354cf455c16959eef8756ff683ff56cbd48ce9e50cff804"
+    },
+    {
+      "brand": "Cooler Master",
+      "version": "1.9.6",
+      "acquisition": "reused-existing-complete-cache",
+      "url": "https://linkto.cm/masterplus",
+      "resolvedUrl": "https://coolermaster.egnyte.com/dd/J3FzMxaWXr",
+      "path": ".mouselab-local/pipelines/eloshapes-20260907/native/packages/cooler-master-masterplus.zip",
+      "bytes": 366120507,
+      "sha256": "821bd692ba9446a1048c4b2f5a705c7280398da48b7faf7e72bca7d5f1767675"
+    },
+    {
+      "brand": "SteelSeries",
+      "version": "GG 118.0.0",
+      "acquisition": "reused-existing-complete-cache",
+      "url": "https://steelseries.com/gg/downloads/gg/latest/windows",
+      "resolvedUrl": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+      "path": ".mouselab-local/pipelines/eloshapes-20260907/native/packages/steelseries-gg.exe",
+      "bytes": 430429552,
+      "sha256": "a7c2865262a8f3237212d5edf2e4a7152127a82b56488805580ed6f759c97e53"
+    }
+  ],
+  "newExtraction": {
+    "coolerMaster": {
+      "method": "innoextract 1.9; exact --include paths",
+      "installer": {
+        "path": ".mouselab-local/protocol-extraction-20260908/native/members/2f0fc6495e899c6aff6a0fc08093da2b90e45fe899af76a717316e2c5a4ffef5.exe",
+        "bytes": 366524536,
+        "sha256": "2f0fc6495e899c6aff6a0fc08093da2b90e45fe899af76a717316e2c5a4ffef5"
+      },
+      "members": [
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/CMUOT.dll",
+          "bytes": 6273024,
+          "sha256": "64f02ab1950924c816c879a417ce2d280d128fcb0161736528e4867194f5956e"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/CMUOT.lib",
+          "bytes": 14638,
+          "sha256": "df707ffd5e3d03a77ea5c000dfd0437118405a3a248eb2541958c607f14bfbd6"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/CMUOT.pdb",
+          "bytes": 22458368,
+          "sha256": "ae0219b5928ee9db372a94f15d4d86608c49ae82876df8a3293f20a2d26c11ed"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/CfgFile.dll",
+          "bytes": 863744,
+          "sha256": "627c8d639e6532f771616a65cccf16043706bc238c3d17ddca3c9cd16982a50c"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/MM710CenterWid.dll",
+          "bytes": 119808,
+          "sha256": "c24e3df622506d25322724e534d9c285e32cbcf5d77245c550736c1e66aa71d9"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/MM710PerformanceWid.dll",
+          "bytes": 3620864,
+          "sha256": "71772f41c73a2e7bb551c01899e0cd0fbca10f7a8d8ecaa2008a86250ad5b61f"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/MM710PerformanceWid.pdb",
+          "bytes": 3248128,
+          "sha256": "362490b78f622854f15546e36aa526d5982de3859d227605f7c8167015ead25a"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/MasterPlusApp.exe",
+          "bytes": 23025152,
+          "sha256": "43645927aca877c34057e2b8128506f26d0e08d367909552db615affef26a189"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/MousePerformanceWid.dll",
+          "bytes": 2564096,
+          "sha256": "718b93e50e78d16286fcd27666732370b1356d7cdc8cd84ea0827f5bee2ef50d"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/ParseSdk.dll",
+          "bytes": 31232,
+          "sha256": "6f8a02148a1ade7efa5921e343681e4b795403408631a8107758274d446f7011"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/hidapi.dll",
+          "bytes": 14336,
+          "sha256": "40fa7fb08dcb083c1344a7d73bc99b25a3282a4fcdc2616e490a0e59a51f7338"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/json/MM710/component.json",
+          "bytes": 6066,
+          "sha256": "b2aebec9b9c4a14b77495a026c55d1f4dff94409ed025df42bae0435aedeb574"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/json/MM712/Test.json",
+          "bytes": 11054,
+          "sha256": "898a07ccc7ab02ccf24e488d3521d29cc13579f3c14b787226a845027a2df3a3"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/json/MM712/component.json",
+          "bytes": 16432,
+          "sha256": "48e323ca8e524ddecd651484e190263243650594e08df4c04f16ade69aa2d273"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/json/MM712/controlHubDeviceLighting.json",
+          "bytes": 294,
+          "sha256": "0b2e2341e280866d3000df72a0209627b89952dddd2d9654c41e0c3f481cd61e"
+        }
+      ]
+    },
+    "hyperxLegacy": {
+      "method": "ZIP64 bundle embedded in managed EXE; zipfile reads an in-memory view ending at the outer EOCD; extract x64 MSIX, then selected members",
+      "bundleMembers": 9,
+      "msixMembers": 1058,
+      "members": [
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/Setup_2.38.0.0_x64.msix",
+          "bytes": 424033008,
+          "sha256": "f1694f6f96f24ea429d665e3b21f011392a8acae46fbecdd22a7f02f5216573a"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/hyperx-legacy/NGenuity2.dll",
+          "bytes": 19394352,
+          "sha256": "632311df51bed92bbea84bc10a36431f2a9d144dfc5038b647818158f45e9d1f"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/hyperx-legacy/Assets/Native/NGenuity2Helper.exe",
+          "bytes": 2883376,
+          "sha256": "2d6bc3c58a37afc0b0fb537dd3b8eb9cd7d493b5c850de36b56bd580fad711b8"
+        },
+        {
+          "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/hyperx-legacy/AppxManifest.xml",
+          "bytes": 20680,
+          "sha256": "4a0462863e5555869396cc882035a85ed01e6d838d7d8e97d51f9bf61ae76860"
+        }
+      ],
+      "peSummary": [
+        {
+          "name": "hyperx-legacy/NGenuity2.dll",
+          "machine": "0x8664",
+          "bits": 64,
+          "clrDirectoryRva": "0x0",
+          "clrDirectorySize": 0
+        },
+        {
+          "name": "hyperx-legacy/Assets/Native/NGenuity2Helper.exe",
+          "machine": "0x8664",
+          "bits": 64,
+          "clrDirectoryRva": "0x2000",
+          "clrDirectorySize": 72
+        }
+      ],
+      "protocolStatus": "fresh official older client available; no additional HyperX GET/SET claim in this batch"
+    }
+  },
+  "pdbIdentity": [
+    {
+      "binary": "CMUOT.dll",
+      "pdb": "CMUOT.pdb",
+      "guid": "87638a52-d257-4490-8bf3-b817c31840ae",
+      "age": 1,
+      "pePdbPath": "C:\\work\\cmuot_sdk_porject\\cmuot_sdk\\CMUOT\\Release\\CMUOT.pdb",
+      "guidAndAgeMatch": true
+    },
+    {
+      "binary": "MM710PerformanceWid.dll",
+      "pdb": "MM710PerformanceWid.pdb",
+      "guid": "62c2480c-dabe-4920-9938-8b267794f7ff",
+      "age": 3,
+      "pePdbPath": "D:\\action-runners\\actions-runner-0\\_work\\cmdesktop\\cmdesktop\\build\\win\\CMDesktopApp\\bin\\release\\MM710PerformanceWid.pdb",
+      "guidAndAgeMatch": true
+    }
+  ],
+  "mm710": {
+    "evidenceLevel": "official-native-disassembly-with-matching-PDB",
+    "runtimeEnabled": false,
+    "usb": {
+      "vid": 9494,
+      "pid": 123,
+      "interfaceNumber": 1,
+      "usagePageFilter": null,
+      "usagePageFilterMeaning": "official -1 wildcard; actual descriptor usage page/usage not established",
+      "tableInitializerVa": "0x100abfcb",
+      "selectorVa": "0x10278f40",
+      "actualDescriptorObtained": false
+    },
+    "transport": {
+      "api": "hid_write + hid_read; output/input, not feature report",
+      "windowsOutputBufferBytes": 65,
+      "windowsOutputPrefix": 0,
+      "payloadBytes": 64,
+      "inputReportNumbering": "hidapi removes a leading zero in Windows ReadFile buffer; application R[0] is opcode",
+      "webHidMapping": "inferred reportId 0, 64-byte payload; actual descriptor must still be verified",
+      "txChain": [
+        "MM710ReadUsb",
+        "usbHid::txData",
+        "txUsbWrapper",
+        "hid_write"
+      ],
+      "responseMatch": "R[0:2] equals W[1:3] for these commands",
+      "responseTimeoutMs": 2000,
+      "transactionSequence": "native event counter is host-only; no wire transaction id established",
+      "checksum": "none added by these native command builders",
+      "automaticSetReadback": false,
+      "warning": "matching SET response is not independent GET verification; incoming report exact length is not strictly checked by this native receiver"
+    },
+    "indexConvention": {
+      "W": "65-byte Windows hid_write buffer including W[0]=0",
+      "P": "64-byte output payload; P[i]=W[i+1]",
+      "R": "input bytes returned by hidapi after stripping an optional Windows leading zero"
+    },
+    "functions": [
+      {
+        "name": "setMM710Performance",
+        "va": "0x101f3480",
+        "rva": "0x1f3480",
+        "fileOffset": "0x1f2880"
+      },
+      {
+        "name": "getMM710Performance",
+        "va": "0x101f3860",
+        "rva": "0x1f3860",
+        "fileOffset": "0x1f2c60"
+      },
+      {
+        "name": "setMM710DpiLevel",
+        "va": "0x101f4030",
+        "rva": "0x1f4030",
+        "fileOffset": "0x1f3430"
+      },
+      {
+        "name": "MM710ReadUsb",
+        "va": "0x101f4a40",
+        "rva": "0x1f4a40",
+        "fileOffset": "0x1f3e40"
+      },
+      {
+        "name": "MM710RxUsbThread",
+        "va": "0x101f42c0",
+        "rva": "0x1f42c0",
+        "fileOffset": "0x1f36c0"
+      },
+      {
+        "name": "MM710 constructor",
+        "va": "0x101f1e00",
+        "rva": "0x1f1e00",
+        "fileOffset": "0x1f1200"
+      },
+      {
+        "name": "usbHid txData",
+        "va": "0x102795d0",
+        "rva": "0x2795d0",
+        "fileOffset": "0x2789d0"
+      },
+      {
+        "name": "txUsbWrapper",
+        "va": "0x10277620",
+        "rva": "0x277620",
+        "fileOffset": "0x276a20"
+      },
+      {
+        "name": "usbHid rxDirectData",
+        "va": "0x10277530",
+        "rva": "0x277530",
+        "fileOffset": "0x276930"
+      },
+      {
+        "name": "usbHid scanDevice",
+        "va": "0x10278ee0",
+        "rva": "0x278ee0",
+        "fileOffset": "0x2782e0"
+      },
+      {
+        "name": "getCurrProfileId",
+        "va": "0x10341d30",
+        "rva": "0x341d30",
+        "fileOffset": "0x341130"
+      },
+      {
+        "name": "changeProfileId",
+        "va": "0x10341860",
+        "rva": "0x341860",
+        "fileOffset": "0x340c60"
+      },
+      {
+        "name": "saveConfig",
+        "va": "0x103465e0",
+        "rva": "0x3465e0",
+        "fileOffset": "0x3459e0"
+      }
+    ],
+    "commands": [
+      {
+        "name": "prelude",
+        "opcode": "41",
+        "subcommand": "80",
+        "payloadFields": {},
+        "meaning": "vendor prelude before reads/writes; exact device mode semantics not established"
+      },
+      {
+        "name": "profile",
+        "get": "52 00",
+        "set": "51 00",
+        "P": {
+          "4": "profile index"
+        },
+        "R": {
+          "4": "profile index"
+        },
+        "nativeSetRange": [
+          0,
+          4
+        ]
+      },
+      {
+        "name": "stage-order",
+        "get": "52 9b",
+        "set": "51 9b",
+        "P": {
+          "4..10": "packed-stage-position -> original-stage-index permutation"
+        },
+        "R": {
+          "4..10": "same permutation; R[4]=FF invokes legacy identity-order/all-enabled branch"
+        },
+        "writeOrdering": "all enabled stages first, then disabled stages, retaining relative order within each set"
+      },
+      {
+        "name": "performance",
+        "get": "52 40",
+        "set": "51 40",
+        "P": {
+          "4": "active packed-stage index",
+          "5": "enabled stage count",
+          "6..12": "7 Y DPI codes",
+          "13..19": "7 X DPI codes",
+          "20..26": "7 scale bytes: bit0 doubles X, bit4 doubles Y in native SET",
+          "27": "signed angle tuning, int8",
+          "28": "2 + angleSnapBoolean + 4*liftBoolean",
+          "29": "pixel_threshold (native SET substitutes 10 when zero)",
+          "30": "min_sq_run (native SET substitutes 16 when zero)"
+        },
+        "R": "same payload offsets; GET separately applies stage-order permutation to reconstruct UI order",
+        "dpiDecode": "X=(R[13+i]+1)*100*((((R[20+i]+0x11)&0xff)&0x0f)); Y=(R[6+i]+1)*100*(((R[20+i]+0x11)&0xff)>>4)",
+        "dpiEncode": "for each axis D: mode=1 if D>16000 else 0; raw=(D/(mode+1)-100)/100 truncated to byte; X mode at bit0, Y mode at bit4",
+        "uiInputRange": {
+          "min": 200,
+          "max": 32000,
+          "stepAtOrBelow16000": 100,
+          "stepAbove16000": 200
+        },
+        "stageCount": 7,
+        "activeSetRange": [
+          0,
+          6
+        ],
+        "nativeFailure": "active original stage must occur before enabled count in packed order"
+      },
+      {
+        "name": "polling",
+        "get": "52 f0",
+        "set": "51 f0",
+        "P": {
+          "4": "raw polling code"
+        },
+        "R": {
+          "4": "raw polling code"
+        },
+        "ratesHzToCode": {
+          "125": 8,
+          "250": 4,
+          "500": 2,
+          "1000": 1
+        },
+        "nativeStructureOffset": "0x2c",
+        "evidence": "SurfaceWid::Rate enum + addButton IDs + checkedId -> structure + native packet store"
+      },
+      {
+        "name": "button-response",
+        "get": "52 10",
+        "set": "51 10",
+        "P": {
+          "12": "preserved R[12] value from preceding GET 52 10",
+          "16": "button_respond_time raw code"
+        },
+        "R": {
+          "16": "button_respond_time raw code"
+        },
+        "nativeSetValidation": [
+          0,
+          8
+        ],
+        "uiSliderRange": [
+          1,
+          8
+        ],
+        "displayScaling": "UI calls setScaleMultiple(4) with ms label; raw-to-ms conversion not independently traced through SliderEx in this batch"
+      },
+      {
+        "name": "save-config",
+        "sequence": [
+          "41 01",
+          "50 55",
+          "41 00"
+        ],
+        "sourceFunction": "CMUOT_MM710::saveConfig",
+        "persistenceVerifiedOnHardware": false
+      }
+    ],
+    "nativeGetPerformanceSequence": [
+      "41 80",
+      "52 40",
+      "52 9b",
+      "52 f0",
+      "52 10",
+      "host OS pointer speed and double-click speed reads"
+    ],
+    "nativeSetPerformanceSequence": [
+      "41 80",
+      "51 9b",
+      "51 40",
+      "51 f0",
+      "52 10",
+      "51 10",
+      "host OS pointer speed and double-click speed writes"
+    ],
+    "constructorOutputPayloadPrefixes": [
+      "42 00 00 00 01 00 00 01",
+      "42 10 00 00 01 00 00 01",
+      "42 00 40 00 01",
+      "42 10 40 00 01",
+      "43 00 00 00 01"
+    ],
+    "syntheticVectors": [
+      {
+        "name": "get-polling",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "52f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0052f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "get-performance",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "52400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0052400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "get-stage-order",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "529b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "00529b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "get-button-response",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "52100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0052100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "get-profile",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "52000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0052000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "prelude",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "41800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0041800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "set-500-Hz",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "51f00000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0051f00000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "set-seven-stages-400-800-1200-1600-3200-6400-16000",
+        "origin": "synthetic-from-native-disassembly",
+        "webHidReportId": 0,
+        "payload64Hex": "51400000020703070b0f1f3f9f03070b0f1f3f9f0000000000000000020a10000000000000000000000000000000000000000000000000000000000000000000",
+        "windows65Hex": "0051400000020703070b0f1f3f9f03070b0f1f3f9f0000000000000000020a10000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "unknowns": [
+      "Actual HID descriptor usage page, usage, exact input/output report sizes and descriptor ownership. Native output is 65 including zero and input permits up to 65; 64-byte payload mapping is source-derived, not descriptor-certified.",
+      "Hardware firmware/revision behavior, power-cycle persistence, concurrent vendor client effects, and exact meaning of 41 xx/42 xx/43 xx initialization modes.",
+      "No physical or virtual execution of official native functions in this batch; synthetic byte vectors are not captured device traffic.",
+      "SET replies match only their first two bytes. No independent SET -> GET durability or readback proof exists yet.",
+      "MM711/MM712/MM720/MM730/MM731 exports do not establish identical protocols or runtime support.",
+      "Button response raw value is resolved; millisecond display conversion remains bounded to the observed UI scale call."
+    ],
+    "nextValidation": [
+      "Build an independent stateful simulator using this byte contract and separately execute the official native code against an intercepted HID boundary.",
+      "Verify byte-for-byte command outputs, valid and malformed replies, stage permutations, disabled stages, unequal axes, profile changes, delayed responses, fresh GET mismatch, and disconnects.",
+      "Establish actual descriptor and firmware identity gates before enabling a runtime adapter."
+    ]
+  },
+  "steelseries": {
+    "currentOfficialPackageVerified": true,
+    "additionalProtocolClaim": false,
+    "priorAeroxEvidence": "research/artifacts/steelseries-aerox-component.json",
+    "remainingGap": "Aerox full DPI GET and readback/firmware handler path not resolved in this batch; Rival 3 work is not counted again"
+  },
+  "validation": {
+    "nativeInstructionAnchors": [
+      {
+        "name": "performance SET header",
+        "va": "0x101f3616",
+        "rva": "0x1f3616",
+        "fileOffset": "0x1f2a16",
+        "expectedInstructionBytes": "66c74424695140",
+        "matched": true
+      },
+      {
+        "name": "performance GET header",
+        "va": "0x101f38e2",
+        "rva": "0x1f38e2",
+        "fileOffset": "0x1f2ce2",
+        "expectedInstructionBytes": "66c78424010100005240",
+        "matched": true
+      },
+      {
+        "name": "poll SET byte",
+        "va": "0x101f373b",
+        "rva": "0x1f373b",
+        "fileOffset": "0x1f2b3b",
+        "expectedInstructionBytes": "8844246d",
+        "matched": true
+      },
+      {
+        "name": "poll SET header",
+        "va": "0x101f3745",
+        "rva": "0x1f3745",
+        "fileOffset": "0x1f2b45",
+        "expectedInstructionBytes": "66c744246951f0",
+        "matched": true
+      },
+      {
+        "name": "poll GET header",
+        "va": "0x101f3efa",
+        "rva": "0x1f3efa",
+        "fileOffset": "0x1f32fa",
+        "expectedInstructionBytes": "66c784240101000052f0",
+        "matched": true
+      },
+      {
+        "name": "poll response to native structure",
+        "va": "0x101f3f31",
+        "rva": "0x1f3f31",
+        "fileOffset": "0x1f3331",
+        "expectedInstructionBytes": "8a8c24bc000000884e2c",
+        "matched": true
+      },
+      {
+        "name": "button-response SET header",
+        "va": "0x101f37f1",
+        "rva": "0x1f37f1",
+        "fileOffset": "0x1f2bf1",
+        "expectedInstructionBytes": "66c74424695110",
+        "matched": true
+      },
+      {
+        "name": "button-response GET header",
+        "va": "0x101f3f6a",
+        "rva": "0x1f3f6a",
+        "fileOffset": "0x1f336a",
+        "expectedInstructionBytes": "66c78424010100005210",
+        "matched": true
+      },
+      {
+        "name": "literal VID/PID selector",
+        "va": "0x100abfcb",
+        "rva": "0xabfcb",
+        "fileOffset": "0xab3cb",
+        "expectedInstructionBytes": "c705b0854f1016257b00",
+        "matched": true
+      },
+      {
+        "name": "hid_write call",
+        "va": "0x10277668",
+        "rva": "0x277668",
+        "fileOffset": "0x276a68",
+        "expectedInstructionBytes": "ff15f8554110",
+        "matched": true
+      }
+    ],
+    "pdbGuidAgeMatches": 2,
+    "executionClass": "static-only",
+    "officialClientExecuted": false,
+    "virtualHidExecuted": false,
+    "physicalHidUsed": false,
+    "allAnchorChecksPassed": true
+  },
+  "evidenceFiles": [
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/extract-cm-evidence.py",
+      "bytes": 1854,
+      "sha256": "f9cca148461dfed7cad3929ab3c86edd546332f7f377dab6d3f8a42cacab701c"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/CMUOT-MM710-functions.asm",
+      "bytes": 250271,
+      "sha256": "3f8f9f19fe84526be3624d9795169c2ec71e93095381dc0ac1a302203496492a"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/CMUOT-MM710-wrapper-functions.asm",
+      "bytes": 418248,
+      "sha256": "2c5bbc0ef00b336eb51c7a031706aa598c093713694d2e9e5c020a533f3e0ef9"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/CMUOT-transport-functions.asm",
+      "bytes": 161191,
+      "sha256": "93ee02eb27e2bf785d06c0a0b43a87b6790ed0a1c167b72af86427af42ca26d7"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/CMUOT-MM710-usb-selection.asm",
+      "bytes": 2938,
+      "sha256": "a2baa0ef7235c0e4e6d94287bdc1ae204b4895ef18bacbde838dafa4f7b5d097"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/hidapi-report-prefix.asm",
+      "bytes": 5135,
+      "sha256": "dd70d0cb3208848cc17f334b81a482929f9836bcdd728ca1dac853a2de45cc2e"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/MM710PerformanceWid-functions.asm",
+      "bytes": 205764,
+      "sha256": "49a8d28bfb42a83af729d8f9c4359318670d4756024112e74f7849eb80a19de2"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/MM710-setupUi-r2.asm",
+      "bytes": 287361,
+      "sha256": "4681a2cceb916d69697f9d66300ba5efcd5847a619a98050ef8e969e50c7fb6c"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/CMUOT-pdb.txt",
+      "bytes": 2990409,
+      "sha256": "d751c9aef0d9e6bff5b09a5f3752208ea5b7fb601a871ce5f18669df4eac1ccb"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/MM710PerformanceWid-pdb.txt",
+      "bytes": 660413,
+      "sha256": "7ff321849c2c62d6ab666c9a37ffa7c7d35280e533f675eaa96c2b7dc4db01d7"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus-inno-list.txt",
+      "bytes": 123127,
+      "sha256": "f39b0f061b791d1873afd58495152155ff7d968891d10250b5a0d85d94255e94"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/hyperx-legacy-msix-members.json",
+      "bytes": 108025,
+      "sha256": "0f0640e0d122995d4a26c1bceeb1ae7e4905ede57ff92059f7075e24038732ab"
+    }
+  ]
+}

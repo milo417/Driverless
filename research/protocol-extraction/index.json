@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-08",
+  "scope": "Static research only: frozen acquired web/native corpus, six selected missing official-source brands, and the pinned OpenMouse source comparison. This is not every EloShapes model or every mainstream driver; zero new hardware/runtime counts describe this static research, not separately performed KO-ONE live validation or runtime changes.",
+  "allMainstreamDriversReversed": false,
+  "newRuntimeAdapters": 0,
+  "newHardwareVerifiedModels": 0,
+  "countsAre": "Separate dimensions, not additive supported-device totals. Facts may concern transport, blocked implementations or prior evidence.",
+  "lineage": {
+    "webCoverage": {
+      "path": "research/protocol-extraction/web/coverage.json",
+      "sha256": "c10c14159d95722659f6be941d2fe62f7011432dc21e3bd1536cc1fd179d7a20",
+      "bytes": 14417
+    },
+    "webCommands": {
+      "path": "research/protocol-extraction/web/commands.json",
+      "sha256": "1f17352795a991e68a69c992b2e191d0737da453f069b2e8d569192f1cb6098d",
+      "bytes": 76135
+    },
+    "native": {
+      "path": "research/protocol-extraction/native/index.json",
+      "sha256": "d733bdce8512b0d85addd03a673659d99643d478c3903b8f7040158adc944c07",
+      "bytes": 45855
+    },
+    "mainstream": {
+      "path": "research/protocol-extraction/sources/mainstream-acquisition-matrix.json",
+      "sha256": "ea4025d01b77d814f43ba7dff237eed094e2e5c48d0d09161a0830dd87a2e824",
+      "bytes": 23697
+    },
+    "mainstreamFacts": {
+      "path": "research/protocol-extraction/sources/reviewed-operation-facts.json",
+      "sha256": "70efb8c5f1249e7b9f0f5cfdc629ae70c079153ff8a67c71586627b6c2c119f5",
+      "bytes": 16892
+    },
+    "openmouseCatalog": {
+      "path": "data/upstream/openmouse-catalog.json",
+      "sha256": "ca8c624bb6237dcb7b1f0c4cb2f690ab06f38db5e2d8f8d5176e7c4e128d3833",
+      "bytes": 513182
+    },
+    "openmouseComparison": {
+      "path": "research/protocol-extraction/openmouse/comparison.json",
+      "sha256": "c8327365bce8106c78842ac6287ca4c9ca316372eaa3d23e8a5a8b49530b95ec",
+      "bytes": 526398
+    },
+    "openmouseFacts": {
+      "path": "research/protocol-extraction/openmouse/reviewed-facts.json",
+      "sha256": "1da12b5231868c0c47895ef1c1548ed1e89c8618bf5990b72c78df72ca417c11",
+      "bytes": 26380
+    },
+    "openmouseReviewMigration": {
+      "path": "research/protocol-extraction/openmouse/review-migration.json",
+      "sha256": "af6db87a41e0904009b196752c89df39e51a38d77e195e1174b980f48c157f24",
+      "bytes": 5803
+    }
+  },
+  "web": {
+    "routes": [
+      {
+        "brandId": "ninjutso",
+        "brand": "Ninjutso",
+        "status": "partial-static-command-extraction",
+        "assets": 72,
+        "reviewedFacts": 4,
+        "gaps": [
+          "Sora V2 and other controllers use different report IDs/lengths. Do not infer profile/selector meaning across them.",
+          "73/703-byte configuration response and checksum edge cases remain source-only."
+        ]
+      },
+      {
+        "brandId": "darmoshark",
+        "brand": "Darmoshark",
+        "status": "partial-static-command-extraction",
+        "assets": 3,
+        "reviewedFacts": 2,
+        "gaps": [
+          "Shared keyboard/mouse bundles contain mock and alternative controllers. Only reviewed mouse command branch is described.",
+          "Obtain model descriptors, matching branch and real macro save/readback trace before enabling writes."
+        ]
+      },
+      {
+        "brandId": "mchose",
+        "brand": "MCHOSE",
+        "status": "partial-static-command-extraction",
+        "assets": 26,
+        "reviewedFacts": 2,
+        "gaps": [
+          "Shared bundle contains many keyboard commands and 519-byte packets; those cannot be labeled mouse protocol.",
+          "Mouse response fields found, but full write transport and obfuscated newest mouse controller not decoded."
+        ]
+      },
+      {
+        "brandId": "delux",
+        "brand": "DELUX",
+        "status": "partial-static-command-extraction",
+        "assets": 3,
+        "reviewedFacts": 3,
+        "gaps": [
+          "Device IDs, connected mode and transport report ID require descriptor/capture admission.",
+          "Do not apply one sensor DPI encoding to all devices; 3955 variants and DPI-lock branches differ."
+        ]
+      },
+      {
+        "brandId": "waizowl",
+        "brand": "Waizowl",
+        "status": "partial-static-command-extraction",
+        "assets": 2,
+        "reviewedFacts": 1,
+        "gaps": [
+          "Action encoding is source-reviewed; full old transport/configuration packet and loop-mode admission not completed."
+        ]
+      },
+      {
+        "brandId": "atk-vxe",
+        "brand": "ATK",
+        "status": "partial-static-command-extraction",
+        "assets": 19,
+        "reviewedFacts": 3,
+        "gaps": [
+          "Other controllers and the acquired WASM are not fully decoded; matching one branch does not cover all ATK/VXE devices.",
+          "WASM hashed only, not executed or decompiled."
+        ]
+      },
+      {
+        "brandId": "wlmouse",
+        "brand": "WLMOUSE",
+        "status": "partial-static-command-extraction",
+        "assets": 20,
+        "reviewedFacts": 13,
+        "gaps": [
+          "The registry dispatches different legacy/new branches; vendor IDs alone do not authorize a common encoder.",
+          "Macro allocation/write/read exist in source; action format and hardware roundtrip not validated."
+        ]
+      },
+      {
+        "brandId": "keychron",
+        "brand": "Keychron",
+        "status": "partial-static-command-extraction",
+        "assets": 38,
+        "reviewedFacts": 1,
+        "gaps": [
+          "Shared keyboard/mouse bundles contain mock and alternative controllers. Only reviewed mouse command branch is described.",
+          "Obtain model descriptors, matching branch and real macro save/readback trace before enabling writes."
+        ]
+      },
+      {
+        "brandId": "attack-shark",
+        "brand": "Attack Shark",
+        "status": "partial-static-command-extraction",
+        "assets": 3,
+        "reviewedFacts": 3,
+        "gaps": [
+          "Device IDs, connected mode and transport report ID require descriptor/capture admission.",
+          "Do not apply one sensor DPI encoding to all devices; 3955 variants and DPI-lock branches differ."
+        ]
+      },
+      {
+        "brandId": "pulsar",
+        "brand": "Pulsar",
+        "status": "updater-only-source-gap",
+        "assets": 2,
+        "reviewedFacts": 1,
+        "gaps": [
+          "Acquired entry is firmware-updater logic; no configuration operation decoded."
+        ]
+      },
+      {
+        "brandId": "lamzu",
+        "brand": "LAMZU",
+        "status": "partial-static-command-extraction",
+        "assets": 20,
+        "reviewedFacts": 12,
+        "gaps": [
+          "The registry dispatches different legacy/new branches; vendor IDs alone do not authorize a common encoder.",
+          "Macro allocation/write/read exist in source; action format and hardware roundtrip not validated."
+        ]
+      },
+      {
+        "brandId": "vgn",
+        "brand": "VGN",
+        "status": "partial-static-command-extraction",
+        "assets": 5,
+        "reviewedFacts": 2,
+        "gaps": [
+          "Bundle includes multiple independent protocol implementations. Device-to-controller dispatch and non-EEPROM branches remain unresolved."
+        ]
+      },
+      {
+        "brandId": "scyrox",
+        "brand": "Scyrox",
+        "status": "partial-static-command-extraction",
+        "assets": 1,
+        "reviewedFacts": 3,
+        "gaps": [
+          "Device IDs, connected mode and transport report ID require descriptor/capture admission.",
+          "Do not apply one sensor DPI encoding to all devices; 3955 variants and DPI-lock branches differ."
+        ]
+      },
+      {
+        "brandId": "asus",
+        "brand": "ASUS",
+        "status": "dynamic-model-source-gap",
+        "assets": 98,
+        "reviewedFacts": 1,
+        "gaps": [
+          "Per-model /view/{pid} bundles are dynamically selected and missing from acquired graph; shell-only evidence."
+        ]
+      },
+      {
+        "brandId": "corsair",
+        "brand": "Corsair",
+        "status": "partial-static-command-extraction",
+        "assets": 74,
+        "reviewedFacts": 3,
+        "gaps": [
+          "Property/file serializers are source-confirmed; shared services alone cannot grant mouse macro capability.",
+          "Full authenticated command transport and per-model manifest mapping remain to be decoded."
+        ]
+      },
+      {
+        "brandId": "g-wolves",
+        "brand": "G-Wolves",
+        "status": "partial-static-command-extraction",
+        "assets": 42,
+        "reviewedFacts": 2,
+        "gaps": [
+          "Shared public macro method names include both real implementations and no-ops. Runtime branch admission and macro page action format remain to be validated."
+        ]
+      },
+      {
+        "brandId": "finalmouse",
+        "brand": "Finalmouse",
+        "status": "partial-static-command-extraction",
+        "assets": 95,
+        "reviewedFacts": 1,
+        "gaps": [
+          "Configuration read/write source established for DPI/polling; no macro/ordinary remap implementation established.",
+          "Other acquired finalmouse scripts include update/device-service code and are not configuration evidence."
+        ]
+      }
+    ],
+    "assets": 523,
+    "bytes": 160932371,
+    "javascript": 501,
+    "wasm": 1,
+    "config": 21,
+    "parseFailures": 0,
+    "transportCallSites": 602,
+    "operationNameCandidates": 1576,
+    "reviewedFacts": 49
+  },
+  "native": {
+    "packages": [
+      {
+        "id": "ajazz-aj159-pro.zip",
+        "brand": "AJAZZ",
+        "status": "configuration-layouts-recovered",
+        "reviewedFacts": 10,
+        "remaining": "AJ159 PRO router and PAN1080 methods reviewed. Native RPC report-ID normalization and physical readback remain unverified."
+      },
+      {
+        "id": "attack-shark-x3-pro.zip",
+        "brand": "Attack Shark",
+        "status": "configuration-layouts-recovered",
+        "reviewedFacts": 12,
+        "remaining": "CH585 X3PRO route and PAN1080 family reviewed. Both descriptor-specific report selection and receiver multiplexing require hardware validation."
+      },
+      {
+        "id": "cooler-master-masterplus.zip",
+        "brand": "Cooler Master",
+        "status": "inner-installer-extracted",
+        "reviewedFacts": 0,
+        "remaining": "MasterPlus 1.9.6 inner installer extracted and listed. Installed device module payload is still packed; no configuration opcodes recovered."
+      },
+      {
+        "id": "endgame-op1-8k-v1.12.exe",
+        "brand": "Endgame Gear",
+        "status": "prior-static-audit-reconfirmed",
+        "reviewedFacts": 0,
+        "remaining": "Original SHA-256 matches prior native audit: 3367:1964, ff01/0002. Full DPI/button/macro packet paths not recovered in this batch."
+      },
+      {
+        "id": "endgame-xm2-8k-v2-v1.07.zip",
+        "brand": "Endgame Gear",
+        "status": "prior-static-audit-reconfirmed",
+        "reviewedFacts": 0,
+        "remaining": "Inner SHA-256 matches prior native audit: 3367:1980, ff01/0002. Do not inherit OP1 command semantics."
+      },
+      {
+        "id": "glorious-model-o-1.0.9.zip",
+        "brand": "Glorious",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "Legacy wired Model O installer is still packed. Wireless pairing evidence must not be applied to this package."
+      },
+      {
+        "id": "glorious-pairing.zip",
+        "brand": "Glorious",
+        "status": "prior-il-operation-spans-reconfirmed",
+        "reviewedFacts": 2,
+        "remaining": "Four pairing operations rechecked against exact old IL evidence bytes. This is a pairing utility, not a DPI/button/macro driver; no runtime pairing enabled."
+      },
+      {
+        "id": "hyperx-ngenuity-3.0.0.exe",
+        "brand": "HyperX",
+        "status": "service-boundary-recovered",
+        "reviewedFacts": 1,
+        "remaining": "Extracted .NET app/common/platform assemblies and native communication hub. monodis enumerated app methods; Common.dll metadata inspection aborts in Mono. Raw mouse command semantics still unresolved."
+      },
+      {
+        "id": "lamzu-nordic-1.6.0.43.exe",
+        "brand": "LAMZU",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "Nordic installer remains packed after 7z inspection. Web-driver findings belong to a separately evidenced source/generation."
+      },
+      {
+        "id": "logitech-ghub.exe",
+        "brand": "Logitech",
+        "status": "bootstrapper-only",
+        "reviewedFacts": 0,
+        "remaining": "G HUB bootstrapper and embedded executable resources inspected as containers. Device modules normally downloaded by installed app are absent; bootstrapper strings cannot establish HID++ layouts."
+      },
+      {
+        "id": "pulsar-fusion-1.0.5.4.zip",
+        "brand": "Pulsar",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "Fusion installer inspected; installed payload remains packed. No configuration layout established."
+      },
+      {
+        "id": "pulsar-hub-1.32.zip",
+        "brand": "Pulsar",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "Pulsar Hub Inno installer inspected; installed payload remains packed. Keep separate from Fusion generation."
+      },
+      {
+        "id": "redragon-m995-pro.rar",
+        "brand": "Redragon",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "M995 PRO installer extracted from RAR5. Installed payload remains packed; wired sibling cannot imply matching protocol."
+      },
+      {
+        "id": "redragon-m995-wired.rar",
+        "brand": "Redragon",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "M995 wired installer extracted from RAR5. Installed payload remains packed."
+      },
+      {
+        "id": "steelseries-gg.exe",
+        "brand": "SteelSeries",
+        "status": "native-transport-call-chain-recovered",
+        "reviewedFacts": 1,
+        "remaining": "Extracted Engine, HIDDLL/SSEdevice, DeviceIO managed assemblies and ASAR. HT_SetFeature/GetFeature native call chains resolved to HidD imports. Mouse command construction still inside Engine/device modules."
+      },
+      {
+        "id": "steelseries-kinzu-v1.0.10.exe",
+        "brand": "SteelSeries",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "Legacy Kinzu setup launcher inspected. Current GG payload is a separate generation; no safe protocol inheritance."
+      },
+      {
+        "id": "waizowl-ogm-driver.zip",
+        "brand": "Waizowl",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "OGM installer extracted and inspected; installed payload remains packed. Acquisition version-label mismatch retained."
+      },
+      {
+        "id": "zaopin-wireless-mouse.exe",
+        "brand": "Zaopin",
+        "status": "packed-payload-unresolved",
+        "reviewedFacts": 0,
+        "remaining": "Wireless Mouse installer inspected; installed payload remains packed. Acquisition version-label mismatch retained."
+      }
+    ],
+    "brands": 13,
+    "sourcesVerified": 1790,
+    "newExtractedSources": 1699,
+    "reviewedFacts": 26,
+    "operationFacts": 17,
+    "packagesWithOperationFacts": 3,
+    "hardwareVerifiedPackages": 0,
+    "newRuntimeAdapters": 0
+  },
+  "sourceRefresh": {
+    "selectedBrands": 6,
+    "validSavedFiles": 302,
+    "reviewedFacts": 9,
+    "unsearchedBrands": 157,
+    "brands": [
+      {
+        "brand": "Akko",
+        "validSavedFiles": 25,
+        "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation."
+      },
+      {
+        "brand": "Rapoo",
+        "validSavedFiles": 125,
+        "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation."
+      },
+      {
+        "brand": "EWEADN",
+        "validSavedFiles": 89,
+        "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation."
+      },
+      {
+        "brand": "VAXEE",
+        "validSavedFiles": 0,
+        "outcome": "Official web route located but direct download blocked or unsuccessful; no web payload acquired."
+      },
+      {
+        "brand": "Razer",
+        "validSavedFiles": 61,
+        "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation."
+      },
+      {
+        "brand": "Zowie",
+        "validSavedFiles": 2,
+        "outcome": "Official pages describe bottom-button settings and OS HID driver; no configuration software acquired. This is not proof of absence for every model."
+      }
+    ]
+  },
+  "openmouse": {
+    "scope": "This pinned static import and comparison only; source records are not working devices or unique commercial models.",
+    "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+    "previousCommit": "eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf",
+    "sourceCatalogRecords": 345,
+    "protocolFamilies": 28,
+    "registryEntries": 49,
+    "discoveryFilters": 363,
+    "reviewedFacts": 14,
+    "indexedMethods": 405,
+    "indexedSourceFiles": 118,
+    "reviewPointersMigrated": 13,
+    "preservedReviewModels": 22,
+    "newHardwareVerifiedModels": 0,
+    "newRuntimeAdapters": 0,
+    "licenseStatus": "not-declared",
+    "comparisonReport": "docs/reverse-engineering/openmouse-comparison.md"
+  },
+  "capture": {
+    "source": "lib/protocol-capture.mjs",
+    "standalone": "public/research/driverless-capture.js",
+    "guide": "docs/reverse-engineering/protocol-capture.md",
+    "inputReports": "Off by default; explicit exclusive vendor IDs only",
+    "automaticHardwareCommands": false,
+    "automaticUpload": false,
+    "ingestion": "/api/v1/protocol-captures",
+    "productionDeployment": "Not performed by this research task"
+  }
+}

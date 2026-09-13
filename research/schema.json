@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://driverless.invalid/schemas/protocol-research-v1.json",
+  "title": "Driverless research output",
+  "type": "object",
+  "required": ["schemaVersion", "policyVersion", "safety", "inputDigest", "inputs", "counts", "candidates", "unmatchedDevices"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "policyVersion": { "const": "research-v1" },
+    "inputDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "inputs": { "type": "array", "items": { "type": "object", "required": ["path", "sha256"], "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } } },
+    "safety": {
+      "type": "object",
+      "required": ["supportPromotion", "hardwareWrites", "pairingCommands", "upstreamCodeExecution"],
+      "properties": {
+        "supportPromotion": { "const": false },
+        "hardwareWrites": { "const": false },
+        "pairingCommands": { "const": false },
+        "upstreamCodeExecution": { "const": false }
+      }
+    },
+    "counts": { "type": "object" },
+    "candidates": { "type": "array", "items": { "$ref": "#/$defs/candidate" } },
+    "unmatchedDevices": { "type": "array" }
+  },
+  "$defs": {
+    "uint16": { "type": "integer", "minimum": 0, "maximum": 65535 },
+    "candidate": {
+      "type": "object",
+      "required": ["id", "brand", "model", "connection", "usb", "protocolIdentity", "protocolFamilies", "evidence", "upstreamClaims", "supportStatus", "hardwareVerified", "writeEnabled", "confidence", "priority", "warnings", "actualReportCount", "nextAction"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^candidate-[a-f0-9]{24}$" },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "connection": { "enum": ["wired", "wireless", "receiver", "bluetooth", "unknown"] },
+        "usb": { "oneOf": [
+          { "type": "null" },
+          { "type": "object", "additionalProperties": false, "required": ["vendorId", "productId", "usagePage", "usage"], "properties": {
+            "vendorId": { "$ref": "#/$defs/uint16" },
+            "productId": { "$ref": "#/$defs/uint16" },
+            "usagePage": { "oneOf": [{ "$ref": "#/$defs/uint16" }, { "type": "null" }] },
+            "usage": { "oneOf": [{ "$ref": "#/$defs/uint16" }, { "type": "null" }] }
+          } }
+        ] },
+        "protocolFamilies": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "items": { "type": "object", "required": ["sourceId", "kind", "url", "commit"], "properties": { "url": { "type": "string", "pattern": "^https://" }, "commit": { "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^[a-f0-9]{40}$" }] } } },
+        "upstreamClaims": { "type": "array" },
+        "supportStatus": { "const": "research-only" },
+        "hardwareVerified": { "const": false },
+        "writeEnabled": { "const": false },
+        "confidence": { "enum": ["catalog-declaration", "upstream-reference-available"] },
+        "priority": { "type": "object", "required": ["score", "reasons"], "properties": { "score": { "type": "integer", "minimum": 0 }, "reasons": { "type": "array" } } },
+        "warnings": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "actualReportCount": { "type": "integer", "minimum": 0 },
+        "nextAction": { "type": "string" }
+      }
+    }
+  }
+}

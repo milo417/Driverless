@@ -1,0 +1,2095 @@
+{
+  "schemaVersion": 1,
+  "evidence": {
+    "lamzu-setReport": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1401872,
+      "byteLength": 214,
+      "segmentSha256": "aae064dae13f58d29fcd66baed7cd08ae4c22eba6158efa3b225aff71ce1c3d0"
+    },
+    "lamzu-AllocateMacroDataSize": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1423510,
+      "byteLength": 430,
+      "segmentSha256": "cdb299b9b4cc110b21a84b5dd1ba1d58e8371bb47c215ad957552dd74bcf48c3"
+    },
+    "lamzu-SetMacroData": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1423940,
+      "byteLength": 466,
+      "segmentSha256": "18a853d4bc1bbd5fdd7c0fb2f1323177da81c184759c13d256112c1ad1a5ac60"
+    },
+    "lamzu-GetMacroDataSize": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1424406,
+      "byteLength": 353,
+      "segmentSha256": "299a324bc3375e418c246ce0c8e7a140af0db32b5f2622d87ed5e8c1f1492688"
+    },
+    "lamzu-SetButton": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1425697,
+      "byteLength": 337,
+      "segmentSha256": "620836edcfeae8834faf0157c65d13ba8ec5930e577086e02c697724c8793365"
+    },
+    "lamzu-GetButton": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1426034,
+      "byteLength": 369,
+      "segmentSha256": "93db97ec231a154b41a2443954463e81883bfd77b9efcb6c10ae1561ca8de993"
+    },
+    "lamzu-endian": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1435893,
+      "byteLength": 218,
+      "segmentSha256": "6103ed2afca908c41f6e18ea67abbeb50914d0892d96e54f870394a9022e9751"
+    },
+    "wlmouse-setReport": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1527834,
+      "byteLength": 214,
+      "segmentSha256": "611a51b24f4b0b619370ed925a6778f50cb7c252fe2d4a644b15f91c8f34da41"
+    },
+    "wlmouse-AllocateMacroDataSize": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1550652,
+      "byteLength": 430,
+      "segmentSha256": "9f334c3c57e1fb851402d0955dee0b12310629d05b412e8315fbd47bad6da4c3"
+    },
+    "wlmouse-SetMacroData": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1551082,
+      "byteLength": 462,
+      "segmentSha256": "2700c69d8115b321de98e57eeec0903f51ae012c66b29156dcc8fe76c2255e19"
+    },
+    "wlmouse-GetMacroDataSize": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1551544,
+      "byteLength": 295,
+      "segmentSha256": "96650b98bfca572c77413d2716ee5db5a2c41241426e4ad6a0b6e557184cdf7e"
+    },
+    "wlmouse-SetButton": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1553555,
+      "byteLength": 367,
+      "segmentSha256": "44eea049b97f619fc82c39151a1fdb2ff9fbd81031c921d55f212e56a958b4dd"
+    },
+    "wlmouse-GetButton": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1553922,
+      "byteLength": 369,
+      "segmentSha256": "be04528b7bfb178b13a47e72f118e1c1ad0170f7c4c5903721923eb3ae401342"
+    },
+    "wlmouse-endian": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1570472,
+      "byteLength": 218,
+      "segmentSha256": "e7a836ef0eee31b44357b360f46f5a3bdc01ebd2c2023089511c1fcd9ea3fda6"
+    },
+    "prior-E004": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1402401,
+      "byteLength": 379,
+      "segmentSha256": "fbb4a41cab3979d55a38a52761e11bfc67a03b6ae806c5385cd1dd30a0edabb9"
+    },
+    "prior-E005": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1402780,
+      "byteLength": 390,
+      "segmentSha256": "c8c415e9ad4ee10526b526d07a03806fd12b45471542a64b67cc29d509b010b2"
+    },
+    "prior-E007": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1406717,
+      "byteLength": 309,
+      "segmentSha256": "96ae55a1e8df1e7bb598b965efceee997060e3612d652a9926b77cd9e87a7219"
+    },
+    "prior-E008": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1407410,
+      "byteLength": 420,
+      "segmentSha256": "5d6a3ef3acdac8ec539d9f5c8231cb2285aad1a7d8f986f8abe1cfdaf62bc315"
+    },
+    "prior-E009": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1417696,
+      "byteLength": 554,
+      "segmentSha256": "649083af53d2f20412c9c16e771617e7fc304ebd77a0304ab91cb1179e0c96d5"
+    },
+    "prior-E010": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1418553,
+      "byteLength": 308,
+      "segmentSha256": "e26435b2d4b5de68a6c330f9d417b1e5bae25597df08799c1d4e50f2ff87fec9"
+    },
+    "prior-E012": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1406030,
+      "byteLength": 419,
+      "segmentSha256": "2c180213130fb21cef04985884ae406fe42684082bec0ddccd7b36bdef67e733"
+    },
+    "prior-E013": {
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1427532,
+      "byteLength": 373,
+      "segmentSha256": "f83fc237b898d8e0efd5dcfa525f411381081f96b307f9953f5a205a7d6e2769"
+    },
+    "prior-E021": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1528363,
+      "byteLength": 379,
+      "segmentSha256": "51885894f56cb1466dd6595d96991f0cbdceda435447538c5bf53a2326bbb83b"
+    },
+    "prior-E022": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1529132,
+      "byteLength": 422,
+      "segmentSha256": "76cee3cbeb1535b57feb609ecd085da594557dc8f7a55d47bafe1c5cc31e5d4a"
+    },
+    "prior-E023": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1533103,
+      "byteLength": 309,
+      "segmentSha256": "5c6f1d0211fb9ff236d5d98875b16de2a1a3f18a2fc26266beade8aaa0edd6bf"
+    },
+    "prior-E025": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1534772,
+      "byteLength": 432,
+      "segmentSha256": "daf0b81645cea342c90c2fba738a58cb6338411ec229fe9ea819f24e520efa11"
+    },
+    "prior-E026": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1544062,
+      "byteLength": 554,
+      "segmentSha256": "a24d9bb5d7910b6c6d068b54b6c9f0576c535e770141fc202e6a008dd3458b63"
+    },
+    "prior-E027": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1544942,
+      "byteLength": 308,
+      "segmentSha256": "7bb3f90dab14a431b36d6437ac2ea02f51f11bdb043fef1dc572d252e2d66591"
+    },
+    "prior-E030": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1532147,
+      "byteLength": 326,
+      "segmentSha256": "088845d7b9babcd21f0862e3b37528f3bd142ba7c16586329a9c1627ac9ce5be"
+    },
+    "prior-E031": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1555420,
+      "byteLength": 323,
+      "segmentSha256": "4442d60a38fbec7dcda8c4253c3827111c85fb6f7973555a3239e04eaff7d213"
+    },
+    "prior-E032": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1555743,
+      "byteLength": 322,
+      "segmentSha256": "74147670c7f873c89da47028cf03143bd8c25582299a5ae694a5d81d0e6eb57e"
+    },
+    "prior-E036": {
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1567602,
+      "byteLength": 369,
+      "segmentSha256": "95199eafab233ec4086cdf95e449ca6aeec784d368815beb5aac7443761f270d"
+    },
+    "prior-E055": {
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 784751,
+      "byteLength": 650,
+      "segmentSha256": "49de4cc0dea68f85f55c9a83555b0af90178b0a2059617eef2727d281c6bbc76"
+    },
+    "prior-E056": {
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 545958,
+      "byteLength": 450,
+      "segmentSha256": "11cbcf1d17ad422cc882ccb25f773f2c3709031196ab1efa2a0585b21bab8806"
+    },
+    "delux-eeprom": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 72319,
+      "byteLength": 410,
+      "segmentSha256": "51a21c0f0eb76d3d7b1529fb294704537b9652962f2fde6e2d30f424976e583a"
+    },
+    "delux-macro": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 93809,
+      "byteLength": 183,
+      "segmentSha256": "2f513a890d80f0799991699d5c9cdb0e604eaf747748827c5eff39b7520ee204"
+    },
+    "delux-contexts": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 93666,
+      "byteLength": 143,
+      "segmentSha256": "398a8fa16b93617a6175f76aa82b9fea9d038a8898a1910b634555b6ee80d0e0"
+    },
+    "delux-events": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 94555,
+      "byteLength": 312,
+      "segmentSha256": "f3b1223d9b40cf84b96c827c6aea40a5c959e86868106bbc71b5cbca8a9b9384"
+    },
+    "delux-button": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 92233,
+      "byteLength": 360,
+      "segmentSha256": "258e86a434bf060f83ba1ee3b8abdc4a24cdd63181dbc914c32d435dea1da331"
+    },
+    "delux-checksum": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 65895,
+      "byteLength": 79,
+      "segmentSha256": "73b334502b2183c447089e7934d5020f37a436ccccc02f108332a3eadf5bfc68"
+    },
+    "delux-address": {
+      "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+      "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+      "byteOffset": 52400,
+      "byteLength": 40,
+      "segmentSha256": "8a3e5e9f53b43bd4d2bc266d25487ce558eb532cda98f48f436b2a93518639a4"
+    },
+    "scyrox-eeprom": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 117771,
+      "byteLength": 422,
+      "segmentSha256": "8fd7cb1f1cc58d88d3ef8c3bab9847902d7471b751772765b2b2b290b88fc700"
+    },
+    "scyrox-macro": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 135044,
+      "byteLength": 182,
+      "segmentSha256": "23cff98a52e9d506d0dbd1612ad1d44fc4ddee372a8edb4caed62b9bc5eff176"
+    },
+    "scyrox-contexts": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 134901,
+      "byteLength": 143,
+      "segmentSha256": "ce6f77b379c521f85516163e4e37852447a490455f1e94d686a662f201f7fcb7"
+    },
+    "scyrox-events": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 135789,
+      "byteLength": 312,
+      "segmentSha256": "c409916bd34b0822cb91fa2a32fd05226cb3f25bb6d0922036bc2bc61b97b17a"
+    },
+    "scyrox-button": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 133465,
+      "byteLength": 349,
+      "segmentSha256": "50a636bfce7be1f93bc7bbc409463c4ec2b949af7c40e06df95e7c237941a33c"
+    },
+    "scyrox-checksum": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 112085,
+      "byteLength": 80,
+      "segmentSha256": "a8de658f5efa07700294c0fb9dac7532ea4f179f1257fde280224ff5444bb45e"
+    },
+    "scyrox-address": {
+      "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+      "byteOffset": 98352,
+      "byteLength": 40,
+      "segmentSha256": "8a3e5e9f53b43bd4d2bc266d25487ce558eb532cda98f48f436b2a93518639a4"
+    },
+    "attack-shark-eeprom": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 197047,
+      "byteLength": 421,
+      "segmentSha256": "0564e671aef2003fbfb70c8a33df47b7da6692ea47bf4d5c269b7b4499fa15b7"
+    },
+    "attack-shark-macro": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 218878,
+      "byteLength": 182,
+      "segmentSha256": "70712e38bd7da0be13dbc8519ff2d9149421e4fca1038305edf43365347b96e8"
+    },
+    "attack-shark-contexts": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 218735,
+      "byteLength": 143,
+      "segmentSha256": "acec477287792b4ecbf16a939b754618538a319f7e978e6754498b7310f52147"
+    },
+    "attack-shark-events": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 219621,
+      "byteLength": 312,
+      "segmentSha256": "7fc9e2fc5b6b21ae30cfb30bb2b178fcd7410cd6b121befeb6110d4f48f6f5a1"
+    },
+    "attack-shark-button": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 217321,
+      "byteLength": 360,
+      "segmentSha256": "027df7d99e2148095e0a878d84e70ea714de5e36f281e5cc2a4485addeb3e202"
+    },
+    "attack-shark-checksum": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 181563,
+      "byteLength": 80,
+      "segmentSha256": "caa622de3c6a5ce9c7ab1105fffb25e3a4694f9ab9e0c2df927b6b62bc35ee25"
+    },
+    "attack-shark-address": {
+      "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+      "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+      "byteOffset": 162007,
+      "byteLength": 40,
+      "segmentSha256": "8a3e5e9f53b43bd4d2bc266d25487ce558eb532cda98f48f436b2a93518639a4"
+    },
+    "vgn-write": {
+      "path": "vgn/javascript/35df3e04fbae-index-LRMymwW9.js",
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "byteOffset": 1297135,
+      "byteLength": 505,
+      "segmentSha256": "db19de36a7a77fa8fce3023a46518f616013426cec2594b9f9feef775daa43c6"
+    },
+    "vgn-macro": {
+      "path": "vgn/javascript/35df3e04fbae-index-LRMymwW9.js",
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "byteOffset": 1329037,
+      "byteLength": 882,
+      "segmentSha256": "566248cbf15429d14e34d1bf528790e680cd1568a210aae269437a1a9aadad08"
+    },
+    "gw-stubs": {
+      "path": "g-wolves/javascript/c1b02aef1f06-index-BvT4fMO1.js",
+      "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+      "byteOffset": 1412142,
+      "byteLength": 377,
+      "segmentSha256": "e9376a03076817cecbd4893e704331f3001ac7282af37806503a1585aff4ef18"
+    },
+    "gw-legacy-macro": {
+      "path": "g-wolves/javascript/c1b02aef1f06-index-BvT4fMO1.js",
+      "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+      "byteOffset": 1452261,
+      "byteLength": 568,
+      "segmentSha256": "d77e39e4e4b0fd5f5273275562d12953e3620d6dae0a051086287016ac58a0e4"
+    },
+    "gw-legacy-read": {
+      "path": "g-wolves/javascript/c1b02aef1f06-index-BvT4fMO1.js",
+      "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+      "byteOffset": 1451196,
+      "byteLength": 723,
+      "segmentSha256": "fe55a78cb18f74deb5369bb4d91fff5777644212b66f64f85170caabcc9f57b2"
+    },
+    "darmo-enum": {
+      "path": "darmoshark/javascript/c7a248996b93-main.c13d27c0c38ce98a.js",
+      "sha256": "6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b",
+      "byteOffset": 574224,
+      "byteLength": 1062,
+      "segmentSha256": "1faf9a396d6624b9319e1ee48e4f1627e0d8ba963118c244e3f9299e5bdf2063"
+    },
+    "darmo-settings": {
+      "path": "darmoshark/javascript/c7a248996b93-main.c13d27c0c38ce98a.js",
+      "sha256": "6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b",
+      "byteOffset": 593996,
+      "byteLength": 913,
+      "segmentSha256": "58608ade714ca070844ba76fcfc40cb3a8066a0f2ac1fe8bc32f291c594123ff"
+    },
+    "darmo-macro": {
+      "path": "darmoshark/javascript/c7a248996b93-main.c13d27c0c38ce98a.js",
+      "sha256": "6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b",
+      "byteOffset": 595676,
+      "byteLength": 1445,
+      "segmentSha256": "ed64aacd94bc06615d22eb45674a0cd0c0b5996b68c5d19e554926fcd88d670e"
+    },
+    "keychron-macro": {
+      "path": "keychron/javascript/861dcfe8d3c9-main.66f2309431d82464.js",
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "byteOffset": 1822815,
+      "byteLength": 1563,
+      "segmentSha256": "8c7eb5828cc1d7a114bca55854baaac2422bdf3f8fc0ac64de57c1a95d553037"
+    },
+    "ninja-controls": {
+      "path": "ninjutso/javascript/4ea05dade42a-BiYPX5p0.js",
+      "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+      "byteOffset": 53,
+      "byteLength": 1439,
+      "segmentSha256": "82e3813737a551a68f9d348f49abc7473f7733bf38ae25ad5dbd3abb2e29030f"
+    },
+    "ninja-macro": {
+      "path": "ninjutso/javascript/4ea05dade42a-BiYPX5p0.js",
+      "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+      "byteOffset": 1492,
+      "byteLength": 585,
+      "segmentSha256": "fe17dd297ea9bc641e7c0bf50b8dc51e5a0841a9d8966837aed166bdca8aa735"
+    },
+    "ninja-button-builder": {
+      "path": "ninjutso/javascript/4ea05dade42a-BiYPX5p0.js",
+      "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+      "byteOffset": 2287,
+      "byteLength": 249,
+      "segmentSha256": "399feee32c1293bffe1dd17d4496324d1b2e7443fb5bcbfbe222fca4e25c8e48"
+    },
+    "ninja-dpi-scale": {
+      "path": "ninjutso/javascript/4ea05dade42a-BiYPX5p0.js",
+      "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+      "byteOffset": 2536,
+      "byteLength": 207,
+      "segmentSha256": "72ec23e81c2158d85c63a8d5d4b16f963f407867cc60fb9943f58b1c60e09e73"
+    },
+    "atk-waizowl-transport": {
+      "path": "atk-vxe/javascript/8687bb2645f5-index-DepLl9Z8.js",
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "byteOffset": 12946345,
+      "byteLength": 767,
+      "segmentSha256": "3d2e4d8cb5652fb5e47c9439b2cf54dde9317d8791bd2f439b839f580cef7d9a"
+    },
+    "atk-waizowl-send": {
+      "path": "atk-vxe/javascript/8687bb2645f5-index-DepLl9Z8.js",
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "byteOffset": 12947112,
+      "byteLength": 1966,
+      "segmentSha256": "c7c1e085daa0c1b20929cbe11a4d0765448d54b03ab7d187fa1ac00c80e8219e"
+    },
+    "atk-waizowl-macroframe": {
+      "path": "atk-vxe/javascript/8687bb2645f5-index-DepLl9Z8.js",
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "byteOffset": 12958345,
+      "byteLength": 1220,
+      "segmentSha256": "0f5aaadcea56588ff016ff27c366381975007b8e0afcaab1613f24234afb960d"
+    },
+    "atk-waizowl-macro": {
+      "path": "atk-vxe/javascript/8687bb2645f5-index-DepLl9Z8.js",
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "byteOffset": 12970951,
+      "byteLength": 1249,
+      "segmentSha256": "db26da06fbd749277b9d52a966eece7027fb7918215f0e26d72a992a17384c53"
+    },
+    "atk-waizowl-filter": {
+      "path": "atk-vxe/javascript/8687bb2645f5-index-DepLl9Z8.js",
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "byteOffset": 12972923,
+      "byteLength": 595,
+      "segmentSha256": "7db58bedf1e1a5b45beeadcc4d586fdbf6d6527cafcf2ae5041db8cb26a0dbb4"
+    },
+    "waizowl-macro": {
+      "path": "waizowl/javascript/890c77fde3d4-app.cf06b997.js",
+      "sha256": "167f706b42c61c8c766a7743fe7f972f159b947e77fa3b5dbba9a168f035ec21",
+      "byteOffset": 56589,
+      "byteLength": 3000,
+      "segmentSha256": "023e2f217731c419f5dd00c579527f90058a0a1e9e4f140513fa788f40b736f0"
+    },
+    "mchose-dpi": {
+      "path": "mchose/javascript/816b71680eed-purify.es-DfJclCKp.js",
+      "sha256": "ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7",
+      "byteOffset": 4203956,
+      "byteLength": 276,
+      "segmentSha256": "9fdc4ba23d7a29a4480d765bb6fbe508de0cd0a57f171499f95bb509b3fceae7"
+    },
+    "mchose-keys": {
+      "path": "mchose/javascript/816b71680eed-purify.es-DfJclCKp.js",
+      "sha256": "ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7",
+      "byteOffset": 4203134,
+      "byteLength": 377,
+      "segmentSha256": "6e2ce81f1714ac20abf84a40d7750a58de124aeb5e4f63c629efdebeaed159a9"
+    },
+    "fm-constants": {
+      "path": "finalmouse/javascript/8a09006634a0-Do-R1UTi.js",
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "byteOffset": 3502,
+      "byteLength": 480,
+      "segmentSha256": "3beec427c602e46a265e0c2a67c81e99427e22e991cf57fedefc19832ea9b677"
+    },
+    "fm-endian": {
+      "path": "finalmouse/javascript/8a09006634a0-Do-R1UTi.js",
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "byteOffset": 4177,
+      "byteLength": 206,
+      "segmentSha256": "3a06c4493a5caa989926a6a69989589317e8e7b835d968121a08fdc437c7df12"
+    },
+    "fm-frame": {
+      "path": "finalmouse/javascript/8a09006634a0-Do-R1UTi.js",
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "byteOffset": 6184,
+      "byteLength": 830,
+      "segmentSha256": "eab466da0f4d7787def5c8939a69d2738eeb858eeb256fa2cf62c5a05ff791ef"
+    },
+    "fm-facade": {
+      "path": "finalmouse/javascript/8a09006634a0-Do-R1UTi.js",
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "byteOffset": 21494,
+      "byteLength": 74,
+      "segmentSha256": "a7a23c92ffa5c7296b693b29c186e3f108a741e08faa60057271dea3e9c66709"
+    },
+    "corsair-poll": {
+      "path": "corsair/javascript/1b5378ac3881-BDiHBs-c.js",
+      "sha256": "6a14dc2bdfed9ecd07481e713f9e929d0b7ac45012f4ffb2561cd186a056f7ca",
+      "byteOffset": 1806247,
+      "byteLength": 621,
+      "segmentSha256": "0f585afae9b337c0638fa3a28a48ce78aaf113e8a247c261319877a2e9df350e"
+    },
+    "corsair-property": {
+      "path": "corsair/javascript/1b5378ac3881-BDiHBs-c.js",
+      "sha256": "6a14dc2bdfed9ecd07481e713f9e929d0b7ac45012f4ffb2561cd186a056f7ca",
+      "byteOffset": 1180300,
+      "byteLength": 335,
+      "segmentSha256": "207553570f6203b1a62d881395e043065ff5ebc919795436630ae8ff04fae9fe"
+    },
+    "corsair-ids": {
+      "path": "corsair/javascript/1b5378ac3881-BDiHBs-c.js",
+      "sha256": "6a14dc2bdfed9ecd07481e713f9e929d0b7ac45012f4ffb2561cd186a056f7ca",
+      "byteOffset": 1113225,
+      "byteLength": 250,
+      "segmentSha256": "214670e58898e9544d507b5b2f0e2e55351c2fa65d6a8c5f60b8615f75013e51"
+    },
+    "corsair-dpi": {
+      "path": "corsair/javascript/1b5378ac3881-BDiHBs-c.js",
+      "sha256": "6a14dc2bdfed9ecd07481e713f9e929d0b7ac45012f4ffb2561cd186a056f7ca",
+      "byteOffset": 1834284,
+      "byteLength": 3143,
+      "segmentSha256": "462c6f61850e835d4364ea71b81a780fba8bf5c7efce248fafe5ddb438524689"
+    },
+    "corsair-macro": {
+      "path": "corsair/javascript/1b5378ac3881-BDiHBs-c.js",
+      "sha256": "6a14dc2bdfed9ecd07481e713f9e929d0b7ac45012f4ffb2561cd186a056f7ca",
+      "byteOffset": 1959511,
+      "byteLength": 1928,
+      "segmentSha256": "c04a744846048167774556f8b41e9543a12d6be6d74a0ff918ea545e858f3546"
+    },
+    "asus-model-loader": {
+      "path": "asus/javascript/e493a4942141-devices-UQQOt3HE.js",
+      "sha256": "3e3e698449e1afb6ee08384c11855d9e41f249679fbb544377017005f13cb7ee",
+      "byteOffset": 2078,
+      "byteLength": 303,
+      "segmentSha256": "264ee75dfbc2d2dbefee01b31f234e39baec41843bb57adaebe4d35a9e26eb60"
+    },
+    "pulsar-updater": {
+      "path": "pulsar/javascript/20e8300ef87f-app.3283b4c5.js",
+      "sha256": "0e5fc535dcad91140724d928724c4e3e901ff89d1cb403baff4218917f7edfee",
+      "byteOffset": 6869,
+      "byteLength": 770,
+      "segmentSha256": "946fd51f7a1b5fb736145f7a3b39d0fe1fa736be4ba5442651ab41a718a4b9fe"
+    }
+  },
+  "facts": [
+    {
+      "id": "lamzu-macro-allocate",
+      "brands": [
+        "lamzu"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.allocate",
+      "direction": "write",
+      "claim": "Allocate macro storage on target 2, page 4, command 1. Macro ID is BE16 and requested size is BE32. Feature report 0 sends 64 bytes; source checks status 0xA1 after a delay/retry.",
+      "evidence": [
+        "lamzu-setReport",
+        "lamzu-AllocateMacroDataSize",
+        "lamzu-endian"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "payloadBytes": 64,
+        "target": 2,
+        "page": 4,
+        "opcode": 1,
+        "fields": {
+          "6..7": "macroId BE16",
+          "8..11": "size BE32"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "lamzu-macro-chunk",
+      "brands": [
+        "lamzu"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.writeChunk",
+      "direction": "write",
+      "claim": "Write macro payload on page 4 command 3; macro ID BE16, offset BE32, one-byte chunk length and data at byte 13. Encoder writes length field as 7 + chunk length. This is a source-derived packet layout, not a verified macro action vocabulary.",
+      "evidence": [
+        "lamzu-setReport",
+        "lamzu-SetMacroData",
+        "lamzu-endian"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "payloadBytes": 64,
+        "target": 2,
+        "page": 4,
+        "opcode": 3,
+        "fields": {
+          "3": "7 + dataLength",
+          "12": "dataLength",
+          "6..7": "macroId BE16",
+          "8..11": "offset BE32",
+          "13+": "macro bytes"
+        }
+      },
+      "gaps": [
+        "Maximum accepted chunk size, macro event encoding, persistent commit rules and readback correlation require validation."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "lamzu-macro-size",
+      "brands": [
+        "lamzu"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.readSize",
+      "direction": "read",
+      "claim": "Read macro size using page 4 command 0x81 and a two-byte macro ID.",
+      "evidence": [
+        "lamzu-GetMacroDataSize",
+        "lamzu-endian"
+      ],
+      "wire": {
+        "reportId": 0,
+        "payloadBytes": 64,
+        "page": 4,
+        "opcode": 129,
+        "fields": {
+          "6..7": "macroId BE16"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "lamzu-button",
+      "brands": [
+        "lamzu"
+      ],
+      "family": "page-feature-64",
+      "operation": "button.mapping",
+      "direction": "read-write",
+      "claim": "SetButton/GetButton use page 3, opcodes 0/0x80. Request parameters occupy 6=profile argument, 7=button argument, 9=type argument, 10=length, 11+=mapping bytes; byte 8 is zero. Accepted semantic values still depend on device branch.",
+      "evidence": [
+        "lamzu-setReport",
+        "lamzu-SetButton",
+        "lamzu-GetButton"
+      ],
+      "wire": {
+        "reportId": 0,
+        "payloadBytes": 64,
+        "page": 3,
+        "writeOpcode": 0,
+        "readOpcode": 128,
+        "fields": {
+          "3": "5 + dataLength",
+          "6": "profile argument",
+          "7": "button argument",
+          "8": "reserved 0",
+          "9": "type argument",
+          "10": "dataLength",
+          "11+": "mapping bytes"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "wlmouse-macro-allocate",
+      "brands": [
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.allocate",
+      "direction": "write",
+      "claim": "Allocate macro storage on target 2, page 4, command 1. Macro ID is BE16 and requested size is BE32. Feature report 0 sends 64 bytes; source checks status 0xA1 after a delay/retry.",
+      "evidence": [
+        "wlmouse-setReport",
+        "wlmouse-AllocateMacroDataSize",
+        "wlmouse-endian"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "payloadBytes": 64,
+        "target": 2,
+        "page": 4,
+        "opcode": 1,
+        "fields": {
+          "6..7": "macroId BE16",
+          "8..11": "size BE32"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "wlmouse-macro-chunk",
+      "brands": [
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.writeChunk",
+      "direction": "write",
+      "claim": "Write macro payload on page 4 command 3; macro ID BE16, offset BE32, one-byte chunk length and data at byte 13. Encoder writes length field as 7 + chunk length. This is a source-derived packet layout, not a verified macro action vocabulary.",
+      "evidence": [
+        "wlmouse-setReport",
+        "wlmouse-SetMacroData",
+        "wlmouse-endian"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "payloadBytes": 64,
+        "target": 2,
+        "page": 4,
+        "opcode": 3,
+        "fields": {
+          "3": "7 + dataLength",
+          "12": "dataLength",
+          "6..7": "macroId BE16",
+          "8..11": "offset BE32",
+          "13+": "macro bytes"
+        }
+      },
+      "gaps": [
+        "Maximum accepted chunk size, macro event encoding, persistent commit rules and readback correlation require validation."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "wlmouse-macro-size",
+      "brands": [
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.readSize",
+      "direction": "read",
+      "claim": "Read macro size using page 4 command 0x81 and a two-byte macro ID.",
+      "evidence": [
+        "wlmouse-GetMacroDataSize",
+        "wlmouse-endian"
+      ],
+      "wire": {
+        "reportId": 0,
+        "payloadBytes": 64,
+        "page": 4,
+        "opcode": 129,
+        "fields": {
+          "6..7": "macroId BE16"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "wlmouse-button",
+      "brands": [
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "button.mapping",
+      "direction": "read-write",
+      "claim": "SetButton/GetButton use page 3, opcodes 0/0x80. Request parameters occupy 6=profile argument, 7=button argument, 9=type argument, 10=length, 11+=mapping bytes; byte 8 is zero. Accepted semantic values still depend on device branch.",
+      "evidence": [
+        "wlmouse-setReport",
+        "wlmouse-SetButton",
+        "wlmouse-GetButton"
+      ],
+      "wire": {
+        "reportId": 0,
+        "payloadBytes": 64,
+        "page": 3,
+        "writeOpcode": 0,
+        "readOpcode": 128,
+        "fields": {
+          "3": "5 + dataLength",
+          "6": "profile argument",
+          "7": "button argument",
+          "8": "reserved 0",
+          "9": "type argument",
+          "10": "dataLength",
+          "11+": "mapping bytes"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-firmware",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "firmware",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[0..3] -> four decimal version components",
+      "evidence": [
+        "prior-E004",
+        "prior-E021"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 2,
+        "page": 0,
+        "command": 129,
+        "requestLengthField": 16,
+        "parameters": {}
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-firmware-local-target",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "firmware-local-target",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: same version layout; explicit separate method",
+      "evidence": [
+        "prior-E005",
+        "prior-E022"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 0,
+        "page": 0,
+        "command": 129,
+        "requestLengthField": 16,
+        "parameters": {}
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-battery",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "battery",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[0] == 1 charging; payload[1] percent",
+      "evidence": [
+        "prior-E012",
+        "prior-E030"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 2,
+        "page": 0,
+        "command": 131,
+        "requestLengthField": 2,
+        "parameters": {}
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-active-profile",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "active-profile",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[0] active profile; UI requires >=1",
+      "evidence": [
+        "prior-E007",
+        "prior-E023"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 2,
+        "page": 0,
+        "command": 133,
+        "requestLengthField": 1,
+        "parameters": {}
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-dpi-stages",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "dpi-stages",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[1] count; pairs X/Y big-endian from payload[2], four bytes per stage",
+      "evidence": [
+        "prior-E009",
+        "prior-E026",
+        "prior-E055"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 2,
+        "page": 1,
+        "command": 129,
+        "requestLengthField": 10,
+        "parameters": {
+          "6": "profile",
+          "7": 6
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-active-dpi-stage",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "active-dpi-stage",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[1] one-based stage",
+      "evidence": [
+        "prior-E010",
+        "prior-E027",
+        "prior-E056"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 2,
+        "page": 1,
+        "command": 130,
+        "requestLengthField": 2,
+        "parameters": {
+          "6": "profile"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-polling-rate-new",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "polling-rate-new",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[1] rate code; 16 normalized to 1",
+      "evidence": [
+        "prior-E008",
+        "prior-E025"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 2,
+        "page": 1,
+        "command": 128,
+        "requestLengthField": 2,
+        "parameters": {
+          "6": "profile"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-receiver-attached-identity",
+      "brands": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "receiver-attached-identity",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[2..3] VID big-endian; payload[4..5] PID big-endian; status must be independently checked",
+      "evidence": [
+        "prior-E013",
+        "prior-E031",
+        "prior-E032"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 1,
+        "page": 0,
+        "command": 139,
+        "requestLengthField": 6,
+        "parameters": {
+          "6": 2
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "prior-page-wlmouse-rf-address",
+      "brands": [
+        "wlmouse"
+      ],
+      "family": "page-feature-64",
+      "operation": "wlmouse-rf-address",
+      "direction": "read",
+      "claim": "Previously source-reviewed command: payload[0..3] RF address, represented as decimal dotted byte string",
+      "evidence": [
+        "prior-E036"
+      ],
+      "wire": {
+        "transport": "feature",
+        "reportId": 0,
+        "outboundLength": 64,
+        "target": 1,
+        "page": 0,
+        "command": 138,
+        "requestLengthField": 4,
+        "parameters": {}
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "delux-eeprom-write",
+      "brands": [
+        "delux"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "configuration.writeRange",
+      "direction": "write",
+      "claim": "EEPROM writes use opcode 7, 16-byte reports, BE16 address at bytes 2..3, up to ten payload bytes at 5..14, and a final additive checksum adjusted by report ID. The block sum including report ID is 0x55 modulo 256.",
+      "evidence": [
+        "delux-eeprom",
+        "delux-checksum"
+      ],
+      "wire": {
+        "payloadBytes": 16,
+        "opcode": 7,
+        "addressEndian": "big",
+        "maxChunkBytes": 10,
+        "checksum": "(0x55 - sum(payload[0..14]) - reportId) & 0xff",
+        "reportId": "selected by driver transport; not assumed from family"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "delux-macro-write",
+      "brands": [
+        "delux"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "Per-button macro slots start at EEPROM 768 + 384 * slot. Event count resides at slot + 31. Each event occupies five bytes: status/type packed in byte 0, value LE16, delay BE16. Encoder maps status 0 to high bits 0x80, status 1 to 0x40; event data has an additive checksum.",
+      "evidence": [
+        "delux-macro",
+        "delux-contexts",
+        "delux-events",
+        "delux-address"
+      ],
+      "wire": {
+        "baseAddress": 768,
+        "slotStrideBytes": 384,
+        "eventCountOffset": 31,
+        "eventBytes": 5,
+        "eventValueEndian": "little",
+        "eventDelayEndian": "big"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "delux-button-write",
+      "brands": [
+        "delux"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "button.mapping",
+      "direction": "write",
+      "claim": "Button mapping resides at EEPROM 96 + 4 * button, with type, two-byte parameter, checksum. Ordinary parameters are BE16. DPI-lock takes a separate device-specific conversion path; it is not safe to generalize that branch.",
+      "evidence": [
+        "delux-button",
+        "delux-address"
+      ],
+      "wire": {
+        "baseAddress": 96,
+        "strideBytes": 4,
+        "fields": {
+          "0": "type",
+          "3": "checksum",
+          "1..2": "ordinary parameter BE16"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "scyrox-eeprom-write",
+      "brands": [
+        "scyrox"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "configuration.writeRange",
+      "direction": "write",
+      "claim": "EEPROM writes use opcode 7, 16-byte reports, BE16 address at bytes 2..3, up to ten payload bytes at 5..14, and a final additive checksum adjusted by report ID. The block sum including report ID is 0x55 modulo 256.",
+      "evidence": [
+        "scyrox-eeprom",
+        "scyrox-checksum"
+      ],
+      "wire": {
+        "payloadBytes": 16,
+        "opcode": 7,
+        "addressEndian": "big",
+        "maxChunkBytes": 10,
+        "checksum": "(0x55 - sum(payload[0..14]) - reportId) & 0xff",
+        "reportId": "selected by driver transport; not assumed from family"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "scyrox-macro-write",
+      "brands": [
+        "scyrox"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "Per-button macro slots start at EEPROM 768 + 384 * slot. Event count resides at slot + 31. Each event occupies five bytes: status/type packed in byte 0, value LE16, delay BE16. Encoder maps status 0 to high bits 0x80, status 1 to 0x40; event data has an additive checksum.",
+      "evidence": [
+        "scyrox-macro",
+        "scyrox-contexts",
+        "scyrox-events",
+        "scyrox-address"
+      ],
+      "wire": {
+        "baseAddress": 768,
+        "slotStrideBytes": 384,
+        "eventCountOffset": 31,
+        "eventBytes": 5,
+        "eventValueEndian": "little",
+        "eventDelayEndian": "big"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "scyrox-button-write",
+      "brands": [
+        "scyrox"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "button.mapping",
+      "direction": "write",
+      "claim": "Button mapping resides at EEPROM 96 + 4 * button, with type, two-byte parameter, checksum. Ordinary parameters are BE16. DPI-lock takes a separate device-specific conversion path; it is not safe to generalize that branch.",
+      "evidence": [
+        "scyrox-button",
+        "scyrox-address"
+      ],
+      "wire": {
+        "baseAddress": 96,
+        "strideBytes": 4,
+        "fields": {
+          "0": "type",
+          "3": "checksum",
+          "1..2": "ordinary parameter BE16"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "attack-shark-eeprom-write",
+      "brands": [
+        "attack-shark"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "configuration.writeRange",
+      "direction": "write",
+      "claim": "EEPROM writes use opcode 7, 16-byte reports, BE16 address at bytes 2..3, up to ten payload bytes at 5..14, and a final additive checksum adjusted by report ID. The block sum including report ID is 0x55 modulo 256.",
+      "evidence": [
+        "attack-shark-eeprom",
+        "attack-shark-checksum"
+      ],
+      "wire": {
+        "payloadBytes": 16,
+        "opcode": 7,
+        "addressEndian": "big",
+        "maxChunkBytes": 10,
+        "checksum": "(0x55 - sum(payload[0..14]) - reportId) & 0xff",
+        "reportId": "selected by driver transport; not assumed from family"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "attack-shark-macro-write",
+      "brands": [
+        "attack-shark"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "Per-button macro slots start at EEPROM 768 + 384 * slot. Event count resides at slot + 31. Each event occupies five bytes: status/type packed in byte 0, value LE16, delay BE16. Encoder maps status 0 to high bits 0x80, status 1 to 0x40; event data has an additive checksum.",
+      "evidence": [
+        "attack-shark-macro",
+        "attack-shark-contexts",
+        "attack-shark-events",
+        "attack-shark-address"
+      ],
+      "wire": {
+        "baseAddress": 768,
+        "slotStrideBytes": 384,
+        "eventCountOffset": 31,
+        "eventBytes": 5,
+        "eventValueEndian": "little",
+        "eventDelayEndian": "big"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "attack-shark-button-write",
+      "brands": [
+        "attack-shark"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "button.mapping",
+      "direction": "write",
+      "claim": "Button mapping resides at EEPROM 96 + 4 * button, with type, two-byte parameter, checksum. Ordinary parameters are BE16. DPI-lock takes a separate device-specific conversion path; it is not safe to generalize that branch.",
+      "evidence": [
+        "attack-shark-button",
+        "attack-shark-address"
+      ],
+      "wire": {
+        "baseAddress": 96,
+        "strideBytes": 4,
+        "fields": {
+          "0": "type",
+          "3": "checksum",
+          "1..2": "ordinary parameter BE16"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "vgn-eeprom-write",
+      "brands": [
+        "vgn"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "configuration.writeRange",
+      "direction": "write",
+      "claim": "VGN contains a 16-byte opcode-7 EEPROM writer with BE16 addresses, ten data bytes and checksum adjusted by reportId.",
+      "evidence": [
+        "vgn-write"
+      ],
+      "wire": {
+        "opcode": 7,
+        "payloadBytes": 16,
+        "maxChunkBytes": 10,
+        "addressEndian": "big"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "vgn-macro-write",
+      "brands": [
+        "vgn"
+      ],
+      "family": "eeprom-16-sum55",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "VGN EEPROM branch uses 384-byte macro slots and five-byte events (value LE16, delay BE16), but additionally rewrites mouse-button bit values 256/512/1024/2048/4096 to 1/2/4/8/16 before serialization. Checksum includes event count.",
+      "evidence": [
+        "vgn-macro"
+      ],
+      "wire": {
+        "slotStrideBytes": 384,
+        "eventCountOffset": 31,
+        "eventBytes": 5,
+        "valueEndian": "little",
+        "delayEndian": "big",
+        "mouseButtonRemap": {
+          "256": 1,
+          "512": 2,
+          "1024": 4,
+          "2048": 8,
+          "4096": 16
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "gw-macro-stub",
+      "brands": [
+        "g-wolves"
+      ],
+      "family": "page-feature-64",
+      "operation": "macro.compatibilityStub",
+      "direction": "none",
+      "claim": "The page branch exposes Set_MS_MacroContexts/Set_MS_Macro/Restore_MS_Macro as no-ops returning undefined. A matching method name alone must not enable UI capabilities.",
+      "evidence": [
+        "gw-stubs"
+      ],
+      "wire": {},
+      "gaps": [
+        "Use actual page-macro methods or the verified selected legacy branch, not the compatibility stub."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "gw-legacy-macro",
+      "brands": [
+        "g-wolves"
+      ],
+      "family": "legacy-eeprom-16",
+      "operation": "macro.readWrite",
+      "direction": "read-write",
+      "claim": "A separate legacy branch implements macro name/context read and write; slot stride 384, event count at 31, five-byte records. Its reader bounds names to 30 bytes and events to 70; values are LE16, delays BE16, name decoder is GBK.",
+      "evidence": [
+        "gw-legacy-macro",
+        "gw-legacy-read"
+      ],
+      "wire": {
+        "slotStrideBytes": 384,
+        "eventCountOffset": 31,
+        "eventBytes": 5,
+        "readerMaxEvents": 70,
+        "readerMaxNameBytes": 30,
+        "nameEncoding": "GBK"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "darmo-settings",
+      "brands": [
+        "darmoshark"
+      ],
+      "family": "report-b3-b5-command",
+      "operation": "dpi-polling-button.write",
+      "direction": "write",
+      "claim": "Mouse branch uses DPI opcode 0x40/report 0xB5 (extended 0x44/report 0xB3), polling opcode 0x41/report 0xB5, and button opcode 0x52/report 0xB3. Button writes put index at byte 1, type at 3, payload at 4; low-level setting payload is 20 bytes.",
+      "evidence": [
+        "darmo-enum",
+        "darmo-settings"
+      ],
+      "wire": {
+        "dpiOpcode": 64,
+        "dpiExtendedOpcode": 68,
+        "pollingOpcode": 65,
+        "buttonOpcode": 82,
+        "buttonReportId": 179,
+        "pollingReportId": 181,
+        "payloadBytes": 20
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "darmoshark-macro-b3",
+      "brands": [
+        "darmoshark"
+      ],
+      "family": "report-b3-b5-command",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "Macro command 0x54 uses report 0xB3 with 63-byte payloads. Header: byte 1 button/index, 3..4 LE16(flat event bytes + 6), byte 5=1, 6..7 LE16(loop mode << 13 | count), 8..9 LE16(delay), byte 10 event count. Long payloads use command 0x71 and at most 59 bytes per packet; command 0x72 is flow-control acknowledgment.",
+      "evidence": [
+        "darmo-macro"
+      ],
+      "wire": {
+        "reportId": 179,
+        "payloadBytes": 63,
+        "opcode": 84,
+        "lengthEndian": "little",
+        "loopEndian": "little",
+        "delayEndian": "little",
+        "longOpcode": 113,
+        "ackOpcode": 114,
+        "maxLongChunkBytes": 59
+      },
+      "gaps": [
+        "Several other controllers coexist; exact device-to-controller dispatch not established. The source response subscription is too broad to adopt directly."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "keychron-macro-b3",
+      "brands": [
+        "keychron"
+      ],
+      "family": "report-b3-b5-command",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "Macro command 0x54 uses report 0xB3 with 63-byte payloads. Header: byte 1 button/index, 3..4 LE16(flat event bytes + 6), byte 5=1, 6..7 LE16(loop mode << 13 | count), 8..9 LE16(delay), byte 10 event count. Long payloads use command 0x71 and at most 59 bytes per packet; command 0x72 is flow-control acknowledgment.",
+      "evidence": [
+        "keychron-macro"
+      ],
+      "wire": {
+        "reportId": 179,
+        "payloadBytes": 63,
+        "opcode": 84,
+        "lengthEndian": "little",
+        "loopEndian": "little",
+        "delayEndian": "little",
+        "longOpcode": 113,
+        "ackOpcode": 114,
+        "maxLongChunkBytes": 59
+      },
+      "gaps": [
+        "Several other controllers coexist; exact device-to-controller dispatch not established. The source response subscription is too broad to adopt directly."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "ninja-dpi",
+      "brands": [
+        "ninjutso"
+      ],
+      "family": "sora-v2-feature",
+      "operation": "dpi.write",
+      "direction": "write",
+      "claim": "Feature report 5 (31 bytes), opcode 5, profile byte 5, selector 22 at 6, stage count at 8 and four little-endian DPI words from 9. Words encode DPI / 50 - 1; active stage uses opcode 14.",
+      "evidence": [
+        "ninja-controls",
+        "ninja-dpi-scale"
+      ],
+      "wire": {
+        "reportId": 5,
+        "payloadBytes": 31,
+        "opcode": 5,
+        "activeStageOpcode": 14,
+        "dpiScale": 50,
+        "dpiBias": -1,
+        "dpiEndian": "little"
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "ninja-polling",
+      "brands": [
+        "ninjutso"
+      ],
+      "family": "sora-v2-feature",
+      "operation": "polling.write",
+      "direction": "write",
+      "claim": "Feature report 5 opcode 6 sends profile at byte 5, selector 22 at byte 6, and polling enum at byte 8.",
+      "evidence": [
+        "ninja-controls"
+      ],
+      "wire": {
+        "reportId": 5,
+        "payloadBytes": 31,
+        "opcode": 6,
+        "valueOffset": 8
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "ninja-buttons",
+      "brands": [
+        "ninjutso"
+      ],
+      "family": "sora-v2-feature",
+      "operation": "button.write",
+      "direction": "write",
+      "claim": "Button table is flattened into three feature report-5 packets, opcode 1, chunk indices 0/1/2 at byte 1, total chunks 3 at byte 3, profile at 5 and selector 22 at 6. First two packets carry mapping bytes at 8; third is the empty final packet.",
+      "evidence": [
+        "ninja-controls",
+        "ninja-button-builder"
+      ],
+      "wire": {
+        "reportId": 5,
+        "payloadBytes": 31,
+        "opcode": 1,
+        "chunkIndices": [
+          0,
+          1,
+          2
+        ],
+        "dataOffset": 8
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "ninja-macro",
+      "brands": [
+        "ninjutso"
+      ],
+      "family": "sora-v2-feature",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "The exact Sora V2 8K product-name branch writes macro opcode 7 via report 4 with 73-byte payloads and 64-byte chunks; other Sora V2 names use 703-byte payloads and selectors 92/2. Source distinguishes these explicitly.",
+      "evidence": [
+        "ninja-macro"
+      ],
+      "wire": {
+        "reportId": 4,
+        "opcode": 7,
+        "payloadBytesByVariant": {
+          "exact Sora V2 8K": 73,
+          "other Sora V2 names": 703
+        },
+        "shortChunkBytes": 64,
+        "dataOffset": 8
+      },
+      "gaps": [
+        "Macro event encoding, encoded profile/macro selector and exact descriptor length must be validated before use."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "atk-waizowl-transport",
+      "brands": [
+        "atk-vxe"
+      ],
+      "family": "waizowl-feature-63",
+      "operation": "configuration.transport",
+      "direction": "read-write",
+      "claim": "This ATK controller uses 63-byte payloads on feature report 2. Header fields are length at 0, read/write type at 1, command ID at 2; transfers are mutex serialized and correlate reply command IDs with up to three retries.",
+      "evidence": [
+        "atk-waizowl-transport",
+        "atk-waizowl-send"
+      ],
+      "wire": {
+        "reportId": 2,
+        "payloadBytes": 63,
+        "fields": {
+          "0": "length",
+          "1": "type",
+          "2": "commandId"
+        },
+        "maxRetries": 3
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "atk-waizowl-macro",
+      "brands": [
+        "atk-vxe"
+      ],
+      "family": "waizowl-feature-63",
+      "operation": "macro.write",
+      "direction": "write",
+      "claim": "WAIZOWL controller converts keyboard/mouse events to 3-byte records. Delay record is [3, delay % 255, floor(delay / 255)]. Nonfinal macro data is chunked at up to 33 bytes; final chunk at most 30 leaves repeat/mode at data offsets 32/33. Chunks use descending count and 50 ms spacing; separate bind request writes data[0]=7 and macro index at data[32].",
+      "evidence": [
+        "atk-waizowl-macro",
+        "atk-waizowl-macroframe"
+      ],
+      "wire": {
+        "eventBytes": 3,
+        "delayRadix": 255,
+        "maxChunkBytes": 33,
+        "finalChunkBytes": 30,
+        "macroDataBytes": 34,
+        "delayBetweenChunksMs": 50,
+        "repeatOffset": 32,
+        "modeOffset": 33
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "atk-waizowl-filter",
+      "brands": [
+        "atk-vxe"
+      ],
+      "family": "waizowl-feature-63",
+      "operation": "device.filter",
+      "direction": "none",
+      "claim": "The reviewed controller is explicitly selected for ATK Duckbill ELITE entries, including VID 14139, PID 4738 and 4739, usagePage 65282, usage 2. This is source-declared matching, not hardware compatibility verification.",
+      "evidence": [
+        "atk-waizowl-filter"
+      ],
+      "wire": {
+        "vendorId": 14139,
+        "productIds": [
+          4738,
+          4739
+        ],
+        "usagePage": 65282,
+        "usage": 2
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "waizowl-macro-records",
+      "brands": [
+        "waizowl"
+      ],
+      "family": "waizowl-original-feature",
+      "operation": "macro.encode",
+      "direction": "write",
+      "claim": "Original WAIZOWL macro UI packs 11 three-byte actions per packet, with keyboard actions [1, pressed?1:0, code], mouse [2, 1-or-2, code], delay [3, delay%255, floor(delay/255)], followed by a final empty packet. It checks existing device status before sending.",
+      "evidence": [
+        "waizowl-macro"
+      ],
+      "wire": {
+        "eventBytes": 3,
+        "actionsPerPacket": 11,
+        "delayRadix": 255
+      },
+      "gaps": [
+        "Exact older report ID, control preservation and loop/macro binding semantics remain unresolved. Do not substitute the ATK controller without matching descriptors."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "mchose-dpi-response",
+      "brands": [
+        "mchose"
+      ],
+      "family": "mchose-layout-parser",
+      "operation": "dpi.decode",
+      "direction": "read",
+      "claim": "Mouse parser vK reads profile, axis direction, count, active USB stage and XY flag in bytes 0..4, followed by six LE16 DPI values.",
+      "evidence": [
+        "mchose-dpi"
+      ],
+      "wire": {
+        "fields": {
+          "0": "profile",
+          "1": "axis",
+          "2": "stageCount",
+          "3": "activeUsbStage",
+          "4": "xyEnabled",
+          "5..16": "six LE16 DPI values"
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "mchose-button-response",
+      "brands": [
+        "mchose"
+      ],
+      "family": "mchose-layout-parser",
+      "operation": "button.decode",
+      "direction": "read",
+      "claim": "Button decoder enumerates left/right/middle/forward/back/DPI and varies record length by type (3, 4 or 8 bytes); parameters reverse byte order except types 0x13/0x16. This is a response parser, not a write command.",
+      "evidence": [
+        "mchose-keys"
+      ],
+      "wire": {
+        "buttonOrder": [
+          "left",
+          "right",
+          "middle",
+          "forward",
+          "back",
+          "dpi"
+        ],
+        "recordLengths": [
+          3,
+          4,
+          8
+        ]
+      },
+      "gaps": [
+        "Parser has special branches; 0xff and variable-length edge behavior need packet fixtures.",
+        "Latest controller is string-table obfuscated, so no write opcode inferred from names."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "finalmouse-dpi-polling",
+      "brands": [
+        "finalmouse"
+      ],
+      "family": "finalmouse-ulx-slx",
+      "operation": "dpi-polling.readWrite",
+      "direction": "read-write",
+      "claim": "Finalmouse command wrapper builds 63-byte output payloads: byte 0=2+data length, byte 1=0x80|command, byte 2=data length, bytes 3+=data. DPI writes opcode 0x10 with LE16; polling writes opcode 0x11 with LE16. Read opcode differs: ULX 3/4, SLX 16/17.",
+      "evidence": [
+        "fm-constants",
+        "fm-endian",
+        "fm-frame",
+        "fm-facade"
+      ],
+      "wire": {
+        "transport": "output",
+        "payloadBytes": 63,
+        "dpiWriteOpcode": 16,
+        "pollingWriteOpcode": 17,
+        "readOpcodes": {
+          "ulx": [
+            3,
+            4
+          ],
+          "slx": [
+            16,
+            17
+          ]
+        },
+        "valueEndian": "little"
+      },
+      "gaps": [
+        "Device variant admission, valid DPI/rate values and macro/button remapping were not established by this review."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "corsair-polling",
+      "brands": [
+        "corsair"
+      ],
+      "family": "corsair-property-file",
+      "operation": "polling.write",
+      "direction": "write",
+      "claim": "Wired polling property ID 1 maps 125/250/500/1000/2000/4000/8000 Hz to enums 1..7. Property encoder defaults to a 4-byte LE value. Operation enters HOST_CONTROLLED then returns SELF_OPERATED and reads rate back.",
+      "evidence": [
+        "corsair-poll",
+        "corsair-property",
+        "corsair-ids"
+      ],
+      "wire": {
+        "propertyId": 1,
+        "valueBytes": 4,
+        "valueEndian": "little",
+        "rateCodes": {
+          "125": 1,
+          "250": 2,
+          "500": 3,
+          "1000": 4,
+          "2000": 5,
+          "4000": 6,
+          "8000": 7
+        }
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "corsair-dpi",
+      "brands": [
+        "corsair"
+      ],
+      "family": "corsair-property-file",
+      "operation": "dpi.write",
+      "direction": "write",
+      "claim": "DPI settings update structured properties inside the selected profile file. Stage values are LE32 and stage property IDs are 24..28; colors and enabled-stage bits are separate properties. This is a file/property operation, not a universal direct DPI report.",
+      "evidence": [
+        "corsair-dpi",
+        "corsair-ids"
+      ],
+      "wire": {
+        "dpiValueBytes": 4,
+        "dpiValueEndian": "little",
+        "stagePropertyIds": [
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      "gaps": [
+        "Live descriptor, firmware variant admission and before/after readback remain unverified."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "corsair-macro",
+      "brands": [
+        "corsair"
+      ],
+      "family": "corsair-property-file",
+      "operation": "macro.serialize",
+      "direction": "write",
+      "claim": "Macro action file builder serializes event types into variable 2/3/4/5-byte records with little-endian numeric fields, block-size checks and continuation handling, then calls writeFile. The macro action store exists in source; actual mouse model capability/assignment remains to be established.",
+      "evidence": [
+        "corsair-macro"
+      ],
+      "wire": {
+        "recordBytes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "integerEndian": "little"
+      },
+      "gaps": [
+        "Shared keyboard/mouse service; concrete mouse model profile and feature support not admitted.",
+        "Session/authentication, file identifiers, atomic commit and precise HID envelope remain unresolved."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "asus-dynamic-model-assets",
+      "brands": [
+        "asus"
+      ],
+      "family": "asus-model-bundle",
+      "operation": "driver.load",
+      "direction": "none",
+      "claim": "ASUS shell resolves /view/{pid}/manifest.json and then main-{version}-{bundleId}.js and preload-{version}-{bundleId}.js. Downloading the shell does not provide every mouse command implementation.",
+      "evidence": [
+        "asus-model-loader"
+      ],
+      "wire": {},
+      "gaps": [
+        "Acquire authorized mouse per-model manifests and dynamic bundles; current corpus has no decoded configuration commands."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "pulsar-acquired-updater",
+      "brands": [
+        "pulsar"
+      ],
+      "family": "pulsar-update-shell",
+      "operation": "firmware.packageMetadata",
+      "direction": "none",
+      "claim": "The acquired Pulsar application parses firmware package headers, endpoint strings and download commands. This proves update logic only; no DPI/button/macro settings were found in this acquired application.",
+      "evidence": [
+        "pulsar-updater"
+      ],
+      "wire": {},
+      "gaps": [
+        "Need the actual configuration driver, not this firmware updater entry."
+      ],
+      "evidenceLevel": "manually-reviewed-static-code",
+      "hardwareVerified": false,
+      "runtimeEnabled": false
+    }
+  ]
+}

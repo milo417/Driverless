@@ -1,0 +1,159 @@
+{
+  "date": "2026-09-09",
+  "adapterId": "scyrox-config",
+  "method": "Static inspection of official JavaScript and JSON; independent TypeScript codec/session and byte fixtures",
+  "hardwareValidated": false,
+  "vendorCodeExecuted": false,
+  "sourceArtifacts": [
+    {
+      "url": "https://www.scyrox.net/assets/index-DUfu8aky.js",
+      "localPath": ".mouselab-local/eloshapes-other-brands-20260909/scyrox-app.js",
+      "bytes": 753055,
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f"
+    },
+    {
+      "url": "https://www.scyrox.net/cfg.json",
+      "localPath": ".mouselab-local/scyrox-runtime-20260909/cfg.json",
+      "bytes": 15852,
+      "sha256": "676d20a3f2617feee39b247c4f681b28c4990261c52a47802e1d322d710c7d49"
+    },
+    {
+      "url": "https://www.scyrox.net/sensor.json",
+      "localPath": ".mouselab-local/scyrox-runtime-20260909/sensor.json",
+      "bytes": 11591,
+      "sha256": "3a196093618870116babea5cdd14cb9f0f192acef45e55da9e577ad16b27dba0"
+    },
+    {
+      "url": "https://www.scyrox.net/lang/en.json",
+      "localPath": ".mouselab-local/scyrox-runtime-20260909/en.json",
+      "bytes": 25729,
+      "sha256": "92a45f74040c1ce54daa7d9efd36111b39e04b697f17f4b1d615ca0e7dfbd39e"
+    }
+  ],
+  "usbCandidates": {
+    "vendorId": "3554",
+    "receiver": [
+      "F5F4",
+      "F5F7",
+      "F517"
+    ],
+    "wired": [
+      "F5F6",
+      "F515"
+    ]
+  },
+  "runtimeModels": [
+    {
+      "cid": 62,
+      "mids": [
+        1,
+        10,
+        11
+      ],
+      "model": "Scyrox V8",
+      "sensor": "3950",
+      "maxDpi": 30000,
+      "maxDebounceMs": 30
+    },
+    {
+      "cid": 62,
+      "mids": [
+        2,
+        12,
+        13
+      ],
+      "model": "Scyrox V6",
+      "sensor": "3950",
+      "maxDpi": 30000,
+      "maxDebounceMs": 30
+    },
+    {
+      "cid": 62,
+      "mids": [
+        5,
+        6
+      ],
+      "model": null,
+      "runtimeLabel": "Scyrox PAW3955 (MID n)",
+      "sensor": "3955",
+      "maxDpi": 50000,
+      "maxDebounceMs": 15
+    },
+    {
+      "cid": 62,
+      "mids": [
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "model": null,
+      "runtimeLabel": "Scyrox PAW3955 (MID n)",
+      "sensor": "3955",
+      "maxDpi": 50000,
+      "maxDebounceMs": 30
+    }
+  ],
+  "sourceFunctions": {
+    "transport": "Ig, Ss, ai, Ks, Mt, Mr, Ra, xr, st",
+    "dpi": "E0, C5, d5, S0",
+    "rate": "v5, Kh",
+    "sleep": "K5",
+    "controls": "B5, D5, $5, N5, F5, z5, y5, W5, N2"
+  },
+  "features": [
+    "current DPI",
+    "enabled stage DPI edits",
+    "active DPI stage",
+    "polling rate",
+    "lift-off distance",
+    "debounce",
+    "motion sync",
+    "angle snapping",
+    "coupled sleep duration",
+    "ripple control",
+    "competitive mode",
+    "20K scanning with competitive-mode dependency",
+    "receiver sensor mode with source conditions"
+  ],
+  "readback": "Two identical complete 256-byte base configurations plus 48-byte PAW3955 extension; profile, identity, online status and RF address bracket reads. A fresh read must match before each edit. Every SET is followed by independent opcode-8 read and repeated full configuration comparison. Sleep intermediate state is checked before its second SET.",
+  "dependencies": [
+    "lib/protocols/eeprom16-codec.ts",
+    "lib/protocols/hid-close.ts"
+  ],
+  "tests": {
+    "command": "node --test tests/hid-scyrox.test.mjs",
+    "passed": 18,
+    "failed": 0,
+    "lint": "passed",
+    "types": "passed",
+    "independentReview": "No blocker; separately ran 18/18 tests"
+  },
+  "files": [
+    {
+      "path": "lib/protocols/scyrox-candidates.ts",
+      "sha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836"
+    },
+    {
+      "path": "lib/protocols/scyrox-codec.ts",
+      "sha256": "daf782dc4f32d174cb3c699ad04511663887243a7ca90efc74b4f13bc093806a"
+    },
+    {
+      "path": "lib/protocols/scyrox-session.ts",
+      "sha256": "fe8edbbf387d406fae417298e5e240bff095f25af80061cab2681d0b8c2c5202"
+    },
+    {
+      "path": "tests/hid-scyrox.test.mjs",
+      "sha256": "1bb3e526be7a101702eb054692c169e9d0720f9f5f8e4701646c1757e46732a9"
+    },
+    {
+      "path": "docs/reverse-engineering/scyrox-20260909.md",
+      "sha256": "be0b22d4ed65c4b0480a0853dee4a4269a1b134f40099923826f1119bb70e414"
+    }
+  ]
+}

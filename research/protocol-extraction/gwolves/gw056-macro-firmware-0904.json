@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-09",
+  "scope": "Exact GW_056 Feature-0 mouse firmware 0.0.9.4 static analysis; firmware bytes extracted and Intel HEX record checksums validated. No HID, updater execution, firmware writes or hardware verification.",
+  "supersedesUnknownsIn": "gw056-macro-source-review.json",
+  "sources": {
+    "sdk": {
+      "bytes": 1828413,
+      "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+      "url": "https://www.mouse.fit/static/js/index-BvT4fMO1.js"
+    },
+    "ui": {
+      "bytes": 220115,
+      "sha256": "bc0525c09f6fd756175cfb28693f807ea79fc00aba855c418969502b0190b7e4",
+      "url": "https://www.mouse.fit/static/js/index-BM3jT5ry.js"
+    },
+    "package": {
+      "bytes": 10396488,
+      "sha256": "e09b2aafad534fce139469f7ff6845c0a0cf1e261d6c318aa30eb59cbe2e3c0f",
+      "url": "https://www.mouse.fit/firmware/HTX_Ultra_54XG.zip"
+    },
+    "updater": {
+      "bytes": 2260288,
+      "sha256": "aede9a70a8d9675acc4214dbf2b6028087fdeb86431e397ff7668f188c2270ee"
+    },
+    "hex": {
+      "bytes": 291451,
+      "sha256": "6da53a73cd82f84b8e638169c9c8c7e42fa579de8d729571e0a76e69f00eb7a7"
+    },
+    "app": {
+      "bytes": 101560,
+      "sha256": "35b74a5c495596bb0c6a2ae551f6e06ad0270798ca7d087b5f1cb6a7fd2a673a"
+    }
+  },
+  "appBase": "0x21800",
+  "anchors": [
+    {
+      "label": "macro dispatcher",
+      "source": "app",
+      "virtualStart": "0x28e68",
+      "virtualEnd": "0x28fbc",
+      "fileStart": 30312,
+      "fileEnd": 30652,
+      "sha256": "68105b1e26b380cebee32f4bdcfcc2153fceec1b262110181e7d8edce795bb83"
+    },
+    {
+      "label": "directory lookup",
+      "source": "app",
+      "virtualStart": "0x268ac",
+      "virtualEnd": "0x26910",
+      "fileStart": 20652,
+      "fileEnd": 20752,
+      "sha256": "4aedba87b142f6991e635ec8460c33871ed53d5ef351fd6dbb635e80059f973b"
+    },
+    {
+      "label": "delete single block and directory cleanup",
+      "source": "app",
+      "virtualStart": "0x26b1c",
+      "virtualEnd": "0x26bd0",
+      "fileStart": 21276,
+      "fileEnd": 21456,
+      "sha256": "e113ac83867d21447b890d18221fd4e6f204e44e2cd9154e0a9a0de175577d53"
+    },
+    {
+      "label": "metadata get and set",
+      "source": "app",
+      "virtualStart": "0x26bd0",
+      "virtualEnd": "0x26c8c",
+      "fileStart": 21456,
+      "fileEnd": 21644,
+      "sha256": "55ac72b3297f40ac77da92c19a07844383f8bedbf03742ac2284de459a5b6ae2"
+    },
+    {
+      "label": "allocation",
+      "source": "app",
+      "virtualStart": "0x26c8c",
+      "virtualEnd": "0x26dcc",
+      "fileStart": 21644,
+      "fileEnd": 21964,
+      "sha256": "dbd846b427c03c4258a120f2766fd2f9c9c62337daa273f40833edf9fd28dcdb"
+    },
+    {
+      "label": "chunk write",
+      "source": "app",
+      "virtualStart": "0x26dcc",
+      "virtualEnd": "0x26eec",
+      "fileStart": 21964,
+      "fileEnd": 22252,
+      "sha256": "f1ff59748ea291f7797ab871a24fdf88307bc4a86132c9a93faf3567229e0c9f"
+    },
+    {
+      "label": "chunk read",
+      "source": "app",
+      "virtualStart": "0x26eec",
+      "virtualEnd": "0x26f44",
+      "fileStart": 22252,
+      "fileEnd": 22340,
+      "sha256": "c567342d3007737d5a5a36af94abd6311efde5df1eaee30fad7ff4e40b4ee63f"
+    },
+    {
+      "label": "directory count list and capacity",
+      "source": "app",
+      "virtualStart": "0x26f44",
+      "virtualEnd": "0x2700c",
+      "fileStart": 22340,
+      "fileEnd": 22540,
+      "sha256": "975c1cc4db1af6a5ed9198fcbb37319bdd3eec610d27c6858d1e21efe6afa65c"
+    },
+    {
+      "label": "seven buttons two modes",
+      "source": "app",
+      "virtualStart": "0x28b24",
+      "virtualEnd": "0x28c2e",
+      "fileStart": 29476,
+      "fileEnd": 29742,
+      "sha256": "b416ac3869db83509d0dbd4e4a18f45b1c7a254304888f8ba65e4526156f05ae"
+    },
+    {
+      "label": "one profile persistent store",
+      "source": "app",
+      "virtualStart": "0x29818",
+      "virtualEnd": "0x29874",
+      "fileStart": 32792,
+      "fileEnd": 32884,
+      "sha256": "bf943d766ad46f62b4257a35b8535e53fdfa6494eaf2e46f7b28edf44392c477"
+    },
+    {
+      "label": "factory user settings",
+      "source": "app",
+      "virtualStart": "0x377ef",
+      "virtualEnd": "0x378ba",
+      "fileStart": 90095,
+      "fileEnd": 90298,
+      "sha256": "0021381d4b634ad3d5a93926939ba83d3f39651ecbff99fdd28c8fb52c698e46"
+    },
+    {
+      "label": "reply length and ready status",
+      "source": "app",
+      "virtualStart": "0x28fbc",
+      "virtualEnd": "0x2906c",
+      "fileStart": 30652,
+      "fileEnd": 30828,
+      "sha256": "2bb204780e83fecbb0809c13f0fabba1e2e7908b5f206e4c5356de2771dca003"
+    },
+    {
+      "label": "firmware GET81 returns exact six-byte fingerprint",
+      "source": "app",
+      "virtualStart": "0x281fc",
+      "virtualEnd": "0x2820a",
+      "fileStart": 27132,
+      "fileEnd": 27146,
+      "sha256": "285703d06ed800153c2a031d66ccd179459de945bb47e7c7b4711119bbfa06a1"
+    },
+    {
+      "label": "firmware fingerprint literal little endian",
+      "source": "app",
+      "virtualStart": "0x28408",
+      "virtualEnd": "0x2840c",
+      "fileStart": 27656,
+      "fileEnd": 27660,
+      "sha256": "dc1309e1c28c6378209cf655cf141622b9448e655bd48cefc42fe945bf2e46ed"
+    }
+  ],
+  "facts": {
+    "capacity": {
+      "command": 128,
+      "page": 4,
+      "totalBytes": 102400,
+      "blocks": 25,
+      "blockBytes": 4096,
+      "totalAt": 6,
+      "freeAt": 10,
+      "declaredLength": 14,
+      "reservedTrailingBytes": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "directory": {
+      "countCommand": 132,
+      "countBE16At": 6,
+      "countDeclaredLength": 2,
+      "listCommand": 133,
+      "skipByte": 9,
+      "listCountBE16At": 6,
+      "listStart": 10,
+      "maxPerReply": 26,
+      "listDeclaredLength": "4+2*returnedCount",
+      "maxEntries": 31
+    },
+    "macroIds": "UI slots1..3; firmware directory can contain other uint16 IDs, which must be detected and not silently overwritten.",
+    "size": {
+      "command": 129,
+      "idAt": 6,
+      "sizeAt": 8,
+      "declaredLength": 6,
+      "missingStatus": 162
+    },
+    "chunks": {
+      "readCommand": 131,
+      "writeCommand": 3,
+      "idAt": 6,
+      "offsetAt": 8,
+      "countAt": 12,
+      "dataAt": 13,
+      "declaredLength": "7+count",
+      "storageHeaderBytes": 6,
+      "readChunkLimit": 50,
+      "writeChunkLimit": 51
+    },
+    "allocation": "SET01 first deletes existing ID then allocates. It is destructive whole-slot replacement, clearing the target metadata. Allocator selects first free4096-byte block and does not establish contiguous free blocks for larger payloads.",
+    "delete": "SET02 clears target entry and frees one bitmap block; multi-block macro deletion is not safe to generalize. Firmware does not repair button bindings.",
+    "hostWriteLimit": "4090 body bytes so the6-byte native storage header fits one4096-byte block. This is a deliberate safe implementation limit, not the device total capacity.",
+    "buttonReferences": {
+      "settingsIndex": 1,
+      "buttonIds": [
+        16,
+        17,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modes": [
+        0,
+        1
+      ],
+      "recordBytes": 16,
+      "perModeBytes": 7,
+      "macroTypes": [
+        16,
+        17,
+        18
+      ],
+      "repeatData": "BE16 slot plus repeat byte",
+      "holdToggleData": "BE16 slot",
+      "persistence": "One203-byte user store,195-byte profile stride plus header/trailer. Both ordinary persistence and reset write203 bytes; source UI fixed settingsIndex1. Never probe higher profiles."
+    },
+    "ack": "Native dispatcher preserves request buffer identity fields and payload; A0 becomes A1 on successful completion, A2/A3 remain failures; transmitted length is declaredLength+6.",
+    "writeFlush": "Chunk write builds a4096-byte scratch page with6-byte macro header, flushes at body completion or block boundary. Full body readback follows allchunks; reading each partial chunk would observe old flash.",
+    "metadata": "GET86/SET06 use one-byte ID and56 metadata bytes. GET declares count+1 while material contains ID,count,data; last metadata byte is not within declared response. Whole-slot replacement intentionally clears target metadata; unrelated entry preservation follows native directory copy behavior.",
+    "keyboard": "GW UI Ra keydown maps qa directly into combine-key draft without KOONE modifier filtering. Independent Ctrl/Shift/Alt/Win checkboxes sum1/2/4/8.101 usages include six L/R Ctrl/Shift/Alt entries.",
+    "macroTokens": {
+      "2": "key down, usage8",
+      "3": "key up, usage8",
+      "9": "modifier down, single mask1/2/4/8/16/32/64/128",
+      "10": "modifier up, same masks",
+      "1": "mouse state0/1/2/4/8/16",
+      "16": "wheel1 or255",
+      "32-35": "delay BE1..4 bytes"
+    },
+    "firmwareFingerprint": {
+      "page": 0,
+      "command": 129,
+      "payload": [
+        0,
+        0,
+        9,
+        4,
+        86,
+        8
+      ],
+      "declaredLength": 6,
+      "proof": "0x281fc zeroes payload0..1;0x28200 loads literal0x08560409 and stores little endian to payload2..5."
+    }
+  },
+  "remainingLimitations": [
+    "Power-cycle/reconnect persistence is source inferred; no hardware capture validates it.",
+    "Firmware transport physical length and echo behavior are statically proven for this binary only; gate macro feature to exact0.0.9.4.",
+    "No general support for multi-block, unknown-ID or opaque macro stores.",
+    "No receiver-only macros, EEPROM report8, other models or firmware updates."
+  ]
+}

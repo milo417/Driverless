@@ -1,0 +1,161 @@
+{
+  "date": "2026-09-09",
+  "adapterId": "asus-wired-config",
+  "sources": [
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/asus.c",
+      "sha256": "934649ffedabd82701baac9b782f95a4dca7506bdae296f9909c2447e9f1635c",
+      "bytes": 17526,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/asus.c"
+    },
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/asus.h",
+      "sha256": "e8e325720c33fd5870dda9be5cc97bf983c24ac4eb1797215476f5d6ca3cad03",
+      "bytes": 9209,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/asus.h"
+    },
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/driver-asus.c",
+      "sha256": "4e19cfa2dd9dbdbf109485dfe1eb66334c759f2fe3efc50179aa167dbb073cbe",
+      "bytes": 21392,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/driver-asus.c"
+    },
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/libratbag-hidraw.c",
+      "sha256": "2a798da37e19d563fc9f9706abca9b4f5dcdab35acb497656d3f14c0defb43f6",
+      "bytes": 56441,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/libratbag-hidraw.c"
+    },
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/asus-rog-keris.device",
+      "sha256": "58696d0b9ef7cab3db4c5791cb4c51da00a4632caaef1fdc393d88a76d914541",
+      "bytes": 175,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/data/devices/asus-rog-keris.device"
+    },
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/asus-rog-gladius2-origin.device",
+      "sha256": "81909fefb15315fd21c257de4c83c1a4e3e763b678439df73f55a606ddf5ef3f",
+      "bytes": 239,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/data/devices/asus-rog-gladius2-origin.device"
+    },
+    {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/asus-rog-gladius2-origin-pink.device",
+      "sha256": "ec78c3f52da613ba446626a5bbde5bdd996c004d09f9ec8a6392909778864174",
+      "bytes": 195,
+      "localPath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/data/devices/asus-rog-gladius2-origin-pink.device"
+    },
+    {
+      "url": "https://github.com/seerge/g-helper/blob/57f1303953f08c9d21a545f0f28083ad085658ee/app/Peripherals/Mouse/AsusMouse.cs",
+      "sha256": "928973578d9901cd9103ff151153a97a4929dce04b098056ac84b03aaf3ae92c",
+      "bytes": 86918,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/AsusMouse.cs"
+    },
+    {
+      "url": "https://github.com/seerge/g-helper/blob/57f1303953f08c9d21a545f0f28083ad085658ee/app/Peripherals/Mouse/Models/KerisWireless.cs",
+      "sha256": "08e2d75317bcd38c9217aae2c6f284d8b23004d57a9daefe87d16b6798606294",
+      "bytes": 5331,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/Models/KerisWireless.cs"
+    },
+    {
+      "url": "https://github.com/seerge/g-helper/blob/57f1303953f08c9d21a545f0f28083ad085658ee/app/Peripherals/Mouse/Models/GladiusII.cs",
+      "sha256": "c1567f02ef506b4b545f30b06aeb292e92c0ac742b0cc0999b88d2bdae11259c",
+      "bytes": 15737,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/Models/GladiusII.cs"
+    },
+    {
+      "url": "https://github.com/seerge/g-helper/blob/57f1303953f08c9d21a545f0f28083ad085658ee/app/Peripherals/Mouse/Models/StrixImpactII.cs",
+      "sha256": "00a7b146a8f442ec5ba0adc5221a6e302a391d1939ef2b39bf002acaaa567a19",
+      "bytes": 5404,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/Models/StrixImpactII.cs"
+    },
+    {
+      "url": "https://github.com/seerge/g-helper/blob/57f1303953f08c9d21a545f0f28083ad085658ee/app/AnimeMatrix/Communication/Platform/WindowsUsbProvider.cs",
+      "sha256": "090ebbf3213b42dcea25428f325622a93e61ad158a94b2fd3d196fba7a03fb9c",
+      "bytes": 3992,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper/app/AnimeMatrix/Communication/Platform/WindowsUsbProvider.cs"
+    },
+    {
+      "url": "https://api.github.com/repos/seerge/g-helper/issues/2517",
+      "sha256": "6df587afdafbbce2b6e94fc82bd51837ff2a154368b896b62c2bdca1769ca7fa",
+      "bytes": 24098,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper-2517.json"
+    },
+    {
+      "url": "https://api.github.com/repos/seerge/g-helper/issues/2517/comments",
+      "sha256": "1b3392472dc093e262d6d732e058aa4ae78075da5bc3713a943c4d8e396fd5ad",
+      "bytes": 17368,
+      "localPath": ".mouselab-local/asus-runtime-20260909/g-helper-2517-comments.json"
+    }
+  ],
+  "candidates": [
+    {
+      "vendorId": "0b05",
+      "productId": "195c",
+      "model": "ASUS ROG Keris",
+      "dpiCount": 4,
+      "dpiMin": 100,
+      "dpiMax": 16000,
+      "dpiStep": 100,
+      "activeStageWrite": false
+    },
+    {
+      "vendorId": "0b05",
+      "productId": "1877",
+      "model": "ASUS ROG Gladius II Origin",
+      "dpiCount": 2,
+      "dpiMin": 100,
+      "dpiMax": 12000,
+      "dpiStep": 100,
+      "activeStageWrite": true
+    },
+    {
+      "vendorId": "0b05",
+      "productId": "18cd",
+      "model": "ASUS ROG Gladius II Origin PNK LTD",
+      "dpiCount": 2,
+      "dpiMin": 100,
+      "dpiMax": 12000,
+      "dpiStep": 100,
+      "activeStageWrite": true
+    }
+  ],
+  "transport": {
+    "webhidReportId": 0,
+    "outputBytes": 64,
+    "inputBytes": 64,
+    "kerisUsagePage": "ff01",
+    "kerisUsage": 1,
+    "gladiusSelection": "A unique 64-byte unnumbered vendor input/output channel; native model source selects MI_02 but does not publish a usage-page constraint."
+  },
+  "transaction": [
+    "independent stable current-profile/config baseline",
+    "one field SET",
+    "independent profile identity guard",
+    "one SAVE",
+    "independent complete stable GET/readback comparison"
+  ],
+  "writeMode": "experimental-device",
+  "hardwareVerified": false,
+  "vendorExecuted": false,
+  "hardwareOpened": false,
+  "validation": {
+    "syntheticTests": 13,
+    "syntheticResult": "pass",
+    "targetedEslint": "pass",
+    "typescript": "pass"
+  },
+  "excluded": [
+    {
+      "productId": "1845",
+      "reason": "libratbag lacks DOUBLE_DPI but G-Helper uses 100-step wire conversion; not folded into agreed family."
+    },
+    {
+      "productId": "18e1",
+      "reason": "libratbag lacks DOUBLE_DPI but G-Helper uses 100-step wire conversion; not folded into agreed family."
+    },
+    {
+      "category": "wireless/Omni/separate-axis/SETTINGS_V2",
+      "reason": "Different transport or layout remains outside this adapter."
+    }
+  ]
+}

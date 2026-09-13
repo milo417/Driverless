@@ -1,0 +1,313 @@
+{
+  "evidenceKind": "hardware-browser-capture-reviewed-offline",
+  "reviewedAt": "2026-09-08T07:39:44.913358+00:00",
+  "capture": "research/artifacts/koone-wired-browser-draft-capture-20260908.json",
+  "verifier": "scripts/research/koone-browser-review.mjs",
+  "verificationScope": "Offline byte/schema validation only; physical acquisition and UI behavior require separately attributed observation",
+  "captureId": "f8d3bdcf-7006-4719-9029-e05fb2e8cc52",
+  "sha256": "cf78b174905d6f4364a9a1d056f003e73fd0b0cb965de97323d6176cf80aaf4f",
+  "bytes": 44793,
+  "sourceOrigin": "http://127.0.0.1:4173",
+  "startedAt": "2026-09-08T07:33:18.513Z",
+  "stopReason": "manual",
+  "usb": "373e:006a",
+  "frames": 124,
+  "pairs": 62,
+  "writeFrames": 2,
+  "commands": [
+    {
+      "page": 0,
+      "command": 129,
+      "kind": "read",
+      "field": "firmware",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 133,
+      "kind": "read",
+      "field": "profile",
+      "count": 8
+    },
+    {
+      "page": 1,
+      "command": 129,
+      "kind": "read",
+      "field": "dpiStages",
+      "count": 8
+    },
+    {
+      "page": 1,
+      "command": 130,
+      "kind": "read",
+      "field": "activeStage",
+      "count": 8
+    },
+    {
+      "page": 1,
+      "command": 128,
+      "kind": "read",
+      "field": "pollingRateHz",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 131,
+      "kind": "read",
+      "field": "battery",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 136,
+      "kind": "read",
+      "field": "debounce",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 136,
+      "kind": "read",
+      "field": "liftOffDistance",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 137,
+      "kind": "read",
+      "field": "motionSync",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 132,
+      "kind": "read",
+      "field": "angleSnapping",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 148,
+      "kind": "read",
+      "field": "angleTuning",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 135,
+      "kind": "read",
+      "field": "sleepTimeoutSeconds",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 9,
+      "kind": "write",
+      "field": "motionSync",
+      "count": 2
+    }
+  ],
+  "writes": [
+    {
+      "sequence": 30,
+      "ackSequence": 31,
+      "field": "motionSync",
+      "before": false,
+      "after": true,
+      "requestHeader": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        9,
+        1,
+        1
+      ],
+      "fullAckMatched": true,
+      "confirmedBySequence": 49
+    },
+    {
+      "sequence": 92,
+      "ackSequence": 93,
+      "field": "motionSync",
+      "before": true,
+      "after": false,
+      "requestHeader": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        9,
+        1,
+        0
+      ],
+      "fullAckMatched": true,
+      "confirmedBySequence": 111
+    }
+  ],
+  "baseline": {
+    "firmware": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": 1,
+    "dpiStages": [
+      {
+        "x": 400,
+        "y": 400
+      },
+      {
+        "x": 800,
+        "y": 800
+      },
+      {
+        "x": 1600,
+        "y": 1600
+      },
+      {
+        "x": 3200,
+        "y": 3200
+      },
+      {
+        "x": 6400,
+        "y": 6400
+      }
+    ],
+    "activeStage": 3,
+    "pollingRateHz": 1000,
+    "battery": {
+      "percent": 93,
+      "charging": false
+    },
+    "debounce": 5,
+    "liftOffDistance": 1,
+    "motionSync": false,
+    "angleSnapping": false,
+    "angleTuning": 0,
+    "sleepTimeoutSeconds": 300
+  },
+  "final": {
+    "firmware": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": 1,
+    "dpiStages": [
+      {
+        "x": 400,
+        "y": 400
+      },
+      {
+        "x": 800,
+        "y": 800
+      },
+      {
+        "x": 1600,
+        "y": 1600
+      },
+      {
+        "x": 3200,
+        "y": 3200
+      },
+      {
+        "x": 6400,
+        "y": 6400
+      }
+    ],
+    "activeStage": 3,
+    "pollingRateHz": 1000,
+    "battery": {
+      "percent": 93,
+      "charging": false
+    },
+    "debounce": 5,
+    "liftOffDistance": 1,
+    "motionSync": false,
+    "angleSnapping": false,
+    "angleTuning": 0,
+    "sleepTimeoutSeconds": 300
+  },
+  "configurationFieldsChecked": [
+    "firmware",
+    "profile",
+    "dpiStages",
+    "activeStage",
+    "pollingRateHz",
+    "debounce",
+    "liftOffDistance",
+    "motionSync",
+    "angleSnapping",
+    "angleTuning",
+    "sleepTimeoutSeconds"
+  ],
+  "allObservedConfigurationRestored": true,
+  "checks": {
+    "schema": true,
+    "uniqueKnownVendorFeature": true,
+    "allFrames64Bytes": true,
+    "allPairsClosed": true,
+    "target2": true,
+    "a1AndCommandMatched": true,
+    "readWhitelist": true,
+    "writeWhitelist": true,
+    "fullWriteAcks": true,
+    "allWritesReadBack": true
+  },
+  "uiBehaviorInferred": false,
+  "sourceCopyVerifiedByteIdentical": true,
+  "verifierSha256": "af691df1542a58b0115c3b383452fc8abc96187b3a0a76ab1617260e1b877cd7",
+  "motionSyncRestoration": {
+    "baseline": false,
+    "written": true,
+    "restored": false,
+    "setterSequences": [
+      30,
+      92
+    ],
+    "independentReadbackSequences": [
+      49,
+      111
+    ],
+    "verified": true
+  },
+  "observedUI": {
+    "evidenceSource": "Root agent reported direct Chrome UI observation; not inferred by this offline verifier from capture frames",
+    "recordingFlow": "Motion Sync false → true → false; reload without pressing manual Stop",
+    "afterReload": {
+      "framesShown": 124,
+      "captureStopped": true,
+      "consentCheckboxChecked": false,
+      "submitButtonDisabled": true
+    },
+    "exportedAfterReload": true
+  },
+  "upload": {
+    "performedByThisReview": false,
+    "claimFromCapture": false
+  },
+  "validation": {
+    "currentCapturePairs": 62,
+    "previousCapture": "research/artifacts/koone-wired-browser-capture-20260908.json",
+    "previousCapturePairs": 92,
+    "previousCaptureFrames": 184,
+    "previousCaptureRestored": true,
+    "rejectedMutationCases": 11,
+    "hardwareIOByVerifier": false,
+    "networkIOByVerifier": false
+  },
+  "limitations": [
+    "The capture serializes stopReason=manual; it does not prove a manual click or a reload. Reload/draft/consent observations are attributed separately.",
+    "Byte review does not prove persistence after power loss or validity for other firmware/interfaces.",
+    "No real payload was uploaded by this task."
+  ]
+}

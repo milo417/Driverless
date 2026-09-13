@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T14:50:00Z",
+  "scope": "Keychron Nape Pro active-layer orientation and active-layer selection; static source inspection, no vendor execution or HID.",
+  "identity": {
+    "vendorId": "3434",
+    "wiredProductId": "0440",
+    "receiverProductId": "d026",
+    "receiverActiveChild": "3434:0440"
+  },
+  "wireFacts": {
+    "orientationGet": "A7/20; reply byte 2 multiplied by 45 degrees",
+    "layerOrientationGet": "A7/38/layer; reply byte 2 multiplied by 45 degrees",
+    "layerZeroSet": "A7/34/orientationIndex",
+    "higherLayerSet": "A7/39/layer/orientationIndex",
+    "dispatch": "The trackball switchAngle path calls wrapper.set(angle,currentLayer); the wrapper uses global SET for falsy layer zero and per-layer SET for layers above zero.",
+    "layerCountGet": "Command 0x11; reply byte 1 is the count.",
+    "currentLayerGet": "Command 0xA3; reply byte 1 is the zero-based active layer.",
+    "layerSet": "A7/2D/layer; the official setter waits for a matching A7/2D reply.",
+    "layerReadback": "After selection, A3 must equal the target, A7/38 values for every layer remain unchanged, and A7/20 must equal the stored orientation of the new active layer."
+  },
+  "preservation": "Every snapshot requires current orientation to equal the stored orientation for the reported active layer. Orientation and layer writes use two matching preflight snapshots and two matching post-write snapshots. Layer selection changes only currentLayer and currentOrientation in the expected snapshot and preserves the entire per-layer orientation table.",
+  "sources": [
+    {
+      "url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "bytes": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "spans": [
+        {
+          "anchor": "layer count/current getters and command-specific layer setter",
+          "startByte": 1894028,
+          "endByte": 1895177,
+          "spanSha256": "f8abc4948795b77af4715df2fff756dc45a4fd4d57d09172da0544c3f9815a59",
+          "text": "class F{constructor(nt){this.action=nt}getLayerCount(){return new P.c(nt=>{this.action.report$.pipe((0,w.s)(1),(0,l.p)(St=>St[0]===y.WL.DYNAMIC_KEYMAP_GET_LAYER_COUNT),(0,M.T)(St=>St[1])).subscribe(St=>{nt.next(St)});const Tt=new Uint8Array(32);Tt[0]=y.WL.DYNAMIC_KEYMAP_GET_LAYER_COUNT,this.action.write(0,Tt).subscribe()})}getCurrentLayer(){return new P.c(nt=>{this.action.report$.pipe((0,l.p)(St=>St[0]===y.WL.KC_GET_CURRENT_LAYER),(0,w.s)(1)).subscribe({next:St=>{nt.next(St[1])},error:St=>{nt.error(St)}});const Tt=new Uint8Array(32);Tt[0]=y.WL.KC_GET_CURRENT_LAYER,this.action.write(0,Tt).subscribe()})}switchLayer(nt){return new P.c(Tt=>{this.action.report$.pipe((0,l.p)(fn=>167===fn[0]&&fn[1]===y.D_.KC_USER_CMD_NAPE_SET_LAYER),(0,w.s)(1)).subscribe({next:fn=>{Tt.next()},error:fn=>{Tt.error(fn)}});const St=new Uint8Array(32);St[0]=167,St[1]=y.D_.KC_USER_CMD_NAPE_SET_LAYER,St[2]=nt,this.action.write(0,St).subscribe()})}}class L{constructor(nt){this.action=nt}getCurrentLayer(){return new F(this.action).getCurrentLayer()}getLayerCount(){return new F(this.action).getLayerCount()}switchLayer(nt){return new F(this.action).switchLayer(nt)}}"
+        },
+        {
+          "anchor": "orientation codec and zero-versus-higher-layer wrapper",
+          "startByte": 1899001,
+          "endByte": 1900625,
+          "spanSha256": "6154cd80c52ddfc8c51711da7b421222d7b824769d4bd1d5a0ab6091949c08af",
+          "text": "class ie{constructor(nt){this.action=nt}get(){return new P.c(nt=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,l.p)(St=>167===St[0]&&St[1]===y.D_.KC_USER_CMD_NAPE_GET_ORI)).subscribe({next:St=>{nt.next(45*St[2]),this.sub.unsubscribe()}});const Tt=new Uint8Array(32);Tt[0]=167,Tt[1]=y.D_.KC_USER_CMD_NAPE_GET_ORI,this.action.write(0,Tt).subscribe()})}set(nt){return new P.c(Tt=>{this.action.report$.pipe((0,l.p)(fn=>167===fn[0]&&fn[1]===y.D_.KC_USER_CMD_NAPE_SET_ORI),(0,M.T)(()=>{})).subscribe({next:()=>{Tt.next()},error:fn=>{Tt.error(fn)}});const St=new Uint8Array(32);St[0]=167,St[1]=y.D_.KC_USER_CMD_NAPE_SET_ORI,St[2]=nt/45,this.action.write(0,St).subscribe()})}getLayerAngle(nt){return new P.c(Tt=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,l.p)(fn=>167===fn[0]&&fn[1]===y.D_.KC_USER_CMD_NAPE_GET_LAYER_ORI)).subscribe({next:fn=>{Tt.next(45*fn[2]),this.sub.unsubscribe()}});const St=new Uint8Array(32);St[0]=167,St[1]=y.D_.KC_USER_CMD_NAPE_GET_LAYER_ORI,St[2]=nt,this.action.write(0,St).subscribe()})}setLayerAngle(nt,Tt){return new P.c(St=>{this.action.report$.pipe((0,l.p)(Jn=>167===Jn[0]&&Jn[1]===y.D_.KC_USER_CMD_NAPE_SET_LAYER_ORI),(0,M.T)(()=>{})).subscribe({next:()=>{St.next()},error:Jn=>{St.error(Jn)}});const fn=new Uint8Array(32);fn[0]=167,fn[1]=y.D_.KC_USER_CMD_NAPE_SET_LAYER_ORI,fn[2]=Tt,fn[3]=nt/45,this.action.write(0,fn).subscribe()})}}class X{constructor(nt){this.action=nt}get(nt){return nt?new ie(this.action).getLayerAngle(nt):new ie(this.action).get()}set(nt,Tt){return Tt?new ie(this.action).setLayerAngle(nt,Tt):new ie(this.action).set(nt)}}"
+        },
+        {
+          "anchor": "trackball switchAngle passes currentLayer into wrapper",
+          "startByte": 1922153,
+          "endByte": 1923900,
+          "spanSha256": "2715c4707ecac31ba927ebed6cb3a9dc607afd2eeb818368d257c97734e583f2",
+          "text": "class Nt extends n{constructor(nt,Tt,St,fn){super(),this.hid=nt,this.json=Tt,this.info=St,this.i18n=fn,this.name=St?.product?.name||Tt?.name||\"Unknown Trackball\",this.workMode=St?.workMode||0,this.id=St.product.vendor_product_id,this.productInfo=St,this.pid=un.X.oct2Hex(nt.productId,4),this.vid=un.X.oct2Hex(nt.vendorId,4),this.action=new f(nt,St),V.E.setJson(cn),It.t.prototol=this.protocol,this.json.customKeycodes.forEach((Jn,Nr)=>{this.customKeysObj[Jn.shortName]={...Jn,index:Nr}})}static build(nt,Tt,St,fn){return new Nt(nt,Tt,St,fn)}open(){const nt=this.hid.opened?(0,t.of)(null):(0,i.H)(this.hid.open()),Tt=1===this.workMode?this.getVpid():(0,t.of)(null);return nt.pipe((0,m.n)(()=>Tt),(0,m.n)(()=>this.getCurrentLayer()),(0,m.n)(()=>this.getLayerCount()),(0,m.n)(()=>this.getFirmwareVersion()),(0,m.n)(()=>this.getBattery()),(0,m.n)(()=>this.getAllDpiValues()),(0,m.n)(()=>this.getDpi()),(0,m.n)(()=>this.getPollRate()),(0,m.n)(()=>this.watchBattery()),(0,D.M)(()=>{this.watch().subscribe(),this.watchPollRate().subscribe(),this.watchDongle().subscribe()}))}switchLayer(nt,Tt=!0){return this.currentLayer=nt,Tt?new L(this.action).switchLayer(nt):(0,t.of)(null)}switchAngle(nt){return this.currentAngle=nt,new X(this.action).set(nt,this.currentLayer)}watch(){return new We(this.action).start().pipe((0,S.B)(10),(0,D.M)(nt=>{this.event$.next({type:At.R.SLEEP,data:!1}),nt.layer&&!(nt.layer>8)&&(this.currentDpi=nt.dpi,nt.layer!==this.activeLayer&&(this.activeLayer=nt.layer,this.update$.next({type:_.LAYER_CHANGE,data:nt.layer})),nt.angle!==this.currentAngle&&this.activeLayer===this.currentLayer&&(this.currentAngle=nt.angle,this.update$.next({type:_.ANGLE_CHANGE,data:nt.angle})),nt.dpi!==this.currentDpi&&(this.currentDpi=nt.dpi,this.up"
+        },
+        {
+          "anchor": "Nape orientation command constants",
+          "startByte": 2966100,
+          "endByte": 2967600,
+          "spanSha256": "456828669141cac43a92efb30cce44f2bcc63e70baa4842b937a580cbfd9a7cb",
+          "text": "31]=\"AMC_SAVE_PROFILE_BUFFER\",n}(t||{}),i=function(n){return n[n.KC_USER_CMD_NAPE_GET_ORI=32]=\"KC_USER_CMD_NAPE_GET_ORI\",n[n.KC_USER_CMD_NAPE_GET_DPI=33]=\"KC_USER_CMD_NAPE_GET_DPI\",n[n.KC_USER_CMD_NAPE_SET_DPI=34]=\"KC_USER_CMD_NAPE_SET_DPI\",n[n.KC_USER_CMD_NAPE_SET_DPI_VALUE=35]=\"KC_USER_CMD_NAPE_SET_DPI_VALUE\",n[n.KC_USER_CMD_NAPE_GET_DPI_VALUE=36]=\"KC_USER_CMD_NAPE_GET_DPI_VALUE\",n[n.KC_USER_CMD_NAPE_SET_TAPHOLDS=37]=\"KC_USER_CMD_NAPE_SET_TAPHOLDS\",n[n.KC_USER_CMD_NAPE_GET_TAPHOLDS=38]=\"KC_USER_CMD_NAPE_GET_TAPHOLDS\",n[n.KC_USER_CMD_NAPE_SET_COMBOS=39]=\"KC_USER_CMD_NAPE_SET_COMBOS\",n[n.KC_USER_CMD_NAPE_GET_COMBOS=40]=\"KC_USER_CMD_NAPE_GET_COMBOS\",n[n.KC_USER_CMD_NAPE_SET_GESTURE=41]=\"KC_USER_CMD_NAPE_SET_GESTURE\",n[n.KC_USER_CMD_NAPE_GET_GESTURE=42]=\"KC_USER_CMD_NAPE_GET_GESTURE\",n[n.KC_USER_CMD_NAPE_SET_PROFILE=43]=\"KC_USER_CMD_NAPE_SET_PROFILE\",n[n.KC_USER_CMD_NAPE_GET_PROFILE=44]=\"KC_USER_CMD_NAPE_GET_PROFILE\",n[n.KC_USER_CMD_NAPE_SET_LAYER=45]=\"KC_USER_CMD_NAPE_SET_LAYER\",n[n.KC_USER_CMD_NAPE_DEL_COMBOS=46]=\"KC_USER_CMD_NAPE_DEL_COMBOS\",n[n.KC_USER_CMD_NAPE_DEL_TAPHOLDS=47]=\"KC_USER_CMD_NAPE_DEL_TAPHOLDS\",n[n.KC_USER_CMD_NAPE_BAT_REPORT=48]=\"KC_USER_CMD_NAPE_BAT_REPORT\",n[n.KC_USER_CMD_NAPE_GET_BAT_REPORT=49]=\"KC_USER_CMD_NAPE_GET_BAT_REPORT\",n[n.KC_USER_CMD_NAPE_SET_ORI=52]=\"KC_USER_CMD_NAPE_SET_ORI\",n[n.KC_USER_CMD_NAPE_GET_LAYER_ORI=56]=\"KC_USER_CMD_NAPE_GET_LAYER_ORI\",n[n.KC_USER_CMD_NAPE_SET_LAYER_ORI=57]=\"KC_USER_CMD_NAPE_SET_LAYER_ORI\",n}(i||{}),m=function(n){ret"
+        }
+      ]
+    }
+  ],
+  "implementation": {
+    "files": [
+      "lib/protocols/nape-codec.ts",
+      "lib/protocols/nape-session.ts",
+      "tests/hid-nape.test.mjs"
+    ],
+    "syntheticTests": {
+      "passed": 20,
+      "failed": 0
+    },
+    "hardwareVerified": false,
+    "identityVerified": false
+  },
+  "limitations": [
+    "No physical Nape Pro was accessed.",
+    "Persistence and device settling time are unknown.",
+    "A7/38 does not echo the requested layer; serialized full snapshots mitigate but cannot remove that wire ambiguity.",
+    "Only the complete per-layer orientation table is currently decoded; key bindings and gesture records are outside this control and are not claimed as preserved layer state."
+  ]
+}

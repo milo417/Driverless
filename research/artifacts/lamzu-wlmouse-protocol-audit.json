@@ -1,0 +1,3053 @@
+{
+  "schemaVersion": 1,
+  "id": "lamzu-wlmouse-protocol-audit",
+  "observedAt": "2026-09-08",
+  "brands": [
+    "LAMZU",
+    "WLMOUSE"
+  ],
+  "method": "Offline byte-level reading of previously downloaded official source assets; verified SHA-256 before inspection; no vendor JS execution, hardware connection, firmware operation, network fetch or permission expansion. Independent factual summaries only.",
+  "hardwareVerified": false,
+  "writeEnabled": false,
+  "pairingEnabled": false,
+  "acquisitionManifest": ".mouselab-local/pipelines/eloshapes-20260907/web/manifest.json",
+  "sourceRootMeaning": "All source paths are relative to the acquisition web directory. Byte offsets are zero-based UTF-8 byte offsets, not JS character indexes.",
+  "hashVerification": {
+    "downloadedAssetsChecked": 45,
+    "bytesChecked": 34392491,
+    "failures": 0,
+    "assets": [
+      {
+        "path": "wlmouse/source-page/433f33f57d5b-download.html",
+        "sha256": "118777f7b6211639027dc52713141221b00d0448650367eb0aa16d546bd6992a",
+        "bytes": 366346
+      },
+      {
+        "path": "wlmouse/web-page/4ca847086e53-index.html",
+        "sha256": "7bfb0293fd21ffcd645680d53701804d64832112e5e12e183146fb2bdd693196",
+        "bytes": 3014
+      },
+      {
+        "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+        "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+        "bytes": 29537
+      },
+      {
+        "path": "wlmouse/device-json/093f4ac56997-img.json",
+        "sha256": "a691289d7496c2b8f35000f1cc3c522696a45a3ed865a3b6f772e801b3f30314",
+        "bytes": 1021
+      },
+      {
+        "path": "wlmouse/javascript/9db8aaf9aff3-editor.worker.bundle.js",
+        "sha256": "67a2014308b6b5457479b1de02ed6283ccf95ea54d266b8b08dfb8b3b07ce517",
+        "bytes": 589521
+      },
+      {
+        "path": "wlmouse/javascript/9e1f1b5eb2c0-ts.worker.bundle.js",
+        "sha256": "af2e22c071ac956b8712793a455f7b8d081aa9d47a08c7bf4a0d2946ec3aede1",
+        "bytes": 13298914
+      },
+      {
+        "path": "wlmouse/javascript/8bad3cb68dcd-json.worker.bundle.js",
+        "sha256": "5e23f1ef2f7fd14ddc831342b5d3b2a7c13629e1d11894ee545a43047352d8d8",
+        "bytes": 890635
+      },
+      {
+        "path": "wlmouse/javascript/8d4b0fdc5ca5-html.worker.bundle.js",
+        "sha256": "168e60d69711a8d4b0af45d8c96ba514a76011416b2312c04d44be074edd696f",
+        "bytes": 1300215
+      },
+      {
+        "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+        "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+        "bytes": 1872171
+      },
+      {
+        "path": "wlmouse/javascript/315d6d364390-404-ArUQ0LBy.js",
+        "sha256": "8e3770b5e8982fd5668bc52452318f212b97d80c1a72aa01f81e22f0d13bede3",
+        "bytes": 713
+      },
+      {
+        "path": "wlmouse/javascript/6519660e07fa-403-DlnM_pJp.js",
+        "sha256": "8db18fe588068546512293642313897fae811c52eb1a23e017f6a83144527984",
+        "bytes": 710
+      },
+      {
+        "path": "wlmouse/javascript/ed954ccc8a47-500-B0YlPnJ3.js",
+        "sha256": "8a5d1198891fd34a72f054e9e2f498a1f091d1518c08e569a85423d6cca518fd",
+        "bytes": 717
+      },
+      {
+        "path": "wlmouse/javascript/4253a673fe5d-index-C2DfnbYz.js",
+        "sha256": "b042c064e013ee5f364ed2b06235a3caf5186e34c43d162de0b31abc3d5c29c9",
+        "bytes": 106710
+      },
+      {
+        "path": "wlmouse/javascript/4a9ac926c33c-icon-Blzz3A7h.js",
+        "sha256": "f11e9a9d631a36a5c7e788aa358d6d605e783a4f9d6ac77f4eb2f31929ad0338",
+        "bytes": 19448
+      },
+      {
+        "path": "wlmouse/javascript/baa9786bb9f6-index-CDscLzwB.js",
+        "sha256": "d63c06f448ea7c59226af96df2ed9d9bd875208e8f645c6bb1c331995e2e9525",
+        "bytes": 7091
+      },
+      {
+        "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+        "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+        "bytes": 710237
+      },
+      {
+        "path": "wlmouse/javascript/9ee15e3af8dd-index-B-5AwsRv.js",
+        "sha256": "0660e44108a552c6931e1d340b579b942303f939987f261cc3f527760affc8eb",
+        "bytes": 73493
+      },
+      {
+        "path": "wlmouse/javascript/a409e586b5db-index-CMRCx4I6.js",
+        "sha256": "374150781ac07404112485ddee59d1f82c2dd4ba5b574d2a9007d4b1f88c688c",
+        "bytes": 527
+      },
+      {
+        "path": "wlmouse/device-json/37dba241e23b-env-models-NW0q84IA.json",
+        "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+        "bytes": 29537
+      },
+      {
+        "path": "wlmouse/javascript/b096f1702f40-index-C-7SiUqE.js",
+        "sha256": "9f23ea8985981bf34096220955f55de5426d25c21a1823a0fe39c20112f369a8",
+        "bytes": 405
+      },
+      {
+        "path": "wlmouse/javascript/009eb9c673ea-index-BJCJN0mp.js",
+        "sha256": "634c213e82c649cfd028e2ba678f18ec99a5c57d4aba002881e95b11872c209e",
+        "bytes": 401
+      },
+      {
+        "path": "wlmouse/javascript/ff319dd204f0-ColorList-D7y1zvbm.js",
+        "sha256": "9a8b8e7bd37f535b5662def67cfa913039fad40fee96180cd70cc41da7099f49",
+        "bytes": 2112
+      },
+      {
+        "path": "lamzu/source-page/8f4fd2e409ea-software-download.html",
+        "sha256": "86375ca38320e7f1b1960d5082cd9bbf851341f3649c7602b1dcb63e348e4db6",
+        "bytes": 237766
+      },
+      {
+        "path": "lamzu/source-page/8f876501b3b8-what-is-aurora.html",
+        "sha256": "3d5d7a103e984a38cc400f6e0aa06d29a137793d7f703c5a83ae0e5a286de2fa",
+        "bytes": 243796
+      },
+      {
+        "path": "lamzu/web-page/17859d2ce6c4-index.html",
+        "sha256": "2909438e5076eb583732291bf8546963d333490601b76d669d2eb429fa0cef31",
+        "bytes": 2900
+      },
+      {
+        "path": "lamzu/javascript/e34976273f66-editor.worker.bundle.js",
+        "sha256": "c7df18c504c9becfc31155cb717dd5ecfa35a9e1b43564b8a100622aed5148c0",
+        "bytes": 401894
+      },
+      {
+        "path": "lamzu/javascript/77e5a4331262-ts.worker.bundle.js",
+        "sha256": "b269a5d393a6b0e0a6430b920f067cfccc728b95caf3600c6ed34e0dc248574a",
+        "bytes": 9013918
+      },
+      {
+        "path": "lamzu/javascript/70dc5769f87f-json.worker.bundle.js",
+        "sha256": "802f779d30dfc8570ee6d3f36d7e3dc686ac0982e93fb59005fd8e2fc6b0b50d",
+        "bytes": 681405
+      },
+      {
+        "path": "lamzu/javascript/52551f7b8adf-html.worker.bundle.js",
+        "sha256": "e1a020e569087cdbf4b59b458b53121378ea702588d4f6b3cf57ce1fcb1f63a8",
+        "bytes": 1103439
+      },
+      {
+        "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+        "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+        "bytes": 1727122
+      },
+      {
+        "path": "lamzu/javascript/15e735f00875-404-91c569ee.js",
+        "sha256": "4504c1a05c33612dfb5f6e7e96fc0072c19e00aa409b8d920d6fc6a25e7960c3",
+        "bytes": 717
+      },
+      {
+        "path": "lamzu/javascript/cd9e602dc6de-403-71b80b9d.js",
+        "sha256": "e782bfa5a611cac49cb8ff86a8d555f04e2ee29407247a840de3f028b6028235",
+        "bytes": 714
+      },
+      {
+        "path": "lamzu/javascript/649e04bd8291-500-e087929e.js",
+        "sha256": "702bd007fb0fc247f4a157b608e414a7b43a2eee619d0e79be6900b86e98f41e",
+        "bytes": 721
+      },
+      {
+        "path": "lamzu/javascript/6089a9e741a7-index-61ff7ef5.js",
+        "sha256": "ee13860dd20cfe54b4338c6866ca9538fcab9c5a5e132afb723310185b8a9e50",
+        "bytes": 403
+      },
+      {
+        "path": "lamzu/javascript/88b4f78f35b3-index-1ea7c2df.js",
+        "sha256": "50ceae2c1c9ff01d66f34e30a3f9f0fbe876189dc0c3de10f76d6f4ae4b99be7",
+        "bytes": 107559
+      },
+      {
+        "path": "lamzu/javascript/8b193df791bc-index.vue_vue_type_script_setup_true_lang-200965a0.js",
+        "sha256": "ae0de5935ad691d888352a4625c0676a8a78e12d3c8d3e4d6bb4e89e6cae7dbd",
+        "bytes": 370726
+      },
+      {
+        "path": "lamzu/javascript/704fa9789fa0-icon-6cf6dc37.js",
+        "sha256": "94023ab5df45779395352ea6d6ca2a9512b0314458c33578ba156c272182922a",
+        "bytes": 70856
+      },
+      {
+        "path": "lamzu/javascript/12fbb06c7f2c-index-d8f756e1.js",
+        "sha256": "d7311413a94623e1c4182942d706863cb4034b36986fb4cdbcd4301204bf6b7f",
+        "bytes": 400
+      },
+      {
+        "path": "lamzu/javascript/f73feb9f443f-index-76e1f65f.js",
+        "sha256": "d658d1d1ffd7e507de702a6b806bd3552e4b263ba5144bbed159483c18cc116e",
+        "bytes": 7402
+      },
+      {
+        "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+        "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+        "bytes": 895464
+      },
+      {
+        "path": "lamzu/javascript/e4a3d1c9e91a-index-f4285a71.js",
+        "sha256": "8e4ba159cf9ae3f1c208baa85fa47fba8fde224ea73005134cc496d571a444bc",
+        "bytes": 128690
+      },
+      {
+        "path": "lamzu/javascript/dc4cef5f0f37-index-246d3dff.js",
+        "sha256": "616d3c10993564a0c036276d2c703d774f8d6d8488189b0a6e22bd9feb4c11bb",
+        "bytes": 533
+      },
+      {
+        "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+        "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+        "bytes": 45237
+      },
+      {
+        "path": "lamzu/javascript/eff6c10926e4-ColorList-fff31675.js",
+        "sha256": "4c35961db932985f08dfe2d925e5c7a5b5f687e2112ff2b312f39bff604a08b1",
+        "bytes": 2117
+      },
+      {
+        "path": "lamzu/device-json/ffe83e9944c1-env-models-4ff9fafe.json",
+        "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+        "bytes": 45237
+      }
+    ]
+  },
+  "primaryArtifacts": [
+    {
+      "id": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "bytes": 1727122
+    },
+    {
+      "id": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "bytes": 895464
+    },
+    {
+      "id": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "url": "https://www.lamzu.net/Config/env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "bytes": 45237
+    },
+    {
+      "id": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "bytes": 1872171
+    },
+    {
+      "id": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "bytes": 710237
+    },
+    {
+      "id": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "url": "https://gm.wlmouse.gg/Config/env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "bytes": 29537
+    }
+  ],
+  "responseNormalization": "payload begins at raw byte 6 for hidIndex=1. Source hidIndex=0 adds one leading byte to all normalized response offsets.",
+  "facts": [
+    {
+      "id": "separate-helper-dispatch",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU",
+      "claim": "The enumerator selects legacy Fde only for VID decimal 13652 (0x3554); other enumerated VIDs use page helper dm. IsNewProtocol separately controls field layout. The IsCompx manifest flag is not referenced in the main bundle; it cannot classify transport alone.",
+      "evidence": [
+        "E050",
+        "E051"
+      ]
+    },
+    {
+      "id": "feature-report-gate",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU dm and WLMOUSE um",
+      "claim": "The helper selects an input report with ID 4 and a feature report whose first item has reportCount 64, then sends and receives feature report ID 0. Selection does not check usagePage, usage, reportSize, exact total descriptor length or ambiguous duplicate reports. These weak vendor gates are not authoritative descriptor captures.",
+      "evidence": [
+        "E001",
+        "E002",
+        "E003",
+        "E018",
+        "E019",
+        "E020"
+      ]
+    },
+    {
+      "id": "frame-layout",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "Zero-filled 64-byte outbound frames use target byte 2, length byte 3, page byte 4, command byte 5, parameters from byte 6. The reviewed six settings/telemetry methods target 2 regardless of wired or receiver UI classification; separate firmware methods allow target 0 and an arbitrary target argument.",
+      "evidence": [
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E009",
+        "E021",
+        "E026"
+      ]
+    },
+    {
+      "id": "hidindex",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "Firmware probes infer hidIndex=0 when command 0x81 appears at response byte 6 and hidIndex=1 when it appears at byte 5. All described normalized response offsets use hidIndex=1 (no leading report-ID byte); hidIndex=0 adds one byte. Source tolerance does not prove either OS-specific descriptor shape.",
+      "evidence": [
+        "E004",
+        "E021"
+      ]
+    },
+    {
+      "id": "firmware-four-components",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "Firmware display consumes the first four payload bytes as four decimal components. The former Driverless lamzu decoder used only payload bytes 2 and 3, discarding two official components; sent to root for correction.",
+      "evidence": [
+        "E004",
+        "E021"
+      ],
+      "independentSyntheticExample": {
+        "payloadPrefix": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": "1.2.3.4",
+        "hardwareCapture": false
+      }
+    },
+    {
+      "id": "profile-one-based",
+      "confidence": "confirmed-static",
+      "scope": "page UI",
+      "claim": "The UI retries profiles below 1 and selects profileList[profile-1]. Page settings send the returned profile value directly in byte 6. LAMZU and WLMOUSE do not exhibit KO-ONE R11 active-profile 0 -> settings-index 1 mapping in this call chain.",
+      "evidence": [
+        "E007",
+        "E009",
+        "E053",
+        "E054"
+      ]
+    },
+    {
+      "id": "dpi-table",
+      "confidence": "confirmed-static",
+      "scope": "page UI",
+      "claim": "DPI table requests use page 1 command 0x81 with request length 10 and requested count 6 at byte 7. Normalized replies expose count at byte 7 and big-endian X/Y pairs from byte 8. UI active-stage values are one-based. The request length 10 is not a six-entry reply length; exact response-length semantics remain unverified.",
+      "evidence": [
+        "E009",
+        "E011",
+        "E055",
+        "E026",
+        "E056"
+      ]
+    },
+    {
+      "id": "polling-layout",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "When isNewProtocol is true, polling requests put profile in byte 6 and normalized replies read the rate at byte 7. When false, the request sets byte 6 to zero and the reply rate is at byte 6. Both map code 16 to 1 before returning the code.",
+      "evidence": [
+        "E008",
+        "E025",
+        "E051",
+        "E052"
+      ]
+    },
+    {
+      "id": "battery-layout",
+      "confidence": "confirmed-static",
+      "scope": "page helpers and UI",
+      "claim": "Battery command 0x83 length 2 decodes the two normalized payload bytes as charging flag and percent; UI treats charging flag == 1 as charging. Some official displays show 99 while charging at a raw 100; this is UI behavior, not a wire encoding.",
+      "evidence": [
+        "E012",
+        "E030",
+        "E057",
+        "E058"
+      ]
+    },
+    {
+      "id": "status-retry-behavior",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "Official retry helpers return immediately for status 0xa1 or 0x02, resubmit the outbound request for values greater than 0xa1, and poll then potentially resubmit for lower values. Outer loop is 5; inner poll loop is normally 30. WLMOUSE changes it to 3 for status zero. Neither helper defines distinct A2 unsupported or A3 busy meanings.",
+      "evidence": [
+        "E015",
+        "E016",
+        "E033",
+        "E034"
+      ],
+      "notEstablished": [
+        "0xa2 means unsupported",
+        "0xa3 means busy",
+        "0x02 is a valid final reply for every command"
+      ]
+    },
+    {
+      "id": "status-correlated-validation",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "Most methods check only status/command or no final status at all. WLMOUSE retrySetGetWithDelayCheckHeader computes a header boolean once and does not refresh it after later reads; it cannot serve as a robust response-association specification. Preserve independent strict target/page/command/length checks.",
+      "evidence": [
+        "E013",
+        "E031",
+        "E035"
+      ]
+    },
+    {
+      "id": "delays",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "LAMZU commonDelay is 15 ms and WLMOUSE commonDelay is 30 ms. Firmware/DPI/RF methods use explicit waits of 100 or 200 ms. No end-to-end timeout bounds the WebHID promises in these methods; a finite loop count is not a transport deadline.",
+      "evidence": [
+        "E067",
+        "E068",
+        "E004",
+        "E009",
+        "E021",
+        "E036"
+      ]
+    },
+    {
+      "id": "receiver-identity-read",
+      "confidence": "confirmed-static",
+      "scope": "page helpers",
+      "claim": "GetDevicePID uses target 1, page 0, command 0x8b, length 6, selector 2 at byte 6. Normalized response bytes 8..9 are VID big-endian and 10..11 are PID big-endian. LAMZU returns [VID,PID]; WLMOUSE splits PID and VID into two calls. Both can return parsed bytes despite non-A1 status, so these vendor return values alone do not validate identity.",
+      "evidence": [
+        "E013",
+        "E014",
+        "E031",
+        "E032"
+      ]
+    },
+    {
+      "id": "legacy-constant-identity",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU Fde",
+      "claim": "Legacy GetDevicePID returns the fixed pair [13652,62735] = [0x3554,0xf50f] without a device read; never use it as proof of receiver-attached mouse identity.",
+      "evidence": [
+        "E049"
+      ]
+    },
+    {
+      "id": "legacy-pair-transport",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU Fde old-model pair flow",
+      "claim": "Pairing uses 16-byte output/input report ID 8, not the 64-byte feature exchange. The helper selects input report ID 8 and sendReport(8) writes a checksum at byte 15: (0x55 - sum(bytes 0..14) - reportID) modulo 256.",
+      "evidence": [
+        "E042",
+        "E043",
+        "E044",
+        "E048"
+      ]
+    },
+    {
+      "id": "legacy-pair-commands",
+      "confidence": "confirmed-static",
+      "scope": "3554:f50d / 3554:f510 chooser",
+      "claim": "Enter request has byte 0=5, byte 4=2, byte 7=11; status request has byte 0=6. Other pre-checksum bytes are zero. Reply matching checks 16-byte length and equal command; getPairResult returns input byte 5 and UI recognizes value 3 as pair success. It does not prove a surviving RF link.",
+      "evidence": [
+        "E045",
+        "E046",
+        "E047",
+        "E059"
+      ]
+    },
+    {
+      "id": "legacy-pair-ui-state",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU Yu",
+      "claim": "Chooser filters are exactly 3554:f50d and 3554:f510. UI sets nPairStatus=1, performs up to 50 waits of 50 ms waiting for state 2, waits 200 ms, sends enter, waits 1000 ms, then polls at most 50 times with 200 ms sleeps; each status exchange itself waits 50 ms (or another 50 ms on no matching report). Result 3 sets UI state 3; other terminal outcomes set UI state 4. The enter boolean is ignored.",
+      "evidence": [
+        "E059",
+        "E047"
+      ]
+    },
+    {
+      "id": "legacy-cancel-limit",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU Yu modal",
+      "claim": "Observed close/cancel handlers hide UI or remove keyboard listeners, while Yu polling has no abort signal, cancellation condition or stop-pair wire command. State 2 is tested during initial waiting but no nPairStatus=2 assignment was found in collected chunks. Source does not establish cancellation of device pairing.",
+      "evidence": [
+        "E059",
+        "E060",
+        "E061"
+      ],
+      "searchCoverage": "All collected non-worker JavaScript chunks for LAMZU; no vendor code executed."
+    },
+    {
+      "id": "new-lamzu-pair-is-physical",
+      "confidence": "confirmed-static",
+      "scope": "LAMZU page branch pairing UI",
+      "claim": "The page-branch pair panel instructs unplugging receiver, holding left+middle+right for three seconds until indicator flashes, then inserting receiver near mouse. Its OK handler closes the panel. No RF enter/status command for dm was found in this panel or helper; old Fde commands must not be transferred into dm.",
+      "evidence": [
+        "E062",
+        "E060",
+        "E050"
+      ]
+    },
+    {
+      "id": "wlmouse-pair-selection",
+      "confidence": "confirmed-static",
+      "scope": "WLMOUSE Type-C",
+      "claim": "Mouse chooser uses the selected model DeviceVID/DevicePID. Receiver chooser offers model 4K/8K, 1K and alternate 1K VID/PID records. The actual pre-write compatibility loop compares only model mouse PID and receiver PIDs, although it reads VID values; this is not an adequate exact-identity gate for an independent implementation.",
+      "evidence": [
+        "E064",
+        "E063"
+      ]
+    },
+    {
+      "id": "wlmouse-pair-flow",
+      "confidence": "confirmed-static",
+      "scope": "WLMOUSE Type-C td",
+      "claim": "Flow reads mouse RF address, reads and discards dongle RF address, writes mouse address to dongle target 1, writes mouse VID/PID to dongle target 0, resets target 1 and target 0 with reconnect/firmware loops, then changes mouse target 2 dongle type. Normal 1K uses value 1, alternate 1K value 4, otherwise value 3. Product-name substring checks choose type; no RF key derivation is shown.",
+      "evidence": [
+        "E063",
+        "E036",
+        "E037",
+        "E039",
+        "E040",
+        "E038",
+        "E104"
+      ]
+    },
+    {
+      "id": "wlmouse-pair-success-insufficient",
+      "confidence": "confirmed-static",
+      "scope": "WLMOUSE Type-C td",
+      "claim": "PairOK is assigned after the sequential writes and reconnect loops without a final success condition, RF-address equality readback, receiver-attached identity re-query, or wireless input confirmation. getRFAddr returns 0.0.0.0 on failure and td does not reject it. setRFAddr/writeMousePIDToDongle/switchDongleType swallow errors. Official UI success is not sufficient hardware evidence.",
+      "evidence": [
+        "E063",
+        "E036",
+        "E037",
+        "E039",
+        "E038"
+      ]
+    },
+    {
+      "id": "wlmouse-pair-timeouts-cancel",
+      "confidence": "confirmed-static",
+      "scope": "WLMOUSE Type-C td",
+      "claim": "Each reset is followed by 2000 ms and up to 100 reopen/firmware attempts; failed attempts wait 50 ms. Exhausting the loop does not cause explicit failure. No AbortSignal, cancel callback or overall timeout is present in td. Persistence after power cycle and response notification semantics remain untested.",
+      "evidence": [
+        "E063"
+      ]
+    },
+    {
+      "id": "wlmouse-overwrite-risk",
+      "confidence": "inferred",
+      "scope": "WLMOUSE Type-C td",
+      "claim": "The flow replaces the dongle RF address and mouse association fields. It reads but does not retain the old address and has no rollback; this strongly suggests an existing association may be overwritten. Whether storage persists and exactly which bindings are lost need firmware evidence or controlled hardware traces.",
+      "evidence": [
+        "E063",
+        "E037",
+        "E039"
+      ],
+      "requiresEvidence": [
+        "Persistence semantics",
+        "Existing binding behavior",
+        "Power-loss or interruption recovery"
+      ]
+    },
+    {
+      "id": "wlmouse-special-dpi",
+      "confidence": "confirmed-static",
+      "scope": "HUAN UI branch",
+      "claim": "HUAN can use page 1 command 0x97 length 5 with profile byte 6. Normalized response reads X from bytes 7..8, Y from bytes 9..10 and a flag from byte 11; UI uses X directly when that flag is true. A generic six-stage-only decoder would miss this active-DPI mode.",
+      "evidence": [
+        "E028",
+        "E066"
+      ]
+    },
+    {
+      "id": "wired-target-mapping",
+      "confidence": "confirmed-static",
+      "scope": "Driverless local mapping and official LAMZU page UI",
+      "claim": "Driverless adapter-metadata.ts already maps LAMZU Maya X 373e:001c and INCA 37b0:0009 wired candidates to target 2, matching the inspected official telemetry/settings calls. Only the distinct KO-ONE wired candidate 373e:006a maps to target 0. There is no identified LAMZU wired-target mismatch. Separate target-0 firmware probes do not establish target-0 settings equivalence or justify changing this mapping.",
+      "evidence": [
+        "E007",
+        "E009",
+        "E005",
+        "E053",
+        "E054"
+      ],
+      "localEvidence": [
+        "LOCAL001"
+      ]
+    },
+    {
+      "id": "no-physical-verification",
+      "confidence": "missing-evidence",
+      "scope": "all audited models",
+      "claim": "No captured real descriptors, real feature replies, RF pairing trace, write readback, reconnect persistence or hardware test was produced in this audit. Shared VID/PID/model labels and source similarity cannot establish device-family compatibility.",
+      "evidence": []
+    },
+    {
+      "id": "legacy-stale-input-risk",
+      "confidence": "inferred",
+      "scope": "LAMZU Fde retrySetGetWithDelayCompx",
+      "claim": "The inspected retry method and callback setup do not clear receivedData before a new command. Matching uses only 16-byte length and command equality, so repeated command 6 queries may accept a previously received matching response. A fresh response association or sequence/transport evidence is needed before trusting pair success.",
+      "evidence": [
+        "E047",
+        "E048"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "firmware",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 0,
+      "command": 129,
+      "requestLengthField": 16,
+      "parameters": {},
+      "normalizedReply": "payload[0..3] -> four decimal version components",
+      "evidence": [
+        "E004",
+        "E021"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "firmware-local-target",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 0,
+      "page": 0,
+      "command": 129,
+      "requestLengthField": 16,
+      "parameters": {},
+      "normalizedReply": "same version layout; explicit separate method",
+      "evidence": [
+        "E005",
+        "E022"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "battery",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 0,
+      "command": 131,
+      "requestLengthField": 2,
+      "parameters": {},
+      "normalizedReply": "payload[0] == 1 charging; payload[1] percent",
+      "evidence": [
+        "E012",
+        "E030"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "active-profile",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 0,
+      "command": 133,
+      "requestLengthField": 1,
+      "parameters": {},
+      "normalizedReply": "payload[0] active profile; UI requires >=1",
+      "evidence": [
+        "E007",
+        "E023"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "dpi-stages",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 1,
+      "command": 129,
+      "requestLengthField": 10,
+      "parameters": {
+        "6": "profile",
+        "7": 6
+      },
+      "normalizedReply": "payload[1] count; pairs X/Y big-endian from payload[2], four bytes per stage",
+      "evidence": [
+        "E009",
+        "E026",
+        "E055"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "active-dpi-stage",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 1,
+      "command": 130,
+      "requestLengthField": 2,
+      "parameters": {
+        "6": "profile"
+      },
+      "normalizedReply": "payload[1] one-based stage",
+      "evidence": [
+        "E010",
+        "E027",
+        "E056"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "polling-rate-new",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 1,
+      "command": 128,
+      "requestLengthField": 2,
+      "parameters": {
+        "6": "profile"
+      },
+      "normalizedReply": "payload[1] rate code; 16 normalized to 1",
+      "evidence": [
+        "E008",
+        "E025"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "receiver-attached-identity",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 1,
+      "page": 0,
+      "command": 139,
+      "requestLengthField": 6,
+      "parameters": {
+        "6": 2
+      },
+      "normalizedReply": "payload[2..3] VID big-endian; payload[4..5] PID big-endian; status must be independently checked",
+      "evidence": [
+        "E013",
+        "E031",
+        "E032"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "wlmouse-rf-address",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 1,
+      "page": 0,
+      "command": 138,
+      "requestLengthField": 4,
+      "parameters": {},
+      "normalizedReply": "payload[0..3] RF address, represented as decimal dotted byte string",
+      "evidence": [
+        "E036"
+      ],
+      "mode": "read-only-evidence",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "wlmouse-set-rf-address",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 1,
+      "page": 0,
+      "command": 10,
+      "requestLengthField": 4,
+      "parameters": {
+        "6..9": "RF address bytes"
+      },
+      "normalizedReply": "setter discards final reply; completion not verified",
+      "evidence": [
+        "E037"
+      ],
+      "mode": "mutation-evidence-only",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "wlmouse-write-mouse-identity",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 0,
+      "page": 0,
+      "command": 11,
+      "requestLengthField": 6,
+      "parameters": {
+        "6": 2,
+        "7": 1,
+        "8..9": "mouse VID big-endian",
+        "10..11": "mouse PID big-endian"
+      },
+      "normalizedReply": "setter discards final reply; completion not verified",
+      "evidence": [
+        "E039",
+        "E104"
+      ],
+      "mode": "mutation-evidence-only",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "wlmouse-restart-target",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": "1 then 0",
+      "page": 0,
+      "command": 0,
+      "requestLengthField": 0,
+      "parameters": {
+        "6": 192
+      },
+      "normalizedReply": "no reply read in helper; length is zero although byte 6 is set",
+      "evidence": [
+        "E040"
+      ],
+      "mode": "mutation-evidence-only",
+      "runtimeEnabledByAudit": false
+    },
+    {
+      "name": "wlmouse-switch-dongle-type",
+      "transport": "feature",
+      "reportId": 0,
+      "outboundLength": 64,
+      "target": 2,
+      "page": 0,
+      "command": 15,
+      "requestLengthField": 1,
+      "parameters": {
+        "6": "1 normal 1K; 4 alternate 1K; 3 other"
+      },
+      "normalizedReply": "setter discards final reply; completion not verified",
+      "evidence": [
+        "E038",
+        "E063"
+      ],
+      "mode": "mutation-evidence-only",
+      "runtimeEnabledByAudit": false
+    }
+  ],
+  "vendorDeclaredIdentities": [
+    {
+      "brand": "LAMZU",
+      "model": "Maya X",
+      "manifestRow": 1,
+      "wired": {
+        "vid": "373E",
+        "pid": "001C"
+      },
+      "receiver1k": {
+        "vid": "373E",
+        "pid": "001D"
+      },
+      "receiver4k8k": {
+        "vid": "373E",
+        "pid": "001E"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E069"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "TACHI",
+      "manifestRow": 2,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0005"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "000B"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "000C"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E070"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "INCA",
+      "manifestRow": 3,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0009"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "000F"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0010"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E071"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Maya",
+      "manifestRow": 4,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0011"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "0013"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0015"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E072"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "PARO",
+      "manifestRow": 5,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0007"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "000D"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "000E"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E073"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "THORN",
+      "manifestRow": 6,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0017"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "0019"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "001B"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E074"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "THORN V2",
+      "manifestRow": 7,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0021"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "0003"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0023"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E075"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Tachi Lite",
+      "manifestRow": 8,
+      "wired": {
+        "vid": "37B0",
+        "pid": "001C"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "001E"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E076"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "MayaX V2",
+      "manifestRow": 9,
+      "wired": {
+        "vid": "37B0",
+        "pid": "001F"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "00ff"
+      },
+      "receiver4k8k": {
+        "vid": "373E",
+        "pid": "0016"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E077"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Atlantis",
+      "manifestRow": 10,
+      "wired": {
+        "vid": "3554",
+        "pid": "F50F"
+      },
+      "receiver1k": {
+        "vid": "3554",
+        "pid": "F50D"
+      },
+      "receiver4k8k": {
+        "vid": "3554",
+        "pid": "F510"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "1",
+      "evidence": [
+        "E078"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Atlantis OG Champion",
+      "manifestRow": 11,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0025"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0027"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E079"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Atlantis Mini",
+      "manifestRow": 12,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0028"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": "002B"
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "002A"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E080"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "MAYA M(54H20)",
+      "manifestRow": 13,
+      "wired": {
+        "vid": "37B0",
+        "pid": "002C"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "002E"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E081"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "THORN V2(54H20)",
+      "manifestRow": 14,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0030"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0032"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E082"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "THORN V2(54H20)",
+      "manifestRow": 15,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0040"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0032"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E083"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "DM198(54H20)",
+      "manifestRow": 16,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0034"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0036"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E084"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "DM198_OP(54H20)",
+      "manifestRow": 17,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0038"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0036"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E085"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "MAYA X(54H20)",
+      "manifestRow": 18,
+      "wired": {
+        "vid": "37B0",
+        "pid": "003A"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "003B"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E086"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "MAYA (54H20)",
+      "manifestRow": 19,
+      "wired": {
+        "vid": "37B0",
+        "pid": "003C"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0036"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E087"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Atlantis Mini(54H20)",
+      "manifestRow": 20,
+      "wired": {
+        "vid": "37B0",
+        "pid": "003E"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "003F"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "1",
+      "evidence": [
+        "E088"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "ORCUS",
+      "manifestRow": 21,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0042"
+      },
+      "receiver1k": {
+        "vid": "37B0",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0036"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E089"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Maya X(LM20)",
+      "manifestRow": 22,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0044"
+      },
+      "receiver1k": {
+        "vid": "",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0048"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E090"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Mini(LM20)",
+      "manifestRow": 23,
+      "wired": {
+        "vid": "37B0",
+        "pid": "0046"
+      },
+      "receiver1k": {
+        "vid": "",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "37B0",
+        "pid": "0048"
+      },
+      "alternate1k": {
+        "vid": null,
+        "pid": null
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": "0",
+      "evidence": [
+        "E091"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "HUAN",
+      "manifestRow": 1,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A864"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A863"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E092"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "HUAN M",
+      "manifestRow": 2,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A859"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": ""
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A863"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E093"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST MIAO",
+      "manifestRow": 3,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A867"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A866"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E094"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "STRIDER",
+      "manifestRow": 4,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A873"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A872"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E095"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "YING",
+      "manifestRow": 5,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A875"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A874"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E096"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "SWORD X",
+      "manifestRow": 6,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A879"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A878"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E097"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST MINI",
+      "manifestRow": 7,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A886"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A885"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E098"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST MINI PRO",
+      "manifestRow": 8,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A869"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A868"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E099"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST MAX",
+      "manifestRow": 9,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A881"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A880"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E100"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST X",
+      "manifestRow": 10,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A884"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A883"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E101"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST X PRO",
+      "manifestRow": 11,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A871"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A870"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E102"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    },
+    {
+      "brand": "WLMOUSE",
+      "model": "BEAST G",
+      "manifestRow": 12,
+      "wired": {
+        "vid": "36A7",
+        "pid": "A861"
+      },
+      "receiver1k": {
+        "vid": "36A7",
+        "pid": "A882"
+      },
+      "receiver4k8k": {
+        "vid": "36A7",
+        "pid": "A860"
+      },
+      "alternate1k": {
+        "vid": "373E",
+        "pid": "0065"
+      },
+      "isNewProtocol": "1",
+      "isCompxDeclaration": null,
+      "evidence": [
+        "E103"
+      ],
+      "meaning": "Vendor declaration only; no runtime adapter added and no bootloader enabled."
+    }
+  ],
+  "locators": [
+    {
+      "id": "E001",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1400746,
+      "byteLength": 716,
+      "segmentSha256": "088c4f16051a77aabb0ea1a4199861c6485523064d98a013f114980d255f11fa",
+      "anchor": "de(this,\"findReadFileDeviceAndSetReportDevice\"",
+      "context": "findReadFileDeviceAndSetReportDevice"
+    },
+    {
+      "id": "E002",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1401872,
+      "byteLength": 214,
+      "segmentSha256": "aae064dae13f58d29fcd66baed7cd08ae4c22eba6158efa3b225aff71ce1c3d0",
+      "anchor": "de(this,\"setReport\"",
+      "context": "setReport"
+    },
+    {
+      "id": "E003",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1402086,
+      "byteLength": 227,
+      "segmentSha256": "be3c95445365b4f659de9474d99c33a2d7f7b673971afa177a6e3b0a3a422268",
+      "anchor": "de(this,\"getReport\"",
+      "context": "getReport"
+    },
+    {
+      "id": "E004",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1402401,
+      "byteLength": 379,
+      "segmentSha256": "fbb4a41cab3979d55a38a52761e11bfc67a03b6ae806c5385cd1dd30a0edabb9",
+      "anchor": "de(this,\"getFirmwareVersion\"",
+      "context": "getFirmwareVersion"
+    },
+    {
+      "id": "E005",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1402780,
+      "byteLength": 390,
+      "segmentSha256": "c8c415e9ad4ee10526b526d07a03806fd12b45471542a64b67cc29d509b010b2",
+      "anchor": "de(this,\"getFirmwareVersionDeviceID0x0\"",
+      "context": "getFirmwareVersionDeviceID0x0"
+    },
+    {
+      "id": "E006",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1403170,
+      "byteLength": 422,
+      "segmentSha256": "b40668004437b14640f656032781b209767a1932ebaa47e1c5bb7fae4d72b055",
+      "anchor": "de(this,\"getFirmwareVersionDeviceID\"",
+      "context": "getFirmwareVersionDeviceID"
+    },
+    {
+      "id": "E007",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1406717,
+      "byteLength": 309,
+      "segmentSha256": "96ae55a1e8df1e7bb598b965efceee997060e3612d652a9926b77cd9e87a7219",
+      "anchor": "de(this,\"getProfileID\"",
+      "context": "getProfileID"
+    },
+    {
+      "id": "E008",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1407410,
+      "byteLength": 420,
+      "segmentSha256": "5d6a3ef3acdac8ec539d9f5c8231cb2285aad1a7d8f986f8abe1cfdaf62bc315",
+      "anchor": "de(this,\"getPollingRate\"",
+      "context": "getPollingRate"
+    },
+    {
+      "id": "E009",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1417696,
+      "byteLength": 554,
+      "segmentSha256": "649083af53d2f20412c9c16e771617e7fc304ebd77a0304ab91cb1179e0c96d5",
+      "anchor": "de(this,\"getDPIStageInfo\"",
+      "context": "getDPIStageInfo"
+    },
+    {
+      "id": "E010",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1418553,
+      "byteLength": 308,
+      "segmentSha256": "e26435b2d4b5de68a6c330f9d417b1e5bae25597df08799c1d4e50f2ff87fec9",
+      "anchor": "de(this,\"getActiveDPI\"",
+      "context": "getActiveDPI"
+    },
+    {
+      "id": "E011",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1419411,
+      "byteLength": 711,
+      "segmentSha256": "3e037cb9d9d04532e1a15b3706b94bad2d35800e7c41b6aab3c3e395413c7cda",
+      "anchor": "de(this,\"setActiveDPIValue\"",
+      "context": "setActiveDPIValue"
+    },
+    {
+      "id": "E012",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1406030,
+      "byteLength": 419,
+      "segmentSha256": "2c180213130fb21cef04985884ae406fe42684082bec0ddccd7b36bdef67e733",
+      "anchor": "de(this,\"getBatPerRetry\"",
+      "context": "getBatPerRetry"
+    },
+    {
+      "id": "E013",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1427532,
+      "byteLength": 373,
+      "segmentSha256": "f83fc237b898d8e0efd5dcfa525f411381081f96b307f9953f5a205a7d6e2769",
+      "anchor": "de(this,\"GetDevicePID\"",
+      "context": "GetDevicePID"
+    },
+    {
+      "id": "E014",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1428633,
+      "byteLength": 322,
+      "segmentSha256": "86b5b1e985c977ccda229b84b012b21babb03c1833ae785aa970f623763ee723",
+      "anchor": "de(this,\"GetDeviceVID\"",
+      "context": "GetDeviceVID"
+    },
+    {
+      "id": "E015",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1429906,
+      "byteLength": 669,
+      "segmentSha256": "23e82a255274a2c9ba4a541148c6033877edda17394924b8973a7a0c9fa57f33",
+      "anchor": "de(this,\"retrySetGet\"",
+      "context": "retrySetGet"
+    },
+    {
+      "id": "E016",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1428955,
+      "byteLength": 620,
+      "segmentSha256": "015e98e401d559a98aa9e624de2ba489081a33454b3d02437874d8d0235a4e94",
+      "anchor": "de(this,\"retrySetGetWithDelay\"",
+      "context": "retrySetGetWithDelay"
+    },
+    {
+      "id": "E017",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1405462,
+      "byteLength": 242,
+      "segmentSha256": "d60729e0af0ebefc352dc4dc935687e47de30bbf7d91589e22397dcca1631293",
+      "anchor": "de(this,\"setDataCallback\"",
+      "context": "setDataCallback"
+    },
+    {
+      "id": "E018",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1526708,
+      "byteLength": 716,
+      "segmentSha256": "d0684bc8a17ccd3be91574395ac4f1fda0215e874fbe4b9af4a86bb7a7e94749",
+      "anchor": "Ae(this,\"findReadFileDeviceAndSetReportDevice\"",
+      "context": "findReadFileDeviceAndSetReportDevice"
+    },
+    {
+      "id": "E019",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1527834,
+      "byteLength": 214,
+      "segmentSha256": "611a51b24f4b0b619370ed925a6778f50cb7c252fe2d4a644b15f91c8f34da41",
+      "anchor": "Ae(this,\"setReport\"",
+      "context": "setReport"
+    },
+    {
+      "id": "E020",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1528048,
+      "byteLength": 227,
+      "segmentSha256": "22ffc16d1e96373a83ed0e25340083377f6f0de41ffe89103c49495c18650ed1",
+      "anchor": "Ae(this,\"getReport\"",
+      "context": "getReport"
+    },
+    {
+      "id": "E021",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1528363,
+      "byteLength": 379,
+      "segmentSha256": "51885894f56cb1466dd6595d96991f0cbdceda435447538c5bf53a2326bbb83b",
+      "anchor": "Ae(this,\"getFirmwareVersion\"",
+      "context": "getFirmwareVersion"
+    },
+    {
+      "id": "E022",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1529132,
+      "byteLength": 422,
+      "segmentSha256": "76cee3cbeb1535b57feb609ecd085da594557dc8f7a55d47bafe1c5cc31e5d4a",
+      "anchor": "Ae(this,\"getFirmwareVersionDeviceID\"",
+      "context": "getFirmwareVersionDeviceID"
+    },
+    {
+      "id": "E023",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1533103,
+      "byteLength": 309,
+      "segmentSha256": "5c6f1d0211fb9ff236d5d98875b16de2a1a3f18a2fc26266beade8aaa0edd6bf",
+      "anchor": "Ae(this,\"getProfileID\"",
+      "context": "getProfileID"
+    },
+    {
+      "id": "E024",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1533412,
+      "byteLength": 266,
+      "segmentSha256": "facaaa68554aba7b5f5c912e56f139cffab6d3206d087ffe48f0312d1c146d3c",
+      "anchor": "Ae(this,\"getProfileList\"",
+      "context": "getProfileList"
+    },
+    {
+      "id": "E025",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1534772,
+      "byteLength": 432,
+      "segmentSha256": "daf0b81645cea342c90c2fba738a58cb6338411ec229fe9ea819f24e520efa11",
+      "anchor": "Ae(this,\"getPollingRate\"",
+      "context": "getPollingRate"
+    },
+    {
+      "id": "E026",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1544062,
+      "byteLength": 554,
+      "segmentSha256": "a24d9bb5d7910b6c6d068b54b6c9f0576c535e770141fc202e6a008dd3458b63",
+      "anchor": "Ae(this,\"getDPIStageInfo\"",
+      "context": "getDPIStageInfo"
+    },
+    {
+      "id": "E027",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1544942,
+      "byteLength": 308,
+      "segmentSha256": "7bb3f90dab14a431b36d6437ac2ea02f51f11bdb043fef1dc572d252e2d66591",
+      "anchor": "Ae(this,\"getActiveDPI\"",
+      "context": "getActiveDPI"
+    },
+    {
+      "id": "E028",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1545540,
+      "byteLength": 409,
+      "segmentSha256": "ce7486ba15958216127965e01766b1d34e5302993cfcc2d9eddc3e4d6996e192",
+      "anchor": "Ae(this,\"getActiveDPISpecial\"",
+      "context": "getActiveDPISpecial"
+    },
+    {
+      "id": "E029",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1546582,
+      "byteLength": 711,
+      "segmentSha256": "a177425dc0a2e3a411577ec2297f468333a4f1faf75ca84d3d0cd5cdc2cc2b17",
+      "anchor": "Ae(this,\"setActiveDPIValue\"",
+      "context": "setActiveDPIValue"
+    },
+    {
+      "id": "E030",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1532147,
+      "byteLength": 326,
+      "segmentSha256": "088845d7b9babcd21f0862e3b37528f3bd142ba7c16586329a9c1627ac9ce5be",
+      "anchor": "Ae(this,\"getBatPer\"",
+      "context": "getBatPer"
+    },
+    {
+      "id": "E031",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1555420,
+      "byteLength": 323,
+      "segmentSha256": "4442d60a38fbec7dcda8c4253c3827111c85fb6f7973555a3239e04eaff7d213",
+      "anchor": "Ae(this,\"GetDevicePID\"",
+      "context": "GetDevicePID"
+    },
+    {
+      "id": "E032",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1555743,
+      "byteLength": 322,
+      "segmentSha256": "74147670c7f873c89da47028cf03143bd8c25582299a5ae694a5d81d0e6eb57e",
+      "anchor": "Ae(this,\"GetDeviceVID\"",
+      "context": "GetDeviceVID"
+    },
+    {
+      "id": "E033",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1557348,
+      "byteLength": 705,
+      "segmentSha256": "0db782ba521ddf9a1f1a1c69c62466f23735cd28d3d514613fe450b408803e86",
+      "anchor": "Ae(this,\"retrySetGet\"",
+      "context": "retrySetGet"
+    },
+    {
+      "id": "E034",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1556728,
+      "byteLength": 620,
+      "segmentSha256": "5e1618df4a26d0c03fe06e66b0a773abb05faf628cd60ec5bc3f2ab78ebccb13",
+      "anchor": "Ae(this,\"retrySetGetWithDelay\"",
+      "context": "retrySetGetWithDelay"
+    },
+    {
+      "id": "E035",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1556065,
+      "byteLength": 663,
+      "segmentSha256": "e06e1086c25393eec3a16f8d237b1ab384fc1961ac562b9b3aaa7c456eb312ab",
+      "anchor": "Ae(this,\"retrySetGetWithDelayCheckHeader\"",
+      "context": "retrySetGetWithDelayCheckHeader"
+    },
+    {
+      "id": "E036",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1567602,
+      "byteLength": 369,
+      "segmentSha256": "95199eafab233ec4086cdf95e449ca6aeec784d368815beb5aac7443761f270d",
+      "anchor": "Ae(this,\"getRFAddr\"",
+      "context": "getRFAddr"
+    },
+    {
+      "id": "E037",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1567971,
+      "byteLength": 395,
+      "segmentSha256": "500465a471270a5d3a242b2c4ae32f23b81a062139dc48d6317c19a42dd096b1",
+      "anchor": "Ae(this,\"setRFAddr\"",
+      "context": "setRFAddr"
+    },
+    {
+      "id": "E038",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1568366,
+      "byteLength": 273,
+      "segmentSha256": "0e0aff95d0cc110d503aab75c9149bc617f73cf5a2c4ae7b90d5122edd75773d",
+      "anchor": "Ae(this,\"switchDongleType\"",
+      "context": "switchDongleType"
+    },
+    {
+      "id": "E039",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1568639,
+      "byteLength": 450,
+      "segmentSha256": "8c9954fa7b3b3fec9f14b33b0c502b3bc55cf966723871e7a784aaa4ed389fe9",
+      "anchor": "Ae(this,\"writeMousePIDToDongle\"",
+      "context": "writeMousePIDToDongle"
+    },
+    {
+      "id": "E040",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1543674,
+      "byteLength": 189,
+      "segmentSha256": "5c9800fb4711d5553184269db8db6403e98840aeeaa90e9925a28a840b0a70bd",
+      "anchor": "Ae(this,\"defaultDevice4_7_02_c0\"",
+      "context": "defaultDevice4_7_02_c0"
+    },
+    {
+      "id": "E041",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1531905,
+      "byteLength": 242,
+      "segmentSha256": "b7c8f2dea34bb113c1b3937e6aaa070234ca4cee060f7aa2e4f1ae3f9f0d4634",
+      "anchor": "Ae(this,\"setDataCallback\"",
+      "context": "setDataCallback"
+    },
+    {
+      "id": "E042",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1437438,
+      "byteLength": 697,
+      "segmentSha256": "b6784deef25fe7c90944aeb8aa0fd6b282a60d0a1b12a29d53d87cf69c9e8b0d",
+      "anchor": "de(this,\"findReadFileDeviceAndSetReportDevice\"",
+      "context": "findReadFileDeviceAndSetReportDevice"
+    },
+    {
+      "id": "E043",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1438986,
+      "byteLength": 89,
+      "segmentSha256": "4330a8e640fe92872b0451cce99291af520271fd1fee99cba405d79b8a782175",
+      "anchor": "de(this,\"get_Crc\"",
+      "context": "get_Crc"
+    },
+    {
+      "id": "E044",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1439075,
+      "byteLength": 245,
+      "segmentSha256": "9f86f01bedf060a77d2ae45e5b79487928a501863ba0bb28c007b68ec062a2e4",
+      "anchor": "de(this,\"writeFile\"",
+      "context": "writeFile"
+    },
+    {
+      "id": "E045",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1439408,
+      "byteLength": 178,
+      "segmentSha256": "d7a0c0664c9b003110af88293efda81d3cd8a55cab9fc00b58cb7fce28fea295",
+      "anchor": "de(this,\"enterPairMode\"",
+      "context": "enterPairMode"
+    },
+    {
+      "id": "E046",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1439586,
+      "byteLength": 192,
+      "segmentSha256": "31acfb3653a0f759cf6bd830c65069c3f0a13a882fd028691d201054625d61c8",
+      "anchor": "de(this,\"getPairResult\"",
+      "context": "getPairResult"
+    },
+    {
+      "id": "E047",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1440571,
+      "byteLength": 351,
+      "segmentSha256": "8325763c14ac80858fadb2309c6a1bc9165a5cb5300d99b2e242419db09a0dff",
+      "anchor": "de(this,\"retrySetGetWithDelayCompx\"",
+      "context": "retrySetGetWithDelayCompx"
+    },
+    {
+      "id": "E048",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1442608,
+      "byteLength": 380,
+      "segmentSha256": "0ddde1a6cd0668bd492599ff4ee19fa4b6ae21611d226621f5de0574e6f964b1",
+      "anchor": "de(this,\"setDataCallback2\"",
+      "context": "setDataCallback2"
+    },
+    {
+      "id": "E049",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1463838,
+      "byteLength": 75,
+      "segmentSha256": "59c45a17a51628884dd55301e7b187b7004b990c0dbcb7356389f3145704f7c2",
+      "anchor": "de(this,\"GetDevicePID\"",
+      "context": "GetDevicePID"
+    },
+    {
+      "id": "E050",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1652239,
+      "byteLength": 120,
+      "segmentSha256": "caac51f0ff91ff4e6e2642094548b60e9f69b807adc64010320e23f7fb647d59",
+      "anchor": "u==13652?Er=new Fde:Er=new dm",
+      "context": "main device enumeration helper dispatch"
+    },
+    {
+      "id": "E051",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1653458,
+      "byteLength": 70,
+      "segmentSha256": "de5c46b0aba9e4d686e17011fd97a30d90bdabd6671077f61251b2d976c22e74",
+      "anchor": "Er.isNewProtocol=h.IsNewProtocol==\"1\"",
+      "context": "manifest new-protocol flag"
+    },
+    {
+      "id": "E052",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1754295,
+      "byteLength": 70,
+      "segmentSha256": "4c1b49e3dd0ec517dc44e5f91e2c8d968703134f6e514f452a5a6203d02307da",
+      "anchor": "tr.isNewProtocol=b.IsNewProtocol==\"1\"",
+      "context": "manifest new-protocol flag"
+    },
+    {
+      "id": "E053",
+      "artifact": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 814429,
+      "byteLength": 240,
+      "segmentSha256": "48f87183e215e8278ebab8eb0797a143b741bd2c7ea4b07135dfed1f82c20d7f",
+      "anchor": "let n=yield e.cardData.hidHelper.getProfileID();for(;n<1;)",
+      "context": "profile initialization retries then uses n-1"
+    },
+    {
+      "id": "E054",
+      "artifact": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 575580,
+      "byteLength": 500,
+      "segmentSha256": "4a2d75993711bc87b955d76a9d3a4d9644496cd351aa22aa1767449c318cf370",
+      "anchor": "yield e.cardData.hidHelper.getProfileList();let l=yield",
+      "context": "profile initialization retries then uses l-1"
+    },
+    {
+      "id": "E055",
+      "artifact": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 784751,
+      "byteLength": 650,
+      "segmentSha256": "49de4cc0dea68f85f55c9a83555b0af90178b0a2059617eef2727d281c6bbc76",
+      "anchor": "getDPIStageInfo(e.profileSelectValue,6)",
+      "context": "DPI table read asks for six entries; active stage is one-based"
+    },
+    {
+      "id": "E056",
+      "artifact": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 545958,
+      "byteLength": 450,
+      "segmentSha256": "11cbcf1d17ad422cc882ccb25f773f2c3709031196ab1efa2a0585b21bab8806",
+      "anchor": "getDPIStageInfo(e.profileSelectValue,6)",
+      "context": "DPI table read asks for six entries; active stage is one-based"
+    },
+    {
+      "id": "E057",
+      "artifact": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 818108,
+      "byteLength": 130,
+      "segmentSha256": "3360b7ca378c9cd64ade7a1a406813d73f2fa300b7d673e80262098561d74375",
+      "anchor": "e.ChargeStatus=a[0]==1",
+      "context": "battery charging flag and UI display"
+    },
+    {
+      "id": "E058",
+      "artifact": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 576105,
+      "byteLength": 130,
+      "segmentSha256": "4d95bcf4e5e0b2ff3024115159b5e2c38d084e3ddc12a0077f5ddfd6f88533a8",
+      "anchor": "e.batCharge=o==1",
+      "context": "battery charging flag and UI display"
+    },
+    {
+      "id": "E059",
+      "artifact": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 837656,
+      "byteLength": 960,
+      "segmentSha256": "aaa08ecfeecc34fc60ade303f0e845d7a454be504e9b17fd2026d03b60a48a85",
+      "anchor": "Yu=()=>y(this,null,function*(){const n=new cv",
+      "context": "Yu old-model pairing filters, waits, polling and status"
+    },
+    {
+      "id": "E060",
+      "artifact": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 838299,
+      "byteLength": 50,
+      "segmentSha256": "0d0a875a22567a36ae358823cf5bf0ddfae0fdd2f581ec8af5e155dacadc55c3",
+      "anchor": "Ff=()=>{Bu.value=!1,af.value=!1,Ef(!1)}",
+      "context": "modal close hides UI and removes keyboard listeners"
+    },
+    {
+      "id": "E061",
+      "artifact": "LU",
+      "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "byteOffset": 782251,
+      "byteLength": 125,
+      "segmentSha256": "1312f00267c3059b37de793a32958b7e87e79901df96d6cbe42f633d8fc540fd",
+      "anchor": "Mf=()=>y(this,null,function*(){Y(),e.bShowCustomize",
+      "context": "cancel returns UI and removes legacy keyboard listeners"
+    },
+    {
+      "id": "E062",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1682931,
+      "byteLength": 400,
+      "segmentSha256": "9e936cb267ab679116e9750c4ed98e1f17db0edd7ec141922a49d5ac7e46f732",
+      "anchor": "PairStep1:\"1.Unplug Receiver\"",
+      "context": "new page-branch pairing instructions are physical actions"
+    },
+    {
+      "id": "E063",
+      "artifact": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 520325,
+      "byteLength": 3030,
+      "segmentSha256": "576dcb1a6bd5809a75788ba8a9f0086042b52cd438d024fdb0930032b4f9f52e",
+      "anchor": "td=()=>v(this,null,function*(){var M,A,R,N,y,U;",
+      "context": "Type-C pairing complete td function; no terminal RF verification"
+    },
+    {
+      "id": "E064",
+      "artifact": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 518984,
+      "byteLength": 1700,
+      "segmentSha256": "a3e13e7134624b7f414d3aaf6ec063413172f77c15b962dd1d9fb1fffe0243b8",
+      "anchor": "od=()=>v(this,null,function*(){var C;",
+      "context": "Type-C mouse and receiver chooser filters and firmware preflight"
+    },
+    {
+      "id": "E065",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1831470,
+      "byteLength": 500,
+      "segmentSha256": "ddc546b92a1b6ebc204830d5906e76115b293b0d738f0292552394859dd4f813",
+      "anchor": "DonglePairTips1:\"1. Hold",
+      "context": "wireless button sequence and dual Type-C pairing instructions"
+    },
+    {
+      "id": "E066",
+      "artifact": "WU",
+      "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "byteOffset": 102405,
+      "byteLength": 330,
+      "segmentSha256": "7b89d0c346a92c938e6a7cd01e76bda9378494c36773d036758b20981a577a37",
+      "anchor": "UIFolder.includes(\"HUAN\")",
+      "context": "HUAN may use special active DPI instead of table stage"
+    },
+    {
+      "id": "E067",
+      "artifact": "L",
+      "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "byteOffset": 1434526,
+      "byteLength": 25,
+      "segmentSha256": "192f11eb105f7ffd54115ee8ab43f5b09e0cab8b70b4c9c1fb30a98327e10d5f",
+      "anchor": "t.commonDelay=15",
+      "context": "page helper default delay"
+    },
+    {
+      "id": "E068",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1569105,
+      "byteLength": 25,
+      "segmentSha256": "b8d0b8e40f2e9c5d0aa3d270b64aa79b1ed52a50b46ee3cfc964c5c8f5de42c6",
+      "anchor": "t.commonDelay=30",
+      "context": "page helper default delay"
+    },
+    {
+      "id": "E069",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 115,
+      "byteLength": 2497,
+      "segmentSha256": "09254da367d27c677ecc1fa4f1aba196185eab86b1b2091f18984d87f29e4fc2",
+      "anchor": "{",
+      "context": "manifest row 1: Maya X",
+      "jsonPointer": "/1"
+    },
+    {
+      "id": "E070",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 2617,
+      "byteLength": 2510,
+      "segmentSha256": "2b108c710ba0b7b76d1700b727247260688f74d418848f29c51f7c9484295136",
+      "anchor": "{",
+      "context": "manifest row 2: TACHI",
+      "jsonPointer": "/2"
+    },
+    {
+      "id": "E071",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 5132,
+      "byteLength": 2500,
+      "segmentSha256": "acace044cabd13dd1b443d62d4d8ea08085988b196d54242a7599128d157af25",
+      "anchor": "{",
+      "context": "manifest row 3: INCA",
+      "jsonPointer": "/3"
+    },
+    {
+      "id": "E072",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 7637,
+      "byteLength": 2501,
+      "segmentSha256": "d3c94f816ae79827c66c96a953d61fcc42a8507ffe5a3e4c77d66cb16995f88d",
+      "anchor": "{",
+      "context": "manifest row 4: Maya",
+      "jsonPointer": "/4"
+    },
+    {
+      "id": "E073",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 10143,
+      "byteLength": 2567,
+      "segmentSha256": "6265242d6138528d3d8393a030ba00e6cc71f230d2a277e5072e31d83e801ade",
+      "anchor": "{",
+      "context": "manifest row 5: PARO",
+      "jsonPointer": "/5"
+    },
+    {
+      "id": "E074",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 12715,
+      "byteLength": 2501,
+      "segmentSha256": "9236ee3324a2d789debba6567e08aeb09588ce12373189bd6504c8842f5365f9",
+      "anchor": "{",
+      "context": "manifest row 6: THORN",
+      "jsonPointer": "/6"
+    },
+    {
+      "id": "E075",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 15221,
+      "byteLength": 1705,
+      "segmentSha256": "91b0b2a7c380f74f9fb06c6d6129ca98bf9c7dd5d422df2ad3531885b2347994",
+      "anchor": "{",
+      "context": "manifest row 7: THORN V2",
+      "jsonPointer": "/7"
+    },
+    {
+      "id": "E076",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 16931,
+      "byteLength": 1706,
+      "segmentSha256": "5a231af67a9146397bda71bec447b8263ba155e122cc9827c935464dbf3cde82",
+      "anchor": "{",
+      "context": "manifest row 8: Tachi Lite",
+      "jsonPointer": "/8"
+    },
+    {
+      "id": "E077",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 18642,
+      "byteLength": 1707,
+      "segmentSha256": "22a3fd18e735dc9398d2b049c2c3fbf46d233eb2957b12995c1dcc3ada04bb23",
+      "anchor": "{",
+      "context": "manifest row 9: MayaX V2",
+      "jsonPointer": "/9"
+    },
+    {
+      "id": "E078",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 20354,
+      "byteLength": 1708,
+      "segmentSha256": "346e10e417415ae06b74e7dc15a054cd67241d6e7bb9c482c57b43a23510d317",
+      "anchor": "{",
+      "context": "manifest row 10: Atlantis",
+      "jsonPointer": "/10"
+    },
+    {
+      "id": "E079",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 22067,
+      "byteLength": 1730,
+      "segmentSha256": "f706d51318cdd2162199656924911d22c2c6388930a8f6c80e609064b42ac3df",
+      "anchor": "{",
+      "context": "manifest row 11: Atlantis OG Champion",
+      "jsonPointer": "/11"
+    },
+    {
+      "id": "E080",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 23802,
+      "byteLength": 1726,
+      "segmentSha256": "39850200dccee3b53c31280c5b315273f8cec7bb24aadc2ceafad124fb78b9b3",
+      "anchor": "{",
+      "context": "manifest row 12: Atlantis Mini",
+      "jsonPointer": "/12"
+    },
+    {
+      "id": "E081",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 25533,
+      "byteLength": 1710,
+      "segmentSha256": "930bb5d9b751f5836dfcfe5fabf4cfe1a6242186612eb5448f56421d2d818f60",
+      "anchor": "{",
+      "context": "manifest row 13: MAYA M(54H20)",
+      "jsonPointer": "/13"
+    },
+    {
+      "id": "E082",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 27248,
+      "byteLength": 1691,
+      "segmentSha256": "67f67ea5e2aba62bc8ff67dd44d551fb32cdc5434e8d0d865917f686da69da71",
+      "anchor": "{",
+      "context": "manifest row 14: THORN V2(54H20)",
+      "jsonPointer": "/14"
+    },
+    {
+      "id": "E083",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 28944,
+      "byteLength": 2562,
+      "segmentSha256": "cda1b5c6b5625fbcb5a48d1c6f976e3cfa48d587937b6c3f4188aaa75c32b182",
+      "anchor": "{",
+      "context": "manifest row 15: THORN V2(54H20)",
+      "jsonPointer": "/15"
+    },
+    {
+      "id": "E084",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 31511,
+      "byteLength": 1708,
+      "segmentSha256": "1e9ef182d14ac66e2d5067091c7e36e0c29ca60df26dd4a39d845509e76d13c0",
+      "anchor": "{",
+      "context": "manifest row 16: DM198(54H20)",
+      "jsonPointer": "/16"
+    },
+    {
+      "id": "E085",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 33224,
+      "byteLength": 1717,
+      "segmentSha256": "662ac7b567f377db13d25701ebb97dd25f033a9ed652d8fba53d2ff870208f9e",
+      "anchor": "{",
+      "context": "manifest row 17: DM198_OP(54H20)",
+      "jsonPointer": "/17"
+    },
+    {
+      "id": "E086",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 34946,
+      "byteLength": 1710,
+      "segmentSha256": "413adcef9a706954ae1976d12b665caf1fe2b71c134c13f7ff9827d219bff02a",
+      "anchor": "{",
+      "context": "manifest row 18: MAYA X(54H20)",
+      "jsonPointer": "/18"
+    },
+    {
+      "id": "E087",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 36661,
+      "byteLength": 1707,
+      "segmentSha256": "3fbbe50d755059c6a568b48dedb2d59add351f0479dbd2b1847126302055487f",
+      "anchor": "{",
+      "context": "manifest row 19: MAYA (54H20)",
+      "jsonPointer": "/19"
+    },
+    {
+      "id": "E088",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 38373,
+      "byteLength": 1731,
+      "segmentSha256": "f27d37929ef6fcc720e41a380323a6e53064338353760018815d7db0166b57d4",
+      "anchor": "{",
+      "context": "manifest row 20: Atlantis Mini(54H20)",
+      "jsonPointer": "/20"
+    },
+    {
+      "id": "E089",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 40109,
+      "byteLength": 1698,
+      "segmentSha256": "482688558a2e8a06d7855a05c1b8aa1007c194d809b628855a1656e36a32fe5d",
+      "anchor": "{",
+      "context": "manifest row 21: ORCUS",
+      "jsonPointer": "/21"
+    },
+    {
+      "id": "E090",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 41812,
+      "byteLength": 1708,
+      "segmentSha256": "4fea6d144a15627fbfb7db3aa5e23c94b8da2c939ad393e0a31f32d780d92225",
+      "anchor": "{",
+      "context": "manifest row 22: Maya X(LM20)",
+      "jsonPointer": "/22"
+    },
+    {
+      "id": "E091",
+      "artifact": "LM",
+      "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "byteOffset": 43525,
+      "byteLength": 1709,
+      "segmentSha256": "656ae00bb2d4c39e067899c105210ab6d4a4d6f5051ec1813a3a49a1dc1abb15",
+      "anchor": "{",
+      "context": "manifest row 23: Mini(LM20)",
+      "jsonPointer": "/23"
+    },
+    {
+      "id": "E092",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 151,
+      "byteLength": 2380,
+      "segmentSha256": "5bb6f76d07ae4088fdac2e368fe07293c8a0402b58f714bee7624d5fce3be17b",
+      "anchor": "{",
+      "context": "manifest row 1: HUAN",
+      "jsonPointer": "/1"
+    },
+    {
+      "id": "E093",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 2536,
+      "byteLength": 2407,
+      "segmentSha256": "feaa9a1d871cbaf2196746e00922e239bae1e941c3c8b1400ddb7a1cdddeabb9",
+      "anchor": "{",
+      "context": "manifest row 2: HUAN M",
+      "jsonPointer": "/2"
+    },
+    {
+      "id": "E094",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 4948,
+      "byteLength": 2447,
+      "segmentSha256": "75ef82298086b7eb6cdb44ecc1354d59cc838721c47533c9a9da36187a33e669",
+      "anchor": "{",
+      "context": "manifest row 3: BEAST MIAO",
+      "jsonPointer": "/3"
+    },
+    {
+      "id": "E095",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 7400,
+      "byteLength": 2452,
+      "segmentSha256": "e89c9fa739ec3d5490e3f9fc924278b7190bc3e83da6f8ec39e6ae2bd1ebec4a",
+      "anchor": "{",
+      "context": "manifest row 4: STRIDER",
+      "jsonPointer": "/4"
+    },
+    {
+      "id": "E096",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 9857,
+      "byteLength": 2439,
+      "segmentSha256": "d0fefdedfdf2384ab1ec443b23a11f50dde41d25d3cd7c5b09611a398cbcc352",
+      "anchor": "{",
+      "context": "manifest row 5: YING",
+      "jsonPointer": "/5"
+    },
+    {
+      "id": "E097",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 12301,
+      "byteLength": 2460,
+      "segmentSha256": "595c13fcdde9a310f69780972f539eb938b7da696c5c6d6253372ddef4b3d957",
+      "anchor": "{",
+      "context": "manifest row 6: SWORD X",
+      "jsonPointer": "/6"
+    },
+    {
+      "id": "E098",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 14766,
+      "byteLength": 2451,
+      "segmentSha256": "3e0ccb6629d051dd491a4312f6a4f22c2779e632af90fa8c939c297f67d0f2ab",
+      "anchor": "{",
+      "context": "manifest row 7: BEAST MINI",
+      "jsonPointer": "/7"
+    },
+    {
+      "id": "E099",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 17222,
+      "byteLength": 2486,
+      "segmentSha256": "1e9670ab45d27a2dea49a485c98414118d6cd5ea40c7da8949bd89258f6b29ca",
+      "anchor": "{",
+      "context": "manifest row 8: BEAST MINI PRO",
+      "jsonPointer": "/8"
+    },
+    {
+      "id": "E100",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 19713,
+      "byteLength": 2455,
+      "segmentSha256": "0f09df55b2e7c9e6be333b0fe0d6c7ce387617b9b201b519b45c549712cb054b",
+      "anchor": "{",
+      "context": "manifest row 9: BEAST MAX",
+      "jsonPointer": "/9"
+    },
+    {
+      "id": "E101",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 22173,
+      "byteLength": 2443,
+      "segmentSha256": "89489393c26d20adca7b61995c9194924ac845b2cbb1a045a1075f10e0b0609c",
+      "anchor": "{",
+      "context": "manifest row 10: BEAST X",
+      "jsonPointer": "/10"
+    },
+    {
+      "id": "E102",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 24621,
+      "byteLength": 2468,
+      "segmentSha256": "c4166de0e544ad5181d357e2e2c538f6e2d1f0bdf637700ff2dcf281e83c9bf5",
+      "anchor": "{",
+      "context": "manifest row 11: BEAST X PRO",
+      "jsonPointer": "/11"
+    },
+    {
+      "id": "E103",
+      "artifact": "WM",
+      "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "byteOffset": 27094,
+      "byteLength": 2440,
+      "segmentSha256": "ce274786aa373ab222cbb6de75b5570774f5e4b7b56d886acb20df963d29dcab",
+      "anchor": "{",
+      "context": "manifest row 12: BEAST G",
+      "jsonPointer": "/12"
+    },
+    {
+      "id": "E104",
+      "artifact": "W",
+      "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "byteOffset": 1562127,
+      "byteLength": 118,
+      "segmentSha256": "3a8bc76cd339eef11635229b14a73a28d0b09e3010e79e9eb644a297c38d0931",
+      "anchor": "Ae(this,\"IntToBytesLittleEndian\"",
+      "context": "IntToBytesLittleEndian; downstream reversed indexing gives big-endian VID/PID"
+    }
+  ],
+  "runtimeChangePolicy": "Research adds no adapters and enables no pairing, writes or new commands. Coordinated runtime corrections preserve LAMZU four-component firmware, treat its A2/A3 as unverified responses with the raw status and terminate instead of labeling A3 busy, and retain A0 GET polling without resubmitting the request. These are conservative corrections, not vendor-style retransmission or new hardware support. Existing LAMZU target-2 mappings are unchanged.",
+  "localCodeEvidence": [
+    {
+      "id": "LOCAL001",
+      "sourceKind": "Driverless local implementation, distinct from official vendor sources",
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "70fb6d5547acc5c991c2a3e9f8e53b51ad38fe3d1218b9ed97916a29bec7966d",
+      "bytes": 4876,
+      "byteOffset": 367,
+      "byteLength": 399,
+      "segmentSha256": "7c746de3021a1f3b0c7959cf5aca837d64653e991d653077ce3ab008f4051eec",
+      "anchor": "export const COMPX_DEVICES:",
+      "context": "Exact identity-to-target table; LAMZU wired target 2, KO-ONE wired target 0"
+    }
+  ],
+  "runtimeCorrectionScope": {
+    "coordinatorDirected": true,
+    "sourceEvidence": [
+      "E004",
+      "E015",
+      "E016",
+      "E033",
+      "E034"
+    ],
+    "lamzuFirmware": "Display all four payload version bytes",
+    "lamzuA2A3": "Reject both as unverified status errors containing the raw code; remove A3 busy classification",
+    "lamzuA0": "Keep existing GET polling without resending the request",
+    "targetMapping": "No change; LAMZU wired candidates already use target 2",
+    "runtimeEnabledByAudit": false,
+    "implementationOwner": "coordinating agent and KO-ONE protocol subtask; this audit edited no codec/session/metadata"
+  }
+}

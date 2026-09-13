@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "steelseries-round2",
+  "brand": "SteelSeries",
+  "checkedAt": "2026-09-08",
+  "researchStage": "official-native-resources-and-firmware-reviewed",
+  "officialEntry": "https://steelseries.com/gg/download",
+  "officialLatest": "https://steelseries.com/gg/downloads/gg/latest/windows",
+  "download": {
+    "url": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+    "version": "118.0.0",
+    "bytes": 430429552,
+    "sha256": "a7c2865262a8f3237212d5edf2e4a7152127a82b56488805580ed6f759c97e53",
+    "lastModified": "2026-08-25T13:40:59Z",
+    "archive": "NSIS inside PE",
+    "method": "curl -L; 7z x; vendor code never executed"
+  },
+  "rawDirectory": ".mouselab-local/pipelines/brand-round2-20260908/steelseries",
+  "downloaded": true,
+  "reverseEngineered": true,
+  "hardwareVerified": false,
+  "writeEnabled": true,
+  "writeScope": "experimental exact Rival 3 PID 0x1824, firmware 0.81, unique FFC0:1 descriptor; not integrated by this subtask",
+  "nativeFiles": [
+    {
+      "path": "apps/engine/SteelSeriesEngine.exe",
+      "bytes": 16510008,
+      "sha256": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff"
+    },
+    {
+      "path": "apps/engine/SSEdevice.dll",
+      "bytes": 794168,
+      "sha256": "ceb51b5889be66519a5a225c08cef9781bb05fc1c5d6d2f6c8e4422c25037e1f"
+    },
+    {
+      "path": "apps/engine/HIDDLL.dll",
+      "bytes": 2156928,
+      "sha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25"
+    }
+  ],
+  "resourceExtraction": {
+    "format": "symmetric OpenPGP armor BEGIN DESCRIPTOR",
+    "count": 106,
+    "integrity": "armor CRC24, OpenPGP prefix and MDC SHA-1 verified by extraction utility",
+    "tool": "https://github.com/hurryman2212/steelpatcher",
+    "commit": "34fc95ab746f555e575ee3d1e3f0398e7a71e373",
+    "module": "ggpatcher/descriptor.py",
+    "license": "MIT",
+    "execution": "Only reviewed Python static extraction helpers; no patch/apply/encrypt/vendor program entry points",
+    "adaptation": "CFB import moved from cryptography.hazmat.decrepit.ciphers.modes to installed cryptography.hazmat.primitives.ciphers.modes",
+    "password": "Recovered in memory from native Go function; not written to tracked output",
+    "independentChecks": [
+      "Firmware descriptor bytes exactly match parsed vendor usage and report widths",
+      "All 84 DPI encodings in runtime match official resource mapping",
+      "Firmware GET and SET command branches independently disassembled"
+    ],
+    "reproductionScript": "reproduce-static-evidence.py"
+  },
+  "models": [
+    {
+      "model": "SteelSeries Rival 3",
+      "vendorId": "0x1038",
+      "productId": "0x1824",
+      "firmware": {
+        "file": "apps/engine/firmware/272111652/firmware-rival-3-0x51.bin",
+        "sha256": "1e99964eea4b933a1e6673b9e9f9f25e44106785244f8560ac605574b5052883",
+        "versionReplyHex": "51 00 followed by 30 zero bytes"
+      },
+      "resource": {
+        "file": "rival-3.edevice",
+        "encryptedSha256": "998dca9a1786efd6ba4879623132f4ac37440f5c6c271f6cfd6725d1869b8886",
+        "plaintextSha256": "1057127f3eeeb30e2215e11e45e346bae2e68103b0307df9422af8637b9c2ab4",
+        "plaintextBytes": 26555
+      },
+      "descriptor": {
+        "fileOffset": "0x4f40",
+        "hex": "06 c0 ff 09 01 a1 01 06 c1 ff 15 00 26 ff 00 75 08 09 f0 95 20 81 02 09 f1 95 20 91 02 09 f2 96 02 02 b1 02 c0",
+        "usagePage": "0xffc0",
+        "usage": 1,
+        "reportId": 0,
+        "inputBytes": 32,
+        "outputBytes": 32,
+        "featureBytes": 514,
+        "protected": false,
+        "syncInterface": "0xff00:1 is distinct and rejected"
+      },
+      "commands": {
+        "firmwareGet": "10 00",
+        "dpiGetAll": "1b 00",
+        "dpiGetSlot": "13 00 slotIndex (0..4)",
+        "dpiSetAll": "0b 00 enabledCount activeOneBased code1 code2 code3 code4 code5",
+        "pollingGet": "14 00",
+        "pollingSet": "04 00 level (1=1000,2=500,3=250,4=125 Hz)",
+        "saveRequest": "09 00"
+      },
+      "reply": {
+        "framing": "Unnumbered 32-byte input report, no in-band report-ID byte in WebHID event",
+        "dpiTable": "1b 00 enabledCount activeOneBased fiveCodes then zeros",
+        "dpiSlot": "code dcpi enabledCountMinus1 activeIndex then zeros",
+        "polling": "level then 31 zeros"
+      },
+      "criticalCorrection": {
+        "officialDescriptorGetPolling": "04 00",
+        "firmwareActualGetPolling": "14 00",
+        "reason": "04 branch changes polling RAM and does not return query reply; never treat zero-padded 04 as read",
+        "fileOffsets": {
+          "dispatch04": "0x0f38",
+          "setter04": "0x1070",
+          "dispatch14": "0x0eaa",
+          "getter14": "0x1168",
+          "dispatch1b": "0x0e62",
+          "getter1b": "0x1230",
+          "setter0b": "0x1108",
+          "inputResponse": "0x0e8c",
+          "firmwareGet": "0x12e2"
+        },
+        "disassembly": "rival3-command-file-offset-disassembly.txt"
+      },
+      "browserStatus": "narrow experimental adapter implemented; no physical hardware verification",
+      "gates": [
+        "Exact PID only; old PID 184c excluded",
+        "Firmware reply must equal reviewed 0.81",
+        "Single FFC0:1 collection with exact input/output32 and feature514; no children",
+        "All slot codes known; hidden DCPI must be zero",
+        "Two complete hardware snapshots agree",
+        "Invocation-time displayed snapshot matches fresh preflight",
+        "Other slots/count/active/polling preserved",
+        "Independent hardware GETs before and after save request"
+      ],
+      "limitations": [
+        "No physical USB capture or persistence/replug test",
+        "USB firmware identity is not cryptographic attestation",
+        "Untagged replies cannot authenticate origin; unexpected input fails closed",
+        "Save acknowledgement/durable flash status unavailable; post-save RAM readback is not power-cycle persistence proof"
+      ]
+    },
+    {
+      "model": "SteelSeries Aerox 3",
+      "vendorId": "0x1038",
+      "productId": "0x1836",
+      "resource": {
+        "file": "aerox-3.edevice",
+        "encryptedSha256": "2808748490f3cbef06d6ebbc3a243d248c1e51ce0e5cf3efe2f922bc41e840b5",
+        "plaintextSha256": "53f3e8484c824325bb401e56d8ef471ccacdf7421d86f265c2ca670e1e99d03a",
+        "plaintextBytes": 21559
+      },
+      "firmwareSha256": "e7497935a528db2e4df740e57fb74e760e8ccfe272965d145aaaf288f689a7b1",
+      "descriptor": {
+        "fileOffset": "0x4820",
+        "hex": "06 c0 ff 09 01 a1 01 06 c1 ff 15 00 26 ff 00 75 08 09 f0 95 40 81 02 09 f1 95 40 91 02 09 f2 96 02 02 b1 02 c0",
+        "usagePage": "0xffc0",
+        "usage": 1,
+        "inputBytes": 64,
+        "outputBytes": 64,
+        "featureBytes": 514,
+        "reportId": 0,
+        "protected": false
+      },
+      "commands": {
+        "pollingGet": "ab",
+        "pollingSet": "2b level",
+        "dpiSetAll": "2d count activeZeroBased fiveCodes",
+        "saveRequest": "11"
+      },
+      "status": "research-only",
+      "unresolved": [
+        "Full DPI settings GET and preservation path not established",
+        "Polling reply semantics need independent firmware control-flow validation",
+        "No browser runtime promotion"
+      ]
+    }
+  ],
+  "primaryProtocolSources": [
+    {
+      "url": "https://github.com/libratbag/libratbag",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "file": "src/driver-steelseries.c",
+      "finding": "Protocol 2 GET92 decodes two DPI slots; protocol3 GET16 only active slot; polling field remains initialized default in this backend"
+    },
+    {
+      "url": "https://github.com/flozz/rivalcfg",
+      "commit": "f16c521e36635e447372336561c085eeb854b2b8",
+      "file": "rivalcfg/devices/rival3.py",
+      "finding": "Confirms PID1824 interface3 and DPI/polling SET mappings; not independent hardware settings readback"
+    }
+  ],
+  "openMouseLead": {
+    "pin": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+    "copiedCode": false,
+    "finding": "SteelSeries clients rely on last-written/default settings; official recovered resources and firmware supersede this negative readback inference"
+  },
+  "review": {
+    "selfReview": true,
+    "tests": "node --test tests/hid-steelseries.test.mjs: 11/11 passed",
+    "typecheck": "npm run check:types passed",
+    "physicalHidActions": 0,
+    "vendorProgramExecutions": 0,
+    "noSharedRegistryEdits": true
+  }
+}

@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "scope": [
+    "Incott",
+    "Zaopin",
+    "Darmoshark"
+  ],
+  "method": "Fresh official downloads, static archive extraction, PE imports/exports/strings, radare2 disassembly with assembly cross-checks.",
+  "hardwareIo": false,
+  "vendorProgramExecution": false,
+  "downloads": [
+    {
+      "name": "incott-latest-pc.zip",
+      "requestedUrl": "https://incott.net/mouse/update/g23g24/incott-app-(最新PC驱动).zip",
+      "sourcePage": "https://incott.net/mouse/",
+      "declaredModels": [
+        "Incott G23",
+        "Incott G23 Pro",
+        "Incott G24",
+        "Incott G24 Pro"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:09.306815+00:00",
+      "finalUrl": "https://incott.net/mouse/update/g23g24/incott-app-(%E6%9C%80%E6%96%B0PC%E9%A9%B1%E5%8A%A8).zip",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "2184197",
+        "Last-Modified": "Mon, 10 Feb 2025 01:52:00 GMT",
+        "ETag": "\"67a95bc0-215405\""
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-latest-pc.zip",
+      "bytes": 2184197,
+      "sha256": "1483b599a149205f571c731bf3ac78a7e3259b0c48211334a19266cb689dfcf4"
+    },
+    {
+      "name": "zaopin-wireless-1.0.2.0.exe",
+      "requestedUrl": "https://cdn.xuansiwei.com/d796iujl7508/upload/Zaopin Wireless Mouse_v1.0.2.0_2026.06.17_setup.exe",
+      "sourcePage": "http://www.zaopinworld.com/xiazaizhongxin.html",
+      "declaredModels": [
+        "Zaopin Z1 Pro",
+        "Zaopin Z2",
+        "Zaopin Z2 Mini",
+        "Zaopin ZPW",
+        "Zaopin Z11",
+        "Zaopin Z11 Pro"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:09.307177+00:00",
+      "finalUrl": "https://cdn.xuansiwei.com/d796iujl7508/upload/Zaopin%20Wireless%20Mouse_v1.0.2.0_2026.06.17_setup.exe",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/octet-stream",
+        "Content-Length": "35685678",
+        "ETag": "\"92C7CDE3596BC185F9E9273F391ABD92-4\"",
+        "Last-Modified": "Thu, 18 Jun 2026 11:13:50 GMT"
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/zaopin-wireless-1.0.2.0.exe",
+      "bytes": 35685678,
+      "sha256": "431f5b71a0f0ac4df0db098e4bd9ac750e6cfb4d4ba47c8c73060d731fef7fb6"
+    },
+    {
+      "name": "zaopin-z1-1.1.exe",
+      "requestedUrl": "https://cdn.xuansiwei.com/d796iujl7508/1685286246965/Zaopin Z1 Setup v1.1.exe",
+      "sourcePage": "http://www.zaopinworld.com/xiazaizhongxin.html",
+      "declaredModels": [
+        "Zaopin Z1"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:09.307303+00:00",
+      "finalUrl": "https://cdn.xuansiwei.com/d796iujl7508/1685286246965/Zaopin%20Z1%20Setup%20v1.1.exe",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/octet-stream",
+        "Content-Length": "1587992",
+        "ETag": "\"68E64464ED9D2DFEA2AAF39BF744F1D7\"",
+        "Last-Modified": "Sun, 28 May 2023 15:04:07 GMT"
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/zaopin-z1-1.1.exe",
+      "bytes": 1587992,
+      "sha256": "c6004ac7427290c12d496d2a6cd1eb4b23a1930784b904a956f623e728b25732"
+    },
+    {
+      "name": "darmoshark-m2-pro.zip",
+      "requestedUrl": "https://www.darmoshark.cn/M2_PRO_Daero_Driver.zip",
+      "sourcePage": "https://darmoshark.com/pages/mouse",
+      "declaredModels": [
+        "Darmoshark M2 Pro Daero"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:09.307404+00:00",
+      "finalUrl": "https://www.darmoshark.cn/M2_PRO_Daero_Driver.zip",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "6209938",
+        "Last-Modified": "Tue, 30 Sep 2025 04:03:17 GMT",
+        "ETag": "\"68db5685-5ec192\""
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-m2-pro.zip",
+      "bytes": 6209938,
+      "sha256": "3c0d50a787105b101fe21be07bfddce8e8d7db9d88abf75694f97b1356b32393"
+    },
+    {
+      "name": "darmoshark-m3-pro.zip",
+      "requestedUrl": "https://www.darmoshark.cn/M3_PRO_KIRAN_Driver.zip",
+      "sourcePage": "https://darmoshark.com/pages/mouse",
+      "declaredModels": [
+        "Darmoshark M3 Pro Kiran"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:10.851767+00:00",
+      "finalUrl": "https://www.darmoshark.cn/M3_PRO_KIRAN_Driver.zip",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "6209938",
+        "Last-Modified": "Tue, 30 Sep 2025 04:01:11 GMT",
+        "ETag": "\"68db5607-5ec192\""
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-m3-pro.zip",
+      "bytes": 6209938,
+      "sha256": "3c0d50a787105b101fe21be07bfddce8e8d7db9d88abf75694f97b1356b32393"
+    },
+    {
+      "name": "darmoshark-m3xs-pro.zip",
+      "requestedUrl": "https://www.darmoshark.cn/M3XS_PRO_ghostCat_Driver.zip",
+      "sourcePage": "https://darmoshark.com/pages/mouse",
+      "declaredModels": [
+        "Darmoshark M3XS Pro GhostCat"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:13.199977+00:00",
+      "finalUrl": "https://www.darmoshark.cn/M3XS_PRO_ghostCat_Driver.zip",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "6209938",
+        "Last-Modified": "Tue, 30 Sep 2025 03:57:36 GMT",
+        "ETag": "\"68db5530-5ec192\""
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-m3xs-pro.zip",
+      "bytes": 6209938,
+      "sha256": "3c0d50a787105b101fe21be07bfddce8e8d7db9d88abf75694f97b1356b32393"
+    },
+    {
+      "name": "darmoshark-n3.zip",
+      "requestedUrl": "https://www.darmoshark.cn/uploads/20250926/ae01f152a3c105ab03385402988805e4.zip",
+      "sourcePage": "https://darmoshark.com/pages/mouse",
+      "declaredModels": [
+        "Darmoshark N3"
+      ],
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:03:14.867341+00:00",
+      "finalUrl": "https://www.darmoshark.cn/uploads/20250926/ae01f152a3c105ab03385402988805e4.zip",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "13530395",
+        "Last-Modified": "Fri, 26 Sep 2025 08:28:01 GMT",
+        "ETag": "\"68d64e91-ce751b\""
+      },
+      "redirects": [],
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-n3.zip",
+      "bytes": 13530395,
+      "sha256": "68c53d4154ae603ac8f2596b927671dfb613564a6d1b37e1a390f1327410906d"
+    },
+    {
+      "name": "incott-1.4.0.3.zip",
+      "requestedUrl": "https://incott.net/mouse/update/g23g24/incott-app(1.4.0.3).zip",
+      "finalUrl": "https://incott.net/mouse/update/g23g24/incott-app(1.4.0.3).zip",
+      "sourcePage": "https://incott.net/mouse/",
+      "sourceScript": "https://incott.net/mouse/js/public-v106.js",
+      "sourceFunction": "downloadFirmware(APP)",
+      "acquisition": "new-download",
+      "downloadedAtUtc": "2026-09-09T23:11:17.074197+00:00",
+      "status": 200,
+      "bytes": 3294136,
+      "sha256": "b673fcbf7102c81ba66ded3400ed342aca4d6b52078917ee3cba1c7ee84bcc25",
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-1.4.0.3.zip"
+    }
+  ],
+  "downloadCount": 8,
+  "uniquePackageHashes": 6,
+  "analyzedFiles": [
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/incott-app/GamingMouse.exe",
+      "bytes": 2305024,
+      "sha256": "a9fed34c28eb025b5f59edf542ea8c30ef47741eec30c2194e8de0651d4e9224"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/incott-current/incott-app(1.4.0.3)/incott-app.exe",
+      "bytes": 3917536,
+      "sha256": "e1a9b5445554846ccd50f34a3269afbdbdbd8a423fd31ba6db95db2de619225e"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/incott-current-app/app/GamingMouse.exe",
+      "bytes": 2318336,
+      "sha256": "9188e95717df25ccbd0ea1628be35ac9743a9c1686e84bff35a3ce030d5adb60"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/zaopin-wireless/app/Sys32/HIDUsb.dll",
+      "bytes": 127488,
+      "sha256": "dc053c876003b0a1370a06a15cd422b96282f9b51bd0726ad6ed1b7c463b4e04"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/zaopin-wireless/app/Sys32/Zaopin Wireless Mouse.exe",
+      "bytes": 2653184,
+      "sha256": "4688f10b2935b0fbffbb5b978bd265f2912efee3a750d5d370f909cb7ad263c8"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/zaopin-wireless/app/Sys32/driver_sensor.h",
+      "bytes": 53597,
+      "sha256": "a59683578316d86de776f14d40a7269c50b42847cda2946cf44eb6074ecc3a3c"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/unpacked/darmoshark-current/app/config.xml",
+      "bytes": 10185,
+      "sha256": "ce237399909074c7530eedd920f5f71e7e55b0c461c70351ac535cdec66c447e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-current-dpi-functions.txt",
+      "bytes": 13709,
+      "sha256": "6e8b8a40cff8cee27a2728caa8b4fb043e48bd34e52b8394cbe16c26c5565082"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-current-callsite-assembly.txt",
+      "bytes": 18142,
+      "sha256": "0680932c2578cbffcf531b1edd34014b536500da4bbbb224b04ad82138acb044"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-current-load-functions.txt",
+      "bytes": 25480,
+      "sha256": "3e72253e159f818fad1746449851fb190136aee6f71aa1ecf8ac8ed4829aa91e"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-current-r2-analysis.txt",
+      "bytes": 334839,
+      "sha256": "cda51a5d8ac9fb38087ca2434f1e31b4dfff6246b139086f1b7a366d298f05ab"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/zaopin-frame-functions.txt",
+      "bytes": 17808,
+      "sha256": "17b1c8153a8bb4f0fbfad30a8d829bb8210d3d12b6ea113b08deba0ae0b103c2"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/zaopin-server-functions.c",
+      "bytes": 5819,
+      "sha256": "9fcfe082c3ee0f326d329ffaaea568e264081d7aed749f3286486ab1657ea278"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/innoextract-tool-provenance.json",
+      "bytes": 318,
+      "sha256": "c9396ab222e04deca7af58824ac57a0cf8ac609b144115d7167d852e238fc8c0"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-current-extract.log",
+      "bytes": 5023,
+      "sha256": "8bbb463b6f6f89d96e586442ea7b15a01040056e6eecfaabf6b94fd5a3f05123"
+    },
+    {
+      "path": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-msi-file-map.json",
+      "bytes": 65880,
+      "sha256": "0deee50a566fec249a6b29311ac129eb09ae2693a0271b8b41887cdc9f1b8626"
+    }
+  ],
+  "incott": {
+    "currentPackage": "incott-1.4.0.3.zip",
+    "currentExecutableSha256": "9188e95717df25ccbd0ea1628be35ac9743a9c1686e84bff35a3ce030d5adb60",
+    "baseAddress": "0x400000",
+    "dpiGetFunction": "0x44A570",
+    "dpiSetFunction": "0x44A490",
+    "loadThreadEntry": "0x435CD0",
+    "dpiGetCallSites": [
+      "0x435D82: axis=0",
+      "0x435DA4: axis=1",
+      "0x435DC4: axis=2"
+    ],
+    "stageCount": 6,
+    "bodyBytes": 8,
+    "featureReportId": 9,
+    "usbIds": [
+      "093A:622C wired",
+      "093A:522C receiver"
+    ],
+    "usage": "FF05/01 from official WebHID chooser",
+    "dpiGetRequest": "82 stage axis 00 00 00 00 00",
+    "dpiGetReply": "body[0]=82; rawCpi=LE16(body[2..3]); RGB=body[4..6]",
+    "dpiGetCorrelation": "Native implementation checks command only; no proven stage/axis echo.",
+    "dpiWriteRequest": "02 stage rawLo rawHi R G B axis",
+    "dpiWriteAxes": "0=both;1=X;2=Y. Preserve RGB and untouched axis.",
+    "dpiEncoding": {
+      "3395": "(raw+1)*50; official table50..32000 step50",
+      "3950": "(raw+1)*50; official table50..45000 step50"
+    },
+    "otherReads": {
+      "rate": "GET81, value body1; function0x449180",
+      "stages": "GET83, native copies body1..5; function0x44A390; web names body1=count/body2=active",
+      "identity": "GET8F, function0x449E00; model/sensor mapping in official WebHID readDps",
+      "online": "GET8E selector1, function0x449FA0, body6",
+      "profile": "GET86 index9; LE32 body2..5 in official WebHID readProfileIndex"
+    },
+    "readiness": "Primary missing DPI read statically recovered; independent pure codec and10 frozen-byte tests implemented. No runtime adapter registered.",
+    "limits": [
+      "No hardware capture",
+      "No native vendor program execution",
+      "No native virtual device run",
+      "No proven nonce/stage/axis reply echo"
+    ],
+    "featureFraming": {
+      "windowsHidDBuffer": "9 bytes: reportId9 +8-bytebody",
+      "webHidSendFeatureReport": "reportId9 argument plus8-bytebody, no reportId inside payload",
+      "webHidReceiveFeatureReport": "OS data may retain reportId. Codec accepts only8-bytebody or9-byte ID9-prefixed frame.",
+      "spec": "https://wicg.github.io/webhid/#dom-hiddevice-receivefeaturereport"
+    }
+  },
+  "zaopin": {
+    "packageVersion": "1.0.2.0_2026.06.17",
+    "dllExportCount": 258,
+    "functions": {
+      "UsbServer_ReadFalshData": "0x1000EE10",
+      "UsbServer_ReadCurrentDPI": "0x1000F9F0",
+      "UsbFinder_GetData": "0x1000DE30",
+      "UsbFinder_SetData": "0x1000DC90",
+      "checksum": "0x1000E540"
+    },
+    "facts": [
+      "ReadFalshData chunks EEPROM reads at most10 bytes; command8, address high/low, length optionallyOR80; currentDPI reads address4 length1.",
+      "Checksum byte complements against0x55.",
+      "driver_sensor.h contains sensor CPI conversion constants, not a complete USB protocol header.",
+      "Native feature buffer includes reportID8 plus16 body bytes; full transport/model binding still needs tracing."
+    ],
+    "readiness": "Static transport lead; insufficient model/firmware evidence to enlarge production support."
+  },
+  "darmoshark": {
+    "currentVersion": "1.8.3.1",
+    "models": [
+      {
+        "name": "M2",
+        "device_type": "221",
+        "device_attr": "Darmoshark-m2-4k",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0733",
+            "hid_interface": "VID_1915&PID_0733&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0733",
+            "hid_interface": "VID&021915_PID&0733"
+          }
+        ]
+      },
+      {
+        "name": "M3",
+        "device_type": "101",
+        "device_attr": "Darmoshark-m3",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "248A",
+            "pid": "FF12",
+            "hid_interface": "VID_248A&PID_FF12&MI_02"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "248A",
+            "pid": "FF30",
+            "hid_interface": "VID_248A&PID_FF30&MI_01"
+          },
+          {
+            "value": "4",
+            "desc": "2.4G TYPE-G",
+            "vid": "248A",
+            "pid": "FF31",
+            "hid_interface": "VID_248A&PID_FF31&MI_01"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "248A",
+            "pid": "FF12",
+            "hid_interface": "VID&02248A_PID&FF12"
+          }
+        ]
+      },
+      {
+        "name": "N3",
+        "device_type": "102",
+        "device_attr": "Darmoshark-n3",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "248A",
+            "pid": "FF10",
+            "hid_interface": "VID_248A&PID_FF10&MI_02"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "248A",
+            "pid": "FF30",
+            "hid_interface": "VID_248A&PID_FF30&MI_01"
+          },
+          {
+            "value": "4",
+            "desc": "2.4G TYPE-G",
+            "vid": "248A",
+            "pid": "FF31",
+            "hid_interface": "VID_248A&PID_FF31&MI_01"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "248A",
+            "pid": "FF10",
+            "hid_interface": "VID&02248A_PID&FF10"
+          }
+        ]
+      },
+      {
+        "name": "M3S",
+        "device_type": "103",
+        "device_attr": "Darmoshark-m3s",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "248A",
+            "pid": "FF18",
+            "hid_interface": "VID_248A&PID_FF18&MI_02"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "248A",
+            "pid": "FF30",
+            "hid_interface": "VID_248A&PID_FF30&MI_01"
+          },
+          {
+            "value": "4",
+            "desc": "2.4G TYPE-G",
+            "vid": "248A",
+            "pid": "FF31",
+            "hid_interface": "VID_248A&PID_FF31&MI_01"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "248A",
+            "pid": "FF18",
+            "hid_interface": "VID&02248A_PID&FF18"
+          }
+        ]
+      },
+      {
+        "name": "M3S PRO",
+        "device_type": "201",
+        "device_attr": "Darmoshark-m3spro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0722",
+            "hid_interface": "VID_1915&PID_0722&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0722",
+            "hid_interface": "VID&021915_PID&0722"
+          }
+        ]
+      },
+      {
+        "name": "M3 PRO",
+        "device_type": "202",
+        "device_attr": "Darmoshark-m3pro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "072D",
+            "hid_interface": "VID_1915&PID_072D&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "072D",
+            "hid_interface": "VID&021915_PID&072D"
+          }
+        ]
+      },
+      {
+        "name": "N5",
+        "device_type": "203",
+        "device_attr": "Darmoshark-n5",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0735",
+            "hid_interface": "VID_1915&PID_0735&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0735",
+            "hid_interface": "VID&021915_PID&0735"
+          }
+        ]
+      },
+      {
+        "name": "M3 Micro",
+        "device_type": "205",
+        "device_attr": "Darmoshark-m3micro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0738",
+            "hid_interface": "VID_1915&PID_0738&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0738",
+            "hid_interface": "VID&021915_PID&0738"
+          }
+        ]
+      },
+      {
+        "name": "M5",
+        "device_type": "206",
+        "device_attr": "Darmoshark-m5",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0737",
+            "hid_interface": "VID_1915&PID_0737&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0737",
+            "hid_interface": "VID&021915_PID&0737"
+          }
+        ]
+      },
+      {
+        "name": "M3 XS",
+        "device_type": "207",
+        "device_attr": "Darmoshark-m3xs",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0736",
+            "hid_interface": "VID_1915&PID_0736&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0736",
+            "hid_interface": "VID&021915_PID&0736"
+          }
+        ]
+      },
+      {
+        "name": "M3PRO MAX",
+        "device_type": "208",
+        "device_attr": "Darmoshark-m3max",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "073A",
+            "hid_interface": "VID_1915&PID_073A&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "073A",
+            "hid_interface": "VID&021915_PID&073A"
+          }
+        ]
+      },
+      {
+        "name": "M5 PRO",
+        "device_type": "209",
+        "device_attr": "Darmoshark-m5pro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "073D",
+            "hid_interface": "VID_1915&PID_073D&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "073D",
+            "hid_interface": "VID&021915_PID&073D"
+          }
+        ]
+      },
+      {
+        "name": "M3 XS PRO",
+        "device_type": "210",
+        "device_attr": "Darmoshark-m3xspro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "073C",
+            "hid_interface": "VID_1915&PID_073C&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "073C",
+            "hid_interface": "VID&021915_PID&073C"
+          }
+        ]
+      },
+      {
+        "name": "M2 PRO",
+        "device_type": "211",
+        "device_attr": "Darmoshark-m2pro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "073F",
+            "hid_interface": "VID_1915&PID_073F&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "073F",
+            "hid_interface": "VID&021915_PID&073F"
+          }
+        ]
+      },
+      {
+        "name": "M3 Micro PRO",
+        "device_type": "212",
+        "device_attr": "Darmoshark-m3micropro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "073E",
+            "hid_interface": "VID_1915&PID_073E&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0725&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "073E",
+            "hid_interface": "VID&021915_PID&073E"
+          }
+        ]
+      },
+      {
+        "name": "M3S MAX",
+        "device_type": "213",
+        "device_attr": "Darmoshark-m3smax",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "1915",
+            "pid": "0740",
+            "hid_interface": "VID_1915&PID_0740&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0725",
+            "hid_interface": "VID_1915&PID_0740&MI_03"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "1915",
+            "pid": "0723",
+            "hid_interface": "VID_1915&PID_0723&MI_03"
+          },
+          {
+            "value": "3",
+            "desc": "2.4G TYPE-A",
+            "vid": "1915",
+            "pid": "0734",
+            "hid_interface": "VID_1915&PID_0734&MI_03"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "1915",
+            "pid": "0740",
+            "hid_interface": "VID&021915_PID&0740"
+          }
+        ]
+      },
+      {
+        "name": "N3 Pro",
+        "device_type": "301",
+        "device_attr": "Darmoshark-n3pro",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "0BDA",
+            "pid": "FFF0",
+            "hid_interface": "VID_0BDA&PID_FFF0&MI_04"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "0BDA",
+            "pid": "FFE0",
+            "hid_interface": "VID_0BDA&PID_FFE0&MI_04"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "0BDA",
+            "pid": "FFF0",
+            "hid_interface": "VID&020BDA_PID&FFF0"
+          }
+        ]
+      },
+      {
+        "name": "M3 8K",
+        "device_type": "302",
+        "device_attr": "Darmoshark-m38k",
+        "modes": [
+          {
+            "value": "0",
+            "desc": "USB",
+            "vid": "0BDA",
+            "pid": "FFD5",
+            "hid_interface": "VID_0BDA&PID_FFD5&MI_04"
+          },
+          {
+            "value": "1",
+            "desc": "2.4G TYPE-C",
+            "vid": "0BDA",
+            "pid": "FFE0",
+            "hid_interface": "VID_0BDA&PID_FFE0&MI_04"
+          },
+          {
+            "value": "2",
+            "desc": "Bluetooth",
+            "vid": "0BDA",
+            "pid": "FFD5",
+            "hid_interface": "VID&020BDA_PID&FFD5"
+          }
+        ]
+      }
+    ],
+    "samePackageLinks": [
+      "M2_PRO_Daero_Driver.zip",
+      "M3_PRO_KIRAN_Driver.zip",
+      "M3XS_PRO_ghostCat_Driver.zip"
+    ],
+    "nativeOnlyRoutes": [
+      "248A:FF12 M3 / FF10 N3 / FF18 M3S; shared RXFF30/FF31",
+      "0BDA:FFF0 N3 Pro / FFD5 M3 8K; RXFFE0"
+    ],
+    "sourceCaveats": [
+      "Literal ampersands in config.xml escaped only for parsing",
+      "M3S MAX type-A row pid0725 has interface PID0740; do not infer its selector from that row"
+    ],
+    "readiness": "Native config confirms additional route candidates; different vendor/interface families require separate protocol validation before writes."
+  },
+  "implementation": {
+    "scope": "codecOnly",
+    "noRuntimeAdapterRegistered": true,
+    "chooserChanged": false,
+    "supportCountChanged": false,
+    "files": [
+      {
+        "path": "lib/protocols/incott-codec.ts",
+        "bytes": 7128,
+        "sha256": "2ae9861319986fa7488403ca82fc60cf20afbea6019ed38bcdcbeb8c33249a9a"
+      },
+      {
+        "path": "tests/hid-incott-codec.test.mjs",
+        "bytes": 10209,
+        "sha256": "497a4a5bd6b8f747f700e668e30ae5eddeeb9e60b4d2d706eca10f771330dc09"
+      }
+    ],
+    "validation": {
+      "testCommand": "node --test tests/hid-incott-codec.test.mjs",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "vectors": "Synthetic literal native buffers independently constructed from disassembly parameters, not captures and not generated with the production encoder."
+    }
+  }
+}

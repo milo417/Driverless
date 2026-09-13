@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-08",
+  "method": "offline static extraction; no vendor JavaScript, native executable, firmware, or HID execution",
+  "sources": {
+    "keychron-launcher.html": {
+      "url": "https://launcher.keychron.com/",
+      "bytes": 5087,
+      "sha256": "9f663b4bcbf0b71a9410ff7c7eb2c0305939ea446d42c5c0021705b906937829"
+    },
+    "keychron-main.js": {
+      "url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+      "bytes": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8"
+    },
+    "keychron-trackball-ui.js": {
+      "url": "https://launcher.keychron.com/468.1ad36a6c07bc7513.js",
+      "bytes": 49325,
+      "sha256": "c5098fdd3c850beba5c0f7bce8bb22ebc5681bf0edeada21871b0e62fb302dcf"
+    },
+    "keychron-nape-product-api.json": {
+      "url": "https://launcher.keychron.com/vapi/v2/product/875824192",
+      "bytes": 1744,
+      "sha256": "dcb2b621315a45131bc99f27174f1b56541c537b2fad0dd510a4a582a4926c1e"
+    },
+    "keychron-link-km-product-api.json": {
+      "url": "https://launcher.keychron.com/vapi/v2/product/875876390",
+      "bytes": 899,
+      "sha256": "3f26520d0e7ecb23ef0b82bd091831b2a64a2f37564dcf5b8cde2e5fa1c52662"
+    },
+    "keychron-link-km-type-c-product-api.json": {
+      "url": "https://launcher.keychron.com/vapi/v2/product/875876393",
+      "bytes": 850,
+      "sha256": "fe3685a156b85e4ec8189455b7311efa570f30861a226bad5f4bceed73b412b4"
+    },
+    "keychron-nape-device-v3.json": {
+      "url": "https://launcher.keychron.com/static/device/875824192/json/v3.json",
+      "bytes": 14798,
+      "sha256": "355bb18f742ce2c3e1da71acffeb09703affc81b78af072cd6613d7c5ea2f60c"
+    },
+    "keychron-nape-product.html": {
+      "url": "https://www.keychron.com/products/keychron-nape-pro-wireless-trackball-mouse",
+      "bytes": 1905755,
+      "sha256": "aa2d51d229899abf72a753fcd2e76eb6dd7f3d726c8bca642db30dc08f413f87"
+    },
+    "keychron-nape-guide.html": {
+      "url": "https://www.keychron.com/pages/keychron-nape-pro-quick-start-guide",
+      "bytes": 1640788,
+      "sha256": "71ce8a511c868beb6cd46ad4d458cabd587663770de5ad3401e323614834982a"
+    },
+    "atk-hub.html": {
+      "url": "https://hub.atk.store/",
+      "bytes": 1270,
+      "sha256": "75459f59949c8c06604310114695b6241920acdc1f00ddf6850f1042e2a8d67c"
+    },
+    "atk-current-index.js": {
+      "url": "https://hub.atk.store/assets/index-BE5kncBT.js",
+      "bytes": 3235097,
+      "sha256": "b52c43da2a40fb022c3ea39c3b0b71104538ca64668d779d09410213cadc902e",
+      "reviewStatus": "presence and hash rechecked; protocol contents not audited"
+    },
+    "atk-reviewed-3.2.24-index.js": {
+      "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js",
+      "bytes": 16366976,
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "reviewStatus": "previously protocol-audited source; remains pinned authority"
+    },
+    "vgn-hub.html": {
+      "url": "https://hub.vgnlab.com/",
+      "bytes": 765,
+      "sha256": "a61695f07d4c9afd133537e3d809db33649908c238ac3bcbfde189734a32f2cc"
+    },
+    "vgn-reviewed-index.js": {
+      "url": "https://hub.vgnlab.com/assets/index-LRMymwW9.js",
+      "bytes": 3115240,
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "reviewStatus": "current download is byte-identical to previously protocol-audited source"
+    }
+  },
+  "evidenceSpans": [
+    {
+      "source": "keychron-main.js",
+      "label": "serial and feature transceivers",
+      "start": 1963062,
+      "end": 1967350,
+      "bytes": 4288,
+      "sha256": "875312b380b7da501c94307cf642012e52d7ef378c2d0bade8d91f3ac9e9ab92",
+      "facts": [
+        "serial writes complete observably when queued",
+        "any input report advances the serial queue",
+        "serial retry interval is 1000 ms"
+      ]
+    },
+    {
+      "source": "keychron-main.js",
+      "label": "Nape layer commands",
+      "start": 1894028,
+      "end": 1895177,
+      "bytes": 1149,
+      "sha256": "f8abc4948795b77af4715df2fff756dc45a4fd4d57d09172da0544c3f9815a59"
+    },
+    {
+      "source": "keychron-main.js",
+      "label": "Nape orientation commands",
+      "start": 1899001,
+      "end": 1900625,
+      "bytes": 1624,
+      "sha256": "6154cd80c52ddfc8c51711da7b421222d7b824769d4bd1d5a0ab6091949c08af"
+    },
+    {
+      "source": "keychron-main.js",
+      "label": "Nape DPI and polling commands",
+      "start": 1910917,
+      "end": 1916176,
+      "bytes": 5259,
+      "sha256": "cbd7ee20a1459cd8858773856973d733dbaa0b56f48f8cb92eae74bf14e9b274",
+      "facts": [
+        "DPI GET/SET commands are A7/21, A7/22, A7/24, A7/23, A7/3C, and A7/3D",
+        "polling GET/SET commands are A7/0D and A7/0E",
+        "A7/23 and A7/0E subscribe only to action.write completion and have no command-specific reply subscription"
+      ]
+    },
+    {
+      "source": "keychron-main.js",
+      "label": "Nape firmware string and receiver B2 slots",
+      "start": 1918659,
+      "end": 1920852,
+      "bytes": 2193,
+      "sha256": "12ad407d6fabff910164bbaef0b29bff19b95ae619058f58c8c57017c5d5a204",
+      "facts": [
+        "A1 firmware parser joins all nonzero response bytes",
+        "B2 parses three little-endian VID/PID/status slots at offsets 2, 7, and 12"
+      ]
+    },
+    {
+      "source": "keychron-main.js",
+      "label": "Nape trackball class and open snapshot sequence",
+      "start": 1922153,
+      "end": 1930789,
+      "bytes": 8636,
+      "sha256": "b57ece7fa3fa59b18f6a0b51fb41908b0e59277c774c5e86cd3f0f6cb8a4a81a"
+    },
+    {
+      "source": "keychron-main.js",
+      "label": "WebHID filter, receiver resolution, category dispatch, and protocol detection",
+      "start": 3425457,
+      "end": 3435901,
+      "bytes": 10444,
+      "sha256": "ce889116735a3cd3fea915341581effa3ebaddd3b0cf6b16bb106bce36be951f",
+      "facts": [
+        "default request filter contains usage page 65376 and usage 97",
+        "receiver child identity is resolved before category dispatch",
+        "category Trackball dispatches to the trackball implementation"
+      ]
+    },
+    {
+      "source": "keychron-trackball-ui.js",
+      "label": "Nape trackball DPI and polling UI",
+      "start": 7535,
+      "end": 14030,
+      "bytes": 6495,
+      "sha256": "796ebafca4182e432af7394f9706466788cd36b0bf6ccdb5f652b83491b7b4c4",
+      "facts": [
+        "DPI range is 400 through 4000 with step 50",
+        "the UI presents five DPI stage choices",
+        "polling-rate SET passes the selected exponent for both transport fields"
+      ]
+    }
+  ],
+  "findings": {
+    "keychronNapePro": {
+      "directUsb": {
+        "vendorId": "0x3434",
+        "productId": "0x0440"
+      },
+      "receiverUsb": {
+        "vendorId": "0x3434",
+        "productId": "0xd026",
+        "requiredActiveChild": "0x3434:0x0440",
+        "requiredMatchingActiveSlotCount": 1
+      },
+      "protectedCollection": {
+        "usagePage": "0xff60",
+        "usage": "0x0061",
+        "reportId": 0,
+        "payloadBytes": 32
+      },
+      "category": {
+        "name": "trackball",
+        "type": 3
+      },
+      "firmwareIdentity": {
+        "command": "0xa1",
+        "admission": "nonempty printable protocol string on every full snapshot",
+        "latestApiMetadata": "1.3.0",
+        "latestApiUpdatedAt": "2026-08-31T09:29:34.000Z",
+        "exactVersionGate": false
+      },
+      "dpi": {
+        "min": 400,
+        "max": 4000,
+        "step": 50,
+        "uiStageCount": 5,
+        "getActiveCommand": [167, 33],
+        "setActiveCommand": [167, 34],
+        "getValueCommand": [167, 36],
+        "setValueCommand": [167, 35],
+        "getGearCountCommand": [167, 60]
+      },
+      "polling": {
+        "getCommand": [167, 13],
+        "setCommand": [167, 14],
+        "orderedBitRatesHz": [8000, 4000, 2000, 1000, 500, 250, 125],
+        "usbMaskOffset": 5,
+        "usbExponentOffset": 6,
+        "receiverMaskOffset": 10,
+        "receiverExponentOffset": 11
+      },
+      "writeVerification": {
+        "implementedSetters": ["active-dpi-stage", "stored-dpi-value", "polling-rate"],
+        "setHasOfficialReplySubscription": false,
+        "boundedSetCount": 1,
+        "independentFullGetSnapshotsAfterSet": 2,
+        "requiresExactNonTargetPreservation": true,
+        "requiresStableIdentity": true
+      }
+    },
+    "atk": {
+      "currentAssetChangedFromReviewedVersion": true,
+      "reviewedProtocolAuthority": "research/protocol-extraction/eeprom16/source-facts.json",
+      "newIdentitiesAdmitted": 0
+    },
+    "vgn": {
+      "currentAssetByteIdenticalToReviewedVersion": true,
+      "reviewedProtocolAuthority": "research/protocol-extraction/eeprom16/source-facts.json",
+      "newIdentitiesAdmitted": 0
+    }
+  },
+  "limitations": [
+    "No physical Keychron, ATK, or VGN device was available.",
+    "No vendor application, firmware image, or native executable was run.",
+    "The changed current ATK bundle was pinned but was not treated as a reviewed protocol source.",
+    "Synthetic tests cannot establish real-device operation or persistence across reconnect."
+  ]
+}

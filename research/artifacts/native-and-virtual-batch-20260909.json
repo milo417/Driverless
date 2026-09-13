@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "brands": [
+    "Incott",
+    "Zaopin",
+    "Darmoshark",
+    "AJAZZ",
+    "Attack Shark",
+    "Delux",
+    "Redragon",
+    "HyperX",
+    "Cooler Master",
+    "SteelSeries",
+    "Corsair",
+    "Turtle Beach"
+  ],
+  "counts": {
+    "brands": 12,
+    "newDownloadTransfers": 18,
+    "uniqueNewPackageHashes": 16,
+    "reusedPackages": 3,
+    "distinctPackagesPresent": 19,
+    "newRuntimeAdapters": 0
+  },
+  "lanes": [
+    {
+      "brands": [
+        "Incott",
+        "Zaopin",
+        "Darmoshark"
+      ],
+      "evidence": "research/artifacts/native-batch-incott-zaopin-darmo-20260909.json",
+      "report": "docs/reverse-engineering/native-batch-incott-zaopin-darmo-20260909.md"
+    },
+    {
+      "brands": [
+        "AJAZZ",
+        "Attack Shark",
+        "Delux",
+        "Redragon"
+      ],
+      "evidence": "research/artifacts/native-batch-ajazz-attackshark-delux-redragon-20260909.json",
+      "report": "docs/reverse-engineering/native-batch-ajazz-attackshark-delux-redragon-20260909.md"
+    },
+    {
+      "brands": [
+        "HyperX",
+        "Cooler Master",
+        "SteelSeries"
+      ],
+      "evidence": "research/artifacts/native-batch-hyperx-cm-steelseries-20260909.json",
+      "report": "docs/reverse-engineering/native-batch-hyperx-cm-steelseries-20260909.md"
+    },
+    {
+      "brands": [
+        "Corsair",
+        "Turtle Beach"
+      ],
+      "evidence": "research/artifacts/native-batch-corsair-turtlebeach-20260909.json",
+      "report": "docs/reverse-engineering/native-batch-corsair-turtlebeach-20260909.md"
+    }
+  ],
+  "packages": [
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "incott-latest-pc.zip",
+      "bytes": 2184197,
+      "sha256": "1483b599a149205f571c731bf3ac78a7e3259b0c48211334a19266cb689dfcf4",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-latest-pc.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "zaopin-wireless-1.0.2.0.exe",
+      "bytes": 35685678,
+      "sha256": "431f5b71a0f0ac4df0db098e4bd9ac750e6cfb4d4ba47c8c73060d731fef7fb6",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/zaopin-wireless-1.0.2.0.exe",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "zaopin-z1-1.1.exe",
+      "bytes": 1587992,
+      "sha256": "c6004ac7427290c12d496d2a6cd1eb4b23a1930784b904a956f623e728b25732",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/zaopin-z1-1.1.exe",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "darmoshark-m2-pro.zip",
+      "bytes": 6209938,
+      "sha256": "3c0d50a787105b101fe21be07bfddce8e8d7db9d88abf75694f97b1356b32393",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-m2-pro.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "darmoshark-m3-pro.zip",
+      "bytes": 6209938,
+      "sha256": "3c0d50a787105b101fe21be07bfddce8e8d7db9d88abf75694f97b1356b32393",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-m3-pro.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "darmoshark-m3xs-pro.zip",
+      "bytes": 6209938,
+      "sha256": "3c0d50a787105b101fe21be07bfddce8e8d7db9d88abf75694f97b1356b32393",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-m3xs-pro.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "darmoshark-n3.zip",
+      "bytes": 13530395,
+      "sha256": "68c53d4154ae603ac8f2596b927671dfb613564a6d1b37e1a390f1327410906d",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/darmoshark-n3.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "incott-zaopin-darmo",
+      "name": "incott-1.4.0.3.zip",
+      "bytes": 3294136,
+      "sha256": "b673fcbf7102c81ba66ded3400ed342aca4d6b52078917ee3cba1c7ee84bcc25",
+      "localPath": ".mouselab-local/native-batch-20260909/incott-zaopin-darmo/incott-1.4.0.3.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "attackshark-x3.zip",
+      "bytes": 3013913,
+      "sha256": "e7da2e8fa705ecaa0e8aede71daaa5e83984ea78c9fbbddbd5f65f917ec201dd",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/attackshark-x3.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "ajazz-aj159-aj159p-dual.zip",
+      "bytes": 6020626,
+      "sha256": "1cf903d533659963c187c66e28996150c47f749e1830f8216ed59f4642126123",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/ajazz-aj159-aj159p-dual.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "redragon-m995-pro.rar",
+      "bytes": 2553152,
+      "sha256": "e369389a35809e547da7613d68c6fbe8a7a9b67849dfdb1e03aa8f5d93195719",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/redragon-m995-pro.rar",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "redragon-m995-wired.rar",
+      "bytes": 11932607,
+      "sha256": "c68d856e97a096834f4d1a94946d41ef1a8a4b35aaf75af4fcce88720e36d7e8",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/redragon-m995-wired.rar",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "attackshark-x11-pro-v2.zip",
+      "bytes": 139666468,
+      "sha256": "22780bd0f759d6655cd1b53b463a65ac38c533b763b0cded99de2e5800d24ee3",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/attackshark-x11-pro-v2.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "delux-m900pro-8k.zip",
+      "bytes": 7272669,
+      "sha256": "28222be2dbd6ea9cf28c7dc751586e4ca600d1e5205c567c9f0f4765786950b0",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/delux-m900pro-8k.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "ajazz-attackshark-delux-redragon",
+      "name": "delux-m900se.zip",
+      "bytes": 4219845,
+      "sha256": "a43208518342894f724354e15995e2de8cb76624873ab6e4f0b3b74a138bca8b",
+      "localPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/native-batch-20260909/ajazz-attackshark-delux-redragon/delux-m900se.zip",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "hyperx-cm-steelseries",
+      "name": "hyperx-ngenuity-3.0.0.exe",
+      "bytes": 523288688,
+      "sha256": "b6f8187056e81cb8a7d5dacd493104e4b94b4feb06cd5bcb80fcd94c4c39d0c3",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/native/packages/hyperx-ngenuity-3.0.0.exe",
+      "acquisition": "reused"
+    },
+    {
+      "lane": "hyperx-cm-steelseries",
+      "name": "HyperX_NGENUITY_Installer_2.38.0.0.exe",
+      "bytes": 435177264,
+      "sha256": "19d5744a6781130f9354cf455c16959eef8756ff683ff56cbd48ce9e50cff804",
+      "localPath": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/HyperX_NGENUITY_Installer_2.38.0.0.exe",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "hyperx-cm-steelseries",
+      "name": "cooler-master-masterplus.zip",
+      "bytes": 366120507,
+      "sha256": "821bd692ba9446a1048c4b2f5a705c7280398da48b7faf7e72bca7d5f1767675",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/native/packages/cooler-master-masterplus.zip",
+      "acquisition": "reused"
+    },
+    {
+      "lane": "hyperx-cm-steelseries",
+      "name": "steelseries-gg.exe",
+      "bytes": 430429552,
+      "sha256": "a7c2865262a8f3237212d5edf2e4a7152127a82b56488805580ed6f759c97e53",
+      "localPath": ".mouselab-local/pipelines/eloshapes-20260907/native/packages/steelseries-gg.exe",
+      "acquisition": "reused"
+    },
+    {
+      "lane": "corsair-turtlebeach",
+      "name": "corsair-icue-installer.exe",
+      "bytes": 3392176,
+      "sha256": "7fc57cd8d658ef703e36c1d4eee3c27b21e66dc12cc240ae8840f1a50387a9fe",
+      "localPath": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/corsair-icue-installer.exe",
+      "acquisition": "new-download"
+    },
+    {
+      "lane": "corsair-turtlebeach",
+      "name": "turtlebeach-swarm2.zip",
+      "bytes": 86550080,
+      "sha256": "57596e773dcd1ac4e527fc3fe0cb54e8d0b89ecafa2468d02ce7a01279fcf6c1",
+      "localPath": ".mouselab-local/native-batch-20260909/asus-corsair-turtlebeach/turtlebeach-swarm2.zip",
+      "acquisition": "new-download"
+    }
+  ],
+  "claims": {
+    "nativeVendorProgramsExecuted": false,
+    "physicalHidAccessThisBatch": false,
+    "newHardwareValidation": false,
+    "incottNewCodeScope": "pure codec and frozen native-source vectors; no runtime registration",
+    "virtualWork": "docs/reverse-engineering/virtual-hid-conformance-20260909.md"
+  },
+  "findings": [
+    "Incott current native driver contains per-stage/per-axis DPI GET82 and SET02, missing from web UI usage.",
+    "Cooler Master MM710 native GET/SET and save sequences resolved using matching DLL/PDB.",
+    "AJAZZ native identity transaction disambiguates shared USB IDs.",
+    "Attack Shark packaged and current web clients disagree on profile reply layout; separate version fixtures required.",
+    "Darmoshark native catalog contains 18 models including legacy USB families absent from current web routes."
+  ],
+  "integrity": "All referenced package sizes checked; lane artifacts carry independently verified full SHA-256 and original download URLs.",
+  "validation": {
+    "status": "passed",
+    "virtualTests": {
+      "command": "npm run test:virtual-hid",
+      "passed": 75,
+      "failed": 0
+    },
+    "codecAndSessionRegression": {
+      "command": "node --test --test-concurrency=2 tests/hid-incott-codec.test.mjs tests/hid-scyrox.test.mjs",
+      "passed": 28,
+      "failed": 0,
+      "incottNewTests": 10,
+      "existingScyroxTests": 18
+    },
+    "staticChecks": [
+      "targeted ESLint on new modules, builder and tests",
+      "npm run check:types",
+      "node scripts/research/build-virtual-hid-hook.mjs --check",
+      "git diff --check"
+    ],
+    "officialBrowser": {
+      "client": "https://www.scyrox.net/",
+      "actions": 6,
+      "settingsWrites": 7,
+      "allSetBytesMatch": true,
+      "entireConfigMatches": true,
+      "clientErrors": 0,
+      "physicalHid": false,
+      "browserSpaceClosed": true,
+      "evidence": "research/artifacts/vendor-virtual-hid-scyrox-20260909.json"
+    },
+    "physicalCaptureReplay": {
+      "originalCaptures": 3,
+      "frames": 472,
+      "newPhysicalIo": false
+    },
+    "independentReviews": [
+      "Sensor-specific 3950/3955 range finding fixed and rechecked",
+      "Capture replay falsy listener exception finding fixed and independently verified"
+    ],
+    "files": [
+      {
+        "path": "scripts/research/virtual-hid/scyrox-device.mjs",
+        "sha256": "683b846327e5fc841676b11e4be1669990361589ea8bebc8cf0b0f31bd079cb0"
+      },
+      {
+        "path": "scripts/research/virtual-hid/capture-replay.mjs",
+        "sha256": "268e2e81b8fb98410d82a44bc2085c2872051b2b0e1474696a5598312bc32fd3"
+      },
+      {
+        "path": "scripts/research/build-virtual-hid-hook.mjs",
+        "sha256": "880c37becbbb5455f2a70c34449ebe6d70bb5219d2bd85f172248592d7b3c043"
+      },
+      {
+        "path": "public/research/scyrox-virtual-hid.js",
+        "sha256": "ac7ab1c020a4c27e29ac1e13457d7586164aab52e515a784d36a6b53d9530d94"
+      },
+      {
+        "path": "lib/protocols/incott-codec.ts",
+        "sha256": "2ae9861319986fa7488403ca82fc60cf20afbea6019ed38bcdcbeb8c33249a9a"
+      },
+      {
+        "path": "tests/virtual-hid-scyrox.test.mjs",
+        "sha256": "67c9c9276541e395af4988dd9ce855e03f8bf86d731f8cf80061a68e4dfad990"
+      },
+      {
+        "path": "tests/virtual-hid-capture-replay.test.mjs",
+        "sha256": "ef0e9199e3bfe3854b6c9cc208d7d91c95ed89f55dc4839ca4a0b4bad2c199c4"
+      },
+      {
+        "path": "tests/vendor-virtual-hid-scyrox.test.mjs",
+        "sha256": "8797ad460e70fb98f36d4e7192b372192df452c9e11caaaa48f310399bc6964e"
+      },
+      {
+        "path": "tests/hid-incott-codec.test.mjs",
+        "sha256": "497a4a5bd6b8f747f700e668e30ae5eddeeb9e60b4d2d706eca10f771330dc09"
+      }
+    ]
+  },
+  "report": "docs/reverse-engineering/native-and-virtual-batch-20260909.md"
+}

@@ -1,0 +1,882 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-08",
+  "selection": "Six previously unacquired pipeline brands: top unacquired Razer/Zowie/Rapoo/EWEADN, user-owned Akko, and VAXEE with official configuration web app. Not an exhaustive mainstream definition.",
+  "queueSha256": "4612eef5eaa8d7d5e0a7327cb0c99322b16f9e524004858fda79ddbff33e5fa5",
+  "queueHashScope": "Original ignored full queue bytes; requires that original artifact to independently verify.",
+  "queueSnapshot": {
+    "path": "research/protocol-extraction/sources/brand-queue-snapshot.json",
+    "sha256": "3390ffa33e4c1ed422443a66974be640f4179404c7ad6999608c05643ca2e90f",
+    "scope": "Tracked four-field projection sufficient to reproduce matrix brand selection and counts; not a reconstruction of the original queue bytes."
+  },
+  "selectedBrands": [
+    {
+      "brand": "Akko",
+      "catalogModelCount": 15,
+      "pipelineStage": "official-driver-search-pending",
+      "existingEvidenceOutsidePipeline": [],
+      "newDownloadedFiles": 25,
+      "newWebFiles": 23,
+      "failedOrRejectedReferences": 20,
+      "deferredReferences": 0,
+      "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation.",
+      "hardwareVerified": false,
+      "runtimeAdaptersEnabled": 0
+    },
+    {
+      "brand": "Rapoo",
+      "catalogModelCount": 42,
+      "pipelineStage": "official-driver-search-pending",
+      "existingEvidenceOutsidePipeline": [],
+      "newDownloadedFiles": 125,
+      "newWebFiles": 124,
+      "failedOrRejectedReferences": 124,
+      "deferredReferences": 0,
+      "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation.",
+      "hardwareVerified": false,
+      "runtimeAdaptersEnabled": 0
+    },
+    {
+      "brand": "EWEADN",
+      "catalogModelCount": 40,
+      "pipelineStage": "official-driver-search-pending",
+      "existingEvidenceOutsidePipeline": [],
+      "newDownloadedFiles": 89,
+      "newWebFiles": 88,
+      "failedOrRejectedReferences": 21,
+      "deferredReferences": 18,
+      "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation.",
+      "hardwareVerified": false,
+      "runtimeAdaptersEnabled": 0
+    },
+    {
+      "brand": "VAXEE",
+      "catalogModelCount": 20,
+      "pipelineStage": "official-driver-search-pending",
+      "existingEvidenceOutsidePipeline": [],
+      "newDownloadedFiles": 0,
+      "newWebFiles": 0,
+      "failedOrRejectedReferences": 3,
+      "deferredReferences": 0,
+      "outcome": "Official web route located but direct download blocked or unsuccessful; no web payload acquired.",
+      "hardwareVerified": false,
+      "runtimeAdaptersEnabled": 0
+    },
+    {
+      "brand": "Razer",
+      "catalogModelCount": 63,
+      "pipelineStage": "official-driver-search-pending",
+      "existingEvidenceOutsidePipeline": [
+        "research/artifacts/razer.json",
+        "docs/reverse-engineering/razer.md"
+      ],
+      "newDownloadedFiles": 61,
+      "newWebFiles": 60,
+      "failedOrRejectedReferences": 1,
+      "deferredReferences": 0,
+      "outcome": "Official web sources acquired; inspect failed/deferred references before claiming a complete graph. No hardware validation.",
+      "hardwareVerified": false,
+      "runtimeAdaptersEnabled": 0
+    },
+    {
+      "brand": "Zowie",
+      "catalogModelCount": 43,
+      "pipelineStage": "official-driver-search-pending",
+      "existingEvidenceOutsidePipeline": [],
+      "newDownloadedFiles": 2,
+      "newWebFiles": 0,
+      "failedOrRejectedReferences": 0,
+      "deferredReferences": 0,
+      "outcome": "Official pages describe bottom-button settings and OS HID driver; no configuration software acquired. This is not proof of absence for every model.",
+      "hardwareVerified": false,
+      "runtimeAdaptersEnabled": 0
+    }
+  ],
+  "otherUnacquiredBrandsNotSearchedThisPass": [
+    {
+      "brand": "PMM",
+      "catalogModelCount": 31,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Bloody",
+      "catalogModelCount": 20,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Kysona",
+      "catalogModelCount": 20,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "AULA",
+      "catalogModelCount": 19,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Dareu",
+      "catalogModelCount": 17,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Fantech",
+      "catalogModelCount": 16,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Orbital",
+      "catalogModelCount": 16,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "ROCCAT",
+      "catalogModelCount": 16,
+      "previousStage": "historical-route-needs-refresh"
+    },
+    {
+      "brand": "VortexSeries",
+      "catalogModelCount": 16,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Incott",
+      "catalogModelCount": 15,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "RAWM",
+      "catalogModelCount": 15,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Ardor Gaming",
+      "catalogModelCount": 14,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Pwnage",
+      "catalogModelCount": 14,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Flickshot",
+      "catalogModelCount": 13,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Dream Machines",
+      "catalogModelCount": 12,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Hator",
+      "catalogModelCount": 11,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "ThundeRobot",
+      "catalogModelCount": 11,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Ausdom",
+      "catalogModelCount": 10,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Press Play",
+      "catalogModelCount": 10,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Turtle Beach",
+      "catalogModelCount": 10,
+      "previousStage": "historical-route-needs-refresh"
+    },
+    {
+      "brand": "Valkyrie",
+      "catalogModelCount": 10,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Xinmeng",
+      "catalogModelCount": 10,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Cherry Xtrfy",
+      "catalogModelCount": 9,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "RAKK",
+      "catalogModelCount": 9,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Mionix",
+      "catalogModelCount": 8,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Noir",
+      "catalogModelCount": 8,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Xtrfy",
+      "catalogModelCount": 8,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "ELECOM",
+      "catalogModelCount": 7,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Epomaker",
+      "catalogModelCount": 7,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Metaphyuni",
+      "catalogModelCount": 7,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Microsoft",
+      "catalogModelCount": 7,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Kreo",
+      "catalogModelCount": 6,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "MACHENIKE",
+      "catalogModelCount": 6,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Monka",
+      "catalogModelCount": 6,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "SOLAKAKA",
+      "catalogModelCount": 6,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Vancer",
+      "catalogModelCount": 6,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Alienware",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Dark Project",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "GravaStar",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "JamesDonkey",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Lenovo",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "RK Royal Kludge",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Swiftpoint",
+      "catalogModelCount": 5,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "CC",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Edifier",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "EVGA",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "HaunterWell",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "IROK",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Ironcat",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Madlions",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "MAMBASNAKE",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "NZXT",
+      "catalogModelCount": 4,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "A4Tech",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Aigo",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "cOoLm0Dz",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Cybeart",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Gamesense",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "GITOPER",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "IFYOO",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "INPHIC",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "IPI",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "IXILAB",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "LunaFury",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Motospeed",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Nixeus",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "PHYLINA",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Rampage",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Tecware",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Teevolution",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "UluGames",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Xiaomi",
+      "catalogModelCount": 3,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Angry Miao",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "ARYE",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Atompalm",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "be quiet!",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Chilkey",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "CROCIRIS",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Ducky",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Flick",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Fnatic",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Freewolf",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "GANSS",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Imecoo",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Lofree",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "LORGAR",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Mountain",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "MSI",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Nitrite Labs",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Nyfter",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Ragnok",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "The G-Lab",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "TMKB",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Wraith",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "YUNZII",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Zaunkoenig",
+      "catalogModelCount": 2,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "8BitDo",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "ABKO",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Acer",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "AIM1",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Amazon",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "ANTGAMER",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Apple",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Aqirys",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Arbiter Studio",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Chaos",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Cherry",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "COMMATECH",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "CRDRAKO",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "CryoMods",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Dornfinger",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Drevo",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "EXX",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Fallen",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Fiberaim",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "FineMax",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Higround",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Hitscan",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "HK Gaming",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "HUO JI",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "INZONE",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Irocks",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "IYX",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "KlasseGear",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Lethal Gaming Gear",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "LTC",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "MelGeek",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Midnight Thread",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Mighty Mouse",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "MLOONG",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Nintendo",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "NovelKeys",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "OYREIN",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "PALMLAB",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Pichau",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Precision GG",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Project W",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "PureTrak",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Realforce",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "REDMAGIC",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Rexus",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Santali",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "SPC Gear",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Sprime",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "strayfe",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "SyLical",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Teamwolf",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "TenTen",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "UNIUS",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Vaidemi",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "VARO",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "XBAB",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Xenics",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "XIBERIA",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Xinshuntian",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "xtro",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "Xyder",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    },
+    {
+      "brand": "zeromouse",
+      "catalogModelCount": 1,
+      "previousStage": "official-driver-search-pending"
+    }
+  ]
+}

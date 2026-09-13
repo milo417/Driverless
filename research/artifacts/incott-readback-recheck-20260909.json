@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-09T22:19:45.174197+00:00",
+  "brand": "Incott",
+  "scope": "Follow-up of unresolved device-backed DPI readback",
+  "runtimeAdded": false,
+  "sources": [
+    {
+      "url": "https://incott.net/mouse/js/chunk-v1013.js",
+      "sha256": "80acfa3e286b69b414d42721d39fd67713a83b2be0dc9aab32bc4afb69db478d",
+      "localPath": ".mouselab-local/eloshapes-other-brands-20260909/incott-chunk.js"
+    },
+    {
+      "repository": "https://github.com/OmarK6/Incott-Manager",
+      "commit": "2ec77a19b90ad60273c433ed2b4444335fc2d537",
+      "files": [
+        {
+          "path": "device.go",
+          "sha256": "a259417e567fc81b6e45ac38002f737a4289ae8da58a83399506790b2e2bfb50"
+        },
+        {
+          "path": "device_test.go",
+          "sha256": "73d2198c04dd62e49357a7977c7efa4d3a83a81b54b0929a3849c88fc3829e2a"
+        },
+        {
+          "path": "README.md",
+          "sha256": "8f8e6cbbc01d9c7c35904c221102d6bafa4e5dd99cfda7908dbb040c7f1fb6a2"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "confirmed-source-behavior",
+      "fact": "Official readDif GET83 returns active stage and count; no numeric X/Y DPI-table GET found in inspected CBAccess."
+    },
+    {
+      "kind": "confirmed-source-behavior",
+      "fact": "Community parseStatus extracts the upper nibble of status byte2 as a stage index, then presets() maps it to hardcoded 400/800/1600/2400/3200/6400 values."
+    },
+    {
+      "kind": "confirmed-source-behavior",
+      "fact": "Community applyDPI sends command03 count6 selectedIndex, changing active stage rather than actual CPI table."
+    },
+    {
+      "kind": "limitation",
+      "fact": "A user-customized stage value cannot be independently recovered from that hardcoded stage mapping."
+    },
+    {
+      "kind": "new-lead",
+      "fact": "Community source has correlated reads for debounce85/01, sensor84, angle84/03, ripple84/02, receiverLED88 and sleep85/03; complete model/profile applicability and exact framing still need corroboration."
+    },
+    {
+      "kind": "limitation",
+      "fact": "GET89 response may be status data rather than ordinary command echo, while official readData/readInfo use inconsistent indices; no new captured hardware reply was obtained."
+    }
+  ],
+  "nextAction": "Recover numeric DPI configuration GET and precise response framing before enabling full DPI edits. Preserve known write commands only as source facts.",
+  "hardwareOpened": false,
+  "vendorProgramExecuted": false
+}

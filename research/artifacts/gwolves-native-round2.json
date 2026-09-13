@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "vendor": "G-Wolves",
+  "researchedAt": "2026-09-08",
+  "scope": "Official 2024 Windows driver 1.0.20.07; limited static follow-up for current receiver ambiguity.",
+  "source": {
+    "file": "G-Wolves_Software_V1.0.20.07( Date 03-20-2024 ).exe",
+    "bytes": 7035392,
+    "sha256": "661c2d2f1ceb16ae343091bf53447b516533c05fa72d9f4a62f3f2670ff7c477",
+    "format": "PE32 mixed native/C++ CLI assembly, .NET Framework 4.5",
+    "redistributed": false
+  },
+  "download": {
+    "path": "gwolves-native.zip",
+    "url": "https://cdn.shopify.com/s/files/1/0540/7981/5877/files/Driver_Software20240320.zip?v=1710937698",
+    "finalUrl": "https://cdn.shopify.com/s/files/1/0540/7981/5877/files/Driver_Software20240320.zip?v=1710937698",
+    "contentType": "application/zip",
+    "bytes": 6338464,
+    "sha256": "c7228ad56e568a3bd6c1a3b02abbddddcea7dc676f237fe026475d15f8491f85"
+  },
+  "hardwareVerified": false,
+  "runtimeAdapterAdded": false,
+  "method": "Static PE field-RVA reads and independently parsed dnfile/dncil method bodies. monodis produced a partial IL listing before failing on a compiler-generated native type; evidence methods were separately decoded and hash-verified. No assembly load, vendor execution or physical HID access.",
+  "methods": [
+    {
+      "name": "hts_init2",
+      "token": "0x6000002",
+      "rva": "0x8440",
+      "fileOffset": 30784,
+      "bodyBytes": 165,
+      "sha256": "f70ae773ff992e9cb7c5f91fdcf71b9f30e8386624e4f66ac08838f71f9c9b8b",
+      "instructions": 89
+    },
+    {
+      "name": "hts_init",
+      "token": "0x6000003",
+      "rva": "0x84ec",
+      "fileOffset": 30956,
+      "bodyBytes": 960,
+      "sha256": "636e88c030c305d6f3cf653f39e7dc0fa87e7420699b595f821e3d7dfb2901e9",
+      "instructions": 392
+    },
+    {
+      "name": "hts_init_WW",
+      "token": "0x6000005",
+      "rva": "0x890c",
+      "fileOffset": 32012,
+      "bodyBytes": 583,
+      "sha256": "c8ed3c6342d8a5550ae7e3aa4dd3c497d3491ae9d3365ae2e400ef8d09d726a0",
+      "instructions": 318
+    },
+    {
+      "name": "hts_send_cmd_WL",
+      "token": "0x6000007",
+      "rva": "0x8b74",
+      "fileOffset": 32628,
+      "bodyBytes": 106,
+      "sha256": "c3b37756e9410faca4d0269dbf964e266483a56dc6dcb8f40a58b9bbb48e8b73",
+      "instructions": 38
+    },
+    {
+      "name": "hts_send_cmd",
+      "token": "0x6000008",
+      "rva": "0x8be4",
+      "fileOffset": 32740,
+      "bodyBytes": 75,
+      "sha256": "03ba099ae68180e06abdc2027d98d21c90e043d7629552fdb77b6e9affb70341",
+      "instructions": 28
+    },
+    {
+      "name": "hts_set_get_polling",
+      "token": "0x600000a",
+      "rva": "0x8c80",
+      "fileOffset": 32896,
+      "bodyBytes": 97,
+      "sha256": "2a8e58c41c9d179406de3100e4c6ad389ab7817aba4f02c64de23f19fe6a6b08",
+      "instructions": 53
+    },
+    {
+      "name": "hts_set_get_version",
+      "token": "0x600000d",
+      "rva": "0x8d84",
+      "fileOffset": 33156,
+      "bodyBytes": 107,
+      "sha256": "3798dd3d9baa99354cf1c567b4bdc5461499af95aad8a6eed6a299d8f3b329f6",
+      "instructions": 63
+    },
+    {
+      "name": "hts_set_get_dpis_colors_O",
+      "token": "0x600000e",
+      "rva": "0x8df8",
+      "fileOffset": 33272,
+      "bodyBytes": 400,
+      "sha256": "420a839d488346c113fb3b12e58f42eebe5d206c243c74b4b3a635d5e2340d02",
+      "instructions": 254
+    },
+    {
+      "name": "hts_set_get_dpis_colors",
+      "token": "0x600000f",
+      "rva": "0x8f90",
+      "fileOffset": 33680,
+      "bodyBytes": 512,
+      "sha256": "4d487a98f9fb54ff49366798fdfd9597803498cdaed3077566cc2289429fe62c",
+      "instructions": 322
+    },
+    {
+      "name": "check_Version_Old_New",
+      "token": "0x60001a8",
+      "rva": "0x11dc4",
+      "fileOffset": 70084,
+      "bodyBytes": 1350,
+      "sha256": "0d27eab025f00ccd2b0dec67e4d6d22568e91824b2cd7e749cd5dc912f2c6dd7",
+      "instructions": 415
+    }
+  ],
+  "dataSpans": [
+    {
+      "id": "wired-pids",
+      "rva": "0x69e000",
+      "fileOffset": 6929920,
+      "bytes": 60,
+      "sha256": "9d4fe218d82a1e01fef40e5612b22c0a6b1b6a6e56301c94464d7a424a00d61a",
+      "hex": "047208540454045808580859045708570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "wireless-pids",
+      "rva": "0x69e03c",
+      "fileOffset": 6929980,
+      "bytes": 60,
+      "sha256": "cc2e52d7ca7150f9f7568a2ad1fe6fa80f879c42df4c7178f1c4d315c71b9e13",
+      "hex": "037207540354035807580759035707570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "version-template",
+      "rva": "0x3d2d8",
+      "fileOffset": 244952,
+      "bytes": 65,
+      "sha256": "99d77b9d9d701a195055218b79b03858f7c9ffd99d6c14d85b6549cf749d4cf1",
+      "hex": "0000048100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "polling-template",
+      "rva": "0x3d320",
+      "fileOffset": 245024,
+      "bytes": 65,
+      "sha256": "f623627333e841d8597509a24e7fa73cbe81ea763902b442645240b8db8bce92",
+      "hex": "0000020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "dpi-colors-template",
+      "rva": "0x3d368",
+      "fileOffset": 245096,
+      "bytes": 65,
+      "sha256": "2a3c5f1c71edd17274b86f9470efc5a1568268f117753c10894a70d693bebfc3",
+      "hex": "0000390300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "old-dpi-colors-template",
+      "rva": "0x3d3b0",
+      "fileOffset": 245168,
+      "bytes": 65,
+      "sha256": "76a217ef928ffdb4ab13a27fef72ef18909f983e9cad203b72b6a27cb799fdfb",
+      "hex": "00002b0300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "findings": [
+    {
+      "id": "different-generation",
+      "interpretation": "This package uses native 65-byte Feature reports with report ID zero. It cannot establish the current mouse.fit report8/16-byte checksum protocol or shared receiver 3854 identity. Neither 3854 nor 5618 appears in the examined product tables."
+    },
+    {
+      "id": "identity-tables",
+      "vendorId": "0x33e4",
+      "wiredPids": [
+        "0x7204",
+        "0x5408",
+        "0x5404",
+        "0x5804",
+        "0x5808",
+        "0x5908",
+        "0x5704",
+        "0x5708"
+      ],
+      "wirelessPids": [
+        "0x7203",
+        "0x5407",
+        "0x5403",
+        "0x5803",
+        "0x5807",
+        "0x5907",
+        "0x5703",
+        "0x5707"
+      ],
+      "enumeration": "hts_init2 loops over the first eight entries; hts_init also enumerates legacy PIDs 0012 and 0014. hts_init selects a path containing mi_02; no physical usage-page descriptor established.",
+      "evidence": [
+        "wired-pids",
+        "wireless-pids",
+        "hts_init2",
+        "hts_init"
+      ]
+    },
+    {
+      "id": "transport",
+      "nativeBytes": 65,
+      "statusNativeOffset": 1,
+      "successStatus": "0xa1",
+      "wiredDelay": "60 ms before send and 60 ms before receive",
+      "wirelessDelay": "100 ms after send and 50 ms after receive",
+      "limitations": "Only result unequal to -1 and A1 status tested; command/address freshness not fully validated. Native Wait_Flag spin lock is unbounded. Do not copy these behaviors into a runtime session.",
+      "evidence": [
+        "hts_send_cmd",
+        "hts_send_cmd_WL"
+      ]
+    },
+    {
+      "id": "version-model-query",
+      "nativePrefix": [
+        0,
+        0,
+        4,
+        129,
+        0
+      ],
+      "routeNativeOffset": 4,
+      "responseNativeOffsets": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "identity": "check_Version_Old_New combines response native bytes9 and 10 as a big-endian model identity and branches on older paired wired/wireless PIDs; does not prove identity for newer 3854 receiver.",
+      "evidence": [
+        "version-template",
+        "hts_set_get_version",
+        "check_Version_Old_New"
+      ]
+    },
+    {
+      "id": "polling",
+      "nativeSetPrefix": [
+        0,
+        0,
+        2,
+        2,
+        0
+      ],
+      "getCommandNativeOffset": 3,
+      "getCommand": 130,
+      "valueNativeOffset": 5,
+      "routeNativeOffset": 4,
+      "interpretation": "GET flag adds 80 to native command byte3; SET writes data at native 5; method returns native 5 after successful Feature exchange. Polling numeric mapping not audited here.",
+      "evidence": [
+        "polling-template",
+        "hts_set_get_polling"
+      ]
+    },
+    {
+      "id": "dpi-colors",
+      "nativeSetPrefix": [
+        0,
+        0,
+        57,
+        3,
+        0
+      ],
+      "getCommand": 131,
+      "routeNativeOffset": 4,
+      "metadataNativeOffsets": [
+        5,
+        6
+      ],
+      "stageCount": 7,
+      "stageNativeOffset": 7,
+      "stageStride": 7,
+      "stageLayout": [
+        "X-high",
+        "X-low",
+        "Y-high",
+        "Y-low",
+        "R",
+        "G",
+        "B"
+      ],
+      "interpretation": "Current old-driver variant encodes seven records of two big-endian 16-bit values and RGB, unlike mouse.fit four-byte checksum records. Old _O variant has 43-byte command length and a different record layout. Field scaling and exact metadata meaning require UI/firmware follow-up.",
+      "evidence": [
+        "dpi-colors-template",
+        "old-dpi-colors-template",
+        "hts_set_get_dpis_colors",
+        "hts_set_get_dpis_colors_O"
+      ]
+    }
+  ],
+  "recommendation": "Do not use this package to promote runtime support or sensor/model identity for 33e4:3854 or 33e4:5618. Preserve it as evidence for an independent legacy protocol family; require current generation official driver or live packet/model identity evidence.",
+  "verification": {
+    "script": "scripts/check-gwolves-native-evidence.py",
+    "dependencies": [
+      "dnfile==0.18.0",
+      "dncil==1.0.2",
+      "pefile==2024.8.26"
+    ],
+    "manufacturerCodeExecuted": false,
+    "physicalHidAccessed": false
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "vendor": "Endgame Gear and Glorious",
+  "researchedAt": "2026-09-07",
+  "method": "Static archive extraction, PE import/export analysis, native disassembly and managed IL inspection. No manufacturer executable or HID command executed.",
+  "hardwareVerified": false,
+  "runtimeWriteEnabled": false,
+  "sources": [
+    "https://endgamegear.com/pages/op1-8k-downloads",
+    "https://endgamegear.com/pages/xm2we-downloads",
+    "https://endgamegear.com/pages/xm2-8k-v2-downloads",
+    "https://www.gloriousgaming.com/pages/software",
+    "https://www.gloriousgaming.com/pages/legacy-software",
+    "https://github.com/EndgameGear/OP1-8k/releases"
+  ],
+  "artifacts": [
+    {
+      "file": "GloriousPairingUtility.zip",
+      "url": "https://downloads.gloriousgamingservices.com/download/GloriousPairingUtility.zip",
+      "downloaded": true,
+      "bytes": 2932708,
+      "sha256": "c10ca5e98810439eeef2fb6e87cd653e6cae09a19561b7d6f95901aeb440c9f1",
+      "redistributed": false
+    },
+    {
+      "file": "GloriousPairingUtilityV3.0.0.7.exe",
+      "container": "GloriousPairingUtility.zip",
+      "downloaded": true,
+      "bytes": 2994408,
+      "sha256": "4a1bafb07e4a72448970dffdb5c321839079a393645217119d34588e8eb475cb",
+      "format": "PE32 7z SFX",
+      "embeddedArchiveOffset": 128716,
+      "certificateTableBytes": 10736,
+      "signatureVerified": false,
+      "redistributed": false
+    },
+    {
+      "file": "GloriousPairingUtility.exe",
+      "container": "GloriousPairingUtilityV3.0.0.7.exe",
+      "downloaded": true,
+      "bytes": 3585008,
+      "sha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+      "format": "PE32 .NET assembly with Costura HidSharp resource",
+      "version": "3.0.0.7",
+      "signatureVerified": false,
+      "redistributed": false
+    },
+    {
+      "file": "Config.ini",
+      "container": "GloriousPairingUtilityV3.0.0.7.exe",
+      "downloaded": true,
+      "bytes": 1685,
+      "sha256": "2559042a556cea7dc586ba847e6111b135610ec02063fd07872e4371fc6de91e",
+      "redistributed": false
+    },
+    {
+      "file": "Endgame_Gear_OP1_8k_Configuration_Tool_V1.12.exe",
+      "url": "https://img.endgamegear.com/downloads/Endgame_Gear_OP1_8k_Configuration_Tool_V1.12.exe",
+      "downloaded": true,
+      "bytes": 2146304,
+      "sha256": "128478d3df9fba11971972aa8beeb8a80592dc31da04546feca6138737127069",
+      "format": "Native PE32 with MFC and hidapi exports",
+      "fileVersion": "1.1.2.0",
+      "certificateTableBytes": 0,
+      "redistributed": false
+    },
+    {
+      "file": "XM2we_Configuration_Software_Setup_v1.0.exe",
+      "url": "https://img.endgamegear.com/products/xm2we/downloads/XM2we_Configuration_Software_Setup_v1.0.exe",
+      "downloaded": true,
+      "bytes": 1976291,
+      "sha256": "3c0fdd3e6b7e567889fe3bb94ab90e58db387f4a02affb27fdb60bf6666a313c",
+      "format": "Inno Setup PE32 installer",
+      "payloadUnpacked": false,
+      "redistributed": false
+    },
+    {
+      "file": "Endgame_Gear_XM2_8k_v2_Configuration_Tool_v1.07.zip",
+      "url": "https://img.endgamegear.com/downloads/Endgame_Gear_XM2_8k_v2_Configuration_Tool_v1.07.zip",
+      "downloaded": true,
+      "bytes": 822211,
+      "sha256": "2d15d5861abc9d67d8383ee57055765ff1925eb9121faca063feb4e6f9ca2320",
+      "redistributed": false
+    },
+    {
+      "file": "Endgame Gear XM2 8k v2 Configuration Tool v1.07.exe",
+      "container": "Endgame_Gear_XM2_8k_v2_Configuration_Tool_v1.07.zip",
+      "downloaded": true,
+      "bytes": 1836032,
+      "sha256": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195",
+      "format": "Native PE32 with MFC and hidapi exports",
+      "fileVersion": "1.0.7.0",
+      "certificateTableBytes": 0,
+      "redistributed": false
+    },
+    {
+      "file": "GloriousCORE_2.1.20_Setup.zip",
+      "url": "https://gloriouscore.nyc3.digitaloceanspaces.com/CORE2/app/GloriousCORE_2.1.20_Setup.zip",
+      "downloaded": false,
+      "status": "size-limit-exceeded",
+      "advertisedBytes": 392641082,
+      "limitBytes": 180000000,
+      "sha256": null,
+      "reason": "Transfer was stopped and not persisted when it exceeded the research download cap.",
+      "redistributed": false
+    }
+  ],
+  "glorious": {
+    "identificationEvidence": "Extracted Config.ini from the official pairing utility, independently checked against named .NET methods.",
+    "vendorId": 9610,
+    "modelPairs": [
+      {
+        "model": "Model O Wireless",
+        "mouseProductId": 8209,
+        "receiverProductId": 8226,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model O- Wireless",
+        "mouseProductId": 8211,
+        "receiverProductId": 8228,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model D Wireless",
+        "mouseProductId": 8210,
+        "receiverProductId": 8227,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model D- Wireless",
+        "mouseProductId": 8212,
+        "receiverProductId": 8229,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model O PRO Wireless",
+        "mouseProductId": 8213,
+        "receiverProductId": 8231,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model D PRO Wireless",
+        "mouseProductId": 8215,
+        "receiverProductId": 8233,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Series One PRO Wireless",
+        "mouseProductId": 8216,
+        "receiverProductId": 8241,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model O2 PRO 1K Wireless",
+        "mouseProductId": 8217,
+        "receiverProductId": 8243,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model O2 PRO 4K8K Wireless",
+        "mouseProductId": 8219,
+        "receiverProductId": 8245,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model D2 PRO 1K Wireless",
+        "mouseProductId": 8218,
+        "receiverProductId": 8244,
+        "hardwareVerified": false
+      },
+      {
+        "model": "Model D2 PRO 4K8K Wireless",
+        "mouseProductId": 8220,
+        "receiverProductId": 8246,
+        "hardwareVerified": false
+      }
+    ],
+    "goldenReceivers": [
+      {
+        "productId": 8230,
+        "models": [
+          "Model O Wireless",
+          "Model O- Wireless",
+          "Model D Wireless",
+          "Model D- Wireless"
+        ]
+      },
+      {
+        "productId": 8242,
+        "models": [
+          "Model O PRO Wireless",
+          "Model D PRO Wireless",
+          "Series One PRO Wireless"
+        ]
+      },
+      {
+        "productId": 8247,
+        "models": [
+          "Model O2 PRO 1K Wireless",
+          "Model D2 PRO 1K Wireless"
+        ]
+      },
+      {
+        "productId": 8248,
+        "models": [
+          "Model O2 PRO 4K8K Wireless",
+          "Model D2 PRO 4K8K Wireless"
+        ]
+      }
+    ],
+    "transport": {
+      "library": "HidSharp",
+      "nativeFeatureBufferBytes": 65,
+      "nativeReportId": 0,
+      "expectedWebHidPayloadBytes": 64,
+      "usagePage": null,
+      "usage": null,
+      "webHidMapping": "The expected 64-byte payload excludes the native report ID prefix. This remains unverified with a physical HID descriptor.",
+      "successStatusNativeOffset": 1,
+      "successStatus": 161,
+      "checksumUsedInPairingCalls": false
+    },
+    "commands": {
+      "getRfAddress": {
+        "methodRva": "0x3be8",
+        "nativeByteAssignments": {
+          "4": 4,
+          "6": 138
+        },
+        "replyNativeOffsets": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "io": "SetFeature, delay, GetFeature",
+        "mutation": "query only; RF address must stay local"
+      },
+      "setPairStatus": {
+        "methodRva": "0x4dc0",
+        "nativeByteAssignments": {
+          "3": 1,
+          "4": 1,
+          "6": 12
+        },
+        "statusArgumentNativeOffset": 7,
+        "io": "SetFeature",
+        "mutation": "pairing state change"
+      },
+      "getPairStatus": {
+        "methodRva": "0x4e28",
+        "nativeByteAssignments": {
+          "3": 1,
+          "4": 0,
+          "6": 140
+        },
+        "replyNativeOffset": 7,
+        "io": "SetFeature, delay, GetFeature",
+        "observedStates": {
+          "2": "success branch",
+          "3": "failure branch"
+        }
+      },
+      "copyRfAddress": {
+        "methodRva": "0x40ac",
+        "nativeByteAssignments": {
+          "4": 4,
+          "6": 10
+        },
+        "addressNativeOffsets": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "mutation": "persistent pairing identity change; disabled"
+      }
+    },
+    "pairingFlow": {
+      "scanBranch": "Set status 0, wait 500 ms, set status 1, poll every 500 ms; stop after a 30-tick countdown or final status.",
+      "scanBranchSelection": "The handler selects this branch using internal model indices 9 and 11; the index-to-model mapping is not fully established.",
+      "legacyBranch": "Read four-byte RF address from connected mouse, transfer it to matching receiver and process receiver re-enumeration.",
+      "goldenReceiverBehavior": "Additional commands modify receiver identity and trigger re-enumeration. These are not implemented in Driverless."
+    },
+    "limitations": [
+      "The utility contains obfuscated names and unreachable invalid IL instructions. Recognizable methods and reachable instruction sequences were inspected without executing the assembly.",
+      "A complete physical HID descriptor and packet trace are still required.",
+      "Config.ini lists are compatibility evidence for this utility version, not proof of universal pairing or Driverless support.",
+      "Do not send inferred pairing commands or reuse these frames as general CompX commands."
+    ]
+  },
+  "endgame": {
+    "devices": [
+      {
+        "model": "OP1 8k",
+        "vendorId": 13159,
+        "productId": 6500,
+        "usagePage": 65281,
+        "usage": 2,
+        "connection": "wired",
+        "source": "Endgame_Gear_OP1_8k_Configuration_Tool_V1.12.exe",
+        "nativeVirtualAddresses": {
+          "vendorCheck": "0x4041bb",
+          "productIdCaller": "0x4117cd",
+          "usagePageCheck": "0x40421d"
+        },
+        "hardwareVerified": false,
+        "runtimeWriteEnabled": false
+      },
+      {
+        "model": "XM2 8k v2",
+        "vendorId": 13159,
+        "productId": 6528,
+        "usagePage": 65281,
+        "usage": 2,
+        "connection": "wired",
+        "source": "Endgame Gear XM2 8k v2 Configuration Tool v1.07.exe",
+        "nativeVirtualAddresses": {
+          "vendorCheck": "0x403738",
+          "productIdCaller": "0x41308c",
+          "usagePageCheck": "0x403777"
+        },
+        "hardwareVerified": false,
+        "runtimeWriteEnabled": false
+      }
+    ],
+    "transportEvidence": [
+      "HidD_GetAttributes",
+      "HidD_GetPreparsedData",
+      "HidP_GetCaps",
+      "HidD_SetFeature",
+      "HidD_GetFeature",
+      "hid_enumerate",
+      "hid_send_feature_report",
+      "hid_get_feature_report"
+    ],
+    "op1SingleReadObservation": {
+      "nativeVirtualAddress": "0x404cd5",
+      "nativeBufferBytes": 64,
+      "reportId": 161,
+      "replyNativeOffset": 1,
+      "meaning": "Unresolved single-byte response. Do not expose it as firmware, battery or DPI.",
+      "completeProtocol": false
+    },
+    "limitations": [
+      "Do not transfer first-generation OP1 8k product IDs to OP1 8k v2 or wireless models.",
+      "Full configuration report formats and capabilities have not been reconstructed.",
+      "The XM2we installer payload has not been extracted.",
+      "Firmware updater and bootloader commands were not analyzed or enabled."
+    ]
+  },
+  "blockers": [
+    "No physical mouse or receiver attached",
+    "No complete hardware packet capture",
+    "No authenticated signature chain verification performed",
+    "Glorious CORE package exceeded the configured download size cap",
+    "No compatible Inno Setup extractor available for XM2we",
+    "No new runtime writes or pairing were enabled"
+  ]
+}

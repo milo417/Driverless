@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-09",
+  "scope": "49 existing classic LAMZU/WLMOUSE USB endpoints; KO-ONE is a separate session; no added identities",
+  "provenance": "Fable 5.1 structured T1 instruction independently checked against official SDK and actual UI call sites; static bytes only.",
+  "sources": [
+    {
+      "id": "sdkLamzu",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "bytes": 1727122,
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "anchors": [
+        {
+          "symbol": "\"getRippleControl\"",
+          "startByte": 1416240,
+          "endByteExclusive": 1416650,
+          "sha256": "6cb9a25684c6e8dc56ad26b7aaee223cf6ddc90c49cd8f3cc00ca89160708ada"
+        },
+        {
+          "symbol": "\"setRippleControl\"",
+          "startByte": 1416582,
+          "endByteExclusive": 1416992,
+          "sha256": "6707fce57d007ddac1e8c70b05d74657bf49373d6ce4f15bb9de5c87b04ec46a"
+        }
+      ]
+    },
+    {
+      "id": "uiLamzu",
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "bytes": 895464,
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "anchors": [
+        {
+          "symbol": "getRippleControl(e.profileSelectValue",
+          "startByte": 817801,
+          "endByteExclusive": 818211,
+          "sha256": "a96c4a92946c4b7672d6b4d55c66290b31d1ff2aa0ec3249a270f918feb4aea3"
+        },
+        {
+          "symbol": "setRippleControl(e.profileSelectValue",
+          "startByte": 751322,
+          "endByteExclusive": 751732,
+          "sha256": "da0dde4135fc8539dfe27585b047a2069a21f2308290dae2517110ff1122ece0"
+        }
+      ]
+    },
+    {
+      "id": "sdkWlmouse",
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "bytes": 1872171,
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "anchors": [
+        {
+          "symbol": "\"getRippleControl\"",
+          "startByte": 1542606,
+          "endByteExclusive": 1543016,
+          "sha256": "2a41c95932980df8166e25a4ff2a327f4110fa4c4f0671e5552df5406867d52e"
+        },
+        {
+          "symbol": "\"setRippleControl\"",
+          "startByte": 1542948,
+          "endByteExclusive": 1543358,
+          "sha256": "dd88f516789cf0ae9e6026877c8a2bc98d533ddbd8af0a156091994561b68851"
+        }
+      ]
+    },
+    {
+      "id": "uiWlmouse",
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "bytes": 710237,
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "anchors": [
+        {
+          "symbol": "getRippleControl(e.profileSelectValue",
+          "startByte": 579009,
+          "endByteExclusive": 579419,
+          "sha256": "f96bf33e16f4ceca6cb160b232ff75caca90c46eee9d4c58c5a5c11a220fda01"
+        },
+        {
+          "symbol": "setRippleControl(e.profileSelectValue",
+          "startByte": 524386,
+          "endByteExclusive": 524796,
+          "sha256": "36c9949b184b182d43d78dee5ad7d1293398e3bf76702699a715eadb19e6611c"
+        }
+      ]
+    }
+  ],
+  "wire": {
+    "reportId": 0,
+    "bytes": 64,
+    "target": 2,
+    "settingsIndex": "hardware-read profile 1..3",
+    "get": {
+      "page": 1,
+      "command": 138,
+      "length": 2
+    },
+    "set": {
+      "page": 1,
+      "command": 10,
+      "length": 2
+    },
+    "payload": "profile then enabled byte 0 or 1",
+    "settleMs": {
+      "lamzu": 15,
+      "wlmouse": 30
+    }
+  },
+  "implementation": {
+    "group": "rippleControl",
+    "fields": [
+      "enabled"
+    ],
+    "unknown": "Preserve raw byte and hide only this group; all other writes compare and retain it",
+    "readback": "Full invocation snapshot and fresh preflight, one SET, independent full readback, receiver identity around transactions",
+    "gwolves": "Not queried or written: SDK method existence does not establish GW056 UI support"
+  },
+  "hardwareVerified": false
+}

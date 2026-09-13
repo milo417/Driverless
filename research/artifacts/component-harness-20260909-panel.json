@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "id": "component-harness-20260909-panel",
+  "runId": "2026-09-09T06-52-06-162Z-9714fa00",
+  "runPath": ".mouselab-local/harness/panel-final-20260909",
+  "reportSha256": "7d09d5c782479ef3e87637e1cd4ec672df16897fbbd2d120c7d18d2d6e694d4c",
+  "executionScope": "Local metadata, pinned source bytes, offline fixtures and mocked sessions only. No vendor program execution, physical HID, downloads, uploads or runtime promotion.",
+  "counts": {
+    "rows": 3283,
+    "sourceRows": 3159,
+    "mappedSourceRows": 3159,
+    "omittedSourceRows": 0,
+    "currentRows": 718,
+    "currentSourceRows": 594,
+    "localAdapterRows": 124,
+    "historicalRows": 894,
+    "liveObservationRows": 668,
+    "staticListRows": 226,
+    "discoveryRows": 1671,
+    "bySource": {
+      "driverless-adapters": 124,
+      "eloshapes-mouse-discovery": 1671,
+      "openmouse-live-observation": 668,
+      "openmouse-mouse-protocol": 345,
+      "openmouse-supported-list": 226,
+      "vendor-public-catalog": 249
+    },
+    "byClassification": {
+      "mouse-candidate": 2385,
+      "non-mouse": 2,
+      "unknown": 896
+    },
+    "plannedRows": 3283,
+    "plannedSourceRows": 3159,
+    "exactNormalizedModelLabels": 2354,
+    "implementedMouseComponents": 17,
+    "sourceDeclaredProtocolLabels": 57,
+    "checkedComponents": 17,
+    "rowsWithRuntimeCandidate": 224,
+    "sourceRowsWithRuntimeCandidate": 100,
+    "rowsWithResearchEvidenceLinks": 48,
+    "rowsNeedingProtocolOrIdentity": 2160,
+    "stages": {
+      "classification-needed": 896,
+      "identity-needed": 1680,
+      "non-mouse-retained": 2,
+      "offline-codec-unverified": 1,
+      "protocol-review-needed": 433,
+      "runtime-candidate-unverified": 224,
+      "source-evidence-unresolved": 47
+    },
+    "newHardwareVerifiedModels": 0,
+    "runtimePromotions": 0
+  },
+  "currentCatalogCounts": {
+    "sourceRows": 594,
+    "localAdapterRows": 124,
+    "entries": 718,
+    "groups": 435,
+    "options": 741,
+    "usbOptions": 728,
+    "identityOnlyOptions": 13,
+    "distinctUsbIdentities": 664,
+    "optionsWithRuntimeCandidates": 208,
+    "groupsWithRuntimeCandidates": 130,
+    "groupsWithoutRuntimeCandidates": 305
+  },
+  "tests": 662,
+  "components": [
+    {
+      "id": "hidpp",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/runtime.ts",
+          "sha256": "d222af0de7593babeefb21738659d7266fccd3ab090548a47811951803229d9d"
+        },
+        {
+          "path": "lib/protocols/hidpp-codec.ts",
+          "sha256": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769"
+        },
+        {
+          "path": "lib/protocols/hidpp-discovery.ts",
+          "sha256": "90f0d9c2d1b31531cc722d6396d5f85a2a0573e17ee231f5313d75bea8ff4252"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-runtime.test.mjs",
+          "sha256": "fd4cc96a8f05768cb527cccc64c2608ba5a5df3902c2627f84a1d0df43030a66"
+        }
+      ]
+    },
+    {
+      "id": "koone",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/koone-session.ts",
+          "sha256": "bca93f3020a8e3e9eb505dec73ef7edd1571d33d5e07a9d3e07263a287d638c0"
+        },
+        {
+          "path": "lib/protocols/compx-session.ts",
+          "sha256": "51326c9bf27c77597f32b4b3a8708720c226b5546fcd138c8d8695c869d9e3eb"
+        },
+        {
+          "path": "lib/protocols/compx-codec.ts",
+          "sha256": "3cae167120a6120a50d936b867d9cdd79faee0f70496ee9a6fcbf22bbdabdaed"
+        },
+        {
+          "path": "lib/protocols/compx-candidates.ts",
+          "sha256": "f1aab69794cb00b7ba5b2303ce914effab50cfed417d9b749977cc2616b2dfd1"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-koone.test.mjs",
+          "sha256": "f94306565ee934b27d6be3f51f4561a5ebf763ce2069048cb81006e528856a27"
+        }
+      ]
+    },
+    {
+      "id": "compx",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 118,
+        "pass": 118,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/compx-session.ts",
+          "sha256": "51326c9bf27c77597f32b4b3a8708720c226b5546fcd138c8d8695c869d9e3eb"
+        },
+        {
+          "path": "lib/protocols/compx-codec.ts",
+          "sha256": "3cae167120a6120a50d936b867d9cdd79faee0f70496ee9a6fcbf22bbdabdaed"
+        },
+        {
+          "path": "lib/protocols/compx-candidates.ts",
+          "sha256": "f1aab69794cb00b7ba5b2303ce914effab50cfed417d9b749977cc2616b2dfd1"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-compx.test.mjs",
+          "sha256": "64205aafb2f2bc487b5f7b9729c41ca190387fed53fe71b70d51bf98d227149b"
+        },
+        {
+          "path": "tests/hid-gwolves-new.test.mjs",
+          "sha256": "bb5cab0d4e3928b8a70bf0f50a7f95b1d6ee3928219909363be6c2b5511fd1e8"
+        }
+      ]
+    },
+    {
+      "id": "finalmouse",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 53,
+        "pass": 53,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/finalmouse-session.ts",
+          "sha256": "c275741bfa6f1266256a6c04af10ad63fc1181c4090c65f2193d3ee4f2e55ae8"
+        },
+        {
+          "path": "lib/protocols/finalmouse-codec.ts",
+          "sha256": "d02b53d62ad5bc1810f6f175c568251f1ee9e39af9c38cfefbeb327d5f2aaa6d"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-finalmouse.test.mjs",
+          "sha256": "5fd2ebc08fc2e639231923798a6f1ea0246f6f8a120f1be8aeecf78953b0bd2d"
+        }
+      ]
+    },
+    {
+      "id": "razer",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/razer-session.ts",
+          "sha256": "be490224b02a0a863a7f9b7bf80ea02d6a7946f8267fc02a7dda270043f816c8"
+        },
+        {
+          "path": "lib/protocols/razer-codec.ts",
+          "sha256": "ed67941f735a5ba8f479a833ea6168980546ff116017e6c1a593d1eacf401e66"
+        },
+        {
+          "path": "lib/protocols/razer-candidates.ts",
+          "sha256": "cfb9a5df62e7336defdeeb6d8dc35da533fec2c3f5c69f7a9bb301f914d39fb0"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-razer.test.mjs",
+          "sha256": "16c33314feb22740158e161125fce8f21c6122c3c8407bfab232879065473004"
+        }
+      ]
+    },
+    {
+      "id": "pulsar",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/pulsar-vmouse-session.ts",
+          "sha256": "7ae9e8c849267109661fb9591dc486b167851b751ba105d560ce74457e0af19d"
+        },
+        {
+          "path": "lib/protocols/pulsar-vmouse-codec.ts",
+          "sha256": "08d5c820e334c7441b77aeb03ce6d21db01befa0f2bf8adbcc4b42960c2efc37"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-pulsar.test.mjs",
+          "sha256": "9f356e9db373b63adfd041dfac1f4f8f4d34f47d5dc892533831842f6c74302f"
+        }
+      ]
+    },
+    {
+      "id": "ninjutso",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 80,
+        "pass": 80,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/ninjutso-session.ts",
+          "sha256": "f86b4ca0002991e5a16da05a107fc9bac0e8e92380690b7aaea3c7508000bb64"
+        },
+        {
+          "path": "lib/protocols/ninjutso-codec.ts",
+          "sha256": "9c54b14fb05df45d7d8757ea442cf4633a7c6a69e4f50264d481d5278924fe0a"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-ninjutso.test.mjs",
+          "sha256": "fd2292f506b247e65149a835182290e2786c743e34d83d994de00a1d14f03aec"
+        }
+      ]
+    },
+    {
+      "id": "eeprom16",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 102,
+        "pass": 102,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/eeprom16-session.ts",
+          "sha256": "e762cf176edc1ddd2cd7ad015f1cc08388f8ec3e16cf74c6e060dbac497633d5"
+        },
+        {
+          "path": "lib/protocols/eeprom16-codec.ts",
+          "sha256": "6e7733c2dfa6a737123d3d6919e52a37458cdfc79434a6e6ef031747434f6570"
+        },
+        {
+          "path": "lib/protocols/eeprom16-controlprofiles.ts",
+          "sha256": "8f282eaedb1c54e9e2c3a2768c84f8e200885b9a0d94d1d85f38c00720e4087b"
+        },
+        {
+          "path": "lib/protocols/atk-eeprom-candidates.ts",
+          "sha256": "0e07c678bc2d71e955cb3a5b67a37f0d0396e8038466d5c53758b9767f213e86"
+        },
+        {
+          "path": "lib/protocols/vgn-candidates.ts",
+          "sha256": "962a7faed7ca3d68db678e5e8ce31b93ae0d1b3b708651c1e46c3858c5e33da9"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-eeprom16.test.mjs",
+          "sha256": "cec4bb1570a048e31b401b4e77f066413567ab28f86abe8b180f41982b3d0afd"
+        }
+      ]
+    },
+    {
+      "id": "endgame",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 25,
+        "pass": 25,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/endgame-session.ts",
+          "sha256": "35b2ef8cc083d7688cb4245e08aa39e933eb51093dce5030928f1d07c30f50db"
+        },
+        {
+          "path": "lib/protocols/endgame-codec.ts",
+          "sha256": "3f82874e70f4feb65c126852297e52e86e0d1c437ec3a61d6feb7453ac00875b"
+        },
+        {
+          "path": "lib/protocols/endgame-candidates.ts",
+          "sha256": "c1e0e92354c1dad1b1e0cd8af78419815fdd62be1dd44a9ed185828462ae10c4"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-endgame.test.mjs",
+          "sha256": "bf2709df248a954b2500385d2b1bfb61605a8c56283fe7911a12e1e61de5bf03"
+        }
+      ]
+    },
+    {
+      "id": "keychron-m6",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/keychron-session.ts",
+          "sha256": "6c28b0883833ba305ec51a21b5639d063fe24a7cdba71d1df6f83cf50688e44b"
+        },
+        {
+          "path": "lib/protocols/keychron-codec.ts",
+          "sha256": "7cee08e85d26d45ac65b554c65f69a28a55559fe6451a1631250ebaaa4153755"
+        },
+        {
+          "path": "lib/protocols/keychron-candidates.ts",
+          "sha256": "6b6107309a40a0461233b745813d872605d516c7815ecc553d2490bd35affe19"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-keychron.test.mjs",
+          "sha256": "b46cd1fbe6e0ef4f52e7b6c8333690b7b41706d06c2f186d256417daca262a56"
+        }
+      ]
+    },
+    {
+      "id": "gwolves",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/gwolves-session.ts",
+          "sha256": "659c0609883afc9de51c366dff9f5e1f7c273bb7dabe892ca8ae22d6d9284641"
+        },
+        {
+          "path": "lib/protocols/gwolves-codec.ts",
+          "sha256": "bb6f8f2938b64ab7cd5a2321797e2d9f3c618283c8222ff2db4425d2953669fa"
+        },
+        {
+          "path": "lib/protocols/gwolves-candidates.ts",
+          "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-gwolves.test.mjs",
+          "sha256": "fc7ef93d6686ed4195ed2a308ba04c50a58b08f96e1a2b232b7677b516a9c99f"
+        }
+      ]
+    },
+    {
+      "id": "steelseries-rival3",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/steelseries-session.ts",
+          "sha256": "359208be70ba02f0499e97582977f5bfa6a3b109dbd1ad9ff07ac492c94dc580"
+        },
+        {
+          "path": "lib/protocols/steelseries-codec.ts",
+          "sha256": "ed1a2eb38796fd6c062f26d213c376bcabbcd41505cbd50af4ed994e552699a1"
+        },
+        {
+          "path": "lib/protocols/steelseries-candidates.ts",
+          "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-steelseries.test.mjs",
+          "sha256": "f42f80aba0a83db3c1b679128bb7cd350fc272cd1b159c5b4fe6aea5f19e401e"
+        }
+      ]
+    },
+    {
+      "id": "keychron-nape",
+      "kind": "runtime-implementation",
+      "tests": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/nape-session.ts",
+          "sha256": "c2843a2f88fb3833b220d253efed1be693e9e229a46f2a6dc812929f27af6849"
+        },
+        {
+          "path": "lib/protocols/nape-codec.ts",
+          "sha256": "8817272e187e49ac83136db9addba0edba77c0b9fe17e1b4f48778e901babeb1"
+        },
+        {
+          "path": "lib/protocols/nape-candidates.ts",
+          "sha256": "ede9de5972720f00c4aa63406b8713983761e1ab9653ab11ec3548a59557b03d"
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+        },
+        {
+          "path": "tests/hid-nape.test.mjs",
+          "sha256": "e590331e75dda98b3cfa1d006b02c38e51d06c3a4f5dc74d71b227791f3abb3d"
+        }
+      ]
+    },
+    {
+      "id": "glorious-eternal",
+      "kind": "research-codec",
+      "tests": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/glorious-codec.ts",
+          "sha256": "ac4e0f47aa3904efa262808b85f87958e0675ab3f97728dab77fe7f44095ae04"
+        },
+        {
+          "path": "lib/protocols/glorious-candidates.ts",
+          "sha256": "9f35b3f8e04161888997cf18a2161786eb82dca7770a21f396c7edd7138ee974"
+        },
+        {
+          "path": "tests/hid-glorious.test.mjs",
+          "sha256": "72a456dd5e964766261b02c9318354db16e62c13bbe97c0b01f73065ac6c0347"
+        }
+      ]
+    },
+    {
+      "id": "mchose-a7-v2-pro",
+      "kind": "research-codec",
+      "tests": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/mchose-codec.ts",
+          "sha256": "8582da8a8c8034ff83b2352b0a44e40903f8638f818aeec33589cdd8b4c576ad"
+        },
+        {
+          "path": "tests/hid-mchose.test.mjs",
+          "sha256": "f126b8b92ccefce7350e238006306a98f3bfaaf55c3de270d292f8a6bf2ed373"
+        }
+      ]
+    },
+    {
+      "id": "attackshark-ch585",
+      "kind": "research-codec",
+      "tests": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/attackshark-codec.ts",
+          "sha256": "cf358d7a9f08617e0e7e7b14ba4306ce3f30b661a33ef996be6ae9f4f84f88ad"
+        },
+        {
+          "path": "tests/hid-attackshark.test.mjs",
+          "sha256": "2e2187824b29dd99d474a2aceae6e8c038d25c179eec35a4a3d0e4613eb09236"
+        }
+      ]
+    },
+    {
+      "id": "attackshark-pan1080",
+      "kind": "research-codec",
+      "tests": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "lineage": [
+        {
+          "path": "lib/protocols/attackshark-pan1080-codec.ts",
+          "sha256": "720bd99be704ccb50e3057a8c5bf558d72048508133f230f470f584f67078819"
+        },
+        {
+          "path": "tests/hid-attackshark-pan1080.test.mjs",
+          "sha256": "5356d885de4dce6fc957fe5aea2c093d3f8f9a4d68eae2be69ee167f35a68417"
+        }
+      ]
+    }
+  ],
+  "componentSourceHashesStillMatch": true,
+  "nonComponentMetadataChanges": [
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "99f7d46bda8bfe536f44e34c0ef91c5226c48a9ff85854e6ecfe62996bf192a0",
+      "finalSha256": "4e8e2a2fdd897495c16dbae460b2031d59d971edff79e3888c05024503f613cc"
+    }
+  ],
+  "metadataChangeReason": "KO-ONE receiver catalog wording restored to the actual current-DPI/polling-only scope during the run; candidates and protocol behavior unchanged. Final catalog and application tests rerun separately. Original run report remains immutable.",
+  "researchOnlyCases": [
+    {
+      "id": "mchose-a7-v2-pro",
+      "stage": "codec-exercised",
+      "runtimeEnabled": false,
+      "hardwareVerified": false
+    },
+    {
+      "id": "glorious-model-o-eternal",
+      "stage": "codec-exercised",
+      "runtimeEnabled": false,
+      "hardwareVerified": false
+    },
+    {
+      "id": "attackshark-x3-pro-ch585",
+      "stage": "codec-exercised",
+      "runtimeEnabled": false,
+      "hardwareVerified": false
+    },
+    {
+      "id": "attackshark-x3-pro-pan1080",
+      "stage": "codec-exercised",
+      "runtimeEnabled": false,
+      "hardwareVerified": false
+    },
+    {
+      "id": "gwolves-shared-receiver",
+      "stage": "source-only",
+      "runtimeEnabled": false,
+      "hardwareVerified": false
+    },
+    {
+      "id": "steelseries-aerox-3",
+      "stage": "source-only",
+      "runtimeEnabled": false,
+      "hardwareVerified": false
+    }
+  ],
+  "finalInventoryRecheck": {
+    "matchedFields": [
+      "schemaVersion",
+      "scope",
+      "rows",
+      "groups",
+      "currentCatalogCounts",
+      "counts",
+      "safety"
+    ],
+    "result": "All equal to a fresh inventory built after the catalog wording correction; source hash lineage is intentionally distinct."
+  }
+}

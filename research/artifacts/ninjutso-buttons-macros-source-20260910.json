@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-10",
+  "provenance": {
+    "officialDownloadPage": "https://ninjutso.com/pages/download",
+    "officialLinkedDownload": "https://drive.google.com/file/d/1zICU2B6rccIQnEXSCI6smF2XjX-iY_t2/view?usp=sharing",
+    "downloadedFilename": "ninjaforce-1.0.8-setup.exe",
+    "byteLength": 166662958,
+    "sha256": "a5f43d784f6053df40004590a52e1da2872d74a918d39d9bd02964015d7397c4",
+    "packageVersion": "1.0.8",
+    "extraction": "NSIS app-64.7z -> resources/app.asar -> passive ASAR JSON-header slicing",
+    "asarSha256": "915b33d1f90024573f8ef278e8073525ae72b6dcae16d9b134caf842215e056d"
+  },
+  "files": [
+    {
+      "pathInAsar": "out/renderer/assets/createSoraV2-DL6g5ddD.js",
+      "byteLength": 27146,
+      "sha256": "a04312a6c3e45d6dfdea26abaf1e8e01096965175f5c87adb857af516ae7f116",
+      "spans": [
+        {
+          "fact": "Decode the seven 4-byte button records; type0 means the physical default.",
+          "line": 3,
+          "endLine": 116,
+          "startByte": 135,
+          "endByteExclusive": 3629,
+          "sha256": "4b6b71dedf3ee95259c08670a85f3eb92ee49897a1615d0d1ec4324d5683a9f6"
+        },
+        {
+          "fact": "setBtn sends three feature-5 tables then restores the current DPI stage.",
+          "line": 348,
+          "endLine": 369,
+          "startByte": 10230,
+          "endByteExclusive": 10912,
+          "sha256": "f97bc2089d9ef670e15dfb55bf989a77309b61e4ced81b1ea0403b6382b8d366"
+        },
+        {
+          "fact": "Macro SET long703 and short73, 64-byte chunks, opcode7, selector and count-prefix payload.",
+          "line": 454,
+          "endLine": 510,
+          "startByte": 13162,
+          "endByteExclusive": 15277,
+          "sha256": "b403943fb070fc83f60211a7be2d7fa68ceb85158659e5ac86750dd2cc6aad84"
+        },
+        {
+          "fact": "Configuration GET offsets:3395 starts body26,3950 body27; macroState remains54..60, overlapping3950 last record.",
+          "line": 643,
+          "endLine": 677,
+          "startByte": 19740,
+          "endByteExclusive": 20964,
+          "sha256": "05b19597e745bdf63c374b6e4edcedfd5f1fc6210763d877de6f8445b43b895d"
+        },
+        {
+          "fact": "Macro GET opcode16 reads count then complete short64 chunks or long body.",
+          "line": 692,
+          "endLine": 780,
+          "startByte": 21652,
+          "endByteExclusive": 25034,
+          "sha256": "d97e63a16c85547f04a89a71fced7380f032fc5fe437d2953c63f0e1a68adc15"
+        },
+        {
+          "fact": "Button table chunk builders and six-slot macro selector = (macroId<<3)|profile.",
+          "line": 815,
+          "endLine": 844,
+          "startByte": 26045,
+          "endByteExclusive": 27096,
+          "sha256": "c23097ef422fdc16aead1533088e088e42a6b7745d928e6320790379ab5b2e00"
+        }
+      ]
+    },
+    {
+      "pathInAsar": "out/renderer/assets/cus-DqH0daVn.js",
+      "byteLength": 46505,
+      "sha256": "136d6b8a4822cd38f25375995eb446bdf9960677517c58dd780b9ecb6f41ff1e",
+      "spans": [
+        {
+          "fact": "Twenty source shortcut entries.",
+          "line": 174,
+          "endLine": 195,
+          "startByte": 7424,
+          "endByteExclusive": 7830,
+          "sha256": "dd6b1865dcb495683aea3339855e2a9ccb9492b8eb89036ac87a34f03f358076"
+        },
+        {
+          "fact": "Default/disabled/mouse/DPI/keyboard record encoding, all four left modifier bits.",
+          "line": 210,
+          "endLine": 277,
+          "startByte": 8325,
+          "endByteExclusive": 12124,
+          "sha256": "49ae0f3e22cdc86d6e8e4923680bf4bbea31548aed21306434eaafd74e8bffd5"
+        },
+        {
+          "fact": "Macro binding modes once0/repeat1/hold2/toggle3 and finite repeat255.",
+          "line": 280,
+          "endLine": 313,
+          "startByte": 12180,
+          "endByteExclusive": 13885,
+          "sha256": "912e7e1d6ccc0afed0b438f335e5aa9bdc2363dc2ceed03b4d89eda570af63c3"
+        },
+        {
+          "fact": "At least one true left-click record must remain.",
+          "line": 315,
+          "endLine": 339,
+          "startByte": 13891,
+          "endByteExclusive": 14759,
+          "sha256": "b9db62c18184ee7fce392ba4cdde4a86ee126558b84baffba089cfc66a7e9ff6"
+        }
+      ]
+    },
+    {
+      "pathInAsar": "out/renderer/assets/hidKeyCodes-BFIL-pyd.js",
+      "byteLength": 4510,
+      "sha256": "494b656a50f70b0d8ddbd986a43cf4837c16a37367daa7a3eca17fcb596af2c3",
+      "spans": [
+        {
+          "fact": "Exact normal keyboard usages, four left modifiers and seven macro mouse/wheel usages.",
+          "line": 1,
+          "endLine": 232,
+          "startByte": 0,
+          "endByteExclusive": 3353,
+          "sha256": "f0ec6509073ad7dc22f85beb50591e674225d5c66ff88c21036f5277df6416f0"
+        }
+      ]
+    },
+    {
+      "pathInAsar": "out/renderer/assets/macro-DiPYh6TO.js",
+      "byteLength": 33221,
+      "sha256": "cea6a0deeb1397643f15cda9b50e42cebc513144e2f47add6a43821715353298",
+      "spans": [
+        {
+          "fact": "Editable delays clamp to0..65000ms.",
+          "line": 165,
+          "endLine": 169,
+          "startByte": 7369,
+          "endByteExclusive": 7614,
+          "sha256": "785d5418508761f812862a99ff4ee646e9e92f717463c7b132571f7157de903e"
+        },
+        {
+          "fact": "150 action limit; deletion clears macro payload and restores every found referencing button.",
+          "line": 244,
+          "endLine": 309,
+          "startByte": 9840,
+          "endByteExclusive": 12716,
+          "sha256": "6c47af4c48467229d1f84536881fa483c6c4802d56cb652b66a8991cca444d42"
+        },
+        {
+          "fact": "Elapsed time since previous input belongs before the current action.",
+          "line": 344,
+          "endLine": 422,
+          "startByte": 14057,
+          "endByteExclusive": 17012,
+          "sha256": "6df6b566aec2e9c9cc6ff8ab15c7ba9a3c3e24fb66de2eb88e020d03b7c23e65"
+        },
+        {
+          "fact": "Macro count prefix, action/down flag, LE16 delay and usage; balanced press/release check.",
+          "line": 433,
+          "endLine": 485,
+          "startByte": 17260,
+          "endByteExclusive": 19304,
+          "sha256": "82776e9a88e0e1aef428d95b2ee51a85f97a750eb2b32e9719d08d9c22cb123a"
+        }
+      ]
+    },
+    {
+      "pathInAsar": "out/renderer/assets/updateMacroData-XIZ7K6Dc.js",
+      "byteLength": 37114,
+      "sha256": "d52172819e2f0cea31702d98ad24d813fd2d2a014c3408c1e7311479a31f4c90",
+      "spans": [
+        {
+          "fact": "Stored macro event decoding.",
+          "line": 136,
+          "endLine": 185,
+          "startByte": 33951,
+          "endByteExclusive": 35511,
+          "sha256": "5054d92010a543c96ccad2fd75e6687458a1f44851ff708269615cb85c19cf04"
+        }
+      ]
+    }
+  ],
+  "implemented": {
+    "buttons": {
+      "count": 7,
+      "fixedActions": 31,
+      "keyboardModifiers": "0..15",
+      "profiles": [
+        0,
+        1,
+        2
+      ],
+      "sourceWrite": "three Feature5/31 button-table packets, then unchanged active stage; independent complete snapshots before/after"
+    },
+    "macros": {
+      "slots": 6,
+      "maxEditableNativeActions": 150,
+      "maxEditableEventBytes": 600,
+      "editorLayout": "[delay-before,event] pairs",
+      "delayMs": [
+        0,
+        65000
+      ],
+      "read": "all six source slot IDs, each complete GET repeated independently; malformed response stays opaque",
+      "write": "Feature4 opcode7, long703 single payload or short73 chunks64; complete independent configuration and all six macros readback",
+      "bindings": "3395 only; source-defined directory, all7 button references protected",
+      "3950": "macro content editing and unbound deletion supported; source directory overlap prevents binding mutation or deletion requiring unbinding"
+    }
+  },
+  "inferences": [
+    {
+      "fact": "Query all six explicit macro addresses, including unbound slots.",
+      "basis": "The source selector and request builders address any source macroId0..5. Official UI fetches only bound macro IDs. Driverless requires exact response tuple, complete count+data, zero unused padding and two matching reads before offering a slot."
+    },
+    {
+      "fact": "3395 macro directory is recomputed from unique macro bindings in physical order.",
+      "basis": "Source macroState = body.slice(54,61) and extractUniqueReports preserve first occurrence order. Writes require this directory already to agree with all seven current references. Full independent readback must match the expected directory."
+    }
+  ],
+  "limitations": [
+    "No physical HID was opened or written for this task.",
+    "Response correlation tuple and unused zero padding are stricter admission gates than the vendor reader; other responses preserve raw bytes and hide only affected edits.",
+    "3950 macro reference directory is ambiguous in official source because button data shifts by one byte while macroState does not. No guessed offset is used.",
+    "Simultaneous mouse-button chords whose held mask is not0/1/2/4/8/16 remain opaque, as do unknown actions, unbalanced press/release sequences and events outside the reviewed editable bounds.",
+    "Application limits are not claims about total firmware capacity.",
+    "The source does not establish atomic commit of short-report macro chunks. Bound slots follow the vendor transfer sequence without temporary unbinding; final complete readback verifies the result, and partial failures invalidate the session."
+  ],
+  "validation": {
+    "syntheticTests": 133,
+    "testFile": "tests/hid-ninjutso.test.mjs",
+    "testLog": "output/reviews/panel-vial-20260910/ninjutso-macro-tests.log",
+    "hardwareVerified": false
+  }
+}

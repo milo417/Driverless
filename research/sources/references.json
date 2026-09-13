@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public factual evidence and independent implementation planning. No upstream application or driver code copied.",
+  "revisions": [
+    {
+      "repository": "https://github.com/OpenMouse-Project/openmouse",
+      "branch": "control-panel",
+      "commit": "02cfaebae97f42f09c201aa881e74a0965230279",
+      "tree": "d68f3906d2d490ef3d1d2ff0e8b6e561d462ad0a",
+      "date": "2026-09-07T09:18:29Z",
+      "verification": "GitHub REST commits endpoint .sha",
+      "license": "AGPL-3.0 application; no implementation imported"
+    },
+    {
+      "repository": "https://github.com/OpenMouse-Project/mouse-protocol",
+      "branch": "main",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "tree": "abe50869c487fc1c80508c9c9230c555336f3776",
+      "date": "2026-09-07T07:22:11Z",
+      "verification": "GitHub REST commits endpoint .sha",
+      "license": "Independent protocol repository license not established; do not copy implementation",
+      "localCatalogCommit": "eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf",
+      "localCatalogTree": "3622f210b7e2fe721db87ec6b6927a52ebedece1",
+      "localCatalogCommitDate": "2026-09-06T07:54:14Z",
+      "localCatalogCommitVerification": "GitHub REST commits/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf .sha",
+      "localCatalogFreshness": "Older source snapshot retained. Current main hash does not revalidate older records."
+    }
+  ],
+  "officialPairingReferences": [
+    {
+      "brand": "Pulsar",
+      "model": "X2F",
+      "url": "https://support.pulsar.gg/hc/en-us/articles/58503613842713-My-X2F-can-t-be-paired-to-the-dongle",
+      "driverUrl": "https://bbb.pulsar.gg/",
+      "scope": "Official article documents web-driver pairing for this model; no Driverless pairing implementation claim."
+    },
+    {
+      "brand": "Logitech",
+      "model": "Supported G HUB devices",
+      "url": "https://support.logi.com/hc/en-us/articles/4410826049303-Using-the-Device-Pairing-Tool-in-G-HUB",
+      "scope": "G HUB device pairing flow. Receiver compatibility must be checked against manufacturer guidance."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Manufacturer-specified 8K models",
+      "url": "https://lamzu.com/blogs/faq/how-to-pair-the-8k-dongle-with-the-lamzu-mouse",
+      "scope": "Official pairing instructions. No universal receiver or cross-model pairing claim."
+    },
+    {
+      "brand": "LAMZU",
+      "model": "Aurora-compatible models",
+      "url": "https://lamzu.com/blogs/faq/what-is-aurora",
+      "scope": "Official web-configurator compatibility list; this page alone does not prove RF pairing support."
+    }
+  ],
+  "constraints": [
+    "A VID/PID declaration is a discovery hint, not an adapter implementation.",
+    "Wired, wireless, Bluetooth, HID collections, firmware and internal model IDs require independent matching.",
+    "Shared receiver IDs must retain multiple candidates until a reviewed identity probe resolves them.",
+    "Historical static request counts and live displayed upstream votes never count as Driverless user reports.",
+    "No firmware flashing, arbitrary HID replay or guessed pairing packet generation."
+  ]
+}

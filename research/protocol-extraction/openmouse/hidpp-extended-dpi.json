@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "kind": "hidpp-extended-dpi-source-candidate",
+  "observedAt": "2026-09-08T07:22:31.496357+00:00",
+  "status": "candidate",
+  "hardwareVerified": false,
+  "runtimeImplemented": false,
+  "runtimeWriteApproved": false,
+  "scope": "Static bounded review of the pinned local source files only. No hardware, UI, server, upstream module execution or runtime edits. This is an incomplete source contract with explicit gaps, not a verified full specification.",
+  "featureId": "0x2202",
+  "sources": {
+    "solaar-settings": {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py",
+      "license": "GPL-2.0-or-later",
+      "bytes": 206696,
+      "sha256": "f1e362d5e5a704b5a7edfa5b0ece0b6a07322db5da9b468d0d86a751a1cdf46a"
+    },
+    "openmouse-hidpp": {
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts",
+      "license": "not-declared",
+      "bytes": 142612,
+      "sha256": "b5c9baf0bf190f02ba98e3835db9d1bc4aee667bd38af5e658cc56883ab5bde2"
+    },
+    "openmouse-profile-doc": {
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/docs/logitech-onboard-profiles.md",
+      "license": "not-declared",
+      "bytes": 27873,
+      "sha256": "7300027046a414996afbd3069901b0a34ae5a767a56becfbab9d02a276675d3b"
+    },
+    "libratbag-hidpp20": {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c",
+      "license": "MIT",
+      "bytes": 82764,
+      "sha256": "e85d52969160b292bdfdd96fd6c54a4f20bc12e5e3c7af9aaece967d3b17ed55"
+    }
+  },
+  "facts": [
+    {
+      "id": "feature-resolution-version-gap",
+      "status": "source-confirmed-with-gap",
+      "conclusion": "OpenMouse resolves 2202 dynamically before 2201. The reviewed 2202 call paths do not restrict feature versions; Solaar also supplies no version gate. No numeric supported-version whitelist is established by these files.",
+      "evidence": [
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L2697",
+          "line": 2697,
+          "endLine": 2706,
+          "byteOffset": 118727,
+          "byteLength": 540,
+          "rangeSha256": "41dbd913d323d4e0d9d388ea7363d6e40baf4db027a5e30f2f0a9e85fbda73f5"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L2846",
+          "line": 2846,
+          "endLine": 2851,
+          "byteOffset": 125457,
+          "byteLength": 343,
+          "rangeSha256": "52cda45b1887b5807e7ae571d94582178873e505eebd171e3cf7243faac65051"
+        },
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1088",
+          "line": 1088,
+          "endLine": 1094,
+          "byteOffset": 46502,
+          "byteLength": 440,
+          "rangeSha256": "c1868db72baf06f848b0589b288fd8823b67fe076a7900439ea7553a087e2df3"
+        },
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1115",
+          "line": 1115,
+          "endLine": 1133,
+          "byteOffset": 47672,
+          "byteLength": 1033,
+          "rangeSha256": "acc2c9231ff30df2bd1ccef892db23328d165d8fd204d293ae7776ca1abd5ba1"
+        }
+      ]
+    },
+    {
+      "id": "sensor-count-gap",
+      "status": "unresolved",
+      "conclusion": "Both extended implementations select sensor 0. Solaar explicitly assumes one sensor, not a count query. The reviewed sources do not establish 2202 sensor-count function or response. Do not copy 2201 function00/count-byte0 into 2202 as a verified fact.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1088",
+          "line": 1088,
+          "endLine": 1089,
+          "byteOffset": 46502,
+          "byteLength": 159,
+          "rangeSha256": "e5ef6dffee280c8bca6d32e25adee9f40615e28c5618a99af41303f511d46bb5"
+        },
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1115",
+          "line": 1115,
+          "endLine": 1133,
+          "byteOffset": 47672,
+          "byteLength": 1033,
+          "rangeSha256": "acc2c9231ff30df2bd1ccef892db23328d165d8fd204d293ae7776ca1abd5ba1"
+        },
+        {
+          "source": "libratbag-hidpp20",
+          "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c#L1494",
+          "line": 1494,
+          "endLine": 1519,
+          "byteOffset": 40033,
+          "byteLength": 746,
+          "rangeSha256": "a31a3c57b34d8f4602a13786d12c0047226a61f40026267e4a6d5520788af3c9"
+        }
+      ]
+    },
+    {
+      "id": "sensor-capabilities",
+      "status": "source-confirmed",
+      "conclusion": "2202 fn10 takes sensor00. Payload byte2 bit0 signals independent Y; bit1 signals LOD. Meaning of remaining capability bytes/bits is not decoded by these two implementations.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1115",
+          "line": 1115,
+          "endLine": 1128,
+          "byteOffset": 47672,
+          "byteLength": 801,
+          "rangeSha256": "0fc781b7c4ea64d268209c11d837e7af9373851e663c1b2f1e22d8857e4f51bb"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L2981",
+          "line": 2981,
+          "endLine": 2986,
+          "byteOffset": 131023,
+          "byteLength": 368,
+          "rangeSha256": "0463cfa89920c1ef2c81ebdadc4a0654fe273add660e6c61260a2ba4a046e264"
+        }
+      ]
+    },
+    {
+      "id": "axis-lists",
+      "status": "source-confirmed-with-gap",
+      "conclusion": "2202 fn20 request parameters are sensor00,direction(0 X/1 Y),page. Skip three reply payload bytes, concatenate page data before parsing BE16 values. Zero word terminates; top-three-bits111 denotes range step low13, preceding value minimum and following value maximum. Solaar requests Y independently when advertised; OpenMouse only requests X and validates both axes with that X list. Neither supplies a rigorous page-header/terminator validator.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1036",
+          "line": 1036,
+          "endLine": 1058,
+          "byteOffset": 44318,
+          "byteLength": 881,
+          "rangeSha256": "02e5f306c81bf9012e70e789664ecb15ad5022f7ffb1f82ea25d41e9934af468"
+        },
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1118",
+          "line": 1118,
+          "endLine": 1126,
+          "byteOffset": 47807,
+          "byteLength": 547,
+          "rangeSha256": "61dc68d50ef5ebbbaeaa2fe56c1fcf485120cba468209cf90d7123e83d2944f5"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L1093",
+          "line": 1093,
+          "endLine": 1123,
+          "byteOffset": 45824,
+          "byteLength": 1099,
+          "rangeSha256": "5382c71a11fbcc7e9d078ca3ec6f7e61badcbde83bf73ceec90cdc1d2e3ac5bb"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L1135",
+          "line": 1135,
+          "endLine": 1138,
+          "byteOffset": 47304,
+          "byteLength": 193,
+          "rangeSha256": "f85ca8e6130455d46c661363fe29fc8f5a2c66e3093245ec2825c85b0da964f0"
+        }
+      ]
+    },
+    {
+      "id": "configuration-layout",
+      "status": "source-confirmed",
+      "conclusion": "2202 fn50 sensor00 returns payload: sensor[0],currentX_BE16[1:3],defaultX_BE16[3:5],currentY_BE16[5:7],defaultY_BE16[7:9],LOD[9]. Offsets exclude the three HID++ header bytes. Remaining bytes are not assigned semantics here.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1135",
+          "line": 1135,
+          "endLine": 1147,
+          "byteOffset": 48706,
+          "byteLength": 936,
+          "rangeSha256": "eb43db4acea03d6a6e4705d96f29b8445990729634f709a7ed72f51843d775b0"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3047",
+          "line": 3047,
+          "endLine": 3053,
+          "byteOffset": 133849,
+          "byteLength": 305,
+          "rangeSha256": "991b9dea53e1b13bd16b5d5293ac7ae260b8ffb235d9c16574031332d7d233be"
+        },
+        {
+          "source": "openmouse-profile-doc",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/docs/logitech-onboard-profiles.md#L269",
+          "line": 269,
+          "endLine": 271,
+          "byteOffset": 9718,
+          "byteLength": 214,
+          "rangeSha256": "9fdd8c23c614170151bda208f604f09e0f615a1d02768d73f813df852c312361"
+        }
+      ]
+    },
+    {
+      "id": "default-sentinel-implementation-defect",
+      "status": "conflicting-or-defective-source",
+      "conclusion": "Solaar intends zero current X/Y to use per-axis defaults but compares bytes slices to integer0, which is false for bytes and bytearray. OpenMouse returns raw current X/Y with no fallback. 2201 Solaar correctly converts current to int first. Therefore intended 2202 zero/default semantics need independent corroboration; do not inherit either parser unchanged.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1079",
+          "line": 1079,
+          "endLine": 1084,
+          "byteOffset": 46011,
+          "byteLength": 458,
+          "rangeSha256": "85d6f256b68d637580d87bfcbfa21aed8adff63abf65ab03829f291c51e0b648"
+        },
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1135",
+          "line": 1135,
+          "endLine": 1141,
+          "byteOffset": 48706,
+          "byteLength": 641,
+          "rangeSha256": "86b86581b7cd12f50fb49a56bbc3ee589b84da4f6633abc8ab19adc3b9123981"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3047",
+          "line": 3047,
+          "endLine": 3053,
+          "byteOffset": 133849,
+          "byteLength": 305,
+          "rangeSha256": "991b9dea53e1b13bd16b5d5293ac7ae260b8ffb235d9c16574031332d7d233be"
+        }
+      ]
+    },
+    {
+      "id": "whole-setting-write",
+      "status": "source-confirmed-with-gap",
+      "conclusion": "2202 fn60 writes six parameter bytes: sensor00,X_BE16,Y_BE16,LOD8; defaults are absent. It is a whole-setting write, not X-only. Solaar sends zero Y/LOD when unsupported, validates each supported axis separately, and populates the full dictionary before single-key edits. OpenMouse default setDpi(dpi,dpiY=dpi) changes both axes and preserves raw currentLOD; its setter does not branch on separate-Y support. No source establishes how zero current/default-mode fields must be preserved by a write.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1102",
+          "line": 1102,
+          "endLine": 1113,
+          "byteOffset": 47208,
+          "byteLength": 463,
+          "rangeSha256": "1734424861fd21faebfd2523940a3ba7989e1c413eb69e0e8098e13dc8eadc28"
+        },
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1149",
+          "line": 1149,
+          "endLine": 1166,
+          "byteOffset": 49643,
+          "byteLength": 1017,
+          "rangeSha256": "6eba0b5afe491c402365c0d66dad0958c84ae2b8ea389a30e600499ab13842b0"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L1126",
+          "line": 1126,
+          "endLine": 1155,
+          "byteOffset": 46928,
+          "byteLength": 1158,
+          "rangeSha256": "8a3e72cbc8cf92efa27146e7980c6edf162149d14ed1d7d86a0e5b58c41ca085"
+        }
+      ]
+    },
+    {
+      "id": "lod-enumeration-conflict",
+      "status": "conflicting-source",
+      "conclusion": "Solaar uses LOW0/MEDIUM1/HIGH2 when capability bit1 is present. OpenMouse documentation claims 0=unsupported and LOW1/MEDIUM2/HIGH3 universally, yet current hidpp.ts reinstates 0/1/2 for advertised LOD outside profile formats7/8. A zero LOD byte alone cannot establish no capability. DPI-only candidate work should preserve raw LOD and not expose named LOD edits or import profile-format decisions.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1127",
+          "line": 1127,
+          "endLine": 1128,
+          "byteOffset": 48354,
+          "byteLength": 119,
+          "rangeSha256": "caf29d946b9a7154ea279537fc693ae2274ac041291e4af84689547d0b89abb9"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L280",
+          "line": 280,
+          "endLine": 287,
+          "byteOffset": 7887,
+          "byteLength": 381,
+          "rangeSha256": "3e57f829edc3ff8390dd567d65f3c2c6d230c525cf794b70880f44f5c00f8c7f"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L755",
+          "line": 755,
+          "endLine": 766,
+          "byteOffset": 28790,
+          "byteLength": 630,
+          "rangeSha256": "2fdfc2fdfb0a93c1f864ba3eb3dfcf6d078b33186220133c492b7015ef39c036"
+        },
+        {
+          "source": "openmouse-profile-doc",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/docs/logitech-onboard-profiles.md#L243",
+          "line": 243,
+          "endLine": 267,
+          "byteOffset": 8472,
+          "byteLength": 1245,
+          "rangeSha256": "7a8f7ba00a3c92ed8711c2ffdac8a6f022127e181359a6a0282d33c888fe01d8"
+        }
+      ]
+    },
+    {
+      "id": "ack-and-readback",
+      "status": "source-confirmed-with-gap",
+      "conclusion": "OpenMouse matches replies by device index,feature index,function+softwareID and handles protocol errors; requestLong sends report11 with19 payload bytes. It does not interpret a 2202-specific fn60 ACK payload. After setDpi it reads fn50 and checks X/Y, but does not verify preserved LOD or unchanged defaults. A future implementation must not infer persistence or full-field correctness from correlated ACK alone.",
+      "evidence": [
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L444",
+          "line": 444,
+          "endLine": 470,
+          "byteOffset": 14038,
+          "byteLength": 1048,
+          "rangeSha256": "ef593e1998463f2f6b73578d91ee99e4a00727c65d25d924a82c41fd6b2913f8"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L1142",
+          "line": 1142,
+          "endLine": 1155,
+          "byteOffset": 47598,
+          "byteLength": 488,
+          "rangeSha256": "f840fcccbf3fcd6ba4ead88ed19a324c46766f372f4d20f6ff21f3930945c409"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3214",
+          "line": 3214,
+          "endLine": 3232,
+          "byteOffset": 140888,
+          "byteLength": 685,
+          "rangeSha256": "df7bb0e48da937d2a4478529dcdb9fce80acc700cabe6793ed60ce7074de7682"
+        }
+      ]
+    },
+    {
+      "id": "transport-and-mode-boundary",
+      "status": "source-confirmed-with-gap",
+      "conclusion": "2201/2202 share the same feature-indexed transport and resolved device index; 2202 setter uses long report. FF can be USB or Bluetooth and is not physical-transport proof. OpenMouse invokes ensureHostControl before extended writes, which may switch non-direct devices to host mode. This is not evidence that every unknown FF endpoint accepts a mode-free 2202 write. The proposed Driverless candidate must keep the same admitted endpoint and must not import this host-mode or receiver-slot behavior.",
+      "evidence": [
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L486",
+          "line": 486,
+          "endLine": 507,
+          "byteOffset": 15532,
+          "byteLength": 868,
+          "rangeSha256": "809b236b266f3979c2a8ac09dd10efdb24cf9007204ba58b0480ac3ee01ba2f3"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L1140",
+          "line": 1140,
+          "endLine": 1150,
+          "byteOffset": 47498,
+          "byteLength": 327,
+          "rangeSha256": "05444796e3e29062c7982b1ded657f606ec91014e8e959c82474f1bb43bb0a60"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3132",
+          "line": 3132,
+          "endLine": 3158,
+          "byteOffset": 137248,
+          "byteLength": 1368,
+          "rangeSha256": "6262b07ff55d7d35cfe61b7cd2c3bd877b89d9b2400642bce80677dea4b639bd"
+        },
+        {
+          "source": "openmouse-hidpp",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3184",
+          "line": 3184,
+          "endLine": 3232,
+          "byteOffset": 139573,
+          "byteLength": 2000,
+          "rangeSha256": "c29854ca4223bb409dafa54f8a35f2fe45bc1d72eaa0ac04b0bee52eb98f2993"
+        }
+      ]
+    },
+    {
+      "id": "libratbag-scope",
+      "status": "bounded-negative-search",
+      "conclusion": "Pinned src/hidpp20.c contains AdjustableDPI2201 count/list/get/set only; literal2202 and EXTENDED_ADJUSTABLE_DPI were not found in this file. This is not a repository-wide or project-wide absence claim and provides no independent2202 corroboration.",
+      "evidence": [
+        {
+          "source": "libratbag-hidpp20",
+          "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c#L1494",
+          "line": 1494,
+          "endLine": 1519,
+          "byteOffset": 40033,
+          "byteLength": 746,
+          "rangeSha256": "a31a3c57b34d8f4602a13786d12c0047226a61f40026267e4a6d5520788af3c9"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "offsetBasis": "zero-based HID++ function payload, excluding device/index/function header and report ID",
+    "supportedFeatureVersions": null,
+    "sensorCountQuery": null,
+    "selectedSensor": 0,
+    "capabilities": {
+      "function": "0x10",
+      "request": [
+        0
+      ],
+      "flagsByte": 2,
+      "separateYMask": 1,
+      "lodMask": 2,
+      "otherFields": "unresolved"
+    },
+    "dpiList": {
+      "function": "0x20",
+      "request": [
+        "sensor00",
+        "axis0or1",
+        "page"
+      ],
+      "replyPrefixBytes": 3,
+      "prefixMeaning": "not validated by reviewed implementations",
+      "wordOrder": "BE16",
+      "terminator": 0,
+      "rangeMarkerMask": 57344,
+      "rangeStepMask": 8191,
+      "solaarPageLimit": 256,
+      "openmousePageLimit": 32,
+      "completeTerminationRequiredForFutureImplementation": true
+    },
+    "read": {
+      "function": "0x50",
+      "request": [
+        0
+      ],
+      "minimumSemanticPayloadBytes": 10,
+      "fields": [
+        {
+          "name": "sensor",
+          "offset": 0,
+          "bytes": 1
+        },
+        {
+          "name": "currentX",
+          "offset": 1,
+          "bytes": 2,
+          "order": "BE"
+        },
+        {
+          "name": "defaultX",
+          "offset": 3,
+          "bytes": 2,
+          "order": "BE"
+        },
+        {
+          "name": "currentY",
+          "offset": 5,
+          "bytes": 2,
+          "order": "BE"
+        },
+        {
+          "name": "defaultY",
+          "offset": 7,
+          "bytes": 2,
+          "order": "BE"
+        },
+        {
+          "name": "lodRaw",
+          "offset": 9,
+          "bytes": 1
+        }
+      ]
+    },
+    "write": {
+      "function": "0x60",
+      "parameterBytes": 6,
+      "layout": [
+        "sensor00",
+        "Xhi",
+        "Xlo",
+        "Yhi",
+        "Ylo",
+        "LOD"
+      ],
+      "mode": "whole X/Y/LOD setting",
+      "preserveUntargetedFields": true,
+      "defaultsWritten": false,
+      "unsupportedFields": "Solaar zero fills Y/LOD; OpenMouse does not use capability gate in setter",
+      "defaultModePreservation": "unresolved",
+      "ackSpecificPayload": "not established",
+      "requiresIndependentReadback": true,
+      "persistenceGuaranteed": false
+    }
+  },
+  "localLanguageProbe": {
+    "kind": "Python built-in bytes/bytearray equality only; no vendor execution",
+    "bytesZeroEqualsIntegerZero": false,
+    "bytearrayZeroEqualsIntegerZero": false,
+    "bytesZeroDecodedInteger": 0
+  },
+  "decision": {
+    "readCodecCandidateSufficient": true,
+    "genericUnknownEndpointWriteContractSufficient": false,
+    "reason": "The joint source is adequate to design a strict source-derived read decoder, but not to establish supported versions/sensor count, default-mode writes or disabled-axis semantics for arbitrary endpoints. LOD interpretation also conflicts. Unknown transport alone is not the blocker.",
+    "minimalNextEvidence": [
+      "Corroborate2202 feature versions and sensor-count/capability prefix with a fixed primary specification or independently decoded device trace.",
+      "Corroborate per-axis list reply headers/page semantics and current0/default behavior.",
+      "For an explicit single-axis write, establish raw untargeted-axis/default-mode preservation and unsupportedY/LOD padding.",
+      "Add fixture tests for distinct X/Y lists, fragmented range words, zero-step/truncated/unterminated lists, nonzero LOD preservation, stale capability/current/default changes and complete post-write readback."
+    ],
+    "allowedCandidateScope": "Read-only candidate with existing strict descriptor/Root checks, same FF endpoint, retained raw fields and unverified provenance. No new runtime is implemented by this artifact.",
+    "excluded": [
+      "onboardMode",
+      "profile access",
+      "receiver-slot probing",
+      "model-ID guess",
+      "LOD value writes",
+      "production deployment"
+    ]
+  }
+}

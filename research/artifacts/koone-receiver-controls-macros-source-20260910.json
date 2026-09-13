@@ -1,0 +1,176 @@
+{
+  "kind": "KO-ONE receiver controls and device macro source evidence",
+  "date": "2026-09-10",
+  "physicalHidAccess": false,
+  "hardwareVerification": "Source inspection and memory transport tests only; existing receiver DPI/polling and wired control captures remain the separate hardware evidence.",
+  "sources": [
+    {
+      "kind": "sdk",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "url": "https://panel.crdrako.com/static/js/index-fc0939af.js",
+      "bytes": 1617373,
+      "sha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "offsetUnit": "zero-based UTF-8 bytes, end exclusive",
+      "anchors": {
+        "setReport": {
+          "start": 1347917,
+          "end": 1348187,
+          "sha256": "509d44be222aeeb5f4b94b1bb13fdb8725dcf6064e064856b673d69986710f12"
+        },
+        "getSleepTime": {
+          "start": 1356078,
+          "end": 1356445,
+          "sha256": "abd4eff30ccabdde4c08b7b4fa65fffff9cc94d5671634f684dc01febeecacc5"
+        },
+        "setSleepTime": {
+          "start": 1356445,
+          "end": 1356764,
+          "sha256": "3a7ee904290d54b307fe0fba80ff908b270d42b5b2438f15748b2f90da6dd8e0"
+        },
+        "AllocateMacroDataSize": {
+          "start": 1372248,
+          "end": 1372678,
+          "sha256": "de353c4f2790fec107857608d784b286f9d9d94a80d0c9142b5b5dc241332fb9"
+        },
+        "SetMacroData": {
+          "start": 1372678,
+          "end": 1373144,
+          "sha256": "b2f03da68c82f726859f6910bc64851edb795e25fe7622809a66b915e04cd275"
+        },
+        "GetMacroDataSize": {
+          "start": 1373144,
+          "end": 1373439,
+          "sha256": "bf8f0b66cfc493f43fb01d2c4faa12b892f5cf07bf491fe96dc1513eb93f0c23"
+        },
+        "GetMacroData": {
+          "start": 1373439,
+          "end": 1373840,
+          "sha256": "e986767bfae248488e5b59f6ad8491bc01021195a835931e0dea92405bfc4373"
+        },
+        "SetButton": {
+          "start": 1373840,
+          "end": 1374207,
+          "sha256": "b5032004ddb89ed06ffd6e77e8cd22357571c016e86a6a19e9d5b60a0f057c9e"
+        },
+        "GetButton": {
+          "start": 1374207,
+          "end": 1374576,
+          "sha256": "6be2a3d4957c6df1db231ded6f11f52dc5d2cb885f17827a19f61ba8fd07baaa"
+        },
+        "DeleteMacro": {
+          "start": 1375336,
+          "end": 1375705,
+          "sha256": "1d631717809b3b14f6c01db468efab7cf5158ec1f10666924cbe7af2c6c871f9"
+        }
+      }
+    },
+    {
+      "kind": "ui",
+      "path": ".mouselab-local/official-web-full-20260909/koone/f635560f42de.js",
+      "url": "https://panel.crdrako.com/static/js/index-473cc18d.js",
+      "bytes": 259487,
+      "sha256": "f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831",
+      "offsetUnit": "zero-based UTF-8 bytes, end exclusive",
+      "anchors": {
+        "profiles": {
+          "start": 155776,
+          "end": 155936,
+          "sha256": "5df76b95a9a0bb359f2fe101fffdd22abed1891058749d5582f51e838d6c3183"
+        },
+        "macroEventEncoding": {
+          "start": 188999,
+          "end": 190553,
+          "sha256": "d7a9bd8a9e6f28a335965ccea1ee24df2ac88b420c5421ef3d33690e6a980b66"
+        },
+        "macroInitialization": {
+          "start": 185562,
+          "end": 185819,
+          "sha256": "49598a0f07e7aa8a8861b541933ee63ebe8729527fb0a6963d5eab3ffd32bf62"
+        },
+        "macroBindingRepeat": {
+          "start": 175561,
+          "end": 175655,
+          "sha256": "e6940f91bfe9c807c06f538e89770451da8f6d94ddfa427f0583193b4794d189"
+        },
+        "macroBindingHold": {
+          "start": 175655,
+          "end": 175728,
+          "sha256": "612331119573e6c4c3ee6e231d9e50adf1354c3d3f19b33388f745b3ae6ea849"
+        },
+        "macroBindingToggle": {
+          "start": 175728,
+          "end": 175801,
+          "sha256": "8067ddbdca62e7f3afff814ff38ddf6df25d392c5d5ec7325a312ab68c76a83c"
+        },
+        "macroUpload": {
+          "start": 192605,
+          "end": 193733,
+          "sha256": "0c02036e8c5be5b30bbdd7f843e189f149707eeb2bb347905cbe542af6d4fbca"
+        },
+        "macroDownload": {
+          "start": 193735,
+          "end": 194915,
+          "sha256": "cd08658c34f3df16f202df0ac437cedadd6b4cea008755f8900ad6fbbff4bd40"
+        }
+      }
+    }
+  ],
+  "scope": {
+    "usb": [
+      "373e:006a",
+      "373e:006b"
+    ],
+    "target": 2,
+    "reportId": 0,
+    "reportBytes": 64,
+    "firmwarePayload": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "writeProfile": 1,
+    "macroReadProfiles": [
+      1,
+      2,
+      3
+    ],
+    "macroSlots": [
+      1,
+      2,
+      3
+    ],
+    "editorMaxBytes": 1024,
+    "editorMaxEvents": 512
+  },
+  "facts": {
+    "macroSize": "page 4 command 81, length 6; slot BE16 at 6, size BE32 at 8",
+    "macroAllocate": "page 4 command 01, length 6; slot BE16 at 6, size BE32 at 8",
+    "macroChunkRead": "page 4 command 83, length 7+count; slot BE16 at 6, offset BE32 at 8, count at 12, data at 13; 1..50 bytes",
+    "macroChunkWrite": "page 4 command 03, length 7+count; same fields, 1..51 bytes",
+    "macroDelete": "page 4 command 02, length 2; slot BE16 at 6",
+    "macroEvents": {
+      "keyDown": 2,
+      "keyUp": 3,
+      "modifierDown": 9,
+      "modifierUp": 10,
+      "mouseMask": 1,
+      "wheel": 16,
+      "delay8": 32,
+      "delay16": 33,
+      "delay24": 34,
+      "delay32": 35
+    },
+    "binding": "page 3 command 00; type 16 (slot BE16 + repeat byte), 17/18 (slot BE16) for repeat/hold/toggle"
+  },
+  "readbackRules": [
+    "Unsupported or exhausted pending optional reads retain raw status/length/payload and do not masquerade as factory defaults or empty macro slots.",
+    "All three slots and all three profiles of five button references must be complete before exposing storage edits; bound slots require explicit unbinding before edit/delete.",
+    "Only A1 with exact identity/length/request echo is decoded as macro contents; size 0 is an empty slot only after repeated successful GET.",
+    "Each allocation/chunk/delete SET is sent once; allocation and each chunk are independently reread, followed by a complete settings snapshot.",
+    "A single editor save can require allocate plus multiple chunks; there is no retry, generic packet API, inferred commit or power-cycle persistence claim."
+  ],
+  "tests": "tests/hid-koone.test.mjs"
+}

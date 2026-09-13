@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "id": "glorious-framing-component",
+  "observedAt": "2026-09-08",
+  "scope": "Static analysis of official Windows CORE 2.1.21.4 bundled x64 native module; Model O Eternal framing component only. No manufacturer code or HID access executed.",
+  "source": {
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+    "bytes": 3411456,
+    "sha256": "6b262a242637c5dd157a092106884a24430c44c1236e2e9a888b5728fcec5057"
+  },
+  "relatedSources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "bytes": 2686776,
+      "sha256": "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-asar-index.json",
+      "bytes": 1179721,
+      "sha256": "497a72dabace2c8f2c6417f4c16fcae5d32caa9a391b101679e695cfead85e19"
+    }
+  ],
+  "provenance": {
+    "priorArtifact": "research/artifacts/glorious-core-round2.json",
+    "asarEntries": [
+      {
+        "path": "out/main/index.js",
+        "size": 2686776,
+        "integrity": {
+          "algorithm": "SHA256",
+          "hash": "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75",
+          "blockSize": 4194304,
+          "blocks": [
+            "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75"
+          ]
+        },
+        "offset": "118983425"
+      },
+      {
+        "path": "out/main/chunks/hiddevice-6b262a24.node",
+        "size": 3411456,
+        "integrity": {
+          "algorithm": "SHA256",
+          "hash": "6b262a242637c5dd157a092106884a24430c44c1236e2e9a888b5728fcec5057",
+          "blockSize": 4194304,
+          "blocks": [
+            "6b262a242637c5dd157a092106884a24430c44c1236e2e9a888b5728fcec5057"
+          ]
+        },
+        "offset": "520194095"
+      }
+    ]
+  },
+  "offsetConvention": "All evidenceSpans start/end are original-file byte offsets, start inclusive and end exclusive. virtualAddress fields are supplemental locators, not file offsets.",
+  "pe": {
+    "imageBase": "0x180000000",
+    "sections": [
+      {
+        "name": ".text",
+        "virtualAddress": 4096,
+        "virtualSize": 2619114,
+        "rawOffset": 1024,
+        "rawSize": 2619392
+      },
+      {
+        "name": ".rdata",
+        "virtualAddress": 2625536,
+        "virtualSize": 622234,
+        "rawOffset": 2620416,
+        "rawSize": 622592
+      },
+      {
+        "name": ".data",
+        "virtualAddress": 3248128,
+        "virtualSize": 27480,
+        "rawOffset": 3243008,
+        "rawSize": 16896
+      },
+      {
+        "name": ".pdata",
+        "virtualAddress": 3276800,
+        "virtualSize": 119388,
+        "rawOffset": 3259904,
+        "rawSize": 119808
+      },
+      {
+        "name": ".idata",
+        "virtualAddress": 3399680,
+        "virtualSize": 7033,
+        "rawOffset": 3379712,
+        "rawSize": 7168
+      },
+      {
+        "name": ".didat",
+        "virtualAddress": 3407872,
+        "virtualSize": 4452,
+        "rawOffset": 3386880,
+        "rawSize": 4608
+      },
+      {
+        "name": ".tls",
+        "virtualAddress": 3416064,
+        "virtualSize": 777,
+        "rawOffset": 3391488,
+        "rawSize": 1024
+      },
+      {
+        "name": ".00cfg",
+        "virtualAddress": 3420160,
+        "virtualSize": 373,
+        "rawOffset": 3392512,
+        "rawSize": 512
+      },
+      {
+        "name": ".fptable",
+        "virtualAddress": 3424256,
+        "virtualSize": 563,
+        "rawOffset": 3393024,
+        "rawSize": 1024
+      },
+      {
+        "name": ".rsrc",
+        "virtualAddress": 3428352,
+        "virtualSize": 1084,
+        "rawOffset": 3394048,
+        "rawSize": 1536
+      },
+      {
+        "name": ".reloc",
+        "virtualAddress": 3432448,
+        "virtualSize": 15385,
+        "rawOffset": 3395584,
+        "rawSize": 15872
+      }
+    ]
+  },
+  "evidenceSpans": [
+    {
+      "id": "native-feature-bindings",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 151530,
+      "end": 151578,
+      "sha256": "55f4aa76bae88629771663eab90156de5ec5d0d00510651b513056730e651ed5",
+      "virtualAddressStart": "0x180025bea",
+      "virtualAddressEndExclusive": "0x180025c1a",
+      "meaning": "SetFeatureReport and GetFeatureReport binding to native thunks."
+    },
+    {
+      "id": "native-get-thunk",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 31204,
+      "end": 31209,
+      "sha256": "45e0097e2094b45f1eb8d2f12f066fc2e427cab81ecbfd9074c466898409edc2",
+      "virtualAddressStart": "0x1800085e4",
+      "virtualAddressEndExclusive": "0x1800085e9",
+      "meaning": "GetFeatureReport binding thunk jumps to 0x180022620."
+    },
+    {
+      "id": "native-set-thunk",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 2684,
+      "end": 2689,
+      "sha256": "be3a4370c25c3f84eaa92da310283fa840068d49a955e1be4c6a9130d5abc00c",
+      "virtualAddressStart": "0x18000167c",
+      "virtualAddressEndExclusive": "0x180001681",
+      "meaning": "SetFeatureReport binding thunk jumps to 0x180021b80."
+    },
+    {
+      "id": "native-get-function-to-copy",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 137760,
+      "end": 139306,
+      "sha256": "2a434d47086b81292108f6e72742dae4b3da5c07969812e3ec6fdf02ca2d6cd9",
+      "virtualAddressStart": "0x180022620",
+      "virtualAddressEndExclusive": "0x180022c2a",
+      "meaning": "Argument decoding, length-sized receive vector, report ID at byte 0, backend result and Buffer::Copy."
+    },
+    {
+      "id": "native-get-strip-report-id",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 139185,
+      "end": 139306,
+      "sha256": "efc86bfb1d72765771a09c3ae4b6bc605a748fd251e308283d3461fdad8e2864",
+      "virtualAddressStart": "0x180022bb1",
+      "virtualAddressEndExclusive": "0x180022c2a",
+      "meaning": "For nonnegative res, copy from vector index 1 with length res>0 ? res-1 : 0."
+    },
+    {
+      "id": "native-vector-index-thunk",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 16164,
+      "end": 16169,
+      "sha256": "d8ccd3b2269f6b988ef05f527ac4353d3661ee7475b9423b4abbcf16656d3987",
+      "virtualAddressStart": "0x180004b24",
+      "virtualAddressEndExclusive": "0x180004b29",
+      "meaning": "Vector index thunk targets 0x180063700."
+    },
+    {
+      "id": "native-vector-index-address",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 404342,
+      "end": 404362,
+      "sha256": "3f0bd6ad8008bd57bac2475547e9cd8b6602ce02a04911c805ba1862880e0cd5",
+      "virtualAddressStart": "0x180063776",
+      "virtualAddressEndExclusive": "0x18006378a",
+      "meaning": "Vector accessor returns data pointer plus requested byte index."
+    },
+    {
+      "id": "native-buffer-copy-thunk",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 523587,
+      "end": 523593,
+      "sha256": "213260e3cb30e84df15de4b545d6725ef34a029f3d2a582102471c423b35ab47",
+      "virtualAddressStart": "0x180080943",
+      "virtualAddressEndExclusive": "0x180080949",
+      "meaning": "Indirect jump through node::Buffer::Copy import at 0x180340338."
+    },
+    {
+      "id": "native-get-backend-thunk",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 4194,
+      "end": 4199,
+      "sha256": "62c92b5d880863dd3c3ae64de75014b651838ae77433bc5bc060962c6ffe6d07",
+      "virtualAddressStart": "0x180001c62",
+      "virtualAddressEndExclusive": "0x180001c67",
+      "meaning": "Feature receive thunk targets 0x180078710."
+    },
+    {
+      "id": "native-get-backend",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 490256,
+      "end": 490307,
+      "sha256": "5d05b7fed698c684e335e013c25f9f335513868b988c8464a44ca9e701f0fc2c",
+      "virtualAddressStart": "0x180078710",
+      "virtualAddressEndExclusive": "0x180078743",
+      "meaning": "Calls Windows report helper with IOCTL code 0xb0192."
+    },
+    {
+      "id": "native-windows-report-helper",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 513408,
+      "end": 513828,
+      "sha256": "bafca566554abb610cef3de920de67d8e6b0663d1ddcb3c6aeba101804d79393",
+      "virtualAddressStart": "0x18007e180",
+      "virtualAddressEndExclusive": "0x18007e324",
+      "meaning": "DeviceIoControl and GetOverlappedResult use the same report buffer; return transferred count, incremented only if byte 0 is zero."
+    },
+    {
+      "id": "native-set-copy-report-id",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 135954,
+      "end": 136171,
+      "sha256": "10fbffb12b529ed0d0ae1c30524c5f4ba9a479e6357f014a3ea9991e7f748355",
+      "virtualAddressStart": "0x180021f12",
+      "virtualAddressEndExclusive": "0x180021feb",
+      "meaning": "Copies JS input bytes into a vector and writes explicit report ID to vector index 0."
+    },
+    {
+      "id": "native-set-send-vector",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 136473,
+      "end": 136622,
+      "sha256": "41ed476afa9a17e1fe1ea693e7ac5fe7caf80a92c5b4b4dab28b9b99ad68bfd3",
+      "virtualAddressStart": "0x180022119",
+      "virtualAddressEndExclusive": "0x1800221ae",
+      "meaning": "Passes vector data and size to feature send thunk 0x180006852."
+    },
+    {
+      "id": "native-set-backend-thunk",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 23634,
+      "end": 23639,
+      "sha256": "1175de23ff32c94ef3fa4040d9cbffca671fd0e54bd0275251e8456e15887ac1",
+      "virtualAddressStart": "0x180006852",
+      "virtualAddressEndExclusive": "0x180006857",
+      "meaning": "Feature send thunk targets 0x1800785c0."
+    },
+    {
+      "id": "native-set-export-name",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 2628696,
+      "end": 2628713,
+      "sha256": "6871a1a735d3f2f04187f3fd54dd8f048b79b5712f1e968390c2f861e225aad8",
+      "virtualAddressStart": "0x180283058",
+      "virtualAddressEndExclusive": "0x180283069",
+      "meaning": "SetFeatureReport"
+    },
+    {
+      "id": "native-get-export-name",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 2628720,
+      "end": 2628737,
+      "sha256": "43e52ab44f4e2c8c7712b1a770bc59891ffb76e5046cad0e57736745fec8632a",
+      "virtualAddressStart": "0x180283070",
+      "virtualAddressEndExclusive": "0x180283081",
+      "meaning": "GetFeatureReport"
+    },
+    {
+      "id": "native-node-buffer-copy-import-name",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "start": 3389930,
+      "end": 3390007,
+      "sha256": "d2b8406d053eb1a94e6b488c39e2bc9b2c2aa403aee7f54cde9565221322dfea",
+      "meaning": "Imported node::Buffer::Copy(Isolate*, const char*, unsigned __int64) decorated symbol."
+    },
+    {
+      "id": "js-native-module-load",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "start": 155517,
+      "end": 156138,
+      "sha256": "a021726625875ef7d7b5a0fc5f24989c35acb131eb781890690c1690b49e1c7f",
+      "lineStart": 4489,
+      "lineEndInclusive": 4494,
+      "meaning": "Loads the pinned hiddevice-6b262a24.node module."
+    },
+    {
+      "id": "js-feature-wrappers",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "start": 157919,
+      "end": 158185,
+      "sha256": "64ad37facf430c9a4a4bfd3ab743249601aaa3173a2e274c440cf1599f9591e6",
+      "lineStart": 4537,
+      "lineEndInclusive": 4542,
+      "meaning": "HID wrapper delegates to native SetFeatureReport/GetFeatureReport."
+    },
+    {
+      "id": "js-local-profile-selector",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "start": 2135095,
+      "end": 2135707,
+      "sha256": "9a3b5a7699c4d607d0aee19e9422fd768a7437fa6bc76158c63796faa117586f",
+      "lineStart": 58629,
+      "lineEndInclusive": 58644,
+      "meaning": "Profile selector uses local deviceProfiles and rendererState, not a hardware query."
+    },
+    {
+      "id": "js-eternal-offset-copy",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "start": 2137616,
+      "end": 2137910,
+      "sha256": "9501e496f5cae2d665e4f33229e600ac38a55e287585d2389f1960cec8d67a80",
+      "lineStart": 58707,
+      "lineEndInclusive": 58715,
+      "meaning": "Performance setter copies returned byte 7+i to SET byte 8+i."
+    },
+    {
+      "id": "js-eternal-init-notification",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "start": 2139167,
+      "end": 2140072,
+      "sha256": "58f4c21ac963022de14cea40f2bb962e7dd43dcfd36526c5785acf547f0898a0",
+      "lineStart": 58754,
+      "lineEndInclusive": 58775,
+      "meaning": "Init enables notifications; profile-switch notification 07 83 logs not implemented."
+    },
+    {
+      "id": "js-eternal-feature-io",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "start": 2143409,
+      "end": 2145100,
+      "sha256": "5d220daac55ce962707869fece258e067411dc4ff9f7f761fdb336b720e831c2",
+      "lineStart": 58843,
+      "lineEndInclusive": 58881,
+      "meaning": "Eternal GET requests report 4 with native length 520; SET uses report 4 or 5."
+    }
+  ],
+  "claims": [
+    {
+      "id": "windows-native-strips-leading-report-id",
+      "status": "established-static",
+      "statement": "On successful native feature receive, GetFeatureReport returns a fresh Node Buffer starting at native receive byte 1, with length res>0 ? res-1 : 0. The native request buffer byte 0 is initialized from the reportId argument.",
+      "evidenceSpanIds": [
+        "native-feature-bindings",
+        "native-get-export-name",
+        "native-get-thunk",
+        "native-get-function-to-copy",
+        "native-get-strip-report-id",
+        "native-vector-index-thunk",
+        "native-vector-index-address",
+        "native-buffer-copy-thunk",
+        "native-node-buffer-copy-import-name",
+        "native-get-backend-thunk",
+        "native-get-backend",
+        "native-windows-report-helper"
+      ]
+    },
+    {
+      "id": "eternal-offset7-maps-native-offset8",
+      "status": "established-static",
+      "statement": "For this Windows module, returned JS buffer byte 7 corresponds to native receive byte 8. This explains the vendor copy from input offset 7 to SET offset 8; it does not identify or validate a WebHID response.",
+      "evidenceSpanIds": [
+        "js-native-module-load",
+        "js-feature-wrappers",
+        "js-eternal-feature-io",
+        "js-eternal-offset-copy",
+        "native-get-strip-report-id",
+        "native-set-copy-report-id",
+        "native-set-send-vector"
+      ]
+    },
+    {
+      "id": "active-profile-unresolved",
+      "status": "blocked",
+      "statement": "The inspected Eternal selector reads local profile state. Init only registers notification reading, and 07 83 profile-switch notification logs not implemented. A hardware active-profile query remains unestablished.",
+      "evidenceSpanIds": [
+        "js-local-profile-selector",
+        "js-eternal-init-notification"
+      ]
+    }
+  ],
+  "returnCountCaveat": "Windows helper increments transferred-byte count if returned buffer byte 0 is zero. Model O Eternal calls this API with reportId 4; this analysis does not assume the device always returns that byte correctly or that every read returns 520 bytes.",
+  "runtimeEligibility": false,
+  "remainingBlockers": [
+    "Actual WebHID report descriptor and framing/capture verification.",
+    "Hardware active-profile query or explicitly designed profile selection.",
+    "Safe physical association of the required endpoints with duplicate devices present.",
+    "Complete response identity/status and record-length validation; independent preservation readback."
+  ],
+  "reproduction": {
+    "commands": [
+      "r2 -q -e scr.color=false -e bin.relocs.apply=true -c 'pd 12 @ 0x180025bea; pd 30 @ 0x180022bb1; pd 7 @ 0x180063776; pd 14 @ 0x180078710; pd 80 @ 0x18007e180; q' .mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "r2 -q -e scr.color=false -e bin.relocs.apply=true -c 'iij; q' .mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node",
+      "objdump -d --x86-asm-syntax=intel .mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/chunks/hiddevice-6b262a24.node"
+    ],
+    "method": "Read-only PE disassembly with radare2 and LLVM objdump. Resolve registration strings and jump thunks, follow vector index plus node Buffer::Copy import, map VA via PE section raw-offset table, and hash every original byte span."
+  }
+}
