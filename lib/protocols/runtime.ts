@@ -7,7 +7,7 @@ import type { HidApi, HidDevice } from '../hid';
 import { decodeDpi, decodeDpiLimits, decodePollingOptions, decodePollingRate, encodeHidpp, validDpi } from './hidpp-codec';
 import { decodeExtendedCapabilities, decodeExtendedLodOptions, decodeExtendedParameters, encodeExtendedParameters, extendedDpiWritable, ExtendedDpiRangeDecoder, HIDPP_EXTENDED_MAX_PAGES, validateExtendedParameters, type ExtendedDpiParameters, type ExtendedDpiSnapshot } from './hidpp-extended-codec';
 import type { DpiLimits } from './hidpp-codec';
-import {HIDPP_EXTENDED_RATES,HIDPP_PAIRED_MODELS,HIDPP_RECEIVER_SOURCE,HIDPP_ROUTING_SOURCE,decodeHidppExtendedRate,decodeHidppExtendedRates,decodeHidppIdentity,hidppHasBluetoothEvidence,hidppReceiverCandidate,hidppUsbRoutingCandidate,type HidppIdentity} from './hidpp-routing';
+import {HIDPP_DIRECT_MODELS,HIDPP_EXTENDED_RATES,HIDPP_PAIRED_MODELS,HIDPP_RECEIVER_SOURCE,HIDPP_ROUTING_SOURCE,decodeHidppExtendedRate,decodeHidppExtendedRates,decodeHidppIdentity,hidppHasBluetoothEvidence,hidppReceiverCandidate,hidppUsbRoutingCandidate,type HidppIdentity} from './hidpp-routing';
 
 export interface RuntimeAdapterMatch {
   adapterId:string; model:string; evidence:string[]; vendorId:number; productId:number;
@@ -108,7 +108,10 @@ export function matchRuntimeAdapter(device:HidDevice):RuntimeAdapterMatch | null
   if ((!isHidppDiscoveryIdentity(device)&&!receiver&&!usb) || !hasLongChannel(device) || hidppHasBluetoothEvidence(device)) return null;
   if(receiver)return {adapterId:'logitech-hidpp20-receiver',model:receiver.model,vendorId:device.vendorId,productId:device.productId,connection:'receiver',hardwareVerified:false,discovery:'protocol-handshake',writeMode:'read-only',evidence:[HIDPP_ROUTING_SOURCE,HIDPP_RECEIVER_SOURCE]};
   if(usb)return {adapterId:'logitech-hidpp20-discovered',model:usb.model,vendorId:device.vendorId,productId:device.productId,connection:'wired',hardwareVerified:false,discovery:'protocol-handshake',writeMode:'read-only',evidence:[HIDPP_ROUTING_SOURCE,HIDPP_DISCOVERY_SOURCE]};
-  return {adapterId:known ? 'logitech-hidpp20-wired' : 'logitech-hidpp20-discovered', model:known ? HIDPP_MODELS[device.productId] : 'Logitech HID++ endpoint', vendorId:device.vendorId, productId:device.productId, connection:known ? 'wired' : 'unknown', hardwareVerified:false,
+  // A vendor-listed name replaces the placeholder and nothing else: these stay
+  // descriptor-discovered, connection unknown and read-only until the handshake.
+  const listed = device.vendorId === 0x046d ? HIDPP_DIRECT_MODELS[device.productId] : undefined;
+  return {adapterId:known ? 'logitech-hidpp20-wired' : 'logitech-hidpp20-discovered', model:known ? HIDPP_MODELS[device.productId] : listed ?? 'Logitech HID++ endpoint', vendorId:device.vendorId, productId:device.productId, connection:known ? 'wired' : 'unknown', hardwareVerified:false,
     discovery:known ? undefined : 'protocol-handshake', writeMode:known ? 'experimental-volatile' : 'read-only',
     evidence:[`${SOURCE}src/hidpp20.c`, known ? `${SOURCE}data/devices/logitech-g102-g203.device` : HIDPP_DISCOVERY_SOURCE]};
 }

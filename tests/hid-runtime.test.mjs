@@ -586,7 +586,9 @@ class ReceiverMouseMock extends MouseMock {
       if(Object.hasOwn(indexes,id))return this.reply(p,[indexes[id],0,0]);
     }
     if(feature===this.identityIndex&&command===0)return this.reply(p,this.identityBytes);
-    if(feature===this.nameIndex){
+    // Feature index 0 means the device does not implement it, so the mock must
+    // not answer there; it is also the Root feature used by the handshake.
+    if(this.nameIndex&&feature===this.nameIndex){
       const bytes=[...new TextEncoder().encode(this.deviceName)];
       return this.reply(p,command===0?[bytes.length]:bytes.slice(p[3],p[3]+16));
     }
@@ -1065,3 +1067,60 @@ test('polling write with unavailable independent GET cannot publish a successful
   } finally { await session.disconnect(); }
 });
 
+
+// A Logitech mouse on its own cable identity is not "routed": the session never
+// resolves the HID++ name feature for it, so the model string can only come from
+// a local table. Before HIDPP_DIRECT_MODELS every one of them displayed the same
+// placeholder. These cases lock the name in and, just as importantly, lock down
+// that naming a device changes nothing else about how it is driven.
+test('vendor-listed direct identities are named without changing how they are matched', () => {
+  const named = [[0xc099, 'Logitech G502 X'], [0xc332, 'Logitech G502 Proteus Spectrum'],
+    [0xc0a7, 'Logitech G304 X LIGHTSPEED Wireless'], [0xc08e, 'Logitech MX518']];
+  for (const [productId, model] of named) {
+    const mouse = discoveryMouse(); mouse.productId = productId;
+    const match = matchRuntimeAdapter(mouse);
+    assert.equal(match.model, model, `productId ${productId.toString(16)}`);
+    // Everything except the label stays exactly as the uncatalogued path had it.
+    assert.equal(match.adapterId, 'logitech-hidpp20-discovered');
+    assert.equal(match.connection, 'unknown');
+    assert.equal(match.writeMode, 'read-only');
+    assert.equal(match.discovery, 'protocol-handshake');
+    assert.equal(match.hardwareVerified, false);
+  }
+  // An identity the vendor never listed keeps the placeholder rather than guessing.
+  const unlisted = discoveryMouse(); unlisted.productId = 0xc089;
+  assert.equal(matchRuntimeAdapter(unlisted).model, 'Logitech HID++ endpoint');
+});
+
+test('the direct name table never competes with the wired, receiver or routing tables', async () => {
+  const {HIDPP_DIRECT_MODELS} = await vite.ssrLoadModule('/lib/protocols/hidpp-routing.ts');
+  const {HIDPP_MODELS} = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
+  const direct = Object.keys(HIDPP_DIRECT_MODELS).map(Number);
+  assert.ok(direct.length >= 25, `expected the vendor list, got ${direct.length}`);
+  for (const productId of direct) {
+    assert.ok(!(productId in HIDPP_MODELS), `${productId.toString(16)} also in HIDPP_MODELS`);
+    for (const [label, rows] of [['receiver', HIDPP_RECEIVER_CANDIDATES], ['routing', HIDPP_USB_ROUTING_CANDIDATES]]) {
+      assert.ok(!rows.some(row => row.productId === productId), `${productId.toString(16)} also in ${label}`);
+    }
+    // A name is not a support claim: the descriptor gate still has to admit it.
+    const mouse = discoveryMouse(); mouse.productId = productId; mouse.collections[0].usagePage = 0xff01;
+    assert.equal(matchRuntimeAdapter(mouse), null, `${productId.toString(16)} matched on a wrong descriptor`);
+  }
+});
+
+test('a routed device with no name feature falls back to the paired-identity table', async () => {
+  const {HIDPP_PAIRED_MODELS} = await vite.ssrLoadModule('/lib/protocols/hidpp-routing.ts');
+  assert.equal(HIDPP_PAIRED_MODELS['4074'], 'Logitech G304 / G305');
+  const mouse = new ReceiverMouseMock(); mouse.nameIndex = 0;
+  const session = sessionFor(mouse);
+  try {
+    const state = await session.connect();
+    assert.equal(state.model, 'Logitech G304 / G305');
+  } finally { await session.disconnect(); }
+});
+
+test('G602 stays unmatched until its transport shape is established', () => {
+  const mouse = discoveryMouse(); mouse.productId = 0xc537;
+  assert.equal(matchRuntimeAdapter(mouse), null);
+  assert.ok(!HIDPP_RECEIVER_CANDIDATES.some(row => row.productId === 0xc537));
+});
