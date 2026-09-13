@@ -8,7 +8,8 @@ import { KOONE_BUTTON_ACTIONS, KOONE_KEYBOARD_MODIFIERS, KOONE_KEYBOARD_USAGES, 
 
 import { KOONE_MACRO_MAX_BYTES, KOONE_MACRO_MAX_EVENTS, KOONE_MACRO_MODIFIERS, encodeKooneMacroEvents, decodeKooneMacroEvents, encodeKooneMacroOperation, encodeKooneMacroBinding, kooneMacroBinding, validKooneMacroBinding } from './koone-macro-codec';
 
-// Writes: 373e:006a wired / 006b receiver, FW 1.7.1.14 / marker 006a, profile 1.
+// Writes: 373e:006a wired / 006b receiver, model marker 006a, profile 1.
+// Hardware evidence was recorded on FW 1.7.1.14; the version is not gated.
 // Live evidence: koone-live-write-verified-20260908.json and
 // koone-wired-write-verified-20260908.json under research/artifacts/.
 // 373e:006a wired reads target 2 (koone-wired-read-20260908.json), not the
@@ -43,6 +44,14 @@ interface Device extends HidDevice {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 interface KooneAdapterMatch extends RuntimeAdapterMatch { target:0 | 2 }
+
+/**
+ * Trailing bytes of the six-byte firmware reply. Bytes 0-3 are the version
+ * (decodeCompxFirmware renders them as 1.7.1.14); these two are constant
+ * across both the wired and the receiver captures, so they identify the
+ * model. Writes are gated on them, never on the version bytes.
+ */
+const KOONE_MODEL_ID = [0, 106] as const;
 
 export function matchKooneAdapter(device:HidDevice):KooneAdapterMatch | null {
   const match = matchCompxAdapter(device);
@@ -317,7 +326,16 @@ class KooneSession extends EventTarget implements MouseSession {
     const activeStage = decodeCompxActiveStage(await this.query('dpi-stage', 1), 1, stages.length, profile === 0 ? 'koone-r11' : 'lamzu');
     const rate = decodeCompxPolling(await this.query('polling-rate', 1), 1);
     const battery = decodeCompxBattery(await this.query('battery'));
-    const writable = [0x006a,0x006b].includes(this.match.productId) && profile === 1 && version.length === 6 && [...version].join(',') === '1,7,1,14,0,106'
+    // Gate on model identity, not firmware version. The official configurator
+    // has no firmware gate at all: the firmware reply only selects hidIndex,
+    // and every capability is switched by a model-table field (MacroEnable,
+    // HyperModeEnable, DPIXYEnable, ...). The six-byte reply is four version
+    // bytes followed by KOONE_MODEL_ID, which is identical across the wired
+    // and receiver captures, so it identifies the model rather than the build.
+    // Pinning all six locked writes to one exact build and sent every other
+    // firmware, newer ones included, down the read-only path.
+    const writable = [0x006a,0x006b].includes(this.match.productId) && profile === 1 && version.length === 6
+      && KOONE_MODEL_ID.every((byte,index) => version[4 + index] === byte)
       && stages.every(stage=>[stage.x,stage.y].every(value=>value>=50&&value<=30000&&value%50===0));
     const active = stages[activeStage-1];
     const result:DeviceRuntimeState = {adapterId:this.match.adapterId, model:this.match.connection === 'receiver' ? 'CRDRAKO KO-ONE 8K' : 'CRDRAKO KO-ONE', protocolVersion:'CompX / KO-ONE', hardwareVerified:writable,
