@@ -1,0 +1,10 @@
+{
+  "kind": "source-derived-synthetic-vectors-not-device-captures",
+  "source": "teevolution app.695ab334.js.map source index 7 HIDHandle.js",
+  "sourceSha256": "37b7917821d6f86cfd88b025f48397f10a7ce4d1fe6da11505a205f1cd301a7d",
+  "requestReadAt0123Length10": [8,0,1,35,10,0,0,0,0,0,0,0,0,0,0,23],
+  "writeDebounce8": [7,0,0,169,2,8,77,0,0,0,0,0,0,0,0,70],
+  "dpi400": [7,7,0,71],
+  "dpi42000": [163,163,85,186],
+  "macroPressA20ReleaseA20": [2,128,4,0,0,20,64,4,0,0,20,99]
+}

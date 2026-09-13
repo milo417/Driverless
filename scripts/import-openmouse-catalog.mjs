@@ -229,7 +229,31 @@ try {
   catalog('src/bitmouse/index.ts', 'BITMOUSE_PRODUCTS', 'ATK', 'bitmouse', [0x373b]);
   catalog('src/drivers/atk/products.ts', 'ATK_PRODUCTS', 'ATK', 'atk', [], { cid: 'cidMid', note: 'CID/MID identities are not USB PIDs. They require a protocol identity read; no VID/PID-only match is asserted.' });
   catalog('src/drivers/gwolves/products.ts', 'GWOLVES_PRODUCTS', 'G-Wolves', 'gwolves', [0x33e4]);
-  catalog('src/drivers/lingbao/hid.ts', 'LINGBAO_PRODUCTS', 'Lingbao', 'lingbao', [0x3151]);
+  if (existsSync(path.join(sourceDir, 'src/gearhub/index.ts'))) {
+    // GearHub USB PIDs select the transport, not the commercial mouse. Keep
+    // GET_USB_VERSION device IDs separate, including unknown future siblings.
+    const file = 'src/gearhub/index.ts';
+    for (const [pid, transport] of declaration(file, 'GEARHUB_PRODUCTS')) {
+      push(file, 'GEARHUB_PRODUCTS', pid, { ...transport, model: `GearHub-V5 shared ${transport.transport} transport` }, 'GearHub', 'gearhub-v5', [0x3151], {
+        kind: 'vendor-declared-transport', note: 'Shared ODM USB identity; query GET_USB_VERSION deviceId before assigning a model. Fantech shares this VID but uses a different exchange; never merge by VID alone.',
+      });
+    }
+    catalog(file, 'GEARHUB_DEVICE_PROFILES', 'GearHub', 'gearhub-v5', [], {
+      cid: 'deviceId', note: 'GET_USB_VERSION deviceId is a reply identity, not a USB PID. Unknown IDs must remain unknown; the upstream M5 Pro fallback is not identity evidence.',
+    });
+  } else {
+    catalog('src/drivers/lingbao/hid.ts', 'LINGBAO_PRODUCTS', 'Lingbao', 'lingbao', [0x3151]);
+  }
+  if (existsSync(path.join(sourceDir, 'src/corsair/index.ts'))) {
+    catalog('src/corsair/index.ts', 'CORSAIR_PRODUCTS', 'Corsair', 'corsair/nxp', [0x1b1c]);
+  }
+  if (existsSync(path.join(sourceDir, 'src/microsoft/index.ts'))) {
+    for (const pid of declaration('src/microsoft/index.ts', 'MICROSOFT_PRODUCTS')) {
+      push('src/microsoft/index.ts', 'MICROSOFT_PRODUCTS', pid, { model: pid === 0x082a ? 'Pro Intellimouse' : pid === 0x0823 ? 'Classic Intellimouse' : `Intellimouse USB ${hex(pid)}` }, 'Microsoft', 'microsoft', [0x045e], {
+        note: 'Model labels match the product-set comments. Classic polling is fixed at 1000 Hz; a shared method name does not imply a writable capability.',
+      });
+    }
+  }
   catalog('src/fantech/index.ts', 'FANTECH_PRODUCTS', 'Fantech', 'fantech', [0x3151]);
   catalog('src/keychron/index.ts', 'KEYCHRON_NAPE_PRODUCTS', 'Keychron', 'keychron/nape', [0x3434]);
   catalog('src/ksnake/index.ts', 'KSNAKE_PRODUCTS', 'K-snake', 'ksnake', [0xa8a4, 0xa8a5]);

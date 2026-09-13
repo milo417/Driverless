@@ -1,0 +1,48 @@
+{
+  "classification": "synthetic/source-derived",
+  "hardwareCapture": false,
+  "derivation": "Independent Python arithmetic from native layout offsets and QML indexing, without importing or executing product codecs or vendor code.",
+  "hubImageHex": "0154064f0253005500550055070700470f0f00371313002f171700271f1f00173f3f00d7777700679f9f001700ff005610ef015520df025430cf035340bf045250af0551609f0650708f074fabbed1e4f70a1d304356697c8fa2b5c8dbee011401000054010100530102005201030051010400500105004f0106004e0107004d0108004c0109004b010a004a010b0049010c0048010d0047010e0046010f0045e7fa0d203346596c7f084d0154064f0055005500550055064f0055e8fb0e2134deadbeef",
+  "wiredP0Hex": "010207fc0408a6",
+  "wiredP1Hex": "1f30410106748596a790012003e803b0044006800c7017401f90012003e803b0044006800c7017401fd8e9fa0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e600ff0010ef0120df0230cf0340bf0450af05609f06708f078fa0b1c2d3e4f5061728394a5b6c7d8e0100f0000100f1000100f2000100f3000100f4000100f5000100f6000100f7000100f8000100f9000100fa000100fb000100fc000100fd000100fe000100ff00",
+  "dpiValues": [
+    400,
+    800,
+    1000,
+    1200,
+    1600,
+    3200,
+    6000,
+    8000
+  ],
+  "hub3950Pairs": [
+    {
+      "dpi": 50,
+      "hex": "000000"
+    },
+    {
+      "dpi": 400,
+      "hex": "070700"
+    },
+    {
+      "dpi": 800,
+      "hex": "0f0f00"
+    },
+    {
+      "dpi": 1600,
+      "hex": "1f1f00"
+    },
+    {
+      "dpi": 12800,
+      "hex": "ffff00"
+    },
+    {
+      "dpi": 12850,
+      "hex": "000044"
+    },
+    {
+      "dpi": 30000,
+      "hex": "575788"
+    }
+  ]
+}

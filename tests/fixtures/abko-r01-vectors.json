@@ -1,0 +1,43 @@
+{
+  "kind": "Independent arithmetic derived from source expressions; not hardware captures",
+  "source": {
+    "file": ".mouselab-local/mainstream-drivers-20260911/gap-c/source/ABKO/a208ae86e2ac-useMouseStore-B0s9Z0RT.js",
+    "sha256": "9f0a49b4d93470b5c193534e1627a29361b881c476471405237b6654183f65a2",
+    "line": 2,
+    "anchors": {
+      "frame": "function q(e){let o=0;for(let s=0;s<e.length&&s<15;s++)o+=e[s];return(85-o&255)-8}",
+      "read": "function Y(e,o)",
+      "write": "function U(e,o)",
+      "scalar": "function V(e,o)",
+      "dpi": "function be(e)",
+      "dpiRecord": "function Ve(e,o)",
+      "dpiRead": "function Ke(e,o=0)",
+      "rate": "function Ge(e)",
+      "button": "function pr(e,o,s=0,c=0)",
+      "readLoop": "H=async(t,r)=>"
+    }
+  },
+  "readPackets": [
+    {"address":0,"length":10,"bytes":[8,0,0,0,10,0,0,0,0,0,0,0,0,0,0,59],"derivation":"77 - (8 + 10) = 59"},
+    {"address":12,"length":4,"bytes":[8,0,0,12,4,0,0,0,0,0,0,0,0,0,0,53],"derivation":"77 - (8 + 12 + 4) = 53"},
+    {"address":250,"length":6,"bytes":[8,0,0,250,6,0,0,0,0,0,0,0,0,0,0,69],"derivation":"(77 - 8 - 250 - 6) modulo 256 = 69"}
+  ],
+  "writePackets": [
+    {"name":"1000 Hz","address":0,"data":[1,84],"bytes":[7,0,0,0,2,1,84,0,0,0,0,0,0,0,0,239]},
+    {"name":"stage zero 800 DPI","address":12,"data":[15,15,0,55],"bytes":[7,0,0,12,4,15,15,0,55,0,0,0,0,0,0,225]},
+    {"name":"stage seven red","address":72,"data":[255,0,0,86],"bytes":[7,0,0,72,4,255,0,0,86,0,0,0,0,0,0,165]},
+    {"name":"physical forward mapped to back","address":112,"data":[1,8,0,76],"bytes":[7,0,0,112,4,1,8,0,76,0,0,0,0,0,0,125]}
+  ],
+  "dpiRecords": [
+    {"dpi":400,"bytes":[7,7,0,71]},
+    {"dpi":800,"bytes":[15,15,0,55]},
+    {"dpi":9950,"bytes":[198,198,0,201]},
+    {"dpi":10000,"bytes":[99,99,34,109]},
+    {"dpi":20000,"bytes":[99,99,51,92]},
+    {"dpi":26000,"bytes":[129,129,51,32]}
+  ],
+  "rates": [[125,8,77],[250,4,81],[500,2,83],[1000,1,84],[2000,16,69],[4000,32,53],[8000,64,21]],
+  "buttons": {"disabled":[0,0,0,85],"left":[1,1,0,83],"right":[1,2,0,82],"middle":[1,4,0,80],"back":[1,8,0,76],"forward":[1,16,0,68]},
+  "readResponse": [8,0,0,12,4,15,15,0,55,170,187,204,221,238,255,17],
+  "noncanonicalDpi": {"bytes":[200,200,34,163],"sourceStoreDpi":20100,"expectedCanonicalDpi":null,"derivation":"(200 + 1) * 50 * 2 = 20100; the source encoder uses 200-DPI units at >=20000, so this valid-checksum record is noncanonical and must remain raw"}
+}

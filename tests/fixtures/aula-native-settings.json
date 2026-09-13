@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "packageSha256": "f18f4bfa2a6d66f24bed8d2c17b61eff8530ebc9ad0615344f72003f5bf9db08",
+  "source": [
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/index-npIkQlTa.js",
+      "sha256": "0b97fd16dc42ad77da883c318af8924318aeebd759270c944518c8afe7278090",
+      "bytes": 2389170,
+      "spans": [
+        {
+          "name": "b3",
+          "startByte": 1261401,
+          "endByte": 1262842,
+          "sha256": "9d8179a846a7bf9cfbce43cbf7acfa5b7212216acedeb1ce438fc27953db500f"
+        },
+        {
+          "name": "FH",
+          "startByte": 1263558,
+          "endByte": 1264577,
+          "sha256": "5f3c7e9851f23c389a8fbcfdfd573b01a45979e95dabcf918ac1df3e300318b1"
+        },
+        {
+          "name": "bl",
+          "startByte": 1262848,
+          "endByte": 1263557,
+          "sha256": "17adfb1959d20fe2507db023f1ceeba87cdfb2ec162e34f2559a5643f4006fd5"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/Mouse-Btys7r-O.js",
+      "sha256": "68674b3b52da0c9c1de7b24f1c7918e7bdac1dfa51cb077c408e7926cb1fbce6",
+      "bytes": 53075,
+      "spans": [
+        {
+          "name": "init",
+          "startByte": 26072,
+          "endByte": 26511,
+          "sha256": "f01e788440ea168940731705dab0ee138a6fa33e0a737a107ddaeab9c9302ec3"
+        },
+        {
+          "name": "Get_Device_ProfileIndex",
+          "startByte": 30365,
+          "endByte": 30472,
+          "sha256": "7c6902c2cef2380b41514e6ace0b022c8bc5c42339278fbb0034c0c787f8f161"
+        },
+        {
+          "name": "Get_Device_Online",
+          "startByte": 36689,
+          "endByte": 36787,
+          "sha256": "936262eedfca2767217f88b419ca59c56b01ce328b6a53ff08db8c9480cdc83c"
+        },
+        {
+          "name": "r",
+          "startByte": 714,
+          "endByte": 1086,
+          "sha256": "9334399e7664eafc82ee46ceaada50c75e09dacb0c48c1bf1d9396b988fa53a2"
+        },
+        {
+          "name": "Set_Device_Eeprom_Value",
+          "startByte": 34082,
+          "endByte": 34338,
+          "sha256": "d806fd892f21c9d2ed6ecf61f5a153d163f9aeeeab4e8a204a848caaf14b631f"
+        },
+        {
+          "name": "get_Crc",
+          "startByte": 35339,
+          "endByte": 35419,
+          "sha256": "4e31a1d0fa60daa498ce131f67e42af35c6d7bcc50ea67cb8dd19646e663db03"
+        },
+        {
+          "name": "Set_MS_MotionSync",
+          "startByte": 41499,
+          "endByte": 41626,
+          "sha256": "6d793e7030a4f853011d0e4963dd85be9df783ecb60e7b192c9e21e9a7643928"
+        },
+        {
+          "name": "Set_MS_Angle",
+          "startByte": 41086,
+          "endByte": 41198,
+          "sha256": "e203afe8b0a3050b59853d0220aba21502cb2e615fe9e90ef9deedc037bb7c6f"
+        },
+        {
+          "name": "Set_MS_Ripple",
+          "startByte": 41287,
+          "endByte": 41402,
+          "sha256": "9485ba1650ba4294ab398811e5e76c1dd6c39fb8c7622cd12931dd02cf393e3d"
+        },
+        {
+          "name": "Set_MS_LOD",
+          "startByte": 41709,
+          "endByte": 41868,
+          "sha256": "e7f338d78aa443b6c99d6504ec53d1aa85aece157462d7577e6b2b34ccd1128d"
+        },
+        {
+          "name": "Set_MS_DebounceTime",
+          "startByte": 43661,
+          "endByte": 43783,
+          "sha256": "884d822e86acb7972271bcb161683f092163906f98c1c75e857eda9e7b159118"
+        },
+        {
+          "name": "Set_MS_LightOffTime",
+          "startByte": 43258,
+          "endByte": 43387,
+          "sha256": "cbd796cb774b5246aec611f2282ce2c67dce56429c3bdd0d41a828f2de841ace"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/pro-work/aula-native/meta-Dthqk2LK.js",
+      "sha256": "9439b88b13014ac3c8cd1089f51778d17e5c49130ae70799c4d80026d317e0db",
+      "bytes": 9181,
+      "spans": [
+        {
+          "name": "setMoveStatus",
+          "startByte": 7368,
+          "endByte": 7503,
+          "sha256": "cb9120e0d1cb9be7204def96727798570968285e6271297fcb1474c298de5643"
+        },
+        {
+          "name": "setLineStatus",
+          "startByte": 7103,
+          "endByte": 7233,
+          "sha256": "685645bf582d6b9cf76c0c1d0513098c10c0339ec9a5b82acb54c2d41b14f403"
+        },
+        {
+          "name": "setRippleStatus",
+          "startByte": 7233,
+          "endByte": 7368,
+          "sha256": "138820f93ea217dcffac3f45feec4de2880440d042d4e29cfe2a196c7a992ed4"
+        },
+        {
+          "name": "setLodHeight",
+          "startByte": 7503,
+          "endByte": 7625,
+          "sha256": "ba6de49e6d5cbf8ae27884ec36c3f76e6300b3f4396785ad75cdfc3ca0573dd5"
+        },
+        {
+          "name": "setKeyDelay",
+          "startByte": 8973,
+          "endByte": 9090,
+          "sha256": "7fcb3212f166a9c6f8a068540a004f6434b1b2a4c27949add8968350b8f614f7"
+        },
+        {
+          "name": "setSleep",
+          "startByte": 7625,
+          "endByte": 7748,
+          "sha256": "51fe7be59c9b1195bed1f9f52ceaddf4697d40a66a28426923915b2aef35a3f8"
+        },
+        {
+          "name": "getSleepTime",
+          "startByte": 5305,
+          "endByte": 5441,
+          "sha256": "a30a73ea9d8a8caf172d892e51738796e3a59c9029dcd65c3c8b551735192422"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/info-D6QzriqS.js",
+      "sha256": "54e4a1f5f81278b7cbf27d722bb22f39a2954a6830c774356c2044cbdeb7cec8",
+      "bytes": 9829,
+      "spans": [
+        {
+          "name": "initModule",
+          "startByte": 846,
+          "endByte": 937,
+          "sha256": "79cae33eb45b183cc227b31fe5edd8d1860efe23a54961d872641c0003f660a5"
+        },
+        {
+          "name": "initDevice",
+          "startByte": 937,
+          "endByte": 1284,
+          "sha256": "4b419c4998e15edc923b461e49a7adda15cdafbf657adbe949ec3915a996632b"
+        },
+        {
+          "name": "getDevices",
+          "startByte": 1284,
+          "endByte": 1522,
+          "sha256": "10f58d6f28ac866e07b5ebadcf9d7a33e5fa82fb84e0834341e81a8e564d64bb"
+        },
+        {
+          "name": "getProfileList",
+          "startByte": 1522,
+          "endByte": 1955,
+          "sha256": "be358808442a203b1d70207141c36d24f134cf514b9fcbbd202679368001f081"
+        },
+        {
+          "name": "updateProfile",
+          "startByte": 6390,
+          "endByte": 6613,
+          "sha256": "5a7dde490f5878a3711cd59893e0f7394288c3a116f74a76a2a313a74a616105"
+        }
+      ]
+    }
+  ],
+  "identities": [
+    {
+      "cid": 132,
+      "mid": 5,
+      "type": 2,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V1 Mouse",
+        "img": [
+          "V1/black"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 5,
+      "type": 0,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V1 Dongle Mouse",
+        "img": [
+          "V1/black"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 4,
+      "type": 3,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V1 Pro Mouse",
+        "img": [
+          "V1/black"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 4,
+      "type": 5,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V1 Pro Dongle Mouse",
+        "img": [
+          "V1/black"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 8,
+      "type": 2,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V3 Mouse",
+        "img": [
+          "V3/white"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 8,
+      "type": 0,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V3 Dongle Mouse",
+        "img": [
+          "V3/white"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 7,
+      "type": 3,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V3 Pro Mouse",
+        "img": [
+          "V3/white"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 7,
+      "type": 5,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V3 Pro Dongle Mouse",
+        "img": [
+          "V3/white"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 9,
+      "type": 0,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V3 SE",
+        "img": [
+          "V3/white"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 9,
+      "type": 2,
+      "result": {
+        "usage": 2,
+        "usagePage": 65282,
+        "customName": "AULA V3 SE",
+        "img": [
+          "V3/white"
+        ]
+      },
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    },
+    {
+      "cid": 132,
+      "mid": 255,
+      "type": 2,
+      "result": null,
+      "frames": [
+        {
+          "id": 8,
+          "hex": "0100000008d3315e7000000000000072"
+        }
+      ]
+    }
+  ],
+  "writes": [
+    {
+      "method": "Set_MS_MotionSync",
+      "value": 0,
+      "reportId": 8,
+      "hex": "070000ab020055000000000000000044"
+    },
+    {
+      "method": "Set_MS_MotionSync",
+      "value": 1,
+      "reportId": 8,
+      "hex": "070000ab020154000000000000000044"
+    },
+    {
+      "method": "Set_MS_Angle",
+      "value": 0,
+      "reportId": 8,
+      "hex": "070000af020055000000000000000040"
+    },
+    {
+      "method": "Set_MS_Angle",
+      "value": 1,
+      "reportId": 8,
+      "hex": "070000af020154000000000000000040"
+    },
+    {
+      "method": "Set_MS_Ripple",
+      "value": 0,
+      "reportId": 8,
+      "hex": "070000b102005500000000000000003e"
+    },
+    {
+      "method": "Set_MS_Ripple",
+      "value": 1,
+      "reportId": 8,
+      "hex": "070000b102015400000000000000003e"
+    },
+    {
+      "method": "Set_MS_LOD",
+      "value": 1,
+      "reportId": 8,
+      "hex": "0700000a0201540000000000000000e5"
+    },
+    {
+      "method": "Set_MS_LOD",
+      "value": 2,
+      "reportId": 8,
+      "hex": "0700000a0202530000000000000000e5"
+    },
+    {
+      "method": "Set_MS_DebounceTime",
+      "value": 0,
+      "reportId": 8,
+      "hex": "070000a9020055000000000000000046"
+    },
+    {
+      "method": "Set_MS_DebounceTime",
+      "value": 1,
+      "reportId": 8,
+      "hex": "070000a9020154000000000000000046"
+    },
+    {
+      "method": "Set_MS_DebounceTime",
+      "value": 8,
+      "reportId": 8,
+      "hex": "070000a902084d000000000000000046"
+    },
+    {
+      "method": "Set_MS_DebounceTime",
+      "value": 15,
+      "reportId": 8,
+      "hex": "070000a9020f46000000000000000046"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 10,
+      "reportId": 8,
+      "hex": "070000ad020154000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 30,
+      "reportId": 8,
+      "hex": "070000ad020352000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 60,
+      "reportId": 8,
+      "hex": "070000ad02064f000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 120,
+      "reportId": 8,
+      "hex": "070000ad020c49000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 180,
+      "reportId": 8,
+      "hex": "070000ad021243000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 300,
+      "reportId": 8,
+      "hex": "070000ad021e37000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 600,
+      "reportId": 8,
+      "hex": "070000ad023c19000000000000000042"
+    },
+    {
+      "method": "Set_MS_LightOffTime",
+      "value": 900,
+      "reportId": 8,
+      "hex": "070000ad025afb000000000000000042"
+    }
+  ],
+  "hardwareVerified": false,
+  "oracle": "Selected original native JS functions in isolated VM with recording memory transport; no vendor application or HID"
+}

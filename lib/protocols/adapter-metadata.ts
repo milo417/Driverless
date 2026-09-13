@@ -1,0 +1,159 @@
+// USB candidates shared by the catalog and runtime matchers. Descriptor checks
+// and read/write consent remain in the session modules. A USB candidate alone
+// never establishes the connected firmware or hardware validation scope.
+import { COMPX_CONFIG_CANDIDATES } from './compx-candidates';
+import { ATK_EEPROM_CANDIDATES } from './atk-eeprom-candidates';
+import { VGN_EEPROM_CANDIDATES } from './vgn-candidates';
+import { ENDGAME_CANDIDATES } from './endgame-candidates';
+import { ENDGAME_PROFILE_CANDIDATES } from './endgame-profile-candidates';
+import { KEYCHRON_CANDIDATES } from './keychron-candidates';
+import { GWOLVES_CANDIDATES } from './gwolves-candidates';
+import { STEELSERIES_CANDIDATE } from './steelseries-candidates';
+import { NAPE_CANDIDATES } from './nape-candidates';
+import { GLORIOUS_ETERNAL_CANDIDATE } from './glorious-candidates';
+import { KSNAKE_CANDIDATES } from './ksnake-candidates';
+import { RAZER_BROWSER_CANDIDATES } from './razer-candidates';
+import { ZAUNKOENIG_CANDIDATES } from './zaunkoenig-candidates';
+import { CORSAIR_NXP_CANDIDATES } from './corsair-codec';
+import { MCHOSE_CANDIDATES } from './mchose-candidates';
+import { PULSAR_C_CANDIDATES } from './pulsar-cmouse-candidates';
+import { HIDPP_RECEIVER_CANDIDATES, HIDPP_USB_ROUTING_CANDIDATES } from './hidpp-routing';
+import { RAPOO_CANDIDATES } from './rapoo-candidates';
+import { ASUS_WIRED_CANDIDATES } from './asus-candidates';
+import { ROCCAT_CANDIDATES } from './roccat-candidates';
+import { VALKYRIE_CANDIDATES } from './valkyrie-candidates';
+import { SCYROX_CANDIDATES } from './scyrox-candidates';
+import { DARMOSHARK_CANDIDATES } from './darmoshark-candidates';
+export const HIDPP_MODELS:Readonly<Record<number,string>> = Object.freeze({
+  0xc084:'Logitech G102 / G203 Prodigy',
+  0xc092:'Logitech G102 / G203 LIGHTSYNC',
+  0xc09d:'Logitech G102 / G103 / G203',
+});
+
+export const COMPX_DEVICES:Record<string, readonly [string, 'wired' | 'receiver', 0 | 2]> = {
+  '373e:6a':['CRDRAKO KO-ONE', 'wired', 2], '373e:6b':['CRDRAKO KO-ONE', 'receiver', 2],
+  '373e:1c':['LAMZU Maya X', 'wired', 2], '373e:1d':['LAMZU Maya X', 'receiver', 2], '373e:1e':['LAMZU Maya X', 'receiver', 2],
+  '37b0:9':['LAMZU INCA 8K', 'wired', 2], '37b0:10':['LAMZU INCA 8K', 'receiver', 2],
+};
+
+export const FINALMOUSE_DEVICES:Record<number, readonly [string, 'wired' | 'receiver', 'ulx' | 'slx']> = {
+  0x0100:['Finalmouse ULX receiver protocol candidate', 'receiver', 'ulx'],
+  0x0300:['Finalmouse SLX receiver protocol candidate', 'receiver', 'slx'],
+  0x0301:['Finalmouse SLX receiver protocol candidate', 'receiver', 'slx'],
+  0x0310:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
+  0x0311:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
+};
+
+export const RAZER_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = Object.freeze(Object.fromEntries(RAZER_BROWSER_CANDIDATES.map(row => [row.productId, row.connection])));
+export const PULSAR_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = {0x9604:'wired', 0x5602:'receiver'};
+export type AdapterFeature = 'read-dpi' | 'read-polling' | 'read-battery' | 'read-firmware' | 'write-dpi' | 'write-polling';
+export type AdapterCandidate = {
+  vendorId:number; productId:number; model:string; connection:'wired' | 'receiver' | 'unknown';
+  adapterId:string; writeMode:'read-only' | 'experimental-volatile' | 'experimental-device'; hardwareVerified:false;
+  features:readonly AdapterFeature[];
+};
+function featuresFor(adapterId:string, productId:number, writeMode:AdapterCandidate['writeMode']):readonly AdapterFeature[] {
+  const features:AdapterFeature[] = ['read-dpi','read-polling'];
+  if (['koone-wired-config','koone-receiver-config','compx-page-readonly','compx-page-config','razer-viper-v4-config','pulsar-vmouse-config','ninjutso-sora-v2','keychron-m6-config'].includes(adapterId)) features.push('read-battery');
+  if (['koone-wired-config','koone-receiver-config','compx-page-readonly','compx-page-config','pulsar-vmouse-config','ninjutso-sora-v2','steelseries-rival3','keychron-nape-pro'].includes(adapterId)) features.push('read-firmware');
+  if (writeMode !== 'read-only') {
+    features.push('write-dpi');
+    if (adapterId !== 'ninjutso-sora-v2' || [0xae8c,0xae8a].includes(productId)) features.push('write-polling');
+  }
+  return Object.freeze(features);
+}
+const candidate = (vendorId:number, productId:number, model:string, connection:AdapterCandidate['connection'], adapterId:string, writeMode:AdapterCandidate['writeMode'] = 'read-only', features?:readonly AdapterFeature[]):AdapterCandidate =>
+  ({vendorId, productId, model, connection, adapterId, writeMode, hardwareVerified:false, features:features ? Object.freeze([...features]) : featuresFor(adapterId, productId, writeMode)});
+export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
+  ...VALKYRIE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'valkyrie-m5-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
+  ...SCYROX_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'scyrox-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...DARMOSHARK_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'darmoshark-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
+  ...ASUS_WIRED_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'asus-wired-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
+  ...ROCCAT_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'roccat-kone-emp-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...RAPOO_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'rapoo-vt-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...CORSAIR_NXP_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'corsair-nxp-config','experimental-volatile',['read-dpi','read-polling','read-firmware','write-dpi'])),
+  ...MCHOSE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'mchose-mhub-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
+  ...PULSAR_C_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'pulsar-cmouse-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...HIDPP_RECEIVER_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-receiver','experimental-volatile')),
+  ...HIDPP_USB_ROUTING_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-discovered','experimental-volatile')),
+  ...ZAUNKOENIG_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'zaunkoenig-m2k-m3k-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
+  ...Object.entries(HIDPP_MODELS).map(([pid, model]) => candidate(0x046d, Number(pid), model, 'wired', 'logitech-hidpp20-wired', 'experimental-volatile')),
+  ...Object.entries(COMPX_DEVICES).filter(([id]) => ['373e:6a','373e:6b'].includes(id)).map(([id, [model, connection]]) => {
+    const [vid, pid] = id.split(':').map(value => parseInt(value, 16));
+    const koone = vid === 0x373e && [0x006a,0x006b].includes(pid);
+    return candidate(vid, pid, model, connection, koone ? `koone-${connection}-config` : 'compx-page-readonly', koone ? 'experimental-device' : 'read-only');
+  }),
+  ...COMPX_CONFIG_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'compx-page-config','experimental-device')),
+  ...Object.entries(FINALMOUSE_DEVICES).map(([pid, [model, connection]]) => candidate(0x361d, Number(pid), model.replace(/ (receiver|wired mouse) protocol candidate$/, ''), connection, 'finalmouse-xpanel-config','experimental-device')),
+  ...RAZER_BROWSER_CANDIDATES.map(row => candidate(row.vendorId, row.productId, row.model, row.connection, row.adapterId, 'experimental-device',
+    ['read-dpi','read-polling','write-dpi','write-polling',...(row.battery ? ['read-battery' as const] : [])])),
+  ...Object.entries(PULSAR_DEVICES).map(([pid, connection]) => candidate(0x3710, Number(pid), 'Pulsar eS Xlite', connection, 'pulsar-vmouse-config','experimental-device')),
+  ...[0xae11,0xae12,0xae13,0xae14,0xae15,0xae16].map(pid=>candidate(0x1915,pid,'Ninjutso Sora V2','wired','ninjutso-sora-v2','experimental-device')),
+  ...[0xae1c,0xae8c,0xae8a].map(pid=>candidate(0x1915,pid,'Ninjutso Sora V2 receiver','receiver','ninjutso-sora-v2','experimental-device')),
+  ...ATK_EEPROM_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'atk-eeprom-config','experimental-device')),
+  ...VGN_EEPROM_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'vgn-eeprom-config','experimental-device')),
+  ...ENDGAME_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','endgame-op1-config','experimental-device')),
+  ...ENDGAME_PROFILE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','endgame-profile-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
+  ...KEYCHRON_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'keychron-m6-config','experimental-device')),
+  ...GWOLVES_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'gwolves-htx-config','experimental-device')),
+  candidate(STEELSERIES_CANDIDATE.vendorId,STEELSERIES_CANDIDATE.productId,STEELSERIES_CANDIDATE.model,'wired','steelseries-rival3','experimental-device'),
+  ...NAPE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'keychron-nape-pro','experimental-device')),
+  candidate(GLORIOUS_ETERNAL_CANDIDATE.vendorId,GLORIOUS_ETERNAL_CANDIDATE.productId,GLORIOUS_ETERNAL_CANDIDATE.model,'wired','glorious-eternal-config','experimental-device'),
+  ...KSNAKE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'ksnake-x11-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
+];
+
+type CatalogIdentity = {identityKind:string; identifiers:readonly {vendorId:number; productId:number}[]};
+export function catalogSupport(record:CatalogIdentity) {
+  // Protocol reply IDs, keyboard and demo identities must never match USB support.
+  const usbIdentity = ['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport'].includes(record.identityKind);
+  const identifiers = [...new Map(record.identifiers.map(id => [`${id.vendorId}:${id.productId}`, id])).values()];
+  const matches = usbIdentity ? identifiers.flatMap(id => {
+    const match = ADAPTER_CANDIDATES.find(item => item.vendorId === id.vendorId && item.productId === id.productId);
+    return match ? [match] : [];
+  }) : [];
+  return {matches, partial:matches.length > 0 && matches.length < identifiers.length};
+}
+
+export function adapterFunctions(adapter:AdapterCandidate, en:boolean) {
+  if (adapter.adapterId==='compx-page-config' && COMPX_CONFIG_CANDIDATES.some(row=>row.vendorId===adapter.vendorId&&row.productId===adapter.productId&&row.dialect==='gwolves')) return en
+    ? 'Read and edit up to seven independent X/Y DPI stages, stage count, active stage, polling, LOD, Motion Sync, angle snapping, angle, sleep, four-part debounce, SPDT, competitive mode, lift/wheel debounce, DPI colors/effects and named button actions in settings bank 1; receiver transactions verify the attached mouse and every write requires independent readback'
+    : '在设置组 1 读取和修改最多七档独立 X/Y DPI、档数、当前档位、回报率、LOD、Motion Sync、直线修正、角度、休眠、四段去抖、SPDT、竞技模式、抬起/滚轮消抖、DPI 颜色灯效和已接入的按键动作；接收器操作核验所连接的鼠标，每次写入独立回读';
+  if (adapter.adapterId==='keychron-m6-config' && adapter.connection==='receiver') return en
+    ? 'M6 FFC1 interface on the shared Link-KM receiver: require exactly one active 3434:D060 from B5/03; read DPI stages, polling and battery; edit individual DPI stages, active stage, polling, LOD and sleep with independent identity/settings readback; other paired models are not established'
+    : '共享 Link-KM 接收器上的 M6 FFC1 接口：B5/03 须返回唯一活动 3434:D060；读取 DPI 档位、回报率和电量，修改各档 DPI、当前档位、回报率、LOD 与休眠并独立回读身份和设置；其他配对型号尚未确认';
+  const text:Record<string, [string, string]> = {
+    'endgame-profile-config':['XM1r、OP1 和 OP1 RGB 有线：在当前配置读取和修改四个 DPI 档位及独立 X/Y、档位选择、回报率、LOD、传感器开关、DPI 颜色、中键、前进/后退键及滚轮两个方向的动作和键盘组合键；OP1 RGB 另有外壳灯光。六页按原厂顺序保存并独立回读，宏和固件更新未开放。','XM1r, OP1 and OP1 RGB wired: read and edit four DPI slots with independent X/Y, stage selection, polling, LOD, sensor switches, DPI colors, the configurable middle/side buttons and wheel directions, and keyboard shortcuts in the active profile. OP1 RGB also exposes case lighting. Six pages use the native save order and independent readback; macros and firmware updates are unavailable.'],
+    'valkyrie-m5-config':['M5 / M5 Lite / M5 Pro 已列出的有线端点：核验实际型号和当前配置，读取完整八槽 X/Y DPI 与颜色；在六档写入范围内编辑已启用的 DPI 档位及当前档位，修改回报率和可读的 LOD、直线修正、Motion Sync。每次修改保留其他设置并独立回读。','Listed M5 / M5 Lite / M5 Pro wired endpoints: verify actual model and profile; read all eight X/Y DPI and color slots, edit enabled DPI stages and active stage within the six-stage write scope, polling and readable LOD, angle snapping and Motion Sync. Preserve other settings and independently reread every edit.'],
+    'scyrox-config':['已列出的 Scyrox 有线及接收器端点：按实际 CID/MID 选择 PAW3950 或 PAW3955 布局，提供 X/Y DPI、当前档位、回报率、按键动作与快捷键，以及六个对应按键的宏槽。宏支持编辑、绑定、1–250 次播放和确认删除；传感器与休眠控件由实际读回值决定。接收器核验配对身份，每次修改保留其他设置并独立回读。','Listed Scyrox wired and receiver endpoints: actual CID/MID selects the PAW3950 or PAW3955 layout for X/Y DPI, active stage, polling, button actions and keyboard shortcuts, plus six button-specific macro slots. Macros support editing, binding, 1–250 repeats and confirmed deletion. Sensor and sleep controls depend on actual readback. Receiver identity, surrounding settings and independent verification are preserved for every edit.'],
+    'darmoshark-config':['已列出的 Darmoshark 有线端点：按官方产品定义选择 dms 或 dms_v2 布局；读取和修改五档 X/Y DPI、当前档位、回报率、传感器设置、休眠、五键及滚轮双向动作和键盘组合键，保留其余配置并独立回读', 'Listed Darmoshark wired endpoints use the source-declared dms or dms_v2 layout; edit five X/Y DPI stages, active stage, polling, sensor settings, sleep, five-button and wheel-direction actions and keyboard shortcuts. Preserve other settings and independently reread every edit.'],
+    'asus-wired-config':['ROG Keris / Gladius II Origin 已列出的有线端点：读取和修改当前配置的各档 DPI 与回报率；Gladius II Origin 另可切换当前档位。保存后独立回读完整设置并核对配置编号，保留其他设置。','Listed ROG Keris / Gladius II Origin wired endpoints: read and edit stored DPI stages and polling in the current profile; Gladius II Origin also supports active-stage selection. Save then independently reread the complete settings and profile identity, preserving unrelated fields.'],
+    'roccat-kone-emp-config':['Kone EMP 有线：读取和修改当前配置的已启用 DPI 档、当前档位与回报率；保留独立 Y、灯光和其他配置，校验完整记录并在写入后独立回读。','Kone EMP wired: read and edit enabled DPI stages, active stage and polling in the current profile; preserve independent Y, lighting and other settings, validate the complete record and independently reread after writing.'],
+    'rapoo-vt-config':['VT0 / VT3S / VT3 已列出的有线端点：读取和修改当前配置的 DPI 档位、当前档位与回报率；保留独立 Y 和其他设置，每次 EEPROM 写入后独立回读配置及当前配置编号。','Listed VT0 / VT3S / VT3 wired endpoints: read and edit DPI stages, active stage and polling in the current profile; preserve independent Y and other settings, with independent configuration and profile readback after each EEPROM write.'],
+    'corsair-nxp-config':['NIGHTSWORD RGB：读取当前和各档 DPI、回报率、固件；修改已启用的编号 DPI 档、当前档位、直线修正和设备原始抬升等级，保留独立 Y 与颜色并独立回读。当前配置生效；Sniper 档和回报率写入未开放。','NIGHTSWORD RGB: read current/stored DPI, polling and firmware; edit enabled numbered stages, active stage, angle snapping and raw lift levels, preserving independent Y and RGB with independent readback. Applies to the live configuration; Sniper and polling writes are unavailable.'],
+    'mchose-mhub-config':['M HUB：连接后通过 GET06 确认实际鼠标型号和连接方式；读取和修改各档 X DPI、当前档位、回报率、消抖、休眠、LOD、Motion Sync、直线修正、六键动作与键盘组合键，保留独立 Y 和其余完整配置，写入后独立回读。具体范围由型号和实际配置决定。','M HUB: GET06 identifies the actual mouse and transport; read and change stored X DPI, active stage, polling, debounce, sleep, LOD, Motion Sync, angle snapping, six-button actions and keyboard shortcuts while preserving independent Y and the remaining configuration, with independent readback. Available ranges depend on the identified model and settings.'],
+    'pulsar-cmouse-config':['Bibimbap cMouse：官方 USB 候选通过实际 CID/MID 确认 x1、3950 或 3955 配置格式；读取和修改 DPI 档位、当前档位、回报率、档位颜色与有效回复提供的传感器设置，写入后独立回读。USB 候选数不代表型号数。','Bibimbap cMouse: official USB candidates use actual CID/MID replies to select the x1, 3950 or 3955 format; read and edit DPI stages, active stage, polling, stage colors and sensor settings exposed by valid replies, with independent readback. USB candidate counts are not model counts.'],
+    'logitech-hidpp20-receiver':['接收器连接后逐个探测配对槽位并确认实际鼠标身份；通过设备功能表读取和临时修改 DPI、回报率，提供软件控制与板载模式切换。功能取决于实际配对鼠标，USB 接收器型号本身不保证鼠标功能。','Probe paired slots and confirm the connected mouse identity; negotiate features for current DPI and polling reads/live edits, with software-control and onboard-mode switching. The paired mouse determines controls; the USB receiver model alone does not establish them.'],
+    'logitech-hidpp20-discovered':['有线端点连接后探测 HID++ 配置地址并读取实际功能表；按鼠标返回的功能提供 DPI、回报率与控制模式设置。','Probe the wired HID++ configuration address and actual feature table, then expose the DPI, polling and control-mode settings reported by the mouse.'],
+    'ksnake-x11-config':['X11：读取和修改各档 DPI（200–12000）、当前档位与回报率；USB 为 1000 Hz，2.4G 为 125/250/500/1000 Hz；读取电量和固件，实际回复确认后提供 LOD 和按键动作，每次写入独立回读','X11: read and edit DPI stages (200–12000), active stage and polling; USB offers 1000 Hz and 2.4G offers 125/250/500/1000 Hz; read battery and firmware, with LOD and button actions available from valid replies and independent readback after writes'],
+    'zaunkoenig-m2k-m3k-config':['M2K / M3K：读取和修改当前 DPI、回报率、抬升距离、直线修正与左右键交换；保留 USB 速度和其他设置，保存后独立回读确认', 'M2K / M3K: read and change current DPI, polling, lift-off distance, angle snapping and left/right button swap; preserve USB speed and other settings, with independent readback after saving'],
+    'logitech-hidpp20-wired':['读取和临时修改 DPI、回报率（取决于固件）', 'Read and temporarily change DPI and polling rate (firmware dependent)'],
+    'compx-page-readonly':['读取 DPI 档位、当前档位、回报率、电量、充电状态、固件版本和当前配置', 'Read DPI stages, active stage, polling rate, battery, charging, firmware version and active profile'],
+    'koone-wired-config':['读取 DPI、各档数值、当前档位、回报率、电量和固件；固件 1.7.1.14（标记006A）、配置1可调节已读回的性能、电源、颜色、五键动作、键盘组合键及三槽设备宏。宏写入需完整内容和所有配置引用，删除前需解绑；新增能力有源码与模拟验证，未逐项实测', 'Read DPI, stage values, active stage, polling, battery and firmware; firmware 1.7.1.14 (marker 006A), profile 1 enables readable performance, power, colors, five-button actions, keyboard shortcuts and three device-macro slots. Macro writes require complete contents and all-profile references; unbind before deletion. Added controls have source and synthetic evidence, not per-control hardware validation'],
+    'koone-receiver-config':['读取 DPI、各档数值、当前档位、回报率、电量和固件；固件 1.7.1.14（标记006A）、配置1按真实回复开放性能、电源、颜色、五键动作、键盘组合键及三槽设备宏。未读回的能力保留未知状态；宏写入需完整读取所有配置引用，删除前需解绑', 'Read DPI, stage values, active stage, polling, battery and firmware; firmware 1.7.1.14 (marker 006A), profile 1 exposes performance, power, colors, five-button actions, keyboard shortcuts and three device-macro slots from actual replies. Unread capabilities remain unknown; macro writes require complete all-profile references; deletion requires unbinding'],
+    'compx-page-config':['读取 DPI 档位、回报率、电量和固件；调节各档 DPI、当前档位、回报率、LOD、消抖、Motion Sync、直线修正、波纹修正、角度、休眠与六档指示颜色；已核验的 LAMZU/WLMOUSE 型号还可编辑独立 X/Y DPI 表、五键动作与键盘组合键，以及源码确认的三或四槽设备宏，具体范围由连接后的型号和设置决定', 'Read DPI stages, polling, battery and firmware; change individual DPI stages, active stage, polling, LOD, debounce, Motion Sync, angle snapping, ripple control, angle tuning, sleep and six stage colors; verified LAMZU/WLMOUSE models also expose independent X/Y DPI tables, five-button actions, keyboard shortcuts and three or four source-defined device macro slots within the connected model’s reported settings'],
+    'finalmouse-xpanel-config':['读取和修改 DPI、回报率；实际回复确认后提供 LOD 和 Motion Sync，遵循 8 kHz 限制；ULX 固件 8.0.3 起及 SLX 可读写 Bhop 方向与时间窗口，修改后独立读回确认', 'Read and change DPI and polling; actual replies may enable LOD and Motion Sync within 8 kHz restrictions; ULX firmware 8.0.3+ and SLX may expose Bhop direction and time window, with independent readback'],
+    'razer-viper-v4-config':['读取 DPI 档位、回报率和电量；单独修改各档 DPI、切换当前档位和调节回报率', 'Read DPI stages, polling and battery; edit individual DPI stages, select the active stage and change polling'],
+    'razer-mouse-config':['读取和调节当前 DPI、回报率；设备返回有效档位表时提供档位编辑和切换。连接后通过实际 Feature 配置回复确认功能，macOS 可能需要浏览器的输入监控权限', 'Read and change current DPI and polling; valid returned stage tables also enable stage editing and switching. Actual Feature replies determine available controls; macOS may require Input Monitoring permission for the browser'],
+    'pulsar-vmouse-config':['读取 DPI 档位、回报率、电量和固件；调节各档 DPI、当前档位与回报率，保留实际 X/Y 绑定方式；实际回复确认后提供 LOD 和 Motion Sync', 'Read DPI stages, polling, battery and firmware; edit individual DPI stages, active stage and polling while preserving actual X/Y binding; confirmed replies also enable LOD and Motion Sync'],
+    'ninjutso-sora-v2':['读取和调节 DPI 档位、回报率、LOD、Motion Sync、防误触发、7 键功能及 6 槽设备宏；3395 支持宏绑定和解除绑定，3950 暂限宏内容编辑；未识别的设备数据保持只读', 'Read and change DPI stages, polling, LOD, Motion Sync, slam-click filtering, seven button functions and six device macro slots; macro binding changes are supported on 3395, while 3950 is limited to macro contents; unrecognized device data stays read-only'],
+    'atk-eeprom-config':['识别内部型号后调节 DPI、档位、回报率、LOD、消抖、Motion Sync、直线修正、休眠、按键动作与键盘组合键；已读回的十二槽宏可编辑、绑定和删除，共享接收器需核验鼠标型号', 'Identify the internal model, then edit DPI stages, polling, sensor settings, sleep, button actions and keyboard shortcuts; read, edit, bind and delete twelve device macro slots. Shared receivers require a matching attached mouse'],
+    'vgn-eeprom-config':['读取和修改 DPI（50–26000）、档位、回报率、LOD、消抖、Motion Sync、直线修正、波纹修正、休眠、按键动作与键盘组合键；已确认型号提供对应按键的六槽宏编辑、绑定和删除', 'Read and change DPI (50–26000), stages, polling, sensor settings, sleep, button actions and keyboard shortcuts; confirmed models expose six per-button macro slots for editing, binding and deletion'],
+    'endgame-op1-config':['读取并单独修改已保存的 DPI 档位与回报率；按当前设置调节 Motion Sync，OP1 另可调节 LOD；设备未提供当前档位，无法在此切换', 'Read and edit individual stored DPI stages and polling; current settings may enable Motion Sync, with LOD also available on OP1; the active stage is not reported, so switching is unavailable'],
+    'keychron-m6-config':['读取 DPI 档位、回报率和电量；修改各档 DPI、当前档位、回报率、LOD 和休眠时间，独立读取完整设备状态确认', 'Read DPI stages, polling and battery; edit individual DPI stages, active stage, polling, LOD and sleep timeout, confirmed by independent full device status reads'],
+    'gwolves-htx-config':['仅 HTX Ultra 有线接口：读取当前档位，独立修改各档 DPI（50–26000）与回报率；共享接收器尚未适配', 'HTX Ultra wired interface only: read the active stage, edit individual DPI stages (50–26000) and polling; the shared receiver is not adapted'],
+    'steelseries-rival3':['仅 Rival 3 有线、固件 0.81：读取和切换当前档位、单独修改 DPI 档位（200–8500）与回报率，保存前后独立读回确认；其他固件尚未适配', 'Rival 3 wired firmware 0.81 only: read and select the active stage, edit individual DPI stages (200–8500) and polling, with independent readback before and after saving; other firmware is not adapted'],
+    'keychron-nape-pro':['Nape Pro 轨迹球：读取当前档位、方向和固件，修改各档 DPI（400–4000）、切换当前档位与当前连接的回报率；共享接收器需确认唯一活动设备为 Nape Pro，修改后独立读回', 'Nape Pro trackball: read the active stage, orientation and firmware; edit DPI stages (400–4000), select the active stage and change polling for the current connection; the shared receiver requires exactly one active Nape Pro, with independent readback'],
+    'glorious-eternal-config':['Model O Eternal：选择已存配置 1–3，读取和修改各档 DPI（50–12000）与回报率，完整记录独立回读确认；需要同一浏览器设备暴露两个配置通道，活动配置未读取', 'Model O Eternal: select stored profile 1–3, read and edit individual DPI stages (50–12000) and polling with complete-record independent readback; requires both configuration channels on one browser device; the active profile is not queried'],
+  };
+  return text[adapter.adapterId]?.[en ? 1 : 0] ?? (en ? 'No controls available' : '无可用控制功能');
+}

@@ -1,0 +1,1036 @@
+{
+  "provenance": "Literal source-derived UI action table oracle with synthetic noncanonical/unknown cases; no hardware captures",
+  "tableEvidenceSha256": "e9c4aedc92500304004351da411c71d505070e77ca2f3a493eeb55b1975cb984",
+  "models": {
+    "M300": {
+      "source": {
+        "model": "M300",
+        "softwareVersion": "2.0.9.10231",
+        "uiSha256": "7d048159ed33ad0f737c76537b981c7f2ee0f6f947f66657a9026869e3478105",
+        "pluginSha256": "3e99be9226b8fd8a4554fd1300506868caee02a029966bb19b95a56e860e2156"
+      },
+      "entries": [
+        {
+          "action": "left",
+          "canonicalRecord": [
+            176,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "right",
+          "canonicalRecord": [
+            177,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "middle",
+          "canonicalRecord": [
+            178,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "forward",
+          "canonicalRecord": [
+            179,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "backward",
+          "canonicalRecord": [
+            180,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-up",
+          "canonicalRecord": [
+            181,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-down",
+          "canonicalRecord": [
+            182,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-cycle",
+          "canonicalRecord": [
+            193,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-0",
+          "canonicalRecord": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-1",
+          "canonicalRecord": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "play-pause",
+          "canonicalRecord": [
+            147,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "previous-track",
+          "canonicalRecord": [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "next-track",
+          "canonicalRecord": [
+            150,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-up",
+          "canonicalRecord": [
+            144,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-down",
+          "canonicalRecord": [
+            145,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-mute",
+          "canonicalRecord": [
+            146,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "M300S": {
+      "source": {
+        "model": "M300S",
+        "softwareVersion": "2.0.9.10231",
+        "uiSha256": "7d048159ed33ad0f737c76537b981c7f2ee0f6f947f66657a9026869e3478105",
+        "pluginSha256": "40dde14d7329e5201a318f10ca297daf4ef64d5ff5a8e5a31530e4c89402503a"
+      },
+      "entries": [
+        {
+          "action": "left",
+          "canonicalRecord": [
+            176,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "right",
+          "canonicalRecord": [
+            177,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "middle",
+          "canonicalRecord": [
+            178,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "forward",
+          "canonicalRecord": [
+            179,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "backward",
+          "canonicalRecord": [
+            180,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-up",
+          "canonicalRecord": [
+            181,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-down",
+          "canonicalRecord": [
+            182,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-cycle",
+          "canonicalRecord": [
+            193,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-0",
+          "canonicalRecord": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-1",
+          "canonicalRecord": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "play-pause",
+          "canonicalRecord": [
+            147,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "previous-track",
+          "canonicalRecord": [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "next-track",
+          "canonicalRecord": [
+            150,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-up",
+          "canonicalRecord": [
+            144,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-down",
+          "canonicalRecord": [
+            145,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-mute",
+          "canonicalRecord": [
+            146,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "M500": {
+      "source": {
+        "model": "M500",
+        "softwareVersion": "2.0.9.10231",
+        "uiSha256": "7d048159ed33ad0f737c76537b981c7f2ee0f6f947f66657a9026869e3478105",
+        "pluginSha256": "e5c06632e3b9b0bde7e0165be88def18bfd20e7ffb2836c4a0073597cc714f7a"
+      },
+      "entries": [
+        {
+          "action": "left",
+          "canonicalRecord": [
+            176,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "right",
+          "canonicalRecord": [
+            177,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "middle",
+          "canonicalRecord": [
+            178,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "forward",
+          "canonicalRecord": [
+            179,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "backward",
+          "canonicalRecord": [
+            180,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-down",
+          "canonicalRecord": [
+            197,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-up",
+          "canonicalRecord": [
+            196,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-up",
+          "canonicalRecord": [
+            181,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-down",
+          "canonicalRecord": [
+            182,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "profile-cycle",
+          "canonicalRecord": [
+            202,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "play-pause",
+          "canonicalRecord": [
+            147,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "previous-track",
+          "canonicalRecord": [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "next-track",
+          "canonicalRecord": [
+            150,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-up",
+          "canonicalRecord": [
+            144,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-down",
+          "canonicalRecord": [
+            145,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-mute",
+          "canonicalRecord": [
+            146,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "M600": {
+      "source": {
+        "model": "M600",
+        "softwareVersion": "2.0.9.10231",
+        "uiSha256": "7d048159ed33ad0f737c76537b981c7f2ee0f6f947f66657a9026869e3478105",
+        "pluginSha256": "3f26250721bfeec9504b0fa8df10375bc156fec5e77ec5ed90c782dbe4615dca"
+      },
+      "entries": [
+        {
+          "action": "left",
+          "canonicalRecord": [
+            176,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "right",
+          "canonicalRecord": [
+            177,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "middle",
+          "canonicalRecord": [
+            178,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "forward",
+          "canonicalRecord": [
+            179,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "backward",
+          "canonicalRecord": [
+            180,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-up",
+          "canonicalRecord": [
+            181,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-down",
+          "canonicalRecord": [
+            182,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-cycle",
+          "canonicalRecord": [
+            193,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "stealth",
+          "canonicalRecord": [
+            208,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-0",
+          "canonicalRecord": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-1",
+          "canonicalRecord": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "play-pause",
+          "canonicalRecord": [
+            147,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "previous-track",
+          "canonicalRecord": [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "next-track",
+          "canonicalRecord": [
+            150,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-up",
+          "canonicalRecord": [
+            144,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-down",
+          "canonicalRecord": [
+            145,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-mute",
+          "canonicalRecord": [
+            146,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "M600S": {
+      "source": {
+        "model": "M600S",
+        "softwareVersion": "2.0.9.10231",
+        "uiSha256": "7d048159ed33ad0f737c76537b981c7f2ee0f6f947f66657a9026869e3478105",
+        "pluginSha256": "f6c39a30d9f487450280ada5bbbe98fc5cbf22dc5a79ec24728ae136cb20bf70"
+      },
+      "entries": [
+        {
+          "action": "left",
+          "canonicalRecord": [
+            176,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "right",
+          "canonicalRecord": [
+            177,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "middle",
+          "canonicalRecord": [
+            178,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "forward",
+          "canonicalRecord": [
+            179,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "backward",
+          "canonicalRecord": [
+            180,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-up",
+          "canonicalRecord": [
+            181,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-down",
+          "canonicalRecord": [
+            182,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-cycle",
+          "canonicalRecord": [
+            193,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-0",
+          "canonicalRecord": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-1",
+          "canonicalRecord": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "play-pause",
+          "canonicalRecord": [
+            147,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "previous-track",
+          "canonicalRecord": [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "next-track",
+          "canonicalRecord": [
+            150,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-up",
+          "canonicalRecord": [
+            144,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-down",
+          "canonicalRecord": [
+            145,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-mute",
+          "canonicalRecord": [
+            146,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "M600SQI": {
+      "source": {
+        "model": "M600SQI",
+        "softwareVersion": "2.0.9.10231",
+        "uiSha256": "7d048159ed33ad0f737c76537b981c7f2ee0f6f947f66657a9026869e3478105",
+        "pluginSha256": "99b32a4739faee1ad147c6f3fc0690b636a1c54f0c1fb9ade99b268572b00855"
+      },
+      "entries": [
+        {
+          "action": "left",
+          "canonicalRecord": [
+            176,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "right",
+          "canonicalRecord": [
+            177,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "middle",
+          "canonicalRecord": [
+            178,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "forward",
+          "canonicalRecord": [
+            179,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "backward",
+          "canonicalRecord": [
+            180,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-up",
+          "canonicalRecord": [
+            181,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "scroll-down",
+          "canonicalRecord": [
+            182,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "dpi-cycle",
+          "canonicalRecord": [
+            193,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-0",
+          "canonicalRecord": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "disabled-1",
+          "canonicalRecord": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "play-pause",
+          "canonicalRecord": [
+            147,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "previous-track",
+          "canonicalRecord": [
+            149,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "next-track",
+          "canonicalRecord": [
+            150,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-up",
+          "canonicalRecord": [
+            144,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-down",
+          "canonicalRecord": [
+            145,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "volume-mute",
+          "canonicalRecord": [
+            146,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

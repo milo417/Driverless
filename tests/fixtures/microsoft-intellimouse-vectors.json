@@ -1,0 +1,15 @@
+{
+  "provenance": "Manual byte vectors from Microsoft 14.41.137.0 x64 Interop native instructions; no captured HID traffic",
+  "componentSha256": "62f70e97b7cdb91c2dd8d3f757f39b5320e555774e6198f38f166db657345d21",
+  "reads": [
+    {"model":"classic-intellimouse","field":"activeDpi","prefix":"24970100","outputBytes":32,"inputBytes":32},
+    {"model":"classic-intellimouse","field":"dpiStages","prefix":"24870100","outputBytes":32,"inputBytes":32},
+    {"model":"pro-intellimouse","field":"activeDpi","prefix":"249700","outputBytes":73,"inputBytes":41},
+    {"model":"pro-intellimouse","field":"dpiStages","prefix":"248700","outputBytes":73,"inputBytes":41},
+    {"model":"pro-intellimouse","field":"shiftDpi","prefix":"249900","outputBytes":73,"inputBytes":41},
+    {"model":"pro-intellimouse","field":"tailLight","prefix":"24b300","outputBytes":73,"inputBytes":41},
+    {"model":"pro-intellimouse","field":"angleSnapping","prefix":"24b100","outputBytes":73,"inputBytes":41},
+    {"model":"pro-intellimouse","field":"reportRate","prefix":"248400","outputBytes":73,"inputBytes":41},
+    {"model":"pro-intellimouse","field":"lod","prefix":"24b600","outputBytes":73,"inputBytes":41}
+  ]
+}

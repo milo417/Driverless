@@ -1,0 +1,12 @@
+digraph "Driverless communication" {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.22", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#d9dde2", fontcolor="#30363d", fontname="PingFang SC", fontsize=17, margin="0.15,0.13", penwidth=1, width=2.05, height=0.75, fixedsize=true];
+  edge [dir=both, color="#828991", fontname="PingFang SC", penwidth=1, arrowsize=0.65];
+  panel [label="网页面板",pos="1.3,1.2!",pin=true];
+  adapter [label="协议适配器",pos="4.0,1.2!",pin=true];
+  webhid [label="浏览器 WebHID",pos="6.7,1.2!",pin=true];
+  device [label="设备固件",pos="9.4,1.2!",pin=true];
+  panel:e -> adapter:w;
+  adapter:e -> webhid:w;
+  webhid:e -> device:w;
+}

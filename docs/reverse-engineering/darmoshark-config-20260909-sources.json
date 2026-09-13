@@ -1,0 +1,1354 @@
+{
+  "fetchedAt": "2026-09-09",
+  "method": "Read-only public GET routes selected by the official Darmoshark application; no vendor JavaScript execution.",
+  "mainBundle": {
+    "url": "https://www.darmoshark.cc/main.c13d27c0c38ce98a.js",
+    "sha256": "6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b"
+  },
+  "models": [
+    {
+      "vendorId": "0x1915",
+      "productId": "0x072d",
+      "sourceProductName": "Darmoshark M3 pro",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808493,
+      "excludedFirmwareProductId": "0x0711",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808493",
+        "sha256": "169646776bd1962efab6caf8d052aa305d0edcfeee46010d722773a0176c2e31"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808493/json/v3.json",
+        "sha256": "d20f14f4cf5c08530d7100442fd4d5a09e12704b0bdef8c3f31eed0e310d146c"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x073c",
+      "sourceProductName": "Darmoshark M3XS PRO",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808508,
+      "excludedFirmwareProductId": "0x071D",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808508",
+        "sha256": "05663ca4c3e1e519e4223cf81e0bef0f3e78a350e3e3368e246be7a2040237fc"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808508/json/v3.json",
+        "sha256": "b15ca1cadd09c61601cd538bd19164ba2e89b7e208729da4170ef1f848c81b4f"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0736",
+      "sourceProductName": "Darmoshark M3XS",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808502,
+      "excludedFirmwareProductId": "0x0715",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808502",
+        "sha256": "85fd1eed07907fb1bb3a03f1dbacd0c261556bb8e77c4f869a10104bb1f702d3"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808502/json/v3.json",
+        "sha256": "452423e88c4774090fe8857890a6457924bfbe3fb598d6926ae7b4228eb38e25"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x073a",
+      "sourceProductName": "Darmoshark M3 Pro Max",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808506,
+      "excludedFirmwareProductId": "0x071A",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808506",
+        "sha256": "3111600a5c60332a983b01376268345d517d5ba24b389094ef52551d26f77db3"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808506/json/v3.json",
+        "sha256": "1525c173d993935ee57a94417bc4712953514c6c8c6db6b2bc758de1aab33369"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0740",
+      "sourceProductName": "Darmoshark M3S MAX",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808512,
+      "excludedFirmwareProductId": "0x071F",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808512",
+        "sha256": "91bed943d773cf9f1b630430dabc889f2d5fdc03edadea9f51cef822b62009ea"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808512/json/v3.json",
+        "sha256": "7c175ce7ad87e149f1ba987752a82c16fcec1ac7bc90872f441034b38cd46f43"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x073e",
+      "sourceProductName": "Darmoshark M3 MICCRO PRO",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808510,
+      "excludedFirmwareProductId": "0x071E",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808510",
+        "sha256": "1e0d76e33cb27e05663c68728f9454c5f094f136e54f7739496169e0e1f5dadf"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808510/json/v3.json",
+        "sha256": "f24cf2d6942e7b9344b9903eded9e1e297a2a0606a4dcc2df34d6e3794a2329d"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0733",
+      "sourceProductName": "Darmoshark M2 MOUSE",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808499,
+      "excludedFirmwareProductId": "0x0713",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808499",
+        "sha256": "7aaddf17922f1f42a6aba1e14defaeb7b7d34c9207183e2d57d2fb31b0e24931"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808499/json/v3.json",
+        "sha256": "cdde63bff98ed2287508ecd703c48a92a581f6fa8fbdc24f13a3709186b9d5c1"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x073f",
+      "sourceProductName": "Darmoshark M2 PRO",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808511,
+      "excludedFirmwareProductId": "0x071B",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808511",
+        "sha256": "4f7939f8e7a09197156b860780217dadba0f8ff0b8ff9fdab89e322becc9e89e"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808511/json/v3.json",
+        "sha256": "85f69165266932fc236fce638ab07e9abe281856325c04c1f24330bea2610cd1"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x073d",
+      "sourceProductName": "Darmoshark M5 PRO",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808509,
+      "excludedFirmwareProductId": "0x071C",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808509",
+        "sha256": "a7e6d8c062a65acdee4fe5e7f27dbae991076898213bab43f11c20f569dd21a0"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808509/json/v3.json",
+        "sha256": "d0da173c069cff0a53b0595a44a871e3d03ca01fe672f395cda1a462a3853cc3"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0749",
+      "sourceProductName": "Darmoshark M5 AIR",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808521,
+      "excludedFirmwareProductId": "0x09F4",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": ""
+          },
+          {
+            "value": 500,
+            "color": ""
+          },
+          {
+            "value": 1000,
+            "color": ""
+          },
+          {
+            "value": 2000,
+            "color": ""
+          },
+          {
+            "value": 4000,
+            "color": ""
+          },
+          {
+            "value": 8000,
+            "color": ""
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808521",
+        "sha256": "c94f0519ddfd78a1428d8acef0c9658caf79d50f8059a1c4f6ffb2cd127eeda0"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808521/json/v3.json",
+        "sha256": "1afc70cf53e33720ef22b5feb4806c78989552bbc0ce1587206bebc6937f1b86"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0737",
+      "sourceProductName": "Darmoshark M5",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808503,
+      "excludedFirmwareProductId": "0x0716",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808503",
+        "sha256": "560fcd4aac0fdd7e818c5b7958906c4f733cf1fba8a0072d0fca4766eea13597"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808503/json/v3.json",
+        "sha256": "bb1ba82a8bb66fcddce41206acc9c5b822aeb06a27e06c29b4cd7ed2b004716b"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0722",
+      "sourceProductName": "Darmoshark M3S Pro",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808482,
+      "excludedFirmwareProductId": "0x0710",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808482",
+        "sha256": "7e995176df33d28710352cd768dead985444f675965c95e7b49dfe8308111d4c"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808482/json/v3.json",
+        "sha256": "333d77d9fd814f62807f0590cbcdef44491d06f739d68aa5a4af2428662fd3ce"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0744",
+      "sourceProductName": "Darmoshark N7",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808516,
+      "excludedFirmwareProductId": "0x9F1",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808516",
+        "sha256": "69aac414db1d0a99d606564dd4fd776b6648731f2bfc342cc76ac37ac1e31832"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808516/json/v3.json",
+        "sha256": "f32c4ef9f0cc378be7fe41362146734ad1666eece98e275def84b08ac811f179"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0745",
+      "sourceProductName": "Darmoshark N7 MAX",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808517,
+      "excludedFirmwareProductId": "0x0a40",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808517",
+        "sha256": "db99a5da4c3cfd5ef3414c62d4106a172f68bda0ac50f74be6af7900d0e911db"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808517/json/v3.json",
+        "sha256": "86365f8fa743dd881d965fd6b1bf72d32ae75fe1e306ec83621b4299717ea0a6"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0735",
+      "sourceProductName": "Darmoshark N5",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808501,
+      "excludedFirmwareProductId": "0x0714",
+      "dpi": {
+        "limit": [
+          50,
+          30000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808501",
+        "sha256": "eaeb28d7e8ce28184b95d97288f11219e8aee8dc19ecdaa4a64bce62daffd047"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808501/json/v3.json",
+        "sha256": "71c55d484563dd7f1b9b03ee3090fe774d39ad11dc3650c6d059f99cc84a638e"
+      }
+    },
+    {
+      "vendorId": "0x1915",
+      "productId": "0x0738",
+      "sourceProductName": "Darmoshark M3micro",
+      "brand": [
+        "www.darmoshark.cc"
+      ],
+      "categoryType": 1,
+      "configurationId": 420808504,
+      "excludedFirmwareProductId": "0x0717",
+      "dpi": {
+        "limit": [
+          50,
+          26000
+        ],
+        "level": [
+          400,
+          800,
+          1600,
+          3200,
+          4800
+        ],
+        "reportRate": [
+          {
+            "value": 125,
+            "color": "#ff0000"
+          },
+          {
+            "value": 500,
+            "color": "#0060ff"
+          },
+          {
+            "value": 1000,
+            "color": "#12ff00"
+          },
+          {
+            "value": 2000,
+            "color": "#e218ff"
+          },
+          {
+            "value": 4000,
+            "color": "#f9e14c"
+          },
+          {
+            "value": 8000,
+            "color": "#ffffff"
+          }
+        ],
+        "colors": [
+          "#ff0000",
+          "#0060ff",
+          "#12ff00",
+          "#e218ff",
+          "#f9e14c",
+          "#e218ff"
+        ]
+      },
+      "sensor": {
+        "lod": [
+          {
+            "index": 0,
+            "value": "common.low"
+          },
+          {
+            "index": 1,
+            "value": "common.Medium"
+          },
+          {
+            "index": 2,
+            "value": "common.high"
+          }
+        ],
+        "disSensor": false,
+        "HighPerformance": true
+      },
+      "product": {
+        "url": "https://launcher.keychron.com/vapi/v2/product/420808504",
+        "sha256": "95f0262b631837a512fb5b0dfd7b9bfaa8bc9c3660705fbfa4c09fb6c659396f"
+      },
+      "definition": {
+        "url": "https://launcher.keychron.com/static/device/420808504/json/v3.json",
+        "sha256": "0cbb308bc19c47df34fc978d40fde6aaac4df05dcf357a25f591d99512684418"
+      }
+    }
+  ]
+}

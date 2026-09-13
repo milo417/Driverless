@@ -1,0 +1,61 @@
+{
+  "source": "macOS I/O registry, IOHIDDevice; whitelist of Finalmouse USB/descriptor properties",
+  "excluded": [
+    "serial numbers",
+    "location identifiers",
+    "other vendors",
+    "user input data"
+  ],
+  "settingsReportsSent": false,
+  "settingsReportsReceived": false,
+  "currentRuntimeScope": {
+    "ulxControlVendorId": 13853,
+    "ulxControlProductId": 256,
+    "ulxControlOutputReportId": 4,
+    "ulxControlInputReportId": 5,
+    "earlierWired0102Match": null,
+    "latestReceiver0100Match": "Pending actual WebHID descriptor/readback check; descriptor has both firmware 2/3 and control 4/5 reports in vendor collection."
+  },
+  "question": "The actual device changed during investigation: first ULX wired 361d:0102, then ULX dongle 361d:0100. Explain first connection using official source; then audit 0100 real descriptor acceptance and reply assumptions. Distinguish wired/update transport from bootloader. Find systematic endpoint matching/guidance fixes across families.",
+  "observations": [
+    {
+      "order": 1,
+      "observedEarlierInThisTurn": true,
+      "devices": [
+        {
+          "VendorID": 13853,
+          "ProductID": 258,
+          "Product": "UltralightX mouse",
+          "Transport": "USB",
+          "PrimaryUsagePage": 1,
+          "PrimaryUsage": 2,
+          "ReportDescriptorHex": "05010902a1010901a1000509190129051500250175019505810275039501810105010930093116018026ff7f75109502810609381581257f750895018106c0c0"
+        },
+        {
+          "VendorID": 13853,
+          "ProductID": 258,
+          "Product": "UltralightX mouse",
+          "Transport": "USB",
+          "PrimaryUsagePage": 65280,
+          "PrimaryUsage": 1,
+          "ReportDescriptorHex": "0600ff0901a101850219012901150026ff007508953f9102850319012901150026ff007508953f8102c0"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "observedAt": "2026-09-09T05:04:36.453205+00:00",
+      "devices": [
+        {
+          "VendorID": 13853,
+          "ProductID": 256,
+          "Product": "UltralightX dongle",
+          "Transport": "USB",
+          "PrimaryUsagePage": 1,
+          "PrimaryUsage": 2,
+          "ReportDescriptorHex": "05010902a1010901a10085010509190129051500250175019505810275039501810105010930093116008026ff7f75109502810609381581257f750895018106c0c00600ff0901a101850219012901150026ff007508953f9102850319012901150026ff007508953f8102850419012901150026ff007508953f9102850519012901150026ff007508953f8102c0"
+        }
+      ]
+    }
+  ]
+}

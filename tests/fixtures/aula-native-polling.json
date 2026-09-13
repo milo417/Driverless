@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "packageSha256": "f18f4bfa2a6d66f24bed8d2c17b61eff8530ebc9ad0615344f72003f5bf9db08",
+  "sources": [
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/Mouse-Btys7r-O.js",
+      "sha256": "68674b3b52da0c9c1de7b24f1c7918e7bdac1dfa51cb077c408e7926cb1fbce6",
+      "spans": [
+        {
+          "name": "r",
+          "startByte": 714,
+          "endByte": 1086,
+          "sha256": "9334399e7664eafc82ee46ceaada50c75e09dacb0c48c1bf1d9396b988fa53a2"
+        },
+        {
+          "name": "Set_MS_ReportRate",
+          "startByte": 40728,
+          "endByte": 40878,
+          "sha256": "7d9f6e27d5cc4f915aebdb64af03471b93a858cc3c1609020afcd72f9583e235"
+        },
+        {
+          "name": "Set_MS_SensorMode",
+          "startByte": 42083,
+          "endByte": 42206,
+          "sha256": "3c4924499ea95a2046c77db28c666f362541867ff652a68c57407e36cbab355e"
+        },
+        {
+          "name": "Set_Device_Eeprom_Value",
+          "startByte": 34082,
+          "endByte": 34338,
+          "sha256": "d806fd892f21c9d2ed6ecf61f5a153d163f9aeeeab4e8a204a848caaf14b631f"
+        },
+        {
+          "name": "get_Crc",
+          "startByte": 35339,
+          "endByte": 35419,
+          "sha256": "4e31a1d0fa60daa498ce131f67e42af35c6d7bcc50ea67cb8dd19646e663db03"
+        },
+        {
+          "name": "Get_MS_ReportRate",
+          "startByte": 40878,
+          "endByte": 40999,
+          "sha256": "7b4ebce9e509174ea2a3327fb37eefa0b3b9b865e72ed0b56051d94bb658ad83"
+        },
+        {
+          "name": "Get_Device_Eeprom_Buffer",
+          "startByte": 30165,
+          "endByte": 30365,
+          "sha256": "ea8bb51da1e352b8ae6a50139fc8857d8031bcc35b18c44329c5be53c20836e5"
+        },
+        {
+          "name": "N",
+          "startByte": 13588,
+          "endByte": 13644,
+          "sha256": "d9322bd85107384a35c356e6cfc66c6383140a89a754bc321e1b79772aedeab8"
+        },
+        {
+          "name": "C",
+          "startByte": 13644,
+          "endByte": 13702,
+          "sha256": "7c3cd5a3bc086d3dc69acebb8f42521db73db8a0589b095b70be95e463a1b9e4"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/pro-work/aula-native/perf-CM9jXQk2.js",
+      "sha256": "2baf0ef241e88bcef2522b785d1308126fc7612269c045561fd84cf5df671415",
+      "spans": [
+        {
+          "name": "setPollingRate",
+          "startByte": 2088,
+          "endByte": 2397,
+          "sha256": "3cd00996e49aab00caec02cfb84002cf6ebe0bc4f6e9ade059770334258f46df"
+        },
+        {
+          "name": "onMountedFn",
+          "startByte": 1119,
+          "endByte": 1759,
+          "sha256": "22f1078efdbb224f1101349b159bebe9cb9e0f47ed911f7c8f1bfb01d924bb6a"
+        },
+        {
+          "name": "setPerfMode",
+          "startByte": 2397,
+          "endByte": 2590,
+          "sha256": "416ac10d7af681bef24590713e9bfea478cd0eec09d368f7a01891582fa0f76a"
+        }
+      ]
+    }
+  ],
+  "vectors": [
+    {
+      "rate": 125,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020055000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "0700000002084d0000000000000000ef"
+        }
+      ],
+      "genericConversion": 8,
+      "actualRaw": 8,
+      "decoded": 125
+    },
+    {
+      "rate": 250,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020055000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "070000000204510000000000000000ef"
+        }
+      ],
+      "genericConversion": 4,
+      "actualRaw": 4,
+      "decoded": 250
+    },
+    {
+      "rate": 500,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020055000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "070000000202530000000000000000ef"
+        }
+      ],
+      "genericConversion": 2,
+      "actualRaw": 2,
+      "decoded": 500
+    },
+    {
+      "rate": 1000,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020154000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "070000000201540000000000000000ef"
+        }
+      ],
+      "genericConversion": 1,
+      "actualRaw": 1,
+      "decoded": 1000
+    },
+    {
+      "rate": 2000,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020154000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "070000000210450000000000000000ef"
+        }
+      ],
+      "genericConversion": 32,
+      "actualRaw": 16,
+      "decoded": 2000
+    },
+    {
+      "rate": 4000,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020154000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "070000000220350000000000000000ef"
+        }
+      ],
+      "genericConversion": 64,
+      "actualRaw": 32,
+      "decoded": 4000
+    },
+    {
+      "rate": 8000,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000b9020154000000000000000036"
+        },
+        {
+          "reportId": 8,
+          "hex": "070000000240150000000000000000ef"
+        }
+      ],
+      "genericConversion": 128,
+      "actualRaw": 64,
+      "decoded": 8000
+    }
+  ],
+  "hardwareVerified": false,
+  "conclusion": "Actual UI setPollingRate -> Set_MS_SensorMode -> Set_MS_ReportRate -> Set_Device_Eeprom_Value; generic N has a different high-rate scale and is not this setter path."
+}

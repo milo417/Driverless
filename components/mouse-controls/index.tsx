@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, Download, ExternalLink, RotateCcw } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import {
@@ -14,6 +14,7 @@ import { LightingSettings, PowerSettings } from './lighting-power';
 import { MacroEditor } from './macro-editor';
 import { ChoiceField, SettingSection, useControlText } from './primitives';
 import './mouse-controls.css';
+import './hardware-settings.css';
 
 type ControlTab = 'performance' | 'buttons' | 'macros' | 'lighting' | 'power' | 'config';
 export type MouseControlsProps = {
@@ -22,12 +23,13 @@ export type MouseControlsProps = {
   deviceName?: string;
   /** Initial selection; key this component by device identity when switching devices. */
   profileId?: MouseProfileId;
+  deviceTools?: ReactNode;
 };
 
 const groupTab: Record<CapabilityGroup, ControlTab> = { dpi: 'performance', pollingRate: 'performance', lod: 'performance', motionSync: 'performance', angleSnapping: 'performance', debounce: 'performance', buttons: 'buttons', macros: 'macros', lighting: 'lighting', power: 'power' };
 
 /** Local configuration sandbox. This component never opens a device or sends HID reports. */
-export function MouseControls({ demo, connected = false, deviceName, profileId }: MouseControlsProps) {
+export function MouseControls({ demo, connected = false, deviceName, profileId, deviceTools }: MouseControlsProps) {
   const { locale } = useI18n();
   const l = useControlText();
   const prefix = useId();
@@ -42,7 +44,7 @@ export function MouseControls({ demo, connected = false, deviceName, profileId }
   const editable = demo && selectedProfile === 'demo' && capabilities.mode === 'demo';
   const changes = useMemo(() => editable ? diffMouseConfig(baseline, config) : [], [editable, baseline, config]);
   const issues = useMemo(() => editable ? validateMouseConfig(config, capabilities, baseline) : [], [editable, config, capabilities, baseline]);
-  const tabs: { id: ControlTab; label: string }[] = [{ id: 'performance', label: l('性能', 'Performance') }, { id: 'buttons', label: l('按键', 'Buttons') }, { id: 'macros', label: l('宏', 'Macros') }, { id: 'lighting', label: l('灯光', 'Lighting') }, { id: 'power', label: l('电源', 'Power') }, { id: 'config', label: l('配置', 'Configuration') }];
+  const tabs: { id: ControlTab; label: string }[] = [{ id: 'performance', label: l('性能', 'Performance') }, { id: 'buttons', label: l('按键', 'Buttons') }, { id: 'macros', label: l('宏', 'Macros') }, { id: 'lighting', label: l('灯光', 'Lighting') }, { id: 'power', label: l('电源', 'Power') }, { id: 'config', label: l('其他设置', 'Other settings') }];
   const applyPatch = (patch: Partial<MouseConfig>) => { if (editable) { setConfig(previous => ({ ...previous, ...patch })); setNotice(''); } };
   const notices = {
     applied: l('已应用到本页演示。鼠标设置没有改变，刷新页面后演示会重置。', 'Applied to this page’s demo. Your mouse has not changed. The demo resets when you refresh.'),
@@ -85,39 +87,39 @@ export function MouseControls({ demo, connected = false, deviceName, profileId }
     if (path === 'dpi.activeStage' && typeof value === 'number') return l(`档位 ${value + 1}`, `Stage ${value + 1}`);
     return describeValue(value);
   }
-  return <section className="mouse-controls" aria-label={l('鼠标设置', 'Mouse settings')}>
-    {demo && <div className="mc-context"><ChoiceField label={l('查看功能', 'Feature view')} value={selectedProfile} options={MOUSE_PROFILES.map(item => ({ value: item.id, label: item.name[locale] }))} onChange={next => { setSelectedProfile(next); setNotice(''); }}/><p>{profile?.note[locale]}</p></div>}
+  return <section className="mouse-controls hardware-controls mc-demo" data-navigation="sidebar" aria-label={l('鼠标设置', 'Mouse settings')}>
+    {demo && <div className="mc-context"><ChoiceField label={l('演示内容', 'Demo content')} value={selectedProfile} options={MOUSE_PROFILES.map(item => ({ value: item.id, label: item.name[locale] }))} onChange={next => { setSelectedProfile(next); setNotice(''); }}/></div>}
     {!editable ? <div className="mc-readonly">
-      <div className="mc-readonly-heading"><h3>{l('功能适配状态', 'Feature support')}</h3><p>{demo ? l('这是待验证设备的能力清单。切换到「完整功能演示」可试用所有控件。', 'This is a checklist for an unverified device. Choose Full feature demo to try the controls.') : connected ? l('已连接设备，但尚未验证控制协议。这里不展示未经读取的设置值。', 'The device is connected, but its control protocol is unverified. No unread settings are presented as device values.') : l('设备已断开。连接与协议验证完成前，设置保持只读。', 'The device is disconnected. Settings remain read-only until connection and protocol verification are complete.')}</p></div>
+      <div className="mc-readonly-heading"><p>{demo ? l('这是待验证设备的能力清单。切换到「完整功能演示」可试用所有控件。', 'This is a checklist for an unverified device. Choose Full feature demo to try the controls.') : connected ? l('已连接设备，但尚未验证控制协议。这里不展示未经读取的设置值。', 'The device is connected, but its control protocol is unverified. No unread settings are presented as device values.') : l('设备已断开。连接与协议验证完成前，设置保持只读。', 'The device is disconnected. Settings remain read-only until connection and protocol verification are complete.')}</p></div>
       {deviceName && !demo && <p className="mc-device-label">{deviceName}</p>}
       <dl className="mc-support-list">{CAPABILITY_GROUPS.map(group => <div key={group}><dt>{CAPABILITY_DESCRIPTIONS[group].label[locale]}</dt><dd><span>{capabilities[group].access === 'unsupported' ? l('不支持', 'Unsupported') : capabilities[group].access === 'read-only' ? l('只读', 'Read-only') : l('待实机验证', 'Hardware verification needed')}</span><p>{capabilities[group].reason?.[locale] && capabilities[group].reason?.[locale] !== profile?.note[locale] ? capabilities[group].reason?.[locale] : CAPABILITY_DESCRIPTIONS[group].description[locale]}</p></dd></div>)}</dl>
       {profile && selectedProfile !== 'demo' && profile.sources.length > 0 && <div className="mc-sources"><span>{l('已有资料', 'Available sources')}</span>{profile.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={14}/></a>)}</div>}
     </div> : <>
-      <div className="mc-tabs" role="tablist" aria-label={l('设置分类', 'Settings categories')}>{tabs.map((item, index) => <button key={item.id} ref={element => { tabButtons.current[item.id] = element; }} type="button" id={`${prefix}-tab-${item.id}`} role="tab" aria-controls={`${prefix}-panel-${item.id}`} aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => {
+      <div className="mc-tabs" role="tablist" aria-orientation="vertical" aria-label={l('设置分类', 'Settings categories')}>{tabs.map((item, index) => <button key={item.id} ref={element => { tabButtons.current[item.id] = element; }} type="button" id={`${prefix}-tab-${item.id}`} role="tab" aria-controls={`${prefix}-panel-${item.id}`} aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => {
         let next = index;
-        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
         else if (event.key === 'Home') next = 0;
         else if (event.key === 'End') next = tabs.length - 1;
         else return;
         event.preventDefault(); setTab(tabs[next].id); tabButtons.current[tabs[next].id]?.focus();
       }}>{item.label}</button>)}</div>
-      <div className="mc-tab-panel" id={`${prefix}-panel-${tab}`} role="tabpanel" aria-labelledby={`${prefix}-tab-${tab}`} tabIndex={0}>
+      <div className="mc-tab-panel" data-section={tab} id={`${prefix}-panel-${tab}`} role="tabpanel" aria-labelledby={`${prefix}-tab-${tab}`} tabIndex={0}>
         {tab === 'performance' && <><DpiSettings config={config.dpi} capabilities={capabilities.dpi} onChange={dpi => applyPatch({ dpi })}/><SensorSettings config={config} capabilities={capabilities} onChange={applyPatch}/></>}
         {tab === 'buttons' && <ButtonMapping config={config} capabilities={capabilities.buttons} onChange={buttons => applyPatch({ buttons })}/>}
         {tab === 'macros' && <MacroEditor macros={config.macros} onChange={macros => applyPatch({ macros })} onDelete={deleteMacro} maxMacros={capabilities.macros.maxMacros} maxEvents={capabilities.macros.maxEvents} maxDelayMs={capabilities.macros.delayRange.max} maxRepeat={capabilities.macros.maxRepeat}/>}
         {tab === 'lighting' && <LightingSettings config={config.lighting} capabilities={capabilities.lighting} onChange={lighting => applyPatch({ lighting })}/>}
         {tab === 'power' && <PowerSettings config={config.power} capabilities={capabilities.power} onChange={power => applyPatch({ power })}/>}
-        {tab === 'config' && <SettingSection title={l('配置预览', 'Configuration preview')} description={l('检查尚未应用的修改。演示配置只存在于当前页面，不会写入鼠标或设备库。', 'Review unapplied changes. Demo configuration exists on this page only and is never sent to a mouse or the device catalog.')}>
-          {changes.length ? <div className="mc-changes"><table><thead><tr><th>{l('设置', 'Setting')}</th><th>{l('已应用', 'Applied')}</th><th>{l('修改后', 'Draft')}</th></tr></thead><tbody>{changes.map(change => <tr key={change.path}><th scope="row"><span>{CAPABILITY_DESCRIPTIONS[change.group].label[locale]}</span><span className="mc-change-detail">{change.path.split('.').slice(1).map(part => detailLabels[part] || part).join(' · ')}</span></th><td>{describeChangeValue(change.path, change.before)}</td><td>{describeChangeValue(change.path, change.after)}</td></tr>)}</tbody></table></div> : <p className="mc-empty">{l('没有尚未应用的修改。', 'No unapplied changes.')}</p>}
+        {tab === 'config' && <><SettingSection title={l('配置预览', 'Configuration preview')} description={l('检查尚未应用的修改。演示配置只存在于当前页面，不会写入鼠标或设备库。', 'Review unapplied changes. Demo configuration exists on this page only and is never sent to a mouse or the device catalog.')}>
+          {changes.length ? <div className="mc-changes"><table><thead><tr><th>{l('设置', 'Setting')}</th><th>{l('已应用', 'Applied')}</th><th>{l('修改后', 'Draft')}</th></tr></thead><tbody>{changes.map(change => <tr key={change.path}><th scope="row"><span>{CAPABILITY_DESCRIPTIONS[change.group].label[locale]}</span><span className="mc-change-detail">{change.path.split('.').slice(1).map(part => detailLabels[part] || part).join(' / ')}</span></th><td>{describeChangeValue(change.path, change.before)}</td><td>{describeChangeValue(change.path, change.after)}</td></tr>)}</tbody></table></div> : <p className="mc-empty">{l('没有尚未应用的修改。', 'No unapplied changes.')}</p>}
           <div className="mc-config-actions"><button type="button" className="mc-button" onClick={exportDemo} disabled={issues.length > 0}><Download size={16}/>{l('导出演示配置', 'Export demo config')}</button><button type="button" className="mc-button" onClick={() => { setConfig(createDemoConfig()); setNotice('defaults'); }}><RotateCcw size={16}/>{l('恢复演示默认值', 'Restore demo defaults')}</button></div>
           <details className="mc-json"><summary>{l('查看完整 JSON', 'View full JSON')}</summary><pre>{JSON.stringify({ demo: true, deviceWrite: false, config }, null, 2)}</pre></details>
-        </SettingSection>}
+        </SettingSection>{deviceTools}</>}
       </div>
       {tabs.filter(item => item.id !== tab).map(item => <div key={item.id} hidden id={`${prefix}-panel-${item.id}`} role="tabpanel" aria-labelledby={`${prefix}-tab-${item.id}`}/>)}
       {issues.length > 0 && <div className="mc-validation" role="status"><p>{l('完成以下修改后再应用：', 'Resolve these items before applying:')}</p><ul>{issues.map((issue, index) => <li key={`${issue.path}-${index}`}><button type="button" onClick={() => { setTab(groupTab[issue.group]); tabButtons.current[groupTab[issue.group]]?.focus(); }}>{CAPABILITY_DESCRIPTIONS[issue.group].label[locale]}</button><span>{issue.message[locale]}</span></li>)}</ul></div>}
-      <div className="mc-savebar"><p>{changes.length ? l(`${changes.length} 处修改未应用`, `${changes.length} unapplied changes`) : l('演示配置已同步', 'Demo configuration up to date')}<span>{l('仅当前页面', 'This page only')}</span></p><div><button type="button" className="mc-button" disabled={!changes.length} onClick={() => { setConfig(cloneMouseConfig(baseline)); setNotice('undone'); }}><RotateCcw size={16}/>{l('撤销修改', 'Revert changes')}</button><button type="button" className="mc-button mc-button-primary" disabled={!changes.length || issues.length > 0} onClick={applyDemo}><Check size={16}/>{l('应用到演示', 'Apply to demo')}</button></div></div>
-      <p className="mc-save-notice" role="status" aria-live="polite">{notice ? notices[notice] : l('修改不会发送至真实鼠标。', 'Changes are never sent to a physical mouse.')}</p>
+      {tab === 'config' && <div className="mc-savebar"><p>{changes.length ? l(`${changes.length} 处修改未应用`, `${changes.length} unapplied changes`) : l('演示配置已同步', 'Demo configuration up to date')}</p><div><button type="button" className="mc-button" disabled={!changes.length} onClick={() => { setConfig(cloneMouseConfig(baseline)); setNotice('undone'); }}><RotateCcw size={16}/>{l('撤销修改', 'Revert changes')}</button><button type="button" className="mc-button mc-button-primary" disabled={!changes.length || issues.length > 0} onClick={applyDemo}><Check size={16}/>{l('应用到演示', 'Apply to demo')}</button></div></div>}
+      {notice && <p className="mc-save-notice" role="status" aria-live="polite">{notices[notice]}</p>}
     </>}
   </section>;
 }

@@ -1,0 +1,444 @@
+{
+  "records": [
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/155d10bf9418acb3.json",
+      "sha256": "ee6f44226ea534b5f234bde8ea3c33baca72826870a3f04045e59cf2812cf8de",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA12-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-DW\",\"type\":\"CAD\",\"ManualType\":\"\",\"Description\":\"Product Dimensions\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"V001\",\"Size\":\"3.61 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/CAD/PDF/ZA12-DW/ZA12-DW_Product Dimensions_V001_Others_260529091044.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"293.47 KB\",\"Date\":\"2026/07/21\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/ZA12-DW/ZA12-DW_SDoC-D_EN_260721144352.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"85.04 KB\",\"Date\":\"2026/06/04\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/ZA12-DW/ZA12-DW_PCF_EN_260604103641.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:34.848Z",
+      "model": "ZA12-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/d1e8d512ca126f90.json",
+      "sha256": "17141dbd1563d64645ce055636f05157a08737e34e2cfcf3157214a16ad5a8aa",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-DW\",\"type\":\"CAD\",\"ManualType\":\"\",\"Description\":\"Product Dimensions\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"V001\",\"Size\":\"5.61 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/CAD/PDF/FK1-DW/FK1-DW_Product Dimensions_V001_Others_260529091119.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"293.85 KB\",\"Date\":\"2026/07/21\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1-DW/FK1-DW_SDoC-D_EN_260721144314.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"84.53 KB\",\"Date\":\"2026/06/17\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/FK1-DW/FK1-DW_PCF_EN_260617130803.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:30.308Z",
+      "model": "FK1-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/aa149e065f68836f.json",
+      "sha256": "359a65a4add536c6c1eea354ceca3cd827cb8704cc9ba59126ef6dc15e7346b0",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC3-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"85.81 KB\",\"Date\":\"2025/04/25\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/EC3-DW/EC3-DW_PCF_EN_250425163650.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:30.341Z",
+      "model": "EC3-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/6fbdc544ade169d0.json",
+      "sha256": "f53df69c3b5fc56d21be1a98a13c34776356ecb77744c4bf0a697342b705a7fe",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC2-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"86.19 KB\",\"Date\":\"2025/04/25\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/EC2-DW/EC2-DW_PCF_EN_250425163557.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:30.299Z",
+      "model": "EC2-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/112ba0a38fdfad7a.json",
+      "sha256": "49c3db5896eceda0d11e9f079dcb55d0fffa484ca6b259810f64470f7803a02d",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC1-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"86.59 KB\",\"Date\":\"2025/04/25\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/EC1-DW/EC1-DW_PCF_EN_250425162944.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:35.174Z",
+      "model": "EC1-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/6b7b9e7f0e65b17f.json",
+      "sha256": "0183b56268a52dc684623bdcaca569081cbdd3cc6565a147c8d0a7c8e328e943",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA13-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"235.87 KB\",\"Date\":\"2024/09/20\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/ZA13-DW/ZA13-DW_SDoC-D_EN_240920140016.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"56.8 KB\",\"Date\":\"2025/04/18\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/ZA13-DW/ZA13-DW_PCF_EN_250418153855.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:35.114Z",
+      "model": "ZA13-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/b84d52356ab0e7d9.json",
+      "sha256": "a285d1e671f5bf4e07e4959c9c1c16872c46543fda63c562537e89cda88739ba",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK2-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"236.57 KB\",\"Date\":\"2024/09/30\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK2-DW/FK2-DW_SDoC-D_EN_240930110654.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"85.06 KB\",\"Date\":\"2025/04/18\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/FK2-DW/FK2-DW_PCF_EN_250418153459.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:35.127Z",
+      "model": "FK2-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/154766fd4768f8c3.json",
+      "sha256": "70427be5a3e4376ef81402542ed98b022f2ec88709d13da4cbf7bc5906c09f2c",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/U2-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"235.38 KB\",\"Date\":\"2024/09/20\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/U2-DW/U2-DW_SDoC-D_EN_240920140104.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-H\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-H\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"240.3 KB\",\"Date\":\"2025/08/21\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/U2-DW/U2-DW_SDoC-H_EN_250821113624.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"56.79 KB\",\"Date\":\"2025/04/18\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/U2-DW/U2-DW_PCF_EN_250418153754.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:35.113Z",
+      "model": "U2-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/057e33d811add4cd.json",
+      "sha256": "4e415563f4ebace4bc314d2c8adcea6547f6c0aa7158367664117f74d4cf98dc",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S2-DW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"Firmware release note\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Others\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"88 KB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/Firmware release note_v2526/v8511_Others_260529080647.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-DW\",\"type\":\"Firmware\",\"ManualType\":\"\",\"Description\":\"FW update tool for ZOWIE DW mouse (optimize performance for reliability)\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"\",\"OS\":\"Windows\",\"OSVersion\":\"\",\"Version\":\"v2526/v8511\",\"Size\":\"86.86 MB\",\"Date\":\"2026/05/29\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/Firmware/EC1-DW/FW update tool for ZOWIE DW mouse (optimize performance for reliability)_v2526/v8511_Windows_260529082030.zip\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-DW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"234.68 KB\",\"Date\":\"2024/09/20\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/S2-DW/S2-DW_SDoC-D_EN_240920135940.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-DW\",\"type\":\"ESG Information\",\"ManualType\":\"Product Carbon Footprint\",\"Description\":\"Product Carbon Footprint\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"56.39 KB\",\"Date\":\"2025/04/18\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/ESGInformation/S2-DW/S2-DW_PCF_EN_250418153626.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-DW\",\"type\":\"User Manual\",\"ManualType\":\"Regulatory Statements\",\"Description\":\"Regulatory Statements\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"General\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.31 MB\",\"Date\":\"2026/08/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/RS_G_260811170717.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-DW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"3.45 MB\",\"Date\":\"2026/06/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-DW/UM_EN_260612083307.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:35.443Z",
+      "model": "S2-DW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/f653bac05cfe99c7.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S1-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:37.137Z",
+      "model": "S1-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/d48f08bd74b7b7c0.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S1-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:37.174Z",
+      "model": "S1-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/fd741068b0ccb3c2.json",
+      "sha256": "d7144454aadde4c3a1196c2c7b4f0ec380e9446646a60d52fe192f853196f405",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S1-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S1-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:37.701Z",
+      "model": "S1-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/533326bd8a59b486.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S2-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:39.581Z",
+      "model": "S2-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/db6be3044971f3d2.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S2-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:39.791Z",
+      "model": "S2-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/46161ae0d08705f4.json",
+      "sha256": "c5dd46d9a26315186b4d2de75a24e107c669c2ac977b4fc9a03612fcbd8f5d3e",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA13-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.42 MB\",\"Date\":\"2022/07/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_220629082524.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:38.007Z",
+      "model": "ZA13-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/19cefb5b5d661cb3.json",
+      "sha256": "f93e17ce1bc7f7a919b21354b1fdb67db6d3c10d66f7b118c869583fdc28f7df",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA12-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.42 MB\",\"Date\":\"2022/07/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_220629082524.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:38.007Z",
+      "model": "ZA12-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/163776b48684b22e.json",
+      "sha256": "584c9035cb79b2fe4b6a807c5604c0bd2f4ab301fcce2cc537f066bb072d99f0",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA12-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA12-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:42.365Z",
+      "model": "ZA12-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/a6b4eae47ffe5bd2.json",
+      "sha256": "4628359145359e2ccee59fc806665dab62445b34a5af041c059211498a1919c2",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA11-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA11-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.42 MB\",\"Date\":\"2022/07/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_220629082524.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:42.556Z",
+      "model": "ZA11-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/560688dcb0672d4f.json",
+      "sha256": "996c19ccd16d1de194ecbafc74668b9d400226cfbabb1152edcb506b05b76d16",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA11-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA11-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:43.250Z",
+      "model": "ZA11-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/685e4e6000eb3d3f.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK2-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:41.699Z",
+      "model": "FK2-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/922c4b4f28633328.json",
+      "sha256": "8d75fc26f2a2f13cd83b3473d2fcdff007e4a4f1b8a2e957b2e136f49cc7dfc7",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK2-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.42 MB\",\"Date\":\"2022/07/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_220629082524.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:43.508Z",
+      "model": "FK2-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/b86b3239d15a50fd.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:45.135Z",
+      "model": "FK1-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/fc08a11183588c32.json",
+      "sha256": "90c3ce0185afc0a7af565289aa12f7f709786b34290c8a15af1a348548f7dd33",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.42 MB\",\"Date\":\"2022/07/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_220629082524.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:43.513Z",
+      "model": "FK1-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/4f5c50f9a988963e.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1%2B-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:45.139Z",
+      "model": "FK1+-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/2275202262cc3711.json",
+      "sha256": "5d243bda5ff3a083dc9759ca61072085bec4473d727ae9b2d14ca3b88433bf51",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1%2B-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1+-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.42 MB\",\"Date\":\"2022/07/11\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_220629082524.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:47.692Z",
+      "model": "FK1+-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/1a53b7d61f7356b5.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC2-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:47.034Z",
+      "model": "EC2-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/311ac63d175bb939.json",
+      "sha256": "b6073e4025028c875955e6ed6abb995ef9f04356c87c5c60ba38924bb5866894",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC2-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"764.92 KB\",\"Date\":\"2022/07/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_180605091115.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:45.399Z",
+      "model": "EC2-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/6b586db81bf6b922.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC1-B%20V2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:47.045Z",
+      "model": "EC1-B V2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/e21d709b7736c9ad.json",
+      "sha256": "0d36ad67fb7c767cbeed3a464878f5b3788a71e8bda192bf510c7e722946e77a",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC1-B/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-B\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"764.92 KB\",\"Date\":\"2022/07/12\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-B/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_180605091115.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:47.956Z",
+      "model": "EC1-B",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/9642fb27bbaed07c.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/MiCO/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:49.605Z",
+      "model": "MiCO",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/6a1e8719ccd3b0e9.json",
+      "sha256": "417daf47e9e2791547673b37f6a0e32792fc33c0f0fb30d8a0ee17cbc21d6781",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/U2/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"234.69 KB\",\"Date\":\"2024/05/10\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/U2/U2_SDoC-D_EN_240510155050.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"U2\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"11.23 MB\",\"Date\":\"2024/04/26\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/U2/U2_UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_240426175341.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:48.056Z",
+      "model": "U2",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/a54ceeb649e7bf35.json",
+      "sha256": "586007c01113d4d7425afac899fdfd246aea4c5bdfa3512f8dd87ef2c51eba64",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/AM/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[]}}}",
+      "acquiredAt": "2026-09-11T05:32:49.639Z",
+      "model": "AM",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/44e33a6fdf041d74.json",
+      "sha256": "9470f51a4e48d68f7700c5ef8555a4f589601a741bd7ddf4a1fcf62e7b9a4ce7",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC3-CW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-CW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"234.27 KB\",\"Date\":\"2022/10/05\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC3-CW/EC3-CW_SDoC-D_EN_221005095449.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-CW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"8.84 MB\",\"Date\":\"2023/02/09\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-CW/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_230209185326.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:53.090Z",
+      "model": "EC3-CW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/ab3c9b09b4add5c1.json",
+      "sha256": "5b239afd4614cf36658068c0d3ef2485ad97c3355607ff845de4a1f55d5c2fa6",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC2-CW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-CW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"235.58 KB\",\"Date\":\"2022/10/05\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC2-CW/EC2-CW_SDoC-D_EN_221005095400.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-CW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"8.84 MB\",\"Date\":\"2023/02/09\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-CW/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_230209185326.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:49.892Z",
+      "model": "EC2-CW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/e3efddfc41206b6b.json",
+      "sha256": "719371a9aaedac5202bb83cc5fe3b15c8a14ac42317c226567cb16983c2ba2de",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC1-CW/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-CW\",\"type\":\"User Manual\",\"ManualType\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Description\":\"FCC SDoC (Supplier's Declaration of Conformity)-D\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"English\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"234.79 KB\",\"Date\":\"2022/10/05\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-CW/EC1-CW_SDoC-D_EN_221005095113.pdf\"},{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-CW\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"8.84 MB\",\"Date\":\"2023/02/09\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-CW/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_230209185326.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:49.909Z",
+      "model": "EC1-CW",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/4636c8aa86ddaee1.json",
+      "sha256": "3209d22b4d7e508afcf0f62981a07d8ae18799dce96d68f62fb202d66d8fc3d0",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/S2-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"S2-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:52.201Z",
+      "model": "S2-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/e28fc1c19be9557d.json",
+      "sha256": "2cad02b882b4daa04edf7235f90de355f3b45bc91dbecfade80ded458e221a38",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/ZA13-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"ZA13-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:53.460Z",
+      "model": "ZA13-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/68550afdb903188c.json",
+      "sha256": "d639095cc0fba386c6bc7d695d5d85ba71434eb6a9aa6b20052083967bd3007d",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK2-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK2-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:55.831Z",
+      "model": "FK2-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/ee9927ba79bb4ce6.json",
+      "sha256": "a69bc817d0dd1cea9ab1b03890e49ddbf4ab9ed7ad3b985f915bef6673adc81e",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:53.447Z",
+      "model": "FK1-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/399d8cb05a285d20.json",
+      "sha256": "f2393bb45a5a2e146fef3d9970ea4f9436a2daa385293b7d3d99c6e345b482f1",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/FK1%2B-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"FK1+-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.82 MB\",\"Date\":\"2021/08/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/FK1+-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_210819100237.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:53.478Z",
+      "model": "FK1+-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/400a7cd21d5728b6.json",
+      "sha256": "eace74d7686f10870459e2cb409d8034a83f6955599d5fccd9c185b0d8ca109d",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC3-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC3-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.06 MB\",\"Date\":\"2021/10/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_211019165620.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:56.127Z",
+      "model": "EC3-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/c2f3a7fd8944f031.json",
+      "sha256": "be07012b45cbae5a5c44f0b4acdfe3766bd8f055e3906bb09eb4f418d1f169be",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC2-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC2-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.06 MB\",\"Date\":\"2021/10/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_211019165620.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:56.129Z",
+      "model": "EC2-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-root/zowie-browser/c44bafd295120318.json",
+      "sha256": "a3451e9c4439aa8c6919f1b696f8975677fd9f3e471da927ee247c625258352f",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC1-C/en_gb,ge_ge",
+      "body": "{\"status\":200,\"message\":\"SUCCESS\",\"response\":{\"list\":{\"detail\":[{\"ProductLine\":\"GAMING GEAR PRODUCT\",\"Category\":\"\",\"Model\":\"EC1-C\",\"type\":\"User Manual\",\"ManualType\":\"User Manual\",\"Description\":\"User Manual\",\"Remark\":\"\",\"MajorUpdateFlag\":false,\"OffDate\":\"\",\"Language\":\"Multi-Language\",\"OS\":\"\",\"OSVersion\":\"\",\"Version\":\"\",\"Size\":\"1.06 MB\",\"Date\":\"2021/10/19\",\"Download\":\"https://esupportdownload.benq.com/esupport/GAMING GEAR PRODUCT/UserManual/EC1-C/UM_AR_CS_DA_DE_EN_ES_FI_FR_HU_IT_JA_KO_NB_NL_PL_PT_RO_RU_SK_SL_SV_TR_ZH-CN_ZH-TW_211019165620.pdf\"}]}}}",
+      "acquiredAt": "2026-09-11T05:32:56.132Z",
+      "model": "EC1-C",
+      "httpStatus": 200,
+      "acquisitionStatus": "reused-verified"
+    },
+    {
+      "path": ".mouselab-local/oem-expansion-20260912/zowie/raw/05c91f3284374ceb-en_gb_ge_ge",
+      "sha256": "05c91f3284374ceb9283e736f139a1df495af7ca717da4a84ec270bd675d3212",
+      "sourceUrl": "https://zowie.benq.com/api/esupport-tm/getFiles/en_gb/EC2-DW/en_gb,ge_ge",
+      "body": "<html>\r\n<head><title>401 Authorization Required</title></head>\r\n<body>\r\n<center><h1>401 Authorization Required</h1></center>\r\n<hr><center>openresty/1.31.1.1</center>\r\n</body>\r\n</html>\r\n",
+      "acquiredAt": "2026-09-12T10:31:25.461744+00:00",
+      "model": "EC2-DW",
+      "httpStatus": 401,
+      "acquisitionStatus": "failed"
+    }
+  ]
+}

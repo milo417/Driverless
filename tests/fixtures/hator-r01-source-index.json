@@ -1,0 +1,83 @@
+{
+  "createdAtUtc": "2026-09-12T21:19:21.931227+00:00",
+  "sourceManifest": "output/reviews/brand-parallel-20260912/two-hour-195816/requests/hator-r01/SOURCES.json",
+  "sourceManifestSha256": "b399814c21f273ded4221c23617a16f7e716b01074e41487db914e496be77c9c",
+  "files": [
+    {
+      "fixture": "hator-r01-quasar-ultima.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/612ce4825180/app/Sys64/usersetting/Config.ini",
+      "bytes": 5637,
+      "sha256": "57cc627937900cb239e9a0179144db45a65f452124477dbd3c22b963ddc1fc73",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-quasar-standard.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/aa24fc75cb63/app/Sys64/usersetting/Config.ini",
+      "bytes": 6906,
+      "sha256": "e88d0ea241efc48c83e3228e20720cd779a04f508d12a752b8e125ebb3b5e620",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-wireless.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/628ee68a270a/app/Sys64/usersetting/Config.ini",
+      "bytes": 7659,
+      "sha256": "524366da5b4de9f9394461200b9d086f18af0827c793023c4ab8833ecd584dfd",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-wireless-alternate.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/628ee68a270a/app/Sys64/usersetting/1.ini",
+      "bytes": 7559,
+      "sha256": "5a8e72e6d93a0dd050fe72d3d4ef996cd2d309884a6346ed23185a4b05515c82",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-wired-devices.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/devConfig.ini",
+      "bytes": 538,
+      "sha256": "f11894bbd28cfed26db51dce4fd71c293ea7e63bfd491e13d2aab11f80612ee5",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-wired-apconfig.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/3909/setting/apConfig.bin",
+      "bytes": 943,
+      "sha256": "ad6dfbe8026e90acd519c01ffd5644805a18f4123ad4110ad6d5186d6f856797",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-wired-apconfig-3327.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/3910/setting/apConfig.bin",
+      "bytes": 943,
+      "sha256": "d5433569d90aa9b4e0c6cbbc495383b840a74179c84fea0a6e7cade4a10c1fe4",
+      "classification": "vendor-static-source",
+      "aliases": [
+        "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/3920/setting/apConfig.bin"
+      ]
+    },
+    {
+      "fixture": "hator-r01-wired-default-3909.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/3909/setting/pD.bin",
+      "bytes": 827,
+      "sha256": "7d8ac65007d976294ba431445568a8f80eca70ca17225e7c5ad2946e49307751",
+      "classification": "vendor-static-source",
+      "aliases": []
+    },
+    {
+      "fixture": "hator-r01-wired-default-3910.ini",
+      "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/3910/setting/pD.bin",
+      "bytes": 820,
+      "sha256": "6cbc2cabca83b4530128e221f2ee48fbec9593002700f7c6c268923782b8231a",
+      "classification": "vendor-static-source",
+      "aliases": [
+        "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/hator/applications/6ca5c9a29e19/app/modules/3920/setting/pD.bin"
+      ]
+    }
+  ]
+}

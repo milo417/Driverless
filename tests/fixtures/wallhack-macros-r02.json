@@ -1,0 +1,11 @@
+{
+  "provenance": "Independent synthetic vectors from the saved Terminal macro layout, not hardware captures.",
+  "index": [32, 0, 160, 0, 0, 0, 255, 255],
+  "keys": [16, 1, 0, 16, 2, 0, 16, 4, 0, 16, 8, 0, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "blocks": [
+    {"address": 32, "bytes": [2, 0, 0, 0, 5, 0, 138, 4, 10, 0, 10, 4]},
+    {"address": 160, "bytes": [1, 0, 0, 0, 0, 0, 131, 255]}
+  ],
+  "unclassifiedFill": 93,
+  "hardwareVerified": false
+}

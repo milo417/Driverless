@@ -1,0 +1,41 @@
+{
+  "source": "P714 CEOYheup 73b16e87d2faa0b8321b7d27f59bcb85b2b3ca94e9fb6dab47d33071a5a7d5c2",
+  "derivation": "Independent manual P714 vectors from getPerformanceInfo/getSplitDPIInfo/getMouseDeviceInfo/getDPIRGBInfo and S/Bn helpers. DPI=(word+1)*50. Out-of-UI-range values test lossless observation, not device support.",
+  "performanceHex": "120400006300c7008f0147035322ff0001ab0080",
+  "performanceExpected": {
+    "dpi": [5000, 10000, 20000, 42000],
+    "pollingWord": 8787,
+    "pollingUnknownBits": 512,
+    "usbRfCode": 3,
+    "boosterCode": 5,
+    "bluetoothCode": 2,
+    "usbRfHz": 1000,
+    "boosterHz": 4000,
+    "bluetoothHz": 500,
+    "buttonResponseRaw": 255,
+    "angleSnappingRaw": 1,
+    "angleSnappingUnknownByte": 171,
+    "angleTuning": -32768
+  },
+  "splitHex": "120402000100020013002700f301e7034703ffff",
+  "splitExpected": [
+    {"index": 1, "x": 100, "y": 150},
+    {"index": 2, "x": 1000, "y": 2000},
+    {"index": 3, "x": 25000, "y": 50000},
+    {"index": 4, "x": 42000, "y": 3276800}
+  ],
+  "colorsHex": "1204030000ff00112233abcdef000000",
+  "colorsExpected": [[0,255,0],[17,34,51],[171,205,239],[0,0,0]],
+  "deviceInfoHex": "12000000563402000507040188133412010004",
+  "deviceInfoExpected": {
+    "versionRaw": 144470,
+    "version": "2.34.56",
+    "profileCountRaw": 5,
+    "effectCountRaw": 7,
+    "currentProfileOneBased": 5,
+    "currentDpiIndexRaw": 1,
+    "currentDpiValueRaw": 5000,
+    "secondaryVersionRaw": 70196,
+    "dpiLevelsRaw": 4
+  }
+}

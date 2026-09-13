@@ -1,0 +1,209 @@
+{
+  "model": "claude-fable-5-1",
+  "requestedMode": "Claude Code dynamic Workflow",
+  "destination": "External Claude service used by the local Claude Code CLI",
+  "scope": "Read-only review of the nine-brand configuration expansion; copied source, synthetic tests and protocol documentation only. No credentials, databases, logs, physical-device recordings or vendor binaries/bundles.",
+  "snapshotDirectory": "/private/tmp/driverless-fable-workflow-20260908-1810",
+  "files": [
+    {
+      "path": "components/compatibility-catalog.tsx",
+      "bytes": 20556,
+      "sha256": "0a58c98bd6f7bd31022a5567f8e4a30f4e86be7d0090335927bb50e43387ba27"
+    },
+    {
+      "path": "components/hardware-session.tsx",
+      "bytes": 21955,
+      "sha256": "b8489d4b79322cb7ab82ed8eb865f96c8bfb0d7ff30b4193f127279811dc5a0a"
+    },
+    {
+      "path": "components/mouse-controls/hardware-controls.tsx",
+      "bytes": 29541,
+      "sha256": "f790b5d353c50fda01936596e051be6e17f35e3fb7370797381f0266e37d73e1"
+    },
+    {
+      "path": "docs/reverse-engineering/atk-vgn-write-support.md",
+      "bytes": 4797,
+      "sha256": "644636ea997d9019fdace73b8778a7c40e4aa2db4f33ff8170079ddd1d1b799b"
+    },
+    {
+      "path": "docs/reverse-engineering/compx-write-support.md",
+      "bytes": 9521,
+      "sha256": "165e7004360723128abc02d67597075b64c9fe9421b5f681ef7f4fc9e1a30137"
+    },
+    {
+      "path": "docs/reverse-engineering/endgame-write-support.md",
+      "bytes": 8361,
+      "sha256": "5c357d913e24e79fac9e22aa8801caa7849053ca6f1c7a67df2205a2bed88c2b"
+    },
+    {
+      "path": "docs/reverse-engineering/finalmouse-razer-write-support.md",
+      "bytes": 7859,
+      "sha256": "eca0756af70539ffb8a435632c4cd32d9f08fb50cb3a527241eeee0e26ffaab4"
+    },
+    {
+      "path": "docs/reverse-engineering/pulsar-ninjutso-write-support.md",
+      "bytes": 9584,
+      "sha256": "806fc99640564a8e7e12d7f295e77a1ec2f7b5de2a26e7d5e48e95ebb3bbd6fd"
+    },
+    {
+      "path": "lib/catalog-view.ts",
+      "bytes": 9894,
+      "sha256": "b399fa341629484b96ce0d8a1c54ecb5cf33bc4fc33fab3fe3ff10289afae1e3"
+    },
+    {
+      "path": "lib/hid.ts",
+      "bytes": 3305,
+      "sha256": "911501d2f8a9d2dbc9b4bcf5c20023e8753469738760913d4d6584b326cae61a"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "bytes": 8956,
+      "sha256": "6e655ba76ccc0f0add9f349c264e10898fc7f3e1ee9c5c2d2662e10d5662afc5"
+    },
+    {
+      "path": "lib/protocols/atk-eeprom-candidates.ts",
+      "bytes": 87992,
+      "sha256": "0e07c678bc2d71e955cb3a5b67a37f0d0396e8038466d5c53758b9767f213e86"
+    },
+    {
+      "path": "lib/protocols/compx-candidates.ts",
+      "bytes": 2344,
+      "sha256": "de86276e51667e414e5d2db6ba47d0d54cf19903e2773cb2d6c2cf3a3d975435"
+    },
+    {
+      "path": "lib/protocols/compx-codec.ts",
+      "bytes": 8715,
+      "sha256": "36844d3d39ed02a235fa148ab45b33a1ccd4a32c7d559f81231a4940bcd18a6c"
+    },
+    {
+      "path": "lib/protocols/compx-session.ts",
+      "bytes": 20777,
+      "sha256": "12b36cf24f4a9fb546da30ee0876bfcd0c392edacd7676c1001c6b2d8949c46d"
+    },
+    {
+      "path": "lib/protocols/eeprom16-codec.ts",
+      "bytes": 7646,
+      "sha256": "66aac8ff14a5ce711704466754864a68312c5310e8fc3d0509bd5e75feedd489"
+    },
+    {
+      "path": "lib/protocols/eeprom16-session.ts",
+      "bytes": 19765,
+      "sha256": "85063052461456b1a9cdd75202ec20b8a876151d482759dc7f4a584fbd7f8fb6"
+    },
+    {
+      "path": "lib/protocols/endgame-candidates.ts",
+      "bytes": 2056,
+      "sha256": "c1e0e92354c1dad1b1e0cd8af78419815fdd62be1dd44a9ed185828462ae10c4"
+    },
+    {
+      "path": "lib/protocols/endgame-codec.ts",
+      "bytes": 5235,
+      "sha256": "16a086ac688a201eef7ce9dd769d0ff35d52782254d776af9f396ea4c7e70980"
+    },
+    {
+      "path": "lib/protocols/endgame-session.ts",
+      "bytes": 14855,
+      "sha256": "05c7511d2eb8597b029ce34544b54037992e5d345264dea8e1b141b2ed92be5c"
+    },
+    {
+      "path": "lib/protocols/finalmouse-codec.ts",
+      "bytes": 2222,
+      "sha256": "db3959e67d782f9147cef838aec367ce35153aa4a5565e830f564cdd23df53f5"
+    },
+    {
+      "path": "lib/protocols/finalmouse-session.ts",
+      "bytes": 15983,
+      "sha256": "f2a549dcf689f0397121bfbf104d4065ce9c038dd7653d7f3544abce1dcda4ae"
+    },
+    {
+      "path": "lib/protocols/ninjutso-codec.ts",
+      "bytes": 9214,
+      "sha256": "0e5bca121e1b1fdcf14edf122674e37410919ed8e33ced9ec4e92571e63fba74"
+    },
+    {
+      "path": "lib/protocols/ninjutso-session.ts",
+      "bytes": 16990,
+      "sha256": "36a9f4386a9db18bb292932ea7ea5a5d2c410c890fd5789a836bc8d5283cd0a6"
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-codec.ts",
+      "bytes": 6203,
+      "sha256": "5c6ed35fc0be4f9bb6c8a822da3bc7d8990c8c5c0b84e23513f337670434f4f9"
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-session.ts",
+      "bytes": 18481,
+      "sha256": "b59138f9b9f70763662d66bc20f8c7bee6ac9cd56fcfe6ce61ec39a509634e2a"
+    },
+    {
+      "path": "lib/protocols/razer-codec.ts",
+      "bytes": 6492,
+      "sha256": "dc3381315c654aa879f40131894aa53ab8c85b483f021f26c410b707cc8bc555"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "bytes": 14758,
+      "sha256": "e5637ea09983202be2d1f04b998fe55b29c3ef74ada45ceae8ccfc11edbe17b1"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "bytes": 2136,
+      "sha256": "e126bc0e95607a509cfd7d5136305169b74769444d3610975de32889b52cb77b"
+    },
+    {
+      "path": "lib/protocols/runtime.ts",
+      "bytes": 17854,
+      "sha256": "15043146c04b71d799f1e959317c257ab9f24928b78869ca4d98f24885be4eb1"
+    },
+    {
+      "path": "lib/protocols/vgn-candidates.ts",
+      "bytes": 250,
+      "sha256": "962a7faed7ca3d68db678e5e8ce31b93ae0d1b3b708651c1e46c3858c5e33da9"
+    },
+    {
+      "path": "tests/catalog-support.test.mjs",
+      "bytes": 16111,
+      "sha256": "0c9c8371042fffe28b632626bbefc73ef06d5a8c94d75a0248a938660d19cb05"
+    },
+    {
+      "path": "tests/hardware-session-ui.test.mjs",
+      "bytes": 33632,
+      "sha256": "bcb51a75ade61790461f344179aacd847e6fe96b966fa35bbaa47ee512a5ccd6"
+    },
+    {
+      "path": "tests/hid-compx.test.mjs",
+      "bytes": 38126,
+      "sha256": "0f361dc39da232c7e3a3fb3bf6973219a9b9573b13528871d21da7732deecb86"
+    },
+    {
+      "path": "tests/hid-eeprom16.test.mjs",
+      "bytes": 16720,
+      "sha256": "e0d2fe6650a5b9544c63593669bba8d371f1e7b7370e53f0801463fc3b05957e"
+    },
+    {
+      "path": "tests/hid-endgame.test.mjs",
+      "bytes": 10340,
+      "sha256": "740b240bb7c115587f3baabf1844fe9e82bba6a6d0af35df8e676eb582defd05"
+    },
+    {
+      "path": "tests/hid-finalmouse.test.mjs",
+      "bytes": 15978,
+      "sha256": "ef7e1ae5c02976244c935b26ad19fd7993d6b05718f7ce5e1a8d0e6e4d31773b"
+    },
+    {
+      "path": "tests/hid-ninjutso.test.mjs",
+      "bytes": 22561,
+      "sha256": "d92d48aacf8bf4b66f5212aee61ad5107b50ba6f80a50ddd3c0d62f21243d613"
+    },
+    {
+      "path": "tests/hid-pulsar.test.mjs",
+      "bytes": 20616,
+      "sha256": "ffaf94a6f3623118761d9c5db16e46f17ba9b6f41c86cfa89d027d9951750697"
+    },
+    {
+      "path": "tests/hid-razer.test.mjs",
+      "bytes": 22557,
+      "sha256": "8fd3ec610f6f14b62ca647c6ba0c0b589e71494bd1f361535c7570f99304abfe"
+    }
+  ]
+}

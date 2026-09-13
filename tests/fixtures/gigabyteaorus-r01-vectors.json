@@ -1,0 +1,59 @@
+{
+  "kind": "hand-authored-synthetic-vectors-from-static-call-sites",
+  "hardwareCapture": false,
+  "sources": {
+    "engine": {
+      "sha256": "77f2383cda9b88c8501f3ce63542a7daa6709f42eb4ca77955801ff8d0899e91",
+      "requestBuilderVa": "0x467b74",
+      "exchangeVa": "0x4b7390",
+      "scaleVa": "0x469d79",
+      "note": "M5 pointer UI copies response bytes 2, 3, 4. UI multiplies both axes by 50. No high-byte GET interpretation is assumed."
+    },
+    "gccClassic": {
+      "sha256": "11cd6007e8db72aab88f4eef54ff3b327c4156acb65432e6662c53750f9946f0",
+      "getDpiRva": "0x11eb0",
+      "getRateRva": "0x12250",
+      "dpiTemplateRva": "0x251ca3",
+      "rateTemplateRva": "0x251c7f",
+      "note": "Separate nine-byte request/response buffers. Getter consumes slot, X and Y at bytes 2, 3, 4."
+    },
+    "gccM6": {
+      "sha256": "11cd6007e8db72aab88f4eef54ff3b327c4156acb65432e6662c53750f9946f0",
+      "constructorRva": "0x140f0",
+      "getDpiRva": "0x19340",
+      "bigEndianBranchRva": "0x193f4",
+      "getRateRva": "0x19150",
+      "commandMatchRva": "0x1cbba",
+      "note": "Constructor sets width selector to 520. Getter combines bytes 3:4 and 5:6, checks requested index and nonzero axes; cached fast path is excluded."
+    },
+    "gccUi": {
+      "sha256": "431e0339f411acd58849c4481902f2d43d5fc5476942a5db46e40276c388c61d",
+      "getDpiToken": "0x0600038e",
+      "scaleIlOffset": "0x22",
+      "maxDpiToken": "0x0600038b",
+      "note": "GetDeviceDPI multiplies native nX by 50; M6 UI maximum is 26000."
+    }
+  },
+  "requests": [
+    { "query": { "kind": "dpi-slot", "slot": 0 }, "bytes": [0, 197, 0, 0, 0, 0, 0, 0, 0] },
+    { "query": { "kind": "dpi-slot", "slot": 1 }, "bytes": [0, 197, 1, 0, 0, 0, 0, 0, 0] },
+    { "query": { "kind": "dpi-slot", "slot": 2 }, "bytes": [0, 197, 2, 0, 0, 0, 0, 0, 0] },
+    { "query": { "kind": "dpi-slot", "slot": 3 }, "bytes": [0, 197, 3, 0, 0, 0, 0, 0, 0] },
+    { "query": { "kind": "report-rate" }, "bytes": [0, 193, 0, 0, 0, 0, 0, 0, 0] }
+  ],
+  "legacy": [
+    { "query": { "kind": "dpi-slot", "slot": 0 }, "bytes": [0, 197, 0, 8, 16, 170, 187, 204, 221], "rawX": 8, "rawY": 16, "xDpi": 400, "yDpi": 800 },
+    { "query": { "kind": "dpi-slot", "slot": 3 }, "bytes": [0, 197, 3, 64, 128, 1, 2, 3, 4], "rawX": 64, "rawY": 128, "xDpi": 3200, "yDpi": 6400 }
+  ],
+  "current": {
+    "query": { "kind": "current-dpi" },
+    "request": [0, 179, 0, 0, 0, 0, 0, 0, 0],
+    "bytes": [0, 179, 2, 20, 40, 10, 20, 30, 40],
+    "slot": 2, "xDpi": 1000, "yDpi": 2000
+  },
+  "m6": [
+    { "query": { "kind": "dpi-slot", "slot": 0 }, "bytes": [0, 197, 0, 1, 64, 0, 16, 170, 187], "rawX": 320, "rawY": 16, "xDpi": 16000 },
+    { "query": { "kind": "dpi-slot", "slot": 3 }, "bytes": [0, 197, 3, 2, 8, 1, 0, 204, 221], "rawX": 520, "rawY": 256, "xDpi": 26000 }
+  ],
+  "rate": { "query": { "kind": "report-rate" }, "bytes": [0, 193, 8, 170, 187, 204, 221, 238, 255], "rawCode": 8 }
+}

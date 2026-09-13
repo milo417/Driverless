@@ -55,3 +55,10 @@ next-env.d.ts
 /vendor/openmouse*
 /.openai/
 /vendor/geometry/
+/research/private/
+/research/latest/
+/research/collected/
+
+# Local browser snapshots and Python test caches
+/.playwright-cli/
+__pycache__/

@@ -1,32 +1,96 @@
 "use client";
-/* Native images serve the same optimized public assets in both Cloudflare SSR and the local Vite client. */
-/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
-import {useState} from 'react';
-import {ArrowRight,ChevronRight,Search} from 'lucide-react';
-import {I18nProvider,useI18n} from '@/lib/i18n';
-import {SiteHeader,SiteFooter} from './site-header';
+/* eslint-disable @next/next/no-img-element */
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
+import { I18nProvider, useI18n } from '@/lib/i18n';
+import { SiteHeader, SiteFooter } from './site-header';
 import './site.css';
-// These are product photographs, not a claim of verified hardware support.
-const photographs=[
- {name:'Logitech G PRO X SUPERLIGHT 2 SE',src:'/images/devices/logitech-pro-x-superlight-2-se-white.png'},
- {name:'Razer Viper V3 Pro',src:'/images/devices/razer-viper-v3-pro-white.png'},
+
+const photographs = [
+  { name: 'Logitech G PRO X SUPERLIGHT 2 SE', src: '/images/devices/logitech-pro-x-superlight-2-se-white.png', query: 'PRO X SUPERLIGHT 2' },
+  { name: 'Razer Viper V3 Pro', src: '/images/devices/razer-viper-v3-pro-white.png', query: 'Viper V3 Pro' },
+  { name: 'Pulsar X2 v3', src: '/images/devices/pulsar-x2-v3.png', query: 'X2' },
+  { name: 'WLMOUSE Beast X', src: '/images/devices/wlmouse-beast-x.png', query: 'Beast X' },
+  { name: 'Endgame Gear XM2w 4k', src: '/images/devices/endgame-gear-xm2w-4k.png', query: 'XM2' },
+  { name: 'Pulsar X2H', src: '/images/devices/pulsar-x2h.png', query: 'X2H' },
+  { name: 'WLMOUSE Sword X', src: '/images/devices/wlmouse-sword-x.png', query: 'Sword X' },
+  { name: 'Endgame Gear OP1w 4k', src: '/images/devices/endgame-gear-op1w-4k.png', query: 'OP1' },
 ];
-function LandingContent(){
- const {locale}=useI18n();const en=locale==='en';const [photo,setPhoto]=useState(0);
- const mouse=photographs[photo];
- return <div className="site-page"><a className="skip-link" href="#main-content">{en?'Skip to content':'跳转到主要内容'}</a><SiteHeader/>
- <main id="main-content">
-  <section className="home-intro site-container">
-   <div className="home-intro__copy"><h1>{en?<>Your mouse.<br/>Your settings.</>:<>鼠标设置，<br/>在浏览器里。</>}</h1><p>{en?'Explore your device and tune a configuration that fits. DPI, buttons and sensor settings in one workspace.':'了解你的设备，找到适合自己的配置。DPI、按键和传感器设置，在同一个工作台里。'}</p><div className="home-actions"><a className="site-button site-button--primary" href="/app">{en?'Open workspace':'打开工作台'}<ArrowRight size={16}/></a><a className="site-text-link" href="/app?demo=1">{en?'Try the controls':'体验设置控件'}<ChevronRight size={15}/></a></div><p className="home-availability">{en?'Device identification and interactive demo available. Hardware controls are being adapted by model.':'现已提供设备识别与配置演示，实机控制按型号逐步适配。'}</p></div>
-   <div className="home-product"><div className="home-product__image"><img src={mouse.src} alt={mouse.name} width={500} height={500} fetchPriority="high"/></div><div className="home-product__choices" aria-label={en?'Product photograph':'产品图片'}>{photographs.map((item,index)=><button key={item.name} aria-pressed={photo===index} onClick={()=>setPhoto(index)}>{item.name.startsWith('Logitech')?'Logitech':'Razer'}</button>)}</div><p>{mouse.name}<span>{en?'Product photograph · support varies by model':'产品图示 · 不代表已适配'}</span></p></div>
-  </section>
-  <section className="home-settings site-container" aria-labelledby="settings-title"><div className="home-section-heading"><h2 id="settings-title">{en?'Start with the settings you use.':'从你常用的设置开始。'}</h2><a href="/docs/settings" className="site-text-link">{en?'Understand each setting':'了解每项设置'}<ChevronRight size={15}/></a></div><div className="home-setting-list">{[
-   {number:'01',title:en?'Sensitivity & response':'灵敏度与响应',body:en?'Set DPI stages and polling rate. Review the values before applying a change.':'调整 DPI 档位与回报率，修改前后清楚对照。',detail:en?'DPI · Polling rate':'DPI · 回报率'},
-   {number:'02',title:en?'Buttons & shortcuts':'按键与快捷操作',body:en?'Assign buttons, build macro steps and keep your configuration together.':'分配按键、编辑宏步骤，把常用操作放在顺手的位置。',detail:en?'Button mapping · Macros':'按键映射 · 宏'},
-   {number:'03',title:en?'Sensor & power':'传感器与电源',body:en?'Explore lift-off distance, motion sync, lighting and sleep settings when supported.':'按设备能力提供抬升高度、Motion Sync、灯效和休眠设置。',detail:en?'LOD · Motion Sync · Sleep':'LOD · Motion Sync · 休眠'},
-  ].map(item=><a href="/app?demo=1" key={item.number} className="home-setting"><span className="home-setting__number">{item.number}</span><h3>{item.title}</h3><p>{item.body}</p><div>{item.detail}<ArrowRight size={16}/></div></a>)}</div></section>
-  <section className="home-library site-container"><div><h2>{en?'Find your mouse first.':'先找到你的鼠标。'}</h2><p>{en?'Search public model records and check their source. A catalog entry does not mean a verified driver.':'搜索公开型号资料，查看标识与来源。目录收录不等于驱动已经验证。'}</p></div><form action="/devices" method="get" className="home-search"><label htmlFor="home-device-search">{en?'Model, brand or USB ID':'型号、品牌或 USB 编号'}</label><div><Search size={18}/><input id="home-device-search" name="query" placeholder={en?'e.g. Finalmouse ULX':'例如 Finalmouse ULX'} maxLength={200}/><button type="submit" aria-label={en?'Search devices':'搜索设备'}><ArrowRight size={18}/></button></div><a href="/devices">{en?'Browse the device library':'浏览全部设备资料'}<ChevronRight size={14}/></a></form></section>
-  <section className="home-contribute site-container"><div><h2>{en?'Different hardware. Clear capabilities.':'硬件不同，功能如实呈现。'}</h2><p>{en?'A sensor model alone cannot tell us which settings a mouse supports. Firmware, the MCU and the receiver matter too. Learn how compatibility is checked, or contribute details from your own device.':'同一颗传感器，不代表同一套功能。固件、MCU 和接收器都会影响可用设置。了解适配过程，或提交你手上设备的资料。'}</p></div><a className="site-button" href="/docs/compatibility">{en?'How compatibility works':'了解设备适配'}<ArrowRight size={16}/></a></section>
- </main><SiteFooter/></div>;
+function ProductCarousel({en}:{en:boolean}) {
+  const [viewport, carousel] = useEmblaCarousel({loop:true, align:'center'});
+  const [selected, setSelected] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => {setReduced(preference.matches); setPlaying(!preference.matches);};
+    change(); preference.addEventListener('change', change);
+    return () => preference.removeEventListener('change', change);
+  }, []);
+  useEffect(() => {
+    if (!carousel) return;
+    const update = () => setSelected(carousel.selectedScrollSnap());
+    const pause = () => setPlaying(false);
+    update(); carousel.on('select', update); carousel.on('reInit', update); carousel.on('pointerDown', pause);
+    return () => {carousel.off('select', update); carousel.off('reInit', update); carousel.off('pointerDown', pause);};
+  }, [carousel]);
+  useEffect(() => {
+    if (!carousel || !playing || hovered || reduced) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      if (carousel.canScrollNext()) carousel.scrollNext(); else carousel.scrollTo(0);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [carousel, playing, hovered, reduced]);
+  function step(direction:number, instant = reduced) {
+    setPlaying(false);
+    carousel?.scrollTo((carousel.selectedScrollSnap() + direction + photographs.length) % photographs.length, instant);
+  }
+  return <section className="home-showcase" aria-label={en ? 'Mouse photographs' : '鼠标图片展示'} aria-roledescription={en ? 'carousel' : '轮播'}
+    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+    onFocusCapture={event => {if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPlaying(false);}}
+    onKeyDown={event => {if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1, true);}}}>
+    <div className="home-showcase__viewport" ref={viewport}>
+      <div className="home-showcase__track" aria-live={playing ? 'off' : 'polite'}>
+        {photographs.map((photo, index) => <figure className="home-showcase__slide" key={photo.src} aria-hidden={selected !== index} aria-roledescription={en ? 'slide' : '幻灯片'}>
+          <img src={photo.src} alt={photo.name} width={500} height={500} fetchPriority={index === 0 ? 'high' : 'auto'} draggable={false}/>
+        </figure>)}
+      </div>
+    </div>
+    <div className="home-showcase__footer">
+      <div className="home-showcase__caption">
+        <p>{photographs[selected].name}</p>
+        <a href={`/devices?query=${encodeURIComponent(photographs[selected].query)}`}>{en ? 'Check support' : '查看适配状态'}<ArrowRight size={14}/></a>
+      </div>
+      <div className="home-showcase__controls">
+      <button type="button" aria-label={en ? 'Previous mouse' : '上一个鼠标'} onClick={event => step(-1, reduced || event.detail === 0)}><ArrowLeft size={16}/></button>
+      <button type="button" aria-label={playing ? en ? 'Pause slideshow' : '暂停轮播' : en ? 'Play slideshow' : '播放轮播'} disabled={reduced} onClick={() => setPlaying(value => !value)}>{playing ? <Pause size={16}/> : <Play size={16}/>}</button>
+      <button type="button" aria-label={en ? 'Next mouse' : '下一个鼠标'} onClick={event => step(1, reduced || event.detail === 0)}><ArrowRight size={16}/></button>
+      </div>
+    </div>
+  </section>;
 }
-export function Landing(){return <I18nProvider><LandingContent/></I18nProvider>;}
+function LandingContent() {
+  const { locale } = useI18n();
+  const en = locale === 'en';
+  return <div className="site-page">
+    <a className="skip-link" href="#main-content">{en ? 'Skip to content' : '跳转到主要内容'}</a>
+    <SiteHeader />
+    <main id="main-content" className="site-container">
+      <section className="home-hero" aria-labelledby="home-title">
+        <h1 id="home-title">{en ? <>Mouse and keyboard settings,<br/>in your browser.</> : '在浏览器里设置鼠标与键盘。'}</h1>
+        <p className="home-introduction">{en ? 'Driverless is a browser-based tool for mouse and keyboard settings. Read parameters from adapted mice, adjust DPI and polling rate on select models, and remap individual keys on VIA keyboards. No desktop client required.' : 'Driverless 是在网页中使用的鼠标与键盘设置工具。读取已适配鼠标的参数，调节部分型号的 DPI 和回报率，或修改 VIA 键盘的单个键位，无需安装客户端。'}</p>
+        <div className="home-actions">
+          <a className="site-button site-button--primary" href="/app">{en ? 'Open the app' : '打开工作台'}<ArrowRight size={16}/></a>
+          <a className="site-button" href="/devices">{en ? 'Check device support' : '查看设备支持'}</a>
+        </div>
+        <p className="home-support-note">{en ? 'Hardware adapters are experimental and have not been validated on physical devices.' : '硬件适配处于实验阶段，尚未通过实机验证。'}</p>
+      </section>
+      <ProductCarousel en={en}/>
+    </main>
+    <SiteFooter />
+  </div>;
+}
+export function Landing() { return <I18nProvider><LandingContent /></I18nProvider>; }

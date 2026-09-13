@@ -1,23 +1,28 @@
 "use client";
-/* Native images serve the same optimized public assets in both Cloudflare SSR and the local Vite client. */
-/* eslint-disable @next/next/no-img-element */
 import { useI18n } from "@/lib/i18n";
-import { useState, useEffect, useCallback, useMemo, useSyncExternalStore } from 'react';
-import { Usb, ArrowRight, ShieldCheck, Upload, Download, Info, Unplug, LoaderCircle, CheckCircle2, FlaskConical, FileJson, Mouse, ChevronRight, Check, Copy, RotateCcw } from 'lucide-react';
+import { forwardRef, useImperativeHandle, useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
+import { Usb, ArrowRight, Info, Unplug, LoaderCircle, ChevronRight, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { MouseControls } from '@/components/mouse-controls';
-import { getHid, snapshotDevice, api, downloadJson, type HidDevice, type DeviceSnapshot } from '@/lib/hid';
-import { DEMO_DEVICE, CONNECTIONS, hex, canonicalDevice, sha256 } from '@/shared/device-schema.mjs';
+import { HardwareSession, hardwareSessionPhaseLabel, type HardwareSessionPhase, type SupportMatch } from '@/components/hardware-session';
+import { PanelShell } from '@/components/panel/panel-shell';
+import { DeviceResearch } from '@/components/panel/device-research';
+import { getHid, snapshotDevice, matchRuntimeAdapter, prepareMouseChooserSelection, type HidDevice, type DeviceSnapshot } from '@/lib/hid';
+import { hidDeviceIncludes } from '@/lib/protocols/hid-feature-group';
+import { CatalogDeviceMismatchError, requestCatalogDevices, type CatalogConnectTarget } from '@/lib/catalog-connection';
+import { DEMO_DEVICE } from '@/shared/device-schema.mjs';
 
 const subscribeToEnvironment = () => () => {};
 const readHidSupport = () => !!getHid() && window.isSecureContext;
 
-export function DevicePanel({ active, onSubmitted, onNavigate, initialDemo = false }: { initialDemo?: boolean; active: boolean; onSubmitted: () => void; onNavigate: (tab: 'catalog' | 'guide') => void }) {
+export type DevicePanelHandle = { connectTarget: (target: CatalogConnectTarget) => void };
+type DevicePanelProps = { initialDemo?: boolean; active: boolean; onSubmitted: () => void; onNavigate: (tab: 'catalog' | 'guide') => void };
+
+export function acceptsHardwareStatus(currentEpoch: number, callbackEpoch: number, selectedDevice: HidDevice | null, callbackDevice: HidDevice | undefined, disconnected: boolean): boolean {
+  return !disconnected && currentEpoch === callbackEpoch && selectedDevice === callbackDevice;
+}
+
+export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(function DevicePanel({ active, onSubmitted, onNavigate, initialDemo = false }, ref) {
   const { t, locale } = useI18n();
   const en = locale === 'en';
   const [snapshot, setSnapshot] = useState<DeviceSnapshot | null>(initialDemo ? DEMO_DEVICE as DeviceSnapshot : null);
@@ -27,20 +32,26 @@ export function DevicePanel({ active, onSubmitted, onNavigate, initialDemo = fal
   const supported = useSyncExternalStore(subscribeToEnvironment, readHidSupport, () => null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [fromCatalog, setFromCatalog] = useState(false);
+  const [identificationOnly, setIdentificationOnly] = useState(false);
+  const [catalogSelectionUnresolved, setCatalogSelectionUnresolved] = useState(false);
   const [disconnected, setDisconnected] = useState(false);
-  const [modal, setModal] = useState(false);
-  const [consent, setConsent] = useState(false);
-  const [model, setModel] = useState('');
-  const [connection, setConnection] = useState('unknown');
-  const [firmware, setFirmware] = useState('');
-  const [notes, setNotes] = useState('');
   const [submissionId, setSubmissionId] = useState(initialDemo ? 'demo-local-preview' : '');
-  const [sending, setSending] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState('');
-  const [fingerprint, setFingerprint] = useState('');
-  const [copied, setCopied] = useState(false);
   const [knownDevices, setKnownDevices] = useState(0);
+  const [supportMatch, setSupportMatch] = useState<SupportMatch | null>(null);
+  const [sessionEpoch, setSessionEpoch] = useState(0);
+  const [hardwarePhase, setHardwarePhase] = useState<HardwareSessionPhase | null>(null);
+  const requestVersion = useRef(0);
+  const currentSubmission = useRef(submissionId);
+  const current = useRef(true);
+  const connectLock = useRef(false);
+  const sessionEpochRef = useRef(0);
+  const selectedDeviceRef = useRef<HidDevice | null>(null);
+  const disconnectedRef = useRef(false);
+  useEffect(() => {
+    current.current = true;
+    return () => { current.current = false; requestVersion.current += 1; };
+  }, []);
   useEffect(() => {
     if (!active || !supported) return;
     let current = true;
@@ -48,76 +59,114 @@ export function DevicePanel({ active, onSubmitted, onNavigate, initialDemo = fal
     return () => { current = false; };
   }, [active, supported]);
   useEffect(() => {
-    if (!snapshot) return;
-    let current = true; sha256(canonicalDevice(snapshot)).then(value => { if (current) setFingerprint(value); }).catch(() => { if (current) setMessage('设备指纹计算失败，请重新连接。'); });
-    return () => { current = false; };
-  }, [snapshot]);
-  useEffect(() => {
     const hid = getHid(); if (!hid) return;
-    const handler = (event: Event) => { if ((event as Event & { device: HidDevice }).device === devices[selected]) { setDisconnected(true); setMessage('设备已断开。资料已保留，重新连接后即可上报。'); } };
+    const handler = (event: Event) => { if (hidDeviceIncludes(selectedDeviceRef.current,(event as Event & { device: HidDevice }).device)) {
+      requestVersion.current += 1; connectLock.current = false; disconnectedRef.current = true;
+      const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(null);
+      setBusy(false); setDisconnected(true); setMessage('设备已断开，重新连接后可继续调整设置。');
+    } };
     hid.addEventListener('disconnect', handler); return () => hid.removeEventListener('disconnect', handler);
-  }, [devices, selected]);
-  useEffect(() => { if (!copied) return; const timer = setTimeout(() => setCopied(false), 1800); return () => clearTimeout(timer); }, [copied]);
-  const choose = useCallback((list: HidDevice[], index: number) => {
+  }, []);
+  const choose = useCallback((list: HidDevice[], index: number, identifyOnly = false) => {
     const info = snapshotDevice(list[index]);
     const sameDevice = !demo && list[index] === devices[selected];
-    setFingerprint(''); setDevices(list); setSelected(index); setSnapshot(info); setDemo(false); setDisconnected(false); setMessage(''); setCopied(false);
-    if (!sameDevice) { setSubmitted(false); setConsent(false); setSubmissionId(crypto.randomUUID()); setModel(''); setFirmware(''); setNotes(''); setConnection('unknown'); }
+    selectedDeviceRef.current = list[index]; disconnectedRef.current = false;
+    const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(identifyOnly ? null : 'usb-selected');
+    setDevices(list); setSelected(index); setSnapshot(info); setDemo(false); setDisconnected(false); setMessage(''); setIdentificationOnly(identifyOnly);
+    if (!sameDevice) { const nextId = crypto.randomUUID(); currentSubmission.current = nextId; setSubmissionId(nextId); setSupportMatch(null); }
   }, [demo, devices, selected]);
-  async function connect(restore = false) {
-    const hid = getHid(); if (!hid || !window.isSecureContext) { setMessage('请在桌面 Chrome 或 Edge 中打开页面，再连接 USB 接收器或数据线。'); return; }
-    setBusy(true); setMessage('');
+  async function connect(restore = false, target?: CatalogConnectTarget) {
+    if (connectLock.current) return;
+    setFromCatalog(!!target);
+    // A cancelled catalog choice must not restart the previous device's
+    // automatic read or present its controls as the requested product.
+    if (target) {
+      selectedDeviceRef.current = null;
+      const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(null);
+      setCatalogSelectionUnresolved(true);
+    }
+    const hid = getHid(); if (!hid || !window.isSecureContext) { setMessage(en ? 'Open this page in desktop Chrome or Edge, then connect a USB receiver or cable.' : '请在桌面 Chrome 或 Edge 中打开页面，再连接 USB 接收器或数据线。'); return; }
+    connectLock.current = true;
+    const version = ++requestVersion.current;
+    setBusy(true); setMessage(target ? en ? `Select a receiver or cable connection for ${target.name}.` : `请选择 ${target.name} 对应的 USB 接收器或有线设备。` : '');
     try {
-      const list = restore ? await hid.getDevices() : await hid.requestDevice({ filters: [] });
-      if (!list.length) { setMessage(restore ? '没有已授权的设备。点击「连接鼠标」选择设备。' : '未选择设备。可以重新连接，或查看使用指南。'); return; }
-      setKnownDevices(list.length); choose(list, 0);
-    } catch (error) { setMessage(error instanceof Error && error.name === 'NotFoundError' ? '已取消选择，设备信息没有改变。' : '连接未完成，请检查设备连接后重试。'); }
-    finally { setBusy(false); }
+      const selection = target ? await requestCatalogDevices(hid, target) : { devices: restore ? await hid.getDevices() : await hid.requestDevice({ filters: [] }), identificationOnly: false };
+      const list = restore ? selection.devices : prepareMouseChooserSelection(selection.devices);
+      if (!current.current || version !== requestVersion.current) return;
+      if (!list.length) { setMessage(restore ? '没有已授权的设备。点击「连接鼠标」选择设备。' : target ? en ? 'No device was selected. Your device details and catalog filters are unchanged.' : '未选择设备，当前设备资料和目录筛选已保留。' : '未选择设备。可以重新连接，或查看使用指南。'); return; }
+      // A receiver exposes mouse/keyboard input interfaces before its vendor
+      // configuration interface. Prefer a reviewed channel without sending IO.
+      const preferred = list.findIndex(device => matchRuntimeAdapter(device) !== null);
+      setKnownDevices(list.length); choose(list, preferred < 0 ? 0 : preferred, selection.identificationOnly);
+      setCatalogSelectionUnresolved(false);
+      if (target) setMessage(selection.identificationOnly
+        ? en ? 'Device details loaded. This catalog entry has no USB IDs, so this connection only identifies the device. Use “Connect another device” to try its settings.' : '已读取设备资料。该目录条目没有 USB 编号，本次仅识别设备；如需尝试设置，请点击「连接其他设备」。'
+        : preferred < 0
+          ? en ? 'Device details loaded, but this interface has no available settings. Try its USB receiver or cable connection.' : '已读取设备资料，当前接口暂时无法使用设置。可以尝试 USB 接收器或有线连接。'
+          : en ? 'Connected using the selected USB IDs. The device name and available settings come from actual device identification; a shared receiver may be paired with a different model.' : '已按所选 USB 编号连接。设备名称和可用设置以实际识别为准，共享接收器可能配对其他型号。');
+    } catch (error) { if (current.current && version === requestVersion.current) setMessage(error instanceof CatalogDeviceMismatchError
+      ? en ? 'The selected device does not match this product’s USB IDs. Your current device details are unchanged; return to the catalog to try again.' : '所选设备与该产品的 USB 编号不匹配。当前设备资料未改变，请返回目录重新选择。'
+      : error instanceof Error && error.name === 'NotFoundError'
+        ? target ? en ? 'Selection cancelled. Your device details and catalog filters are unchanged.' : '已取消选择，当前设备资料和目录筛选已保留。' : en ? 'Selection cancelled. Your device details are unchanged.' : '已取消选择，设备信息没有改变。'
+        : error instanceof Error && ['NotAllowedError', 'SecurityError'].includes(error.name)
+          ? en ? 'The browser did not allow device access. Check this site’s HID device permissions, then try again.' : '浏览器未允许访问设备。请检查本站的 HID 设备权限后重试。'
+          : en ? 'Connection did not finish. Check the device connection and try again.' : '连接未完成，请检查设备连接后重试。'); }
+    finally { if (current.current && version === requestVersion.current) { connectLock.current = false; setBusy(false); } }
   }
-  function explore() { setFingerprint(''); setSnapshot(DEMO_DEVICE as DeviceSnapshot); setDevices([]); setDemo(true); setDisconnected(false); setMessage(''); setSubmitted(false); setConsent(false); setSubmissionId('demo-local-preview'); setModel(''); setConnection('unknown'); setFirmware(''); setNotes(''); setCopied(false); }
-  function clear() { setFingerprint(''); setSnapshot(null); setDevices([]); setDemo(false); setDisconnected(false); setSubmitted(false); setMessage(''); setCopied(false); }
-  const context = useMemo(() => ({ model, connection, firmware, notes }), [model, connection, firmware, notes]);
-  const payload = useMemo(() => ({ schemaVersion: 1, consentVersion: 'device-report-v1', consent, submissionId, device: snapshot, context }), [snapshot, context, submissionId, consent]);
-  async function submit() {
-    if (!consent || demo || !snapshot || disconnected || submitted) return;
-    setSending(true); setSubmitError('');
-    try { const result = await api<{ ok: boolean; fingerprint: string }>('/reports', { method: 'POST', body: JSON.stringify(payload) }); if (result.ok) { setSubmitted(true); setModal(false); setMessage('资料已收到。后续适配进度可以在设备库中查看。'); onSubmitted(); } }
-    catch (error) { setSubmitError(error instanceof Error ? error.message : '提交失败，请重试。'); }
-    finally { setSending(false); }
-  }
-  const reportCount = snapshot?.collections.reduce((total, collection) => total + collection.input.length + collection.output.length + collection.feature.length, 0) || 0;
-  const stateLabel = demo ? '演示设备' : disconnected ? '已断开' : snapshot ? '已连接' : '未连接';
+  useImperativeHandle(ref, () => ({ connectTarget: target => { void connect(false, target); } }));
+  function explore() { requestVersion.current += 1; connectLock.current = false; selectedDeviceRef.current = null; disconnectedRef.current = false; const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(null); currentSubmission.current = 'demo-local-preview'; setBusy(false); setFromCatalog(false); setIdentificationOnly(false); setCatalogSelectionUnresolved(false); setSupportMatch(null); setSnapshot(DEMO_DEVICE as DeviceSnapshot); setDevices([]); setDemo(true); setDisconnected(false); setMessage(''); setSubmissionId('demo-local-preview'); }
+  function clear() { requestVersion.current += 1; connectLock.current = false; selectedDeviceRef.current = null; disconnectedRef.current = false; const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(null); currentSubmission.current = ''; setBusy(false); setFromCatalog(false); setIdentificationOnly(false); setCatalogSelectionUnresolved(false); setSupportMatch(null); setSnapshot(null); setDevices([]); setDemo(false); setDisconnected(false); setMessage(''); }
+  const device = devices[selected];
+  const handleHardwareStatus = useCallback((phase: HardwareSessionPhase) => {
+    if (!current.current || !acceptsHardwareStatus(sessionEpochRef.current, sessionEpoch, selectedDeviceRef.current, device, disconnectedRef.current)) return;
+    setHardwarePhase(phase);
+  }, [device, sessionEpoch]);
+  const stateLabel = demo ? en ? 'Demo · browser only' : '演示 · 仅当前页面' : disconnected ? t('已断开') : snapshot && catalogSelectionUnresolved ? en ? 'Details retained' : '资料已保留' : snapshot && identificationOnly ? en ? 'Identified' : '已识别' : snapshot ? hardwareSessionPhaseLabel(hardwarePhase ?? 'usb-selected', locale) : t('未连接');
+  const statusTone = disconnected || hardwarePhase === 'failed' ? 'failed' : hardwarePhase === 'unsupported' ? 'unsupported' : hardwarePhase === 'ready' ? 'connected' : '';
 
-  return <div className={`device-workspace ${snapshot ? 'device-workspace--configured' : 'device-workspace--quiet'}`}>
-    {!snapshot ? <section className="device-welcome" aria-labelledby="connect-title">
-      <div className="device-welcome__copy">
-        <h2 id="connect-title">{t("连接你的鼠标")}</h2>
-        <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>
-        <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/></Button>
-        <button className="device-text-action device-demo" onClick={explore}>{t("体验演示")}<ArrowRight size={13}/></button>
+  const panelTitle = snapshot
+    ? demo ? en ? 'Configuration demo' : '配置演示' : snapshot.productName || t('未命名设备')
+    : en ? 'Mouse' : '鼠标';
+  const panelActions = snapshot ? demo
+    ? <button className="device-text-action" onClick={clear}><Unplug size={14}/>{t('退出演示')}</button>
+    : <button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false} aria-label={busy ? t('正在连接') : t('连接其他设备')}>{busy ? <LoaderCircle className="animate-spin" size={14}/> : <Usb size={14}/>}<span className="device-action-full">{busy ? t('正在连接') : t('连接其他设备')}</span><span className="device-action-short" aria-hidden="true">{busy ? en ? 'Connecting' : '连接中' : en ? 'Device' : '换设备'}</span></button>
+    : undefined;
+
+  const deviceTools = snapshot ? <DeviceResearch
+        key={`research-${submissionId}`}
+        active={active}
+        demo={demo}
+        snapshot={snapshot}
+        device={device}
+        devices={devices}
+        selected={selected}
+        disconnected={disconnected}
+        submissionId={submissionId}
+        sessionEpoch={sessionEpoch}
+        onSelectDevice={index => { try { choose(devices, index, identificationOnly); } catch (error) { setMessage((error as Error).message); } }}
+        onClear={clear}
+        onSubmitted={onSubmitted}
+        onSupportMatch={setSupportMatch}
+      /> : null;
+
+  return <PanelShell title={panelTitle} status={snapshot ? stateLabel : undefined} statusTone={statusTone} actions={<>{panelActions}<a className="device-text-action" href="/keyboard">{en ? 'Keyboard' : '键盘'}</a></>} onCatalogNavigate={() => onNavigate('catalog')}>
+  <div className={`device-workspace ${snapshot ? 'device-workspace--configured' : 'device-workspace--quiet'}${demo ? ' device-workspace--demo' : ''}`}>
+    {!snapshot ? <section className="device-connect" aria-label={t("连接鼠标")}>
+      <div className="device-connect__actions">
+        <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}</Button>
+        {knownDevices > 0 && <button className="device-text-action" onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}
+        <button className="device-text-action" onClick={explore}>{t("体验演示")}</button>
+        <button className="device-text-action" onClick={() => onNavigate('guide')}>{t("连接帮助")}</button>
       </div>
-      <figure className="device-welcome__image"><img src="/images/devices/logitech-pro-x-superlight-2-se-white.png" alt="Logitech G PRO X SUPERLIGHT 2 SE" width={500} height={432}/><figcaption>{en ? 'Logitech G PRO X SUPERLIGHT 2 SE · Product photograph' : 'Logitech G PRO X SUPERLIGHT 2 SE · 产品图示'}</figcaption></figure>
-      <div className="device-welcome__help"><button onClick={() => onNavigate('guide')}>{t("连接遇到问题？")}</button>{knownDevices > 0 && <button onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}</div>
-    </section> : <section className="device-session" aria-labelledby="device-name">
-      <div className="device-session__status"><span className={`connection-status ${!demo && !disconnected ? 'connected' : ''}`}><span/>{t(stateLabel)}</span>{demo && <button className="device-text-action" onClick={clear}>{t("退出演示")}</button>}</div>
-      <h2 id="device-name">{demo ? en ? "Configuration demo" : "配置演示" : snapshot.productName || t("未命名设备")}</h2>
-      {!demo && <p className="device-session__identity">USB <code>{hex(snapshot.vendorId)}:{hex(snapshot.productId)}</code></p>}
-      <p className="device-session__description">{demo ? (en ? "Try every setting with a local configuration. Changes stay on this page." : "用一份本地配置体验各项设置，修改只在当前页面生效。") : submitted ? t("资料已提交，可在设备库查看后续适配进度。") : t("设备资料已读取。当前型号尚未适配，暂不能修改设置。")}</p>
-      {devices.length > 1 && <div className="field device-interface"><Label htmlFor="hid-interface">{t("设备接口")}</Label><Select value={String(selected)} onValueChange={value => { try { choose(devices, Number(value)); } catch (error) { setMessage((error as Error).message); } }}><SelectTrigger id="hid-interface"><SelectValue/></SelectTrigger><SelectContent>{devices.map((device, index) => <SelectItem value={String(index)} key={index}>{t("接口")}{index + 1} · {hex(device.productId)}</SelectItem>)}</SelectContent></Select></div>}
-      <div className="device-session__actions"><Button variant="outline" className="report-button" onClick={() => { setSubmitError(''); setModal(true); }} disabled={disconnected || submitted}>{submitted ? <CheckCircle2/> : <Upload/>}{submitted ? t("资料已提交") : demo ? t("预览上报") : t("贡献设备资料")}{!submitted && <ArrowRight/>}</Button><button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false}>{busy ? t("正在连接") : t("连接其他设备")}</button></div>
-      <MouseControls key={`controls-${submissionId}`} demo={demo} connected={!disconnected} deviceName={snapshot.productName}/>
-      <details className="device-technical" key={`technical-${submissionId}`}>
-        <summary>{t("技术资料")}<ChevronRight size={15}/></summary>
-        <div className="device-technical__body">
-          <dl className="device-technical__facts"><div><dt>{t("厂商 ID")}</dt><dd><code>0x{hex(snapshot.vendorId)}</code></dd></div><div><dt>{t("产品 ID")}</dt><dd><code>0x{hex(snapshot.productId)}</code></dd></div><div><dt>{t("HID 集合")}</dt><dd>{snapshot.collections.length}</dd></div><div><dt>{t("报告定义")}</dt><dd>{reportCount}</dd></div></dl>
-          <div className="device-fingerprint"><h3>{t("结构指纹")}</h3><p>{t("用于归并相同结构，不用于识别个人设备。")}</p><div className="fingerprint-value"><code>{fingerprint || t("正在计算…")}</code><button aria-label={copied ? t("指纹已复制") : t("复制设备指纹")} disabled={!fingerprint} onClick={async () => { try { await navigator.clipboard.writeText(fingerprint); setCopied(true); } catch { setMessage('复制失败，可以使用「导出资料」保存。'); } }}>{copied ? <Check size={14}/> : <Copy size={14}/>}</button></div></div>
-          <div className="device-descriptors"><h3>{t("HID 结构")}</h3><p>{t("以下为报告格式，不含按键内容或移动数据。")}</p>{snapshot.collections.map(collection => <div className="device-collection" key={collection.path}><div><strong>Collection {collection.path}</strong><code>0x{hex(collection.usagePage)} / 0x{hex(collection.usage)}</code></div>{(['input', 'output', 'feature'] as const).map(kind => <p key={kind}><span>{kind}</span><code>{collection[kind].length ? collection[kind].map(report => `#${report.id} · ${report.items.reduce((total, item) => total + item.size * item.count, 0)} bits`).join(', ') : '—'}</code></p>)}</div>)}</div>
-          <div className="device-technical__actions"><button className="device-text-action" onClick={() => downloadJson({ schemaVersion: 1, device: snapshot, context, demo }, 'driverless-device.json')}><Download size={14}/>{t("导出资料")}</button>{!demo && <button className="device-text-action" onClick={clear}><Unplug size={14}/>{t("清除本页设备")}</button>}</div>
-        </div>
-      </details>
+      <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>
+    </section> : <section className="device-session">
+      {!demo && catalogSelectionUnresolved && <p className="device-session__description">{en ? 'These are your previous device’s details. Select a device to resume reading its settings.' : '这里保留的是先前设备的资料。重新选择设备后再读取设置。'}</p>}
+      {identificationOnly && <p className="device-session__description">{en ? 'Identification only: this catalog entry has no USB IDs. Use “Connect another device” to try the selected device’s settings.' : '本次仅识别设备：该目录条目没有 USB 编号。如需尝试当前设备的设置，请点击「连接其他设备」。'}</p>}
+      {demo ? <MouseControls key={`controls-${submissionId}`} demo={true} connected={!disconnected} deviceName={snapshot.productName} deviceTools={deviceTools}/> : !catalogSelectionUnresolved && !identificationOnly && device && active ? <HardwareSession key={`hardware-${submissionId}-${sessionEpoch}-${selected}-${disconnected}`} device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch} onStatusChange={handleHardwareStatus} deviceTools={deviceTools}/> : <details className="device-tools-only"><summary>{en ? 'Other settings' : '其他设置'}</summary>{deviceTools}</details>}
+
     </section>}
-    {message && <div className={`device-notice ${submitted ? 'success' : ''}`} role="status">{submitted ? <CheckCircle2 size={17}/> : <Info size={17}/>}<span>{t(message)}</span>{submitted ? <button onClick={() => onNavigate('catalog')}>{t("查看设备库")}<ArrowRight size={14}/></button> : <button onClick={() => onNavigate('guide')}>{t("连接帮助")}<ChevronRight size={14}/></button>}</div>}
+    {message && <div className="device-notice" role="status"><Info size={17}/><span>{t(message)}</span>{fromCatalog ? <button onClick={() => onNavigate('catalog')}>{en ? 'Back to catalog' : '返回设备目录'}<ArrowRight size={14}/></button> : <button onClick={() => onNavigate('guide')}>{t("连接帮助")}<ChevronRight size={14}/></button>}</div>}
     {supported === false && !snapshot && <div className="device-notice" role="status"><Info size={17}/><span>{t("连接设备需要桌面 Chrome / Edge。当前浏览器可以查看设备库或体验演示。")}</span></div>}
-    <Dialog open={modal && active} onOpenChange={open => { if (!sending) setModal(open); }}><DialogContent className="report-dialog"><DialogHeader><span className="dialog-icon"><Upload size={22}/></span><DialogTitle>{demo ? t("预览设备上报") : t("贡献设备资料")}</DialogTitle><DialogDescription>{demo ? t("这是演示流程，虚构资料不会提交到数据库。") : t("核对设备信息后提交，帮助我们研究这款鼠标。")}</DialogDescription></DialogHeader><div className="report-device"><Mouse size={22}/><div><strong>{demo ? t(snapshot?.productName) : snapshot?.productName}</strong><code>{snapshot ? `${hex(snapshot.vendorId)}:${hex(snapshot.productId)}` : ''}</code></div><span>{demo ? t("演示") : t("只读资料")}</span></div><div className="form-grid"><div className="field"><Label htmlFor="model">{t("鼠标型号")}<span>{t("选填")}</span></Label><Input id="model" placeholder={t("填写鼠标的实际型号")} maxLength={100} value={model} onChange={event => setModel(event.target.value)}/></div><div className="field"><Label htmlFor="connection">{t("连接方式")}</Label><Select value={connection} onValueChange={setConnection}><SelectTrigger id="connection"><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key, label]) => <SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div><div className="field"><Label htmlFor="firmware">{t("固件版本")}<span>{t("选填")}</span></Label><Input id="firmware" placeholder={t("不知道可以留空")} maxLength={50} value={firmware} onChange={event => setFirmware(event.target.value)}/></div><div className="field"><Label htmlFor="notes">{t("补充信息")}<span>{t("选填")}</span></Label><Input id="notes" placeholder={t("请勿填写个人信息")} maxLength={500} value={notes} onChange={event => setNotes(event.target.value)}/></div></div><details className="payload-details"><summary><FileJson size={15}/>{t("查看完整上报内容")}<ChevronRight size={14}/></summary><pre>{JSON.stringify(payload, null, 2)}</pre></details><div className="privacy-notice"><ShieldCheck size={16}/><span>{t("包含 USB 标识、设备名、报告格式及你填写的信息。公开列表默认显示 USB 编号。")}</span></div><div className="consent-row"><Checkbox id="consent" checked={consent} onCheckedChange={value => setConsent(value === true)}/><Label htmlFor="consent">{t("我已核对以上内容，同意用于鼠标兼容性研究。")}</Label></div>{submitError && <p className="form-error" role="alert">{t(submitError)}</p>}{disconnected && <p className="form-error" role="alert">{t("设备已断开，请关闭弹窗并重新连接。")}</p>}<DialogFooter><Button variant="outline" onClick={() => setModal(false)} disabled={sending}>{demo ? t("结束预览") : t("取消")}</Button><Button onClick={submit} disabled={!consent || sending || demo || disconnected || submitted}>{sending ? <LoaderCircle className="animate-spin"/> : demo ? <FlaskConical/> : <Upload/>}{sending ? t("正在提交") : demo ? t("演示模式 · 不会上报") : t("确认上报")}</Button></DialogFooter></DialogContent></Dialog>
-  </div>;
-}
+  </div>
+  </PanelShell>;
+});

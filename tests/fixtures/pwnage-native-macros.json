@@ -1,0 +1,4973 @@
+{
+  "schemaVersion": 1,
+  "packageSha256": "c04ff3ee073e524379c5a8c808ecfffb7db2e1f973f93fb50279a1f824047efd",
+  "source": {
+    "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/c04ff3ee073e5243/source-completion/896613e145ef7735/apps/hub/index.js",
+    "sha256": "e3b659bbb05f197fde39421aabc692bd1dc3913e7772e2e44f813af27d30ca8e",
+    "spans": [
+      {
+        "name": "ny",
+        "startByte": 1584097,
+        "endByte": 1584102,
+        "sha256": "f65e4cc124f700648560e77cb65a15f0c90c3c1b014b7b0b9ab9599bbfb0f217"
+      },
+      {
+        "name": "Pl",
+        "startByte": 1584103,
+        "endByte": 1584110,
+        "sha256": "b444e88c0883a2c5c7d66fe6fd22c335dad7cda06e032c5128fb143ed5fd0a3e"
+      },
+      {
+        "name": "St",
+        "startByte": 1588507,
+        "endByte": 1588645,
+        "sha256": "4e60710f6b5197adc24a6177a2ec2d46d2faca9573f3fccc0b786e219d68be4b"
+      },
+      {
+        "name": "Dr",
+        "startByte": 1588646,
+        "endByte": 1588705,
+        "sha256": "f099305efa2b5d0c69e4364cd23a4da25155b39049ce296fe96492ba738634a0"
+      },
+      {
+        "name": "sl",
+        "startByte": 1589456,
+        "endByte": 1589563,
+        "sha256": "7977de29e984616af4bed0ad2df24509c5fc5b98280b9127f4108a4e078ff1b1"
+      },
+      {
+        "name": "Lde",
+        "startByte": 1595048,
+        "endByte": 1599815,
+        "sha256": "7140d51a2fe3f4bcc430745cfb107fd8768bd623a38ac06185f7049fa08df3b5"
+      },
+      {
+        "name": "Pn",
+        "startByte": 1644615,
+        "endByte": 1644848,
+        "sha256": "20b5ea481284437bdcb747b66509e239497aeed25c6f3b1355991b880814c25d"
+      }
+    ]
+  },
+  "readers": [
+    {
+      "id": 1,
+      "rawHex": "0204200a03042000",
+      "size": 8,
+      "maximum": 8192,
+      "available": 8184,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "1",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "2",
+          "data": {
+            "delay": 10
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "3",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "4",
+          "data": {
+            "delay": 0
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "rawHex": "0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff",
+      "size": 400,
+      "maximum": 8192,
+      "available": 7792,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000003333000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000006633000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000009933000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a04830001000000cc33000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a04830001000000ff33000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000013233000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000016533000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "5",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "6",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "7",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "8",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "9",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "10",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "11",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "12",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "13",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "14",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "15",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "16",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "17",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "18",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "19",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "20",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "21",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "22",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "23",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "24",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "25",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "26",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "27",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "28",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "29",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "30",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "31",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "32",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "33",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "34",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "35",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "36",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "37",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "38",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "39",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "40",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "41",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "42",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "43",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "44",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "45",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "46",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "47",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "48",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "49",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "50",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "51",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "52",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "53",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "54",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "55",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "56",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "57",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "58",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "59",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "60",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "61",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "62",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "63",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "64",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "65",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "66",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "67",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "68",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "69",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "70",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "71",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "72",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "73",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "74",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "75",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "76",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "77",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "78",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "79",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "80",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "81",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "82",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "83",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "84",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "85",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "86",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "87",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "88",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "89",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "90",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "91",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "92",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "93",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "94",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "95",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "96",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "97",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "98",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "99",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "100",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "101",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "102",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "103",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "104",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "105",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "106",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "107",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "108",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "109",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "110",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "111",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "112",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "113",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "114",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "115",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "116",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "117",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "118",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "119",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "120",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "121",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "122",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "123",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "124",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "125",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "126",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "127",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "128",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "129",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "130",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "131",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "132",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "133",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "134",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "135",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "136",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "137",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "138",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "139",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "140",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "141",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "142",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "143",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "144",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "145",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "146",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "147",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "148",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "149",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "150",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "151",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "152",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "153",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "154",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "155",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "156",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "157",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "158",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "159",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "160",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "161",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "162",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "163",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "164",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "rawHex": "0901020403040a01010120ff0100100110ff21ffff",
+      "size": 21,
+      "maximum": 8192,
+      "available": 8171,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300010000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "165",
+          "data": {
+            "modifier": 1
+          },
+          "type": "m",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "166",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "167",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "168",
+          "data": {
+            "modifier": 1
+          },
+          "type": "m",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "169",
+          "data": {
+            "button": 1
+          },
+          "type": "b",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "170",
+          "data": {
+            "delay": 255
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "171",
+          "data": {
+            "button": 0
+          },
+          "type": "b",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "172",
+          "data": {
+            "scroll": 1
+          },
+          "type": "w",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "173",
+          "data": {
+            "scroll": -1
+          },
+          "type": "w",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "174",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rawHex": "0204200a03042000",
+      "size": 8,
+      "maximum": 8192,
+      "available": 8184,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "175",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "176",
+          "data": {
+            "delay": 10
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "177",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "178",
+          "data": {
+            "delay": 0
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rawHex": "0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff",
+      "size": 400,
+      "maximum": 8192,
+      "available": 7792,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000003333000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000006633000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000009933000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a04830007000000cc33000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a04830007000000ff33000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000013233000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000016533000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "179",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "180",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "181",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "182",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "183",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "184",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "185",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "186",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "187",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "188",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "189",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "190",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "191",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "192",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "193",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "194",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "195",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "196",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "197",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "198",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "199",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "200",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "201",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "202",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "203",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "204",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "205",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "206",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "207",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "208",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "209",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "210",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "211",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "212",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "213",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "214",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "215",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "216",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "217",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "218",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "219",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "220",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "221",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "222",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "223",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "224",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "225",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "226",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "227",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "228",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "229",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "230",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "231",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "232",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "233",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "234",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "235",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "236",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "237",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "238",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "239",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "240",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "241",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "242",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "243",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "244",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "245",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "246",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "247",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "248",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "249",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "250",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "251",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "252",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "253",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "254",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "255",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "256",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "257",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "258",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "259",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "260",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "261",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "262",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "263",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "264",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "265",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "266",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "267",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "268",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "269",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "270",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "271",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "272",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "273",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "274",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "275",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "276",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "277",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "278",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "279",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "280",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "281",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "282",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "283",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "284",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "285",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "286",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "287",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "288",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "289",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "290",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "291",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "292",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "293",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "294",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "295",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "296",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "297",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "298",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "299",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "300",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "301",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "302",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "303",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "304",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "305",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "306",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "307",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "308",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "309",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "310",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "311",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "312",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "313",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "314",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "315",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "316",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "317",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "318",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "319",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "320",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "321",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "322",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "323",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "324",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "325",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "326",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "327",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "328",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "329",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "330",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "331",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "332",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "333",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "334",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "335",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "336",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "337",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "338",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rawHex": "0901020403040a01010120ff0100100110ff21ffff",
+      "size": 21,
+      "maximum": 8192,
+      "available": 8171,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300070000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "339",
+          "data": {
+            "modifier": 1
+          },
+          "type": "m",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "340",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "341",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "342",
+          "data": {
+            "modifier": 1
+          },
+          "type": "m",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "343",
+          "data": {
+            "button": 1
+          },
+          "type": "b",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "344",
+          "data": {
+            "delay": 255
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "345",
+          "data": {
+            "button": 0
+          },
+          "type": "b",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "346",
+          "data": {
+            "scroll": 1
+          },
+          "type": "w",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "347",
+          "data": {
+            "scroll": -1
+          },
+          "type": "w",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "348",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "rawHex": "0204200a03042000",
+      "size": 8,
+      "maximum": 8192,
+      "available": 8184,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "349",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "350",
+          "data": {
+            "delay": 10
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "351",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "352",
+          "data": {
+            "delay": 0
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "rawHex": "0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff0204210100030421ffff",
+      "size": 400,
+      "maximum": 8192,
+      "available": 7792,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000003333000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000006633000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000009933000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a04830031000000cc33000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a04830031000000ff33000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000013233000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000016533000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "353",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "354",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "355",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "356",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "357",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "358",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "359",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "360",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "361",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "362",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "363",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "364",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "365",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "366",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "367",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "368",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "369",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "370",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "371",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "372",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "373",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "374",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "375",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "376",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "377",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "378",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "379",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "380",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "381",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "382",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "383",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "384",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "385",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "386",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "387",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "388",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "389",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "390",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "391",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "392",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "393",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "394",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "395",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "396",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "397",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "398",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "399",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "400",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "401",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "402",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "403",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "404",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "405",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "406",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "407",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "408",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "409",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "410",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "411",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "412",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "413",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "414",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "415",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "416",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "417",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "418",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "419",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "420",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "421",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "422",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "423",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "424",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "425",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "426",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "427",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "428",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "429",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "430",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "431",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "432",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "433",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "434",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "435",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "436",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "437",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "438",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "439",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "440",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "441",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "442",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "443",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "444",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "445",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "446",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "447",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "448",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "449",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "450",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "451",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "452",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "453",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "454",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "455",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "456",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "457",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "458",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "459",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "460",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "461",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "462",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "463",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "464",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "465",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "466",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "467",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "468",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "469",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "470",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "471",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "472",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "473",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "474",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "475",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "476",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "477",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "478",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "479",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "480",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "481",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "482",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "483",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "484",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "485",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "486",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "487",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "488",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "489",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "490",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "491",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "492",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "493",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "494",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "495",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "496",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "497",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "498",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "499",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "500",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "501",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "502",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "503",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "504",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "505",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "506",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "507",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "508",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "509",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "510",
+          "data": {
+            "delay": 256
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "511",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "512",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "rawHex": "0901020403040a01010120ff0100100110ff21ffff",
+      "size": 21,
+      "maximum": 8192,
+      "available": 8171,
+      "frames": [
+        "00000208048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206048100310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a048300310000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "actions": [
+        {
+          "id": "513",
+          "data": {
+            "modifier": 1
+          },
+          "type": "m",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "514",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "515",
+          "data": {
+            "keycode": 4
+          },
+          "type": "k",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "516",
+          "data": {
+            "modifier": 1
+          },
+          "type": "m",
+          "status": 0,
+          "keyActionType": 1
+        },
+        {
+          "id": "517",
+          "data": {
+            "button": 1
+          },
+          "type": "b",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "518",
+          "data": {
+            "delay": 255
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "519",
+          "data": {
+            "button": 0
+          },
+          "type": "b",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "520",
+          "data": {
+            "scroll": 1
+          },
+          "type": "w",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "521",
+          "data": {
+            "scroll": -1
+          },
+          "type": "w",
+          "status": 0,
+          "keyActionType": 0
+        },
+        {
+          "id": "522",
+          "data": {
+            "delay": 65535
+          },
+          "type": "d",
+          "status": 0,
+          "keyActionType": 0
+        }
+      ]
+    }
+  ],
+  "missing": {
+    "id": 7,
+    "error": "No existing macro",
+    "frames": [
+      "00000206048100070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  "writerProbes": [
+    {
+      "events": 24,
+      "expectedHex": "020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304",
+      "storedHex": "020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304",
+      "parsedEvents": 24,
+      "writeFrames": [
+        "00000202040200010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206040100010000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a040300010000000033020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304ffffff"
+      ],
+      "roundTripEqual": true
+    },
+    {
+      "events": 25,
+      "expectedHex": "0204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204",
+      "storedHex": "0204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204",
+      "parsedEvents": 25,
+      "writeFrames": [
+        "00000202040200010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206040100010000003200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a0403000100000000330204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff"
+      ],
+      "roundTripEqual": true
+    },
+    {
+      "events": 26,
+      "expectedHex": "02040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304",
+      "storedHex": "0204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff04",
+      "parsedEvents": 25,
+      "writeFrames": [
+        "00000202040200010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206040100010000003400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a0403000100000000330204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff",
+        "0000023a04030001000000333304ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "roundTripEqual": false
+    },
+    {
+      "events": 30,
+      "expectedHex": "020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304",
+      "storedHex": "0204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff040204030402040304",
+      "parsedEvents": 25,
+      "writeFrames": [
+        "00000202040200010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206040100010000003c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a0403000100000000330204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff",
+        "0000023a040300010000003333040204030402040304ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "roundTripEqual": false
+    },
+    {
+      "events": 50,
+      "expectedHex": "02040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304",
+      "storedHex": "0204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff04020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304",
+      "parsedEvents": 25,
+      "writeFrames": [
+        "00000202040200010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "00000206040100010000006400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0000023a0403000100000000330204030402040304020403040204030402040304020403040204030402040304020403040204030402040304020403040204ff",
+        "0000023a04030001000000333304020403040204030402040304020403040204030402040304020403040204030402040304020403040204030402040304ffff"
+      ],
+      "roundTripEqual": false
+    }
+  ],
+  "hardwareVerified": false,
+  "conclusion": "Original writer copies at most50 data bytes but advances51 and insertsFF. Synthetic longer keyboard sequences read back only25 events. Runtime macro-body mutation remains unenabled; original read methods used below contain no mutation."
+}

@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="597" viewBox="0.00 0.00 353.00 659.00" role="img" aria-labelledby="setting-write-zh-mobile-title setting-write-zh-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="setting-write-zh-mobile-title">一次设置变更的写入与核对</title><desc id="setting-write-zh-mobile-desc">读取当前值后，由用户确认变更，再向设备写入设置并读回核对。一致时标为已确认并更新面板当前值；虚线回路表示用户再次编辑时回到确认变更。不一致或超时时状态未确认，流程在此结束，不会自动重试或恢复。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 643.14)">
+<title>One setting change and the next user edit</title>
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-643.14 337.5,-643.14 337.5,15.84 -15.84,15.84" />
+
+<g id="node1" class="node">
+<title>current</title>
+<path fill="white" stroke="#dadddb" d="M265.56,-627.3C265.56,-627.3 66.36,-627.3 66.36,-627.3 60.36,-627.3 54.36,-621.3 54.36,-615.3 54.36,-615.3 54.36,-578.1 54.36,-578.1 54.36,-572.1 60.36,-566.1 66.36,-566.1 66.36,-566.1 265.56,-566.1 265.56,-566.1 271.56,-566.1 277.56,-572.1 277.56,-578.1 277.56,-578.1 277.56,-615.3 277.56,-615.3 277.56,-621.3 271.56,-627.3 265.56,-627.3" />
+<text xml:space="preserve" text-anchor="middle" x="165.96" y="-592.15" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">读取当前值</text>
+</g>
+
+<g id="node2" class="node">
+<title>confirm</title>
+<path fill="white" stroke="#dadddb" d="M265.56,-533.7C265.56,-533.7 66.36,-533.7 66.36,-533.7 60.36,-533.7 54.36,-527.7 54.36,-521.7 54.36,-521.7 54.36,-484.5 54.36,-484.5 54.36,-478.5 60.36,-472.5 66.36,-472.5 66.36,-472.5 265.56,-472.5 265.56,-472.5 271.56,-472.5 277.56,-478.5 277.56,-484.5 277.56,-484.5 277.56,-521.7 277.56,-521.7 277.56,-527.7 271.56,-533.7 265.56,-533.7" />
+<text xml:space="preserve" text-anchor="middle" x="165.96" y="-498.55" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">用户确认变更</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>current-&gt;confirm</title>
+<path fill="none" stroke="#8a8c8d" d="M165.96,-565.79C165.96,-558.12 165.96,-549.81 165.96,-541.82" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-541.99 165.96,-535.49 163.69,-541.99 168.24,-541.99" />
+</g>
+
+<g id="node3" class="node">
+<title>write</title>
+<path fill="white" stroke="#dadddb" d="M265.56,-440.1C265.56,-440.1 66.36,-440.1 66.36,-440.1 60.36,-440.1 54.36,-434.1 54.36,-428.1 54.36,-428.1 54.36,-390.9 54.36,-390.9 54.36,-384.9 60.36,-378.9 66.36,-378.9 66.36,-378.9 265.56,-378.9 265.56,-378.9 271.56,-378.9 277.56,-384.9 277.56,-390.9 277.56,-390.9 277.56,-428.1 277.56,-428.1 277.56,-434.1 271.56,-440.1 265.56,-440.1" />
+<text xml:space="preserve" text-anchor="middle" x="165.96" y="-404.95" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">写入设置</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>confirm-&gt;write</title>
+<path fill="none" stroke="#8a8c8d" d="M165.96,-472.19C165.96,-464.52 165.96,-456.21 165.96,-448.22" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-448.39 165.96,-441.89 163.69,-448.39 168.24,-448.39" />
+</g>
+
+<g id="node4" class="node">
+<title>device</title>
+<path fill="white" stroke="#dadddb" d="M265.56,-346.5C265.56,-346.5 66.36,-346.5 66.36,-346.5 60.36,-346.5 54.36,-340.5 54.36,-334.5 54.36,-334.5 54.36,-297.3 54.36,-297.3 54.36,-291.3 60.36,-285.3 66.36,-285.3 66.36,-285.3 265.56,-285.3 265.56,-285.3 271.56,-285.3 277.56,-291.3 277.56,-297.3 277.56,-297.3 277.56,-334.5 277.56,-334.5 277.56,-340.5 271.56,-346.5 265.56,-346.5" />
+<text xml:space="preserve" text-anchor="middle" x="165.96" y="-311.35" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">设备</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>write-&gt;device</title>
+<path fill="none" stroke="#8a8c8d" d="M165.96,-378.59C165.96,-370.92 165.96,-362.61 165.96,-354.62" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-354.79 165.96,-348.29 163.69,-354.79 168.24,-354.79" />
+</g>
+
+<g id="node5" class="node">
+<title>readback</title>
+<path fill="white" stroke="#dadddb" d="M265.56,-252.9C265.56,-252.9 66.36,-252.9 66.36,-252.9 60.36,-252.9 54.36,-246.9 54.36,-240.9 54.36,-240.9 54.36,-203.7 54.36,-203.7 54.36,-197.7 60.36,-191.7 66.36,-191.7 66.36,-191.7 265.56,-191.7 265.56,-191.7 271.56,-191.7 277.56,-197.7 277.56,-203.7 277.56,-203.7 277.56,-240.9 277.56,-240.9 277.56,-246.9 271.56,-252.9 265.56,-252.9" />
+<text xml:space="preserve" text-anchor="middle" x="165.96" y="-217.75" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">读回核对</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>device-&gt;readback</title>
+<path fill="none" stroke="#8a8c8d" d="M165.96,-284.99C165.96,-277.32 165.96,-269.01 165.96,-261.02" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-261.19 165.96,-254.69 163.69,-261.19 168.24,-261.19" />
+</g>
+
+<g id="node6" class="node">
+<title>success</title>
+<path fill="white" stroke="#dadddb" d="M151.26,-139.86C151.26,-139.86 36.66,-139.86 36.66,-139.86 30.66,-139.86 24.66,-133.86 24.66,-127.86 24.66,-127.86 24.66,-79.14 24.66,-79.14 24.66,-73.14 30.66,-67.14 36.66,-67.14 36.66,-67.14 151.26,-67.14 151.26,-67.14 157.26,-67.14 163.26,-73.14 163.26,-79.14 163.26,-79.14 163.26,-127.86 163.26,-127.86 163.26,-133.86 157.26,-139.86 151.26,-139.86" />
+<text xml:space="preserve" text-anchor="middle" x="93.96" y="-112.45" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">一致，已确认</text>
+<text xml:space="preserve" text-anchor="middle" x="93.96" y="-85.45" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">更新当前值</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>readback-&gt;success</title>
+<path fill="none" stroke="#8a8c8d" d="M147.23,-191.4C138.99,-177.8 129.17,-161.6 120.22,-146.83" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="122.28,-145.84 116.96,-141.46 118.39,-148.19 122.28,-145.84" />
+</g>
+
+<g id="node7" class="node">
+<title>unconfirmed</title>
+<path fill="white" stroke="#dadddb" d="M309.66,-139.86C309.66,-139.86 195.06,-139.86 195.06,-139.86 189.06,-139.86 183.06,-133.86 183.06,-127.86 183.06,-127.86 183.06,-79.14 183.06,-79.14 183.06,-73.14 189.06,-67.14 195.06,-67.14 195.06,-67.14 309.66,-67.14 309.66,-67.14 315.66,-67.14 321.66,-73.14 321.66,-79.14 321.66,-79.14 321.66,-127.86 321.66,-127.86 321.66,-133.86 315.66,-139.86 309.66,-139.86" />
+<text xml:space="preserve" text-anchor="middle" x="252.36" y="-112.45" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">不一致或超时</text>
+<text xml:space="preserve" text-anchor="middle" x="252.36" y="-85.45" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#303433">状态未确认</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>readback-&gt;unconfirmed</title>
+<path fill="none" stroke="#8a8c8d" d="M188.44,-191.4C198.41,-177.68 210.32,-161.31 221.14,-146.43" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="222.82,-147.98 224.81,-141.39 219.14,-145.3 222.82,-147.98" />
+</g>
+
+
+<g id="edge7" class="edge">
+<title>success:s-&gt;loop_start</title>
+<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M93.96,-67.14C93.96,-67.14 93.96,-20 93.96,-14.1" />
+</g>
+
+
+<g id="edge8" class="edge">
+<title>loop_start-&gt;loop_bottom</title>
+<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M93.36,-13.5C85.76,-13.5 8.16,-13.5 0.9,-13.5" />
+</g>
+
+
+<g id="edge9" class="edge">
+<title>loop_bottom-&gt;loop_top</title>
+<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M0.36,-14.29C0.36,-35.67 0.36,-481.46 0.36,-502.34" />
+</g>
+
+<g id="edge10" class="edge">
+<title>loop_top-&gt;confirm:w</title>
+<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M0.97,-503.1C5.37,-503.1 32.65,-503.1 46.42,-503.1" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="46.35,-505.38 52.85,-503.1 46.35,-500.83 46.35,-505.38" />
+</g>
+
+<g id="node11" class="node">
+<title>again</title>
+<path fill="white" stroke="none" d="M262.26,-27C262.26,-27 163.26,-27 163.26,-27 158.76,-27 154.26,-22.5 154.26,-18 154.26,-18 154.26,-9 154.26,-9 154.26,-4.5 158.76,0 163.26,0 163.26,0 262.26,0 262.26,0 266.76,0 271.26,-4.5 271.26,-9 271.26,-9 271.26,-18 271.26,-18 271.26,-22.5 266.76,-27 262.26,-27" />
+<text xml:space="preserve" text-anchor="middle" x="212.76" y="-8.95" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.00" fill="#606563">用户再次编辑</text>
+</g>
+</g>
+</svg>

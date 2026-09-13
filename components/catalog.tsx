@@ -19,12 +19,14 @@ export interface DeviceRecord {fingerprint:string;vendor_id:number;product_id:nu
 interface CatalogData {devices:DeviceRecord[];stats:{devices:number;reports:number;pending:number;validated:number};limit:number}
 interface Report {id:string;product_name:string;model:string;connection:keyof typeof CONNECTIONS;firmware:string;notes:string;created_at:string}
 interface Audit {id:string;from_status:Status;to_status:Status;evidence:string;created_at:string}
+interface FeatureEvidence {id:string;protocol:string;adapter_version:string;feature:string;outcome:'pass'|'fail'|'inconclusive';kind:'source-only'|'offline-fixture'|'hardware-observation'|'hardware-capture';connection:keyof typeof CONNECTIONS;firmware:string;notes:string;tested_at:string}
+interface ResearchExport {schemaVersion:number;devices:unknown[];privacy:{privateContextIncluded:boolean};pagination:{limit:number;offset:number;total:number;hasMore:boolean}}
 
 const statistics = [
   {key:'devices', label:'设备结构', icon:Fingerprint, note:'按 USB 标识与 HID 结构归并'},
   {key:'reports', label:'有效上报', icon:ClipboardList, note:'上报次数，非独立用户数'},
   {key:'pending', label:'待分析', icon:Database, note:'等待协议资料与测试'},
-  {key:'validated', label:'验证完成', icon:CheckCircle2, note:'人工验证记录'},
+  {key:'validated', label:'已审核记录', icon:CheckCircle2, note:'已完成资料审核'},
 ] as const;
 
 function descriptorText(value?:string) {
@@ -35,6 +37,7 @@ function descriptorText(value?:string) {
 
 export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:number}) {
   const { t, locale } = useI18n();
+  const en=locale==='en';
   const date = (value:string) => new Date(value).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {year:'numeric',month:'short',day:'numeric'});
   const [data,setData] = useState<CatalogData|null>(null);
   const [loading,setLoading] = useState(true);
@@ -45,12 +48,15 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
   const [draftToken,setDraftToken] = useState('');
   const [authBusy,setAuthBusy] = useState(false);
   const [exportBusy,setExportBusy] = useState(false);
+  const [queueBusy,setQueueBusy] = useState(false);
   const [selected,setSelected] = useState<DeviceRecord|null>(null);
   const [reports,setReports] = useState<Report[]>([]);
   const [history,setHistory] = useState<Audit[]>([]);
+  const [featureEvidence,setFeatureEvidence] = useState<FeatureEvidence[]>([]);
   const [detailBusy,setDetailBusy] = useState(false);
   const [detailLoaded,setDetailLoaded] = useState(false);
   const detailRequest = useRef(0);
+  const authRevision=useRef(0);
   const [saveBusy,setSaveBusy] = useState(false);
   const [detailError,setDetailError] = useState('');
   const [notice,setNotice] = useState('');
@@ -87,6 +93,7 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
     try {
       const result = await api<CatalogData>('/admin/devices', {headers:{Authorization:`Bearer ${draftToken}`}});
       setData(result);
+      authRevision.current+=1;
       setToken(draftToken);
       setDraftToken('');
     } catch (e) { setError((e as Error).message); }
@@ -105,16 +112,18 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
     setDetailError('');
     setReports([]);
     setHistory([]);
+    setFeatureEvidence([]);
     setDetailLoaded(!admin);
     setEdit({status:device.status,displayName:device.display_name,protocol:device.protocol,testedFirmware:device.tested_firmware,testedConnection:device.tested_connection,evidence:device.evidence||''});
     if (!admin) return;
     setDetailBusy(true);
     try {
-      const detail = await api<{device:DeviceRecord;reports:Report[];history:Audit[]}>(`/admin/devices/${device.fingerprint}`, {headers:{Authorization:`Bearer ${token}`}});
+      const detail = await api<{device:DeviceRecord;reports:Report[];history:Audit[];featureEvidence?:FeatureEvidence[]}>(`/admin/devices/${device.fingerprint}`, {headers:{Authorization:`Bearer ${token}`}});
       if (request !== detailRequest.current) return;
       setSelected(detail.device);
       setReports(detail.reports);
       setHistory(detail.history);
+      setFeatureEvidence(detail.featureEvidence||[]);
       setEdit({status:detail.device.status,displayName:detail.device.display_name,protocol:detail.device.protocol,testedFirmware:detail.device.tested_firmware,testedConnection:detail.device.tested_connection,evidence:detail.device.evidence||''});
       setDetailLoaded(true);
     } catch (e) { if (request === detailRequest.current) setDetailError((e as Error).message); }
@@ -142,6 +151,19 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
       setNotice('已导出设备记录，最多 1,000 条，不含原始上报。');
     } catch (e) { setError((e as Error).message); }
     finally { setExportBusy(false); }
+  }
+
+  async function exportResearchQueue() {
+    if(queueBusy||!token) return;
+    const session=authRevision.current;
+    setQueueBusy(true);setError('');
+    try {
+      const body=await api<ResearchExport>('/admin/research-queue?limit=100&includePrivate=false',{headers:{Authorization:`Bearer ${token}`}});
+      if(session!==authRevision.current) return;
+      downloadJson(body,'driverless-research-queue.json');
+      setNotice(en?`Exported ${body.devices.length} of ${body.pagination.total} research records without private report text.${body.pagination.hasMore?' More records are available through the paginated API.':''}`:`已导出 ${body.devices.length} / ${body.pagination.total} 条研究记录，不含用户上报的私有文本。${body.pagination.hasMore?'其余记录可通过分页接口继续导出。':''}`);
+    } catch(error) {if(session===authRevision.current)setError((error as Error).message);}
+    finally {setQueueBusy(false);}
   }
 
   const hasFilter = !!search.trim() || filter !== 'all';
@@ -178,26 +200,28 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
       </div>
       <div className="table-panel">
         <div className="table-heading">
-          <div><h2>{admin?t("设备支持队列"):t("社区设备库")}</h2><p>{admin?t("查看用户上报，维护适配进度。"):t("查看已上报的鼠标与适配进度。")}</p></div>
+          {admin && <h2>{t("设备支持队列")}</h2>}
           <div className="toolbar-actions">
             <Button variant="outline" size="sm" onClick={refresh} disabled={loading} aria-label={t("刷新设备库")}><RefreshCw className={loading?'animate-spin':''} aria-hidden="true"/>{t("刷新")}</Button>
             {admin && <>
               <Button variant="outline" size="sm" onClick={exportRecords} disabled={exportBusy} aria-label={t("导出设备记录")}>{exportBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<Download aria-hidden="true"/>}{t("导出")}</Button>
-              <Button variant="ghost" size="sm" aria-label={t("退出支持后台")} onClick={()=>{setToken('');setData(null);setSelected(null);setReports([]);setHistory([]);setNotice('');setError('');}}><LogOut aria-hidden="true"/>{t("退出")}</Button>
+              <Button variant="outline" size="sm" onClick={exportResearchQueue} disabled={queueBusy} aria-label={en?'Export redacted research queue':'导出脱敏研究队列'}>{queueBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<Download aria-hidden="true"/>}{en?'Research queue':'研究队列'}</Button>
+              <Button variant="ghost" size="sm" aria-label={t("退出支持后台")} onClick={()=>{authRevision.current+=1;detailRequest.current+=1;setToken('');setData(null);setSelected(null);setReports([]);setHistory([]);setFeatureEvidence([]);setNotice('');setError('');}}><LogOut aria-hidden="true"/>{t("退出")}</Button>
             </>}
           </div>
         </div>
+        {admin&&<details className="payload-details"><summary>{en?'Research export privacy and pipeline':'研究导出隐私与 pipeline'}</summary><p className="field-hint">{en?'Research queue export includes descriptor fingerprints, USB identifiers, connection counts and source candidates. It omits user product names, model text, firmware strings and notes. Each export includes up to 100 devices; catalog matches never enable hardware controls.':'研究队列包含结构指纹、USB 编号、连接方式计数和公开来源候选。默认排除用户提供的设备名、型号文本、固件字符串和备注。每次最多导出 100 个设备，目录匹配不会开启硬件控制。'}</p><pre>node scripts/research-run.mjs --queue driverless-research-queue.json --out .private-research</pre><p className="field-hint">{en?'Keep the queue export and generated private research output out of public repositories. The original device-record export may contain admin review text.':'队列文件与生成的私有研究结果请勿提交到公开仓库。原有设备记录导出可能包含管理员审核文本。'}</p></details>}
         <div className="table-toolbar">
           <div className="search-input"><Search size={17} aria-hidden="true"/><Input aria-label={t("搜索型号、USB 标识或协议")} placeholder={t("搜索型号、VID:PID 或协议")} value={search} onChange={event=>setSearch(event.target.value)}/>{search && <button className="search-clear" type="button" aria-label={t("清除搜索")} onClick={()=>setSearch('')}><X size={14}/></button>}</div>
           <Select value={filter} onValueChange={setFilter}><SelectTrigger className="filter-select" aria-label={t("按适配阶段筛选")}><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">{t("全部阶段")}</SelectItem>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select>
         </div>
-        {error && data && <div className="inline-error" role="alert"><AlertCircle size={17} aria-hidden="true"/><span>{t(error)} {t("· 当前显示上次加载的数据")}</span><button type="button" onClick={refresh}>{t("重试")}</button></div>}
+        {error && data && <div className="inline-error" role="alert"><AlertCircle size={17} aria-hidden="true"/><span>{t(error)} {t("当前显示上次加载的数据")}</span><button type="button" onClick={refresh}>{t("重试")}</button></div>}
         {notice && <p className="success-notice" role="status"><CheckCircle2 size={16} aria-hidden="true"/>{t(notice)}<button type="button" aria-label={t("关闭通知")} onClick={()=>setNotice('')}><X size={14}/></button></p>}
         <Table aria-label={admin?t("设备审核列表"):t("已上报设备列表")} aria-busy={loading}>
           <TableHeader><TableRow><TableHead scope="col">{t("设备")}</TableHead><TableHead scope="col">{t("适配阶段")}</TableHead><TableHead scope="col">{t("上报次数")}</TableHead><TableHead scope="col">{t("最近发现")}</TableHead><TableHead scope="col" className="text-right">{t("操作")}</TableHead></TableRow></TableHeader>
           <TableBody>{filtered.map(device => (
             <TableRow key={device.fingerprint}>
-              <TableCell><div className="device-cell"><span className="device-avatar"><Fingerprint size={18} aria-hidden="true"/></span><div><strong>{device.display_name}</strong><code>{hex(device.vendor_id)}:{hex(device.product_id)} <span>· {device.fingerprint.slice(0,8)}</span></code></div></div></TableCell>
+              <TableCell><div className="device-cell"><span className="device-avatar"><Fingerprint size={18} aria-hidden="true"/></span><div><strong>{device.display_name}</strong><code>{hex(device.vendor_id)}:{hex(device.product_id)} </code></div></div></TableCell>
               <TableCell><span className={`status-badge status-${device.status}`}><span aria-hidden="true"/>{t(STATUSES[device.status])}</span></TableCell>
               <TableCell className="mono">{device.reports_count.toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')}</TableCell>
               <TableCell className="muted">{date(device.last_seen)}</TableCell>
@@ -206,13 +230,13 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
           ))}</TableBody>
         </Table>
         {loading && !data ? (
-          <div className="empty-state" role="status"><LoaderCircle className="animate-spin" size={24} aria-hidden="true"/><h3>{t("正在加载设备库")}</h3><p>{t("请稍候。")}</p></div>
+          <div className="empty-state" role="status"><LoaderCircle className="animate-spin" size={24} aria-hidden="true"/><h3>{t("正在加载设备库")}</h3><p>{''}</p></div>
         ) : error && !data ? (
           <div className="empty-state error-state" role="alert"><span className="empty-icon"><AlertCircle size={24} aria-hidden="true"/></span><h3>{t("设备库暂时无法加载")}</h3><p>{t(error)}</p><Button variant="outline" onClick={refresh}><RefreshCw aria-hidden="true"/>{t("重新加载")}</Button></div>
         ) : !error && data && !filtered.length ? (
           <div className="empty-state" role="status"><span className="empty-icon">{hasFilter?<Search size={24} aria-hidden="true"/>:<Database size={24} aria-hidden="true"/>}</span><h3>{hasFilter?t("没有匹配的设备"):t("还没有设备上报")}</h3><p>{hasFilter?t("试试其他型号、USB 标识或适配阶段。"):t("在「我的设备」中连接鼠标，确认资料后即可提交。")}</p>{hasFilter && <Button variant="outline" onClick={()=>{setSearch('');setFilter('all');}}>{t("清除筛选")}</Button>}</div>
         ) : null}
-        <div className="table-foot"><span>{data?locale === 'en' ? `Showing ${filtered.length} · latest ${data.limit} records maximum` : `显示 ${filtered.length} 条 · 最多读取最近 ${data.limit} 条`:t("尚未加载数据")}</span><span>{t("上报资料需经实机验证")}</span></div>
+        <div className="table-foot"><span>{data?locale === 'en' ? `Showing ${filtered.length} / latest ${data.limit} records maximum` : `显示 ${filtered.length} 条 / 最多读取最近 ${data.limit} 条`:t("尚未加载数据")}</span><span>{t("上报资料需经实机验证")}</span></div>
       </div>
 
       <Dialog open={!!selected} onOpenChange={value=>{if(!value && !saveBusy)closeDetail();}}>
@@ -227,15 +251,16 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
                 <div className="field"><Label htmlFor="tested-firmware">{t("实测固件版本")}</Label><Input id="tested-firmware" maxLength={100} value={edit.testedFirmware} onChange={event=>setEdit({...edit,testedFirmware:event.target.value})}/></div>
                 <div className="field"><Label htmlFor="tested-connection">{t("实测连接方式")}</Label><Select value={edit.testedConnection} onValueChange={value=>setEdit({...edit,testedConnection:value})}><SelectTrigger id="tested-connection" aria-label={t("实测连接方式")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
               </div>
-              <div className="field"><Label htmlFor="evidence">{t("测试证据与分析记录")}</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>setEdit({...edit,evidence:event.target.value})} placeholder={t("记录复现步骤、测试结果与已知限制。")} aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">{t("标记验证完成需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。")}</p></div>
-              <details className="payload-details"><summary>{t("最近上报 ·")}{reports.length}</summary><div className="report-list">{reports.length?reports.map(report=><article key={report.id}><strong>{report.model||report.product_name||t("未填写型号")}</strong><span>{t(CONNECTIONS[report.connection])} {t("· 固件")}{report.firmware||t("未知")} · {date(report.created_at)}</span>{report.notes&&<p>{report.notes}</p>}<code>{report.id}</code></article>):<p>{t("暂无上报记录")}</p>}</div></details>
+              <div className="field"><Label htmlFor="evidence">{t("测试证据与分析记录")}</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>setEdit({...edit,evidence:event.target.value})} placeholder={t("记录复现步骤、测试结果与已知限制。")} aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">{t("标记已审核记录需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。")}</p></div>
+              <details className="payload-details"><summary>{t("最近上报")}{reports.length}</summary><div className="report-list">{reports.length?reports.map(report=><article key={report.id}><strong>{report.model||report.product_name||t("未填写型号")}</strong><span>{t(CONNECTIONS[report.connection])} {t("固件")}{report.firmware||t("未知")} / {date(report.created_at)}</span>{report.notes&&<p>{report.notes}</p>}<code>{report.id}</code></article>):<p>{t("暂无上报记录")}</p>}</div></details>
               <details className="payload-details"><summary>{t("HID 描述结构")}</summary><pre>{t(descriptorText(selected?.descriptor_json))}</pre></details>
-              <details className="payload-details"><summary>{t("审核历史 ·")}{history.length}</summary><div className="report-list">{history.length?history.map(item=><article key={item.id}><strong>{t(STATUSES[item.from_status])} → {t(STATUSES[item.to_status])}</strong><span>{date(item.created_at)}</span><p>{item.evidence}</p></article>):<p>{t("暂无审核记录")}</p>}</div></details>
+              <details className="payload-details"><summary>{en?'Per-feature evidence':'逐项功能证据'} / {featureEvidence.length}</summary><p className="field-hint">{en?'Source analysis, mock fixtures and physical observations are tracked separately. An evidence record does not enable hardware access or automatically change review status.':'源码分析、模拟测试和实机观察分别记录。添加证据不会开启硬件权限，也不会自动变更审核阶段。'}</p><div className="report-list">{featureEvidence.length?featureEvidence.map(item=><article key={item.id}><strong>{item.feature} / {en?item.outcome:{pass:'通过',fail:'失败',inconclusive:'无法判断'}[item.outcome]}</strong><span>{item.protocol} / {item.adapter_version} / {t(CONNECTIONS[item.connection])}</span><span>{en?item.kind:{'source-only':'仅源码分析','offline-fixture':'离线模拟测试','hardware-observation':'实机观察','hardware-capture':'实机抓包记录'}[item.kind]} / {date(item.tested_at)}</span><span>{en?'Firmware':'固件'}: {item.firmware}</span>{item.notes&&<p>{item.notes}</p>}</article>):<p>{en?'No per-feature evidence has been recorded.':'尚未录入逐项功能证据。'}</p>}</div></details>
+              <details className="payload-details"><summary>{t("审核历史")}{history.length}</summary><div className="report-list">{history.length?history.map(item=><article key={item.id}><strong>{t(STATUSES[item.from_status])} → {t(STATUSES[item.to_status])}</strong><span>{date(item.created_at)}</span><p>{item.evidence}</p></article>):<p>{t("暂无审核记录")}</p>}</div></details>
             </> : <>
               <div className="support-steps" aria-label={t("适配阶段")}>{Object.entries(STATUSES).map(([key,label],index)=><div key={key} className={selected?.status===key?'active':''} aria-current={selected?.status===key?'step':undefined}><span>{index+1}</span><strong>{t(label)}</strong></div>)}</div>
-              <dl className="detail-facts"><div><dt>{t("USB 标识")}</dt><dd>{selected?`${hex(selected.vendor_id)}:${hex(selected.product_id)}`:''}</dd></div><div><dt>{t("关联上报")}</dt><dd>{selected?.reports_count} {t("次")}</dd></div><div><dt>{t("协议线索")}</dt><dd>{selected?.protocol||t("尚待分析")}</dd></div><div><dt>{t("实测固件")}</dt><dd>{selected?.tested_firmware||t("尚未实测")}</dd></div><div><dt>{t("实测连接")}</dt><dd>{selected?t(CONNECTIONS[selected.tested_connection]):''}</dd></div><div><dt>{t("硬件设置")}</dt><dd>{t("尚未开放")}</dd></div></dl>
+              <dl className="detail-facts"><div><dt>{t("USB 标识")}</dt><dd>{selected?`${hex(selected.vendor_id)}:${hex(selected.product_id)}`:''}</dd></div><div><dt>{t("关联上报")}</dt><dd>{selected?.reports_count} {t("次")}</dd></div><div><dt>{t("协议线索")}</dt><dd>{selected?.protocol||t("尚待分析")}</dd></div><div><dt>{t("实测固件")}</dt><dd>{selected?.tested_firmware||t("尚未实测")}</dd></div><div><dt>{t("实测连接")}</dt><dd>{selected?t(CONNECTIONS[selected.tested_connection]):''}</dd></div><div><dt>{t("硬件设置")}</dt><dd>{t("需连接设备确认")}</dd></div></dl>
             </>}
-            <div className="privacy-notice"><LockKeyhole size={16} aria-hidden="true"/><span>{t("验证记录不代表已开放硬件控制。当前版本仅收集设备资料。")}</span></div>
+            <div className="privacy-notice"><LockKeyhole size={16} aria-hidden="true"/><span>{en?'Review records do not enable hardware controls. A local adapter must independently match the device and verify each operation.':'审核记录不会开启硬件控制。本地适配器需要独立匹配设备并核验每项操作。'}</span></div>
           </>}
           {detailError && <p className="form-error" role="alert">{t(detailError)}</p>}
           <DialogFooter><Button variant="outline" onClick={closeDetail} disabled={saveBusy}>{t("关闭")}</Button>{admin && !detailLoaded && !detailBusy && selected && <Button variant="outline" onClick={()=>open(selected)}>{t("重试")}</Button>}{admin && <Button onClick={save} disabled={saveBusy||detailBusy||!detailLoaded}>{saveBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<CheckCircle2 aria-hidden="true"/>}{t("保存审核")}</Button>}</DialogFooter>

@@ -1,0 +1,172 @@
+{
+  "status": "prepared-awaiting-explicit-approval-not-transmitted",
+  "destination": "External Claude service via local Claude Code CLI, requested model claude-fable-5-1",
+  "executionPlan": "safe-mode, no tools, no project discovery; send only the exact bounded input bundle",
+  "contains": "30 selected project source/test/migration files; tests reference but do not embed or load the real capture files for this bundle",
+  "excludes": [
+    "HID capture JSON files",
+    "vendor driver source archives",
+    "credentials",
+    "database contents",
+    "logs",
+    "CLAUDE.md and memory",
+    "all other repository files"
+  ],
+  "bundle": {
+    "path": ".mouselab-local/fable-core-review-input.txt",
+    "bytes": 358720,
+    "sha256": "7e4d1415e5fe11ca86ca7d14b0ee4e02aa72baf20e4a83f9dfc1af40d1006b7e"
+  },
+  "files": [
+    {
+      "path": "lib/protocols/runtime.ts",
+      "bytes": 17604,
+      "sha256": "cdf718b9e061ee9205277945832757dcd8193cb36a1a2f7c537d74bd1695dd4d"
+    },
+    {
+      "path": "lib/protocols/koone-session.ts",
+      "bytes": 25104,
+      "sha256": "43f7911ca5c5ee5bb93a15c97b1d569ef10faf2aa991e3aaa946c71b9cc4894f"
+    },
+    {
+      "path": "lib/protocols/compx-codec.ts",
+      "bytes": 5156,
+      "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6"
+    },
+    {
+      "path": "lib/protocols/compx-session.ts",
+      "bytes": 14160,
+      "sha256": "04393c02efe6e582ce09caa3457384027badd32a89c83406b4307c51b33d3ad7"
+    },
+    {
+      "path": "lib/protocols/hidpp-discovery.ts",
+      "bytes": 3975,
+      "sha256": "90f0d9c2d1b31531cc722d6396d5f85a2a0573e17ee231f5313d75bea8ff4252"
+    },
+    {
+      "path": "lib/protocols/hidpp-codec.ts",
+      "bytes": 3842,
+      "sha256": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "bytes": 1617,
+      "sha256": "786321892eed8b39823a5d5f929b8763d0f50a9d470122d1854228f4007db06c"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "bytes": 6406,
+      "sha256": "57f7da3e7854d6febfce383dd9bb8b1d7285c8ca0fd39f3f4d4009319cfc826a"
+    },
+    {
+      "path": "components/hardware-session.tsx",
+      "bytes": 21834,
+      "sha256": "0811d0d9a6468304f8e77d67bcedb2b60ca451cb9252559fafa4e8b8648c730a"
+    },
+    {
+      "path": "components/mouse-controls/hardware-controls.tsx",
+      "bytes": 27958,
+      "sha256": "2d47a2420057193dd05e4721863db23117cedbc8756a3f7898fddda6959fbb0f"
+    },
+    {
+      "path": "components/device-panel.tsx",
+      "bytes": 18853,
+      "sha256": "4fc64abc99513a328a217393047522a2aca3f10288e58bda170bdf1f4ca016a5"
+    },
+    {
+      "path": "components/protocol-capture.tsx",
+      "bytes": 9079,
+      "sha256": "71775db6bb7b82d362460f508bafda5d9a93d4a9002d6bbd52b9d668c2ec6e79"
+    },
+    {
+      "path": "lib/hid.ts",
+      "bytes": 3305,
+      "sha256": "911501d2f8a9d2dbc9b4bcf5c20023e8753469738760913d4d6584b326cae61a"
+    },
+    {
+      "path": "lib/protocol-capture.mjs",
+      "bytes": 8150,
+      "sha256": "bbf482a5b772d2927650113ab23d1d1387b649e3fe2c640f53a6cffc453664cf"
+    },
+    {
+      "path": "lib/protocol-capture-draft.mjs",
+      "bytes": 3116,
+      "sha256": "d3d6147a801e85fd8c13428ead7747f5e8ae25668289509d5292c7e44c35ac73"
+    },
+    {
+      "path": "shared/protocol-capture-schema.mjs",
+      "bytes": 3067,
+      "sha256": "43d738ffc7829548187b8b3a6826aa02634bf790cb40286fde4ca9a39ac3fe54"
+    },
+    {
+      "path": "server/api.mjs",
+      "bytes": 13894,
+      "sha256": "d29cf79697de57583134634b3cb2c8ae589274ea95f5aaa69fdefa06995d5e77"
+    },
+    {
+      "path": "server/vps.mjs",
+      "bytes": 6698,
+      "sha256": "404f8b0c7a516327c91ee3f5952270c4c722ee1a73cc41dd3c750a203e837392"
+    },
+    {
+      "path": "server/support.mjs",
+      "bytes": 6635,
+      "sha256": "463c9aa5594227a5f282fa7950a783459c70d281e19dc73b4483f1f070e20337"
+    },
+    {
+      "path": "db/schema.ts",
+      "bytes": 4993,
+      "sha256": "6f3d4ec3e30a59549f993c4cf1f7341b48bd7189b82cea7e7f127a9612a537e7"
+    },
+    {
+      "path": "drizzle/0003_protocol_captures.sql",
+      "bytes": 416,
+      "sha256": "c3a49568a1039281b16600f7cda25ba9113af941e70abc389b2c28a990443304"
+    },
+    {
+      "path": "server/migrations/postgres/0004_protocol_captures.sql",
+      "bytes": 374,
+      "sha256": "e8eb65cacc70f54fafc529e16288bdda742d8a2cc46a57f43bdba0c4443a4228"
+    },
+    {
+      "path": "scripts/research/build-capture-hook.mjs",
+      "bytes": 2756,
+      "sha256": "d43db0b123b93e27e5737c6ef523b88a5fb269cfeaeedcc37796eae6c180be22"
+    },
+    {
+      "path": "tests/hid-koone.test.mjs",
+      "bytes": 32425,
+      "sha256": "06fea2b560d678d30780503ae04acb7219b6056aa39a4a09acdccb4dfde177fe"
+    },
+    {
+      "path": "tests/hid-runtime.test.mjs",
+      "bytes": 32967,
+      "sha256": "8c3ee53948d0e955ca069f905efcba9547ba0953794d23bdfba730a2447a201e"
+    },
+    {
+      "path": "tests/hardware-session-ui.test.mjs",
+      "bytes": 31566,
+      "sha256": "522b025115bee46ffb392d8106855bb92ccbe52d67b7eb02320ed9b120fe5b57"
+    },
+    {
+      "path": "tests/protocol-capture.test.mjs",
+      "bytes": 9868,
+      "sha256": "a3c951366ad1567ba8f2029862599ca1bf03243df551d4c78d317e7db6352d12"
+    },
+    {
+      "path": "tests/protocol-capture-draft.test.mjs",
+      "bytes": 8870,
+      "sha256": "78195869a81147ada25ca7be0fc2d8ff3aa372983eba0f5e666e84b49366779d"
+    },
+    {
+      "path": "server/protocol-capture.test.mjs",
+      "bytes": 3560,
+      "sha256": "26d1966bfc7895ff01285ad2a21ca18bf90c907321150986fd0a82b619c99ed9"
+    },
+    {
+      "path": "server/vps.test.mjs",
+      "bytes": 7199,
+      "sha256": "f1e92066ede7b537ea95224b039df4b1c535e1fb962a4a189a01efe14613890b"
+    }
+  ]
+}

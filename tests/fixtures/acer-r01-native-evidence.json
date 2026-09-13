@@ -1,0 +1,308 @@
+{
+  "classification": "source-derived internal memory record; no captured HID packets",
+  "sourceSha256": "3b3539fe21759fc6123c02718714279fe396ef48829657d6e20691c36c3c223b",
+  "profileSha256": "ea9cd17aaf3d41ff7d492f51df2eb18120484fbcd526ca954eb8cfc5eba15eee",
+  "length": 12,
+  "fields": [
+    {
+      "name": "DoubleClickTime",
+      "offset": 0,
+      "width": 2,
+      "endian": "little",
+      "stringVa": "0x6c3534",
+      "stringFileOffset": 2892084,
+      "stringHex": "446f75626c65436c69636b54696d6500",
+      "storeVa": "0x484a79",
+      "storeFileOffset": 540281,
+      "storeHex": "668945f0"
+    },
+    {
+      "name": "MouseSpeed",
+      "offset": 2,
+      "width": 2,
+      "endian": "little",
+      "stringVa": "0x6c3554",
+      "stringFileOffset": 2892116,
+      "stringHex": "4d6f757365537065656400",
+      "storeVa": "0x484aa2",
+      "storeFileOffset": 540322,
+      "storeHex": "668945f2"
+    },
+    {
+      "name": "PointerPrecision",
+      "offset": 4,
+      "width": 2,
+      "endian": "little",
+      "stringVa": "0x6c3570",
+      "stringFileOffset": 2892144,
+      "stringHex": "506f696e746572507265636973696f6e00",
+      "storeVa": "0x484acc",
+      "storeFileOffset": 540364,
+      "storeHex": "668945f4"
+    },
+    {
+      "name": "ScorllPage",
+      "offset": 6,
+      "width": 2,
+      "endian": "little",
+      "stringVa": "0x6c3594",
+      "stringFileOffset": 2892180,
+      "stringHex": "53636f726c6c5061676500",
+      "storeVa": "0x484af6",
+      "storeFileOffset": 540406,
+      "storeHex": "668945f6"
+    },
+    {
+      "name": "WheelScorlllinse",
+      "offset": 8,
+      "width": 2,
+      "endian": "little",
+      "stringVa": "0x6c35b0",
+      "stringFileOffset": 2892208,
+      "stringHex": "576865656c53636f726c6c6c696e736500",
+      "storeVa": "0x484b1f",
+      "storeFileOffset": 540447,
+      "storeHex": "668945f8"
+    },
+    {
+      "name": "StageActive",
+      "offset": 10,
+      "width": 2,
+      "endian": "little",
+      "stringVa": "0x6c35e4",
+      "stringFileOffset": 2892260,
+      "stringHex": "537461676541637469766500",
+      "storeVa": "0x484b6a",
+      "storeFileOffset": 540522,
+      "storeHex": "668945fa"
+    }
+  ],
+  "vectors": [
+    {
+      "templateIndex": 1,
+      "values": [
+        5,
+        6,
+        6,
+        0,
+        6,
+        3
+      ],
+      "expectedHex": "050006000600000006000300",
+      "dpiX": [
+        1600,
+        3200,
+        5000,
+        6500,
+        400
+      ],
+      "dpiY": [
+        1600,
+        3200,
+        5000,
+        6500,
+        400
+      ],
+      "assignments": [
+        1048832,
+        1049088,
+        1049600,
+        1052672,
+        1050624,
+        1245440,
+        1245696,
+        1245952,
+        10492672,
+        1478657
+      ]
+    },
+    {
+      "templateIndex": 6,
+      "values": [
+        5,
+        6,
+        6,
+        0,
+        6,
+        3
+      ],
+      "expectedHex": "050006000600000006000300",
+      "dpiX": [
+        1600,
+        2400,
+        3200,
+        6400,
+        16000
+      ],
+      "dpiY": [
+        1600,
+        2400,
+        3200,
+        6400,
+        16000
+      ],
+      "assignments": [
+        1048832,
+        1049088,
+        1049600,
+        1052672,
+        1050624,
+        1245440,
+        1245696,
+        1245952,
+        10492672,
+        1478657
+      ]
+    },
+    {
+      "templateIndex": 7,
+      "values": [
+        5,
+        6,
+        6,
+        0,
+        6,
+        4
+      ],
+      "expectedHex": "050006000600000006000400",
+      "dpiX": [
+        1600,
+        2400,
+        3200,
+        6400,
+        19000
+      ],
+      "dpiY": [
+        1600,
+        2400,
+        3200,
+        6400,
+        19000
+      ],
+      "assignments": [
+        1048832,
+        1049088,
+        1049600,
+        1052672,
+        1050624,
+        1245440,
+        1245696,
+        1245952,
+        10492672,
+        1478657,
+        10486528,
+        1165567,
+        1165313
+      ]
+    },
+    {
+      "templateIndex": 9,
+      "values": [
+        5,
+        6,
+        6,
+        0,
+        6,
+        4
+      ],
+      "expectedHex": "050006000600000006000400",
+      "dpiX": [
+        800,
+        1600,
+        3200,
+        4200,
+        6400
+      ],
+      "dpiY": [
+        800,
+        1600,
+        3200,
+        4200,
+        6400
+      ],
+      "assignments": [
+        1048832,
+        1049088,
+        1049600,
+        1052672,
+        1050624,
+        1245440,
+        1245696,
+        1245952,
+        10492672,
+        1478657,
+        10486528
+      ]
+    },
+    {
+      "templateIndex": 10,
+      "values": [
+        5,
+        6,
+        6,
+        0,
+        6,
+        3
+      ],
+      "expectedHex": "050006000600000006000300",
+      "dpiX": [
+        1600,
+        2400,
+        3200,
+        6400,
+        16000
+      ],
+      "dpiY": [
+        1600,
+        2400,
+        3200,
+        6400,
+        16000
+      ],
+      "assignments": [
+        1048832,
+        1049088,
+        1049600,
+        1052672,
+        1050624,
+        1245440,
+        1245696,
+        1245952,
+        10492672,
+        1478657,
+        10486528
+      ]
+    }
+  ],
+  "copyRange": [
+    "0x484b76",
+    "0x484bac"
+  ],
+  "transportBinding": null,
+  "uiRates": {
+    "path": "Skin/XML/DeviceXml/AYX.xml",
+    "sha256": "0761d1e8adc0e0a00a888a654d4dce009ad71dd7bc420397ef57df7b871835cc",
+    "elements": [
+      {
+        "line": 321,
+        "tag": "<Option name=\"polling_rate_option_4\" width=\"80\" height=\"35\" padding=\"0,10,0,0\" visible=\"true\"\r\n\t\t\t\t\t\t\tbkimage=\"file='common/2000HZ_normal.png'\"\r\n\t\t\t\t\t\t\tnormalimage=\"file='common/2000HZ_normal.png'\" \r\n\t\t\t\t\t\t\thotimage=\"file='common/2000HZ_hot.png'\"\r\n\t\t\t\t\t\t\tpushedimage=\"file='common/2000HZ_down.png'\"\r\n\t\t\t\t\t\t\tselectedimage=\"file='common/2000HZ_down.png'\" />"
+      },
+      {
+        "line": 327,
+        "tag": "<Option name=\"polling_rate_option_3\" width=\"80\" height=\"35\" padding=\"5,10,0,0\"\r\n\t\t\t\t\t\t\tbkimage=\"file='common/1000HZ_normal.png'\"\r\n\t\t\t\t\t\t\tnormalimage=\"file='common/1000HZ_normal.png'\" \r\n\t\t\t\t\t\t\thotimage=\"file='common/1000HZ_hot.png'\"\r\n\t\t\t\t\t\t\tpushedimage=\"file='common/1000HZ_down.png'\"\r\n\t\t\t\t\t\t\tselectedimage=\"file='common/1000HZ_down.png'\" />"
+      },
+      {
+        "line": 333,
+        "tag": "<Option name=\"polling_rate_option_2\" width=\"80\" height=\"35\" padding=\"5,10,0,0\" \r\n\t\t\t\t\t\tbkimage=\"file='common/500HZ1.png'\"\r\n\t\t\t\t\t\tnormalimage=\"file='common/500HZ1.png'\" \r\n\t\t\t\t\t\t\thotimage=\"file='common/500HZ_hot.png'\"\r\n\t\t\t\t\t\tpushedimage=\"file='common/500HZ.png'\"\r\n\t\t\t\t\t\tselectedimage=\"file='common/500HZ.png'\" />"
+      },
+      {
+        "line": 339,
+        "tag": "<Option name=\"polling_rate_option_1\" width=\"80\" height=\"35\" padding=\"5,10,0,0\" \r\n\t\t\t\t\t\tbkimage=\"file='common/250HZ.png'\"\r\n\t\t\t\t\t\tnormalimage=\"file='common/250HZ.png'\" \r\n\t\t\t\t\t\t\thotimage=\"file='common/250HZ_hot.png'\"\r\n\t\t\t\t\t\tpushedimage=\"file='common/250HZ1.png'\"\r\n\t\t\t\t\t\tselectedimage=\"file='common/250HZ1.png'\" />"
+      },
+      {
+        "line": 345,
+        "tag": "<Option name=\"polling_rate_option_0\" width=\"80\" height=\"35\" padding=\"5,10,0,0\" \r\n\t\t\t\t\t\tbkimage=\"file='common/125HZ1.png'\"\r\n\t\t\t\t\t\tnormalimage=\"file='common/125HZ1.png'\" \r\n\t\t\t\t\t\t\thotimage=\"file='common/125HZ_hot.png'\"\r\n\t\t\t\t\t\tpushedimage=\"file='common/125HZ.png'\"\r\n\t\t\t\t\t\tselectedimage=\"file='common/125HZ.png'\" />"
+      }
+    ]
+  }
+}

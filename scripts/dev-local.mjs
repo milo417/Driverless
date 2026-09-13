@@ -4,7 +4,10 @@ import { once } from 'node:events';
 import { createServer as createPortProbe } from 'node:net';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'vite';
+import { openDatabase } from '../server/sqlite.mjs';
+import { importCompatibility } from '../server/compatibility.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const host = '127.0.0.1';
@@ -31,6 +34,18 @@ async function choosePort() {
 
 const port = await choosePort();
 const origin = `http://${host}:${port}`;
+const localDirectory = resolve(root, '.mouselab-local');
+await mkdir(localDirectory, { recursive: true, mode: 0o700 });
+const tokenPath = resolve(localDirectory, 'admin-token.txt');
+const adminToken = randomBytes(32).toString('hex');
+await writeFile(tokenPath, adminToken + '\n', { mode: 0o600 });
+await chmod(tokenPath, 0o600);
+const localDb = openDatabase(resolve(localDirectory, 'mouselab.sqlite'));
+try {
+  for (const filename of ['openmouse-catalog.json', 'vendor-catalog.json']) {
+    await importCompatibility(localDb, JSON.parse(await readFile(resolve(root, 'data/upstream', filename), 'utf8')));
+  }
+} finally { await localDb.close(); }
 const api = spawn(process.execPath, ['server/vps.mjs'], {
   cwd: root,
   env: {
@@ -43,7 +58,7 @@ const api = spawn(process.execPath, ['server/vps.mjs'], {
     PORT: '0',
     PUBLIC_ORIGIN: origin,
     DB_PATH: resolve(root, '.mouselab-local/mouselab.sqlite'),
-    ADMIN_TOKEN: randomBytes(32).toString('hex'),
+    ADMIN_TOKEN: adminToken,
     RATE_LIMIT_SALT: randomBytes(32).toString('hex'),
     TRUST_PROXY: '0',
   },
@@ -92,6 +107,7 @@ try {
   await vite.listen();
   console.log(`Driverless local: ${origin}`);
   console.log('Storage: .mouselab-local/mouselab.sqlite. Local admin credentials are ephemeral.');
+  console.log(`Local admin token file: ${tokenPath} (rotates on restart; never use in production).`);
 } catch (error) {
   console.error(error.message);
   await stop(1);

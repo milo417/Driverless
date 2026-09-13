@@ -1,0 +1,17 @@
+{
+  "source": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+  "source_sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+  "reviewed_byte_range": [1900625, 1913000],
+  "range_sha256": "30af1ed1b652c61ebec7e71072972c1eaed2b330c227a7608c5d46bae8014b5d",
+  "origin": "Manually transcribed source-defined packet vectors; not hardware captures.",
+  "packet_bytes": 32,
+  "padding": 0,
+  "vectors": [
+    {"name":"keysRead", "args":[2], "prefix":[18,0,28,14]},
+    {"name":"key", "args":[2,4,4660], "prefix":[5,2,0,4,18,52]},
+    {"name":"encoderRead", "args":[1,1], "prefix":[20,1,0,1]},
+    {"name":"encoder", "args":[1,0,4660], "prefix":[21,1,0,0,18,52]},
+    {"name":"gesturesRead", "args":[], "prefix":[167,42]},
+    {"name":"gestures", "args":[[4660,209,0,220]], "prefix":[167,41,52,18,209,0,0,0,220,0]}
+  ]
+}

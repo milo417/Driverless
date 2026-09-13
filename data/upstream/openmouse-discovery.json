@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sourceId": "openmouse-mouse-protocol",
   "repository": "https://github.com/OpenMouse-Project/mouse-protocol",
-  "commit": "eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf",
-  "fetchedAt": "2026-09-06T08:17:05.917Z",
+  "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "fetchedAt": "2026-09-08T06:28:09.804Z",
   "note": "Discovery rules only. Broad filters, shared receiver PIDs and registry entries are not an exact supported-model list; never automatically authorize writes.",
   "filters": [
     {
@@ -15,6 +15,12 @@
       "vendorId": 1155,
       "productId": 41935,
       "usagePage": 65280
+    },
+    {
+      "vendorId": 6940,
+      "productId": 7004,
+      "usagePage": 65474,
+      "usage": 4
     },
     {
       "vendorId": 13853,
@@ -270,6 +276,18 @@
       "productId": 53289,
       "usagePage": 65376,
       "usage": 97
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53344,
+      "usagePage": 65473,
+      "usage": 1
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53289,
+      "usagePage": 65473,
+      "usage": 1
     },
     {
       "vendorId": 5426,
@@ -775,6 +793,10 @@
       "vendorId": 1133,
       "usagePage": 65280,
       "usage": 2
+    },
+    {
+      "vendorId": 1133,
+      "usagePage": 65347
     },
     {
       "vendorId": 12625,
@@ -1551,6 +1573,18 @@
       "productId": 8789,
       "usagePage": 65281,
       "usage": 16
+    },
+    {
+      "vendorId": 1118,
+      "productId": 2090,
+      "usagePage": 12,
+      "usage": 1
+    },
+    {
+      "vendorId": 1118,
+      "productId": 2083,
+      "usagePage": 12,
+      "usage": 1
     }
   ],
   "driverRegistry": [
@@ -1558,283 +1592,295 @@
       "order": 0,
       "brand": "Zaunkoenig",
       "matcherExpression": "(device) => ZaunkoenigHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L60"
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L62"
     },
     {
       "order": 1,
-      "brand": "Finalmouse",
-      "matcherExpression": "(device) => FinalmouseHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L61"
+      "brand": "Corsair",
+      "matcherExpression": "(device) => CorsairHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L63"
     },
     {
       "order": 2,
-      "brand": "Endgame Gear",
-      "matcherExpression": "(device) => EggOp1HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L62"
+      "brand": "Finalmouse",
+      "matcherExpression": "(device) => FinalmouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L64"
     },
     {
       "order": 3,
       "brand": "Endgame Gear",
-      "matcherExpression": "eggWeIsSupported",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L63"
+      "matcherExpression": "(device) => EggOp1HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L65"
     },
     {
       "order": 4,
-      "brand": "Pulsar",
-      "matcherExpression": "(device) => PulsarXs1HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L64"
+      "brand": "Endgame Gear",
+      "matcherExpression": "eggWeIsSupported",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L66"
     },
     {
       "order": 5,
       "brand": "Pulsar",
-      "matcherExpression": "(device) => PulsarProHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L65"
+      "matcherExpression": "(device) => PulsarXs1HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L67"
     },
     {
       "order": 6,
       "brand": "Pulsar",
-      "matcherExpression": "(device) => PulsarHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L66"
+      "matcherExpression": "(device) => PulsarProHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L68"
     },
     {
       "order": 7,
-      "brand": "Teevolution",
-      "matcherExpression": "(device) => TeevolutionHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L67"
+      "brand": "Pulsar",
+      "matcherExpression": "(device) => PulsarHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L69"
     },
     {
       "order": 8,
-      "brand": "VGN",
-      "matcherExpression": "(device) => VgnF2HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L68"
+      "brand": "Teevolution",
+      "matcherExpression": "(device) => TeevolutionHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L70"
     },
     {
       "order": 9,
-      "brand": "Logitech",
-      "matcherExpression": "(device) => LogitechHidppClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L69"
+      "brand": "VGN",
+      "matcherExpression": "(device) => VgnF2HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L71"
     },
     {
       "order": 10,
-      "brand": "WLMouse",
-      "matcherExpression": "(device) => WLMouseHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L70"
+      "brand": "Logitech",
+      "matcherExpression": "(device) => LogitechHidppClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L72"
     },
     {
       "order": 11,
-      "brand": "Lamzu",
-      "matcherExpression": "(device) => LamzuHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L71"
+      "brand": "WLMouse",
+      "matcherExpression": "(device) => WLMouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L73"
     },
     {
       "order": 12,
-      "brand": "moddoMOUSE",
-      "matcherExpression": "(device) => ModdoHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L72"
+      "brand": "Lamzu",
+      "matcherExpression": "(device) => LamzuHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L74"
     },
     {
       "order": 13,
-      "brand": "Ninjutso",
-      "matcherExpression": "(device) => NinjutsoHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L73"
+      "brand": "moddoMOUSE",
+      "matcherExpression": "(device) => ModdoHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L75"
     },
     {
       "order": 14,
-      "brand": "Orbital",
-      "matcherExpression": "(device) => OrbitalHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L74"
+      "brand": "Ninjutso",
+      "matcherExpression": "(device) => NinjutsoHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L76"
     },
     {
       "order": 15,
-      "brand": "Razer",
-      "matcherExpression": "(device) => RazerHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L75"
+      "brand": "Orbital",
+      "matcherExpression": "(device) => OrbitalHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L77"
     },
     {
       "order": 16,
       "brand": "Razer",
-      "matcherExpression": "(device) => RazerCobraHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L76"
+      "matcherExpression": "(device) => RazerHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L78"
     },
     {
       "order": 17,
       "brand": "Razer",
-      "matcherExpression": "(device) => RazerViperMiniHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L77"
+      "matcherExpression": "(device) => RazerCobraHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L79"
     },
     {
       "order": 18,
       "brand": "Razer",
-      "matcherExpression": "(device) => RazerViperHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L78"
+      "matcherExpression": "(device) => RazerViperMiniHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L80"
     },
     {
       "order": 19,
-      "brand": "ATK",
-      "matcherExpression": "(device) => AtkBitmouseHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L79"
+      "brand": "Razer",
+      "matcherExpression": "(device) => RazerViperHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L81"
     },
     {
       "order": 20,
       "brand": "ATK",
-      "matcherExpression": "(device) => AtkHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L80"
+      "matcherExpression": "(device) => AtkBitmouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L82"
     },
     {
       "order": 21,
-      "brand": "Attack Shark",
-      "matcherExpression": "(device) => AttackSharkHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L81"
+      "brand": "ATK",
+      "matcherExpression": "(device) => AtkHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L83"
     },
     {
       "order": 22,
-      "brand": "Razer",
-      "matcherExpression": "(device) => RazerViperV4ProHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L82"
+      "brand": "Attack Shark",
+      "matcherExpression": "(device) => AttackSharkHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L84"
     },
     {
       "order": 23,
-      "brand": "Keychron",
-      "matcherExpression": "(device) => KeychronM6HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L83"
+      "brand": "Razer",
+      "matcherExpression": "(device) => RazerViperV4ProHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L85"
     },
     {
       "order": 24,
       "brand": "Keychron",
-      "matcherExpression": "(device) => KeychronNapeHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L84"
+      "matcherExpression": "(device) => KeychronM6HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L86"
     },
     {
       "order": 25,
-      "brand": "Lingbao",
-      "matcherExpression": "(device) => LingbaoHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L90"
+      "brand": "Keychron",
+      "matcherExpression": "(device) => KeychronNapeHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L87"
     },
     {
       "order": 26,
-      "brand": "Fantech",
-      "matcherExpression": "(device) => FantechHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L91"
+      "brand": "Lingbao",
+      "matcherExpression": "(device) => GearHubHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L95"
     },
     {
       "order": 27,
-      "brand": "Wooting",
-      "matcherExpression": "(device) => WootingHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L92"
+      "brand": "Fantech",
+      "matcherExpression": "(device) => FantechHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L96"
     },
     {
       "order": 28,
-      "brand": "WALLHACK",
-      "matcherExpression": "(device) => WallhackMouseHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L93"
+      "brand": "Wooting",
+      "matcherExpression": "(device) => WootingHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L97"
     },
     {
       "order": 29,
       "brand": "WALLHACK",
-      "matcherExpression": "(device) => WallhackKeyboardHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L94"
+      "matcherExpression": "(device) => WallhackMouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L98"
     },
     {
       "order": 30,
-      "brand": "G-Wolves",
-      "matcherExpression": "(device) => GWolvesHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L95"
+      "brand": "WALLHACK",
+      "matcherExpression": "(device) => WallhackKeyboardHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L99"
     },
     {
       "order": 31,
-      "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesRival3HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L96"
+      "brand": "G-Wolves",
+      "matcherExpression": "(device) => GWolvesHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L100"
     },
     {
       "order": 32,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesAerox3HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L97"
+      "matcherExpression": "(device) => SteelSeriesRival3HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L101"
     },
     {
       "order": 33,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesRival3WirelessHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L98"
+      "matcherExpression": "(device) => SteelSeriesAerox3HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L102"
     },
     {
       "order": 34,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesAerox5HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L99"
+      "matcherExpression": "(device) => SteelSeriesRival3WirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L103"
     },
     {
       "order": 35,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesAerox5WirelessHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L100"
+      "matcherExpression": "(device) => SteelSeriesAerox5HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L104"
     },
     {
       "order": 36,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesRival650HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L101"
+      "matcherExpression": "(device) => SteelSeriesAerox5WirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L105"
     },
     {
       "order": 37,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesAerox9WirelessHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L102"
+      "matcherExpression": "(device) => SteelSeriesRival650HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L106"
     },
     {
       "order": 38,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesRival310HidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L103"
+      "matcherExpression": "(device) => SteelSeriesAerox9WirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L107"
     },
     {
       "order": 39,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesPrimePlusHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L104"
+      "matcherExpression": "(device) => SteelSeriesRival310HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L108"
     },
     {
       "order": 40,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesPrimeMiniWirelessHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L105"
+      "matcherExpression": "(device) => SteelSeriesPrimePlusHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L109"
     },
     {
       "order": 41,
       "brand": "SteelSeries",
-      "matcherExpression": "(device) => SteelSeriesSenseiTenHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L106"
+      "matcherExpression": "(device) => SteelSeriesPrimeMiniWirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L110"
     },
     {
       "order": 42,
-      "brand": "Glorious",
-      "matcherExpression": "(device) => GloriousHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L107"
+      "brand": "SteelSeries",
+      "matcherExpression": "(device) => SteelSeriesSenseiTenHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L111"
     },
     {
       "order": 43,
       "brand": "Glorious",
-      "matcherExpression": "(device) => GloriousClassicHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L108"
+      "matcherExpression": "(device) => GloriousHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L112"
     },
     {
       "order": 44,
-      "brand": "MCHOSE",
-      "matcherExpression": "(device) => MchoseHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L109"
+      "brand": "Glorious",
+      "matcherExpression": "(device) => GloriousClassicHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L113"
     },
     {
       "order": 45,
       "brand": "MCHOSE",
-      "matcherExpression": "(device) => MchoseDockHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L110"
+      "matcherExpression": "(device) => MchoseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L114"
     },
     {
       "order": 46,
+      "brand": "MCHOSE",
+      "matcherExpression": "(device) => MchoseDockHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L115"
+    },
+    {
+      "order": 47,
       "brand": "K-snake",
       "matcherExpression": "(device) => KsnakeHidClient.isSupported(device)",
-      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/src/drivers/registry.ts#L111"
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L116"
+    },
+    {
+      "order": 48,
+      "brand": "Microsoft",
+      "matcherExpression": "(device) => MicrosoftHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/registry.ts#L117"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "source": {
+    "bundle": ".mouselab-local/brand-acquisition-20260912/nzxt/asar-static/421.bundle.js",
+    "bundleSha256": "a0f2d0879e5afff427ea461b8f08589eec6b1696b98e0adf1c0ae302940dbfa1",
+    "emitterByteOffset": 2610565,
+    "defaultProfileByteOffset": 988261,
+    "nativeSha256": "d5089dc32f62cce126cf0b82b4bd47a6c0459995fe08023bc498a53d580f4765",
+    "nativeCpiConversionVa": "0x180963b60",
+    "derivation": "Hand-derived field values and software snapshot. No captured HID input. Each packed CPI byte is multiplied by 100; four default values come from the saved CAM default profile."
+  },
+  "packedCpi": [4, 9, 18, 36],
+  "expectedCpi": [400, 900, 1800, 3600],
+  "snapshot": {
+    "kind": 0,
+    "pollingRate": "Hz1000",
+    "liftOffDistance": "Mm2",
+    "activeCpiIndices": 4,
+    "brightness": 50,
+    "initialCpiIndex": 2,
+    "cpiIndices": [400, 900, 1800, 3600],
+    "afkTimeout": 0
+  },
+  "expectedSnapshot": {
+    "family": "MouseV1",
+    "activeCpiCount": 4,
+    "initialCpiIndex": 2,
+    "pollingRateHz": 1000,
+    "liftOffDistanceMm": 2
+  }
+}

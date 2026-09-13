@@ -1,0 +1,11 @@
+{
+  "provenance": "Manually derived request vectors from static Orbital controller source; not captured HID traffic",
+  "vectors": [
+    {"pid":2060,"target":"base","prefix":"04008101","checksum":27},
+    {"pid":2059,"target":"base","prefix":"44008101","checksum":219},
+    {"pid":2060,"target":"system","prefix":"04008303","checksum":23},
+    {"pid":2059,"target":"system","prefix":"44008303","checksum":215},
+    {"pid":2059,"target":"receiver-light","prefix":"00008107","checksum":25},
+    {"pid":2060,"target":"button","index":5,"prefix":"0300820305","checksum":20}
+  ]
+}

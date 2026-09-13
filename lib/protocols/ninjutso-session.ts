@@ -1,0 +1,456 @@
+import { createHidCloser } from './hid-close';
+import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent } from './settings-types';
+import { NINJUTSO_BUTTON_ACTIONS, encodeNinjutsoButtonWrites, encodeNinjutsoKeyboard, ninjutsoButtonCapabilities, ninjutsoButtonCurrent, ninjutsoButtonOffset, ninjutsoButtonRecord } from './ninjutso-buttons';
+import { encodeNinjutsoMacroBinding, encodeNinjutsoMacroEvents, encodeNinjutsoMacroRead, encodeNinjutsoMacroWrites, ninjutsoMacroReferences, ninjutsoMacroStore, updateNinjutsoMacroDirectory, type NinjutsoMacroSlot } from './ninjutso-macros';
+import {
+  decodeNinjutsoV2Angle, encodeNinjutsoV2AngleWrite, encodeNinjutsoV2Read, inspectNinjutsoV2ControlReply, inspectNinjutsoV2Configuration,
+  normalizeNinjutsoV2Reply, encodeNinjutsoV2DpiWrite, encodeNinjutsoV2PollingWrite, encodeNinjutsoV2ActiveStageWrite, encodeNinjutsoV2MotionSyncWrite, encodeNinjutsoV2LodWrite, encodeNinjutsoV2ButtonDelayWrite,
+  type NinjutsoV2ControlQuery, type NinjutsoV2Format,
+} from './ninjutso-codec';
+
+const MICE = [0xae11,0xae12,0xae13,0xae14,0xae15,0xae16];
+const RECEIVERS = [0xae1c,0xae8c,0xae8a];
+const SOURCE = 'https://www.ninjaforce.co/_nuxt/BiYPX5p0.js';
+const OWNERS = new WeakMap<object,symbol>();
+const NOMINAL_8K_LOD_MM = [0.7,1,2];
+interface FeatureDevice extends HidDevice {
+  opened:boolean; open():Promise<void>; close():Promise<void>;
+  sendFeatureReport(id:number,data:BufferSource):Promise<void>;
+  receiveFeatureReport(id:number):Promise<DataView>;
+}
+export interface NinjutsoAdapterMatch extends RuntimeAdapterMatch { format:NinjutsoV2Format }
+export interface NinjutsoSessionOptions extends MouseSessionOptions { commandIntervalMs?:number }
+function reportBits(report:HidReport):number {
+  if(!Array.isArray(report.items)||!report.items.length||report.items.length>64)return -1;
+  let bits=0;
+  for(const item of report.items) {
+    if(!Number.isInteger(item.reportSize)||item.reportSize<1||item.reportSize>32||!Number.isInteger(item.reportCount)||item.reportCount<1||item.reportCount>8192)return -1;
+    bits+=item.reportSize*item.reportCount;
+  }
+  return bits;
+}
+/** Exact source PID candidates plus one unambiguous, unprotected vendor channel. */
+export function matchNinjutsoAdapter(device:HidDevice):NinjutsoAdapterMatch|null {
+  if(!device||device.vendorId!==0x1915||![...MICE,...RECEIVERS].includes(device.productId)||!Array.isArray(device.collections)||device.collections.length>64)return null;
+  const pending:{collection:HidCollection;depth:number;protectedParent:boolean}[]=device.collections.map(collection=>({collection,depth:0,protectedParent:false}));
+  let visited=0,controlCount=0,configCount=0,controlCollection:HidCollection|undefined,configCollection:HidCollection|undefined;
+  let format:NinjutsoV2Format|undefined;
+  while(pending.length) {
+    const {collection,depth,protectedParent}=pending.shift()!;
+    if(++visited>64||depth>8||!collection||!Array.isArray(collection.children)||!Array.isArray(collection.featureReports)
+      ||!Number.isInteger(collection.usagePage)||collection.usagePage<0||collection.usagePage>65535||!Number.isInteger(collection.usage)||collection.usage<0||collection.usage>65535)return null;
+    const protectedCollection=protectedParent||collection.usagePage<0xff00;
+    for(const report of collection.featureReports) {
+      if(!report)return null;
+      if(report.reportId!==4&&report.reportId!==5)continue;
+      if(protectedCollection)return null;
+      const bits=reportBits(report);
+      if(report.reportId===5){controlCount++;if(bits!==31*8)return null;controlCollection=collection;}
+      else {configCount++;if(bits!==73*8&&bits!==703*8)return null;format=bits===73*8?'short-73':'long-703';configCollection=collection;}
+    }
+    pending.push(...collection.children.map(collection=>({collection,depth:depth+1,protectedParent:protectedCollection})));
+  }
+  if(controlCount!==1||configCount!==1||controlCollection!==configCollection||!format)return null;
+  return {adapterId:'ninjutso-sora-v2',model:'Ninjutso Sora V2',vendorId:device.vendorId,productId:device.productId,
+    connection:RECEIVERS.includes(device.productId)?'receiver':'wired',format,hardwareVerified:false,writeMode:'experimental-device',
+    evidence:[SOURCE,'https://www.ninjaforce.co/_nuxt/C1GOt8qE.js','https://www.ninjaforce.co/_nuxt/DnKJfvde.js']};
+}
+interface Snapshot {state:DeviceRuntimeState; raw:Uint8Array; macros:NinjutsoMacroSlot[]; mousePid:number; endpointFirmware:string; maximum:26000|30000}
+function configurationSettings(raw:Uint8Array):number[] {
+  return [...raw.slice(9,raw.length-2)].filter((_,index)=>index<7||index>10);
+}
+function sameSnapshot(a:Snapshot,b:Snapshot):boolean {
+  // Source body settings include button/macro state. Exclude only battery/link
+  // telemetry and checksum; leave unknown settings intact in stale/readback checks.
+  return a.mousePid===b.mousePid&&a.endpointFirmware===b.endpointFirmware
+    &&a.state.telemetry!.firmware===b.state.telemetry!.firmware
+    &&a.state.telemetry!.activeProfile===b.state.telemetry!.activeProfile
+    &&JSON.stringify(a.macros)===JSON.stringify(b.macros)
+    &&JSON.stringify(configurationSettings(a.raw))===JSON.stringify(configurationSettings(b.raw));
+}
+class NinjutsoSession extends EventTarget implements MouseSession {
+  private token=Symbol('ninjutso-session');
+  private owned=false;
+  private opening?:Promise<void>;
+  private closer?:()=>Promise<void>;
+  private failure?:Error;
+  private aborter=new AbortController();
+  private tail:Promise<unknown>=Promise.resolve();
+  private snapshot?:Snapshot;
+  private hid?:HidApi;
+  private timeout:number;
+  private interval:number;
+  constructor(private device:FeatureDevice,private match:NinjutsoAdapterMatch,private options:NinjutsoSessionOptions) {
+    super();this.timeout=options.timeoutMs??1800;this.interval=options.commandIntervalMs??90;
+    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000||!Number.isInteger(this.interval)||this.interval<0||this.interval>1000)throw new Error('Invalid Ninjutso communication timing.');
+    this.hid=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
+    this.hid?.addEventListener('disconnect',this.unplugged);
+  }
+  private unplugged=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.fail(new Error('Ninjutso device disconnected.'));};
+  private check() {
+    if(this.failure)throw this.failure;
+    if(this.options.confirmRead!==true)throw new Error('Confirm the experimental Ninjutso connection before reading.');
+    const match=matchNinjutsoAdapter(this.device);
+    if(!match||match.productId!==this.match.productId||match.format!==this.match.format)throw new Error('Ninjutso HID identity or descriptor changed.');
+  }
+  private fail(error:Error) {
+    if(this.failure)return;this.failure=error;this.snapshot=undefined;this.aborter.abort();
+    this.hid?.removeEventListener('disconnect',this.unplugged);
+    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
+  }
+  private close():Promise<void> {
+    this.closer ??= createHidCloser({device:this.device,
+      ownsDevice:()=>this.owned && OWNERS.get(this.device)===this.token,
+      opening:()=>this.opening,
+      release:()=>{if(OWNERS.get(this.device)===this.token)OWNERS.delete(this.device);this.owned=false;},
+      timeoutMs:this.timeout,label:'Ninjutso'});
+    return this.closer();
+  }
+  private async io<T>(operation:()=>Promise<T>):Promise<T> {
+    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
+    try{return await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
+      abort=()=>reject(this.failure??new Error('Ninjutso session cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});
+      timer=setTimeout(()=>{const error=new Error('Ninjutso communication timed out. Reconnect to retry.');this.fail(error);reject(error);},this.timeout);
+    })]);}finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
+  }
+  private async pause() {
+    this.check();if(!this.interval)return;
+    await new Promise<void>((resolve,reject)=>{
+      const abort=()=>{clearTimeout(timer);reject(this.failure??new Error('Ninjutso session cancelled.'));};
+      const timer=setTimeout(()=>{this.aborter.signal.removeEventListener('abort',abort);resolve();},this.interval);
+      this.aborter.signal.addEventListener('abort',abort,{once:true});
+    });this.check();
+  }
+  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
+    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){this.fail(error instanceof Error?error:new Error(String(error)));throw error;}});
+    this.tail=task.catch(()=>undefined);return task;
+  }
+  private async exchange(packet:{reportId:4|5;data:Uint8Array<ArrayBuffer>}):Promise<DataView> {
+    await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();
+    return normalizeNinjutsoV2Reply(await this.io(()=>this.device.receiveFeatureReport(packet.reportId)),packet.reportId,packet.data.length);
+  }
+  private async control(query:NinjutsoV2ControlQuery) {
+    return inspectNinjutsoV2ControlReply(await this.exchange(encodeNinjutsoV2Read(query)),query);
+  }
+  private async profile():Promise<number> {
+    const reply=await this.control({operation:'profile'});if(reply.operation!=='profile')throw new Error('Invalid Ninjutso profile response.');return reply.profile;
+  }
+  private async identity() {
+    let mousePid=this.match.productId;
+    const endpoint=await this.control({operation:'firmware',target:'device'});
+    if(endpoint.operation!=='firmware')throw new Error('Invalid Ninjutso firmware response.');
+    let firmware=endpoint.firmwareHex;
+    if(this.match.connection==='receiver') {
+      const paired=await this.control({operation:'paired-mouse-pid'});
+      if(paired.operation!=='paired-mouse-pid'||!MICE.includes(paired.productId))throw new Error('Ninjutso receiver has no supported attached mouse.');
+      mousePid=paired.productId;
+      // Each 8K receiver uses a different sensor branch in the official UI.
+      if((this.match.productId===0xae8a)!==(mousePid>=0xae14))throw new Error('Ninjutso receiver and mouse variant do not match.');
+      const mouse=await this.control({operation:'firmware',target:'paired-mouse'});
+      if(mouse.operation!=='firmware')throw new Error('Invalid Ninjutso mouse firmware response.');firmware=mouse.firmwareHex;
+      const status=await this.control({operation:'status'});
+      if(status.operation!=='status'||!status.online)throw new Error('Ninjutso receiver is offline.');
+    }
+    return {mousePid,firmware,endpointFirmware:endpoint.firmwareHex};
+  }
+  private async readMacroSlot(profile:number,id:number):Promise<NinjutsoMacroSlot> {
+    const slot:NinjutsoMacroSlot={id},reads:number[][]=[];
+    const read=async(index=0,total=0)=>{
+      const packet=encodeNinjutsoMacroRead(this.match.format,profile,id,index,total),view=await this.exchange(packet);
+      const raw=Array.from(new Uint8Array(view.buffer,view.byteOffset,view.byteLength));reads.push(raw);
+      // Source supplies explicit opcode/profile/slot/chunk addresses. Require the
+      // complete request tuple before interpreting zero as an empty device slot.
+      if(packet.data.slice(0,8).some((value,i)=>raw[i+1]!==value))return undefined;
+      return raw;
+    };
+    const first=await read();if(!first)return {...slot,opaque:reads};
+    const count=first[9],size=1+count*4;slot.count=count;
+    if(this.match.format==='long-703'){
+      if(size>first.length-9||first.slice(9+size).some(Boolean))return {...slot,opaque:reads};
+      slot.data=first.slice(9,9+size);return slot;
+    }
+    const total=Math.ceil(size/64),data:number[]=[];
+    for(let index=0;index<total;index++){
+      const chunk=await read(index,total);if(!chunk)return {...slot,opaque:reads};
+      const length=Math.min(64,size-index*64);
+      if(chunk.slice(9+length).some(Boolean))return {...slot,opaque:reads};
+      data.push(...chunk.slice(9,9+length));
+    }
+    if(data[0]!==count)throw new Error('Ninjutso macro size changed during reading.');
+    slot.data=data;return slot;
+  }
+  private async readMacroSlots(profile:number):Promise<NinjutsoMacroSlot[]> {
+    const slots:NinjutsoMacroSlot[]=[];for(let id=1;id<=6;id++)slots.push(await this.readMacroSlot(profile,id));return slots;
+  }
+  private macroDirectoryKnown(raw:Uint8Array,mousePid:number):boolean {
+    if(mousePid>=0xae14)return false;
+    try{const expected=raw.slice();updateNinjutsoMacroDirectory(expected,mousePid);return expected.slice(63,70).every((value,i)=>value===raw[63+i]);}catch{return false;}
+  }
+  private macroCapabilities(state:DeviceRuntimeState,slots:NinjutsoMacroSlot[],raw:Uint8Array,mousePid:number):void {
+    state.macros=ninjutsoMacroStore(slots,raw,mousePid);
+    const refs=ninjutsoMacroReferences(raw,mousePid),directory=this.macroDirectoryKnown(raw,mousePid);
+    for(const slot of state.macros.slots)if(slot.references&&!directory)slot.deletable=false;
+    const issues:NonNullable<DeviceRuntimeState['featureIssues']>=[];
+    if(slots.some(slot=>slot.data===undefined))issues.push({feature:'macros',message:'部分宏槽未返回完整、匹配的设备数据，相关槽暂不可编辑。'});
+    if(mousePid>=0xae14)issues.push({feature:'macros',kind:'limitation',message:'Ninjutso 3950 macro reference directory is not established.',label:{zh:'宏内容可编辑，暂不支持更改宏绑定或删除已绑定宏。',en:'Macro contents can be edited. Binding changes and deletion of assigned macros are not supported yet.'}});
+    else if(!directory)issues.push({feature:'macros',kind:'limitation',message:'Ninjutso macro directory does not match button records.',label:{zh:'设备宏引用目录与按键数据不一致，暂不更改宏绑定。',en:'The macro directory and button records disagree. Macro bindings cannot be changed.'}});
+    if(!refs.complete)issues.push({feature:'macros',kind:'limitation',message:'Ninjutso macro references are incomplete.',label:{zh:'存在未识别的按键引用，暂不编辑宏存储。',en:'Some button references are unrecognized. Macro storage is currently read-only.'}});
+    if(issues.length)state.featureIssues=issues;
+    const actions=state.buttonActions;if(!actions||!directory||!refs.complete)return;
+    const slotsWithContent=state.macros.slots.filter(slot=>slot.events?.length&&slot.byteLength>0).map(slot=>slot.id);
+    if(!slotsWithContent.length&&!refs.bindings.length)return;
+    actions.actions.push({id:'macro.binding',label:{zh:'设备宏',en:'Device macro'},category:'macro'});
+    actions.macro={actionId:'macro.binding',modes:['repeat','hold','toggle']};
+    const left=actions.buttons.filter(row=>row.current==='mouse.left').length;
+    for(const row of actions.buttons){
+      const binding=refs.bindings.find(binding=>binding.button===row.id)?.binding;
+      if(binding){row.current='macro.binding';row.macro=binding;row.macroSlots=slotsWithContent;row.options=left===0?['macro.binding','mouse.left']:actions.actions.filter(action=>!action.id.startsWith('custom-')).map(action=>action.id);}
+      else if(slotsWithContent.length&&!row.current.startsWith('custom-')&&left>0&&!(row.current==='mouse.left'&&left===1)){row.options.push('macro.binding');row.macroSlots=slotsWithContent;}
+    }
+  }
+  private async readSnapshot(publish:boolean):Promise<Snapshot> {
+    if(!this.owned||!this.device.opened||OWNERS.get(this.device)!==this.token)throw new Error('Connect Ninjutso first.');
+    const identity=await this.identity(),profile=await this.profile();
+    const frame=await this.exchange(encodeNinjutsoV2Read({operation:'configuration',format:this.match.format,profile}));
+    const parsed=inspectNinjutsoV2Configuration(frame,this.match.format),values=parsed.observations;
+    const raw=new Uint8Array(frame.buffer,frame.byteOffset,frame.byteLength).slice();
+    const maximum=identity.mousePid>=0xae14?30000:26000;
+    if(values.dpiStages.some(dpi=>dpi<50||dpi>maximum))throw new Error('Ninjutso returned an out-of-range DPI stage.');
+    if(this.match.connection==='receiver'&&!values.online)throw new Error('Ninjutso configuration reports an offline receiver.');
+    const options=[0xae8c,0xae8a].includes(this.match.productId)?[1000,2000,4000,8000]:[1000];
+    // Non-8K paths are fixed 1K in the official client; never invent support
+    // from a stored rate code belonging to another connection mode.
+    const rate=options.length===1?1000:values.pollingRateFromCodeHz;
+    const macros=await this.readMacroSlots(profile);
+    const repeatedFrame=await this.exchange(encodeNinjutsoV2Read({operation:'configuration',format:this.match.format,profile}));
+    inspectNinjutsoV2Configuration(repeatedFrame,this.match.format);
+    const repeatedRaw=new Uint8Array(repeatedFrame.buffer,repeatedFrame.byteOffset,repeatedFrame.byteLength);
+    if(JSON.stringify(configurationSettings(raw))!==JSON.stringify(configurationSettings(repeatedRaw)))throw new Error('Ninjutso settings changed during reading.');
+    const repeatedMacros=await this.readMacroSlots(profile);
+    if(JSON.stringify(macros)!==JSON.stringify(repeatedMacros))throw new Error('Ninjutso macros changed during reading.');
+    const finalProfile=await this.profile(),finalIdentity=await this.identity();
+    if(profile!==finalProfile||JSON.stringify(identity)!==JSON.stringify(finalIdentity))throw new Error('Ninjutso profile or attached identity changed during reading.');
+    // 8K nominal millimeters combine the manufacturer's 0.7/1/2 mm spec with
+    // NinjaForce's ordered Ultra low/Low/Medium codes. USB itself returns a code.
+    const lod=maximum===30000
+      ? ([0,1,2].includes(values.lodRaw)?{current:NOMINAL_8K_LOD_MM[values.lodRaw],options:[...NOMINAL_8K_LOD_MM]}:undefined)
+      : ([1,2].includes(values.lodRaw)?{current:values.lodRaw,options:[1,2],levels:{1:'low' as const,2:'medium' as const}}:undefined);
+    const angle=[0xae14,0xae15,0xae16,0xae8a].includes(this.match.productId)?decodeNinjutsoV2Angle(raw[35]):undefined;
+    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:'Ninjutso Sora V2',protocolVersion:`NinjaForce report 4/${this.match.format}`,
+      hardwareVerified:false,writeMode:'experimental-device',
+      ...ninjutsoButtonCapabilities(raw,identity.mousePid),
+      dpi:{current:values.activeDpi,min:100,max:maximum,step:50,axes:'xy',editableStages:values.dpiStages.map((_value,index)=>index+1)},
+      ...(lod?{liftOffDistance:lod}:{}),
+      ...(angle===undefined?{}:{angleTuning:{current:angle,min:-30,max:30,step:1}}),
+      ...([0,1].includes(values.motionSyncRaw)?{motionSync:{current:values.motionSyncRaw===1}}:{}),
+      ...([0,1,2].includes(values.buttonDelayRaw)?{settingGroups:[{id:'slamClick',label:{zh:'防误触发',en:'Slam-Click'},section:'performance' as const,
+        fields:[{key:'level',label:{zh:'档位',en:'Level'},kind:'number' as const,current:values.buttonDelayRaw,min:0,max:2,step:1,options:[0,1,2],
+          optionLabels:{0:{zh:'低',en:'Low'},1:{zh:'中',en:'Medium'},2:{zh:'高',en:'High'}}}]}]}:{}),
+      activeDpiStage:{current:values.activeDpiStage+1,options:values.dpiStages.map((_value,index)=>index+1)},pollingRate:{current:rate,options},
+      telemetry:{firmware:identity.firmware,activeProfile:profile,dpiX:values.activeDpi,dpiY:values.activeDpi,
+        dpiStages:values.dpiStages.map(value=>({x:value,y:value})),activeStage:values.activeDpiStage+1,
+        pollingRateHz:rate,batteryPercent:values.batteryPercent,charging:values.charging}};
+    // The source SET clears disabled table slots. Avoid modifying dormant data
+    // when this firmware returns nonzero values outside the enabled stage count.
+    if(!raw.slice(21+values.dpiStageCount*2,29).every(value=>value===0))delete state.dpi;
+    state.telemetry!.buttonAssignments=Array.from({length:7},(_,i)=>{
+      const record=ninjutsoButtonRecord(raw,identity.mousePid,i+1);return {id:i+1,type:record[0],data:[...record.slice(1)]};
+    });
+    this.macroCapabilities(state,macros,raw,identity.mousePid);
+    const snapshot:Snapshot={state,raw,macros,mousePid:identity.mousePid,endpointFirmware:identity.endpointFirmware,maximum};
+    this.check();
+    if(publish){
+      this.snapshot=structuredClone(snapshot);
+      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));
+    }
+    return snapshot;
+  }
+  connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{
+    if(!this.owned){
+      if(this.device.opened||OWNERS.has(this.device))throw new Error('Ninjutso device is already open or opening in another session.');
+      OWNERS.set(this.device,this.token);this.owned=true;await this.io(()=>{this.opening=this.device.open();return this.opening;});
+    }
+    return (await this.readSnapshot(true)).state;
+  });}
+  read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>(await this.readSnapshot(true)).state);}
+  private change(kind:'dpi'|'dpi-stage'|'active-stage'|'rate'|'motion-sync'|'lod'|'button-delay'|'angle-tune',value:number,consent?:{confirm:true},requestedStage?:number):Promise<DeviceRuntimeState> {
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Ninjutso write.'));
+    if(kind==='lod'?!Number.isFinite(value):!Number.isInteger(value))return Promise.reject(new Error('Invalid Ninjutso setting value.'));
+    const shown=this.snapshot;
+    if(!shown)return Promise.reject(new Error('Read the Ninjutso configuration before writing.'));
+    const targetStage=kind==='dpi'?shown.state.activeDpiStage?.current:kind==='dpi-stage'?requestedStage:undefined;
+    if(kind==='dpi'||kind==='dpi-stage'){
+      if(!shown.state.dpi||value<100||value>shown.maximum||value%50!==0)return Promise.reject(new Error('Ninjutso setting is outside the supported range.'));
+      if(!Number.isInteger(targetStage)||!shown.state.dpi.editableStages?.includes(targetStage!))return Promise.reject(new Error('Ninjutso DPI stage is not enabled.'));
+    }else if(kind==='angle-tune'){
+      if(!shown.state.angleTuning||value < -30||value > 30)return Promise.reject(new Error('Ninjutso angle tuning is unavailable or outside the supported range.'));
+    }else if(kind==='button-delay'){
+      if(!shown.state.settingGroups?.some(group=>group.id==='slamClick')||![0,1,2].includes(value))return Promise.reject(new Error('Ninjutso Slam-Click is unavailable in the displayed configuration.'));
+    }else if(kind==='lod'){
+      if(!shown.state.liftOffDistance?.options.includes(value))return Promise.reject(new Error('Ninjutso LOD setting is unavailable in the displayed configuration.'));
+    }else if(kind==='motion-sync'){
+      if(!shown.state.motionSync || ![0,1].includes(value))return Promise.reject(new Error('Ninjutso MotionSync is unavailable in the displayed configuration.'));
+    }else if(kind==='active-stage'){
+      if(!shown.state.activeDpiStage?.options.includes(value))return Promise.reject(new Error('Ninjutso DPI stage is not enabled.'));
+    }else if(!shown.state.pollingRate?.options.includes(value))return Promise.reject(new Error('Ninjutso setting is outside the supported range.'));
+    // Silent preflight/readback snapshots must not replace the displayed baseline.
+    const displayed=structuredClone(shown);
+    return this.enqueue(async()=>{
+      if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this edit was requested. Reconnect and read again before applying the change.');
+      const before=await this.readSnapshot(false);
+      if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
+      if((kind==='dpi'||kind==='dpi-stage')&&(!before.state.dpi||!before.state.dpi.editableStages?.includes(targetStage!)))throw new Error('Ninjutso DPI table cannot be edited.');
+      if(kind==='active-stage'&&!before.state.activeDpiStage?.options.includes(value))throw new Error('Ninjutso DPI stage is not enabled.');
+      const current=kind==='angle-tune'?before.state.angleTuning!.current:kind==='button-delay'?before.raw[34]:kind==='lod'?before.state.liftOffDistance!.current:kind==='motion-sync'?Number(before.state.motionSync!.current):kind==='rate'?before.state.pollingRate!.current:kind==='active-stage'?before.state.activeDpiStage!.current
+        :before.state.telemetry!.dpiStages![targetStage!-1].x;
+      if(current===value){
+        this.snapshot=structuredClone(before);
+        this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));
+        return before.state;
+      }
+      const expected=structuredClone(before),profile=before.state.telemetry!.activeProfile!;
+      let packet:{reportId:5;data:Uint8Array<ArrayBuffer>};
+      if(kind==='dpi'||kind==='dpi-stage'){
+        const stages=before.state.telemetry!.dpiStages!.map(stage=>stage.x),index=targetStage!-1;
+        stages[index]=value;packet=encodeNinjutsoV2DpiWrite(profile,stages,before.maximum);
+        const word=value/50-1;expected.raw[21+index*2]=word&255;expected.raw[22+index*2]=word>>8;
+      }else if(kind==='angle-tune'){
+        packet=encodeNinjutsoV2AngleWrite(profile,value);expected.raw[35]=value&255;
+      }else if(kind==='button-delay'){
+        packet=encodeNinjutsoV2ButtonDelayWrite(profile,value);expected.raw[34]=value;
+      }else if(kind==='lod'){
+        const rawLod=before.maximum===30000?NOMINAL_8K_LOD_MM.indexOf(value):value;
+        packet=encodeNinjutsoV2LodWrite(profile,rawLod,before.maximum===30000);expected.raw[31]=rawLod;
+      }else if(kind==='motion-sync'){
+        packet=encodeNinjutsoV2MotionSyncWrite(profile,value===1);expected.raw[32]=value;
+      }else if(kind==='active-stage'){
+        packet=encodeNinjutsoV2ActiveStageWrite(profile,value-1);expected.raw[29]=value-1;
+      }else {packet=encodeNinjutsoV2PollingWrite(profile,value);expected.raw[33]=[1000,2000,4000,8000].indexOf(value);}
+      await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();
+      // Official setters provide no response ACK. Success requires separate GETs.
+      const after=await this.readSnapshot(false);
+      if(!sameSnapshot(expected,after))throw new Error('Ninjutso write readback did not match. Reconnect to inspect the device.');
+      this.snapshot=structuredClone(after);
+      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));return after.state;
+    });
+  }
+  setDpi(value:number,consent?:{confirm:true}){return this.change('dpi',value,consent);}
+  setDpiStage(stage:number,value:number,consent?:{confirm:true}){return this.change('dpi-stage',value,consent,stage);}
+  setActiveDpiStage(stage:number,consent?:{confirm:true}){return this.change('active-stage',stage,consent);}
+  setPollingRate(value:number,consent?:{confirm:true}){return this.change('rate',value,consent);}
+  setLiftOffDistance(value:number,consent?:{confirm:true}){return this.change('lod',value,consent);}
+  setMotionSync(value:boolean,consent?:{confirm:true}){
+    if(typeof value!=='boolean')return Promise.reject(new Error('Ninjutso MotionSync requires a boolean.'));
+    return this.change('motion-sync',Number(value),consent);
+  }
+  setAngleTuning(value:number,consent?:{confirm:true}){return this.change('angle-tune',value,consent);}
+  setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}){
+    if(id!=='slamClick'||!values||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'level'))return Promise.reject(new Error('Invalid Ninjutso setting group.'));
+    return this.change('button-delay',values.level,consent);
+  }
+  private changeButton(button:number,actionId:string,record:Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Ninjutso button write.'));
+    const shown=this.snapshot,row=shown?.state.buttonActions?.buttons.find(row=>row.id===button);
+    if(!shown||!Number.isInteger(button)||!row?.options.includes(actionId)||actionId.startsWith('custom-'))return Promise.reject(new Error('This Ninjutso button action is unavailable.'));
+    const displayed=structuredClone(shown),desired=record.slice();
+    return this.enqueue(async()=>{
+      if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this edit was requested. Read again before writing.');
+      const before=await this.readSnapshot(false);
+      if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
+      const current=before.state.buttonActions?.buttons.find(row=>row.id===button);
+      if(!current?.options.includes(actionId))throw new Error('This Ninjutso button action is no longer available.');
+      const existing=ninjutsoButtonRecord(before.raw,before.mousePid,button);
+      // Reset records and explicit mouse records have the same meaning. Keep the
+      // stored representation when the user reselects the current fixed action.
+      const parameterized=actionId==='keyboard.combo'||actionId==='macro.binding';
+      if(parameterized?existing.every((value,i)=>value===desired[i]):current.current===actionId){
+        this.snapshot=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));return before.state;
+      }
+      const expected=structuredClone(before),offset=ninjutsoButtonOffset(before.mousePid);
+      expected.raw.set(desired,offset+(button-1)*4);
+      if(existing[0]===5||desired[0]===5){
+        if(!this.macroDirectoryKnown(before.raw,before.mousePid))throw new Error('Ninjutso macro reference directory is not established.');
+        updateNinjutsoMacroDirectory(expected.raw,before.mousePid);
+      }
+      if(!Array.from({length:7},(_,i)=>ninjutsoButtonCurrent(ninjutsoButtonRecord(expected.raw,expected.mousePid,i+1),i+1)).some(row=>row.current==='mouse.left'))throw new Error('Keep at least one Ninjutso left-click binding.');
+      const profile=before.state.telemetry!.activeProfile!;
+      const packets=encodeNinjutsoButtonWrites(profile,expected.raw.slice(offset,offset+28));
+      // NinjaForce setBtn sends the complete table, then restores the same active
+      // DPI stage. No automatic retry: a partial failure invalidates the session.
+      packets.push(encodeNinjutsoV2ActiveStageWrite(profile,before.raw[29]));
+      for(const packet of packets){await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();}
+      const after=await this.readSnapshot(false);
+      if(!sameSnapshot(expected,after))throw new Error('Ninjutso button readback did not match. Reconnect to inspect the device.');
+      this.snapshot=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));return after.state;
+    });
+  }
+  setButtonAction(button:number,actionId:string,consent?:{confirm:true}){
+    const action=NINJUTSO_BUTTON_ACTIONS.find(row=>row.id===actionId);
+    if(!action)return Promise.reject(new Error('Unsupported Ninjutso button action.'));
+    return this.changeButton(button,actionId,Uint8Array.from(action.record),consent);
+  }
+  setButtonMapping(button:number,action:number,consent?:{confirm:true}){
+    if(!Number.isInteger(action)||action<1||action>7)return Promise.reject(new Error('Unsupported Ninjutso mouse button action.'));
+    return this.setButtonAction(button,NINJUTSO_BUTTON_ACTIONS[action-1].id,consent);
+  }
+  setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}){
+    let record:Uint8Array<ArrayBuffer>;try{record=encodeNinjutsoKeyboard(binding);}catch(error){return Promise.reject(error);}
+    return this.changeButton(button,'keyboard.combo',record,consent);
+  }
+  setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}){
+    let record:Uint8Array<ArrayBuffer>;try{record=encodeNinjutsoMacroBinding(binding);}catch(error){return Promise.reject(error);}
+    if(!this.snapshot?.state.macros?.slots.some(slot=>slot.id===binding.slot&&slot.events?.length))return Promise.reject(new Error('Read a non-empty Ninjutso macro before binding it.'));
+    return this.changeButton(button,'macro.binding',record,consent);
+  }
+  private changeMacro(slot:number,events:DeviceMacroEvent[]|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Ninjutso macro write.'));
+    const shown=this.snapshot,current=shown?.state.macros?.slots.find(row=>row.id===slot),deleting=events===undefined;
+    if(!shown||!Number.isInteger(slot)||!current?.editable||(deleting&&current.deletable===false))return Promise.reject(new Error('This Ninjutso macro operation is unavailable.'));
+    let data:Uint8Array<ArrayBuffer>;
+    try{if(!deleting&&(!Array.isArray(events)||!events.length))throw new Error('Use Delete to remove a Ninjutso macro.');data=encodeNinjutsoMacroEvents(deleting?[]:events!);}catch(error){return Promise.reject(error);}
+    const displayed=structuredClone(shown),desired=data.slice();
+    return this.enqueue(async()=>{
+      if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this macro edit was requested. Read again before writing.');
+      const before=await this.readSnapshot(false);
+      if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings or macros changed. Read again before applying the change.');
+      const existing=before.macros.find(row=>row.id===slot)!;
+      const references=ninjutsoMacroReferences(before.raw,before.mousePid).bindings.filter(row=>row.binding.slot===slot);
+      if(existing.data?.length===desired.length&&existing.data.every((value,i)=>value===desired[i])&&(!deleting||references.length===0)){
+        this.snapshot=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));return before.state;
+      }
+      const expected=structuredClone(before),profile=before.state.telemetry!.activeProfile!;
+      expected.macros[slot-1]={id:slot,count:desired[0],data:[...desired]};
+      if(deleting&&references.length){
+        if(!this.macroDirectoryKnown(before.raw,before.mousePid))throw new Error('Ninjutso macro reference directory is not established.');
+        for(const row of references)expected.raw.fill(0,ninjutsoButtonOffset(before.mousePid)+(row.button-1)*4,ninjutsoButtonOffset(before.mousePid)+row.button*4);
+        updateNinjutsoMacroDirectory(expected.raw,before.mousePid);
+        if(!Array.from({length:7},(_,i)=>ninjutsoButtonCurrent(ninjutsoButtonRecord(expected.raw,expected.mousePid,i+1),i+1)).some(row=>row.current==='mouse.left'))throw new Error('Keep at least one Ninjutso left-click binding.');
+      }
+      for(const packet of encodeNinjutsoMacroWrites(this.match.format,profile,slot,desired)){
+        await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();
+      }
+      if(deleting&&references.length){
+        const offset=ninjutsoButtonOffset(before.mousePid),packets=encodeNinjutsoButtonWrites(profile,expected.raw.slice(offset,offset+28));
+        packets.push(encodeNinjutsoV2ActiveStageWrite(profile,before.raw[29]));
+        for(const packet of packets){await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();}
+      }
+      const after=await this.readSnapshot(false);
+      if(!sameSnapshot(expected,after))throw new Error('Ninjutso macro readback did not match. Reconnect to inspect the device.');
+      this.snapshot=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));return after.state;
+    });
+  }
+  setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}){
+    if(!Array.isArray(events))return Promise.reject(new Error('Ninjutso macro events must be an array.'));
+    return this.changeMacro(slot,events,consent);
+  }
+  deleteMacro(slot:number,consent?:{confirm:true}){return this.changeMacro(slot,undefined,consent);}
+  cancel(){this.fail(new Error('Ninjutso session cancelled.'));}
+  async disconnect(){this.cancel();await this.close();}
+}
+export function createNinjutsoSession(device:HidDevice,options:NinjutsoSessionOptions={}):MouseSession {
+  const match=matchNinjutsoAdapter(device),feature=device as FeatureDevice;
+  if(!match||!['open','close','sendFeatureReport','receiveFeatureReport'].every(key=>typeof feature[key as keyof FeatureDevice]==='function'))throw new Error('No matching Ninjutso Sora V2 configuration channel.');
+  return new NinjutsoSession(feature,match,{...options});
+}

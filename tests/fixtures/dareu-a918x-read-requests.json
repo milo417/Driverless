@@ -1,0 +1,11 @@
+{
+  "kind": "source-derived synthetic requests; no hardware capture",
+  "sourceComponent": "output/reviews/brand-parallel-20260912/pro/dareu/desktop-a918x/components/app/OemDrv.exe",
+  "sourceSha256": "134ece80de052b9f8afa6a4c504adcd80e077f1fa46aa6b7402bf7052b5c650e",
+  "sourceFunctionsVA": ["0x441170", "0x441720", "0x440890"],
+  "cases": [
+    {"name":"observed caller 0x4c, one byte","address":76,"length":1,"nativeFrame":[8,8,0,0,76,1,0,0,0,0,0,0,0,0,0,0,248]},
+    {"name":"observed caller 0x54, ten bytes","address":84,"length":10,"nativeFrame":[8,8,0,0,84,10,0,0,0,0,0,0,0,0,0,0,231]},
+    {"name":"synthetic big-endian boundary exercise","address":4660,"length":1,"nativeFrame":[8,8,0,18,52,1,0,0,0,0,0,0,0,0,0,0,254]}
+  ]
+}

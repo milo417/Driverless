@@ -1,0 +1,1087 @@
+{
+  "method": "Fields copied from independently parsed complete saved OEM definitions. No production code was used to generate expectations.",
+  "processed": {
+    "path": "docs/reverse-engineering/darmoshark-config-20260909-sources.json",
+    "sha256": "01fc5b4ad698d5104f8abb32d92a2b4a93e75dae2bce076cab29138a831c88f0"
+  },
+  "models": [
+    {
+      "productId": 1837,
+      "sourceName": "Darmoshark M3 pro",
+      "definitionName": "Darnoshark M3 pro",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": null,
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808493-product.json",
+          "sha256": "169646776bd1962efab6caf8d052aa305d0edcfeee46010d722773a0176c2e31",
+          "bytes": 916
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808493-definition.json",
+          "sha256": "d20f14f4cf5c08530d7100442fd4d5a09e12704b0bdef8c3f31eed0e310d146c",
+          "bytes": 2408
+        }
+      ]
+    },
+    {
+      "productId": 1852,
+      "sourceName": "Darmoshark M3XS PRO",
+      "definitionName": "Darnoshark M3XS Pro",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808508-product.json",
+          "sha256": "05663ca4c3e1e519e4223cf81e0bef0f3e78a350e3e3368e246be7a2040237fc",
+          "bytes": 626
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808508-definition.json",
+          "sha256": "b15ca1cadd09c61601cd538bd19164ba2e89b7e208729da4170ef1f848c81b4f",
+          "bytes": 2479
+        }
+      ]
+    },
+    {
+      "productId": 1846,
+      "sourceName": "Darmoshark M3XS",
+      "definitionName": "Darnoshark M3XS",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808502-product.json",
+          "sha256": "85fd1eed07907fb1bb3a03f1dbacd0c261556bb8e77c4f869a10104bb1f702d3",
+          "bytes": 622
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808502-definition.json",
+          "sha256": "452423e88c4774090fe8857890a6457924bfbe3fb598d6926ae7b4228eb38e25",
+          "bytes": 2475
+        }
+      ]
+    },
+    {
+      "productId": 1850,
+      "sourceName": "Darmoshark M3 Pro Max",
+      "definitionName": "Darnoshark M3 Pro Max",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808506-product.json",
+          "sha256": "3111600a5c60332a983b01376268345d517d5ba24b389094ef52551d26f77db3",
+          "bytes": 920
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808506-definition.json",
+          "sha256": "1525c173d993935ee57a94417bc4712953514c6c8c6db6b2bc758de1aab33369",
+          "bytes": 2590
+        }
+      ]
+    },
+    {
+      "productId": 1856,
+      "sourceName": "Darmoshark M3S MAX",
+      "definitionName": "Darnoshark M3S MAX",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808512-product.json",
+          "sha256": "91bed943d773cf9f1b630430dabc889f2d5fdc03edadea9f51cef822b62009ea",
+          "bytes": 625
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808512-definition.json",
+          "sha256": "7c175ce7ad87e149f1ba987752a82c16fcec1ac7bc90872f441034b38cd46f43",
+          "bytes": 2587
+        }
+      ]
+    },
+    {
+      "productId": 1854,
+      "sourceName": "Darmoshark M3 MICCRO PRO",
+      "definitionName": "Darnoshark M3 MICCRO PRO",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808510-product.json",
+          "sha256": "1e0d76e33cb27e05663c68728f9454c5f094f136e54f7739496169e0e1f5dadf",
+          "bytes": 631
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808510-definition.json",
+          "sha256": "f24cf2d6942e7b9344b9903eded9e1e297a2a0606a4dcc2df34d6e3794a2329d",
+          "bytes": 2592
+        }
+      ]
+    },
+    {
+      "productId": 1843,
+      "sourceName": "Darmoshark M2 MOUSE",
+      "definitionName": "Darnoshark M2 MOUSE",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808499-product.json",
+          "sha256": "7aaddf17922f1f42a6aba1e14defaeb7b7d34c9207183e2d57d2fb31b0e24931",
+          "bytes": 626
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808499-definition.json",
+          "sha256": "cdde63bff98ed2287508ecd703c48a92a581f6fa8fbdc24f13a3709186b9d5c1",
+          "bytes": 2626
+        }
+      ]
+    },
+    {
+      "productId": 1855,
+      "sourceName": "Darmoshark M2 PRO",
+      "definitionName": "Darnoshark M2 PRO",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808511-product.json",
+          "sha256": "4f7939f8e7a09197156b860780217dadba0f8ff0b8ff9fdab89e322becc9e89e",
+          "bytes": 624
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808511-definition.json",
+          "sha256": "85f69165266932fc236fce638ab07e9abe281856325c04c1f24330bea2610cd1",
+          "bytes": 2605
+        }
+      ]
+    },
+    {
+      "productId": 1853,
+      "sourceName": "Darmoshark M5 PRO",
+      "definitionName": "Darnoshark M5 PRO",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808509-product.json",
+          "sha256": "a7e6d8c062a65acdee4fe5e7f27dbae991076898213bab43f11c20f569dd21a0",
+          "bytes": 624
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808509-definition.json",
+          "sha256": "d0da173c069cff0a53b0595a44a871e3d03ca01fe672f395cda1a462a3853cc3",
+          "bytes": 2586
+        }
+      ]
+    },
+    {
+      "productId": 1865,
+      "sourceName": "Darmoshark M5 AIR",
+      "definitionName": "Darnoshark M5 AIR",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 6,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808521-product.json",
+          "sha256": "c94f0519ddfd78a1428d8acef0c9658caf79d50f8059a1c4f6ffb2cd127eeda0",
+          "bytes": 624
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808521-definition.json",
+          "sha256": "1afc70cf53e33720ef22b5feb4806c78989552bbc0ce1587206bebc6937f1b86",
+          "bytes": 2327
+        }
+      ]
+    },
+    {
+      "productId": 1847,
+      "sourceName": "Darmoshark M5",
+      "definitionName": "Darnoshark M5",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808503-product.json",
+          "sha256": "560fcd4aac0fdd7e818c5b7958906c4f733cf1fba8a0072d0fca4766eea13597",
+          "bytes": 620
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808503-definition.json",
+          "sha256": "bb1ba82a8bb66fcddce41206acc9c5b822aeb06a27e06c29b4cd7ed2b004716b",
+          "bytes": 2473
+        }
+      ]
+    },
+    {
+      "productId": 1826,
+      "sourceName": "Darmoshark M3S Pro",
+      "definitionName": "Darnoshark M3 Pro Max",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": null,
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808482-product.json",
+          "sha256": "7e995176df33d28710352cd768dead985444f675965c95e7b49dfe8308111d4c",
+          "bytes": 625
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808482-definition.json",
+          "sha256": "333d77d9fd814f62807f0590cbcdef44491d06f739d68aa5a4af2428662fd3ce",
+          "bytes": 2521
+        }
+      ]
+    },
+    {
+      "productId": 1860,
+      "sourceName": "Darmoshark N7",
+      "definitionName": "Darnoshark M7",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808516-product.json",
+          "sha256": "69aac414db1d0a99d606564dd4fd776b6648731f2bfc342cc76ac37ac1e31832",
+          "bytes": 620
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808516-definition.json",
+          "sha256": "f32c4ef9f0cc378be7fe41362146734ad1666eece98e275def84b08ac811f179",
+          "bytes": 2364
+        }
+      ]
+    },
+    {
+      "productId": 1861,
+      "sourceName": "Darmoshark N7 MAX",
+      "definitionName": "Darnoshark N7 MAX",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808517-product.json",
+          "sha256": "db99a5da4c3cfd5ef3414c62d4106a172f68bda0ac50f74be6af7900d0e911db",
+          "bytes": 624
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808517-definition.json",
+          "sha256": "86365f8fa743dd881d965fd6b1bf72d32ae75fe1e306ec83621b4299717ea0a6",
+          "bytes": 2368
+        }
+      ]
+    },
+    {
+      "productId": 1845,
+      "sourceName": "Darmoshark N5",
+      "definitionName": "Darnoshark N5",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        30000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808501-product.json",
+          "sha256": "eaeb28d7e8ce28184b95d97288f11219e8aee8dc19ecdaa4a64bce62daffd047",
+          "bytes": 620
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808501-definition.json",
+          "sha256": "71c55d484563dd7f1b9b03ee3090fe774d39ad11dc3650c6d059f99cc84a638e",
+          "bytes": 2364
+        }
+      ]
+    },
+    {
+      "productId": 1848,
+      "sourceName": "Darmoshark M3micro",
+      "definitionName": "Darnoshark N3micro",
+      "keys": [
+        {
+          "index": 0,
+          "custom": true
+        },
+        {
+          "index": 1,
+          "custom": true
+        },
+        {
+          "index": 2,
+          "custom": true
+        },
+        {
+          "index": 4,
+          "custom": true
+        },
+        {
+          "index": 3,
+          "custom": true
+        },
+        {
+          "index": 7,
+          "custom": true,
+          "name": "onRoller",
+          "title": "upScroll"
+        },
+        {
+          "index": 8,
+          "custom": true,
+          "name": "underRoller",
+          "title": "downScroll"
+        }
+      ],
+      "light": [
+        {
+          "value": 1,
+          "name": "soleLight"
+        },
+        {
+          "value": 2,
+          "name": "soleBreathe"
+        },
+        {
+          "value": 3,
+          "name": "fullColorCycle"
+        }
+      ],
+      "dpi": [
+        50,
+        26000
+      ],
+      "sources": [
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808504-product.json",
+          "sha256": "95f0262b631837a512fb5b0dfd7b9bfaa8bc9c3660705fbfa4c09fb6c659396f",
+          "bytes": 625
+        },
+        {
+          "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-420808504-definition.json",
+          "sha256": "0cbb308bc19c47df34fc978d40fde6aaac4df05dcf357a25f591d99512684418",
+          "bytes": 2478
+        }
+      ]
+    }
+  ]
+}

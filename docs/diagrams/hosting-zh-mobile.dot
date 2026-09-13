@@ -1,0 +1,11 @@
+digraph "网站与数据托管结构" {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.22", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#dadddb", fontcolor="#303433", fontname="PingFang SC", fontsize=16, margin="0.15,0.13", penwidth=1, width=3.5, height=0.95];
+  edge [color="#8a8c8d", fontcolor="#606563", fontname="PingFang SC", fontsize=16, penwidth=1, arrowsize=0.65];
+  browser [label="你的浏览器",pos="2.1,6.5!",pin=true];
+  worker [label="Cloudflare Worker\n网页与 API 转发",pos="2.1,5!",pin=true];
+  api [label="VPS\nNode.js API",pos="2.1,2.8!",pin=true];
+  postgres [label="PostgreSQL",pos="2.1,1.3!",pin=true];
+  browser -> worker -> api -> postgres [dir=both];
+  private [shape=plain,width=0,height=0,margin=0,label="私有连接\n服务认证",fontcolor="#606563",pos="3.04,3.9!",pin=true];
+}
