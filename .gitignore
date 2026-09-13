@@ -62,3 +62,7 @@ next-env.d.ts
 # Local browser snapshots and Python test caches
 /.playwright-cli/
 __pycache__/
+
+# Analysis artifacts and research output (large, local-only)
+/output/
+/research/
