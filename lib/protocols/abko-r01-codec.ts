@@ -121,14 +121,31 @@ function record3(a: number, b: number, c: number): Uint8Array {
   return Uint8Array.of(a, b, c, (0x55 - a - b - c) & 255);
 }
 
-function dpiBytes(value: number, min: number): Uint8Array {
-  abkoR01Integer(value, min, 26000, 'DPI');
+/**
+ * The canonical byte form of a DPI value, or null when the source encoder
+ * cannot represent it exactly. This is the single place that knows the rule.
+ *
+ * Both directions go through it, and neither duplicates it: the write path
+ * wraps this and throws, the read path compares a received record against it
+ * and leaves the record raw when it returns null. Decoding must never throw —
+ * one unrecognised record used to abort the whole configuration parse.
+ */
+function tryDpiBytes(value: number, min: number): Uint8Array | null {
+  if (!Number.isInteger(value) || value < min || value > 26000) return null;
   const scale = value >= 20000 ? 4 : value >= 10000 ? 2 : 1;
-  if (value % (50 * scale) !== 0) throw new AbkoR01Error('quantization', 'DPI is not exactly representable by the source encoder');
+  if (value % (50 * scale) !== 0) return null;
   const val = value / scale / 50 - 1;
   const high = val >>> 8;
   const extension = (high << 2) | (high << 6) | (scale === 4 ? 0x33 : scale === 2 ? 0x22 : 0);
   return record3(val & 255, val & 255, extension);
+}
+
+function dpiBytes(value: number, min: number): Uint8Array {
+  // Keeps reporting an out-of-range value as 'range' rather than 'quantization'.
+  abkoR01Integer(value, min, 26000, 'DPI');
+  const bytes = tryDpiBytes(value, min);
+  if (!bytes) throw new AbkoR01Error('quantization', 'DPI is not exactly representable by the source encoder');
+  return bytes;
 }
 
 export function abkoR01EncodeDpiRecord(value: number): Uint8Array {
@@ -144,15 +161,14 @@ export function abkoR01DecodeDpiRecord(input: AbkoR01Bytes) {
   const checksumValid = sum(raw) === 0x55;
   const sourceStoreDpi = sourceDpi(raw[0], raw[2]);
   const sourceExporterDpi = sourceDpi(raw[0] | (raw[1] << 8), raw[2]);
+  // Recognise a received record by rebuilding its canonical bytes and comparing.
+  // tryDpiBytes returns null instead of throwing, so a record this encoder
+  // cannot express stays raw and the rest of the configuration still parses.
+  // The read floor is 50; the write floor of 400 is deliberately not applied
+  // here, since the device may already hold a lower stored value.
   let canonicalDpi: number | null = null;
-  // Recognize received records without invoking write validation. Within the
-  // supported ranges the scaled value fits one byte: canonical records repeat
-  // that byte and use the range's exact scale extension. Keep others raw.
-  const scale = sourceStoreDpi >= 20000 ? 4 : sourceStoreDpi >= 10000 ? 2 : 1;
-  const extension = scale === 4 ? 0x33 : scale === 2 ? 0x22 : 0;
-  if (checksumValid && sourceStoreDpi >= 50 && sourceStoreDpi <= 26000
-    && sourceStoreDpi % (50 * scale) === 0
-    && raw[0] === raw[1] && raw[2] === extension) {
+  const expected = tryDpiBytes(sourceStoreDpi, 50);
+  if (checksumValid && expected && expected.every((value, i) => value === raw[i])) {
     canonicalDpi = sourceStoreDpi;
   }
   return { raw, checksumValid, sourceStoreDpi, sourceExporterDpi, canonicalDpi };
