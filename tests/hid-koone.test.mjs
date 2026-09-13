@@ -499,15 +499,55 @@ test('out-of-range values in any existing DPI stage cannot unlock whole-table wr
   }
 });
 
-test('performance queries reject wrong page, index, value, size, and status before publishing state',async()=>{
-  for(const fault of ['page','index','value','size','status']){
+test('performance queries reject wrong page, index, size, and status before publishing state',async()=>{
+  for(const fault of ['page','index','size','status']){
     const d=new Receiver();d.productId=0x006a;d.alterReply=(reply,q)=>{
       if(q[5]!==0x88)return reply;
-      if(fault==='page')reply[4]^=1;else if(fault==='index')reply[6]=0;else if(fault==='value')reply[7]=9;else if(fault==='size')reply.pop();else reply[0]=0xa2;
+      if(fault==='page')reply[4]^=1;else if(fault==='index')reply[6]=0;else if(fault==='size')reply.pop();else reply[0]=0xa2;
       return reply;
     };
     const s=create(d);try{await assert.rejects(s.connect(),/performance/);assert.equal(d.sends.filter(q=>q[5]<128).length,0);}finally{await s.disconnect();}
   }
+});
+
+// Valid replies with unfamiliar setting values must not discard the whole device.
+for(const [field,kind,payload,setter,value] of [
+  ['debounce','debounce',[1,9],'setDebounce',4],
+  ['lod','liftOffDistance',[1,3],'setLiftOffDistance',1],
+  ['motionSync','motionSync',[1,2],'setMotionSync',true],
+  ['angleSnap','angleSnapping',[1,2],'setAngleSnapping',true],
+  ['angleTune','angleTuning',[1,31],'setAngleTuning',0],
+  ['angleTune','angleTuning',[1,225],'setAngleTuning',0],
+  ['sleep','sleepTimeout',[1,0,59],'setSleepTimeout',5],
+])test(`FIX-05 wired unknown ${field} ${payload.join(',')} preserves the snapshot and raw value`,async()=>{
+  const d=new Receiver();d.productId=0x006a;d.data[field]=payload;const s=create(d);
+  try {
+    const state=await s.connect();
+    assert.equal(state[kind],undefined);assert.equal(state.dpi.current,1600);assert.equal(state.pollingRate.current,1000);
+    assert.equal(state.writeMode,'experimental-device');assert.equal(d.opened,true);
+    if(kind!=='debounce')assert.equal(state.debounce.current,5);
+    if(kind!=='motionSync')assert.equal(state.motionSync.current,false);
+    if(kind==='sleepTimeout')assert.equal(state.telemetry.sleepTimeoutSeconds,59);
+    assert.deepEqual(state.telemetry.koonePerformanceReads[kind],{status:0xa1,declaredLength:payload.length,payload});
+    assert.ok(state.featureIssues.some(issue=>issue.message.includes(kind)&&issue.message.includes(payload.join(','))));
+    const sends=d.sends.length;await assert.rejects(s[setter](value,{confirm:true}),/unavailable/);
+    assert.equal(d.sends.length,sends);assert.ok(d.sends.every(q=>q[5]>=128));
+    if(kind==='debounce') {
+      const after=await s.setMotionSync(true,{confirm:true});
+      assert.equal(after.motionSync.current,true);assert.equal(after.debounce,undefined);
+      assert.deepEqual(after.telemetry.koonePerformanceReads.debounce.payload,payload);
+      assert.equal(d.sends.filter(q=>q[5]<128).length,1);
+    }
+  }finally{await s.disconnect();}
+});
+
+test('FIX-05 wired changes to an unknown raw value stop unrelated edits before SET',async()=>{
+  const d=new Receiver();d.productId=0x006a;d.data.debounce=[1,9];const s=create(d);
+  try {
+    await s.connect();d.data.debounce=[1,10];
+    await assert.rejects(s.setDpi(1700,{confirm:true}),/settings changed/);
+    assert.ok(d.sends.every(q=>q[5]>=128));
+  }finally{await s.disconnect();}
 });
 
 test('performance write ACK mismatch or unrelated-setting drift stops after one write',async()=>{
@@ -572,8 +612,8 @@ test('angle encoding handles negative values, and unchanged false/zero settings 
   }finally{await s.disconnect();}
 });
 
-test('extended value and length violations cannot publish writable settings',async()=>{
-  for(const [field,payload] of [['motionSync',[1,2]],['angleSnap',[1,2]],['angleTune',[1,31]],['angleTune',[1,225]],['sleep',[1,0,59]],['sleep',[1,1]],['sleep',[0,1,44]]]){
+test('extended length and profile violations cannot publish writable settings',async()=>{
+  for(const [field,payload] of [['sleep',[1,1]],['sleep',[0,1,44]]]){
     const d=new Receiver();d.productId=0x006a;d.data[field]=payload;const s=create(d);try{
       await assert.rejects(s.connect(),/performance/);assert.equal(d.sends.filter(q=>q[5]<128).length,0);
     }finally{await s.disconnect();}
