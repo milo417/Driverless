@@ -145,9 +145,15 @@ export function abkoR01DecodeDpiRecord(input: AbkoR01Bytes) {
   const sourceStoreDpi = sourceDpi(raw[0], raw[2]);
   const sourceExporterDpi = sourceDpi(raw[0] | (raw[1] << 8), raw[2]);
   let canonicalDpi: number | null = null;
-  if (checksumValid && sourceStoreDpi >= 50 && sourceStoreDpi <= 26000) {
-    const expected = dpiBytes(sourceStoreDpi, 50);
-    if (expected.every((value, i) => value === raw[i])) canonicalDpi = sourceStoreDpi;
+  // Recognize received records without invoking write validation. Within the
+  // supported ranges the scaled value fits one byte: canonical records repeat
+  // that byte and use the range's exact scale extension. Keep others raw.
+  const scale = sourceStoreDpi >= 20000 ? 4 : sourceStoreDpi >= 10000 ? 2 : 1;
+  const extension = scale === 4 ? 0x33 : scale === 2 ? 0x22 : 0;
+  if (checksumValid && sourceStoreDpi >= 50 && sourceStoreDpi <= 26000
+    && sourceStoreDpi % (50 * scale) === 0
+    && raw[0] === raw[1] && raw[2] === extension) {
+    canonicalDpi = sourceStoreDpi;
   }
   return { raw, checksumValid, sourceStoreDpi, sourceExporterDpi, canonicalDpi };
 }
