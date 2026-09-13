@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "2cc852e98ffec14f2961486dc33f52bae9d5a93ea57b8f7169ab8b75953f9f97",
+  "inputDigest": "dd3875eed8d82c86384aead4d4119f0548100330e64eb7fddbf65092007d27f7",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1542,7 +1542,7 @@
     },
     {
       "path": "lib/protocols/adapter-metadata.ts",
-      "sha256": "7bd94cf02877d825ee1197af353946b6367ad621a68a336e35f15b33395a33c5"
+      "sha256": "bd9403320621696f49d288171ffbab4a86dbb168173f649095f2a989e276537b"
     },
     {
       "path": "lib/protocols/asus-candidates.ts",

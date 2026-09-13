@@ -1,8 +1,13 @@
 export const GWOLVES_REPORT_ID = 8;
 export const GWOLVES_PACKET_BYTES = 16;
 export const GWOLVES_PROFILE_BYTES = 44;
-export const GWOLVES_DPI_LIMITS = {min:50, max:26000, step:50} as const;
+// Single-model limit: b49278c4f180.json in .mouselab-local/official-web-full-20260909/gwolves/
+// lists DPIMax=32000 for HTXU 33e4:5618, MID=05, UIFolder=JM_056_3950.
+// This adapter matches that wired model only; revisit the limit before adding MID=07 / PID=5619.
+export const GWOLVES_DPI_LIMITS = {min:50, max:32000, step:50} as const;
 export const GWOLVES_RATES = [125,250,500,1000,2000,4000,8000] as const;
+// HTXU 5618 uses XVI=0: bc0525c09f6f.js in the same source directory, function lt,
+// anchor "case 2e3:t={value:16". XVI=1 uses a different table and is not covered here.
 const RATE_CODES = [8,4,2,1,16,32,64] as const;
 export interface GWolvesProfile {
   bytes:Uint8Array; activeStage:number; stages:{x:number; y:number}[]; pollingRateHz:number;
@@ -41,7 +46,7 @@ function scalar(bytes:Uint8Array,offset:number):number {
   return bytes[offset];
 }
 export function validGWolvesDpi(value:number):boolean {
-  return Number.isInteger(value) && value >= 50 && value <= 26000 && value % 50 === 0;
+  return Number.isInteger(value) && value >= GWOLVES_DPI_LIMITS.min && value <= GWOLVES_DPI_LIMITS.max && value % GWOLVES_DPI_LIMITS.step === 0;
 }
 export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
   if (!(bytes instanceof Uint8Array) || bytes.length !== GWOLVES_PROFILE_BYTES) throw new Error('Invalid G-Wolves profile length.');
@@ -62,7 +67,7 @@ export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
   return {bytes:Uint8Array.from(bytes), activeStage, stages, pollingRateHz:GWOLVES_RATES[rateIndex]};
 }
 export function encodeGWolvesDpi(profile:GWolvesProfile,value:number,stage?:number):{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array} {
-  if (!validGWolvesDpi(value)) throw new Error('G-Wolves DPI must be 50–26000 in steps of 50.');
+  if (!validGWolvesDpi(value)) throw new Error(`G-Wolves DPI must be ${GWOLVES_DPI_LIMITS.min}–${GWOLVES_DPI_LIMITS.max} in steps of ${GWOLVES_DPI_LIMITS.step}.`);
   // The official per-record writer addresses any stored stage. Public stage
   // numbers are one-based; neither this edit nor its checksum changes selection.
   const current = decodeGWolvesProfile(profile.bytes);
