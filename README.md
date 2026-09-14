@@ -131,7 +131,7 @@ npm run verify
 
 统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。最新记录见 [验证记录](docs/verification.md)。
 
-前端发布命令为 `npm run deploy:edge`；后端保留 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，需要你自己的部署凭据。本轮没有连接生产数据库或验证这些凭据。独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录；Dockerfile 包含锁定的 API 依赖与目录文件，但本轮未构建 Docker 镜像。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
+前端发布命令为 `npm run deploy:edge`；后端使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，需配置部署凭据。API 打包会检查完整模块导入，VPS 发布会导入公开目录、执行迁移并检查健康状态，失败时恢复上一版程序链接。发布前应验证数据库备份；2026-09-14 的发布准备已完成私有 R2 备份校验和独立 PostgreSQL 数据库集成测试。独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录；Dockerfile 包含锁定的 API 依赖与目录文件，本次未验证 Docker 镜像。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
 
 ## 主要文件
 
