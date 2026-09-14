@@ -114,7 +114,10 @@ test('KO-ONE catalog preserves exact admission while describing newly connected 
       assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature,connection}).length,1);
     }
     const description=adapterFunctions(adapter,true);
-    assert.match(description,/1\.7\.1\.14 \(marker 006A\), profile 1/);
+    // Gated on the model marker, not a firmware version: see the KOONE_MODEL_ID
+    // comment in koone-session.ts. The copy must not re-introduce a version pin.
+    assert.match(description,/the 006A model marker and profile 1/);
+    assert.doesNotMatch(description,/firmware 1\.7\.1\.14/);
     assert.match(description,/active stage/);
     assert.match(description,/performance, power, colors, five-button actions, keyboard shortcuts and three device-macro slots/);
     assert.match(description,/all-profile references/);
