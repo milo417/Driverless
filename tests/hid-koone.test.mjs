@@ -1421,3 +1421,40 @@ test('integration: newer firmware, sensor 1 and an unknown wired setting hold to
     assert.equal(d.sends.length,sends);
   } finally { await s.disconnect(); }
 });
+
+// Reported from hardware: a DPI write landed on the device, but the readback that
+// follows it aborted with "KO-ONE macro response identity mismatch." and the page
+// told the user the write had not completed and the device may have changed.
+// Reconnecting cleared it. The device value was correct the whole time.
+//
+// readMacroOperation reads inside a bounded retry loop and tolerates every other
+// shape it can meet: a non-0xa1 status returns the record, 0xa0 waits and retries.
+// Only a reply whose header does not match the request threw, and a frame that
+// does not match the request is precisely the one that is not our answer. It has
+// to be drained like any other stale frame, not treated as a fault.
+test('a stale frame in the report stream is drained, not turned into a failed write',async()=>{
+  const d=macroReceiver();
+  let strayed=false;
+  const real=d.receiveFeatureReport.bind(d);
+  d.receiveFeatureReport=async id=>{
+    const q=d.sends.at(-1);
+    // One foreign frame, once, on the first macro read: right size, wrong request.
+    if(!strayed&&q?.[4]===4){
+      strayed=true;
+      const frame=Array(64).fill(0);
+      frame.splice(0,6,0xa1,0,2,8,1,128);   // another operation's reply, still in the buffer
+      return new DataView(Uint8Array.from(frame).buffer);
+    }
+    return real(id);
+  };
+  const s=create(d);
+  try {
+    const state=await s.connect();
+    assert.equal(strayed,true,'the stray frame was never delivered');
+    // The session survives and still reports the device correctly.
+    assert.equal(state.dpi.current,1600);
+    assert.equal(state.writeMode,'experimental-device');
+    // Draining costs at most the macro slot it happened on; it never fails the read.
+    assert.ok(state.telemetry.kooneMacroStore);
+  } finally { await s.disconnect(); }
+});
