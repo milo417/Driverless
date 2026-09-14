@@ -46,13 +46,22 @@ test('only reviewed read ranges accepted; strict framing/checksum/status reject 
  const write=c.encodeGWolvesDpi(c.decodeGWolvesProfile(profile()),1650).frame;const wrong=Uint8Array.from(write);wrong[5]++;crc(wrong);assert.deepEqual([...c.decodeGWolvesReply(new DataView(wrong.buffer),write)],[]);
 });
 test('profile scalar/stage validation never falls back to800 DPI or1000 Hz',()=>{
- for(const mutate of [p=>p[1]^=1,p=>scalar(p,0,3),p=>scalar(p,2,0),p=>scalar(p,2,8),p=>scalar(p,4,3),p=>p[15]^=1,p=>{p[14]=1;p[15]=(85-p[12]-p[13]-1)&255;},p=>stage(p,0,30000)]){const p=profile();mutate(p);assert.throws(()=>c.decodeGWolvesProfile(p));}
+ for(const mutate of [p=>p[1]^=1,p=>scalar(p,0,3),p=>scalar(p,2,0),p=>scalar(p,2,8),p=>scalar(p,4,3),p=>p[15]^=1,p=>{p[14]=1;p[15]=(85-p[12]-p[13]-1)&255;},p=>stage(p,0,32050),p=>stage(p,1,800,32050)]){const p=profile();mutate(p);assert.throws(()=>c.decodeGWolvesProfile(p));}
  const parsed=c.decodeGWolvesProfile(profile());assert.deepEqual(parsed.stages[1],{x:800,y:850});assert.deepEqual(parsed.stages[2],{x:12850,y:26000});assert.equal(parsed.activeStage,0);
+});
+test('HTXU MID05 profiles decode 30000 and 32000 DPI in active and inactive stages',()=>{
+ for(const selected of [0,1]){
+  const bytes=profile();stage(bytes,selected,30000,32000);const original=bytes.slice();
+  const parsed=c.decodeGWolvesProfile(bytes);
+  assert.deepEqual(parsed.stages[selected],{x:30000,y:32000});assert.equal(parsed.activeStage,0);
+  if(selected!==0)assert.deepEqual(parsed.stages[0],{x:1600,y:1600});
+  assert.deepEqual(parsed.bytes,original);assert.deepEqual(bytes,original);
+ }
 });
 test('DPI high bits and all seven rate codes preserve every unrelated byte',()=>{
  const parsed=c.decodeGWolvesProfile(profile());
- for(const value of [50,12800,12850,25600,26000]){const e=c.encodeGWolvesDpi(parsed,value);assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].x,value);assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].y,value);}
- for(const value of [0,51,26050,NaN,1.5])assert.throws(()=>c.encodeGWolvesDpi(parsed,value));
+ for(const value of [50,12800,12850,25600,26000,26050,30000,32000]){const e=c.encodeGWolvesDpi(parsed,value);assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].x,value);assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].y,value);}
+ for(const value of [0,51,32050,NaN,1.5])assert.throws(()=>c.encodeGWolvesDpi(parsed,value));
  for(const [rate,code]of [[125,8],[250,4],[500,2],[1000,1],[2000,16],[4000,32],[8000,64]]){const e=c.encodeGWolvesPolling(parsed,rate);assert.equal(e.expected[0],code);assert.equal(e.expected[1],(85-code)&255);assert.equal(c.decodeGWolvesProfile(e.expected).pollingRateHz,rate);assert.deepEqual(e.expected.slice(2),parsed.bytes.slice(2));}
  assert.throws(()=>c.encodeGWolvesPolling(parsed,3000));
 });
@@ -77,6 +86,19 @@ test('DPI transaction targets actual active stage, confirms full snapshot, publi
  const d=new Device();scalar(d.bytes,4,1);const original=Uint8Array.from(d.bytes);const s=session(d);let published=0;s.addEventListener('statechange',()=>published++);await s.connect();
  const state=await s.setDpi(26000,{confirm:true});assert.equal(published,2);assert.equal(state.dpi.current,26000);assert.equal(state.telemetry.dpiY,26000);assert.equal(writes(d).length,1);assert.equal(writes(d)[0][3],16);
  for(let i=0;i<44;i++)if(i<16||i>19)assert.equal(d.bytes[i],original[i]);assert.equal(d.sends.length,31);await s.disconnect();
+});
+test('HTXU MID05 connects with a high inactive stage, writes 32000 and rejects 32050 before sending',async()=>{
+ const d=new Device();stage(d.bytes,1,30000,32000);const original=d.bytes.slice(),s=session(d);
+ try{
+  const connected=await s.connect();assert.equal(connected.dpi.current,1600);assert.equal(connected.dpi.max,32000);
+  assert.deepEqual(connected.telemetry.dpiStages[1],{x:30000,y:32000});assert.equal(writes(d).length,0);
+  const updated=await s.setDpi(32000,{confirm:true});assert.equal(updated.dpi.current,32000);assert.equal(updated.telemetry.dpiY,32000);assert.equal(writes(d).length,1);
+  for(let i=0;i<44;i++)if(i<12||i>15)assert.equal(d.bytes[i],original[i]);
+  const sent=d.sends.length;
+  await assert.rejects(s.setDpi(32050,{confirm:true}),/Unsupported/);
+  await assert.rejects(s.setDpiStage(2,32050,{confirm:true}),/Unsupported/);
+  assert.equal(d.sends.length,sent);assert.equal(d.opened,true);
+ }finally{await s.disconnect();}
 });
 test('shared controls can edit inactive stages and retain actual active DPI, stage count and unrelated bytes',async()=>{
  const d=new Device(),s=session(d);let state=await s.connect();
