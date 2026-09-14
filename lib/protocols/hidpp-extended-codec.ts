@@ -16,8 +16,18 @@ export interface ExtendedDpiSnapshot {
   parameters:ExtendedDpiParameters;
 }
 
+const hex = (data:Uint8Array) => [...data].map(byte => byte.toString(16).padStart(2,'0')).join(' ');
 export function decodeExtendedCapabilities(data:Uint8Array, sensor = 0):ExtendedDpiCapabilities {
-  if (data.length < 3 || data[0] !== sensor || data[1] > 4 || data[2] & 0xf0) throw new Error('Invalid extended DPI capabilities.');
+  // Name the byte that failed. Without it a field report of this error carries no
+  // information at all, and the reply is the only evidence a user can supply.
+  // Vendor contract, Fn1: byte0 echoes the sensor, byte1 is the LOD option count,
+  // byte2 is a flag field in which G HUB defines bits 0-3 only.
+  const reason = data.length < 3 ? `reply is ${data.length} bytes, expected at least 3`
+    : data[0] !== sensor ? `sensor echo is ${data[0]}, expected ${sensor}`
+    : data[1] > 4 ? `LOD option count is ${data[1]}, above the 4 this build reads`
+    : data[2] & 0xf0 ? `flags 0x${data[2].toString(16).padStart(2,'0')} set undefined bits 0x${(data[2] & 0xf0).toString(16).padStart(2,'0')}; the vendor contract defines bits 0-3 only`
+    : '';
+  if (reason) throw new Error(`Invalid extended DPI capabilities: ${reason}. Reply bytes: ${hex(data)}`);
   return {lodCount:data[1], flags:data[2], independentY:!!(data[2] & 1), lod:!!(data[2] & 2)};
 }
 
