@@ -1,52 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="499" viewBox="0.00 0.00 238.00 371.00" role="img" aria-labelledby="hosting-zh-mobile-title hosting-zh-mobile-desc" preserveAspectRatio="xMidYMid meet">
-<title id="hosting-zh-mobile-title">网站与数据</title><desc id="hosting-zh-mobile-desc">浏览器访问网站页面和目录。网站服务器保存提交的设备资料，并保留私有备份。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 353.16)">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="322" viewBox="0.00 0.00 411.00 414.00" role="img" aria-labelledby="hosting-zh-mobile-title hosting-zh-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="hosting-zh-mobile-title">网站与数据</title><desc id="hosting-zh-mobile-desc">浏览器连接 Cloudflare，页面由欧洲 VPS 渲染。VPS API 访问 PostgreSQL，数据库备份保存在私有 R2。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 399.81)">
 <title>G</title>
-<polygon fill="white" stroke="none" points="-18,18 -18,-353.16 219.6,-353.16 219.6,18 -18,18" />
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-399.81 396.31,-399.81 396.31,14.4 -14.4,14.4" />
 
 <g id="node1" class="node">
-<title>n0</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-335.16C189.6,-335.16 12,-335.16 12,-335.16 6,-335.16 0,-329.16 0,-323.16 0,-323.16 0,-278.76 0,-278.76 0,-272.76 6,-266.76 12,-266.76 12,-266.76 189.6,-266.76 189.6,-266.76 195.6,-266.76 201.6,-272.76 201.6,-278.76 201.6,-278.76 201.6,-323.16 201.6,-323.16 201.6,-329.16 195.6,-335.16 189.6,-335.16" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-296.98" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">你的浏览器</text>
+<title>browser</title>
+<path fill="white" stroke="#d9dde2" d="M256.52,-385.41C256.52,-385.41 122.12,-385.41 122.12,-385.41 116.12,-385.41 110.12,-379.41 110.12,-373.41 110.12,-373.41 110.12,-338.37 110.12,-338.37 110.12,-332.37 116.12,-326.37 122.12,-326.37 122.12,-326.37 256.52,-326.37 256.52,-326.37 262.52,-326.37 268.52,-332.37 268.52,-338.37 268.52,-338.37 268.52,-373.41 268.52,-373.41 268.52,-379.41 262.52,-385.41 256.52,-385.41" />
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-352.32" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">你的浏览器</text>
 </g>
 
 <g id="node2" class="node">
-<title>n1</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-246.24C189.6,-246.24 12,-246.24 12,-246.24 6,-246.24 0,-240.24 0,-234.24 0,-234.24 0,-189.84 0,-189.84 0,-183.84 6,-177.84 12,-177.84 12,-177.84 189.6,-177.84 189.6,-177.84 195.6,-177.84 201.6,-183.84 201.6,-189.84 201.6,-189.84 201.6,-234.24 201.6,-234.24 201.6,-240.24 195.6,-246.24 189.6,-246.24" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-208.06" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">网站页面与目录</text>
+<title>cloudflare</title>
+<path fill="white" stroke="#d9dde2" d="M256.52,-291.93C256.52,-291.93 122.12,-291.93 122.12,-291.93 116.12,-291.93 110.12,-285.93 110.12,-279.93 110.12,-279.93 110.12,-244.65 110.12,-244.65 110.12,-238.65 116.12,-232.65 122.12,-232.65 122.12,-232.65 256.52,-232.65 256.52,-232.65 262.52,-232.65 268.52,-238.65 268.52,-244.65 268.52,-244.65 268.52,-279.93 268.52,-279.93 268.52,-285.93 262.52,-291.93 256.52,-291.93" />
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-268.09" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">Cloudflare</text>
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-249.34" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">静态资源与网关</text>
 </g>
 
 <g id="edge1" class="edge">
-<title>n0-&gt;n1</title>
-<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-257.76C100.8,-256.95 100.8,-256.14 100.8,-255.33" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-257.51 100.8,-264.51 103.25,-257.51 98.35,-257.51" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-255.54 100.8,-248.54 98.35,-255.54 103.25,-255.54" />
+<title>browser-&gt;cloudflare</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M189.32,-326.02C189.32,-317.83 189.32,-308.84 189.32,-300.26" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="191.59,-300.52 189.32,-294.02 187.04,-300.52 191.59,-300.52" />
 </g>
 
 <g id="node3" class="node">
-<title>n2</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-157.32C189.6,-157.32 12,-157.32 12,-157.32 6,-157.32 0,-151.32 0,-145.32 0,-145.32 0,-100.92 0,-100.92 0,-94.92 6,-88.92 12,-88.92 12,-88.92 189.6,-88.92 189.6,-88.92 195.6,-88.92 201.6,-94.92 201.6,-100.92 201.6,-100.92 201.6,-145.32 201.6,-145.32 201.6,-151.32 195.6,-157.32 189.6,-157.32" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-119.14" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">网站服务器</text>
+<title>ingress</title>
+<path fill="white" stroke="#d9dde2" d="M191.72,-183.93C191.72,-183.93 57.32,-183.93 57.32,-183.93 51.31,-183.93 45.31,-177.93 45.31,-171.93 45.31,-171.93 45.31,-136.65 45.31,-136.65 45.31,-130.65 51.31,-124.65 57.31,-124.65 57.31,-124.65 191.72,-124.65 191.72,-124.65 197.72,-124.65 203.72,-130.65 203.72,-136.65 203.72,-136.65 203.72,-171.93 203.72,-171.93 203.72,-177.93 197.72,-183.93 191.72,-183.93" />
+<text xml:space="preserve" text-anchor="middle" x="124.52" y="-160.09" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">VPS API 入口</text>
+<text xml:space="preserve" text-anchor="middle" x="124.52" y="-136.84" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">127.0.0.1:3000</text>
 </g>
 
 <g id="edge2" class="edge">
-<title>n1-&gt;n2</title>
-<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-168.84C100.8,-168.03 100.8,-167.22 100.8,-166.41" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-168.59 100.8,-175.59 103.25,-168.59 98.35,-168.59" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-166.62 100.8,-159.62 98.35,-166.62 103.25,-166.62" />
+<title>cloudflare-&gt;ingress</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M171.26,-232.21C163.61,-219.45 154.62,-204.46 146.58,-191.06" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="148.7,-190.17 143.4,-185.77 144.8,-192.51 148.7,-190.17" />
+</g>
+
+<g id="node6" class="node">
+<title>r2</title>
+<path fill="white" stroke="#d9dde2" d="M369.91,-63.78C369.91,-63.78 282.31,-63.78 282.31,-63.78 276.31,-63.78 270.31,-57.78 270.31,-51.78 270.31,-51.78 270.31,-12 270.31,-12 270.31,-6 276.31,0 282.31,0 282.31,0 369.91,0 369.91,0 375.91,0 381.91,-6 381.91,-12 381.91,-12 381.91,-51.78 381.91,-51.78 381.91,-57.78 375.91,-63.78 369.91,-63.78" />
+<text xml:space="preserve" text-anchor="middle" x="326.11" y="-39.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">私有 R2</text>
+<text xml:space="preserve" text-anchor="middle" x="326.11" y="-16.69" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">数据库备份</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>cloudflare-&gt;r2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M207.2,-232.17C231.67,-190.95 275.64,-116.9 302.71,-71.31" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="304.61,-72.56 305.98,-65.81 300.7,-70.23 304.61,-72.56" />
 </g>
 
 <g id="node4" class="node">
-<title>n3</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-68.4C189.6,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 189.6,0 189.6,0 195.6,0 201.6,-6 201.6,-12 201.6,-12 201.6,-56.4 201.6,-56.4 201.6,-62.4 195.6,-68.4 189.6,-68.4" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-30.22" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">设备资料与备份</text>
+<title>postgres</title>
+<path fill="white" stroke="#d9dde2" d="M93.03,-61.41C93.03,-61.41 12,-61.41 12,-61.41 6,-61.41 0,-55.41 0,-49.41 0,-49.41 0,-14.37 0,-14.37 0,-8.37 6,-2.37 12,-2.37 12,-2.37 93.03,-2.37 93.03,-2.37 99.03,-2.37 105.03,-8.37 105.03,-14.37 105.03,-14.37 105.03,-49.41 105.03,-49.41 105.03,-55.41 99.03,-61.41 93.03,-61.41" />
+<text xml:space="preserve" text-anchor="middle" x="52.52" y="-26.07" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">PostgreSQL</text>
 </g>
 
 <g id="edge3" class="edge">
-<title>n2-&gt;n3</title>
-<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-79.92C100.8,-79.11 100.8,-78.3 100.8,-77.49" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-79.67 100.8,-86.67 103.25,-79.67 98.35,-79.67" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-77.7 100.8,-70.7 98.35,-77.7 103.25,-77.7" />
+<title>ingress-&gt;postgres</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M106.9,-124.35C96.98,-107.48 84.51,-86.28 74.01,-68.43" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="76.12,-67.54 70.87,-63.09 72.2,-69.84 76.12,-67.54" />
+</g>
+
+<g id="node5" class="node">
+<title>website</title>
+<path fill="white" stroke="#d9dde2" d="M233.12,-61.53C233.12,-61.53 145.52,-61.53 145.52,-61.53 139.52,-61.53 133.52,-55.53 133.52,-49.53 133.52,-49.53 133.52,-14.25 133.52,-14.25 133.52,-8.25 139.52,-2.25 145.52,-2.25 145.52,-2.25 233.12,-2.25 233.12,-2.25 239.12,-2.25 245.12,-8.25 245.12,-14.25 245.12,-14.25 245.12,-49.53 245.12,-49.53 245.12,-55.53 239.12,-61.53 233.12,-61.53" />
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-37.69" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">网站 SSR</text>
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-14.44" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" fill="#30363d">:3001</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>ingress-&gt;website</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M140.37,-124.35C149.23,-107.6 160.36,-86.59 169.76,-68.83" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="171.52,-70.36 172.55,-63.55 167.5,-68.23 171.52,-70.36" />
 </g>
 </g>
 </svg>

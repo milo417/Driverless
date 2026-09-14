@@ -4,7 +4,7 @@
 
 Driverless 是完全免费的公益项目，浏览、连接、使用已开放的功能与贡献设备资料均不收费。
 
-**当前代码：2026-09-14 更新。** PR #15、#16 已合并；支持页面、使用文档与图示已同步当前功能。线上 [driverless.click](https://driverless.click) 暂时保留原版前端，新首页仅在本地预览。部署与回退见 [DEPLOY.md](DEPLOY.md)。
+**当前代码：2026-09-14 更新。** PR #15、#16 已合并；支持页面、使用文档与图示已同步当前功能。生产网站由欧洲 VPS 渲染，Cloudflare 作为 HTTPS 入口、静态资源服务和私有网关。部署与回退见 [DEPLOY.md](DEPLOY.md)。
 
 **支持数量分开统计：31 个鼠标运行时组件、449 个精确 USB 接口候选、594 条公开来源记录。** 接口候选包含有线、接收器及硬件版本，不能当成 449 款鼠标。共享接口和内部 CID/MID 也不能直接换算成商品型号。来源矩阵保留 1,239 行、832 个严格型号标签，目录资料与实际驱动支持分别记录。
 
@@ -46,7 +46,9 @@ Driverless 是完全免费的公益项目，浏览、连接、使用已开放的
 | Zaunkoenig | M2K、M3K | DPI、回报率、LOD、直线修正和左右键交换 |
 | VIA 键盘 | 协议 9–13，导入定义的精确 VID/PID 和 Raw HID 通道 | 层/键位读取、逐键持久写入及回读；**不计入鼠标组件数** |
 
-USB 编号只是第一道门槛，还须通过描述符、协议、身份和回复校验。目录补齐不会修改运行时权限。未知型号、bootloader 和共享接收器不会因目录状态或管理员审核而解锁写入。每次写入需要用户确认与独立回读；回读成功不证明断电持久化或全部固件兼容。KO-ONE 和 CompX 会显示“检查当前设置 → 发送修改 → 回读确认”，阶段提示不代表提前成功，也不改变设备 I/O 或重试行为。
+USB 编号只是第一道门槛，还须通过描述符、协议、身份和回复校验。目录补齐不会修改运行时权限。未知型号、bootloader 和共享接收器不会因目录状态或管理员审核而解锁写入。每次写入由用户操作触发，并独立回读；单项模式开关点击即提交，包含多个字段的修改保留保存步骤。回读成功不证明断电持久化或全部固件兼容。KO-ONE 和 CompX 会显示“检查当前设置 → 发送修改 → 回读确认”，阶段提示不代表提前成功，也不改变设备 I/O 或重试行为。
+
+Mouse 未连接页面右侧循环展示本地鼠标实图与型号名；连接后按已识别型号显示匹配图片。没有匹配图片时不显示占位图。波纹修正、竞技模式等单项开关点击即生效，页面等待设备回读后更新状态。
 
 旧地址 `/app` 与 `/devices` 分别跳转到 `/mouse` 与 `/support`，保留查询参数。`/keyboard` 与 `/docs` 保持不变。
 
@@ -57,12 +59,13 @@ flowchart TD
   B[浏览器] --> W[Cloudflare Worker]
   B --> H[本机鼠标或接收器]
   W --> V[VPC 与 Tunnel]
-  V --> A[VPS Node API]
+  V --> A[VPS API 入口 127.0.0.1:3000]
+  A --> S[VPS 网站 SSR 127.0.0.1:3001]
   A --> P[PostgreSQL]
   W --> R[私有 R2]
 ```
 
-保留原 Cloudflare/VPS 架构。协议通信发生在用户电脑上，服务器不接收鼠标移动或按键数据。R2 用于文件和备份，结构化数据仍在数据库中。无需在 VPS 上插鼠标；网页用户的电脑提供本地硬件连接。
+Cloudflare 提供静态资源并把页面和 API 请求经现有私有 VPC/Tunnel 送到赫尔辛基 CX23 VPS。API 入口处理 `/api/*`，其它动态页面交给同机 SSR 进程；PostgreSQL 仍只由 API 访问。协议通信发生在用户电脑上，服务器不接收鼠标移动或按键数据。R2 用于文件和备份。无需在 VPS 上插鼠标；网页用户的电脑提供本地硬件连接。
 
 ## 已实现与边界
 
@@ -102,7 +105,7 @@ npm run dev:local
 
 启动时从 `data/upstream/openmouse-catalog.json`（345 条）和 `vendor-catalog.json`（249 条）幂等导入 594 条公开目录记录，不生成虚构用户报告。管理员密钥位于 `.mouselab-local/admin-token.txt`，仅当前用户可读写，每次启动轮换；在管理界面填入该值即可查看研究队列。不要提交该目录或使用本地密钥部署生产环境。可通过 `MOUSELAB_DEV_PORT` 固定本地端口。
 
-使用桌面 Chrome 或 Edge，在 HTTPS 或 localhost 下授权。手机 Safari 不提供本项目需要的 WebHID。请先关闭原厂配置工具和其它已连接设备的网页。生产 SSR 开发入口 `npm run dev:edge` 的远程 `BACKEND` binding 会使用已配置的 Cloudflare VPC 服务，不能把它视为完全离线环境。
+使用桌面 Chrome 或 Edge，在 HTTPS 或 localhost 下授权。手机 Safari 不提供本项目需要的 WebHID。请先关闭原厂配置工具和其它已连接设备的网页。`npm run dev:edge` 的远程 `BACKEND` binding 会使用已配置的 Cloudflare VPC 服务，不能把它视为完全离线环境；生产构建使用 `build:website`。
 
 ## 独立研究 pipeline
 
@@ -134,7 +137,7 @@ npm run verify
 
 统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。2026-09-14 完整回归仍发现主分支既有失败：部分测试依赖未入库的厂商归档或本地浏览器环境，另有 MCHOSE 独立 Y、Pulsar 灯光和 Valkyrie 设置组测试与当前接口不一致；不得把本次发布检查描述为全量测试通过。最新记录见 [验证记录](docs/verification.md)。
 
-官网仅上传 Cloudflare Worker 构建产物和 `dist/client` 静态资源；`public/.assetsignore` 排除图表源文件与虚拟设备研究脚本，保留网页明确提供下载的录制工具。研究原始材料、测试、本地数据库和开发依赖不随网站上传。前端发布命令为 `npm run deploy:edge`；后端使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，需配置部署凭据。API 打包会检查完整模块导入，VPS 发布会导入公开目录、执行迁移并检查健康状态，失败时恢复上一版程序链接。发布前应验证数据库备份；2026-09-14 已完成私有 R2 备份校验、独立 PostgreSQL 数据库测试和后端健康检查；前端按要求暂不切换。独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录；Dockerfile 包含锁定的 API 依赖与目录文件，本次未验证 Docker 镜像。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
+`npm run build:website` 生成 VPS SSR 运行包和浏览器静态资源；`npm run deploy:website` 构建网站、通过 `scripts/deploy-website.mjs` 发布并验证 CX23，再用显式 `wrangler.jsonc` 发布匹配的 Cloudflare 网关与静态资源。网站包只包含运行时依赖和客户端资源，不包含 `.git`、研究资料、测试、环境文件、source map 或构建 manifest。VPS 发布使用版本目录和原子 symlink 切换，健康检查失败时恢复上一版。Cloudflare Worker 只包含静态资源入口与网关代理；`npm run build:edge` 是网站构建的兼容别名。API 继续使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，并保留 PostgreSQL 迁移与目录导入流程。发布前应验证数据库备份；独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
 
 ## 主要文件
 
@@ -146,14 +149,14 @@ npm run verify
 | `app/support/page.tsx` | 设备目录 SSR 页面与服务端搜索 |
 | `components/device-panel.tsx`, `lib/hid.ts` | 浏览器授权、HID 结构与上报预览 |
 | `components/hardware-session.tsx`, `lib/protocols/` | 真实协议会话、精确适配器注册器与回读 |
-| `worker/edge.ts`, `wrangler.jsonc` | Cloudflare SSR、API 代理、VPC 与 R2 bindings |
-| `server/api.mjs`, `server/vps.mjs` | 共用业务 API 与 VPS HTTP 服务 |
+| `worker/edge.ts`, `wrangler.jsonc` | Cloudflare 静态入口、私有网关、VPC 与 R2 bindings |
+| `server/api.mjs`, `server/vps.mjs`, `server/website-proxy.mjs` | 业务 API、VPS HTTP 入口与网站 SSR 代理 |
 | `server/postgres.mjs`, `server/migrations/postgres/` | 生产数据库适配与迁移 |
 | `server/sqlite.mjs` | 本地开发和历史单机方案 |
 | `server/compatibility.mjs`, `data/upstream/` | 可追溯的公开来源目录 |
 | `server/support.mjs`, `server/SUPPORT_API.md` | 描述符匹配、研究队列和功能证据 |
 | `research/`, `scripts/research-*.mjs` | 公开研究快照、来源收集和候选生成 |
-| `deployment/`, `scripts/deploy-vps.mjs` | VPS 服务和发布入口 |
+| `deployment/`, `scripts/deploy-vps.mjs`, `scripts/deploy-website.mjs` | VPS API 与网站服务发布入口 |
 | `.github/workflows/` | CI 与手动前端部署 |
 
 旧 Sites/D1、`worker/index.ts` 和默认 Vite 配置目前保留为历史预览/构建测试入口，不参与当前生产数据链路。旧 Docker Compose + SQLite 方案见 [历史替代部署](docs/legacy-vps-sqlite.md)。

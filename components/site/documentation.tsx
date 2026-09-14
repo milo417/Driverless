@@ -117,14 +117,15 @@ function DataAndHosting({ l }: { l: Localize }) {
   const language=l('zh','en');
   return <>
     <Section id="hosting" title={l('页面与数据托管在哪里', 'Where pages and data are hosted')}>
-      <p>{l('Driverless 的托管架构由 Cloudflare 和项目维护的 VPS 组成。Cloudflare Worker 提供网页，并接收同一网站下的 API 请求；通过私有连接将数据请求交给 VPS 上的 Node API，由它访问 PostgreSQL 数据库。', 'Driverless’s hosting architecture uses Cloudflare and a project-managed VPS. A Cloudflare Worker serves pages and receives API requests on the same site. A private connection forwards data requests to the Node API on the VPS, which accesses PostgreSQL.')}</p>
+      <p>{l('Driverless 由 Cloudflare 和项目维护的欧洲 VPS 共同托管。Cloudflare 提供 HTTPS 入口和静态资源，并通过私有连接把页面与 API 请求送到 VPS。页面 HTML 由 VPS 上的网站进程渲染；API 访问同机 PostgreSQL。', 'Driverless is hosted by Cloudflare and a project-managed European VPS. Cloudflare provides the HTTPS entry point and static assets, then sends page and API requests to the VPS over a private connection. A website process on the VPS renders HTML, while the API accesses PostgreSQL on the same server.')}</p>
       <DocsDiagram kind="hosting" language={language}
-        alt={l('浏览器与 Cloudflare Worker 通信；Worker 通过私有连接访问 VPS Node API，API 读写 PostgreSQL，结果沿原路径返回浏览器。', 'The browser communicates with a Cloudflare Worker. A private connection leads to the VPS Node API, which reads and writes PostgreSQL; results return along the same path.')}
+        alt={l('浏览器连接 Cloudflare；私有连接通往欧洲 VPS 的 API 入口。API 入口把页面交给同机网站 SSR，并读写 PostgreSQL；备份保存在私有 R2。', 'The browser connects to Cloudflare. A private connection reaches the API gateway on the European VPS. It sends pages to website SSR on the same server and reads or writes PostgreSQL; backups remain in private R2.')}
         caption={l('网站的数据请求走这条路径；设备的 WebHID 读写发生在用户电脑上。', 'Website data requests follow this path. WebHID device reads and writes happen on the user’s computer.')}
       />
       <Table label={l('托管职责', 'Hosting responsibilities')} headers={[l('位置', 'Location'), l('保存或处理的内容', 'What it stores or handles')]}>
-        <tr><th scope="row">Cloudflare Worker</th><td>{l('网页、静态资源和 API 入口。浏览器通过网站访问数据，不直接连接数据库。', 'Pages, static assets and the API entry point. The browser accesses data through the site, without a direct database connection.')}</td></tr>
-        <tr><th scope="row">VPS / PostgreSQL</th><td>{l('公开来源目录、用户确认提交的设备报告、归并后的设备记录、管理员审核与功能证据。', 'Sourced catalog records, device reports submitted with consent, grouped device records, administrator reviews and feature evidence.')}</td></tr>
+        <tr><th scope="row">Cloudflare Worker</th><td>{l('HTTPS 入口、客户端静态资源和私有网关。浏览器不直接连接 VPS 或数据库。', 'HTTPS entry point, client static assets and private gateway. The browser does not connect directly to the VPS or database.')}</td></tr>
+        <tr><th scope="row">VPS 网站 SSR</th><td>{l('在欧洲服务器上生成页面 HTML，并通过同机 API 读取公开目录。', 'Generates page HTML on the European server and reads the public catalog through the API on the same host.')}</td></tr>
+        <tr><th scope="row">VPS API / PostgreSQL</th><td>{l('处理数据请求，保存公开来源目录、用户确认提交的设备报告、归并记录、管理员审核与功能证据。', 'Handles data requests and stores sourced catalog records, device reports submitted with consent, grouped records, administrator reviews and feature evidence.')}</td></tr>
         <tr><th scope="row">{l('私有 R2 存储', 'Private R2 storage')}</th><td>{l('数据库备份通过受保护的备份通道保存。备份可能包含已提交的报告，仅供管理与恢复使用，不提供公开下载。日常查询与报告写入由 PostgreSQL 处理。', 'Database backups are saved through a protected backup channel. They may include submitted reports and are restricted to administration and recovery, with no public download. PostgreSQL handles ordinary queries and report storage.')}</td></tr>
       </Table>
     </Section>

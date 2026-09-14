@@ -34,6 +34,13 @@ test('large numeric option membership still rejects a gap value and advertises i
 test('short numeric choices retain labeled buttons',()=>{
   const {html}=fixture({current:2,options:[1,2,3]});assert.equal((html.match(/aria-pressed=/g)??[]).length,3);assert.doesNotMatch(html,/type="number"|<select/);
 });
+test('single boolean groups apply from one compact switch without draft actions',()=>{
+  const group={id:'rippleControl',label:{zh:'Ripple Control',en:'Ripple Control'},description:{zh:'点击即应用',en:'Applies immediately'},section:'performance',fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean',current:0,options:[0,1]}]};
+  const state={adapterId:'fixture',model:'Memory fixture',protocolVersion:'fixture',writeMode:'experimental-device',hardwareVerified:false,settingGroups:[group]};
+  const html=renderToStaticMarkup(React.createElement(SettingGroupControl,{state,group,enabled:true,onApply:()=>{throw new Error('Rendering must not write.');}}));
+  assert.match(html,/class="mc-section hc-immediate-toggle"/);assert.match(html,/role="switch"/);assert.doesNotMatch(html,/checked=""/);
+  assert.doesNotMatch(html,/<button|保存|Save|取消修改|Discard changes|hc-setting-draft-review/);
+});
 test('large labeled option sets use a select and preserve every source label',()=>{
   const choices=Array.from({length:20},(_,i)=>i+1),labels=Object.fromEntries(choices.map(value=>[value,{zh:`模式${value}`,en:`Mode ${value}`}])) ;
   const {html}=fixture({current:1,options:choices,optionLabels:labels});assert.match(html,/<select/);assert.equal((html.match(/<option\b/g)??[]).length,20);assert.equal((html.match(/<button\b/g)??[]).length,1);

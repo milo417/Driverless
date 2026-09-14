@@ -1,8 +1,8 @@
 # Driverless 当前部署
 
-当前入口：[https://driverless.click](https://driverless.click)。2026-09-07 新版已从本机发布：Worker `2d364207-69b1-4332-b2d4-b6ea29214d93`，VPS API `api-20260907T235621157Z`。包含新版工作台、完整目录、九章中英文 Docs 和透明品牌标志；新增 PostgreSQL 功能证据迁移已应用。发布、验证、旧代码归档和回退位置见 [本次发布记录](docs/releases/2026-09-07.md)。
+当前入口：[https://driverless.click](https://driverless.click)。2026-09-14 已发布：网站 `website-20260914T091301236Z`，Cloudflare Worker `58d75331-4a73-44ae-b3e3-45a2e9d38935`。页面由欧洲 VPS 渲染，Cloudflare 负责入口和静态资源；首页、Mouse、支持目录、Docs、RSC 与 API 健康检查均已通过。2026-09-07 已发布版本的 Worker 为 `2d364207-69b1-4332-b2d4-b6ea29214d93`，VPS API 为 `api-20260907T235621157Z`；当时的发布、验证、旧代码归档和回退位置见 [发布记录](docs/releases/2026-09-07.md)。
 
-此前的 [GitHub CI](https://github.com/milo417/Driverless/actions/runs/34022596950) 对应旧基础版本。手动前端发布仍待配置 GitHub 专用 Cloudflare token；本次实际使用已有本机登录完成。
+此前的 [GitHub CI](https://github.com/milo417/Driverless/actions/runs/34022596950) 对应旧基础版本。2026-09-07 的发布实际使用已有本机 Cloudflare 登录；GitHub 专用部署凭据当时尚未配置。
 
 2026-09-06 验证：线上目录 SSR、接口和 HTTPS 正常；本地及 GitHub 的 32 项测试通过；私有 R2 备份经重新下载校验并恢复出全部 589 条目录记录。该次基础部署的 Worker 版本为 `144ff8c7-73ae-4379-8a6b-239decb3f7b7`；后续品牌与双语更新以 Git 提交及 Cloudflare 发布历史为准。
 
@@ -14,36 +14,37 @@
 
 | 部分 | 当前配置 |
 | --- | --- |
-| Cloudflare Worker | `mouselab`，前端静态资源、SSR、同源 API 入口 |
-| 目录 SSR | `/devices`，在服务端读取 VPS 目录数据并生成 HTML |
+| Cloudflare Worker | `mouselab`，HTTPS 入口、客户端静态资源和同源网关；不在 Cloudflare 执行 SSR |
+| 网站 SSR | CX23 上的 Node.js 22 进程，监听 `127.0.0.1:3001` |
 | 私有后端连接 | Worker `BACKEND` VPC Service binding，服务 `mouselab-api` |
 | 隧道 | CX23 上的 `cloudflared`，向 Cloudflare 建立出站连接 |
-| VPS | SSH 别名 `CX23`，服务器 `2.29.35.88` |
-| 后端进程 | Node.js 22，监听 `127.0.0.1:3000`，`API_ONLY=1` |
+| VPS | SSH 别名 `CX23`，`hel1-dc2` / `eu-central`，服务器 `2.29.35.88` |
+| API 入口 | Node.js 22，监听 `127.0.0.1:3000`；处理 API，并把页面请求送到同机 SSR |
 | 数据库 | VPS 上的 PostgreSQL 18，应用专用数据库/角色 |
 | 文件存储 | 私有 R2 桶 `mouselab-files`，Worker binding `FILES` |
 
 ```text
 浏览器
   └─ HTTPS → Cloudflare Worker mouselab
-                  ├─ 静态资源 / SSR 页面
+                  ├─ 客户端静态资源
                   ├─ FILES → 私有 R2
                   └─ BACKEND → VPC Service → cloudflared → 127.0.0.1:3000
-                                                          └─ Node API → PostgreSQL
+                                                          ├─ /api/* → Node API → PostgreSQL
+                                                          └─ 页面 → SSR 127.0.0.1:3001
 ```
 
-页面初始渲染和浏览器后续交互都通过 Worker 的同源 `/api/*` 入口调用后端。VPS 不需要暴露公网 3000 或 PostgreSQL 端口。WebHID 仅在用户浏览器与本机设备间通信，SSR 不连接用户鼠标。
+页面 HTML 在欧洲 CX23 VPS 上渲染；Cloudflare 提供静态资源并作为所有页面和 API 请求的公开入口。VPS 不需要暴露公网 3000、3001 或 PostgreSQL 端口。WebHID 仅在用户浏览器与本机设备间通信，SSR 不连接用户鼠标。
 
 ## 2. 数据状态
 
 已导入两种独立来源：
 
-- `openmouse-mouse-protocol`：340 条 OpenMouse 公开目录记录，固定 Git 提交并记录来源文件。
+- `openmouse-mouse-protocol`：345 条 OpenMouse 公开目录记录，固定 Git 提交并记录来源文件。
 - `vendor-public-catalog`：249 条厂商公开网页/JSON 候选，使用输入快照 SHA-256 revision。
 
-合计 **589 条来源记录**，不是 589 款独立型号，也不是 589 款已适配鼠标。重复来源、接收器、固件 PID、键盘和演示身份分别保留。8 条上游身份来自协议回复，不能作为 USB PID 直接匹配；厂商资料还包含多型号共用 VID/PID 的情况。
+合计 **594 条来源记录**，不是 594 款独立型号，也不是 594 款已适配鼠标。重复来源、接收器、固件 PID、键盘和演示身份分别保留。10 条 OpenMouse 上游身份来自协议回复，不能作为 USB PID 直接匹配；厂商资料还包含多型号共用 VID/PID 的情况。
 
-所有记录均保持 `mouseLabStatus: "catalog-only"`。上游的 16 条明确验证声明是上游的证据，不是 Driverless 的实机验证。这描述来源目录的状态。当前网页另按精确 USB 身份提供实验性只读、部分 Logitech 当前 DPI/回报率调节和 VIA 单键修改，并不会把来源验证直接当作 Driverless 实机验收。运行时补入 7 条适配器记录后，界面显示 596 条记录；源数据库仍为 589 条。
+来源记录保持 `mouseLabStatus: "catalog-only"`。上游的 16 条明确验证声明是上游证据，不是 Driverless 的实机验证。目录视图还补入 318 条仅来自当前适配器注册表的型号/身份记录，再按产品归并为 **530 个目录组**：301 个支持、2 个只读、227 个暂未接入。补入记录不会写回 594 条来源数据，也不会把上游验证直接当作 Driverless 实机验收。
 
 公开目录放在 `compatibility_sources`、`compatibility_devices`、`compatibility_identifiers`；真实用户上报与人工审核放在 `reports`、`devices`、`review_events`。导入不会修改用户上报次数或把候选提升为已验证。具体 schema、复现和授权记录见 [公开数据说明](docs/upstream-data.md)。
 
@@ -51,7 +52,7 @@
 
 `wrangler.jsonc` 保存非秘密配置：Worker、账户、VPC Service、R2 binding、`PUBLIC_ORIGIN` 和后端请求 origin。`PUBLIC_ORIGIN` 必须为当前准确的 HTTPS origin，无路径和末尾斜杠。
 
-Worker Secrets 与 VPS 的 `/etc/mouselab/api.env` 保存服务凭证，不写入 Git。生产 API 环境包含：
+Worker Secrets 与 VPS 的服务环境文件保存凭证，不写入 Git。生产 API 环境包含数据库、管理员、限流与服务认证配置：
 
 ```dotenv
 DATABASE_URL=postgresql://mouselab:数据库密码@127.0.0.1:5432/mouselab
@@ -68,30 +69,46 @@ PORT=3000
 
 Worker 覆盖客户端伪造的服务认证头，再向 VPS 添加 `x-mouselab-origin-token`；VPS 校验后才信任 Worker 转发的客户端地址。管理员 API 仍检查独立的 Bearer 管理密钥；写入 API 继续检查精确 Origin。R2 通过 Worker binding 访问，不向浏览器分发存储密钥。细节见 [PostgreSQL 与 API](docs/postgres.md)。
 
-## 4. 从本机发布前端
+网站 SSR 使用单独的环境文件，只包含以下字段，不复制数据库、管理员或备份凭据：
+
+```dotenv
+PUBLIC_ORIGIN=https://driverless.click
+ORIGIN_SHARED_SECRET=与API一致的服务密钥
+BACKEND_ORIGIN=http://127.0.0.1:3000
+HOST=127.0.0.1
+PORT=3001
+```
+
+## 4. 从本机发布网站与 Cloudflare 入口
 
 在项目根目录使用 Node.js 22 和已有 Cloudflare 登录：
 
 ```sh
 npm ci
 npm run check:types
-npm run deploy:edge
+npm run deploy:website
 ```
 
-`deploy:edge` 先执行 `npm run build:edge`，用 `vite.edge.config.ts` 生成真正的 SSR Worker 和浏览器资源，再执行 Wrangler 发布。Vite 生成部署配置跳转，Wrangler 会使用对应的构建输出。
+`deploy:website` 先运行 `build:website`，只打包 SSR 运行依赖和客户端资源，并排除 `.git`、研究资料、测试、环境文件、source map 以及公开/客户端的构建 manifest。SSR 启动所需的 server、RSC 与 SSR manifest 保留在运行包中。随后 `scripts/deploy-website.mjs` 上传到 CX23 的版本目录，检查网站服务和本机健康入口后原子切换 symlink；检查失败会恢复上一版网站链接。VPS 验证成功后，命令才会用显式 `wrangler.jsonc` 发布匹配的 Cloudflare 网关和客户端资源。
 
-这条入口不会将 `dist-vps` 当作生产 SSR 产物。不要用旧 Sites 发布入口替换当前 Worker 配置。发布后可检查公开健康入口与目录：
+Cloudflare 构建不再包含 SSR 运行时。`npm run build:edge` 保留为 `build:website` 的兼容别名。需要单独修复网关时，Wrangler 命令必须显式指定源配置，确保只打包网关 Worker 和允许公开的客户端静态资源：
+
+```sh
+npx --no-install wrangler deploy --config wrangler.jsonc --experimental-provision=false
+```
+
+完成 VPS 与 Worker 两侧发布后，再检查公开健康入口与目录：
 
 ```sh
 curl --fail https://driverless.click/api/v1/health
 curl --fail https://driverless.click/api/v1/compatibility
 ```
 
-在浏览器打开 `/devices` 检查服务端内容和分页，再验证设备授权与上报预览。页面能打开只说明服务可达，不代表真实鼠标协议已经适配。
+在浏览器打开 `/support` 检查 VPS 返回的服务端 HTML 和目录，再验证设备授权与上报预览。页面能打开只说明服务可达，不代表真实鼠标协议已经适配。
 
 ## 5. 从本机发布 VPS API
 
-生产 API 由 `deployment/mouselab-api.service` 管理，隧道配置对应 `deployment/mouselab-tunnel.service`。当前发布使用本地 `ssh CX23` 的管理入口；不把现有 root 私钥加入 GitHub。
+生产 API 由 `deployment/mouselab-api.service` 管理，网站 SSR 使用独立服务，隧道配置对应 `deployment/mouselab-tunnel.service`。当前发布使用本地 `ssh CX23` 的管理入口；不把现有 root 私钥加入 GitHub。
 
 准备发布依赖并生成独立 API 包：
 
@@ -122,10 +139,10 @@ ssh CX23 'systemctl is-active mouselab-api mouselab-tunnel'
 
 [私有仓库](https://github.com/milo417/Driverless) 中已提供：
 
-- `CI`：push/PR 验证类型、VPS 构建、现有预览 HTML 测试构建、全部 Node 测试、临时 PostgreSQL 18 和生产 SSR 构建。
-- `Deploy frontend manually`：仅手动触发，对所选版本通过 CI 后部署 Worker。
+- `CI`：push/PR 验证类型、网站 SSR 构建、HTML、API/UI/Worker 边界测试和临时 PostgreSQL 18。
+- `Deploy frontend manually`：仅手动触发，对所选版本通过 CI 后先发布并验证 VPS 网站，再部署匹配的 Cloudflare Worker 与静态资源。
 
-GitHub 专用 `CLOUDFLARE_API_TOKEN` 尚未设置，因此不能宣称 GitHub 发布链路已经运行成功。本机 Cloudflare 登录与 GitHub token 是不同凭证。VPS 发布仍从本机进行；建立受限部署账号和固定 host key 后再接入 SSH CI。权限与启用步骤见 [GitHub Actions](docs/github-actions.md)。
+GitHub 专用 Cloudflare 与 SSH secrets 尚未完成实跑验权，因此不能宣称 GitHub 发布链路已经运行成功。本次发布仍从本机进行；工作流已支持受限部署账号、专用密钥和固定 host key，配置后需单独验证。权限与启用步骤见 [GitHub Actions](docs/github-actions.md)。
 
 ## 7. 备份与恢复
 
@@ -137,6 +154,6 @@ GitHub 专用 `CLOUDFLARE_API_TOKEN` 尚未设置，因此不能宣称 GitHub �
 
 `npm run dev:local` 保留轻量 SPA + SQLite 开发入口，默认地址为 `http://127.0.0.1:4173`。启动器显式清空继承的 `DATABASE_URL` 和 `ORIGIN_SHARED_SECRET`，并设置 `API_ONLY=0`，固定走本地 SQLite 与页面服务。本地开发数据库与生产 PostgreSQL 不自动同步。
 
-`npm run dev:edge` 使用生产式 Worker 配置，其中远程 `BACKEND` binding 可以调用真实 VPC 服务。它不等于 SQLite 本地模式，测试提交前应确认调用目标。
+Cloudflare 网关的开发入口使用远程 `BACKEND` binding 时可以调用真实 VPC 服务。它不等于 SQLite 本地模式，测试提交前应确认调用目标。
 
-旧的 Docker Compose / Caddy / SQLite 部署说明保存在 [历史替代部署](docs/legacy-vps-sqlite.md)。Sites/D1、`worker/index.ts` 和默认 Vite 配置目前只保留历史预览和构建测试用途；当前生产前端入口是 `worker/edge.ts`，生产数据源是 VPS PostgreSQL，没有使用 Supabase 或 D1。
+旧的 Docker Compose / Caddy / SQLite 部署说明保存在 [历史替代部署](docs/legacy-vps-sqlite.md)。Sites/D1、`worker/index.ts` 和默认 Vite 配置目前只保留历史预览和构建测试用途；当前公开入口是 `worker/edge.ts`，HTML 由 VPS SSR 生成，生产数据源是 VPS PostgreSQL，没有使用 Supabase 或 D1。

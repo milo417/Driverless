@@ -9,7 +9,7 @@
     "install:ci": "bash scripts/install-ci.sh",
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "dev:local": "node scripts/dev-local.mjs",
-    "build": "bash scripts/build-verified.sh",
+    "build": "npm run build:website",
     "build:vps": "vite build --config vite.vps.config.ts",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/*.test.mjs",
@@ -17,8 +17,8 @@
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
     "dev:edge": "vite --config vite.edge.config.ts",
-    "build:edge": "vite build --config vite.edge.config.ts",
-    "deploy:edge": "npm run build:edge && wrangler deploy",
+    "build:edge": "npm run build:website",
+    "deploy:edge": "npm run deploy:website",
     "check:types": "tsc --noEmit --incremental false",
     "verify": "node scripts/verify.mjs",
     "research": "node scripts/research-run.mjs",
@@ -37,7 +37,9 @@
     "capture:build": "node scripts/research/build-capture-hook.mjs",
     "virtual:build": "node scripts/research/build-virtual-hid-hook.mjs",
     "test:virtual-hid": "node --test --test-concurrency=2 tests/virtual-hid-*.test.mjs tests/vendor-virtual-hid*.test.mjs",
-    "test:capture": "node --test tests/protocol-capture.test.mjs server/protocol-capture.test.mjs"
+    "test:capture": "node --test tests/protocol-capture.test.mjs server/protocol-capture.test.mjs",
+    "build:website": "node scripts/build-website-release.mjs",
+    "deploy:website": "npm run build:website && node scripts/deploy-website.mjs && wrangler deploy --config wrangler.jsonc --experimental-provision=false"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

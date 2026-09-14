@@ -8,11 +8,11 @@ const files = ['server', 'tests'].flatMap(directory => readdirSync(new URL(`../$
 const steps = [
   ['TypeScript', 'node_modules/typescript/bin/tsc', '--noEmit', '--incremental', 'false'],
   ['VPS client', 'node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vps.config.ts'],
-  ['SSR test fixture', 'node_modules/vinext/dist/cli.js', 'build'],
+  ['VPS SSR runtime', 'scripts/build-website-release.mjs'],
   ['Application tests', '--test', '--test-concurrency=1', ...files],
   ['Research snapshot', 'scripts/research-run.mjs', '--check'],
   ['Driver coverage snapshot', 'scripts/driver-coverage.mjs', '--check'],
-  ['Cloudflare production build', 'node_modules/vite/bin/vite.js', 'build', '--config', 'vite.edge.config.ts'],
+  ['Cloudflare gateway upload', 'node_modules/wrangler/bin/wrangler.js', 'deploy', '--config', 'wrangler.jsonc', '--dry-run', '--experimental-provision=false'],
 ];
 for (const [label, ...args] of steps) {
   console.log(`\n[verify] ${label}`);

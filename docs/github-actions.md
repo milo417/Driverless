@@ -6,30 +6,30 @@
 
 | 工作流 | 触发方式 | 内容 |
 | --- | --- | --- |
-| `CI` | push、pull request，或被手动部署工作流调用 | Node.js 22、锁文件安装、TypeScript、VPS 前端构建、API/UI/Worker 边界测试、PostgreSQL 18 集成测试、Cloudflare SSR 构建 |
-| `Deploy frontend manually` | 仅 `workflow_dispatch` | 对所选版本先执行完整 CI，再构建和部署已有 Cloudflare Worker |
+| `CI` | push、pull request，或被手动部署工作流调用 | Node.js 22、锁文件安装、TypeScript、VPS 网站构建、HTML/API/UI/Worker 边界测试和 PostgreSQL 18 集成测试 |
+| `Deploy frontend manually` | 仅 `workflow_dispatch` | 对所选版本先执行完整 CI，再发布并验证 VPS 网站，最后部署匹配的 Cloudflare 静态资源与网关 Worker |
 
 CI 使用临时 PostgreSQL 18 service，`TEST_DATABASE_URL` 指向该 runner 的数据库。文件里的数据库密码只用于这次临时容器，不是 VPS 密码。数据库测试创建隔离 schema 后清理；CI 不连接生产 PostgreSQL、R2 或 VPS。
 
-`build:vps` 输出 `dist-vps`。现有 `tests/rendered-html.test.mjs` 还需要旧预览入口 `dist/server/index.js`，因此 CI 额外执行一次 `vinext build` 生成测试输入，随后才运行全部测试。最终生产前端仍由 `npm run build:edge`、`vite.edge.config.ts` 和 `wrangler.jsonc` 构建。
+`npm run build:website` 生成欧洲 VPS 使用的 SSR 运行包和客户端资源；`npm run build:edge` 是该构建的兼容别名。Cloudflare Worker 本身只负责静态资源、公开入口和经 VPC/Tunnel 到 VPS 的代理，不在 Cloudflare 执行 SSR。
 
 两个官方 GitHub Actions 固定到已核实的 v6 提交哈希；Node.js 项目运行时固定为 22。GitHub token 只有 `contents: read`；checkout 不持久化凭证。PR 测试不继承 Cloudflare 或 SSH 密钥。没有自动部署 push 触发器，也没有 `pull_request_target`。
 
 ## 启用手动前端部署
 
 1. 将工作流推送到仓库默认分支，使 GitHub 显示手动运行入口。
-2. 在仓库的 `production` Environment 中设置 `CLOUDFLARE_API_TOKEN` secret；也支持同名 repository secret。若已配置 Environment 的部署分支或 reviewer 规则，GitHub 会按已有规则执行。
+2. 在仓库的 `production` Environment 中设置 `CLOUDFLARE_API_TOKEN`、`MOUSELAB_SSH_PRIVATE_KEY`、`MOUSELAB_SSH_KNOWN_HOSTS` 和 `MOUSELAB_SSH_HOST` secrets。Cloudflare token 也支持同名 repository secret；VPS 三项由工作流安装为受限 SSH 配置并先验证连接。若已配置 Environment 的部署分支或 reviewer 规则，GitHub 会按已有规则执行。
 3. 在 Actions 中选择 `Deploy frontend manually` 和要发布的分支/版本，然后运行。
 
-未设置 token 时，工作流会在部署前报出明确错误。token 只传给凭证存在检查和最终 Wrangler 部署步骤，不提供给依赖安装、构建或测试步骤。账户 ID 已在 `wrangler.jsonc`，不是密钥，无需另存同名 secret。该 ID 必须与 token 的账户范围一致。
+未设置 token 时，工作流会在部署前报出明确错误；SSH 未配置时会在 VPS 发布前失败，不会更新 Cloudflare 网关。token 只传给凭证存在检查和最终部署 job，不提供给依赖安装或验证 job。账户 ID 已在 `wrangler.jsonc`，不是密钥，无需另存同名 secret。该 ID 必须与 token 的账户范围一致。
 
-Wrangler 使用 Vite 生成的部署配置跳转。最终命令是：
+Wrangler 必须直接使用仓库中的 Worker 配置，避免把 VPS SSR 构建输出当成 Worker 入口。最终命令是：
 
 ```sh
-npx --no-install wrangler deploy --experimental-provision=false
+npx --no-install wrangler deploy --config wrangler.jsonc --experimental-provision=false
 ```
 
-这里显式关闭锁定 Wrangler 4.92.0 的资源自动创建功能。流程更新现有 Worker，沿用已有 R2 桶和 VPC Service，并发布配置中已有的 `mouselab.preludia.net` Custom Domain 绑定。缺失的桶、Tunnel 或数据库应单独处理；关闭资源自动创建不会跳过 Custom Domain 发布。
+这里显式关闭锁定 Wrangler 4.92.0 的资源自动创建功能。流程只更新现有网关 Worker 和允许公开的客户端资源，沿用已有 R2 桶、VPC Service 和 Custom Domain 绑定。缺失的桶、Tunnel、VPS 服务或数据库应单独处理；关闭资源自动创建不会跳过 Custom Domain 发布。
 
 运行前检查所选版本的 `wrangler.jsonc` 仍指向 `mouselab` 和已有域名。Wrangler 4.92.0 在 GitHub runner 这类非交互环境中发布 Custom Domain 时，会允许覆盖冲突的域名绑定和 DNS 记录；该命令没有额外确认提示。新增或更换域名时，应先核实目标 hostname 的现有用途，再把变更提交到待部署版本。
 
@@ -45,9 +45,18 @@ npx --no-install wrangler deploy --experimental-provision=false
 
 以上按当前配置和锁定的 Wrangler 代码路径收窄。专用 GitHub token 尚未配置和实跑验权，不能把当前本机 OAuth 部署成功当成该 token 的验证结果。Cloudflare 的官方 CI 文档也要求把 token 放在 CI secret 中，并缩小账户/zone 范围。[Cloudflare GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
 
-## 后端继续从本机部署
+## VPS 网站与 API 继续从本机部署
 
-目前后端发布脚本使用本机 `ssh CX23` 的管理入口，在 VPS 上写入 `/opt/mouselab/releases`、切换服务并导入目录。这份 root SSH 私钥不加入 GitHub Secrets，也不被上述工作流使用。
+网站和 API 发布脚本默认使用本机 `ssh CX23` 的管理入口，目标是 `hel1-dc2` / `eu-central` 的 `2.29.35.88`；GitHub 工作流通过 `MOUSELAB_SSH_*` secrets 使用单独配置的目标与凭据。现有本机 root 私钥不加入 GitHub Secrets。
+
+网站由以下命令构建和发布：
+
+```sh
+npm run build:website
+npm run deploy:website
+```
+
+`deploy:website` 只通过 SSH 上传 SSR 运行包、客户端资源和小型入口模块，使用版本目录、原子 symlink、健康检查和失败回退；完整 npm 命令会在 VPS 验证成功后继续发布 Cloudflare 网关。网站环境只保存 `PUBLIC_ORIGIN`、`ORIGIN_SHARED_SECRET`、`BACKEND_ORIGIN`、`PORT` 和 `HOST`；数据库、管理员与备份凭据只属于 API 环境。
 
 完成本地验证并准备后端依赖目录 `deployment/api` 后，按现有脚本发布：
 
@@ -59,7 +68,7 @@ node scripts/deploy-vps.mjs
 
 `build-api-release.mjs` 创建本地 `outputs/api-*.tgz`；`deploy-vps.mjs` 通过已配置的 SSH 别名发布。需要更换已授权的主机时，可设置 `MOUSELAB_SSH_HOST`。正式启动前应检查当前脚本包含预期的数据导入和备份步骤。
 
-若要把 VPS 发布也放入 GitHub，下一步应建立独立部署账号和专用密钥：只允许上传至指定发布目录、执行固定的服务发布脚本，并固定服务器 host key；不要把现有 root 密钥直接复制进 CI。目前未添加自动 SSH 发布任务。
+工作流会先检查 `MOUSELAB_SSH_PRIVATE_KEY`、`MOUSELAB_SSH_KNOWN_HOSTS` 和 `MOUSELAB_SSH_HOST`，安装受限权限的 SSH 配置并验证连接，再按“先 VPS、后 Cloudflare”的顺序发布。应使用独立部署账号和专用密钥，只允许上传至指定发布目录、执行固定服务发布脚本，并固定服务器 host key；不要把现有 root 密钥复制进 CI。缺少任一项都会在发布前停止。
 
 ## 验证状态
 

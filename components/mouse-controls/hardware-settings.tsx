@@ -35,6 +35,7 @@ export function SettingGroupControl({ state, group, enabled, onApply, disabledRe
 }) {
   const l = useControlText();
   const prefix = useId();
+  const [immediatePending, setImmediatePending] = useState(false);
   const current = Object.fromEntries(group.fields.map(field => [field.key, field.current]));
   const colorKeys = groupColorKeys(group);
   const draft = useSettingDraft(settingDraftCache, `group:${group.id}`, settingGroupDraftState(state, group), sessionId, { fields: current, color: colorKeys ? fieldsToHex(current, colorKeys) : '' });
@@ -53,6 +54,22 @@ export function SettingGroupControl({ state, group, enabled, onApply, disabledRe
     const next = await onApply?.(command);
     if (next) draft.confirm(settingGroupDraftState(next, group), canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command));
   }
+  const immediateField = group.fields.length === 1 && group.fields[0].kind === 'boolean' && !colorKeys && !group.presets?.length ? group.fields[0] : undefined;
+  if (immediateField) {
+    const label = l(immediateField.label.zh, immediateField.label.en);
+    const nextValue = immediateField.current === 1 ? 0 : 1;
+    const immediateCommand: HardwareCommand = { kind: 'settingGroup', groupId: group.id, values: { [immediateField.key]: nextValue } };
+    const canToggle = editable && !immediatePending && (!immediateField.options || immediateField.options.includes(nextValue)) && canApplyHardwareCommand(state, immediateCommand);
+    const toggle = async () => {
+      if (!canToggle) return;
+      setImmediatePending(true);
+      try { await onApply?.(immediateCommand); } finally { setImmediatePending(false); }
+    };
+    return <section className="mc-section hc-immediate-toggle" aria-busy={immediatePending || undefined}>
+      <div className="hc-immediate-toggle__copy"><h3>{l(group.label.zh, group.label.en)}</h3>{group.description && <p>{l(group.description.zh, group.description.en)}</p>}{disabledReason && <p className="mc-muted" role="status">{disabledReason}</p>}</div>
+      <label className="mc-check" htmlFor={`${prefix}-${immediateField.key}`}><input id={`${prefix}-${immediateField.key}`} type="checkbox" role="switch" aria-label={label} checked={immediateField.current === 1} disabled={!canToggle} onChange={() => void toggle()}/><span>{immediateField.current === 1 ? l('开', 'On') : l('关', 'Off')}</span></label>
+    </section>;
+  }
   return <SettingSection title={l(group.label.zh, group.label.en)} description={group.description ? l(group.description.zh, group.description.en) : undefined}>
     {disabledReason && <p className="mc-muted" role="status">{disabledReason}</p>}
     {!!presets?.length && <div className="hc-setting-presets"><ChoiceButtons label={l('预设', 'Preset')} value={selectedPreset} disabled={!editable} options={presets.map(preset => ({value: preset.id, label: l(preset.label.zh, preset.label.en)}))} onChange={id => { const preset = presets.find(preset => preset.id === id); if (preset) draft.edit({ fields: { ...preset.values }, color: colorKeys ? fieldsToHex(preset.values, colorKeys) : '' }); }}/></div>}
@@ -64,7 +81,8 @@ export function SettingGroupControl({ state, group, enabled, onApply, disabledRe
         const canToggle = !field.options || field.options.includes(values[field.key] === 1 ? 0 : 1);
         return <label key={field.key} className="mc-check" htmlFor={id}><input id={id} type="checkbox" role="switch" aria-label={label} checked={values[field.key] === 1} disabled={!editable || !canToggle} onChange={event => { if (editable && canToggle) setValue(Number(event.target.checked)); }}/><span>{group.fields.length === 1 ? values[field.key] === 1 ? l('开', 'On') : l('关', 'Off') : label}</span></label>;
       }
-      if (field.options && (field.options.length <= 8 || field.optionLabels || !Number.isFinite(field.min) || !Number.isFinite(field.max))) return <ChoiceField key={field.key} label={label} value={String(values[field.key])} disabled={!editable} options={field.options.map(value => ({ value: String(value), label: `${field.optionLabels?.[value] ? l(field.optionLabels[value].zh, field.optionLabels[value].en) : value}${field.unit ? ` ${field.unit}` : ''}` }))} onChange={value => setValue(Number(value))}/>;
+      if (field.options?.length && field.options.length <= 8) return <ChoiceButtons key={field.key} label={label} value={values[field.key]} disabled={!editable} options={field.options.map(value => ({ value, label: `${field.optionLabels?.[value] ? l(field.optionLabels[value].zh, field.optionLabels[value].en) : value}${field.unit ? ` ${field.unit}` : ''}` }))} onChange={setValue}/>;
+      if (field.options && (field.optionLabels || !Number.isFinite(field.min) || !Number.isFinite(field.max))) return <ChoiceField key={field.key} label={label} value={String(values[field.key])} disabled={!editable} options={field.options.map(value => ({ value: String(value), label: `${field.optionLabels?.[value] ? l(field.optionLabels[value].zh, field.optionLabels[value].en) : value}${field.unit ? ` ${field.unit}` : ''}` }))} onChange={value => setValue(Number(value))}/>;
       return <NumberField key={field.key} label={label} value={values[field.key]} min={field.min!} max={field.max!} step={field.step} values={field.options} unit={field.unit} disabled={!editable} onChange={setValue}/>;
     })}</div>
     <SettingDraftReview draft={draft} state={state} enabled={editable}/><div className="hc-settings-actions"><button type="button" className="mc-button mc-button-primary" disabled={!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)} onClick={() => void apply()}>{l('保存', 'Save')}</button></div>

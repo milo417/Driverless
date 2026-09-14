@@ -1,0 +1,24 @@
+[Unit]
+Description=Driverless SSR website
+After=network-online.target mouselab-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mouselab
+Group=mouselab
+WorkingDirectory=/opt/mouselab/website-current
+EnvironmentFile=/etc/mouselab/website.env
+ExecStart=/usr/bin/node server/website.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+LimitNOFILE=4096
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

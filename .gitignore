@@ -86,3 +86,7 @@ __pycache__/
 *.exe
 *.msi
 *.dmg
+
+# VPS website render output and intermediate build metadata
+/dist-website/
+/deployment/dist/

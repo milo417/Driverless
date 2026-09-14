@@ -52,11 +52,9 @@ jobs:
         run: npm run check:types
       - name: Build VPS browser client
         run: npm run build:vps
-      # The preview HTML contract imports dist/server/index.js. build:vps only
-      # creates dist-vps, so a clean runner must create this separate fixture.
-      - name: Build preview HTML test fixture
-        run: npx --no-install vinext build
+      - name: Build VPS SSR runtime and release archive
+        run: npm run build:website
       - name: Run API, PostgreSQL, UI and Worker boundary tests
         run: node --test server/*.test.mjs tests/*.test.mjs
-      - name: Build Cloudflare SSR application
-        run: npm run build:edge
+      - name: Validate the static gateway upload
+        run: npx --no-install wrangler deploy --config wrangler.jsonc --dry-run --experimental-provision=false

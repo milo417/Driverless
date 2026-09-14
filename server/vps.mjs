@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { handleApi } from './api.mjs';
 import { openConfiguredDatabase } from './database.mjs';
 import { importCompatibility } from './compatibility.mjs';
+import { proxyWebsitePage, validateWebsiteOrigin } from './website-proxy.mjs';
 import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
 
 const root=resolve(fileURLToPath(new URL('../dist-vps/',import.meta.url)));
@@ -16,6 +17,7 @@ const origin=new URL(process.env.PUBLIC_ORIGIN);
 if(origin.origin!==process.env.PUBLIC_ORIGIN) throw new Error('PUBLIC_ORIGIN must be an origin without a trailing slash or path.');
 if(origin.protocol!=='https:' && !['localhost','127.0.0.1'].includes(origin.hostname)) throw new Error('Production PUBLIC_ORIGIN must use HTTPS.');
 const originSecret=process.env.ORIGIN_SHARED_SECRET;
+const websiteOrigin=validateWebsiteOrigin(process.env.WEBSITE_ORIGIN);
 if(originSecret && (originSecret.length<32 || originSecret.startsWith('REPLACE_'))) throw new Error('ORIGIN_SHARED_SECRET must be a random secret of at least 32 characters.');
 const {DB,storage}=await openConfiguredDatabase();
 if(process.env.SEED_PUBLIC_CATALOG==='1') {
@@ -51,6 +53,7 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
       const response=await handleApi(request,env);
       res.writeHead(response.status,{...securityHeaders,...Object.fromEntries(response.headers)});res.end(Buffer.from(await response.arrayBuffer()));return;
     }
+    if(websiteOrigin) {await proxyWebsitePage(req,res,{websiteOrigin,originSecret,publicOrigin:origin.origin});return;}
     if(process.env.API_ONLY==='1'){res.writeHead(404,securityHeaders);res.end('Not found');return;}
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,securityHeaders);res.end();return;}
     const renamedPath = ['/app','/app/'].includes(url.pathname) ? '/mouse' : ['/devices','/devices/'].includes(url.pathname) ? '/support' : null;

@@ -2,3 +2,6 @@
 **/*.dot
 /research/*
 !/research/driverless-capture.js
+
+# Vite manifests describe the build graph, not public website content.
+/.vite/*

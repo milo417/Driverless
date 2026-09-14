@@ -1,35 +1,35 @@
 import assert from "node:assert/strict";
-import { register } from "node:module";
 import test, { afterEach, beforeEach } from "node:test";
-import { env } from "./fixtures/cloudflare-workers.mjs";
+const env = {};
+const originalFetch = globalThis.fetch;
+const originalBackend = process.env.BACKEND_ORIGIN;
+const originalSecret = process.env.ORIGIN_SHARED_SECRET;
 
-register("./fixtures/cloudflare-workers-loader.mjs", import.meta.url);
-
-const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+const workerUrl = new URL("../dist-website/server/index.js", import.meta.url);
 const workerModule = import(workerUrl.href);
 const resetEnv = () => { for (const key of Object.keys(env)) delete env[key]; };
 beforeEach(resetEnv);
-afterEach(resetEnv);
+afterEach(() => {
+  resetEnv();
+  globalThis.fetch = originalFetch;
+  for (const [key, value] of [['BACKEND_ORIGIN', originalBackend], ['ORIGIN_SHARED_SECRET', originalSecret]]) {
+    if (value === undefined) delete process.env[key]; else process.env[key] = value;
+  }
+});
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
 
 async function render(path = "/") {
-  const { default: worker } = await workerModule;
-  return worker.fetch(
-    new Request(new URL(path, "http://localhost"), {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+  process.env.BACKEND_ORIGIN = env.BACKEND_ORIGIN || 'http://fixture-backend.test';
+  process.env.ORIGIN_SHARED_SECRET = env.ORIGIN_SHARED_SECRET || '';
+  globalThis.fetch = async (input, init) => {
+    if (env.BACKEND) return env.BACKEND.fetch(input, init);
+    throw new Error('No fixture backend');
+  };
+  const { default: handler } = await workerModule;
+  const request = new Request(new URL(path, 'http://localhost'), {headers: {accept: 'text/html'}});
+  return typeof handler === 'function' ? handler(request) : handler.fetch(request);
 }
 
 test("renders standalone application metadata without development branding", async () => {
@@ -44,7 +44,7 @@ test("renders standalone application metadata without development branding", asy
   assert.match(html, /<title>Driverless/);
 });
 
-test("server-renders device rows through the configured backend binding", async () => {
+test("server-renders device rows through the configured VPS backend", async () => {
   const requests = [];
   const fixtureModel = "SSR catalog fixture 8294";
   env.BACKEND_ORIGIN = "http://mouselab-api.test";
@@ -69,7 +69,7 @@ test("server-renders device rows through the configured backend binding", async 
   const response = await render("/support");
   assert.equal(response.status, 200);
   // The framework can render separate HTML/RSC passes. Every backend call
-  // must still use the configured binding and server-only credential.
+  // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
     assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
@@ -122,8 +122,8 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   assert.ok(configPanelId);
   const panels = demoMarkup.match(/<div\b[^>]*role="tabpanel"[^>]*>/g) || [];
   assert.match(panels.find(panel => panel.includes(`id="${configPanelId}"`)) || '', /\bhidden(?:="")?(?=\s|>)/);
-  // Performance saves a DPI draft; global apply lives in Other settings.
-  assert.match(demoMarkup, /<button\b[^>]*disabled=""[^>]*>保存<\/button>/);
+  // Restored demo exposes each DPI stage directly; hardware save controls are separate.
+  assert.equal((demoMarkup.match(/aria-label="档位 [1-5] DPI"/g) || []).length, 5);
   assert.doesNotMatch(demoMarkup, /应用到演示/);
   assert.doesNotMatch(demoMarkup, /data-hardware-controls="true"/);
   assert.match(demoMarkup, /role="tablist"/);

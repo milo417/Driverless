@@ -1,53 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="499" viewBox="0.00 0.00 238.00 371.00" role="img" aria-labelledby="hosting-en-mobile-title hosting-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
-<title id="hosting-en-mobile-title">Website and data</title><desc id="hosting-en-mobile-desc">The browser loads website pages and the catalog. The website server stores submitted device details and keeps private backups.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 353.16)">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="321" viewBox="0.00 0.00 411.00 412.00" role="img" aria-labelledby="hosting-en-mobile-title hosting-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="hosting-en-mobile-title">Website and data</title><desc id="hosting-en-mobile-desc">The browser connects to Cloudflare and pages are rendered on a European VPS. The VPS API accesses PostgreSQL, with database backups in private R2.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 397.44)">
 <title>G</title>
-<polygon fill="white" stroke="none" points="-18,18 -18,-353.16 219.6,-353.16 219.6,18 -18,18" />
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-397.44 396.31,-397.44 396.31,14.4 -14.4,14.4" />
 
 <g id="node1" class="node">
-<title>n0</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-335.16C189.6,-335.16 12,-335.16 12,-335.16 6,-335.16 0,-329.16 0,-323.16 0,-323.16 0,-278.76 0,-278.76 0,-272.76 6,-266.76 12,-266.76 12,-266.76 189.6,-266.76 189.6,-266.76 195.6,-266.76 201.6,-272.76 201.6,-278.76 201.6,-278.76 201.6,-323.16 201.6,-323.16 201.6,-329.16 195.6,-335.16 189.6,-335.16" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-294.36" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Your browser</text>
+<title>browser</title>
+<path fill="white" stroke="#d9dde2" d="M256.52,-383.04C256.52,-383.04 122.12,-383.04 122.12,-383.04 116.12,-383.04 110.12,-377.04 110.12,-371.04 110.12,-371.04 110.12,-336 110.12,-336 110.12,-330 116.12,-324 122.12,-324 122.12,-324 256.52,-324 256.52,-324 262.52,-324 268.52,-330 268.52,-336 268.52,-336 268.52,-371.04 268.52,-371.04 268.52,-377.04 262.52,-383.04 256.52,-383.04" />
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-347.7" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">Your browser</text>
 </g>
 
 <g id="node2" class="node">
-<title>n1</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-246.24C189.6,-246.24 12,-246.24 12,-246.24 6,-246.24 0,-240.24 0,-234.24 0,-234.24 0,-189.84 0,-189.84 0,-183.84 6,-177.84 12,-177.84 12,-177.84 189.6,-177.84 189.6,-177.84 195.6,-177.84 201.6,-183.84 201.6,-189.84 201.6,-189.84 201.6,-234.24 201.6,-234.24 201.6,-240.24 195.6,-246.24 189.6,-246.24" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-205.44" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Website and catalog</text>
+<title>cloudflare</title>
+<path fill="white" stroke="#d9dde2" d="M256.52,-289.44C256.52,-289.44 122.12,-289.44 122.12,-289.44 116.12,-289.44 110.12,-283.44 110.12,-277.44 110.12,-277.44 110.12,-242.4 110.12,-242.4 110.12,-236.4 116.12,-230.4 122.12,-230.4 122.12,-230.4 256.52,-230.4 256.52,-230.4 262.52,-230.4 268.52,-236.4 268.52,-242.4 268.52,-242.4 268.52,-277.44 268.52,-277.44 268.52,-283.44 262.52,-289.44 256.52,-289.44" />
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-263.47" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">Cloudflare</text>
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-244.72" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">static + gateway</text>
 </g>
 
 <g id="edge1" class="edge">
-<title>n0-&gt;n1</title>
-<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-257.76C100.8,-256.95 100.8,-256.14 100.8,-255.33" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-257.51 100.8,-264.51 103.25,-257.51 98.35,-257.51" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-255.54 100.8,-248.54 98.35,-255.54 103.25,-255.54" />
+<title>browser-&gt;cloudflare</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M189.32,-323.65C189.32,-315.46 189.32,-306.47 189.32,-297.89" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="191.59,-298.15 189.32,-291.65 187.04,-298.15 191.59,-298.15" />
 </g>
 
 <g id="node3" class="node">
-<title>n2</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-157.32C189.6,-157.32 12,-157.32 12,-157.32 6,-157.32 0,-151.32 0,-145.32 0,-145.32 0,-100.92 0,-100.92 0,-94.92 6,-88.92 12,-88.92 12,-88.92 189.6,-88.92 189.6,-88.92 195.6,-88.92 201.6,-94.92 201.6,-100.92 201.6,-100.92 201.6,-145.32 201.6,-145.32 201.6,-151.32 195.6,-157.32 189.6,-157.32" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-116.52" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Website server</text>
+<title>ingress</title>
+<path fill="white" stroke="#d9dde2" d="M191.72,-181.44C191.72,-181.44 57.32,-181.44 57.32,-181.44 51.31,-181.44 45.31,-175.44 45.31,-169.44 45.31,-169.44 45.31,-134.4 45.31,-134.4 45.31,-128.4 51.31,-122.4 57.31,-122.4 57.31,-122.4 191.72,-122.4 191.72,-122.4 197.72,-122.4 203.72,-128.4 203.72,-134.4 203.72,-134.4 203.72,-169.44 203.72,-169.44 203.72,-175.44 197.72,-181.44 191.72,-181.44" />
+<text xml:space="preserve" text-anchor="middle" x="124.52" y="-155.47" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">VPS API gateway</text>
+<text xml:space="preserve" text-anchor="middle" x="124.52" y="-136.72" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">127.0.0.1:3000</text>
 </g>
 
 <g id="edge2" class="edge">
-<title>n1-&gt;n2</title>
-<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-168.84C100.8,-168.03 100.8,-167.22 100.8,-166.41" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-168.59 100.8,-175.59 103.25,-168.59 98.35,-168.59" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-166.62 100.8,-159.62 98.35,-166.62 103.25,-166.62" />
+<title>cloudflare-&gt;ingress</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M171.44,-230.12C163.72,-217.26 154.61,-202.08 146.48,-188.53" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="148.56,-187.58 143.27,-183.18 144.66,-189.92 148.56,-187.58" />
+</g>
+
+<g id="node6" class="node">
+<title>r2</title>
+<path fill="white" stroke="#d9dde2" d="M369.91,-59.04C369.91,-59.04 282.31,-59.04 282.31,-59.04 276.31,-59.04 270.31,-53.04 270.31,-47.04 270.31,-47.04 270.31,-12 270.31,-12 270.31,-6 276.31,0 282.31,0 282.31,0 369.91,0 369.91,0 375.91,0 381.91,-6 381.91,-12 381.91,-12 381.91,-47.04 381.91,-47.04 381.91,-53.04 375.91,-59.04 369.91,-59.04" />
+<text xml:space="preserve" text-anchor="middle" x="326.11" y="-33.07" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">Private R2</text>
+<text xml:space="preserve" text-anchor="middle" x="326.11" y="-14.32" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">backups</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>cloudflare-&gt;r2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M206.92,-230.27C231.78,-188.39 277.17,-111.96 304.19,-66.45" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="306.07,-67.73 307.43,-60.98 302.16,-65.41 306.07,-67.73" />
 </g>
 
 <g id="node4" class="node">
-<title>n3</title>
-<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-68.4C189.6,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 189.6,0 189.6,0 195.6,0 201.6,-6 201.6,-12 201.6,-12 201.6,-56.4 201.6,-56.4 201.6,-62.4 195.6,-68.4 189.6,-68.4" />
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-38.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Device records</text>
-<text xml:space="preserve" text-anchor="middle" x="100.8" y="-17.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">and backups</text>
+<title>postgres</title>
+<path fill="white" stroke="#d9dde2" d="M93.03,-59.04C93.03,-59.04 12,-59.04 12,-59.04 6,-59.04 0,-53.04 0,-47.04 0,-47.04 0,-12 0,-12 0,-6 6,0 12,0 12,0 93.03,0 93.03,0 99.03,0 105.03,-6 105.03,-12 105.03,-12 105.03,-47.04 105.03,-47.04 105.03,-53.04 99.03,-59.04 93.03,-59.04" />
+<text xml:space="preserve" text-anchor="middle" x="52.52" y="-23.69" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">PostgreSQL</text>
 </g>
 
 <g id="edge3" class="edge">
-<title>n2-&gt;n3</title>
-<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-79.92C100.8,-79.11 100.8,-78.3 100.8,-77.49" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-79.67 100.8,-86.67 103.25,-79.67 98.35,-79.67" />
-<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-77.7 100.8,-70.7 98.35,-77.7 103.25,-77.7" />
+<title>ingress-&gt;postgres</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M106.9,-121.98C96.98,-105.11 84.51,-83.91 74.01,-66.06" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="76.12,-65.17 70.87,-60.72 72.2,-67.47 76.12,-65.17" />
+</g>
+
+<g id="node5" class="node">
+<title>website</title>
+<path fill="white" stroke="#d9dde2" d="M233.58,-59.04C233.58,-59.04 145.05,-59.04 145.05,-59.04 139.05,-59.04 133.05,-53.04 133.05,-47.04 133.05,-47.04 133.05,-12 133.05,-12 133.05,-6 139.05,0 145.05,0 145.05,0 233.58,0 233.58,0 239.58,0 245.58,-6 245.58,-12 245.58,-12 245.58,-47.04 245.58,-47.04 245.58,-53.04 239.58,-59.04 233.58,-59.04" />
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-33.07" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">Website SSR</text>
+<text xml:space="preserve" text-anchor="middle" x="189.32" y="-14.32" font-family="Arial, Helvetica, sans-serif" font-size="16.00" fill="#30363d">:3001</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>ingress-&gt;website</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M140.37,-121.98C149.3,-105.11 160.52,-83.91 169.97,-66.06" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="171.75,-67.57 172.78,-60.76 167.73,-65.44 171.75,-67.57" />
 </g>
 </g>
 </svg>

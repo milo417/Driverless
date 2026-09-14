@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { MouseControls } from '@/components/mouse-controls';
 import { HardwareSession, hardwareSessionPhaseLabel, type HardwareSessionPhase, type SupportMatch } from '@/components/hardware-session';
 import { DeviceResearch } from '@/components/panel/device-research';
+import { MouseShowcase } from '@/components/panel/mouse-showcase';
 import { getHid, snapshotDevice, matchRuntimeAdapter, prepareMouseChooserSelection, type HidDevice, type DeviceSnapshot } from '@/lib/hid';
 import { hidDeviceIncludes } from '@/lib/protocols/hid-feature-group';
 import { CatalogDeviceMismatchError, requestCatalogDevices, type CatalogConnectTarget } from '@/lib/catalog-connection';
@@ -156,9 +157,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
         <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/></Button>
         <button className="device-text-action device-demo" onClick={explore}>{t("体验演示")}<ArrowRight size={13}/></button>
       </div>
-      <figure className="device-welcome__image">
-        <img src="/images/devices/logitech-pro-x-superlight-2-se-white.png" alt="Logitech G PRO X SUPERLIGHT 2 SE" width={500} height={500}/>
-      </figure>
+      <MouseShowcase/>
       <div className="device-welcome__help"><button onClick={() => onNavigate('guide')}>{t("连接遇到问题？")}</button>{knownDevices > 0 && <button onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}</div>
     </section> : <section className="device-session">
       <header className="device-session-header"><h2>{panelTitle}</h2><div className="device-session__status"><span className={`connection-status ${statusTone}`} role="status">{stateLabel}</span>{panelActions}</div></header>

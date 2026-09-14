@@ -1,9 +1,9 @@
 .hardware-session {min-width:0;background:var(--card)}
-.hs-devicebar {position:sticky;top:56px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:36px;padding:2px 24px;border-bottom:1px solid var(--border);background:var(--background);font-size:12px;color:var(--muted-foreground)}
+.hs-devicebar {position:sticky;top:56px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:36px;padding:2px 24px 2px 0;border-bottom:1px solid var(--border);background:var(--background);font-size:12px;color:var(--muted-foreground)}
 .hs-devicebar-values {display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .hs-devicebar-values>span {display:inline-flex;align-items:center;gap:7px}
 .hs-devicebar>.device-text-action {min-height:32px;font-size:12px}
-@media (max-width:760px) {.hs-devicebar {top:0;padding-inline:20px}}
+@media (max-width:760px) {.hs-devicebar {top:0;padding-inline:0}}
 .hs-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
 .hs-eyebrow {display:flex;align-items:center;gap:7px;color:#637459;font-size:12px;margin-bottom:6px}
 .hs-heading h3 {font-size:20px;line-height:1.4}

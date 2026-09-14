@@ -10,7 +10,7 @@
 .mc-context>.mc-field { flex:0 0 260px; }
 .mc-context>p { color:#666; max-width:620px; padding-bottom:8px; }
 .mc-tabs { display:flex; gap:24px; border-bottom:1px solid var(--border); overflow:auto; scrollbar-width:thin; }
-.mc-tabs>button { flex:0 0 auto; min-height:48px; padding:8px 0 12px; border:0; border-bottom:2px solid transparent; background:none; color:#666; font-weight:500; white-space:nowrap; transition:color 140ms ease; }
+.mc-tabs>button { display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto; min-height:48px; padding:8px 0 12px; border:0; border-bottom:2px solid transparent; background:none; color:#666; font-weight:500; white-space:nowrap; transition:color 140ms ease; }
 .mc-tabs>button:hover { color:var(--foreground); }
 .mc-tabs>button[aria-selected=true] { color:var(--foreground); border-bottom-color:var(--foreground); }
 .mc-tab-panel { min-width:0; padding:24px 0 0; }
@@ -163,6 +163,14 @@
   .mc-support-list>div { grid-template-columns:1fr; gap:8px; }
 }
 
+/* Compact controls introduced by the live hardware panel share these primitives
+   with the demo. Keep their presentation here so demo choices never fall back
+   to unstyled, concatenated buttons. */
+.mc-choice-buttons {display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.mc-choice-buttons>button {min-width:44px;min-height:34px;flex:1 0 auto;padding:6px 12px;border:1px solid var(--border);border-radius:5px;color:var(--muted-foreground);background:var(--background);font-size:12px;white-space:nowrap;transition:background-color 140ms ease,color 140ms ease}
+.mc-choice-buttons>button[aria-pressed=true] {background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.mc-choice-buttons>button:hover:not(:disabled):not([aria-pressed=true]) {background:var(--secondary);color:var(--foreground)}
+.mc-choice-buttons>button:disabled {opacity:.45;cursor:not-allowed}
 .mc-dpi-workspace {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .mc-stage-picker {display:flex;flex-wrap:wrap;gap:8px;min-width:0;align-content:start}
 .mc-stage-tile {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;flex:0 0 92px;min-width:0;min-height:68px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--background);text-align:left}
@@ -179,3 +187,12 @@
 .mc-dpi-editor-actions {display:flex;justify-content:flex-end;gap:8px}
 .mc-stage-tools {display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--muted-foreground);font-size:12px}
 .mc-stage-tools>span {margin-left:auto}
+.mc-sensor-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.mc-sensor-grid>.mc-row {grid-template-columns:1fr;gap:16px;padding:20px;border:1px solid var(--border);border-radius:8px;background:var(--background)}
+.mc-sensor-grid>.mc-row:first-child {grid-column:1/-1}
+.mc-sensor-grid .mc-row-control>.mc-check {margin:0}
+.mc-sensor-grid+.mc-section {margin-top:16px}
+@media (max-width:600px) {
+  .mc-sensor-grid {grid-template-columns:1fr;gap:16px}
+  .mc-choice-buttons>button {min-height:40px}
+}

@@ -27,8 +27,8 @@ DIAGRAM_TEXT = {
         "en": ("One setting change", "Check current settings, choose Apply, send the change and read back. Matching values update the panel; an unconfirmed result needs another read."),
     },
     "hosting": {
-        "zh": ("网站与数据", "浏览器访问网站页面和目录。网站服务器保存提交的设备资料，并保留私有备份。"),
-        "en": ("Website and data", "The browser loads website pages and the catalog. The website server stores submitted device details and keeps private backups."),
+        "zh": ("网站与数据", "浏览器连接 Cloudflare，页面由欧洲 VPS 渲染。VPS API 访问 PostgreSQL，数据库备份保存在私有 R2。"),
+        "en": ("Website and data", "The browser connects to Cloudflare and pages are rendered on a European VPS. The VPS API accesses PostgreSQL, with database backups in private R2."),
     },
     "contribution-flow": {
         "zh": ("分享设备使用结果", "填写型号和使用结果，预览后提交。网站保存资料并更新公开摘要，帮助其他用户查询。"),

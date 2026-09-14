@@ -1,10 +1,16 @@
 digraph G {
-  graph [layout=neato, overlap=true, bgcolor="white", pad="0.25", splines=line];
-  node [shape=box, style="rounded,filled", fillcolor="white", color="#d9dde2", fontcolor="#30363d", fontname="Arial", fontsize=18, margin="0.18,0.16", width=2.8, height=0.95, penwidth=1];
-  edge [dir=both,color="#828991", penwidth=1.2, arrowsize=0.7];
-  n0 [label="Your browser", pos="1.8,3.705!", pin=true, fillcolor="#ffffff"];
-  n1 [label="Website and catalog", pos="1.8,2.470!", pin=true, fillcolor="#ffffff"];
-  n2 [label="Website server", pos="1.8,1.235!", pin=true, fillcolor="#ffffff"];
-  n3 [label="Device records\nand backups", pos="1.8,0.000!", pin=true, fillcolor="#ffffff"];
-  n0 -> n1 -> n2 -> n3;
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.2", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#d9dde2", fontcolor="#30363d", fontname="Arial", fontsize=16, margin="0.12,0.12", width=2.2, height=0.82, penwidth=1];
+  edge [color="#828991", penwidth=1.2, arrowsize=0.65];
+  browser [label="Your browser", pos="2.7,5.2!", pin=true];
+  cloudflare [label="Cloudflare\nstatic + gateway", pos="2.7,3.9!", pin=true];
+  ingress [label="VPS API gateway\n127.0.0.1:3000", pos="1.8,2.4!", pin=true];
+  postgres [label="PostgreSQL", pos="0.8,0.7!", pin=true, width=1.45];
+  website [label="Website SSR\n:3001", pos="2.7,0.7!", pin=true, width=1.55];
+  r2 [label="Private R2\nbackups", pos="4.6,0.7!", pin=true, width=1.55];
+  browser -> cloudflare;
+  cloudflare -> ingress;
+  ingress -> postgres;
+  ingress -> website;
+  cloudflare -> r2;
 }

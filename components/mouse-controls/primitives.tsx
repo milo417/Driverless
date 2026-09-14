@@ -10,11 +10,11 @@ export function useControlText() {
 
 export function SettingRow({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   const id = useId();
-  return <div className="mc-row" role="group" aria-labelledby={id}><div className="mc-row-copy"><h4 id={id} title={description}>{title}</h4></div><div className="mc-row-control">{children}</div></div>;
+  return <div className="mc-row" role="group" aria-labelledby={id}><div className="mc-row-copy"><h4 id={id}>{title}</h4>{description && <p>{description}</p>}</div><div className="mc-row-control">{children}</div></div>;
 }
 
 export function SettingSection({ title, description, aside, children }: { title: string; description?: string; aside?: ReactNode; children: ReactNode }) {
-  return <section className="mc-section"><div className="mc-section-heading"><h3 title={description}>{title}</h3>{aside && <span>{aside}</span>}</div>{children}</section>;
+  return <section className="mc-section"><div className="mc-section-heading"><h3>{title}</h3>{description && <p>{description}</p>}{aside && <span>{aside}</span>}</div>{children}</section>;
 }
 
 export function ChoiceButtons<T extends string | number>({ label, value, options, onChange, disabled = false }: {
@@ -35,7 +35,7 @@ export function ChoiceField<T extends string>({ label, value, options, onChange,
   label: string; value: T; options: readonly { value: T; label: string }[]; onChange: (value: T) => void; disabled?: boolean;
 }) {
   const id = useId();
-  return <div className="mc-field"><label htmlFor={options.length > 8 ? id : undefined}>{label}</label>{options.length <= 8 ? <ChoiceButtons label={label} value={value} options={options} onChange={onChange} disabled={disabled}/> : <select id={id} value={value} onChange={event => onChange(event.target.value as T)} disabled={disabled}>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select>}</div>;
+  return <div className="mc-field"><label htmlFor={id}>{label}</label><select id={id} value={value} onChange={event => onChange(event.target.value as T)} disabled={disabled}>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></div>;
 }
 
 export function ToggleField({ label, checked, onChange, disabled = false, compact = false }: { label: string; checked: boolean; onChange: (checked: boolean) => void; disabled?: boolean; compact?: boolean }) {
