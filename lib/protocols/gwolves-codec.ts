@@ -9,6 +9,8 @@ export const GWOLVES_RATES = [125,250,500,1000,2000,4000,8000] as const;
 // HTXU 5618 uses XVI=0: bc0525c09f6f.js in the same source directory, function lt,
 // anchor "case 2e3:t={value:16". XVI=1 uses a different table and is not covered here.
 const RATE_CODES = [8,4,2,1,16,32,64] as const;
+/** A number edits X only; an explicit pair sets both axes independently. */
+export type GWolvesDpiValue = number | {x:number; y:number};
 export interface GWolvesProfile {
   bytes:Uint8Array; activeStage:number; stages:{x:number; y:number}[]; pollingRateHz:number;
 }
@@ -48,6 +50,9 @@ function scalar(bytes:Uint8Array,offset:number):number {
 export function validGWolvesDpi(value:number):boolean {
   return Number.isInteger(value) && value >= GWOLVES_DPI_LIMITS.min && value <= GWOLVES_DPI_LIMITS.max && value % GWOLVES_DPI_LIMITS.step === 0;
 }
+export function validGWolvesDpiValue(value:GWolvesDpiValue):boolean {
+  return typeof value === 'number' ? validGWolvesDpi(value) : !!value && !Array.isArray(value) && validGWolvesDpi(value.x) && validGWolvesDpi(value.y);
+}
 export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
   if (!(bytes instanceof Uint8Array) || bytes.length !== GWOLVES_PROFILE_BYTES) throw new Error('Invalid G-Wolves profile length.');
   const count = scalar(bytes,2); const activeStage = scalar(bytes,4);
@@ -66,17 +71,21 @@ export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
   });
   return {bytes:Uint8Array.from(bytes), activeStage, stages, pollingRateHz:GWOLVES_RATES[rateIndex]};
 }
-export function encodeGWolvesDpi(profile:GWolvesProfile,value:number,stage?:number):{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array} {
-  if (!validGWolvesDpi(value)) throw new Error(`G-Wolves DPI must be ${GWOLVES_DPI_LIMITS.min}–${GWOLVES_DPI_LIMITS.max} in steps of ${GWOLVES_DPI_LIMITS.step}.`);
+export function encodeGWolvesDpi(profile:GWolvesProfile,value:GWolvesDpiValue,stage?:number):{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array} {
+  if (!validGWolvesDpiValue(value)) throw new Error(`G-Wolves DPI must be ${GWOLVES_DPI_LIMITS.min}–${GWOLVES_DPI_LIMITS.max} in steps of ${GWOLVES_DPI_LIMITS.step}.`);
   // The official per-record writer addresses any stored stage. Public stage
   // numbers are one-based; neither this edit nor its checksum changes selection.
   const current = decodeGWolvesProfile(profile.bytes);
   if (stage !== undefined && (!Number.isInteger(stage) || stage < 1 || stage > current.stages.length)) throw new Error('G-Wolves DPI stage is not enabled.');
-  const offset = 12 + (stage === undefined ? current.activeStage : stage - 1) * 4;
-  const encoded = value / 50 - 1; const low = encoded & 255; const high = encoded >> 8;
-  const flags = (high << 2) | (high << 6);
+  const index = stage === undefined ? current.activeStage : stage - 1,offset = 12 + index * 4;
+  const axes = typeof value === 'number' ? {x:value,y:current.stages[index].y} : value;
+  // Official 1af622fa1fb4.js, Set_MS_DPIValue_XY: i[0]=l,i[1]=s;
+  // i[2]=g<<2|v<<6. This is the four-byte branch, not the 3955 six-byte format.
+  const encodedX = axes.x / 50 - 1,encodedY = axes.y / 50 - 1;
+  const lowX = encodedX & 255,lowY = encodedY & 255;
+  const flags = ((encodedX >> 8) << 2) | ((encodedY >> 8) << 6);
   const expected = Uint8Array.from(current.bytes);
-  expected.set([low,low,flags,(0x55-low-low-flags)&255],offset);
+  expected.set([lowX,lowY,flags,(0x55-lowX-lowY-flags)&255],offset);
   const frame = request(7,offset,4); frame.set(expected.subarray(offset,offset+4),5);
   return {frame:finish(frame),expected};
 }

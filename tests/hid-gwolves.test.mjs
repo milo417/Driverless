@@ -29,7 +29,7 @@ test('only wired HTX PID matches unique FF02 input/output report8 exactly16 payl
  const d=new Device();d.collections[0].children.push({...channel(),children:[]});assert.equal(matchGwolvesAdapter(d),null);
 });
 test('captured1650 DPI packet independently matches encoder and exact echoed acknowledgement',()=>{
- const expected=[7,0,0,12,4,32,32,0,21,0,0,0,0,0,0,225];const result=c.encodeGWolvesDpi(c.decodeGWolvesProfile(profile()),1650);assert.deepEqual([...result.frame],expected);
+ const expected=[7,0,0,12,4,32,32,0,21,0,0,0,0,0,0,225];const result=c.encodeGWolvesDpi(c.decodeGWolvesProfile(profile()),{x:1650,y:1650});assert.deepEqual([...result.frame],expected);
  assert.deepEqual([...c.decodeGWolvesReply(new DataView(Uint8Array.from(expected).buffer),result.frame)],[]);
  for(let i=0;i<44;i++)if(i<12||i>15)assert.equal(result.expected[i],profile()[i]);
 });
@@ -43,7 +43,7 @@ test('only reviewed read ranges accepted; strict framing/checksum/status reject 
  for(const len of [0,15,17,64])assert.throws(()=>c.decodeGWolvesReply(new DataView(new ArrayBuffer(len)),request));
  const bad=Uint8Array.from(response);bad[15]^=1;assert.throws(()=>c.decodeGWolvesReply(new DataView(bad.buffer),request),/checksum/);bad[1]=1;crc(bad);assert.throws(()=>c.decodeGWolvesReply(new DataView(bad.buffer),request),/rejected/);
  const stale=Uint8Array.from(response);stale[3]=2;crc(stale);assert.equal(c.decodeGWolvesReply(new DataView(stale.buffer),request),null);
- const write=c.encodeGWolvesDpi(c.decodeGWolvesProfile(profile()),1650).frame;const wrong=Uint8Array.from(write);wrong[5]++;crc(wrong);assert.deepEqual([...c.decodeGWolvesReply(new DataView(wrong.buffer),write)],[]);
+ const write=c.encodeGWolvesDpi(c.decodeGWolvesProfile(profile()),{x:1650,y:1650}).frame;const wrong=Uint8Array.from(write);wrong[5]++;crc(wrong);assert.deepEqual([...c.decodeGWolvesReply(new DataView(wrong.buffer),write)],[]);
 });
 test('profile scalar/stage validation never falls back to800 DPI or1000 Hz',()=>{
  for(const mutate of [p=>p[1]^=1,p=>scalar(p,0,3),p=>scalar(p,2,0),p=>scalar(p,2,8),p=>scalar(p,4,3),p=>p[15]^=1,p=>{p[14]=1;p[15]=(85-p[12]-p[13]-1)&255;},p=>stage(p,0,32050),p=>stage(p,1,800,32050)]){const p=profile();mutate(p);assert.throws(()=>c.decodeGWolvesProfile(p));}
@@ -60,8 +60,19 @@ test('HTXU MID05 profiles decode 30000 and 32000 DPI in active and inactive stag
 });
 test('DPI high bits and all seven rate codes preserve every unrelated byte',()=>{
  const parsed=c.decodeGWolvesProfile(profile());
- for(const value of [50,12800,12850,25600,26000,26050,30000,32000]){const e=c.encodeGWolvesDpi(parsed,value);assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].x,value);assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].y,value);}
- for(const value of [0,51,32050,NaN,1.5])assert.throws(()=>c.encodeGWolvesDpi(parsed,value));
+ // FIX-01 raised the ceiling to 32000; FIX-04 added the explicit {x,y} form.
+ // Integration runs the wider range through both argument shapes.
+ for(const value of [50,12800,12850,25600,26000,26050,30000,32000]){
+  for(const arg of [value,{x:value,y:value}]){
+   const e=c.encodeGWolvesDpi(parsed,arg);
+   assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].x,value);
+   assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].y,value);
+  }
+ }
+ for(const value of [0,51,32050,NaN,1.5]){
+  assert.throws(()=>c.encodeGWolvesDpi(parsed,value));
+  assert.throws(()=>c.encodeGWolvesDpi(parsed,{x:value,y:value}));
+ }
  for(const [rate,code]of [[125,8],[250,4],[500,2],[1000,1],[2000,16],[4000,32],[8000,64]]){const e=c.encodeGWolvesPolling(parsed,rate);assert.equal(e.expected[0],code);assert.equal(e.expected[1],(85-code)&255);assert.equal(c.decodeGWolvesProfile(e.expected).pollingRateHz,rate);assert.deepEqual(e.expected.slice(2),parsed.bytes.slice(2));}
  assert.throws(()=>c.encodeGWolvesPolling(parsed,3000));
 });
@@ -70,7 +81,7 @@ test('all seven enabled DPI records can be addressed without changing selection 
  for(let index=0;index<7;index++)stage(bytes,index,(index+1)*400);
  const parsed=c.decodeGWolvesProfile(bytes);
  for(let selected=1;selected<=7;selected++){
-  const {frame,expected}=c.encodeGWolvesDpi(parsed,26000,selected),offset=12+(selected-1)*4;
+  const {frame,expected}=c.encodeGWolvesDpi(parsed,{x:26000,y:26000},selected),offset=12+(selected-1)*4;
   assert.equal(frame[2],0);assert.equal(frame[3],offset);assert.equal(frame[4],4);
   const after=c.decodeGWolvesProfile(expected);assert.deepEqual(after.stages[selected-1],{x:26000,y:26000});assert.equal(after.activeStage,3);
   for(let index=0;index<bytes.length;index++)if(index<offset||index>offset+3)assert.equal(expected[index],bytes[index]);
@@ -84,7 +95,7 @@ test('read and per-write consent required, returned state mutation cannot change
 });
 test('DPI transaction targets actual active stage, confirms full snapshot, publishes only afterward',async()=>{
  const d=new Device();scalar(d.bytes,4,1);const original=Uint8Array.from(d.bytes);const s=session(d);let published=0;s.addEventListener('statechange',()=>published++);await s.connect();
- const state=await s.setDpi(26000,{confirm:true});assert.equal(published,2);assert.equal(state.dpi.current,26000);assert.equal(state.telemetry.dpiY,26000);assert.equal(writes(d).length,1);assert.equal(writes(d)[0][3],16);
+ const state=await s.setDpi(26000,{confirm:true});assert.equal(published,2);assert.equal(state.dpi.current,26000);assert.equal(state.telemetry.dpiY,850);assert.equal(writes(d).length,1);assert.equal(writes(d)[0][3],16);
  for(let i=0;i<44;i++)if(i<16||i>19)assert.equal(d.bytes[i],original[i]);assert.equal(d.sends.length,31);await s.disconnect();
 });
 test('HTXU MID05 connects with a high inactive stage, writes 32000 and rejects 32050 before sending',async()=>{
@@ -104,17 +115,18 @@ test('shared controls can edit inactive stages and retain actual active DPI, sta
  const d=new Device(),s=session(d);let state=await s.connect();
  assert.deepEqual(state.dpi.editableStages,[1,2,3]);assert.equal(state.telemetry.activeStage,1);
  assert.equal(state.activeDpiStage,undefined);assert.equal(s.setActiveDpiStage,undefined);
- // Equal X with an independent Y is still a change: this protocol sets both.
+ // A scalar edit changes X only. Equal X is a no-op even when Y differs.
  for(const [selected,value]of [[2,800],[3,26000]]){
   const before=d.bytes.slice(),offset=12+(selected-1)*4;
-  assert.equal(canDispatchHardwareWrite(state,s,'dpiStage',value,selected),true);
+  assert.equal(state.dpi.axes,'x');
+  assert.equal(canDispatchHardwareWrite(state,s,'dpiStage',value,selected),selected!==2);
   state=await performHardwareWrite(s,'dpiStage',value,selected);
-  assert.deepEqual(state.telemetry.dpiStages[selected-1],{x:value,y:value});
+  assert.deepEqual(state.telemetry.dpiStages[selected-1],{x:value,y:selected===2?850:26000});
   assert.equal(state.telemetry.activeStage,1);assert.equal(state.dpi.current,1600);assert.equal(state.pollingRate.current,1000);
   for(let index=0;index<before.length;index++)if(index<offset||index>offset+3)assert.equal(d.bytes[index],before[index]);
  }
- assert.equal(writes(d).length,2);
- await s.setDpiStage(2,800,{confirm:true});assert.equal(writes(d).length,2);
+ assert.equal(writes(d).length,1);
+ await s.setDpiStage(2,800,{confirm:true});assert.equal(writes(d).length,1);
  const sent=d.sends.length;
  for(const selected of [undefined,0,4,NaN,1.5])await assert.rejects(s.setDpiStage(selected,800,{confirm:true}),/stage/);
  await assert.rejects(s.setDpiStage(2,900),/confirmation/);assert.equal(d.sends.length,sent);
@@ -181,4 +193,44 @@ test('failed close retains the actual session until explicit retry and never clo
   const replacement = session(device); await replacement.connect();
   await first.disconnect(); assert.equal(device.opened, true);
   await replacement.disconnect(); assert.equal(device.opened, false);
+});
+
+
+test('FIX-04 explicit axes use the vendor four-byte record with independent high bits',()=>{
+ const p=c.decodeGWolvesProfile(profile());
+ const result=c.encodeGWolvesDpi(p,{x:12850,y:26000},2);
+ assert.deepEqual([...result.frame],[7,0,0,16,4,0,7,132,202,0,0,0,0,0,0,221]);
+ assert.deepEqual(c.decodeGWolvesProfile(result.expected).stages[1],{x:12850,y:26000});
+ for(let i=0;i<p.bytes.length;i++)if(i<16||i>19)assert.equal(result.expected[i],p.bytes[i]);
+ for(const x of [50,12800,12850,25600,26000])for(const y of [50,12800,12850,25600,26000]) {
+  const decoded=c.decodeGWolvesProfile(c.encodeGWolvesDpi(p,{x,y}).expected);
+  assert.deepEqual(decoded.stages[0],{x,y});
+ }
+});
+
+test('FIX-04 paired writes copy caller values, preserve other stages and require consent',async()=>{
+ const d=new Device(),s=session(d);await s.connect();
+ const pair={x:12850,y:26000};
+ await assert.rejects(s.setDpiStage(2,pair),/confirmation/);assert.equal(writes(d).length,0);
+ const pending=s.setDpiStage(2,pair,{confirm:true});pair.x=50;pair.y=50;
+ let state=await pending;assert.deepEqual(state.telemetry.dpiStages[1],{x:12850,y:26000});assert.equal(state.telemetry.activeStage,1);assert.equal(state.dpi.current,1600);
+ state=await s.setDpi({x:800,y:850},{confirm:true});assert.equal(state.telemetry.dpiX,800);assert.equal(state.telemetry.dpiY,850);
+ state=await s.setDpi(900,{confirm:true});assert.equal(state.telemetry.dpiX,900);assert.equal(state.telemetry.dpiY,850);
+ state=await s.setDpi({x:900,y:950},{confirm:true});assert.equal(state.telemetry.dpiX,900);assert.equal(state.telemetry.dpiY,950);
+ assert.equal(writes(d).length,4);await s.disconnect();
+});
+
+test('FIX-04 invalid paired values reject before I/O and leave the device usable',async()=>{
+ const d=new Device(),s=session(d);await s.connect();const count=d.sends.length;
+ for(const pair of [null,{},[800,850],{x:800},{x:800,y:51},{x:26050,y:800},{x:800,y:26050},{x:NaN,y:800}]){
+  await assert.rejects(s.setDpi(pair,{confirm:true}));await assert.rejects(s.setDpiStage(2,pair,{confirm:true}));
+ }
+ assert.equal(d.sends.length,count);assert.equal(d.opened,true);await s.disconnect();
+});
+
+
+test('FIX-04 queued paired writes retain the displayed profile and reject stale edits',async()=>{
+ const d=new Device(),s=session(d);await s.connect();
+ const results=await Promise.allSettled([s.setDpi({x:800,y:850},{confirm:true}),s.setDpiStage(2,{x:900,y:950},{confirm:true})]);
+ assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/queued/);assert.equal(writes(d).length,1);await s.disconnect();
 });
