@@ -4,39 +4,48 @@
 
 Driverless 是完全免费的公益项目，浏览、连接、使用已开放的功能与贡献设备资料均不收费。
 
-**接续开发先读 [Astra 交接](HANDOFF-ASTRA.md)**：9 月 7 日版本已发布到 [driverless.click](https://driverless.click)，发布和回退信息见 [发布记录](docs/releases/2026-09-07.md)。9 月 8–9 日新增协议、共用控件和驱动面板仍是主仓本地未提交、未部署的改动。当前范围与测试见下表和[验证记录](docs/verification.md)。
+**当前代码：2026-09-14 发布候选。** PR #15、#16 已合并，新增驱动、统一控件和写入阶段提示已进入 GitHub。线上入口为 [driverless.click](https://driverless.click)；本次发布完成后在此更新线上状态。部署与回退步骤见 [DEPLOY.md](DEPLOY.md)，旧交接和 9 月 7 日发布记录仅供历史参考。
 
-**已有真实 WebHID 读写代码；硬件证据按型号、固件和功能限定。** KO-ONE 已有用户提供设备上的原生写入、回读、恢复及有限浏览器观察，详见 [实机记录](docs/reverse-engineering/koone-live-debug.md)。2026-09-08 至 2026-09-09 新增或扩展的其他控制仍只有源码分析与模拟传输验证，没有新增品牌的本地实机验收。本次改动仅在本地，尚未部署。当前 594 条公开目录资料不能当作已适配型号数；OpenMouse 来源矩阵保留 1,239 行、832 个严格型号标签，来源声明、代码候选与硬件观测分别记录。
+**支持数量分开统计：31 个鼠标运行时组件、449 个精确 USB 接口候选、594 条公开来源记录。** 接口候选包含有线、接收器及硬件版本，不能当成 449 款鼠标。共享接口和内部 CID/MID 也不能直接换算成商品型号。来源矩阵保留 1,239 行、832 个严格型号标签，目录资料与实际驱动支持分别记录。
+
+**已有真实 WebHID 读写代码；多数适配仍为实验性。** KO-ONE 有限定型号、固件和功能的原生写入、回读、恢复及有限浏览器观察，见[实机记录](docs/reverse-engineering/koone-live-debug.md)。其余新增能力主要依据厂商源码分析和模拟通信验证；发布网站不等于新增实机验收。所有候选仍保留 `hardwareVerified:false`，功能由连接后的身份、固件和实际读回结果决定。
 
 ## 本版可执行范围
 
-当前有25个鼠标运行时组件、402个精确USB端点候选。下表列出主要路径；完整清单见[运行时索引](lib/protocols/README.md)，Valkyrie、Scyrox、Darmoshark 的最新批量范围见[本批记录](docs/reverse-engineering/web-brand-batch-20260909.md)。
+以下是已注册到运行入口的范围。只有编解码器、离线研究或抽象传输的组件不计入；Redragon、Microsoft、moddoMOUSE 等研究模块不会因文件存在而自动开放连接。
 
-| 协议与范围 | 精确 USB 标识 | 可执行功能 |
+| 品牌 / 协议 | 已接入范围 | 主要功能与限制 |
 | --- | --- | --- |
-| Logitech HID++，G102/G103/G203 家族候选 | `046d:c084`、`046d:c092`、`046d:c09d`，以及通过严格描述符和动态功能发现的候选 | `2201` DPI 与 `8060` 回报率；`2202` v0 另提供当前 X/Y 整组编辑和低/中/高 LOD，标量 DPI 保留 Y；逐次同意后写入并独立回读 |
-| KO-ONE 专用 CompX 会话 | `373e:006a` 有线、`373e:006b` 接收器 | 固件 `01 07 01 0e 00 6a`、配置 1 可改 DPI/回报率；有线还可逐档编辑与切换、传感器/休眠、六档颜色、波纹/竞技/滚轮设置、26 种固定动作，以及 93 个普通键盘用途与限定修饰键；最后一个左键受保护 |
-| LAMZU classic 的 11 个型号 | 29 个精确端点，见 [CompX 清单](docs/reverse-engineering/compx-write-support.md) | 当前/逐档 DPI、活动档、独立 X/Y 开关与最多五档整表、回报率、型号限定传感器/休眠控制、六槽颜色与波纹修正；接收器核验实际鼠标身份 |
-| WLMOUSE classic 的 10 个型号 | VID `36a7` 的 20 个精确 PID，见 [清单](docs/reverse-engineering/compx-write-support.md) | 当前/逐档 DPI、活动档、独立 X/Y 与最多六档整表、回报率、型号限定传感器/休眠控制、六槽颜色与波纹修正；排除共享 1K、HUAN 及未列出的接口 |
-| Razer Viper V4 Pro | `1532:00e5/00e6` | 当前/逐档 X/Y DPI（100–50000，步进 1）、活动档、回报率；已开启 Universal Lift Cutoff 且当前代码可解释时可调低/中/高 Smart Tracking 高度，保留八个校准字节 |
-| Finalmouse ULX / SLX 控制接口 | `361d:0100/0300/0301/0310/0311` | DPI、回报率、1/2 mm LOD、Motion Sync、Bhop 方向/窗口；接收器提供型号限定灯光模式，SLX 接收器另有 RGB；SLX 四端点提供左右 Mechanical/Analog 与按实际 MSP 换算的 0.01–0.40 mm TMR 行程 |
-| Pulsar eS Xlite vMouse | `3710:9604/5602` | 当前/逐档 DPI（50–42000，步进 1）、活动档、连接限定回报率、LOD、Motion Sync；保留各档 X/Y 绑定与独立 Y |
-| Ninjutso Sora V2 | `1915:ae11`–`ae16`、`ae1c/ae8c/ae8a` | 当前/逐档 DPI、活动档、连接限定回报率、型号限定 LOD、Motion Sync 与 Slam-Click 等级；非零停用档数据会禁用 DPI 表写入，独立档位切换仍可用 |
-| ATK EEPROM 指定型号/接收器 | [生成的 USB 与 CID/MID 清单](lib/protocols/atk-eeprom-candidates.ts) | 当前/指定档 DPI、活动档、回报率；内部身份和传感器限定 LOD、消抖、Motion Sync、直线修正与休眠；核验在线/无线身份并保留其他 EEPROM 字节 |
-| VGN Dragonfly F2 Master | `3554:fb56/fb57` | 当前/指定档 DPI、活动档、回报率，以及准确 CID/MID 限定的 LOD、消抖、Motion Sync、直线修正、休眠和波纹修正；固定配置档设备不虚构配置档号 |
-| Endgame Gear OP1 8k / XM2 8k v2 | `3367:1964/1980` | 逐档修改已保存 DPI、按模式开放回报率与 Motion Sync；OP1 LOD 为 1/2 mm，XM2 普通模式为 0.7–1.7 mm、Glass Mode 为 1/2 mm；协议未提供当前活动档，不虚构当前 DPI 或档位切换 |
-| Keychron M6 | `3434:d060` 有线、`d029` Link-KM 接收器的 FFC1 接口 | 当前/五档 DPI（100–26000，步进 50）、活动档、设备实际回报率表和 1–240 分钟休眠；原始休眠值 0/255 只隐藏该控件，其他设置仍可用并保留原值 |
-| G-Wolves HTX Ultra / GW_056 | `33e4:5608` 有线、`33e4:5617` 接收器 | 七档 X/Y DPI、基础/传感器/灯光设置、32 种固定动作（含 16 种媒体动作）及 101 个有限键盘用途；仅精确固件回复 `00 00 09 04 56 08` 开放三个宏槽的新建、编辑、绑定、替换与引用清理删除 |
-| G-Wolves HTX Ultra 有线 | `33e4:5618` | 当前档双轴 DPI（50–26000，步进 50）、回报率；共享 `3854` 接收器排除，保持其他 EEPROM 字节 |
-| SteelSeries Rival 3 有线、固件 0.81 | `1038:1824` | 当前/逐档 DPI、活动档、回报率；保留五个存储槽、档数与 DCPI |
-| Keychron Nape Pro | `3434:0440`、接收器 `d026` 仅一个活动 `0440` | 当前/逐档 DPI、活动档、连接对应回报率；读取并保留固件、层、方向和内部身份 |
-| VIA 键盘协议 9 至 13 | 导入定义的 VID/PID + `ff60:0061` Raw HID 接口 | 层数与键位读取，逐键确认后持久写入并回读 |
-| Valkyrie M5 / M5 Lite / M5 Pro | `374a:a321/a318/a328` 有线 | 实际型号/配置核验，已有DPI档、活动档和回报率；M5/Pro可读的LOD、Motion Sync与直线修正，完整保留八槽X/Y/RGB |
-| Scyrox 3950 / 3955 | `3554:f5f4/f5f7/f517` 接收器、`f5f6/f515` 有线 | CID62与17个MID限定的DPI、档位、回报率及传感器/休眠/性能控件；接收器核验实际鼠标 |
-| Darmoshark dms / dms_v2 | 16个`1915`有线端点，见[型号清单](lib/protocols/darmoshark-candidates.ts) | 1–5档独立X/Y DPI表、档位、回报率、传感器/休眠/滚轮设置；v2另有DPI颜色；每条修改独立回读 |
-| 其他设备 | 无精确适配器 | 描述符查看、候选检索、主动上报，无猜测控制命令 |
+| Logitech HID++ | G102/G103/G203 指定端点，指定 PRO 系列与接收器；其它设备可按严格描述符动态发现 | DPI、回报率；实际功能表允许时提供 X/Y、LOD 和软件/板载模式切换。蓝牙排除，不写板载配置内存；共享接收器须识别实际鼠标 |
+| CRDRAKO KO-ONE | `373e:006a/006b`，内部型号标记 006A、配置 1 | DPI、档位、回报率；按已读回能力开放传感器、电源、颜色、按键、快捷键和三槽宏。型号门控与宏完整回读保留 |
+| LAMZU | Maya X、TACHI、INCA 8K、Maya、PARO、THORN、THORN V2、Tachi Lite、MayaX V2、Atlantis OG Champion、Atlantis Mini（11 款） | 逐档 X/Y DPI、档位、回报率、型号限定传感器/休眠/颜色、按键、快捷键和设备宏；接收器核验实际鼠标 |
+| WLMOUSE | BEAST MIAO、STRIDER、YING、SWORD X、BEAST MINI、MINI PRO、MAX、X、X PRO、G（10 款） | 经典 CompX 设置、按键、快捷键与限定宏；共享 1K 接收器和 HUAN 排除 |
+| Razer | 候选表中的 41 个型号/版本、64 个接口，含 Viper V4 Pro | 当前 DPI、回报率；有效档位表允许时编辑及切换档位。Viper V4 Pro 另有条件限定的 Smart Tracking 高度 |
+| Finalmouse | ULX / SLX 的五个控制接口 | DPI、回报率、LOD、Motion Sync、Bhop；指定接收器灯光，SLX 的 Mechanical/Analog 和 TMR 触发行程；不是全系列固件保证 |
+| Pulsar | eS Xlite vMouse，以及 cMouse 的 62 个接口和内部身份表 | DPI、档位、回报率及实际读回的传感器设置；内部编号尚未全部映射商品名，不能按接口数声称型号数 |
+| ATK / VXE | 厂商 3.2.25 提取的 EEPROM 型号/身份表，包括指定 F1、X1、Z1、U2、Y9、A9、MAD、R2/V3/X3 等分支 | DPI、档位、回报率，型号限定的传感器、休眠、按键、快捷键与宏。仅接入 EEPROM 通道；名称中出现 ZERO 不证明支持 `ff05` BITMOUSE 分支 |
+| VGN | Dragonfly F2 Master `3554:fb56/fb57` | DPI、档位、回报率、传感器、休眠、按键、快捷键和六槽宏；要求准确内部身份 |
+| MCHOSE | M7/L7/A7 指定版本、A7X Ultra、A7 Ultra(RE)、K7 Ultra、AX5 V2，共 19 个鼠标版本 | DPI、档位、回报率、传感器、休眠、按键与快捷键；型号和连接身份先核验 |
+| Darmoshark | 16 个指定有线型号，见[型号表](lib/protocols/darmoshark-candidates.ts) | 五档 X/Y DPI、档位、回报率、传感器、休眠、按键/滚轮动作及快捷键；部分布局有 DPI 颜色 |
+| Endgame Gear | OP1 8K / v2 / Purple Frost、XM2 8K / v2，以及 XM1r、OP1、OP1 RGB | 8K 分支编辑已保存 DPI 档、回报率与限定传感器设置，不虚构活动档；profile 分支另有档位、X/Y、按键、快捷键和颜色，OP1 RGB 有外壳灯光 |
+| Incott | Ghero、G23、G24、G29、G23V2、FM23（6 款，两个共享接口） | 识别型号、传感器和配置后，编辑 DPI、X/Y 档位表、活动档及连接限定回报率；初始匹配只读不代表整个驱动只读 |
+| Pwnage | StormBreaker V2、StormBreaker Max CF、Trinity、StormBreaker V3（4 款，8 个接口） | DPI、档位/颜色、回报率、传感器、电源、按键和快捷键；Symm 3 未接入 |
+| AULA | V1、V1 Pro、V3、V3 Pro、V3 SE（5 款，4 个共享接口） | CID132/MID/type 核验后开放回报率、LOD、消抖、Motion Sync、直线/波纹修正、休眠、传感器模式；**DPI 编辑未实现**。与 Redragon 共用 USB 编号不代表地址表兼容 |
+| Valkyrie | M5、M5 Lite、M5 Pro 的指定有线接口 | DPI 档位、活动档、回报率；按型号与回复开放 LOD、Motion Sync、直线修正 |
+| Scyrox | V8、V6 及未命名的 PAW3955 分支 | DPI、档位、回报率、传感器/休眠、按键、快捷键和六槽宏；接收器核验 CID/MID |
+| G-Wolves | HTX Ultra/GW_056 `5608/5617`、旧 EEPROM `5618`，以及旧 HTM 接口 | GW_056 有 DPI、性能、传感器、灯光、按键和特定固件的三槽宏；5618 由实际传感器能力限定 DPI/回报率；旧 HTM **仅只读** |
+| SteelSeries | Rival 3 有线固件 0.81；Aerox 3 有线固件 `1.0.22 +1922679c` | DPI、档位、回报率；Aerox 3 另有按键与限定灯光；严格固件和完整回读门控 |
+| Keychron | M6；Nape Pro 轨迹球 | DPI、档位、回报率；M6 另有 LOD、休眠。共享接收器须确认唯一活动设备 |
+| ASUS | ROG Keris、Gladius II Origin、Gladius II Origin PNK LTD 有线 | DPI、回报率；型号限定档位切换、直线修正与消抖 |
+| Rapoo | VT0、VT3S、VT3 指定有线版本 | DPI 档位表、活动档、回报率 |
+| ROCCAT | Kone EMP | DPI 档位、活动档、回报率 |
+| Corsair | NIGHTSWORD RGB | 读取设置、固件并修改 DPI；回报率写入未开放 |
+| Glorious | Model O Eternal | 指定存储配置的 DPI 档位和回报率；需要两个配置通道，不虚构活动配置 |
+| K-snake | X11 USB / 接收器 | DPI、档位、回报率、LOD 和限定按键动作 |
+| Zaunkoenig | M2K、M3K | DPI、回报率、LOD、直线修正和左右键交换 |
+| VIA 键盘 | 协议 9–13，导入定义的精确 VID/PID 和 Raw HID 通道 | 层/键位读取、逐键持久写入及回读；**不计入鼠标组件数** |
 
-USB 编号只是第一道门槛，还须通过集合、报告尺寸、协议版本和回复校验。表格表示代码候选范围，不保证同名产品的所有固件可用。未知型号、共享接收器、bootloader 不会因目录标记或管理员审核而解锁写入。各协议的参数上限、分段 DPI、身份验证和回读限制见 [协议运行时索引](lib/protocols/README.md)。新增范围均为 `experimental-device`，`hardwareVerified:false`；单次回读成功不证明断电后持久化或所有固件兼容。
+USB 编号只是第一道门槛，还须通过描述符、协议、身份和回复校验。目录补齐不会修改运行时权限。未知型号、bootloader 和共享接收器不会因目录状态或管理员审核而解锁写入。每次写入需要用户确认与独立回读；回读成功不证明断电持久化或全部固件兼容。KO-ONE 和 CompX 会显示“检查当前设置 → 发送修改 → 回读确认”，阶段提示不代表提前成功，也不改变设备 I/O 或重试行为。
 
 ## 当前架构
 

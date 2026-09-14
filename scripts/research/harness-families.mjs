@@ -1,5 +1,17 @@
 export const FAMILIES = Object.freeze([
   {
+    id: 'gwolves-htm', label: 'G-Wolves legacy HTM readback', kind: 'runtime-implementation',
+    adapterIds: ['gwolves-htm-readback'],
+    files: ['lib/protocols/gwolves-htm-session.ts','lib/protocols/gwolves-htm-codec.ts','lib/protocols/gwolves-htm-candidates.ts','lib/protocols/hid-feature-group.ts'],
+    tests: ['tests/hid-gwolves-htm.test.mjs','tests/htm-telemetry-ui.test.mjs'],
+  },
+  {
+    id: 'steelseries-aerox3', label: 'SteelSeries Aerox 3 wired', kind: 'runtime-implementation',
+    adapterIds: ['steelseries-aerox3'],
+    files: ['lib/protocols/steelseries-aerox-session.ts','lib/protocols/steelseries-aerox-codec.ts','lib/protocols/steelseries-codec.ts','lib/protocols/steelseries-candidates.ts'],
+    tests: ['tests/hid-steelseries-aerox.test.mjs','tests/hid-steelseries-buttons.test.mjs','tests/hid-steelseries-reactive.test.mjs','tests/hid-steelseries-table.test.mjs'],
+  },
+  {
     id: 'incott',
     label: 'Incott G-series native configuration',
     kind: 'runtime-implementation',
