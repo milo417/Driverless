@@ -45,7 +45,7 @@ function specification(query: NinjutsoV2Query): {
   let keys = ['operation'];
   switch (query.operation) {
     case 'profile': opcode = 13; parameter = 22; break;
-    case 'status': opcode = 21; parameter = 4; break;
+    case 'status': opcode = 21; parameter = 0; break;
     case 'paired-mouse-pid': opcode = 40; parameter = 2; break;
     case 'firmware':
       opcode = 9;
