@@ -1,3 +1,4 @@
+import { emitWritePhase } from './write-progress';
 import { createHidCloser } from './hid-close';
 import type { HidApi, HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -455,6 +456,7 @@ class KooneSession extends EventTarget implements MouseSession {
   }); }
   read():Promise<DeviceRuntimeState> { return this.enqueue(() => this.snapshot()); }
   private async write(frame:Uint8Array<ArrayBuffer>, polling:boolean, opaqueAck=false) {
+    emitWritePhase(this,'sending');
     await this.io(() => this.device.sendFeatureReport(0, frame));
     await this.pause(100);
     const view = await this.io(() => this.device.receiveFeatureReport(0));
@@ -488,6 +490,7 @@ class KooneSession extends EventTarget implements MouseSession {
     if (['motionSync','angleSnapping','angleTuning','sleepTimeout'].includes(kind)&&!this.state[kind as 'motionSync'|'angleSnapping'|'angleTuning'|'sleepTimeout']) return Promise.reject(new Error('This KO-ONE performance adjustment is unavailable.'));
     const shown=structuredClone(this.state);
     return this.enqueue(async () => {
+      emitWritePhase(this,'checking');
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
       if (!this.state || this.state.writeMode !== 'experimental-device') throw new Error('Read a supported KO-ONE configuration before writing.');
       const before = await this.snapshot();
@@ -524,6 +527,7 @@ class KooneSession extends EventTarget implements MouseSession {
       if(sameSettings(before,expected))return before;
       this.updateExpectedRaw(expected,frame);
       await this.write(frame, kind === 'rate');
+      emitWritePhase(this,'verifying');
       const after = await this.snapshot();
       if (after.writeMode !== 'experimental-device' || !sameSettings(expected,after)) throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
       return after;
@@ -546,6 +550,7 @@ class KooneSession extends EventTarget implements MouseSession {
   private macroChange(slot:number,data:number[]|undefined):Promise<DeviceRuntimeState> {
     const shown=structuredClone(this.state!);
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this macro edit was requested.');
       const before=await this.snapshot();
       const beforeSlot=before.macros?.slots.find(row=>row.id===slot);
@@ -558,17 +563,20 @@ class KooneSession extends EventTarget implements MouseSession {
       expectedSlot.read={status:0xa1,declaredLength:6,payload:[0,slot,0,0,size>>8,size&255]};
       if(data) {
         await this.write(encodeKooneMacroOperation({operation:'allocate',slot,size}),false);
+        emitWritePhase(this,'verifying');
         const allocated=await this.readMacroOperation({operation:'size',slot});
         if(JSON.stringify(allocated)!==JSON.stringify(expectedSlot.read))throw new Error('KO-ONE macro allocation readback mismatch. The operation may have partially applied.');
         for(let offset=0;offset<size;offset+=51) {
           const chunk=data.slice(offset,offset+51);
           await this.write(encodeKooneMacroOperation({operation:'write',slot,offset,data:chunk}),false);
+          emitWritePhase(this,'verifying');
           for(let start=0;start<chunk.length;start+=50) {
             const count=Math.min(50,chunk.length-start),read=await this.readMacroOperation({operation:'read',slot,offset:offset+start,count});
             if(read.status!==0xa1||JSON.stringify(read.payload.slice(7))!==JSON.stringify(chunk.slice(start,start+count)))throw new Error('KO-ONE macro chunk readback mismatch. The operation may have partially applied.');
           }
         }
       } else await this.write(encodeKooneMacroOperation({operation:'delete',slot}),false);
+      emitWritePhase(this,'verifying');
       const after=await this.snapshot();
       if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE macro readback did not match. Reconnect to inspect the device.');
       return after;
@@ -596,6 +604,7 @@ class KooneSession extends EventTarget implements MouseSession {
     if(this.state?.writeMode!=='experimental-device'||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))return Promise.reject(new Error('This KO-ONE button mapping is unavailable.'));
     const shown=structuredClone(this.state);
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
       const before=await this.snapshot();
       if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
@@ -607,6 +616,7 @@ class KooneSession extends EventTarget implements MouseSession {
       const frame=new Uint8Array(64);frame.set([0,0,this.match.target,6,3,0,1,button,0,1,1,action]);
       this.updateExpectedRaw(expected,frame);
       await this.write(frame,false);
+      emitWritePhase(this,'verifying');
       const after=await this.snapshot();
       if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
       return after;
@@ -617,6 +627,7 @@ class KooneSession extends EventTarget implements MouseSession {
     if(this.state?.writeMode!=='experimental-device'||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))return Promise.reject(new Error('This KO-ONE button action is unavailable. Keep at least one left-click binding.'));
     const shown=structuredClone(this.state);
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
       const before=await this.snapshot();
       if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
@@ -629,6 +640,7 @@ class KooneSession extends EventTarget implements MouseSession {
       if(!expected.telemetry!.buttonAssignments!.some(row=>kooneButtonActionId(row)==='mouse.left'))throw new Error('Keep at least one KO-ONE left-click binding.');
       this.updateExpectedRaw(expected,frame);
       await this.write(frame,false);
+      emitWritePhase(this,'verifying');
       const after=await this.snapshot();
       if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
       return after;
@@ -657,6 +669,7 @@ class KooneSession extends EventTarget implements MouseSession {
     const captured={r:color.r,g:color.g,b:color.b};
     const shown=structuredClone(this.state);
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
       const before=await this.snapshot();
       if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
@@ -668,6 +681,7 @@ class KooneSession extends EventTarget implements MouseSession {
       expected.dpiColors!.colors[stage-1]=captured;
       const frame=new Uint8Array(64);frame.set([0,0,this.match.target,19,2,0x01,...expectedRaw]);
       await this.write(frame,false,true);
+      emitWritePhase(this,'verifying');
       const after=await this.snapshot();
       if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
       return after;
@@ -681,6 +695,7 @@ class KooneSession extends EventTarget implements MouseSession {
     const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
     const shown=structuredClone(this.state);
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
       const before=await this.snapshot();
       if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
@@ -702,6 +717,7 @@ class KooneSession extends EventTarget implements MouseSession {
       const expectedGroup=expected.settingGroups!.find(candidate=>candidate.id===id)!;
       for(const field of expectedGroup.fields)field.current=captured[field.key];
       await this.write(frame,false,true);
+      emitWritePhase(this,'verifying');
       const after=await this.snapshot();
       if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
       return after;

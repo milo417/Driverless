@@ -10,7 +10,7 @@ import { visibleMarkup } from './helpers/visible-markup.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite } = await vite.ssrLoadModule('/components/hardware-session.tsx');
+const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
 const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
 const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
@@ -114,12 +114,79 @@ test('top status labels distinguish USB selection, protocol progress and termina
   const expected = {
     'usb-selected':['USB 已选择','USB selected'], reading:['正在读取设置','Reading settings'], ready:['设置读取成功','Settings ready'],
     applying:['正在应用设置','Applying settings'], unsupported:['当前接口未适配','Interface not adapted'], failed:['设置操作未完成','Settings operation failed'],
+    checking:['检查当前设置','Checking current settings'], sending:['发送修改','Sending changes'], verifying:['回读确认','Verifying readback'],
     closing:['正在关闭设置会话','Closing settings session'], closed:['设置会话已关闭','Settings session closed'],
   };
   for (const [phase, labels] of Object.entries(expected)) {
     assert.equal(hardwareSessionPhaseLabel(phase, 'zh'), labels[0]);
     assert.equal(hardwareSessionPhaseLabel(phase, 'en'), labels[1]);
   }
+});
+
+test('write progress exposes real phases without treating a sent write or readback start as success', () => {
+  const current = new EventTarget();
+  const context = { alive: true, generation: 7, session: current, operation: 'write' };
+  const seen = [];
+  let status = 'applying';
+  const stop = observeHardwareWriteProgress(current, 7, () => context, phase => { status = phase; seen.push(phase); });
+  const emit = phase => current.dispatchEvent(new CustomEvent('writephasechange', { detail: phase }));
+  assert.equal(status, 'applying', 'A session without phase events retains the generic fallback');
+  for (const phase of ['checking', 'sending', 'verifying']) {
+    emit(phase);
+    assert.equal(status, phase);
+    assert.notEqual(status, 'ready');
+  }
+  for (const invalid of ['ready', 'failed', 'applying', null, { phase: 'checking' }]) emit(invalid);
+  assert.deepEqual(seen, ['checking', 'sending', 'verifying']);
+  stop();
+  status = 'ready'; // Only the completed action, outside this observer, accepts readback.
+  emit('checking');
+  assert.equal(status, 'ready');
+});
+
+test('stale write events cannot replace failure, a newer action or a replacement device', () => {
+  const current = new EventTarget();
+  const context = { alive: true, generation: 7, session: current, operation: 'write' };
+  let status = 'failed';
+  const stop = observeHardwareWriteProgress(current, 7, () => context, phase => { status = phase; });
+  const emit = () => current.dispatchEvent(new CustomEvent('writephasechange', { detail: 'verifying' }));
+  for (const [key, value] of [['alive', false], ['generation', 8], ['session', new EventTarget()], ['operation', 'close'], ['operation', null]]) {
+    const before = context[key];
+    context[key] = value;
+    emit();
+    assert.equal(status, 'failed', `An invalid ${key} must suppress the event`);
+    context[key] = before;
+  }
+  stop();
+});
+
+test('write progress cleanup removes its listener and suppresses already queued callbacks', () => {
+  class TrackedSession extends EventTarget {
+    listener;
+    listeners = new Set();
+    addEventListener(type, listener, options) {
+      if (type === 'writephasechange') { this.listener = listener; this.listeners.add(listener); }
+      return super.addEventListener(type, listener, options);
+    }
+    removeEventListener(type, listener, options) {
+      if (type === 'writephasechange') this.listeners.delete(listener);
+      return super.removeEventListener(type, listener, options);
+    }
+  }
+  const current = new TrackedSession();
+  const context = { alive: true, generation: 1, session: current, operation: 'write' };
+  const phases = [];
+  const stop = observeHardwareWriteProgress(current, 1, () => context, phase => phases.push(phase));
+  assert.equal(current.listeners.size, 1);
+  current.dispatchEvent(new CustomEvent('writephasechange', { detail: 'sending' }));
+  assert.deepEqual(phases, ['sending']);
+  stop();
+  stop();
+  assert.equal(current.listeners.size, 0);
+  const late = new CustomEvent('writephasechange', { detail: 'verifying' });
+  current.dispatchEvent(late);
+  current.listener(late);
+  assert.deepEqual(phases, ['sending']);
 });
 
 test('only the current connected device epoch can update the top hardware status', () => {

@@ -1458,3 +1458,38 @@ test('a stale frame in the report stream is drained, not turned into a failed wr
     assert.ok(state.telemetry.kooneMacroStore);
   } finally { await s.disconnect(); }
 });
+
+test('write progress follows KO-ONE preflight, SET acknowledgement and full readback without claiming success',async()=>{
+  for(const ignoreWrite of [false,true]) {
+    const d=new Receiver(),s=create(d);await s.connect();d.ignoreWrite=ignoreWrite;
+    const phases=[],traffic=[];let phase,settled=false;
+    s.addEventListener('writephasechange',event=>{phase=event.detail;phases.push(phase);});
+    const send=d.sendFeatureReport.bind(d);
+    d.sendFeatureReport=async(id,bytes)=>{traffic.push({write:bytes[5]<128,phase});return send(id,bytes);};
+    const pending=s.setDpi(1700,{confirm:true});
+    pending.then(()=>{settled=true;},()=>{settled=true;});
+    if(ignoreWrite)await assert.rejects(pending,/readback/);else assert.equal((await pending).dpi.current,1700);
+    assert.equal(settled,true);
+    assert.deepEqual(phases,['checking','sending','verifying']);
+    const at=traffic.findIndex(row=>row.write);
+    assert.ok(at>0&&at<traffic.length-1);
+    assert.ok(traffic.slice(0,at).every(row=>row.phase==='checking'&&!row.write));
+    assert.equal(traffic[at].phase,'sending');
+    assert.equal(traffic.filter(row=>row.write).length,1);
+    assert.ok(traffic.slice(at+1).every(row=>row.phase==='verifying'&&!row.write));
+    // Phase notifications never publish success; ignored writes still reject.
+    assert.equal(phases.includes('ready'),false);
+    await s.disconnect();
+  }
+});
+
+test('write progress does not invent a KO-ONE send for invalid or unchanged values',async()=>{
+  const d=new Receiver(),s=create(d);await s.connect();const phases=[];
+  s.addEventListener('writephasechange',event=>phases.push(event.detail));
+  const start=d.sends.length;
+  await assert.rejects(s.setDpi(0,{confirm:true}));assert.deepEqual(phases,[]);assert.equal(d.sends.length,start);
+  const current=(await s.read()).dpi.current;
+  await s.setDpi(current,{confirm:true});
+  assert.deepEqual(phases,['checking']);assert.ok(d.sends.slice(start).every(q=>q[5]>=128));
+  await s.disconnect();
+});
