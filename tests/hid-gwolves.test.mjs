@@ -60,14 +60,14 @@ test('HTXU MID05 profiles decode 30000 and 32000 DPI in active and inactive stag
 });
 test('DPI high bits and all seven rate codes preserve every unrelated byte',()=>{
  const parsed=c.decodeGWolvesProfile(profile());
- // FIX-01 raised the ceiling to 32000; FIX-04 added the explicit {x,y} form.
- // Integration runs the wider range through both argument shapes.
+ // FIX-01 raised the ceiling to 32000; FIX-04 made a bare number mean "set X and
+ // keep the device's Y". Integration runs the wider range through both meanings:
+ // the scalar form must leave stage 0's original Y of 1600 untouched.
  for(const value of [50,12800,12850,25600,26000,26050,30000,32000]){
-  for(const arg of [value,{x:value,y:value}]){
-   const e=c.encodeGWolvesDpi(parsed,arg);
-   assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].x,value);
-   assert.equal(c.decodeGWolvesProfile(e.expected).stages[0].y,value);
-  }
+  const single=c.decodeGWolvesProfile(c.encodeGWolvesDpi(parsed,value).expected).stages[0];
+  assert.equal(single.x,value); assert.equal(single.y,1600);
+  const paired=c.decodeGWolvesProfile(c.encodeGWolvesDpi(parsed,{x:value,y:value}).expected).stages[0];
+  assert.equal(paired.x,value); assert.equal(paired.y,value);
  }
  for(const value of [0,51,32050,NaN,1.5]){
   assert.throws(()=>c.encodeGWolvesDpi(parsed,value));
@@ -103,7 +103,10 @@ test('HTXU MID05 connects with a high inactive stage, writes 32000 and rejects 3
  try{
   const connected=await s.connect();assert.equal(connected.dpi.current,1600);assert.equal(connected.dpi.max,32000);
   assert.deepEqual(connected.telemetry.dpiStages[1],{x:30000,y:32000});assert.equal(writes(d).length,0);
-  const updated=await s.setDpi(32000,{confirm:true});assert.equal(updated.dpi.current,32000);assert.equal(updated.telemetry.dpiY,32000);assert.equal(writes(d).length,1);
+  // FIX-01's ceiling reached through FIX-04's semantics: a bare number sets X
+  // and preserves the stage's own Y, which stage 0 holds at 1600.
+  const updated=await s.setDpi(32000,{confirm:true});assert.equal(updated.dpi.current,32000);assert.equal(updated.telemetry.dpiY,1600);assert.equal(writes(d).length,1);
+  const paired=await s.setDpi({x:32000,y:32000},{confirm:true});assert.equal(paired.dpi.current,32000);assert.equal(paired.telemetry.dpiY,32000);
   for(let i=0;i<44;i++)if(i<12||i>15)assert.equal(d.bytes[i],original[i]);
   const sent=d.sends.length;
   await assert.rejects(s.setDpi(32050,{confirm:true}),/Unsupported/);
@@ -222,7 +225,8 @@ test('FIX-04 paired writes copy caller values, preserve other stages and require
 
 test('FIX-04 invalid paired values reject before I/O and leave the device usable',async()=>{
  const d=new Device(),s=session(d);await s.connect();const count=d.sends.length;
- for(const pair of [null,{},[800,850],{x:800},{x:800,y:51},{x:26050,y:800},{x:800,y:26050},{x:NaN,y:800}]){
+ // 32050 rather than 26050: FIX-01 raised the ceiling, so the old sentinel is legal now.
+ for(const pair of [null,{},[800,850],{x:800},{x:800,y:51},{x:32050,y:800},{x:800,y:32050},{x:NaN,y:800}]){
   await assert.rejects(s.setDpi(pair,{confirm:true}));await assert.rejects(s.setDpiStage(2,pair,{confirm:true}));
  }
  assert.equal(d.sends.length,count);assert.equal(d.opened,true);await s.disconnect();
