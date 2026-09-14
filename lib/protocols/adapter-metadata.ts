@@ -1,3 +1,8 @@
+import {AULA_PIDS} from './aula-codec';
+import {PWNAGE_MODELS} from './pwnage-models';
+import {HTM_ENDPOINTS} from './gwolves-htm-candidates';
+import {AEROX3} from './steelseries-aerox-codec';
+import {ATK_NATIVE_CANDIDATES} from './atk-native-eeprom-data';
 // USB candidates shared by the catalog and runtime matchers. Descriptor checks
 // and read/write consent remain in the session modules. A USB candidate alone
 // never establishes the connected firmware or hardware validation scope.
@@ -65,6 +70,12 @@ function featuresFor(adapterId:string, productId:number, writeMode:AdapterCandid
 const candidate = (vendorId:number, productId:number, model:string, connection:AdapterCandidate['connection'], adapterId:string, writeMode:AdapterCandidate['writeMode'] = 'read-only', features?:readonly AdapterFeature[]):AdapterCandidate =>
   ({vendorId, productId, model, connection, adapterId, writeMode, hardwareVerified:false, features:features ? Object.freeze([...features]) : featuresFor(adapterId, productId, writeMode)});
 export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
+  ...[0x622c,0x522c].map(pid=>candidate(0x093a,pid,'Incott configuration endpoint',pid===0x522c?'receiver':'wired','incott-gseries-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...PWNAGE_MODELS.flatMap(row=>[candidate(0x3662,row.wired,row.model,'wired','pwnage-stormbreaker-v2','experimental-device',['read-dpi','read-polling','write-dpi','write-polling']),candidate(0x3662,row.receiver,row.model,'receiver','pwnage-stormbreaker-v2','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])]),
+  ...AULA_PIDS.map(pid=>candidate(0x3554,pid,'AULA native configuration endpoint','unknown','aula-native-eeprom','experimental-device',['read-polling','write-polling'])),
+  ...HTM_ENDPOINTS.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','gwolves-htm-readback','read-only',['read-dpi','read-polling'])),
+  candidate(AEROX3.vendorId,AEROX3.productId,'SteelSeries Aerox 3','wired','steelseries-aerox3','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling']),
+  ...ATK_NATIVE_CANDIDATES.filter(row=>!ATK_EEPROM_CANDIDATES.some(existing=>existing.vendorId===row.vendorId&&existing.productId===row.productId)).map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'atk-eeprom-config','experimental-device')),
   ...VALKYRIE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'valkyrie-m5-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
   ...SCYROX_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'scyrox-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
   ...DARMOSHARK_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'darmoshark-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
@@ -122,6 +133,11 @@ export function adapterFunctions(adapter:AdapterCandidate, en:boolean) {
     ? 'M6 FFC1 interface on the shared Link-KM receiver: require exactly one active 3434:D060 from B5/03; read DPI stages, polling and battery; edit individual DPI stages, active stage, polling, LOD and sleep with independent identity/settings readback; other paired models are not established'
     : '共享 Link-KM 接收器上的 M6 FFC1 接口：B5/03 须返回唯一活动 3434:D060；读取 DPI 档位、回报率和电量，修改各档 DPI、当前档位、回报率、LOD 与休眠并独立回读身份和设置；其他配对型号尚未确认';
   const text:Record<string, [string, string]> = {
+    'incott-gseries-config':['先读取实际型号、传感器和配置；有效读回后可编辑 DPI、X/Y 档位表、当前档位与连接限定回报率，每次修改独立回读。未实机验证。','Read the actual model, sensor and profile before editing DPI, X/Y stages, active stage and connection-specific polling, with independent settings readback. No hardware verification.'],
+    'pwnage-stormbreaker-v2':['四款指定型号的有线与接收器接口：按有效回复开放 DPI、档位、回报率、传感器、电源、颜色、按键与快捷键，每次写入独立回读。未实机验证。','Four named models and their wired/receiver pairs: valid replies expose DPI stages, polling, sensor, power, colors, buttons and shortcuts with independent readback. No hardware verification.'],
+    'aula-native-eeprom':['先核验 CID/MID、连接及当前配置，再按实际回复开放回报率、LOD、消抖、Motion Sync、直线与波纹修正、休眠和传感器模式。DPI 编辑未实现；共享 USB 编号不证明品牌。未实机验证。','Verify CID/MID, connection and current profile before exposing polling, LOD, debounce, Motion Sync, angle snapping, ripple, sleep and sensor mode from actual replies. DPI editing is not implemented; shared USB IDs do not establish the brand. No hardware verification.'],
+    'gwolves-htm-readback':['旧 HTM 接口仅可读取当前配置、DPI 与回报率，不开放写入。未实机验证。','Legacy HTM interfaces expose active-profile, DPI and polling readback only; no writes or hardware verification.'],
+    'steelseries-aerox3':['Aerox 3 有线、固件 1.0.22 +1922679c：DPI 档位、当前档位、回报率、按键及限定灯光控件，独立回读。未实机验证。','Aerox 3 wired firmware 1.0.22 +1922679c: DPI stages, active stage, polling, buttons and scoped lighting controls with independent readback. No hardware verification.'],
     'endgame-profile-config':['XM1r、OP1 和 OP1 RGB 有线：在当前配置读取和修改四个 DPI 档位及独立 X/Y、档位选择、回报率、LOD、传感器开关、DPI 颜色、中键、前进/后退键及滚轮两个方向的动作和键盘组合键；OP1 RGB 另有外壳灯光。六页按原厂顺序保存并独立回读，宏和固件更新未开放。','XM1r, OP1 and OP1 RGB wired: read and edit four DPI slots with independent X/Y, stage selection, polling, LOD, sensor switches, DPI colors, the configurable middle/side buttons and wheel directions, and keyboard shortcuts in the active profile. OP1 RGB also exposes case lighting. Six pages use the native save order and independent readback; macros and firmware updates are unavailable.'],
     'valkyrie-m5-config':['M5 / M5 Lite / M5 Pro 已列出的有线端点：核验实际型号和当前配置，读取完整八槽 X/Y DPI 与颜色；在六档写入范围内编辑已启用的 DPI 档位及当前档位，修改回报率和可读的 LOD、直线修正、Motion Sync。每次修改保留其他设置并独立回读。','Listed M5 / M5 Lite / M5 Pro wired endpoints: verify actual model and profile; read all eight X/Y DPI and color slots, edit enabled DPI stages and active stage within the six-stage write scope, polling and readable LOD, angle snapping and Motion Sync. Preserve other settings and independently reread every edit.'],
     'scyrox-config':['已列出的 Scyrox 有线及接收器端点：按实际 CID/MID 选择 PAW3950 或 PAW3955 布局，提供 X/Y DPI、当前档位、回报率、按键动作与快捷键，以及六个对应按键的宏槽。宏支持编辑、绑定、1–250 次播放和确认删除；传感器与休眠控件由实际读回值决定。接收器核验配对身份，每次修改保留其他设置并独立回读。','Listed Scyrox wired and receiver endpoints: actual CID/MID selects the PAW3950 or PAW3955 layout for X/Y DPI, active stage, polling, button actions and keyboard shortcuts, plus six button-specific macro slots. Macros support editing, binding, 1–250 repeats and confirmed deletion. Sensor and sleep controls depend on actual readback. Receiver identity, surrounding settings and independent verification are preserved for every edit.'],

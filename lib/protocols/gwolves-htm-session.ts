@@ -4,11 +4,8 @@ import {createHidCloser} from './hid-close';
 import {groupSelectedFeatureInterfaces,hidDeviceIncludes} from './hid-feature-group';
 import {HTM_COMMAND_REPORT,HTM_DATA_REPORT,decodeHtmActiveProfile,decodeHtmProfile,encodeHtmActiveProfileRead,encodeHtmProfileRead,sameHtmProfile,type HtmProfile} from './gwolves-htm-codec';
 
-export const HTM_ENDPOINTS = [
-  {vendorId:0x258a,productId:0x0027,model:'Legacy HTM-compatible endpoint'},
-  {vendorId:0x33e4,productId:0x6101,model:'G-Wolves legacy HTM endpoint'},
-  {vendorId:0x33e4,productId:0x6102,model:'G-Wolves legacy HTM endpoint'},
-] as const;
+import {HTM_ENDPOINTS} from './gwolves-htm-candidates';
+export {HTM_ENDPOINTS} from './gwolves-htm-candidates';
 const SOURCE='https://cdn.shopifycdn.net/s/files/1/0540/7981/5877/files/G-Wolves_HTM_Setup_V1.0.5_20240528.exe?v=1719320390';
 type Device=HidDevice&{opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>};
 const owners=new WeakMap<object,symbol>();

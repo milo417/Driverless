@@ -1200,7 +1200,7 @@
     {
       "brand": "steelseries",
       "exactLabels": 34,
-      "localExactUsbCandidateRows": 1,
+      "localExactUsbCandidateRows": 2,
       "reviewedSourceRows": 0,
       "sourceRows": 50,
       "unresolvedMouseSourceRows": 50,
@@ -1501,8 +1501,8 @@
     "excludedVendorPolicyRows": 83,
     "hardwareVerifiedSourceRows": 0,
     "inspectedArtifactSourceRows": 0,
-    "localAdapterUsbIdentities": 410,
-    "localExactUsbCandidateRows": 132,
+    "localAdapterUsbIdentities": 449,
+    "localExactUsbCandidateRows": 133,
     "manualIdentityReviewRows": 4,
     "mappedSourceRows": 1239,
     "nonMouseSourceRows": 2,
@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "fadde40297b20483461e871bf1b80d01a846e025370b29136adcdeaeeb7c5922",
+  "inputDigest": "3fec3599b898bd0e2a1d54db97aa519c55fdb61a259995b922c8ff51ec84fe25",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1542,7 +1542,7 @@
     },
     {
       "path": "lib/protocols/adapter-metadata.ts",
-      "sha256": "7eb55e2383f5c41ff6412d82e23fc6b55f001d9111889ac98ab457dcfa2bf215"
+      "sha256": "c9344203a908f9386d40f2e7f41ecc71c467615d1536270ac2350d2d7601f62b"
     },
     {
       "path": "lib/protocols/asus-candidates.ts",
@@ -1551,6 +1551,14 @@
     {
       "path": "lib/protocols/atk-eeprom-candidates.ts",
       "sha256": "89fbaf9b815f5fe6cce5ba5ed6fbfc2c4aaeb32e9ee0c4f9e2dd098ff01bc0db"
+    },
+    {
+      "path": "lib/protocols/atk-native-eeprom-data.ts",
+      "sha256": "322a22613f0a953be09a853803979e5006e46205c5f45bc037935d49262a16fc"
+    },
+    {
+      "path": "lib/protocols/aula-codec.ts",
+      "sha256": "c32ff98056781696b083a5ef63a5b7b91f8dbf760d3713859422b74e4d5ce97f"
     },
     {
       "path": "lib/protocols/compx-candidates.ts",
@@ -1563,6 +1571,10 @@
     {
       "path": "lib/protocols/darmoshark-candidates.ts",
       "sha256": "4cdb0e6001d5970ea4efb33d328f4703fc3990b115cb045924676103e49248e2"
+    },
+    {
+      "path": "lib/protocols/eeprom16-codec.ts",
+      "sha256": "688e61b537a1689e66df444387bff57027b572ffc5d454746b7581474370d688"
     },
     {
       "path": "lib/protocols/endgame-candidates.ts",
@@ -1579,6 +1591,10 @@
     {
       "path": "lib/protocols/gwolves-candidates.ts",
       "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
+    },
+    {
+      "path": "lib/protocols/gwolves-htm-candidates.ts",
+      "sha256": "e0cd970dae455870f32cc4e2c5faf889fff59f2584d119d1adf7c5a9c22c7773"
     },
     {
       "path": "lib/protocols/hidpp-routing.ts",
@@ -1605,6 +1621,10 @@
       "sha256": "0d04a1d1827a9d30a81164c549bfbeaafdbe0aa1707daca7929b3650ff68304a"
     },
     {
+      "path": "lib/protocols/pwnage-models.ts",
+      "sha256": "a5e20e88fbe8d6c0aa4547abe862b95d3a0beae99f32c4c8f1a952495dd3471c"
+    },
+    {
       "path": "lib/protocols/rapoo-candidates.ts",
       "sha256": "2231bea954627e858b40a8f82a2af769d6e658d72054363e7253fba97df74b6a"
     },
@@ -1625,8 +1645,16 @@
       "sha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836"
     },
     {
+      "path": "lib/protocols/steelseries-aerox-codec.ts",
+      "sha256": "a4a4d4b0c9c769d8aea1ca34d5cf8e15a08ed4bcc752d8b493dfa1019bf98782"
+    },
+    {
       "path": "lib/protocols/steelseries-candidates.ts",
       "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
+    },
+    {
+      "path": "lib/protocols/steelseries-codec.ts",
+      "sha256": "7040c94b212a170ad7e67280804c8a1377318e6162d8af7fbb5fe71862a22635"
     },
     {
       "path": "lib/protocols/valkyrie-candidates.ts",
@@ -1649,6 +1677,357 @@
     "This ledger uses the protocol catalog commit recorded in its inputs and row provenance. Catalog refresh and review-pointer migration do not establish per-model hardware support; shared transport and protocol reply identities remain distinct. The historical 340-row snapshot is preserved separately under research/protocol-extraction/openmouse/locked-catalog."
   ],
   "localAdapterManifest": [
+    {
+      "adapterId": "incott-gseries-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 25132,
+      "requiredDescriptor": "093A:622C/522C, unique FF05 usage1 Feature9 eight-byte payload; actual internal model, sensor, profile and receiver identity gate writes, with independent readback.",
+      "sourcePath": "lib/protocols/incott-session.ts",
+      "vendorId": 2362
+    },
+    {
+      "adapterId": "incott-gseries-config",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 21036,
+      "requiredDescriptor": "093A:622C/522C, unique FF05 usage1 Feature9 eight-byte payload; actual internal model, sensor, profile and receiver identity gate writes, with independent readback.",
+      "sourcePath": "lib/protocols/incott-session.ts",
+      "vendorId": 2362
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8193,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8194,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8195,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8196,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8197,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8198,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8199,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8200,
+      "requiredDescriptor": "3662:2001 through 2008 exact model/transport pairs; unique vendor Feature0 64-byte payload; valid profile and settings readback gate scoped writes.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 62737,
+      "requiredDescriptor": "3554:F511/F5D5/FB36/FB35, unique FF02 usage2 Input8/Output8 sixteen-byte payload; CID132 and reviewed MID/type required, preserve current profile and independently read back writes; no DPI editing.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 62933,
+      "requiredDescriptor": "3554:F511/F5D5/FB36/FB35, unique FF02 usage2 Input8/Output8 sixteen-byte payload; CID132 and reviewed MID/type required, preserve current profile and independently read back writes; no DPI editing.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 64310,
+      "requiredDescriptor": "3554:F511/F5D5/FB36/FB35, unique FF02 usage2 Input8/Output8 sixteen-byte payload; CID132 and reviewed MID/type required, preserve current profile and independently read back writes; no DPI editing.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 64309,
+      "requiredDescriptor": "3554:F511/F5D5/FB36/FB35, unique FF02 usage2 Input8/Output8 sixteen-byte payload; CID132 and reviewed MID/type required, preserve current profile and independently read back writes; no DPI editing.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "gwolves-htm-readback",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 39,
+      "requiredDescriptor": "Reviewed 258A:0027 or 33E4:6101/6102, separate FF00 usage1 collections with Feature6 payload519 and Feature5 payload5 on one selected physical device; readback only, no writes.",
+      "sourcePath": "lib/protocols/gwolves-htm-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "gwolves-htm-readback",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 24833,
+      "requiredDescriptor": "Reviewed 258A:0027 or 33E4:6101/6102, separate FF00 usage1 collections with Feature6 payload519 and Feature5 payload5 on one selected physical device; readback only, no writes.",
+      "sourcePath": "lib/protocols/gwolves-htm-session.ts",
+      "vendorId": 13284
+    },
+    {
+      "adapterId": "gwolves-htm-readback",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 24834,
+      "requiredDescriptor": "Reviewed 258A:0027 or 33E4:6101/6102, separate FF00 usage1 collections with Feature6 payload519 and Feature5 payload5 on one selected physical device; readback only, no writes.",
+      "sourcePath": "lib/protocols/gwolves-htm-session.ts",
+      "vendorId": 13284
+    },
+    {
+      "adapterId": "steelseries-aerox3",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6198,
+      "requiredDescriptor": "1038:1836 wired, exact FFC0 usage1 Input0/Output0 64-byte and Feature0 514-byte channel; firmware 1.0.22 +1922679c, independent full settings verification after writes.",
+      "sourcePath": "lib/protocols/steelseries-aerox-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4327,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4405,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4425,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4445,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4428,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4680,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4374,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4415,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4439,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4522,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4359,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4328,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4366,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4444,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4427,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4512,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4681,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4682,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4677,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4669,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4670,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
     {
       "adapterId": "valkyrie-m5-config",
       "connection": "wired",
@@ -81618,19 +81997,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox3",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "experimental-device",
+          "modelIdentityValidated": false,
+          "productId": 6198,
+          "requiredDescriptor": "1038:1836 wired, exact FFC0 usage1 Input0/Output0 64-byte and Feature0 514-byte channel; firmware 1.0.22 +1922679c, independent full settings verification after writes.",
+          "sourcePath": "lib/protocols/steelseries-aerox-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 3",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox3"
       ],

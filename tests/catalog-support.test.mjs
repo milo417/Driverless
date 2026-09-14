@@ -17,6 +17,10 @@ const {CompatibilityCatalog} = await vite.ssrLoadModule('/components/compatibili
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
+  if (adapter.adapterId === 'incott-gseries-config') Object.assign(collection,{usagePage:0xff05,usage:1,featureReports:[report(9,8)]});
+  if (adapter.adapterId === 'pwnage-stormbreaker-v2') Object.assign(collection,{usagePage:0xff00,usage:1,featureReports:[report(0,64)]});
+  if (adapter.adapterId === 'aula-native-eeprom') Object.assign(collection,{usagePage:0xff02,usage:2,inputReports:[report(8,16)],outputReports:[report(8,16)]});
+  if (adapter.adapterId === 'steelseries-aerox3') Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)],featureReports:[report(0,514)]});
   if (adapter.adapterId.startsWith('logitech-hidpp20-')) Object.assign(collection, {usagePage:0xff00, usage:2, inputReports:[report(17,19)], outputReports:[report(17,19)]});
   if (adapter.adapterId === 'corsair-nxp-config') Object.assign(collection,{usagePage:0xffc2,usage:4,featureReports:[report(0,64)]});
   if (adapter.adapterId === 'rapoo-vt-config') Object.assign(collection,{usagePage:0xff00,usage:0x0e,outputReports:[report(6,64)],featureReports:[report(8,64)]});
@@ -41,6 +45,10 @@ function descriptor(adapter) {
   if (adapter.adapterId==='keychron-nape-pro') Object.assign(collection,{usagePage:0xff60,usage:0x61,inputReports:[report(0,32)],outputReports:[report(0,32)]});
   if (adapter.adapterId==='zaunkoenig-m2k-m3k-config') Object.assign(collection,{usagePage:0xff00,usage:1,featureReports:[report(2,48),report(3,4)]});
   if (adapter.adapterId==='ksnake-x11-config') Object.assign(collection,{usagePage:0xff01,usage:0x10,inputReports:[report(0,64)],outputReports:[report(0,64)]});
+  if (adapter.adapterId==='gwolves-htm-readback') return {vendorId:adapter.vendorId,productId:adapter.productId,collections:[
+    {...collection,usagePage:0xff00,usage:1,featureReports:[report(6,519)]},
+    {...collection,usagePage:0xff00,usage:1,featureReports:[report(5,5)]},
+  ]};
   if (adapter.adapterId==='glorious-eternal-config') return {vendorId:adapter.vendorId,productId:adapter.productId,collections:[
     {...collection,usagePage:0xff01,usage:1,featureReports:[report(4,519)]},
     {...collection,usagePage:0xff00,usage:1,featureReports:[report(5,5)]},

@@ -41,6 +41,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
       - name: Test research and driver evidence
         run: node --test --test-concurrency=1 tests/research-*.test.mjs tests/driver-*.test.mjs
       - name: Check committed offline evidence
