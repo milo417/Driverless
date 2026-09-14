@@ -1370,3 +1370,54 @@ test('KO-ONE macro disconnect stops after allocation and ignored deletion fails 
     }finally{await s.disconnect();}
   }
 });
+
+// Integration regression. PRs #2, #6 and #7 were built in parallel on the same
+// base and each carried tests for its own scenario only. Merging them required
+// resolving two reverts by hand in this file's session: #7 had restored the exact
+// firmware pin that #2 removed, and #7's wired branch had restored the throwing
+// reads that #6 replaced. Either revert passes every single-axis test above.
+// This case puts all three conditions on one device at once. Each resolution was
+// individually reverted against it and each revert turned it red:
+//   #2  swap KOONE_MODEL_ID.every(...) back for the exact-build comparison
+//   #7  replace the sensor-derived dpiMax/lodOptions with the 30000 defaults
+//   #6  make readSetting reject an out-of-range payload instead of returning it
+// Note for #6 the mechanism is the value path, not the status path: an unknown
+// setting still answers 0xa1, so making `raw.status!==0xa1` throw proves nothing.
+test('integration: newer firmware, sensor 1 and an unknown wired setting hold together',async()=>{
+  const d=new Receiver();
+  d.productId=0x006a;                 // wired transport
+  d.data.firmware[3]=15;              // 1.7.1.15, not the build the old gate pinned
+  d.data.sensor=[1];                  // 26000 ceiling, LOD 1/2
+  d.data.debounce=[1,9];              // out of range, only this control may degrade
+  const s=create(d);
+  try {
+    const state=await s.connect();
+
+    // PR #2: a firmware that is not the pinned build still reaches the write path.
+    assert.equal(state.telemetry.firmware,'1.7.1.15');
+    assert.equal(state.writeMode,'experimental-device');
+    assert.equal(state.hardwareVerified,true);
+
+    // PR #7: the ceiling and lift-off options come from the sensor reply, not defaults.
+    assert.equal(state.telemetry.kooneSensorModel,1);
+    assert.equal(state.dpi.max,26000);
+    assert.deepEqual(state.liftOffDistance.options,[1,2]);
+
+    // PR #6: the unknown value hides its own control and nothing else, and the
+    // raw bytes survive for the report rather than ending the whole read.
+    assert.equal(state.debounce,undefined);
+    assert.deepEqual(state.telemetry.koonePerformanceReads.debounce,{status:0xa1,declaredLength:2,payload:[1,9]});
+    assert.ok(state.featureIssues.some(issue=>issue.message.includes('debounce')&&issue.message.includes('1,9')));
+    assert.equal(state.motionSync.current,false);
+    assert.equal(state.dpi.current,1600);
+    assert.equal(state.pollingRate.current,1000);
+
+    // All three at once: a write inside the sensor ceiling still lands, one above
+    // it is refused, and the degraded control stays unavailable throughout.
+    assert.equal((await s.setDpi(26000,{confirm:true})).dpi.current,26000);
+    const sends=d.sends.length;
+    await assert.rejects(s.setDpi(26050,{confirm:true}));
+    await assert.rejects(s.setDebounce(4,{confirm:true}),/unavailable/);
+    assert.equal(d.sends.length,sends);
+  } finally { await s.disconnect(); }
+});
