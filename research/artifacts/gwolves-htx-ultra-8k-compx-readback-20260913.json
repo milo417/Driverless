@@ -1,0 +1,1950 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "user-readback-unreviewed",
+  "observedAt": "2026-09-14T03:11:37.497Z",
+  "device": {
+    "vendorId": 13284,
+    "productId": 22039,
+    "collections": [
+      {
+        "path": "0",
+        "usagePage": 65535,
+        "usage": 0,
+        "input": [],
+        "output": [],
+        "feature": [
+          {
+            "id": 0,
+            "items": [
+              {
+                "size": 8,
+                "count": 64
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "state": {
+    "adapterId": "compx-page-config",
+    "model": "G-Wolves HTX Ultra 8K",
+    "protocolVersion": "CompX page-command",
+    "connection": "receiver",
+    "hardwareVerified": false,
+    "identityVerified": false,
+    "writeMode": "experimental-device",
+    "dpi": {
+      "axes": "xy",
+      "current": 800,
+      "min": 50,
+      "max": 30000,
+      "step": 50,
+      "editableStages": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "dpiTable": {
+      "min": 50,
+      "max": 30000,
+      "step": 50,
+      "minStages": 1,
+      "maxStages": 7,
+      "axes": "independent"
+    },
+    "activeDpiStage": {
+      "current": 2,
+      "options": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "pollingRate": {
+      "current": 2000,
+      "options": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ]
+    },
+    "evidenceLevel": "source-reviewed-synthetic-tested",
+    "motionSync": {
+      "current": false
+    },
+    "angleSnapping": {
+      "current": false
+    },
+    "dpiColors": {
+      "colors": [
+        {
+          "r": 255,
+          "g": 0,
+          "b": 0
+        },
+        {
+          "r": 255,
+          "g": 165,
+          "b": 0
+        },
+        {
+          "r": 255,
+          "g": 255,
+          "b": 0
+        },
+        {
+          "r": 0,
+          "g": 255,
+          "b": 0
+        },
+        {
+          "r": 0,
+          "g": 255,
+          "b": 255
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 255
+        },
+        {
+          "r": 128,
+          "g": 0,
+          "b": 128
+        }
+      ]
+    },
+    "liftOffDistance": {
+      "current": 2,
+      "options": [
+        0.7,
+        1,
+        2
+      ]
+    },
+    "settingGroups": [
+      {
+        "id": "clickDebounce",
+        "label": {
+          "zh": "按键消抖",
+          "en": "Click debounce"
+        },
+        "section": "buttons",
+        "presets": [
+          {
+            "id": "A",
+            "label": {
+              "zh": "A",
+              "en": "A"
+            },
+            "values": {
+              "pressBefore": 2,
+              "releaseBefore": 5,
+              "pressAfter": 35,
+              "releaseAfter": 10
+            }
+          },
+          {
+            "id": "B",
+            "label": {
+              "zh": "B",
+              "en": "B"
+            },
+            "values": {
+              "pressBefore": 3,
+              "releaseBefore": 10,
+              "pressAfter": 35,
+              "releaseAfter": 20
+            }
+          },
+          {
+            "id": "C",
+            "label": {
+              "zh": "C",
+              "en": "C"
+            },
+            "values": {
+              "pressBefore": 3,
+              "releaseBefore": 15,
+              "pressAfter": 40,
+              "releaseAfter": 20
+            }
+          },
+          {
+            "id": "D",
+            "label": {
+              "zh": "D",
+              "en": "D"
+            },
+            "values": {
+              "pressBefore": 4,
+              "releaseBefore": 20,
+              "pressAfter": 40,
+              "releaseAfter": 30
+            }
+          },
+          {
+            "id": "E",
+            "label": {
+              "zh": "E",
+              "en": "E"
+            },
+            "values": {
+              "pressBefore": 4,
+              "releaseBefore": 25,
+              "pressAfter": 40,
+              "releaseAfter": 30
+            }
+          },
+          {
+            "id": "F",
+            "label": {
+              "zh": "F",
+              "en": "F"
+            },
+            "values": {
+              "pressBefore": 5,
+              "releaseBefore": 25,
+              "pressAfter": 45,
+              "releaseAfter": 30
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "pressBefore",
+            "label": {
+              "zh": "按下前",
+              "en": "Before press"
+            },
+            "kind": "number",
+            "current": 4,
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "ms"
+          },
+          {
+            "key": "releaseBefore",
+            "label": {
+              "zh": "松开前",
+              "en": "Before release"
+            },
+            "kind": "number",
+            "current": 4,
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "ms"
+          },
+          {
+            "key": "pressAfter",
+            "label": {
+              "zh": "按下后",
+              "en": "After press"
+            },
+            "kind": "number",
+            "current": 12,
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "ms"
+          },
+          {
+            "key": "releaseAfter",
+            "label": {
+              "zh": "松开后",
+              "en": "After release"
+            },
+            "kind": "number",
+            "current": 12,
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "switchMode",
+        "label": {
+          "zh": "SPDT 开关模式",
+          "en": "SPDT switch mode"
+        },
+        "section": "buttons",
+        "fields": [
+          {
+            "key": "left",
+            "label": {
+              "zh": "左键",
+              "en": "Left button"
+            },
+            "kind": "boolean",
+            "current": 1
+          },
+          {
+            "key": "right",
+            "label": {
+              "zh": "右键",
+              "en": "Right button"
+            },
+            "kind": "boolean",
+            "current": 1
+          }
+        ]
+      },
+      {
+        "id": "competitiveMode",
+        "label": {
+          "zh": "竞技模式",
+          "en": "Competitive mode"
+        },
+        "section": "performance",
+        "fields": [
+          {
+            "key": "enabled",
+            "label": {
+              "zh": "启用",
+              "en": "Enabled"
+            },
+            "kind": "boolean",
+            "current": 0
+          }
+        ]
+      },
+      {
+        "id": "liftOffDebounce",
+        "label": {
+          "zh": "抬起消抖",
+          "en": "Lift-off debounce"
+        },
+        "section": "performance",
+        "fields": [
+          {
+            "key": "milliseconds",
+            "label": {
+              "zh": "延迟",
+              "en": "Delay"
+            },
+            "kind": "number",
+            "current": 20,
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "wheelSettings",
+        "label": {
+          "zh": "滚轮设置",
+          "en": "Wheel settings"
+        },
+        "section": "buttons",
+        "fields": [
+          {
+            "key": "scanLevel",
+            "label": {
+              "zh": "扫描等级",
+              "en": "Scan level"
+            },
+            "kind": "number",
+            "current": 0,
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "options": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "optionLabels": {
+              "0": {
+                "zh": "A",
+                "en": "A"
+              },
+              "1": {
+                "zh": "B",
+                "en": "B"
+              },
+              "2": {
+                "zh": "C",
+                "en": "C"
+              },
+              "3": {
+                "zh": "D",
+                "en": "D"
+              }
+            }
+          },
+          {
+            "key": "debounce",
+            "label": {
+              "zh": "消抖",
+              "en": "Debounce"
+            },
+            "kind": "number",
+            "current": 8,
+            "min": 0,
+            "max": 240,
+            "step": 1,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "dpiLighting",
+        "label": {
+          "zh": "DPI 灯效",
+          "en": "DPI lighting"
+        },
+        "section": "lighting",
+        "fields": [
+          {
+            "key": "effect",
+            "label": {
+              "zh": "效果",
+              "en": "Effect"
+            },
+            "kind": "number",
+            "current": 0,
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "options": [
+              0,
+              4,
+              5
+            ],
+            "optionLabels": {
+              "0": {
+                "zh": "关闭",
+                "en": "Off"
+              },
+              "4": {
+                "zh": "静态",
+                "en": "Static"
+              },
+              "5": {
+                "zh": "呼吸",
+                "en": "Breathing"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "buttonActions": {
+      "actions": [
+        {
+          "id": "mouse.left",
+          "label": {
+            "zh": "左键",
+            "en": "Left click"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.right",
+          "label": {
+            "zh": "右键",
+            "en": "Right click"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.middle",
+          "label": {
+            "zh": "中键",
+            "en": "Middle click"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.back",
+          "label": {
+            "zh": "后退",
+            "en": "Back"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.forward",
+          "label": {
+            "zh": "前进",
+            "en": "Forward"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.disabled",
+          "label": {
+            "zh": "禁用",
+            "en": "Disabled"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.scroll-up",
+          "label": {
+            "zh": "向上滚动",
+            "en": "Scroll up"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.scroll-down",
+          "label": {
+            "zh": "向下滚动",
+            "en": "Scroll down"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "mouse.double-click",
+          "label": {
+            "zh": "左键双击",
+            "en": "Left double-click"
+          },
+          "category": "mouse"
+        },
+        {
+          "id": "dpi.cycle",
+          "label": {
+            "zh": "循环 DPI 档",
+            "en": "Cycle DPI stage"
+          },
+          "category": "dpi"
+        },
+        {
+          "id": "dpi.up",
+          "label": {
+            "zh": "提高 DPI 档",
+            "en": "Next DPI stage"
+          },
+          "category": "dpi"
+        },
+        {
+          "id": "dpi.down",
+          "label": {
+            "zh": "降低 DPI 档",
+            "en": "Previous DPI stage"
+          },
+          "category": "dpi"
+        },
+        {
+          "id": "polling.cycle",
+          "label": {
+            "zh": "循环轮询率",
+            "en": "Cycle polling rate"
+          },
+          "category": "sensor"
+        },
+        {
+          "id": "polling.up",
+          "label": {
+            "zh": "提高轮询率",
+            "en": "Increase polling rate"
+          },
+          "category": "sensor"
+        },
+        {
+          "id": "polling.down",
+          "label": {
+            "zh": "降低轮询率",
+            "en": "Decrease polling rate"
+          },
+          "category": "sensor"
+        },
+        {
+          "id": "lod.cycle",
+          "label": {
+            "zh": "循环 LOD",
+            "en": "Cycle LOD"
+          },
+          "category": "sensor"
+        },
+        {
+          "id": "media.player",
+          "label": {
+            "zh": "媒体播放器",
+            "en": "Media player"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.play-pause",
+          "label": {
+            "zh": "播放 / 暂停",
+            "en": "Play / pause"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.next",
+          "label": {
+            "zh": "下一首",
+            "en": "Next track"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.previous",
+          "label": {
+            "zh": "上一首",
+            "en": "Previous track"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.volume-up",
+          "label": {
+            "zh": "提高音量",
+            "en": "Volume up"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.volume-down",
+          "label": {
+            "zh": "降低音量",
+            "en": "Volume down"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.mute",
+          "label": {
+            "zh": "静音",
+            "en": "Mute"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.stop",
+          "label": {
+            "zh": "停止播放",
+            "en": "Stop playback"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.calculator",
+          "label": {
+            "zh": "计算器",
+            "en": "Calculator"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.computer",
+          "label": {
+            "zh": "我的电脑",
+            "en": "My computer"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.home",
+          "label": {
+            "zh": "浏览器主页",
+            "en": "Browser home"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.refresh",
+          "label": {
+            "zh": "浏览器刷新",
+            "en": "Browser refresh"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.mail",
+          "label": {
+            "zh": "邮件",
+            "en": "Mail"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.explorer",
+          "label": {
+            "zh": "文件浏览器",
+            "en": "File explorer"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.brightness-up",
+          "label": {
+            "zh": "提高屏幕亮度",
+            "en": "Display brightness up"
+          },
+          "category": "media"
+        },
+        {
+          "id": "media.brightness-down",
+          "label": {
+            "zh": "降低屏幕亮度",
+            "en": "Display brightness down"
+          },
+          "category": "media"
+        },
+        {
+          "id": "keyboard.combo",
+          "label": {
+            "zh": "键盘按键 / 组合键",
+            "en": "Keyboard key / shortcut"
+          },
+          "category": "keyboard"
+        }
+      ],
+      "keyboard": {
+        "actionId": "keyboard.combo",
+        "usages": [
+          {
+            "usage": 99,
+            "label": {
+              "zh": "Pad .",
+              "en": "Pad ."
+            }
+          },
+          {
+            "usage": 41,
+            "label": {
+              "zh": "Esc",
+              "en": "Esc"
+            }
+          },
+          {
+            "usage": 58,
+            "label": {
+              "zh": "F1",
+              "en": "F1"
+            }
+          },
+          {
+            "usage": 59,
+            "label": {
+              "zh": "F2",
+              "en": "F2"
+            }
+          },
+          {
+            "usage": 60,
+            "label": {
+              "zh": "F3",
+              "en": "F3"
+            }
+          },
+          {
+            "usage": 61,
+            "label": {
+              "zh": "F4",
+              "en": "F4"
+            }
+          },
+          {
+            "usage": 62,
+            "label": {
+              "zh": "F5",
+              "en": "F5"
+            }
+          },
+          {
+            "usage": 63,
+            "label": {
+              "zh": "F6",
+              "en": "F6"
+            }
+          },
+          {
+            "usage": 64,
+            "label": {
+              "zh": "F7",
+              "en": "F7"
+            }
+          },
+          {
+            "usage": 65,
+            "label": {
+              "zh": "F8",
+              "en": "F8"
+            }
+          },
+          {
+            "usage": 66,
+            "label": {
+              "zh": "F9",
+              "en": "F9"
+            }
+          },
+          {
+            "usage": 67,
+            "label": {
+              "zh": "F10",
+              "en": "F10"
+            }
+          },
+          {
+            "usage": 68,
+            "label": {
+              "zh": "F11",
+              "en": "F11"
+            }
+          },
+          {
+            "usage": 69,
+            "label": {
+              "zh": "F12",
+              "en": "F12"
+            }
+          },
+          {
+            "usage": 70,
+            "label": {
+              "zh": "Print",
+              "en": "Print"
+            }
+          },
+          {
+            "usage": 71,
+            "label": {
+              "zh": "Scroll",
+              "en": "Scroll"
+            }
+          },
+          {
+            "usage": 72,
+            "label": {
+              "zh": "Pause",
+              "en": "Pause"
+            }
+          },
+          {
+            "usage": 53,
+            "label": {
+              "zh": "`",
+              "en": "`"
+            }
+          },
+          {
+            "usage": 30,
+            "label": {
+              "zh": "1",
+              "en": "1"
+            }
+          },
+          {
+            "usage": 31,
+            "label": {
+              "zh": "2",
+              "en": "2"
+            }
+          },
+          {
+            "usage": 32,
+            "label": {
+              "zh": "3",
+              "en": "3"
+            }
+          },
+          {
+            "usage": 33,
+            "label": {
+              "zh": "4",
+              "en": "4"
+            }
+          },
+          {
+            "usage": 34,
+            "label": {
+              "zh": "5",
+              "en": "5"
+            }
+          },
+          {
+            "usage": 35,
+            "label": {
+              "zh": "6",
+              "en": "6"
+            }
+          },
+          {
+            "usage": 36,
+            "label": {
+              "zh": "7",
+              "en": "7"
+            }
+          },
+          {
+            "usage": 37,
+            "label": {
+              "zh": "8",
+              "en": "8"
+            }
+          },
+          {
+            "usage": 38,
+            "label": {
+              "zh": "9",
+              "en": "9"
+            }
+          },
+          {
+            "usage": 39,
+            "label": {
+              "zh": "0",
+              "en": "0"
+            }
+          },
+          {
+            "usage": 45,
+            "label": {
+              "zh": "-",
+              "en": "-"
+            }
+          },
+          {
+            "usage": 46,
+            "label": {
+              "zh": "=",
+              "en": "="
+            }
+          },
+          {
+            "usage": 42,
+            "label": {
+              "zh": "BackSpace",
+              "en": "BackSpace"
+            }
+          },
+          {
+            "usage": 73,
+            "label": {
+              "zh": "Insert",
+              "en": "Insert"
+            }
+          },
+          {
+            "usage": 74,
+            "label": {
+              "zh": "Home",
+              "en": "Home"
+            }
+          },
+          {
+            "usage": 75,
+            "label": {
+              "zh": "Page Up",
+              "en": "Page Up"
+            }
+          },
+          {
+            "usage": 83,
+            "label": {
+              "zh": "Num Lock",
+              "en": "Num Lock"
+            }
+          },
+          {
+            "usage": 84,
+            "label": {
+              "zh": "Pad /",
+              "en": "Pad /"
+            }
+          },
+          {
+            "usage": 85,
+            "label": {
+              "zh": "Pad *",
+              "en": "Pad *"
+            }
+          },
+          {
+            "usage": 86,
+            "label": {
+              "zh": "Pad -",
+              "en": "Pad -"
+            }
+          },
+          {
+            "usage": 43,
+            "label": {
+              "zh": "Tab",
+              "en": "Tab"
+            }
+          },
+          {
+            "usage": 20,
+            "label": {
+              "zh": "Q",
+              "en": "Q"
+            }
+          },
+          {
+            "usage": 26,
+            "label": {
+              "zh": "W",
+              "en": "W"
+            }
+          },
+          {
+            "usage": 8,
+            "label": {
+              "zh": "E",
+              "en": "E"
+            }
+          },
+          {
+            "usage": 21,
+            "label": {
+              "zh": "R",
+              "en": "R"
+            }
+          },
+          {
+            "usage": 23,
+            "label": {
+              "zh": "T",
+              "en": "T"
+            }
+          },
+          {
+            "usage": 28,
+            "label": {
+              "zh": "Y",
+              "en": "Y"
+            }
+          },
+          {
+            "usage": 24,
+            "label": {
+              "zh": "U",
+              "en": "U"
+            }
+          },
+          {
+            "usage": 12,
+            "label": {
+              "zh": "I",
+              "en": "I"
+            }
+          },
+          {
+            "usage": 18,
+            "label": {
+              "zh": "O",
+              "en": "O"
+            }
+          },
+          {
+            "usage": 19,
+            "label": {
+              "zh": "P",
+              "en": "P"
+            }
+          },
+          {
+            "usage": 47,
+            "label": {
+              "zh": "[",
+              "en": "["
+            }
+          },
+          {
+            "usage": 48,
+            "label": {
+              "zh": "]",
+              "en": "]"
+            }
+          },
+          {
+            "usage": 49,
+            "label": {
+              "zh": "\\",
+              "en": "\\"
+            }
+          },
+          {
+            "usage": 76,
+            "label": {
+              "zh": "Delete",
+              "en": "Delete"
+            }
+          },
+          {
+            "usage": 77,
+            "label": {
+              "zh": "End",
+              "en": "End"
+            }
+          },
+          {
+            "usage": 78,
+            "label": {
+              "zh": "Page Down",
+              "en": "Page Down"
+            }
+          },
+          {
+            "usage": 95,
+            "label": {
+              "zh": "Pad 7",
+              "en": "Pad 7"
+            }
+          },
+          {
+            "usage": 96,
+            "label": {
+              "zh": "Pad 8",
+              "en": "Pad 8"
+            }
+          },
+          {
+            "usage": 97,
+            "label": {
+              "zh": "Pad 9",
+              "en": "Pad 9"
+            }
+          },
+          {
+            "usage": 87,
+            "label": {
+              "zh": "Pad +",
+              "en": "Pad +"
+            }
+          },
+          {
+            "usage": 57,
+            "label": {
+              "zh": "Caps",
+              "en": "Caps"
+            }
+          },
+          {
+            "usage": 4,
+            "label": {
+              "zh": "A",
+              "en": "A"
+            }
+          },
+          {
+            "usage": 22,
+            "label": {
+              "zh": "S",
+              "en": "S"
+            }
+          },
+          {
+            "usage": 7,
+            "label": {
+              "zh": "D",
+              "en": "D"
+            }
+          },
+          {
+            "usage": 9,
+            "label": {
+              "zh": "F",
+              "en": "F"
+            }
+          },
+          {
+            "usage": 10,
+            "label": {
+              "zh": "G",
+              "en": "G"
+            }
+          },
+          {
+            "usage": 11,
+            "label": {
+              "zh": "H",
+              "en": "H"
+            }
+          },
+          {
+            "usage": 13,
+            "label": {
+              "zh": "J",
+              "en": "J"
+            }
+          },
+          {
+            "usage": 14,
+            "label": {
+              "zh": "K",
+              "en": "K"
+            }
+          },
+          {
+            "usage": 15,
+            "label": {
+              "zh": "L",
+              "en": "L"
+            }
+          },
+          {
+            "usage": 51,
+            "label": {
+              "zh": ";",
+              "en": ";"
+            }
+          },
+          {
+            "usage": 52,
+            "label": {
+              "zh": "'",
+              "en": "'"
+            }
+          },
+          {
+            "usage": 40,
+            "label": {
+              "zh": "Enter",
+              "en": "Enter"
+            }
+          },
+          {
+            "usage": 92,
+            "label": {
+              "zh": "Pad 4",
+              "en": "Pad 4"
+            }
+          },
+          {
+            "usage": 93,
+            "label": {
+              "zh": "Pad 5",
+              "en": "Pad 5"
+            }
+          },
+          {
+            "usage": 94,
+            "label": {
+              "zh": "Pad 6",
+              "en": "Pad 6"
+            }
+          },
+          {
+            "usage": 225,
+            "label": {
+              "zh": "LShift",
+              "en": "LShift"
+            }
+          },
+          {
+            "usage": 29,
+            "label": {
+              "zh": "Z",
+              "en": "Z"
+            }
+          },
+          {
+            "usage": 27,
+            "label": {
+              "zh": "X",
+              "en": "X"
+            }
+          },
+          {
+            "usage": 6,
+            "label": {
+              "zh": "C",
+              "en": "C"
+            }
+          },
+          {
+            "usage": 25,
+            "label": {
+              "zh": "V",
+              "en": "V"
+            }
+          },
+          {
+            "usage": 5,
+            "label": {
+              "zh": "B",
+              "en": "B"
+            }
+          },
+          {
+            "usage": 17,
+            "label": {
+              "zh": "N",
+              "en": "N"
+            }
+          },
+          {
+            "usage": 16,
+            "label": {
+              "zh": "M",
+              "en": "M"
+            }
+          },
+          {
+            "usage": 54,
+            "label": {
+              "zh": ",",
+              "en": ","
+            }
+          },
+          {
+            "usage": 55,
+            "label": {
+              "zh": ".",
+              "en": "."
+            }
+          },
+          {
+            "usage": 56,
+            "label": {
+              "zh": "/",
+              "en": "/"
+            }
+          },
+          {
+            "usage": 229,
+            "label": {
+              "zh": "RShift",
+              "en": "RShift"
+            }
+          },
+          {
+            "usage": 82,
+            "label": {
+              "zh": "Up",
+              "en": "Up"
+            }
+          },
+          {
+            "usage": 89,
+            "label": {
+              "zh": "Pad 1",
+              "en": "Pad 1"
+            }
+          },
+          {
+            "usage": 90,
+            "label": {
+              "zh": "Pad 2",
+              "en": "Pad 2"
+            }
+          },
+          {
+            "usage": 91,
+            "label": {
+              "zh": "Pad 3",
+              "en": "Pad 3"
+            }
+          },
+          {
+            "usage": 88,
+            "label": {
+              "zh": "Pad Enter",
+              "en": "Pad Enter"
+            }
+          },
+          {
+            "usage": 224,
+            "label": {
+              "zh": "LCtrl",
+              "en": "LCtrl"
+            }
+          },
+          {
+            "usage": 226,
+            "label": {
+              "zh": "LAlt",
+              "en": "LAlt"
+            }
+          },
+          {
+            "usage": 44,
+            "label": {
+              "zh": "Space",
+              "en": "Space"
+            }
+          },
+          {
+            "usage": 230,
+            "label": {
+              "zh": "RAlt",
+              "en": "RAlt"
+            }
+          },
+          {
+            "usage": 228,
+            "label": {
+              "zh": "RCtrl",
+              "en": "RCtrl"
+            }
+          },
+          {
+            "usage": 80,
+            "label": {
+              "zh": "Left",
+              "en": "Left"
+            }
+          },
+          {
+            "usage": 81,
+            "label": {
+              "zh": "Down",
+              "en": "Down"
+            }
+          },
+          {
+            "usage": 79,
+            "label": {
+              "zh": "Right",
+              "en": "Right"
+            }
+          },
+          {
+            "usage": 98,
+            "label": {
+              "zh": "Pad 0",
+              "en": "Pad 0"
+            }
+          }
+        ],
+        "modifierMask": 15
+      },
+      "buttons": [
+        {
+          "id": 1,
+          "current": "mouse.left",
+          "options": [
+            "mouse.left"
+          ]
+        },
+        {
+          "id": 2,
+          "current": "mouse.right",
+          "options": [
+            "mouse.left",
+            "mouse.right",
+            "mouse.middle",
+            "mouse.back",
+            "mouse.forward",
+            "mouse.disabled",
+            "mouse.scroll-up",
+            "mouse.scroll-down",
+            "mouse.double-click",
+            "dpi.cycle",
+            "dpi.up",
+            "dpi.down",
+            "polling.cycle",
+            "polling.up",
+            "polling.down",
+            "lod.cycle",
+            "media.player",
+            "media.play-pause",
+            "media.next",
+            "media.previous",
+            "media.volume-up",
+            "media.volume-down",
+            "media.mute",
+            "media.stop",
+            "media.calculator",
+            "media.computer",
+            "media.home",
+            "media.refresh",
+            "media.mail",
+            "media.explorer",
+            "media.brightness-up",
+            "media.brightness-down",
+            "keyboard.combo"
+          ]
+        },
+        {
+          "id": 3,
+          "current": "mouse.middle",
+          "options": [
+            "mouse.left",
+            "mouse.right",
+            "mouse.middle",
+            "mouse.back",
+            "mouse.forward",
+            "mouse.disabled",
+            "mouse.scroll-up",
+            "mouse.scroll-down",
+            "mouse.double-click",
+            "dpi.cycle",
+            "dpi.up",
+            "dpi.down",
+            "polling.cycle",
+            "polling.up",
+            "polling.down",
+            "lod.cycle",
+            "media.player",
+            "media.play-pause",
+            "media.next",
+            "media.previous",
+            "media.volume-up",
+            "media.volume-down",
+            "media.mute",
+            "media.stop",
+            "media.calculator",
+            "media.computer",
+            "media.home",
+            "media.refresh",
+            "media.mail",
+            "media.explorer",
+            "media.brightness-up",
+            "media.brightness-down",
+            "keyboard.combo"
+          ]
+        },
+        {
+          "id": 4,
+          "current": "mouse.back",
+          "options": [
+            "mouse.left",
+            "mouse.right",
+            "mouse.middle",
+            "mouse.back",
+            "mouse.forward",
+            "mouse.disabled",
+            "mouse.scroll-up",
+            "mouse.scroll-down",
+            "mouse.double-click",
+            "dpi.cycle",
+            "dpi.up",
+            "dpi.down",
+            "polling.cycle",
+            "polling.up",
+            "polling.down",
+            "lod.cycle",
+            "media.player",
+            "media.play-pause",
+            "media.next",
+            "media.previous",
+            "media.volume-up",
+            "media.volume-down",
+            "media.mute",
+            "media.stop",
+            "media.calculator",
+            "media.computer",
+            "media.home",
+            "media.refresh",
+            "media.mail",
+            "media.explorer",
+            "media.brightness-up",
+            "media.brightness-down",
+            "keyboard.combo"
+          ]
+        },
+        {
+          "id": 5,
+          "current": "mouse.forward",
+          "options": [
+            "mouse.left",
+            "mouse.right",
+            "mouse.middle",
+            "mouse.back",
+            "mouse.forward",
+            "mouse.disabled",
+            "mouse.scroll-up",
+            "mouse.scroll-down",
+            "mouse.double-click",
+            "dpi.cycle",
+            "dpi.up",
+            "dpi.down",
+            "polling.cycle",
+            "polling.up",
+            "polling.down",
+            "lod.cycle",
+            "media.player",
+            "media.play-pause",
+            "media.next",
+            "media.previous",
+            "media.volume-up",
+            "media.volume-down",
+            "media.mute",
+            "media.stop",
+            "media.calculator",
+            "media.computer",
+            "media.home",
+            "media.refresh",
+            "media.mail",
+            "media.explorer",
+            "media.brightness-up",
+            "media.brightness-down",
+            "keyboard.combo"
+          ]
+        }
+      ]
+    },
+    "buttonMappings": {
+      "buttons": [
+        {
+          "id": 1,
+          "current": 1,
+          "options": [
+            1
+          ]
+        },
+        {
+          "id": 2,
+          "current": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": 3,
+          "current": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": 4,
+          "current": 4,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": 5,
+          "current": 5,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "angleTuning": {
+      "current": 0,
+      "min": -30,
+      "max": 30,
+      "step": 1
+    },
+    "sleepTimeout": {
+      "current": 1,
+      "min": 0.5,
+      "max": 10,
+      "step": 0.08333333333333333,
+      "values": [
+        0.5,
+        0.5833333333333334,
+        0.6666666666666666,
+        0.75,
+        0.8333333333333334,
+        0.9166666666666666,
+        1,
+        1.0833333333333333,
+        1.1666666666666667,
+        1.25,
+        1.3333333333333333,
+        1.4166666666666667,
+        1.5,
+        1.5833333333333333,
+        1.6666666666666667,
+        1.75,
+        1.8333333333333333,
+        1.9166666666666667,
+        2,
+        2.0833333333333335,
+        2.1666666666666665,
+        2.25,
+        2.3333333333333335,
+        2.4166666666666665,
+        2.5,
+        2.5833333333333335,
+        2.6666666666666665,
+        2.75,
+        2.8333333333333335,
+        2.9166666666666665,
+        3,
+        3.0833333333333335,
+        3.1666666666666665,
+        3.25,
+        3.3333333333333335,
+        3.4166666666666665,
+        3.5,
+        3.5833333333333335,
+        3.6666666666666665,
+        3.75,
+        3.8333333333333335,
+        3.9166666666666665,
+        4,
+        4.083333333333333,
+        4.166666666666667,
+        4.25,
+        4.333333333333333,
+        4.416666666666667,
+        4.5,
+        4.583333333333333,
+        4.666666666666667,
+        4.75,
+        4.833333333333333,
+        4.916666666666667,
+        5,
+        5.083333333333333,
+        5.166666666666667,
+        5.25,
+        5.333333333333333,
+        5.416666666666667,
+        5.5,
+        5.583333333333333,
+        5.666666666666667,
+        5.75,
+        5.833333333333333,
+        5.916666666666667,
+        6,
+        6.083333333333333,
+        6.166666666666667,
+        6.25,
+        6.333333333333333,
+        6.416666666666667,
+        6.5,
+        6.583333333333333,
+        6.666666666666667,
+        6.75,
+        6.833333333333333,
+        6.916666666666667,
+        7,
+        7.083333333333333,
+        7.166666666666667,
+        7.25,
+        7.333333333333333,
+        7.416666666666667,
+        7.5,
+        7.583333333333333,
+        7.666666666666667,
+        7.75,
+        7.833333333333333,
+        7.916666666666667,
+        8,
+        8.083333333333334,
+        8.166666666666666,
+        8.25,
+        8.333333333333334,
+        8.416666666666666,
+        8.5,
+        8.583333333333334,
+        8.666666666666666,
+        8.75,
+        8.833333333333334,
+        8.916666666666666,
+        9,
+        9.083333333333334,
+        9.166666666666666,
+        9.25,
+        9.333333333333334,
+        9.416666666666666,
+        9.5,
+        9.583333333333334,
+        9.666666666666666,
+        9.75,
+        9.833333333333334,
+        9.916666666666666,
+        10
+      ]
+    },
+    "telemetry": {
+      "firmware": "0.0.9.1",
+      "settingsIndex": 1,
+      "pollingRateCode": 32,
+      "dpiX": 800,
+      "dpiY": 800,
+      "dpiStages": [
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 1600,
+          "y": 1600
+        },
+        {
+          "x": 3200,
+          "y": 3200
+        }
+      ],
+      "activeStage": 2,
+      "pollingRateHz": 2000,
+      "batteryPercent": 74,
+      "charging": false,
+      "compxSettings": {
+        "lighting": {
+          "selector": 0,
+          "effect": 0,
+          "mode": 0,
+          "speed": 0,
+          "colors": [
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            }
+          ],
+          "brightnessSelector": 0,
+          "brightness": 255
+        },
+        "lodCode": 2,
+        "debounce": 4,
+        "debounceTrailing": [
+          4,
+          12,
+          12
+        ],
+        "motionSync": false,
+        "angleSnapping": false,
+        "angleTuning": 0,
+        "sleepSeconds": 60,
+        "dpiColors": [
+          {
+            "r": 255,
+            "g": 0,
+            "b": 0
+          },
+          {
+            "r": 255,
+            "g": 165,
+            "b": 0
+          },
+          {
+            "r": 255,
+            "g": 255,
+            "b": 0
+          },
+          {
+            "r": 0,
+            "g": 255,
+            "b": 0
+          },
+          {
+            "r": 0,
+            "g": 255,
+            "b": 255
+          },
+          {
+            "r": 0,
+            "g": 0,
+            "b": 255
+          },
+          {
+            "r": 128,
+            "g": 0,
+            "b": 128
+          }
+        ],
+        "switchMode": [
+          1,
+          1
+        ],
+        "competitiveMode": 0,
+        "liftOffDebounce": 20,
+        "wheelSettings": [
+          0,
+          8
+        ],
+        "buttonAssignments": [
+          {
+            "id": 1,
+            "type": 1,
+            "data": [
+              1
+            ]
+          },
+          {
+            "id": 2,
+            "type": 1,
+            "data": [
+              2
+            ]
+          },
+          {
+            "id": 3,
+            "type": 1,
+            "data": [
+              3
+            ]
+          },
+          {
+            "id": 4,
+            "type": 1,
+            "data": [
+              4
+            ]
+          },
+          {
+            "id": 5,
+            "type": 1,
+            "data": [
+              5
+            ]
+          }
+        ]
+      },
+      "sleepTimeoutSeconds": 60
+    }
+  }
+}
