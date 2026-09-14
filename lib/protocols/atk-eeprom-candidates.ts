@@ -1,4 +1,4 @@
-// Generated protocol identity facts from the official ATK 3.2.24 bundle.
+// Generated protocol identity facts from the official ATK 3.2.25 bundle.
 // Regenerate: node scripts/research/extract-eeprom16-facts.mjs
 // Source hashes and byte spans: research/protocol-extraction/eeprom16/source-facts.json
 export type AtkEepromSensor = 'PAW3395' | 'PAW3395Ultra' | 'PAW3950' | 'PAW3950DM' | 'PAW3950Ultra';
@@ -768,6 +768,24 @@ export const ATK_EEPROM_IDENTITIES:readonly AtkEepromIdentity[] = [
     "cid": 2,
     "mid": 132,
     "evidenceId": "atk-filter-373b-131a-2,132"
+  },
+  {
+    "vendorId": 14139,
+    "productId": 4671,
+    "model": "VXE R2 PLUS",
+    "sensor": "PAW3395",
+    "cid": 2,
+    "mid": 101,
+    "evidenceId": "atk-filter-373b-123f-2,101"
+  },
+  {
+    "vendorId": 14139,
+    "productId": 4672,
+    "model": "VXE R2 PRO MAX",
+    "sensor": "PAW3395",
+    "cid": 2,
+    "mid": 114,
+    "evidenceId": "atk-filter-373b-1240-2,114"
   }
 ];
 export interface AtkEepromCandidate {vendorId:number; productId:number; model:string; connection:'wired' | 'receiver'; identityKeys:readonly string[]}
@@ -1450,6 +1468,24 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
     ]
   },
   {
+    "vendorId": 14139,
+    "productId": 4671,
+    "model": "VXE R2 PLUS",
+    "connection": "wired",
+    "identityKeys": [
+      "2,101"
+    ]
+  },
+  {
+    "vendorId": 14139,
+    "productId": 4672,
+    "model": "VXE R2 PRO MAX",
+    "connection": "wired",
+    "identityKeys": [
+      "2,114"
+    ]
+  },
+  {
     "vendorId": 13652,
     "productId": 62723,
     "model": "ATK / VXE Mouse 1K Dongle",
@@ -1539,7 +1575,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -1632,7 +1670,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -1725,7 +1765,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -1818,7 +1860,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -1911,7 +1955,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2004,7 +2050,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2097,7 +2145,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2190,7 +2240,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2283,7 +2335,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2376,7 +2430,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2469,7 +2525,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2562,7 +2620,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2655,7 +2715,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2748,7 +2810,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2841,7 +2905,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -2934,7 +3000,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3027,7 +3095,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3120,7 +3190,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3213,7 +3285,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3306,7 +3380,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3399,7 +3475,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3492,7 +3570,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3585,7 +3665,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3678,7 +3760,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3771,7 +3855,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3864,7 +3950,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -3957,7 +4045,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4050,7 +4140,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4143,7 +4235,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4236,7 +4330,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4329,7 +4425,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4422,7 +4520,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4515,7 +4615,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4608,7 +4710,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4701,7 +4805,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4794,7 +4900,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4887,7 +4995,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -4980,7 +5090,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -5073,7 +5185,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -5166,7 +5280,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -5259,7 +5375,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -5352,7 +5470,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -5445,7 +5565,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   },
   {
@@ -5538,7 +5660,9 @@ export const ATK_EEPROM_CANDIDATES:readonly AtkEepromCandidate[] = [
       "2,131",
       "1,85",
       "2,133",
-      "2,132"
+      "2,132",
+      "2,101",
+      "2,114"
     ]
   }
 ];
