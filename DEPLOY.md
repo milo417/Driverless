@@ -1,6 +1,6 @@
 # Driverless 当前部署
 
-当前入口：[https://driverless.click](https://driverless.click)。2026-09-14 已发布：网站 `website-20260914T091301236Z`，Cloudflare Worker `58d75331-4a73-44ae-b3e3-45a2e9d38935`。页面由欧洲 VPS 渲染，Cloudflare 负责入口和静态资源；首页、Mouse、支持目录、Docs、RSC 与 API 健康检查均已通过。2026-09-07 已发布版本的 Worker 为 `2d364207-69b1-4332-b2d4-b6ea29214d93`，VPS API 为 `api-20260907T235621157Z`；当时的发布、验证、旧代码归档和回退位置见 [发布记录](docs/releases/2026-09-07.md)。
+当前入口：[https://driverless.click](https://driverless.click)。2026-09-14 已发布：网站 `website-20260914T092111878Z`，Cloudflare Worker `3bd8e640-d823-4dc4-a878-3f58515eb8e9`。页面由欧洲 VPS 渲染，Cloudflare 负责入口和静态资源；首页、Mouse、支持目录、Docs、RSC 与 API 健康检查均已通过。2026-09-07 已发布版本的 Worker 为 `2d364207-69b1-4332-b2d4-b6ea29214d93`，VPS API 为 `api-20260907T235621157Z`；当时的发布、验证、旧代码归档和回退位置见 [发布记录](docs/releases/2026-09-07.md)。
 
 此前的 [GitHub CI](https://github.com/milo417/Driverless/actions/runs/34022596950) 对应旧基础版本。2026-09-07 的发布实际使用已有本机 Cloudflare 登录；GitHub 专用部署凭据当时尚未配置。
 
