@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-09-09T16:20:39.372808+00:00",
+  "hardwareVerified": false,
+  "scope": "Actual WLMOUSE official1.0.45 web client in Chromium with an injected JavaScript WebHID device; outbound packets originate in official UI, inbound replies are emulated. No physical or kernel USB device.",
+  "device": {
+    "vendorId": 13991,
+    "productId": 43140,
+    "identifiedAs": "BEAST X / \u82b1\u2022\u517d X",
+    "connection": "wired",
+    "firmware": [
+      0,
+      0,
+      0,
+      18,
+      168,
+      132
+    ]
+  },
+  "initialRead": {
+    "settingsWrites": 0,
+    "receiveErrors": 0,
+    "source": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-initial.json"
+  },
+  "actions": [
+    {
+      "name": "official-wl-enable-hyper",
+      "writes": [
+        [
+          0,
+          0,
+          2,
+          2,
+          1,
+          11,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hyper": 1,
+      "tracking": 0
+    },
+    {
+      "name": "official-wl-enable-20k",
+      "writes": [
+        [
+          0,
+          0,
+          2,
+          2,
+          1,
+          19,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hyper": 1,
+      "tracking": 1
+    },
+    {
+      "name": "official-wl-disable-hyper-and-20k",
+      "writes": [
+        [
+          0,
+          0,
+          2,
+          2,
+          1,
+          11,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          1,
+          19,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hyper": 0,
+      "tracking": 0
+    },
+    {
+      "name": "official-wl-dpi-lock-850",
+      "writes": [
+        [
+          0,
+          0,
+          2,
+          10,
+          3,
+          0,
+          1,
+          4,
+          0,
+          7,
+          5,
+          5,
+          3,
+          82,
+          3,
+          82,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "buttons": [
+        {
+          "id": 1,
+          "type": 1,
+          "data": [
+            1
+          ]
+        },
+        {
+          "id": 2,
+          "type": 1,
+          "data": [
+            2
+          ]
+        },
+        {
+          "id": 3,
+          "type": 1,
+          "data": [
+            3
+          ]
+        },
+        {
+          "id": 4,
+          "type": 7,
+          "data": [
+            5,
+            3,
+            82,
+            3,
+            82
+          ]
+        },
+        {
+          "id": 5,
+          "type": 4,
+          "data": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": 20,
+          "type": 0,
+          "data": []
+        }
+      ]
+    }
+  ],
+  "final": {
+    "settingsWrites": 5,
+    "receiveErrors": 0,
+    "hyper": 0,
+    "tracking": 0,
+    "button4": {
+      "type": 7,
+      "data": [
+        5,
+        3,
+        82,
+        3,
+        82
+      ]
+    },
+    "uiLabel": "DPI\u9501\u5b9a 850"
+  },
+  "sources": [
+    {
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "path": ".mouselab-local/vendor-virtual-hid-wlmouse-20260909/index-BhCidSvN.js",
+      "bytes": 1872171,
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315"
+    },
+    {
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "path": ".mouselab-local/vendor-virtual-hid-wlmouse-20260909/index-1Ml30T8K.js",
+      "bytes": 710237,
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a"
+    },
+    {
+      "url": "https://gm.wlmouse.gg/Config/env-models.json",
+      "path": ".mouselab-local/vendor-virtual-hid-wlmouse-20260909/env-models.json",
+      "bytes": 29537,
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f"
+    }
+  ],
+  "supplementalSdkSpans": {
+    "sourceSha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+    "spans": [
+      {
+        "anchor": "Ae(this,\"getProfileList\"",
+        "startByte": 1533412,
+        "endByteExclusive": 1533678,
+        "sha256": "facaaa68554aba7b5f5c912e56f139cffab6d3206d087ffe48f0312d1c146d3c"
+      },
+      {
+        "anchor": "Ae(this,\"getProfileName\"",
+        "startByte": 1534024,
+        "endByteExclusive": 1534482,
+        "sha256": "0c4708bc3a82d3f430bfff78d2d183fe722a6eab88c93e79d673f0095c94996d"
+      },
+      {
+        "anchor": "Ae(this,\"getButtonCombine\"",
+        "startByte": 1537541,
+        "endByteExclusive": 1537883,
+        "sha256": "0f1fc94a706e2d0c042733c4482a7c77d8376f24cfbb04095ae7eaa0e10b96e2"
+      },
+      {
+        "anchor": "Ae(this,\"GetLightEffect\"",
+        "startByte": 1549673,
+        "endByteExclusive": 1550070,
+        "sha256": "bc3f976a4f1ddc527f51e5fb2677c7e8c57b6391398d2b2fdc9f9009af125367"
+      },
+      {
+        "anchor": "Ae(this,\"GetLightness\"",
+        "startByte": 1550070,
+        "endByteExclusive": 1550378,
+        "sha256": "6bf8ede87d5bc14cab4e570ee95f2ca06342d38a122ad6ea83558ada6028efbf"
+      },
+      {
+        "anchor": "Ae(this,\"getMacroIDListInfo\"",
+        "startByte": 1552294,
+        "endByteExclusive": 1552724,
+        "sha256": "822389787ff00e05db7d7636a2fe5129e3537f17b3869e5a64e374bed261f62c"
+      }
+    ]
+  },
+  "emulatedInitialization": "Three profile names empty; combine flag0; neutral lighting bytes and synthetic brightness128; empty macro IDs/slots. These replies allow official startup and do not establish production controls for those settings.",
+  "limits": [
+    "No physical or power-cycle persistence verification; official in-page reentry independently rereads modeled state.",
+    "Initial failed startup traces are retained separately from the successful zero-error startup.",
+    "No firmware update, pairing, macro write, profile switch or physical HID operation was performed."
+  ],
+  "artifacts": [
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-bootstrap-diagnostic.json",
+      "bytes": 382770,
+      "sha256": "1897ae1c92b3c64609b2b8a9dff6150a8dfa7ae213fbc9bb200b855badbca938"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-live-sources.json",
+      "bytes": 890,
+      "sha256": "831ebdf633de873d56b821595e2314c1209d87d6fe0c69e83c84f9c2156dac34"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-controls.png",
+      "bytes": 178831,
+      "sha256": "ad700ccd709e750d6a08f8b2dbb8fee092fbc928879666efce18b9236afcb708"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-final.json",
+      "bytes": 182865,
+      "sha256": "a02edcb276321e0700d2539dc3bf7f8bbd379b11614aedac55ad422026990a50"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-initial.json",
+      "bytes": 161156,
+      "sha256": "51579002190169f4ced88e6183434977986e78197eafab622db955b2ec0d2a53"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-reentry.json",
+      "bytes": 324680,
+      "sha256": "c51fc05dc4520c7a81cdf90225f888592d3c1662a8637af10e13dde90efa37fa"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-session.json",
+      "bytes": 184156,
+      "sha256": "709584e423b2fbf9e09ad74854b2b8b6f7243b3bfd321af4e9bcd9ff66a8af8c"
+    },
+    {
+      "path": "output/browser/vendor-virtual-hid-20260909/wlmouse-virtual-hid.js",
+      "bytes": 9241,
+      "sha256": "b5f1892fe19f855913b5c8bd6da4e0bf3a933c3a7ea2c53769d83898a65b127d"
+    }
+  ],
+  "reentry": {
+    "log": "output/browser/vendor-virtual-hid-20260909/wlmouse-official-reentry.json",
+    "uiShowsDpiLock850": true,
+    "settingsWriteCountUnchanged": 5,
+    "receiveErrors": 0,
+    "buttonGetCountAcrossInitialAndReentry": 17
+  }
+}

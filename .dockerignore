@@ -12,3 +12,6 @@ dist-vps
 *.zip
 *.tgz
 *.tsbuildinfo
+.mouselab-local
+outputs
+research/private

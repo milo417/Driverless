@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T15:28:39.114893+00:00",
+  "status": "SOURCE_REVIEWED_SYNTHETIC_TESTED",
+  "hardwareVerified": false,
+  "staticOnly": true,
+  "noVendorCodeExecuted": true,
+  "method": "Direct official bundle inspection without a reverse-engineering skill workflow; independently authored codec/session and simulated transport.",
+  "scope": {
+    "vendorId": 5426,
+    "productIds": [
+      229,
+      230
+    ],
+    "descriptor": "Existing exact single Consumer Control collection, Feature report0, 90 bytes"
+  },
+  "sources": [
+    {
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "url": "https://synapse.razer.com/products/229/static/js/main.a022140a.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "spans": [
+        {
+          "fact": "Exact 229/230 product scope and mouse category",
+          "startByte": 230199,
+          "endByte": 231450,
+          "spanSha256": "5bad7adb592a939e4f65aea4f8a62521a44dbc55c3f9cdb53f8de0abde65fb24"
+        },
+        {
+          "fact": "Extended mouse firmware GET 00/87 length4 versus dock GET 00/93 length4",
+          "startByte": 266932,
+          "endByte": 270000,
+          "spanSha256": "fa09001d6d46f95d68599bbca7c844a840cf8294621ee716598d5f7bff9e5bdb"
+        },
+        {
+          "fact": "Common firmware helpers decode major/minor/internal/reserved independently for mouse and dock",
+          "startByte": 1078450,
+          "endByte": 1079900,
+          "spanSha256": "e1cb5dc05ebc42e6f2197482d5d7222ef518c095fbd1cf9540e5b9c2f62ba809"
+        },
+        {
+          "fact": "Protocol25 caches full first80 raw IC bytes separately for mouse and dock",
+          "startByte": 397000,
+          "endByte": 397800,
+          "spanSha256": "a8f83ac740fa645e51d9e4dd2ee611d59ced9aef1f65bc05ed8c89d3d78221d8"
+        },
+        {
+          "fact": "Angle tune reply profile/state/raw angle decoder",
+          "startByte": 363700,
+          "endByte": 364050,
+          "spanSha256": "44d2e196a5f8e515ad2d555dd7cf349722cabc1d51634f08a628247510eaafa0"
+        },
+        {
+          "fact": "Angle tune GET and SET implementations, profile selector and three payload bytes",
+          "startByte": 417760,
+          "endByte": 418640,
+          "spanSha256": "de879f73b40181c60b1bd68fb9ca34442f60a23d06f08e148e5985018944f7bc"
+        },
+        {
+          "fact": "Angle tune GET/SET exact class11 opcodes148/20 size3",
+          "startByte": 2375300,
+          "endByte": 2375600,
+          "spanSha256": "7507f41dde3cbf3ab878dc95abb78e639d4c1b4ac2fe8c197b642a1df78a7960"
+        },
+        {
+          "fact": "Angle tune wrapper uses currentProfile.id and independent state/value",
+          "startByte": 1908540,
+          "endByte": 1908990,
+          "spanSha256": "4dd3d3cbe8b20fb57dffc65d016d966673c8d3af351d6847dddbcd2e284e36b3"
+        },
+        {
+          "fact": "Signed angle UI mapping 212..255 to -44..-1",
+          "startByte": 2522300,
+          "endByte": 2522700,
+          "spanSha256": "27c43e983a86897c99d5868833b0080114e2a24d64ba405b4b637092a9a17c5d"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "url": "https://apps.razer.com/synapse/products/229/ui/static/js/main.cf16b04c.js",
+      "bytes": 5706106,
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "spans": [
+        {
+          "fact": "Product229 ADVANCED_TAB_FW_VERSION constant 0.0.18.8",
+          "startByte": 4847419,
+          "endByte": 4848419,
+          "spanSha256": "dfa671b84d8d42bae93c8c230c7c624a5de6fdb0ac602eda6b86ea354181979b"
+        },
+        {
+          "fact": "Exact U5 comparator is strict and compares fourth string components when first three match",
+          "startByte": 126545,
+          "endByte": 127010,
+          "spanSha256": "2ab3e5b1a7bba93be9e2cbc43e79b50093bb51c027452ea5e4a66e4ed836c039"
+        },
+        {
+          "fact": "Native rotation enabled/value and -44..44 step1 UI, currentFWVersion gate",
+          "startByte": 5459022,
+          "endByte": 5460986,
+          "spanSha256": "de72d90876408c57778656425ec04588b3f951965f992336d441ef9124f5aa7e"
+        },
+        {
+          "fact": "device/firmwareInfo reducer publishes payload.currentFWVersion",
+          "startByte": 4982719,
+          "endByte": 4985119,
+          "spanSha256": "00db195f758f2ad4121db894288ae44ba5a936e7daccd3f4b6e32ded1ef9026a"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/6259.141ba832625a163d2a51.js",
+      "url": "https://apps.razer.com/synapse/products/229/mw/6259.141ba832625a163d2a51.js",
+      "bytes": 2327798,
+      "sha256": "e9371f69bd9b0e86f1323c453e09be4c69924198bff8d5a999740ba558a119ba",
+      "spans": [
+        {
+          "fact": "Native firmware header constants distinguish mouse00/87 and dock00/93",
+          "startByte": 639514,
+          "endByte": 640914,
+          "spanSha256": "d35b36bf0465cabf3195807cfbf1d93a3c085678dbc4ed96ad65ddd2625fe5ad"
+        },
+        {
+          "fact": "Protocol25 keeps raw response data and caches separate mouse/dock80-byte IC arrays",
+          "startByte": 787164,
+          "endByte": 787964,
+          "spanSha256": "092c9199a4ad67445fb1079507ed6ac3e9d90761917c7efd4a2652849ae73a6b"
+        },
+        {
+          "fact": "Product connection chooses ordinary rzDevice25 unless explicit dual-link feature",
+          "startByte": 2231429,
+          "endByte": 2232529,
+          "spanSha256": "68f095d2c59169eb23c51d70701da1ae2f7609518002a38571f30f9a6725ea17"
+        },
+        {
+          "fact": "Native qe firmware hydration on230 reads dock separately, then mouse; assigns mouse to currentFWVersion",
+          "startByte": 2256429,
+          "endByte": 2258679,
+          "spanSha256": "9c8692a171e0c2097205f075cb082a28d0e74d31df6fbe429606cd0c6b6eecf8"
+        },
+        {
+          "fact": "Runtime firmwareInfo sent directly to UI SET_FIRMWARE_INFO",
+          "startByte": 1150664,
+          "endByte": 1151014,
+          "spanSha256": "e76e26efd4708907f2e1e82e2a342803e4d1ffb3ab17b7df4a689707f2233344"
+        },
+        {
+          "fact": "Native rotation writer keeps enabled and signed value independent on profile1",
+          "startByte": 1797259,
+          "endByte": 1798359,
+          "spanSha256": "cda8e66bfe5bef424efa7fb10adbebaf44b52095153e20b5f618efdfc31c8b7b"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.24850cff313f320ff46e.js",
+      "url": "https://apps.razer.com/synapse/products/229/mw/main.24850cff313f320ff46e.js",
+      "bytes": 169483,
+      "sha256": "f6275eb65c76033cbbe36e50eef73bd8cb390714ebc2f4b5cfcb7cc76cd86b05",
+      "spans": [
+        {
+          "fact": "Product229 entry selects rzDevice25 with isDualLinkDevice false and loads6259 chunk",
+          "startByte": 168539,
+          "endByte": 169403,
+          "spanSha256": "c8ffc7337cd0bd7930223c75f68f01b4faa690259fe911e97f6e3e2a008c42e8"
+        }
+      ]
+    }
+  ],
+  "firmwareGate": {
+    "command": {
+      "class": 0,
+      "command": 135,
+      "declaredLength": 4,
+      "requestArguments": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reply": "Successful response header declares4 bytes: data[0..3] encode major.minor.internal.reserved. Protocol25 separately exposes rawData from frame.slice(8) and getExtendedFirmwareVersion caches rawData.slice(0,80). Preserve and compare that exact80-byte IC region (frame8..87), excluding checksum88 and trailer89; this is not an80-byte request or an80-byte declared payload. Checksum and exact90-byte framing remain mandatory.",
+    "receiverRouting": "Native qe reads dock firmware via00/93 into currentDockFWVersion, then00/87 into currentFWVersion. Native UI rotation uses currentFWVersion only. The implementation never reads or substitutes00/93.",
+    "uiRule": "U5(mouseVersion, 0.0.18.8), strictly greater. With identical first three components, the official comparator compares fourth components as strings. To avoid broadening supported firmware, retain this behavior:0.0.18.9 enabled,0.0.18.8 and0.0.18.10 disabled;0.0.19.0 enabled.",
+    "unknownPolicy": "Correlated checksum-valid status5 is an unsupported optional GET, including when the unsupported reply has a zero-length payload; it yields no firmware capability and existing V4 controls continue. Missing/all-zero or any255 version component does not enable rotation. The255 restriction is additional conservatism. Malformed success frames, inconsistent reads and timeouts fail closed. No fallback to dock firmware.",
+    "snapshot": "Mouse firmware is read before and after every V4 settings batch. Both repeated batches, all mutation preflights and full postwrite readback compare complete raw arrays."
+  },
+  "rotation": {
+    "id": "rotation",
+    "fields": {
+      "enabled": [
+        0,
+        1
+      ],
+      "degrees": {
+        "min": -44,
+        "max": 44,
+        "step": 1
+      }
+    },
+    "get": {
+      "class": 11,
+      "command": 148,
+      "length": 3,
+      "payload": [
+        1,
+        0,
+        0
+      ]
+    },
+    "set": {
+      "class": 11,
+      "command": 20,
+      "length": 3,
+      "payload": [
+        "profile1",
+        "enabled",
+        "degrees &255"
+      ]
+    },
+    "reply": [
+      "profile1",
+      "state",
+      "rawAngle"
+    ],
+    "unknownPolicy": "Only state0/1 and raw angles0..44 or212..255 are editable. Other raw values remain in snapshots and are preserved by unrelated writes. Unsupported rotation GET hides just rotation. Rotation GET is not issued when firmware fails the source gate.",
+    "preservation": "Single SET; preserve DPI table/active stage/polling, smart tracking state/mode/height/opaque10-byte configuration, sleep seconds, raw threshold, receiver LEDs, complete mouse firmware. Target success requires independent GET, never ACK alone."
+  },
+  "implementationFiles": [
+    "lib/protocols/razer-codec.ts",
+    "lib/protocols/razer-session.ts",
+    "tests/hid-razer.test.mjs"
+  ],
+  "validation": {
+    "targetedRotationTests": {
+      "passed": 4,
+      "failed": 0,
+      "log": ".mouselab-local/razer-rotation-tests.tap"
+    },
+    "typecheck": {
+      "result": "passed",
+      "command": "npx tsc --noEmit",
+      "log": {
+        "path": ".mouselab-local/razer-rotation-types.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "eslint": {
+      "result": "passed",
+      "command": "npx eslint lib/protocols/razer-codec.ts lib/protocols/razer-session.ts tests/hid-razer.test.mjs",
+      "log": {
+        "path": ".mouselab-local/razer-rotation-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "fullRazerSuite": {
+      "passed": 66,
+      "failed": 0,
+      "durationMs": 270628.713625,
+      "command": "node --test tests/hid-razer.test.mjs",
+      "log": {
+        "path": ".mouselab-local/razer-rotation-final-full-tests.tap",
+        "bytes": 15877,
+        "sha256": "5d8f657b9f7ffd3993ff4e94e434602a9c6a6c27422dddd1702b8f1cf95f4dac"
+      }
+    }
+  },
+  "limits": [
+    "No physical device or power-cycle persistence verification.",
+    "No dynamic sensitivity, firmware updating, pairing or receiver firmware write."
+  ],
+  "reviewedFiles": [
+    {
+      "path": "lib/protocols/razer-codec.ts",
+      "bytes": 15347,
+      "sha256": "3f5e213d2d144428abb89a51ed09d719c2176865d323f61b815894d759fc7638"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "bytes": 30503,
+      "sha256": "c9ba49e12af7e7fb33bd995b2ac13a1f824d42d9cf84e434d2a0ea1b8d21be78"
+    },
+    {
+      "path": "tests/hid-razer.test.mjs",
+      "bytes": 63018,
+      "sha256": "a48d3ce320bd1d5cf86597f9f89bd1b23e20b0c94f65236eb940cfb2473b17dd"
+    },
+    {
+      "path": "docs/reverse-engineering/razer-product229-rotation.md",
+      "bytes": 3460,
+      "sha256": "f457d7607ff39cf67538c7266a543571ee1b4268c75f2f80be867d762393f3f3"
+    }
+  ]
+}

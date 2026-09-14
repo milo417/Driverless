@@ -1,0 +1,15 @@
+{
+  "provenance": "Hand-authored synthetic vectors; not device captures.",
+  "sourceModuleSha256": "484cfe08a95c17f36e62bdbeb995673cdac441363fae707939944796b0aa6f3e",
+  "readHeaders": [
+    { "kind": "identity", "bytes": [143, 0, 0, 0, 0, 0, 0, 112] },
+    { "kind": "parameters", "bytes": [159, 0, 0, 0, 0, 0, 0, 96] },
+    { "kind": "profile", "bytes": [130, 0, 0, 0, 0, 0, 0, 125] },
+    { "kind": "report-rate", "bytes": [136, 0, 0, 0, 0, 0, 0, 119] },
+    { "kind": "dpi", "profile": 7, "bytes": [144, 7, 0, 0, 0, 0, 0, 104] },
+    { "kind": "keys", "profile": 7, "bytes": [129, 7, 1, 0, 0, 0, 0, 118] }
+  ],
+  "rates": [
+    [1, 1000], [2, 500], [4, 250], [8, 125], [129, 8000], [130, 4000], [132, 2000], [238, null]
+  ]
+}

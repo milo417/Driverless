@@ -1,0 +1,18 @@
+{
+  "basis": "Hand-transcribed desktop 3.1.12 ordinary command headers; zero padding to 64 bytes",
+  "source": "dist/js/7af3e54f.js",
+  "sha256": "69fe1cf109492a9c5015435b0fe1cf7502806caf688a67c0b1c64f0eb5fa5599",
+  "reads": [
+    {"kind":"identity","header":[143,0,0,0,0,0,0,112]},
+    {"kind":"options","header":[159,0,0,0,0,0,0,96]},
+    {"kind":"dpi","profile":3,"header":[144,3,0,0,0,0,0,108]},
+    {"kind":"keys","profile":3,"header":[129,3,1,0,0,0,0,122]}
+  ],
+  "writes": [
+    {"field":"debounce","value":7,"header":[4,7,0,0,0,0,0,244]},
+    {"field":"motionSync","value":true,"header":[20,1,0,0,0,0,0,234]},
+    {"field":"sleepWireless","value":300,"header":[6,44,1,0,0,0,0,204]},
+    {"field":"rate","value":500,"header":[8,2,0,0,0,0,0,245]}
+  ],
+  "hardwareCapture": false
+}

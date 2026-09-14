@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="278" viewBox="0.00 0.00 690.00 266.00" role="img" aria-labelledby="contribution-flow-zh-desktop-title contribution-flow-zh-desktop-desc" preserveAspectRatio="xMidYMid meet">
+<title id="contribution-flow-zh-desktop-title">设备报告从提交到公开摘要</title><desc id="contribution-flow-zh-desktop-desc">用户预览内容并同意提交后，服务端校验内容，按设备描述指纹归组，同时保存完整的私有报告并立即更新公开摘要。摘要包含 USB 编号、计数、研究状态等有限字段，其他用户可以查询。管理员读取私有报告后可以更新公开字段；完整报告不会随之公开。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 249.84)">
+<title>从提交到公开摘要</title>
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-249.84 674.64,-249.84 674.64,15.84 -15.84,15.84" />
+
+<g id="node1" class="node">
+<title>user</title>
+<path fill="white" stroke="#dadddb" d="M175.2,-234C175.2,-234 12,-234 12,-234 6,-234 0,-228 0,-222 0,-222 0,-177.6 0,-177.6 0,-171.6 6,-165.6 12,-165.6 12,-165.6 175.2,-165.6 175.2,-165.6 181.2,-165.6 187.2,-171.6 187.2,-177.6 187.2,-177.6 187.2,-222 187.2,-222 187.2,-228 181.2,-234 175.2,-234" />
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-208.4" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">预览并同意</text>
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-183.65" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">提交设备报告</text>
+</g>
+
+<g id="node2" class="node">
+<title>validate</title>
+<path fill="white" stroke="#dadddb" d="M420,-234C420,-234 242.4,-234 242.4,-234 236.4,-234 230.4,-228 230.4,-222 230.4,-222 230.4,-177.6 230.4,-177.6 230.4,-171.6 236.4,-165.6 242.4,-165.6 242.4,-165.6 420,-165.6 420,-165.6 426,-165.6 432,-171.6 432,-177.6 432,-177.6 432,-222 432,-222 432,-228 426,-234 420,-234" />
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-208.4" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">校验内容</text>
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-183.65" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">按描述指纹归组</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>user-&gt;validate</title>
+<path fill="none" stroke="#8a8c8d" d="M187.51,-199.8C198.89,-199.8 210.59,-199.8 222.17,-199.8" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="222.14,-202.08 228.64,-199.8 222.14,-197.53 222.14,-202.08" />
+</g>
+
+<g id="node3" class="node">
+<title>report</title>
+<path fill="white" stroke="#dadddb" d="M646.8,-234C646.8,-234 490.8,-234 490.8,-234 484.8,-234 478.8,-228 478.8,-222 478.8,-222 478.8,-177.6 478.8,-177.6 478.8,-171.6 484.8,-165.6 490.8,-165.6 490.8,-165.6 646.8,-165.6 646.8,-165.6 652.8,-165.6 658.8,-171.6 658.8,-177.6 658.8,-177.6 658.8,-222 658.8,-222 658.8,-228 652.8,-234 646.8,-234" />
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-208.4" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">私有报告</text>
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-183.65" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">保存完整提交内容</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>validate-&gt;report</title>
+<path fill="none" stroke="#8a8c8d" d="M432.31,-199.8C444.96,-199.8 457.89,-199.8 470.51,-199.8" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="470.3,-202.08 476.8,-199.8 470.3,-197.53 470.3,-202.08" />
+</g>
+
+<g id="node5" class="node">
+<title>summary</title>
+<path fill="white" stroke="#dadddb" d="M420,-68.4C420,-68.4 242.4,-68.4 242.4,-68.4 236.4,-68.4 230.4,-62.4 230.4,-56.4 230.4,-56.4 230.4,-12 230.4,-12 230.4,-6 236.4,0 242.4,0 242.4,0 420,0 420,0 426,0 432,-6 432,-12 432,-12 432,-56.4 432,-56.4 432,-62.4 426,-68.4 420,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-42.8" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">公开摘要</text>
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-18.05" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">USB 编号、状态、计数</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>validate-&gt;summary</title>
+<path fill="none" stroke="#8a8c8d" d="M331.2,-165.49C331.2,-139.71 331.2,-104.24 331.2,-76.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="333.48,-76.77 331.2,-70.27 328.93,-76.77 333.48,-76.77" />
+</g>
+
+<g id="node6" class="node">
+<title>admin</title>
+<path fill="white" stroke="#dadddb" d="M646.8,-68.4C646.8,-68.4 490.8,-68.4 490.8,-68.4 484.8,-68.4 478.8,-62.4 478.8,-56.4 478.8,-56.4 478.8,-12 478.8,-12 478.8,-6 484.8,0 490.8,0 490.8,0 646.8,0 646.8,0 652.8,0 658.8,-6 658.8,-12 658.8,-12 658.8,-56.4 658.8,-56.4 658.8,-62.4 652.8,-68.4 646.8,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-42.8" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">管理员审核</text>
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-18.05" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">更新公开字段</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>report-&gt;admin</title>
+<path fill="none" stroke="#8a8c8d" d="M568.8,-165.49C568.8,-139.71 568.8,-104.24 568.8,-76.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="571.08,-76.77 568.8,-70.27 566.53,-76.77 571.08,-76.77" />
+</g>
+
+<g id="node4" class="node">
+<title>other</title>
+<path fill="white" stroke="#dadddb" d="M175.2,-68.4C175.2,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 175.2,0 175.2,0 181.2,0 187.2,-6 187.2,-12 187.2,-12 187.2,-56.4 187.2,-56.4 187.2,-62.4 181.2,-68.4 175.2,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-42.8" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">其他用户</text>
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-18.05" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#303433">查询摘要</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>summary-&gt;other</title>
+<path fill="none" stroke="#8a8c8d" d="M222.1,-34.2C213.15,-34.2 204.13,-34.2 195.23,-34.2" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="222.08,-36.48 228.58,-34.2 222.08,-31.93 222.08,-36.48" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="195.47,-31.93 188.97,-34.2 195.47,-36.48 195.47,-31.93" />
+</g>
+
+<g id="edge5" class="edge">
+<title>admin-&gt;summary</title>
+<path fill="none" stroke="#8a8c8d" d="M478.63,-34.2C466.13,-34.2 453.18,-34.2 440.38,-34.2" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="440.45,-31.93 433.95,-34.2 440.44,-36.48 440.45,-31.93" />
+</g>
+
+<g id="node7" class="node">
+<title>immediate</title>
+<path fill="white" stroke="none" d="M446.7,-129.37C446.7,-129.37 359.7,-129.37 359.7,-129.37 355.57,-129.37 351.45,-125.25 351.45,-121.12 351.45,-121.12 351.45,-112.87 351.45,-112.87 351.45,-108.75 355.57,-104.62 359.7,-104.62 359.7,-104.62 446.7,-104.62 446.7,-104.62 450.82,-104.62 454.95,-108.75 454.95,-112.87 454.95,-112.87 454.95,-121.12 454.95,-121.12 454.95,-125.25 450.82,-129.37 446.7,-129.37" />
+<text xml:space="preserve" text-anchor="middle" x="403.2" y="-113.22" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#606563">提交后即可见</text>
+</g>
+</g>
+</svg>

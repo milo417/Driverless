@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022"], "module": "ESNext",
+    "moduleResolution": "Bundler", "allowImportingTsExtensions": true,
+    "strict": true, "noUncheckedIndexedAccess": true, "noEmit": true,
+    "incremental": false, "types": [], "skipLibCheck": true
+  },
+  "files": ["../../lib/protocols/nzxt-cam-snapshot.ts", "../../lib/protocols/nzxt-rye-fescue-settings-codec.ts"]
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "scope": "All known official driver entrypoints: registered runtimes, research components and brand-source backlog. Actual source/API/download availability is not a model compatibility claim. Keyboard-only, native-only and bridge-dependent flows remain distinct.",
+  "options": {
+    "maxTotalBytes": 180000000,
+    "maxFilesPerOrigin": 160,
+    "timeout": 20000
+  },
+  "sources": [
+    {
+      "brand": "mchose",
+      "url": "https://www.mchose.com.cn/",
+      "sourceUrl": "https://www.mchose.com/pages/driver",
+      "role": "panel",
+      "allowedOrigins": [
+        "https://cdn.mchose.com.cn"
+      ]
+    },
+    {
+      "brand": "attack-shark",
+      "url": "https://controlhub.top/AttackShark/",
+      "sourceUrl": "https://attackshark.com/pages/driver-download",
+      "role": "panel"
+    },
+    {
+      "brand": "attack-shark-qmk",
+      "url": "https://qmk.top/",
+      "sourceUrl": "https://attackshark.com/products/attack-shark-x3pro-8k-mouse",
+      "role": "panel"
+    },
+    {
+      "brand": "attack-shark-iot",
+      "url": "https://iotdriver.qmk.top/",
+      "sourceUrl": "https://qmk.top/",
+      "role": "panel"
+    },
+    {
+      "brand": "rapoo",
+      "url": "https://hub.rapoo.com/home",
+      "sourceUrl": "https://shop.rapoo.com/pages/software-download",
+      "role": "panel"
+    },
+    {
+      "brand": "aula",
+      "url": "https://hub.aulacn.com/",
+      "sourceUrl": "https://www.aulastar.com/aula-hub/",
+      "role": "panel"
+    },
+    {
+      "brand": "aula-hero",
+      "url": "https://hero.aulastar.com/",
+      "sourceUrl": "https://www.aulastar.com/web-drive/",
+      "role": "panel"
+    },
+    {
+      "brand": "aula-heu",
+      "url": "https://heu.aulacn.com/",
+      "sourceUrl": "https://www.aulastar.com/web-drive/",
+      "role": "panel"
+    },
+    {
+      "brand": "eweadn",
+      "url": "https://hub.eweadn.cn/",
+      "sourceUrl": "https://www.eweadn.com/pages/eweadn-drivers",
+      "role": "panel"
+    },
+    {
+      "brand": "eweadn-new",
+      "url": "https://new-hub.eweadn.cn/",
+      "sourceUrl": "https://www.eweadn.com/pages/eweadn-drivers",
+      "role": "panel"
+    },
+    {
+      "brand": "corsair",
+      "url": "https://www.corsair.com/web-hub/",
+      "sourceUrl": "https://help.corsair.com/hc/en-us/articles/41336737122961-Corsair-Web-Hub",
+      "role": "panel"
+    },
+    {
+      "brand": "asus",
+      "url": "https://gearlink.asus.com/en",
+      "sourceUrl": "https://gearlink.asus.com/en",
+      "role": "panel"
+    },
+    {
+      "brand": "scyrox",
+      "url": "https://www.scyrox.net/",
+      "sourceUrl": "https://scyrox.com/pages/download",
+      "role": "panel"
+    },
+    {
+      "brand": "darmoshark",
+      "url": "https://www.darmoshark.cc/",
+      "role": "panel",
+      "provenanceNote": "research/protocol-extraction/web/sources.json"
+    },
+    {
+      "brand": "delux",
+      "url": "https://www.controlhub.top/delux/",
+      "role": "panel",
+      "provenanceNote": "research/protocol-extraction/web/sources.json"
+    },
+    {
+      "brand": "waizowl",
+      "url": "https://uwb.waizowl.com/",
+      "role": "panel",
+      "provenanceNote": "research/protocol-extraction/web/sources.json"
+    },
+    {
+      "brand": "atk-vxe-desktop",
+      "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+      "sourceUrl": "https://www.atk.store/pages/atk-hub",
+      "role": "panel",
+      "allowedOrigins": [
+        "https://bpcdn.atkgear.com"
+      ]
+    },
+    {
+      "brand": "atk-legacy",
+      "url": "https://hub.atk.pro/",
+      "sourceUrl": "https://www.atk.store/blogs/news/atk-v-hub-web-version-instructions",
+      "role": "panel",
+      "allowedOrigins": [
+        "https://bpcdn.atkgear.com"
+      ]
+    },
+    {
+      "brand": "gwolves-xyz",
+      "url": "https://www.mouse.xyz/",
+      "sourceUrl": "https://shop.g-wolves.com/pages/g-wolves-htr-8k-wireless-mouse",
+      "role": "panel"
+    },
+    {
+      "brand": "gwolves-wiki",
+      "url": "https://www.mouse.wiki/",
+      "sourceUrl": "https://shop.g-wolves.com/pages/g-wolves-htr-8k-wireless-mouse",
+      "role": "panel"
+    },
+    {
+      "brand": "vgn-global",
+      "url": "https://hub.vgnlab.com/",
+      "role": "panel",
+      "provenanceNote": "research/artifacts/brand-driver-sources.json"
+    },
+    {
+      "brand": "ksnake",
+      "url": "https://x1a11.yjx2012.com/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json"
+    },
+    {
+      "brand": "zaunkoenig",
+      "url": "https://zaunkoenig.co/zaunkoenfigurator",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json"
+    },
+    {
+      "brand": "lingbao-odm",
+      "url": "https://www.qmk.top/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json"
+    },
+    {
+      "brand": "glorious",
+      "url": "https://www.gloriousgaming.com/pages/software",
+      "sourceUrl": "https://www.gloriousgaming.com/pages/software",
+      "role": "source-page"
+    },
+    {
+      "brand": "glorious",
+      "url": "https://www.gloriousgaming.com/pages/legacy-software",
+      "sourceUrl": "https://www.gloriousgaming.com/pages/legacy-software",
+      "role": "source-page"
+    },
+    {
+      "brand": "aula",
+      "url": "https://www.aulastar.com/aula-hub/",
+      "sourceUrl": "https://www.aulastar.com/aula-hub/",
+      "role": "source-page"
+    },
+    {
+      "brand": "aula",
+      "url": "https://www.aulastar.com/web-drive/",
+      "sourceUrl": "https://www.aulastar.com/web-drive/",
+      "role": "source-page"
+    },
+    {
+      "brand": "rapoo",
+      "url": "https://shop.rapoo.com/pages/software-download",
+      "sourceUrl": "https://shop.rapoo.com/pages/software-download",
+      "role": "source-page"
+    },
+    {
+      "brand": "mchose",
+      "url": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+      "role": "panel",
+      "provenanceNote": "research/protocol-extraction/web/sources.json"
+    },
+    {
+      "brand": "mchose",
+      "url": "https://cdn.mchose.com.cn/configCenter/config/global.json",
+      "role": "panel",
+      "provenanceNote": "research/protocol-extraction/web/sources.json"
+    },
+    {
+      "brand": "mchose",
+      "url": "https://cdn.mchose.com.cn/configCenter/custom/cardList.json",
+      "role": "panel",
+      "provenanceNote": "research/protocol-extraction/web/sources.json"
+    },
+    {
+      "brand": "koone",
+      "url": "https://panel.crdrako.com/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "hidpp",
+      "url": "https://www.logitechg.com/en-us/software/ghub",
+      "role": "source-page",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "compx-lamzu",
+      "url": "https://www.lamzu.net/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "compx-wlmouse",
+      "url": "https://www.wlmouse.com/en-wl/pages/download",
+      "role": "source-page",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "finalmouse",
+      "url": "https://xpanel.finalmouse.com/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "razer",
+      "url": "https://synapse.razer.com/dashboard/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "razer",
+      "url": "https://synapse.razer.com/products/229/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "pulsar",
+      "url": "https://bbb.pulsar.gg/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "pulsar",
+      "url": "https://bbb.pulsar.gg/vMouse/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "pulsar",
+      "url": "https://bbb.pulsar.gg/cMouse/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "pulsar",
+      "url": "https://bbb.pulsar.gg/cfg.json",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "pulsar",
+      "url": "https://bbb.pulsar.gg/cMouse/cfg.json",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "ninjutso",
+      "url": "https://www.ninjaforce.co/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "eeprom16-atk",
+      "url": "https://hub.atk.store/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "eeprom16-atk",
+      "url": "https://v3-hub.atk.store/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "eeprom16-vgn",
+      "url": "https://hub.vgnlab.com.cn/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "endgame",
+      "url": "https://endgamegear.com/pages/op1-8k-downloads",
+      "role": "source-page",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "endgame",
+      "url": "https://endgamegear.com/pages/xm2-8k-v2-downloads",
+      "role": "source-page",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "keychron-m6-nape",
+      "url": "https://launcher.keychron.com/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "gwolves",
+      "url": "https://www.mouse.fit/",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "gwolves",
+      "url": "https://www.mouse.fit/Config/env-models.json",
+      "role": "panel",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "steelseries",
+      "url": "https://steelseries.com/gg/download",
+      "role": "source-page",
+      "provenanceNote": "data/vendor-sources.json or docs/reverse-engineering (reviewed first-party provenance)"
+    },
+    {
+      "brand": "compx-wlmouse",
+      "url": "https://gm.wlmouse.gg/",
+      "sourceUrl": "https://www.wlmouse.com/en-wl/pages/download",
+      "role": "panel"
+    },
+    {
+      "brand": "compx-wlmouse",
+      "url": "https://iem.wlmouse.gg/",
+      "sourceUrl": "https://www.wlmouse.com/en-wl/pages/download",
+      "role": "panel"
+    },
+    {
+      "brand": "pulsar",
+      "url": "https://bbb.pulsar.gg/zywoo/",
+      "sourceUrl": "https://bbb.pulsar.gg/cfg.json",
+      "role": "panel"
+    }
+  ],
+  "followExternalAssets": true,
+  "followDriverLinks": true
+}

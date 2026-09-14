@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-09-09T13:14:39.384890+00:00",
+  "launch": {
+    "model": "claude-fable-5-1",
+    "sessionId": "882dae89-62e5-48fb-af06-312bc8dd8273",
+    "pid": 250,
+    "startedUtc": "2026-09-09T12:31:37.678516+00:00",
+    "scope": "Frozen source cross-check and native Razer study; read only",
+    "exitCode": 0,
+    "finishedUtc": "2026-09-09T13:01:09.446143+00:00"
+  },
+  "workflowRunId": "wf_73ffe02b-d74",
+  "actualModel": "claude-fable-5-1",
+  "durationMs": 1770382,
+  "resultSha256": "a7be6a4a0b65bbb3621088be6efb3da64ed13b9aaacfbe4a0fb69ad8fcd374f2",
+  "status": "completed",
+  "sourceOnly": true,
+  "hardwareVerified": false,
+  "scope": "Frozen official-source and native-supplement archives, plus four prior reports. This run does not include the later GW056 0.0.9.4 firmware reverse engineering or current implementation.",
+  "nodes": [
+    {
+      "name": "synthesis",
+      "model": "claude-fable-5-1",
+      "toolCalls": 62,
+      "path": "docs/audit/fable-continuation-20260909/synthesis.md",
+      "textSha256": "eb26c14e03d352f684008d74eee8fa7fb70ce338ccc43774b3c99cc83ae88489",
+      "sourceTranscriptSha256": "9113fd162f89957af690f8240b6d1e2c82e781e7025fed94da773fc9d9bc690b",
+      "preservedVerbatim": true,
+      "savedFileSha256": "f91dd9ca30f11bf5212891ac57c92cfbad9f0638de440248596f51cb84f0c34c",
+      "sourceTranscriptPath": "/Users/milo/.claude/projects/-Users-milo-Projects-Repos-Driverless--mouselab-local-fable-continuation-20260909/882dae89-62e5-48fb-af06-312bc8dd8273/subagents/workflows/wf_73ffe02b-d74/agent-a1bf0671c0207aefc.jsonl",
+      "observedAssistantModels": [
+        "claude-fable-5-1"
+      ],
+      "independentFinalTextMatched": true
+    },
+    {
+      "name": "nodeA:prior-report-crosscheck",
+      "model": "claude-fable-5-1",
+      "toolCalls": 107,
+      "path": "docs/audit/fable-continuation-20260909/node-a-prior-report-crosscheck.md",
+      "textSha256": "1c740cf0038c0507e96422154e9734164a9dadfe0cacf2cfa80ae62cb010c87c",
+      "sourceTranscriptSha256": "53c95b19ef63c5c4907a9daf0450971d1af84a0b56fe7dd62b5e04905777eab2",
+      "preservedVerbatim": true,
+      "savedFileSha256": "46e288c3223adaf5ee1bf3b72e7cf18ea315199083e4b6d8c8b7058045b16820",
+      "sourceTranscriptPath": "/Users/milo/.claude/projects/-Users-milo-Projects-Repos-Driverless--mouselab-local-fable-continuation-20260909/882dae89-62e5-48fb-af06-312bc8dd8273/subagents/workflows/wf_73ffe02b-d74/agent-ac8a467ee1611b8b4.jsonl",
+      "observedAssistantModels": [
+        "claude-fable-5-1"
+      ],
+      "independentFinalTextMatched": true
+    },
+    {
+      "name": "nodeB:razer-native-trace",
+      "model": "claude-fable-5-1",
+      "toolCalls": 55,
+      "path": "docs/audit/fable-continuation-20260909/node-b-razer-native-trace.md",
+      "textSha256": "ea402b194a787d7336993143f1f7a522ef761dc06b2c3deb83d3289d3f0bcbae",
+      "sourceTranscriptSha256": "1e14b5d502fb8ba07358ae8db43640e1d0fe14dfb2e4be1fbae46a10c9570acb",
+      "preservedVerbatim": true,
+      "savedFileSha256": "eaddccad5392afa0c766153ab3ee8fb101d95dc8fa2cc69586fcc724deab0697",
+      "sourceTranscriptPath": "/Users/milo/.claude/projects/-Users-milo-Projects-Repos-Driverless--mouselab-local-fable-continuation-20260909/882dae89-62e5-48fb-af06-312bc8dd8273/subagents/workflows/wf_73ffe02b-d74/agent-ad4161993e3743e16.jsonl",
+      "observedAssistantModels": [
+        "claude-fable-5-1"
+      ],
+      "independentFinalTextMatched": true
+    }
+  ],
+  "resultPath": ".mouselab-local/fable-continuation-20260909/result.jsonl",
+  "hashEncoding": {
+    "resultSha256": "Full UTF-8 JSONL file bytes",
+    "textSha256": "Original final assistant text bytes, excluding the single LF appended when saving Markdown",
+    "savedFileSha256": "Complete saved Markdown file bytes"
+  },
+  "coordinatorReport": {
+    "path": "docs/audit/fable-continuation-20260909/coordinator.md",
+    "savedFileSha256": "209a0567f3b0dc2c5fcbb001796d300c840586c39db3d6ba0729b295ad96cf83",
+    "originalTextSha256": "9927661c7fc4ddefd7957e81ddb22f94172287d21388a0f7dc7908bb6a227759",
+    "independentFinalTextMatched": true
+  },
+  "reportedUsageModelIds": [
+    "claude-haiku-4-5-20251001",
+    "claude-fable-5-1"
+  ],
+  "modelScope": "Coordinator and saved research-node assistant messages were produced by claude-fable-5-1. CLI aggregate modelUsage also lists claude-haiku-4-5-20251001; this accounting field is retained separately and is not assigned authorship of the source reports.",
+  "independentRecheckAt": "2026-09-09T13:57:21.110914+00:00"
+}

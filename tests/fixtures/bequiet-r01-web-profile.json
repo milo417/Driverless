@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "platform": "web",
+  "fixtureKind": "synthetic source-structure fixture; no device export",
+  "profiles": [
+    {
+      "id": "synthetic-1",
+      "version": 3,
+      "name": "Profile 1",
+      "profileSettings": { "retainedUnknown": true },
+      "deviceSettings": {
+        "vid=0x373f&pid=0x0003&serial=TEST-ERGO": {
+          "activeDPILevel": 0,
+          "miceDPI": [
+            { "value": 400, "enabled": true, "cereal_class_version": 1000 },
+            { "value": 800, "enabled": true },
+            { "value": 1200, "enabled": true },
+            { "value": 2000, "enabled": true },
+            { "value": 30000, "enabled": true }
+          ],
+          "settings": { "PollingRate": 1000, "unrecognizedSetting": 231 },
+          "keyBindings": { "enabled": true, "data": { "0": [{ "key": 3, "type": 3, "data": { "action": 5 } }] } },
+          "macros": [{ "opaque": "preserve as data" }]
+        },
+        "vid=0x373f&pid=0x0005&serial=TEST-SYM": {
+          "activeDPILevel": 1,
+          "settings": { "PollingRate": 8000 }
+        }
+      }
+    }
+  ],
+  "favoriteColors": ["#102030"],
+  "ledSetup": { "customLayout": {}, "list": [] },
+  "unknownFutureField": { "nested": [1, null, false] }
+}

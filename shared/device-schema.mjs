@@ -8,16 +8,30 @@ export const collectionSchema = z.object({
   path: z.string().regex(/^\d+(\.\d+){0,7}$/).max(64),
   usagePage: int(65535), usage: int(65535),
   input: z.array(report).max(64), output: z.array(report).max(64), feature: z.array(report).max(64),
+}).strict().superRefine((value,ctx)=>{
+  for(const kind of ['input','output','feature']) {
+    const ids=new Set();
+    for(const entry of value[kind]) {
+      if(ids.has(entry.id)) ctx.addIssue({code:'custom',message:'同一集合中的报告编号不能重复。'});
+      if(entry.items.reduce((bits,item)=>bits+item.size*item.count,0)>524288) ctx.addIssue({code:'custom',message:'单个 HID 报告不能超过 64 KB。'});
+      ids.add(entry.id);
+    }
+  }
+});
+const descriptorFields={vendorId:int(65535),productId:int(65535),collections:z.array(collectionSchema).min(1).max(64)};
+const uniquePaths=(value,ctx)=>{
+  if(new Set(value.collections.map(collection=>collection.path)).size!==value.collections.length) ctx.addIssue({code:'custom',message:'HID 集合路径不能重复。'});
+};
+export const descriptorSchema=z.object(descriptorFields).strict().superRefine(uniquePaths);
+export const supportLookupSchema=z.object({
+  schemaVersion:z.literal(1),consentVersion:z.literal('support-lookup-v1'),consent:z.literal(true),device:descriptorSchema,
 }).strict();
 export const submissionSchema = z.object({
   schemaVersion: z.literal(1),
   consentVersion: z.literal('device-report-v1'),
   consent: z.literal(true),
   submissionId: z.string().uuid(),
-  device: z.object({
-    vendorId: int(65535), productId: int(65535), productName: shortText(120),
-    collections: z.array(collectionSchema).min(1).max(64),
-  }).strict(),
+  device:z.object({...descriptorFields,productName:shortText(120)}).strict().superRefine(uniquePaths),
   context: z.object({
     model: shortText(100), connection: z.enum(['unknown','wired','receiver','bluetooth']),
     firmware: shortText(50), notes: shortText(500),
@@ -35,6 +49,22 @@ export const reviewSchema = z.object({
   if(v.status==='validated' && (!v.protocol || !v.testedFirmware || v.testedConnection==='unknown' || v.evidence.length<30)) {
     ctx.addIssue({code:'custom',message:'验证完成需要协议名称、实测固件、连接方式和至少 30 字的测试证据。'});
   }
+});
+export const EVIDENCE_FEATURES=['identity','battery','dpi','polling-rate','buttons','lift-off-distance','debounce','angle-snapping','sleep','lighting','pairing'];
+export const featureEvidenceSchema=z.object({
+  schemaVersion:z.literal(1),id:z.string().uuid(),
+  protocol:z.string().regex(/^[a-z0-9][a-z0-9._-]{0,79}$/),
+  adapterVersion:z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,79}$/),
+  feature:z.enum(EVIDENCE_FEATURES),outcome:z.enum(['pass','fail','inconclusive']),
+  kind:z.enum(['source-only','offline-fixture','hardware-observation','hardware-capture']),
+  connection:z.enum(['wired','receiver','bluetooth']),firmware:shortText(80).refine(value=>value.length>0,'请记录固件版本或 unknown。'),
+  sourceUrl:z.string().url().max(2048).refine(value=>{
+    const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password;
+  }).optional(),
+  notes:shortText(2000),testedAt:z.string().datetime(),
+}).strict().superRefine((value,ctx)=>{
+  if(Date.parse(value.testedAt)>Date.now()+300000) ctx.addIssue({code:'custom',message:'测试时间不能在未来。'});
+  if(value.kind==='source-only'&&!value.sourceUrl) ctx.addIssue({code:'custom',message:'源码证据需要公开 HTTPS 来源链接。'});
 });
 export function hex(v) { return v.toString(16).padStart(4,'0').toUpperCase(); }
 export function canonicalDevice(device) {

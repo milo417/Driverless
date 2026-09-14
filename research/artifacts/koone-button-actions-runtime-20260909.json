@@ -1,0 +1,142 @@
+{
+  "createdUtc": "2026-09-09T13:40:04.010795+00:00",
+  "evidenceKind": "source-backed implementation and synthetic runtime/browser verification",
+  "physicalHidTested": false,
+  "scope": {
+    "usb": "373e:006a",
+    "target": 2,
+    "profile": 1,
+    "firmwarePayload": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "buttons": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fixedActions": 26,
+    "keyboardUsages": 93,
+    "modifierOptions": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "implementation": [
+    {
+      "path": "lib/protocols/koone-session.ts",
+      "sha256": "aea4cb827a35867f331baf18f5078388a493fd1bacbd9745eaeb43e4fe0d8a05"
+    },
+    {
+      "path": "lib/protocols/koone-button-codec.ts",
+      "sha256": "6adfc891e01268e3815839f7061b267005aec6fd685bade52dd32186b06e3362"
+    },
+    {
+      "path": "tests/hid-koone.test.mjs",
+      "sha256": "7a3eb0031ec3c52855443dfd31e3c7f22f2f3d8afc62763cfba455c07b33aea0"
+    },
+    {
+      "path": "docs/reverse-engineering/koone-button-actions.md",
+      "sha256": "659d9ecc358ce7b472b045396044db15df28b8ce769ec439e2876639e3bb0418"
+    },
+    {
+      "path": "research/artifacts/koone-button-actions-source-20260909.json",
+      "sha256": "487103510f2a2b1d2b7dde2f64291fbb8a07e1e54c072195fc8e4f21adb1c097"
+    }
+  ],
+  "validation": {
+    "hidKooneTests": {
+      "passed": 52,
+      "failed": 0,
+      "note": "Latest 465-frame aggregate assertions also passed in separate targeted source conformance run."
+    },
+    "sourceConformanceTests": {
+      "passed": 2,
+      "failed": 0,
+      "fixedFrames": 26,
+      "keyboardFrames": 465
+    },
+    "typescript": "passed",
+    "eslint": "passed",
+    "sourceEvidence": {
+      "sourceAndExcerptChecks": 17,
+      "allPassed": true,
+      "missingDocLinks": [],
+      "fixedFrames": 26,
+      "keyboardFrames": 465
+    },
+    "browser": {
+      "engine": "Ego Browser",
+      "taskSpace": 8,
+      "draftSurvivedTabAndRefresh": true,
+      "draftWrites": 0,
+      "modifierOptionsExact": true,
+      "applyWrites": 1,
+      "independentButtonReadback": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "independentReadbackOperations": 24,
+      "unknownRowPreserved": true,
+      "lastLeftRestricted": true,
+      "findings": [],
+      "sessionClosed": true,
+      "taskSpaceClosed": true,
+      "harnessServerStopped": true
+    }
+  },
+  "artifacts": [
+    {
+      "path": ".mouselab-local/native-drivers-20260909/koone-buttons-round4/tests.log",
+      "sha256": "e642d8db9dcdfbc6c5d59b52550e354882cb263363791f005b9bb264a1c06b23"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/koone-buttons-round4/source-conformance-tests.log",
+      "sha256": "986316abc7e2be8e1ab60e33d86152624899f97bfc4625c4d0dbff7b00973f42"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/koone-buttons-round4/types-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/koone-buttons-round4/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/browser/controls-continuation-20260909/koone-draft-result.json",
+      "sha256": "091394b42bfc18285645b56d1794282428c2eee07bb53d246a3cda1a26c03888"
+    },
+    {
+      "path": "output/browser/controls-continuation-20260909/koone-keyboard-result.json",
+      "sha256": "627c05d7408a8f47cceee8f35a9c04471b9adf6b628f4ee028acbabb07d88f5e"
+    },
+    {
+      "path": "output/browser/controls-continuation-20260909/koone-keyboard-desktop.png",
+      "sha256": "1b8f3118fd329a82d88450d4a6912b6ac26c0ecabf85d4f18329223b219a82f9"
+    },
+    {
+      "path": "output/browser/controls-continuation-20260909/koone-review.jsx",
+      "sha256": "8c902d9a66e57eb599c0c56f5d18596126e29aebc2283dc3e18e7153778f37ae"
+    },
+    {
+      "path": "output/browser/controls-continuation-20260909/koone-review.html",
+      "sha256": "ea23314601a1e032dd3f2240797e42296dee799ba45fdcee5228c02c0b1ca2ec"
+    },
+    {
+      "path": "output/browser/controls-continuation-20260909/koone-review-server.mjs",
+      "sha256": "3ebd7acde56c914e82b3a47189b5f8d3c1edd35804a8fe88503b19840927eb28"
+    }
+  ]
+}

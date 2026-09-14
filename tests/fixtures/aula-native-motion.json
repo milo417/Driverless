@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "hardwareVerified": false,
+  "kind": "selected-original-native-JavaScript with recording transport",
+  "packageSha256": "f18f4bfa2a6d66f24bed8d2c17b61eff8530ebc9ad0615344f72003f5bf9db08",
+  "source": {
+    "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/Mouse-Btys7r-O.js",
+    "sha256": "68674b3b52da0c9c1de7b24f1c7918e7bdac1dfa51cb077c408e7926cb1fbce6",
+    "bytes": 53075,
+    "manifestSha256": "0ea53c816d25d8015d634deac4982924a51e38cfab9d64daebe4b9850f20ed2f",
+    "methods": [
+      {
+        "name": "init",
+        "startByte": 26072,
+        "endByte": 26511,
+        "sha256": "f01e788440ea168940731705dab0ee138a6fa33e0a737a107ddaeab9c9302ec3"
+      },
+      {
+        "name": "Send_HID_Buffer",
+        "startByte": 27666,
+        "endByte": 28190,
+        "sha256": "d62061c530a8ff2b60e75298bcdcb487213c5b2dd9491bd6cc8f081e93db0433"
+      },
+      {
+        "name": "Read_Mouse_Flash",
+        "startByte": 28190,
+        "endByte": 29004,
+        "sha256": "2b8fce940c984a6cc29aa05609e47e3555be64aac635cf1cb2b03703c0c4f463"
+      },
+      {
+        "name": "Set_Device_Eeprom_Value",
+        "startByte": 34082,
+        "endByte": 34338,
+        "sha256": "d806fd892f21c9d2ed6ecf61f5a153d163f9aeeeab4e8a204a848caaf14b631f"
+      },
+      {
+        "name": "get_Crc",
+        "startByte": 35339,
+        "endByte": 35419,
+        "sha256": "4e31a1d0fa60daa498ce131f67e42af35c6d7bcc50ea67cb8dd19646e663db03"
+      },
+      {
+        "name": "Get_MS_MotionSync",
+        "startByte": 41402,
+        "endByte": 41499,
+        "sha256": "dd10621ec53a0253d7422881ed0077a835a508520d88f1ef47c1913f230d50e3"
+      },
+      {
+        "name": "Set_MS_MotionSync",
+        "startByte": 41499,
+        "endByte": 41626,
+        "sha256": "6d793e7030a4f853011d0e4963dd85be9df783ecb60e7b192c9e21e9a7643928"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "value": 0,
+      "reportId": 8,
+      "hex": "070000ab020055000000000000000044",
+      "stored": [
+        0,
+        85
+      ]
+    },
+    {
+      "value": 1,
+      "reportId": 8,
+      "hex": "070000ab020154000000000000000044",
+      "stored": [
+        1,
+        84
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "address": 0,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000000a000000000000000000003b"
+    },
+    {
+      "address": 10,
+      "length": 10,
+      "reportId": 8,
+      "hex": "0800000a0a0000000000000000000031"
+    },
+    {
+      "address": 20,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000140a0000000000000000000027"
+    },
+    {
+      "address": 30,
+      "length": 10,
+      "reportId": 8,
+      "hex": "0800001e0a000000000000000000001d"
+    },
+    {
+      "address": 40,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000280a0000000000000000000013"
+    },
+    {
+      "address": 50,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000320a0000000000000000000009"
+    },
+    {
+      "address": 60,
+      "length": 10,
+      "reportId": 8,
+      "hex": "0800003c0a00000000000000000000ff"
+    },
+    {
+      "address": 70,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000460a00000000000000000000f5"
+    },
+    {
+      "address": 80,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000500a00000000000000000000eb"
+    },
+    {
+      "address": 90,
+      "length": 10,
+      "reportId": 8,
+      "hex": "0800005a0a00000000000000000000e1"
+    },
+    {
+      "address": 100,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000640a00000000000000000000d7"
+    },
+    {
+      "address": 110,
+      "length": 10,
+      "reportId": 8,
+      "hex": "0800006e0a00000000000000000000cd"
+    },
+    {
+      "address": 120,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000780a00000000000000000000c3"
+    },
+    {
+      "address": 130,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000820a00000000000000000000b9"
+    },
+    {
+      "address": 140,
+      "length": 10,
+      "reportId": 8,
+      "hex": "0800008c0a00000000000000000000af"
+    },
+    {
+      "address": 150,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000960a00000000000000000000a5"
+    },
+    {
+      "address": 160,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000a00a000000000000000000009b"
+    },
+    {
+      "address": 170,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000aa0a0000000000000000000091"
+    },
+    {
+      "address": 180,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000b40a0000000000000000000087"
+    },
+    {
+      "address": 190,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000be0a000000000000000000007d"
+    },
+    {
+      "address": 200,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000c80a0000000000000000000073"
+    },
+    {
+      "address": 210,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000d20a0000000000000000000069"
+    },
+    {
+      "address": 220,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000dc0a000000000000000000005f"
+    },
+    {
+      "address": 230,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000e60a0000000000000000000055"
+    },
+    {
+      "address": 240,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000f00a000000000000000000004b"
+    },
+    {
+      "address": 250,
+      "length": 10,
+      "reportId": 8,
+      "hex": "080000fa0a0000000000000000000041"
+    }
+  ],
+  "observations": [
+    "Get_MS_MotionSync reads only cached state. Read_Mouse_Flash supplies the independent raw bytes.",
+    "Set_MS_MotionSync changes the UI cache after its helper returns, even when transmission was not confirmed. Driverless must retain independent readback."
+  ]
+}

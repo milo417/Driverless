@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-09",
+  "source": {
+    "url": "https://bbb.pulsar.gg/vMouse/assets/index--Ohq-9Y9.js",
+    "byteLength": 253467,
+    "sha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+    "spans": [
+      {
+        "fact": "Command 3 GET/SET length 4 with stage index and exact RGB bytes.",
+        "startByte": 92065,
+        "endByteExclusive": 92469,
+        "sha256": "8c5b1bbfa3f4370f07dce6b7a8ea15218a05cb677876badedeb496d8ee39a946"
+      },
+      {
+        "fact": "Per-stage getter independently obtains the stage color.",
+        "startByte": 117586,
+        "endByteExclusive": 117744,
+        "sha256": "b93b60a996f104e469633634320b719284c3dcea1bcce949c88d767b3fd08c4f"
+      },
+      {
+        "fact": "Store color update directly invokes only the independent color setter.",
+        "startByte": 123136,
+        "endByteExclusive": 123209,
+        "sha256": "106b84d7c4a1bf47cedeb057b302b65ad1e20d79f8a8517365c712b2fb458925"
+      }
+    ]
+  },
+  "contract": {
+    "state": "dpiColors.colors",
+    "method": "setDpiColor(stage,{r,g,b},consent)",
+    "reportId": 14,
+    "payloadBytes": 63,
+    "command": 3,
+    "requestLength": 4,
+    "payloadLayout": [
+      "stage index 1..6",
+      "red 0..255",
+      "green 0..255",
+      "blue 0..255"
+    ],
+    "writableStages": "Current enabled stages, only when every stage color is independently returned with the matching stage echo twice.",
+    "optionalBehavior": "Missing or invalid per-stage replies hide the color table only. Raw successful replies and missing-result shapes remain in preservation comparison. Hung or failed transport remains terminal.",
+    "preservation": "Color writes never resubmit DPI or active-stage selection. All color records, independent DPI axes, profile, firmware, attachment and other known fields are compared before and after writes."
+  },
+  "limits": {
+    "hardwareVerified": false,
+    "vendorCodeExecuted": false,
+    "newUsbCandidates": 0,
+    "newGetCommands": [
+      3
+    ],
+    "physicalPersistenceVerified": false
+  },
+  "verification": {
+    "syntheticSuite": "tests/hid-pulsar.test.mjs",
+    "passCount": 79
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-09-09T07:20:51.491341+00:00",
+  "verifiedBy": "Codex root independent local-byte verification",
+  "facts": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-source-followup-facts.json",
+    "sha256": "0f4d78cda544cefe0abed7aa8d7e6c66e7532395aa177da3c95bf1419e8c617d"
+  },
+  "nativeParent": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/LGHUB/lghub_agent.exe",
+    "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2"
+  },
+  "descriptorExactParentSlice": true,
+  "artifacts": [
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-storage-load-function.txt",
+      "bytes": 13950,
+      "sha256": "6ae28f1dba112921cf0f1de520fa120f40073ad70acd5a53911bfd0c3260afd2"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-storage-add-function.txt",
+      "bytes": 14747,
+      "sha256": "b0edbed3b8f60484fc043596c2dec58a1f9cb037ec2f6b1219a576d5438eb5c2"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-source-boundary-functions.txt",
+      "bytes": 59364,
+      "sha256": "802ba54079ae0a749c6c8c1a82aad13876e543efbc07230a5de3ff168cd83cfb"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-content-save-functions.txt",
+      "bytes": 26084,
+      "sha256": "fb4129fc5790ad3008f24f80bc427a64f9c9665bc6bfad34b867fc63905940c5"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-provider-call-boundaries.txt",
+      "bytes": 36468,
+      "sha256": "81702b077451689232318ea969f539aa7f7162f01383621fab03f3014feb251d"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/native-key-entrypoints.json",
+      "bytes": 2443,
+      "sha256": "25aa673b2ea07a3c7349ac96dada73effcca55c97956dd9fe8aa11c8aa58098d"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-function-bounds.json",
+      "bytes": 722,
+      "sha256": "3bb8b97e25a062a95829e39653809933495e4fb2d65b53fbb2887b2e6795203f"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/key-source-call-candidates.json",
+      "bytes": 477,
+      "sha256": "ea195c4cd5129097e6015ee0f3d910fbe227d555730aa65cdb8f1c1b3281324d"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/updates-descriptor.bin",
+      "bytes": 6047,
+      "sha256": "ab84e56288ec248c96714d72256a56c6ad292b130ddaaf131acbc465eb092a21"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/updates-descriptor.json",
+      "bytes": 27276,
+      "sha256": "0f9118c4d50601e56315175cb66eb2da1c7fae7f15d0e54495e78d3f31a039d8"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/extract-updates-descriptor.py",
+      "bytes": 1852,
+      "sha256": "6c83c8b488fc71c6dc791ceb62141135b1921d3f76704715c881027b29cc4823"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/index-native-key-entrypoints.py",
+      "bytes": 2304,
+      "sha256": "ebb5ef5a64fdf8caabff8648c4118797c1b0f81e3c1ae38c799741b15d3f05c7"
+    }
+  ],
+  "newProtocolOrHardwareClaim": false,
+  "unresolved": [
+    "Concrete provider vtable +0x10 mapping from resource key-id to file-storage name lookup is not fully joined.",
+    "No available resource key values or decoded binary.json payload; key schema does not establish AES algorithm for all 65 containers.",
+    "Native stream version-1 protection constructor at 0x1420d9230 exists, but no end-to-end mapping to all resource containers was proven.",
+    "Runtime pipeline storage absolute directory and remote content response are unavailable in existing artifacts."
+  ]
+}

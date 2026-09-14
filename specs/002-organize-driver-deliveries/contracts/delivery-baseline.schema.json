@@ -1,0 +1,589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:driverless:delivery-baseline:1",
+  "title": "Driverless planning delivery baseline v1",
+  "description": "Minimal recorded-evidence planning snapshot. Relationship/currency/count checks are separate semantic validation. This is not the future executable manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "delivery-baseline"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "recordedUpdatedAt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "recordedUpdatedAt"
+      ]
+    },
+    "verificationMode": {
+      "const": "recorded-evidence"
+    },
+    "artifactAccess": {
+      "const": "reference-only"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brands": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acceptedOfflineModules": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acceptedTestGroups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currentUniquePassedTests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unacceptedSourceFiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newProductionRegistrations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newHardwareQualifiedMice": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceFiles": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retailModels": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "connections": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "brands",
+        "acceptedOfflineModules",
+        "acceptedTestGroups",
+        "currentUniquePassedTests",
+        "unacceptedSourceFiles",
+        "newProductionRegistrations",
+        "newHardwareQualifiedMice",
+        "sourceFiles",
+        "retailModels",
+        "connections"
+      ]
+    },
+    "unknownCountReasons": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sourceFiles": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retailModels": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connections": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourceFiles",
+        "retailModels",
+        "connections"
+      ]
+    },
+    "separateBatchRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "uniqueItems": true
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lane"
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "batchId",
+    "scope",
+    "sourceRevision",
+    "verificationMode",
+    "artifactAccess",
+    "counts",
+    "unknownCountReasons",
+    "separateBatchRefs",
+    "lanes"
+  ],
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)(?!.*[\\\\:\\u0000])[^/]+(?:/[^/]+)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "initial",
+            "retry",
+            "correction"
+          ]
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receiptPath": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "supersedes",
+        "receiptPath"
+      ]
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "availability": {
+          "enum": [
+            "recorded-present",
+            "reported-missing"
+          ]
+        },
+        "recordedSha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceRef": {
+          "$ref": "#/$defs/path"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "availability",
+        "recordedSha256",
+        "evidenceRef",
+        "reason"
+      ]
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "recordedSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidenceRef": {
+          "$ref": "#/$defs/path"
+        },
+        "disposition": {
+          "enum": [
+            "accepted-offline",
+            "unaccepted"
+          ]
+        },
+        "validationGroupIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "path",
+        "recordedSha256",
+        "evidenceRef",
+        "disposition",
+        "validationGroupIds"
+      ]
+    },
+    "runCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total",
+        "passed",
+        "failed",
+        "skipped"
+      ]
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "recordPath": {
+          "$ref": "#/$defs/path"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "enum": [
+            "passed",
+            "failed",
+            "not-run"
+          ]
+        },
+        "currency": {
+          "enum": [
+            "recorded-current",
+            "superseded",
+            "historical"
+          ]
+        },
+        "counts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/runCounts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "recordPath",
+        "supersedes",
+        "result",
+        "currency",
+        "counts"
+      ]
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "testPath": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentRunId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentRunReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "countGranularity": {
+          "const": "suite-summary"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "testPath",
+        "currentRunId",
+        "currentRunReason",
+        "countGranularity",
+        "runs"
+      ]
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "missing-artifact",
+            "validation-unverified",
+            "source-gap",
+            "protocol-gap",
+            "explicit-stop",
+            "hardware-unverified"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceRef": {
+          "$ref": "#/$defs/path"
+        },
+        "actionability": {
+          "enum": [
+            "document-only",
+            "needs-separate-work"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "summary",
+        "evidenceRef",
+        "actionability"
+      ]
+    },
+    "lane": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "currentAttemptId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attempt"
+          },
+          "minItems": 1
+        },
+        "deliveryState": {
+          "enum": [
+            "no-implementation",
+            "evidence-only",
+            "partial",
+            "delivered"
+          ]
+        },
+        "reviewDisposition": {
+          "enum": [
+            "not-accepted",
+            "accepted-limited"
+          ]
+        },
+        "reviewEvidenceRef": {
+          "$ref": "#/$defs/path"
+        },
+        "reviewRecordLocator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "standardDelivery": {
+          "$ref": "#/$defs/delivery"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module"
+          }
+        },
+        "testGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gap"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "brand",
+        "families",
+        "currentAttemptId",
+        "attempts",
+        "deliveryState",
+        "reviewDisposition",
+        "reviewEvidenceRef",
+        "reviewRecordLocator",
+        "standardDelivery",
+        "modules",
+        "testGroups",
+        "gaps"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "analyst-authored-synthetic-callback-bodies",
+  "capturedFromHardware": false,
+  "producedByTestedEncoder": false,
+  "sourceSha256": "0f2cc44f77e84c6008492de8417ebd1ced05f446746b840b2809995de4f6f255",
+  "scope": "Helper input bodies only; no device identity, raw HID framing, value units, supported value range or Windows equality is asserted.",
+  "dpi": {
+    "hex": "0102aabb20034006b004800c00190032ccdd9eef",
+    "expectedPrefixWordLE": 513,
+    "expectedRawValuesLE": [800, 1600, 1200, 3200, 6400, 12800],
+    "evidence": {
+      "functionVA": "0x1000e6e00",
+      "absoluteFileOffset": 11103744,
+      "spanSha256": "98bff39440465346f76dc114c0cbc4fb5d11910e3d667f9d463bf46e910af704",
+      "instructions": ["0x1000e6e24: minimum 18", "0x1000e6e2c..0x1000e6e30: prefix bytes", "0x1000e6e34..0x1000e6e78: six little-endian words starting at body offset 4", "0x1000e6f2c: prefix word packing"]
+    }
+  },
+  "rate": {
+    "hex": "0603aabb7d00fa00f401e803d007401fccdd",
+    "expectedCountByte": 6,
+    "expectedPrefixByte1": 3,
+    "expectedRawValuesLE": [125, 250, 500, 1000, 2000, 8000],
+    "evidence": {
+      "functionVA": "0x1000e7010",
+      "absoluteFileOffset": 11104272,
+      "spanSha256": "07165bdc17bdfbb16d5cc366c418dbfd89dea2854ff83b86ae0931597c1cffbd",
+      "instructions": ["0x1000e7034: minimum 16", "0x1000e7040..0x1000e704c: count, prefix byte and zero-count branch", "0x1000e705c..0x1000e70b8: words at 4+2*i, bounds and packing", "0x1000e7068 and 0x1000e71b4: index 126 would overflow byte offset"]
+    }
+  }
+}

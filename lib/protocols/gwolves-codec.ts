@@ -1,0 +1,88 @@
+export const GWOLVES_REPORT_ID = 8;
+export const GWOLVES_PACKET_BYTES = 16;
+export const GWOLVES_PROFILE_BYTES = 44;
+export const GWOLVES_DPI_LIMITS = {min:50, max:26000, step:50} as const;
+export const GWOLVES_RATES = [125,250,500,1000,2000,4000,8000] as const;
+const RATE_CODES = [8,4,2,1,16,32,64] as const;
+export interface GWolvesProfile {
+  bytes:Uint8Array; activeStage:number; stages:{x:number; y:number}[]; pollingRateHz:number;
+}
+
+function finish(bytes:Uint8Array<ArrayBuffer>):Uint8Array<ArrayBuffer> {
+  bytes[15] = (0x55 - GWOLVES_REPORT_ID - bytes.subarray(0,15).reduce((sum,byte) => sum + byte,0)) & 255;
+  return bytes;
+}
+function request(command:7 | 8,address:number,length:number):Uint8Array<ArrayBuffer> {
+  const bytes = new Uint8Array(GWOLVES_PACKET_BYTES);
+  bytes[0] = command; bytes[2] = address >> 8; bytes[3] = address & 255; bytes[4] = length;
+  return bytes;
+}
+export function encodeGWolvesRead(address:number,length:number):Uint8Array<ArrayBuffer> {
+  if (!Number.isInteger(address) || !Number.isInteger(length) || address < 0 || length < 1 || length > 10 || address + length > GWOLVES_PROFILE_BYTES) throw new Error('Unreviewed G-Wolves read range.');
+  return finish(request(8,address,length));
+}
+
+/** Exact input-report framing: WebHID inputreport data excludes the report ID. */
+export function decodeGWolvesReply(view:DataView, sent:Uint8Array):Uint8Array | null {
+  if (!(view instanceof DataView) || view.byteLength !== GWOLVES_PACKET_BYTES) throw new Error('Invalid G-Wolves response length.');
+  const bytes = new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
+  if (bytes[0] !== sent[0]) return null;
+  if (sent[0] === 8 && (bytes[2] !== sent[2] || bytes[3] !== sent[3] || bytes[4] !== sent[4])) return null;
+  if (((GWOLVES_REPORT_ID + bytes.reduce((sum,byte) => sum + byte,0)) & 255) !== 0x55) throw new Error('Invalid G-Wolves packet checksum.');
+  if (bytes[1] !== 0) throw new Error('G-Wolves device rejected the command.');
+  // One captured DPI ACK echoes the full packet, but the official generic
+  // SET path guarantees only a command response, not address/data echo.
+  // Treat ACK as status only; independent full-profile reads confirm the write.
+  if (sent[0] === 7) return new Uint8Array(0);
+  return bytes.slice(5,5 + sent[4]);
+}
+function scalar(bytes:Uint8Array,offset:number):number {
+  if (((bytes[offset] + bytes[offset+1]) & 255) !== 0x55) throw new Error('Invalid G-Wolves scalar checksum.');
+  return bytes[offset];
+}
+export function validGWolvesDpi(value:number):boolean {
+  return Number.isInteger(value) && value >= 50 && value <= 26000 && value % 50 === 0;
+}
+export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
+  if (!(bytes instanceof Uint8Array) || bytes.length !== GWOLVES_PROFILE_BYTES) throw new Error('Invalid G-Wolves profile length.');
+  const count = scalar(bytes,2); const activeStage = scalar(bytes,4);
+  if (count < 1 || count > 7 || activeStage >= count) throw new Error('Invalid G-Wolves DPI stage selection.');
+  const rateCode = scalar(bytes,0); const rateIndex = RATE_CODES.findIndex(code => code === rateCode);
+  if (rateIndex < 0) throw new Error('Unknown G-Wolves polling rate.');
+  const stages = Array.from({length:count},(_,index) => {
+    const offset = 12 + index * 4; const [lowX,lowY,flags,checksum] = bytes.subarray(offset,offset+4);
+    if (((lowX + lowY + flags + checksum) & 255) !== 0x55) throw new Error('Invalid G-Wolves DPI stage checksum.');
+    // Scaling/mode bits have not been fully reviewed. Never erase or guess them.
+    if ((flags & 0x33) !== 0) throw new Error('Unreviewed G-Wolves DPI stage mode.');
+    const x = (lowX + (((flags >> 2) & 3) << 8) + 1) * 50;
+    const y = (lowY + (((flags >> 6) & 3) << 8) + 1) * 50;
+    if (!validGWolvesDpi(x) || !validGWolvesDpi(y)) throw new Error('G-Wolves DPI is outside the reviewed range.');
+    return {x,y};
+  });
+  return {bytes:Uint8Array.from(bytes), activeStage, stages, pollingRateHz:GWOLVES_RATES[rateIndex]};
+}
+export function encodeGWolvesDpi(profile:GWolvesProfile,value:number,stage?:number):{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array} {
+  if (!validGWolvesDpi(value)) throw new Error('G-Wolves DPI must be 50–26000 in steps of 50.');
+  // The official per-record writer addresses any stored stage. Public stage
+  // numbers are one-based; neither this edit nor its checksum changes selection.
+  const current = decodeGWolvesProfile(profile.bytes);
+  if (stage !== undefined && (!Number.isInteger(stage) || stage < 1 || stage > current.stages.length)) throw new Error('G-Wolves DPI stage is not enabled.');
+  const offset = 12 + (stage === undefined ? current.activeStage : stage - 1) * 4;
+  const encoded = value / 50 - 1; const low = encoded & 255; const high = encoded >> 8;
+  const flags = (high << 2) | (high << 6);
+  const expected = Uint8Array.from(current.bytes);
+  expected.set([low,low,flags,(0x55-low-low-flags)&255],offset);
+  const frame = request(7,offset,4); frame.set(expected.subarray(offset,offset+4),5);
+  return {frame:finish(frame),expected};
+}
+export function encodeGWolvesPolling(profile:GWolvesProfile,value:number):{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array} {
+  const index = GWOLVES_RATES.findIndex(rate => rate === value);
+  if (index < 0) throw new Error('Unsupported G-Wolves polling rate.');
+  const expected = Uint8Array.from(decodeGWolvesProfile(profile.bytes).bytes);
+  expected[0] = RATE_CODES[index]; expected[1] = (0x55 - expected[0]) & 255;
+  const frame = request(7,0,2); frame.set(expected.subarray(0,2),5);
+  return {frame:finish(frame),expected};
+}
+export function sameGWolvesProfile(a:Uint8Array,b:Uint8Array):boolean {
+  return a.length === b.length && a.every((byte,index) => byte === b[index]);
+}

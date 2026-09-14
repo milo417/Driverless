@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "vendor": "Glorious",
+  "researchedAt": "2026-09-08",
+  "sourcePage": "https://www.gloriousgaming.com/pages/software",
+  "latestOfficialWindowsVersion": "2.1.21",
+  "buildVersion": "2.1.21.4",
+  "officialMacPackageVersion": "2.1.3",
+  "officialLegacyWindowsVersion": "1.1.36",
+  "method": "Official downloads; static Inno7 raw LZMA2 extraction; ASAR JSON/offset extraction and SHA256 integrity validation. Read-only DMG mount detached after copying. No vendor executable, vendor JavaScript, native module, firmware or HID operation executed.",
+  "localArtifactRoot": ".mouselab-local/pipelines/brand-round2-20260908/glorious",
+  "artifacts": [
+    {
+      "file": "software.html",
+      "url": "https://www.gloriousgaming.com/pages/software",
+      "bytes": 331059,
+      "sha256": "cf1e834e6afafa51f525d544cb5164b1d9893f9d173ef4714a28a0fb581a3adb",
+      "redistributed": false
+    },
+    {
+      "file": "GloriousCORE_2.1.21_Setup.zip",
+      "url": "https://gloriouscore.nyc3.digitaloceanspaces.com/CORE2/app/GloriousCORE_2.1.21_Setup.zip",
+      "bytes": 391238695,
+      "sha256": "70e924a2caab1885ec47649b13182a33edfc0ad31a6d821da03bf558a0b93d44",
+      "redistributed": false
+    },
+    {
+      "file": "installer/GloriousCORE_2.1.21_Setup.exe",
+      "url": null,
+      "bytes": 391746424,
+      "sha256": "43a8146b8457b3c89cc1dfdb4b83422e66a436452f846455977394b339521ec2",
+      "redistributed": false
+    },
+    {
+      "file": "core-2.1.21-app.asar",
+      "url": null,
+      "bytes": 524409067,
+      "sha256": "5a3fd42e820bfa5ee3a89d019b714816f970c9e42103a04364804bce96a5d1ea",
+      "redistributed": false
+    },
+    {
+      "file": "core-2.1.21-source/out/main/index.js",
+      "url": null,
+      "bytes": 2686776,
+      "sha256": "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75",
+      "redistributed": false
+    },
+    {
+      "file": "core-2.1.21-source/package.json",
+      "url": null,
+      "bytes": 8347,
+      "sha256": "fbfc886b63b250e9ee3c109bfafe4054c86eaf66880ab48d2362789be29ce8ae",
+      "redistributed": false
+    },
+    {
+      "file": "GloriousCore21.dmg",
+      "url": "https://gloriouscore.nyc3.digitaloceanspaces.com/CORE2/app/GloriousCore21.dmg",
+      "bytes": 650991231,
+      "sha256": "d4871080797a3665603b9b7929d4afbb633299376afde6bc74fb93026e6e69c0",
+      "redistributed": false
+    },
+    {
+      "file": "macos-app.asar",
+      "url": null,
+      "bytes": 1107609625,
+      "sha256": "2505e4b2401f79ce28e636ce3581d4726d05b682293ef2ffb936cacc1e528abf",
+      "redistributed": false
+    },
+    {
+      "file": "GloriousCore-legacy.zip",
+      "url": "https://downloads.gloriousgamingservices.com/download/GloriousCore.zip",
+      "bytes": 164988882,
+      "sha256": "31327ec4deadbf672b05b78c48a826270f361216cdac7134f74379a9f5a0190a",
+      "redistributed": false
+    },
+    {
+      "file": "legacy-installer/GloriousCore_Setup_1.1.36.exe",
+      "url": null,
+      "bytes": 165458232,
+      "sha256": "7f68626ebf7d61659629808d48936d5f404921a4728624f146e99acbc07e4f9d",
+      "redistributed": false
+    },
+    {
+      "file": "legacy-extracted/app/resources/app.asar",
+      "url": null,
+      "bytes": 479858627,
+      "sha256": "f7bfe092a9d59380cfab27ad4428ccd67e9e6dbeb402eaf5501e93f796404524",
+      "redistributed": false
+    }
+  ],
+  "hardwareVerified": false,
+  "runtimeAdapterAdded": false,
+  "runtimeWriteEnabled": false,
+  "findings": [
+    {
+      "id": "eternal-identity",
+      "model": "Model O Eternal",
+      "vendorId": "0x3794",
+      "productId": "0xA000",
+      "channels": {
+        "profileData": {
+          "usagePage": "0xff01",
+          "usage": 1,
+          "reportId": 4,
+          "nativeBytes": 520
+        },
+        "profileQuery": {
+          "usagePage": "0xff00",
+          "usage": 1,
+          "reportId": 5,
+          "nativeBytes": 6
+        },
+        "notifications": {
+          "usagePage": "0xff02",
+          "usage": 1
+        }
+      },
+      "evidence": [
+        "eternal-identity",
+        "eternal-transport"
+      ]
+    },
+    {
+      "id": "profile-read",
+      "nativeRequest": [
+        5,
+        "16 * (local profile index + 1) + 1",
+        0,
+        0,
+        0,
+        0
+      ],
+      "sequence": "Send query on setData2; delay 30ms; receive Feature 4 on setData; delay 20ms. Official caller uses returned buffer to preserve fields before writing.",
+      "returnedBufferConfigurationOffset": 7,
+      "nativeSetConfigurationOffset": 8,
+      "officialPreservedBytes": 120,
+      "nativeSetLengthField": {
+        "offset": 3,
+        "value": 123
+      },
+      "evidence": [
+        "eternal-profile-selection",
+        "eternal-read-before-write",
+        "eternal-performance-fields"
+      ]
+    },
+    {
+      "id": "performance-record",
+      "offsetConvention": "relative to the configuration block, which starts at vendor returned-buffer offset 7 and native SET offset 8",
+      "fields": {
+        "polling": {
+          "offset": 2,
+          "codes": {
+            "1": 125,
+            "2": 250,
+            "3": 500,
+            "4": 1000
+          }
+        },
+        "stageMetadata": {
+          "offset": 3,
+          "selectedStage": "high nibble, one based within explicit profile",
+          "stageCount": "low nibble"
+        },
+        "disabledMask": {
+          "offset": 4
+        },
+        "dpiStageCodes": {
+          "offset": 5,
+          "count": 6,
+          "decode": "code < 200: (code + 1)*50; otherwise (code - 200)*100 + 10100",
+          "officialDpiUpperLimit": 12000
+        },
+        "stageColors": {
+          "offset": 21,
+          "stride": 3,
+          "order": "RGB"
+        },
+        "debounce": {
+          "offset": 121
+        }
+      },
+      "evidence": [
+        "eternal-performance-fields",
+        "eternal-device-limits"
+      ]
+    },
+    {
+      "id": "v3",
+      "interpretation": "Latest CORE separately implements Model O3/D3 protocol: native report 3, target BB, 64 bytes, lighting GET 94 and SET14. DPI stage SET0F, active-stage SET10, wired polling SET0D and wireless polling SET0E exist. No matching DPI/polling GET or validated full settings snapshot was established in this investigation. Do not extrapolate high-bit GET opcodes.",
+      "evidence": [
+        "v3-report-builders",
+        "v3-set-performance"
+      ]
+    }
+  ],
+  "evidenceSource": "core-2.1.21-source/out/main/index.js",
+  "evidenceSpans": [
+    {
+      "id": "native-wrapper",
+      "startLine": 4537,
+      "endLine": 4542,
+      "byteOffset": 157919,
+      "bytes": 266,
+      "sha256": "64ad37facf430c9a4a4bfd3ab743249601aaa3173a2e274c440cf1599f9591e6"
+    },
+    {
+      "id": "eternal-identity",
+      "startLine": 19892,
+      "endLine": 19928,
+      "byteOffset": 910940,
+      "bytes": 1167,
+      "sha256": "d131705c9fd9a4e21c94a8e107e8c9e36bf36561deff503940a3fd48865fdf94"
+    },
+    {
+      "id": "eternal-device-limits",
+      "startLine": 19952,
+      "endLine": 19977,
+      "byteOffset": 912759,
+      "bytes": 1426,
+      "sha256": "baf2c13fffce4c69532ecb75c91b070c42fe254a2ad526d2341b01b88dc94fb4"
+    },
+    {
+      "id": "eternal-profile-selection",
+      "startLine": 58629,
+      "endLine": 58644,
+      "byteOffset": 2135095,
+      "bytes": 612,
+      "sha256": "9a3b5a7699c4d607d0aee19e9422fd768a7437fa6bc76158c63796faa117586f"
+    },
+    {
+      "id": "eternal-copy-and-lighting",
+      "startLine": 58677,
+      "endLine": 58706,
+      "byteOffset": 2136407,
+      "bytes": 1209,
+      "sha256": "606bd0ed3bd6879675950a33adfd2dfcae8a6e036088082d8f6a9ba1a65231c5"
+    },
+    {
+      "id": "eternal-performance-fields",
+      "startLine": 58707,
+      "endLine": 58753,
+      "byteOffset": 2137616,
+      "bytes": 1551,
+      "sha256": "3aadb769aabb0724454e43665870207fcf4b30d3a465d934194a5ee4eec78d0e"
+    },
+    {
+      "id": "eternal-transport",
+      "startLine": 58843,
+      "endLine": 58881,
+      "byteOffset": 2143409,
+      "bytes": 1691,
+      "sha256": "5d220daac55ce962707869fece258e067411dc4ff9f7f761fdb336b720e831c2"
+    },
+    {
+      "id": "eternal-read-before-write",
+      "startLine": 58929,
+      "endLine": 58958,
+      "byteOffset": 2147296,
+      "bytes": 1596,
+      "sha256": "de10583385b7f394a9195eac507de67cf946746efcee87cb9afc30d66415904b"
+    },
+    {
+      "id": "v3-report-builders",
+      "startLine": 60351,
+      "endLine": 60465,
+      "byteOffset": 2213934,
+      "bytes": 3817,
+      "sha256": "4930db4b51f34a83968f36cfe91d5c7575a934a564f96e9e34576b798d00055a"
+    },
+    {
+      "id": "v3-set-performance",
+      "startLine": 61503,
+      "endLine": 61544,
+      "byteOffset": 2263038,
+      "bytes": 2837,
+      "sha256": "db266ae62cd83588726478c64869be84af682331384034fdb4b53cb55e9a9831"
+    }
+  ],
+  "blockers": [
+    "Active hardware profile GET was not established. Eternal GetCurrentHIDProfile computes selector from local profile array and currentProfileData; the notification handler leaves profile-switch handling unimplemented.",
+    "Eternal config query and bulk data use separate usage pages/collections. VID/PID alone does not associate two physical endpoints safely.",
+    "The 7-to-8 copy offset suggests native wrapper strips the report ID; current native implementation and real descriptor/capture validation remain outstanding.",
+    "The official caller preserves only 120 bytes but advertises 123 and sets debounce at offset121. Complete response header, status and all record-byte semantics need validation before constructing runtime writes."
+  ],
+  "implementation": {
+    "files": [
+      "lib/protocols/glorious-codec.ts",
+      "lib/protocols/glorious-candidates.ts",
+      "tests/hid-glorious.test.mjs"
+    ],
+    "scope": "Pure explicit-profile block inverse/patch research; preserves all 123 input bytes except the chosen field. Runtime eligibility always false. No transport or session added.",
+    "syntheticTests": 4
+  },
+  "reproduction": {
+    "script": "scripts/extract-glorious-core.py",
+    "installerSha256": "43a8146b8457b3c89cc1dfdb4b83422e66a436452f846455977394b339521ec2",
+    "loaderTableFileOffset": 950648,
+    "loaderRevision": 2,
+    "compressedDataFileOffset": 954368,
+    "compressedDataHeader": "7a6c621a16",
+    "lzma2DictionaryBytes": 8388608,
+    "compressedDataEndExclusive": 390483762,
+    "solidBytes": 1103539676,
+    "asarSolidOffset": 287186998,
+    "asarBytes": 524409067
+  },
+  "verification": {
+    "vendorCodeExecuted": false,
+    "physicalHidAccessed": false,
+    "packedAsarEntriesVerified": 2898,
+    "researchTestsPassed": 4,
+    "typecheck": "passed",
+    "evidenceSpansVerified": 10
+  }
+}

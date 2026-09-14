@@ -1,0 +1,153 @@
+{
+  "kind": "static-IL-evidence-not-device-capture",
+  "assembly_sha256": "77082a578f25b2ef6722e256fd7f53de0d69678a8c852a7aaf4e8f569c542a5f",
+  "web_source_sha256": "08a7f4f6e49b3cc3179ad3d096ae51b4c01c134d5aaa14836ca3197ef8116e86",
+  "proofs": [
+    {
+      "id": "dpi-encode",
+      "method_token": "0x060023e9",
+      "type": "PCWidget.Communication.MouseParam/ProfileFunctionElement",
+      "method": "GetParam",
+      "il_sha256": "040239df79cb5e70f5f2bd17c66aef338e2bcb192d599ad1d0b212fb7364c051",
+      "pattern_hex": "0228da2300061f32591f325bd1",
+      "il_relative_offsets": [
+        163,
+        323
+      ],
+      "assembly_file_offsets": [
+        640579,
+        640739
+      ],
+      "interpretation": "ldarg.0; call get_Dpi; ldc.i4.s 50; sub; ldc.i4.s 50; div; conv.u2 => UInt16((DPI-50)/50).",
+      "execution": "none; static instruction-byte interpretation"
+    },
+    {
+      "id": "dpi-decode",
+      "method_token": "0x060023ea",
+      "type": "PCWidget.Communication.MouseParam/ProfileFunctionElement",
+      "method": "SetParam",
+      "il_sha256": "329db899c02ee619e69909f3734ea65274a72f3a4eebbed7f5935ba89fe6c368",
+      "pattern_hex": "1f325a1f3258d128db230006",
+      "il_relative_offsets": [
+        180,
+        346
+      ],
+      "assembly_file_offsets": [
+        640988,
+        641154
+      ],
+      "interpretation": "ldc.i4.s 50; mul; ldc.i4.s 50; add; conv.u2; call set_Dpi => code*50+50.",
+      "execution": "none; static instruction-byte interpretation"
+    },
+    {
+      "id": "save-command",
+      "method_token": "0x060010e6",
+      "type": "PCWidget.Communication.MouseCommunication",
+      "method": "IsSaveCommand",
+      "il_sha256": "79905664c3917ed905e5f1cc6b6910cb9ef883df3822fa0504ab0ad88421da54",
+      "pattern_hex": "036fb50f00062020500000fe012a",
+      "il_relative_offsets": [
+        0
+      ],
+      "assembly_file_offsets": [
+        280524
+      ],
+      "interpretation": "Argument command-index compared to 0x5020. Low command byte 0x20, high index byte 0x50.",
+      "execution": "none; static instruction-byte interpretation"
+    },
+    {
+      "id": "device-info-length",
+      "method_token": "0x060023c4",
+      "type": "PCWidget.Communication.MouseParam/DeviceInformation",
+      "method": "GetLength",
+      "il_sha256": "23785317c20f5a887844eebd973a27a52eac815cb060b4005310e7dea11f5264",
+      "pattern_hex": "0320a000000033031f122a052a",
+      "il_relative_offsets": [
+        0
+      ],
+      "assembly_file_offsets": [
+        639726
+      ],
+      "interpretation": "GET command 0xA0 takes the branch returning 0x12 (18) payload bytes.",
+      "execution": "none; static instruction-byte interpretation"
+    },
+    {
+      "id": "packet-four-header-bytes",
+      "method_token": "0x06000fbf",
+      "type": "PCWidget.Communication.KeyboardMousePacketBase",
+      "method": "ToArray",
+      "il_sha256": "401c6e2dd9dbb069594f969231d83effaa3628f8d9b44c8df90efe306851a4b6",
+      "pattern_hex": "1a8d73020001",
+      "il_relative_offsets": [
+        0
+      ],
+      "assembly_file_offsets": [
+        242827
+      ],
+      "interpretation": "ldc.i4.4; newarr creates the four-byte header; subsequent stores use command,index,packet,length.",
+      "execution": "none; static instruction-byte interpretation"
+    },
+    {
+      "id": "save-max-part",
+      "method_token": "0x06002413",
+      "type": "PCWidget.Communication.MouseParam/SaveToProfile",
+      "method": "GetMaxPacketOfLength",
+      "il_sha256": "7f83f7bda2d63959d34767689f06d47576683d378d9eb8d09386c9a020395c53",
+      "pattern_hex": "182a",
+      "il_relative_offsets": [
+        0
+      ],
+      "assembly_file_offsets": [
+        643006
+      ],
+      "interpretation": "ldc.i4.2; ret. Maximum save packet part is 2, consistent with three parts numbered 0,1,2.",
+      "execution": "none; static instruction-byte interpretation"
+    },
+    {
+      "id": "save-three-way-dispatch",
+      "method_token": "0x06002414",
+      "type": "PCWidget.Communication.MouseParam/SaveToProfile",
+      "method": "GetParam",
+      "il_sha256": "ee40c9844609e15a211eeca50b6cf1b62c79afde9345fea966ba288363c37db7",
+      "pattern_hex": "4503000000",
+      "il_relative_offsets": [
+        8
+      ],
+      "assembly_file_offsets": [
+        643028
+      ],
+      "interpretation": "switch with three targets dispatches packet parts in SaveToProfile.GetParam.",
+      "execution": "none; static instruction-byte interpretation"
+    }
+  ],
+  "independent_vectors": [
+    {
+      "dpi": 100,
+      "code_le": [
+        1,
+        0
+      ]
+    },
+    {
+      "dpi": 800,
+      "code_le": [
+        15,
+        0
+      ]
+    },
+    {
+      "dpi": 1600,
+      "code_le": [
+        31,
+        0
+      ]
+    },
+    {
+      "dpi": 30000,
+      "code_le": [
+        87,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-09-09T14:02:37.689047+00:00",
+  "kind": "bounded-next-control-source-trace",
+  "status": "partial-static-chain-with-explicit-gaps",
+  "scope": {
+    "modelId": "pro_x_2_wireless_mouse",
+    "displayName": "PRO X SUPERLIGHT 2",
+    "control": "five mouse buttons, base and G layers",
+    "build": "G HUB 2026.5.939708 / 824196",
+    "vendorCodeExecuted": false,
+    "hardwareAccessed": false,
+    "hardwareVerified": false,
+    "runtimePromotion": false,
+    "newNetworkRequests": 0,
+    "productionOrTestsModified": false
+  },
+  "sources": [
+    {
+      "id": "model",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/decoded/core/data/devices/devices_0016.json",
+      "bytes": 6474,
+      "sha256": "2c0f5b85c970faf593e0f4b91e99604da1cebfc906898770a609bc002c0e2442"
+    },
+    {
+      "id": "manifest",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/prox2-unpacked/manifest.json",
+      "bytes": 5028,
+      "sha256": "c5da8fe4baa069122437d9099909b55265c02a05388a2e303227c8ba68d8f79c"
+    },
+    {
+      "id": "imageMetadata",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/prox2-unpacked/metadata.json",
+      "bytes": 1754,
+      "sha256": "2846581164d0a1105a6220f0e4d54673dcb863e7a68f108ff821ade8526daec1"
+    },
+    {
+      "id": "defaults",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/prox2-unpacked/default_configurations.json",
+      "bytes": 7395,
+      "sha256": "3f7ca9e97c55910f7ff595c81d21bc0cb0ba2b457589d0380acdfe6ec09a1f04"
+    },
+    {
+      "id": "renderer",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked-asar/app.min.js",
+      "bytes": 6981503,
+      "sha256": "c8166820472cc608058b6b6d1425719fd436114f3b3126f4ead9259a87fb746e"
+    },
+    {
+      "id": "native",
+      "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/LGHUB/lghub_agent.exe",
+      "bytes": 89707672,
+      "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2"
+    }
+  ],
+  "sourceSpans": [
+    {
+      "id": "input-type-and-layer-enums",
+      "sourceId": "renderer",
+      "byteOffset": 1853141,
+      "byteLength": 462,
+      "sha256": "fcafcae52be4d08a505de9cc44b33ffeac5f6a9963234cf6a41f9e1559987b1f"
+    },
+    {
+      "id": "assignment-builder",
+      "sourceId": "renderer",
+      "byteOffset": 2379545,
+      "byteLength": 226,
+      "sha256": "ab9001af438caba88669d16f6f98c38bd19a8e67fad189c5fd45787a09d8c904"
+    },
+    {
+      "id": "apply-button-assignment-and-event-builder",
+      "sourceId": "renderer",
+      "byteOffset": 2381527,
+      "byteLength": 1219,
+      "sha256": "1b56fb5f274712a471789f74ed33debfeb668e950b1af6c33d09c3ec1dd539ae"
+    },
+    {
+      "id": "layer-preset-selection",
+      "sourceId": "renderer",
+      "byteOffset": 2384716,
+      "byteLength": 647,
+      "sha256": "a3d0137c7a9179bf91b4693c28147362d6e26cbfd9df75a1b4b3a20f43299c24"
+    },
+    {
+      "id": "assignment-rpc-handler",
+      "sourceId": "renderer",
+      "byteOffset": 2709270,
+      "byteLength": 199,
+      "sha256": "cd06e78e364caeaa9a06a3e5012c61564fcb74b5f86615cfbdab87a6a3e1becc"
+    },
+    {
+      "id": "assignment-rpc-path",
+      "sourceId": "renderer",
+      "byteOffset": 2003472,
+      "byteLength": 34,
+      "sha256": "c5633822976096c1482ff81de41a34cbf2b4fd37c25718c7952103603fa887ab"
+    }
+  ],
+  "resourceFacts": {
+    "modelPointer": "/devices/0",
+    "interfaceLabels": [
+      "046d_c09b",
+      "046d_40a9",
+      "046d_ab1c"
+    ],
+    "interfaceLabelLimit": "Resource DEVIO identity strings; no USB transport or WebHID collection inference.",
+    "depotId": "a61bf574-f5f1-4bb6-b971-12e369cb0b92",
+    "depotArchiveSha256": "2fffbbe969bdb12f28e4e70feed14082c7f240475972ab12ff7d6b9b09b4ecd8",
+    "depotUrl": "https://updates.ghub.logitechg.com/depots/b2f9f97a-9fcd-4aa7-bd41-1590e7f1fa37/a61bf574-f5f1-4bb6-b971-12e369cb0b92.depot",
+    "manifestPointers": [
+      "/devices/0/resources/1",
+      "/resources/1"
+    ],
+    "inputSupport": {
+      "supportedCategories": [
+        "MOUSE_BUTTON"
+      ],
+      "supportedLayers": [
+        "LAYER_BASE",
+        "LAYER_G"
+      ],
+      "supportsLayerConfiguration": true
+    },
+    "inputSupportPointer": "/devices/0/capabilities/inputSupport",
+    "visualSlotIds": [
+      "prox2wirelessmouse_g1_m1",
+      "prox2wirelessmouse_g2_m1",
+      "prox2wirelessmouse_g3_m1",
+      "prox2wirelessmouse_g4_m1",
+      "prox2wirelessmouse_g5_m1"
+    ],
+    "visualAssignmentsPointer": "/images/0/assignments",
+    "scrollMarkerSlotId": "prox2wirelessmouse_g3_m1",
+    "configurationHeader": {
+      "address": "",
+      "type": "InputConfiguration",
+      "version": "1.0.0"
+    },
+    "configurationPointer": "/defaultConfigurations/1/settings/layerMap",
+    "defaultAssignments": {
+      "LAYER_BASE": [
+        {
+          "inputId": 1,
+          "macroId": "0f82f693-5b78-4cf5-867e-020100000000"
+        },
+        {
+          "inputId": 2,
+          "macroId": "0f82f693-5b78-4cf5-867e-020200000000"
+        },
+        {
+          "inputId": 3,
+          "macroId": "0f82f693-5b78-4cf5-867e-020300000000"
+        },
+        {
+          "inputId": 4,
+          "macroId": "0f82f693-5b78-4cf5-867e-020400000000"
+        },
+        {
+          "inputId": 5,
+          "macroId": "0f82f693-5b78-4cf5-867e-020500000000"
+        }
+      ],
+      "LAYER_G": [
+        {
+          "inputId": 1,
+          "macroId": "0f82f693-5b78-4cf5-867e-020100000000"
+        },
+        {
+          "inputId": 2,
+          "macroId": "0f82f693-5b78-4cf5-867e-020200000000"
+        },
+        {
+          "inputId": 3,
+          "macroId": "0f82f693-5b78-4cf5-867e-020300000000"
+        },
+        {
+          "inputId": 4,
+          "macroId": "0f82f693-5b78-4cf5-867e-020400000000"
+        },
+        {
+          "inputId": 5,
+          "macroId": "0f82f693-5b78-4cf5-867e-020500000000"
+        }
+      ]
+    },
+    "defaultMacroMeaningLimit": "IDs are copied as opaque references; their action bodies and exact native mapping were not decoded in this pass."
+  },
+  "uiToRpc": {
+    "gate": "isUnifiedProfilesEnabled and configuration/header support; source presence does not prove the gate is active on a physical mouse.",
+    "typeMapping": "MACRO_PLAYBACK and INPUT_CONFIGURATION map to InputConfiguration.",
+    "singleButton": "kge clones current settings; takes numeric n.slot.id, selects layer using gShift/mode, replaces that input assignment using jge(inputId, macroId, exclusiveAssignment). GSHIFT/existing exclusive assignment also updates paired layer.",
+    "eventPayload": {
+      "inputId": "selected integer",
+      "modifierAssignments": {
+        "0": {
+          "modifierFlag": 0,
+          "modifiers": [
+            "NO_MODIFIER"
+          ],
+          "eventAssignments": {
+            "1": {
+              "buttonEvent": "BUTTON_STANDARD",
+              "macroId": "selected macro ID"
+            }
+          }
+        }
+      }
+    },
+    "presetSelection": "Vge sets selected layer to {presetId: selected.id}; this separate path does not directly encode a mouse button.",
+    "action": "SET_UNIFIED_PROFILES_ASSIGNMENTS",
+    "verb": "SET",
+    "path": "/unified_profiles/assignments",
+    "payloadShape": {
+      "configurations": [
+        {
+          "header": {
+            "type": "InputConfiguration",
+            "address": "device signature selected by caller",
+            "version": "current configuration version"
+          },
+          "assignments": {
+            "activityId": {
+              "activityId": "current activity",
+              "settings": "updated full layerMap",
+              "isBaseline": "activity equals all-zero UUID",
+              "isDisabled": false
+            }
+          }
+        }
+      ]
+    },
+    "ipcBoundary": "Existing ghub-rpc-source-verification-20260909.json covers renderer electronNet to named-pipe JSON framing; this is IPC, not an HID packet.",
+    "successLimit": "Handler awaits Use and does not add hardware readback; prior source review shows Use resolves full replies, including non-success results."
+  },
+  "nativeEntrance": {
+    "featureId": "0x8110",
+    "registeredProtocolEnum": 3,
+    "protocolInterpretation": "HID++ 2.0, as independently pinned in ghub-round4-2202-native-20260909.json; not feature version 3.",
+    "registrationVa": "0x140765ed0",
+    "registrationFactoryVa": "0x141a4eea0",
+    "registeredInterfaceType": ".?AVIFeature8110MouseButtonSpy@devio@@",
+    "registeredInterfaceTypeFileOffset": 80948712,
+    "registeredInterfaceTypeBytes": 38,
+    "registeredInterfaceTypeSha256": "3a8a6258a7a94ff502d44b22b14c1f77ecc9f246ce60f3f492cbbb3e9368683b",
+    "directCallEdges": [
+      {
+        "callVa": "0x14146ee8a",
+        "targetVa": "0x141493710",
+        "instructionSha256": "0f7445dd167014d8919a6829085efc06b737d3c17cd671334ffa323d1b63671e"
+      },
+      {
+        "callVa": "0x141493777",
+        "targetVa": "0x141492dc0",
+        "instructionSha256": "68fdd90bd2c0be251a49cc161f38eb68fda462b9dcbb8e5622d63f65b9d9c727"
+      },
+      {
+        "callVa": "0x141492e4f",
+        "targetVa": "0x141492f10",
+        "instructionSha256": "f50b4134587607b611748ed91c8b5a2952397e109042236b7bfbcc0ca6baea2d"
+      },
+      {
+        "callVa": "0x14146f34f",
+        "targetVa": "0x141494160",
+        "instructionSha256": "66511dbe2abc7ad9cb638adccb0070a4b43f155983f76a926d0d8fffa4864933"
+      },
+      {
+        "callVa": "0x141493756",
+        "targetVa": "0x1413c7c90",
+        "instructionSha256": "23d466607478ff84bfc74302aab8466e7ad89380e45237eb55adf8b73b32cd18"
+      },
+      {
+        "callVa": "0x141a4eed6",
+        "targetVa": "0x141a4e840",
+        "instructionSha256": "6aff0be2ad53811ddb90fecb840d34706a5180ad2b3559edc1b7521a2708e15b"
+      },
+      {
+        "callVa": "0x141a4e8e8",
+        "targetVa": "0x141a4e9b0",
+        "instructionSha256": "2def5d1a205a0de5003807c01c2ebbf3ed0aaf111703d30ddfce0b919b7c7217"
+      }
+    ],
+    "join": "InputManagerMouse constructor calls the 8110 wrapper factory, which obtains IFeature8110MouseButtonSpy by RTTI through provider vtable+0x120 and allocates the named wrapper. InputManagerMouse start entry separately constructs InputPresetWorkerMouseButtons. The registered factory constructs the native Feature8110MouseButtonSpy class.",
+    "readOnlyNextEntry": {
+      "va": "0x141a4e0c0",
+      "observedBehavior": "Empty request vector, Request virtual slot+0x10 with function argument 0; requires at least one response byte and copies response[0] to caller uint32.",
+      "meaningLimit": "A concrete read/parser entry; this artifact does not assign an undocumented user-facing meaning or claim a full wire contract."
+    },
+    "functions": [
+      {
+        "id": "InputManagerMouse-constructor",
+        "va": "0x14146ed40",
+        "fileOffset": 21422400,
+        "byteLength": 409,
+        "sha256": "5644f527711ad6dbf207a23f5bee46270cd79758e62757e0ff90dc65b6a5ac4c"
+      },
+      {
+        "id": "InputManagerMouse-start-entry",
+        "va": "0x14146f030",
+        "fileOffset": 21423152,
+        "byteLength": 2679,
+        "sha256": "7ed774d98a4df9c769f3251d1015fa71e16ebafbc2032aca17aa2d737ba76a44"
+      },
+      {
+        "id": "8110-wrapper-factory",
+        "va": "0x141493710",
+        "fileOffset": 21572368,
+        "byteLength": 326,
+        "sha256": "3c946fdb47d05ce5f0bb9df6920f5b6ec43c8cc52d11d77a9ba3b6ee75d6e2d3"
+      },
+      {
+        "id": "8110-wrapper-allocation",
+        "va": "0x141492dc0",
+        "fileOffset": 21569984,
+        "byteLength": 332,
+        "sha256": "a16ee963ae7ce7076da5d47e50b3e815bfcbd11b28eec662c4eea8e146454217"
+      },
+      {
+        "id": "8110-wrapper-constructor",
+        "va": "0x141492f10",
+        "fileOffset": 21570320,
+        "byteLength": 670,
+        "sha256": "842a64e937aec66ff4827bd1895b63176a91baaeae28d1f8c496107f543ee561"
+      },
+      {
+        "id": "8110-interface-lookup",
+        "va": "0x1413c7c90",
+        "fileOffset": 20738192,
+        "byteLength": 381,
+        "sha256": "bfe64a165732591d1e5d75f2e6d21bdb38c2ee204ac0b4a97eb202807da186eb"
+      },
+      {
+        "id": "InputPresetWorkerMouseButtons-constructor",
+        "va": "0x141494160",
+        "fileOffset": 21575008,
+        "byteLength": 136,
+        "sha256": "708a46aa2ecc39176a3c7761e4835c76a79ee117068fd31e7875b51d0816d510"
+      },
+      {
+        "id": "8110-native-constructor",
+        "va": "0x141a4e9b0",
+        "fileOffset": 27581872,
+        "byteLength": 421,
+        "sha256": "eef1e0963634575a7347e609eff8c8f822630428e725ba7321ae09045e49aae5"
+      },
+      {
+        "id": "8110-native-Fn0-read-entry",
+        "va": "0x141a4e0c0",
+        "fileOffset": 27579584,
+        "byteLength": 283,
+        "sha256": "9d869c1ba7722f241b425ff4cad4e95774d1ae85898c9e3dcebe6993b6de3a79"
+      },
+      {
+        "id": "8110-registration-factory",
+        "va": "0x141a4eea0",
+        "fileOffset": 27583136,
+        "byteLength": 176,
+        "sha256": "78cd1b39a2a30845d38aacd4a49844e96d0af1f6af872cf0d725237994c1eb45"
+      },
+      {
+        "id": "8110-native-allocation",
+        "va": "0x141a4e840",
+        "fileOffset": 27581504,
+        "byteLength": 366,
+        "sha256": "7b7af6e6a2b053a23cd0881c3452c91b9dae09d52255fc5c3d760a46bb480f79"
+      },
+      {
+        "id": "8110-registration",
+        "va": "0x140765ed0",
+        "fileOffset": 7754448,
+        "byteLength": 30,
+        "sha256": "2f311d061a8fcc44482caa2e20e414dd44b54d489b34f82cda69c9d09d607976"
+      }
+    ],
+    "rttiAndVtablePins": [
+      {
+        "typeName": ".?AVInputManagerMouse@input_mapping@devices@logi@@",
+        "typeNameFileOffset": 82506992,
+        "typeNameBytes": 50,
+        "typeNameSha256": "9bc32e152f408ceac4eea0a947d4a2ac07c08be5b6e7031dd6299da0414b130c",
+        "vtableVa": "0x143887cf0",
+        "vtableFileOffset": 59272432,
+        "vtableBytes": 192,
+        "vtableSha256": "880b2ef26ec56be9f964f8569c370da6e99dbb6365fd0221505cdd328b9d4316"
+      },
+      {
+        "typeName": ".?AVInputPresetWorkerMouseButtons@input_mapping@devices@logi@@",
+        "typeNameFileOffset": 80983280,
+        "typeNameBytes": 62,
+        "typeNameSha256": "05d41b18b2066c69034ef5e654caa6289ca50357a0a3a18f1f0a6b2d6624f9fe",
+        "vtableVa": "0x14388a618",
+        "vtableFileOffset": 59282968,
+        "vtableBytes": 24,
+        "vtableSha256": "c4855f4e859e9017bd581ec11f5f787c89d5182b36dff34c53e38ddb72ab8349"
+      },
+      {
+        "typeName": ".?AVFeature8110MouseButtonSpy@input_mapping@devices@logi@@",
+        "typeNameFileOffset": 80983056,
+        "typeNameBytes": 58,
+        "typeNameSha256": "4208a7757ffb62143ff10d608136ab824a1dff954ab52e10cec16c3b5a053d4a",
+        "vtableVa": "0x14388a4e8",
+        "vtableFileOffset": 59282664,
+        "vtableBytes": 144,
+        "vtableSha256": "6a1c259b0a1d7f1c0af73c8c8913827ee14885dc3ad2cb1d9a313c15c982ccb9"
+      },
+      {
+        "typeName": ".?AVFeature8110MouseButtonSpy@devio@@",
+        "typeNameFileOffset": 83523400,
+        "typeNameBytes": 37,
+        "typeNameSha256": "193088c44edd8e10d92a1509d1290c8e6621f26c7b58af2207ac35eb08d49c51",
+        "vtableVa": "0x1439136e0",
+        "vtableFileOffset": 59844320,
+        "vtableBytes": 168,
+        "vtableSha256": "2b5a5184f8b9d948c10f82347d40845e2ec8bd6edf8e98f5571d33da313ee987"
+      }
+    ]
+  },
+  "confirmedEdges": [
+    "Exact model to depot metadata and InputConfiguration defaults",
+    "UI button and layer updates to unified assignment RPC",
+    "Native InputManagerMouse to 8110 wrapper and mouse-button preset worker",
+    "Native interface registration to feature 0x8110 and its concrete implementation"
+  ],
+  "unresolvedEdges": [
+    "The selected model resource does not itself list its discovered native feature set. A physical PRO X SUPERLIGHT 2 feature-0x8110 discovery reply is absent.",
+    "The unified assignment RPC handler in the native agent and its propagation into this InputManagerMouse configuration instance are not yet joined.",
+    "The link from macroId and inputId to host-side event processing, hardware report masks, or onboard 0x8100 serialization is not established. No 0x1B04 mapping is inferred.",
+    "No packet setter, ACK schema, full preservation readback, persistence claim, or browser-accessible descriptor is established by this pass."
+  ],
+  "nextBoundedStep": "Follow native InputConfiguration::LoadLayerAssignmentMap at 0x141fe61a0 into configuration notifications and the InputManagerMouse preset worker; prove which changes are host-side before considering any persistent feature-0x8100 or direct HID control.",
+  "relatedArtifacts": [
+    "research/artifacts/ghub-round4-resource-decode-20260909.json",
+    "research/artifacts/ghub-rpc-source-verification-20260909.json",
+    "research/artifacts/ghub-round4-2202-native-20260909.json"
+  ],
+  "localAnalysisDirectory": ".mouselab-local/native-drivers-20260909/ghub-next-control-trace"
+}

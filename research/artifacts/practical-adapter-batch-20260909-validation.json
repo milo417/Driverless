@@ -1,0 +1,145 @@
+{
+  "recordedAt": "2026-09-09T18:21:09.371529+00:00",
+  "scope": "Current practical adapter batch; not a full-repository or physical-hardware acceptance report. Test runs overlap and must not be summed.",
+  "runtimeFamilies": 16,
+  "usbEndpointCandidates": 269,
+  "tests": [
+    {
+      "log": ".mouselab-local/practical-batch-final-small.log",
+      "sha256": "efd70d666a915cc426ed6026b5ea26cc544d5f3937dfdbc6b7792369fdcfa75f",
+      "counts": {
+        "tests": 131,
+        "pass": 131,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "log": ".mouselab-local/practical-batch-razer-final-family.log",
+      "sha256": "3f973f69307d59190f11f743564feda7f0c562a72e1cfdf03cd07c486cbb032f",
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "log": ".mouselab-local/practical-batch-target-ui-final.log",
+      "sha256": "10ffbf84841a69433ba8b40e5f8f68fe7c3f3e77154b6fe4e7bc3a103c3d2f01",
+      "counts": {
+        "tests": 74,
+        "pass": 74,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "otherChecks": {
+    "typescript": "passed",
+    "targetedEslint": "passed",
+    "productionBuild": "passed",
+    "buildWarning": "Existing bundle exceeds 500 kB advisory; build succeeds.",
+    "driverCoverageDeterministicCheck": "passed",
+    "researchDeterministicCheck": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "browser": {
+    "kind": "real Chromium with synthetic WebHID fixtures",
+    "scenarios": 6,
+    "result": "passed",
+    "artifacts": "output/browser/practical-batch-20260909",
+    "storedProfileDraftRegression": "passed after settingsTarget correction",
+    "allSyntheticSessionsClosed": true,
+    "taskSpaceClosed": true
+  },
+  "physicalHidAccess": false,
+  "vendorProgramsExecuted": false,
+  "deployment": false,
+  "implementation": [
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sha256": "30e3b3183762bfe2fc06e3a6f16ab4b71a5bc5a5a890009b73abce29ad039e54"
+    },
+    {
+      "path": "lib/protocols/razer-current-dpi.ts",
+      "sha256": "fcbd35bae896f263a34ccc78dada86dc1f7c4026cc63904770c8c425ff349f02"
+    },
+    {
+      "path": "lib/protocols/razer-access.ts",
+      "sha256": "8c4da448d737359eafca942e45c93e8797b8e68f6793da7a0789f93669ecfa52"
+    },
+    {
+      "path": "lib/protocols/razer-codec.ts",
+      "sha256": "820d0ce978686180c62c34d8b89440cfd2768088a43cd9f65aa4b2b9b2e47dd7"
+    },
+    {
+      "path": "lib/protocols/razer-candidates.ts",
+      "sha256": "fd2a8c7bc11694da2455f7c4e42718da3fd8e451180577f6a81e1ca420b64681"
+    },
+    {
+      "path": "lib/protocols/glorious-session.ts",
+      "sha256": "2e86ac85aedffaab296798bddafd718a4c16f5f9c721af317f73eb1fe6081f86"
+    },
+    {
+      "path": "lib/protocols/glorious-codec.ts",
+      "sha256": "a80eb9ae63bf27631f792032e1c16c7de783816ce930a2f9bf2ac35a44fd29f1"
+    },
+    {
+      "path": "lib/protocols/glorious-candidates.ts",
+      "sha256": "2c9a80c0b4a842a27972232b05489691847d6de0c45771647839847bd5c8a092"
+    },
+    {
+      "path": "lib/protocols/hid-feature-group.ts",
+      "sha256": "81fa70feb4a65f550714fe129a3e9eac333b0375c5b091b954b7f2539d1f0ca2"
+    },
+    {
+      "path": "lib/protocols/ksnake-session.ts",
+      "sha256": "81240b9eb36ab792242872e342d87134979842cf659af5361fdbcd3413fbf8ca"
+    },
+    {
+      "path": "lib/protocols/ksnake-codec.ts",
+      "sha256": "5940425cb9c94e6b60553f9370919815e69cda0ec83de63b931be6ec1eb16ab8"
+    },
+    {
+      "path": "lib/protocols/ksnake-candidates.ts",
+      "sha256": "e5fc0f6358acf88824770602ad686e0ca6fcf8ece39ed604659509af6393d694"
+    },
+    {
+      "path": "lib/protocols/zaunkoenig-session.ts",
+      "sha256": "18f7421861f540f27bf84a08c1af62096175e21a69f91dc9de380a6a78e127bd"
+    },
+    {
+      "path": "lib/protocols/zaunkoenig-codec.ts",
+      "sha256": "f4e75c26905781d6afd15ead3f93b7e465629503cde80381764031d63baa0af5"
+    },
+    {
+      "path": "lib/protocols/zaunkoenig-candidates.ts",
+      "sha256": "bcae1640f234198ab64ba3107ff45c77b756afca33390e65b38dd6dde13b9406"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "sha256": "0263d6569e14857116fc80ec16f5217e368ff45f3e9ee74f83d270bb3ca565d2"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "4773d017c0a8c0dd5e1f4c15c9cd4b62143a3e788cbbd96dfadc49769f688e15"
+    },
+    {
+      "path": "lib/protocols/runtime.ts",
+      "sha256": "db9cbf2d595203bf4393010b2d8cad81017f1024eb0820e5e161a115400a9089"
+    },
+    {
+      "path": "components/device-panel.tsx",
+      "sha256": "2c64df6e5e2b7c1a5434f7eb22f803b85c88f49badcf476dfbe9a00e3dbad4a0"
+    },
+    {
+      "path": "components/mouse-controls/hardware-controls.tsx",
+      "sha256": "0302db0bb060dee324b1173a77072e9fee0f72b84440e89b6b1bac87374a9017"
+    },
+    {
+      "path": "lib/hid.ts",
+      "sha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d"
+    }
+  ]
+}

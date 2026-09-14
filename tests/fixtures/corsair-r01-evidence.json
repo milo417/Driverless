@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "hardwareVerified": false,
+  "native": {
+    "source": "output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/corsair/extracted/dev-nightsword-rgb_5.34.1_win32-release-amd64/data/InstallDirectory/devices/nightsword_rgb.rcc",
+    "source_sha256": "bd931bf7d9948374db90827e65acfa742554219f1bd033447a9886d45866421a",
+    "json_offset": 28,
+    "json_length": 60315,
+    "json_sha256": "e933585eea4848b6ff3325f81a63ba654946dbc96bed50e8f7596c354f7fdaeb",
+    "selected_common": {
+      "MaxDpiSlots": 3,
+      "MinDpi": 100,
+      "MaxDpi": 18000,
+      "DpiStep": 1,
+      "DpiStorageType": "Common",
+      "SupportsIndependentXYDpi": true,
+      "DpiColorSupport": "ShareRgbForAllStages",
+      "ProtocolChain": {
+        "channels": [
+          {
+            "bus": "legacy",
+            "usb-pid": 7004,
+            "usb-vid": 6940
+          }
+        ],
+        "id": "LegacyProtocolFactory.legacyenum.impl.legacydev.cue.corsair.com",
+        "sub": []
+      },
+      "ProfilesStorageCapabilities": {
+        "availableOperations": [
+          "Delete",
+          "Duplicate",
+          "Edit"
+        ],
+        "size": 3,
+        "type": "FixedSize"
+      },
+      "SupportsHardwareProfiles": true,
+      "MinimumSupportedFirmwareVersion": {
+        "build": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "MinimumSupportedFirmwareVersionForProfileReadWrite": {
+        "build": 0,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  "platform_json_equal": true,
+  "captures": {
+    "ident.hex": {
+      "sha256": "6d46f0e7deba025017f51b2705d1557941876e6a626c5ccc66924edd0429019f",
+      "text": "# GET ident: 0e 01 00 -> fw 3.41, bl 3.08, VID 1b1c, PID 1b5c, poll 1 ms\n0e 01 00 00 01 01 00 01 41 03 08 03 1c 1b 5c 1b 01\n"
+    },
+    "dpi-current.hex": {
+      "sha256": "b77b2a961203b921936e1e6d1f6b294d35b86fbaed089cabfee9345a633048aa",
+      "text": "# GET 0e 13 02 00 -> current stage index, X u16 BE, Y u16 BE\n0e 13 02 00 02 09 60 09 60\n"
+    },
+    "dpi-mask.hex": {
+      "sha256": "9719a07a15796db4a6c5df03c42cad99c3c4820689e4fa8f23428dd7c3b52aef",
+      "text": "# GET 0e 13 05 00 -> enabled stage bitmask\n0e 13 05 00 0f\n"
+    },
+    "stages-factory.hex": {
+      "sha256": "f044f9540635b23431d79306d3e8ce6861f6def6fa496cb59a93a288e4887994",
+      "text": "# GET 0e 13 (d0|n) 00 after replug with iCUE stopped: factory onboard profile (stage 1 active)\n# d0 = Sniper slot (yellow); d1-d3 = iCUE Stage 1-3 (cyan). d1/d2 colours confirmed 00 bf ff from the live diagnostics log (2026-09-06)\n# @5 X u16 BE, @7 Y u16 BE, @9 R, @10 G, @11 B\n0e 13 d0 00 00 03 20 03 20 ff ff 00\n0e 13 d1 00 00 05 dc 05 dc 00 bf ff\n0e 13 d2 00 00 0b b8 0b b8 00 bf ff\n0e 13 d3 00 00 17 70 17 70 00 bf ff\n0e 13 d4 00\n0e 13 d5 00\n"
+    },
+    "stages-icue.hex": {
+      "sha256": "3bce174d9a30232fbc6462b826077172229e6b8c48715e63cb1aa3c9530f22ed",
+      "text": "# GET 0e 13 (d0|n) 00 with the iCUE software profile loaded (stage 2 active)\n# @5 X u16 BE, @7 Y u16 BE, @9 R, @10 G, @11 B\n0e 13 d0 00 00 01 90 01 90 ff ff 00\n0e 13 d1 00 00 03 20 03 20 00 bf ff\n0e 13 d2 00 00 09 60 09 60 00 bf ff\n0e 13 d3 00 00 16 44 16 44 00 bf ff\n0e 13 d4 00\n0e 13 d5 00\n"
+    },
+    "lift.hex": {
+      "sha256": "eb449bb155c85c4369f988cc5cb872f745f260bf0d1722357f47562f90c0de6b",
+      "text": "# GET 0e 13 03 00 -> lift-off height\n0e 13 03 00 05\n"
+    },
+    "snap.hex": {
+      "sha256": "00066e9fbd4d56b083cc0e6f91fd4362aa70ecfa5a86ddde220eea26cca442ff",
+      "text": "# GET 0e 13 04 00 -> angle snapping\n0e 13 04 00 00\n"
+    },
+    "write-probe.txt": {
+      "sha256": "c80f686fbd9a966dbb9d7196ed2c16e00cdb4159605c7c57de9ce9c53324d897",
+      "text": "# Live SET probe, 2026-09-06, fw 3.41, Chrome 152, iCUE app + service running.\n# Each SET was followed by the matching GET after ~20 ms; only the GET replies are\n# listed (first 12 bytes). Writes use profile byte 0 (live) and were restored.\n\nstageBefore     0e 13 02 00 02 09 60 09 60 00 00 00\nsnapBefore      0e 13 04 00 00 00 00 00 00 00 00 00\nliftBefore      0e 13 03 00 05 00 00 00 00 00 00 00\n\n# SET 07 13 02 00 01  (select slot 1) -> cursor noticeably slower for the 10 s hold\nstageAfterSet1  0e 13 02 00 01 03 20 03 20 00 00 00\n# SET 07 13 02 00 02  (restore slot 2)\nstageRestored   0e 13 02 00 02 09 60 09 60 00 00 00\n\n# SET 07 13 04 00 01 05  (angle snap on, ckb-next trailing byte)\nsnapOnWith05    0e 13 04 00 01 00 00 00 00 00 00 00\n# SET 07 13 04 00 00     (angle snap off, no trailing byte)\nsnapOffNo05     0e 13 04 00 00 00 00 00 00 00 00 00\n\n# SET 07 13 03 00 <h> for h = 1..5, each read back\nlift1           0e 13 03 00 01 00 00 00 00 00 00 00\nlift2           0e 13 03 00 02 00 00 00 00 00 00 00\nlift3           0e 13 03 00 03 00 00 00 00 00 00 00\nlift4           0e 13 03 00 04 00 00 00 00 00 00 00\nlift5           0e 13 03 00 05 00 00 00 00 00 00 00\n"
+    }
+  },
+  "vectors": [
+    {
+      "kind": "source-derived-mask",
+      "name": "disable-numbered-stage-2",
+      "before": 15,
+      "after": 11,
+      "prefix": [
+        7,
+        19,
+        5,
+        0,
+        11
+      ]
+    },
+    {
+      "kind": "source-derived-axes",
+      "name": "stage-2-independent-axes",
+      "x": 3200,
+      "y": 3600,
+      "rgb": [
+        61,
+        78,
+        99
+      ],
+      "prefix": [
+        7,
+        19,
+        210,
+        0,
+        1,
+        128,
+        12,
+        16,
+        14,
+        61,
+        78,
+        99
+      ]
+    }
+  ],
+  "limitations": [
+    "Vectors are source-derived expected bytes, not captures of these new writes.",
+    "Capture text contains abbreviated packets, not complete 64-byte reports."
+  ]
+}

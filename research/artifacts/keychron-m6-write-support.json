@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "keychron-m6-source-facts",
+  "upstreamCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "sourceFiles": [
+    {
+      "path": "src/drivers/keychron/m6-hid.ts",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/keychron/m6-hid.ts",
+      "bytes": 11647,
+      "sha256": "2c11dda7ccdbc787d04eb386b8d81b73eeabf4115d2aa48ce2a88246043aa0f8"
+    },
+    {
+      "path": "src/keychron/index.ts",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/keychron/index.ts",
+      "bytes": 14035,
+      "sha256": "e2bc3126c35a6595f40a6bdc721914436f2a85eb21832d2cc0ea87c38f048a82"
+    },
+    {
+      "path": "src/drivers/keychron/m6-hid.test.ts",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/keychron/m6-hid.test.ts",
+      "bytes": 5044,
+      "sha256": "19cb49a6e9c735ff2a40c06a1e2c78268901e11a05b436b9c1babd7ba484417c"
+    }
+  ],
+  "publicValidation": {
+    "url": "https://github.com/OpenMouse-Project/mouse-protocol/pull/33",
+    "author": "ydw1904",
+    "mergedAt": "2026-08-29T20:02:27Z",
+    "scope": "Author reports wired d060 and receiver d029, DPI 400 -> 1200 -> 400 and Hz 500 -> 1000 -> 500. Not local hardware verification.",
+    "followup": "https://github.com/OpenMouse-Project/mouse-protocol/pull/33#issuecomment-5408349620"
+  },
+  "usbCandidates": [
+    {
+      "vendorId": 13364,
+      "productId": 53344,
+      "connection": "wired"
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53289,
+      "connection": "receiver"
+    }
+  ],
+  "wireFacts": {
+    "usagePage": 65473,
+    "usage": 1,
+    "statusOutputReport": 179,
+    "statusInputReport": 180,
+    "statusBytes": 63,
+    "statusCommand": 6,
+    "settingsOutputReport": 181,
+    "settingsInputReport": 182,
+    "settingsPayloadBytes": 20,
+    "dpiCommand": 64,
+    "dpiCommandFields": {
+      "activeStageOffsets": [1, 2, 3],
+      "stageValuesLittleEndianOffset": 4,
+      "stageValueCount": 5,
+      "stageCountOffset": 14,
+      "supportedMutations": ["active-stage-value", "stored-stage-value", "active-stage-selection"]
+    },
+    "pollingCommand": 65,
+    "ackTokens": [
+      "command",
+      "0xe4"
+    ],
+    "statusOffsets": {
+      "activeStage": 1,
+      "pollingIndexHighNibble": 2,
+      "dpiLittleEndianFive": 5,
+      "batteryCharging": 19,
+      "pollingTable": 43,
+      "pollingCount": 49
+    }
+  },
+  "descriptorLimitations": "No complete B5/B6 descriptor dump in public source or PR. Runtime policy permits B5 output 20..63, B6 input wired 1..63 or receiver 17..63; validates actual lengths and uniqueness. Shared d029 requires exactly one active 3434:D060 via the later official B5/03 slot query.",
+  "hardwareVerified": false,
+  "identityVerified": false,
+  "downloadedCodeExecuted": false,
+  "physicalHidAccess": false,
+  "officialReceiverSupplement": {
+    "documentation": "docs/reverse-engineering/keychron-atk-vgn-round2.md",
+    "sourceFacts": "research/artifacts/keychron-atk-vgn-round2.json",
+    "command": 3,
+    "outputReport": 181,
+    "inputReport": 182,
+    "requestBytes": 20,
+    "slotOffsets": [
+      2,
+      7,
+      12
+    ],
+    "activeIdentity": {
+      "vendorId": 13364,
+      "productId": 53344
+    },
+    "binding": "Complete raw receiver identity brackets every status read and participates in invocation/pre/post-write snapshots."
+  }
+}

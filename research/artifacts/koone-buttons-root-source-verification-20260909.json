@@ -1,0 +1,91 @@
+{
+  "staticSourceOnly": true,
+  "hardwareVerified": false,
+  "checks": [
+    {
+      "path": ".mouselab-local/official-web-full-20260909/koone/f635560f42de.js",
+      "sha256": "f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831",
+      "verified": true
+    },
+    {
+      "path": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "verified": true
+    },
+    {
+      "id": "sdk-imports",
+      "sha256": "bc468c98fc5f18a1f178b2fdc1168da1ca12de5cd3cbd58911945b15a5ae6cc1",
+      "verified": true
+    },
+    {
+      "id": "sdk-exports",
+      "sha256": "09bc6896d03b7f39a81cbea8a88fb224b6726a7263d5cdefd6a91bc5f21bc7f0",
+      "verified": true
+    },
+    {
+      "id": "main-menu",
+      "sha256": "531fad15e4d163965bb5a7487ff35ace4cfa4ba5d92e05f15096693ef20d51e4",
+      "verified": true
+    },
+    {
+      "id": "receiver-menu",
+      "sha256": "9b19c4979df2155ce06e7303df3809923a52a05cfbbce21eb8f63161470c358b",
+      "verified": true
+    },
+    {
+      "id": "dispatch",
+      "sha256": "ef620859036babbbd0b9254ab5689e26c77f8cacf62cc153c1cde8638811ce18",
+      "verified": true
+    },
+    {
+      "id": "enum-U",
+      "sha256": "98af67b883585a2ec838cd58295ba481d37574899827de5bdbb7ddbe59676978",
+      "verified": true
+    },
+    {
+      "id": "enum-we",
+      "sha256": "10b0e43e289ff30ba030d5721657fb157b546ec2887db4d9dc4aa94eecb99702",
+      "verified": true
+    },
+    {
+      "id": "enum-C",
+      "sha256": "d5554a099d591e1c46b0c2cba5788133998463af386d31be43adc94b29366048",
+      "verified": true
+    },
+    {
+      "id": "keyboard-usage",
+      "sha256": "655182f80fe0d2529cb80982ae75e4627107dc3c5e82d7850ebc573846a4de3f",
+      "verified": true
+    },
+    {
+      "id": "keyboard-capture",
+      "sha256": "b418cafc446b7b297a8a70ba6c7030c4f3ac5afbffe922d982382767004a6a77",
+      "verified": true
+    },
+    {
+      "id": "modifier-options",
+      "sha256": "52e4bc352d3a1c6dcf47615e274bc58bae34c570087e6bc0299ebb7f9f8825e1",
+      "verified": true
+    },
+    {
+      "id": "keyboard-modal",
+      "sha256": "b9abac8a2286e15a7c89c372e26d73ddec1fb31b0a01319756a0e1a9e28e803b",
+      "verified": true
+    },
+    {
+      "id": "keyboard-event",
+      "sha256": "bb6487021867d6dd9f2acbcce69d549a6ae5e3ba54991a0e5fef7679b727cf1f",
+      "verified": true
+    },
+    {
+      "id": "modifier-handler",
+      "sha256": "e42521c048b0b3624361ce7fbb13454d42601ea14d6650eed1b9bb32ba0c5d69",
+      "verified": true
+    },
+    {
+      "id": "set-button",
+      "sha256": "b5032004ddb89ed06ffd6e77e8cd22357571c016e86a6a19e9d5b60a0f057c9e",
+      "verified": true
+    }
+  ]
+}

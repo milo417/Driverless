@@ -1,0 +1,26 @@
+{
+  "evidenceKind": "hardware-write-readback-restored",
+  "reviewedAt": "2026-09-08T07:01:15Z",
+  "capture": "research/artifacts/koone-wired-extended-verified-20260908.json",
+  "captureSha256": "7d2c60f0238617fe8d5fdef5de4a734fec5a323f5620c691e933c55ad2464473",
+  "usb": "373e:006a",
+  "firmware": [
+    1,
+    7,
+    1,
+    14,
+    0,
+    106
+  ],
+  "profile": 1,
+  "checksPassed": 109,
+  "writeFrames": 8,
+  "operations": [
+    "Motion Sync false→true→false",
+    "Angle snapping false→true→false",
+    "Angle tuning 0→5→0 degrees",
+    "Sleep 300→360→300 seconds"
+  ],
+  "hardwareVerifiedScope": "Only the observed wired firmware/profile and these tested value transitions; no persistence or receiver claim",
+  "allOtherConfigurationRestored": true
+}

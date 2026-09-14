@@ -1,0 +1,1682 @@
+{
+  "schemaVersion": 1,
+  "id": "eloshapes-batch-20260909",
+  "scope": "Representative MCU/sensor intake from public comparison pages. Model labels and MCU names do not grant protocol or runtime support.",
+  "method": "Parse visible server-rendered comparison table cells from bounded anonymous HTTPS GETs; never run vendor scripts. Join only exact normalized model labels and separately record source USB overlaps. Driver URLs come from earlier source artifacts and explicit leads, not a new compatibility verification.",
+  "networkRequestsThisRun": 0,
+  "counts": {
+    "sources": 5,
+    "parsedSources": 5,
+    "uniqueModels": 21,
+    "distinctObservedMcuLabels": 12,
+    "observationConflicts": 0
+  },
+  "inputs": {
+    "plan": "research/sources/eloshapes-batch-20260909.json",
+    "planSha256": "d768eedae1918572cafcbd2ce85057ed6701a3fc026d2ed5a5d321aa45dce700",
+    "catalogCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+    "catalogSha256": "ca8c624bb6237dcb7b1f0c4cb2f690ab06f38db5e2d8f8d5176e7c4e128d3833",
+    "runtimeMetadata": "lib/protocols/adapter-metadata.ts",
+    "runtimeMetadataSha256": "4773d017c0a8c0dd5e1f4c15c9cd4b62143a3e788cbbd96dfadc49769f688e15",
+    "runtimeCandidateCount": 269
+  },
+  "sources": [
+    {
+      "id": "mixed",
+      "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+      "cachedFile": ".mouselab-local/eloshapes-batch-20260909/compare-mixed.html",
+      "status": "parsed-public-html",
+      "observedAt": "2026-09-09T17:57:58.808307+00:00",
+      "sha256": "7e827e5ae0bff289ce55bc5e7e377d5c9fab2ab74fa79be072d9cc6a14f2f6c1",
+      "bytes": 388128,
+      "table": {
+        "models": [
+          "Attack Shark R3",
+          "Logitech G305 Lightspeed",
+          "MCHOSE G3 Pro",
+          "Pulsar X2H",
+          "Razer Orochi V2",
+          "VGN Dragonfly F1 Pro",
+          "VXE R1 Pro"
+        ],
+        "sensorRow": [
+          "PixArt PAW3395",
+          "Logitech HERO 12K",
+          "PixArt PAW3395",
+          "PixArt PAW3395",
+          "Razer 5G",
+          "PixArt PAW3395",
+          "PixArt PAW3395"
+        ],
+        "mcuRow": [
+          "Rongyuan RY6608",
+          "Nordic nRF52832",
+          "Unspecified Sino Wealth MCU",
+          "Nordic nRF52840",
+          "Nordic nRF52840",
+          "Nordic nRF52833",
+          "Nordic nRF52840"
+        ]
+      }
+    },
+    {
+      "id": "mchose",
+      "url": "https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra",
+      "cachedFile": ".mouselab-local/eloshapes-batch-20260909/compare-mchose.html",
+      "status": "parsed-public-html",
+      "observedAt": "2026-09-09T18:04:44.390171+00:00",
+      "sha256": "cf1dc566a6b26e5b2d3f9e40d6d11389db72b82b44864bb9e6823391edc1b4ee",
+      "bytes": 326399,
+      "table": {
+        "models": [
+          "MCHOSE A5 Ultra",
+          "MCHOSE A7 Ultra",
+          "MCHOSE G3 Ultra",
+          "MCHOSE L7 Ultra",
+          "MCHOSE M7 Ultra"
+        ],
+        "sensorRow": [
+          "PixArt PAW3395",
+          "PixArt PAW3950",
+          "PixArt PAW3395",
+          "PixArt PAW3950",
+          "PixArt PAW3950"
+        ],
+        "mcuRow": [
+          "Realtek RTL8762G",
+          "Unspecified Realtek MCU",
+          "Unspecified Realtek MCU",
+          "Unspecified Realtek MCU",
+          "Unspecified Realtek MCU"
+        ]
+      }
+    },
+    {
+      "id": "new-mcu",
+      "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+      "cachedFile": ".mouselab-local/eloshapes-batch-20260909/compare-new-mcu.html",
+      "status": "parsed-public-html",
+      "observedAt": "2026-09-09T18:04:45.916273+00:00",
+      "sha256": "5afdb8d51d5b2bac1aeef7781f920b610fe4df35f3faf96e3e24bb1dfcd5c437",
+      "bytes": 402546,
+      "table": {
+        "models": [
+          "ATK A9 Air",
+          "MCHOSE L7 Ultra+",
+          "ATK Zero",
+          "VXE MAD R Major",
+          "VXE R1 Pro",
+          "ATK F1 V2 Ultimate",
+          "Razer Viper Mini"
+        ],
+        "sensorRow": [
+          "PixArt PAW3950 Ultra",
+          "PixArt PAW3950",
+          "PixArt PAW3950 Ultra",
+          "PixArt PAW3950",
+          "PixArt PAW3395",
+          "PixArt PAW3950 Ultra",
+          "PixArt PMW3359"
+        ],
+        "mcuRow": [
+          "Nordic nRF54L15",
+          "Unspecified Realtek MCU",
+          "Nordic nRF54L15",
+          "Nordic nRF52840",
+          "Nordic nRF52840",
+          "Nordic nRF54L15",
+          "NXP LPC11U35FBD48/401"
+        ]
+      }
+    },
+    {
+      "id": "zaunkoenig",
+      "url": "https://www.eloshapes.com/mouse/compare?p=zaunkoenig-m3k",
+      "cachedFile": ".mouselab-local/eloshapes-batch-20260909/compare-zaunkoenig.html",
+      "status": "parsed-public-html",
+      "observedAt": "2026-09-09T18:04:46.601451+00:00",
+      "sha256": "82630d2f57d619e2207843c82099899fd3db4dbc8f4abb2aa34be80b38f745d6",
+      "bytes": 159585,
+      "table": {
+        "models": [
+          "Zaunkoenig M3K"
+        ],
+        "sensorRow": [
+          "PixArt PAW3399"
+        ],
+        "mcuRow": [
+          "STM32F723VEY6TR"
+        ]
+      }
+    },
+    {
+      "id": "vaxee-beken",
+      "url": "https://www.eloshapes.com/mouse/compare?p=vaxee-xe-v2-vs.-vxe-r1",
+      "cachedFile": ".mouselab-local/eloshapes-batch-20260909/compare-vaxee-beken.html",
+      "status": "parsed-public-html",
+      "observedAt": "2026-09-09T18:04:47.683374+00:00",
+      "sha256": "2b589ece6c335a98be4ac666f09f82dc62ac1c03057146488a69c37831dae39f",
+      "bytes": 204761,
+      "table": {
+        "models": [
+          "VAXEE XE v2",
+          "VXE R1"
+        ],
+        "sensorRow": [
+          "PixArt PAW3950",
+          "PixArt PAW3395"
+        ],
+        "mcuRow": [
+          "PixArt PAR2862QC",
+          "Unspecified Beken MCU"
+        ]
+      }
+    }
+  ],
+  "models": [
+    {
+      "model": "Attack Shark R3",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Rongyuan RY6608"
+        }
+      ],
+      "brand": "Attack Shark",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://attackshark.com/pages/driver-download",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "attack-shark"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 2,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/attackshark-round2.md",
+          "lib/protocols/attackshark-codec.ts",
+          "lib/protocols/attackshark-pan1080-codec.ts"
+        ],
+        "next": "Find R3's exact native model/filter row and its selected protocol class. Existing X3PRO evidence has distinct PAN1080 and RY6608/CH585 implementations; the MCU observation alone cannot choose either path."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE A5 Ultra",
+      "observations": [
+        {
+          "sourceId": "mchose",
+          "url": "https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Realtek RTL8762G"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE A7 Ultra",
+      "observations": [
+        {
+          "sourceId": "mchose",
+          "url": "https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra",
+          "observedSensor": "PixArt PAW3950",
+          "observedMcu": "Unspecified Realtek MCU"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE G3 Pro",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Unspecified Sino Wealth MCU"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE G3 Ultra",
+      "observations": [
+        {
+          "sourceId": "mchose",
+          "url": "https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Unspecified Realtek MCU"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE L7 Ultra",
+      "observations": [
+        {
+          "sourceId": "mchose",
+          "url": "https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra",
+          "observedSensor": "PixArt PAW3950",
+          "observedMcu": "Unspecified Realtek MCU"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE L7 Ultra+",
+      "observations": [
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PAW3950",
+          "observedMcu": "Unspecified Realtek MCU"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "MCHOSE M7 Ultra",
+      "observations": [
+        {
+          "sourceId": "mchose",
+          "url": "https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra",
+          "observedSensor": "PixArt PAW3950",
+          "observedMcu": "Unspecified Realtek MCU"
+        }
+      ],
+      "brand": "MCHOSE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.mchose.store/pages/mchose-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "mchose"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com/pages/driver",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 25,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.mchose.com.cn/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "b3e885f89e9b44465fa5eb2787b37b109a15e4272907d5c828f10a3c2281871b"
+          ],
+          "priorAcquisitionLinkReferences": 21,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "docs/reverse-engineering/mchose-round2.md",
+          "docs/reverse-engineering/mchose-component.md",
+          "lib/protocols/mchose-codec.ts"
+        ],
+        "next": "Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "VAXEE XE v2",
+      "observations": [
+        {
+          "sourceId": "vaxee-beken",
+          "url": "https://www.eloshapes.com/mouse/compare?p=vaxee-xe-v2-vs.-vxe-r1",
+          "observedSensor": "PixArt PAW3950",
+          "observedMcu": "PixArt PAR2862QC"
+        }
+      ],
+      "brand": "VAXEE",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://vcc.vaxee.co/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [
+            "research/protocol-extraction/sources/vaxee-manifest.json"
+          ],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.vaxee.co/en/feature.php?c=usermanual",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [
+            "research/protocol-extraction/sources/vaxee-manifest.json"
+          ],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 1,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "research/protocol-extraction/sources/vaxee-manifest.json",
+          "research/protocol-extraction/sources/vaxee-symbol-index.json"
+        ],
+        "next": "Confirm XE v2 is in the VCC model scope and distinguish configuration controls from firmware-only tooling. The prior manual-page fetch returned 403; retain the URL as a lead and do not bypass that response."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "ATK F1 V2 Ultimate",
+      "observations": [
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PAW3950 Ultra",
+          "observedMcu": "Nordic nRF54L15"
+        }
+      ],
+      "brand": "ATK",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [
+        {
+          "vendorId": 14139,
+          "productId": 4580,
+          "model": "ATK F1 Ultimate 2.0",
+          "adapterId": "atk-eeprom-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "similar-runtime-label-requires-variant-and-brand-identity-check",
+      "driverLeads": [
+        {
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 5,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [
+            "63ce700b6b7339af01770ab4b297baec6d7befdc4f8b0d36dc386580b8fdd08d"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "model-identity-join",
+        "existingLocalSourceFiles": [
+          "lib/protocols/atk-eeprom-candidates.ts",
+          "lib/protocols/eeprom16-session.ts",
+          "docs/reverse-engineering/atk-vgn-write-support.md"
+        ],
+        "next": "Resolve the recorded similar runtime labels as exact aliases or distinct hardware variants first, before adding another implementation. Compare the exact current HUB USB plus CID/MID model row against ATK candidates, including sensor-specific EEPROM layout. nRF54L15 is a prioritization tag only; do not inherit nRF52840 report behavior."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "Logitech G305 Lightspeed",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "Logitech HERO 12K",
+          "observedMcu": "Nordic nRF52832"
+        }
+      ],
+      "brand": "Logitech",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.logitechg.com/en-us/software/ghub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "logitech"
+          ],
+          "priorAcquiredSourceHashes": [
+            "0b02d11c5e8ab68660281480d9f09e2fff6b2052e1bf9b817a0721822d43adb7"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "lib/protocols/hidpp-discovery.ts",
+          "lib/protocols/runtime.ts",
+          "docs/reverse-engineering/hidpp-extended-dpi.md"
+        ],
+        "next": "Establish G305 receiver target/slot routing and negotiate the actual DPI feature version. The wired/discovered target-FF path and MCU choice do not establish receiver support."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "Pulsar X2H",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Nordic nRF52840"
+        }
+      ],
+      "brand": "Pulsar",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.pulsar.gg/pages/download",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [
+            "research/artifacts/pulsar.json"
+          ],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://bbb.pulsar.gg/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "a03be8de927b4798367c40bea1916bf51dc5aca4ec8198175e56ee1eb11571d7"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://bbb.pulsar.gg/cMouse/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "c491d8edbcc092ac5d72254a190907d50eab040b87cd952e6778716cf552b5df"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "lib/protocols/pulsar-vmouse-session.ts",
+          "docs/reverse-engineering/pulsar-ninjutso-write-support.md"
+        ],
+        "next": "Map X2H to its actual cMouse/vMouse model and settings schema; current eS Xlite adapter coverage does not follow from sharing nRF52840."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "VGN Dragonfly F1 Pro",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Nordic nRF52833"
+        }
+      ],
+      "brand": "VGN",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [
+        {
+          "vendorId": 13652,
+          "productId": 62722,
+          "model": "ATK Dragonfly F1 PRO",
+          "adapterId": "atk-eeprom-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "similar-runtime-label-requires-variant-and-brand-identity-check",
+      "driverLeads": [
+        {
+          "url": "https://vgnlab.com/pages/vgn-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "vgn"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://hub.vgnlab.com/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "vgn"
+          ],
+          "priorAcquiredSourceHashes": [
+            "a61695f07d4c9afd133537e3d809db33649908c238ac3bcbfde189734a32f2cc"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "model-identity-join",
+        "existingLocalSourceFiles": [
+          "lib/protocols/vgn-candidates.ts",
+          "docs/reverse-engineering/keychron-atk-vgn-round2.md"
+        ],
+        "next": "Resolve the recorded similar runtime labels as exact aliases or distinct hardware variants first, before adding another implementation. Resolve Dragonfly F1 Pro's own hub filter, model identity and readback format. Existing F2 Master runtime cannot establish F1 compatibility."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "VXE MAD R Major",
+      "observations": [
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PAW3950",
+          "observedMcu": "Nordic nRF52840"
+        }
+      ],
+      "brand": "VXE",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [
+        {
+          "vendorId": 14139,
+          "productId": 4158,
+          "model": "MAD R MAJOR",
+          "adapterId": "atk-eeprom-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "similar-runtime-label-requires-variant-and-brand-identity-check",
+      "driverLeads": [
+        {
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 5,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [
+            "63ce700b6b7339af01770ab4b297baec6d7befdc4f8b0d36dc386580b8fdd08d"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.atk.store/products/vxe-dragonfly-r1-series-wireless-mouse",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "model-identity-join",
+        "existingLocalSourceFiles": [
+          "lib/protocols/atk-eeprom-candidates.ts",
+          "docs/reverse-engineering/atk-vgn-write-support.md"
+        ],
+        "next": "Resolve the recorded similar runtime labels as exact aliases or distinct hardware variants first, before adding another implementation. Map each R1/R1 Pro/MAD R variant through official HUB model IDs. Keep base R1's unspecified Beken MCU separate from the Pro/Major Nordic observations; shared shop and USB rows do not establish matching firmware layouts."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "VXE R1",
+      "observations": [
+        {
+          "sourceId": "vaxee-beken",
+          "url": "https://www.eloshapes.com/mouse/compare?p=vaxee-xe-v2-vs.-vxe-r1",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Unspecified Beken MCU"
+        }
+      ],
+      "brand": "VXE",
+      "mcuSpecificity": "unspecified",
+      "observationConflict": false,
+      "catalogRows": [
+        {
+          "id": "openmouse-06ff1fc06a8cc1a48c42",
+          "model": "R1",
+          "protocol": "atk/r1",
+          "identityKind": "protocol-identity",
+          "identifiers": [],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/atk/products.ts#L12"
+        },
+        {
+          "id": "openmouse-13ec83da4bca838736ae",
+          "model": "R1",
+          "protocol": "atk/r1",
+          "identityKind": "protocol-identity",
+          "identifiers": [],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/atk/products.ts#L12"
+        }
+      ],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 5,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [
+            "63ce700b6b7339af01770ab4b297baec6d7befdc4f8b0d36dc386580b8fdd08d"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.atk.store/products/vxe-dragonfly-r1-series-wireless-mouse",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "lib/protocols/atk-eeprom-candidates.ts",
+          "docs/reverse-engineering/atk-vgn-write-support.md"
+        ],
+        "next": "Map each R1/R1 Pro/MAD R variant through official HUB model IDs. Keep base R1's unspecified Beken MCU separate from the Pro/Major Nordic observations; shared shop and USB rows do not establish matching firmware layouts."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "VXE R1 Pro",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Nordic nRF52840"
+        },
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PAW3395",
+          "observedMcu": "Nordic nRF52840"
+        }
+      ],
+      "brand": "VXE",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "no-exact-label-or-catalog-usb-runtime-candidate",
+      "driverLeads": [
+        {
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 5,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [
+            "63ce700b6b7339af01770ab4b297baec6d7befdc4f8b0d36dc386580b8fdd08d"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://www.atk.store/products/vxe-dragonfly-r1-series-wireless-mouse",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 2,
+        "workKind": "protocol-source-to-runtime",
+        "existingLocalSourceFiles": [
+          "lib/protocols/atk-eeprom-candidates.ts",
+          "docs/reverse-engineering/atk-vgn-write-support.md"
+        ],
+        "next": "Map each R1/R1 Pro/MAD R variant through official HUB model IDs. Keep base R1's unspecified Beken MCU separate from the Pro/Major Nordic observations; shared shop and USB rows do not establish matching firmware layouts."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "ATK A9 Air",
+      "observations": [
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PAW3950 Ultra",
+          "observedMcu": "Nordic nRF54L15"
+        }
+      ],
+      "brand": "ATK",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [],
+      "exactLabelRuntimeCandidates": [
+        {
+          "vendorId": 14139,
+          "productId": 4618,
+          "model": "ATK A9 Air",
+          "adapterId": "atk-eeprom-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "exact-label-candidate-recheck-feature-scope",
+      "driverLeads": [
+        {
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 5,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [
+            "63ce700b6b7339af01770ab4b297baec6d7befdc4f8b0d36dc386580b8fdd08d"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 3,
+        "workKind": "existing-runtime-scope-check",
+        "existingLocalSourceFiles": [
+          "lib/protocols/atk-eeprom-candidates.ts",
+          "lib/protocols/eeprom16-session.ts",
+          "docs/reverse-engineering/atk-vgn-write-support.md"
+        ],
+        "next": "An exact-label runtime candidate already exists. Check its actual USB/descriptor/firmware and requested feature scope before extending the existing driver; this intake does not request another session."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "ATK Zero",
+      "observations": [
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PAW3950 Ultra",
+          "observedMcu": "Nordic nRF54L15"
+        }
+      ],
+      "brand": "ATK",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [
+        {
+          "id": "openmouse-0e5a24341a0710c4306b",
+          "model": "ATK ZERO",
+          "protocol": "bitmouse",
+          "identityKind": "usb-product",
+          "identifiers": [
+            {
+              "vendorId": 14139,
+              "productId": 4437,
+              "vendorIdHex": "0x373b",
+              "productIdHex": "0x1155"
+            }
+          ],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/bitmouse/index.ts#L390"
+        },
+        {
+          "id": "openmouse-75f77769ace48d4ad1e2",
+          "model": "ATK ZERO",
+          "protocol": "bitmouse",
+          "identityKind": "usb-product",
+          "identifiers": [
+            {
+              "vendorId": 14139,
+              "productId": 4436,
+              "vendorIdHex": "0x373b",
+              "productIdHex": "0x1154"
+            }
+          ],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/bitmouse/index.ts#L390"
+        }
+      ],
+      "exactLabelRuntimeCandidates": [
+        {
+          "vendorId": 14139,
+          "productId": 4686,
+          "model": "ATK ZERO",
+          "adapterId": "atk-eeprom-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [],
+      "runtimeConclusion": "exact-label-candidate-recheck-feature-scope",
+      "driverLeads": [
+        {
+          "url": "https://www.atk.store/pages/atk-hub",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [],
+          "priorAcquisitionLinkReferences": 5,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        },
+        {
+          "url": "https://desktop.atkgear.com/home?hiddenNav=true",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [
+            "atk",
+            "vxe"
+          ],
+          "priorAcquiredSourceHashes": [
+            "63ce700b6b7339af01770ab4b297baec6d7befdc4f8b0d36dc386580b8fdd08d"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 3,
+        "workKind": "existing-runtime-scope-check",
+        "existingLocalSourceFiles": [
+          "lib/protocols/atk-eeprom-candidates.ts",
+          "lib/protocols/eeprom16-session.ts",
+          "docs/reverse-engineering/atk-vgn-write-support.md"
+        ],
+        "next": "An exact-label runtime candidate already exists. Check its actual USB/descriptor/firmware and requested feature scope before extending the existing driver; this intake does not request another session."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "Razer Orochi V2",
+      "observations": [
+        {
+          "sourceId": "mixed",
+          "url": "https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro",
+          "observedSensor": "Razer 5G",
+          "observedMcu": "Nordic nRF52840"
+        }
+      ],
+      "brand": "Razer",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [
+        {
+          "id": "openmouse-b0441fbdf4b71c0b1199",
+          "model": "Orochi V2",
+          "protocol": "razer",
+          "identityKind": "usb-product",
+          "identifiers": [
+            {
+              "vendorId": 5426,
+              "productId": 148,
+              "vendorIdHex": "0x1532",
+              "productIdHex": "0x0094"
+            }
+          ],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/devices.ts#L408"
+        }
+      ],
+      "exactLabelRuntimeCandidates": [
+        {
+          "vendorId": 5426,
+          "productId": 148,
+          "model": "Razer Orochi V2",
+          "adapterId": "razer-mouse-config",
+          "connection": "receiver",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [
+        {
+          "vendorId": 5426,
+          "productId": 148,
+          "model": "Razer Orochi V2",
+          "adapterId": "razer-mouse-config",
+          "connection": "receiver",
+          "hardwareVerified": false
+        }
+      ],
+      "runtimeConclusion": "exact-label-candidate-recheck-feature-scope",
+      "driverLeads": [
+        {
+          "url": "https://synapse.razer.com/dashboard/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "de019590a1c54efd34a9bce42e657f7be0fbb8aa456a847137dd521e414c7bd7"
+          ],
+          "priorAcquisitionLinkReferences": 2,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 3,
+        "workKind": "existing-runtime-scope-check",
+        "existingLocalSourceFiles": [
+          "lib/protocols/razer-candidates.ts",
+          "lib/protocols/razer-session.ts",
+          "docs/reverse-engineering/razer-family-controls.md"
+        ],
+        "next": "An exact-label runtime candidate already exists. Check its actual USB/descriptor/firmware and requested feature scope before extending the existing driver; this intake does not request another session."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "Razer Viper Mini",
+      "observations": [
+        {
+          "sourceId": "new-mcu",
+          "url": "https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini",
+          "observedSensor": "PixArt PMW3359",
+          "observedMcu": "NXP LPC11U35FBD48/401"
+        }
+      ],
+      "brand": "Razer",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [
+        {
+          "id": "openmouse-158ab8dac827d4973965",
+          "model": "Viper Mini",
+          "protocol": "razer/viper-mini",
+          "identityKind": "usb-product",
+          "identifiers": [
+            {
+              "vendorId": 5426,
+              "productId": 138,
+              "vendorIdHex": "0x1532",
+              "productIdHex": "0x008a"
+            }
+          ],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/razer/viper-mini-hid.ts#L24"
+        }
+      ],
+      "exactLabelRuntimeCandidates": [
+        {
+          "vendorId": 5426,
+          "productId": 138,
+          "model": "Razer Viper Mini",
+          "adapterId": "razer-mouse-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [
+        {
+          "vendorId": 5426,
+          "productId": 138,
+          "model": "Razer Viper Mini",
+          "adapterId": "razer-mouse-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "runtimeConclusion": "exact-label-candidate-recheck-feature-scope",
+      "driverLeads": [
+        {
+          "url": "https://synapse.razer.com/dashboard/",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "de019590a1c54efd34a9bce42e657f7be0fbb8aa456a847137dd521e414c7bd7"
+          ],
+          "priorAcquisitionLinkReferences": 2,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 3,
+        "workKind": "existing-runtime-scope-check",
+        "existingLocalSourceFiles": [
+          "lib/protocols/razer-candidates.ts",
+          "lib/protocols/razer-session.ts",
+          "docs/reverse-engineering/razer-family-controls.md"
+        ],
+        "next": "An exact-label runtime candidate already exists. Check its actual USB/descriptor/firmware and requested feature scope before extending the existing driver; this intake does not request another session."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    },
+    {
+      "model": "Zaunkoenig M3K",
+      "observations": [
+        {
+          "sourceId": "zaunkoenig",
+          "url": "https://www.eloshapes.com/mouse/compare?p=zaunkoenig-m3k",
+          "observedSensor": "PixArt PAW3399",
+          "observedMcu": "STM32F723VEY6TR"
+        }
+      ],
+      "brand": "Zaunkoenig",
+      "mcuSpecificity": "listed-part-number",
+      "observationConflict": false,
+      "catalogRows": [
+        {
+          "id": "openmouse-82bfdeb4e7183b5329ef",
+          "model": "M3K",
+          "protocol": "zaunkoenig",
+          "identityKind": "usb-product",
+          "identifiers": [
+            {
+              "vendorId": 1155,
+              "productId": 42082,
+              "vendorIdHex": "0x0483",
+              "productIdHex": "0xa462"
+            }
+          ],
+          "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/zaunkoenig/index.ts#L46"
+        }
+      ],
+      "exactLabelRuntimeCandidates": [
+        {
+          "vendorId": 1155,
+          "productId": 42082,
+          "model": "Zaunkoenig M3K",
+          "adapterId": "zaunkoenig-m2k-m3k-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "similarLabelRuntimeLeads": [],
+      "similarLabelsAreVerifiedAliases": false,
+      "catalogUsbRuntimeOverlaps": [
+        {
+          "vendorId": 1155,
+          "productId": 42082,
+          "model": "Zaunkoenig M3K",
+          "adapterId": "zaunkoenig-m2k-m3k-config",
+          "connection": "wired",
+          "hardwareVerified": false
+        }
+      ],
+      "runtimeConclusion": "exact-label-candidate-recheck-feature-scope",
+      "driverLeads": [
+        {
+          "url": "https://zaunkoenig.co/zaunkoenfigurator",
+          "role": "official-driver-or-configurator-lead",
+          "freshlyFetchedInThisIntake": false,
+          "priorBrandSourceEntries": [],
+          "priorAcquiredSourceHashes": [
+            "ca20bc2da6cadc02b2f9d0e1e2ad45d2a6ffb5b3f2875344c129a406784fb188"
+          ],
+          "priorAcquisitionLinkReferences": 0,
+          "supportingSourceArtifacts": [],
+          "modelCoverageConfirmedByThisIntake": false
+        }
+      ],
+      "implementationQueue": {
+        "priority": 3,
+        "workKind": "existing-runtime-scope-check",
+        "existingLocalSourceFiles": [
+          "research/artifacts/official-web-acquisition-20260909.json"
+        ],
+        "next": "An exact-label runtime candidate already exists. Check its actual USB/descriptor/firmware and requested feature scope before extending the existing driver; this intake does not request another session."
+      },
+      "protocolEstablishedFromMcu": false,
+      "hardwareVerified": false
+    }
+  ],
+  "limits": [
+    "EloShapes MCU/sensor values are third-party catalog observations, not vendor firmware evidence.",
+    "An unspecified MCU remains unspecified; it is never filled from another model.",
+    "Shared MCU, sensor, driver host, brand or source USB overlap does not establish a compatible packet protocol.",
+    "Only five selected comparison pages are fetched; this is a representative batch, not the full EloShapes catalog.",
+    "Official driver links retain prior-source provenance; this intake does not download or run drivers."
+  ]
+}

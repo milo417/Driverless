@@ -1,0 +1,20 @@
+{
+  "record": {
+    "sourcePath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/cougar/extracted-airblader/COUGAR_UIX_SYSTEM_AIRBLADER_Setup_v16_FW32_20220314.exe",
+    "sourceSha256": "b63d63b1de553bd9467574fc180227cce140088a35f8a42128719704dfd0f4e9",
+    "offset": 1209348,
+    "bytes": 10752,
+    "sha256": "6221cd4d3a79352a25a62e30c9e745a6facd422671e523571b161146ffd97528",
+    "payloadSha256": "cddb0bbf712c57acc6b8ad2d20514b25331a93fd1b95c1a2155c2f670a5c5cea"
+  },
+  "rps": {
+    "sourcePath": "output/reviews/brand-parallel-20260912/pro/cougar-r01/static/airblader/payload/059-IcGM61.dll",
+    "sourceSha256": "66f167f0c1025b48aafbfb78ab034a7046103a905bad73db8cafd7451b773a2c",
+    "sourceEvidence": "output/reviews/brand-parallel-20260912/pro/cougar-r01/AIRBLADER_NATIVE.txt",
+    "symbol": "_setCurrentRPS@8",
+    "fileOffset": 31360,
+    "va": "0x10008680",
+    "codeHex": "558bec568b750881fefe000000776f8d468083f803771eff24850887001033f6eb13be40000000eb0cbe90000000eb05beb0000000",
+    "qualification": "Independent native instruction bytes from successful static extraction; no HID or Hz mapping"
+  }
+}

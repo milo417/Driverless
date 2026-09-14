@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-09-09T12:51:00Z",
+  "status": "static-native-contract",
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "featureId": "0x2202",
+  "binary": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/LGHUB/lghub_agent.exe",
+    "byteLength": 89707672,
+    "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2",
+    "build": "G HUB 2026.5.939708 / 824196"
+  },
+  "functions": [
+    {
+      "id": "sensor-count",
+      "va": "0x141a035b0",
+      "endVaExclusive": "0x141a036f4",
+      "fileOffset": 27273648,
+      "byteLength": 324,
+      "machineCodeSha256": "bf224b51c3b5cf337e6378964b1f284884b7f954072f7bd6ce31fbd3cdd1bb3a",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-count.asm",
+        "sha256": "5b6b53a28e69270cf28ffb72a50fad98bdd272a82cd981c23434082b05374f5f"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-count.c",
+        "sha256": "d0eb0eaa2a70e31365acf90c9f7f538e56e5ee646c0a034b19f4cba31730f2fe"
+      }
+    },
+    {
+      "id": "sensor-capabilities",
+      "va": "0x141a03700",
+      "endVaExclusive": "0x141a038c1",
+      "fileOffset": 27273984,
+      "byteLength": 449,
+      "machineCodeSha256": "f54858df833fd04887fa670394e1488f2b1ff472a8e6baa9c2a3a13d21ce5f4e",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-capabilities.asm",
+        "sha256": "1f17a9855eb8393b1ee08322731b0b8e9652c82e5ab1f3d033c5e875218c8740"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-capabilities.c",
+        "sha256": "d51db84e39a8bd385616ebe99e3b64e129c56de0b13f9cfebfa0e3fa80891284"
+      }
+    },
+    {
+      "id": "sensor-ranges",
+      "va": "0x141a038d0",
+      "endVaExclusive": "0x141a03bbb",
+      "fileOffset": 27274448,
+      "byteLength": 747,
+      "machineCodeSha256": "9c3d810282795cf25a23e70cec84bb3984452d4a185063d22cf24bb98cad0785",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-ranges.asm",
+        "sha256": "76a59344e77e776f245616b5204bfc9006824e3be7d841020c43fd4ea943a38e"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-ranges.c",
+        "sha256": "f43cf3ff7913a49b28cca3fc2c80133ae6dbc6669dd9d13547a2395b925a284f"
+      }
+    },
+    {
+      "id": "sensor-dpi-list",
+      "va": "0x141a03bc0",
+      "endVaExclusive": "0x141a03dc6",
+      "fileOffset": 27275200,
+      "byteLength": 518,
+      "machineCodeSha256": "751c75a0e494461307b0e213197058c0ab067a1c4521f68a6bec772e47e34001",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-dpi-list.asm",
+        "sha256": "ed87cd80891bb0d4c06126e3c120a0ba5b24584ed57b5d2f6705bf4c77684419"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-dpi-list.c",
+        "sha256": "7d56ab7668fae17d71b8f5fe89053bd2d1ee3d2df484b8d107800d6b59da5dba"
+      }
+    },
+    {
+      "id": "sensor-lod-list",
+      "va": "0x141a03dd0",
+      "endVaExclusive": "0x141a03fc0",
+      "fileOffset": 27275728,
+      "byteLength": 496,
+      "machineCodeSha256": "e8ea33fa59869ba85f72679cd468f69784567ed991db715ae2166fec0e126c26",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-lod-list.asm",
+        "sha256": "27cafd31c39d00b461edbb00f64f4e10645d96a8f36301c236fa79b4d3254af7"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-lod-list.c",
+        "sha256": "8f0e9c83debff68d119fd64af75371df9dee777ad98b5b1deb7e41c890fc2905"
+      }
+    },
+    {
+      "id": "sensor-get",
+      "va": "0x141a03fc0",
+      "endVaExclusive": "0x141a041ba",
+      "fileOffset": 27276224,
+      "byteLength": 506,
+      "machineCodeSha256": "0b2811250979a2328253eed02637b113598284aff0dfe089bc363233688132ce",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-get.asm",
+        "sha256": "4212aa49de4e0c6ca0be054be34057fa7ad10303a29cfcf0cebba804f8687497"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-get.c",
+        "sha256": "ba4f28f87a69cf226fc39d374f6fb22408d4d210c98caad18d79323a8b2be5c0"
+      }
+    },
+    {
+      "id": "sensor-set",
+      "va": "0x141a041c0",
+      "endVaExclusive": "0x141a04385",
+      "fileOffset": 27276736,
+      "byteLength": 453,
+      "machineCodeSha256": "b0cd54b3e9b5d22704b91d4a461a0c06626dc4ec48a7fbd27b8c1e47bfd4badf",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-set.asm",
+        "sha256": "4fc95b6b13dca3f0ea4475f40ae858fb661ed7f2c14074f105ecd9fdf8500c5a"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-sensor-set.c",
+        "sha256": "28469f4e44eaf319094ebca4261d1b4d797e996098e1224426e13de668390f79"
+      }
+    },
+    {
+      "id": "feature-show-status",
+      "va": "0x141a04390",
+      "endVaExclusive": "0x141a0451a",
+      "fileOffset": 27277200,
+      "byteLength": 394,
+      "machineCodeSha256": "75110cf6f814153641b685bded708e8af318a0a92ae9f103f64bfce604ae8b8d",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-show-status.asm",
+        "sha256": "f0e1e987f60997f708dd09f2a0f0ae0c949aeab24af6de28b0a1444ed1e9069c"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-show-status.c",
+        "sha256": "93c99f02b4c5b3b759a936dd538518326682ce013498a4f960f4292c5d82e7a8"
+      }
+    },
+    {
+      "id": "feature-request",
+      "va": "0x141b613b0",
+      "endVaExclusive": "0x141b617d8",
+      "fileOffset": 28706736,
+      "byteLength": 1064,
+      "machineCodeSha256": "092176413bdd7c547500e375382a951349ca9ba37ba9f84ca8240d0faa0870a8",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-request.asm",
+        "sha256": "e68956acc6bbeda2dd811220303026110df2239734690f7ae68ce0712f2b1d47"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-request.c",
+        "sha256": "b27a4944f23702c95f50d305d8765fcd50eedb56e3f1acc57db74512b5aaa18b"
+      }
+    },
+    {
+      "id": "new-apply",
+      "va": "0x141ceb7a0",
+      "endVaExclusive": "0x141ceb835",
+      "fileOffset": 30321568,
+      "byteLength": 149,
+      "machineCodeSha256": "d72654ab539ed1350b2736ece6a2418a668ae6b30bd7af65d065ae0039fc0a80",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-apply.asm",
+        "sha256": "46615e7f1e1279552a9b6d4c9ee8a5d9205fb715f60f2ea44dc5c1f6f4f88fdd"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-apply.c",
+        "sha256": "3eb154c6c788a00bd11956d924edee28d0e9f107ff1b5a43af454d2879d34a91"
+      }
+    },
+    {
+      "id": "new-info",
+      "va": "0x141ce9c60",
+      "endVaExclusive": "0x141cea067",
+      "fileOffset": 30314592,
+      "byteLength": 1031,
+      "machineCodeSha256": "f1d71a07549104c23c50c3adb4a4e7503514857a7559fdf7c88c6832f2c344c4",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-info.asm",
+        "sha256": "909a6d57834fd8b6531441c21dfa108a3db2fa760d19f93fda2015fc04351e76"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-info.c",
+        "sha256": "80953322a84984d9305d1a27960b7195fc8d84340f8beda7211d225ce2af620a"
+      }
+    },
+    {
+      "id": "new-ranges",
+      "va": "0x141ce9360",
+      "endVaExclusive": "0x141ce95fe",
+      "fileOffset": 30312288,
+      "byteLength": 670,
+      "machineCodeSha256": "7dc1ed7986e40432346f53a12e2e9992eb92062f90607315fe9e7ce22e5e96e2",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-ranges.asm",
+        "sha256": "57375a53af1ef0e7fadc552db9375ea4bbdb8670759d5fcba7d280e76b1417be"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-ranges.c",
+        "sha256": "9c3378fe4e4c755a009019aaaa036f7437f091077b1a097e75d6bfb1e985fdd0"
+      }
+    },
+    {
+      "id": "new-set-index",
+      "va": "0x141e23ef0",
+      "endVaExclusive": "0x141e245db",
+      "fileOffset": 31601392,
+      "byteLength": 1771,
+      "machineCodeSha256": "e0413b291e1584a5192e7630792d9b40f3542484cc9975389dc9036cf4e3f490",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-set-index.asm",
+        "sha256": "52bd57a7b58a5ab402949bf9df03d9b3a59452d991f2f2baafcc50a0bc715027"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-new-set-index.c",
+        "sha256": "e2a3f049e203f5652d0badb945016f99b26d4341957edf33da87d47d7ca5b183"
+      }
+    },
+    {
+      "id": "root-getfeature",
+      "va": "0x14185fa40",
+      "endVaExclusive": "0x14185fcf9",
+      "fileOffset": 25554496,
+      "byteLength": 697,
+      "machineCodeSha256": "0fe63eee8b309c9b99e48fef13c750d593355cbb752298b6c8813410d5330e8a",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-root-getfeature.asm",
+        "sha256": "f5c1257f7f7b132cd67a4815959e7578a3eb91c1d9839af7eca2d74114d899bb"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-root-getfeature.c",
+        "sha256": "b6db3fd727f53442a5ebb38dfb4cbdf27c1c5b070747f695ba98c10f29f5e574"
+      }
+    },
+    {
+      "id": "root-response",
+      "va": "0x141862fc0",
+      "endVaExclusive": "0x1418633a1",
+      "fileOffset": 25568192,
+      "byteLength": 993,
+      "machineCodeSha256": "cc6cf5410c6bc268a96212d497ef23f1322d6d5f8d1ecb07b559d0654dec7187",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-root-response.asm",
+        "sha256": "c91c942693e3d18806a7fabdd80c8b10c0c01b7ce037227b7534e862e08f16dd"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-root-response.c",
+        "sha256": "bdf1bdb628ba54e5ad887eddf44a5e1d5658b3f5f5777cb6be009245521dc388"
+      }
+    },
+    {
+      "id": "register",
+      "va": "0x141b60930",
+      "endVaExclusive": "0x141b60ce3",
+      "fileOffset": 28704048,
+      "byteLength": 947,
+      "machineCodeSha256": "48331f0e7645819335cd5996e2c9ffb039a753f3b4496100aa8ff2dc04a2f601",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-register.asm",
+        "sha256": "e85407cff95cd05434957ad74d6a5bc2553a269035e7b64de78883530dd53cd4"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-register.c",
+        "sha256": "bfab32bc8c64ce282935dc9fe4dcf73dc575e272cfcdaf9249f67b1b9048e978"
+      }
+    },
+    {
+      "id": "protocol-name",
+      "va": "0x141b83610",
+      "endVaExclusive": "0x141b8365b",
+      "fileOffset": 28846608,
+      "byteLength": 75,
+      "machineCodeSha256": "c6c14f0920b5337ad56aadcca048c9b6a24006b122969f6cb8cb153cbfe83406",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-protocol-name.asm",
+        "sha256": "282b74bef66db11f9729ba825fd19855392dd42d64cdcea64f13c5d5c109ff02"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-protocol-name.c",
+        "sha256": "81f76d3c658ff4bb665c59e4e1f3533e3165ec9cc0ff3a3ff238d753637914e1"
+      }
+    },
+    {
+      "id": "feature-constructor",
+      "va": "0x141a04f00",
+      "endVaExclusive": "0x141a050a5",
+      "fileOffset": 27280128,
+      "byteLength": 421,
+      "machineCodeSha256": "359350e221e48ec98b30927766a337ad98f3324349c4aa3bfc926ae45924fb73",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-constructor.asm",
+        "sha256": "59effbfc089b63e048db2d078f7dff84725052ad0a5d9df6f4efbdd50949fca5"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-constructor.c",
+        "sha256": "2bb564066fb096efbe5842194db4abd1318d7c45e5794a2ba81a2c8a709ccb1d"
+      }
+    },
+    {
+      "id": "feature-factory",
+      "va": "0x141a04d90",
+      "endVaExclusive": "0x141a04efe",
+      "fileOffset": 27279760,
+      "byteLength": 366,
+      "machineCodeSha256": "e6e8c7fb6a18b0ffde2a9812dc5a0b9f3ac1159a15d28104c89cf700a00f1126",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-factory.asm",
+        "sha256": "1f75f6c4b090b350cc0bbc3468b68800bc6e8422f95b09b4a2df8334604231d7"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-feature-factory.c",
+        "sha256": "8e6e20143ecbcbdc51503170265435df1d52b8787b234fbfa9c975b8a30bb604"
+      }
+    },
+    {
+      "id": "registration-factory",
+      "va": "0x141a05450",
+      "endVaExclusive": "0x141a05500",
+      "fileOffset": 27281488,
+      "byteLength": 176,
+      "machineCodeSha256": "d389f613da6cc5758829dbec5c43aafd58e773f51e77ab5abdf7814ba86f5c29",
+      "asm": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-registration-factory.asm",
+        "sha256": "b7819c9841880202645a28ed1bd859b51581ce9576e95c740fa71966340a577c"
+      },
+      "c": {
+        "path": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/dpi-registration-factory.c",
+        "sha256": "a1066cd196ce6bd61fbed3ce8309c298de136b6ec816aa315e3ef2a964e3d598"
+      }
+    }
+  ],
+  "sourceSpans": [
+    {
+      "id": "ui-lod-options",
+      "source": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked-asar/app.min.js",
+      "sourceSha256": "c8166820472cc608058b6b6d1425719fd436114f3b3126f4ead9259a87fb746e",
+      "byteOffset": 4278820,
+      "byteLength": 600,
+      "sha256": "8ab6d2d82cc2472e3b81751cb0535b6573ce7d5ebfa76652204168fca6e14f40",
+      "artifact": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/2202-span-ui-lod-options.txt"
+    },
+    {
+      "id": "lod-english-labels",
+      "source": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/data/strings/common/en-US.yaml",
+      "sourceSha256": "53a534722f3230c7d831229f6bcc8b53582c0bc52a0383a7a1991402b8aef89e",
+      "byteOffset": 338207,
+      "byteLength": 145,
+      "sha256": "88d799314f33b697a3c1ad7fbee50f526d2d967a07d60ebaf102de28d81119f8",
+      "artifact": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/2202-span-lod-english-labels.txt"
+    },
+    {
+      "id": "lod-chinese-labels",
+      "source": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/data/strings/common/zh-CN.yaml",
+      "sourceSha256": "3002db02b54244ca253049c79c98e7d6960dae464ed2f014d5658d03684cfcfc",
+      "byteOffset": 329018,
+      "byteLength": 141,
+      "sha256": "5e9a5fae322fe41426930127cb9a4a8b7c5c444ecec3ce924ffa2cf4cc4a37f0",
+      "artifact": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/2202-span-lod-chinese-labels.txt"
+    }
+  ],
+  "protobufDescriptor": {
+    "sourceSha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2",
+    "fileOffset": 58792608,
+    "byteLength": 4593,
+    "sha256": "5b306503b2703aa21d4b68f2c3da0e99d5537c412647c2ca346f67920ff00309"
+  },
+  "contract": {
+    "discovery": {
+      "rootFunction": 0,
+      "request": [
+        34,
+        2
+      ],
+      "replyFields": {
+        "featureIndex": 0,
+        "typeFlags": 1,
+        "featureVersion": 2
+      },
+      "flags": {
+        "profile": 16,
+        "engineering": 32,
+        "hidden": 64,
+        "obsolete": 128
+      },
+      "registration": {
+        "va": "0x1407657f0",
+        "featureId": 8706,
+        "factoryVa": "0x141a05450",
+        "protocolEnum": 3,
+        "protocolName": "HID++ 2.0",
+        "machineCodeSha256": "84cfc3a95113890de4a379c58c4db92dfe224c187748ea67e4c25c41f9fd33ea"
+      },
+      "versionPolicy": "Observed native 2202 Fn0\u20137 wrappers do not branch on feature version. Registration 3 is HID++ 2.0 protocol enum, NOT feature version 3. Read/report Root version without inventing a whitelist; device JSON dpiVersion=2 is an application capability, not the Root feature-version byte."
+    },
+    "functions": [
+      {
+        "fn": 0,
+        "name": "GetSensorCount",
+        "request": [],
+        "response": {
+          "minimumBytes": 1,
+          "countOffset": 0
+        }
+      },
+      {
+        "fn": 1,
+        "name": "GetSensorCapabilities",
+        "request": [
+          "sensor"
+        ],
+        "response": {
+          "minimumBytes": 3,
+          "echo": [
+            "sensor"
+          ],
+          "lodOptionCountOffset": 1,
+          "flagsOffset": 2,
+          "bits": {
+            "0": "supports independent Y / asymmetric DPI",
+            "1": "supports LOD",
+            "2": "supports tuning",
+            "3": "decoded native boolean; semantics unresolved"
+          }
+        }
+      },
+      {
+        "fn": 2,
+        "name": "GetSensorDpiRanges",
+        "request": [
+          "sensor",
+          "axis",
+          "page"
+        ],
+        "response": {
+          "echo": [
+            "sensor",
+            "axis",
+            "page"
+          ],
+          "streamOffset": 3,
+          "encoding": "BE16 stream continuous across pages; 0000 terminates; words with high byte exactly E0 carry an 8-bit step; remaining words are DPI values; steps link consecutive DPI bounds"
+        },
+        "axes": {
+          "0": "X",
+          "1": "Y"
+        },
+        "pageStart": 0,
+        "nativePageCounterBits": 8,
+        "nativeResponseLengthCheck": "Native rejects lengths below 6 only when odd; do not copy this weak check. Require at least three echo bytes and nonempty stream, bounded pages, complete terminator."
+      },
+      {
+        "fn": 3,
+        "name": "GetSensorDpiList",
+        "request": [
+          "sensor",
+          "axis"
+        ],
+        "response": {
+          "echo": [
+            "sensor",
+            "axis"
+          ],
+          "streamOffset": 2,
+          "encoding": "BE16 values until 0000"
+        }
+      },
+      {
+        "fn": 4,
+        "name": "GetSensorLodList",
+        "request": [
+          "sensor"
+        ],
+        "response": {
+          "echo": [
+            "sensor"
+          ],
+          "optionsOffset": 1,
+          "optionCount": "Fn1.response[1]",
+          "nativeAllowedRaw": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "userWritableLabels": {
+            "1": "Low",
+            "2": "Medium",
+            "3": "High"
+          },
+          "rawZero": "no user label; preserve/report as raw unknown/unset, not Low"
+        }
+      },
+      {
+        "fn": 5,
+        "name": "GetSensorDpiParameters",
+        "request": [
+          "sensor"
+        ],
+        "response": {
+          "minimumBytes": 10,
+          "echo": [
+            "sensor"
+          ],
+          "fields": [
+            {
+              "name": "currentX",
+              "offset": 1,
+              "type": "BE16"
+            },
+            {
+              "name": "defaultX",
+              "offset": 3,
+              "type": "BE16"
+            },
+            {
+              "name": "currentY",
+              "offset": 5,
+              "type": "BE16"
+            },
+            {
+              "name": "defaultY",
+              "offset": 7,
+              "type": "BE16"
+            },
+            {
+              "name": "rawLod",
+              "offset": 9,
+              "type": "uint8"
+            }
+          ]
+        },
+        "zeroDpiMeaning": "Native copies raw current/default words. This trace does not prove whether sending 0000 preserves a default mode. Fail closed for enabled axes at raw zero until semantics confirmed; do not replace raw zero with default on write."
+      },
+      {
+        "fn": 6,
+        "name": "SetSensorDpiParameters",
+        "request": [
+          "sensor",
+          "X_hi",
+          "X_lo",
+          "Y_hi",
+          "Y_lo",
+          "LOD"
+        ],
+        "capabilityPolicy": "Query Fn1; if independentY=false force Y=0000; if supportsLOD=false force LOD=00. Otherwise pass supplied fields. X/Y are BE16. No defaults are sent.",
+        "response": {
+          "minimumBytesRecommended": 1,
+          "echo": [
+            "sensor"
+          ],
+          "nativeValidation": "only checks response[0] equals sensor; no dedicated full-group readback"
+        },
+        "transport": "6 payload bytes cause common Request to promote report 0x10 to 0x11",
+        "nativeWritesHardwareMode": false,
+        "readbackRecommended": "After ACK issue Fn5 and compare all current supported fields plus defaultX/defaultY; reject mismatches."
+      },
+      {
+        "fn": 7,
+        "name": "ShowDpiStatus",
+        "role": "Called by high-level apply after Fn6; indicator/status operation; not required to change DPI and not proof of persistence."
+      }
+    ],
+    "uiToNative": "UI selected raw lod is copied into Dpi.AdvancedEntry.lod (uint32 field6), config flow _setDpiIndex creates Dpi.State.lod (uint32 field6), Feature2202ExtendedAdjustableDPI::apply 141ceb7a0 packs State+0x20 X, +0x24 Y, +0x2c LOD into devio SET struct sensor+0, X+2,Y+4,LOD+6. devio 141a041c0 writes exactly six request bytes with capability masking.",
+    "scope": "Ordinary volatile standard feature operation only. No profile writes, mode switch, receiver slots, transports inferred from FF, hardware test, or persistence claim.",
+    "recommendedRuntimeChecks": [
+      "Use the existing resolved device index and dynamic Root feature index, not a fixed index or FF transport inference.",
+      "Require successful sensor count and choose sensor zero only when count is nonzero; do not assume count=1.",
+      "Validate sensor/axis/page echoes; cap page count and stream expansion; require complete terminator and valid nonzero steps.",
+      "Read actual independent X and Y ranges; no reuse of X range for Y.",
+      "Before a grouped mutation read Fn1 and Fn5; preserve all other supported raw fields and defaults, reject unresolved zero on enabled axes.",
+      "For LOD, intersect Fn4 actual options with official labeled values 1/2/3; never offer raw0 as Low.",
+      "Check Fn6 sensor ACK then Fn5 full group and unchanged defaults; any failure stops without mode/profile fallback."
+    ]
+  }
+}

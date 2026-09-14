@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "studyDate": "2026-09-09",
+  "method": "static download, archive extraction, managed IL disassembly, ASAR parsing, JavaScript beautification, INF and PE string inspection; no vendor binary executed or installed",
+  "packages": [
+    {
+      "id": "logitech-ghub-bootstrapper",
+      "vendor": "Logitech",
+      "name": "G HUB Windows installer",
+      "version": {
+        "file": "2026.4.9028",
+        "product": "2026.4.919028"
+      },
+      "sourceUrl": "https://download01.logi.com/web/ftp/pub/techsupport/gaming/lghub_installer.exe",
+      "officialPage": "https://www.logitechg.com/en-us/software/ghub",
+      "staticStatus": "bootstrapper-only; device-specific HID++ modules absent",
+      "path": "packages/logitech-ghub.exe",
+      "bytes": 70346392,
+      "sha256": "4b2f9903b27c8434afcd52fe65845632fcae47cc50432fb6b3b1637144e811e1"
+    },
+    {
+      "id": "razer-synapse4-bootstrapper",
+      "vendor": "Razer",
+      "name": "Razer Synapse 4 installer",
+      "version": "2.6.0.890",
+      "sourceUrl": "https://dl.razerzone.com/drivers/Synapse4/RazerSynapseInstaller.exe",
+      "officialShortLink": "https://rzr.to/synapse-4-pc-download",
+      "staticStatus": "managed bootstrapper extracted; production discovery/manifest flow recovered",
+      "path": "packages/razer-synapse-4-installer.exe",
+      "bytes": 14923464,
+      "sha256": "e4eabf1a0cf030b773a1a14ed22f4cb337c5f85638863260215b6315d83eb570"
+    },
+    {
+      "id": "razer-app-engine",
+      "vendor": "Razer",
+      "name": "Razer App Engine",
+      "version": "4.0.821",
+      "displayVersion": "20260908",
+      "sourceUrl": "https://manifest-assets.razersynapse.com/1788162025s0iuxasSRazerAppEngineSetup-v4.0.821.exe",
+      "manifestMd5": "bec1cdf16abd7044af03f8215a2d917e",
+      "manifestMd5Verified": true,
+      "staticStatus": "Electron host extracted; ASAR unpacked and integrity-verified; HID native boundary and Protocol 25 shared code recovered",
+      "path": "packages/razer-app-engine-4.0.821.exe",
+      "bytes": 218643392,
+      "sha256": "8b397e77c507d15663bf80fe71d392b0ead0f239ee8da18e52b1de8089e731c6",
+      "actualMd5": "bec1cdf16abd7044af03f8215a2d917e"
+    },
+    {
+      "id": "razer-synapse4-web",
+      "vendor": "Razer",
+      "name": "Razer Synapse web module",
+      "version": "4.0.821",
+      "sourceUrl": "https://manifest-assets.razersynapse.com/1788162159GhCWAvc3RazerSynapse4-Web-v4.0.821.exe",
+      "manifestMd5": "704d805c102c81f0474d37d3ff77a03a",
+      "manifestMd5Verified": true,
+      "staticStatus": "NSIS wrapper extracted",
+      "path": "packages/razer-synapse-4.0.821-web.exe",
+      "bytes": 3250784,
+      "sha256": "22b3aec83a68fb813ddecceafa9fd3c639b7711877cd277dfe64b7a37474bf80",
+      "actualMd5": "704d805c102c81f0474d37d3ff77a03a"
+    },
+    {
+      "id": "razer-filter-pid00be",
+      "vendor": "Razer",
+      "name": "NormalDriver_PID00beDrv",
+      "version": {
+        "manifest": "24.0.0.0",
+        "urlLabel": "24.0.0.50",
+        "inf": "10.0.15063.0",
+        "infDate": "2025-01-06"
+      },
+      "sourceUrl": "https://app-assets.razer.com/files/synapse/devices/190/1.0.0.0/PID00beDrv_v24.0.0.50_Beta_r20231106.exe",
+      "manifestSha256": "385FE8F960DACB9031AF1C707A27F95871A51C72F29740B3730D10EDC54AA1D2",
+      "manifestSha256Verified": true,
+      "linkedByProductAppId": 229,
+      "staticStatus": "x64 kernel filter package extracted; seven INF roles and physical PIDs inspected",
+      "path": "packages/razer-viper-v4-pro-filter-driver-pid00be.exe",
+      "bytes": 1114424,
+      "sha256": "385fe8f960dacb9031af1c707a27f95871a51c72f29740b3730d10edc54aa1d2"
+    }
+  ],
+  "razerManifest": {
+    "discoveryUrl": "https://discovery3.razerapi.com/api/v1/endpoints",
+    "productionHash": "jJyZP99M",
+    "manifestUrl": "https://manifest3.razerapi.com/api/v1/releases/jJyZP99M/tags/prod/products?os=WINDOWS&osver=11&arch=64&mfr=Generic-MFR&model=Generic-MDL0&sku=Generic-SKU&l=en-US",
+    "path": "extracted/razer-product-manifest.json",
+    "bytes": 35029,
+    "sha256": "2134820bee2b5291af81b665b3bc1b3da7cdba20225be670b90f73d0301aa0a5"
+  },
+  "razerProducts": [
+    {
+      "name": "Viper V4 Pro",
+      "appProductId": 229,
+      "appDongleId": 230,
+      "vendorIdDecimal": 5426,
+      "claimInterface": 3,
+      "dpi": {
+        "min": 100,
+        "max": 50000,
+        "step": 50,
+        "defaults": [
+          400,
+          800,
+          1600,
+          3200,
+          6400
+        ]
+      },
+      "pollingHz": [
+        125,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "obmSlots": 1,
+      "firmware": "1.2.1.0",
+      "productRoutes": {
+        "middleware": "https://apps.razer.com/synapse/products/229/mw/",
+        "ui": "https://apps.razer.com/synapse/products/229/ui/"
+      },
+      "filterManifestResource": "NormalDriver_PID00beDrv"
+    },
+    {
+      "name": "DeathAdder V4 Pro",
+      "appProductId": 190,
+      "appDongleId": 191,
+      "vendorIdDecimal": 5426,
+      "claimInterface": 0,
+      "dpi": {
+        "min": 100,
+        "max": 45000,
+        "step": 50,
+        "defaults": [
+          400,
+          800,
+          1600,
+          3200,
+          6400
+        ]
+      },
+      "pollingHz": [
+        125,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "obmSlots": 1,
+      "firmware": "1.20.0.0",
+      "productRoutes": {
+        "middleware": "https://apps.razer.com/synapse/products/190/mw/",
+        "ui": "https://apps.razer.com/synapse/products/190/ui/"
+      },
+      "filterManifestResource": "NormalDriver_PID00c0Drv"
+    }
+  ],
+  "unavailableCurrentResources": [
+    {
+      "name": "NormalDriver_PID00c0Drv",
+      "linkedByProductAppId": 190,
+      "version": "23.0.0.50",
+      "bytes": 1113592,
+      "sha256": "916E0BB09FCE0DF1B21A99153A89CD68731AC34CDEF931C2A6621A1C2DE8CB35",
+      "url": "https://app-assets.razer.com/files/synapse/devices/190/1.0.0.0/PID00c0Drv_v23.0.0.50_Beta_r20231106.exe",
+      "result": "HTTP 403 AccessDenied from official CDN; not downloaded"
+    }
+  ],
+  "protocol25": {
+    "bodyBytes": 90,
+    "nativeReportBytes": 91,
+    "reportIdDefault": 0,
+    "checksum": "XOR bytes 2..87 stored at byte 88",
+    "requestOffsets": {
+      "status": 0,
+      "transactionId": 1,
+      "reserved": [
+        2,
+        3,
+        4
+      ],
+      "payloadLength": 5,
+      "commandClass": 6,
+      "commandId": 7,
+      "payloadStart": 8,
+      "checksum": 88,
+      "reservedTail": 89
+    },
+    "status": {
+      "0": "new command",
+      "1": "busy",
+      "2": "success",
+      "3": "failed",
+      "4": "timeout",
+      "5": "command not supported"
+    },
+    "transport": {
+      "electronOut": [
+        "hid.sendFeatureReportMutex",
+        "hid.sendFeatureReport"
+      ],
+      "electronIn": "hid.getFeatureReport",
+      "webUsbOut": {
+        "requestType": "class",
+        "recipient": "interface",
+        "request": 9,
+        "value": 768
+      },
+      "webUsbIn": {
+        "requestType": "class",
+        "recipient": "interface",
+        "request": 1,
+        "value": 768
+      }
+    }
+  },
+  "bundleFiles": [
+    {
+      "productAppId": 229,
+      "path": "product-bundles/229/manifest.json",
+      "bytes": 2342,
+      "sha256": "6ac4442b4b7be9416a39936b2af02e63d32efd033308351982b4cebc70649680"
+    },
+    {
+      "productAppId": 229,
+      "path": "product-bundles/229/middleware.beautified.js",
+      "bytes": 225933,
+      "sha256": "4de4981089b2a423c3f727ea69c01bd2ed45de5f0ceb2bc2c2efedeaf0bd5ed1"
+    },
+    {
+      "productAppId": 190,
+      "path": "product-bundles/190/manifest.json",
+      "bytes": 2402,
+      "sha256": "3eb7e35bc88d21e1ab70a3c0c6881687de677b484c831391e7e543ddadcbfe33"
+    },
+    {
+      "productAppId": 190,
+      "path": "product-bundles/190/middleware.beautified.js",
+      "bytes": 223420,
+      "sha256": "60bb2a27f407a7f19316377160a8bdd37181eab84bae3d6ec1ef5287c43db61b"
+    }
+  ],
+  "asar": {
+    "entries": 9951,
+    "unpackedBytes": 90186497,
+    "integrityEntriesVerified": 9951,
+    "integrityFailures": 0,
+    "path": "extracted/razer-app-engine-4.0.821/app-asar"
+  },
+  "filterDriver": {
+    "physicalVendorIdHex": "1532",
+    "physicalProductIdsHex": [
+      "00BE",
+      "00BF"
+    ],
+    "service": "RzDev_00be",
+    "startType": "SERVICE_DEMAND_START",
+    "sysSha256": "95d92dd4eb4949e42c23d9fe49a46b5db40be9fbe7646d4feaa6be0cf5bd5565",
+    "manifestInconsistency": "Live Viper app product 229 manifest links PID00BE package whose mouse/DKM INFs label it Razer DeathAdder V4 Pro. No physical-product-name conclusion is made for Viper."
+  },
+  "reports": [
+    "reports/README.md",
+    "reports/razer-protocol25-core.md",
+    "reports/razer-protocol25-framing-229.txt",
+    "reports/razer-protocol25-class-229.txt",
+    "reports/razer-device-common-commands-229.txt",
+    "reports/razer-filter-driver-pid00be.md"
+  ],
+  "verification": {
+    "verifiedAt": "2026-09-09",
+    "reviewer": "Codex independent local checksum verification",
+    "verifiedPackages": 5,
+    "vendorCodeExecuted": false,
+    "fableNativeReview": "not-run; initial request rejected with API 429"
+  },
+  "localRoot": ".mouselab-local/native-drivers-20260909",
+  "followups": [
+    {
+      "id": "ghub-native-core-20260909",
+      "version": "2026.5.939708",
+      "build": "824196",
+      "depots": 8,
+      "extractedFiles": 865,
+      "report": "docs/reverse-engineering/ghub-followup-20260909.md",
+      "independentVerification": "research/artifacts/ghub-followup-verification-20260909.json",
+      "localRoot": ".mouselab-local/native-drivers-20260909/ghub-followup",
+      "runtimePromoted": false
+    }
+  ]
+}

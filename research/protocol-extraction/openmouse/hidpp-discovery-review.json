@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-hidpp-discovery-review",
+  "reviewedAt": "2026-09-08T07:00:43.215769+00:00",
+  "scope": "Source-only review. No device access, browser access, runtime edit, or upstream code execution by this reviewer.",
+  "sources": {
+    "solaar-base": {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py",
+      "license": "GPL-2.0-or-later",
+      "bytes": 35511,
+      "sha256": "5ec07b957cf30da652bac241fa881f253cac0d6c79692a4a5a0db42325f7c809"
+    },
+    "solaar-udev": {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/hidapi/udev_impl.py",
+      "license": "GPL-2.0-or-later",
+      "bytes": 17106,
+      "sha256": "c2afc51607fcf2a5b85c7a16271e30d4d46eba70593ed0f6e0af325c36faf3c9"
+    },
+    "solaar-descriptors": {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/descriptors.py",
+      "license": "GPL-2.0-or-later",
+      "bytes": 18322,
+      "sha256": "6bcf316523a0da46240aa6d2be498d8a488f4b6ca793a3979c3308c6aeaa5b6e"
+    },
+    "solaar-settings": {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py",
+      "license": "GPL-2.0-or-later",
+      "bytes": 206696,
+      "sha256": "f1e362d5e5a704b5a7edfa5b0ece0b6a07322db5da9b468d0d86a751a1cdf46a"
+    },
+    "openmouse-logitech": {
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/logitech/index.ts",
+      "license": "not-declared",
+      "bytes": 9723,
+      "sha256": "fe7ce976d2330df146056d666b903fe17cf67f399396a2f7004cef31bc798442"
+    },
+    "openmouse-driver": {
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts",
+      "license": "not-declared",
+      "bytes": 142612,
+      "sha256": "b5c9baf0bf190f02ba98e3835db9d1bc4aee667bd38af5e658cc56883ab5bde2"
+    },
+    "openmouse-vendors": {
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/vendors.ts",
+      "license": "not-declared",
+      "bytes": 27085,
+      "sha256": "3b31c18fa0c3f108134bf4df5991fb0de0c66609f86fa1ebe8fcbc929580b618"
+    },
+    "libratbag": {
+      "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c",
+      "license": "MIT",
+      "bytes": 82764,
+      "sha256": "e85d52969160b292bdfdd96fd6c54a4f20bc12e5e3c7af9aaece967d3b17ed55"
+    }
+  },
+  "findings": [
+    {
+      "id": "range-is-fallback",
+      "conclusion": "C07D-C094 is only the legacy fallback when HID++ descriptor parsing was unavailable; descriptor evidence takes precedence in Solaar. It is not the exhaustive set of safely queryable HID++ endpoints.",
+      "evidence": [
+        {
+          "source": "solaar-base",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L188",
+          "line": 188,
+          "endLine": 205,
+          "byteOffset": 5911,
+          "byteLength": 766,
+          "rangeSha256": "909598d0294e34cb55b399e0a608631ded60fd5057e59151666ec453c17e356f"
+        },
+        {
+          "source": "solaar-base",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L219",
+          "line": 219,
+          "endLine": 236,
+          "byteOffset": 7106,
+          "byteLength": 842,
+          "rangeSha256": "804240ae1b4d03e401a1c02495c93e66f4a6ea8c3ae30813f084490aafe7c3e5"
+        },
+        {
+          "source": "solaar-udev",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/hidapi/udev_impl.py#L101",
+          "line": 101,
+          "endLine": 128,
+          "byteOffset": 2933,
+          "byteLength": 1792,
+          "rangeSha256": "c8041604a20b80a2c44caf7a7377cb36e4973003831ec390b55a1c64423f20ed"
+        }
+      ]
+    },
+    {
+      "id": "keyboard-range-overstatement",
+      "conclusion": "C32B-C344 is not exclusively keyboards: C332 is a G502 Proteus Spectrum mouse; C339 is a keyboard. Do not mislabel the whole omitted interval.",
+      "evidence": [
+        {
+          "source": "solaar-descriptors",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/descriptors.py#L429",
+          "line": 429,
+          "endLine": 430,
+          "byteOffset": 16493,
+          "byteLength": 197,
+          "rangeSha256": "c04e212566f90895f26c6e1d328af7ef94ef628e224f59a6d0ab7361421de31d"
+        }
+      ]
+    },
+    {
+      "id": "wired-source-candidates",
+      "conclusion": "OpenMouse declares C095/C098/C099 as G502 X generation direct USB endpoints. Admission alone does not provide DPI because newer devices often expose extended 2202 instead of 2201.",
+      "evidence": [
+        {
+          "source": "openmouse-logitech",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/logitech/index.ts#L45",
+          "line": 45,
+          "endLine": 89,
+          "byteOffset": 1883,
+          "byteLength": 1543,
+          "rangeSha256": "29f92546ec2afd9016078092d9994e062526d2fa58db6632abd4d9ef0da00165"
+        },
+        {
+          "source": "openmouse-driver",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L2697",
+          "line": 2697,
+          "endLine": 2705,
+          "byteOffset": 118727,
+          "byteLength": 536,
+          "rangeSha256": "1560d4273432a288cf0dd08a8fc1db08ca9ba1f45c5682767d217b9bb9d5c4e6"
+        }
+      ]
+    },
+    {
+      "id": "known-receiver-and-bt-exclusions",
+      "conclusion": "Exclude receiver PID class C500-C5FF and known receiver-addressed C0A8; reject explicit FF43 Bluetooth collections and documented B012-B0FF/B317-B3FF identities. These exclusions do not establish that every remaining unknown endpoint is physically USB/wired.",
+      "evidence": [
+        {
+          "source": "solaar-base",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L229",
+          "line": 229,
+          "endLine": 234,
+          "byteOffset": 7558,
+          "byteLength": 373,
+          "rangeSha256": "2d81fa67465e1d73f01928c662afce2f6ce6c48721d43669151e44d80701a2bf"
+        },
+        {
+          "source": "solaar-base",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L247",
+          "line": 247,
+          "endLine": 264,
+          "byteOffset": 8308,
+          "byteLength": 738,
+          "rangeSha256": "f754eedfed0b40a2268a6cdf228b50e59961793e5a9a43a7646f1c325a862ff2"
+        },
+        {
+          "source": "openmouse-vendors",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/vendors.ts#L330",
+          "line": 330,
+          "endLine": 340,
+          "byteOffset": 16313,
+          "byteLength": 421,
+          "rangeSha256": "8dce4acabe6104f47384b51df4d41a0407e7bb19be7b36a4b1ba0ee4ab99dfec"
+        },
+        {
+          "source": "openmouse-logitech",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/logitech/index.ts#L22",
+          "line": 22,
+          "endLine": 33,
+          "byteOffset": 726,
+          "byteLength": 610,
+          "rangeSha256": "db0ac6d20ff65a5c3123fce77c4cbd4549c8814fc51c8fff869cc218605c4988"
+        }
+      ]
+    },
+    {
+      "id": "root-does-not-prove-mouse-or-transport",
+      "conclusion": "Root echo and FF address prove a correlated HID++ response, not physical transport or mouse identity. OpenMouse documents FF admin endpoint with no sensor and scans other indices; this proposal deliberately does not scan receiver slots.",
+      "evidence": [
+        {
+          "source": "solaar-base",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L818",
+          "line": 818,
+          "endLine": 835,
+          "byteOffset": 30937,
+          "byteLength": 1036,
+          "rangeSha256": "877efde5ff32b14537bf9d26125635ae310320674920e45ef76748e7e0bd2dea"
+        },
+        {
+          "source": "openmouse-driver",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L538",
+          "line": 538,
+          "endLine": 554,
+          "byteOffset": 17674,
+          "byteLength": 1250,
+          "rangeSha256": "7fe6bd1d0b941e659662bbd1da21b8c9a4f1663f19141878c8d913840bb18f8d"
+        },
+        {
+          "source": "openmouse-driver",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L600",
+          "line": 600,
+          "endLine": 610,
+          "byteOffset": 20725,
+          "byteLength": 551,
+          "rangeSha256": "6353746b364ac18fbfa15d0293734e5d414dd3221d99d83e642ab70d0065694f"
+        },
+        {
+          "source": "openmouse-driver",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L675",
+          "line": 675,
+          "endLine": 690,
+          "byteOffset": 24002,
+          "byteLength": 1080,
+          "rangeSha256": "e47c6eaead793b9f1b000aa4a479a37b0a49aaa879492813a05388f0e60d29db"
+        }
+      ]
+    },
+    {
+      "id": "require-dpi-not-rate-only",
+      "conclusion": "Unknown endpoint must expose the implemented 2201 sensor feature and validate count/limits/current before being treated as DPI-capable. 8060 alone is insufficient: Solaar ReportRate explicitly references a G915 TKL keyboard.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L592",
+          "line": 592,
+          "endLine": 621,
+          "byteOffset": 25263,
+          "byteLength": 1262,
+          "rangeSha256": "770bb586a0ed6589de3d2ebe1f49875ec1d2a5b56bb470d4b3b296ef4b722728"
+        },
+        {
+          "source": "openmouse-driver",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L675",
+          "line": 675,
+          "endLine": 690,
+          "byteOffset": 24002,
+          "byteLength": 1080,
+          "rangeSha256": "e47c6eaead793b9f1b000aa4a479a37b0a49aaa879492813a05388f0e60d29db"
+        }
+      ]
+    },
+    {
+      "id": "standard-dpi-setter",
+      "conclusion": "2201 defines read20/write30, sensor prefix00 and BE16 DPI. This is a feature-negotiated standard operation, not a private model-specific write. No source prohibition was found solely because physical transport is unknown; do not change onboard host mode or promise persistence.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1061",
+          "line": 1061,
+          "endLine": 1084,
+          "byteOffset": 45201,
+          "byteLength": 1268,
+          "rangeSha256": "4a6167475afc4a60f0c6ad66d6b34cf3f5b6798ccb24f4aba9374725bfefb180"
+        },
+        {
+          "source": "libratbag",
+          "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c#L1494",
+          "line": 1494,
+          "endLine": 1500,
+          "byteOffset": 40033,
+          "byteLength": 362,
+          "rangeSha256": "e3e1a4bb8d711f5a777c87adde75d067408463302861e950bdfe14bc9ccfba7c"
+        },
+        {
+          "source": "libratbag",
+          "url": "https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c#L1652",
+          "line": 1652,
+          "endLine": 1687,
+          "byteOffset": 43863,
+          "byteLength": 964,
+          "rangeSha256": "edeace08770a5c4853c5a8fb4e27c5729274f8ae5bcad6c140d4d1b2fed5aba3"
+        },
+        {
+          "source": "openmouse-driver",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3132",
+          "line": 3132,
+          "endLine": 3151,
+          "byteOffset": 137248,
+          "byteLength": 1237,
+          "rangeSha256": "d7c18cd54ee1bd7ee00cd690a42ee15915e637247cae6a48058e631a8042cc6e"
+        }
+      ]
+    },
+    {
+      "id": "zero-current-default-sentinel",
+      "conclusion": "For 2201 current=0, Solaar validates the returned default as effective DPI. The pre-change Driverless codec rejected this valid source-defined representation; a local no-hardware probe reproduced it.",
+      "probe": {
+        "input": [
+          0,
+          0,
+          0,
+          3,
+          32
+        ],
+        "limits": {
+          "min": 400,
+          "max": 1600,
+          "step": 400
+        },
+        "before": "throws DPI readback is outside the reported limits",
+        "effectiveDpi": 800
+      },
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1079",
+          "line": 1079,
+          "endLine": 1084,
+          "byteOffset": 46011,
+          "byteLength": 458,
+          "rangeSha256": "85d6f256b68d637580d87bfcbfa21aed8adff63abf65ab03829f291c51e0b648"
+        }
+      ]
+    },
+    {
+      "id": "dpi-list-completeness",
+      "conclusion": "Solaar can request more list pages until terminator 0000. A single-frame implementation should reject incomplete/unterminated lists rather than present a partial list as complete; pagination is a separate bounded protocol extension.",
+      "evidence": [
+        {
+          "source": "solaar-settings",
+          "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1036",
+          "line": 1036,
+          "endLine": 1058,
+          "byteOffset": 44318,
+          "byteLength": 881,
+          "rangeSha256": "02e5f306c81bf9012e70e789664ecb15ad5022f7ffb1f82ea25d41e9934af468"
+        }
+      ]
+    }
+  ],
+  "acceptedProposal": {
+    "candidate": "046d + valid uint16 PID + unique bidirectional FF00:0002 report11/19B; known receiver/explicit BT exclusions",
+    "unknownConnection": "unknown, never inferred wired",
+    "unknownRequiredHandshake": [
+      "correlated random-mark Root echo",
+      "2201 version0 or1 dynamic feature index",
+      "one sensor",
+      "complete supported DPI limits encoding",
+      "valid effective current/default"
+    ],
+    "unknownRateOnlyAccepted": false,
+    "write": "explicit standard2201 sensor0 setter only after negotiated contract; fresh limits and exact readback; no host-mode or onboard fallback",
+    "receiverSlotsProbed": false,
+    "hardwareVerified": false,
+    "persistenceGuaranteed": false
+  },
+  "implementationReview": {
+    "status": "passed-source-and-unit-test-review",
+    "conclusion": "No blocking issue found in the reviewed implementation against the accepted bounded proposal. Source references describe protocol behavior and do not establish hardware compatibility.",
+    "reviewedFiles": [
+      {
+        "path": "lib/protocols/hidpp-discovery.ts",
+        "sha256": "90f0d9c2d1b31531cc722d6396d5f85a2a0573e17ee231f5313d75bea8ff4252"
+      },
+      {
+        "path": "lib/protocols/hidpp-codec.ts",
+        "sha256": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769"
+      },
+      {
+        "path": "lib/protocols/runtime.ts",
+        "sha256": "ef40bfb1b10fdba409031df3765593aca8fa053c7a1b3e4cc2f4607efe1cb22e"
+      },
+      {
+        "path": "tests/hid-runtime.test.mjs",
+        "sha256": "8c3ee53948d0e955ca069f905efcba9547ba0953794d23bdfba730a2447a201e"
+      },
+      {
+        "path": "docs/reverse-engineering/protocol-discovery.md",
+        "sha256": "65279390a89962f6415119626e878d0e20cf236ccb568879ce72b94d8fd15cc7"
+      }
+    ],
+    "validation": {
+      "command": "node --test tests/hid-runtime.test.mjs",
+      "passed": 46,
+      "failed": 0,
+      "kind": "independent unit test execution"
+    },
+    "hardwareAccess": false,
+    "browserAccess": false,
+    "reviewerRuntimeEdits": false,
+    "remainingLimitations": [
+      "No physical transport inference for unknown endpoints.",
+      "No receiver slot enumeration or onboard host-mode fallback.",
+      "Only complete single-response DPI lists are supported.",
+      "No hardware verification or persistence guarantee."
+    ]
+  }
+}

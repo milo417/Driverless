@@ -1,0 +1,3402 @@
+{
+  "schemaVersion": 1,
+  "brand": "Akko",
+  "interpretation": "Static symbol candidates and literal locations only; names do not prove reachable device operations or supported hardware.",
+  "files": [
+    {
+      "url": "https://driver.akkogear.com/assets/index-CIdI5K2I.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/7c32ad6597d8-index-CIdI5K2I.js",
+      "sha256": "435078387d82004ceef186c6c1b46809f469e93f0692fa5770b90c110c5bd262",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 116327
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 116351
+        },
+        {
+          "name": "SwitchButton",
+          "byteOffset": 286732
+        },
+        {
+          "name": "SwitchButton",
+          "byteOffset": 309257
+        },
+        {
+          "name": "ElButton",
+          "byteOffset": 412105
+        },
+        {
+          "name": "ElButtonGroup",
+          "byteOffset": 413410
+        },
+        {
+          "name": "handleButtonEnter",
+          "byteOffset": 470541
+        },
+        {
+          "name": "handleButtonLeave",
+          "byteOffset": 470561
+        },
+        {
+          "name": "handleButtonEnter",
+          "byteOffset": 471199
+        },
+        {
+          "name": "handleButtonLeave",
+          "byteOffset": 471219
+        },
+        {
+          "name": "checkboxButtonSize",
+          "byteOffset": 481379
+        },
+        {
+          "name": "checkboxButtonSize",
+          "byteOffset": 481573
+        },
+        {
+          "name": "checkboxButtonSize",
+          "byteOffset": 482675
+        },
+        {
+          "name": "ElCheckboxButton",
+          "byteOffset": 484607
+        },
+        {
+          "name": "checkboxButtonSize",
+          "byteOffset": 484732
+        },
+        {
+          "name": "CheckboxButton",
+          "byteOffset": 487647
+        },
+        {
+          "name": "ElRadioButton",
+          "byteOffset": 489903
+        },
+        {
+          "name": "RadioButton",
+          "byteOffset": 492609
+        },
+        {
+          "name": "splitButton",
+          "byteOffset": 664319
+        },
+        {
+          "name": "ElButton",
+          "byteOffset": 665115
+        },
+        {
+          "name": "ElButtonGroup",
+          "byteOffset": 665127
+        },
+        {
+          "name": "handlerMainButtonClick",
+          "byteOffset": 666393
+        },
+        {
+          "name": "splitButton",
+          "byteOffset": 667439
+        },
+        {
+          "name": "splitButton",
+          "byteOffset": 668119
+        },
+        {
+          "name": "splitButton",
+          "byteOffset": 668633
+        },
+        {
+          "name": "handlerMainButtonClick",
+          "byteOffset": 668812
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 764021
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 764046
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 764070
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 764130
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 765023
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 765059
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 765090
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 765125
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 765997
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 766028
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 766052
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 766179
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 766211
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 766236
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 827853
+        },
+        {
+          "name": "ElSliderButton",
+          "byteOffset": 827929
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 828342
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 828435
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 829728
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 829742
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 830394
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 830408
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 830452
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 830466
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 831207
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 831221
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 831380
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 831423
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 831571
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 833971
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 833985
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 835858
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 836570
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1084661
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1084695
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1085364
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1085405
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1085499
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1085536
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1086847
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 1086923
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1087135
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 1087211
+        },
+        {
+          "name": "ElButton",
+          "byteOffset": 1126555
+        },
+        {
+          "name": "roundButton",
+          "byteOffset": 1126972
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 1127267
+        },
+        {
+          "name": "cancelButtonClass",
+          "byteOffset": 1127287
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 1127308
+        },
+        {
+          "name": "confirmButtonClass",
+          "byteOffset": 1127329
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 1127351
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 1127371
+        },
+        {
+          "name": "showCancelButton",
+          "byteOffset": 1127657
+        },
+        {
+          "name": "showConfirmButton",
+          "byteOffset": 1127677
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 1127742
+        },
+        {
+          "name": "cancelButtonLoading",
+          "byteOffset": 1127766
+        },
+        {
+          "name": "confirmButtonLoadingIcon",
+          "byteOffset": 1127789
+        },
+        {
+          "name": "cancelButtonLoadingIcon",
+          "byteOffset": 1127821
+        },
+        {
+          "name": "confirmButtonDisabled",
+          "byteOffset": 1127852
+        },
+        {
+          "name": "confirmButtonClass",
+          "byteOffset": 1128118
+        },
+        {
+          "name": "confirmButtonClasses",
+          "byteOffset": 1129996
+        },
+        {
+          "name": "showCancelButton",
+          "byteOffset": 1133559
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 1133600
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 1133631
+        },
+        {
+          "name": "cancelButtonType",
+          "byteOffset": 1133655
+        },
+        {
+          "name": "cancelButtonLoading",
+          "byteOffset": 1133691
+        },
+        {
+          "name": "cancelButtonLoadingIcon",
+          "byteOffset": 1133728
+        },
+        {
+          "name": "cancelButtonClass",
+          "byteOffset": 1133764
+        },
+        {
+          "name": "roundButton",
+          "byteOffset": 1133792
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 1133975
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 1134146
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 1134178
+        },
+        {
+          "name": "confirmButtonType",
+          "byteOffset": 1134203
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 1134240
+        },
+        {
+          "name": "confirmButtonLoadingIcon",
+          "byteOffset": 1134278
+        },
+        {
+          "name": "confirmButtonClasses",
+          "byteOffset": 1134315
+        },
+        {
+          "name": "roundButton",
+          "byteOffset": 1134346
+        },
+        {
+          "name": "confirmButtonDisabled",
+          "byteOffset": 1134369
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 1134564
+        },
+        {
+          "name": "showConfirmButton",
+          "byteOffset": 1134708
+        },
+        {
+          "name": "showCancelButton",
+          "byteOffset": 1136112
+        },
+        {
+          "name": "showCancelButton",
+          "byteOffset": 1136141
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1195905
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1241384
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1242601
+        },
+        {
+          "name": "AButtonGroup",
+          "byteOffset": 1487240
+        },
+        {
+          "name": "AButton",
+          "byteOffset": 1487914
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1488068
+        },
+        {
+          "name": "ADropdownButton",
+          "byteOffset": 1499571
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 1501138
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 1501151
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 1501199
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 1501213
+        },
+        {
+          "name": "needConfirmButton",
+          "byteOffset": 1575271
+        },
+        {
+          "name": "needConfirmButton",
+          "byteOffset": 1580006
+        },
+        {
+          "name": "needConfirmButton",
+          "byteOffset": 1602641
+        },
+        {
+          "name": "radioButtonBg",
+          "byteOffset": 1608685
+        },
+        {
+          "name": "radioButtonColor",
+          "byteOffset": 1611029
+        },
+        {
+          "name": "radioButtonPaddingHorizontal",
+          "byteOffset": 1611157
+        },
+        {
+          "name": "radioButtonBg",
+          "byteOffset": 1611199
+        },
+        {
+          "name": "radioButtonCheckedBg",
+          "byteOffset": 1611345
+        },
+        {
+          "name": "radioButtonHoverColor",
+          "byteOffset": 1611368
+        },
+        {
+          "name": "radioButtonActiveColor",
+          "byteOffset": 1611392
+        },
+        {
+          "name": "radioDisabledButtonCheckedColor",
+          "byteOffset": 1611489
+        },
+        {
+          "name": "radioDisabledButtonCheckedBg",
+          "byteOffset": 1611523
+        },
+        {
+          "name": "radioButtonFocusShadow",
+          "byteOffset": 1614263
+        },
+        {
+          "name": "radioButtonBg",
+          "byteOffset": 1614407
+        },
+        {
+          "name": "radioButtonCheckedBg",
+          "byteOffset": 1614423
+        },
+        {
+          "name": "radioButtonColor",
+          "byteOffset": 1614446
+        },
+        {
+          "name": "radioButtonHoverColor",
+          "byteOffset": 1614465
+        },
+        {
+          "name": "radioButtonActiveColor",
+          "byteOffset": 1614489
+        },
+        {
+          "name": "radioButtonPaddingHorizontal",
+          "byteOffset": 1614514
+        },
+        {
+          "name": "radioDisabledButtonCheckedBg",
+          "byteOffset": 1614545
+        },
+        {
+          "name": "radioDisabledButtonCheckedColor",
+          "byteOffset": 1614576
+        },
+        {
+          "name": "ARadioButton",
+          "byteOffset": 1617970
+        },
+        {
+          "name": "AddButton",
+          "byteOffset": 1662205
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 1700234
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 1700433
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 1700844
+        },
+        {
+          "name": "skeletonButtonCls",
+          "byteOffset": 1702414
+        },
+        {
+          "name": "ASkeletonButton",
+          "byteOffset": 1704532
+        },
+        {
+          "name": "notificationCloseButtonSize",
+          "byteOffset": 1863291
+        },
+        {
+          "name": "notificationCloseButtonSize",
+          "byteOffset": 1863328
+        },
+        {
+          "name": "notificationCloseButtonSize",
+          "byteOffset": 1864087
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1872920
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1872971
+        },
+        {
+          "name": "autoInsertSpaceInButton",
+          "byteOffset": 1874544
+        },
+        {
+          "name": "AFloatButtonContent",
+          "byteOffset": 1922957
+        },
+        {
+          "name": "floatButtonGroupContext",
+          "byteOffset": 1923399
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 1923543
+        },
+        {
+          "name": "antFloatButtonMoveDownIn",
+          "byteOffset": 1923632
+        },
+        {
+          "name": "antFloatButtonMoveDownOut",
+          "byteOffset": 1923822
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 1924275
+        },
+        {
+          "name": "floatButtonBodyPadding",
+          "byteOffset": 1924350
+        },
+        {
+          "name": "floatButtonInsetInlineEnd",
+          "byteOffset": 1924544
+        },
+        {
+          "name": "floatButtonInsetBlockEnd",
+          "byteOffset": 1924586
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 1925616
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 1925645
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 1925833
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 1925862
+        },
+        {
+          "name": "floatButtonBodyPadding",
+          "byteOffset": 1925940
+        },
+        {
+          "name": "floatButtonIconSize",
+          "byteOffset": 1925965
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 1925987
+        },
+        {
+          "name": "floatButtonInsetInlineEnd",
+          "byteOffset": 1926257
+        },
+        {
+          "name": "floatButtonInsetBlockEnd",
+          "byteOffset": 1926299
+        },
+        {
+          "name": "floatButtonBackgroundColor",
+          "byteOffset": 1927346
+        },
+        {
+          "name": "floatButtonBackgroundColor",
+          "byteOffset": 1927459
+        },
+        {
+          "name": "FloatButton",
+          "byteOffset": 1928179
+        },
+        {
+          "name": "floatButtonBackgroundColor",
+          "byteOffset": 1928371
+        },
+        {
+          "name": "floatButtonColor",
+          "byteOffset": 1928400
+        },
+        {
+          "name": "floatButtonHoverBackgroundColor",
+          "byteOffset": 1928419
+        },
+        {
+          "name": "floatButtonFontSize",
+          "byteOffset": 1928453
+        },
+        {
+          "name": "floatButtonIconSize",
+          "byteOffset": 1928475
+        },
+        {
+          "name": "floatButtonSize",
+          "byteOffset": 1928501
+        },
+        {
+          "name": "floatButtonInsetBlockEnd",
+          "byteOffset": 1928519
+        },
+        {
+          "name": "floatButtonInsetInlineEnd",
+          "byteOffset": 1928546
+        },
+        {
+          "name": "floatButtonBodySize",
+          "byteOffset": 1928574
+        },
+        {
+          "name": "floatButtonBodyPadding",
+          "byteOffset": 1928600
+        },
+        {
+          "name": "AFloatButton",
+          "byteOffset": 1929124
+        },
+        {
+          "name": "AFloatButtonGroup",
+          "byteOffset": 1930082
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 1945895
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 1946935
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 1946957
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 1947263
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 1947398
+        },
+        {
+          "name": "enterButton",
+          "byteOffset": 1947698
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 2036119
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 2036329
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 2036942
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 2044060
+        },
+        {
+          "name": "goButton",
+          "byteOffset": 2048104
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 2087458
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 2087477
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 2088523
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 2088629
+        },
+        {
+          "name": "ActionButton",
+          "byteOffset": 2089876
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 2091072
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 2091088
+        },
+        {
+          "name": "autoFocusButton",
+          "byteOffset": 2091192
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 2091599
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 2091615
+        },
+        {
+          "name": "autoFocusButton",
+          "byteOffset": 2092115
+        },
+        {
+          "name": "autoFocusButton",
+          "byteOffset": 2092143
+        },
+        {
+          "name": "TransButton",
+          "byteOffset": 2103674
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 2112306
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 2112325
+        },
+        {
+          "name": "okButtonProps",
+          "byteOffset": 2113390
+        },
+        {
+          "name": "cancelButtonProps",
+          "byteOffset": 2113406
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 2113772
+        },
+        {
+          "name": "okButton",
+          "byteOffset": 2113787
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 2512648
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 2512678
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 2512920
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 2513075
+        },
+        {
+          "name": "prevButtonProps",
+          "byteOffset": 2513352
+        },
+        {
+          "name": "nextButtonProps",
+          "byteOffset": 2513372
+        },
+        {
+          "name": "DropdownButton",
+          "byteOffset": 2523845
+        },
+        {
+          "name": "FloatButton",
+          "byteOffset": 2523881
+        },
+        {
+          "name": "FloatButtonGroup",
+          "byteOffset": 2523896
+        },
+        {
+          "name": "RadioButton",
+          "byteOffset": 2524406
+        },
+        {
+          "name": "SkeletonButton",
+          "byteOffset": 2524567
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 2620619
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 2620646
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 2625101
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 2625126
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2627050
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2627089
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2627139
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2627179
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2627270
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2627332
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 2628023
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 2628044
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 2628067
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 2632732
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2639009
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2639046
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2639089
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2639129
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2639192
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2639250
+        },
+        {
+          "name": "leftButton",
+          "byteOffset": 2639959
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 2639979
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 2640001
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 2644348
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2651495
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2651549
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2651624
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2651687
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2651812
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 2651910
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 2658711
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+      "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+      "hidCallSites": [
+        {
+          "name": "sendReport",
+          "byteOffset": 87263
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 87799
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 87908
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 88611
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 89396
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 89623
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 90228
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 91129
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 91416
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 91809
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 91971
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 92008
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 92536
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 105279
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 105345
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 136177
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 136439
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 137685
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 138002
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 138223
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 140411
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 140626
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 140676
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 158186
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 159140
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 160998
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 161322
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 161554
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 166064
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 166279
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 166329
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 170215
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 175586
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 439016
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 439696
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 440180
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 440837
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 441219
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 441627
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 447273
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 452798
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 456041
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 456984
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 457511
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 457646
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 457781
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 457999
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 458434
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 458565
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 458975
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 459195
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 459752
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 460139
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 460417
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 460651
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 460752
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 460944
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 461048
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 461120
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 461298
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 461413
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 463758
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 465328
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 466424
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 466475
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 468017
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 469747
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 471268
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 472101
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 485788
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "setProfileName",
+          "byteOffset": 9103
+        },
+        {
+          "name": "setprofileCurrentSectedId",
+          "byteOffset": 9244
+        },
+        {
+          "name": "setProfileName",
+          "byteOffset": 86101
+        },
+        {
+          "name": "setprofileCurrentSectedId",
+          "byteOffset": 86119
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 92602
+        },
+        {
+          "name": "CurrentProfileNumber",
+          "byteOffset": 98684
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 100590
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 100749
+        },
+        {
+          "name": "currentIdProfile",
+          "byteOffset": 100958
+        },
+        {
+          "name": "isRechargePolling",
+          "byteOffset": 102432
+        },
+        {
+          "name": "isRechargePolling",
+          "byteOffset": 103117
+        },
+        {
+          "name": "isRechargePolling",
+          "byteOffset": 103141
+        },
+        {
+          "name": "isRechargePolling",
+          "byteOffset": 103401
+        },
+        {
+          "name": "isRechargePolling",
+          "byteOffset": 103536
+        },
+        {
+          "name": "enableProfileSwitch",
+          "byteOffset": 104562
+        },
+        {
+          "name": "onProfileSwitch",
+          "byteOffset": 104613
+        },
+        {
+          "name": "onProfileSwitch",
+          "byteOffset": 104657
+        },
+        {
+          "name": "setProfileName",
+          "byteOffset": 124724
+        },
+        {
+          "name": "setprofileCurrentSectedId",
+          "byteOffset": 124742
+        },
+        {
+          "name": "currentMacroNumber",
+          "byteOffset": 139293
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 141360
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 145237
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 145648
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 146318
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 146460
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 147556
+        },
+        {
+          "name": "setProfileName",
+          "byteOffset": 147663
+        },
+        {
+          "name": "setprofileCurrentSectedId",
+          "byteOffset": 147681
+        },
+        {
+          "name": "currentMacroNumber",
+          "byteOffset": 162739
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 164281
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 169039
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 214986
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 215326
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 240388
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 240531
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 240599
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 240667
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 240735
+        },
+        {
+          "name": "keyboardMacroOpen",
+          "byteOffset": 241626
+        },
+        {
+          "name": "keyboardMacroClose",
+          "byteOffset": 241646
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 241753
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 241996
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 242951
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246302
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246394
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246503
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246613
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246723
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246836
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 246928
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247037
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247147
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247257
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247442
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247504
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247566
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 247617
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 248538
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 248802
+        },
+        {
+          "name": "containerMacroRef",
+          "byteOffset": 249377
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 249636
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 249737
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 250720
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 250928
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 251177
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 252158
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 252216
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 252327
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 252353
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 252550
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 252576
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 252682
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 252708
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 252977
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 253035
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 253154
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 253180
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 253484
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 253510
+        },
+        {
+          "name": "keyboardMacroOpen",
+          "byteOffset": 253657
+        },
+        {
+          "name": "keyboardMacroOpen",
+          "byteOffset": 253923
+        },
+        {
+          "name": "keyboardMacroRef",
+          "byteOffset": 255348
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 285672
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 295121
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 297691
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 298074
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 318126
+        },
+        {
+          "name": "isDpiAvailableArr",
+          "byteOffset": 318521
+        },
+        {
+          "name": "mouseMacro",
+          "byteOffset": 342349
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 342743
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 342811
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 342879
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 342947
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 343017
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 343085
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 343153
+        },
+        {
+          "name": "mouseMacroOpen",
+          "byteOffset": 344073
+        },
+        {
+          "name": "mouseMacroClose",
+          "byteOffset": 344090
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 344194
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 344575
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 345781
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 349525
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 349617
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 349726
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 349836
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 349946
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 350059
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 350151
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 350260
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 350370
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 350480
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 351714
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 351980
+        },
+        {
+          "name": "containerMacroRef",
+          "byteOffset": 352637
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 352918
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 353021
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 354115
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 354324
+        },
+        {
+          "name": "keyboardMacro",
+          "byteOffset": 354573
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 355590
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 355648
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 355759
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 355785
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 355982
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 356008
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 356145
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 356171
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 356506
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 356564
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 356683
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 356709
+        },
+        {
+          "name": "confirmButtonLoading",
+          "byteOffset": 357023
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 357049
+        },
+        {
+          "name": "mouseMacroOpen",
+          "byteOffset": 357244
+        },
+        {
+          "name": "mouseMacroOpen",
+          "byteOffset": 357507
+        },
+        {
+          "name": "keyboardMacroRef",
+          "byteOffset": 358929
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 360971
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 409438
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 409550
+        },
+        {
+          "name": "isButton",
+          "byteOffset": 409634
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 409833
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 410055
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 410118
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 410166
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 410372
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 410490
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 410593
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 410685
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 410718
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 410739
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 410761
+        },
+        {
+          "name": "isButton",
+          "byteOffset": 411007
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 411126
+        },
+        {
+          "name": "exportProfile",
+          "byteOffset": 411223
+        },
+        {
+          "name": "importProfile",
+          "byteOffset": 411377
+        },
+        {
+          "name": "isButton",
+          "byteOffset": 411510
+        },
+        {
+          "name": "updateProfileData",
+          "byteOffset": 411554
+        },
+        {
+          "name": "saveProfileData",
+          "byteOffset": 411574
+        },
+        {
+          "name": "updateProfileData",
+          "byteOffset": 411729
+        },
+        {
+          "name": "isButton",
+          "byteOffset": 413599
+        },
+        {
+          "name": "createProfile",
+          "byteOffset": 414336
+        },
+        {
+          "name": "createProfile",
+          "byteOffset": 414379
+        },
+        {
+          "name": "createProfile",
+          "byteOffset": 414406
+        },
+        {
+          "name": "progressProfile",
+          "byteOffset": 414547
+        },
+        {
+          "name": "progressProfile",
+          "byteOffset": 414584
+        },
+        {
+          "name": "setProfileName",
+          "byteOffset": 414905
+        },
+        {
+          "name": "setprofileCurrentSectedId",
+          "byteOffset": 414932
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 416458
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 416604
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 417680
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 418026
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 418864
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 419002
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 419048
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 419173
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 419259
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 420774
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 420834
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 420873
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 421699
+        },
+        {
+          "name": "newProfileAll",
+          "byteOffset": 421737
+        },
+        {
+          "name": "IsProfileNameAll",
+          "byteOffset": 421825
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 422119
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 422165
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 422219
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 422239
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 422260
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 422634
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 422682
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 422861
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 422984
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 423097
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 424243
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 424625
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 424936
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 426410
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 426470
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 426509
+        },
+        {
+          "name": "onUpdateProfileData",
+          "byteOffset": 427870
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 429342
+        },
+        {
+          "name": "itemProfileData",
+          "byteOffset": 429448
+        },
+        {
+          "name": "createProfile",
+          "byteOffset": 429682
+        },
+        {
+          "name": "progressProfile",
+          "byteOffset": 430603
+        },
+        {
+          "name": "enableProfileSwitch",
+          "byteOffset": 431600
+        },
+        {
+          "name": "onProfileSwitch",
+          "byteOffset": 431638
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 485388
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 485479
+        },
+        {
+          "name": "isProfileSelect",
+          "byteOffset": 485527
+        },
+        {
+          "name": "myProfilebase",
+          "byteOffset": 485590
+        },
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 497004
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 497061
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 4637
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 4650
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 4750
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 4763
+        },
+        {
+          "field": "productId",
+          "literal": "16",
+          "byteOffset": 4863
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 4876
+        },
+        {
+          "field": "productId",
+          "literal": "17",
+          "byteOffset": 4962
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 4975
+        },
+        {
+          "field": "productId",
+          "literal": "35",
+          "byteOffset": 5061
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5074
+        },
+        {
+          "field": "productId",
+          "literal": "36",
+          "byteOffset": 5160
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5173
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 5259
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5272
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 5372
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5385
+        },
+        {
+          "field": "productId",
+          "literal": "16",
+          "byteOffset": 5485
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5498
+        },
+        {
+          "field": "productId",
+          "literal": "17",
+          "byteOffset": 5584
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5597
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 5683
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5696
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 5810
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5823
+        },
+        {
+          "field": "productId",
+          "literal": "11",
+          "byteOffset": 5923
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 5936
+        },
+        {
+          "field": "productId",
+          "literal": "12",
+          "byteOffset": 6022
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6035
+        },
+        {
+          "field": "productId",
+          "literal": "11",
+          "byteOffset": 6121
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6134
+        },
+        {
+          "field": "productId",
+          "literal": "12",
+          "byteOffset": 6220
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6233
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 6319
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6332
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 6432
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6445
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 6545
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6558
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 6658
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6671
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 6771
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6784
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 6884
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 6897
+        },
+        {
+          "field": "productId",
+          "literal": "11",
+          "byteOffset": 6997
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7010
+        },
+        {
+          "field": "productId",
+          "literal": "12",
+          "byteOffset": 7096
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7109
+        },
+        {
+          "field": "productId",
+          "literal": "18",
+          "byteOffset": 7195
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7208
+        },
+        {
+          "field": "productId",
+          "literal": "19",
+          "byteOffset": 7294
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7307
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 7393
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7406
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 7506
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7519
+        },
+        {
+          "field": "productId",
+          "literal": "35",
+          "byteOffset": 7619
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7632
+        },
+        {
+          "field": "productId",
+          "literal": "36",
+          "byteOffset": 7718
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7731
+        },
+        {
+          "field": "productId",
+          "literal": "11",
+          "byteOffset": 7817
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7830
+        },
+        {
+          "field": "productId",
+          "literal": "12",
+          "byteOffset": 7916
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 7929
+        },
+        {
+          "field": "productId",
+          "literal": "11",
+          "byteOffset": 8015
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 8028
+        },
+        {
+          "field": "productId",
+          "literal": "12",
+          "byteOffset": 8114
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 8127
+        },
+        {
+          "field": "productId",
+          "literal": "35",
+          "byteOffset": 8213
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 8226
+        },
+        {
+          "field": "productId",
+          "literal": "36",
+          "byteOffset": 8312
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 8325
+        },
+        {
+          "field": "productId",
+          "literal": "65031",
+          "byteOffset": 8385
+        },
+        {
+          "field": "vendorId",
+          "literal": "6790",
+          "byteOffset": 8401
+        },
+        {
+          "field": "vid",
+          "literal": "0",
+          "byteOffset": 8474
+        },
+        {
+          "field": "pid",
+          "literal": "0",
+          "byteOffset": 8480
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 453296
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 453367
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 465568
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 476035
+        },
+        {
+          "field": "productId",
+          "literal": "13",
+          "byteOffset": 476275
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 479005
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 479020
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 479046
+        },
+        {
+          "field": "productId",
+          "literal": "15",
+          "byteOffset": 479061
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 480387
+        },
+        {
+          "field": "vendorId",
+          "literal": "14574",
+          "byteOffset": 480427
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/16D03A_Boot-BYTEG1i9.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/9dd37edf67a1-16D03A_Boot-BYTEG1i9.js",
+      "sha256": "b97e051298f7e48137b9aabd55b85a4e1e31ab186331cd1dd5d09fbd89a77737",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 252
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 616
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 982
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "6790",
+          "byteOffset": 159
+        },
+        {
+          "field": "pid",
+          "literal": "65031",
+          "byteOffset": 168
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0002-54L15_3950-2GCMIWKL.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/16d4452fffef-M0002-54L15_3950-2GCMIWKL.js",
+      "sha256": "bfdc4eb632db72a950e669c15d3025134a675cdacfd77363ed324347cf9bd2db",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 312
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 866
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1326
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 179
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 189
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 221
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 231
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0006-54A_3311-CqYphlw4.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/4f326b8ff513-M0006-54A_3311-CqYphlw4.js",
+      "sha256": "66c4091046fda73765cb6a5efb65e11e38154fbdeeff251a7d75a643bc678d51",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 311
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 712
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1127
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 178
+        },
+        {
+          "field": "pid",
+          "literal": "11",
+          "byteOffset": 188
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 220
+        },
+        {
+          "field": "pid",
+          "literal": "12",
+          "byteOffset": 230
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0006-8762_3395-CH7dXlsF.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/007146726e51-M0006-8762_3395-CH7dXlsF.js",
+      "sha256": "ffa9f45d6b3de9338ded6fa6645da1eba375d29d571100a10ded8319f101eec9",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 311
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 712
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1127
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 178
+        },
+        {
+          "field": "pid",
+          "literal": "16",
+          "byteOffset": 188
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 220
+        },
+        {
+          "field": "pid",
+          "literal": "17",
+          "byteOffset": 230
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0016-54A_3311-CvLiCVip.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/56efed3fe919-M0016-54A_3311-CvLiCVip.js",
+      "sha256": "62b9ff0faa40c253ae8e1eaeac2d1e1fe7754f0d186b36c2461e8ec3f01288ec",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 309
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 738
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1142
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 176
+        },
+        {
+          "field": "pid",
+          "literal": "11",
+          "byteOffset": 186
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 218
+        },
+        {
+          "field": "pid",
+          "literal": "12",
+          "byteOffset": 228
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0016-54L15_3955-DhieFl3C.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/7d17e137f962-M0016-54L15_3955-DhieFl3C.js",
+      "sha256": "36350a80ffc41d28582c5a4bc158a7e5178c2779b3635aec2f80b9f9f50f987a",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 309
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 738
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1142
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 176
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 186
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 218
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 228
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0016-58A_3315-N9-Cjs1Zbw6.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/cfd60271b75c-M0016-58A_3315-N9-Cjs1Zbw6.js",
+      "sha256": "0daf25942321ee8bcbe40334996f4f24051f0a323d88ff77ca412fdb8182a164",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 312
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 713
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1128
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 179
+        },
+        {
+          "field": "pid",
+          "literal": "11",
+          "byteOffset": 189
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 221
+        },
+        {
+          "field": "pid",
+          "literal": "12",
+          "byteOffset": 231
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0016-58A_3315-V9-BzSWF0KE.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/63f5c538b812-M0016-58A_3315-V9-BzSWF0KE.js",
+      "sha256": "a2d1ee323dffb6e6e1a81b4dfc2c3a78b4cbf54d27baf9b9c5793780e6bfaf3a",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 309
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 738
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1142
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 176
+        },
+        {
+          "field": "pid",
+          "literal": "11",
+          "byteOffset": 186
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 218
+        },
+        {
+          "field": "pid",
+          "literal": "12",
+          "byteOffset": 228
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0016-8762-V9Max-C2niXDzi.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/e9f08e8eb3b7-M0016-8762-V9Max-C2niXDzi.js",
+      "sha256": "3394a17111e28c9cb4231ccd3260143879f79c3b643c86369969e216d744458a",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 309
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 738
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1142
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 176
+        },
+        {
+          "field": "pid",
+          "literal": "35",
+          "byteOffset": 186
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 218
+        },
+        {
+          "field": "pid",
+          "literal": "36",
+          "byteOffset": 228
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0019-54L15_3955-TAN8-YiXY6FGF.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/1d949b2f80a9-M0019-54L15_3955-TAN8-YiXY6FGF.js",
+      "sha256": "716685edf1194732d0fb423985091cdcc99d1f4e7978f33a577957c3f11ceab1",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 312
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 676
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1042
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 179
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 189
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 221
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 231
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0019-8762_3950-TAN8-BJJ45u6m.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/28b6499a5ea6-M0019-8762_3950-TAN8-BJJ45u6m.js",
+      "sha256": "ba736e942aba24f2b2c76834ada469b7f08a0581c9fdde90496668131dd12ed6",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 313
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 677
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1043
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 180
+        },
+        {
+          "field": "pid",
+          "literal": "35",
+          "byteOffset": 190
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 222
+        },
+        {
+          "field": "pid",
+          "literal": "36",
+          "byteOffset": 232
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0020-54L15_3950-TAN7-CBFCDm81.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/4515d905cf7e-M0020-54L15_3950-TAN7-CBFCDm81.js",
+      "sha256": "42f67c598821fc256cdb676fcd1a8ae3fe0c5c09565123de9af09bf062a9ecb4",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 313
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 757
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1216
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 180
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 190
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 222
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 232
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0020-54L15_3955-TAN7-D1kKVSSC.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/09dad00bedba-M0020-54L15_3955-TAN7-D1kKVSSC.js",
+      "sha256": "91da9ca82a5ea82cd508dd3ba385a46768f32e8f2d51a346d1a6f112773f325e",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 312
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 756
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1215
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 179
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 189
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 221
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 231
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0020-58A_3315-TAN7-Cw9AzCx1.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/99c2d14e6fb9-M0020-58A_3315-TAN7-Cw9AzCx1.js",
+      "sha256": "30c7e415ac1b7ecf875bfe1127c14c841aba4ca1e2d8eb00c3631b306f8b8c43",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 310
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 739
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1143
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 177
+        },
+        {
+          "field": "pid",
+          "literal": "11",
+          "byteOffset": 187
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 219
+        },
+        {
+          "field": "pid",
+          "literal": "12",
+          "byteOffset": 229
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M0020-8762_3950-TAN7ultra-C-Fbx8Vm.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/880b820fbf5e-M0020-8762_3950-TAN7ultra-C-Fbx8Vm.js",
+      "sha256": "383f1c4563db23cc56fcafef31b00afb393b1e549419165c6935cefb18fb334a",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 313
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 757
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1216
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 180
+        },
+        {
+          "field": "pid",
+          "literal": "35",
+          "byteOffset": 190
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 222
+        },
+        {
+          "field": "pid",
+          "literal": "36",
+          "byteOffset": 232
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M54L-3950-V9Ultra-D8sDJFxE.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/1b7d9543f588-M54L-3950-V9Ultra-D8sDJFxE.js",
+      "sha256": "2879270a625cfa4ea913cc2dce7c17b62440708422fb530af9914f480e2759c9",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 310
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 739
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1143
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 177
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 187
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 219
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 229
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M54L15-mouse-yTG1DFsb.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/d55edbf1b7d8-M54L15-mouse-yTG1DFsb.js",
+      "sha256": "85df8417b1d0f5c62f370aa951be74523f6ea0991b799ea8eca533c56cbedb5d",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 312
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 713
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1128
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 179
+        },
+        {
+          "field": "pid",
+          "literal": "13",
+          "byteOffset": 189
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 221
+        },
+        {
+          "field": "pid",
+          "literal": "15",
+          "byteOffset": 231
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/M8762-mouse-DDq26KEr.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/ee0717b29d3d-M8762-mouse-DDq26KEr.js",
+      "sha256": "3ad0dd65b404406a48d2ceaf59c7bf06cac262e6de90a2db1098370a47b11374",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 310
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 739
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1143
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 177
+        },
+        {
+          "field": "pid",
+          "literal": "16",
+          "byteOffset": 187
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 219
+        },
+        {
+          "field": "pid",
+          "literal": "17",
+          "byteOffset": 229
+        }
+      ]
+    },
+    {
+      "url": "https://driver.akkogear.com/assets/MX01-37A_3809-WDGNbSXh.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/3e9145daf29a-MX01-37A_3809-WDGNbSXh.js",
+      "sha256": "a55ca87328f27feb8e0f713101d6d0b9e5e90d572f70d66cda366aad60f079d0",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "leftButton",
+          "byteOffset": 312
+        },
+        {
+          "name": "rightButton",
+          "byteOffset": 728
+        },
+        {
+          "name": "middleButton",
+          "byteOffset": 1106
+        }
+      ],
+      "numericIdentityLiterals": [
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 179
+        },
+        {
+          "field": "pid",
+          "literal": "18",
+          "byteOffset": 189
+        },
+        {
+          "field": "vid",
+          "literal": "14574",
+          "byteOffset": 221
+        },
+        {
+          "field": "pid",
+          "literal": "19",
+          "byteOffset": 231
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1847 @@
+{
+  "schemaVersion": 1,
+  "brand": "Rapoo",
+  "interpretation": "Static symbol candidates and literal locations only; names do not prove reachable device operations or supported hardware.",
+  "files": [
+    {
+      "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+      "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+      "hidCallSites": [
+        {
+          "name": "inputreport",
+          "byteOffset": 301062
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 301484
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 301713
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 364360
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 364494
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 364549
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 364658
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 364849
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 365153
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 373851
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "useDPI",
+          "byteOffset": 1141
+        },
+        {
+          "name": "DeviceButton",
+          "byteOffset": 2476
+        },
+        {
+          "name": "DeviceButton",
+          "byteOffset": 2510
+        },
+        {
+          "name": "baseProfile",
+          "byteOffset": 14009
+        },
+        {
+          "name": "mouseBatteryPriority",
+          "byteOffset": 205770
+        },
+        {
+          "name": "deviceOverviewButton",
+          "byteOffset": 207468
+        },
+        {
+          "name": "newFirmwareButton",
+          "byteOffset": 207504
+        },
+        {
+          "name": "fireButton",
+          "byteOffset": 209228
+        },
+        {
+          "name": "sniperButton",
+          "byteOffset": 209251
+        },
+        {
+          "name": "deleteDPIGear",
+          "byteOffset": 215507
+        },
+        {
+          "name": "deleteDPIGearDesc",
+          "byteOffset": 215539
+        },
+        {
+          "name": "setDpi",
+          "byteOffset": 215763
+        },
+        {
+          "name": "usbReportRate",
+          "byteOffset": 219930
+        },
+        {
+          "name": "continueButton",
+          "byteOffset": 220690
+        },
+        {
+          "name": "confirmButton",
+          "byteOffset": 224051
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 224074
+        },
+        {
+          "name": "atLeastOneLeftButton",
+          "byteOffset": 224938
+        },
+        {
+          "name": "loadMacroConfigSuccess",
+          "byteOffset": 225042
+        },
+        {
+          "name": "loadMacroConfigFailed",
+          "byteOffset": 225089
+        },
+        {
+          "name": "deleteMacroSuccess",
+          "byteOffset": 225196
+        },
+        {
+          "name": "deleteMacroFailed",
+          "byteOffset": 225233
+        },
+        {
+          "name": "applyMacroSuccess",
+          "byteOffset": 225269
+        },
+        {
+          "name": "applyMacroFailed",
+          "byteOffset": 225305
+        },
+        {
+          "name": "saveMacroLengthExceeded",
+          "byteOffset": 225340
+        },
+        {
+          "name": "saveMacroSettingsSuccess",
+          "byteOffset": 225400
+        },
+        {
+          "name": "saveMacroSettingsFailed",
+          "byteOffset": 225449
+        },
+        {
+          "name": "saveMacroSettingsError",
+          "byteOffset": 225497
+        },
+        {
+          "name": "toastMacroEmpty",
+          "byteOffset": 225651
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 225756
+        },
+        {
+          "name": "renameMacro",
+          "byteOffset": 225780
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 227940
+        },
+        {
+          "name": "errorNoMacroSelected",
+          "byteOffset": 228016
+        },
+        {
+          "name": "errorNoMacros",
+          "byteOffset": 228067
+        },
+        {
+          "name": "selectMacrosHint",
+          "byteOffset": 228105
+        },
+        {
+          "name": "selectMacros",
+          "byteOffset": 228182
+        },
+        {
+          "name": "errorReadMacroFailed",
+          "byteOffset": 228236
+        },
+        {
+          "name": "errorInvalidMacroFormat",
+          "byteOffset": 228466
+        },
+        {
+          "name": "cardButtonTip",
+          "byteOffset": 228819
+        },
+        {
+          "name": "deleteProfileTitle",
+          "byteOffset": 229655
+        },
+        {
+          "name": "mouseBatteryPriority",
+          "byteOffset": 234261
+        },
+        {
+          "name": "deleteProfileTitle",
+          "byteOffset": 236124
+        },
+        {
+          "name": "deviceOverviewButton",
+          "byteOffset": 237676
+        },
+        {
+          "name": "newFirmwareButton",
+          "byteOffset": 237715
+        },
+        {
+          "name": "fireButton",
+          "byteOffset": 239469
+        },
+        {
+          "name": "sniperButton",
+          "byteOffset": 239494
+        },
+        {
+          "name": "deleteDPIGear",
+          "byteOffset": 245704
+        },
+        {
+          "name": "deleteDPIGearDesc",
+          "byteOffset": 245737
+        },
+        {
+          "name": "setDpi",
+          "byteOffset": 245984
+        },
+        {
+          "name": "usbReportRate",
+          "byteOffset": 250608
+        },
+        {
+          "name": "continueButton",
+          "byteOffset": 251466
+        },
+        {
+          "name": "continueButton",
+          "byteOffset": 252417
+        },
+        {
+          "name": "confirmButton",
+          "byteOffset": 255588
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 255612
+        },
+        {
+          "name": "atLeastOneLeftButton",
+          "byteOffset": 256782
+        },
+        {
+          "name": "loadMacroConfigSuccess",
+          "byteOffset": 256935
+        },
+        {
+          "name": "loadMacroConfigFailed",
+          "byteOffset": 256991
+        },
+        {
+          "name": "deleteMacroSuccess",
+          "byteOffset": 257108
+        },
+        {
+          "name": "deleteMacroFailed",
+          "byteOffset": 257156
+        },
+        {
+          "name": "applyMacroSuccess",
+          "byteOffset": 257199
+        },
+        {
+          "name": "applyMacroFailed",
+          "byteOffset": 257246
+        },
+        {
+          "name": "saveMacroLengthExceeded",
+          "byteOffset": 257287
+        },
+        {
+          "name": "saveMacroSettingsSuccess",
+          "byteOffset": 257359
+        },
+        {
+          "name": "saveMacroSettingsFailed",
+          "byteOffset": 257420
+        },
+        {
+          "name": "saveMacroSettingsError",
+          "byteOffset": 257476
+        },
+        {
+          "name": "toastMacroEmpty",
+          "byteOffset": 257676
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 257798
+        },
+        {
+          "name": "renameMacro",
+          "byteOffset": 257825
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 260020
+        },
+        {
+          "name": "errorNoMacroSelected",
+          "byteOffset": 260098
+        },
+        {
+          "name": "errorNoMacros",
+          "byteOffset": 260159
+        },
+        {
+          "name": "selectMacrosHint",
+          "byteOffset": 260206
+        },
+        {
+          "name": "selectMacros",
+          "byteOffset": 260288
+        },
+        {
+          "name": "errorReadMacroFailed",
+          "byteOffset": 260348
+        },
+        {
+          "name": "errorInvalidMacroFormat",
+          "byteOffset": 260619
+        },
+        {
+          "name": "cardButtonTip",
+          "byteOffset": 260987
+        },
+        {
+          "name": "mouseBatteryPriority",
+          "byteOffset": 265088
+        },
+        {
+          "name": "deviceOverviewButton",
+          "byteOffset": 267238
+        },
+        {
+          "name": "newFirmwareButton",
+          "byteOffset": 267275
+        },
+        {
+          "name": "fireButton",
+          "byteOffset": 269107
+        },
+        {
+          "name": "sniperButton",
+          "byteOffset": 269137
+        },
+        {
+          "name": "deleteDPIGear",
+          "byteOffset": 276196
+        },
+        {
+          "name": "deleteDPIGearDesc",
+          "byteOffset": 276230
+        },
+        {
+          "name": "setDpi",
+          "byteOffset": 276523
+        },
+        {
+          "name": "usbReportRate",
+          "byteOffset": 281562
+        },
+        {
+          "name": "continueButton",
+          "byteOffset": 282238
+        },
+        {
+          "name": "confirmButton",
+          "byteOffset": 286422
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 286445
+        },
+        {
+          "name": "atLeastOneLeftButton",
+          "byteOffset": 287517
+        },
+        {
+          "name": "loadMacroConfigSuccess",
+          "byteOffset": 287663
+        },
+        {
+          "name": "loadMacroConfigFailed",
+          "byteOffset": 287719
+        },
+        {
+          "name": "deleteMacroSuccess",
+          "byteOffset": 287837
+        },
+        {
+          "name": "deleteMacroFailed",
+          "byteOffset": 287882
+        },
+        {
+          "name": "applyMacroSuccess",
+          "byteOffset": 287926
+        },
+        {
+          "name": "applyMacroFailed",
+          "byteOffset": 287970
+        },
+        {
+          "name": "saveMacroLengthExceeded",
+          "byteOffset": 288013
+        },
+        {
+          "name": "saveMacroSettingsSuccess",
+          "byteOffset": 288100
+        },
+        {
+          "name": "saveMacroSettingsFailed",
+          "byteOffset": 288158
+        },
+        {
+          "name": "saveMacroSettingsError",
+          "byteOffset": 288215
+        },
+        {
+          "name": "toastMacroEmpty",
+          "byteOffset": 288438
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 288577
+        },
+        {
+          "name": "renameMacro",
+          "byteOffset": 288608
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 291054
+        },
+        {
+          "name": "errorNoMacroSelected",
+          "byteOffset": 291160
+        },
+        {
+          "name": "errorNoMacros",
+          "byteOffset": 291226
+        },
+        {
+          "name": "selectMacrosHint",
+          "byteOffset": 291278
+        },
+        {
+          "name": "selectMacros",
+          "byteOffset": 291380
+        },
+        {
+          "name": "errorReadMacroFailed",
+          "byteOffset": 291448
+        },
+        {
+          "name": "errorInvalidMacroFormat",
+          "byteOffset": 291769
+        },
+        {
+          "name": "cardButtonTip",
+          "byteOffset": 292256
+        },
+        {
+          "name": "deleteProfileTitle",
+          "byteOffset": 293186
+        },
+        {
+          "name": "get_battery_level",
+          "byteOffset": 302105
+        },
+        {
+          "name": "MOUSE_DPI_X_LIST",
+          "byteOffset": 303866
+        },
+        {
+          "name": "MOUSE_DPI_CUR",
+          "byteOffset": 303891
+        },
+        {
+          "name": "MOUSE_DPI_Y_LIST",
+          "byteOffset": 303913
+        },
+        {
+          "name": "MOUSE_DPI_ENABLE_GEAR",
+          "byteOffset": 303938
+        },
+        {
+          "name": "MOUSE_DPI_GEAR_LENGTH",
+          "byteOffset": 303968
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 336747
+        },
+        {
+          "name": "cancelButtonStyle",
+          "byteOffset": 336810
+        },
+        {
+          "name": "actionButtonStyle",
+          "byteOffset": 336831
+        },
+        {
+          "name": "closeButtonAriaLabel",
+          "byteOffset": 336952
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 337534
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 337549
+        },
+        {
+          "name": "closeButtonAriaLabel",
+          "byteOffset": 341693
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 341823
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 341889
+        },
+        {
+          "name": "cancelButtonStyle",
+          "byteOffset": 343583
+        },
+        {
+          "name": "cancelButtonStyle",
+          "byteOffset": 343604
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 343668
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 343718
+        },
+        {
+          "name": "actionButtonStyle",
+          "byteOffset": 344057
+        },
+        {
+          "name": "actionButtonStyle",
+          "byteOffset": 344078
+        },
+        {
+          "name": "actionButton",
+          "byteOffset": 344142
+        },
+        {
+          "name": "actionButton",
+          "byteOffset": 344192
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 347715
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 351920
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 351967
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 351983
+        },
+        {
+          "name": "cancelButtonStyle",
+          "byteOffset": 352180
+        },
+        {
+          "name": "cancelButtonStyle",
+          "byteOffset": 352234
+        },
+        {
+          "name": "actionButtonStyle",
+          "byteOffset": 352252
+        },
+        {
+          "name": "actionButtonStyle",
+          "byteOffset": 352304
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 353120
+        },
+        {
+          "name": "cancelButtonStyle",
+          "byteOffset": 353188
+        },
+        {
+          "name": "actionButtonStyle",
+          "byteOffset": 353208
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 365944
+        },
+        {
+          "name": "getDeviceDPIEntityKey",
+          "byteOffset": 374039
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 374323
+        },
+        {
+          "name": "actionButton",
+          "byteOffset": 375791
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 375808
+        },
+        {
+          "name": "closeButton",
+          "byteOffset": 449884
+        },
+        {
+          "name": "MiddleButtonScrollForward1",
+          "byteOffset": 512328
+        },
+        {
+          "name": "RightButton1",
+          "byteOffset": 513335
+        },
+        {
+          "name": "ForwardButton1",
+          "byteOffset": 514970
+        },
+        {
+          "name": "LeftButton1",
+          "byteOffset": 516085
+        },
+        {
+          "name": "MiddleButton1",
+          "byteOffset": 516746
+        },
+        {
+          "name": "MiddleButtonScrollBackward1",
+          "byteOffset": 517408
+        },
+        {
+          "name": "BackButton1",
+          "byteOffset": 519376
+        },
+        {
+          "name": "BackButton",
+          "byteOffset": 520709
+        },
+        {
+          "name": "ForwardButton",
+          "byteOffset": 521802
+        },
+        {
+          "name": "LeftButton",
+          "byteOffset": 522916
+        },
+        {
+          "name": "MiddleButtonScrollForward",
+          "byteOffset": 524552
+        },
+        {
+          "name": "MiddleButtonScrollBackward",
+          "byteOffset": 525558
+        },
+        {
+          "name": "RightButton",
+          "byteOffset": 527529
+        },
+        {
+          "name": "MiddleButton",
+          "byteOffset": 528181
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-D00MHnH-.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/d8100903d698-index-D00MHnH-.js",
+      "sha256": "d05ded3e57386fdf52fdf82b1ab78666de5c3656132de984fd87cc5978519216",
+      "hidCallSites": [
+        {
+          "name": "requestDevice",
+          "byteOffset": 38242
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 176164
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "useDPI",
+          "byteOffset": 1026
+        },
+        {
+          "name": "LeftButton",
+          "byteOffset": 14905
+        },
+        {
+          "name": "RightButton",
+          "byteOffset": 14931
+        },
+        {
+          "name": "MiddleButton",
+          "byteOffset": 14959
+        },
+        {
+          "name": "MiddleButtonScrollForward",
+          "byteOffset": 14995
+        },
+        {
+          "name": "MiddleButtonScrollBackward",
+          "byteOffset": 15041
+        },
+        {
+          "name": "ForwardButton",
+          "byteOffset": 15085
+        },
+        {
+          "name": "BackButton",
+          "byteOffset": 15113
+        },
+        {
+          "name": "newFirmwareButton",
+          "byteOffset": 25256
+        },
+        {
+          "name": "handleButtonEnter",
+          "byteOffset": 29895
+        },
+        {
+          "name": "handleButtonLeave",
+          "byteOffset": 29937
+        },
+        {
+          "name": "handleButtonEnter",
+          "byteOffset": 30345
+        },
+        {
+          "name": "handleButtonLeave",
+          "byteOffset": 30365
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-Bndi52oR.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/ee019df410ed-index-Bndi52oR.js",
+      "sha256": "eb007b1d9a0f4c2b903ba93341b290b480dc10a776779f9bc4ae54d560a6ee43",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "useDPI",
+          "byteOffset": 1148
+        },
+        {
+          "name": "setDeviceDPI",
+          "byteOffset": 3890
+        },
+        {
+          "name": "setChangeKeyByButtons",
+          "byteOffset": 4298
+        },
+        {
+          "name": "applySoftwareMacros",
+          "byteOffset": 4351
+        },
+        {
+          "name": "CurDpiGear",
+          "byteOffset": 4449
+        },
+        {
+          "name": "CurDpiGear",
+          "byteOffset": 5643
+        },
+        {
+          "name": "getAllMacrosToSoftware",
+          "byteOffset": 5702
+        },
+        {
+          "name": "deleteProfileTitle",
+          "byteOffset": 22015
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-Q4IjV4Qj.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/c59cfd3e376d-index-Q4IjV4Qj.js",
+      "sha256": "d36014f0295db9b82b9953dc07cfbb8ca7ffbcb09deb1b1b7c6f13cc9778133e",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "DeviceButton",
+          "byteOffset": 122
+        },
+        {
+          "name": "useDPI",
+          "byteOffset": 1173
+        },
+        {
+          "name": "deleteDPIGear",
+          "byteOffset": 3815
+        },
+        {
+          "name": "deleteDPIGearDesc",
+          "byteOffset": 3894
+        },
+        {
+          "name": "MouseDPISection",
+          "byteOffset": 16562
+        },
+        {
+          "name": "setDeviceDPI",
+          "byteOffset": 16747
+        },
+        {
+          "name": "setDpi",
+          "byteOffset": 18350
+        },
+        {
+          "name": "getDeviceDPIEntityKey",
+          "byteOffset": 19346
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-CBEEd_Wh.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/d6ae3b402500-index-CBEEd_Wh.js",
+      "sha256": "ee5e77f3a4036f90e67b3228e19acfb3d025c075aab56462c0311e49ef3b78db",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "LeftButton",
+          "byteOffset": 17115
+        },
+        {
+          "name": "RightButton",
+          "byteOffset": 17179
+        },
+        {
+          "name": "MiddleButton",
+          "byteOffset": 17244
+        },
+        {
+          "name": "ForwardButton",
+          "byteOffset": 17313
+        },
+        {
+          "name": "BackButton",
+          "byteOffset": 17383
+        },
+        {
+          "name": "deleteMacro",
+          "byteOffset": 27135
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 27149
+        },
+        {
+          "name": "appMacro",
+          "byteOffset": 27163
+        },
+        {
+          "name": "readMacroResult",
+          "byteOffset": 27174
+        },
+        {
+          "name": "saveMacroMethod",
+          "byteOffset": 27192
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 28617
+        },
+        {
+          "name": "errorNoMacros",
+          "byteOffset": 29910
+        },
+        {
+          "name": "selectMacrosHint",
+          "byteOffset": 29997
+        },
+        {
+          "name": "errorNoMacroSelected",
+          "byteOffset": 30089
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 31386
+        },
+        {
+          "name": "ImportedMacro",
+          "byteOffset": 31514
+        },
+        {
+          "name": "errorInvalidMacroFormat",
+          "byteOffset": 31988
+        },
+        {
+          "name": "LeftButton",
+          "byteOffset": 45515
+        },
+        {
+          "name": "MiddleButton",
+          "byteOffset": 45548
+        },
+        {
+          "name": "RightButton",
+          "byteOffset": 45582
+        },
+        {
+          "name": "ForwardButton",
+          "byteOffset": 45615
+        },
+        {
+          "name": "BackButton",
+          "byteOffset": 45647
+        },
+        {
+          "name": "MiddleButtonScrollForward",
+          "byteOffset": 45682
+        },
+        {
+          "name": "MiddleButtonScrollBackward",
+          "byteOffset": 45733
+        },
+        {
+          "name": "cardButtonTip",
+          "byteOffset": 53406
+        },
+        {
+          "name": "saveMacroLengthExceeded",
+          "byteOffset": 53868
+        },
+        {
+          "name": "initMacro",
+          "byteOffset": 68731
+        },
+        {
+          "name": "readMacroResult",
+          "byteOffset": 68743
+        },
+        {
+          "name": "saveMacroMethod",
+          "byteOffset": 68761
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-D1p6pZeh.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/84f17c1b16f8-index-D1p6pZeh.js",
+      "sha256": "a2e363caaee3c33ce21f4472063afeaaa85ddfc04684644c9c4a1cd2602d45cf",
+      "hidCallSites": [
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 7452
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 8123
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 8990
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 15120
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 15351
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 15574
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 17638
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 18330
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 19026
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 22532
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 23620
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 23692
+        },
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 28550
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 28919
+        },
+        {
+          "name": "receiveFeatureReport",
+          "byteOffset": 29071
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 34664
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 48733
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 49829
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 49901
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 56021
+        }
+      ],
+      "operationSymbolCandidates": [],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-CEtTqLp_.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/3e12da56daa2-index-CEtTqLp_.js",
+      "sha256": "cf43e1689fdbb22d365c11f7dc8414daa22f7dce0e04b4e0c16fd9e87b100f52",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "DeviceButton",
+          "byteOffset": 793
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-X_WIgbz-.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/849cd705d2f0-index-X_WIgbz-.js",
+      "sha256": "b295d7b52a82f59059aa4db693fd626dfdd532d376d37264b22c570fb2ee6954",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "LeftButton",
+          "byteOffset": 4224
+        },
+        {
+          "name": "RightButton",
+          "byteOffset": 4299
+        },
+        {
+          "name": "MiddleButton",
+          "byteOffset": 4376
+        },
+        {
+          "name": "ForwardButton",
+          "byteOffset": 4458
+        },
+        {
+          "name": "BackButton",
+          "byteOffset": 4538
+        },
+        {
+          "name": "updateSelectedKeyMapping",
+          "byteOffset": 5339
+        },
+        {
+          "name": "initMacro",
+          "byteOffset": 12559
+        },
+        {
+          "name": "loadMacroConfigSuccess",
+          "byteOffset": 12703
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 12757
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 12858
+        },
+        {
+          "name": "renameMacro",
+          "byteOffset": 12911
+        },
+        {
+          "name": "deleteMacro",
+          "byteOffset": 13028
+        },
+        {
+          "name": "deleteMacroSuccess",
+          "byteOffset": 13085
+        },
+        {
+          "name": "appMacro",
+          "byteOffset": 13130
+        },
+        {
+          "name": "applyMacroSuccess",
+          "byteOffset": 13184
+        },
+        {
+          "name": "readMacroResult",
+          "byteOffset": 13228
+        },
+        {
+          "name": "saveMacroMethod",
+          "byteOffset": 13513
+        },
+        {
+          "name": "saveMacroSettingsSuccess",
+          "byteOffset": 13585
+        },
+        {
+          "name": "saveMacro",
+          "byteOffset": 13642
+        },
+        {
+          "name": "deleteMacro",
+          "byteOffset": 14650
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 14664
+        },
+        {
+          "name": "appMacro",
+          "byteOffset": 14678
+        },
+        {
+          "name": "readMacroResult",
+          "byteOffset": 14689
+        },
+        {
+          "name": "saveMacroMethod",
+          "byteOffset": 14707
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 16115
+        },
+        {
+          "name": "errorNoMacros",
+          "byteOffset": 17404
+        },
+        {
+          "name": "selectMacrosHint",
+          "byteOffset": 17490
+        },
+        {
+          "name": "errorNoMacroSelected",
+          "byteOffset": 17581
+        },
+        {
+          "name": "selectedMacro",
+          "byteOffset": 17697
+        },
+        {
+          "name": "errorMaxMacrosReached",
+          "byteOffset": 18927
+        },
+        {
+          "name": "ImportedMacro",
+          "byteOffset": 19055
+        },
+        {
+          "name": "errorInvalidMacroFormat",
+          "byteOffset": 19524
+        },
+        {
+          "name": "LeftButton",
+          "byteOffset": 32278
+        },
+        {
+          "name": "MiddleButton",
+          "byteOffset": 32311
+        },
+        {
+          "name": "RightButton",
+          "byteOffset": 32345
+        },
+        {
+          "name": "ForwardButton",
+          "byteOffset": 32378
+        },
+        {
+          "name": "BackButton",
+          "byteOffset": 32410
+        },
+        {
+          "name": "MiddleButtonScrollForward",
+          "byteOffset": 32445
+        },
+        {
+          "name": "MiddleButtonScrollBackward",
+          "byteOffset": 32496
+        },
+        {
+          "name": "getMouseKeyByButton",
+          "byteOffset": 39540
+        },
+        {
+          "name": "initKeyMaps",
+          "byteOffset": 39786
+        },
+        {
+          "name": "getMouseKeyByButton",
+          "byteOffset": 41988
+        },
+        {
+          "name": "cardButtonTip",
+          "byteOffset": 51155
+        },
+        {
+          "name": "saveMacroLengthExceeded",
+          "byteOffset": 51616
+        },
+        {
+          "name": "getMouseKeyByButton",
+          "byteOffset": 53531
+        },
+        {
+          "name": "getMouseKeyByButton",
+          "byteOffset": 53729
+        },
+        {
+          "name": "updateSelectedKeyMapping",
+          "byteOffset": 61936
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-YU8DEJky.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/d7e75a78161a-index-YU8DEJky.js",
+      "sha256": "e51406eaff82940ccf9df9cdf116f44b1bc7fbccc6a72fa9ba628ed3b4cf3ab9",
+      "hidCallSites": [
+        {
+          "name": "sendFeatureReport",
+          "byteOffset": 6219
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 6767
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 6828
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 6994
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 7102
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 7211
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 7272
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 7438
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 7584
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "usbReportRate",
+          "byteOffset": 21684
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/test-2ncpuDF9.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/ae071848df69-test-2ncpuDF9.js",
+      "sha256": "a9934985f4ddb06c2a9c345ae01bd6fcff85e6b884b094ddf44fba7cc938c6e3",
+      "hidCallSites": [
+        {
+          "name": "getDevices",
+          "byteOffset": 31407
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 31910
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 33332
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 34283
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 34581
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 34767
+        },
+        {
+          "name": "requestDevice",
+          "byteOffset": 35800
+        }
+      ],
+      "operationSymbolCandidates": [],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-CGIWmmz7.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/e92c7a57e720-index-CGIWmmz7.js",
+      "sha256": "bcf3be3de3bd63c4de54e63d5496a402db4a2a587bd0d7ea025f2508ca3ec135",
+      "hidCallSites": [
+        {
+          "name": "requestDevice",
+          "byteOffset": 2325
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 4195
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 4414
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 4618
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 12220
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "AuthDeviceButton",
+          "byteOffset": 2292
+        },
+        {
+          "name": "continueButton",
+          "byteOffset": 4024
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/DialogContent.vue_vue_type_script_setup_true_lang-BN-O8Ujl.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/bfbe936a1a85-DialogContent.vue_vue_type_script_setup_true_lang-BN-O8Ujl.js",
+      "sha256": "8b844ab84811f952bb24afbf405b926477a918d6a635f510b7ca141f648a1f53",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "closeButton",
+          "byteOffset": 21245
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/useDPI-sKWMo2oA.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/2f48b930026e-useDPI-sKWMo2oA.js",
+      "sha256": "d934ec90011a6076d7d904c7cc399c94dbce807527ed917642f73a04c03ace5a",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "MOUSE_DPI_X_LIST",
+          "byteOffset": 294
+        },
+        {
+          "name": "MOUSE_DPI_Y_LIST",
+          "byteOffset": 332
+        },
+        {
+          "name": "MOUSE_DPI_GEAR_LENGTH",
+          "byteOffset": 370
+        },
+        {
+          "name": "MOUSE_DPI_CUR",
+          "byteOffset": 822
+        },
+        {
+          "name": "MOUSE_DPI_ENABLE_GEAR",
+          "byteOffset": 1058
+        },
+        {
+          "name": "MOUSE_DPI_CUR",
+          "byteOffset": 1298
+        },
+        {
+          "name": "setDeviceDPI",
+          "byteOffset": 1446
+        },
+        {
+          "name": "MOUSE_DPI_X_LIST",
+          "byteOffset": 1553
+        },
+        {
+          "name": "MOUSE_DPI_Y_LIST",
+          "byteOffset": 1591
+        },
+        {
+          "name": "MOUSE_DPI_X_LIST",
+          "byteOffset": 1763
+        },
+        {
+          "name": "MOUSE_DPI_Y_LIST",
+          "byteOffset": 1801
+        },
+        {
+          "name": "MOUSE_DPI_ENABLE_GEAR",
+          "byteOffset": 1839
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-B3JVaZSX.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/d901fa441dfe-index-B3JVaZSX.js",
+      "sha256": "26f8c68839d905764b1f13ed6118a21ce2c20a4bb3e41e20526ffe9b4e4c787d",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "confirmButtonText",
+          "byteOffset": 3017
+        },
+        {
+          "name": "cancelButtonText",
+          "byteOffset": 3041
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/keyPosition-D9HhW_CA.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/4b6f6e1822d9-keyPosition-D9HhW_CA.js",
+      "sha256": "42f0188257d6609d765e470b46214d6f018e5837ae26d8b899878b4493ab788c",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "DIYButton",
+          "byteOffset": 2410
+        },
+        {
+          "name": "FireButton",
+          "byteOffset": 2947
+        },
+        {
+          "name": "SniperButton",
+          "byteOffset": 3082
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/useChangeKey-OrwWPWCI.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/dbf27f54d589-useChangeKey-OrwWPWCI.js",
+      "sha256": "d77db814c9ab4efba2251246df85dc19f1db4d604c08ba0961c4017894db98ff",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "getDeviceDPIEntityKey",
+          "byteOffset": 10034
+        },
+        {
+          "name": "atLeastOneLeftButton",
+          "byteOffset": 10518
+        },
+        {
+          "name": "loadMacroConfigSuccess",
+          "byteOffset": 12529
+        },
+        {
+          "name": "loadMacroConfigFailed",
+          "byteOffset": 12588
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 12791
+        },
+        {
+          "name": "renameMacro",
+          "byteOffset": 12828
+        },
+        {
+          "name": "deleteMacroSuccess",
+          "byteOffset": 13101
+        },
+        {
+          "name": "deleteMacroFailed",
+          "byteOffset": 13156
+        },
+        {
+          "name": "toastMacroEmpty",
+          "byteOffset": 13316
+        },
+        {
+          "name": "applyMacroSuccess",
+          "byteOffset": 13426
+        },
+        {
+          "name": "applyMacroFailed",
+          "byteOffset": 13542
+        },
+        {
+          "name": "saveMacroSettingsSuccess",
+          "byteOffset": 13692
+        },
+        {
+          "name": "saveMacroSettingsFailed",
+          "byteOffset": 13758
+        },
+        {
+          "name": "saveMacroSettingsError",
+          "byteOffset": 13880
+        },
+        {
+          "name": "getAllMacrosToSoftware",
+          "byteOffset": 14393
+        },
+        {
+          "name": "createMacro",
+          "byteOffset": 14485
+        },
+        {
+          "name": "initMacro",
+          "byteOffset": 14499
+        },
+        {
+          "name": "deleteMacro",
+          "byteOffset": 14511
+        },
+        {
+          "name": "appMacro",
+          "byteOffset": 14525
+        },
+        {
+          "name": "readMacroResult",
+          "byteOffset": 14577
+        },
+        {
+          "name": "setChangeKeyByButtons",
+          "byteOffset": 14595
+        },
+        {
+          "name": "saveMacroMethod",
+          "byteOffset": 14619
+        },
+        {
+          "name": "applySoftwareMacros",
+          "byteOffset": 14637
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/macroConverter-Dg5FI3nK.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/a9ca5bd8c44c-macroConverter-Dg5FI3nK.js",
+      "sha256": "99f54b9ef1fcbe01209db4f0eb3d23bb07e1affb470014afd99725651970caa9",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "codeToKeyMap",
+          "byteOffset": 240
+        },
+        {
+          "name": "codeToKeyMap",
+          "byteOffset": 398
+        },
+        {
+          "name": "codeToKeyMap",
+          "byteOffset": 506
+        },
+        {
+          "name": "codeToKeyMap",
+          "byteOffset": 577
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/DeviceButton-UliEB_w-.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/ddbfe38aa1a6-DeviceButton-UliEB_w-.js",
+      "sha256": "fb4030c8a9b676b0384ea6efac186f88d867767eb0a6a453564b12d860df4cb4",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "DeviceButton",
+          "byteOffset": 471
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/FactoryResetDialog-CQd4FIfW.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/a1a4eeeef948-FactoryResetDialog-CQd4FIfW.js",
+      "sha256": "e90770893ce0fcaf97a3810f891194a7eb741e6994703a53c16e25da3c67dd05",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "UpdateButton",
+          "byteOffset": 2113
+        },
+        {
+          "name": "confirmButton",
+          "byteOffset": 3140
+        },
+        {
+          "name": "cancelButton",
+          "byteOffset": 3294
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/index-2E9IzqI2.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/c3dce00ca420-index-2E9IzqI2.js",
+      "sha256": "124389aa5c01980ee286e3dd5c4b0785af51aaeb5acd7c1a968ce2cc222943b0",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "onButtonDown",
+          "byteOffset": 25359
+        },
+        {
+          "name": "ElSliderButton",
+          "byteOffset": 25416
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 25822
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 25914
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 27125
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 27139
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 27812
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 27826
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 27870
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 27884
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 28625
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 28639
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 28798
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 28841
+        },
+        {
+          "name": "onButtonDown",
+          "byteOffset": 28989
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 31282
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 31296
+        },
+        {
+          "name": "firstButton",
+          "byteOffset": 33083
+        },
+        {
+          "name": "secondButton",
+          "byteOffset": 33782
+        },
+        {
+          "name": "effectButton",
+          "byteOffset": 39380
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/ILightingService-Dxf7WLY9.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/8cb1e5d06b02-ILightingService-Dxf7WLY9.js",
+      "sha256": "f21770055c56e62fa79ccb6a7b392229a6ac93601f596621169e636ba616acbf",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "ElButton",
+          "byteOffset": 17978
+        },
+        {
+          "name": "ElButtonGroup",
+          "byteOffset": 19140
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/assets/useSwiperData-DK-WnJL8.js",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/ea1e18e50cf2-useSwiperData-DK-WnJL8.js",
+      "sha256": "8b0680e78f85d960c474e4cec940f74429b848acb9bbf2863260ca75fcfc5ec0",
+      "hidCallSites": [
+        {
+          "name": "inputreport",
+          "byteOffset": 25508
+        },
+        {
+          "name": "inputreport",
+          "byteOffset": 25538
+        },
+        {
+          "name": "sendReport",
+          "byteOffset": 30516
+        },
+        {
+          "name": "getDevices",
+          "byteOffset": 30578
+        }
+      ],
+      "operationSymbolCandidates": [
+        {
+          "name": "isShowButton",
+          "byteOffset": 7492
+        },
+        {
+          "name": "isShowButton",
+          "byteOffset": 9840
+        },
+        {
+          "name": "isShowButton",
+          "byteOffset": 11141
+        },
+        {
+          "name": "showDeleteButton",
+          "byteOffset": 13348
+        },
+        {
+          "name": "showDeleteButton",
+          "byteOffset": 13800
+        }
+      ],
+      "numericIdentityLiterals": []
+    },
+    {
+      "url": "https://hub.rapoo.com/enc.data",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/703d45d8cc5a-enc.data",
+      "sha256": "3781423d7097527688f00f926879e5df69f7fc2b89b11c423bb86ab0ef5724a9",
+      "hidCallSites": [],
+      "operationSymbolCandidates": [
+        {
+          "name": "J894b4mBvwRNR1g7fDpievv0vC",
+          "byteOffset": 63014
+        }
+      ],
+      "numericIdentityLiterals": []
+    }
+  ]
+}

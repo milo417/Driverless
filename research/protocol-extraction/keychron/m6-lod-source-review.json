@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T15:00:00Z",
+  "scope": "Keychron M6 lift-off distance only; static source inspection, no vendor execution or HID.",
+  "identity": {
+    "vendorId": "3434",
+    "wiredProductId": "d060",
+    "receiverProductId": "d029",
+    "receiverActiveChild": "3434:d060"
+  },
+  "wireFacts": {
+    "status": "B3 command 06 -> B4; LOD is status byte 15 bits 0-1; ripple, angle snapping, motion sync and scroll direction are also in byte 15; high-speed mode is status byte 52 bit 0.",
+    "lodSet": "B3 63-byte payload: command 0x42, LOD at byte 1, preserved ripple/angle-snap/motion at bytes 2-4 encoded true=1 false=2, preserved scroll direction plus one at byte 6, preserved high-speed mode plus one at byte 8.",
+    "ack": "B4 E4 notification with command 0x42 at byte 2.",
+    "options": "Exact M6 definition admits index 1 as 1.0mm and index 2 as 2.0mm."
+  },
+  "preservation": "Writes use two matching full preflight snapshots and two matching full post-write snapshots. The expected B4 status changes only LOD bits 0-1 of byte 15, while the command also carries the five official system preservation fields.",
+  "sources": [
+    {
+      "url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "bytes": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "spans": [
+        {
+          "anchor": "M-series setSysFeature dispatch",
+          "startByte": 1768900,
+          "endByte": 1769210,
+          "spanSha256": "75cc0fabb98783e8277473bddaa874c91104ef73c3244a140711a8c2ec954dfc",
+          "text": "u,_)}setPollingRate(u){const h=this.feature.pollingGearsSupport?(0,n.Us)(u):u;return new P.XC(this.action,this.baseInfo).set(h)}setSysFeature(u){return new P.UI(this.action,this.baseInfo).set(u)}setAngle(u){return new P.UI(this.action,this.baseInfo).setAngle(u)}setDebounce(u,_){return new P.PG(this.action,thi"
+        },
+        {
+          "anchor": "default 8k status parser including M6 LOD and preserved sensor fields",
+          "startByte": 1780838,
+          "endByte": 1782550,
+          "spanSha256": "2b30cffeee86c312b67b7f06be0dbd110e04a27f04753700a705d25529e64beb",
+          "text": "class _{constructor(Te){this.action=Te}get(Te){return new e.c(Pe=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(qe=>6===qe[0])).subscribe({next:qe=>{this.sub.unsubscribe();const Jt={current:qe[1],levelNum:qe[50]},Zt={level:[15&qe[2],15&qe[3],15&qe[4]],levelsVal:[qe[6]<<8|qe[5],qe[8]<<8|qe[7],qe[10]<<8|qe[9],qe[12]<<8|qe[11],qe[14]<<8|qe[13]],levelNum:qe[16],levelValMax:qe[41]<<8|qe[40],levelValStep:qe[42]||50},kn={level:[qe[2]>>4&15,qe[3]>>4&15,qe[4]>>4&15],levelsVal:qe.slice(43,49),levelNum:qe[49]||6},Vn={lod:3&qe[15],wave:qe[15]>>2&1,line:qe[15]>>3&1,motion:qe[15]>>4&1,scrollDir:qe[15]>>6&1,fps20k:1&qe[52],angle:qe[55]>90?qe[55]-256:qe[55],lodLevel:qe[61]||0},ur={value:qe[17],values:qe.slice(30,40)},Et={speed:qe[27],inertia:qe[28],spl:qe[29]},Sn={time:qe[18]},ct={value:127&qe[19],state:qe[19]>>7&1},hn={key:qe[51]>>4&1,keySupport:!!(1&qe[51]),scroll:qe[51]>>5&1,scrollSupport:!!(2&qe[51]),move:qe[51]>>6&1,moveSupport:!!(4&qe[51]),sideScroll:qe[51]>>7&1,sideScrollSupport:!!(8&qe[51])};new N(this.action).get(Te).subscribe(yn=>{const $n=Number(yn.version)>=6?{feature1Flag:yn.feature1Flag,feature2Flag:yn.feature2Flag,feature3Flag:yn.feature3Flag,feature4Flag:yn.feature4Flag}:{feature1Flag:qe[26],feature2Flag:qe[53],feature3Flag:qe[60],feature4Flag:0};Pe.next({version:yn.version,vid:yn.vid,pid:yn.pid,power:ct,profile:Jt,dpi:Zt,pollingRate:kn,sysFeatures:Vn,sleep:Sn,debounce:ur,scroll:Et,rouseOrigin:hn,support:{scrollSupport:!!(1&$n.feature1Flag),debounceSupport:!!(2&$n.feature1Flag),MaxAndStepSupport:!!(8&$n.feature1Flag),pollingGearsSupport:!!(16&$n.feature1Flag),profileSupport:!!(32&$n.feature1Flag),rouseOriginSupport:!!(64&$n.feature1Flag),fps20kSupport:!!"
+        },
+        {
+          "anchor": "kc_lite B3/42 system setter and dispatch",
+          "startByte": 1846000,
+          "endByte": 1846800,
+          "spanSha256": "44680bb726bca83b57db83634c29015b2bb5a20e9c73bc9c0575142730385e69",
+          "text": "n,this.baseInfo).setSensorParams({angleTunability:Te.angle})}}class Fr{constructor(Te){this.action=Te}set(Te){return new e.c(Pe=>{this.action.report$.pipe((0,t.p)(qe=>228===qe[0]&&66===qe[2]),(0,f.s)(1)).subscribe(qe=>{Pe.next(qe),Pe.complete()});const He=new Uint8Array(63);He[0]=66,He[1]=Te.lod||1,He[2]=Te.sensor[0]||2,He[3]=Te.sensor[1]||2,He[4]=Te.sensor[2]||2,He[6]=Te.scrollDir+1,He[8]=Te.fps20k+1,this.action.write(179,He).subscribe()})}}class ir{constructor(Te,Pe){this.action=Te,this.baseInfo=Pe}set(Te){switch(this.action.info.protocol){case\"1k\":return new Tt(this.action).set(Te);case\"4k\":return new St(this.action,this.baseInfo).set(Te);case\"8k_nordic\":return new Nr(this.action,this.baseInfo).set(Te);case\"kc_lite\":return new Fr(this.action).set(Te);default:return new fn(this.action).s"
+        }
+      ]
+    },
+    {
+      "url": "https://launcher.keychron.com/static/device/875876448/json/v3.json",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+      "bytes": 2450,
+      "sha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0",
+      "fact": "Exact M6 definition supplies LOD indices 1 and 2 with labels 1.0mm and 2.0mm and sets disSensor false."
+    }
+  ],
+  "implementation": {
+    "files": [
+      "lib/protocols/keychron-codec.ts",
+      "lib/protocols/keychron-session.ts",
+      "tests/hid-keychron.test.mjs"
+    ],
+    "syntheticTests": {
+      "passed": 42,
+      "failed": 0
+    },
+    "hardwareVerified": false,
+    "identityVerified": false
+  },
+  "limitations": [
+    "No physical M6 was accessed.",
+    "Persistence and device settling time are unknown.",
+    "The public numeric LOD labels are manufacturer-nominal values and are not physical measurements."
+  ]
+}

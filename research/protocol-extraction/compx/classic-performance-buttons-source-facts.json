@@ -1,0 +1,2354 @@
+{
+  "reviewedAt": "2026-09-09",
+  "hardwareVerified": false,
+  "sourceExecution": false,
+  "scope": "49 existing exact LAMZU/WLMOUSE classic endpoints; five normal mouse buttons only. No new identities, receiver-button writes, profile switching, GW inheritance or persistence claim.",
+  "sources": [
+    {
+      "id": "lamzu-sdk",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "localPath": ".mouselab-local/official-web-full-20260909/compx-lamzu/5d8b1b793c0f.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "bytes": 1727122,
+      "spans": [
+        {
+          "anchor": "\"getHyperMode\"",
+          "startByte": 1415613,
+          "endByte": 1416613,
+          "sha256": "0741a48aab2d0fd0c92f0af5cd28ef6233bfe484b8b7846c64964e394440c701"
+        },
+        {
+          "anchor": "\"setHyperMode\"",
+          "startByte": 1415951,
+          "endByte": 1416951,
+          "sha256": "f59078da927465b249d7222c6f6a33c99d22359fb79b2ec46a1d330de8e20cc5"
+        },
+        {
+          "anchor": "\"getTrackingMode\"",
+          "startByte": 1413860,
+          "endByte": 1414860,
+          "sha256": "104d7c5765fbdac90a1b5da938641fbf649793538042936985bcdb9c3a842771"
+        },
+        {
+          "anchor": "\"setTrackingMode\"",
+          "startByte": 1414201,
+          "endByte": 1415201,
+          "sha256": "9f42906db3299389bdf1c1606d3349100aa6437694f684c76ae0c868c4f6493f"
+        },
+        {
+          "anchor": "\"GetButton\"",
+          "startByte": 1426042,
+          "endByte": 1427042,
+          "sha256": "6f16df18d34c1406ded19c365cdf5566ff637444f513806c3b804789410a28e0"
+        },
+        {
+          "anchor": "\"SetButton\"",
+          "startByte": 1425705,
+          "endByte": 1426705,
+          "sha256": "d1bce3c731e05295ecd1ab71bd9492421bc3c9c1b6a828ac011d4e2cb9d2e5d2"
+        },
+        {
+          "anchor": "hpe=(e=>",
+          "startByte": 1645138,
+          "endByte": 1646138,
+          "sha256": "e1870f486352fd509830bd5c046871cce44eb081025a0cef40dbacee5758dbe5"
+        },
+        {
+          "anchor": "ppe=(e=>",
+          "startByte": 1645616,
+          "endByte": 1646616,
+          "sha256": "b63be65e044a0fe980923be522bb4f15af0959d938fc04130ffff52aee5c026d"
+        },
+        {
+          "anchor": "xpe=(e=>",
+          "startByte": 1646648,
+          "endByte": 1647648,
+          "sha256": "4547e877ccc4b32a3647a8437cc1c45f9ca1568b3c0612a836743a85b504af3c"
+        },
+        {
+          "anchor": "pve=",
+          "startByte": 1659932,
+          "endByte": 1662078,
+          "sha256": "418ae6e4dc82286cf341a3c13afcb96c011982bac04359cf62f93c4f0044b352"
+        },
+        {
+          "anchor": "vve=",
+          "startByte": 1662078,
+          "endByte": 1663078,
+          "sha256": "43efb417dc67e607564cbb4fe23a3e14af4f75176dcac30c7473be4bdd4c3a47"
+        }
+      ]
+    },
+    {
+      "id": "lamzu-ui",
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "localPath": ".mouselab-local/official-web-full-20260909/compx-lamzu/72374adedeee.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "bytes": 895464,
+      "spans": [
+        {
+          "anchor": "yC=n=>",
+          "startByte": 751966,
+          "endByte": 752966,
+          "sha256": "f92220e8522883cd6fc8f7c7dfbc8613807872dd6e760355d68fba59bccd20d4"
+        },
+        {
+          "anchor": "D>=16||e.cardData._20KFPS",
+          "startByte": 818881,
+          "endByte": 819881,
+          "sha256": "d93a1ecd07cca09ffbd8c3c80fa2cc514300322c6210d71668f3f8101691a010"
+        },
+        {
+          "anchor": "KeyOptions:[",
+          "startByte": 743941,
+          "endByte": 746441,
+          "sha256": "19f66821f83c5f003c3b7cde81431741894a324cbd6cbfe57d8f209064708f04"
+        },
+        {
+          "anchor": "cC=n=>",
+          "startByte": 763179,
+          "endByte": 767179,
+          "sha256": "59eafe89f917d7c8c02376be6dd617c3fc3ef8b5251d88e1bc1e9507404e13f8"
+        },
+        {
+          "anchor": "fr=(n,i,o)=>",
+          "startByte": 774279,
+          "endByte": 775279,
+          "sha256": "c28504da06e532e8d45e1ef3f69e825d92c53384687aeec45f32ae0d485d1380"
+        },
+        {
+          "anchor": "br=",
+          "startByte": 776343,
+          "endByte": 777343,
+          "sha256": "72138e700f02490a46bcb0a850a6a10df563e309d8cb20cbc5ce560ac0f061aa"
+        },
+        {
+          "anchor": "Fb=",
+          "startByte": 776050,
+          "endByte": 777050,
+          "sha256": "24c656d937444072b9cb596da8a338b92bb0e3e8f5508b6e75cf2d79a511b8d7"
+        },
+        {
+          "anchor": "Cb(n.keyCode,n.location)",
+          "startByte": 834665,
+          "endByte": 835665,
+          "sha256": "f594846333a7587192693e5f09a97edeab8c09b66ae917ab152ac8e275547cd8"
+        },
+        {
+          "anchor": "readonly:\"\",style:{\"text-align\":\"center\",width:\"150px\"},value:c(e).bindKeyCodeValue",
+          "startByte": 857640,
+          "endByte": 858640,
+          "sha256": "9123997f8753004e251cb9ce66be663d300cff92f3b692d49b7a25a32e123c43"
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-sdk",
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "localPath": ".mouselab-local/official-web-full-20260909/linked/compx-wlmouse-panel/6b1d32de072b.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "bytes": 1872171,
+      "spans": [
+        {
+          "anchor": "\"getHyperMode\"",
+          "startByte": 1541979,
+          "endByte": 1542979,
+          "sha256": "004e91e9d6ffd087173cbe70da6b6c13beb0d9657c112783e2feda219613383b"
+        },
+        {
+          "anchor": "\"setHyperMode\"",
+          "startByte": 1542317,
+          "endByte": 1543317,
+          "sha256": "295c00fe49b0c59642940b257f7b3f2e4760104a4e42f0ea869ea8e0394665b1"
+        },
+        {
+          "anchor": "\"getTrackingMode\"",
+          "startByte": 1541346,
+          "endByte": 1542346,
+          "sha256": "a9698850d068d2f45b04c2cc58abc8b86679d691c6af4a7afb0fba37023bc9fe"
+        },
+        {
+          "anchor": "\"setTrackingMode\"",
+          "startByte": 1541687,
+          "endByte": 1542687,
+          "sha256": "b2fbec7f566ef7bb93806f5abed3510833c72faa703aa73e03f3d9ca11994604"
+        },
+        {
+          "anchor": "\"GetButton\"",
+          "startByte": 1553930,
+          "endByte": 1554930,
+          "sha256": "631978b2e51e18e7ae2c8ca68f5017624a31a94133abef9ae4aba3a8f89bcb98"
+        },
+        {
+          "anchor": "\"SetButton\"",
+          "startByte": 1553563,
+          "endByte": 1554563,
+          "sha256": "0d497f0c4ef0d3c564a72f0301d2586ed299d1ae045c2d5f3555d1a9005d0588"
+        },
+        {
+          "anchor": "vCe=(e=>",
+          "startByte": 1746952,
+          "endByte": 1747952,
+          "sha256": "e8b17d9fc410d25626c0971e57d67679ec1ce75101e0852160f0643e64334aa3"
+        },
+        {
+          "anchor": "bCe=(e=>",
+          "startByte": 1747742,
+          "endByte": 1748742,
+          "sha256": "3d9c460979af240452c0457dfb74ba9e411579923bdacb5cf29e3705c446876c"
+        },
+        {
+          "anchor": "wCe=(e=>",
+          "startByte": 1748774,
+          "endByte": 1749774,
+          "sha256": "504217999b67f91e964ea3982ff1dacf6730298d0256ad4a71621cf7a0c87a6b"
+        },
+        {
+          "anchor": "yxe=",
+          "startByte": 1760342,
+          "endByte": 1762488,
+          "sha256": "a2e7bc44a9c3abe573cf93a0fb9ab3268c1a2b1f9a391f7f7cd38a6c0cc36616"
+        },
+        {
+          "anchor": "wxe=",
+          "startByte": 1762488,
+          "endByte": 1764634,
+          "sha256": "5f2d105df0fa7150cdb9c4999568e3390053f0c79529c24c06063ca0d73605a6"
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-ui",
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "localPath": ".mouselab-local/official-web-full-20260909/linked/compx-wlmouse-panel/6dc1f6ef35df.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "bytes": 710237,
+      "spans": [
+        {
+          "anchor": "Bf=l=>",
+          "startByte": 525895,
+          "endByte": 526895,
+          "sha256": "97c790f85f9a672cb2b905d5d9239997c265be7fa14867e5c242ede15e95c7dc"
+        },
+        {
+          "anchor": "getTrackingMode(e.profileSelectValue)",
+          "startByte": 579283,
+          "endByte": 580283,
+          "sha256": "2c2fb97602f499da1064fe27b542f1bd5859f3beb3ef1e9d4b3c9c280419b887"
+        },
+        {
+          "anchor": "KeyOptions:[",
+          "startByte": 484367,
+          "endByte": 486879,
+          "sha256": "4f3b3a3c8b88ee762f3d7190f4e9b7b944e7996ed76d1380da2b43fa6b21219d"
+        },
+        {
+          "anchor": "ku=l=>",
+          "startByte": 533124,
+          "endByte": 537124,
+          "sha256": "2525996b2f788243358cbc6635decc766d9c89dd76e7e90b2fa40cea6c46e3f5"
+        },
+        {
+          "anchor": "Hd=(l,i,o)=>",
+          "startByte": 540376,
+          "endByte": 541376,
+          "sha256": "aa7c10da958adc6dab5d848057f0d706c4250a0783e14bd66b9a19414747a46a"
+        },
+        {
+          "anchor": "Bd=",
+          "startByte": 541553,
+          "endByte": 542553,
+          "sha256": "7fb4000b0971702b13d9f951a38f0d191d890e68efe86405d7c44d8de70391f4"
+        },
+        {
+          "anchor": "wC(l.keyCode,l.location)",
+          "startByte": 586734,
+          "endByte": 587734,
+          "sha256": "6b4369532419ee1148d50b9a1a34b92a1e19b282b0c55d846fd195bd0a2afe6c"
+        },
+        {
+          "anchor": "readonly:\"\",class:\"cssInputDPILock\",value:t(e).bindKeyCodeValue",
+          "startByte": 700509,
+          "endByte": 701509,
+          "sha256": "fd0a78fe3f2bd04cefc11a6cfd4189cc0927d87131f03bc7323f7d844fc39f6d"
+        }
+      ]
+    },
+    {
+      "id": "catalog-4ff9fafe",
+      "url": "https://www.lamzu.net/Config/env-models.json",
+      "localPath": ".mouselab-local/official-web-full-20260909/compx-lamzu/4ff9fafef545.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "bytes": 45237,
+      "spans": []
+    },
+    {
+      "id": "catalog-e2bb98a9",
+      "url": "https://gm.wlmouse.gg/Config/env-models.json",
+      "localPath": ".mouselab-local/official-web-full-20260909/linked/compx-wlmouse-panel/e2bb98a9108b.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "bytes": 29537,
+      "spans": []
+    }
+  ],
+  "models": [
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 1,
+      "ModelEN": "Maya X",
+      "VIDWired": "373E",
+      "PIDWired": "001C",
+      "VIDWireless": "373E",
+      "PIDWireless": "001D",
+      "VIDWireless4K8K": "373E",
+      "PIDWireless4K8K": "001E",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 2,
+      "ModelEN": "TACHI",
+      "VIDWired": "37B0",
+      "PIDWired": "0005",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000B",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "000C",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 3,
+      "ModelEN": "INCA",
+      "VIDWired": "37B0",
+      "PIDWired": "0009",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000F",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0010",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 4,
+      "ModelEN": "Maya",
+      "VIDWired": "37B0",
+      "PIDWired": "0011",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0013",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0015",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 5,
+      "ModelEN": "PARO",
+      "VIDWired": "37B0",
+      "PIDWired": "0007",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000D",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "000E",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 6,
+      "ModelEN": "THORN",
+      "VIDWired": "37B0",
+      "PIDWired": "0017",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0019",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "001B",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 7,
+      "ModelEN": "THORN V2",
+      "VIDWired": "37B0",
+      "PIDWired": "0021",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0003",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0023",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 8,
+      "ModelEN": "Tachi Lite",
+      "VIDWired": "37B0",
+      "PIDWired": "001C",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "001E",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 9,
+      "ModelEN": "MayaX V2",
+      "VIDWired": "37B0",
+      "PIDWired": "001F",
+      "VIDWireless": "37B0",
+      "PIDWireless": "00ff",
+      "VIDWireless4K8K": "373E",
+      "PIDWireless4K8K": "0016",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "0",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 11,
+      "ModelEN": "Atlantis OG Champion",
+      "VIDWired": "37B0",
+      "PIDWired": "0025",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0027",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "1",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 12,
+      "ModelEN": "Atlantis Mini",
+      "VIDWired": "37B0",
+      "PIDWired": "0028",
+      "VIDWireless": "37B0",
+      "PIDWireless": "002B",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "002A",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5",
+      "HyperModeEnable": "1",
+      "_20KFPS": "1",
+      "KeyBindingSeq": "01;02;03;04;05"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 3,
+      "ModelEN": "BEAST MIAO",
+      "VIDWired": "36A7",
+      "PIDWired": "A867",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A866",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 4,
+      "ModelEN": "STRIDER",
+      "VIDWired": "36A7",
+      "PIDWired": "A873",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A872",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 5,
+      "ModelEN": "YING",
+      "VIDWired": "36A7",
+      "PIDWired": "A875",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A874",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 6,
+      "ModelEN": "SWORD X",
+      "VIDWired": "36A7",
+      "PIDWired": "A879",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A878",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 7,
+      "ModelEN": "BEAST MINI",
+      "VIDWired": "36A7",
+      "PIDWired": "A886",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A885",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 8,
+      "ModelEN": "BEAST MINI PRO",
+      "VIDWired": "36A7",
+      "PIDWired": "A869",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A868",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 9,
+      "ModelEN": "BEAST MAX",
+      "VIDWired": "36A7",
+      "PIDWired": "A881",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A880",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 10,
+      "ModelEN": "BEAST X",
+      "VIDWired": "36A7",
+      "PIDWired": "A884",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A883",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 11,
+      "ModelEN": "BEAST X PRO",
+      "VIDWired": "36A7",
+      "PIDWired": "A871",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A870",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 12,
+      "ModelEN": "BEAST G",
+      "VIDWired": "36A7",
+      "PIDWired": "A861",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A860",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6",
+      "HyperModeEnable": "1",
+      "_20KFPS": null,
+      "KeyBindingSeq": "01;04;05;02;03"
+    }
+  ],
+  "performance": {
+    "hyper": {
+      "get": [
+        1,
+        139
+      ],
+      "set": [
+        1,
+        11
+      ]
+    },
+    "tracking": {
+      "get": [
+        1,
+        147
+      ],
+      "set": [
+        1,
+        19
+      ]
+    },
+    "payload": [
+      "profile",
+      "raw flag"
+    ],
+    "values": [
+      0,
+      1
+    ],
+    "trackingGate": {
+      "lamzu": "catalog _20KFPS=1 OR a*10000+b*1000+c*100+d >=16 for the four firmware fields; exactly official classic branch.",
+      "wlmouse": "unconditional classic UI getter; all selected rows HyperModeEnable=1"
+    },
+    "officialDisableOrder": [
+      "setHyperMode(profile,false)",
+      "setTrackingMode(profile,false)"
+    ],
+    "implementation": "One performanceMode group: mode0=00, mode1=10, mode2=11. Only changed fields are sent, Hyper then Tracking. Each SET is followed by an independent complete snapshot and receiver/firmware verification before the next SET; only final success is published. No retry/rollback on failure. Hyper-only older LAMZU publishes options0/1 and never reads/writes unestablished Tracking. Unknown flags or01 hide only this group and remain in preservation checks.",
+    "polling": "These selected classic UI handlers do not alter polling when switching modes. Legacy HyperModeTips mentions incompatibility but the selected handlers do not establish a rate-dependent protocol rule; all rates are retained and checked."
+  },
+  "buttons": {
+    "get": [
+      0,
+      0,
+      2,
+      15,
+      3,
+      128,
+      "profile",
+      "button",
+      0,
+      255,
+      10
+    ],
+    "set": [
+      0,
+      0,
+      2,
+      "5+parameterCount",
+      3,
+      0,
+      "profile",
+      "button",
+      0,
+      "type",
+      "parameterCount",
+      "parameters..."
+    ],
+    "readPayload": "Exactly15 bytes: profile,button,layer0,type,count<=10,ten requested parameter bytes. Keep declared unknown type/parameters opaque.",
+    "mainMenuOnly": true,
+    "fixedActionCount": 25,
+    "excludedDispatcherOnly": [
+      "profile.cycle",
+      "polling.cycle",
+      "lod.cycle",
+      "performance.cycle",
+      "media.refresh",
+      "media.explorer",
+      "mouse.double-click"
+    ],
+    "keyboard": {
+      "type": 4,
+      "data": [
+        "modifierMask",
+        "usage"
+      ],
+      "sdkEncoderMaps": {
+        "lamzu": [
+          {
+            "label": "Esc",
+            "usage": 41
+          },
+          {
+            "label": "F1",
+            "usage": 58
+          },
+          {
+            "label": "F2",
+            "usage": 59
+          },
+          {
+            "label": "F3",
+            "usage": 60
+          },
+          {
+            "label": "F4",
+            "usage": 61
+          },
+          {
+            "label": "F5",
+            "usage": 62
+          },
+          {
+            "label": "F6",
+            "usage": 63
+          },
+          {
+            "label": "F7",
+            "usage": 64
+          },
+          {
+            "label": "F8",
+            "usage": 65
+          },
+          {
+            "label": "F9",
+            "usage": 66
+          },
+          {
+            "label": "F10",
+            "usage": 67
+          },
+          {
+            "label": "F11",
+            "usage": 68
+          },
+          {
+            "label": "F12",
+            "usage": 69
+          },
+          {
+            "label": "Print",
+            "usage": 70
+          },
+          {
+            "label": "Scroll",
+            "usage": 71
+          },
+          {
+            "label": "Pause",
+            "usage": 72
+          },
+          {
+            "label": "`",
+            "usage": 53
+          },
+          {
+            "label": "1",
+            "usage": 30
+          },
+          {
+            "label": "2",
+            "usage": 31
+          },
+          {
+            "label": "3",
+            "usage": 32
+          },
+          {
+            "label": "4",
+            "usage": 33
+          },
+          {
+            "label": "5",
+            "usage": 34
+          },
+          {
+            "label": "6",
+            "usage": 35
+          },
+          {
+            "label": "7",
+            "usage": 36
+          },
+          {
+            "label": "8",
+            "usage": 37
+          },
+          {
+            "label": "9",
+            "usage": 38
+          },
+          {
+            "label": "0",
+            "usage": 39
+          },
+          {
+            "label": "-",
+            "usage": 45
+          },
+          {
+            "label": "=",
+            "usage": 46
+          },
+          {
+            "label": "BackSpace",
+            "usage": 42
+          },
+          {
+            "label": "Insert",
+            "usage": 73
+          },
+          {
+            "label": "Home",
+            "usage": 74
+          },
+          {
+            "label": "Page Up",
+            "usage": 75
+          },
+          {
+            "label": "Num Lock",
+            "usage": 83
+          },
+          {
+            "label": "Pad /",
+            "usage": 84
+          },
+          {
+            "label": "Pad *",
+            "usage": 85
+          },
+          {
+            "label": "Pad -",
+            "usage": 86
+          },
+          {
+            "label": "Tab",
+            "usage": 43
+          },
+          {
+            "label": "Q",
+            "usage": 20
+          },
+          {
+            "label": "W",
+            "usage": 26
+          },
+          {
+            "label": "E",
+            "usage": 8
+          },
+          {
+            "label": "R",
+            "usage": 21
+          },
+          {
+            "label": "T",
+            "usage": 23
+          },
+          {
+            "label": "Y",
+            "usage": 28
+          },
+          {
+            "label": "U",
+            "usage": 24
+          },
+          {
+            "label": "I",
+            "usage": 12
+          },
+          {
+            "label": "O",
+            "usage": 18
+          },
+          {
+            "label": "P",
+            "usage": 19
+          },
+          {
+            "label": "[",
+            "usage": 47
+          },
+          {
+            "label": "]",
+            "usage": 48
+          },
+          {
+            "label": "\\",
+            "usage": 49
+          },
+          {
+            "label": "Delete",
+            "usage": 76
+          },
+          {
+            "label": "End",
+            "usage": 77
+          },
+          {
+            "label": "Page Down",
+            "usage": 78
+          },
+          {
+            "label": "Pad 7",
+            "usage": 95
+          },
+          {
+            "label": "Pad 8",
+            "usage": 96
+          },
+          {
+            "label": "Pad 9",
+            "usage": 97
+          },
+          {
+            "label": "Pad +",
+            "usage": 87
+          },
+          {
+            "label": "Caps",
+            "usage": 57
+          },
+          {
+            "label": "A",
+            "usage": 4
+          },
+          {
+            "label": "S",
+            "usage": 22
+          },
+          {
+            "label": "D",
+            "usage": 7
+          },
+          {
+            "label": "F",
+            "usage": 9
+          },
+          {
+            "label": "G",
+            "usage": 10
+          },
+          {
+            "label": "H",
+            "usage": 11
+          },
+          {
+            "label": "J",
+            "usage": 13
+          },
+          {
+            "label": "K",
+            "usage": 14
+          },
+          {
+            "label": "L",
+            "usage": 15
+          },
+          {
+            "label": ":",
+            "usage": 51
+          },
+          {
+            "label": "'",
+            "usage": 52
+          },
+          {
+            "label": "Enter",
+            "usage": 40
+          },
+          {
+            "label": "Pad 4",
+            "usage": 92
+          },
+          {
+            "label": "Pad 5",
+            "usage": 93
+          },
+          {
+            "label": "Pad 6",
+            "usage": 94
+          },
+          {
+            "label": "LShift",
+            "usage": 225
+          },
+          {
+            "label": "Z",
+            "usage": 29
+          },
+          {
+            "label": "X",
+            "usage": 27
+          },
+          {
+            "label": "C",
+            "usage": 6
+          },
+          {
+            "label": "V",
+            "usage": 25
+          },
+          {
+            "label": "B",
+            "usage": 5
+          },
+          {
+            "label": "N",
+            "usage": 17
+          },
+          {
+            "label": "M",
+            "usage": 16
+          },
+          {
+            "label": ",",
+            "usage": 54
+          },
+          {
+            "label": ".",
+            "usage": 55
+          },
+          {
+            "label": "/",
+            "usage": 56
+          },
+          {
+            "label": "RShift",
+            "usage": 229
+          },
+          {
+            "label": "Up",
+            "usage": 82
+          },
+          {
+            "label": "Pad 1",
+            "usage": 89
+          },
+          {
+            "label": "Pad 2",
+            "usage": 90
+          },
+          {
+            "label": "Pad 3",
+            "usage": 91
+          },
+          {
+            "label": "Pad Enter",
+            "usage": 88
+          },
+          {
+            "label": "LCtrl",
+            "usage": 224
+          },
+          {
+            "label": "LAlt",
+            "usage": 226
+          },
+          {
+            "label": "Space",
+            "usage": 44
+          },
+          {
+            "label": "RAlt",
+            "usage": 230
+          },
+          {
+            "label": "RCtrl",
+            "usage": 228
+          },
+          {
+            "label": "Left",
+            "usage": 80
+          },
+          {
+            "label": "Down",
+            "usage": 81
+          },
+          {
+            "label": "Right",
+            "usage": 79
+          },
+          {
+            "label": "Pad 0",
+            "usage": 98
+          },
+          {
+            "label": "Pad .",
+            "usage": 99
+          }
+        ],
+        "wlmouse": [
+          {
+            "label": "Esc",
+            "usage": 41
+          },
+          {
+            "label": "F1",
+            "usage": 58
+          },
+          {
+            "label": "F2",
+            "usage": 59
+          },
+          {
+            "label": "F3",
+            "usage": 60
+          },
+          {
+            "label": "F4",
+            "usage": 61
+          },
+          {
+            "label": "F5",
+            "usage": 62
+          },
+          {
+            "label": "F6",
+            "usage": 63
+          },
+          {
+            "label": "F7",
+            "usage": 64
+          },
+          {
+            "label": "F8",
+            "usage": 65
+          },
+          {
+            "label": "F9",
+            "usage": 66
+          },
+          {
+            "label": "F10",
+            "usage": 67
+          },
+          {
+            "label": "F11",
+            "usage": 68
+          },
+          {
+            "label": "F12",
+            "usage": 69
+          },
+          {
+            "label": "Print",
+            "usage": 70
+          },
+          {
+            "label": "Scroll",
+            "usage": 71
+          },
+          {
+            "label": "Pause",
+            "usage": 72
+          },
+          {
+            "label": "`",
+            "usage": 53
+          },
+          {
+            "label": "1",
+            "usage": 30
+          },
+          {
+            "label": "2",
+            "usage": 31
+          },
+          {
+            "label": "3",
+            "usage": 32
+          },
+          {
+            "label": "4",
+            "usage": 33
+          },
+          {
+            "label": "5",
+            "usage": 34
+          },
+          {
+            "label": "6",
+            "usage": 35
+          },
+          {
+            "label": "7",
+            "usage": 36
+          },
+          {
+            "label": "8",
+            "usage": 37
+          },
+          {
+            "label": "9",
+            "usage": 38
+          },
+          {
+            "label": "0",
+            "usage": 39
+          },
+          {
+            "label": "-",
+            "usage": 45
+          },
+          {
+            "label": "=",
+            "usage": 46
+          },
+          {
+            "label": "BackSpace",
+            "usage": 42
+          },
+          {
+            "label": "Insert",
+            "usage": 73
+          },
+          {
+            "label": "Home",
+            "usage": 74
+          },
+          {
+            "label": "Page Up",
+            "usage": 75
+          },
+          {
+            "label": "Num Lock",
+            "usage": 83
+          },
+          {
+            "label": "Pad /",
+            "usage": 84
+          },
+          {
+            "label": "Pad *",
+            "usage": 85
+          },
+          {
+            "label": "Pad -",
+            "usage": 86
+          },
+          {
+            "label": "Tab",
+            "usage": 43
+          },
+          {
+            "label": "Q",
+            "usage": 20
+          },
+          {
+            "label": "W",
+            "usage": 26
+          },
+          {
+            "label": "E",
+            "usage": 8
+          },
+          {
+            "label": "R",
+            "usage": 21
+          },
+          {
+            "label": "T",
+            "usage": 23
+          },
+          {
+            "label": "Y",
+            "usage": 28
+          },
+          {
+            "label": "U",
+            "usage": 24
+          },
+          {
+            "label": "I",
+            "usage": 12
+          },
+          {
+            "label": "O",
+            "usage": 18
+          },
+          {
+            "label": "P",
+            "usage": 19
+          },
+          {
+            "label": "[",
+            "usage": 47
+          },
+          {
+            "label": "]",
+            "usage": 48
+          },
+          {
+            "label": "\\",
+            "usage": 49
+          },
+          {
+            "label": "Delete",
+            "usage": 76
+          },
+          {
+            "label": "End",
+            "usage": 77
+          },
+          {
+            "label": "Page Down",
+            "usage": 78
+          },
+          {
+            "label": "Pad 7",
+            "usage": 95
+          },
+          {
+            "label": "Pad 8",
+            "usage": 96
+          },
+          {
+            "label": "Pad 9",
+            "usage": 97
+          },
+          {
+            "label": "Pad +",
+            "usage": 87
+          },
+          {
+            "label": "Caps",
+            "usage": 57
+          },
+          {
+            "label": "A",
+            "usage": 4
+          },
+          {
+            "label": "S",
+            "usage": 22
+          },
+          {
+            "label": "D",
+            "usage": 7
+          },
+          {
+            "label": "F",
+            "usage": 9
+          },
+          {
+            "label": "G",
+            "usage": 10
+          },
+          {
+            "label": "H",
+            "usage": 11
+          },
+          {
+            "label": "J",
+            "usage": 13
+          },
+          {
+            "label": "K",
+            "usage": 14
+          },
+          {
+            "label": "L",
+            "usage": 15
+          },
+          {
+            "label": ";",
+            "usage": 51
+          },
+          {
+            "label": "'",
+            "usage": 52
+          },
+          {
+            "label": "Enter",
+            "usage": 40
+          },
+          {
+            "label": "Pad 4",
+            "usage": 92
+          },
+          {
+            "label": "Pad 5",
+            "usage": 93
+          },
+          {
+            "label": "Pad 6",
+            "usage": 94
+          },
+          {
+            "label": "LShift",
+            "usage": 225
+          },
+          {
+            "label": "Z",
+            "usage": 29
+          },
+          {
+            "label": "X",
+            "usage": 27
+          },
+          {
+            "label": "C",
+            "usage": 6
+          },
+          {
+            "label": "V",
+            "usage": 25
+          },
+          {
+            "label": "B",
+            "usage": 5
+          },
+          {
+            "label": "N",
+            "usage": 17
+          },
+          {
+            "label": "M",
+            "usage": 16
+          },
+          {
+            "label": ",",
+            "usage": 54
+          },
+          {
+            "label": ".",
+            "usage": 55
+          },
+          {
+            "label": "/",
+            "usage": 56
+          },
+          {
+            "label": "RShift",
+            "usage": 229
+          },
+          {
+            "label": "Up",
+            "usage": 82
+          },
+          {
+            "label": "Pad 1",
+            "usage": 89
+          },
+          {
+            "label": "Pad 2",
+            "usage": 90
+          },
+          {
+            "label": "Pad 3",
+            "usage": 91
+          },
+          {
+            "label": "Pad Enter",
+            "usage": 88
+          },
+          {
+            "label": "LCtrl",
+            "usage": 224
+          },
+          {
+            "label": "LAlt",
+            "usage": 226
+          },
+          {
+            "label": "Space",
+            "usage": 44
+          },
+          {
+            "label": "RAlt",
+            "usage": 230
+          },
+          {
+            "label": "RCtrl",
+            "usage": 228
+          },
+          {
+            "label": "Left",
+            "usage": 80
+          },
+          {
+            "label": "Down",
+            "usage": 81
+          },
+          {
+            "label": "Right",
+            "usage": 79
+          },
+          {
+            "label": "Pad 0",
+            "usage": 98
+          },
+          {
+            "label": "Pad .",
+            "usage": 99
+          }
+        ]
+      },
+      "uiUsagesByDialect": {
+        "lamzu": [
+          {
+            "label": "Modifier only",
+            "usage": 0
+          },
+          {
+            "label": "Esc",
+            "usage": 41
+          },
+          {
+            "label": "F1",
+            "usage": 58
+          },
+          {
+            "label": "F2",
+            "usage": 59
+          },
+          {
+            "label": "F3",
+            "usage": 60
+          },
+          {
+            "label": "F4",
+            "usage": 61
+          },
+          {
+            "label": "F5",
+            "usage": 62
+          },
+          {
+            "label": "F6",
+            "usage": 63
+          },
+          {
+            "label": "F7",
+            "usage": 64
+          },
+          {
+            "label": "F8",
+            "usage": 65
+          },
+          {
+            "label": "F9",
+            "usage": 66
+          },
+          {
+            "label": "F10",
+            "usage": 67
+          },
+          {
+            "label": "F11",
+            "usage": 68
+          },
+          {
+            "label": "F12",
+            "usage": 69
+          },
+          {
+            "label": "Print",
+            "usage": 70
+          },
+          {
+            "label": "Scroll",
+            "usage": 71
+          },
+          {
+            "label": "Pause",
+            "usage": 72
+          },
+          {
+            "label": "`",
+            "usage": 53
+          },
+          {
+            "label": "1",
+            "usage": 30
+          },
+          {
+            "label": "2",
+            "usage": 31
+          },
+          {
+            "label": "3",
+            "usage": 32
+          },
+          {
+            "label": "4",
+            "usage": 33
+          },
+          {
+            "label": "5",
+            "usage": 34
+          },
+          {
+            "label": "6",
+            "usage": 35
+          },
+          {
+            "label": "7",
+            "usage": 36
+          },
+          {
+            "label": "8",
+            "usage": 37
+          },
+          {
+            "label": "9",
+            "usage": 38
+          },
+          {
+            "label": "0",
+            "usage": 39
+          },
+          {
+            "label": "-",
+            "usage": 45
+          },
+          {
+            "label": "=",
+            "usage": 46
+          },
+          {
+            "label": "BackSpace",
+            "usage": 42
+          },
+          {
+            "label": "Insert",
+            "usage": 73
+          },
+          {
+            "label": "Home",
+            "usage": 74
+          },
+          {
+            "label": "Page Up",
+            "usage": 75
+          },
+          {
+            "label": "Num Lock",
+            "usage": 83
+          },
+          {
+            "label": "Pad /",
+            "usage": 84
+          },
+          {
+            "label": "Pad *",
+            "usage": 85
+          },
+          {
+            "label": "Pad -",
+            "usage": 86
+          },
+          {
+            "label": "Tab",
+            "usage": 43
+          },
+          {
+            "label": "Q",
+            "usage": 20
+          },
+          {
+            "label": "W",
+            "usage": 26
+          },
+          {
+            "label": "E",
+            "usage": 8
+          },
+          {
+            "label": "R",
+            "usage": 21
+          },
+          {
+            "label": "T",
+            "usage": 23
+          },
+          {
+            "label": "Y",
+            "usage": 28
+          },
+          {
+            "label": "U",
+            "usage": 24
+          },
+          {
+            "label": "I",
+            "usage": 12
+          },
+          {
+            "label": "O",
+            "usage": 18
+          },
+          {
+            "label": "P",
+            "usage": 19
+          },
+          {
+            "label": "[",
+            "usage": 47
+          },
+          {
+            "label": "]",
+            "usage": 48
+          },
+          {
+            "label": "\\",
+            "usage": 49
+          },
+          {
+            "label": "Delete",
+            "usage": 76
+          },
+          {
+            "label": "End",
+            "usage": 77
+          },
+          {
+            "label": "Page Down",
+            "usage": 78
+          },
+          {
+            "label": "Pad 7",
+            "usage": 95
+          },
+          {
+            "label": "Pad 8",
+            "usage": 96
+          },
+          {
+            "label": "Pad 9",
+            "usage": 97
+          },
+          {
+            "label": "Pad +",
+            "usage": 87
+          },
+          {
+            "label": "A",
+            "usage": 4
+          },
+          {
+            "label": "S",
+            "usage": 22
+          },
+          {
+            "label": "D",
+            "usage": 7
+          },
+          {
+            "label": "F",
+            "usage": 9
+          },
+          {
+            "label": "G",
+            "usage": 10
+          },
+          {
+            "label": "H",
+            "usage": 11
+          },
+          {
+            "label": "J",
+            "usage": 13
+          },
+          {
+            "label": "K",
+            "usage": 14
+          },
+          {
+            "label": "L",
+            "usage": 15
+          },
+          {
+            "label": "'",
+            "usage": 52
+          },
+          {
+            "label": "Enter",
+            "usage": 40
+          },
+          {
+            "label": "Pad 4",
+            "usage": 92
+          },
+          {
+            "label": "Pad 5",
+            "usage": 93
+          },
+          {
+            "label": "Pad 6",
+            "usage": 94
+          },
+          {
+            "label": "Z",
+            "usage": 29
+          },
+          {
+            "label": "X",
+            "usage": 27
+          },
+          {
+            "label": "C",
+            "usage": 6
+          },
+          {
+            "label": "V",
+            "usage": 25
+          },
+          {
+            "label": "B",
+            "usage": 5
+          },
+          {
+            "label": "N",
+            "usage": 17
+          },
+          {
+            "label": "M",
+            "usage": 16
+          },
+          {
+            "label": ",",
+            "usage": 54
+          },
+          {
+            "label": ".",
+            "usage": 55
+          },
+          {
+            "label": "/",
+            "usage": 56
+          },
+          {
+            "label": "Up",
+            "usage": 82
+          },
+          {
+            "label": "Pad 1",
+            "usage": 89
+          },
+          {
+            "label": "Pad 2",
+            "usage": 90
+          },
+          {
+            "label": "Pad 3",
+            "usage": 91
+          },
+          {
+            "label": "Pad Enter",
+            "usage": 88
+          },
+          {
+            "label": "Space",
+            "usage": 44
+          },
+          {
+            "label": "Left",
+            "usage": 80
+          },
+          {
+            "label": "Down",
+            "usage": 81
+          },
+          {
+            "label": "Right",
+            "usage": 79
+          },
+          {
+            "label": "Pad 0",
+            "usage": 98
+          },
+          {
+            "label": "Pad .",
+            "usage": 99
+          }
+        ],
+        "wlmouse": [
+          {
+            "label": "Modifier only",
+            "usage": 0
+          },
+          {
+            "label": "Esc",
+            "usage": 41
+          },
+          {
+            "label": "F1",
+            "usage": 58
+          },
+          {
+            "label": "F2",
+            "usage": 59
+          },
+          {
+            "label": "F3",
+            "usage": 60
+          },
+          {
+            "label": "F4",
+            "usage": 61
+          },
+          {
+            "label": "F5",
+            "usage": 62
+          },
+          {
+            "label": "F6",
+            "usage": 63
+          },
+          {
+            "label": "F7",
+            "usage": 64
+          },
+          {
+            "label": "F8",
+            "usage": 65
+          },
+          {
+            "label": "F9",
+            "usage": 66
+          },
+          {
+            "label": "F10",
+            "usage": 67
+          },
+          {
+            "label": "F11",
+            "usage": 68
+          },
+          {
+            "label": "F12",
+            "usage": 69
+          },
+          {
+            "label": "Print",
+            "usage": 70
+          },
+          {
+            "label": "Scroll",
+            "usage": 71
+          },
+          {
+            "label": "Pause",
+            "usage": 72
+          },
+          {
+            "label": "`",
+            "usage": 53
+          },
+          {
+            "label": "1",
+            "usage": 30
+          },
+          {
+            "label": "2",
+            "usage": 31
+          },
+          {
+            "label": "3",
+            "usage": 32
+          },
+          {
+            "label": "4",
+            "usage": 33
+          },
+          {
+            "label": "5",
+            "usage": 34
+          },
+          {
+            "label": "6",
+            "usage": 35
+          },
+          {
+            "label": "7",
+            "usage": 36
+          },
+          {
+            "label": "8",
+            "usage": 37
+          },
+          {
+            "label": "9",
+            "usage": 38
+          },
+          {
+            "label": "0",
+            "usage": 39
+          },
+          {
+            "label": "-",
+            "usage": 45
+          },
+          {
+            "label": "=",
+            "usage": 46
+          },
+          {
+            "label": "BackSpace",
+            "usage": 42
+          },
+          {
+            "label": "Insert",
+            "usage": 73
+          },
+          {
+            "label": "Home",
+            "usage": 74
+          },
+          {
+            "label": "Page Up",
+            "usage": 75
+          },
+          {
+            "label": "Num Lock",
+            "usage": 83
+          },
+          {
+            "label": "Pad /",
+            "usage": 84
+          },
+          {
+            "label": "Pad *",
+            "usage": 85
+          },
+          {
+            "label": "Pad -",
+            "usage": 86
+          },
+          {
+            "label": "Tab",
+            "usage": 43
+          },
+          {
+            "label": "Q",
+            "usage": 20
+          },
+          {
+            "label": "W",
+            "usage": 26
+          },
+          {
+            "label": "E",
+            "usage": 8
+          },
+          {
+            "label": "R",
+            "usage": 21
+          },
+          {
+            "label": "T",
+            "usage": 23
+          },
+          {
+            "label": "Y",
+            "usage": 28
+          },
+          {
+            "label": "U",
+            "usage": 24
+          },
+          {
+            "label": "I",
+            "usage": 12
+          },
+          {
+            "label": "O",
+            "usage": 18
+          },
+          {
+            "label": "P",
+            "usage": 19
+          },
+          {
+            "label": "[",
+            "usage": 47
+          },
+          {
+            "label": "]",
+            "usage": 48
+          },
+          {
+            "label": "\\",
+            "usage": 49
+          },
+          {
+            "label": "Delete",
+            "usage": 76
+          },
+          {
+            "label": "End",
+            "usage": 77
+          },
+          {
+            "label": "Page Down",
+            "usage": 78
+          },
+          {
+            "label": "Pad 7",
+            "usage": 95
+          },
+          {
+            "label": "Pad 8",
+            "usage": 96
+          },
+          {
+            "label": "Pad 9",
+            "usage": 97
+          },
+          {
+            "label": "Pad +",
+            "usage": 87
+          },
+          {
+            "label": "A",
+            "usage": 4
+          },
+          {
+            "label": "S",
+            "usage": 22
+          },
+          {
+            "label": "D",
+            "usage": 7
+          },
+          {
+            "label": "F",
+            "usage": 9
+          },
+          {
+            "label": "G",
+            "usage": 10
+          },
+          {
+            "label": "H",
+            "usage": 11
+          },
+          {
+            "label": "J",
+            "usage": 13
+          },
+          {
+            "label": "K",
+            "usage": 14
+          },
+          {
+            "label": "L",
+            "usage": 15
+          },
+          {
+            "label": ";",
+            "usage": 51
+          },
+          {
+            "label": "'",
+            "usage": 52
+          },
+          {
+            "label": "Enter",
+            "usage": 40
+          },
+          {
+            "label": "Pad 4",
+            "usage": 92
+          },
+          {
+            "label": "Pad 5",
+            "usage": 93
+          },
+          {
+            "label": "Pad 6",
+            "usage": 94
+          },
+          {
+            "label": "Z",
+            "usage": 29
+          },
+          {
+            "label": "X",
+            "usage": 27
+          },
+          {
+            "label": "C",
+            "usage": 6
+          },
+          {
+            "label": "V",
+            "usage": 25
+          },
+          {
+            "label": "B",
+            "usage": 5
+          },
+          {
+            "label": "N",
+            "usage": 17
+          },
+          {
+            "label": "M",
+            "usage": 16
+          },
+          {
+            "label": ",",
+            "usage": 54
+          },
+          {
+            "label": ".",
+            "usage": 55
+          },
+          {
+            "label": "/",
+            "usage": 56
+          },
+          {
+            "label": "Up",
+            "usage": 82
+          },
+          {
+            "label": "Pad 1",
+            "usage": 89
+          },
+          {
+            "label": "Pad 2",
+            "usage": 90
+          },
+          {
+            "label": "Pad 3",
+            "usage": 91
+          },
+          {
+            "label": "Pad Enter",
+            "usage": 88
+          },
+          {
+            "label": "Space",
+            "usage": 44
+          },
+          {
+            "label": "Left",
+            "usage": 80
+          },
+          {
+            "label": "Down",
+            "usage": 81
+          },
+          {
+            "label": "Right",
+            "usage": 79
+          },
+          {
+            "label": "Pad 0",
+            "usage": 98
+          },
+          {
+            "label": "Pad .",
+            "usage": 99
+          }
+        ]
+      },
+      "uiReachability": "Readonly keyboard fields receive names from keyCode/location decoder vve/wxe (imported Cb/wC), then exclude eight modifier names. Neither decoder has CapsLock keyCode20. SDK modifier usages224/225/226/228/229/230 are unreachable in the ordinary-key field. LAMZU decoder returns semicolon while its encoder accepts colon, so usage51 is additionally excluded. WLMOUSE has matching semicolon and retains51. Excludes50 in both. Including modifier-only0, options total94 LAMZU/95 WLMOUSE.",
+      "modifiers": {
+        "min": 0,
+        "max": 15,
+        "bits": {
+          "Ctrl": 1,
+          "Shift": 2,
+          "Alt": 4,
+          "Win": 8
+        }
+      },
+      "modifierOnly": "Official dialog accepts blank key when modifier!=0; name switch returns usage0. Zero usage with zero modifier is rejected."
+    },
+    "dpiLock": {
+      "dialects": [
+        "lamzu",
+        "wlmouse"
+      ],
+      "type": 7,
+      "data": [
+        5,
+        "dpiHi",
+        "dpiLo",
+        "dpiHi",
+        "dpiLo"
+      ],
+      "min": 50,
+      "max": "selected candidate/sensor DPI maximum",
+      "step": 50,
+      "unknownRead": "Asymmetric stored X/Y lock or out-of-range values are retained opaque; do not normalize them."
+    },
+    "repeatClick": {
+      "dialects": [
+        "lamzu"
+      ],
+      "type": 2,
+      "data": [
+        1,
+        1,
+        "count",
+        "intervalHi",
+        "intervalLo"
+      ],
+      "count": {
+        "min": 1,
+        "max": 255,
+        "basis": "positive click count, bounded to its source byte to prevent wrapping"
+      },
+      "intervalMs": {
+        "min": 10,
+        "max": 65535,
+        "basis": "official dialog rejects below10; two-byte field bounds prevent wrapping"
+      }
+    },
+    "preservation": "Full invocation/preflight snapshot, input copy before queue, one binding SET, independent complete readback. Other buttons, modes, DPI, colors, settings, firmware and receiver remain unchanged. Preserve one known left click; if absent allow only repair to left on known rows. Raw unknown rows have no writable UI."
+  },
+  "limitations": [
+    "No physical device or vendor program executed. Synthetic transport verifies application logic, not device compatibility or persistence.",
+    "The five normal buttons are supported; separate DPI/receiver button menus and stored macro bodies are outside this addition."
+  ]
+}

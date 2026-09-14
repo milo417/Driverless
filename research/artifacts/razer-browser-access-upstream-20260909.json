@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-09-09T17:51:19.771121+00:00",
+  "scope": "Public source inspection only; no upstream code or vendor binaries executed; no HID devices opened or reports sent.",
+  "heads": {
+    "mouse-protocol": "afe443cbdd1f85fc629b998a4b06141078b91077",
+    "openmouse": "82b58bdceb5584c88abc8b1326359b597adc6a53",
+    "OpenMouse-Bridge": "127f88f93dba234a20c32a6c95e5a69e847137b9"
+  },
+  "appLockedProtocolCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "appLockedRazerFilesByteIdenticalToProtocolHead": [
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "docs/razer-testing.md",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/docs/razer-testing.md",
+      "sha256": "4be12bc16369ed78c0dd8370354a5c43dde542368ab9d8719c19ad6bf8d5ebf9",
+      "bytes": 44744,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/razer/devices.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/devices.ts",
+      "sha256": "6a964c9e4e6d8691d9db0f4fff5fcb6241fc1a21f9d30b83d7f1065f97bd2d76",
+      "bytes": 33584,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/razer/codec.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/codec.ts",
+      "sha256": "2c076be543f03460bb9c7d9b5999d4957564ebb01c0ab7ebe24ba57cba6c0490",
+      "bytes": 33986,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/drivers/razer/hid.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/razer/hid.ts",
+      "sha256": "8a43d7e646846c6cca9c3a938461e2b575ecd291ed4af707ec7589264b470b8f",
+      "bytes": 36680,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/drivers/razer/hid-open.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/razer/hid-open.ts",
+      "sha256": "a3b284052422f2ede897769ef118c1438c90346386feeff8bfebce4de68e9fb2",
+      "bytes": 1238,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/drivers/razer/cobra-hid.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/razer/cobra-hid.ts",
+      "sha256": "68c6c32c2408ca5d9410fbffd40b4b3df6a99bc1213be827dcc78936a4568467",
+      "bytes": 12063,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/drivers/razer/viper-mini-hid.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/razer/viper-mini-hid.ts",
+      "sha256": "c0d1a42f92296025c18fcc4956d9334e7d4dded2c51e57248700279624e56a41",
+      "bytes": 11583,
+      "identicalToProtocolHead": true
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "path": "src/drivers/vendors.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/vendors.ts",
+      "sha256": "3b31c18fa0c3f108134bf4df5991fb0de0c66609f86fa1ebe8fcbc929580b618",
+      "bytes": 27085,
+      "identicalToProtocolHead": true
+    }
+  ],
+  "sources": [
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "docs/razer-testing.md",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/docs/razer-testing.md",
+      "blob": "5c17e77a4741d79504db3b4e58d5087cc9b2e651",
+      "sha256": "4be12bc16369ed78c0dd8370354a5c43dde542368ab9d8719c19ad6bf8d5ebf9",
+      "bytes": 44744
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/razer/cobra-hid.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/razer/cobra-hid.ts",
+      "blob": "f95376519bf7a1231f74995b00978018707af5e2",
+      "sha256": "68c6c32c2408ca5d9410fbffd40b4b3df6a99bc1213be827dcc78936a4568467",
+      "bytes": 12063
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/razer/hid-open.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/razer/hid-open.ts",
+      "blob": "d468b4def5d5f3a40f50830c9e3c4db29a0d2249",
+      "sha256": "a3b284052422f2ede897769ef118c1438c90346386feeff8bfebce4de68e9fb2",
+      "bytes": 1238
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/razer/hid.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/razer/hid.ts",
+      "blob": "7d861df0f5ecdead8cce97278fda402577a1698a",
+      "sha256": "8a43d7e646846c6cca9c3a938461e2b575ecd291ed4af707ec7589264b470b8f",
+      "bytes": 36680
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/razer/protocol.test.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/razer/protocol.test.ts",
+      "blob": "06791979defd8465d1a0f8661648844e33b2a5f0",
+      "sha256": "f53deeb09dec7e44f7891710acea5b6400f864d3ecc8e44b0130287f5412ce3b",
+      "bytes": 36524
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/razer/viper-mini-hid.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/razer/viper-mini-hid.ts",
+      "blob": "b5e59e6cf308fc36ecea6d017606e50b9c22349e",
+      "sha256": "c0d1a42f92296025c18fcc4956d9334e7d4dded2c51e57248700279624e56a41",
+      "bytes": 11583
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/registry.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/registry.ts",
+      "blob": "bb9f7eaf234acc24a3962a3f49a98373caaadba9",
+      "sha256": "17ce74a64be81781ba5a12adc6e7499bc6142c32da312266b5395b6e8ca81d76",
+      "bytes": 13746
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/drivers/vendors.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/vendors.ts",
+      "blob": "f000657bdfa21a1dcdff748f77b6e0e88fed5837",
+      "sha256": "3b31c18fa0c3f108134bf4df5991fb0de0c66609f86fa1ebe8fcbc929580b618",
+      "bytes": 27085
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/razer/codec.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/razer/codec.ts",
+      "blob": "e4a2d6a9100287767ce5c810b376e4bb87ed8694",
+      "sha256": "2c076be543f03460bb9c7d9b5999d4957564ebb01c0ab7ebe24ba57cba6c0490",
+      "bytes": 33986
+    },
+    {
+      "repo": "mouse-protocol",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "path": "src/razer/devices.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/razer/devices.ts",
+      "blob": "849b1cd207e4b991f328688c9d29f7b9550cd248",
+      "sha256": "6a964c9e4e6d8691d9db0f4fff5fcb6241fc1a21f9d30b83d7f1065f97bd2d76",
+      "bytes": 33584
+    },
+    {
+      "repo": "openmouse",
+      "commit": "82b58bdceb5584c88abc8b1326359b597adc6a53",
+      "path": "package-lock.json",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/openmouse/82b58bdceb5584c88abc8b1326359b597adc6a53/package-lock.json",
+      "blob": "01e9205f10d3e12733c36f03a8e56d0ef86a88a5",
+      "sha256": "b47b7a7414acde1838e8e39a0952595ddad6bb358d88ab973df27c288753f640",
+      "bytes": 37690
+    },
+    {
+      "repo": "openmouse",
+      "commit": "82b58bdceb5584c88abc8b1326359b597adc6a53",
+      "path": "src/device/controller.ts",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/openmouse/82b58bdceb5584c88abc8b1326359b597adc6a53/src/device/controller.ts",
+      "blob": "14e543867dea5811b1debf7eaf42581d3b62786e",
+      "sha256": "29761f9194e465ba46944b7cad0838e849a4ded0980211ab7ecb89a654549fe7",
+      "bytes": 153148
+    },
+    {
+      "repo": "OpenMouse-Bridge",
+      "commit": "127f88f93dba234a20c32a6c95e5a69e847137b9",
+      "path": "native-hid/src/apply.mjs",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/OpenMouse-Bridge/127f88f93dba234a20c32a6c95e5a69e847137b9/native-hid/src/apply.mjs",
+      "blob": "5e13c5e96e3d07857f81d75758aa5794e1cf2fb3",
+      "sha256": "2f0063a01750865ca242a387f97eeeb6deca8acbe463cb1602d497d8c5643b47",
+      "bytes": 5133
+    },
+    {
+      "repo": "OpenMouse-Bridge",
+      "commit": "127f88f93dba234a20c32a6c95e5a69e847137b9",
+      "path": "native-hid/src/brands.mjs",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/OpenMouse-Bridge/127f88f93dba234a20c32a6c95e5a69e847137b9/native-hid/src/brands.mjs",
+      "blob": "9b22781d4a0f38829bb697f2b453c98bd33555b6",
+      "sha256": "95543c6853810009cb9ea4eefb44fc5ddddfd075e19127b7a93f318d27c01a78",
+      "bytes": 4811
+    },
+    {
+      "repo": "OpenMouse-Bridge",
+      "commit": "127f88f93dba234a20c32a6c95e5a69e847137b9",
+      "path": "native-hid/src/hid-device-adapter.mjs",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/OpenMouse-Bridge/127f88f93dba234a20c32a6c95e5a69e847137b9/native-hid/src/hid-device-adapter.mjs",
+      "blob": "0aa9170b9f49e631cf6a3d22a6f7cceed053d7b7",
+      "sha256": "877f6c795f57bb31872ea7b4b730d790637b8ebdfd15ba9daab6881339761833",
+      "bytes": 8552
+    },
+    {
+      "repo": "openrazer/openrazer",
+      "commit": "6820f9da169d354bc7e6e93a0aa8683a6bb75792",
+      "path": "driver/razerchromacommon.c",
+      "url": "https://raw.githubusercontent.com/openrazer/openrazer/6820f9da169d354bc7e6e93a0aa8683a6bb75792/driver/razerchromacommon.c",
+      "sha256": "3aeaf974d3ecd5b6b3fd405dc22a4383dc1951e1f3c64824f1bdcf4caf852829",
+      "bytes": 51284
+    },
+    {
+      "repo": "openrazer/openrazer",
+      "commit": "6820f9da169d354bc7e6e93a0aa8683a6bb75792",
+      "path": "driver/razermouse_driver.c",
+      "url": "https://raw.githubusercontent.com/openrazer/openrazer/6820f9da169d354bc7e6e93a0aa8683a6bb75792/driver/razermouse_driver.c",
+      "sha256": "73ccf9e31d04db2d6a4b300376d3545d14c10ff7ae417bf4d11fa18e60ebb0ff",
+      "bytes": 393881
+    }
+  ],
+  "facts": [
+    {
+      "id": "browser-path",
+      "statement": "OpenMouse directly selects navigator.hid devices and constructs RazerHidClient; this path does not invoke Bridge.",
+      "refs": [
+        {
+          "repo": "openmouse",
+          "path": "src/device/controller.ts",
+          "lines": [
+            1826,
+            1844
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/registry.ts",
+          "lines": [
+            78,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouse-interface",
+      "statement": "The main Razer driver accepts one top-level Generic Desktop Mouse collection or an explicitly permitted vendor collection; nativeOnly products are excluded. It sends and receives report ID0 as 90-byte Feature reports.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/hid.ts",
+          "lines": [
+            102,
+            152
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/hid.ts",
+          "lines": [
+            753,
+            778
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verified-models",
+      "statement": "Upstream hardware checklist names a5/a6 Viper V2 Pro, c0/c1 Viper V3 Pro, 8a Viper Mini, a3 Cobra; verified is upstream evidence, not local hardware verification.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "docs/razer-testing.md",
+          "lines": [
+            14,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undeclared-reports",
+      "statement": "Upstream documents V3 Pro Feature report0 exchanges working when featureReports is empty because report0 is not declared. Empty featureReports alone does not distinguish this path from an inaccessible interface.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "docs/razer-testing.md",
+          "lines": [
+            49,
+            62
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "docs/razer-testing.md",
+          "lines": [
+            424,
+            447
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nativeonly",
+      "statement": "Only Viper Ultimate receiver007b remains nativeOnly in this pinned Razer table. Its browser failure is an upstream observation; the comment attributing it to protected collections is not independent Chromium policy proof.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "src/razer/devices.ts",
+          "lines": [
+            504,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos",
+      "statement": "Upstream reports macOS Input Monitoring permission controls opening the Mouse collection; restarting the browser after granting is required.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/hid-open.ts",
+          "lines": [
+            1,
+            29
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "docs/razer-testing.md",
+          "lines": [
+            555,
+            565
+          ]
+        }
+      ]
+    },
+    {
+      "id": "current-dpi",
+      "statement": "Normal status and DPI writes use GET04/85 and SET04/05, each seven argument bytes. GET/SET store1 for a5/a6/c0/c1; Mini8a/Cobraa3 GET0 SET1, transactionff.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/hid.ts",
+          "lines": [
+            269,
+            270
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/hid.ts",
+          "lines": [
+            415,
+            428
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/viper-mini-hid.ts",
+          "lines": [
+            24,
+            39
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/cobra-hid.ts",
+          "lines": [
+            25,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-mismatch",
+      "statement": "OpenMouse exposes a V3 stage GET04/86 size38 with selector0 and a reply fixture whose selector is0. Driver status does not require it. Stage SET04/06 is intentionally unimplemented there. Our pre-fix mandatory stage GET selector1 and decoder requiring1 do not reproduce that path.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "src/razer/codec.ts",
+          "lines": [
+            94,
+            118
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/drivers/razer/protocol.test.ts",
+          "lines": [
+            277,
+            308
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polling-caution",
+      "statement": "Viper V2 Pro receivera6 chooses extended polling with a 1k ceiling in upstream, but the docs explicitly say physical polling measurement is missing. The documented499Hz measurement is V3c1, not a6.",
+      "refs": [
+        {
+          "repo": "mouse-protocol",
+          "path": "src/razer/devices.ts",
+          "lines": [
+            377,
+            411
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "docs/razer-testing.md",
+          "lines": [
+            198,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-buffer",
+      "statement": "Bridge has native Razer classes, but its adapter asks node-hid for64 bytes while the Razer decoder requires90. Registration alone does not establish functioning Razer Bridge support.",
+      "refs": [
+        {
+          "repo": "OpenMouse-Bridge",
+          "path": "native-hid/src/brands.mjs",
+          "lines": [
+            80,
+            87
+          ]
+        },
+        {
+          "repo": "OpenMouse-Bridge",
+          "path": "native-hid/src/hid-device-adapter.mjs",
+          "lines": [
+            117,
+            136
+          ]
+        },
+        {
+          "repo": "mouse-protocol",
+          "path": "src/razer/codec.ts",
+          "lines": [
+            336,
+            339
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openrazer-current-dpi",
+      "statement": "Independent OpenRazer framing corroboration: GET04/85 size7 takes storage; SET04/05 size7 writes storage1, X/Y big-endian and zero tail. Modern GET branch uses storage0, unlike OpenMouse verified storage1 path; firmware1.12 documents both stores returning same DPI.",
+      "refs": [
+        {
+          "repo": "openrazer/openrazer",
+          "path": "driver/razerchromacommon.c",
+          "lines": [
+            1211,
+            1240
+          ]
+        },
+        {
+          "repo": "openrazer/openrazer",
+          "path": "driver/razermouse_driver.c",
+          "lines": [
+            2684,
+            2722
+          ]
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    "Do not hardcode00c1 as browser-protected; allow reviewed Mouse-collection Feature transport per endpoint, with ordinary open errors reported accurately.",
+    "Keep upstream-verified browser claims distinct from catalog-only DeathAdder entries and from local hardware verification.",
+    "Use current-DPI scalar GET/SET for legacy/current browser controls; keep stage table optional and do not infer stage-write hardware verification from OpenMouse.",
+    "For current-DPI SET use zero reserved tail only; unknown nonzero GET tail has no confirmed reusable write semantics.",
+    "Retain polling per endpoint; do not infer real polling effectiveness from response success alone."
+  ],
+  "implemented": {
+    "module": "lib/protocols/razer-current-dpi.ts",
+    "tests": "tests/hid-razer-current-dpi.test.mjs",
+    "focusedTests": "5 passed",
+    "hardwareVerified": false
+  }
+}

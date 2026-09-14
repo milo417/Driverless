@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "mchose-component",
+  "brand": "MCHOSE",
+  "modelScope": "A7 V2 Pro research candidate",
+  "checkedAt": "2026-09-08",
+  "researchStage": "source-derived-offline-decoder-exercised",
+  "hardwareVerified": false,
+  "writeEnabled": false,
+  "runtimeEligible": false,
+  "source": {
+    "kind": "official vendor browser bundle; static inspection only",
+    "localPath": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.js",
+    "prettyPath": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.pretty.js",
+    "bytes": 7739072,
+    "sha256": "ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7",
+    "execution": "No vendor JavaScript execution and no HID operations"
+  },
+  "sourceEvidence": [
+    {
+      "id": "mchose-get06-identity-schema",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.js",
+      "start": 1429713,
+      "end": 1429899,
+      "sha256": "a58dec17c0d27704769a401a8b43b355def79bd3fd2f70efe8ad4d10dfd27448"
+    },
+    {
+      "id": "mchose-get67-settings-schema",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.js",
+      "start": 1429939,
+      "end": 1431413,
+      "sha256": "8624aa2eefba123925e40f16334d94cc679e40c2a3da510ff0035b1a3a6cbede"
+    },
+    {
+      "id": "mchose-low-nibble-bit-parser",
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/root/mchose-purify.js",
+      "start": 520986,
+      "end": 522348,
+      "sha256": "a5ab55cc72b2a5cad7c389f57defe0fbef18199a703b68455821087eb7829ec2"
+    }
+  ],
+  "sourceEvidenceOffsets": "Zero-based, half-open UTF-8 byte offsets into the exact raw bundle identified above",
+  "locators": {
+    "get06Request": {"rawByteOffset": 1429674, "prettyLine": 57709},
+    "get06Parser": {"rawByteOffset": 1429713, "prettyLine": 57710},
+    "get67Request": {"rawByteOffset": 1429900, "prettyLine": 57711},
+    "get67Parser": {"rawByteOffset": 1429939, "prettyLines": "57712-57735"},
+    "littleEndianBitShift": {"rawByteOffset": 522027, "prettyLine": 24414}
+  },
+  "component": {
+    "path": "lib/protocols/mchose-codec.ts",
+    "boundary": "Decoded GET body only; excludes report ID, command echo, XOR, E5 and all transport framing",
+    "exports": [
+      "MCHOSE_IDENTITY_BODY_BYTES",
+      "MCHOSE_SETTINGS_BODY_BYTES",
+      "decodeIdentity(view: DataView)",
+      "decodeSettings(view: DataView)"
+    ],
+    "strictLengths": {"GET06": 11, "GET67": 63},
+    "preserves": [
+      "complete cloned raw body",
+      "original wireless and USB index bytes and split low/high nibbles",
+      "all six X DPI and six Y DPI slots",
+      "all six raw button records and their three-byte values",
+      "reserved byte at offset 3 and reserved bytes 44-48",
+      "connection byte and its reserved high nibble"
+    ],
+    "cleanRoomLimits": [
+      "no HID framing inference",
+      "no E5/report signature inference",
+      "no firmware or model identity inference",
+      "no setters, transport, session, matcher, registry or catalog changes"
+    ]
+  },
+  "verification": {
+    "testPath": "tests/hid-mchose.test.mjs",
+    "fixtures": "independent synthetic body vectors only; no hardware captures",
+    "checks": [
+      "little-endian integer decoding",
+      "low-nibble-first DPI/rate and button metadata",
+      "independent X and Y values and all six slots",
+      "exact size rejection and correct DataView subview offset",
+      "caller and nested output mutation isolation"
+    ],
+    "commands": [
+      "node --test tests/hid-mchose.test.mjs",
+      "npm run check:types"
+    ],
+    "result": "4 decoder tests passed; TypeScript check passed"
+  },
+  "remainingGates": [
+    "exact wired HID collection, report IDs, sizes and feature-reply framing",
+    "causally associated E5, GET06 and GET67 hardware trace",
+    "exact A7 V2 Pro protocol identity and firmware expectations",
+    "verified diff/val and inactive-index preservation semantics before any setter"
+  ]
+}

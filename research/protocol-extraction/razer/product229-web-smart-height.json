@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T13:20:00.006588+00:00",
+  "status": "SOURCE_REVIEWED_SYNTHETIC_TESTED_SMART_HEIGHT_ONLY",
+  "attribution": {
+    "discovery": "Successful parent-managed Fable continuation identified a callable Web229 getter; Codex independently refetched, traced and implemented the source chain.",
+    "staticOnly": true,
+    "hardwareVerified": false,
+    "noVendorCodeExecuted": true
+  },
+  "sources": [
+    {
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "url": "https://synapse.razer.com/products/229/static/js/main.a022140a.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "spans": [
+        {
+          "fact": "Exact physical model and calibration configuration",
+          "anchor": "productId:229,dongleId:230,vendorId:5426",
+          "startByte": 230172,
+          "endByte": 231372,
+          "spanSha256": "66227a4b25cf4875cd769914a21fa8003bf220195a6adc26737068bbf3b2aace"
+        },
+        {
+          "fact": "Selected engine lazy module",
+          "anchor": "calibrationInterface===i",
+          "startByte": 1906820,
+          "endByte": 1907240,
+          "spanSha256": "6694267f929c4207eaadc8842ff87985d833c4be97d52f1eac4eb7d84754efd0"
+        },
+        {
+          "fact": "Surface class zero, sensor4, universal lift mode1",
+          "anchor": "SURFACE_CALIBRATION_CLASS_ID:()=>a",
+          "startByte": 932382,
+          "endByte": 933532,
+          "spanSha256": "e53f841a99baa58e53cb6a806c299ed2b13885b884c06d0be0e7998e8457db27"
+        },
+        {
+          "fact": "Protocol25 state GET and SET",
+          "anchor": "async getProximitySensorState(e,t)",
+          "startByte": 405576,
+          "endByte": 406416,
+          "spanSha256": "91ba28e67e0b211e54fbc59f286beea9ee86426acdfca0220a052e48b95314c9"
+        },
+        {
+          "fact": "Protocol25 configuration GET and SET",
+          "anchor": "async getProximitySensorConfiguration(e,t)",
+          "startByte": 407017,
+          "endByte": 408017,
+          "spanSha256": "44436f876c74a452f40cb47d5593d4a838503486d9ddeeb12413e31e9494e93b"
+        },
+        {
+          "fact": "Callable lift GET and SET",
+          "anchor": "async getProximitySensorLiftSetting(e,t)",
+          "startByte": 412707,
+          "endByte": 413727,
+          "spanSha256": "65947341e088674d6723a5ae3189e073d05980c2e6f1442e68ed902f5864a936"
+        },
+        {
+          "fact": "State and opaque config decoder",
+          "anchor": "$=e=>{e.jsonData={classId:e.data[0]",
+          "startByte": 359981,
+          "endByte": 361041,
+          "spanSha256": "b2e26eb7d4cd5dcb0d52cf53dc7117e37f1d82a281c39228df20474ef17f5a0b"
+        },
+        {
+          "fact": "Independent lift mode and height decoder",
+          "anchor": "liftMode:e.data[2],liftHeight:e.data[3]",
+          "startByte": 362227,
+          "endByte": 362507,
+          "spanSha256": "817964f4359348c8c4d21a4b07cc331a41af57d353d72e4e5918e7c80e2277f6"
+        },
+        {
+          "fact": "Exported GET/SET lift header symbols",
+          "anchor": "lv:()=>K",
+          "startByte": 2372863,
+          "endByte": 2373183,
+          "spanSha256": "0121c6a18cac8a7e66d630f072404af290c9be5d41c5298b2e77eb1af8bd87bf"
+        },
+        {
+          "fact": "All proximity header values",
+          "anchor": "E=new Uint8Array([3,11,131])",
+          "startByte": 2373349,
+          "endByte": 2375049,
+          "spanSha256": "ceabaf42d967babf6a52d2c6ccbd8c8b3eb6d10b06455142243b7892b77460ce"
+        },
+        {
+          "fact": "Actual load/hydration call and asymmetric offset discrepancy",
+          "anchor": "const Qe=async e=>",
+          "startByte": 2523865,
+          "endByte": 2525365,
+          "spanSha256": "8d12b4ababdcb2af91e75dcf43634fabca83b2265b9e24e17f94d47d3ac300a5"
+        },
+        {
+          "fact": "Lazy engine asset hash",
+          "anchor": "8953:\"e2e93df3\"",
+          "startByte": 2566365,
+          "endByte": 2566545,
+          "spanSha256": "1203b44cb2cfcd36fa192d4441dc750df1b75cc6641e4620c8c12e2ecc62e9fe"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/razer-web229-lift-20260909/engine.js",
+      "url": "https://synapse.razer.com/products/229/static/js/8953.e2e93df3.chunk.js",
+      "bytes": 3421,
+      "sha256": "184c9bedf4828696d150850ac5c75f22a7399079afb2686f5886d27917cdda33",
+      "spans": [
+        {
+          "fact": "Instantiated engine explicitly selects class and sensor",
+          "anchor": "this.pixartSensorId=",
+          "startByte": 1082,
+          "endByte": 1502,
+          "spanSha256": "959d1d16ea31bbedfc1866ecca4eb6445b3dc8889f6c1b6eb29fe493ab0d6d80"
+        },
+        {
+          "fact": "Source smart tracking height conversion and ordered state/lift SET",
+          "anchor": "async smartTracking()",
+          "startByte": 1228,
+          "endByte": 2328,
+          "spanSha256": "2d5bdbb0e19a19bcc30ea100a29d28dbc644d8dfce71b75fb0a44d41ca9b244b"
+        },
+        {
+          "fact": "Asymmetric SET configuration offsets (still not admitted)",
+          "anchor": "async presetTracking()",
+          "startByte": 1940,
+          "endByte": 3240,
+          "spanSha256": "ffbfb42e356b3a93b2b5e1b7e22cc9f96434825898fca2f7766acc1fd1ec4b50"
+        }
+      ]
+    }
+  ],
+  "uiRangeEvidence": {
+    "url": "https://apps.razer.com/synapse/products/229/ui/static/js/main.cf16b04c.js",
+    "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+    "bytes": 5706106,
+    "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+    "spans": [
+      {
+        "anchor": "min:1,max:3,step:1",
+        "startByte": 5442670,
+        "endByte": 5443170,
+        "spanSha256": "03e2ed51cee27cefd29d4a9253cd02836f256d83891ffdeb6a8a8e034a726066"
+      },
+      {
+        "anchor": "min:2,max:e.maxLiftOffDistance||26",
+        "startByte": 5441982,
+        "endByte": 5442482,
+        "spanSha256": "49b6002ca806456765745b0442705040a21e3a516c8f49dc887ae06a7af4d8f4"
+      },
+      {
+        "anchor": "min:1,max:e.maxLandingDistance||25",
+        "startByte": 5442272,
+        "endByte": 5442772,
+        "spanSha256": "295069fcc4345e546ef60897ae08ad2ac0fb940c8521c6d750bc5898a03cb7b4"
+      },
+      {
+        "anchor": "a<=E.landingDistance",
+        "startByte": 5440675,
+        "endByte": 5441175,
+        "spanSha256": "2e671892beeee2aa5344b4b07a702a80ee1b3206f91322757ef7be65781b9c38"
+      },
+      {
+        "anchor": "WA=e=>async E=>",
+        "startByte": 5439266,
+        "endByte": 5439766,
+        "spanSha256": "0b47570fede6fda0b49939217608e5e370a35ae2a3f16e8743ca2f4f55b24da1"
+      }
+    ]
+  },
+  "physicalGate": {
+    "vendorId": 5426,
+    "productIds": [
+      229,
+      230
+    ],
+    "adapterId": "razer-viper-v4-config",
+    "format": "captured-v4",
+    "descriptor": "One Consumer0C/01 collection, no children/input/output, one report0 feature item size8 count90 usageFF000002."
+  },
+  "commands": {
+    "stateGet": {
+      "header": [
+        3,
+        11,
+        131
+      ],
+      "payloadPrefix": [
+        0,
+        4
+      ],
+      "reply": "[class0,sensor4,state]"
+    },
+    "liftGet": {
+      "header": [
+        4,
+        11,
+        139
+      ],
+      "payloadPrefix": [
+        0,
+        4
+      ],
+      "reply": "[class0,sensor4,liftMode,liftHeight]"
+    },
+    "configurationGet": {
+      "header": [
+        10,
+        11,
+        133
+      ],
+      "payloadPrefix": [
+        0,
+        4
+      ],
+      "reply": "Entire 10-byte class/sensor plus 8 opaque bytes retained exactly"
+    },
+    "smartHeightSet": {
+      "header": [
+        4,
+        11,
+        11
+      ],
+      "payload": "[0,4,1,heightLevel-1]",
+      "heightLevel": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "runtimePolicy": {
+    "eligibility": "Only sensor state1, lift mode1 and raw height0..2 advertise the smartTracking group; height levels1..3 labeled Low/Medium/High. No physical-distance unit claimed.",
+    "preservation": "Opaque configuration, sensor state, lift mode, all DPI stages and polling rate belong to invocation and fresh preflight snapshots. Three calibration GETs repeated before writes and readback; stale values require explicit refresh.",
+    "mutation": "Exactly one SET lift command; no state SET, configuration SET or mode transition. Snapshot scalar captured before enqueue.",
+    "readback": "Correlated checksum/status/transaction/length and exact selector reads. Independently read lift/state/config plus normal DPI/polling after SET; no success publication unless only expected height changed. Busy polls never resend mutation. No automatic rollback.",
+    "unknown": "Unknown state/mode/height remain readable raw and hide the smart group. Malformed/missing/unsupported GET fails the read; no default-filled capability."
+  },
+  "excluded": [
+    "Universal/asymmetric mode transitions",
+    "Asymmetric lift/landing writes: Web hydration parm1/parm2 differs from SET data2/data3 layout",
+    "Configuration interpretation or rewriting",
+    "Other Razer model IDs",
+    "Hardware verified claim"
+  ],
+  "supersedes": {
+    "path": "research/protocol-extraction/razer/product229-smart-tracking-source-review.json",
+    "scope": "Earlier native-only absence of implemented lift GET remains accurate for that graph. Web graph now supplies a callable getter, decoder and actual hydration call. This only closes the narrow smart-height gap."
+  }
+}

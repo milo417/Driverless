@@ -1,0 +1,315 @@
+{
+  "generatedAt": "2026-09-09T18:44:07.613443+00:00",
+  "scope": "Current primary-source refresh and independent Logitech HID++ receiver/USB runtime implementation; no vendor execution or HID access.",
+  "sources": [
+    {
+      "repo": "OpenMouse-Project/mouse-protocol",
+      "path": "src/drivers/logitech/hidpp.ts",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/logitech/hidpp.ts",
+      "sha256": "b5c9baf0bf190f02ba98e3835db9d1bc4aee667bd38af5e658cc56883ab5bde2"
+    },
+    {
+      "repo": "OpenMouse-Project/mouse-protocol",
+      "path": "src/drivers/logitech/hidpp.test.ts",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/logitech/hidpp.test.ts",
+      "sha256": "1036ca13e1f94d40144d8d2ce8d4020991ccfa2cb387e526011d15706a0e0821"
+    },
+    {
+      "repo": "OpenMouse-Project/mouse-protocol",
+      "path": "src/logitech/index.ts",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/logitech/index.ts",
+      "sha256": "fe7ce976d2330df146056d666b903fe17cf67f399396a2f7004cef31bc798442"
+    },
+    {
+      "repo": "OpenMouse-Project/mouse-protocol",
+      "path": "docs/logitech-testing.md",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/docs/logitech-testing.md",
+      "sha256": "9bdb0f27afcf77d4aedd987a1e04c54a54fee6115fa8a854f29ac8ce732f29dd"
+    },
+    {
+      "repo": "OpenMouse-Project/mouse-protocol",
+      "path": "src/drivers/logitech/onboard-profiles.ts",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/logitech/onboard-profiles.ts",
+      "sha256": "9c99744b7437bab1029b9efa0a49f72b58af6adc800ecc1c887782536bdc4d2e"
+    },
+    {
+      "repo": "OpenMouse-Project/mouse-protocol",
+      "path": "docs/logitech-onboard-profiles.md",
+      "commit": "afe443cbdd1f85fc629b998a4b06141078b91077",
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/afe443cbdd1f85fc629b998a4b06141078b91077/docs/logitech-onboard-profiles.md",
+      "sha256": "7300027046a414996afbd3069901b0a34ae5a767a56becfbab9d02a276675d3b"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/base.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py",
+      "sha256": "5ec07b957cf30da652bac241fa881f253cac0d6c79692a4a5a0db42325f7c809"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/receiver.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/receiver.py",
+      "sha256": "9fdd21b99722b34da74cfab398a99953d446e6e2c3c42223614932f97a09fab6"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/device.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/device.py",
+      "sha256": "1ef65225726dbd7be19159198dcde8704a70aaa77495bc5c1cd6c42d1f3c7d33"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/descriptors.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/descriptors.py",
+      "sha256": "6bcf316523a0da46240aa6d2be498d8a488f4b6ca793a3979c3308c6aeaa5b6e"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/hidpp20.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py",
+      "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/settings_templates.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py",
+      "sha256": "f1e362d5e5a704b5a7edfa5b0ece0b6a07322db5da9b468d0d86a751a1cdf46a"
+    },
+    {
+      "repo": "pwr-Solaar/Solaar",
+      "path": "lib/logitech_receiver/base_usb.py",
+      "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "url": "https://raw.githubusercontent.com/pwr-Solaar/Solaar/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base_usb.py",
+      "sha256": "eea1eb4b5579b5d4c33916067b3a63f18de93e411aba4bfe53ebc8f08ef50caf"
+    },
+    {
+      "repo": "Logitech/cpg-docs",
+      "path": "hidpp20/README.rst",
+      "commit": "f9107a4e3190d798f9be8c5d596f255f5e5741d2",
+      "url": "https://raw.githubusercontent.com/Logitech/cpg-docs/f9107a4e3190d798f9be8c5d596f255f5e5741d2/hidpp20/README.rst",
+      "sha256": "ddf9d2a1a3d06a1bbb58b2f1c3d5e3e38e0e56678a2e4d9149fa4be477b0e6e5"
+    },
+    {
+      "repo": "Logitech/cpg-docs",
+      "path": "hidpp20/features/0x0000-IRoot.rst",
+      "commit": "f9107a4e3190d798f9be8c5d596f255f5e5741d2",
+      "url": "https://raw.githubusercontent.com/Logitech/cpg-docs/f9107a4e3190d798f9be8c5d596f255f5e5741d2/hidpp20/features/0x0000-IRoot.rst",
+      "sha256": "0136b0508af5831ac22a97f66998db742106a2145c139951022f7d392f0d01ae"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "src/hidpp20.c",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/hidpp20.c",
+      "sha256": "e85d52969160b292bdfdd96fd6c54a4f20bc12e5e3c7af9aaece967d3b17ed55"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "src/driver-hidpp20.c",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/src/driver-hidpp20.c",
+      "sha256": "d6af5a203617abb10ccef2383c647f9c1189a33ddbf974eb939fd0a76a2f59b5"
+    },
+    {
+      "path": "src/hidpp.h",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g-pro-keyboard.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g-pro-keyboard.device",
+      "sha256": "9762948b45f624b36ef7a3b416267d73cf22cbd241d683c60aba4453b310c2a0"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g-pro-wireless.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g-pro-wireless.device",
+      "sha256": "ffdd9cceb9b3bbf3ed2424d442ccf73ff294e11b9d30fc5497585a139073b84a"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g-pro-x-wireless-superlight.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g-pro-x-wireless-superlight.device",
+      "sha256": "1837d1e628fbf6c82f0b031d3fc10d03a254b76a2fe8f734cfd3dc434e3bdba6"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g-pro.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g-pro.device",
+      "sha256": "ad2876a9f8efb3c6ecfa4ea824ad2ac50ef8774a3ed959d4787209b22906337d"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g305.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g305.device",
+      "sha256": "1bd4ae4d476df515c93ca4c861eb086e6c3bc900ac08a0db0792acfbe7d214ab"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g403-hero.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g403-hero.device",
+      "sha256": "c7ed01fbc1b5059062cfdc3a4d0d63616d7f9e7da6fbdfb328048d9aedd9644a"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g403-wireless.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g403-wireless.device",
+      "sha256": "a8e79a683de38f703aea077af6106933c62beb4d2f88f0eb815693ca79bd03b9"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g403.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g403.device",
+      "sha256": "a8757f392668433d74228f1476eb54710e07651070e82a247481f043b93a4c85"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-hero-wireless.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-hero-wireless.device",
+      "sha256": "780a2d8fb5c9454298dd8dff7b5beb1bbb88dcb2f25610a033cfe744caad880d"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-hero.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-hero.device",
+      "sha256": "7bfedd86f788f9cde1df012427d2440f53ffe7a0da6d3f4f5a62f6f1d0aa5491"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-proteus-core.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-proteus-core.device",
+      "sha256": "1acb8e1ff6d15ac0ed480c4a8fe4cce2fb76abe39c890f28ebd9414d51eb7105"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-proteus-spectrum.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-proteus-spectrum.device",
+      "sha256": "6518752788b08b3ef92e87000291f01bbbb30b4fda7cd63c1356defdfcd05a7a"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-x-plus.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-x-plus.device",
+      "sha256": "f26b09c44100f323be67f4e632bf0e82f88b4a4d8475675a2391f3b734f10ae9"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-x-wireless.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-x-wireless.device",
+      "sha256": "6babe2e287268e1c3d3619b33468478678327846836878be7abaf805b5fa01f1"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g502-x.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g502-x.device",
+      "sha256": "d8eeb57b693d0d2f712d8c409a47cfd0cb3770402bffefc95f3b5f604b9cd2e1"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g603.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g603.device",
+      "sha256": "bd69a90bd53040d12c29dcd1bcb6805ce4ca9d46ae77912dc474ff46342293a9"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g703-hero.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g703-hero.device",
+      "sha256": "2fa6a52ab7b1751daad80445c83436c1253a48c1e7a94e668774691760987542"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g703.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g703.device",
+      "sha256": "d5d65e4b3442a64ecb5536eb32d90d91b5731ad4d3fdd3758a208a576af24c6e"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g900.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g900.device",
+      "sha256": "33b2fe9ff72ca075a9798f3045f79bff39ac87f0d7e0cfde2326a2285c9833a5"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g903-hero.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g903-hero.device",
+      "sha256": "3f0be9df9fd7e2696a947d10233467d3bfdb5ad196e62d6e7f08b98a85f14062"
+    },
+    {
+      "repo": "libratbag/libratbag",
+      "path": "data/devices/logitech-g903.device",
+      "commit": "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21",
+      "url": "https://raw.githubusercontent.com/libratbag/libratbag/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/data/devices/logitech-g903.device",
+      "sha256": "c62bc628b9583574fe898f19d422f5e5aad214d4f2e2a68a59626b4b5ff195ae"
+    }
+  ],
+  "runtimeFiles": [
+    "lib/protocols/runtime.ts",
+    "lib/protocols/hidpp-routing.ts"
+  ],
+  "test": "tests/hid-runtime.test.mjs",
+  "testCount": 68,
+  "hardwareVerified": false,
+  "receiverUsbPids": [
+    "c539",
+    "c53a",
+    "c53f",
+    "c543",
+    "c547",
+    "c548",
+    "c54d"
+  ],
+  "routedUsbMousePids": [
+    "c088",
+    "c094",
+    "c09b",
+    "c09f",
+    "c0a0",
+    "c0a8"
+  ],
+  "capabilities": [
+    "2201 DPI",
+    "2202 existing extended DPI and LOD",
+    "8060 polling",
+    "8061 extended polling",
+    "8100 configuration mode and active-profile read"
+  ],
+  "writeMode": "experimental-volatile",
+  "profileSectorWrites": false,
+  "notes": [
+    "Receiver USB PID does not identify the paired mouse.",
+    "Target/feature/software-address-correlated reports, with repeated available device identity.",
+    "Known USB admin endpoint may fall back from ff to slot1.",
+    "Live edits through pairing slots switch to host mode after independent confirmation; saved profile contents are unchanged."
+  ]
+}

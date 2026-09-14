@@ -1,0 +1,1064 @@
+{
+  "schemaVersion": 1,
+  "scope": "18 previously acquired native packages; offline static analysis only",
+  "coordinateSystem": "Zero-based byte offsets in exact sourceSha256; lengths in bytes",
+  "summary": {
+    "packages": 18,
+    "brands": 13,
+    "sourcesVerified": 1790,
+    "newExtractedSources": 1699,
+    "reviewedFacts": 26,
+    "operationFacts": 17,
+    "packagesWithOperationFacts": 3,
+    "hardwareVerifiedPackages": 0,
+    "newRuntimeAdapters": 0
+  },
+  "packages": [
+    {
+      "id": "ajazz-aj159-pro.zip",
+      "brand": "AJAZZ",
+      "format": "electron-js-and-native-rpc",
+      "status": "configuration-layouts-recovered",
+      "remaining": "AJ159 PRO router and PAN1080 methods reviewed. Native RPC report-ID normalization and physical readback remain unverified.",
+      "sourceSha256": "472b946d66f93e6215aeab9b0b12f020c79ffc12e60acb73275bd5bad7faf69c",
+      "bytes": 157121005,
+      "sourceCount": 26,
+      "factIds": [
+        "aj159-route",
+        "aj-pan-command-table",
+        "aj-dpi-write",
+        "aj-dpi-read",
+        "aj-option0-write",
+        "aj-button-write",
+        "aj-button-read",
+        "aj-macro-write",
+        "aj-macro-read",
+        "aj-macro-bind"
+      ],
+      "archiveAttempts": 8
+    },
+    {
+      "id": "attack-shark-x3-pro.zip",
+      "brand": "Attack Shark",
+      "format": "electron-js-and-rust-rpc",
+      "status": "configuration-layouts-recovered",
+      "remaining": "CH585 X3PRO route and PAN1080 family reviewed. Both descriptor-specific report selection and receiver multiplexing require hardware validation.",
+      "sourceSha256": "80d4bd198fbc70b4ea9e3382079c1d990a3385d8f1e1ab4231d08d0022cd9867",
+      "bytes": 108000166,
+      "sourceCount": 1718,
+      "factIds": [
+        "sh-x3pro-route",
+        "sh-report-boundary",
+        "sh-checksum",
+        "sh-identity-read",
+        "sh-ch585-command-table",
+        "sh-ch585-dpi-write",
+        "sh-ch585-dpi-read",
+        "sh-ch585-buttons-write",
+        "sh-ch585-macro-write",
+        "sh-pan-dpi-write",
+        "sh-pan-buttons-write",
+        "sh-pan-macro-write"
+      ],
+      "archiveAttempts": 11
+    },
+    {
+      "id": "cooler-master-masterplus.zip",
+      "brand": "Cooler Master",
+      "format": "pe-installer",
+      "status": "inner-installer-extracted",
+      "remaining": "MasterPlus 1.9.6 inner installer extracted and listed. Installed device module payload is still packed; no configuration opcodes recovered.",
+      "sourceSha256": "821bd692ba9446a1048c4b2f5a705c7280398da48b7faf7e72bca7d5f1767675",
+      "bytes": 366120507,
+      "sourceCount": 2,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "endgame-op1-8k-v1.12.exe",
+      "brand": "Endgame Gear",
+      "format": "native-pe",
+      "status": "prior-static-audit-reconfirmed",
+      "remaining": "Original SHA-256 matches prior native audit: 3367:1964, ff01/0002. Full DPI/button/macro packet paths not recovered in this batch.",
+      "sourceSha256": "128478d3df9fba11971972aa8beeb8a80592dc31da04546feca6138737127069",
+      "bytes": 2146304,
+      "sourceCount": 1,
+      "factIds": [],
+      "archiveAttempts": 1
+    },
+    {
+      "id": "endgame-xm2-8k-v2-v1.07.zip",
+      "brand": "Endgame Gear",
+      "format": "native-pe",
+      "status": "prior-static-audit-reconfirmed",
+      "remaining": "Inner SHA-256 matches prior native audit: 3367:1980, ff01/0002. Do not inherit OP1 command semantics.",
+      "sourceSha256": "2d15d5861abc9d67d8383ee57055765ff1925eb9121faca063feb4e6f9ca2320",
+      "bytes": 822211,
+      "sourceCount": 3,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "glorious-model-o-1.0.9.zip",
+      "brand": "Glorious",
+      "format": "pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "Legacy wired Model O installer is still packed. Wireless pairing evidence must not be applied to this package.",
+      "sourceSha256": "06bededddf80d98ac55ce8843723ef796a0dda05a3193ca765b7801067c96296",
+      "bytes": 2565531,
+      "sourceCount": 3,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "glorious-pairing.zip",
+      "brand": "Glorious",
+      "format": "dotnet-pe-in-7z",
+      "status": "prior-il-operation-spans-reconfirmed",
+      "remaining": "Four pairing operations rechecked against exact old IL evidence bytes. This is a pairing utility, not a DPI/button/macro driver; no runtime pairing enabled.",
+      "sourceSha256": "c10ca5e98810439eeef2fb6e87cd653e6cae09a19561b7d6f95901aeb440c9f1",
+      "bytes": 2932708,
+      "sourceCount": 5,
+      "factIds": [
+        "glorious-rf-read",
+        "glorious-rf-copy"
+      ],
+      "archiveAttempts": 4
+    },
+    {
+      "id": "hyperx-ngenuity-3.0.0.exe",
+      "brand": "HyperX",
+      "format": "velopack-zip-dotnet-and-native",
+      "status": "service-boundary-recovered",
+      "remaining": "Extracted .NET app/common/platform assemblies and native communication hub. monodis enumerated app methods; Common.dll metadata inspection aborts in Mono. Raw mouse command semantics still unresolved.",
+      "sourceSha256": "b6f8187056e81cb8a7d5dacd493104e4b94b4feb06cd5bcb80fcd94c4c39d0c3",
+      "bytes": 523288688,
+      "sourceCount": 7,
+      "factIds": [
+        "hyperx-native-feature-boundary"
+      ],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "lamzu-nordic-1.6.0.43.exe",
+      "brand": "LAMZU",
+      "format": "pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "Nordic installer remains packed after 7z inspection. Web-driver findings belong to a separately evidenced source/generation.",
+      "sourceSha256": "c35ae975eb17a6b178aef1211b387bcba010e7c93e9ec0c8e8b2579217ceff20",
+      "bytes": 6624515,
+      "sourceCount": 1,
+      "factIds": [],
+      "archiveAttempts": 1
+    },
+    {
+      "id": "logitech-ghub.exe",
+      "brand": "Logitech",
+      "format": "native-pe-bootstrapper",
+      "status": "bootstrapper-only",
+      "remaining": "G HUB bootstrapper and embedded executable resources inspected as containers. Device modules normally downloaded by installed app are absent; bootstrapper strings cannot establish HID++ layouts.",
+      "sourceSha256": "4b2f9903b27c8434afcd52fe65845632fcae47cc50432fb6b3b1637144e811e1",
+      "bytes": 70346392,
+      "sourceCount": 1,
+      "factIds": [],
+      "archiveAttempts": 1
+    },
+    {
+      "id": "pulsar-fusion-1.0.5.4.zip",
+      "brand": "Pulsar",
+      "format": "pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "Fusion installer inspected; installed payload remains packed. No configuration layout established.",
+      "sourceSha256": "df37f63dc943df1dfa88c293f10cde62b33aade6308f21800dc79542282794a1",
+      "bytes": 6902257,
+      "sourceCount": 2,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "pulsar-hub-1.32.zip",
+      "brand": "Pulsar",
+      "format": "inno-pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "Pulsar Hub Inno installer inspected; installed payload remains packed. Keep separate from Fusion generation.",
+      "sourceSha256": "3fe803e9cd5e1d4a5914af9fe989c11d4cf3a3b55526cd18d89f73bf6235bd9d",
+      "bytes": 50428944,
+      "sourceCount": 2,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "redragon-m995-pro.rar",
+      "brand": "Redragon",
+      "format": "rar5-pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "M995 PRO installer extracted from RAR5. Installed payload remains packed; wired sibling cannot imply matching protocol.",
+      "sourceSha256": "e369389a35809e547da7613d68c6fbe8a7a9b67849dfdb1e03aa8f5d93195719",
+      "bytes": 2553152,
+      "sourceCount": 2,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "redragon-m995-wired.rar",
+      "brand": "Redragon",
+      "format": "rar5-pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "M995 wired installer extracted from RAR5. Installed payload remains packed.",
+      "sourceSha256": "c68d856e97a096834f4d1a94946d41ef1a8a4b35aaf75af4fcce88720e36d7e8",
+      "bytes": 11932607,
+      "sourceCount": 2,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "steelseries-gg.exe",
+      "brand": "SteelSeries",
+      "format": "nsis-native-dotnet-asar",
+      "status": "native-transport-call-chain-recovered",
+      "remaining": "Extracted Engine, HIDDLL/SSEdevice, DeviceIO managed assemblies and ASAR. HT_SetFeature/GetFeature native call chains resolved to HidD imports. Mouse command construction still inside Engine/device modules.",
+      "sourceSha256": "a7c2865262a8f3237212d5edf2e4a7152127a82b56488805580ed6f759c97e53",
+      "bytes": 430429552,
+      "sourceCount": 11,
+      "factIds": [
+        "steelseries-native-feature-chain"
+      ],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "steelseries-kinzu-v1.0.10.exe",
+      "brand": "SteelSeries",
+      "format": "native-pe-setup-launcher",
+      "status": "packed-payload-unresolved",
+      "remaining": "Legacy Kinzu setup launcher inspected. Current GG payload is a separate generation; no safe protocol inheritance.",
+      "sourceSha256": "06a3118f8615e379d7530c81ec7c9f6ab82e59ce77c3623682d22eeae49b3c18",
+      "bytes": 8053520,
+      "sourceCount": 1,
+      "factIds": [],
+      "archiveAttempts": 1
+    },
+    {
+      "id": "waizowl-ogm-driver.zip",
+      "brand": "Waizowl",
+      "format": "pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "OGM installer extracted and inspected; installed payload remains packed. Acquisition version-label mismatch retained.",
+      "sourceSha256": "17763992cfe29007dfb6f4de79fb45a12a27d532691c2361c7c73f248cbe220b",
+      "bytes": 16895161,
+      "sourceCount": 2,
+      "factIds": [],
+      "archiveAttempts": 2
+    },
+    {
+      "id": "zaopin-wireless-mouse.exe",
+      "brand": "Zaopin",
+      "format": "pe-installer",
+      "status": "packed-payload-unresolved",
+      "remaining": "Wireless Mouse installer inspected; installed payload remains packed. Acquisition version-label mismatch retained.",
+      "sourceSha256": "431f5b71a0f0ac4df0db098e4bd9ac750e6cfb4d4ba47c8c73060d731fef7fb6",
+      "bytes": 35685678,
+      "sourceCount": 1,
+      "factIds": [],
+      "archiveAttempts": 1
+    }
+  ],
+  "facts": [
+    {
+      "id": "aj159-route",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "identity-routing",
+      "title": "AJ159 PRO factory routing",
+      "confidence": "source-confirmed-static",
+      "details": "Two AJ159 PRO records use VID 0x3151 with PID 0x5008 or 0x4026 and different signed internal IDs. Their named factory creates Tra, which subclasses z9r and overrides only the default button matrix. These are candidate identities, not device support grants.",
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 1702155,
+          "byteLength": 540,
+          "sha256": "4803b9c3a321cfc67abb9a0c7462e02190660aa53e15103d7be12303ee204918"
+        },
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 14072030,
+          "byteLength": 80,
+          "sha256": "cac650817a0f8aa6bc50ce2d15a1addcf6e80d0aef2a3555bd4dfdd8587c049e"
+        },
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13856023,
+          "byteLength": 900,
+          "sha256": "77fc450f7955fce578bd591ec895fc69e8fec1f8b17d9cc48b0d30f46a04f193"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-pan-command-table",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "command-table",
+      "title": "Mouse command constants",
+      "confidence": "source-confirmed-static",
+      "details": "Mouse button write/read = 0x50/0xd0; option0 = 0x53/0xd3; DPI option1 = 0x54/0xd4; simple macro = 0x16/0x96. Keyboard macro constant 0x0b exists in the same class but is not the actual mouse _setMacro path.",
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13741931,
+          "byteLength": 125,
+          "sha256": "c1de8b69328417e87f7284f2fdeaf48a60927ef6a7e914e6ae4d324a1c619099"
+        },
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13743299,
+          "byteLength": 650,
+          "sha256": "93989d19b0a78fb3dd41fdf6a8f38c4a9d5fa57f0f0979b5442225ce07981313"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-dpi-write",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write DPI option1",
+      "confidence": "source-confirmed-static",
+      "details": "64-byte command buffer before native bridge. [0]=0x54,[1]=profile,[2]=active DPI index,[3]=DPI count; 16 uint16LE DPI values at [8..39] (X then Y); eight RGB triplets at [40..63]. writeFeatureCmd requests BIT7 checksum. Physical report ID and bridge transformation remain to be established.",
+      "command": 84,
+      "direction": "write",
+      "coordinateSystem": "pre-bridge-command-buffer",
+      "bufferBytes": 64,
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13752228,
+          "byteLength": 860,
+          "sha256": "59f1fbae8cbda6fefec5de915029a418eeec6a72390f667bfdf5b04912468c6b"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-dpi-read",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Read DPI option1",
+      "confidence": "source-confirmed-static",
+      "details": "Request begins [0]=0xd4,[1]=profile. Parser reads active/count at [2]/[3], X uint16LE at [8..23], Y at [24..39], RGB at [40..63]. Missing responses return undefined; this parser itself does not validate an echoed opcode.",
+      "command": 212,
+      "direction": "query",
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13753076,
+          "byteLength": 1000,
+          "sha256": "a72f8b1c1dc22e834c590c69afdee248a7c61efe19c18515a5a9ae8f964eda12"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-option0-write",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write profile/rate/debounce option0",
+      "confidence": "source-confirmed-static",
+      "details": "[0]=0x53; [8]=profile, [9]=encoded rate, [10]=debounce; flags [12..13], button options [14..16], light [24..31], logo light [32..39], sleep [40..47], sensitivities [50..51], lift-off [52], angle snap [53]. This is a whole configuration write: preserve fields, do not synthesize zeros from a DPI-only model.",
+      "command": 83,
+      "direction": "write",
+      "rateEncoding": {
+        "125": 8,
+        "250": 4,
+        "500": 2,
+        "1000": 1,
+        "2000": 132,
+        "4000": 130,
+        "8000": 129
+      },
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13749515,
+          "byteLength": 1950,
+          "sha256": "fcfa2ffe4242b0d5124aaa473b70eb487dd6c2e75fcddd83c85df8235aa0be43"
+        },
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13745613,
+          "byteLength": 255,
+          "sha256": "695af738777a570ef1f6a0fc73f03ed69a1697e8fc1e364f516fad939f7d8d56"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-button-write",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write one button mapping",
+      "confidence": "source-confirmed-static",
+      "details": "[0]=0x50,[1]=profile,[2]=resolved matrix index,[8..11]=four-byte action. Index is looked up in model-specific defaultMatrix. Missing index or unencodable action aborts.",
+      "command": 80,
+      "direction": "write",
+      "bufferBytes": 64,
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13765500,
+          "byteLength": 840,
+          "sha256": "b1b6e35c9aae1c920622ded5bb36638d3edc1648e853f63c04c49e78ca1468a7"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-button-read",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Read current button matrix",
+      "confidence": "source-confirmed-static",
+      "details": "[0]=0xd0,[1]=profile; exactly one commonFeature response is returned; matrix decoder requires length to match model defaultMatrix before mapping actions.",
+      "command": 208,
+      "direction": "query",
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13757659,
+          "byteLength": 1110,
+          "sha256": "1e0ebe24d00ff145c5af4b95790776022c2015dfc3846365a374046c8486b819"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-macro-write",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write macro payload in 56-byte chunks",
+      "confidence": "source-confirmed-static",
+      "details": "setMacro creates a 256-byte macro buffer with uint16LE repeat count. _setMacro uses 0x16, slot [1], chunk index [2], total used length [3] truncated to one byte, last flag [4], payload at [8..63]. Trims trailing zero chunks by last nonzero index. Do not treat this as the different 0x0b keyboard macro uploader.",
+      "command": 22,
+      "direction": "write",
+      "macroBufferBytes": 256,
+      "chunkPayloadBytes": 56,
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13768617,
+          "byteLength": 450,
+          "sha256": "cd331a90821babd928f5942f6b7cbbdc91d0231a3d4b5909585d9d2c9eea260c"
+        },
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13770121,
+          "byteLength": 1120,
+          "sha256": "65a7e1d75e9e7a83bc304963626fbdf5f96ac495796389a6c1f335c5e174148b"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-macro-read",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Read macro by slot",
+      "confidence": "source-confirmed-static",
+      "details": "Requests [0]=0x96,[1]=slot,[2]=chunk 0..3; concatenates four response buffers and decodes uint16LE repeat count plus input events. Missing chunk responses are skipped by vendor code; an independent adapter needs strict completeness checks.",
+      "command": 150,
+      "direction": "query",
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13760957,
+          "byteLength": 1000,
+          "sha256": "bacb7bbe077251a9eba21c57c952769ebc0ae70def2732be719dceb2e216b01c"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "aj-macro-bind",
+      "packageIds": [
+        "ajazz-aj159-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "encoding",
+      "title": "Macro binding action encoding",
+      "confidence": "source-confirmed-static",
+      "details": "Four-byte action [9,mode,slot,0]. mode 0 = repeat_times, 2 = touch_repeat, 1 = on_off. Missing macroIndex throws. This action is stored through the button-matrix operation.",
+      "evidence": [
+        {
+          "sourceId": "embedded/ajazz-aj159-pro.zip-159229.7z!resources/app/dist/static/js/main_ace02afb.js",
+          "sourceSha256": "8b44162b7f8c2d6640b7ec38640b5441b5b48b63175d2996fdce3130e5c4bb01",
+          "byteOffset": 13766969,
+          "byteLength": 2210,
+          "sha256": "0b459c3a17decb18383b24eb09cdc95777a97b15acb56e61df61558e6e660159"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-x3pro-route",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-ch585",
+      "kind": "identity-routing",
+      "title": "New X3PRO CH585 route",
+      "confidence": "source-confirmed-static",
+      "details": "New X3PRO catalog entry internal ID 3015, VID0x3151/PID0x503a, 6 DPI stages 50..26000 step50 routes to Mouse_ry6608_qfn48_x3pro_3395_8k, which imports CommonMSCH585. Another X3PRO entry ID1660/PID0x402a has a different factory name; do not merge them.",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 547017,
+          "byteLength": 410,
+          "sha256": "bcaf43fc5351a9e7d9941bb2f0079ac6587cc4efa379f8dad576d53ac0fc8728"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/1fab3f27.js",
+          "sourceSha256": "a4ed3f976c05bc8797f5b77c12f34c4fef425b41129bf61332a2eaae7b760c82",
+          "byteOffset": 239,
+          "byteLength": 330,
+          "sha256": "b89b8e497ce5de6439708fdc73407ab98199a69805b44c7bdf5b4a15eee9dbcc"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/39e222d4.js",
+          "sourceSha256": "6a93842b873a9849dc8caccf40e21958e7c1dea1b94b637ff2450846ab05c6c9",
+          "byteOffset": 0,
+          "byteLength": 307,
+          "sha256": "6a93842b873a9849dc8caccf40e21958e7c1dea1b94b637ff2450846ab05c6c9"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 520704,
+          "byteLength": 270,
+          "sha256": "a1937a255aeec3995c621309b72df120c93b177cde918573460aa0db6fb87b49"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-report-boundary",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-generic-hid",
+      "kind": "transport",
+      "title": "Descriptor-selected Feature Report and native prefix",
+      "confidence": "source-confirmed-static",
+      "details": "Feature send chooses first descriptor report whose type is feature or all. Report ID comes from the descriptor, not a universal hardcoded zero. Native RPC prefixes [reportId,...payload,padding]; feature read strips that native prefix. USB uses Feature, BT uses Output with 0x55 command prefix, 2.4G delegates to receiver transport.",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 1720008,
+          "byteLength": 420,
+          "sha256": "f79462c83b2a0d0fd588d35827d39e996f2787bd390df517138df18fa2e5032b"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 1385546,
+          "byteLength": 850,
+          "sha256": "1d4a3bf23e48b12be067617827d1992e1b401d2356def829809cb6b1072cfdb7"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 1721589,
+          "byteLength": 1350,
+          "sha256": "8bad70fc0d71a293bb52a2e8154dd4be80bb83ad19c0c7492c94eb4b8c36f3e7"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-checksum",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-generic-hid",
+      "kind": "encoding",
+      "title": "Checksum and minimum command length",
+      "confidence": "source-confirmed-static",
+      "details": "Commands shorter than 9 bytes are zero padded to 9. Bit7 writes [7]=255-(sum([0..6])&255). Bit8 writes [8]=255-(sum([0..7])&255). USB packet payload lengths are subsequently padded to the report descriptor size.",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 1721312,
+          "byteLength": 335,
+          "sha256": "6ebe6c6a25f5c5f631fcd47cae35524f9446fba77ed774214c134dfe3de0e4b1"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-identity-read",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-generic-hid",
+      "kind": "operation",
+      "title": "Query internal model identity",
+      "confidence": "source-confirmed-static",
+      "details": "Query 0x8f with Bit7; reply must start 0x8f, then uint32LE at [1..4] is internal ID. 0xffffffff maps to -1. Factory then maps that ID to a model class. This supports unknown labels only inside this protocol family; it is not universal mouse discovery.",
+      "command": 143,
+      "direction": "query",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/index.90ab6ab4.js",
+          "sourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+          "byteOffset": 1723110,
+          "byteLength": 340,
+          "sha256": "40a66d88fbd8a7ee98c07d71f5f03e9df10b844249389516e492ac3222754547"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-ch585-command-table",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-ch585",
+      "kind": "command-table",
+      "title": "CH585 command map",
+      "confidence": "source-confirmed-static",
+      "details": "DPI 0x10/0x90, report rate0x08/0x88, single button write0x00, all buttons0x01/0x81, profile0x02/0x82, macro0x03/0x83, debounce0x04/0x84, battery query0x8a. These differ from PAN1080 despite a shared bridge.",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/65d74469.js",
+          "sourceSha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+          "byteOffset": 112,
+          "byteLength": 1900,
+          "sha256": "4c7dad3156d991810472edc3d97468439bb80af997f8bd763f31c3c9756ca589"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-ch585-dpi-write",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-ch585",
+      "kind": "operation",
+      "title": "Write DPI stages",
+      "confidence": "source-confirmed-static",
+      "details": "[0]=0x10,[1]=profile (values>7 map to0),[2]=active index,[3]=stage count; X uint16LE [8..23], Y uint16LE [24..39], RGB [40..63]. Uses 64-byte buffer and Bit7. Caller must constrain stage count so fields stay inside the buffer.",
+      "command": 16,
+      "direction": "write",
+      "bufferBytes": 64,
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/65d74469.js",
+          "sourceSha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+          "byteOffset": 8712,
+          "byteLength": 590,
+          "sha256": "9c3f641f348445129b45110abf407c0a6146ede92312a332a60bf3ebe51ae40b"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-ch585-dpi-read",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-ch585",
+      "kind": "operation",
+      "title": "Read DPI stages",
+      "confidence": "source-confirmed-static",
+      "details": "Query [0]=0x90,[1]=profile; response [2] active; parser always reads eight X/Y/RGB entries using same field offsets. Six visible model stages is catalog capability, not proof the response has six slots.",
+      "command": 144,
+      "direction": "query",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/65d74469.js",
+          "sourceSha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+          "byteOffset": 9102,
+          "byteLength": 480,
+          "sha256": "3a6a27c4f043e0b10f59d0517dd1b1852bab64966ccf1c4e0de245a7eda98d13"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-ch585-buttons-write",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-ch585",
+      "kind": "operation",
+      "title": "Write single or all button mappings",
+      "confidence": "source-confirmed-static",
+      "details": "Single write0x00 stores matrix index at [1] and four-byte action [8..11]; unlike PAN1080 it does not place profile at [1]. All-buttons0x01 puts profile at [1], chunk at[2], then two 56-byte chunks. This is the reason a unified UI needs family codecs.",
+      "command": 0,
+      "direction": "write",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/65d74469.js",
+          "sourceSha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+          "byteOffset": 2379,
+          "byteLength": 1110,
+          "sha256": "824ae632f79292cb8283393203d5eab1fd7c9140dfb9947b54b745e1a2a6149b"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-ch585-macro-write",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-ch585",
+      "kind": "operation",
+      "title": "Write CH585 macro",
+      "confidence": "source-confirmed-static",
+      "details": "256-byte event buffer begins uint16LE repeat count. Opcode0x03,[1]=slot,[2]=chunk,[3]=56,[4]=last; 56-byte data at[8]. Vendor counts nonzero chunks then sends indices0..count-1, which can truncate data after an all-zero interior chunk. Independent implementation must not copy this edge-case behavior blindly.",
+      "command": 3,
+      "direction": "write",
+      "macroBufferBytes": 256,
+      "chunkPayloadBytes": 56,
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/65d74469.js",
+          "sourceSha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+          "byteOffset": 3656,
+          "byteLength": 1140,
+          "sha256": "d932e9ad07cce586aa3042e2696bdd2d7ff3dfd3f2d78d52c22f46af474729d4"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-pan-dpi-write",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write PAN1080 DPI stages",
+      "confidence": "source-confirmed-static",
+      "details": "Opcode0x54,[1]=profile,[2]=active index (>8 mapped to0 by source),[3]=count; X/Y uint16LE and RGB use the same 8/24/40 offsets as AJAZZ. Shared layout is evidenced, but model-specific capabilities and firmware still require verification.",
+      "command": 84,
+      "direction": "write",
+      "bufferBytes": 64,
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/e433cdfc.js",
+          "sourceSha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+          "byteOffset": 2163,
+          "byteLength": 80,
+          "sha256": "24136e6bcf2356eafe4591d75360a76529dd6877f1f22fd5cc3bae6ccc942485"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/e433cdfc.js",
+          "sourceSha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+          "byteOffset": 7159,
+          "byteLength": 630,
+          "sha256": "4fc7458478e130588776c9a61e8f349462aed0738295e511c3107b1ffb121c51"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-pan-buttons-write",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write PAN1080 button mapping",
+      "confidence": "source-confirmed-static",
+      "details": "Opcode0x50,[1]=profile,[2]=matrix index,[8..11]=four-byte action; 64-byte buffer and Bit7 checksum. Uses a model default matrix.",
+      "command": 80,
+      "direction": "write",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/e433cdfc.js",
+          "sourceSha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+          "byteOffset": 1911,
+          "byteLength": 70,
+          "sha256": "59e25944ebf06c5ba4e527675556c1a0d1152e96728c4677368cc79d738ba0d9"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/e433cdfc.js",
+          "sourceSha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+          "byteOffset": 8207,
+          "byteLength": 420,
+          "sha256": "1475d525b9568826be4bb8508dfbbfb4a9169ec8e7617d20d3b181ea1035f420"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "sh-pan-macro-write",
+      "packageIds": [
+        "attack-shark-x3-pro.zip"
+      ],
+      "family": "rongyuan-pan1080",
+      "kind": "operation",
+      "title": "Write current PAN1080 macro variant",
+      "confidence": "source-confirmed-static",
+      "details": "Opcode0x16,[1]=slot,[2]=chunk,[3]=56,[4]=last; chunk payload56 bytes. Unlike AJAZZ older uploader, [3] is fixed56 rather than total used length. Same opcode/family does not guarantee identical subformat.",
+      "command": 22,
+      "direction": "write",
+      "evidence": [
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/e433cdfc.js",
+          "sourceSha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+          "byteOffset": 1005,
+          "byteLength": 65,
+          "sha256": "f7e34eaacd31170f090b64b1486c74b806e87e0d353c8a98c099f04afef73ac0"
+        },
+        {
+          "sourceId": "embedded/attack-shark-x3-pro.zip-140307.7z!resources/app/dist/js/e433cdfc.js",
+          "sourceSha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e",
+          "byteOffset": 9461,
+          "byteLength": 550,
+          "sha256": "74f95f6c1a2b393905b73aad1a3fde9251a3d3398bcb02af06b306747edec0d7"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "glorious-rf-read",
+      "packageIds": [
+        "glorious-pairing.zip"
+      ],
+      "family": "glorious-pairing-65",
+      "kind": "operation",
+      "title": "Read RF address",
+      "confidence": "source-confirmed-static",
+      "details": "Native 65-byte report buffer: [4]=4,[6]=0x8a; address response [7..10]; caller accepts status0xa1 or0xa0. Keep RF addresses local.",
+      "evidenceOrigin": "prior-il-audit-reverified",
+      "priorEvidence": "research/artifacts/glorious-protocol-audit.json",
+      "direction": "query",
+      "evidence": [
+        {
+          "sourceId": "extracted/glorious-pairing.zip-128716.7z/GloriousPairingUtility.exe",
+          "sourceSha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+          "byteOffset": 8260,
+          "byteLength": 18,
+          "sha256": "b222bf72c6aedec521bae713195393b698bcdf93e3371e183281229e776e35eb"
+        },
+        {
+          "sourceId": "extracted/glorious-pairing.zip-128716.7z/GloriousPairingUtility.exe",
+          "sourceSha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+          "byteOffset": 8297,
+          "byteLength": 10,
+          "sha256": "75868d65bb73db8bf2d0b9bc785cd8c8ee5b41c015ae509652cb15c0f7b63454"
+        },
+        {
+          "sourceId": "extracted/glorious-pairing.zip-128716.7z/GloriousPairingUtility.exe",
+          "sourceSha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+          "byteOffset": 8307,
+          "byteLength": 26,
+          "sha256": "dd3510e033877c7591ecfe2e9f8871ce8d673683f5c3d737a9b9d995412bc1bd"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "glorious-rf-copy",
+      "packageIds": [
+        "glorious-pairing.zip"
+      ],
+      "family": "glorious-pairing-65",
+      "kind": "operation",
+      "title": "Copy RF address",
+      "confidence": "source-confirmed-static",
+      "details": "Native[4]=4,[6]=0x0a,[7..10]=RF address; caller requires0xa1. Changes receiver binding; not exposed by this research.",
+      "evidenceOrigin": "prior-il-audit-reverified",
+      "priorEvidence": "research/artifacts/glorious-protocol-audit.json",
+      "direction": "write",
+      "evidence": [
+        {
+          "sourceId": "extracted/glorious-pairing.zip-128716.7z/GloriousPairingUtility.exe",
+          "sourceSha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+          "byteOffset": 9596,
+          "byteLength": 15,
+          "sha256": "9b3ebfc9597f1b50316802f19838f8cecfd2f03d6386da1f8e45ec20c19f69dd"
+        },
+        {
+          "sourceId": "extracted/glorious-pairing.zip-128716.7z/GloriousPairingUtility.exe",
+          "sourceSha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+          "byteOffset": 9666,
+          "byteLength": 44,
+          "sha256": "4a72f6178f0ad7063780d73c16d5a1c665e55af0d835254c014b1f79fd4d0151"
+        },
+        {
+          "sourceId": "extracted/glorious-pairing.zip-128716.7z/GloriousPairingUtility.exe",
+          "sourceSha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+          "byteOffset": 9734,
+          "byteLength": 23,
+          "sha256": "d15e60ab9628917b4894a51780986a24a0b8e88a1778d1c1ecf4231ae8102374"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "steelseries-native-feature-chain",
+      "packageIds": [
+        "steelseries-gg.exe"
+      ],
+      "family": "steelseries-engine",
+      "kind": "transport",
+      "title": "Native Feature call chains",
+      "confidence": "source-confirmed-static",
+      "details": "PE x86-64 HIDDLL.dll HT_SetFeature VA0x620023d0 jumps to0x620013b0, calls0x62152cf2, which indirect-jumps to HidD_SetFeature IAT0x62162380. Get path0x620023e0→0x620013e0→0x62152cf8→HidD_GetFeature IAT0x62162388. Wrappers return BOOL and store GetLastError. No fixed report ID or mouse opcode is established by these wrappers.",
+      "evidence": [
+        {
+          "sourceId": "packages/steelseries-gg.exe!apps/engine/HIDDLL.dll",
+          "sourceSha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25",
+          "byteOffset": 6096,
+          "byteLength": 5,
+          "sha256": "0e605dae4c098837d6eb2fc33e9c6a9c46f4948f767530621336e3a91879d3ab"
+        },
+        {
+          "sourceId": "packages/steelseries-gg.exe!apps/engine/HIDDLL.dll",
+          "sourceSha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25",
+          "byteOffset": 1968,
+          "byteLength": 42,
+          "sha256": "dc3718986e3d974056f07280c3bc0cfbf434907c8f02d70d83e555601ea894f7"
+        },
+        {
+          "sourceId": "packages/steelseries-gg.exe!apps/engine/HIDDLL.dll",
+          "sourceSha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25",
+          "byteOffset": 1384690,
+          "byteLength": 6,
+          "sha256": "c6eff508261d90604438cd8184e4d6cb850463853c4ec94de6e541bd7dcffab6"
+        },
+        {
+          "sourceId": "packages/steelseries-gg.exe!apps/engine/HIDDLL.dll",
+          "sourceSha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25",
+          "byteOffset": 6112,
+          "byteLength": 5,
+          "sha256": "9e1aad80ee0d5004d5794a421440230570faf4b724d6eb4e8af5362ce4f67724"
+        },
+        {
+          "sourceId": "packages/steelseries-gg.exe!apps/engine/HIDDLL.dll",
+          "sourceSha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25",
+          "byteOffset": 2016,
+          "byteLength": 42,
+          "sha256": "26c8272dd68df980e514de880eea090615d73dac4640d8e4c5c6a7293f1f4986"
+        },
+        {
+          "sourceId": "packages/steelseries-gg.exe!apps/engine/HIDDLL.dll",
+          "sourceSha256": "edf32a6aafefc63575c454a04dfd256d5ac94e1fcef63e9e6ce7d0ba9a47da25",
+          "byteOffset": 1384696,
+          "byteLength": 6,
+          "sha256": "2fc5d6f7db621ab47847b160b88c6d545a59fb4c31fbd647a90ee9440d8e905a"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    },
+    {
+      "id": "hyperx-native-feature-boundary",
+      "packageIds": [
+        "hyperx-ngenuity-3.0.0.exe"
+      ],
+      "family": "hyperx-ngenuity3",
+      "kind": "structural-symbols",
+      "title": "Native HIDAPI service boundary",
+      "confidence": "source-confirmed-static",
+      "details": "The native communication hub exports hid_send_feature_report and hid_get_feature_report. .NET UI assembly exposes SetDPISettingsToServer. These symbols establish candidate layers for the next analysis, not packet formats or callable web capabilities.",
+      "evidence": [
+        {
+          "sourceId": "packages/hyperx-ngenuity-3.0.0.exe!lib/app/Assets/Services/hxn-srv-communication-hub.exe",
+          "sourceSha256": "7b48bf48d628188d6c1220a70581ca9e8b01d38c015beaa8024bde18d23f8349",
+          "byteOffset": 3794887,
+          "byteLength": 23,
+          "sha256": "ecdbe99b727aa65b3b77422bb84e5d0d61e1c291bf57afdbffa3cd2db0259512"
+        },
+        {
+          "sourceId": "packages/hyperx-ngenuity-3.0.0.exe!lib/app/Assets/Services/hxn-srv-communication-hub.exe",
+          "sourceSha256": "7b48bf48d628188d6c1220a70581ca9e8b01d38c015beaa8024bde18d23f8349",
+          "byteOffset": 3794656,
+          "byteLength": 22,
+          "sha256": "8bde9a132dd4744bed4e66d4431e5dbdb1f2da33eaac55838833f9c178118a82"
+        },
+        {
+          "sourceId": "packages/hyperx-ngenuity-3.0.0.exe!lib/app/NGENUITY.dll",
+          "sourceSha256": "68d38d6f80068c183e604d359d48061e45b1f6f1e893703519270fb6e254645b",
+          "byteOffset": 261504219,
+          "byteLength": 21,
+          "sha256": "32e50be26d732c6697798b8740a0462c396c874bcdbf3d3dcb4f4127dbc7a175"
+        }
+      ],
+      "hardwareVerified": false,
+      "writeEnabled": false
+    }
+  ],
+  "hardwareVerified": false,
+  "executedVendorCode": false,
+  "writeEnabled": false
+}

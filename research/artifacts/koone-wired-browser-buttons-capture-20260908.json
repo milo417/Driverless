@@ -1,0 +1,1510 @@
+{
+  "format": "driverless-hid-capture",
+  "version": 1,
+  "captureId": "a9f3e7d6-c1d5-47e4-b4b3-3f597234464b",
+  "startedAt": "2026-09-08T07:49:45.076Z",
+  "sourceOrigin": "http://127.0.0.1:4173",
+  "device": {
+    "vendorId": 14142,
+    "productId": 106,
+    "collections": [
+      {
+        "path": "0",
+        "usagePage": 65535,
+        "usage": 0,
+        "input": [],
+        "output": [],
+        "feature": [
+          {
+            "id": 0,
+            "items": [
+              {
+                "size": 8,
+                "count": 64
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "manual",
+  "frames": [
+    {
+      "sequence": 0,
+      "elapsedMs": 26008,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 1,
+      "elapsedMs": 26115,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 2,
+      "elapsedMs": 26116,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 3,
+      "elapsedMs": 26140,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 4,
+      "elapsedMs": 26140,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 5,
+      "elapsedMs": 26242,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 6,
+      "elapsedMs": 26264,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 7,
+      "elapsedMs": 26286,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 8,
+      "elapsedMs": 26307,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 9,
+      "elapsedMs": 26330,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 10,
+      "elapsedMs": 26330,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 11,
+      "elapsedMs": 26436,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008301600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 12,
+      "elapsedMs": 26436,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 13,
+      "elapsedMs": 26460,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 14,
+      "elapsedMs": 26460,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 15,
+      "elapsedMs": 26484,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 16,
+      "elapsedMs": 26485,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 17,
+      "elapsedMs": 26510,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 18,
+      "elapsedMs": 26511,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 19,
+      "elapsedMs": 26534,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 20,
+      "elapsedMs": 26534,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 21,
+      "elapsedMs": 26559,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 22,
+      "elapsedMs": 26559,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 23,
+      "elapsedMs": 26584,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 24,
+      "elapsedMs": 26584,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010100ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 25,
+      "elapsedMs": 26609,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001010001010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 26,
+      "elapsedMs": 26609,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010200ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 27,
+      "elapsedMs": 26632,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001020001010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 28,
+      "elapsedMs": 26632,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010300ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 29,
+      "elapsedMs": 26655,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001030001010300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 30,
+      "elapsedMs": 26655,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010400ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 31,
+      "elapsedMs": 26683,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001040001010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 32,
+      "elapsedMs": 26683,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010500ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 33,
+      "elapsedMs": 26707,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001050001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 34,
+      "elapsedMs": 26707,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 35,
+      "elapsedMs": 26810,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 36,
+      "elapsedMs": 26832,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 37,
+      "elapsedMs": 26855,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 38,
+      "elapsedMs": 26877,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 39,
+      "elapsedMs": 26902,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 40,
+      "elapsedMs": 26902,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000206030001040001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 41,
+      "elapsedMs": 27005,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000206030001040001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 42,
+      "elapsedMs": 27005,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 43,
+      "elapsedMs": 27111,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 44,
+      "elapsedMs": 27111,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 45,
+      "elapsedMs": 27134,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 46,
+      "elapsedMs": 27134,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 47,
+      "elapsedMs": 27238,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 48,
+      "elapsedMs": 27259,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 49,
+      "elapsedMs": 27283,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 50,
+      "elapsedMs": 27304,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 51,
+      "elapsedMs": 27327,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 52,
+      "elapsedMs": 27327,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 53,
+      "elapsedMs": 27430,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008301600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 54,
+      "elapsedMs": 27430,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 55,
+      "elapsedMs": 27453,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 56,
+      "elapsedMs": 27453,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 57,
+      "elapsedMs": 27475,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 58,
+      "elapsedMs": 27476,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 59,
+      "elapsedMs": 27503,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 60,
+      "elapsedMs": 27503,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 61,
+      "elapsedMs": 27528,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 62,
+      "elapsedMs": 27529,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 63,
+      "elapsedMs": 27552,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 64,
+      "elapsedMs": 27553,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 65,
+      "elapsedMs": 27576,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 66,
+      "elapsedMs": 27576,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010100ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 67,
+      "elapsedMs": 27599,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001010001010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 68,
+      "elapsedMs": 27599,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010200ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 69,
+      "elapsedMs": 27624,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001020001010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 70,
+      "elapsedMs": 27624,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010300ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 71,
+      "elapsedMs": 27647,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001030001010300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 72,
+      "elapsedMs": 27647,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010400ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 73,
+      "elapsedMs": 27671,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001040001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 74,
+      "elapsedMs": 27671,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010500ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 75,
+      "elapsedMs": 27694,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001050001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 76,
+      "elapsedMs": 27694,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 77,
+      "elapsedMs": 27801,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 78,
+      "elapsedMs": 27823,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 79,
+      "elapsedMs": 27845,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 80,
+      "elapsedMs": 27867,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 81,
+      "elapsedMs": 27893,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 82,
+      "elapsedMs": 66752,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 83,
+      "elapsedMs": 66858,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 84,
+      "elapsedMs": 66858,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 85,
+      "elapsedMs": 66881,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 86,
+      "elapsedMs": 66881,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 87,
+      "elapsedMs": 66984,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 88,
+      "elapsedMs": 67005,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 89,
+      "elapsedMs": 67029,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 90,
+      "elapsedMs": 67049,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 91,
+      "elapsedMs": 67074,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 92,
+      "elapsedMs": 67074,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 93,
+      "elapsedMs": 67178,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008301600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 94,
+      "elapsedMs": 67178,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 95,
+      "elapsedMs": 67202,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 96,
+      "elapsedMs": 67203,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 97,
+      "elapsedMs": 67228,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 98,
+      "elapsedMs": 67228,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 99,
+      "elapsedMs": 67252,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 100,
+      "elapsedMs": 67253,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 101,
+      "elapsedMs": 67276,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 102,
+      "elapsedMs": 67276,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 103,
+      "elapsedMs": 67302,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 104,
+      "elapsedMs": 67302,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 105,
+      "elapsedMs": 67328,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 106,
+      "elapsedMs": 67328,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010100ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 107,
+      "elapsedMs": 67352,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001010001010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 108,
+      "elapsedMs": 67352,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010200ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 109,
+      "elapsedMs": 67378,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001020001010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 110,
+      "elapsedMs": 67378,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010300ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 111,
+      "elapsedMs": 67402,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001030001010300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 112,
+      "elapsedMs": 67403,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010400ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 113,
+      "elapsedMs": 67429,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001040001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 114,
+      "elapsedMs": 67429,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010500ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 115,
+      "elapsedMs": 67451,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001050001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 116,
+      "elapsedMs": 67452,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 117,
+      "elapsedMs": 67554,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 118,
+      "elapsedMs": 67575,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 119,
+      "elapsedMs": 67601,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 120,
+      "elapsedMs": 67624,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 121,
+      "elapsedMs": 67652,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 122,
+      "elapsedMs": 67652,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000206030001040001010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 123,
+      "elapsedMs": 67756,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000206030001040001010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 124,
+      "elapsedMs": 67756,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000210008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 125,
+      "elapsedMs": 67860,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020600810107010e006a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 126,
+      "elapsedMs": 67860,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 127,
+      "elapsedMs": 67884,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 128,
+      "elapsedMs": 67884,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 129,
+      "elapsedMs": 67988,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 130,
+      "elapsedMs": 68009,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 131,
+      "elapsedMs": 68035,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 132,
+      "elapsedMs": 68056,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 133,
+      "elapsedMs": 68081,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 134,
+      "elapsedMs": 68082,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 135,
+      "elapsedMs": 68186,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008301600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 136,
+      "elapsedMs": 68186,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202008801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 137,
+      "elapsedMs": 68210,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202008801050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 138,
+      "elapsedMs": 68210,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018801000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 139,
+      "elapsedMs": 68235,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018801010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 140,
+      "elapsedMs": 68235,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 141,
+      "elapsedMs": 68259,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 142,
+      "elapsedMs": 68259,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 143,
+      "elapsedMs": 68286,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 144,
+      "elapsedMs": 68286,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 145,
+      "elapsedMs": 68309,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202019401000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 146,
+      "elapsedMs": 68309,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000203008701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 147,
+      "elapsedMs": 68335,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000203008701012c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 148,
+      "elapsedMs": 68335,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010100ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 149,
+      "elapsedMs": 68358,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001010001010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 150,
+      "elapsedMs": 68358,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010200ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 151,
+      "elapsedMs": 68386,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001020001010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 152,
+      "elapsedMs": 68386,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010300ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 153,
+      "elapsedMs": 68408,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001030001010300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 154,
+      "elapsedMs": 68409,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010400ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 155,
+      "elapsedMs": 68432,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001040001010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 156,
+      "elapsedMs": 68432,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020f0380010500ff0a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 157,
+      "elapsedMs": 68455,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a100020f038001050001010500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 158,
+      "elapsedMs": 68455,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "0000020a018101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 159,
+      "elapsedMs": 68559,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000216018101050190019003200320064006400c800c8019001900000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 160,
+      "elapsedMs": 68581,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000202018201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 161,
+      "elapsedMs": 68611,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000202018201030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 162,
+      "elapsedMs": 68632,
+      "operation": "sendFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "00000201008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "sequence": 163,
+      "elapsedMs": 68656,
+      "operation": "receiveFeatureReport",
+      "reportId": 0,
+      "label": "Side button 4: backward → forward → backward",
+      "status": "ok",
+      "hex": "a1000201008501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

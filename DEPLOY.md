@@ -1,6 +1,8 @@
 # Driverless 当前部署
 
-当前入口：[https://driverless.click](https://driverless.click)。前端 Worker、VPS API 和 PostgreSQL 已从本机部署；[GitHub CI](https://github.com/milo417/Driverless/actions/runs/34022596950) 已通过，手动前端发布仍待配置 GitHub 专用 Cloudflare token。
+当前入口：[https://driverless.click](https://driverless.click)。2026-09-07 新版已从本机发布：Worker `2d364207-69b1-4332-b2d4-b6ea29214d93`，VPS API `api-20260907T235621157Z`。包含新版工作台、完整目录、九章中英文 Docs 和透明品牌标志；新增 PostgreSQL 功能证据迁移已应用。发布、验证、旧代码归档和回退位置见 [本次发布记录](docs/releases/2026-09-07.md)。
+
+此前的 [GitHub CI](https://github.com/milo417/Driverless/actions/runs/34022596950) 对应旧基础版本。手动前端发布仍待配置 GitHub 专用 Cloudflare token；本次实际使用已有本机登录完成。
 
 2026-09-06 验证：线上目录 SSR、接口和 HTTPS 正常；本地及 GitHub 的 32 项测试通过；私有 R2 备份经重新下载校验并恢复出全部 589 条目录记录。该次基础部署的 Worker 版本为 `144ff8c7-73ae-4379-8a6b-239decb3f7b7`；后续品牌与双语更新以 Git 提交及 Cloudflare 发布历史为准。
 
@@ -41,7 +43,7 @@
 
 合计 **589 条来源记录**，不是 589 款独立型号，也不是 589 款已适配鼠标。重复来源、接收器、固件 PID、键盘和演示身份分别保留。8 条上游身份来自协议回复，不能作为 USB PID 直接匹配；厂商资料还包含多型号共用 VID/PID 的情况。
 
-所有记录均保持 `mouseLabStatus: "catalog-only"`。上游的 16 条明确验证声明是上游的证据，不是 Driverless 的实机验证。本版没有 DPI、回报率或按键等控制驱动。
+所有记录均保持 `mouseLabStatus: "catalog-only"`。上游的 16 条明确验证声明是上游的证据，不是 Driverless 的实机验证。这描述来源目录的状态。当前网页另按精确 USB 身份提供实验性只读、部分 Logitech 当前 DPI/回报率调节和 VIA 单键修改，并不会把来源验证直接当作 Driverless 实机验收。运行时补入 7 条适配器记录后，界面显示 596 条记录；源数据库仍为 589 条。
 
 公开目录放在 `compatibility_sources`、`compatibility_devices`、`compatibility_identifiers`；真实用户上报与人工审核放在 `reports`、`devices`、`review_events`。导入不会修改用户上报次数或把候选提升为已验证。具体 schema、复现和授权记录见 [公开数据说明](docs/upstream-data.md)。
 

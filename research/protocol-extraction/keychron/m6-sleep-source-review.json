@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T13:11:11.753149+00:00",
+  "scope": "Keychron M6 sleep timeout only; static source inspection, no vendor execution or HID.",
+  "identity": {
+    "vendorId": "3434",
+    "wiredProductId": "d060",
+    "receiverProductId": "d029",
+    "receiverActiveChild": "3434:d060"
+  },
+  "wireFacts": {
+    "status": "B3 command 06 -> B4; status byte 18 is sleep minutes",
+    "sleepGet": "B5 20-byte payload [0x0a,0x02,...] -> B6 payload with command 0x0a and minutes at byte 2",
+    "sleepSet": "B5 20-byte payload [0x0a,0x01,minutes,...]; range 1..240; E4 acknowledgement must identify command 0x0a at byte 2",
+    "responseIdEvidence": "The official Launcher sleep class writes output report 181 (B5), while its generic transceiver discards inputreport.reportId. The pinned exact-M6 protocol constants independently establish settings response report 0xB6; Driverless already requires unique B5/B6 reports in the same FFC1:0001 collection."
+  },
+  "preservation": "Every state snapshot compares the B4 byte-18 value with a direct B5/B6 sleep GET. Writes use two matching preflight snapshots and two matching post-write snapshots; receiver snapshots also bracket both reads with complete B5/03 identity replies.",
+  "sources": [
+    {
+      "url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "bytes": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "spans": [
+        {
+          "anchor": "module 5497 protocol/work-mode transceiver selection",
+          "startByte": 1764684,
+          "endByte": 1765350,
+          "spanSha256": "2fa80dfad5f6deaf3eea3ac00224971e00a0a232e6c6f928063f74de6f31f88c",
+          "text": "5497:(yt,le,a)=>{\"use strict\";a.d(le,{r:()=>i});var e=a(61892),t=a(16104);class i{constructor(D,S){this.hid=D,this.info=S,this.report$=new t.B,this.setTransceiver(\"1k\"===this.info.protocol?1===this.info.workMode?new e._Y(this.hid):new e.JU(this.hid):1===this.info.workMode?new e.Ze(this.hid):new e.Ke(this.hid))}setTransceiver(D){this.transceiver&&this.transceiverSub&&(this.transceiver.destroy(),this.transceiverSub.unsubscribe()),this.transceiver=D,this.transceiverSub=this.transceiver.report$.subscribe(S=>{this.report$.next(S)})}write(D,S,T){return this.transceiver.write(D,S,T)}}},66103:(yt,le,a)=>{\"use strict\";a.d(le,{n:()=>p});var e=a(20756),t=a(38399),i=a(7"
+        },
+        {
+          "anchor": "default 8k B3 status parser with Sn={time:qe[18]}",
+          "startByte": 1780838,
+          "endByte": 1782550,
+          "spanSha256": "2b30cffeee86c312b67b7f06be0dbd110e04a27f04753700a705d25529e64beb",
+          "text": "class _{constructor(Te){this.action=Te}get(Te){return new e.c(Pe=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(qe=>6===qe[0])).subscribe({next:qe=>{this.sub.unsubscribe();const Jt={current:qe[1],levelNum:qe[50]},Zt={level:[15&qe[2],15&qe[3],15&qe[4]],levelsVal:[qe[6]<<8|qe[5],qe[8]<<8|qe[7],qe[10]<<8|qe[9],qe[12]<<8|qe[11],qe[14]<<8|qe[13]],levelNum:qe[16],levelValMax:qe[41]<<8|qe[40],levelValStep:qe[42]||50},kn={level:[qe[2]>>4&15,qe[3]>>4&15,qe[4]>>4&15],levelsVal:qe.slice(43,49),levelNum:qe[49]||6},Vn={lod:3&qe[15],wave:qe[15]>>2&1,line:qe[15]>>3&1,motion:qe[15]>>4&1,scrollDir:qe[15]>>6&1,fps20k:1&qe[52],angle:qe[55]>90?qe[55]-256:qe[55],lodLevel:qe[61]||0},ur={value:qe[17],values:qe.slice(30,40)},Et={speed:qe[27],inertia:qe[28],spl:qe[29]},Sn={time:qe[18]},ct={value:127&qe[19],state:qe[19]>>7&1},hn={key:qe[51]>>4&1,keySupport:!!(1&qe[51]),scroll:qe[51]>>5&1,scrollSupport:!!(2&qe[51]),move:qe[51]>>6&1,moveSupport:!!(4&qe[51]),sideScroll:qe[51]>>7&1,sideScrollSupport:!!(8&qe[51])};new N(this.action).get(Te).subscribe(yn=>{const $n=Number(yn.version)>=6?{feature1Flag:yn.feature1Flag,feature2Flag:yn.feature2Flag,feature3Flag:yn.feature3Flag,feature4Flag:yn.feature4Flag}:{feature1Flag:qe[26],feature2Flag:qe[53],feature3Flag:qe[60],feature4Flag:0};Pe.next({version:yn.version,vid:yn.vid,pid:yn.pid,power:ct,profile:Jt,dpi:Zt,pollingRate:kn,sysFeatures:Vn,sleep:Sn,debounce:ur,scroll:Et,rouseOrigin:hn,support:{scrollSupport:!!(1&$n.feature1Flag),debounceSupport:!!(2&$n.feature1Flag),MaxAndStepSupport:!!(8&$n.feature1Flag),pollingGearsSupport:!!(16&$n.feature1Flag),profileSupport:!!(32&$n.feature1Flag),rouseOriginSupport:!!(64&$n.feature1Flag),fps20kSupport:!!"
+        },
+        {
+          "anchor": "class rn sleep GET/SET and class dr protocol dispatch",
+          "startByte": 1854364,
+          "endByte": 1856000,
+          "spanSha256": "83225896c3bda4953a5fa2a6ac429633cf7144fb9a458f32d1e986cc3f687fed",
+          "text": "class rn{constructor(Te){this.action=Te}get(){return new e.c(Te=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(He=>10===He[0])).subscribe(He=>{Te.next({time:He[2]}),this.sub.unsubscribe()});const Pe=new Uint8Array(20);Pe[0]=10,Pe[1]=2,this.action.write(181,Pe).subscribe()})}set(Te){return new e.c(Pe=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(qe=>228===qe[0]&&10===qe[2])).subscribe(qe=>{Pe.next(qe),this.sub.unsubscribe()});const He=new Uint8Array(20);He[0]=10,He[1]=1,He[2]=Te||255,this.action.write(181,He).subscribe()})}}class jn{constructor(Te,Pe){this.action=Te,this.baseInfo=Pe}set(Te){return new c(this.action,this.baseInfo).setSystemParams({systemSleepTime:60*Te,bleSystemSleepTime:60*Te})}}class lr{constructor(Te){this.action=Te}get(){return new e.c(Te=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(He=>10===He[0])).subscribe(He=>{Te.next({time:He[2]}),this.sub.unsubscribe()});const Pe=new Uint8Array(63);Pe[0]=10,Pe[1]=2,this.action.write(179,Pe).subscribe()})}set(Te){return new e.c(Pe=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(qe=>228===qe[0]&&10===qe[2])).subscribe(qe=>{Pe.next(qe),this.sub.unsubscribe()});const He=new Uint8Array(63);He[0]=10,He[1]=1,He[2]=Te||255,this.action.write(179,He).subscribe()})}}class dr{constructor(Te,Pe){this.action=Te,this.baseInfo=Pe}get(){switch(this.action.info.protocol){case\"8k\":return new rn(this.action).get();case\"8k_nordic\":return(0,Ye.of)({time:this.baseInfo.sleep.time/60});case\"kc_lite\":return new lr(this.action).get()}}set(Te){switch(this.act"
+        }
+      ]
+    },
+    {
+      "url": "https://launcher.keychron.com/vapi/v2/product/875876448",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/6ab5554f6985.json",
+      "bytes": 1413,
+      "sha256": "6ab5554f698553654078f8560a99cac183708d7936aa80eee1945c006420bf91",
+      "fact": "Official API identifies Keychron M6 as 3434:d060."
+    },
+    {
+      "url": "https://launcher.keychron.com/static/device/875876448/json/v3.json",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+      "bytes": 2450,
+      "sha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0",
+      "fact": "Exact M6 definition gives 100..26000 DPI, 125/500/1000 Hz and M-series mouse configuration."
+    },
+    {
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/keychron/index.ts",
+      "path": "/private/tmp/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/keychron/index.ts",
+      "bytes": 14035,
+      "sha256": "e2bc3126c35a6595f40a6bdc721914436f2a85eb21832d2cc0ea87c38f048a82",
+      "spans": [
+        {
+          "anchor": "KEYCHRON_M6 identity and report ID constants",
+          "startByte": 303,
+          "endByte": 973,
+          "spanSha256": "6ed410d5b59d5efe3af8248e50717f2b7a16618aa9a2f4a4cf96320ef78b02e9",
+          "text": "/** Keychron M6 wired control interface and report layout, verified on PID 0xd060. */\nexport const KEYCHRON_M6_PRODUCT_ID = 0xd060;\n/** Link-KM receiver paired with the Keychron M6, verified on 2.4 GHz. */\nexport const KEYCHRON_M6_RECEIVER_PRODUCT_ID = 0xd029;\nexport const KEYCHRON_M6_USAGE_PAGE = 0xffc1;\nexport const KEYCHRON_M6_USAGE = 0x01;\nexport const KEYCHRON_M6_COMMAND_REPORT_ID = 0xb3;\nexport const KEYCHRON_M6_COMMAND_RESPONSE_REPORT_ID = 0xb4;\nexport const KEYCHRON_M6_SETTINGS_REPORT_ID = 0xb5;\nexport const KEYCHRON_M6_SETTINGS_RESPONSE_REPORT_ID = 0xb6;\nexport const KEYCHRON_M6_STATUS_COMMAND = 0x06;\nexport const KEYCHRON_M6_STATUS_PACKET_LENGTH = 63;\n"
+        }
+      ]
+    }
+  ],
+  "implementation": {
+    "files": [
+      "lib/protocols/keychron-codec.ts",
+      "lib/protocols/keychron-session.ts",
+      "tests/hid-keychron.test.mjs"
+    ],
+    "syntheticTests": {
+      "passed": 40,
+      "failed": 0
+    },
+    "hardwareVerified": false,
+    "identityVerified": false
+  },
+  "limitations": [
+    "No physical M6 was accessed.",
+    "Persistence across reconnect or power loss is unknown.",
+    "The official Launcher generic transceiver does not validate input report IDs; B6 comes from the pinned exact-M6 protocol source and the admitted descriptor."
+  ]
+}

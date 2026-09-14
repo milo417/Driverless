@@ -1,0 +1,5232 @@
+[
+  {
+    "path": "asus/javascript/03514b71267f-api.v1.releasenotes._type._productNumber-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/api.v1.releasenotes._type._productNumber-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/04771ab792bb-devtool.lifecycle-B0tFhPyp.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/devtool.lifecycle-B0tFhPyp.js",
+    "sha256": "cc6b1a56639194fb30d801a5983209dea915e4bfb1615331651d2d459bce466d",
+    "byteLength": 232,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/053e477fa223-table2-CqqM-pl8.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table2-CqqM-pl8.js",
+    "sha256": "974e26f2ad28370b46b380558fd2849cfd3d6268e94a8afbabd046c460ffa7b1",
+    "byteLength": 14073,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/07285e26d68f-externalLinkUrl-Bktig0RK.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/externalLinkUrl-Bktig0RK.js",
+    "sha256": "c69970f95485d23c600af728376e8ea325b6e3431ca33378d097fa95287cf113",
+    "byteLength": 451,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/0847dc14e432-table11-BxPL0G10.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table11-BxPL0G10.js",
+    "sha256": "bbb46cc964d94619ca9b5ca5b68a374a3ca8c102015df4e82d12b1ac5595c517",
+    "byteLength": 14205,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/0b199c46d4a7-table10-BrcpD3Tx.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table10-BrcpD3Tx.js",
+    "sha256": "00e07e73205bb370abfc67a8180162b2d851e7a419ccf50d7f6208873677e5d1",
+    "byteLength": 14075,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/156fccc2afc5-index-DLldiwIF.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-DLldiwIF.js",
+    "sha256": "505e61f5e7e40f79f4522f1575b2a790db726748269042c4544e9a52060f0fbe",
+    "byteLength": 2047,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/16807f21681c-table8-C8s8rMOo.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table8-C8s8rMOo.js",
+    "sha256": "ee4036fee3fe2584935a48dcbac8fff622b4e8a31fef2eea68191d9478c2b308",
+    "byteLength": 14209,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/16ed33de96a4-index-DkIXibv1.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-DkIXibv1.js",
+    "sha256": "5b50e8123856e237101f210204401052741a19432ebb1b30a442876cd082c914",
+    "byteLength": 3525,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/18a663c29354-table13-DI8mHax_.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table13-DI8mHax_.js",
+    "sha256": "c9278c43009eb385af51f4d77265d669dacd7ef138cf3f80cf0771d150f74619",
+    "byteLength": 14075,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/19ec91cc689e-_lang._content.firmwareupdate-jNAcQY9v.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.firmwareupdate-jNAcQY9v.js",
+    "sha256": "f1eaebeae26f512c2943a791d56ce40d0087f6e9ce42d1a2c6070a5f323cf44d",
+    "byteLength": 18105,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/1aa656ea5a77-WindowStateManager-DmeEfE-S.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/WindowStateManager-DmeEfE-S.js",
+    "sha256": "769374ba206a5c87f2e50663b962f00a079e8c515abf83e32dfc06fb569dc691",
+    "byteLength": 2642,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/2159947a1b86-_lang._content.settings.faq-CwanCvW9.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings.faq-CwanCvW9.js",
+    "sha256": "b6f10f9d7ec73cf257b9c67748e1c7f52a0a7cfae973fb42fa6870da0957208d",
+    "byteLength": 2394,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/244bb7a45794-manifest-e21b80a4.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/manifest-e21b80a4.js",
+    "sha256": "8720d0d745ecc101e45bf1c3484e894090b3b081cf215d64263d9ac05acdcd18",
+    "byteLength": 19754,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/24d706638b28-index-DrugbSh0.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-DrugbSh0.js",
+    "sha256": "a6a821888912f6588bc1b2ef50015e43d5ffecbccc035a51295ae0a529b30d12",
+    "byteLength": 2443,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/24eba53c179d-index-ZPXn1RiT.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-ZPXn1RiT.js",
+    "sha256": "c76ca003c6a9ceadceac5b35d6e614e2e0fd32ca62bcce60b13c3939987739d7",
+    "byteLength": 1527,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/25b258bcc236-api.v1.version-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/api.v1.version-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/2886d42050aa-utc-L47Fwkha.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/utc-L47Fwkha.js",
+    "sha256": "166bbd6e70f58b11dfd545cbff6d8c8153ce8cf6ffff39c28044ec825c03e171",
+    "byteLength": 2248,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/29335c05a164-index-CM66Gpob.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-CM66Gpob.js",
+    "sha256": "44e45efdf195f7fa86758bcd0e1baf7ce5e6a2eb4e32291aef13ed35ed963d6e",
+    "byteLength": 937,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/2a50c5297e70-table18-A-V13nlt.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table18-A-V13nlt.js",
+    "sha256": "f84badd2e6fde7ec116f760e1542c90a585eeb979465e0070e4558617a8f1b28",
+    "byteLength": 14211,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/2ac527aadf6e-useNavigateWithLocale-C_TTStAj.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useNavigateWithLocale-C_TTStAj.js",
+    "sha256": "573322c7128c4e6bc7e71bc84e2d4d41694f285c83520b29c23302175eaaea64",
+    "byteLength": 136,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/2b6720ebe57b-table21-BMI4PMB5.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table21-BMI4PMB5.js",
+    "sha256": "2bfa365a5dda004f7728d514ac429b69e82b3d91c474ff00fd118bca904763d6",
+    "byteLength": 14555,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/3413e3e9f721-_lang._content.settings.announcement._index-B_AICgNp.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings.announcement._index-B_AICgNp.js",
+    "sha256": "41913bb3e903484c2fca77774c1c127dff738095c02453fcbb9813dd3b5365ae",
+    "byteLength": 125815,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/383647399194-index-7e7FMrQz.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-7e7FMrQz.js",
+    "sha256": "c92c9cdb664ac19f98d8962d8e492c0c4cbb51da46eb8c4d4e9509f508f3365f",
+    "byteLength": 1488,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/3e545070ffc4-_lang._content.services-bhxiF8ZM.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.services-bhxiF8ZM.js",
+    "sha256": "aa816f3ba32e7a260b3f99b18e5798f134b90bc94e59a2b801565a4d02e49f1d",
+    "byteLength": 6376,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/3e6b2244087d-table14-C4wc346T.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table14-C4wc346T.js",
+    "sha256": "45f6f16c472a0edb5f1c237461a1d1e63d2f27ff463a48d03ba26b32bca8707a",
+    "byteLength": 14075,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/4014be1e1fc5-healthcheck-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/healthcheck-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/4d565b890a4d-classNames-BR2gDDFa.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/classNames-BR2gDDFa.js",
+    "sha256": "5061737c2a963c5a6e26872411de525c4626c39eba051fd46f0ad8b4ab7be58a",
+    "byteLength": 738,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/5735dd8bba17-_lang._content.macro-CC7fL1CQ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.macro-CC7fL1CQ.js",
+    "sha256": "87794426e8a8f3d72ada7d4dfcef2c9db0996d5853fd2c0b40cbbe1fb162de00",
+    "byteLength": 90021,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/590c05350f29-_lang._content.settings.legalNotice-D_hj7TFN.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings.legalNotice-D_hj7TFN.js",
+    "sha256": "8e4d8a57cd5f03cf41a885db0d90c133d21aa8998f6bee83cfccd32347af6b47",
+    "byteLength": 1022,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/59d70e35f4b5-_lang.unsupport-ckFQ_x-N.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang.unsupport-ckFQ_x-N.js",
+    "sha256": "9c484c60b9c09299eac0650fd57d657bde0f4a19dc9721502558f5db5353d5a9",
+    "byteLength": 768,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/5a047de7d506-index-Dc2XfYk0.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-Dc2XfYk0.js",
+    "sha256": "bd133ed6a52b0931d018350d8c599bd10bbc9aa9da41efd6f757e482c29adda9",
+    "byteLength": 4555,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/5ba15b786dbc-table22-Bx4mETQ4.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table22-Bx4mETQ4.js",
+    "sha256": "19a0f9376968a608c9679496c8b1f1ae271e58a1578f263f4e5e6ffc6e7bcc2d",
+    "byteLength": 14075,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/5bd90c805468-_lang._content.settings.log-CxDPAUcp.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings.log-CxDPAUcp.js",
+    "sha256": "d33b45aaaafbd630d5ffacee6f3a1b79bbab6ac634b1a11bc0b45b296feab99b",
+    "byteLength": 4148,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/5f8b5f50944c-useIsOverflow-TkUbLfmY.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useIsOverflow-TkUbLfmY.js",
+    "sha256": "4fa065721e01dc0139f926b0c437008f2220ae8dce9699f41597e6c6198e9f1c",
+    "byteLength": 464,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/60de90e27b4d-sitemap_._xml-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/sitemap_._xml-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/662f8a1ede4b-useLoaderStore-jMvzG6uR.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useLoaderStore-jMvzG6uR.js",
+    "sha256": "8e19ea964211f602eebe8cbcc3369c459da16d1c953868f274a77b5ecccf7753",
+    "byteLength": 246,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/6776b270f247-table23-CW1Nn9st.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table23-CW1Nn9st.js",
+    "sha256": "a522fbf2d9935158a9f38e41cc234db19c088316a611a54536164aeb4ecf1040",
+    "byteLength": 14201,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/68618eab3c9a-PreloadManager-DsgUIXUk.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/PreloadManager-DsgUIXUk.js",
+    "sha256": "873f32c831405449ae1e6165bba00478ff889f09761acb84c9e787234cc596cb",
+    "byteLength": 954,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/69fd39b151ac-useDeviceStore-CR2vYrqN.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useDeviceStore-CR2vYrqN.js",
+    "sha256": "aae03833b99bad8142f95a2e1106e4bf0ce45a32ce2210c72d1ccff4a6d6449e",
+    "byteLength": 1482,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/6c17bac0e0de-table17-CCF2Rrce.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table17-CCF2Rrce.js",
+    "sha256": "6a0a95c80bb368f6d516ee24fb8c2cf216c85ffd0c0ea26d72957e045e2e8bab",
+    "byteLength": 14075,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/6c3875848657-common-BYvPvChd.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/common-BYvPvChd.js",
+    "sha256": "d2082796c47c4e794f4641633a5c687cc8e633ad5b5e830c4889dba3cb4b9aad",
+    "byteLength": 138,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/6eaafe0e105e-events-Wd9GAp5m.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/events-Wd9GAp5m.js",
+    "sha256": "0f4bd84b6b6166547b6d4c34f3099fd80a76f1faa87466d8879d9200327e983b",
+    "byteLength": 2892,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/6f5c728bccb8-table4-C21rYZdg.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table4-C21rYZdg.js",
+    "sha256": "0e525c64d2a1be276f8dc699e650b087b348fdd2b89d378552c37f604bab3776",
+    "byteLength": 14201,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/714139334e63-table15--rUKUg63.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table15--rUKUg63.js",
+    "sha256": "ef08d92478b801e4915a399f97e9c3d7a4cf8008c7654f1161bb9d2e70536aef",
+    "byteLength": 14203,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/7544c5c92e8d-index-C3xzdPUt.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-C3xzdPUt.js",
+    "sha256": "00b3b816e704e957be730c74d4768032e0085b61b19463306e3206b2d335ad10",
+    "byteLength": 493,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/75a1a072f372-list-CffZDCgo.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/list-CffZDCgo.js",
+    "sha256": "0cd85d361c44ea442c67beaa5cd60d5fafab647a07f5859678247de8d41ee71e",
+    "byteLength": 5012,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/75bfdb29c978-table16-C_5pCSgF.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table16-C_5pCSgF.js",
+    "sha256": "a68f4f40bd8ee7d024d64c3af057a6087c7488a10978b2cd8be31f2b5180c4ba",
+    "byteLength": 14075,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/819be5605716-DevToolPanel-V-bWj-Ev.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/DevToolPanel-V-bWj-Ev.js",
+    "sha256": "74c48ad20a8b7461121e2d06be2f39653a38369199d710309437d7b7c2de5540",
+    "byteLength": 20039,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/82a985b608bd-index-CbG2-DCM.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-CbG2-DCM.js",
+    "sha256": "3633c60bb77e956a2a27332ca197a2c900c9b07f8b170fc7619dbbef6de32246",
+    "byteLength": 3707,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/83a4dd0f68f8-LoaderProvider-CEtfELrf.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/LoaderProvider-CEtfELrf.js",
+    "sha256": "f2133bef99a685c23c9de06a72fea4832307c3b41a2e466ae19fbd694675bfe0",
+    "byteLength": 6107,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/8934e0206e85-robots_._txt-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/robots_._txt-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/8a4f6c3d8c86-_lang._content.settings._index-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings._index-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/8b828e010f63-iconWrap-CkBnoDXK.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/iconWrap-CkBnoDXK.js",
+    "sha256": "009570384303263cf5ccb1a72904f7b207b6bdc46cbaf605ce9ca24eb08298ef",
+    "byteLength": 595,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/8c8c1c7df4ec-_lang._content.settings.preference-BSTYyCP4.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings.preference-BSTYyCP4.js",
+    "sha256": "8347a869fc6160d3e6c9b2591b8bc521356602f41cfe94a9e2fe692333660a61",
+    "byteLength": 5282,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/8cda470afa9c-index-DxosBR6T.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-DxosBR6T.js",
+    "sha256": "38e6e5aeb4a60056c768ae175e5a1cb2bceab5fb2f718a19585f4ce0fe7fe878",
+    "byteLength": 19109,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/94c92b04abe9-useNonceStore.client-BbsFyuYR.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useNonceStore.client-BbsFyuYR.js",
+    "sha256": "a260a80408a4099c66b1db4ca23eac08b6a25fc5665c4cca6dbc19a51092cd80",
+    "byteLength": 596,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/94d345091a5b-table1-BMlN_wMj.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table1-BMlN_wMj.js",
+    "sha256": "f81d6a89da76d3f33ef527fb7c84b660b57bef5abf7911a67df10534c393a807",
+    "byteLength": 14073,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/999ca5fb0faa-__lang_._index-PA08Tdjv.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/(_lang)._index-PA08Tdjv.js",
+    "sha256": "b4cb4df6d8787d2c55e2133d55ffa7b8fbe8181fe4575c209a8d832965abde8e",
+    "byteLength": 15606,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/9a3d3697ea76-useStateFromProps-BLkopbGl.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useStateFromProps-BLkopbGl.js",
+    "sha256": "31c28d4030ea25a20e11093669f2c9a4941853505cb1d61ba25e2c80d7e54b04",
+    "byteLength": 824,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/9d45de160609-redirect.to.cn-BNXoB1n-.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/redirect.to.cn-BNXoB1n-.js",
+    "sha256": "8339057bab4201a58259290217057b97e3857b8d4d8faa60f7b9b45cb2b03e1e",
+    "byteLength": 91,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/9d9884830585-index-C2PotZla.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-C2PotZla.js",
+    "sha256": "ca09c4ede269e287fdcf22feb0392c06f0a52a1da0c0426e859a156b4f88fed0",
+    "byteLength": 2889,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/a1807ee86937-logger.client-Ct712BVa.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/logger.client-Ct712BVa.js",
+    "sha256": "e0e8949174cc115fce257212c25609c5662f92f44b6c2dc549f47701e617e7c7",
+    "byteLength": 423911,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/a6df363a8a60-useTranslation-DXe1OaTt.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useTranslation-DXe1OaTt.js",
+    "sha256": "b66a5b0f9232fd41dde695ea63c47dc82d428e6dbfcd6a0549f5fbeebea6e08b",
+    "byteLength": 12476,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/a8da306641b6-table20-VaHvil-L.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table20-VaHvil-L.js",
+    "sha256": "865b506bd5dba6493ed5f7442a3bb07d4b7a62ad25ee9340e46a7eb222c3850b",
+    "byteLength": 14205,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/ac9a1ad11bcf-index-MeVypN6-.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-MeVypN6-.js",
+    "sha256": "3977b4d75741e485d384ac10b7549618bdd4543495967e82df9ef3ec26c0062f",
+    "byteLength": 8784,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/ae80d7be1d64-_lang._content.settings-2KgF70Uw.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.settings-2KgF70Uw.js",
+    "sha256": "f51e8a13ce3da512a4aea9d805add81d6c7e0f557f9c636215eaf541ae05cb41",
+    "byteLength": 3030,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/b068c75b65c2-apiUrls-S3yJxthz.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/apiUrls-S3yJxthz.js",
+    "sha256": "7e59a3fc6251f02f02e4b7385f72a067e6686716e51adc4a725bee4801903681",
+    "byteLength": 629,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/b123123611d5-MacroService-OUoIZVGD.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/MacroService-OUoIZVGD.js",
+    "sha256": "bb1d9477b2b25135645d86f8756ab7e5d2c01234e5f295109f9617be9624411a",
+    "byteLength": 10902,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/b19f84f1d727-service-worker.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/service-worker.js",
+    "sha256": "0cf278686fd4d15c17901099cce8d888cf85d1ed18594e5c7e54e63f6713cb30",
+    "byteLength": 7343,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/b1e0671f334c-SubTitlePrefixDecoration-BjVg6lms.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/SubTitlePrefixDecoration-BjVg6lms.js",
+    "sha256": "3e30ceec77c1d1db27b2cb00dee38440ebf273967dce23a94bc11a13f016a412",
+    "byteLength": 1369,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/b2ff5a01a16d-api.v1.healthcheck-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/api.v1.healthcheck-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/bb5910e8eaa7-table3-DMioS4ha.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table3-DMioS4ha.js",
+    "sha256": "20ea2df2a21f5272ef132c4360189ce86786be82de68f0c4395216d50e59d919",
+    "byteLength": 14202,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/c1f4f42e7ad0-table7-Du469bfZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table7-Du469bfZ.js",
+    "sha256": "11adc399581675361ca45f4c0f2038b2c143ff504c06b1130c9e3ed041fe8074",
+    "byteLength": 14212,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/c2b462bd08a5-index-Df4LdrGy.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-Df4LdrGy.js",
+    "sha256": "342c517b2e31d2f4f7f7e2377aeb8d60a9bca32e66254f6c0124126d2886a57a",
+    "byteLength": 2096,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/c455c2a7a8e7-chunk-62JRHF6Z-BbvUHDE-.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/chunk-62JRHF6Z-BbvUHDE-.js",
+    "sha256": "5f3bd588e64014bdcd4c6f16d20a8a4b40891e26e5151f4242e7cc86f375b8c9",
+    "byteLength": 129360,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/c9808af3fc83-version-l0sNRNKZ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/version-l0sNRNKZ.js",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "byteLength": 1,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/c9d91d43f853-preload-helper-BXl3LOEh.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/preload-helper-BXl3LOEh.js",
+    "sha256": "d887044e7c17fd90344fc4f74f53cac686584daf2a458ab2136d36f1946e9ab6",
+    "byteLength": 1110,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/cb941b23eac8-table25-BCi9yj_K.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table25-BCi9yj_K.js",
+    "sha256": "7fee8cbcb5b9930b78869894ac61a09a0971f27089497feebca0c7bad94d97bc",
+    "byteLength": 14200,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/cf75bd48b2fe-table99-BWh1wsjd.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table99-BWh1wsjd.js",
+    "sha256": "a4ff9b0d1ffefc5de61fa2ea86c2628f3082cf88081be283cb60b8adbbf23119",
+    "byteLength": 14321,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/d09f0ea0ed60-_lang._content.devices._modelNumber-CjE2r53f.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content.devices._modelNumber-CjE2r53f.js",
+    "sha256": "6e78f44b4e623c21270d2f1876e6525a7e5453a771d1a1773ef7f116e6e77432",
+    "byteLength": 4881,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/daf9209e1acc-entry.client-APyHjONR.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/entry.client-APyHjONR.js",
+    "sha256": "ab6e718591f98853ed396cbdfd95ae3651363aeb80e8c6b904b9bb860520a4d9",
+    "byteLength": 188639,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/daf98ed029c1-table5-WLpErn37.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table5-WLpErn37.js",
+    "sha256": "dd899a39d9928aae95dabd8f85c4637971a236d53cc9dc43108143aede40b19d",
+    "byteLength": 14205,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/dea50dd0c453-table12-DBgANNKx.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table12-DBgANNKx.js",
+    "sha256": "42f7d5bbeb38e5b86f06f41c00e4570be11c5f1b993036ee23100646aeef824e",
+    "byteLength": 14208,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/e044ad13f124-table6-B9AB0FLo.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table6-B9AB0FLo.js",
+    "sha256": "743ffc544c3178b032b83e183ff525c1e183b74a2fd43d683787691fa07d0c74",
+    "byteLength": 14073,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/e1e73eb7cce4-table9-3EDLIcB2.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table9-3EDLIcB2.js",
+    "sha256": "19949c41b198a6e3dbece435b4b8cf7ee379839bd279b6323f936a212e99b559",
+    "byteLength": 14073,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/e2693f07a59c-index-CJAXxtv5.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-CJAXxtv5.js",
+    "sha256": "695ea854ea8e8ce0ffe79bb27997d6275855f5a9cd8c9b898a59956295bb8d66",
+    "byteLength": 4906,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/e493a4942141-devices-UQQOt3HE.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/devices-UQQOt3HE.js",
+    "sha256": "3e3e698449e1afb6ee08384c11855d9e41f249679fbb544377017005f13cb7ee",
+    "byteLength": 9235,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/e61cf89f5395-root-ByQ_s_3K.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/root-ByQ_s_3K.js",
+    "sha256": "7d58787f4684f1be6963ea14d7b86551b739090090dcc401896f6b606b267a0a",
+    "byteLength": 7284,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/ef4260232c67-useNavigationRequestListener-oYYknAMI.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useNavigationRequestListener-oYYknAMI.js",
+    "sha256": "9e181c51fa2fa3bd50cd5097c8622f24f157759f2b88d0914e4281f32be5702f",
+    "byteLength": 4331,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/f21e483c0e25-table24-TNDl6vOb.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table24-TNDl6vOb.js",
+    "sha256": "5e59221e9ae51a19a3839d426799d6bccf9ab7183637d23266f58594404eacf5",
+    "byteLength": 14201,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/f342cd38187e-_lang._content-BBQQqBDj.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/_lang._content-BBQQqBDj.js",
+    "sha256": "1274a08739a7e0ffe15cfb03ea5078d698a1b5fa6fc40526478ee5af87d4fe2c",
+    "byteLength": 37244,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/f62c4426a758-table19-BufMEfqF.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/table19-BufMEfqF.js",
+    "sha256": "eee33223eafe5ad8820169b7f04ee2b8dcca74cbbb31e0b0f4c521d5c9425aa2",
+    "byteLength": 14218,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/f6a16d707d3a-useRogTwentChecker-BxXBqWnj.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useRogTwentChecker-BxXBqWnj.js",
+    "sha256": "21f987934b2c5bba3f8ec8cdbc506792341194e369f53ba86a7122de5ce7afed",
+    "byteLength": 2873,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/f6e83875c6cc-useDevicePageNotificationStore-_4O35KVq.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useDevicePageNotificationStore-_4O35KVq.js",
+    "sha256": "6ee1784470977e688175371919599a0d3bde31b097f541da777cc5662e58a119",
+    "byteLength": 1343,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/f87e6128e4da-index-DO9mI0hw.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-DO9mI0hw.js",
+    "sha256": "56627b97846cb3a06688fe7c34414526ffc2e3b119af0c691c8461ac42ef3b1e",
+    "byteLength": 2415,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/fa64ecec56ab-index-OrXARujQ.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/index-OrXARujQ.js",
+    "sha256": "ec481d8c01cc4591b80281aa4e09336398ffabfabae717b2ed95cb6fe29191f2",
+    "byteLength": 348,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "asus/javascript/fbe02b55a18b-useTheme-CxYv7voc.js",
+    "brandId": "asus",
+    "url": "https://gearlink.asus.com/assets/useTheme-CxYv7voc.js",
+    "sha256": "5bfa3d514261707dc7fbfd1b57e60da42e22aa5cb82f5510f2b0dd35ac1b6c63",
+    "byteLength": 407,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/124e64c1e73e-VelotaMouseShell-T2JX37DR.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/VelotaMouseShell-T2JX37DR.js",
+    "sha256": "52adc34c46427d2600eca86947f5465fb9b2fe064dc84bc027798ad89c233f6c",
+    "byteLength": 28841,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/257a2d140ca1-useGamepadMapping-ChyaF65U.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/useGamepadMapping-ChyaF65U.js",
+    "sha256": "679fe8cef56c95cd7050ec84b8ad21921f27f5c8f499ec1205eba6f841bfa379",
+    "byteLength": 20709,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/2c335f1006e0-_plugin-vue_export-helper-1b428a4d.js",
+    "brandId": "atk-vxe",
+    "url": "https://desktop.atkgear.com/assets/_plugin-vue_export-helper-1b428a4d.js",
+    "sha256": "a7dbb0eaed9de79041d555c4563be4bb0514099b8d169a2b548ab2d07102cb55",
+    "byteLength": 91,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/3af9ccc341c6-gif.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/gif.js",
+    "sha256": "d002689343d9312b0262da383f056c8977a36ef1f05e071488735667bc534b11",
+    "byteLength": 24277,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/3b6947ce9ad3-insert-6LYIY5Ql-BYpRdwP7.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/insert-6LYIY5Ql-BYpRdwP7.js",
+    "sha256": "921971aed06714a1233db9f9bd25ac5f741ef11e336ae8d12563d2c4102fcdcd",
+    "byteLength": 881,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/41d27ce877bb-gif.worker.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/gif.worker.js",
+    "sha256": "ca9e3048557ec05d619e18b83403cd3669c88939e5fa2d6034ce7625d445970d",
+    "byteLength": 16636,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/45c6f22d9b9c-remove-n1j_J-Qu-Bq-V_8-S.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/remove-n1j_J-Qu-Bq-V_8-S.js",
+    "sha256": "117a6a6516560c216b7667b1e5973f2ca3c7020efbd9e2be3222379f316578eb",
+    "byteLength": 773,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/56a58385f22d-index-7ee60a8a.js",
+    "brandId": "atk-vxe",
+    "url": "https://desktop.atkgear.com/assets/index-7ee60a8a.js",
+    "sha256": "dc3c01c3cccf92827592c1320716696b537ca0ea0d8382dce8c74a9de07a4fb7",
+    "byteLength": 211732,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/5848c316ce2e-index-47cf9850.js",
+    "brandId": "atk-vxe",
+    "url": "https://desktop.atkgear.com/assets/index-47cf9850.js",
+    "sha256": "4aefd1c3a411c995f5c53064737aa0e3fbd5ac43d9d57867d3d1d55ee745006e",
+    "byteLength": 204,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/75becf2f319f-VelotaKeyboardShell-v20SPw-A.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/VelotaKeyboardShell-v20SPw-A.js",
+    "sha256": "2dfa9c79c2e0be3789099269fc032be5a6c50a037f2c935a4c4e3e9c855be25f",
+    "byteLength": 42327,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/7aa9b71aac28-page-site.min.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/page-site.min.js",
+    "sha256": "aeebd9253949929b973b229328f626c4c4fbb6821141ea117052d4f50b123068",
+    "byteLength": 158456,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/8687bb2645f5-index-DepLl9Z8.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js",
+    "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+    "byteLength": 16366976,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/ac48e2de4ea1-seedrandom.min.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/seedrandom.min.js",
+    "sha256": "d25a7052d08f271835e6246549833a3abcfaddf19663b8fd4935bc9828b39303",
+    "byteLength": 1448,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/b7d4f6732b40-VelotaSkinPreviewTransition-CRpExNKv.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/VelotaSkinPreviewTransition-CRpExNKv.js",
+    "sha256": "57f80e78b71eeed58442e7800317cd77326b6954bf0285223990fcab49898015",
+    "byteLength": 460036,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/c243722bf6e0-Constant-Trcgh15g.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/Constant-Trcgh15g.js",
+    "sha256": "8d17505c21072cbbba2d31817485431b5dc02c4026fc59946871aa28af10c549",
+    "byteLength": 9939,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/c3dd4a2f2093-index-45958025.js",
+    "brandId": "atk-vxe",
+    "url": "https://desktop.atkgear.com/assets/index-45958025.js",
+    "sha256": "58f701a280dce3236329f15e8de1457a1c9c713f2f14c25bf2c9837ef0bfd608",
+    "byteLength": 363343,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/c79b4235db23-gifToCanvas.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/gifToCanvas.js",
+    "sha256": "3c3d495d7ea2b53fa0b6152b1f26361f418999a9a32906fd2327f1e0052161b2",
+    "byteLength": 28268,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/javascript/d3ddd750a3b5-ConfigPage-C_VNyOOU.js",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/ConfigPage-C_VNyOOU.js",
+    "sha256": "235e264f52550a4742bbbe65138c8bd3aacbbed8a0385db8134055ab0be2dadb",
+    "byteLength": 93213,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "atk-vxe/wasm/cd83966db1fe-sn_isp_lib_bg-Du2oiy-D.wasm",
+    "brandId": "atk-vxe",
+    "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/sn_isp_lib_bg-Du2oiy-D.wasm",
+    "sha256": "15ca9567ced3b71b0855c2c3bcd707111612fcfc0dee19162e7a6884f0ed0014",
+    "byteLength": 77910,
+    "kind": "wasm",
+    "acquisitionKind": "web-wasm",
+    "scanStatus": "binary-hashed-not-decompiled"
+  },
+  {
+    "path": "attack-shark/javascript/bc1b3135517a-index-BLQzAg-a.js",
+    "brandId": "attack-shark",
+    "url": "https://controlhub.top/AttackShark/assets/index-BLQzAg-a.js",
+    "sha256": "e72abd7464a9a268d37145a5c7b72aac5c4bf7584f8cacfe3e12fa586e5b71c5",
+    "byteLength": 834303,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "attack-shark/javascript/bef35ef59a9f-main_68eaf5ce.js",
+    "brandId": "attack-shark",
+    "url": "https://iotdriver.qmk.top/static/js/main_68eaf5ce.js",
+    "sha256": "3708db6c84edce9ca8a2424d744a9ee8a1ef66a267f6f3eca019711d9bf3feca",
+    "byteLength": 26004741,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "attack-shark/javascript/e82b0e5fa034-index.BdiCnJCK.js",
+    "brandId": "attack-shark",
+    "url": "https://qmk.top/js/index.BdiCnJCK.js",
+    "sha256": "312a711a47519b23ef5bf6f54539d665d1c7c2f34602460f7ef10fd297656b29",
+    "byteLength": 2664270,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/010f1932f12d-C_akAzp-.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/C_akAzp-.js",
+    "sha256": "eb354b5ea173d80c6b431d6822234dbe36cb65e206c51d9202b66534bdde2c43",
+    "byteLength": 3919,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/015d8f5c0e63-DTmXcn7-.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DTmXcn7-.js",
+    "sha256": "c6127ef7018f883089b53f81214f8debc29ac89c0f498ef35bf3a6a63a69dbc7",
+    "byteLength": 2842,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/05301cca23a2-BLeOqB-6.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BLeOqB-6.js",
+    "sha256": "3d913c2eceeee48141daa92a1cb26bfcd49d68d0d91a9836930e48d5fee9d6f9",
+    "byteLength": 886438,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/128ddf0d9ceb-CzWHZh8Y.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CzWHZh8Y.js",
+    "sha256": "01553bd1cab1f6263bac9685c62e2cbf85ea85e835510d34c625c631c509683e",
+    "byteLength": 7573,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/12e95f042288-DcGoxC04.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DcGoxC04.js",
+    "sha256": "3e6562bac0f41b0eede098448dfd8033298b7485a61d8d458a5dff09d0bfe40e",
+    "byteLength": 31403,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/1348f90bfe24-BSHs2MD1.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BSHs2MD1.js",
+    "sha256": "5eebc8f01a8b1d542d62f951931d91fa5c14f4c7f8bfc1ea04a4393dae37ba83",
+    "byteLength": 1158,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/1434e87a3ee4-B1ID7AOg.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/B1ID7AOg.js",
+    "sha256": "c61ce5175bfaca85959d33120ffbcb1b563d28a0fa45199adc05a922e62773c8",
+    "byteLength": 4879,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/1b5378ac3881-BDiHBs-c.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BDiHBs-c.js",
+    "sha256": "6a14dc2bdfed9ecd07481e713f9e929d0b7ac45012f4ffb2561cd186a056f7ca",
+    "byteLength": 2481309,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/1ef01941d5ea-CapVtnEy.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CapVtnEy.js",
+    "sha256": "f836ac3d2bfbd11ad3131dd5fac2e2aa34d4de091a1e742033e309eec36a94e5",
+    "byteLength": 7519,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/267af50a583a-BE9V_HQr.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BE9V_HQr.js",
+    "sha256": "c914a99bd9cd1abc706bb4fc0761d96440a433fea9a637c93472c1780cf48e00",
+    "byteLength": 37641,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/2d133e9211d3-icueWebSocketWorker-CW8boWBS.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/icueWebSocketWorker-CW8boWBS.js",
+    "sha256": "335e9ad3e7d8b2a06cf9df37e78ea9d729d52568b3d7154af6a6634f79ec50d3",
+    "byteLength": 5417,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/2db0dfc5838b-CrwWXptJ.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CrwWXptJ.js",
+    "sha256": "09f3afc0893dd8ea992d9144f71e1f4c6ff5e94c6603cb9b996e8d60656e6904",
+    "byteLength": 1576,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/344927eb356a-DJhJdycX.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DJhJdycX.js",
+    "sha256": "3ef828c495006bd6d415d095d44a6939177ab47625fe64191324c8c107ebd8be",
+    "byteLength": 4277,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/35876f715395-40_AVmUm.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/40_AVmUm.js",
+    "sha256": "50c2dbff53500e0c51a14cc64d73d78a923f5d80b9566699b72ea6b0eca2136a",
+    "byteLength": 14777,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/35a3564bb92b-DwHifgU_.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DwHifgU_.js",
+    "sha256": "a391c227c67592a82658351c48fe32b79d3753da31b12cbe646e0a7baef3b617",
+    "byteLength": 1125,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/3819cdf344c1-CQeNlpPX.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CQeNlpPX.js",
+    "sha256": "ef03ccfca6694fc87860f267bdc61d34743bb9d8d659b2e00364bd15d5ca4af5",
+    "byteLength": 23676,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/39427f8ace89-D7wTc_AA.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/D7wTc_AA.js",
+    "sha256": "056f179d17a4cc0ef2130e8b58978086dd1aa7a251940eaf66955c5a204745f5",
+    "byteLength": 11878,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/3b2e100b4339-CvrJwAO5.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CvrJwAO5.js",
+    "sha256": "2f0f01be4f4b88473960939cd3041211890a7dfbcacfa8b46f770ca709b19a9b",
+    "byteLength": 1806,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/3c71df2b5f51-BVRZ-Fyj.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BVRZ-Fyj.js",
+    "sha256": "5553f6d7176ef191c0db8a4b26aa1606844b4fb8d3e95aba8bef3fd50a2c9f2a",
+    "byteLength": 84,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/3e9026e68a72-DpZZmjMs.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DpZZmjMs.js",
+    "sha256": "994f2993d48d12786f1d604a019e1a88243b020dbd2382e381e1b175789a4370",
+    "byteLength": 8716,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/41618ecf555e-BBnX5xw4.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BBnX5xw4.js",
+    "sha256": "cadd21be4a88598a4dec91a26a025df0a5790ff6baec54a884e401c3f5c95557",
+    "byteLength": 5748,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/4ac7310a17b4-jX6b9fGz.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/jX6b9fGz.js",
+    "sha256": "47b919e7cccc0bf380dbece6b3e662ffca42da450c46a2d8aa1de8c5e9b9b151",
+    "byteLength": 5915,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/4b9ccaeef872-CKJi-8wq.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CKJi-8wq.js",
+    "sha256": "41941fc5e31393f3a62ee2456226bccda3ed095dbcca668a9301d9262b0e79dd",
+    "byteLength": 32507,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/617ce1ac69ec-2IhTFRC_.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/2IhTFRC_.js",
+    "sha256": "827d893c046c0beaa82b59665a9051861a2cf9bcba9940d44139efb33c8d4205",
+    "byteLength": 89,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/625f559639c6-GGpihN2U.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/GGpihN2U.js",
+    "sha256": "088e69f02857ffff338129c0033a167cdb0d5ccb8e77831a76f81b0dec45dd5c",
+    "byteLength": 10044,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/65adb6a57603-C_6g2dt6.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/C_6g2dt6.js",
+    "sha256": "0f37262711791ad4aec207fad99a2e76eed22ad9c86a75aae4ceba9aac844ad2",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/671569ac06b0-D5kNlgP8.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/D5kNlgP8.js",
+    "sha256": "5fe844482171db888d89b8001fb505357b48783530a6bba59057fb3a549d52f7",
+    "byteLength": 66651,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/67c7608b5c5f-D_s9Iagw.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/D_s9Iagw.js",
+    "sha256": "7a297a5e0346fcd4ae38e6d38d7139a4d9b01067727b87468fee2442559bd9fd",
+    "byteLength": 31028,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/6885e886f75e-M48dwFzF.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/M48dwFzF.js",
+    "sha256": "ea527a6281d25c56f096e864c5d22ce493b49e73020276f1f58c60b212211a3f",
+    "byteLength": 510,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/6a37e018e547-D-Ov6XAO.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/D-Ov6XAO.js",
+    "sha256": "a13bc62af136598e3dba5c5b29b7068865679ff5f1d102073ed11b7863134c2a",
+    "byteLength": 9859,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/6ab0bb69b08d-DwIWo_Ig.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DwIWo_Ig.js",
+    "sha256": "898ff5aa3fe24ceaf0aeb37d5a7ae3a195c0d16d5e369a85c4f20e265bfa35e3",
+    "byteLength": 16555,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/6cb42909970e-BBwMJyYi.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BBwMJyYi.js",
+    "sha256": "bc1e563ddb502455955a47675fe214c6878ff8bfbaefcaf009afedb26de8d21f",
+    "byteLength": 14976,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/70dcda5ad087-Vm0zBCWw.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/Vm0zBCWw.js",
+    "sha256": "bd2948f42fb3d0d4a482b9751a7221796f7e627675ab4e39fc30b001aa4cbaa2",
+    "byteLength": 8395,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/713d3ac296c5-BP3e24Hk.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BP3e24Hk.js",
+    "sha256": "a1138ef0a84112c2609b1822e7724b0f3a03aa3f29a1573a2fddb86121a3e0c3",
+    "byteLength": 34150,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/738698562210-Y3y7fRJt.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/Y3y7fRJt.js",
+    "sha256": "a6786a035ba19026b680e6b136c9779d0f80ccab33604a99e21f31a1708ac4bd",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/74ac1903a928-C0F1zbPN.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/C0F1zbPN.js",
+    "sha256": "03fa79fa16c4e46065a6a4e4db99a26991f58df1d61ab184cd8c0e351e889b4e",
+    "byteLength": 510,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/7ce6c4076568-B7nIKaum.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/B7nIKaum.js",
+    "sha256": "426597649fc8622a9f9acb83346466edfc9acd38d90a3dcca5eea2d2ef74fc3a",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/8047d3bc20aa-D-HvPxif.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/D-HvPxif.js",
+    "sha256": "1505807c1cb215402c8be4f63c4a43121f12c5e7653800e391f6664ffc409e32",
+    "byteLength": 842616,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/8112c0896e3a-Do7qEVfo.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/Do7qEVfo.js",
+    "sha256": "3cfbea5fabdd8a15ea1d9a336448f147c4332eaed84c7be834e2453851a9670b",
+    "byteLength": 15004,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/81de2c33ef47-_0ak_imR.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/_0ak_imR.js",
+    "sha256": "ff3586930716d5d4c84cea1e59df73d01ade20f8ccd53c85bfc5147913eadc68",
+    "byteLength": 6939,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/86d46d6162fb-Dezk9H5W.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/Dezk9H5W.js",
+    "sha256": "4133c53b7c3e5e031cccf4eeae92ee8ed3e8ec503ae7b6544bb34fba089068e0",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/8a3850992b90-D5K5Ebkg.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/D5K5Ebkg.js",
+    "sha256": "75385d417dab0968b6c41618878023b4196958fe9bafc237fa52cec809f7952a",
+    "byteLength": 12608,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/8a81de3a4736-wT4du9hk.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/wT4du9hk.js",
+    "sha256": "6f791077f1718fa6377f0898a9b01b2159e2535246c54158fdcdac7872a76cf8",
+    "byteLength": 117,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/8bcc22bbc9c5-60KYHQsS.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/60KYHQsS.js",
+    "sha256": "9b408de2c9f7e6e5f4a0a1de143046b4c78ab9c150f29ba236d195559f97795d",
+    "byteLength": 13045,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/91481832810a-B4gFaGXR.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/B4gFaGXR.js",
+    "sha256": "5b1867e8ab19b86a241a65a4f737d95b51a4e52f5f9620b98a923dc9e00c2ddf",
+    "byteLength": 2464,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/91f334d4fa3a-DD0T8Plp.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DD0T8Plp.js",
+    "sha256": "e07ec0df8bfef378615c86466192937ca904f3b84e466792ae763d444c81ac6a",
+    "byteLength": 681,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/92698f112b27-DChtw0Ly.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DChtw0Ly.js",
+    "sha256": "c428632ffeeb3755ad16088745e64ed3789177094bc5265bbf0ce44ad09b0e6d",
+    "byteLength": 1755,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/942523aace42-6tyKtHaz.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/6tyKtHaz.js",
+    "sha256": "812de4711650cc6cc58328e8922e73eed0f536c381913e573a9efa0d99e03b7b",
+    "byteLength": 38391,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/956b52783356-CQXzqnJV.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CQXzqnJV.js",
+    "sha256": "716e9e06c84d0842217369a6455584c2ec7156532d2fd3687fabb36f22d94c3d",
+    "byteLength": 58740,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/961aa9961478-MlZG-4uX.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/MlZG-4uX.js",
+    "sha256": "392a308988539db74128985b20cb5f2753f77415f098047c30a458f6a2a41b90",
+    "byteLength": 10985,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/96c325c4e6a6-DyOV3x72.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DyOV3x72.js",
+    "sha256": "06ed738127c634a1f1e6f8198d06fcbcad95beb898e543ff50ef068ff44ea369",
+    "byteLength": 16087,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/9a900149ee8a-CU2t652d.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CU2t652d.js",
+    "sha256": "078d52b96d728d648da05ea4cbcf588b7a2d83505e09a6ca7f6ee249bcb84833",
+    "byteLength": 681,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/9d7397c26d64-Cy5BwgDR.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/Cy5BwgDR.js",
+    "sha256": "30ef66a5274bcc5f90bff84b137d22d054c67dca0dcd2193c389adc0ac19cf42",
+    "byteLength": 3182,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/a0f000b9671d-VM2hMJo1.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/VM2hMJo1.js",
+    "sha256": "b28ffe925dcf1546ff98c3c8f720d5854e1a65dac50e8211e959cbb1535d8d56",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/a2bc63b595d9-CyliguFO.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CyliguFO.js",
+    "sha256": "6d2b686295fe1b488e1d1a01b4273497537d8ac49e7a7e035ba42899bda47c29",
+    "byteLength": 953,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/a66dc598bfb6-BOfoyaag.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BOfoyaag.js",
+    "sha256": "991943a4d0ddd58b669c5bdcf8b27ba6a4b4c96a0b8f61386116a48c83e6256c",
+    "byteLength": 13221,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b0251264dc84-C7gBCfJF.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/C7gBCfJF.js",
+    "sha256": "a9d0aa851bbc760534598a305fe606756b629e82c698720b5381893ef89a126e",
+    "byteLength": 2295,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b025d06295fd-pgL1gvQV.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/pgL1gvQV.js",
+    "sha256": "5a209ebc0bc040d70389d8f374d630c8b666f7eabe74cd2eb91087884040efc3",
+    "byteLength": 63167,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b250b8b0a95e-CAnC8-zj.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CAnC8-zj.js",
+    "sha256": "6d92a56ecb8d41c534a1c07436557c5484189323eae5b6dfb64b60918840a5c1",
+    "byteLength": 838708,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b3d758c219b3-main.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/cdn-cgi/challenge-platform/h/g/scripts/jsd/330e41bb475c/main.js?",
+    "sha256": "c78c940c0458d23f99638d1156024a9453a31a0990fe89f918e4870a3489fdf1",
+    "byteLength": 21314,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b3efaba65775-T_uJq3um.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/T_uJq3um.js",
+    "sha256": "8044c3e7da7b5804df45a9446eb6940c001835f1b8e73c71416f059a70bd04d3",
+    "byteLength": 6343,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b5d330f84451-eOean6fh.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/eOean6fh.js",
+    "sha256": "108d421fe33d5b7aff01db5e4a636ef328afe4cdabcb96cea13dc7f9bb364dfc",
+    "byteLength": 8939,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b75e5c89616f-nZl4OJO1.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/nZl4OJO1.js",
+    "sha256": "79b19d591dce9e6b1248029023ff9ec77f208034550e6e1353f9670600dd87d3",
+    "byteLength": 985,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/b8ab07736557-DkPV7RwO.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DkPV7RwO.js",
+    "sha256": "69bbeeffb1067ed0f82a5ee1d405127d412970928cc3a83762249ea3aaac1ed6",
+    "byteLength": 8390,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/c0d6c6e2ebcf-DcGKZJPf.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DcGKZJPf.js",
+    "sha256": "d71ac58daad0abf6e2023755e4ca2ce1527008698508479c800e930e03c41a47",
+    "byteLength": 14778,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/d16f461ec89a-CqaswjHi.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CqaswjHi.js",
+    "sha256": "db2a1e22a0a0fbbb73be7ec93dd6259ae363aed3777ae4f005ec68a81ce35982",
+    "byteLength": 883734,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/d9cef2a12b5a-819ip6Jl.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/819ip6Jl.js",
+    "sha256": "d60f3755f84f834745646645602aba41fb5d5794cddeb94d746c82810971a0fb",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/ea330c62ef6d-BRrFEQgH.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BRrFEQgH.js",
+    "sha256": "6bb010e7af095f53179b65d406537dcc0acbf3557df2dfcacdbda138e9b0702f",
+    "byteLength": 3419,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/ee03032c4496-DsckpwhN.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DsckpwhN.js",
+    "sha256": "94e21186bbe04a3968d458ba9617665b041a2f11aba8cff70fea644e118025da",
+    "byteLength": 84,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/f0c47b719b98-BnTF8E5l.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/BnTF8E5l.js",
+    "sha256": "cdce4f94d04608ef21a894102b11e05065a55840f8db0ff3deb196e50fc34e26",
+    "byteLength": 17697,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/f3bf95f3059c-B0lAwUBl.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/B0lAwUBl.js",
+    "sha256": "c974a1bbb461c0e41427a5d7e61946dc23464e7361ceec9bf255132be7a8db58",
+    "byteLength": 4497,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/f3f3fe8623df-1enxUqSL.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/1enxUqSL.js",
+    "sha256": "74e8d3ccbc332245d5af1347417ff834e52d09cd5eddc91e675d47c740cddc1c",
+    "byteLength": 8785,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/ff3611b5905a-DhAkOVqn.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/DhAkOVqn.js",
+    "sha256": "d64b9a639dafd9824cb38d38b3dbafeeb0ec80c34a046672efe5ef6ef8c6e266",
+    "byteLength": 2561,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "corsair/javascript/ffe9fc65f9c6-CJANSzzU.js",
+    "brandId": "corsair",
+    "url": "https://www.corsair.com/web-hub/assets/CJANSzzU.js",
+    "sha256": "41253abf8b9f9c2a07813393cd6617bb76c6cc0cfe49f9941e772366bb1085a7",
+    "byteLength": 10082,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "darmoshark/javascript/c7a248996b93-main.c13d27c0c38ce98a.js",
+    "brandId": "darmoshark",
+    "url": "https://www.darmoshark.cc/main.c13d27c0c38ce98a.js",
+    "sha256": "6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b",
+    "byteLength": 1636066,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "darmoshark/javascript/da37e7121f5a-polyfills.b472ac4066eb3f5c.js",
+    "brandId": "darmoshark",
+    "url": "https://www.darmoshark.cc/polyfills.b472ac4066eb3f5c.js",
+    "sha256": "530c4e0afce5395744199530a53b7fe1dd13b0f8d06ee019dbb291a63ea30165",
+    "byteLength": 33829,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "darmoshark/javascript/fd866940c70c-runtime.0b348b61078e5b01.js",
+    "brandId": "darmoshark",
+    "url": "https://www.darmoshark.cc/runtime.0b348b61078e5b01.js",
+    "sha256": "025a0de30bc31133762de4a7469161e75dcef75b7be56f9d85fa475b6ddc3459",
+    "byteLength": 3111,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "delux/device-json/dc926a53ae1d-sensor.json",
+    "brandId": "delux",
+    "url": "https://www.controlhub.top/sensor.json",
+    "sha256": "c3839902d0c7f4acc1f550e011b0a3ebb61e29114b28f50ad6dea3ca454071b0",
+    "byteLength": 18939,
+    "kind": "config",
+    "acquisitionKind": "sensor-metadata",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "delux/javascript/28fa8b1a27e2-app.695ab334.js",
+    "brandId": "delux",
+    "url": "https://www.controlhub.top/delux/js/app.695ab334.js",
+    "sha256": "47304be226aa6d5d4f752dbcfb56220f86354dd290d0b92c688ce63498164de7",
+    "byteLength": 243492,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "delux/javascript/72288415b3de-chunk-vendors.abd45bd6.js",
+    "brandId": "delux",
+    "url": "https://www.controlhub.top/delux/js/chunk-vendors.abd45bd6.js",
+    "sha256": "8af0323e696b6d0d1f9f633ff623eb60b8ffb30f33bdf1eb0781f8e1ba2a31e3",
+    "byteLength": 956228,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/00ee5cd3a097-D8aLXkTY.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/D8aLXkTY.js",
+    "sha256": "ea6e8116a9a4b13db9a8420dd524e67ccedf2829097d05185e240f610e5a82fa",
+    "byteLength": 9718,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/03723faa9ccc-D_BHXnl4.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/D_BHXnl4.js",
+    "sha256": "ca070d6e31e182cba948180bc990b3cac409d3ed889f14b9def0c5ab44b712ac",
+    "byteLength": 403,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/047ef2d9280f-DdT8UW6Q.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DdT8UW6Q.js",
+    "sha256": "f84546ad0ec5c8381255fee613ecf45dca5f5ad41bd8c29b7292e74e9a334b1a",
+    "byteLength": 638,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/04f1c2497b71-33.C5LW6c_m.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/33.C5LW6c_m.js",
+    "sha256": "a08a01622afdbb14837d98832652bf5c4a81c37621688c6f25d7ecc1d7f5c190",
+    "byteLength": 4053,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/059d35f4c748-dXTTSh0i.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/dXTTSh0i.js",
+    "sha256": "9e2ec975a40715b69105ba7c217e402f52e881c5d9640a476beb3f3a8806b341",
+    "byteLength": 1775,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/07ec90f9fa4e-16.DDu-Dfe6.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/16.DDu-Dfe6.js",
+    "sha256": "73f15ab3af5406c90dd96bf8655bb4db0f4467f93eefe80506ff182936105545",
+    "byteLength": 8040,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/089407075a9e-DsnYeWSq.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DsnYeWSq.js",
+    "sha256": "4d7005eb8e61e2e27e6efbf9e0ed976236ecb8dcb7ece7dff5de781e48acbc7b",
+    "byteLength": 7731,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/0a3a90f61371-14.Dg50nM0P.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/14.Dg50nM0P.js",
+    "sha256": "028fdc0ffc5fb56808604a880ed5619b55b47518e9ff14e543515288587b80de",
+    "byteLength": 9095,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/0df746440ba0-26.BIdG_po1.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/26.BIdG_po1.js",
+    "sha256": "20734b1f4aa5754d7c12bc5b86568f36432267716ceb305be031856ea158e424",
+    "byteLength": 41432,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/0f471039f333-1.B4yzy3VW.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/1.B4yzy3VW.js",
+    "sha256": "7ce4fdd1918f680c65483d3d5acdd4d415b5f1edb49e87bf03d639d80daf0570",
+    "byteLength": 534,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/13880e2f7fac-D0-dCXaL.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/D0-dCXaL.js",
+    "sha256": "e08ad86903a9cd76520bb59eb9e598dc0bfc9c63f734afab4f78bd15d4fbce99",
+    "byteLength": 81,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/13b685bc5898-5.CKUyTgDy.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/5.CKUyTgDy.js",
+    "sha256": "51162796013eb60dc34816d4c53f758f2daee5e97e9bccae19014f373ed12da6",
+    "byteLength": 148,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/1851b90b201d-21.Cn80rH4C.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/21.Cn80rH4C.js",
+    "sha256": "31bec4ebfa80fe00983d1a3c9dc3a8e91ee07e2ebe9bf101e791593dcd690020",
+    "byteLength": 496,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/19dd365ae5a6-OA8UcISh.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/OA8UcISh.js",
+    "sha256": "41ff9c8eb86bbc65675cfb094c40020b4212961942765447f80a818df5c0d6c3",
+    "byteLength": 644,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/1cee4f316ae7-CWlke75T.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/CWlke75T.js",
+    "sha256": "a0de8a5470edf970331d5599e60b2f20e859d4e917dbacca0375234039885cbd",
+    "byteLength": 2245,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/1eddde2d4732-CUNf13j6.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/CUNf13j6.js",
+    "sha256": "d752fced6608484f3978f622f6b808295033c62da78c5c40e3806aa1fa6909a1",
+    "byteLength": 25057,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/1fb1b21b383b-BKFIi3ZH.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BKFIi3ZH.js",
+    "sha256": "64d1f64ecf0d9b0d267b8563520cd1fd39f7342374670f5c9a73bee1422d7ceb",
+    "byteLength": 30454,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/2662389984d4-BP4QzyQw.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BP4QzyQw.js",
+    "sha256": "a960f4b3e0c50f575ab19c4729f68add6326a358468bb173d0aafde21e892caf",
+    "byteLength": 992,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/291a4ea97dcb-BoBSTpgX.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BoBSTpgX.js",
+    "sha256": "fd0d77f3079f8af09f545ea2bdbbf22b281acf6ed7ac247301c8798b1486eead",
+    "byteLength": 400,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/299d8a9aa697-17.v_gsm6uM.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/17.v_gsm6uM.js",
+    "sha256": "3f1c19b468f90ca515d7e93f3701b5bb1fe80917095b3c41db4f40d59e3a6018",
+    "byteLength": 9962,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/2c8d79f34485-19.hLw4Z5AK.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/19.hLw4Z5AK.js",
+    "sha256": "c532727b62024009916a045d94b6483d43d210b939016a7a1a076adb2b193097",
+    "byteLength": 11473,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/367d8efaaa87-smbpUVRn.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/smbpUVRn.js",
+    "sha256": "b30a3b132f88a2add33af053fc4bc56894ea7894273e63524d00c917f621a626",
+    "byteLength": 13542,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/37b837340512-_ao9zwZj.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/_ao9zwZj.js",
+    "sha256": "632da6b4cc3fb71a472dbff62776189e4fe696516c5334cbdde9fcd81c314e28",
+    "byteLength": 969,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/3d790306d166-SwganAnH.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/SwganAnH.js",
+    "sha256": "de4d0a4628597476d4bf29b9a159c6ae6c2e33823c114f52c3c59252c0eb4a7e",
+    "byteLength": 253,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/3e5b3c68c821-DM4a59zz.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DM4a59zz.js",
+    "sha256": "59f6a80ae3308006fe20dd0eb54bc3cc9ddb792583dfe9b25d0d936aba924276",
+    "byteLength": 522,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/3fd12b74df55--dV_nVSU.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/-dV_nVSU.js",
+    "sha256": "2fdc8d122d815ed60bba223b4b575e78c39f5d3e2c41fe9aa6275a263d1ababa",
+    "byteLength": 1250,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/400e8c141b22-D4jlS_CL.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/D4jlS_CL.js",
+    "sha256": "f2ce41f32b318732a8950710138ec27a082f35d5159bf237a8481a0522c70793",
+    "byteLength": 43560,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/42794c02c5bc-4.vQJq2pSg.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/4.vQJq2pSg.js",
+    "sha256": "f4c64bd7d4ea19386809098f9128a8a992940a358fe83822f99bff9085b287dd",
+    "byteLength": 250,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/4335f7c88382-15.CqNdzww1.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/15.CqNdzww1.js",
+    "sha256": "a58fb6bcfafb0628abfb53e433652797e817eaaf919b47f0417a24f161fa6212",
+    "byteLength": 7904,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/442528a41bb5-28.BB7TusT7.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/28.BB7TusT7.js",
+    "sha256": "1a0cdf07453c934b650935584784c4a1212f331888e5c1b8fa786deee0391991",
+    "byteLength": 463,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/461fb3a139c0-27.Ce9e7zZL.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/27.Ce9e7zZL.js",
+    "sha256": "558682052299156697a76e1fb7115d21170d74f02842fc569cdfa847cff588e0",
+    "byteLength": 10048,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/4a636214f66f-CjJP2iiz.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/CjJP2iiz.js",
+    "sha256": "3de04d7889d8af0bcd8723fac377636813c09f6e44a68750efe68ef5b0dfce76",
+    "byteLength": 3261,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/4dbec4fccc55-BN1TaMXt.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BN1TaMXt.js",
+    "sha256": "f9dae85368d636a68752845295602495a63f9dbb749785f538edde0659373186",
+    "byteLength": 3267,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/4dfd553878aa-3.D-xchSxU.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/3.D-xchSxU.js",
+    "sha256": "89c12e7e8f2353441fc8921cb97fc3acfda776fb335ec202c377bb2e5c401b1f",
+    "byteLength": 893,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/502d41fff4eb-BreZwErF.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BreZwErF.js",
+    "sha256": "47c8c0781fe8f3b30dc6826a29aeb0b72ee797f4df475731601caf97574d452c",
+    "byteLength": 1430,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/51c2a04ae1e2-BovEejn5.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BovEejn5.js",
+    "sha256": "0fcc50e49a09e5469935d84051d488ad2467ed7654ef32b401fbd971798db1bd",
+    "byteLength": 455,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/561ad5c04d8c-ZBMmZATE.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ZBMmZATE.js",
+    "sha256": "e1f84f6a019215e037628b13786cf64a4b28e7bab390bedd9aade5cb5b23977e",
+    "byteLength": 1989,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/5aeb1575d462-DlonU9eQ.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DlonU9eQ.js",
+    "sha256": "90eb7d28935e3ca9540dfc65a73ccb3765ed7a7d57b64a923e9818a27555fa22",
+    "byteLength": 186,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/5be41a84b9e5-Bzak7iHL.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Bzak7iHL.js",
+    "sha256": "142f5c6bc7079bc94f88bf573789113cf7e9c93dfdf67724d847638a4276b520",
+    "byteLength": 96,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/5c94a95c6d49-13.jxY4tEc-.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/13.jxY4tEc-.js",
+    "sha256": "d0612d9226021578aa35768d9134f8cac1843bfc150ce9cb06850b150b1e6fc3",
+    "byteLength": 3185,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/5dea194fe8f6-32.bUU48SVY.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/32.bUU48SVY.js",
+    "sha256": "d7456f8303743350985534a3474398becf92be69eb82bf07ef71df0e047eca8c",
+    "byteLength": 4113,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/6315bffe416d-8.doANAXBT.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/8.doANAXBT.js",
+    "sha256": "1caeb9212b30c1d37cd78951a9451ee2c85437e8458f377904713433660e40e2",
+    "byteLength": 4283,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/6317558c4257-2.DoOFwEnu.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/2.DoOFwEnu.js",
+    "sha256": "6b97d50ee38ea7137d6fc47bfb1d93e622ff2bca3d0d88da59af3eacb75419bd",
+    "byteLength": 23819,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/66e1b3d356e8-11.Ui1HFR4D.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/11.Ui1HFR4D.js",
+    "sha256": "f050c8a69689f3c96e39bc401671d6ca4ad1dd6408d2ae2e57437414b7b94194",
+    "byteLength": 157,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/6750a51adf13-6.BfsvQvgv.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/6.BfsvQvgv.js",
+    "sha256": "bce3eea633fa5fb6d3b3a9e445b04d8312e52151027ee1de19de2576af5533db",
+    "byteLength": 42538,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/67eafb36ab26-BC8pvWOt.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BC8pvWOt.js",
+    "sha256": "98eebe1314e911eda342b3485a655cdb7a745398ff01a3c1a0f96b04654ad7a5",
+    "byteLength": 3216,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/6ae918900504-31.RvP_YrCV.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/31.RvP_YrCV.js",
+    "sha256": "74cc2ed231f3349d2604d984d9a582f82793feb6e934c8ae3b7deab9f4402746",
+    "byteLength": 491,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/6b4e630b2a84-24.DGB0Ty37.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/24.DGB0Ty37.js",
+    "sha256": "4032b498d1076ef2671fe5f4cd42290d055c4832394563ac34399b1419f39b83",
+    "byteLength": 4138,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/72afca7df640-7.C8lJf3hp.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/7.C8lJf3hp.js",
+    "sha256": "ba83cc00810a47b12c9df5da3c793f842ca1dfcf7330e20b6c8db2817a75d472",
+    "byteLength": 1939,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/75993b6aede0-CPE6xJnw.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/CPE6xJnw.js",
+    "sha256": "a2989078b2b2d49cc16558a561001b4b38747a36ff029bec3b32f5c44ebee70c",
+    "byteLength": 8345,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/7c55ba66823a-wbPk3Yxo.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/wbPk3Yxo.js",
+    "sha256": "5de7f8b5c08f95a02035798b4130a56f17ae31392b8ec5f959da12e29ac3d045",
+    "byteLength": 1368,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/7ef3adb31389-D8EJz8wy.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/D8EJz8wy.js",
+    "sha256": "698cafbb8c81e4dc3c8f288967f4cfe32b842add8dddd3c6b8475a2f355e95a6",
+    "byteLength": 15969,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/844cb97320e5-yL-lvrRl.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/yL-lvrRl.js",
+    "sha256": "b673e21abb21afbe1a13fc41ce6a0671306cf5ad044724dc84cd21dffaccff86",
+    "byteLength": 318,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/85aa548b68b5-Ux6bVlYE.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Ux6bVlYE.js",
+    "sha256": "13c4e53493bed39da4e1669a95f5cc4026de6d831aa0eddae5888221d72dd501",
+    "byteLength": 3559,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/884d38cc3dfd-B8wiu7R1.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/B8wiu7R1.js",
+    "sha256": "069164397e5bd4f7a75c071be389273968250f0a446ef2be64ecb83647f81664",
+    "byteLength": 6313,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/8a09006634a0-Do-R1UTi.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Do-R1UTi.js",
+    "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+    "byteLength": 33830,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/8b8358e906db-BAwrLMp3.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BAwrLMp3.js",
+    "sha256": "970384dd9596bf6b60ad74c1526cb16c6d2f2168dfcb416c25569aa57c4db4f3",
+    "byteLength": 1929,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/8dcfc185a257-YOj9q0ce.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/YOj9q0ce.js",
+    "sha256": "20a6b22afd800a124c4aa371d45efadfd1ed854ece1eec5360769a66704722c8",
+    "byteLength": 16340,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/8e06091d652f-37.Bad5UHmf.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/37.Bad5UHmf.js",
+    "sha256": "3d4e4c34cca54d7b997365350f7fe8deb51ba6088ebaa77a9f04581350b2ef77",
+    "byteLength": 14543,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/8f896869cb70-30.DQrZggu0.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/30.DQrZggu0.js",
+    "sha256": "5b0f2ce9bd543b96c7be6f8e6e21f9ea820bd6f5308129a12ccc61f2fab03f5f",
+    "byteLength": 9273,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/8f9fe555a990-12.B5ZVtrSU.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/12.B5ZVtrSU.js",
+    "sha256": "f9359d3188b03997ae9937dc82491e86b0d2970b1f9af2cbf1ea0eb238247110",
+    "byteLength": 1549,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/90137c6b6f7b-9.B9MpUuCH.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/9.B9MpUuCH.js",
+    "sha256": "80ddb876501c085aad4e3c1a0b6a883cf427c212c90fa50bf642d0c864002ea4",
+    "byteLength": 2830,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/9db345d2e9fc-25.Bak564ao.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/25.Bak564ao.js",
+    "sha256": "ff35936fbce7516647ff109e47bdec5f004c9c40a8f2cdec0f2b22b1fd112677",
+    "byteLength": 5406,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/9f4cbff510c1-29.CqR9csKm.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/29.CqR9csKm.js",
+    "sha256": "328badb287e657d79f33a48fc8ab076166897d24b33eade18a71e111099c20ea",
+    "byteLength": 445,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/a6b8211ec4d7-DDiSxzvT.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DDiSxzvT.js",
+    "sha256": "4baeb84c50c55776371575cc9fef3f1fe0c160b39033e762d29cc56a75a6233f",
+    "byteLength": 1758,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/a70987341708-35.ji6FIcJK.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/35.ji6FIcJK.js",
+    "sha256": "eda098d2151ff60504c6692058f65f8c687f0420c7658e168a64ee35a6361351",
+    "byteLength": 445,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/aa257dadc3d0-DYxOyfKH.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DYxOyfKH.js",
+    "sha256": "812f9404d03d0abfa652bbaf405fc9d700d5f8c5baf900ef8b439c5cc17f44ce",
+    "byteLength": 1801,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/ac0e5ca44088-DW2CroSM.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DW2CroSM.js",
+    "sha256": "63d2f2e206f13f9d8294b7f60abfd5d67615ac9219e3fdeda2445679b1506a7a",
+    "byteLength": 468602,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/acf1c71416b8-n0Yuh9gj.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/n0Yuh9gj.js",
+    "sha256": "6edf9a3bb17576b003b9b154c520ef1bc29b17b2a4ae0820239fa7893511fd53",
+    "byteLength": 169,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/aeedf8f5bbb3-Dn5dFNkF.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Dn5dFNkF.js",
+    "sha256": "49510023647484d4a820f3591861099355da7409bc83cf66f15575639ac607f6",
+    "byteLength": 5766,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/af13f584df1b-BXaCoEXE.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BXaCoEXE.js",
+    "sha256": "c9d0d62a3cb8ca5481fbac52d0d15fb744367605a38b88b13dc11541c6a87dd4",
+    "byteLength": 572,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/b07feffe9f3c-Ef7TJT3x.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Ef7TJT3x.js",
+    "sha256": "f9c1cf0285c952019950365e6d703d387af5221d6f33fb9f975e3658d9434994",
+    "byteLength": 1072,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/b094a2a90163-start.DdcdVVf8.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/entry/start.DdcdVVf8.js",
+    "sha256": "d1a73be70a27751e3f6bfe22e7d15caffae81e7d0033b8f16aa034e06f9d5ffa",
+    "byteLength": 83,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/b0b79d1227d3-d0yS_jCG.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/d0yS_jCG.js",
+    "sha256": "c0961da53376e20cac5f9c02ecd765f2a8473a918a95fa5a2d879bdacd09dcce",
+    "byteLength": 227,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/b2b3686d3e4a-script.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_vercel/insights/script.js",
+    "sha256": "0bd2ad276f13ba1712f7444a40f1313df6399b920a64ede78922deeddc5d3408",
+    "byteLength": 3106,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/b36a6bfd57e3-22.Bz2AApKU.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/22.Bz2AApKU.js",
+    "sha256": "d665142635fa15757412c0c8d2f1477db5c736abdeb3413ccdd1c5bedf5b6140",
+    "byteLength": 444,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/b6e8e98d2cd0-BG3Uptnx.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BG3Uptnx.js",
+    "sha256": "ddae6c8091efa73a9ef314e5110fca34de1ace25619260444d04fd9d7b96479d",
+    "byteLength": 4421,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/bb560a276339-DMq2bYv0.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DMq2bYv0.js",
+    "sha256": "044d6f1b70fe311f46a7eb98e18195301bf4a3e1d14ba658f140c16f55d6afcb",
+    "byteLength": 27648,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/be0d6e3b5b9a-23.AiwQuHEK.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/23.AiwQuHEK.js",
+    "sha256": "a78d7f92c2d32ca45f320eb584186f8689f01feb8e10430521599c0c31c4a256",
+    "byteLength": 5421,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/c178a2e67991-0.DGLbBMyC.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/0.DGLbBMyC.js",
+    "sha256": "7ecf62076c21314f17c7fac707deee2e1ad3e927f9ab48471e61e6f7e0547ade",
+    "byteLength": 1801,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/c201c1d5aa52-BoG1a2A7.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BoG1a2A7.js",
+    "sha256": "878e3a7ee9847e305e551c7393a20988bd52da43cc13bba84b4be2e70c75e742",
+    "byteLength": 6646,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/c3f384d3d9b1-Ce9t63Eq.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Ce9t63Eq.js",
+    "sha256": "942a2bd8729918b18e9ff0ce68b0f4c7ed0f0580946169cf83dbf57818a3d0d0",
+    "byteLength": 4511,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/c4c57ca2446f-BXVraLZV.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BXVraLZV.js",
+    "sha256": "113a5aa72c53cde5a4cb63d91b519ac02c2be61682b2c7d237b2cf41b63638f7",
+    "byteLength": 32025,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/c72f76645b6a-36.Q_-0XPdi.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/36.Q_-0XPdi.js",
+    "sha256": "acfbd06bd07331b920222cea5a668202abf76e25685fd0a8347d08b594e3ca88",
+    "byteLength": 448,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/cf03ce57d6c1-BCYLGa3v.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BCYLGa3v.js",
+    "sha256": "d91064b26f690c7f42ed64ad2080a3d48e15a6b228da1d776488c4f64cba727d",
+    "byteLength": 811,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/d3730b466df0-34.BBlK7k1b.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/34.BBlK7k1b.js",
+    "sha256": "1ec3e19fecdc91cea566605791517ce23b0df0c8c024f075da4983ea368e459f",
+    "byteLength": 151166,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/d8a50615c5c8-10.C3mVI62Q.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/10.C3mVI62Q.js",
+    "sha256": "3469b5120b5fe897c43f59f7921358e41ef4fed9fe842a76aa398771b19f9923",
+    "byteLength": 157,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/db2727d12230-CEyn6IEf.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/CEyn6IEf.js",
+    "sha256": "551ed09b9474f47d83d8bc1d9c13b5b8fbee78d9b69ba9e52f0cbe761c4bf21c",
+    "byteLength": 899,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/e1804b294944-Dg5gnga0.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Dg5gnga0.js",
+    "sha256": "f5936de82a537dc13e20e0f9089e1075cd44ee8936ad9c21112993fae5d14649",
+    "byteLength": 15877,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/ed474fee70fc-20.3PJEcLB7.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/20.3PJEcLB7.js",
+    "sha256": "10d1cf9c44c8816f744a58bb577aaef408059a1f5b4c75e1cd4ef88afa998668",
+    "byteLength": 5407,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/ed6a5bc1973a-app.BoCp82MW.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/entry/app.BoCp82MW.js",
+    "sha256": "4997a7759a25750090dea651f38dc5a0c049d36fa6ee312edac66ace030374e7",
+    "byteLength": 16918,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/f9c6153c4bfa-Dqur5Qrj.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Dqur5Qrj.js",
+    "sha256": "e3da8265695734073d1424e0f8c40df8fb2197d55f659ae4fb2a7363592fa320",
+    "byteLength": 40,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/f9e5d2f4ac3b-DHbKP23Y.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DHbKP23Y.js",
+    "sha256": "80088ada1d8ebd4c8ea19240bb6ed80111bc62424fe1288bb8163db01196d8c3",
+    "byteLength": 1722,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/fe1880da76ec-BPK41yxI.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/BPK41yxI.js",
+    "sha256": "cd97fccb0c28fa5cc7dccf9e8400d069bdf0f9cb8ea3a7645990b6ee8c87ca7d",
+    "byteLength": 1003,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "finalmouse/javascript/fea40150d1d3-18.tfGE2A7M.js",
+    "brandId": "finalmouse",
+    "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/18.tfGE2A7M.js",
+    "sha256": "d19a24ce9755ee0d5229abe0a57807d9951f66e3e9c432e7e9d6259a0e142583",
+    "byteLength": 6690,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/device-json/54404791ac7b-env-models-Ds32965k.json",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/json/env-models-Ds32965k.json",
+    "sha256": "9f9a0348e5b089f544d62120ab49c4d4bd35c6d532be576682d2f01e3eedbd85",
+    "byteLength": 42673,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "g-wolves/device-json/5b23bbe1d447-env-models-Dq3gkY70.json",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/json/env-models-Dq3gkY70.json",
+    "sha256": "cf1b1d59378d4088b5328a5df7e45e33406dc9656b92619d6c0b234d82cc274b",
+    "byteLength": 64847,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "g-wolves/device-json/6155b52a5ea5-env-models_20260121-BhCZsarm.json",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/json/env-models_20260121-BhCZsarm.json",
+    "sha256": "b639da5bfb366d7ffcb19e0a89be0af61984793ce01f3c373c2a14a2ec245f93",
+    "byteLength": 41052,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "g-wolves/device-json/842fa59f421f-env-models-Dq3gkY70.json",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/json/env-models-Dq3gkY70.json",
+    "sha256": "cf1b1d59378d4088b5328a5df7e45e33406dc9656b92619d6c0b234d82cc274b",
+    "byteLength": 64847,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "g-wolves/device-json/d47b553ad2fa-env-models-Ds32965k.json",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/json/env-models-Ds32965k.json",
+    "sha256": "9f9a0348e5b089f544d62120ab49c4d4bd35c6d532be576682d2f01e3eedbd85",
+    "byteLength": 42673,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "g-wolves/device-json/d81265a5b51a-env-models_20260121-BhCZsarm.json",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/json/env-models_20260121-BhCZsarm.json",
+    "sha256": "b639da5bfb366d7ffcb19e0a89be0af61984793ce01f3c373c2a14a2ec245f93",
+    "byteLength": 41052,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "g-wolves/javascript/0096233d323d-index-DiKLqelJ.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-DiKLqelJ.js",
+    "sha256": "bb91d5b98c3358f28e0c25e2a50b23f5c44be7cd99332d5f3df04aea704ca1a0",
+    "byteLength": 4559,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/02164f4f157e-404-BmDPZzPH.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/404-BmDPZzPH.js",
+    "sha256": "ef2335e60f0632e5686fbcb6f1f9e3199fc495fc936c6a31240b0e88a24fa05e",
+    "byteLength": 711,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/0236cd18bcfb-index-CCndzp8t.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-CCndzp8t.js",
+    "sha256": "1fded9c669df464cfc2436baeb528ab0a91e17cdef246473abd4d48a40a9fd4d",
+    "byteLength": 403,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/05de0b2b936d-json.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/monacoeditorwork/json.worker.bundle.js",
+    "sha256": "5e23f1ef2f7fd14ddc831342b5d3b2a7c13629e1d11894ee545a43047352d8d8",
+    "byteLength": 890635,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/0aff5285b837-icon-UzyhaSdW.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/icon-UzyhaSdW.js",
+    "sha256": "420a64e50cb13d9928739ece48503eb8306dddde2b7ac5cb5aad53a24541e4c5",
+    "byteLength": 16808,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/1456c9fda1e8-index-DKEo9Xy5.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-DKEo9Xy5.js",
+    "sha256": "f1645b6da50572fc99eb984537c05143b8af138ccca1b906d5e3d868711e11af",
+    "byteLength": 1734,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/19cf9a4957d9-index-zrj8kiMQ.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-zrj8kiMQ.js",
+    "sha256": "3fa6c7591e744dd568f8fd203454ef0c730f2de2f396b53b576de630a0bd5fd6",
+    "byteLength": 34861,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/2994583eabf4-index-DKEo9Xy5.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-DKEo9Xy5.js",
+    "sha256": "f1645b6da50572fc99eb984537c05143b8af138ccca1b906d5e3d868711e11af",
+    "byteLength": 1734,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/51fc336b925a-index-C7yGy2_u.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-C7yGy2_u.js",
+    "sha256": "bacd0ba852ef96b93894b863dbe7cbe83e49099c3c60ce8ddf0417b90d2a6987",
+    "byteLength": 13387,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/54e14817cf04-index-DiKLqelJ.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-DiKLqelJ.js",
+    "sha256": "bb91d5b98c3358f28e0c25e2a50b23f5c44be7cd99332d5f3df04aea704ca1a0",
+    "byteLength": 4559,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/5abbf3673183-editor.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/monacoeditorwork/editor.worker.bundle.js",
+    "sha256": "67a2014308b6b5457479b1de02ed6283ccf95ea54d266b8b08dfb8b3b07ce517",
+    "byteLength": 589521,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/60548bc2c08f-html.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/monacoeditorwork/html.worker.bundle.js",
+    "sha256": "168e60d69711a8d4b0af45d8c96ba514a76011416b2312c04d44be074edd696f",
+    "byteLength": 1300215,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/69ed10b510ba-index-BvT4fMO1.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-BvT4fMO1.js",
+    "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+    "byteLength": 1828413,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/720ba9de44a8-editor.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/monacoeditorwork/editor.worker.bundle.js",
+    "sha256": "67a2014308b6b5457479b1de02ed6283ccf95ea54d266b8b08dfb8b3b07ce517",
+    "byteLength": 589521,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/75d55812e57c-403-BEUf8F8y.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/403-BEUf8F8y.js",
+    "sha256": "9402c0d3f54abe80d0700bba6cda4a5ee6dc3c502a05546e2366b224e983937d",
+    "byteLength": 708,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/75eb82395e8e-env-models-D3noR_nk.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/env-models-D3noR_nk.js",
+    "sha256": "e259d238d4828e164d1570ba4c6aafe53b5f4650207c43b8d287a419f01c0e89",
+    "byteLength": 57301,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/89671caafd94-index-BwZ6DSs4.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-BwZ6DSs4.js",
+    "sha256": "0121cbb045bc538dfeded8a57f289636a3c779edb53604a931379ca76ccc51f7",
+    "byteLength": 400,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/9437c298899d-403-BEUf8F8y.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/403-BEUf8F8y.js",
+    "sha256": "9402c0d3f54abe80d0700bba6cda4a5ee6dc3c502a05546e2366b224e983937d",
+    "byteLength": 708,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/a4044f72e9a4-html.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/monacoeditorwork/html.worker.bundle.js",
+    "sha256": "168e60d69711a8d4b0af45d8c96ba514a76011416b2312c04d44be074edd696f",
+    "byteLength": 1300215,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/a59675ee93c6-index-BM3jT5ry.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-BM3jT5ry.js",
+    "sha256": "bc0525c09f6fd756175cfb28693f807ea79fc00aba855c418969502b0190b7e4",
+    "byteLength": 220115,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/a9bcfb788973-500-C3pzyI-a.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/500-C3pzyI-a.js",
+    "sha256": "73cbc3c9d40215744ef72e4bc269275e5d64cb68f33a3aaeea13379c9e6bbd83",
+    "byteLength": 715,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/ba47722824cb-500-C3pzyI-a.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/500-C3pzyI-a.js",
+    "sha256": "73cbc3c9d40215744ef72e4bc269275e5d64cb68f33a3aaeea13379c9e6bbd83",
+    "byteLength": 715,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/ba4ee61c5a03-json.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/monacoeditorwork/json.worker.bundle.js",
+    "sha256": "5e23f1ef2f7fd14ddc831342b5d3b2a7c13629e1d11894ee545a43047352d8d8",
+    "byteLength": 890635,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/c009b659da65-index-BwZ6DSs4.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-BwZ6DSs4.js",
+    "sha256": "0121cbb045bc538dfeded8a57f289636a3c779edb53604a931379ca76ccc51f7",
+    "byteLength": 400,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/c15f39607081-env-models-D3noR_nk.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/env-models-D3noR_nk.js",
+    "sha256": "e259d238d4828e164d1570ba4c6aafe53b5f4650207c43b8d287a419f01c0e89",
+    "byteLength": 57301,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/c1b02aef1f06-index-BvT4fMO1.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-BvT4fMO1.js",
+    "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3",
+    "byteLength": 1828413,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/c95f882d05c6-index-zrj8kiMQ.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-zrj8kiMQ.js",
+    "sha256": "3fa6c7591e744dd568f8fd203454ef0c730f2de2f396b53b576de630a0bd5fd6",
+    "byteLength": 34861,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/cc93c02051c2-index-CWXYZIkq.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-CWXYZIkq.js",
+    "sha256": "aebf9a938cd0182860263fdcbfb4286aa666bce2410939ec46da795202fafe0c",
+    "byteLength": 527,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/d2e6e4321e2b-ts.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/monacoeditorwork/ts.worker.bundle.js",
+    "sha256": "af2e22c071ac956b8712793a455f7b8d081aa9d47a08c7bf4a0d2946ec3aede1",
+    "byteLength": 13298914,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/d435a1162cc4-ts.worker.bundle.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/monacoeditorwork/ts.worker.bundle.js",
+    "sha256": "af2e22c071ac956b8712793a455f7b8d081aa9d47a08c7bf4a0d2946ec3aede1",
+    "byteLength": 13298914,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/da672233d800-index-C7yGy2_u.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-C7yGy2_u.js",
+    "sha256": "bacd0ba852ef96b93894b863dbe7cbe83e49099c3c60ce8ddf0417b90d2a6987",
+    "byteLength": 13387,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/e0d99247fd06-index-CCndzp8t.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-CCndzp8t.js",
+    "sha256": "1fded9c669df464cfc2436baeb528ab0a91e17cdef246473abd4d48a40a9fd4d",
+    "byteLength": 403,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/e77d3e6cd49c-index-BM3jT5ry.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/index-BM3jT5ry.js",
+    "sha256": "bc0525c09f6fd756175cfb28693f807ea79fc00aba855c418969502b0190b7e4",
+    "byteLength": 220115,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/ebfb65f4df8f-icon-UzyhaSdW.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/icon-UzyhaSdW.js",
+    "sha256": "420a64e50cb13d9928739ece48503eb8306dddde2b7ac5cb5aad53a24541e4c5",
+    "byteLength": 16808,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/f38eec2aa1ff-404-BmDPZzPH.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.wiki/static/js/404-BmDPZzPH.js",
+    "sha256": "ef2335e60f0632e5686fbcb6f1f9e3199fc495fc936c6a31240b0e88a24fa05e",
+    "byteLength": 711,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "g-wolves/javascript/f6ca847daf7f-index-CWXYZIkq.js",
+    "brandId": "g-wolves",
+    "url": "https://www.mouse.xyz/static/js/index-CWXYZIkq.js",
+    "sha256": "aebf9a938cd0182860263fdcbfb4286aa666bce2410939ec46da795202fafe0c",
+    "byteLength": 527,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/033c78ee8c05-768.b7880a9cf037ea83.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/768.b7880a9cf037ea83.js",
+    "sha256": "743b97af580da5f72947c3fc23dfa0247fb127d969cf377fc510ad52759dc11e",
+    "byteLength": 86826,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/12f395be33b8-576.794ab6552b002431.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/576.794ab6552b002431.js",
+    "sha256": "b29bdd5139ebd91531fb4ba9c7bcedf2b81c427f1ce9efb1d87db6e4bb365e00",
+    "byteLength": 53283,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/144d3593f984-369.2641ce277554e9a8.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/369.2641ce277554e9a8.js",
+    "sha256": "0d236ecb1fb7bea6a26a47dd68573ec085a3bc4b4adc10bc95c8113f97e8b84e",
+    "byteLength": 43874,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/1a5bbf11a8a4-870.919eeea990606aa8.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/870.919eeea990606aa8.js",
+    "sha256": "25bc6b4214714cb325efb7637471a83bdb25e559e327f338ad0bda42f3655b24",
+    "byteLength": 631104,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/1c2708a96821-406.02bcf20f0abc0386.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/406.02bcf20f0abc0386.js",
+    "sha256": "c4a6799ec3c551d0352f2650ba91afd649191041599df494556e84844302a890",
+    "byteLength": 120742,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/1dbdf4598c2e-468.1ad36a6c07bc7513.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/468.1ad36a6c07bc7513.js",
+    "sha256": "c5098fdd3c850beba5c0f7bce8bb22ebc5681bf0edeada21871b0e62fb302dcf",
+    "byteLength": 49325,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/263e22eb7e88-691.1eb19e912a2885ed.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/691.1eb19e912a2885ed.js",
+    "sha256": "6d62c126bb61b45198c383ba846c9f8ad9014c84b19e2eaedba628ef40bc6a6a",
+    "byteLength": 136664,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/29d82722e0a5-401.743683775841c261.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/401.743683775841c261.js",
+    "sha256": "7595026719b97aa9660ffb15b0a3a9b487eecd82e6cdded5a48e79307aa8cc48",
+    "byteLength": 43837,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/311bb21d166a-495.40e54d5f5e7bfe2e.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/495.40e54d5f5e7bfe2e.js",
+    "sha256": "85532bdb98b51b17594941b40818f6d0ba6279f260970e29aac528be55eb8d31",
+    "byteLength": 10013,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/3ed347d9be3c-382.cc6c661991e4e74a.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/382.cc6c661991e4e74a.js",
+    "sha256": "f8f0e018e7add7014c2e878ce579edc73e4f9a8fe698013107727093ef450ed5",
+    "byteLength": 21571,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/4ac820f732e6-212.36e13af66b5c0ecf.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/212.36e13af66b5c0ecf.js",
+    "sha256": "f2bb6a6f3045b4d3babc7c7a356353cde2cc7f62705400477af8c3dc79d791ba",
+    "byteLength": 291,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/4d01fef17993-200.d06b010dc5167bd4.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/200.d06b010dc5167bd4.js",
+    "sha256": "1ca9b4ed7e882eea5b103b4429ee3007bc7c42ba240b1792e7a1c8d0e1eba69c",
+    "byteLength": 53716,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/558ca5e8d2b4-3.70cb52c16f16ae37.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/3.70cb52c16f16ae37.js",
+    "sha256": "93a6a9f66dbf7cdd4ef8b8c5962381e9ece93fa171ffea70150f3e7ea2729993",
+    "byteLength": 53565,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/55f0dbc90516-polyfills.94a211898be334df.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/polyfills.94a211898be334df.js",
+    "sha256": "265aece924e4b056494033489302c26687e1af33476efbb9121cffd46a3e51a7",
+    "byteLength": 33819,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/689f4f195125-443.33098a2c844ce992.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/443.33098a2c844ce992.js",
+    "sha256": "a74307ad139ce9656e456100f198e70c6dafe9f909acec59bc49ae6eb895215f",
+    "byteLength": 79928,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/6a37b3bea091-616.477cb333a2af56fa.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/616.477cb333a2af56fa.js",
+    "sha256": "b856b40819b2e9226fb42738978ed18325eee0f92d2d3cb770b44fb154d4d12a",
+    "byteLength": 30345,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/7422734d31de-144.9b6d43a639169d60.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/144.9b6d43a639169d60.js",
+    "sha256": "a445eb0b732e9ee532ef50427e32f0e17b66bd11b4c1932eb73571a5eced989b",
+    "byteLength": 173218,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/761cc301c168-scripts.e34e0ee36050e207.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/scripts.e34e0ee36050e207.js",
+    "sha256": "7fc4822d7b19f162fe0d6e69d9ef892a72da9f1c3216a6410ff2937fe76d741c",
+    "byteLength": 24887,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/861dcfe8d3c9-main.66f2309431d82464.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+    "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+    "byteLength": 5654315,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/89fc891a7241-864.594ab12de722fc18.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/864.594ab12de722fc18.js",
+    "sha256": "7ba1b45e8ce2680794d21e7a7e3cf99a06417d5bf90a142578c6c4474e52a1b8",
+    "byteLength": 30205,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/911bc8afe118-849.ac76e532521eb518.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/849.ac76e532521eb518.js",
+    "sha256": "87d7691e39b7637f25a177f18f7d8d43518bb3c974c6ba4f8d51cc22cccee37a",
+    "byteLength": 112653,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/9656c8fbf514-808.94f64f89ea67fe23.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/808.94f64f89ea67fe23.js",
+    "sha256": "dbcccebffb41bb72d4b9534d9ce404b46e506f7a6ebf1e6fbdb5378522edaba8",
+    "byteLength": 104646,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/9748af0ed8bf-706.95824b5ba0929451.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/706.95824b5ba0929451.js",
+    "sha256": "cf7610302cf23f9ea0b2e7194257cc60c79df54ca238ceeb6393de418390eeca",
+    "byteLength": 37058,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/976a3d34be1d-common.bab144a9e2a1da8d.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/common.bab144a9e2a1da8d.js",
+    "sha256": "181837d3485e807754dd161f577f120e9b10cdc9e3feddac8a506f02de5847cc",
+    "byteLength": 17508,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/98d2096bf202-429.7ea3842e91de32b1.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/429.7ea3842e91de32b1.js",
+    "sha256": "5956504d4a4c322efe0953f877f69d22d6de739c1e7e47330cb0a9e8db7a798d",
+    "byteLength": 62128,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/996f02e7d353-595.d506ec65dff6e976.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/595.d506ec65dff6e976.js",
+    "sha256": "758c2336d580ad314381005bec1475cc93a540b026df0f242a901033078180cf",
+    "byteLength": 1077517,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/aaeeabbaeb60-431.8591660461c7071e.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/431.8591660461c7071e.js",
+    "sha256": "904d40eddefb35e3aeab08eb5770e6b982a4315a810861410ae4c04cf4bbcda9",
+    "byteLength": 35914,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/c20c1c57955b-783.c3915748647e38e2.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/783.c3915748647e38e2.js",
+    "sha256": "94edeb27595c57fcc2e9feb275077582dfb3086f33a82bae3e9e08dff3260709",
+    "byteLength": 10439,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/c3a5bb448066-368.1ddb9bb6690e619c.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/368.1ddb9bb6690e619c.js",
+    "sha256": "76d282d8a8b77524b0ebd8e47f640be03e996a1b5a20a9f1ab0d6913324c59c5",
+    "byteLength": 54255,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/c6d53c772d9d-247.ffe74be22e389e8e.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/247.ffe74be22e389e8e.js",
+    "sha256": "743b9a50d3e098e47a52e352872ab3fea411abe00df4e8c71906bd96fb7243fd",
+    "byteLength": 8904,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/cc43c8386d10-112.488a817e539d87bd.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/112.488a817e539d87bd.js",
+    "sha256": "b6878309fdf66e1725601a1db325229a59410c78f265e0b55037fd32186a108e",
+    "byteLength": 9276,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/de4b50cfefa4-893.178c34342d00d763.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/893.178c34342d00d763.js",
+    "sha256": "0d35cbc2f3f9d26b606ca1da05d41d648c88b8619267bfde31f8beffcaaaa00e",
+    "byteLength": 48129,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/dfb5c0e9cb41-596.c23eae6b11721da8.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/596.c23eae6b11721da8.js",
+    "sha256": "a0f78482b8f11205b9e39b9410ce824371f40c94964e683892e36255693e8d7f",
+    "byteLength": 34508,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/e4b1cf1bba96-812.ba76551620cabb66.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/812.ba76551620cabb66.js",
+    "sha256": "54fd570bf469ca683da360ec33f755aeff08902065c3d764dfd00945436cda53",
+    "byteLength": 144984,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/ea0479573cd0-878.9aa64f01d00b63da.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/878.9aa64f01d00b63da.js",
+    "sha256": "aeb25be0930d06e6fe1a2de6f49a5cb2c5eca2473289a7eeb94ead7c1f86f519",
+    "byteLength": 42343,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/ea701753c03d-311.954bf0fd74579a13.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/311.954bf0fd74579a13.js",
+    "sha256": "141a0fea54d4008ff8c45c036381631b30001575e31a8ca626d2d54e6cbb3d79",
+    "byteLength": 91844,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/eab5744dc594-659.208eb2c283aef699.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/659.208eb2c283aef699.js",
+    "sha256": "2273576ea8b0eac70571a57a810d7009dfe08c8f2bd9c538b4bb69e477381e14",
+    "byteLength": 11807,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "keychron/javascript/ee4057c52b34-runtime.9c520585fd0b5bd7.js",
+    "brandId": "keychron",
+    "url": "https://launcher.keychron.com/runtime.9c520585fd0b5bd7.js",
+    "sha256": "a7cc13b70647f7edf99beaae5161795a35a40c8e87d89baf17122d5ca53ed225",
+    "byteLength": 3644,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/device-json/2567b8a859b7-env-models.json",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/Config/env-models.json",
+    "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+    "byteLength": 45237,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "lamzu/device-json/ffe83e9944c1-env-models-4ff9fafe.json",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/json/env-models-4ff9fafe.json",
+    "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+    "byteLength": 45237,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "lamzu/javascript/12fbb06c7f2c-index-d8f756e1.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-d8f756e1.js",
+    "sha256": "d7311413a94623e1c4182942d706863cb4034b36986fb4cdbcd4301204bf6b7f",
+    "byteLength": 400,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/15e735f00875-404-91c569ee.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/404-91c569ee.js",
+    "sha256": "4504c1a05c33612dfb5f6e7e96fc0072c19e00aa409b8d920d6fc6a25e7960c3",
+    "byteLength": 717,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/52551f7b8adf-html.worker.bundle.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/monacoeditorwork/html.worker.bundle.js",
+    "sha256": "e1a020e569087cdbf4b59b458b53121378ea702588d4f6b3cf57ce1fcb1f63a8",
+    "byteLength": 1103439,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/6089a9e741a7-index-61ff7ef5.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-61ff7ef5.js",
+    "sha256": "ee13860dd20cfe54b4338c6866ca9538fcab9c5a5e132afb723310185b8a9e50",
+    "byteLength": 403,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/649e04bd8291-500-e087929e.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/500-e087929e.js",
+    "sha256": "702bd007fb0fc247f4a157b608e414a7b43a2eee619d0e79be6900b86e98f41e",
+    "byteLength": 721,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/704fa9789fa0-icon-6cf6dc37.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/icon-6cf6dc37.js",
+    "sha256": "94023ab5df45779395352ea6d6ca2a9512b0314458c33578ba156c272182922a",
+    "byteLength": 70856,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/70dc5769f87f-json.worker.bundle.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/monacoeditorwork/json.worker.bundle.js",
+    "sha256": "802f779d30dfc8570ee6d3f36d7e3dc686ac0982e93fb59005fd8e2fc6b0b50d",
+    "byteLength": 681405,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/77e5a4331262-ts.worker.bundle.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/monacoeditorwork/ts.worker.bundle.js",
+    "sha256": "b269a5d393a6b0e0a6430b920f067cfccc728b95caf3600c6ed34e0dc248574a",
+    "byteLength": 9013918,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/843cea87e702-index-bcd8cc15.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+    "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+    "byteLength": 895464,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/88b4f78f35b3-index-1ea7c2df.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-1ea7c2df.js",
+    "sha256": "50ceae2c1c9ff01d66f34e30a3f9f0fbe876189dc0c3de10f76d6f4ae4b99be7",
+    "byteLength": 107559,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/8b193df791bc-index.vue_vue_type_script_setup_true_lang-200965a0.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index.vue_vue_type_script_setup_true_lang-200965a0.js",
+    "sha256": "ae0de5935ad691d888352a4625c0676a8a78e12d3c8d3e4d6bb4e89e6cae7dbd",
+    "byteLength": 370726,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+    "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+    "byteLength": 1727122,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/cd9e602dc6de-403-71b80b9d.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/403-71b80b9d.js",
+    "sha256": "e782bfa5a611cac49cb8ff86a8d555f04e2ee29407247a840de3f028b6028235",
+    "byteLength": 714,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/dc4cef5f0f37-index-246d3dff.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-246d3dff.js",
+    "sha256": "616d3c10993564a0c036276d2c703d774f8d6d8488189b0a6e22bd9feb4c11bb",
+    "byteLength": 533,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/e34976273f66-editor.worker.bundle.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/monacoeditorwork/editor.worker.bundle.js",
+    "sha256": "c7df18c504c9becfc31155cb717dd5ecfa35a9e1b43564b8a100622aed5148c0",
+    "byteLength": 401894,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/e4a3d1c9e91a-index-f4285a71.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-f4285a71.js",
+    "sha256": "8e4ba159cf9ae3f1c208baa85fa47fba8fde224ea73005134cc496d571a444bc",
+    "byteLength": 128690,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/eff6c10926e4-ColorList-fff31675.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/ColorList-fff31675.js",
+    "sha256": "4c35961db932985f08dfe2d925e5c7a5b5f687e2112ff2b312f39bff604a08b1",
+    "byteLength": 2117,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "lamzu/javascript/f73feb9f443f-index-76e1f65f.js",
+    "brandId": "lamzu",
+    "url": "https://www.lamzu.net/static/js/index-76e1f65f.js",
+    "sha256": "d658d1d1ffd7e507de702a6b806bd3552e4b263ba5144bbed159483c18cc116e",
+    "byteLength": 7402,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/device-json/027f30cf9c91-newMouseConfig.json",
+    "brandId": "mchose",
+    "url": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+    "sha256": "e37eb2bdd64b26515acf82bb386f58edeeb6e14888c7f4311f6ee026817045e2",
+    "byteLength": 1169,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "mchose/device-json/2fbb98dd661b-global.json",
+    "brandId": "mchose",
+    "url": "https://cdn.mchose.com.cn/configCenter/config/global.json",
+    "sha256": "33ddc63fe32293a675d0057d7d6d0306359c3d1a0a27e84dfb86c9413e1656db",
+    "byteLength": 12625,
+    "kind": "config",
+    "acquisitionKind": "web-app-config",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "mchose/device-json/9b1f206c67ea-cardList.json",
+    "brandId": "mchose",
+    "url": "https://cdn.mchose.com.cn/configCenter/custom/cardList.json",
+    "sha256": "c8cd4d7c7d6fc7a990867a6d040297ce5a99e0b2b873808e34c25c37fcf08ef6",
+    "byteLength": 6425,
+    "kind": "config",
+    "acquisitionKind": "non-mouse-config",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "mchose/device-json/a53dd1248c3a-mouseConfig.json",
+    "brandId": "mchose",
+    "url": "https://cdn.mchose.com.cn/configCenter/custom/mouseConfig.json",
+    "sha256": "32cd4a15a0bda6d6811d4458b7ba1aec0fde4081577df52215b57f89827ed9fd",
+    "byteLength": 837,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "mchose/device-json/ea29a7e3bfea-otaConfigApp_prod.json",
+    "brandId": "mchose",
+    "url": "https://cdn.mchose.com.cn/OTA/PC/prod/otaFile/otaConfigApp_prod.json",
+    "sha256": "36dd856922fcccd7211e21141355aa05eb39d308edfa64e21ea1680604c8a68f",
+    "byteLength": 5984,
+    "kind": "config",
+    "acquisitionKind": "non-mouse-config",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "mchose/javascript/0216d4222077-useCloudTemplateActions-Onnkj9bP.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/useCloudTemplateActions-Onnkj9bP.js",
+    "sha256": "bb2dd27727c5fd28a6854fefbaa2f6ea721c4a37b9e2e616f0bebb8a38a70203",
+    "byteLength": 2234,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/0a22f3e9d644-theme-CzklRrnP.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/theme-CzklRrnP.js",
+    "sha256": "c3caae4291f40ff2f667618f7289d7677a02c8c6814632130d0ac7483abfe627",
+    "byteLength": 2315771,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/0e12e4781a41-share-CzUrF6OI.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/share-CzUrF6OI.js",
+    "sha256": "dbf1d98b1ead8a85cfcd1c4852416248c8afadff79be49c432822b4f1fb8e751",
+    "byteLength": 4496,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/1e28cde8048f-el-checkbox-group-CwyGxIUU.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/el-checkbox-group-CwyGxIUU.js",
+    "sha256": "feeaeab9580dadc8a178c1561fce97fbd35ac494c8e7e47e9345defc31a98423",
+    "byteLength": 4355,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/28e6cb1a4fc5-index-CdU7Z7Wv.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/index-CdU7Z7Wv.js",
+    "sha256": "5c1b4c92362fa52f20a929e4b4111a78c314c869462429eb24d06ed9e08b5cbb",
+    "byteLength": 53765,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/37701b1c9984-list-Di1D22Rl.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/list-Di1D22Rl.js",
+    "sha256": "5c2ece3c1b1b218aaf331898d9441734241e51e934fdd5695a247e48b9c30191",
+    "byteLength": 14172,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/5477331d2ad5-preview-C67xRTWv.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/preview-C67xRTWv.js",
+    "sha256": "e7df6d93f27acf7b329fe7ea8d76c12b15430c4b828f0e3fbd15147a7a8f547f",
+    "byteLength": 61975,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/5cf3ffc273e4-globalLoader.js",
+    "brandId": "mchose",
+    "url": "https://cdn.mchose.com.cn/configCenter/config/globalLoader.js",
+    "sha256": "e852fd1e1b1327954ad8c385926a33dd7287e323f2959f99396a8e406c1c4816",
+    "byteLength": 31595,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/7912a8f50412-index-CNfyw1nN.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/index-CNfyw1nN.js",
+    "sha256": "b0b277496cfc6d89cd4ba032c0a56c825341392cc4c8b4f3a4a827612d480413",
+    "byteLength": 18040,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/816b71680eed-purify.es-DfJclCKp.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/purify.es-DfJclCKp.js",
+    "sha256": "ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7",
+    "byteLength": 7739072,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/910e3ce32686-helper-DkX8GrNX.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/helper-DkX8GrNX.js",
+    "sha256": "d0a8fe47acbd86d0f15d3d404e952c7f315517321463b389c7be0bb32d1c3dec",
+    "byteLength": 3912,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/97ae999fecb1-main-cE9n9ncj.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/main-cE9n9ncj.js",
+    "sha256": "436a4d774d9bba235dd1e89fe62ef99a05fef9f4a121ceda0a13f269114ea235",
+    "byteLength": 177409,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/a524c983b017-FeedbackPage-BvKXY7WE.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/FeedbackPage-BvKXY7WE.js",
+    "sha256": "4799b94fd58e99e12d52ce45dbcb0255596465238acee9c51e239588aa6a8f09",
+    "byteLength": 122207,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/ad3b0fb43360-index-CTf8CfGe.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/index-CTf8CfGe.js",
+    "sha256": "1266a28c712fb5be40f8ce1cb738a59035ef746997d780ed80bfe1944a741f7a",
+    "byteLength": 883771,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/c7488fa4ae0e-replaceTemplateDialog-CupIHSl-.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/replaceTemplateDialog-CupIHSl-.js",
+    "sha256": "11e15c0499f69e89e46f5901489033d587cfb12423736d0fcbf357af6cc2ac37",
+    "byteLength": 6784,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/cb76b949da86-index-DGT-hklO.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/index-DGT-hklO.js",
+    "sha256": "b94548102f27eb05443e9d915abe64f072ca4935c523316ee3728ba113b195cb",
+    "byteLength": 12060,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/df6a367258ea-WallpaperBackground-BCbaOnaT.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/WallpaperBackground-BCbaOnaT.js",
+    "sha256": "2d44bf7358707ef027d16bdb9885b3acdfa15ed3234a071decec3b739dc43634",
+    "byteLength": 4508,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/ea37f312513a-connectHeader-CCEGc3mf.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/connectHeader-CCEGc3mf.js",
+    "sha256": "018a70500e9d0da25fbe761d0f11f02eb6b7a4d24425da4aa5be1bb93be60c98",
+    "byteLength": 2997,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/ef8a150d1cb9-loader.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/cizhou/CZ_SHARED_DATA/loader.js?v=3",
+    "sha256": "3cd59ccfc8555d612e3bb37aa3a04b9aaca6ba90a37c8bcde6e5255be2be51cf",
+    "byteLength": 27910,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/f29eb1a5917d-useWebLyrics-BNshaeKV.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/useWebLyrics-BNshaeKV.js",
+    "sha256": "204874b4578ae47659a057ccef112b742fd6df7a22b2543ac65dcff1954f078d",
+    "byteLength": 101006,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "mchose/javascript/feaa62253316-index-CIiuz7Rg.js",
+    "brandId": "mchose",
+    "url": "https://www.mchose.com.cn/assets/index-CIiuz7Rg.js",
+    "sha256": "84419d58ce6c8bd24bcc2395f9e2e7a961a397167fd8669c7294faf78b8c980c",
+    "byteLength": 3705,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/device-json/23bd53f12130-d1a975af-84eb-4cac-83d7-dc63d19f8689.json",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/builds/meta/d1a975af-84eb-4cac-83d7-dc63d19f8689.json",
+    "sha256": "191915eef024b56a215349088acce523533ba5ee643d8690cd35e33e65e1bd2d",
+    "byteLength": 139,
+    "kind": "config",
+    "acquisitionKind": "web-build-metadata",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "ninjutso/device-json/257adea655bf-latest.json",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/builds/latest.json",
+    "sha256": "35c15a25a81a8b747a5a651ddf962b195a3d20883db8cf26e6a26d98810de1fd",
+    "byteLength": 71,
+    "kind": "config",
+    "acquisitionKind": "web-build-metadata",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "ninjutso/device-json/7e7726930b66-c6c387c9-ff99-4371-a7c5-9525c38186e5.json",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/builds/meta/c6c387c9-ff99-4371-a7c5-9525c38186e5.json",
+    "sha256": "6c3bb5ccc163f112bef4460a3251951ac13e6c87e435f396dc60e0756683d3d0",
+    "byteLength": 139,
+    "kind": "config",
+    "acquisitionKind": "web-build-metadata",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "ninjutso/device-json/fb36577728fc-latest.json",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/builds/latest.json",
+    "sha256": "6a9e9833c515fa5a035aa6f800a1e58df2974c7ce1f8014c4d42746007986779",
+    "byteLength": 71,
+    "kind": "config",
+    "acquisitionKind": "web-build-metadata",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "ninjutso/javascript/044597ab026b-BLPOWq_e.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/BLPOWq_e.js",
+    "sha256": "43209333089c03a412688bc2898df46ba11d25055aa3f7ed58b6d58a447e68e1",
+    "byteLength": 11510,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/100335ae00fe-DzumFmQr.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/DzumFmQr.js",
+    "sha256": "fdd173f5523cf977456a1938d3eaba08f96c7e35b8db4a6c8c121f3068aff0dd",
+    "byteLength": 3775,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/129d14cb4024-CC6m-2p9.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/CC6m-2p9.js",
+    "sha256": "92dc2a82b4d928d35ea047bd761c99c85b79a1833fb3fd0ff138046c5a817e6c",
+    "byteLength": 1121,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/12d289693da8-CC6m-2p9.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CC6m-2p9.js",
+    "sha256": "92dc2a82b4d928d35ea047bd761c99c85b79a1833fb3fd0ff138046c5a817e6c",
+    "byteLength": 1121,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/169e9685afdf-B4j1uasR.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/B4j1uasR.js",
+    "sha256": "1e263f019b313a4ee5e79eb314251e128925743cfc42b544758136ff9596d371",
+    "byteLength": 12777,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/188f9dfb9ff2-1szslxKk.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/1szslxKk.js",
+    "sha256": "690e4873d37f523d11449c4c40858fc49d7543eb23fc78bd41de1040abd57e10",
+    "byteLength": 7205,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/19874d97b363-DNPNb0Kr.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DNPNb0Kr.js",
+    "sha256": "035dc560ced19de09582c22ba4878a861cd8641f78692c5337e363581b9239c7",
+    "byteLength": 3415,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/198f8c623377-B9KK-uWM.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/B9KK-uWM.js",
+    "sha256": "896cf1e2719779d7c140960f589b738d369c0cf5bf60d21e54228844111bc20b",
+    "byteLength": 23866,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/1ba2e76695ff-UNAetBso.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/UNAetBso.js",
+    "sha256": "aa4cc490479a7f79351da2de284f7d658ef50fbe4145fcaa34835c052e27c67b",
+    "byteLength": 26087,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/1dd7b01c427f-BL7Utclg.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BL7Utclg.js",
+    "sha256": "1f5ccfc24b8bc0b12784ce68f6575f4019f6acf117be7d4308f43453837d68c3",
+    "byteLength": 17266,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/1df0eee1cb3f-BLpTb2ES.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BLpTb2ES.js",
+    "sha256": "4c5def26f6038ad64445d8c9ebb9ad8eaedf3cf997421f2f622dfe4c13ad69b1",
+    "byteLength": 7714,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/20602df8f40a-C1GOt8qE.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/C1GOt8qE.js",
+    "sha256": "0ce0d958864149cc7d77c40ba728a0d4f1d6c5d5a4bcf02dbff8edb9e2b51b8c",
+    "byteLength": 1937,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/23cc03c0716d-CemwMCu5.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/CemwMCu5.js",
+    "sha256": "4bed530ed32118f6fa064e6d100e45022b3d2800fe22be43b69751871c0d688a",
+    "byteLength": 1489,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/29eb4a667c2f-L2ZW6Oyi.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/L2ZW6Oyi.js",
+    "sha256": "fad9873cda2b8ab6790cd67d5ff3c6bd8155a1cf0165531826feea068583efe9",
+    "byteLength": 7714,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/36c8e19097a6-B9F8sJak.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/B9F8sJak.js",
+    "sha256": "79d0bb227d4110e9b5c8b9b07d37747724a17fd774149380507a8baccac5b7e2",
+    "byteLength": 1616768,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/38cbdd861fb8-CemwMCu5.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CemwMCu5.js",
+    "sha256": "4bed530ed32118f6fa064e6d100e45022b3d2800fe22be43b69751871c0d688a",
+    "byteLength": 1489,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/3908421c1b34-DlAUqK2U.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DlAUqK2U.js",
+    "sha256": "cb85b0f263dbe24e857338301c0627076592e9f1f1a5662929f86d2c126444aa",
+    "byteLength": 91,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/4c16bcbab7e6-DnKJfvde.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/DnKJfvde.js",
+    "sha256": "9090ae81702564a0b3bf0f4361a6b8a9b3ec991f94b71dfc12cf85aeb81bb738",
+    "byteLength": 18329,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/4c1c50148362-aVVT3wpv.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/aVVT3wpv.js",
+    "sha256": "a33ba433f2b7891c1adfec3b9cb8186b83e5193df817f08dfee92adf19535c78",
+    "byteLength": 23866,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/4ea05dade42a-BiYPX5p0.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BiYPX5p0.js",
+    "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+    "byteLength": 4856,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/54543ac1f751-xFw9kSeO.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/xFw9kSeO.js",
+    "sha256": "76ebc65ae0bff045f3f60fe463fca93a37610ac823315406a40fba847945f43c",
+    "byteLength": 10416,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/5ac703b7798b-DhrY5wB3.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DhrY5wB3.js",
+    "sha256": "fde53758789928a673fa3354cfd138f66512eccdbc6e0120a4b81d0d4dfd7440",
+    "byteLength": 7573,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/5b3084540914-CFC6gJ_S.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CFC6gJ_S.js",
+    "sha256": "a355a27a4e37907b9b1f426edabd0cc031907a8cfeee657aae0eba086f4def45",
+    "byteLength": 7205,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/5c6b59dcf824-BWD18Cio.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/BWD18Cio.js",
+    "sha256": "8394af3b8eb2ebb31ace0e3999e497f6501d9ed56feb0b8c6367416070cedd9b",
+    "byteLength": 13651,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/5eb06b166fbe-CRy1zhyq.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CRy1zhyq.js",
+    "sha256": "d4aca74879fdcfd57de47942a35eeea5e9620d51551f26967db8257a43cf097b",
+    "byteLength": 1937,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/5f88424d1eda-C3-4HZ2G.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/C3-4HZ2G.js",
+    "sha256": "76ee7ef8c3a7479d0a041f82f1c1795f83101928b0e91ce344b4d63c38b76096",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/63f598f7fe82-CepCPLhx.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CepCPLhx.js",
+    "sha256": "07e841d51ed61d74ccdb89cb4825c036ab56f2001ab3e5eb2e62ef2b06576d60",
+    "byteLength": 183,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/6847c3336d4e-iYDn7aQ5.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/iYDn7aQ5.js",
+    "sha256": "d4281c970362d9d8fb5c6ddb423ceb6eb70a05ce2291fef4ea08f0849e739769",
+    "byteLength": 2818,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/757bec0cc5b4-DGvoHwBh.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/DGvoHwBh.js",
+    "sha256": "d28b99135d0dcb6fb35090cf489abf9db69b91352e97c9cb3796c8caa22c9483",
+    "byteLength": 21556,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/7a691f803406-BBkIJJFc.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BBkIJJFc.js",
+    "sha256": "29c8823a6c154782fd9d35d200d008548d1066226338012b88b995de80a4ade6",
+    "byteLength": 4809,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/7c109641cb9b-BP4ijrEk.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BP4ijrEk.js",
+    "sha256": "fc0569aaf06267e843060806c5c876fbc1169b49a1ef529a9282f7dbbda0ff5b",
+    "byteLength": 666,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/7c4a429c4e1c-CATyTLQC.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CATyTLQC.js",
+    "sha256": "3dbdf2e7cbc546158b753700ab864fc40852aec08cf271047ac04e2b2d828276",
+    "byteLength": 4809,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/7e6fc4969201-iYDn7aQ5.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/iYDn7aQ5.js",
+    "sha256": "d4281c970362d9d8fb5c6ddb423ceb6eb70a05ce2291fef4ea08f0849e739769",
+    "byteLength": 2818,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/8033f688de3a-BiYPX5p0.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/BiYPX5p0.js",
+    "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3",
+    "byteLength": 4856,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/866bfdc746ee-ClXb_lmf.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/ClXb_lmf.js",
+    "sha256": "539aad7b2722b0ac40bea86dcbf997dbcf085fa218e00e851ea278d4ab1500c9",
+    "byteLength": 12379,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/87a35b579ee0-D7yigb7R.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/D7yigb7R.js",
+    "sha256": "975bb4f5d57809a135ae36767c0d8a2fcd7d1e42e3ef9f0de6de44e984cd3f70",
+    "byteLength": 511,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/88290fc8a9be-DLxeIaAh.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DLxeIaAh.js",
+    "sha256": "957271cf0efa6a973b7719e809305a549c7e75d09f5719766ff90bbd65991ec4",
+    "byteLength": 3775,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/8919b7f2ad29-HMqQwb-O.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/HMqQwb-O.js",
+    "sha256": "090cfb2b000c3e97c2adb48f9a618b67638000f262d20778d5226d23510bc3d9",
+    "byteLength": 17266,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/9b9f3b4d8527-B_CpYZN6.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/B_CpYZN6.js",
+    "sha256": "be856f91a6e50a99bd6991dadf650d57f3a867bf36a1e47201b8c59c52ed605b",
+    "byteLength": 12799,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/a0ec32d4224d-CDx9dwK9.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/CDx9dwK9.js",
+    "sha256": "4417af9edf37401ff91581f0d1644dcb78136e47b1c588ee2be32ec17dd68e4b",
+    "byteLength": 666,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/a84a4264e68b-COW34ume.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/COW34ume.js",
+    "sha256": "bf60d8376563e96866b0b56e240456cf168621edbaab8ed606fbf3e8dd606cde",
+    "byteLength": 5719,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/a862bfa032d3-CjctkWWr.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CjctkWWr.js",
+    "sha256": "b9eced170a05e1f59e527b89ee24dd1c22a823184ef9ecb88cffb77d600bbb5a",
+    "byteLength": 18329,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/b3a8ff505c30-BUMw1Dcm.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/BUMw1Dcm.js",
+    "sha256": "515bdd450f9d4815410fd01b79846d1311bb78f56b462ce3bcbefd58620d6059",
+    "byteLength": 511,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/b3d79e362e6d-Cktgsbjy.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/Cktgsbjy.js",
+    "sha256": "43c6506f73c311e8adf5bc53c8e2e853b0c887e0fbe207d69df48640eaa30b64",
+    "byteLength": 98,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/bccfe342b15f-BB3tHhYE.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/BB3tHhYE.js",
+    "sha256": "474b6eee1cd76cf5ed8e44cd4011a0c5e468d16185a01ea1983702a9a10d7732",
+    "byteLength": 98,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/bf636530504b-COm61eod.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/COm61eod.js",
+    "sha256": "7f2be161a8e335c08f85e85278f6eb6a04a070e35ce95ec2f4d6af09de2300d3",
+    "byteLength": 104,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/c29e0eeffe0e-Bi2a5tFQ.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/Bi2a5tFQ.js",
+    "sha256": "5302dd7be9c2114a17023af693fe21259fb541b2ecdc3fa28497b618e87247d5",
+    "byteLength": 5719,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/c6357782871c-CwW1rKkl.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/CwW1rKkl.js",
+    "sha256": "15b383ce8051b2da4b0fad438ff7c5afc0d29f0863ef1bf9d48f1a49106f9db7",
+    "byteLength": 13653,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/c6f443f7464c-wgi1tQam.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/wgi1tQam.js",
+    "sha256": "acfebcf4b26f7fe9cd00dc361d1a1554fd187d05e9614c0f1eb1fa8321aa3f07",
+    "byteLength": 12799,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/c81f97177567-DTduqN5G.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DTduqN5G.js",
+    "sha256": "4c73131befa661b3cb2fadac1f6c0315cf65729fd0acc29e195eda93f2e6afe2",
+    "byteLength": 104,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/cae1a05b3c1e-CawsELnw.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/CawsELnw.js",
+    "sha256": "a55d5f004049a970f20c73fd8fe39364fe722a2f4a8494d97506295f3d39600b",
+    "byteLength": 11510,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/ce3b3e2ff64e-BaQmt-m2.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BaQmt-m2.js",
+    "sha256": "8abb473763ef20e555dc97b648ac1c59073d474b5f3691e1b3c754ece52c336a",
+    "byteLength": 1616768,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/d16ab717468c-BjeDjNeB.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/BjeDjNeB.js",
+    "sha256": "cec8f11241bfa6503e46b8b1e868da0f43cf9dea479f7b89d85c3a63c4d666f0",
+    "byteLength": 17303,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/d286822ebe2a-Bjh0rcJz.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/Bjh0rcJz.js",
+    "sha256": "3b69d44a0cc74c3aba1327b0bc90a30810ce698b49e9ab935501b8821de08cd6",
+    "byteLength": 12777,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/d33c1bda009b-CwUwSHOT.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/CwUwSHOT.js",
+    "sha256": "043fd0e1c8b0657768bc67062f084726392c78b583380361ebb630cd084292a3",
+    "byteLength": 26063,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/d95d6589acb7-C34rqucb.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/C34rqucb.js",
+    "sha256": "bd61f2fef9e8e0fb005e165752cac2aae4ef723cd767c014fc5c283487e08539",
+    "byteLength": 13059,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/ddd22fd36ff3-DEDbvXBh.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/DEDbvXBh.js",
+    "sha256": "15e7ac34f238c135c2207255b7a847a8722ef67092ea29b15fe7b139b9087b1b",
+    "byteLength": 10416,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/e14083073899-DGvoHwBh.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DGvoHwBh.js",
+    "sha256": "d28b99135d0dcb6fb35090cf489abf9db69b91352e97c9cb3796c8caa22c9483",
+    "byteLength": 21556,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/ea4c3fff8909-Dx4KqusS.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/Dx4KqusS.js",
+    "sha256": "7d2b788911da9413d82f603c693e12a67bb1642f4112d4171d8592d64d116872",
+    "byteLength": 13059,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/ed5f87a91056-CJycEb51.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CJycEb51.js",
+    "sha256": "81155378187a848a4337d6f6bfb2746c1c85c0985f8cc5f06bd71bfec5d51b41",
+    "byteLength": 12379,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/f03777d980e6-DNCGepIb.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/DNCGepIb.js",
+    "sha256": "8897ddc4019bf089963cf38985291f67d8e0ae2a947416211bb4c6755ba95698",
+    "byteLength": 666,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/f11d9f79b792-CbyvfX29.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/CbyvfX29.js",
+    "sha256": "ea73ec02e38d29d52ffa626a34b389dcc2d54e9b9dcd831e9c94cb36f960cee1",
+    "byteLength": 666,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/f6d4ec4ba4b3-DlAUqK2U.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/DlAUqK2U.js",
+    "sha256": "cb85b0f263dbe24e857338301c0627076592e9f1f1a5662929f86d2c126444aa",
+    "byteLength": 91,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/f6dab4272b73-MCZxdAC0.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/MCZxdAC0.js",
+    "sha256": "b5f71b2560d82bc1c08b3de547df54e3a79a8ca5ab6ffcd753e92160a7489ea5",
+    "byteLength": 1074,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/f92ce1d83e9a-BYDVeMT_.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/BYDVeMT_.js",
+    "sha256": "d8ca92e5376474ab1ff012ebb6be548b3e52cf0704d29f95ae921fe58a87190f",
+    "byteLength": 3415,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/fa9f321df3b0-MCZxdAC0.js",
+    "brandId": "ninjutso",
+    "url": "https://ninjaforce.ninjutso.cn/_nuxt/MCZxdAC0.js",
+    "sha256": "b5f71b2560d82bc1c08b3de547df54e3a79a8ca5ab6ffcd753e92160a7489ea5",
+    "byteLength": 1074,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/fc29e3d693b0-3AYeNCtZ.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/3AYeNCtZ.js",
+    "sha256": "767c08cae6fc0341f14ca9ee8288e6891880b4c22064615a7ba9e3cd4d3ebccb",
+    "byteLength": 17303,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "ninjutso/javascript/fd2d2a6eb1e8-DZfmsZpk.js",
+    "brandId": "ninjutso",
+    "url": "https://www.ninjaforce.co/_nuxt/DZfmsZpk.js",
+    "sha256": "8a48625dbf73b291bfb601171b5547225a4a12d6ca1d4d7477abcb14070e0214",
+    "byteLength": 7573,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "pulsar/javascript/20e8300ef87f-app.3283b4c5.js",
+    "brandId": "pulsar",
+    "url": "https://bbb.pulsar.gg/js/app.3283b4c5.js",
+    "sha256": "0e5fc535dcad91140724d928724c4e3e901ff89d1cb403baff4218917f7edfee",
+    "byteLength": 42082,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "pulsar/javascript/642108701916-chunk-vendors.a9126cc7.js",
+    "brandId": "pulsar",
+    "url": "https://bbb.pulsar.gg/js/chunk-vendors.a9126cc7.js",
+    "sha256": "2093d172529ee31f9d0b46c820cecd010d884ad3bae628b7d432676843992822",
+    "byteLength": 956228,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "scyrox/javascript/e164ee4f557c-index-DUfu8aky.js",
+    "brandId": "scyrox",
+    "url": "https://www.scyrox.net/assets/index-DUfu8aky.js",
+    "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f",
+    "byteLength": 753055,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "vgn/javascript/036e15990fb6-index-DlPRjJI1.js",
+    "brandId": "vgn",
+    "url": "https://hub.vgnlab.com/assets/index-DlPRjJI1.js",
+    "sha256": "7a98107fb9a03672596b9c445b1e19720d37ff80cf245d078e4b074260e1bf1d",
+    "byteLength": 63556,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "vgn/javascript/35df3e04fbae-index-LRMymwW9.js",
+    "brandId": "vgn",
+    "url": "https://hub.vgnlab.com/assets/index-LRMymwW9.js",
+    "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+    "byteLength": 3115240,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "vgn/javascript/6ce912bccd24-home-BEwGaFps.js",
+    "brandId": "vgn",
+    "url": "https://hub.vgnlab.com/assets/home-BEwGaFps.js",
+    "sha256": "47b3e8a4bbaedf8d67f996420e4a59d906d1e698088137b2328413bd2471410b",
+    "byteLength": 2396,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "vgn/javascript/7b90b0c0b76c-index-1eht1lcL.js",
+    "brandId": "vgn",
+    "url": "https://hub.vgnlab.com/assets/index-1eht1lcL.js",
+    "sha256": "d9de7f6be18f33bcebd45e8b63a159b90701850fa34a637497b6932ec0893e61",
+    "byteLength": 386225,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "vgn/javascript/c46aa842d437-el-switch-J02iuOyl.js",
+    "brandId": "vgn",
+    "url": "https://hub.vgnlab.com/assets/el-switch-J02iuOyl.js",
+    "sha256": "1861f3bd436841ab47c7244b70b9dee767cef82c0118499e0bb7808abcf47ded",
+    "byteLength": 1657,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "waizowl/javascript/5f20c5b4797b-chunk-vendors.7a398dc0.js",
+    "brandId": "waizowl",
+    "url": "https://uwb.waizowl.com/js/chunk-vendors.7a398dc0.js",
+    "sha256": "177e12c0e38b9c41ab7c4e5599e7bbe5436030554d41bc730bb20a0ef65826ce",
+    "byteLength": 615983,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "waizowl/javascript/890c77fde3d4-app.cf06b997.js",
+    "brandId": "waizowl",
+    "url": "https://uwb.waizowl.com/js/app.cf06b997.js",
+    "sha256": "167f706b42c61c8c766a7743fe7f972f159b947e77fa3b5dbba9a168f035ec21",
+    "byteLength": 159919,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/device-json/093f4ac56997-img.json",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/Config/WLX_HUAN/Screen/WL/img.json",
+    "sha256": "a691289d7496c2b8f35000f1cc3c522696a45a3ed865a3b6f772e801b3f30314",
+    "byteLength": 1021,
+    "kind": "config",
+    "acquisitionKind": "asset-index",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "wlmouse/device-json/37dba241e23b-env-models-NW0q84IA.json",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/json/env-models-NW0q84IA.json",
+    "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+    "byteLength": 29537,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "wlmouse/device-json/ea655b22bd7b-env-models.json",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/Config/env-models.json",
+    "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+    "byteLength": 29537,
+    "kind": "config",
+    "acquisitionKind": "device-manifest",
+    "scanStatus": "config-hashed"
+  },
+  {
+    "path": "wlmouse/javascript/009eb9c673ea-index-BJCJN0mp.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-BJCJN0mp.js",
+    "sha256": "634c213e82c649cfd028e2ba678f18ec99a5c57d4aba002881e95b11872c209e",
+    "byteLength": 401,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/315d6d364390-404-ArUQ0LBy.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/404-ArUQ0LBy.js",
+    "sha256": "8e3770b5e8982fd5668bc52452318f212b97d80c1a72aa01f81e22f0d13bede3",
+    "byteLength": 713,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/4253a673fe5d-index-C2DfnbYz.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-C2DfnbYz.js",
+    "sha256": "b042c064e013ee5f364ed2b06235a3caf5186e34c43d162de0b31abc3d5c29c9",
+    "byteLength": 106710,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/4a9ac926c33c-icon-Blzz3A7h.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/icon-Blzz3A7h.js",
+    "sha256": "f11e9a9d631a36a5c7e788aa358d6d605e783a4f9d6ac77f4eb2f31929ad0338",
+    "byteLength": 19448,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/5641e46fc396-index-BhCidSvN.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+    "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+    "byteLength": 1872171,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/6519660e07fa-403-DlnM_pJp.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/403-DlnM_pJp.js",
+    "sha256": "8db18fe588068546512293642313897fae811c52eb1a23e017f6a83144527984",
+    "byteLength": 710,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/8bad3cb68dcd-json.worker.bundle.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/monacoeditorwork/json.worker.bundle.js",
+    "sha256": "5e23f1ef2f7fd14ddc831342b5d3b2a7c13629e1d11894ee545a43047352d8d8",
+    "byteLength": 890635,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/8d4b0fdc5ca5-html.worker.bundle.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/monacoeditorwork/html.worker.bundle.js",
+    "sha256": "168e60d69711a8d4b0af45d8c96ba514a76011416b2312c04d44be074edd696f",
+    "byteLength": 1300215,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/9714d817591f-index-1Ml30T8K.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+    "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+    "byteLength": 710237,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/9db8aaf9aff3-editor.worker.bundle.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/monacoeditorwork/editor.worker.bundle.js",
+    "sha256": "67a2014308b6b5457479b1de02ed6283ccf95ea54d266b8b08dfb8b3b07ce517",
+    "byteLength": 589521,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/9e1f1b5eb2c0-ts.worker.bundle.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/monacoeditorwork/ts.worker.bundle.js",
+    "sha256": "af2e22c071ac956b8712793a455f7b8d081aa9d47a08c7bf4a0d2946ec3aede1",
+    "byteLength": 13298914,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/9ee15e3af8dd-index-B-5AwsRv.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-B-5AwsRv.js",
+    "sha256": "0660e44108a552c6931e1d340b579b942303f939987f261cc3f527760affc8eb",
+    "byteLength": 73493,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/a409e586b5db-index-CMRCx4I6.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-CMRCx4I6.js",
+    "sha256": "374150781ac07404112485ddee59d1f82c2dd4ba5b574d2a9007d4b1f88c688c",
+    "byteLength": 527,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/b096f1702f40-index-C-7SiUqE.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-C-7SiUqE.js",
+    "sha256": "9f23ea8985981bf34096220955f55de5426d25c21a1823a0fe39c20112f369a8",
+    "byteLength": 405,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/baa9786bb9f6-index-CDscLzwB.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/index-CDscLzwB.js",
+    "sha256": "d63c06f448ea7c59226af96df2ed9d9bd875208e8f645c6bb1c331995e2e9525",
+    "byteLength": 7091,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/ed954ccc8a47-500-B0YlPnJ3.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/500-B0YlPnJ3.js",
+    "sha256": "8a5d1198891fd34a72f054e9e2f498a1f091d1518c08e569a85423d6cca518fd",
+    "byteLength": 717,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  },
+  {
+    "path": "wlmouse/javascript/ff319dd204f0-ColorList-D7y1zvbm.js",
+    "brandId": "wlmouse",
+    "url": "https://gm.wlmouse.gg/static/js/ColorList-D7y1zvbm.js",
+    "sha256": "9a8b8e7bd37f535b5662def67cfa913039fad40fee96180cd70cc41da7099f49",
+    "byteLength": 2112,
+    "kind": "javascript",
+    "acquisitionKind": "web-script",
+    "scanStatus": "parsed"
+  }
+]

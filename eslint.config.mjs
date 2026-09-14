@@ -12,6 +12,15 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Downloaded vendor artifacts, isolated browser fixtures and generated bundles.
+    ".mouselab-local/**",
+    ".playwright-cli/**",
+    "output/playwright/**",
+    "dist-vps/**",
+    ".sites-runtime/**",
+    ".wrangler/**",
+    "data/upstream/raw/**",
+    "vendor/openmouse*/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="278" viewBox="0.00 0.00 690.00 266.00" role="img" aria-labelledby="contribution-flow-en-desktop-title contribution-flow-en-desktop-desc" preserveAspectRatio="xMidYMid meet">
+<title id="contribution-flow-en-desktop-title">From a device report to a public summary</title><desc id="contribution-flow-en-desktop-desc">After the user previews and consents, the server validates the submission and groups it by device-descriptor fingerprint. It saves the full report privately and immediately updates a public summary containing limited fields such as USB IDs, counts and research status. Other users query that summary. Admins can read the private report and update public fields; the full report remains private.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 249.84)">
+<title>From submission to public summary</title>
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-249.84 674.64,-249.84 674.64,15.84 -15.84,15.84" />
+
+<g id="node1" class="node">
+<title>user</title>
+<path fill="white" stroke="#dadddb" d="M175.2,-234C175.2,-234 12,-234 12,-234 6,-234 0,-228 0,-222 0,-222 0,-177.6 0,-177.6 0,-171.6 6,-165.6 12,-165.6 12,-165.6 175.2,-165.6 175.2,-165.6 181.2,-165.6 187.2,-171.6 187.2,-177.6 187.2,-177.6 187.2,-222 187.2,-222 187.2,-228 181.2,-234 175.2,-234" />
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-203.15" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Preview + consent</text>
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-183.65" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Submit report</text>
+</g>
+
+<g id="node2" class="node">
+<title>validate</title>
+<path fill="white" stroke="#dadddb" d="M420,-234C420,-234 242.4,-234 242.4,-234 236.4,-234 230.4,-228 230.4,-222 230.4,-222 230.4,-177.6 230.4,-177.6 230.4,-171.6 236.4,-165.6 242.4,-165.6 242.4,-165.6 420,-165.6 420,-165.6 426,-165.6 432,-171.6 432,-177.6 432,-177.6 432,-222 432,-222 432,-228 426,-234 420,-234" />
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-203.15" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Validate content</text>
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-183.65" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Group by fingerprint</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>user-&gt;validate</title>
+<path fill="none" stroke="#8a8c8d" d="M187.51,-199.8C198.89,-199.8 210.59,-199.8 222.17,-199.8" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="222.14,-202.08 228.64,-199.8 222.14,-197.53 222.14,-202.08" />
+</g>
+
+<g id="node3" class="node">
+<title>report</title>
+<path fill="white" stroke="#dadddb" d="M646.8,-234C646.8,-234 490.8,-234 490.8,-234 484.8,-234 478.8,-228 478.8,-222 478.8,-222 478.8,-177.6 478.8,-177.6 478.8,-171.6 484.8,-165.6 490.8,-165.6 490.8,-165.6 646.8,-165.6 646.8,-165.6 652.8,-165.6 658.8,-171.6 658.8,-177.6 658.8,-177.6 658.8,-222 658.8,-222 658.8,-228 652.8,-234 646.8,-234" />
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-203.15" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Private report</text>
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-183.65" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Full submission</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>validate-&gt;report</title>
+<path fill="none" stroke="#8a8c8d" d="M432.31,-199.8C444.96,-199.8 457.89,-199.8 470.51,-199.8" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="470.3,-202.08 476.8,-199.8 470.3,-197.53 470.3,-202.08" />
+</g>
+
+<g id="node5" class="node">
+<title>summary</title>
+<path fill="white" stroke="#dadddb" d="M420,-68.4C420,-68.4 242.4,-68.4 242.4,-68.4 236.4,-68.4 230.4,-62.4 230.4,-56.4 230.4,-56.4 230.4,-12 230.4,-12 230.4,-6 236.4,0 242.4,0 242.4,0 420,0 420,0 426,0 432,-6 432,-12 432,-12 432,-56.4 432,-56.4 432,-62.4 426,-68.4 420,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-37.55" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Public summary</text>
+<text xml:space="preserve" text-anchor="middle" x="331.2" y="-18.05" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">USB IDs, status, count</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>validate-&gt;summary</title>
+<path fill="none" stroke="#8a8c8d" d="M331.2,-165.49C331.2,-139.71 331.2,-104.24 331.2,-76.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="333.48,-76.77 331.2,-70.27 328.93,-76.77 333.48,-76.77" />
+</g>
+
+<g id="node6" class="node">
+<title>admin</title>
+<path fill="white" stroke="#dadddb" d="M646.8,-68.4C646.8,-68.4 490.8,-68.4 490.8,-68.4 484.8,-68.4 478.8,-62.4 478.8,-56.4 478.8,-56.4 478.8,-12 478.8,-12 478.8,-6 484.8,0 490.8,0 490.8,0 646.8,0 646.8,0 652.8,0 658.8,-6 658.8,-12 658.8,-12 658.8,-56.4 658.8,-56.4 658.8,-62.4 652.8,-68.4 646.8,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-37.55" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Admin review</text>
+<text xml:space="preserve" text-anchor="middle" x="568.8" y="-18.05" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Update public fields</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>report-&gt;admin</title>
+<path fill="none" stroke="#8a8c8d" d="M568.8,-165.49C568.8,-139.71 568.8,-104.24 568.8,-76.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="571.08,-76.77 568.8,-70.27 566.53,-76.77 571.08,-76.77" />
+</g>
+
+<g id="node4" class="node">
+<title>other</title>
+<path fill="white" stroke="#dadddb" d="M175.2,-68.4C175.2,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 175.2,0 175.2,0 181.2,0 187.2,-6 187.2,-12 187.2,-12 187.2,-56.4 187.2,-56.4 187.2,-62.4 181.2,-68.4 175.2,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-37.55" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Other users</text>
+<text xml:space="preserve" text-anchor="middle" x="93.6" y="-18.05" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Query summary</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>summary-&gt;other</title>
+<path fill="none" stroke="#8a8c8d" d="M222.1,-34.2C213.15,-34.2 204.13,-34.2 195.23,-34.2" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="222.08,-36.48 228.58,-34.2 222.08,-31.93 222.08,-36.48" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="195.47,-31.93 188.97,-34.2 195.47,-36.48 195.47,-31.93" />
+</g>
+
+<g id="edge5" class="edge">
+<title>admin-&gt;summary</title>
+<path fill="none" stroke="#8a8c8d" d="M478.63,-34.2C466.13,-34.2 453.18,-34.2 440.38,-34.2" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="440.45,-31.93 433.95,-34.2 440.44,-36.48 440.45,-31.93" />
+</g>
+
+<g id="node7" class="node">
+<title>immediate</title>
+<path fill="white" stroke="none" d="M453.32,-126.75C453.32,-126.75 353.07,-126.75 353.07,-126.75 349.82,-126.75 346.57,-123.5 346.57,-120.25 346.57,-120.25 346.57,-113.75 346.57,-113.75 346.57,-110.5 349.82,-107.25 353.07,-107.25 353.07,-107.25 453.32,-107.25 453.32,-107.25 456.57,-107.25 459.82,-110.5 459.82,-113.75 459.82,-113.75 459.82,-120.25 459.82,-120.25 459.82,-123.5 456.57,-126.75 453.32,-126.75" />
+<text xml:space="preserve" text-anchor="middle" x="403.2" y="-110.6" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#606563">On submission</text>
+</g>
+</g>
+</svg>

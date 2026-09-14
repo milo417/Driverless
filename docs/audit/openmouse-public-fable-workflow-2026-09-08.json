@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "kind": "public-source-claude-code-workflow-audit",
+  "date": "2026-09-08",
+  "runId": "wf_5f625916-a0f",
+  "taskId": "w9s6hvlhn",
+  "resultSubtype": "success",
+  "isError": false,
+  "durationMs": 731206,
+  "sourceCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "bytes": 3060,
+      "sha256": "8280421f091d67bddebdbebbd60b6a9e86bc6adb4c17b2467a31ea1048b173b7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/README.md"
+    },
+    {
+      "path": "package.json",
+      "bytes": 4838,
+      "sha256": "dae7259f0db9221c137db563e891510381a734fada98cc54172a589ac19362b0",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/package.json"
+    },
+    {
+      "path": "src/drivers/atk/bitmouse-protocol.test.ts",
+      "bytes": 12296,
+      "sha256": "f78dad031345accdcdc4d76c889ef36691bc3a1dc91cd79e5d1a196ccc8bd3b5",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/atk/bitmouse-protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/atk/protocol.test.ts",
+      "bytes": 10821,
+      "sha256": "bceab12b236a529ea9eb79e0d9eb757de47f1bf0be778cdbfb473553cd0562f4",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/atk/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-op1-hid.ts",
+      "bytes": 29816,
+      "sha256": "87e2d71f4a6b02d76b9da8835060f3465bc8c8961415cc08134d47c92a80fd44",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/endgame/egg-op1-hid.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-op1-protocol.test.ts",
+      "bytes": 6411,
+      "sha256": "18652223e5d6f1bac84a6396f1327821c37ee56974a3a6b7e7596062a4fa6eb2",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/endgame/egg-op1-protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-we-control.ts",
+      "bytes": 4048,
+      "sha256": "29d74965ef83db2120f4accaff4aeeea783a1dac1329f5225c391c31f791a467",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/endgame/egg-we-control.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-we-hid.ts",
+      "bytes": 22023,
+      "sha256": "0a8dc39e3abe145c79ae4977d161c80061d3c3ca686b22a2126982470e125452",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/endgame/egg-we-hid.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-we-protocol.test.ts",
+      "bytes": 4111,
+      "sha256": "9004dadcb3d4bb85ed215206a2c1199000f575568fe3aaf485668a9305283e18",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/endgame/egg-we-protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/finalmouse/protocol.test.ts",
+      "bytes": 3725,
+      "sha256": "81c4990f3817afc7fe6b6c53dd3aed01d2c66e7fc2896fa7e17fe34a9c213428",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/finalmouse/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/glorious/classic-hid.ts",
+      "bytes": 12345,
+      "sha256": "5def512867f73cf6ef620b6ee92cc901004a167a43674037f8f16bd6dcbaa6aa",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/classic-hid.ts"
+    },
+    {
+      "path": "src/drivers/glorious/classic-protocol.test.ts",
+      "bytes": 7554,
+      "sha256": "0cb3edad1a9257b0c5c8500a93a0177e4714989ad99b3fd7b76819f9d7220ff6",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/classic-protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/glorious/hid.ts",
+      "bytes": 8520,
+      "sha256": "2ea98fd19babf61a38a5867cbef76b771be1f2f0b2b97572f3de43a73d5da80e",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/hid.ts"
+    },
+    {
+      "path": "src/drivers/glorious/protocol.test.ts",
+      "bytes": 7651,
+      "sha256": "dbd6126631378d3fab32ffd3b4ff316e523282ae2cfb92824b9bf92d53daf775",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/gwolves/hid.ts",
+      "bytes": 11280,
+      "sha256": "78804b8be02e928b270e21ea113aaa45b704733e1b8fced33aead4812bac1456",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gwolves/hid.ts"
+    },
+    {
+      "path": "src/drivers/gwolves/products.ts",
+      "bytes": 4462,
+      "sha256": "ba905449e77c4ba33fa0565fd151499539c4697cde8587a2c346fcfd1d3e0fb7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gwolves/products.ts"
+    },
+    {
+      "path": "src/drivers/gwolves/protocol.test.ts",
+      "bytes": 3907,
+      "sha256": "f42ad986faec75364cbf5ab8d2f500786f00bfa4aefc05ce3e489f6a2d085afc",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gwolves/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/keychron/m6-hid.ts",
+      "bytes": 11647,
+      "sha256": "2c11dda7ccdbc787d04eb386b8d81b73eeabf4115d2aa48ce2a88246043aa0f8",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/keychron/m6-hid.ts"
+    },
+    {
+      "path": "src/drivers/keychron/nape-protocol.test.ts",
+      "bytes": 7519,
+      "sha256": "c78290073d0fd71cccc6c8e4fff8f924c562400d905f86c7ba8571e1357b3226",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/keychron/nape-protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/logitech/hidpp.ts",
+      "bytes": 142612,
+      "sha256": "b5c9baf0bf190f02ba98e3835db9d1bc4aee667bd38af5e658cc56883ab5bde2",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts"
+    },
+    {
+      "path": "src/drivers/moddo/protocol.test.ts",
+      "bytes": 4334,
+      "sha256": "754042596952aab579321f5aca4b296bed30409048fce916de3e519ab6871e5e",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/moddo/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/orbital/host-protocol.js",
+      "bytes": 39468,
+      "sha256": "b0772297fe574745fa247230c59de6c10113e774d864b234e79da7a2c697f0d0",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/orbital/host-protocol.js"
+    },
+    {
+      "path": "src/drivers/orbital/host-protocol.test.ts",
+      "bytes": 1233,
+      "sha256": "b5cf689c5c1e94c81a2932cf5b1c09c37d0817c0623b2330ccef58420843c7f3",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/orbital/host-protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/pulsar/protocol.test.ts",
+      "bytes": 3893,
+      "sha256": "53b4762cc339cd77ab14d03b3e1a58eacd0affacddab160a68a4193896ca7558",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/pulsar/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/razer/protocol.test.ts",
+      "bytes": 36524,
+      "sha256": "f53deeb09dec7e44f7891710acea5b6400f864d3ecc8e44b0130287f5412ce3b",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/razer/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/steelseries/protocol.test.ts",
+      "bytes": 4722,
+      "sha256": "cb3f034d2eca28287b6336dfc6707d06d0a8122589aca09ed7d9cbd38de03718",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/steelseries/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/teevolution/protocol.test.ts",
+      "bytes": 8703,
+      "sha256": "c6ec0d5f7f0e9dfabd68026b503ce4b2f26dd1831b143748a16f9dc80287e745",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/teevolution/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/vgn/protocol.test.ts",
+      "bytes": 3702,
+      "sha256": "753faa90068471e4e28c63dd5043085bb6309cd3756df7c2e31424493bcf7d63",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/vgn/protocol.test.ts"
+    },
+    {
+      "path": "src/drivers/zaunkoenig/protocol.test.ts",
+      "bytes": 3450,
+      "sha256": "a2f862446d4de13e0672a7a4c80bf87db0daf77f70a927ecb78819b201605585",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/zaunkoenig/protocol.test.ts"
+    },
+    {
+      "path": "src/endgame-gear/op1.ts",
+      "bytes": 15996,
+      "sha256": "ab507476d381e85bc5fefbfc46ae38caf9a60cff5998c21bc70e95eaa8257794",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/endgame-gear/op1.ts"
+    },
+    {
+      "path": "src/endgame-gear/wireless.ts",
+      "bytes": 9734,
+      "sha256": "7fee0e8768c4b2bd5cfa8d8fe5759f853c16b805684102aeedce0f5b758864d7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/endgame-gear/wireless.ts"
+    },
+    {
+      "path": "src/glorious-classic/index.ts",
+      "bytes": 12733,
+      "sha256": "aa20696221b655b8050123be73949141632e8977c9b5e696e9f4678ead55359b",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/glorious-classic/index.ts"
+    },
+    {
+      "path": "src/glorious/index.ts",
+      "bytes": 11191,
+      "sha256": "2f0cef248500bbbc02318704c38029e2e57d94356defec8826a193b35ec89163",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/glorious/index.ts"
+    },
+    {
+      "path": "src/gwolves/index.ts",
+      "bytes": 9259,
+      "sha256": "8da977c09dcc4bb5dec351a3cd945dbe711b3d9b8b0c646b72bff65c00fcb678",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/gwolves/index.ts"
+    },
+    {
+      "path": "src/keychron/index.ts",
+      "bytes": 14035,
+      "sha256": "e2bc3126c35a6595f40a6bdc721914436f2a85eb21832d2cc0ea87c38f048a82",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/keychron/index.ts"
+    },
+    {
+      "path": "src/logitech/index.ts",
+      "bytes": 9723,
+      "sha256": "fe7ce976d2330df146056d666b903fe17cf67f399396a2f7004cef31bc798442",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/logitech/index.ts"
+    },
+    {
+      "path": "src/wallhack/protocol.test.ts",
+      "bytes": 4461,
+      "sha256": "764b0cd4bc83f373ee60e1d2dcafdca64f2820954968b89faaf4130efcac94f7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/wallhack/protocol.test.ts"
+    },
+    {
+      "path": "src/wooting/protocol.test.ts",
+      "bytes": 4973,
+      "sha256": "9b2c19183f6b83b5d7f95d1aefacb1d9a69ee68060887465b6e11d07da829148",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/wooting/protocol.test.ts"
+    }
+  ],
+  "reviewers": [
+    {
+      "label": "Keychron and G-Wolves",
+      "phaseTitle": "Independent public protocol reviews",
+      "model": "claude-fable-5-1",
+      "state": "done"
+    },
+    {
+      "label": "Glorious and Endgame",
+      "phaseTitle": "Independent public protocol reviews",
+      "model": "claude-fable-5-1",
+      "state": "done"
+    },
+    {
+      "label": "Logitech coverage",
+      "phaseTitle": "Independent public protocol reviews",
+      "model": "claude-fable-5-1",
+      "state": "done"
+    },
+    {
+      "label": "Cross-check public evidence",
+      "phaseTitle": "Verify public findings",
+      "model": "claude-fable-5-1",
+      "state": "done"
+    }
+  ],
+  "privateProjectFilesSent": 0,
+  "physicalDeviceOperations": false,
+  "limitations": [
+    "Public snapshot omits several imported modules and M6/Logitech tests; this is not a whole-repository review.",
+    "The project private-code audit was blocked before launch by automatic approval review and is still pending explicit user approval.",
+    "M6 PR author hardware observations and current G-Wolves official source were independently checked outside this Workflow."
+  ],
+  "workflowScriptAdjustment": "Claude Code prepended its required export const meta header; the review body and prompts were preserved."
+}

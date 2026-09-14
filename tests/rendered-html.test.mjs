@@ -32,14 +32,16 @@ async function render(path = "/") {
   );
 }
 
-test("renders development preview metadata", async () => {
+test("renders standalone application metadata without development branding", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(
     response.headers.get("content-type") ?? "",
     /^text\/html\b/i,
   );
-  assert.match(await response.text(), developmentPreviewMeta);
+  const html = await response.text();
+  assert.doesNotMatch(html, developmentPreviewMeta);
+  assert.match(html, /<title>Driverless/);
 });
 
 test("server-renders device rows through the configured backend binding", async () => {
@@ -75,10 +77,12 @@ test("server-renders device rows through the configured backend binding", async 
   }
   const html = await response.text();
   // Assert a real HTML table cell, not only the serialized hydration payload.
-  const renderedRows = html.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/)?.[1] || "";
+  const renderedRows = [...html.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].map(match=>match[1]).join("");
   const renderedText = renderedRows.replace(/<[^>]*>/g, "");
   assert.ok(renderedText.includes(fixtureModel));
-  assert.match(renderedText, /1234:5678/);
+  const fixtureRow = renderedRows.match(/<tr\b[^>]*class="compatibility-record"[^>]*>[\s\S]*?SSR catalog fixture 8294[\s\S]*?<\/tr>/)?.[0] || '';
+  assert.match(fixtureRow.replace(/<[^>]*>/g, ''), /SSR catalog fixture 8294连接未注明/);
+  assert.doesNotMatch(fixtureRow, /1234:5678/);
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
 });
 
@@ -90,7 +94,7 @@ test("backend failure leaves a usable server-rendered device catalog shell", asy
   const response = await render("/devices");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /aria-label="公开型号目录"/);
+  assert.match(html, /aria-label="设备支持目录"/);
   assert.doesNotMatch(html, /fixture-backend-unavailable|fixture-only-origin-secret/);
 });
 
@@ -98,8 +102,9 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   const home = await render('/');
   const homeHtml = await home.text();
   assert.equal(home.status, 200);
-  assert.match(homeHtml, /href="\/app\?demo=1"/);
-  assert.match(homeHtml, /logitech-pro-x-superlight-2-se-white\.png/);
+  assert.match(homeHtml, /href="\/app"/);
+  assert.match(homeHtml, /<img[^>]+src="\/images\/devices\/logitech-pro-x-superlight-2-se-white\.png"/);
+  assert.match(homeHtml, /在网页中使用的鼠标与键盘设置工具/);
   assert.doesNotMatch(homeHtml, /role="tablist" aria-label="设置分类"/);
 
   const demo = await render('/app?demo=1');
@@ -107,10 +112,39 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   assert.equal(demo.status, 200);
   assert.match(demoHtml, /配置演示/);
   assert.match(demoHtml, /DPI/);
-  assert.match(demoHtml, /应用到演示/);
-  assert.match(demoHtml, /role="tablist"/);
+  const demoMarkup = demoHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const tabs = demoMarkup.match(/<button\b[^>]*role="tab"[^>]*>[\s\S]*?<\/button>/g) || [];
+  assert.equal(tabs.length, 6);
+  assert.match(tabs.find(tab => />性能<\/button>/.test(tab)) || '', /aria-selected="true"/);
+  const configTab = tabs.find(tab => />其他设置<\/button>/.test(tab)) || '';
+  assert.match(configTab, /aria-selected="false"/);
+  const configPanelId = configTab.match(/aria-controls="([^"]+)"/)?.[1];
+  assert.ok(configPanelId);
+  const panels = demoMarkup.match(/<div\b[^>]*role="tabpanel"[^>]*>/g) || [];
+  assert.match(panels.find(panel => panel.includes(`id="${configPanelId}"`)) || '', /\bhidden(?:="")?(?=\s|>)/);
+  // Performance saves a DPI draft; global apply lives in Other settings.
+  assert.match(demoMarkup, /<button\b[^>]*disabled=""[^>]*>保存<\/button>/);
+  assert.doesNotMatch(demoMarkup, /应用到演示/);
+  assert.doesNotMatch(demoMarkup, /data-hardware-controls="true"/);
+  assert.match(demoMarkup, /role="tablist"/);
 
-  for (const path of ['/docs', '/docs/settings', '/docs/compatibility', '/docs/privacy', '/docs/contributing', '/docs/about']) {
+  const keyboard = await render('/keyboard');
+  assert.equal(keyboard.status, 200);
+  const keyboardHtml = await keyboard.text();
+  assert.match(keyboardHtml, /<h1>键盘<\/h1>/);
+  assert.match(keyboardHtml, /VIA JSON/);
+  assert.doesNotMatch(keyboardHtml, /kw-board"/);
+
+  const keyboardDemo = await render('/keyboard?demo=1');
+  assert.equal(keyboardDemo.status, 200);
+  const keyboardDemoHtml = await keyboardDemo.text();
+  assert.match(keyboardDemoHtml, /<h1>60% 键盘<\/h1>/);
+  assert.match(keyboardDemoHtml, /role="status" aria-live="polite"[^>]*>[\s\S]*?本地演示<\/span>/);
+  assert.match(keyboardDemoHtml, /刷新后清除/);
+  assert.match(keyboardDemoHtml, /aria-label="选择键盘层"/);
+  assert.match(keyboardDemoHtml, /应用到演示/);
+
+  for (const path of ['/docs', '/docs/how-it-works', '/docs/data-and-hosting', '/docs/settings', '/docs/keyboard', '/docs/compatibility', '/docs/privacy', '/docs/contributing', '/docs/about']) {
     const page = await render(path);
     assert.equal(page.status, 200, path);
     assert.match(await page.text(), /<article\b/, path);
@@ -127,7 +161,7 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const request = new Request(input, init);
     requests.push(request);
     const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
-    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
+    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
   }};
   const response = await render('/devices?query=Finalmouse');
   assert.equal(response.status, 200);

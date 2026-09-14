@@ -1,0 +1,11 @@
+{
+  "sourceUrl": "https://chromium.googlesource.com/chromium/src/+/0c382c678b8fd1e58d390fa5713b81be9851c569/chrome/browser/ui/hid/hid_chooser_controller.cc",
+  "sha256": "eaa80be086e5ce294a66403ed72f79ba849ddbdd8d3b83e12308e12ecdcf0da9",
+  "facts": [
+    "PhysicalDeviceIdFromDeviceInfo groups chooser entries by physical_device_id.",
+    "Select asserts one selected chooser index, then returns its associated HID interfaces.",
+    "getDevices is not the same provenance and is not grouped by Driverless."
+  ],
+  "implementation": "lib/protocols/hid-feature-group.ts",
+  "hardwareAccess": false
+}

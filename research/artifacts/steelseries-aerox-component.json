@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "steelseries-aerox3-source-component",
+  "checkedAt": "2026-09-08",
+  "candidate": { "model": "SteelSeries Aerox 3", "vendorId": "0x1038", "productId": "0x1836" },
+  "parentEvidence": "research/artifacts/steelseries-round2.json",
+  "source": {
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111670/firmware-aerox_3-v1.0.22.bin",
+    "bytes": 47104,
+    "sha256": "e7497935a528db2e4df740e57fb74e760e8ccfe272965d145aaaf288f689a7b1"
+  },
+  "evidenceSpans": [{
+    "id": "aerox3-vendor-descriptor",
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111670/firmware-aerox_3-v1.0.22.bin",
+    "start": 18464,
+    "end": 18501,
+    "sha256": "36f0f8589f0873e7dc962d533f7da142a8511050a6a72991bc66e75f1249849c"
+  }],
+  "finding": "The firmware contains the previously recorded FFC0:1 unnumbered descriptor with input/output64 and feature514. This is a source-byte check, not an observed physical descriptor or new GET handler evidence.",
+  "blockers": [
+    "Complete DPI settings GET and preservation path are not established.",
+    "Polling GET AB is source-declared, but reply semantics require independent firmware control-flow validation.",
+    "No physical descriptor, response capture or readback validation exists for this case."
+  ],
+  "codecImplemented": false,
+  "runtimeEnabled": false,
+  "hardwareVerified": false
+}

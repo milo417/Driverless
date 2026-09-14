@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="389" viewBox="0.00 0.00 284.00 345.00" role="img" aria-labelledby="how-it-works-en-mobile-title how-it-works-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="how-it-works-en-mobile-title">How Driverless works</title><desc id="how-it-works-en-mobile-desc">The web control panel communicates with mouse, keyboard or receiver firmware through a device protocol adapter and browser WebHID. Centered double-headed arrows show requests and replies traveling through the same complete communication chain.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 329.04)">
+<title>Driverless communication</title>
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-329.04 267.84,-329.04 267.84,15.84 -15.84,15.84" />
+
+<g id="node1" class="node">
+<title>panel</title>
+<path fill="white" stroke="#d9dde2" d="M240,-313.2C240,-313.2 12,-313.2 12,-313.2 6,-313.2 0,-307.2 0,-301.2 0,-301.2 0,-271.2 0,-271.2 0,-265.2 6,-259.2 12,-259.2 12,-259.2 240,-259.2 240,-259.2 246,-259.2 252,-265.2 252,-271.2 252,-271.2 252,-301.2 252,-301.2 252,-307.2 246,-313.2 240,-313.2" />
+<text xml:space="preserve" text-anchor="middle" x="126" y="-279.8" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Web panel</text>
+</g>
+
+<g id="node2" class="node">
+<title>adapter</title>
+<path fill="white" stroke="#d9dde2" d="M240,-226.8C240,-226.8 12,-226.8 12,-226.8 6,-226.8 0,-220.8 0,-214.8 0,-214.8 0,-184.8 0,-184.8 0,-178.8 6,-172.8 12,-172.8 12,-172.8 240,-172.8 240,-172.8 246,-172.8 252,-178.8 252,-184.8 252,-184.8 252,-214.8 252,-214.8 252,-220.8 246,-226.8 240,-226.8" />
+<text xml:space="preserve" text-anchor="middle" x="126" y="-193.4" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Protocol adapter</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>panel:s-&gt;adapter:n</title>
+<path fill="none" stroke="#828991" d="M126,-251.36C126,-246.26 126,-239.65 126,-234.57" />
+<polygon fill="#828991" stroke="#828991" points="123.73,-251.19 126,-257.69 128.28,-251.19 123.73,-251.19" />
+<polygon fill="#828991" stroke="#828991" points="128.28,-234.81 126,-228.31 123.73,-234.81 128.28,-234.81" />
+</g>
+
+<g id="node3" class="node">
+<title>webhid</title>
+<path fill="white" stroke="#d9dde2" d="M240,-140.4C240,-140.4 12,-140.4 12,-140.4 6,-140.4 0,-134.4 0,-128.4 0,-128.4 0,-98.4 0,-98.4 0,-92.4 6,-86.4 12,-86.4 12,-86.4 240,-86.4 240,-86.4 246,-86.4 252,-92.4 252,-98.4 252,-98.4 252,-128.4 252,-128.4 252,-134.4 246,-140.4 240,-140.4" />
+<text xml:space="preserve" text-anchor="middle" x="126" y="-107" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Browser WebHID</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>adapter:s-&gt;webhid:n</title>
+<path fill="none" stroke="#828991" d="M126,-164.96C126,-159.86 126,-153.25 126,-148.17" />
+<polygon fill="#828991" stroke="#828991" points="123.73,-164.79 126,-171.29 128.28,-164.79 123.73,-164.79" />
+<polygon fill="#828991" stroke="#828991" points="128.28,-148.41 126,-141.91 123.73,-148.41 128.28,-148.41" />
+</g>
+
+<g id="node4" class="node">
+<title>device</title>
+<path fill="white" stroke="#d9dde2" d="M240,-54C240,-54 12,-54 12,-54 6,-54 0,-48 0,-42 0,-42 0,-12 0,-12 0,-6 6,0 12,0 12,0 240,0 240,0 246,0 252,-6 252,-12 252,-12 252,-42 252,-42 252,-48 246,-54 240,-54" />
+<text xml:space="preserve" text-anchor="middle" x="126" y="-20.6" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Device firmware</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>webhid:s-&gt;device:n</title>
+<path fill="none" stroke="#828991" d="M126,-78.56C126,-73.46 126,-66.85 126,-61.77" />
+<polygon fill="#828991" stroke="#828991" points="123.73,-78.39 126,-84.89 128.28,-78.39 123.73,-78.39" />
+<polygon fill="#828991" stroke="#828991" points="128.28,-62.01 126,-55.51 123.73,-62.01 128.28,-62.01" />
+</g>
+</g>
+</svg>

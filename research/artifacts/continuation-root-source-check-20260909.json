@@ -1,0 +1,580 @@
+{
+  "checkedAt": "2026-09-09T13:10:49.032961+00:00",
+  "reviewer": "Root independent raw-file hash verification",
+  "hardwareVerified": false,
+  "checks": [
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-count",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-capabilities",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-ranges",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-dpi-list",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-lod-list",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-get",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "sensor-set",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "feature-show-status",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "feature-request",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "new-apply",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "new-info",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "new-ranges",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "new-set-index",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "root-getfeature",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "root-response",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "register",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "protocol-name",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "feature-constructor",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "feature-factory",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "registration-factory",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "ui-lod-options",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "lod-english-labels",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "lod-chinese-labels",
+      "verified": true
+    },
+    {
+      "scope": "hidpp-2202",
+      "anchor": "protobuf-descriptor",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "macro dispatcher",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "directory lookup",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "delete single block and directory cleanup",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "metadata get and set",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "allocation",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "chunk write",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "chunk read",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "directory count list and capacity",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "seven buttons two modes",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "one profile persistent store",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "factory user settings",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "reply length and ready status",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "firmware GET81 returns exact six-byte fingerprint",
+      "verified": true
+    },
+    {
+      "scope": "gw056-firmware-0904",
+      "anchor": "firmware fingerprint literal little endian",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "function Ar(e,t)",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "case D.CMD_ID_INDICATOR_MODE",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "requestIndicatorMode(){",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "_={OFF:0,BATTERY:1,CUSTOM:2,TMR_DS:4}",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "const T=x.CUSTOM",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "{link:\"/dongle-led\"",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-receiver-led-source-review",
+      "anchor": "function n2(c,i,n)",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "const B=13853",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "function r(s){",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "r as i",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "import{H as S",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "const p=[S,w,_,I]",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "determineDeviceType(e){",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "requestFilters({kind:e,family:t}={})",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "{link:\"/tmr-ds\"",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "function n2(c,i,n){",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "import{k as le",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "_t(K.get())&&",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "const Os=0,X=.01",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "function kr(e,t,r,n,u){",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "let w=te(l,\"scaleMin\"",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "x.disabled=l.mode===",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "const C=2e3",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "function oe(){",
+      "verified": true
+    },
+    {
+      "scope": "finalmouse-tmr-family-source-review",
+      "anchor": "function q(e,n){",
+      "verified": true
+    }
+  ],
+  "continuationChecks": [
+    {
+      "scope": "Razer229 smart height",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "bytes": 2619272,
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "productId:229,dongleId:230,vendorId:5426",
+      "startByte": 230172,
+      "endByte": 231372,
+      "sha256": "66227a4b25cf4875cd769914a21fa8003bf220195a6adc26737068bbf3b2aace",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "calibrationInterface===i",
+      "startByte": 1906820,
+      "endByte": 1907240,
+      "sha256": "6694267f929c4207eaadc8842ff87985d833c4be97d52f1eac4eb7d84754efd0",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "SURFACE_CALIBRATION_CLASS_ID:()=>a",
+      "startByte": 932382,
+      "endByte": 933532,
+      "sha256": "e53f841a99baa58e53cb6a806c299ed2b13885b884c06d0be0e7998e8457db27",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "async getProximitySensorState(e,t)",
+      "startByte": 405576,
+      "endByte": 406416,
+      "sha256": "91ba28e67e0b211e54fbc59f286beea9ee86426acdfca0220a052e48b95314c9",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "async getProximitySensorConfiguration(e,t)",
+      "startByte": 407017,
+      "endByte": 408017,
+      "sha256": "44436f876c74a452f40cb47d5593d4a838503486d9ddeeb12413e31e9494e93b",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "async getProximitySensorLiftSetting(e,t)",
+      "startByte": 412707,
+      "endByte": 413727,
+      "sha256": "65947341e088674d6723a5ae3189e073d05980c2e6f1442e68ed902f5864a936",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "$=e=>{e.jsonData={classId:e.data[0]",
+      "startByte": 359981,
+      "endByte": 361041,
+      "sha256": "b2e26eb7d4cd5dcb0d52cf53dc7117e37f1d82a281c39228df20474ef17f5a0b",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "liftMode:e.data[2],liftHeight:e.data[3]",
+      "startByte": 362227,
+      "endByte": 362507,
+      "sha256": "817964f4359348c8c4d21a4b07cc331a41af57d353d72e4e5918e7c80e2277f6",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "lv:()=>K",
+      "startByte": 2372863,
+      "endByte": 2373183,
+      "sha256": "0121c6a18cac8a7e66d630f072404af290c9be5d41c5298b2e77eb1af8bd87bf",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "E=new Uint8Array([3,11,131])",
+      "startByte": 2373349,
+      "endByte": 2375049,
+      "sha256": "ceabaf42d967babf6a52d2c6ccbd8c8b3eb6d10b06455142243b7892b77460ce",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "const Qe=async e=>",
+      "startByte": 2523865,
+      "endByte": 2525365,
+      "sha256": "8d12b4ababdcb2af91e75dcf43634fabca83b2265b9e24e17f94d47d3ac300a5",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "8953:\"e2e93df3\"",
+      "startByte": 2566365,
+      "endByte": 2566545,
+      "sha256": "1203b44cb2cfcd36fa192d4441dc750df1b75cc6641e4620c8c12e2ecc62e9fe",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "path": ".mouselab-local/razer-web229-lift-20260909/engine.js",
+      "sha256": "184c9bedf4828696d150850ac5c75f22a7399079afb2686f5886d27917cdda33",
+      "bytes": 3421,
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "this.pixartSensorId=",
+      "startByte": 1082,
+      "endByte": 1502,
+      "sha256": "959d1d16ea31bbedfc1866ecca4eb6445b3dc8889f6c1b6eb29fe493ab0d6d80",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "async smartTracking()",
+      "startByte": 1228,
+      "endByte": 2328,
+      "sha256": "2d5bdbb0e19a19bcc30ea100a29d28dbc644d8dfce71b75fb0a44d41ca9b244b",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "async presetTracking()",
+      "startByte": 1940,
+      "endByte": 3240,
+      "sha256": "ffbfb42e356b3a93b2b5e1b7e22cc9f96434825898fca2f7766acc1fd1ec4b50",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "bytes": 5706106,
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "min:1,max:3,step:1",
+      "startByte": 5442670,
+      "endByte": 5443170,
+      "sha256": "03e2ed51cee27cefd29d4a9253cd02836f256d83891ffdeb6a8a8e034a726066",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "min:2,max:e.maxLiftOffDistance||26",
+      "startByte": 5441982,
+      "endByte": 5442482,
+      "sha256": "49b6002ca806456765745b0442705040a21e3a516c8f49dc887ae06a7af4d8f4",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "min:1,max:e.maxLandingDistance||25",
+      "startByte": 5442272,
+      "endByte": 5442772,
+      "sha256": "295069fcc4345e546ef60897ae08ad2ac0fb940c8521c6d750bc5898a03cb7b4",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "a<=E.landingDistance",
+      "startByte": 5440675,
+      "endByte": 5441175,
+      "sha256": "2e671892beeee2aa5344b4b07a702a80ee1b3206f91322757ef7be65781b9c38",
+      "verified": true
+    },
+    {
+      "scope": "Razer229 smart height",
+      "anchor": "WA=e=>async E=>",
+      "startByte": 5439266,
+      "endByte": 5439766,
+      "sha256": "0b47570fede6fda0b49939217608e5e370a35ae2a3f16e8743ca2f4f55b24da1",
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "bytes": 5654315,
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "anchor": "module 5497 protocol/work-mode transceiver selection",
+      "startByte": 1764684,
+      "endByte": 1765350,
+      "sha256": "2fa80dfad5f6deaf3eea3ac00224971e00a0a232e6c6f928063f74de6f31f88c",
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "anchor": "default 8k B3 status parser with Sn={time:qe[18]}",
+      "startByte": 1780838,
+      "endByte": 1782550,
+      "sha256": "2b30cffeee86c312b67b7f06be0dbd110e04a27f04753700a705d25529e64beb",
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "anchor": "class rn sleep GET/SET and class dr protocol dispatch",
+      "startByte": 1854364,
+      "endByte": 1856000,
+      "sha256": "83225896c3bda4953a5fa2a6ac429633cf7144fb9a458f32d1e986cc3f687fed",
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/6ab5554f6985.json",
+      "sha256": "6ab5554f698553654078f8560a99cac183708d7936aa80eee1945c006420bf91",
+      "bytes": 1413,
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+      "sha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0",
+      "bytes": 2450,
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "path": "/private/tmp/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/keychron/index.ts",
+      "sha256": "e2bc3126c35a6595f40a6bdc721914436f2a85eb21832d2cc0ea87c38f048a82",
+      "bytes": 14035,
+      "verified": true
+    },
+    {
+      "scope": "Keychron M6 sleep",
+      "anchor": "KEYCHRON_M6 identity and report ID constants",
+      "startByte": 303,
+      "endByte": 973,
+      "sha256": "6ed410d5b59d5efe3af8248e50717f2b7a16618aa9a2f4a4cf96320ef78b02e9",
+      "verified": true
+    },
+    {
+      "scope": "XM2 8k v2 LOD",
+      "path": ".mouselab-local/official-web-full-20260909/native/Endgame_Gear_XM2_8k_v2_Configuration_Tool_v1.07.zip",
+      "sha256": "2d15d5861abc9d67d8383ee57055765ff1925eb9121faca063feb4e6f9ca2320",
+      "bytes": 822211,
+      "verified": true
+    },
+    {
+      "scope": "XM2 8k v2 LOD",
+      "path": ".mouselab-local/work-review/final/Driverless/.mouselab-local/pipelines/eloshapes-20260907/native/extracted/endgame-xm2-8k-v2-v1.07.zip/Endgame Gear XM2 8k v2 Configuration Tool v1.07.exe",
+      "sha256": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195",
+      "bytes": 1836032,
+      "verified": true
+    }
+  ],
+  "continuationVerifiedAt": "2026-09-09T13:35:50.050159+00:00"
+}

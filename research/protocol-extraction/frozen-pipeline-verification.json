@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "verifier": "scripts/research/verify-frozen-pipeline.mjs",
+  "run": ".mouselab-local/pipelines/eloshapes-20260907",
+  "pipelineId": "eloshapes-20260907",
+  "scope": "Historical acquisition snapshot only. No network, extraction, HID access or modification of the frozen run. This does not replace driver-pipeline --check.",
+  "frozenSnapshotInternallyConsistent": true,
+  "frozenFiles": [
+    {
+      "path": "pipeline.json",
+      "sha256": "1d22e27e9c991c87711a2a3be785fc30b676535f4cf6115383346f7cd30176f8",
+      "bytes": 1820
+    },
+    {
+      "path": "discovery/catalog.json",
+      "sha256": "30a43378b295bf686c3946ae5d3194be5463c7fbed80b903edff04796f170192",
+      "bytes": 9927427
+    },
+    {
+      "path": "discovery/manifest.json",
+      "sha256": "3d9f7c6187c344c3c14ee911a39f50b28802bda163f45a4d7520dd7acb6a322d",
+      "bytes": 16044
+    },
+    {
+      "path": "web/manifest.json",
+      "sha256": "244404ff25c46cae05270a2f841d622f89b4ed2ee31b36e82f50a4ca4acc8143",
+      "bytes": 960854
+    },
+    {
+      "path": "native/manifest.json",
+      "sha256": "b3b88580c46b4862095df86d2545cf1b546ac9240ea535e7534518b0ef38cce4",
+      "bytes": 164201
+    },
+    {
+      "path": "analysis/vendor-device-facts.json",
+      "sha256": "5299614ee2630efa456c0934780999234d4d578b931a069e819ae598e7ce43d8",
+      "bytes": 559775
+    },
+    {
+      "path": "runtime-baseline.json",
+      "sha256": "ad0be5fe63b32acb6f8026633b0e96a1d6e35ca95d633351d4ed5def616eb695",
+      "bytes": 14600
+    },
+    {
+      "path": "project:research/artifacts/brand-driver-sources.json",
+      "sha256": "a62476ba5bede07b5c939548cc5071f4d389248ea089932e9eab631a3f6abb5d",
+      "bytes": 44697
+    },
+    {
+      "path": "pipeline-summary.json",
+      "sha256": "33d01dc82a058bd41bf59a399795be598e2882dadcef80d1a272b4dfbfa914d3",
+      "bytes": 6127
+    },
+    {
+      "path": "brand-queue.json",
+      "sha256": "4612eef5eaa8d7d5e0a7327cb0c99322b16f9e524004858fda79ddbff33e5fa5",
+      "bytes": 594739
+    },
+    {
+      "path": "model-queue.json",
+      "sha256": "61b1926f9398d02dc5b94fa808187bbb2d20300ccd699ed38e54a23bae405cdc",
+      "bytes": 11733967
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "9ab0df6aea638983f6cf969a2f6203f581812f03ad58f1093c857254780f0a5c",
+      "bytes": 12420
+    }
+  ],
+  "inputCount": 8,
+  "artifactEntries": 1089,
+  "verifiedArtifacts": 693,
+  "stageArtifacts": [
+    {
+      "stage": "discovery",
+      "entries": 20,
+      "verifiedDownloadedOrGenerated": 20
+    },
+    {
+      "stage": "web",
+      "entries": 960,
+      "verifiedDownloadedOrGenerated": 566
+    },
+    {
+      "stage": "native",
+      "entries": 109,
+      "verifiedDownloadedOrGenerated": 107
+    }
+  ],
+  "reconstructedOutputs": [
+    "pipeline-summary.json",
+    "brand-queue.json",
+    "model-queue.json"
+  ],
+  "markdownVerification": "REPORT.md SHA-256 is recorded and checked against this report on subsequent --check runs; its content is not independently regenerated.",
+  "historicalCounts": {
+    "discoveryRecords": 1671,
+    "discoveryPrimaryBrandNames": 190,
+    "discoveryBrandNames": 193,
+    "brandNamesWithAcquiredDriverArtifacts": 27,
+    "brandNamesWithInvestigatedRoutes": 27,
+    "brandNamesAwaitingOfficialSearch": 161,
+    "downloadedFiles": 606,
+    "uniqueFileHashes": 564,
+    "downloadedBytes": 1997256283,
+    "uniqueBytes": 1962658258,
+    "driverPayloadFiles": 532,
+    "webPayloadFiles": 514,
+    "desktopPackages": 18,
+    "failedDownloads": 395,
+    "deferredDownloads": 1,
+    "vendorDeviceDeclarations": 314,
+    "hardwareVerifications": 0,
+    "newlyEnabledAdapters": 0
+  },
+  "runtimeComparison": "Current files are compared to the frozen acquisition state, including its already-recorded concurrent differences. expectedChanges describes observed drift, not reviewed or approved replacement hashes.",
+  "runtimeBaselineFileCount": 141,
+  "historicalRecordedConcurrentDifferences": 3,
+  "currentRuntimeMatchesFrozenState": false,
+  "expectedChanges": [
+    {
+      "path": "lib/catalog-view.ts",
+      "baselineHash": "b5e998aad03d7d8044ccee3d979477c97d07339691c3adf53d1e7ec036472bc6",
+      "recordedHash": "b5e998aad03d7d8044ccee3d979477c97d07339691c3adf53d1e7ec036472bc6",
+      "currentHash": "d0c78f7858ed5080044357670ca8ee6c9fe359c014be7c95cf10ca5f98042ca7"
+    },
+    {
+      "path": "lib/mouse-config.ts",
+      "baselineHash": "a126e17ecafed26063ed6a31252ab935cc4bf43de08dbbad52bdb1741a3008fd",
+      "recordedHash": "a126e17ecafed26063ed6a31252ab935cc4bf43de08dbbad52bdb1741a3008fd",
+      "currentHash": "13ddbc2c0f5901f672119ef38560f63c1b1f0b8b219497f1edcc01ac607cee7d"
+    },
+    {
+      "path": "lib/protocols/README.md",
+      "baselineHash": "8a5541ae70f9e57412a5e0e7e166bebf057206ecfa1a4ebe62c6882db3e60ccf",
+      "recordedHash": "8a5541ae70f9e57412a5e0e7e166bebf057206ecfa1a4ebe62c6882db3e60ccf",
+      "currentHash": "cbea1e446a40edcd6772fd52e740722586e1c2a42d11e1d0b6b9fc1e8a5cf6d0"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "baselineHash": "70fb6d5547acc5c991c2a3e9f8e53b51ad38fe3d1218b9ed97916a29bec7966d",
+      "recordedHash": "70fb6d5547acc5c991c2a3e9f8e53b51ad38fe3d1218b9ed97916a29bec7966d",
+      "currentHash": "57f7da3e7854d6febfce383dd9bb8b1d7285c8ca0fd39f3f4d4009319cfc826a"
+    },
+    {
+      "path": "lib/protocols/compx-codec.ts",
+      "baselineHash": "db99017f8dc2c708add27676f80d0215dfc20b53be0fd4a0cfcd555de6778bc9",
+      "recordedHash": "db99017f8dc2c708add27676f80d0215dfc20b53be0fd4a0cfcd555de6778bc9",
+      "currentHash": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6"
+    },
+    {
+      "path": "lib/protocols/compx-session.ts",
+      "baselineHash": "41aafc21e74fd578745501a4064cd3bb60eac284225779fb8e9f95740c1aa650",
+      "recordedHash": "41aafc21e74fd578745501a4064cd3bb60eac284225779fb8e9f95740c1aa650",
+      "currentHash": "04393c02efe6e582ce09caa3457384027badd32a89c83406b4307c51b33d3ad7"
+    },
+    {
+      "path": "lib/protocols/hidpp-codec.ts",
+      "baselineHash": "06f7836fdceb2c66ca256a41c82b6926c136e11ed56d1b4a2ec60ef1ba4479c8",
+      "recordedHash": "06f7836fdceb2c66ca256a41c82b6926c136e11ed56d1b4a2ec60ef1ba4479c8",
+      "currentHash": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "baselineHash": "a6ee9c2d852c252908c935911c9d6e5e10066c609d1dac0aa0748afc9840d1fa",
+      "recordedHash": "a6ee9c2d852c252908c935911c9d6e5e10066c609d1dac0aa0748afc9840d1fa",
+      "currentHash": "786321892eed8b39823a5d5f929b8763d0f50a9d470122d1854228f4007db06c"
+    },
+    {
+      "path": "lib/protocols/runtime.ts",
+      "baselineHash": "5dec14b238f382975c4a9732d6be8e4f3e94eb69ff0d84ba24aed22f134c96ef",
+      "recordedHash": "5dec14b238f382975c4a9732d6be8e4f3e94eb69ff0d84ba24aed22f134c96ef",
+      "currentHash": "cdf718b9e061ee9205277945832757dcd8193cb36a1a2f7c537d74bd1695dd4d"
+    },
+    {
+      "path": "components/compatibility-catalog.tsx",
+      "baselineHash": "1254637fe5f09b26d9f73d938f92cf824b6955cf29b56f73e7c00fa9ee5a7c8c",
+      "recordedHash": "1254637fe5f09b26d9f73d938f92cf824b6955cf29b56f73e7c00fa9ee5a7c8c",
+      "currentHash": "025140def719666892a751923ebb552b21ee9614c13449697413c552fa6e6293"
+    },
+    {
+      "path": "components/device-panel.tsx",
+      "baselineHash": "b90db68df6e6df1857760df33ba904f94ab8bd87952fb418db71edd914990568",
+      "recordedHash": "b90db68df6e6df1857760df33ba904f94ab8bd87952fb418db71edd914990568",
+      "currentHash": "4fc64abc99513a328a217393047522a2aca3f10288e58bda170bdf1f4ca016a5"
+    },
+    {
+      "path": "components/hardware-session.css",
+      "baselineHash": "54cee6e11b76e801131a99422a0816d0a5a91cd0f3bf1e9c44c5b40715b538bf",
+      "recordedHash": "54cee6e11b76e801131a99422a0816d0a5a91cd0f3bf1e9c44c5b40715b538bf",
+      "currentHash": "f6c545d607868d31d2165ba24bf3a95d3a133a5391b443b87a0523823a428dda"
+    },
+    {
+      "path": "components/hardware-session.tsx",
+      "baselineHash": "24dbd86d587334aec0a4d468339928f9a037dc1fd9c82d1c1d674133bf9bdfdf",
+      "recordedHash": "24dbd86d587334aec0a4d468339928f9a037dc1fd9c82d1c1d674133bf9bdfdf",
+      "currentHash": "0811d0d9a6468304f8e77d67bcedb2b60ca451cb9252559fafa4e8b8648c730a"
+    },
+    {
+      "path": "components/site/documentation.tsx",
+      "baselineHash": "c48665f4d4553e71ba36d646574524c9291437e5f3901ef4986ab0a62b4dc265",
+      "recordedHash": "c48665f4d4553e71ba36d646574524c9291437e5f3901ef4986ab0a62b4dc265",
+      "currentHash": "f35dd9453f8223bb21be7beb582ae8b746ed0ae7a575f8c2acb7422bbc90e445"
+    },
+    {
+      "path": "components/site/landing.tsx",
+      "baselineHash": "b3840a46db64f6ba82735ad3407d0291d2c681b3ae38c44f87eb519aff368745",
+      "recordedHash": "b3840a46db64f6ba82735ad3407d0291d2c681b3ae38c44f87eb519aff368745",
+      "currentHash": "6556028c60a5a4f015c9a56eb9664d48e267e4c6fc045350a99183453840b8c7"
+    },
+    {
+      "path": "app/globals.css",
+      "baselineHash": "5a864fc74cfc48ec5bea3f8b2c8ca50cba7ea71ca6aef20505e0ab3edf43c524",
+      "recordedHash": "5a864fc74cfc48ec5bea3f8b2c8ca50cba7ea71ca6aef20505e0ab3edf43c524",
+      "currentHash": "bdfefce78b7ef91a2ab214b6f2ebf4cc3c7e6a4d5aa5b0e75beed80eff842684"
+    },
+    {
+      "path": "server/api.mjs",
+      "baselineHash": "066ff7a65c0efaada8d82ff42bfc2552d086b0d015cad8ad7e2221d056ee4bca",
+      "recordedHash": "066ff7a65c0efaada8d82ff42bfc2552d086b0d015cad8ad7e2221d056ee4bca",
+      "currentHash": "d29cf79697de57583134634b3cb2c8ae589274ea95f5aaa69fdefa06995d5e77"
+    },
+    {
+      "path": "server/postgres.test.mjs",
+      "baselineHash": "1c9a01f3a47ac3febe05e91437750ed56720d98d0ab6e57cc062eb6c56977574",
+      "recordedHash": "1c9a01f3a47ac3febe05e91437750ed56720d98d0ab6e57cc062eb6c56977574",
+      "currentHash": "79fb4ca181eec4790710141a6d6b40b4e4fa7b44a53374f2185d1e7478b67089"
+    },
+    {
+      "path": "server/support.test.mjs",
+      "baselineHash": "ab2813e242b41d23da1a646c3e233b9c1cffa109a3d222364282b986c5461eb6",
+      "recordedHash": "ab2813e242b41d23da1a646c3e233b9c1cffa109a3d222364282b986c5461eb6",
+      "currentHash": "82bf991e8beb21739c7d1585e61cce3a597f57bf81ed120a64c02cd5ce99a62e"
+    },
+    {
+      "path": "server/vps.mjs",
+      "baselineHash": "18540707839631c10c92cc844382ed1e8a151de5e1a0e119f3a62e5f7459ebb0",
+      "recordedHash": "18540707839631c10c92cc844382ed1e8a151de5e1a0e119f3a62e5f7459ebb0",
+      "currentHash": "404f8b0c7a516327c91ee3f5952270c4c722ee1a73cc41dd3c750a203e837392"
+    },
+    {
+      "path": "server/vps.test.mjs",
+      "baselineHash": "54927c253ff33d7773d9b0d5dc5cc186fecf7e907bc944d0f2708fef455adb35",
+      "recordedHash": "54927c253ff33d7773d9b0d5dc5cc186fecf7e907bc944d0f2708fef455adb35",
+      "currentHash": "f1e92066ede7b537ea95224b039df4b1c535e1fb962a4a189a01efe14613890b"
+    }
+  ],
+  "currentRuntimeHashesApproved": false,
+  "limitations": [
+    "Snapshot hashes establish internal consistency, not independent authenticity of the original acquisition.",
+    "Only paths present in the original runtime baseline are compared; newly added runtime files are not covered.",
+    "Historical hardware and adapter counts belong to the acquisition snapshot, not the current application."
+  ]
+}

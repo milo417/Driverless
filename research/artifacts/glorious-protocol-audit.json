@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "vendor": "Glorious",
+  "researchedAt": "2026-09-07",
+  "scope": "Pairing Utility 3.0.0.7; static IL follow-up to endgame-glorious.json",
+  "hardwareVerified": false,
+  "runtimeAdapterAdded": false,
+  "runtimePairingEnabled": false,
+  "method": "Hash-gated dnfile/dncil metadata and IL parsing only; no assembly loading, vendor decryption calls, executables or HID commands run. Invalid unreachable entry tokens are excluded from interpretation.",
+  "sourcePage": "https://www.gloriousgaming.com/pages/software",
+  "sources": [
+    {
+      "file": "GloriousPairingUtility.exe",
+      "bytes": 3585008,
+      "sha256": "8272c0aea7a5f35bbb0cc64f964646bd72cb1ffd4571f3744e6526df4c747388",
+      "redistributed": false
+    },
+    {
+      "file": "Config.ini",
+      "bytes": 1685,
+      "sha256": "2559042a556cea7dc586ba847e6111b135610ec02063fd07872e4371fc6de91e",
+      "redistributed": false
+    }
+  ],
+  "offsetConvention": "Method-relative offsets include the 12-byte IL header. fileOffset = method file offset + method-relative offset. Native command offsets include the report ID; no hardware descriptor has validated the expected WebHID translation.",
+  "methods": [
+    {
+      "token": "0x600001e",
+      "name": "GetRFAddress",
+      "rva": "0x3be8",
+      "fileOffset": "0x1fe8",
+      "bodySha256": "31c95e7465d6b3a18848c6579cc3793accb13ccacdb9f1193d872f55599daf52",
+      "evidenceSpans": [
+        {
+          "id": "rf-query-packet",
+          "start": "0x5c",
+          "endExclusive": "0x6e",
+          "fileOffset": "0x2044",
+          "sha256": "b222bf72c6aedec521bae713195393b698bcdf93e3371e183281229e776e35eb"
+        },
+        {
+          "id": "rf-query-mode",
+          "start": "0x81",
+          "endExclusive": "0x8b",
+          "fileOffset": "0x2069",
+          "sha256": "75868d65bb73db8bf2d0b9bc785cd8c8ee5b41c015ae509652cb15c0f7b63454"
+        },
+        {
+          "id": "rf-caller-status-a1-or-a0",
+          "start": "0x8b",
+          "endExclusive": "0xa5",
+          "fileOffset": "0x2073",
+          "sha256": "dd3510e033877c7591ecfe2e9f8871ce8d673683f5c3d737a9b9d995412bc1bd"
+        }
+      ]
+    },
+    {
+      "token": "0x6000021",
+      "name": "AOk9FfXF0",
+      "rva": "0x40ac",
+      "fileOffset": "0x24ac",
+      "bodySha256": "7876e651292357536cb5b8486d843aa41ecd4905d22dfdc8e267e9c6eaf72c9d",
+      "evidenceSpans": [
+        {
+          "id": "scan-model-indices",
+          "start": "0x1a",
+          "endExclusive": "0x34",
+          "fileOffset": "0x24c6",
+          "sha256": "a3ecce536ce512bbaae1db202e83cc8f76260adef6c8baa94ee994c2293952a8"
+        },
+        {
+          "id": "copy-rf-packet",
+          "start": "0xd0",
+          "endExclusive": "0xdf",
+          "fileOffset": "0x257c",
+          "sha256": "9b3ebfc9597f1b50316802f19838f8cecfd2f03d6386da1f8e45ec20c19f69dd"
+        },
+        {
+          "id": "copy-rf-address",
+          "start": "0x116",
+          "endExclusive": "0x142",
+          "fileOffset": "0x25c2",
+          "sha256": "4a72f6178f0ad7063780d73c16d5a1c665e55af0d835254c014b1f79fd4d0151"
+        },
+        {
+          "id": "copy-rf-status",
+          "start": "0x15a",
+          "endExclusive": "0x171",
+          "fileOffset": "0x2606",
+          "sha256": "d15e60ab9628917b4894a51780986a24a0b8e88a1778d1c1ecf4231ae8102374"
+        },
+        {
+          "id": "golden-pid-2037",
+          "start": "0x251",
+          "endExclusive": "0x266",
+          "fileOffset": "0x26fd",
+          "sha256": "d6817a83a0143c5c5d48906ae4d7454050d062f68f6a77dd8e6d125b9f31460a"
+        },
+        {
+          "id": "golden-identity-command",
+          "start": "0x2d3",
+          "endExclusive": "0x2ec",
+          "fileOffset": "0x277f",
+          "sha256": "dd12d4c5f7894519db47947eac9c12c7f65f88c42c279baa67b011a0c98e5559"
+        },
+        {
+          "id": "reenumeration-timeout",
+          "start": "0x4c6",
+          "endExclusive": "0x4d8",
+          "fileOffset": "0x2972",
+          "sha256": "e8ba3fca8249c64f4c351d83a7f4a41830fe84279a6e6fe3cd3dd036f5cb4b2b"
+        },
+        {
+          "id": "scan-start",
+          "start": "0x666",
+          "endExclusive": "0x694",
+          "fileOffset": "0x2b12",
+          "sha256": "43a602cd40109a71291759922986064fe6a34394295dda78f156d6e2d69949f2"
+        },
+        {
+          "id": "scan-timer",
+          "start": "0x694",
+          "endExclusive": "0x6bb",
+          "fileOffset": "0x2b40",
+          "sha256": "6aea9cb795fc4c117994558b4539042002902f6bc22c603bd9de0a77ba836005"
+        }
+      ]
+    },
+    {
+      "token": "0x6000023",
+      "name": "QPbrQoOnL",
+      "rva": "0x4844",
+      "fileOffset": "0x2c44",
+      "bodySha256": "a6e89c506bce4a89d4b495f71d9549d892aea55049ffb62506263a7f7e7e562e",
+      "evidenceSpans": [
+        {
+          "id": "scan-state-2",
+          "start": "0x17c",
+          "endExclusive": "0x183",
+          "fileOffset": "0x2dc0",
+          "sha256": "f7e36b9882f410f24709fec3395ab2aa8ece6e84d176b26d4ccadd64a8c20a51"
+        },
+        {
+          "id": "scan-success-reset",
+          "start": "0x1aa",
+          "endExclusive": "0x1b8",
+          "fileOffset": "0x2dee",
+          "sha256": "e23b5d7a2b59041eb7bb8737fbba29a29d5991826083ada0afcc1fb3f538db38"
+        },
+        {
+          "id": "scan-success-ui",
+          "start": "0x222",
+          "endExclusive": "0x22a",
+          "fileOffset": "0x2e66",
+          "sha256": "02221761a68c9de9e07b2ae933cad966fc2008e915e01ea5ba1a00d3c127afe6"
+        },
+        {
+          "id": "scan-state-3",
+          "start": "0x236",
+          "endExclusive": "0x23d",
+          "fileOffset": "0x2e7a",
+          "sha256": "cc32e8b03e93b2922e39dd6da87713421cb2847030c7e17a92de643e0ccd1568"
+        },
+        {
+          "id": "scan-failure-reset",
+          "start": "0x270",
+          "endExclusive": "0x27e",
+          "fileOffset": "0x2eb4",
+          "sha256": "e23b5d7a2b59041eb7bb8737fbba29a29d5991826083ada0afcc1fb3f538db38"
+        },
+        {
+          "id": "scan-countdown",
+          "start": "0x285",
+          "endExclusive": "0x29f",
+          "fileOffset": "0x2ec9",
+          "sha256": "399cdbd325c1ddaf81ee173631dae2b7cc1ba65f7eef984af240959396db673c"
+        },
+        {
+          "id": "scan-timeout-reset",
+          "start": "0x2d2",
+          "endExclusive": "0x2e0",
+          "fileOffset": "0x2f16",
+          "sha256": "e23b5d7a2b59041eb7bb8737fbba29a29d5991826083ada0afcc1fb3f538db38"
+        }
+      ]
+    },
+    {
+      "token": "0x6000026",
+      "name": "SetPairStatus",
+      "rva": "0x4dc0",
+      "fileOffset": "0x31c0",
+      "bodySha256": "671f95252593c1123ec8dbfd4f9a642e2aa3f6f71dcea85e8711fcae98e7f129",
+      "evidenceSpans": [
+        {
+          "id": "set-state-packet",
+          "start": "0x32",
+          "endExclusive": "0x49",
+          "fileOffset": "0x31f2",
+          "sha256": "913a3d60c7af8de7392502e1d65893f74b54fbea7c38cd0a22348e1540ee1c65"
+        },
+        {
+          "id": "set-state-send-only",
+          "start": "0x5c",
+          "endExclusive": "0x66",
+          "fileOffset": "0x321c",
+          "sha256": "d25829168492b0d33950318c0f2aed46def1eb1d6feb3ebbb679f50e3375da6f"
+        }
+      ]
+    },
+    {
+      "token": "0x6000027",
+      "name": "GetPairStatus",
+      "rva": "0x4e28",
+      "fileOffset": "0x3228",
+      "bodySha256": "b28c62562fe1d1da4353be32d670fe50f8a9c0176e04b35d85111c043baa3148",
+      "evidenceSpans": [
+        {
+          "id": "get-state-packet",
+          "start": "0x32",
+          "endExclusive": "0x48",
+          "fileOffset": "0x325a",
+          "sha256": "6b385dc8a892e407480994b0f593b1ea46ebe8a4e1dcce0249610f80b3561a13"
+        },
+        {
+          "id": "get-state-ignores-transport-result",
+          "start": "0x5b",
+          "endExclusive": "0x69",
+          "fileOffset": "0x3283",
+          "sha256": "2703573afd822b371877d968701255c75a1b2228fe9bba2f2c1f01c75273f6a5"
+        }
+      ]
+    },
+    {
+      "token": "0x60000cb",
+      "name": "jeuxZyOrRk",
+      "rva": "0x92a8",
+      "fileOffset": "0x76a8",
+      "bodySha256": "d6af77b13b23bfb0f67dd8ddea67112b64b74eb2e1678478dae898a9935a6cba",
+      "evidenceSpans": [
+        {
+          "id": "transport-arguments",
+          "start": "0x1a",
+          "endExclusive": "0x43",
+          "fileOffset": "0x76c2",
+          "sha256": "973aed8298e3651b875d965355cf08545ee933c69a84f2d5b36e8e1f1706891a"
+        },
+        {
+          "id": "feature-route",
+          "start": "0x4e",
+          "endExclusive": "0x63",
+          "fileOffset": "0x76f6",
+          "sha256": "14c3d076533f43e986dff8d94b8599a1a0f654c826e1094f12270f040e94a3b1"
+        },
+        {
+          "id": "feature-call",
+          "start": "0x7d",
+          "endExclusive": "0x89",
+          "fileOffset": "0x7725",
+          "sha256": "497ecafaedbb096e7820de935bda80cd79f8b9fa39ef0d4a25f64ee9f25accbf"
+        }
+      ]
+    },
+    {
+      "token": "0x60000ce",
+      "name": "Uwhx2gTxgY",
+      "rva": "0x94f8",
+      "fileOffset": "0x78f8",
+      "bodySha256": "c31216a11fd911f9b567d4a586e58b67176f3c4ae9cac41dbabf99c737dcbc74",
+      "evidenceSpans": [
+        {
+          "id": "optional-checksum",
+          "start": "0x29",
+          "endExclusive": "0x5c",
+          "fileOffset": "0x7921",
+          "sha256": "b6f4343d87a0ced50b91d8018f7123640ce84108ceb4e6f2429b621d87d251de"
+        },
+        {
+          "id": "mode1-send",
+          "start": "0x63",
+          "endExclusive": "0x83",
+          "fileOffset": "0x795b",
+          "sha256": "04525f8ac02c860157f9316855a72c33fd0ec6f9f050c59081679dab4ba1acb9"
+        },
+        {
+          "id": "mode2-receive",
+          "start": "0x83",
+          "endExclusive": "0xa3",
+          "fileOffset": "0x797b",
+          "sha256": "cfc5e2ec6d4cbc85dd9808f689fed44cf5446e87f211c5a0ae2eb22e7ed6d663"
+        },
+        {
+          "id": "mode3-query",
+          "start": "0xa3",
+          "endExclusive": "0xc4",
+          "fileOffset": "0x799b",
+          "sha256": "e6ff0c56155865026a33431b72990275020d99c4478e803648521ab699336b79"
+        },
+        {
+          "id": "transport-status",
+          "start": "0xc4",
+          "endExclusive": "0xfe",
+          "fileOffset": "0x79bc",
+          "sha256": "665d3e75964a6fdbb68a7184a3eeacfff2b2fc1968cd5f1bdeeb50df94b3c117"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rf-status",
+      "evidence": [
+        "rf-query-packet",
+        "rf-query-mode",
+        "rf-caller-status-a1-or-a0"
+      ],
+      "nativeRequestFields": {
+        "4": 4,
+        "6": 138
+      },
+      "responseNativeOffsets": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "interpretation": "GetRFAddress uses mode 3, one call with 200 ms between SetFeature/GetFeature, disables checksum, ignores the transport result and independently accepts status A1 or A0 at native byte 1. A0 acceptance is a caller-specific behavior, not a universal success definition."
+    },
+    {
+      "id": "scan-set",
+      "evidence": [
+        "set-state-packet",
+        "set-state-send-only",
+        "mode1-send"
+      ],
+      "nativeRequestFields": {
+        "3": 1,
+        "4": 1,
+        "6": 12
+      },
+      "stateArgumentNativeOffset": 7,
+      "interpretation": "SetPairStatus uses mode 1 (SetFeature only). Its 200 ms argument is not used by this send-only branch. The wrapper returns its default false value after sending; the scan caller discards it. No acknowledgment or state readback is established by this setter."
+    },
+    {
+      "id": "scan-read",
+      "evidence": [
+        "get-state-packet",
+        "get-state-ignores-transport-result",
+        "transport-status"
+      ],
+      "nativeRequestFields": {
+        "3": 1,
+        "4": 0,
+        "6": 140
+      },
+      "responseNativeOffset": 7,
+      "interpretation": "GetPairStatus uses mode 3, but discards the transport success boolean and returns native byte 7. A non-A1 response can therefore still supply state 2 to the UI success path. Future adapters must validate status, command identity and fresh response before interpreting the state; this audit does not prove a hardware exploit."
+    },
+    {
+      "id": "scan-sequence",
+      "evidence": [
+        "scan-start",
+        "scan-timer",
+        "scan-state-2",
+        "scan-success-reset",
+        "scan-success-ui",
+        "scan-state-3",
+        "scan-failure-reset",
+        "scan-countdown",
+        "scan-timeout-reset"
+      ],
+      "interpretation": "Set state 0; sleep 500 ms; set state 1; start a 500 ms timer with countdown 30. State 2 resets state 0 then invokes ShowScanPairSuccessUI. State 3 resets state 0 on the failure branch. Each tick decrements the countdown; nonpositive countdown stops and resets state 0. This is a nominal 30-tick limit, not an exact 15-second wall-clock guarantee because work on each tick also takes time."
+    },
+    {
+      "id": "copy-binding",
+      "evidence": [
+        "copy-rf-packet",
+        "copy-rf-address",
+        "copy-rf-status",
+        "golden-pid-2037",
+        "golden-identity-command",
+        "reenumeration-timeout"
+      ],
+      "nativeRequestFields": {
+        "4": 4,
+        "6": 10
+      },
+      "addressNativeOffsets": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "interpretation": "Copies the RF address into the receiver and checks A1 in the caller. Golden receiver PID 2037 additionally sends command 0B with target 1 and six data bytes, changes identity and waits for re-enumeration up to 10000 ms. This changes pairing and USB identity; no runtime exposure is added."
+    },
+    {
+      "id": "transport-semantics",
+      "evidence": [
+        "transport-arguments",
+        "feature-route",
+        "feature-call",
+        "optional-checksum",
+        "mode1-send",
+        "mode2-receive",
+        "mode3-query",
+        "transport-status"
+      ],
+      "interpretation": "The observed callers pass the same string-decryption argument 1194 used by the Feature branch. Mode 1 sends; mode 2 receives; mode 3 sends, sleeps, receives. Mode 3 recognizes native byte 1 = A1, or byte 1 = 2 for an unrelated 91-byte buffer. Non-success exits this reachable path; do not infer retransmission or apply the 91-byte branch to 65-byte pairing packets. All audited pairing calls disable the optional XOR branch."
+    }
+  ],
+  "blockers": [
+    "Physical HID collection usage page and usage remain unknown; 65 native bytes imply a possible 64-byte WebHID payload but require a descriptor.",
+    "The mapping from internal model indices 9 and 11 to selected model names has not been proven.",
+    "Manufacturer UI success is not independent RF-binding readback; cancellation and wrong-model behavior need physical validation."
+  ],
+  "verification": {
+    "script": "scripts/check-glorious-protocol-evidence.py",
+    "dependencies": [
+      "dnfile==0.18.0",
+      "dncil==1.0.2",
+      "pefile==2024.8.26"
+    ],
+    "expectedMethods": 7,
+    "expectedEvidenceSpans": 31
+  }
+}

@@ -1,0 +1,11 @@
+digraph "Website and data hosting" {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.22", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#dadddb", fontcolor="#303433", fontname="Arial", fontsize=18, margin="0.15,0.13", penwidth=1, width=2.05, height=0.95];
+  edge [color="#8a8c8d", fontcolor="#606563", fontname="Arial", fontsize=18, penwidth=1, arrowsize=0.65];
+  browser [label="Your browser",pos="1.2,1.5!",pin=true,width=1.95];
+  worker [label="Cloudflare Worker\nPages + API proxy",pos="4,1.5!",pin=true,width=2.55];
+  api [label="VPS\nNode.js API",pos="6.8,1.5!",pin=true,width=1.85];
+  postgres [label="PostgreSQL",pos="9.2,1.5!",pin=true,width=2];
+  browser -> worker -> api -> postgres [dir=both];
+  private [shape=plain,width=0,height=0,margin=0,label="Authenticated private connection",fontcolor="#606563",pos="5.4,0.48!",pin=true];
+}

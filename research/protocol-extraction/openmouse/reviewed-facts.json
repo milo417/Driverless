@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "commit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "scope": "Manually inspected source facts; no device access and no new local runtime enablement",
+  "facts": [
+    {
+      "id": "gearhub-identity",
+      "family": "gearhub",
+      "scope": "3151:4026 direct / 3151:402d receiver",
+      "status": "implemented-source",
+      "summary": "USB PID selects transport only. GET_USB_VERSION deviceId selects Lingbao M5 Pro (2285) or Attack Shark R2 (1893). Upstream unknown-ID fallback labels M5 Pro; our catalog deliberately does not.",
+      "wire": {
+        "command": 143,
+        "deviceIdOffset": 1,
+        "deviceIdEncoding": "uint32le"
+      },
+      "evidence": [
+        {
+          "path": "src/gearhub/index.ts",
+          "line": 214,
+          "endLine": 297,
+          "byteOffset": 8136,
+          "byteLength": 3092,
+          "sha256": "9501a18dd1aacd77d4b5d79d078479049272ba9181e83d48525b1ed117fee802",
+          "rangeSha256": "5e705d3f37d84f90f04957301881257033372e2d78f1fb078c3ad0f187941355",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/gearhub/index.ts#L214"
+        },
+        {
+          "path": "src/drivers/gearhub/hid.ts",
+          "line": 296,
+          "endLine": 301,
+          "byteOffset": 10863,
+          "byteLength": 276,
+          "sha256": "48bd8dcffd69d2125d55eacb800a83ae7334fd32facaba34c8cbf03c0345670b",
+          "rangeSha256": "9c557e892108b7b15e6765fe9914f118ee935fb4ce2aa9881b71ace1005a6b0c",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gearhub/hid.ts#L296"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "gearhub-relay",
+      "family": "gearhub",
+      "scope": "receiver only; direct omits relay",
+      "status": "implemented-source",
+      "summary": "Receiver selects mouse, waits for send-ready, sends checksummed mouse command, waits for read-ready, emits notice-read, then reads reply. Mouse packets and raw relay commands have different checksum rules. Fantech cannot substitute for this transport.",
+      "wire": {
+        "reportId": 0,
+        "reportBytes": 64,
+        "selectTarget": [
+          246,
+          5
+        ],
+        "status": [
+          247
+        ],
+        "noticeRead": [
+          252
+        ],
+        "mouseCommandChecksum": "byte[7] = 255 - (sum(byte[0..6]) & 255), modulo 256",
+        "rawRelayChecksum": false,
+        "readyFields": {
+          "read": 0,
+          "send": 5
+        }
+      },
+      "evidence": [
+        {
+          "path": "src/drivers/gearhub/hid.ts",
+          "line": 184,
+          "endLine": 294,
+          "byteOffset": 6713,
+          "byteLength": 4149,
+          "sha256": "48bd8dcffd69d2125d55eacb800a83ae7334fd32facaba34c8cbf03c0345670b",
+          "rangeSha256": "b4627a203dd36c8a8fa76bb266078b1efc5a94185b23163f23f0f77e33ac5b38",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gearhub/hid.ts#L184"
+        },
+        {
+          "path": "src/gearhub/index.ts",
+          "line": 196,
+          "endLine": 204,
+          "byteOffset": 7353,
+          "byteLength": 344,
+          "sha256": "9501a18dd1aacd77d4b5d79d078479049272ba9181e83d48525b1ed117fee802",
+          "rangeSha256": "e822541e15841e703bc1ed63b6dec8f43bc9bc9ea58c228023d13c3e2f4782df",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/gearhub/index.ts#L196"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "gearhub-config",
+      "family": "gearhub",
+      "scope": "DPI/rate/buttons; no macro recording",
+      "status": "implemented-source",
+      "summary": "Reads and writes full option blocks, preserves other fields, has button remapping. DPI stage X/Y are little-endian independent arrays. Rate is encoded bitmask-style; old standalone 0x83/0x03 rate commands are documented as ignored by firmware.",
+      "wire": {
+        "readDpi": 212,
+        "writeDpi": 84,
+        "readRateBlock": 211,
+        "writeRateBlock": 83,
+        "rateByteOffset": 9,
+        "rateCodes": {
+          "125": 8,
+          "250": 4,
+          "500": 2,
+          "1000": 1,
+          "2000": 132,
+          "4000": 130,
+          "8000": 129
+        },
+        "dpiActiveOffset": 2,
+        "dpiCountOffset": 3,
+        "dpiXOffset": 8,
+        "dpiYOffset": 24,
+        "dpiStride": 2,
+        "readButtons": 208,
+        "writeButton": 80
+      },
+      "evidence": [
+        {
+          "path": "src/gearhub/index.ts",
+          "line": 31,
+          "endLine": 137,
+          "byteOffset": 1352,
+          "byteLength": 3958,
+          "sha256": "9501a18dd1aacd77d4b5d79d078479049272ba9181e83d48525b1ed117fee802",
+          "rangeSha256": "d025c05ed3918e24ef1abaf06e2ecd3c25cbe2ddeb81a37e1cf52b7e832f8be5",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/gearhub/index.ts#L31"
+        },
+        {
+          "path": "src/drivers/gearhub/hid.ts",
+          "line": 313,
+          "endLine": 392,
+          "byteOffset": 11582,
+          "byteLength": 3134,
+          "sha256": "48bd8dcffd69d2125d55eacb800a83ae7334fd32facaba34c8cbf03c0345670b",
+          "rangeSha256": "7d2e5b1eefb219388f5c36fae4b747080fdf266f36d969b91cbfea90758912c2",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gearhub/hid.ts#L313"
+        },
+        {
+          "path": "src/drivers/gearhub/hid.ts",
+          "line": 461,
+          "endLine": 551,
+          "byteOffset": 17332,
+          "byteLength": 3352,
+          "sha256": "48bd8dcffd69d2125d55eacb800a83ae7334fd32facaba34c8cbf03c0345670b",
+          "rangeSha256": "54a9155912303e0ef6ef7fa5b770e502f932fc698d3fb041b10c2a7c10131e81",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/gearhub/hid.ts#L461"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "corsair-nxp",
+      "family": "corsair",
+      "scope": "1b1c:1b5c NIGHTSWORD firmware 3.41",
+      "status": "implemented-source",
+      "summary": "64-byte feature exchange on ffc2:4; ffc2:3 is not the configuration endpoint. GET replies echo first four request bytes. SET has no reply; corresponding GET confirms. DPI GET is big-endian, SET is little-endian. Polling is read-only because changing it re-enumerates. Buttons/macros absent.",
+      "wire": {
+        "reportId": 0,
+        "reportBytes": 64,
+        "usagePage": 65474,
+        "usage": 4,
+        "get": 14,
+        "set": 7,
+        "dpiReadEndian": "big",
+        "dpiWriteEndian": "little"
+      },
+      "evidence": [
+        {
+          "path": "src/corsair/index.ts",
+          "line": 1,
+          "endLine": 68,
+          "byteOffset": 0,
+          "byteLength": 2224,
+          "sha256": "06344c032e428d99bad8773ea4fea3c31415dfd6243fac0d17b2de2fe69ed068",
+          "rangeSha256": "213d08fa07014c6accb97f02db7c420e612ed9240ae3b09d8d4ead22429a3c45",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/corsair/index.ts#L1"
+        },
+        {
+          "path": "src/drivers/corsair/hid.ts",
+          "line": 112,
+          "endLine": 148,
+          "byteOffset": 3995,
+          "byteLength": 1522,
+          "sha256": "703fbca1638be40f1b151c8e13cc9314d13e2d9cb1cf78c4db17b108cc137c80",
+          "rangeSha256": "8f91897e51733d9c2051c926abab33b67a58803f044796d302a8785fc2bd7a89",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/corsair/hid.ts#L112"
+        },
+        {
+          "path": "src/drivers/corsair/hid.ts",
+          "line": 239,
+          "endLine": 287,
+          "byteOffset": 9646,
+          "byteLength": 2341,
+          "sha256": "703fbca1638be40f1b151c8e13cc9314d13e2d9cb1cf78c4db17b108cc137c80",
+          "rangeSha256": "9650e021cca8d759481194d00d759797677d0c0453cf1a2d133a6dd05955a5ad",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/corsair/hid.ts#L239"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "microsoft-conditional-noop",
+      "family": "microsoft",
+      "scope": "Classic 045e:0823 vs Pro 045e:082a",
+      "status": "mixed-implemented-and-noop",
+      "summary": "Both have read/write DPI source. Classic readStatus supplies constant 1000 Hz and setPollingRate returns without an I/O. Pro polls/writes using property reports. This is a conditional no-op, not an empty method body.",
+      "wire": {
+        "writeReportId": 36,
+        "readReportId": 39,
+        "dpiWriteProperty": 150,
+        "dpiReadProperty": 151,
+        "pollWriteProperty": 131,
+        "pollReadProperty": 132
+      },
+      "evidence": [
+        {
+          "path": "src/microsoft/index.ts",
+          "line": 1,
+          "endLine": 21,
+          "byteOffset": 0,
+          "byteLength": 593,
+          "sha256": "f636e169bb3435e145f392c2679d3fafe1a3bbbab7e6ae01c9179021a7c2c678",
+          "rangeSha256": "f636e169bb3435e145f392c2679d3fafe1a3bbbab7e6ae01c9179021a7c2c678",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/microsoft/index.ts#L1"
+        },
+        {
+          "path": "src/drivers/microsoft/hid.ts",
+          "line": 45,
+          "endLine": 69,
+          "byteOffset": 1055,
+          "byteLength": 1021,
+          "sha256": "b6c689d3a1c02b90c2b0e33f5cc298827f257c11c3705240e71c705ab74db386",
+          "rangeSha256": "b1fe9396ae66c5ff918d7b4a986939fd0963e64f3a175385288171134e341b42",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/microsoft/hid.ts#L45"
+        },
+        {
+          "path": "src/drivers/microsoft/hid.ts",
+          "line": 158,
+          "endLine": 182,
+          "byteOffset": 4835,
+          "byteLength": 729,
+          "sha256": "b6c689d3a1c02b90c2b0e33f5cc298827f257c11c3705240e71c705ab74db386",
+          "rangeSha256": "4a310a83705611e96996124322a42a85f660d68b8514d8f008d77feb36a64bd8",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/microsoft/hid.ts#L158"
+        },
+        {
+          "path": "src/drivers/microsoft/hid.ts",
+          "line": 204,
+          "endLine": 221,
+          "byteOffset": 6409,
+          "byteLength": 521,
+          "sha256": "b6c689d3a1c02b90c2b0e33f5cc298827f257c11c3705240e71c705ab74db386",
+          "rangeSha256": "6b6ee562c7f4f5e9893b8a252ddcb87b5ba6030789c755abb622f0d2525e81ec",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/microsoft/hid.ts#L204"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "logitech-ble",
+      "family": "logitech",
+      "scope": "Bluetooth collection distinct from wired/receiver mode",
+      "status": "implemented-source",
+      "summary": "BLE uses vendor page ff43 (often usage 0202), long report 11 only, target ff. Target ff does not imply wired onboard profile writes: upstream specifically excludes Bluetooth from isDirectConnect. Driverless currently only admits three wired USB PIDs; extension needs its own descriptor and mode contract.",
+      "wire": {
+        "usagePage": 65347,
+        "reportId": 17,
+        "deviceIndex": 255,
+        "shortReport10Allowed": false
+      },
+      "evidence": [
+        {
+          "path": "src/logitech/index.ts",
+          "line": 22,
+          "endLine": 40,
+          "byteOffset": 726,
+          "byteLength": 1002,
+          "sha256": "fe7ce976d2330df146056d666b903fe17cf67f399396a2f7004cef31bc798442",
+          "rangeSha256": "8c08bd92cfed05d503a48347349adb7ebe77539a0123a78e6f4d858cf949ea10",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/logitech/index.ts#L22"
+        },
+        {
+          "path": "src/drivers/logitech/bolt.ts",
+          "line": 47,
+          "endLine": 50,
+          "byteOffset": 1689,
+          "byteLength": 193,
+          "sha256": "ac22df639ecad270315f43478e8c58f1aeef8f224274978e8f339677c687a231",
+          "rangeSha256": "407b763b7d4116b9d2d5af7dfc6aa47d1aa8567832bfb4c17eb3416abb59c6ff",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/bolt.ts#L47"
+        },
+        {
+          "path": "src/drivers/logitech/hidpp.ts",
+          "line": 484,
+          "endLine": 502,
+          "byteOffset": 15382,
+          "byteLength": 840,
+          "sha256": "b5c9baf0bf190f02ba98e3835db9d1bc4aee667bd38af5e658cc56883ab5bde2",
+          "rangeSha256": "c5b88f6b71b0bbeeec444cae6050cd8411c7510249875b6aa22f2148a071ad32",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L484"
+        },
+        {
+          "path": "src/drivers/logitech/hidpp.ts",
+          "line": 3185,
+          "endLine": 3193,
+          "byteOffset": 139600,
+          "byteLength": 539,
+          "sha256": "b5c9baf0bf190f02ba98e3835db9d1bc4aee667bd38af5e658cc56883ab5bde2",
+          "rangeSha256": "31f2b1abfa1713e7d0ce25a666d1d74ca6eed9b64a3edc8072dcf980e0e1b54d",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/logitech/hidpp.ts#L3185"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "ksnake-button-offsets",
+      "family": "ksnake",
+      "scope": "six writable slots; seven read slots",
+      "status": "implemented-source",
+      "summary": "GET_KEYS uses consensus across up to five candidate reads. SET_KEYS writes six slots, rejects macro/custom types and confirms reply. September change fixes off-by-one from vendor array including report ID; do not reuse earlier wire offsets.",
+      "wire": {
+        "readCommand": 8,
+        "writeCommand": 9,
+        "readSlots": 7,
+        "writeSlots": 6,
+        "writeSlotRangeInPayload": [
+          9,
+          32
+        ],
+        "reportId": 0
+      },
+      "evidence": [
+        {
+          "path": "src/ksnake/index.ts",
+          "line": 323,
+          "endLine": 380,
+          "byteOffset": 11532,
+          "byteLength": 1975,
+          "sha256": "40fe75025e00c8b5d549ae869abcb1b06afe0e6e79a38e8cfd804d7e766a9f72",
+          "rangeSha256": "bdadd6906b3a5ace4982952f4331ea8725cc35575bce7bda06f36855194b92b2",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/ksnake/index.ts#L323"
+        },
+        {
+          "path": "src/drivers/ksnake/hid.ts",
+          "line": 310,
+          "endLine": 379,
+          "byteOffset": 12676,
+          "byteLength": 3612,
+          "sha256": "1346737369e5ff6db88a9ffecbc7381af208b8b0c90c5e7a2bf0622ebe56dc8a",
+          "rangeSha256": "ffcbfef8563120ad235a79272c565152d55dac7b3f94ba95ce01d62443a37aea",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/ksnake/hid.ts#L310"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "glorious-cached-dpi",
+      "family": "glorious",
+      "scope": "PixArt and classic/core1; core2 further restricted",
+      "status": "cached-status-not-hardware-read",
+      "summary": "Nonclassic readStatus opens HID then loads browser state; DPI/rate setters send settings but return requested values. Classic reads battery but DPI/rate remain loadState; core2 refuses DPI/polling/LOD. Do not count these as bidirectional DPI support.",
+      "wire": null,
+      "evidence": [
+        {
+          "path": "src/drivers/glorious/hid.ts",
+          "line": 89,
+          "endLine": 112,
+          "byteOffset": 2898,
+          "byteLength": 863,
+          "sha256": "2ea98fd19babf61a38a5867cbef76b771be1f2f0b2b97572f3de43a73d5da80e",
+          "rangeSha256": "6ea54c6fb1bc424ef44aae8387f6895f85ced86b5d0fb17488e3c420980793bd",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/hid.ts#L89"
+        },
+        {
+          "path": "src/drivers/glorious/hid.ts",
+          "line": 219,
+          "endLine": 239,
+          "byteOffset": 7791,
+          "byteLength": 723,
+          "sha256": "2ea98fd19babf61a38a5867cbef76b771be1f2f0b2b97572f3de43a73d5da80e",
+          "rangeSha256": "6843d24bcce4ab9a64a61c71b41baa49fc71418da155f2ab3726031512b1a939",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/hid.ts#L219"
+        },
+        {
+          "path": "src/drivers/glorious/classic-hid.ts",
+          "line": 123,
+          "endLine": 158,
+          "byteOffset": 4526,
+          "byteLength": 1472,
+          "sha256": "5def512867f73cf6ef620b6ee92cc901004a167a43674037f8f16bd6dcbaa6aa",
+          "rangeSha256": "9a6a65fed1d7fd7b97b74e2e6daae52b78ea5af363f6ddadde163ef4c048fd67",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/glorious/classic-hid.ts#L123"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "steelseries-write-only",
+      "family": "steelseries",
+      "scope": "Rival 3 and Aerox 3 examples, not all 11 drivers",
+      "status": "cached-status-not-hardware-read",
+      "summary": "Rival 3 probes firmware but DPI/rate are lastWritten or defaults; Aerox 3 also uses lastWritten/defaults. Their status flags explicitly mark valuesVerified false. Source write implementation does not provide preservation of unreadable prior presets.",
+      "wire": null,
+      "evidence": [
+        {
+          "path": "src/drivers/steelseries/hid.ts",
+          "line": 88,
+          "endLine": 124,
+          "byteOffset": 3285,
+          "byteLength": 1494,
+          "sha256": "e7bbb4b720fc71e96f82d10edd0f7dcb76ad10a3b64cfe92138e0fb6eaf54d54",
+          "rangeSha256": "c4745ed2a11583f5d61dbdbeda76164ba8d47c44fda4223f99deb5e62453c477",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/steelseries/hid.ts#L88"
+        },
+        {
+          "path": "src/drivers/steelseries/aerox3-hid.ts",
+          "line": 79,
+          "endLine": 107,
+          "byteOffset": 2787,
+          "byteLength": 1037,
+          "sha256": "9ae1cbc0bceb1035adde0fdfb533a1a1873a763597379269887fcf2f7b1d4eb7",
+          "rangeSha256": "46669a796bc62dffd3dfe0241b220317864ea7016042c55ebb05bbb95d018ff4",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/steelseries/aerox3-hid.ts#L79"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "attackshark-x11",
+      "family": "attackshark",
+      "scope": "1d57-x11 branch only",
+      "status": "native-channel-required",
+      "summary": "X11 settings channel is browser-inaccessible; readStatus provides status-only note and rate setter throws. Separate 1d57 and 25a7 branches implement rate I/O. No public setDpi method was found for this driver.",
+      "wire": null,
+      "evidence": [
+        {
+          "path": "src/drivers/attackshark/hid.ts",
+          "line": 309,
+          "endLine": 385,
+          "byteOffset": 12743,
+          "byteLength": 3225,
+          "sha256": "51496aa88f5cd2b2883ea84fcf5e1ec464b596e545d7d98a41ea8456d0cfae23",
+          "rangeSha256": "afc26026c5087f4a4cbe5de0cfc401596113627be27c738663be66883554407b",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/attackshark/hid.ts#L309"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "valkyrie-codec-only",
+      "family": "valkyrie",
+      "scope": "VK M3 Lite M220; E023 model unverified",
+      "status": "codec-only-no-registered-driver",
+      "summary": "Identity and DPI/rate codecs plus native write-read-restore captures exist, but no registered driver. Native descriptor has constant 32-byte input and no output/feature reports; native write success does not prove WebHID compatibility. Both USB IDs can represent siblings; model code must be read.",
+      "wire": {
+        "receiver": "249a:5c2f",
+        "wiredObserved": "248a:5d2e",
+        "modelCode": "M220",
+        "reportId": 0,
+        "payloadBytes": 32,
+        "identityCommand": 16
+      },
+      "evidence": [
+        {
+          "path": "docs/valkyrie-m3-series.md",
+          "line": 1,
+          "endLine": 76,
+          "byteOffset": 0,
+          "byteLength": 3672,
+          "sha256": "d969f86a7943bce39b8e1d0d8a8adbf6ef8ef1820ce84cfa670767703661df86",
+          "rangeSha256": "3d78afc0313723aa522d0f3ed7d1d60ef89610cfc8d0a2f51531a4579d6c6ee6",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/docs/valkyrie-m3-series.md#L1"
+        },
+        {
+          "path": "src/valkyrie/index.ts",
+          "line": 1,
+          "endLine": 55,
+          "byteOffset": 0,
+          "byteLength": 2074,
+          "sha256": "e6f0ee79afecc738f2170e65405733a019c40c2b9a9ee11cbedaf3510e721db3",
+          "rangeSha256": "e6f0ee79afecc738f2170e65405733a019c40c2b9a9ee11cbedaf3510e721db3",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/valkyrie/index.ts#L1"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "orbital-js-dependency",
+      "family": "orbital",
+      "scope": "wrapper plus bundled standalone JS transport",
+      "status": "implemented-source-separate-loader",
+      "summary": "TS wrapper delegates to globalThis.OrbitalHostProtocol. The repository contains host-protocol.js with sendReport transport; TS-only scanning would miss a real implementation. A runtime integration must load this dependency; no upstream code is copied here.",
+      "wire": null,
+      "evidence": [
+        {
+          "path": "src/drivers/orbital/hid.ts",
+          "line": 1,
+          "endLine": 38,
+          "byteOffset": 0,
+          "byteLength": 1229,
+          "sha256": "f0ccce52a96bc696f203e5b0e82c26e92ddc6975d14b2c7252f6b1d556bc9525",
+          "rangeSha256": "23c6d49db1d6190be8b0c5fff08e21ad934ed1708d827f43140ff52801f9e6cb",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/orbital/hid.ts#L1"
+        },
+        {
+          "path": "src/drivers/orbital/host-protocol.js",
+          "line": 752,
+          "endLine": 775,
+          "byteOffset": 34187,
+          "byteLength": 1112,
+          "sha256": "b0772297fe574745fa247230c59de6c10113e774d864b234e79da7a2c697f0d0",
+          "rangeSha256": "4611b1150044691ed5bfe495b76e719f0bbdabe83a61e03a707bfe587e48ebae",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/orbital/host-protocol.js#L752"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "mchose-macro-not-recorded",
+      "family": "mchose",
+      "scope": "button bindings with macro references",
+      "status": "read-reference-only",
+      "summary": "Macro-associated bindings are documented, but recording a macro is explicitly not implemented. Button remapping availability does not establish macro upload support.",
+      "wire": null,
+      "evidence": [
+        {
+          "path": "src/drivers/mchose/hid.ts",
+          "line": 550,
+          "endLine": 577,
+          "byteOffset": 22373,
+          "byteLength": 999,
+          "sha256": "fcb6f9a226453960ffa6d49b61129cd54dff449aca04c38bab2c7eae86160d7d",
+          "rangeSha256": "c703a47690736a3c084913efa85f58dd40492ec62d5b8fb4d5be94057f974c2e",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/mchose/hid.ts#L550"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    },
+    {
+      "id": "fantech-not-gearhub",
+      "family": "fantech",
+      "scope": "Family B, despite shared VID 3151",
+      "status": "implemented-source-distinct-transport",
+      "summary": "sendCommand writes command then arguments directly into feature buffer, without GearHub Bit7 checksum or F6/F7/FC relay. sendQuery now rejects short and all-zero replies; an acknowledged HID write is not proof that this protocol was understood.",
+      "wire": {
+        "framing": "byte0=command; following bytes=arguments",
+        "gearhubBit7Checksum": false,
+        "gearhubReceiverRelay": false
+      },
+      "evidence": [
+        {
+          "path": "src/drivers/fantech/hid.ts",
+          "line": 146,
+          "endLine": 184,
+          "byteOffset": 5900,
+          "byteLength": 1568,
+          "sha256": "35a53194968e6f9c2e6537724b155b0b4608e5608620c0b2a38eb2f83a40fc36",
+          "rangeSha256": "95c5110f77b734d64ca1af0d4dfa0e736af3805f27c25a55dd76ee2351d74f4b",
+          "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/drivers/fantech/hid.ts#L146"
+        }
+      ],
+      "hardwareVerifiedByDriverless": false,
+      "runtimeEnabled": false
+    }
+  ]
+}

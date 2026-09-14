@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="325" viewBox="0.00 0.00 749.00 338.00" role="img" aria-labelledby="setting-write-en-desktop-title setting-write-en-desktop-desc" preserveAspectRatio="xMidYMid meet">
+<title id="setting-write-en-desktop-title">Write and verify one setting change</title><desc id="setting-write-en-desktop-desc">Read current values, obtain the user's confirmation, apply the setting through the adapter, then read back and compare. A match is confirmed and updates the current panel value. The dashed loop returns to confirmation only when the user edits again. A mismatch or timeout leaves the state unconfirmed and ends the flow without automatic retry or restore.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 321.84)">
+<title>One verified setting change</title>
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-321.84 733.29,-321.84 733.29,15.84 -15.84,15.84" />
+
+<g id="node1" class="node">
+<title>current</title>
+<path fill="white" stroke="#dadddb" d="M135.6,-306C135.6,-306 12,-306 12,-306 6,-306 0,-300 0,-294 0,-294 0,-256.8 0,-256.8 0,-250.8 6,-244.8 12,-244.8 12,-244.8 135.6,-244.8 135.6,-244.8 141.6,-244.8 147.6,-250.8 147.6,-256.8 147.6,-256.8 147.6,-294 147.6,-294 147.6,-300 141.6,-306 135.6,-306" />
+<text xml:space="preserve" text-anchor="middle" x="73.8" y="-278.75" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Read current</text>
+<text xml:space="preserve" text-anchor="middle" x="73.8" y="-259.25" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">values</text>
+</g>
+
+<g id="node2" class="node">
+<title>confirm</title>
+<path fill="white" stroke="#dadddb" d="M315.6,-306C315.6,-306 192,-306 192,-306 186,-306 180,-300 180,-294 180,-294 180,-256.8 180,-256.8 180,-250.8 186,-244.8 192,-244.8 192,-244.8 315.6,-244.8 315.6,-244.8 321.6,-244.8 327.6,-250.8 327.6,-256.8 327.6,-256.8 327.6,-294 327.6,-294 327.6,-300 321.6,-306 315.6,-306" />
+<text xml:space="preserve" text-anchor="middle" x="253.8" y="-278.75" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">User confirms</text>
+<text xml:space="preserve" text-anchor="middle" x="253.8" y="-259.25" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">the change</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>current-&gt;confirm</title>
+<path fill="none" stroke="#8a8c8d" d="M148.05,-275.4C155.9,-275.4 163.91,-275.4 171.83,-275.4" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="171.71,-277.68 178.2,-275.4 171.7,-273.13 171.71,-277.68" />
+</g>
+
+<g id="node3" class="node">
+<title>write</title>
+<path fill="white" stroke="#dadddb" d="M495.6,-306C495.6,-306 372,-306 372,-306 366,-306 360,-300 360,-294 360,-294 360,-256.8 360,-256.8 360,-250.8 366,-244.8 372,-244.8 372,-244.8 495.6,-244.8 495.6,-244.8 501.6,-244.8 507.6,-250.8 507.6,-256.8 507.6,-256.8 507.6,-294 507.6,-294 507.6,-300 501.6,-306 495.6,-306" />
+<text xml:space="preserve" text-anchor="middle" x="433.8" y="-269" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Write settings</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>confirm-&gt;write</title>
+<path fill="none" stroke="#8a8c8d" d="M328.05,-275.4C335.9,-275.4 343.91,-275.4 351.83,-275.4" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="351.71,-277.68 358.2,-275.4 351.7,-273.13 351.71,-277.68" />
+</g>
+
+<g id="node4" class="node">
+<title>device</title>
+<path fill="white" stroke="#dadddb" d="M697.2,-306C697.2,-306 573.6,-306 573.6,-306 567.6,-306 561.6,-300 561.6,-294 561.6,-294 561.6,-256.8 561.6,-256.8 561.6,-250.8 567.6,-244.8 573.6,-244.8 573.6,-244.8 697.2,-244.8 697.2,-244.8 703.2,-244.8 709.2,-250.8 709.2,-256.8 709.2,-256.8 709.2,-294 709.2,-294 709.2,-300 703.2,-306 697.2,-306" />
+<text xml:space="preserve" text-anchor="middle" x="635.4" y="-269" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Device</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>write-&gt;device</title>
+<path fill="none" stroke="#8a8c8d" d="M508.01,-275.4C522.83,-275.4 538.47,-275.4 553.53,-275.4" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="553.33,-277.68 559.83,-275.4 553.33,-273.13 553.33,-277.68" />
+</g>
+
+<g id="node5" class="node">
+<title>readback</title>
+<path fill="white" stroke="#dadddb" d="M495.6,-176.4C495.6,-176.4 372,-176.4 372,-176.4 366,-176.4 360,-170.4 360,-164.4 360,-164.4 360,-127.2 360,-127.2 360,-121.2 366,-115.2 372,-115.2 372,-115.2 495.6,-115.2 495.6,-115.2 501.6,-115.2 507.6,-121.2 507.6,-127.2 507.6,-127.2 507.6,-164.4 507.6,-164.4 507.6,-170.4 501.6,-176.4 495.6,-176.4" />
+<text xml:space="preserve" text-anchor="middle" x="433.8" y="-149.15" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Read back</text>
+<text xml:space="preserve" text-anchor="middle" x="433.8" y="-129.65" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">and compare</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>device-&gt;readback</title>
+<path fill="none" stroke="#8a8c8d" d="M587.11,-244.36C557.42,-225.27 519.3,-200.76 488.5,-180.96" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="490.01,-179.23 483.32,-177.63 487.55,-183.06 490.01,-179.23" />
+</g>
+
+<g id="node6" class="node">
+<title>success</title>
+<path fill="white" stroke="#dadddb" d="M332.48,-61.2C332.48,-61.2 175.13,-61.2 175.13,-61.2 169.13,-61.2 163.13,-55.2 163.13,-49.2 163.13,-49.2 163.13,-12 163.13,-12 163.13,-6 169.13,0 175.13,0 175.13,0 332.48,0 332.48,0 338.48,0 344.48,-6 344.48,-12 344.48,-12 344.48,-49.2 344.48,-49.2 344.48,-55.2 338.48,-61.2 332.48,-61.2" />
+<text xml:space="preserve" text-anchor="middle" x="253.8" y="-33.95" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Match confirmed</text>
+<text xml:space="preserve" text-anchor="middle" x="253.8" y="-14.45" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Update current value</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>readback-&gt;success</title>
+<path fill="none" stroke="#8a8c8d" d="M385.56,-114.93C361.86,-99.76 333.18,-81.4 308.64,-65.7" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="310.15,-63.96 303.44,-62.37 307.69,-67.79 310.15,-63.96" />
+</g>
+
+<g id="node7" class="node">
+<title>unconfirmed</title>
+<path fill="white" stroke="#dadddb" d="M705.45,-61.2C705.45,-61.2 565.35,-61.2 565.35,-61.2 559.35,-61.2 553.35,-55.2 553.35,-49.2 553.35,-49.2 553.35,-12 553.35,-12 553.35,-6 559.35,0 565.35,0 565.35,0 705.45,0 705.45,0 711.45,0 717.45,-6 717.45,-12 717.45,-12 717.45,-49.2 717.45,-49.2 717.45,-55.2 711.45,-61.2 705.45,-61.2" />
+<text xml:space="preserve" text-anchor="middle" x="635.4" y="-33.95" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Mismatch / timeout</text>
+<text xml:space="preserve" text-anchor="middle" x="635.4" y="-14.45" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#303433">Unconfirmed</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>readback-&gt;unconfirmed</title>
+<path fill="none" stroke="#8a8c8d" d="M488.09,-114.78C514.65,-99.6 546.72,-81.28 574.15,-65.6" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="575.18,-67.63 579.7,-62.43 572.93,-63.68 575.18,-67.63" />
+</g>
+
+<g id="edge7" class="edge">
+<title>success:n-&gt;confirm:s</title>
+<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M253.8,-61.2C253.8,-61.2 253.8,-201.77 253.8,-236.91" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="251.53,-236.79 253.8,-243.29 256.08,-236.79 251.53,-236.79" />
+</g>
+
+<g id="node8" class="node">
+<title>again</title>
+<path fill="white" stroke="none" d="M197.25,-165.3C197.25,-165.3 144.75,-165.3 144.75,-165.3 138.75,-165.3 132.75,-159.3 132.75,-153.3 132.75,-153.3 132.75,-138.3 132.75,-138.3 132.75,-132.3 138.75,-126.3 144.75,-126.3 144.75,-126.3 197.25,-126.3 197.25,-126.3 203.25,-126.3 209.25,-132.3 209.25,-138.3 209.25,-138.3 209.25,-153.3 209.25,-153.3 209.25,-159.3 203.25,-165.3 197.25,-165.3" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-149.15" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#606563">User edits</text>
+<text xml:space="preserve" text-anchor="middle" x="171" y="-129.65" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#606563">again</text>
+</g>
+</g>
+</svg>

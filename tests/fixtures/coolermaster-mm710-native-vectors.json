@@ -1,0 +1,44 @@
+{
+  "origin": "synthetic-from-static-native-disassembly",
+  "hardwareCapture": false,
+  "vendorCodeExecuted": false,
+  "source": {
+    "binary": ".mouselab-local/native-batch-20260909/hyperx-cm-steelseries/masterplus/app/CMUOT.dll",
+    "sha256": "64f02ab1950924c816c879a417ce2d280d128fcb0161736528e4867194f5956e",
+    "setPerformanceVa": "0x101f3480",
+    "getPerformanceVa": "0x101f3860",
+    "activeStageVa": "0x101f4030",
+    "getProfileVa": "0x10341d30",
+    "setProfileVa": "0x10341860"
+  },
+  "reads": {
+    "profile": "5200",
+    "performance": "5240",
+    "order": "529b",
+    "polling": "52f0",
+    "buttons": "5210"
+  },
+  "sevenStageSet": {
+    "dpi": [400, 800, 1200, 1600, 3200, 6400, 16000],
+    "activeStage": 2,
+    "hex": "51400000020703070b0f1f3f9f03070b0f1f3f9f0000000000000000020a10000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "axisVectors": [
+    { "dpi": 200, "code": 1, "doubled": false },
+    { "dpi": 400, "code": 3, "doubled": false },
+    { "dpi": 16000, "code": 159, "doubled": false },
+    { "dpi": 16200, "code": 80, "doubled": true },
+    { "dpi": 32000, "code": 159, "doubled": true }
+  ],
+  "pollingVectors": [
+    { "hz": 125, "code": 8 },
+    { "hz": 250, "code": 4 },
+    { "hz": 500, "code": 2 },
+    { "hz": 1000, "code": 1 }
+  ],
+  "limitations": [
+    "The 64-byte application payload convention does not establish an actual HID descriptor.",
+    "The simulator uses invented reserved bytes and profile banks to exercise preservation.",
+    "Independent post-SET GET verifies only the modeled state; firmware persistence remains unverified."
+  ]
+}

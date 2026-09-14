@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "attackshark-x3pro-pan1080-offline-read-component",
+  "researchedAt": "2026-09-08",
+  "scope": "Pure offline GET-body decoding for the Pan1080-8K X3 Pro branch only.",
+  "candidate": {
+    "model": "Attack Shark X3 Pro",
+    "vendorId": "0x3151",
+    "productId": "0x402a",
+    "internalId": 1660,
+    "family": "Pan1080-8K",
+    "loader": "mouse_x3_8k",
+    "usagePage": "0xffff",
+    "usage": 2,
+    "interfaceNumber": 2,
+    "sourceDeclaredReportId": 0,
+    "explicitBodyBytes": 64,
+    "staticConfiguredStages": 6,
+    "protocolStageCapacity": 8,
+    "dpi": {
+      "min": 50,
+      "max": 26000,
+      "step": 50
+    }
+  },
+  "excludedFamily": {
+    "vendorId": "0x3151",
+    "productId": "0x503a",
+    "internalId": 3015,
+    "family": "CH585/RY6608",
+    "reason": "The same marketing name loads a distinct implementation with 90/10 DPI and 88/08 report-rate commands."
+  },
+  "officialSource": {
+    "landingUrl": "https://attackshark.com/pages/driver-download",
+    "packageUrl": "https://download.attackshark.pro/ATTACKSHARK/X3PRO/ATTACKSHARKX3PRO.zip",
+    "packageBytes": 108000166,
+    "packageSha256": "80d4bd198fbc70b4ea9e3382079c1d990a3385d8f1e1ab4231d08d0022cd9867",
+    "artifactRoot": ".mouselab-local/pipelines/brand-round2-20260908/root/attackshark/app/resources/app/dist/js",
+    "sources": {
+      "index.90ab6ab4.js": {
+        "bytes": 2601126,
+        "sha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a"
+      },
+      "3df375c2.js": {
+        "bytes": 16219,
+        "sha256": "753069ef5049ab9780973f0a567dbd2403536729fed94867013d4b03da2ff3e5"
+      },
+      "4fe874ad.js": {
+        "bytes": 312,
+        "sha256": "2ec99af839b5e67015a983c684b4738fab8b3f0d7ebef435362680212611adee"
+      },
+      "a47b73c8.js": {
+        "bytes": 910,
+        "sha256": "521b640476ad66e5a9df187da13b186a63d09f5f29c950ca57caf44e1f8db289"
+      },
+      "e433cdfc.js": {
+        "bytes": 12628,
+        "sha256": "eed1a9361cd5e55c82028dbc7ea12f0e9a79a1a9ca982dec08a72e524d1fd39e"
+      }
+    },
+    "method": "Static UTF-8 byte-span and inheritance review only; no vendor code execution and no physical HID access."
+  },
+  "evidenceSpans": [
+    {
+      "id": "x3pro-1660-model",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 520703,
+      "byteEndExclusive": 520937,
+      "sha256": "21aa95eff4ce702c17a302b5e2d9619f96ad2808aa0f7c28b638e662535bb174"
+    },
+    {
+      "id": "x3pro-16426-interface",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 1173166,
+      "byteEndExclusive": 1173267,
+      "sha256": "70fa6d07cdb5c801e2d8be043de63a02c1e0170be4033f8444b12ea609008449"
+    },
+    {
+      "id": "native-default-report",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 1702603,
+      "byteEndExclusive": 1703054,
+      "sha256": "e430c023cf770b4b789cd809265397e9a675bd5dcee37558b6162572e0b715d7"
+    },
+    {
+      "id": "native-whoami",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 1723110,
+      "byteEndExclusive": 1723328,
+      "sha256": "b400c817b221a094485baf1432a5d199642d0cce4e8c8540f94c9a8902244b30"
+    },
+    {
+      "id": "native-1660-route",
+      "source": "3df375c2.js",
+      "byteStart": 456,
+      "byteEndExclusive": 672,
+      "sha256": "7858d4e295c737296dedb078a462d1deabb3d895f3512ef09e7f115588cd84af"
+    },
+    {
+      "id": "model-inheritance",
+      "source": "4fe874ad.js",
+      "byteStart": 0,
+      "byteEndExclusive": 312,
+      "sha256": "2ec99af839b5e67015a983c684b4738fab8b3f0d7ebef435362680212611adee"
+    },
+    {
+      "id": "pan1080-8k-inheritance",
+      "source": "a47b73c8.js",
+      "byteStart": 0,
+      "byteEndExclusive": 910,
+      "sha256": "521b640476ad66e5a9df187da13b186a63d09f5f29c950ca57caf44e1f8db289"
+    },
+    {
+      "id": "pan1080-commands",
+      "source": "e433cdfc.js",
+      "byteStart": 130,
+      "byteEndExclusive": 2403,
+      "sha256": "a1d3cf0b0bb3cea27de536d56d54d85a07e3481f8fbc80307e33710475d1cac8"
+    },
+    {
+      "id": "pan1080-rate-decoder",
+      "source": "e433cdfc.js",
+      "byteStart": 2592,
+      "byteEndExclusive": 2774,
+      "sha256": "b7747f6e916ac169d27f26bc0ff8894769bbd560aaf141e23760c7662da34166"
+    },
+    {
+      "id": "pan1080-option0-get",
+      "source": "e433cdfc.js",
+      "byteStart": 6006,
+      "byteEndExclusive": 6821,
+      "sha256": "830ca3bf058124ed0cfc7bd54749d8568bd97e617e58e7ed060cf6396f4ce8e0"
+    },
+    {
+      "id": "pan1080-option1-get",
+      "source": "e433cdfc.js",
+      "byteStart": 6821,
+      "byteEndExclusive": 7159,
+      "sha256": "e7f30744bc6e9a12d8e250f3047fe8b48cc2c1ab691a5696ebd8aa7dadeb470b"
+    }
+  ],
+  "normalizationBoundary": {
+    "accepted": "An explicit Uint8Array view of exactly 64 bytes. Uint8Array.from copies exact Uint8Array and Node Buffer subviews before decoding, so nonzero offsets and later source mutation are handled correctly.",
+    "rejected": [
+      "63-byte and 65-byte inputs",
+      "identity bodies without an 8f response byte",
+      "identity 3015 and unknown IDs",
+      "option1 counts above the eight-record packet capacity",
+      "unknown option0 report-rate codes"
+    ],
+    "responseEcho": "Only the inherited 8f identity reader checks response byte0. D3/D4 are request commands; their readers do not establish response-byte echoes."
+  },
+  "decoders": {
+    "identity8f": {
+      "requestCommand": "0x8f",
+      "responseCommandChecked": true,
+      "internalIdOffset": 1,
+      "internalIdType": "uint32le",
+      "acceptedInternalId": 1660,
+      "hardwareAuthentication": false
+    },
+    "dpiOption1": {
+      "requestCommand": "0xd4",
+      "responseCommandChecked": false,
+      "rawCurrentStageOffset": 2,
+      "sourceCurrentStageTransform": "values greater than8 become0",
+      "reportedStageCountOffset": 3,
+      "x": "uint16le records at 8+2n",
+      "y": "uint16le records at 24+2n",
+      "colors": "RGB records at 40+3n",
+      "maximumRecords": 8,
+      "staticConfiguredStageCount": 6,
+      "differenceFromVendor": "The vendor reader does not guard counts above8; the offline decoder rejects them as a packet-capacity boundary."
+    },
+    "reportRateOption0": {
+      "requestCommand": "0xd3",
+      "responseCommandChecked": false,
+      "codeOffset": 9,
+      "codesHz": {
+        "0x08": 125,
+        "0x04": 250,
+        "0x02": 500,
+        "0x01": 1000,
+        "0x84": 2000,
+        "0x82": 4000,
+        "0x81": 8000
+      },
+      "differenceFromVendor": "The vendor reader defaults an unknown code to125; the offline decoder rejects unknown values."
+    }
+  },
+  "implementation": {
+    "source": "lib/protocols/attackshark-pan1080-codec.ts",
+    "tests": "tests/hid-attackshark-pan1080.test.mjs",
+    "exports": [
+      "decodeAttackSharkPan1080IdentityBody",
+      "decodeAttackSharkPan1080DpiBody",
+      "decodeAttackSharkPan1080ReportRateBody",
+      "ATTACKSHARK_PAN1080_BODY_BYTES",
+      "ATTACKSHARK_PAN1080_INTERNAL_ID",
+      "ATTACKSHARK_CH585_INTERNAL_ID",
+      "ATTACKSHARK_PAN1080_STATIC_STAGE_COUNT",
+      "ATTACKSHARK_PAN1080_REQUEST_COMMAND"
+    ],
+    "setEncoderAdded": false,
+    "patchAdded": false,
+    "transportAdded": false,
+    "sessionAdded": false,
+    "registryEntryAdded": false
+  },
+  "verification": {
+    "syntheticTests": 6,
+    "hardwareVerified": false,
+    "vendorCodeExecuted": false,
+    "physicalHidAccessed": false
+  },
+  "blockers": [
+    "The report ID, report count and interface are source declarations, not a measured physical descriptor.",
+    "Native/WebHID raw response normalization is not independently verified.",
+    "D3/D4 response command echoes are not checked by the official readers and are not asserted here.",
+    "Receiver operation requires F6/F7/FC/FE routing and readiness synchronization.",
+    "No physical capture, acknowledgement, independent readback or persistence evidence exists."
+  ]
+}

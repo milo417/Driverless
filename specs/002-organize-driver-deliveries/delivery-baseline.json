@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "kind": "delivery-baseline",
+  "batchId": "resume-eight-20260912",
+  "scope": "2026-09-12 接续八品牌批次；离线成果整理，非全项目鼠标支持统计。",
+  "sourceRevision": {
+    "path": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+    "sha256": "379a93172fad58562bb97f4335a06cc77a8983de1d8eb20ae4bce13996745c78",
+    "recordedUpdatedAt": "2026-09-13T00:08:52.938954+00:00"
+  },
+  "verificationMode": "recorded-evidence",
+  "artifactAccess": "reference-only",
+  "counts": {
+    "brands": 8,
+    "acceptedOfflineModules": 5,
+    "acceptedTestGroups": 5,
+    "currentUniquePassedTests": 113,
+    "unacceptedSourceFiles": 2,
+    "newProductionRegistrations": 0,
+    "newHardwareQualifiedMice": 0,
+    "sourceFiles": null,
+    "retailModels": null,
+    "connections": null
+  },
+  "unknownCountReasons": {
+    "sourceFiles": "本次没有枚举原厂来源文件；家族标签不代表原件数量。",
+    "retailModels": "没有本批逐型号实机证据；软件家族不能代替零售型号数。",
+    "connections": "没有本批按连接方式验证的数量证据。"
+  },
+  "separateBatchRefs": [
+    "output/reviews/brand-parallel-20260912/two-hour-195816/WINDOW_CLOSEOUT.md"
+  ],
+  "lanes": [
+    {
+      "id": "evga-r01",
+      "brand": "EVGA",
+      "families": [
+        "X12 / X17 / X20"
+      ],
+      "currentAttemptId": "initial",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/evga-r01/FINAL.json"
+        }
+      ],
+      "deliveryState": "no-implementation",
+      "reviewDisposition": "not-accepted",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/evga-r01/FINAL.json",
+      "reviewRecordLocator": "actual-final",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/evga-r01/DELIVERY.json",
+        "availability": "reported-missing",
+        "recordedSha256": null,
+        "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/evga-r01/FINAL.json",
+        "reason": "现有最终回复或结项记录未提供标准 DELIVERY 文件；保留缺件，不补建。"
+      },
+      "modules": [],
+      "testGroups": [],
+      "gaps": [
+        {
+          "kind": "explicit-stop",
+          "summary": "尚无实现；后续分析与报告写入已停止，保留现有最终回复。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/evga-r01/FINAL.json",
+          "actionability": "document-only"
+        },
+        {
+          "kind": "missing-artifact",
+          "summary": "标准 DELIVERY.json 缺失；当前实际最终回复已索引。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/evga-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    },
+    {
+      "id": "genesis-r01",
+      "brand": "Genesis",
+      "families": [
+        "Zircon 660 / 550 / 500 / 880 系列"
+      ],
+      "currentAttemptId": "initial",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/genesis-r01/FINAL.json"
+        }
+      ],
+      "deliveryState": "evidence-only",
+      "reviewDisposition": "not-accepted",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/genesis-r01/FINAL.json",
+      "reviewRecordLocator": "actual-final",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/genesis-r01/DELIVERY.json",
+        "availability": "recorded-present",
+        "recordedSha256": "1f4105b316669e7eae2d0512d5de7e099a53c7f21db4a03e751a7c35d4b69f62",
+        "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/genesis-r01/FINAL.json",
+        "reason": null
+      },
+      "modules": [],
+      "testGroups": [],
+      "gaps": [
+        {
+          "kind": "protocol-gap",
+          "summary": "仅来源证据，未交付可接受协议模块。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/genesis-r01/FINAL.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "explicit-stop",
+          "summary": "已停止的原厂分析保持为引用。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/genesis-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    },
+    {
+      "id": "hamaurage-r01",
+      "brand": "Hama / uRage",
+      "families": [
+        "Reaper 430",
+        "Reaper 10k"
+      ],
+      "currentAttemptId": "initial",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json"
+        }
+      ],
+      "deliveryState": "partial",
+      "reviewDisposition": "not-accepted",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+      "reviewRecordLocator": "actual-final",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/hamaurage-r01/DELIVERY.json",
+        "availability": "reported-missing",
+        "recordedSha256": null,
+        "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+        "reason": "现有最终回复或结项记录未提供标准 DELIVERY 文件；保留缺件，不补建。"
+      },
+      "modules": [
+        {
+          "id": "ini",
+          "family": "Reaper 配置",
+          "path": "lib/protocols/hamaurage-r01-ini.ts",
+          "recordedSha256": "7e2e3bf206bbd4d9d953405e00d15454195842030e082482d2bb6556c927ff03",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+          "disposition": "unaccepted",
+          "validationGroupIds": [
+            "reaper430"
+          ]
+        },
+        {
+          "id": "reaper430-defaults",
+          "family": "Reaper 430",
+          "path": "lib/protocols/hamaurage-r01-reaper430-defaults.ts",
+          "recordedSha256": "ad3fd611dd3a5a86686acd86280970632772cb5e38673346a0398086049c090e",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+          "disposition": "unaccepted",
+          "validationGroupIds": [
+            "reaper430"
+          ]
+        }
+      ],
+      "testGroups": [
+        {
+          "id": "reaper430",
+          "testPath": null,
+          "currentRunId": null,
+          "currentRunReason": "旧运行 19/20；测试随后修改，修改后未成功验证。测试路径未在此最小快照规范化；只引用既有记录。",
+          "countGranularity": "suite-summary",
+          "runs": [
+            {
+              "id": "historical-01",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/hamaurage-r01/VALIDATION_REAPER430.json",
+              "supersedes": null,
+              "result": "failed",
+              "currency": "historical",
+              "counts": {
+                "total": 20,
+                "passed": 19,
+                "failed": 1,
+                "skipped": 0
+              }
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "validation-unverified",
+          "summary": "两份源码未验收；旧 19/20 不计入接受总数。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "explicit-stop",
+          "summary": "修改后验证及其他已停止动作仅保留已有最终回复引用。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+          "actionability": "document-only"
+        },
+        {
+          "kind": "missing-artifact",
+          "summary": "标准 DELIVERY.json 缺失；当前实际最终回复已索引。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/hamaurage-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    },
+    {
+      "id": "krom-r01",
+      "brand": "KROM",
+      "families": [
+        "Korps",
+        "Koban"
+      ],
+      "currentAttemptId": "initial",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/krom-r01/FINAL.json"
+        }
+      ],
+      "deliveryState": "delivered",
+      "reviewDisposition": "accepted-limited",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+      "reviewRecordLocator": "brand=krom-r01/acceptedResult",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/krom-r01/DELIVERY.json",
+        "availability": "recorded-present",
+        "recordedSha256": "3b598b0cf01d4ef541bf07ced0734e8411b365190c50181793d02e2caf48098e",
+        "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/krom-r01/FINAL.json",
+        "reason": null
+      },
+      "modules": [
+        {
+          "id": "korps-source",
+          "family": "Korps",
+          "path": "lib/protocols/krom-r01-korps-source.ts",
+          "recordedSha256": "2bf577071fffbd2049c959846d15cd6f8a8dcc1b5f17b3791dd8d86b99be6273",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "disposition": "accepted-offline",
+          "validationGroupIds": [
+            "korps"
+          ]
+        }
+      ],
+      "testGroups": [
+        {
+          "id": "korps",
+          "testPath": "tests/hid-krom-r01-source.test.mjs",
+          "currentRunId": "validation-01",
+          "currentRunReason": null,
+          "countGranularity": "suite-summary",
+          "runs": [
+            {
+              "id": "validation-01",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/krom-r01/test.validation.json",
+              "supersedes": null,
+              "result": "passed",
+              "currency": "recorded-current",
+              "counts": {
+                "total": 15,
+                "passed": 15,
+                "failed": 0,
+                "skipped": 0
+              }
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "source-gap",
+          "summary": "Koban 内层应用来源缺失。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/krom-r01/FINAL.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "explicit-stop",
+          "summary": "已停止的原生协议分析与报告写入保持关闭。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/krom-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    },
+    {
+      "id": "nacon-r01",
+      "brand": "NACON",
+      "families": [
+        "GM420",
+        "GM300"
+      ],
+      "currentAttemptId": "initial",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/nacon-r01/FINAL.json"
+        }
+      ],
+      "deliveryState": "delivered",
+      "reviewDisposition": "accepted-limited",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+      "reviewRecordLocator": "brand=nacon-r01/acceptedResult",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/nacon-r01/DELIVERY.json",
+        "availability": "reported-missing",
+        "recordedSha256": null,
+        "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/nacon-r01/FINAL.json",
+        "reason": "现有最终回复或结项记录未提供标准 DELIVERY 文件；保留缺件，不补建。"
+      },
+      "modules": [
+        {
+          "id": "gm420-resources",
+          "family": "GM420",
+          "path": "lib/protocols/nacon-r01-gm420-resources.ts",
+          "recordedSha256": "0423f19c69f8218b815b854604532ee76034c2d47cd84b9ff835225d999ea744",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "disposition": "accepted-offline",
+          "validationGroupIds": [
+            "gm420"
+          ]
+        }
+      ],
+      "testGroups": [
+        {
+          "id": "gm420",
+          "testPath": "tests/hid-nacon-r01-gm420-resources.test.mjs",
+          "currentRunId": "validation-01",
+          "currentRunReason": null,
+          "countGranularity": "suite-summary",
+          "runs": [
+            {
+              "id": "validation-01",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/nacon-r01/validation/gm420-test-01.json",
+              "supersedes": null,
+              "result": "passed",
+              "currency": "recorded-current",
+              "counts": {
+                "total": 14,
+                "passed": 14,
+                "failed": 0,
+                "skipped": 0
+              }
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "protocol-gap",
+          "summary": "GM420 仅离线 UI 资源解析；GM300 尚无接受成果。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/nacon-r01/FINAL.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "explicit-stop",
+          "summary": "原生交叉引用分析与报告写入已停止；接受依据为既有代码、日志及复核记录。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/nacon-r01/FINAL.json",
+          "actionability": "document-only"
+        },
+        {
+          "kind": "missing-artifact",
+          "summary": "标准 DELIVERY.json 缺失；当前实际最终回复已索引。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/nacon-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    },
+    {
+      "id": "ozone-r01",
+      "brand": "Ozone",
+      "families": [
+        "Neon X40",
+        "Exon X90"
+      ],
+      "currentAttemptId": "retry-tool-load-01",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/ozone-r01/FINAL.json"
+        },
+        {
+          "id": "retry-tool-load-01",
+          "kind": "retry",
+          "supersedes": "initial",
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/ozone-r01/retry-tool-load-01/FINAL.json"
+        }
+      ],
+      "deliveryState": "delivered",
+      "reviewDisposition": "accepted-limited",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+      "reviewRecordLocator": "brand=ozone-r01/acceptedResult",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/ozone-r01/DELIVERY.json",
+        "availability": "recorded-present",
+        "recordedSha256": "25679b85248a6a09d5d2c74d1b1a3ae166abe899663dd41a94284a4238c0ff8b",
+        "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+        "reason": null
+      },
+      "modules": [
+        {
+          "id": "offline",
+          "family": "Neon X40 / Exon X90",
+          "path": "lib/protocols/ozone-r01-offline.ts",
+          "recordedSha256": "d87a2818f2e8c1fbc0f667f688da39bd70c2bb8db1cd60e5823807991ea5182c",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "disposition": "accepted-offline",
+          "validationGroupIds": [
+            "offline"
+          ]
+        }
+      ],
+      "testGroups": [
+        {
+          "id": "offline",
+          "testPath": "tests/hid-ozone-r01-offline.test.mjs",
+          "currentRunId": "validation-01",
+          "currentRunReason": null,
+          "countGranularity": "suite-summary",
+          "runs": [
+            {
+              "id": "validation-01",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/ozone-r01/VALIDATION_SUMMARY.json",
+              "supersedes": null,
+              "result": "passed",
+              "currency": "recorded-current",
+              "counts": {
+                "total": 35,
+                "passed": 35,
+                "failed": 0,
+                "skipped": 0
+              }
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "hardware-unverified",
+          "summary": "离线字节编码与配置解析已有限接受；未注册且未验证设备写入/回读。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "protocol-gap",
+          "summary": "共享 Lowerdev 来源不授予 Hama 设备或协议兼容性。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "actionability": "needs-separate-work"
+        }
+      ]
+    },
+    {
+      "id": "speedlink-r01",
+      "brand": "SPEEDLINK",
+      "families": [
+        "DECUS NX",
+        "VELOX"
+      ],
+      "currentAttemptId": "review-fix-01",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/speedlink-r01/FINAL.json"
+        },
+        {
+          "id": "review-fix-01",
+          "kind": "correction",
+          "supersedes": "initial",
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/speedlink-r01/review-fix-01/FINAL.json"
+        }
+      ],
+      "deliveryState": "delivered",
+      "reviewDisposition": "accepted-limited",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+      "reviewRecordLocator": "brand=speedlink-r01/acceptedResult",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/speedlink-r01/DELIVERY.json",
+        "availability": "recorded-present",
+        "recordedSha256": "650350e4c39476448ab83b33c9795ee43160b137bb59f8297a36e411d9058c4a",
+        "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+        "reason": null
+      },
+      "modules": [
+        {
+          "id": "decus-nx-offline",
+          "family": "DECUS NX",
+          "path": "lib/protocols/speedlink-r01-decus-nx-offline.ts",
+          "recordedSha256": "0c3ee2401fe522c38f3b9990135b75ecd4084a862c61e9b24bcb3c0b866cf0ba",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "disposition": "accepted-offline",
+          "validationGroupIds": [
+            "decus-nx"
+          ]
+        },
+        {
+          "id": "velox-offline",
+          "family": "VELOX",
+          "path": "lib/protocols/speedlink-r01-velox-offline.ts",
+          "recordedSha256": "b97f6d5ca1373854e2beb260c79bf791203973b33b473346c5c1c6ef910016d7",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/pro/speedlink-r01/DELIVERY.json",
+          "disposition": "accepted-offline",
+          "validationGroupIds": [
+            "velox"
+          ]
+        }
+      ],
+      "testGroups": [
+        {
+          "id": "decus-nx",
+          "testPath": "tests/hid-speedlink-r01-decus-nx.test.mjs",
+          "currentRunId": "validation-02",
+          "currentRunReason": null,
+          "countGranularity": "suite-summary",
+          "runs": [
+            {
+              "id": "validation-01",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/speedlink-r01/decus-validation-01.json",
+              "supersedes": null,
+              "result": "passed",
+              "currency": "superseded",
+              "counts": {
+                "total": 18,
+                "passed": 18,
+                "failed": 0,
+                "skipped": 0
+              }
+            },
+            {
+              "id": "validation-02",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/speedlink-r01/decus-validation-02.json",
+              "supersedes": "validation-01",
+              "result": "passed",
+              "currency": "recorded-current",
+              "counts": {
+                "total": 24,
+                "passed": 24,
+                "failed": 0,
+                "skipped": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "velox",
+          "testPath": "tests/hid-speedlink-r01-velox.test.mjs",
+          "currentRunId": "validation-01",
+          "currentRunReason": null,
+          "countGranularity": "suite-summary",
+          "runs": [
+            {
+              "id": "validation-01",
+              "recordPath": "output/reviews/brand-parallel-20260912/pro/speedlink-r01/velox-validation-01.json",
+              "supersedes": null,
+              "result": "passed",
+              "currency": "recorded-current",
+              "counts": {
+                "total": 25,
+                "passed": 25,
+                "failed": 0,
+                "skipped": 0
+              }
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "hardware-unverified",
+          "summary": "P2 分段解析问题已修复；接受范围仍为离线解析，未注册/未实机验证。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/CONTINUATION_COORDINATION.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "explicit-stop",
+          "summary": "DECUS 已停止的原生分析不因文件解析修复而重开。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/speedlink-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    },
+    {
+      "id": "thermaltake-r01",
+      "brand": "Thermaltake",
+      "families": [
+        "LEVEL 20 与历史/无线分支"
+      ],
+      "currentAttemptId": "initial",
+      "attempts": [
+        {
+          "id": "initial",
+          "kind": "initial",
+          "supersedes": null,
+          "receiptPath": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/thermaltake-r01/FINAL.json"
+        }
+      ],
+      "deliveryState": "evidence-only",
+      "reviewDisposition": "not-accepted",
+      "reviewEvidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/thermaltake-r01/FINAL.json",
+      "reviewRecordLocator": "actual-final",
+      "standardDelivery": {
+        "path": "output/reviews/brand-parallel-20260912/pro/thermaltake-r01/DELIVERY.json",
+        "availability": "recorded-present",
+        "recordedSha256": "cb1fe4e285e190b68953e0019f1a14e502b75834f40a87eaddf37efa072c7887",
+        "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/thermaltake-r01/FINAL.json",
+        "reason": null
+      },
+      "modules": [],
+      "testGroups": [],
+      "gaps": [
+        {
+          "kind": "protocol-gap",
+          "summary": "仅来源证据，未交付可接受协议模块。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/thermaltake-r01/FINAL.json",
+          "actionability": "needs-separate-work"
+        },
+        {
+          "kind": "explicit-stop",
+          "summary": "已停止的原生分析、解析器及报告动作保持为引用。",
+          "evidenceRef": "output/reviews/brand-parallel-20260912/continuations/resume-eight-20260912/receipts/thermaltake-r01/FINAL.json",
+          "actionability": "document-only"
+        }
+      ]
+    }
+  ]
+}

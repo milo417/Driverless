@@ -1,0 +1,66 @@
+name: Protocol research
+
+on:
+  workflow_dispatch:
+    inputs:
+      refresh_supported_list:
+        description: Fetch the current public OpenMouse static list
+        type: boolean
+        default: false
+  schedule:
+    - cron: '31 4 * * 1'
+  pull_request:
+    paths:
+      - 'research/**'
+      - 'data/upstream/**'
+      - 'docs/reverse-engineering/**'
+      - 'lib/protocols/**'
+      - 'scripts/research-*.mjs'
+      - 'scripts/driver-*.mjs'
+      - 'scripts/verify.mjs'
+      - 'tests/research-*.test.mjs'
+      - 'tests/driver-*.test.mjs'
+      - 'package.json'
+      - '.github/workflows/protocol-research.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: protocol-research-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Test research and driver evidence
+        run: node --test --test-concurrency=1 tests/research-*.test.mjs tests/driver-*.test.mjs
+      - name: Check committed offline evidence
+        run: node scripts/research-run.mjs --check
+      - name: Check committed driver coverage
+        run: node scripts/driver-coverage.mjs --check
+      - name: Refresh public static source
+        if: github.event_name == 'schedule' || inputs.refresh_supported_list
+        run: node scripts/research-collect.mjs --out research/collected/openmouse-supported.json
+      - name: Build refreshed research artifact
+        if: github.event_name == 'schedule' || inputs.refresh_supported_list
+        run: node scripts/research-run.mjs --supported research/collected/openmouse-supported.json --out research/latest
+      - name: Upload reviewable results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: protocol-research-${{ github.run_id }}
+          path: |
+            research/generated/
+            research/latest/
+            research/collected/
+            research/artifacts/*.json
+          retention-days: 14
+          if-no-files-found: error

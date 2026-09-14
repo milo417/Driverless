@@ -1,0 +1,52 @@
+{
+  "classification": "source bytes and independent arithmetic from static CIL/x86; no hardware capture",
+  "managedSource": {
+    "File": "_9DF704C76ECCA8A889701889000CE286",
+    "Component_": "C__9DF704C76ECCA8A889701889000CE286",
+    "FileName": "MCZALL~6.DLL|mcz.allinone.devices.dll",
+    "FileSize": 984576,
+    "Version": "1.0.1.1",
+    "Language": "0",
+    "Attributes": 512,
+    "Sequence": 317,
+    "name": "mcz.allinone.devices.dll",
+    "directoryKey": "TARGETDIR",
+    "path": "/Users/milo/Projects/Repos/Driverless/output/reviews/brand-acquisition-20260912/two-hour-195816/madcatz/extracted/mmo7-hud-payload/_9DF704C76ECCA8A889701889000CE286",
+    "sha256": "10fd53f40fba134ea958de1effe6d4a3e3f33d60851f6a6dbb69ecbe777e9b88",
+    "shaBasis": "current original payload rehash equals sealed SHA"
+  },
+  "nativeSourceSha256": "b7bd1c73f59f84e69f7f50539ad3910883b0e5405ff050929e1409015e8b069c",
+  "embedded": {
+    "keys": {
+      "rva": "0xf1c88",
+      "fileOffset": 982664,
+      "hex": "010200000300000400000000000000003400003d00003e00000d000027000011002206000005000011002311002411002011001f11001e1100211000070000001100271100251100260000000000000b00000c00000a0000090000",
+      "sha256": "0ff0613e499226dec712452229015b2c8ac579eb78d09dafe00dd82e7601f5ee"
+    },
+    "sensor": {
+      "rva": "0xf1d08",
+      "fileOffset": 982792,
+      "hex": "0100000f00000408102000000000040810200000000002ff0000ff4000ffff0000ff0000ffffff000000ff000000ff03",
+      "sha256": "abf92abbc2a6c9a572cc159a917de00c2c0d62b520150cf95076e4cfd2390a98"
+    },
+    "dpiConstructor": {
+      "rva": "0xf1d00",
+      "fileOffset": 982784,
+      "hex": "0408163200000000",
+      "sha256": "7b4fa309df96c6534cb11d04c87fdcf6bbc1dfe2e1d52e809e8762a24e579af0"
+    }
+  },
+  "derived": {
+    "sensorReportHex": "04380100000f00000408102000000000040810200000000002ff0000ff4000ffff0000ff0000ffffff000000ff000000ff030ac200000000",
+    "sensorChecksum": 2754,
+    "keysReportHex": [
+      "084001000200000300000400000000000000003400003d00003e00000d000027000011002206000005000011002311002411002011001f11001e11002110000700000000000000000000000000000000000000000000000000000000000000",
+      "082401010000001100271100251100260000000000000b00000c00000a0000090000033b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "keysChecksum": 827
+  },
+  "derivation": {
+    "sensor": "SendSensorSetting RVA 0x4070: prefix 04 38, ABI 48, big endian sum ABI[1:48], 4 zeros",
+    "keys": "SendKeys RVA 0x3510: sum ABI[1:91], append BE checksum; chunks of 60 bytes; header logical lengths 64 and 36; each Windows buffer 95 bytes"
+  }
+}

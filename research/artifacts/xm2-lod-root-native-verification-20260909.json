@@ -1,0 +1,483 @@
+{
+  "sourceSha256": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195",
+  "staticOnly": true,
+  "spans": [
+    {
+      "startVa": "0x4042f1",
+      "endVa": "0x4042f5",
+      "fileOffset": 14065,
+      "bytes": 4,
+      "sha256": "97aeece7d487964434f856a65804e602877c7877db28dcb9b4e0e43880f04c98",
+      "instructions": [
+        "0x4042f1: movzx edx, byte ptr [ecx + 0x27]"
+      ]
+    },
+    {
+      "startVa": "0x4045c1",
+      "endVa": "0x4045c5",
+      "fileOffset": 14785,
+      "bytes": 4,
+      "sha256": "093e96f866830f198c08fa62a2358ca8bc79bb2c203394e6fcb64caa28f0084c",
+      "instructions": [
+        "0x4045c1: movzx edx, byte ptr [ecx + 0x2b]"
+      ]
+    },
+    {
+      "startVa": "0x40eed6",
+      "endVa": "0x40f031",
+      "fileOffset": 58070,
+      "bytes": 347,
+      "sha256": "c2c8eb82cc4af8692935b0a21b8a0f07167aa5233c39a0dbd0046dc47ca6c921",
+      "instructions": [
+        "0x40eed6: cmp byte ptr [0x57f23b], 1",
+        "0x40eedd: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40eee3: mov bl, byte ptr [0x57f237]",
+        "0x40eee9: push 0",
+        "0x40eeeb: push 0",
+        "0x40eeed: push 0x14b",
+        "0x40eef2: push edx",
+        "0x40eef3: jne 0x40ef4a",
+        "0x40eef5: call edi",
+        "0x40eef7: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40eefd: push 0x557f30",
+        "0x40ef02: push 0",
+        "0x40ef04: push 0x143",
+        "0x40ef09: push eax",
+        "0x40ef0a: call edi",
+        "0x40ef0c: mov ecx, dword ptr [esi + 0x6e8]",
+        "0x40ef12: push 0x557f90",
+        "0x40ef17: push 0",
+        "0x40ef19: push 0x143",
+        "0x40ef1e: push ecx",
+        "0x40ef1f: call edi",
+        "0x40ef21: movzx eax, bl",
+        "0x40ef24: dec eax",
+        "0x40ef25: push 0",
+        "0x40ef27: je 0x40ef43",
+        "0x40ef29: dec eax",
+        "0x40ef2a: push 1",
+        "0x40ef2c: push 0x14e",
+        "0x40ef31: je 0x40f064",
+        "0x40ef37: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40ef3d: push edx",
+        "0x40ef3e: jmp 0x40f0fe",
+        "0x40ef43: push 0",
+        "0x40ef45: jmp 0x40f0f2",
+        "0x40ef4a: call edi",
+        "0x40ef4c: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40ef52: push 0x557f0c",
+        "0x40ef57: push 0",
+        "0x40ef59: push 0x143",
+        "0x40ef5e: push eax",
+        "0x40ef5f: call edi",
+        "0x40ef61: mov ecx, dword ptr [esi + 0x6e8]",
+        "0x40ef67: push 0x557f18",
+        "0x40ef6c: push 0",
+        "0x40ef6e: push 0x143",
+        "0x40ef73: push ecx",
+        "0x40ef74: call edi",
+        "0x40ef76: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40ef7c: push 0x557f24",
+        "0x40ef81: push 0",
+        "0x40ef83: push 0x143",
+        "0x40ef88: push edx",
+        "0x40ef89: call edi",
+        "0x40ef8b: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40ef91: push 0x557f30",
+        "0x40ef96: push 0",
+        "0x40ef98: push 0x143",
+        "0x40ef9d: push eax",
+        "0x40ef9e: call edi",
+        "0x40efa0: mov ecx, dword ptr [esi + 0x6e8]",
+        "0x40efa6: push 0x557f3c",
+        "0x40efab: push 0",
+        "0x40efad: push 0x143",
+        "0x40efb2: push ecx",
+        "0x40efb3: call edi",
+        "0x40efb5: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40efbb: push 0x557f48",
+        "0x40efc0: push 0",
+        "0x40efc2: push 0x143",
+        "0x40efc7: push edx",
+        "0x40efc8: call edi",
+        "0x40efca: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40efd0: push 0x557f54",
+        "0x40efd5: push 0",
+        "0x40efd7: push 0x143",
+        "0x40efdc: push eax",
+        "0x40efdd: call edi",
+        "0x40efdf: mov ecx, dword ptr [esi + 0x6e8]",
+        "0x40efe5: push 0x557f60",
+        "0x40efea: push 0",
+        "0x40efec: push 0x143",
+        "0x40eff1: push ecx",
+        "0x40eff2: call edi",
+        "0x40eff4: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40effa: push 0x557f6c",
+        "0x40efff: push 0",
+        "0x40f001: push 0x143",
+        "0x40f006: push edx",
+        "0x40f007: call edi",
+        "0x40f009: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40f00f: push 0x557f78",
+        "0x40f014: push 0",
+        "0x40f016: push 0x143",
+        "0x40f01b: push eax",
+        "0x40f01c: call edi",
+        "0x40f01e: mov ecx, dword ptr [esi + 0x6e8]",
+        "0x40f024: push 0x557f84",
+        "0x40f029: push 0",
+        "0x40f02b: push 0x143",
+        "0x40f030: push ecx"
+      ]
+    },
+    {
+      "startVa": "0x40f033",
+      "endVa": "0x40f0ee",
+      "fileOffset": 58419,
+      "bytes": 187,
+      "sha256": "2092437fe288299ae6dfce96e6e573a92c8d85d8dec0b523f2727338d17a42a4",
+      "instructions": [
+        "0x40f033: movzx eax, bl",
+        "0x40f036: cmp eax, 0xa",
+        "0x40f039: ja 0x40f0ee",
+        "0x40f03f: jmp dword ptr [eax*4 + 0x40f6e0]",
+        "0x40f046: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40f04c: push 0",
+        "0x40f04e: push 0",
+        "0x40f050: push 0x14e",
+        "0x40f055: push edx",
+        "0x40f056: jmp 0x40f0fe",
+        "0x40f05b: push 0",
+        "0x40f05d: push 1",
+        "0x40f05f: push 0x14e",
+        "0x40f064: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40f06a: push eax",
+        "0x40f06b: jmp 0x40f0fe",
+        "0x40f070: push 0",
+        "0x40f072: push 2",
+        "0x40f074: jmp 0x40f0f2",
+        "0x40f076: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40f07c: push 0",
+        "0x40f07e: push 3",
+        "0x40f080: push 0x14e",
+        "0x40f085: push edx",
+        "0x40f086: jmp 0x40f0fe",
+        "0x40f088: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40f08e: push 0",
+        "0x40f090: push 4",
+        "0x40f092: push 0x14e",
+        "0x40f097: push eax",
+        "0x40f098: jmp 0x40f0fe",
+        "0x40f09a: push 0",
+        "0x40f09c: push 5",
+        "0x40f09e: jmp 0x40f0f2",
+        "0x40f0a0: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40f0a6: push 0",
+        "0x40f0a8: push 6",
+        "0x40f0aa: push 0x14e",
+        "0x40f0af: push edx",
+        "0x40f0b0: jmp 0x40f0fe",
+        "0x40f0b2: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40f0b8: push 0",
+        "0x40f0ba: push 7",
+        "0x40f0bc: push 0x14e",
+        "0x40f0c1: push eax",
+        "0x40f0c2: jmp 0x40f0fe",
+        "0x40f0c4: push 0",
+        "0x40f0c6: push 8",
+        "0x40f0c8: jmp 0x40f0f2",
+        "0x40f0ca: mov edx, dword ptr [esi + 0x6e8]",
+        "0x40f0d0: push 0",
+        "0x40f0d2: push 9",
+        "0x40f0d4: push 0x14e",
+        "0x40f0d9: push edx",
+        "0x40f0da: jmp 0x40f0fe",
+        "0x40f0dc: mov eax, dword ptr [esi + 0x6e8]",
+        "0x40f0e2: push 0",
+        "0x40f0e4: push 0xa",
+        "0x40f0e6: push 0x14e",
+        "0x40f0eb: push eax",
+        "0x40f0ec: jmp 0x40f0fe"
+      ]
+    },
+    {
+      "startVa": "0x40ec62",
+      "endVa": "0x40ec80",
+      "fileOffset": 57442,
+      "bytes": 30,
+      "sha256": "5cf63be422e88dbb84697e5dc7b5d9cb055e542ad945354814a22eb8adf78871",
+      "instructions": [
+        "0x40ec62: cmp byte ptr [0x57f23b], 1",
+        "0x40ec69: movzx eax, al",
+        "0x40ec6c: jne 0x40ec82",
+        "0x40ec6e: sub eax, 0",
+        "0x40ec71: je 0x40ec76",
+        "0x40ec73: dec eax",
+        "0x40ec74: je 0x40ec7c",
+        "0x40ec76: mov byte ptr [edi + 0x27], 1",
+        "0x40ec7a: jmp 0x40ecc2",
+        "0x40ec7c: mov byte ptr [edi + 0x27], 2"
+      ]
+    },
+    {
+      "startVa": "0x40ec82",
+      "endVa": "0x40ecbe",
+      "fileOffset": 57474,
+      "bytes": 60,
+      "sha256": "1e5a6105c440d2083f491e7f62d6d33051d00b517c8f3e0b732507c21ae380dc",
+      "instructions": [
+        "0x40ec82: cmp eax, 0xa",
+        "0x40ec85: ja 0x40ecbe",
+        "0x40ec87: jmp dword ptr [eax*4 + 0x40ee74]",
+        "0x40ec8e: mov byte ptr [edi + 0x27], 0",
+        "0x40ec92: jmp 0x40ecc2",
+        "0x40ec94: mov byte ptr [edi + 0x27], 4",
+        "0x40ec98: jmp 0x40ecc2",
+        "0x40ec9a: mov byte ptr [edi + 0x27], 5",
+        "0x40ec9e: jmp 0x40ecc2",
+        "0x40eca0: mov byte ptr [edi + 0x27], 6",
+        "0x40eca4: jmp 0x40ecc2",
+        "0x40eca6: mov byte ptr [edi + 0x27], 7",
+        "0x40ecaa: jmp 0x40ecc2",
+        "0x40ecac: mov byte ptr [edi + 0x27], 8",
+        "0x40ecb0: jmp 0x40ecc2",
+        "0x40ecb2: mov byte ptr [edi + 0x27], 9",
+        "0x40ecb6: jmp 0x40ecc2",
+        "0x40ecb8: mov byte ptr [edi + 0x27], 0xa",
+        "0x40ecbc: jmp 0x40ecc2"
+      ]
+    },
+    {
+      "startVa": "0x40fa90",
+      "endVa": "0x40fb34",
+      "fileOffset": 61072,
+      "bytes": 164,
+      "sha256": "0310de6ba92a2f578dc7d74c56293b4afae54875835191641799dfc0f221c2ce",
+      "instructions": [
+        "0x40fa90: mov eax, dword ptr [ecx + 0x6e8]",
+        "0x40fa96: push 0",
+        "0x40fa98: push 0",
+        "0x40fa9a: push 0x147",
+        "0x40fa9f: push eax",
+        "0x40faa0: call dword ptr [0x52d880]",
+        "0x40faa6: movzx eax, al",
+        "0x40faa9: cmp eax, 0xa",
+        "0x40faac: ja 0x40fb2d",
+        "0x40faae: jmp dword ptr [eax*4 + 0x40fb3c]",
+        "0x40fab5: mov byte ptr [0x57f237], 0xc2",
+        "0x40fabc: jmp 0x4144b0",
+        "0x40fac1: mov byte ptr [0x57f237], 0xc4",
+        "0x40fac8: jmp 0x4144b0",
+        "0x40facd: mov byte ptr [0x57f237], 0xc6",
+        "0x40fad4: jmp 0x4144b0",
+        "0x40fad9: mov byte ptr [0x57f237], 0xca",
+        "0x40fae0: jmp 0x4144b0",
+        "0x40fae5: mov byte ptr [0x57f237], 0xcc",
+        "0x40faec: jmp 0x4144b0",
+        "0x40faf1: mov byte ptr [0x57f237], 0xcd",
+        "0x40faf8: jmp 0x4144b0",
+        "0x40fafd: mov byte ptr [0x57f237], 0xd0",
+        "0x40fb04: jmp 0x4144b0",
+        "0x40fb09: mov byte ptr [0x57f237], 0xd4",
+        "0x40fb10: jmp 0x4144b0",
+        "0x40fb15: mov byte ptr [0x57f237], 0xd7",
+        "0x40fb1c: jmp 0x4144b0",
+        "0x40fb21: mov byte ptr [0x57f237], 0xd9",
+        "0x40fb28: jmp 0x4144b0",
+        "0x40fb2d: mov byte ptr [0x57f237], 0xc9"
+      ]
+    }
+  ],
+  "packingSpans": [
+    {
+      "va": "0x4042f1",
+      "instructions": [
+        "0x4042f1 movzx edx, byte ptr [ecx + 0x27]",
+        "0x4042f5 mov byte ptr [eax + 9], dl",
+        "0x4042f8 movzx edx, byte ptr [ecx + 0x28]",
+        "0x4042fc mov byte ptr [eax + 0xa], dl",
+        "0x4042ff movzx edx, byte ptr [ecx + 0x29]",
+        "0x404303 mov byte ptr [eax + 0xb], dl",
+        "0x404306 movzx edx, byte ptr [ecx + 0x2a]"
+      ],
+      "sha256": "b3e303ce0c2b3776d668eb08c5e86c827f7609224e7589447174f8857649133e",
+      "bytes": 25
+    },
+    {
+      "va": "0x4045c1",
+      "instructions": [
+        "0x4045c1 movzx edx, byte ptr [ecx + 0x2b]",
+        "0x4045c5 mov byte ptr [eax + 0x6f], dl",
+        "0x4045c8 movzx edx, byte ptr [ecx + 0x2c]",
+        "0x4045cc mov byte ptr [eax + 0x70], dl",
+        "0x4045cf movzx edx, byte ptr [ecx + 0x2d]",
+        "0x4045d3 mov byte ptr [eax + 0x71], dl",
+        "0x4045d6 mov cl, byte ptr [ecx + 8]"
+      ],
+      "sha256": "2218cb6e2778d00a018d03f2df8960c89280bdc25ad4f4bc0a0993ed81c85e16",
+      "bytes": 25
+    },
+    {
+      "va": "0x40ecbe",
+      "instructions": [
+        "0x40ecbe mov byte ptr [edi + 0x27], 3",
+        "0x40ecc2 mov ecx, dword ptr [esi + 0xf24]",
+        "0x40ecc8 push 0"
+      ],
+      "sha256": "98c72b35e03647332f2ffd7a7310edbb4f7448c6a25016a6092d965972d01ec8",
+      "bytes": 12
+    }
+  ],
+  "applyJumpTable": [
+    {
+      "index": 0,
+      "target": "0x40ec8e",
+      "instructions": [
+        "0x40ec8e mov byte ptr [edi + 0x27], 0",
+        "0x40ec92 jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 1,
+      "target": "0x40ec76",
+      "instructions": [
+        "0x40ec76 mov byte ptr [edi + 0x27], 1",
+        "0x40ec7a jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 2,
+      "target": "0x40ec7c",
+      "instructions": [
+        "0x40ec7c mov byte ptr [edi + 0x27], 2",
+        "0x40ec80 jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 3,
+      "target": "0x40ecbe",
+      "instructions": [
+        "0x40ecbe mov byte ptr [edi + 0x27], 3"
+      ]
+    },
+    {
+      "index": 4,
+      "target": "0x40ec94",
+      "instructions": [
+        "0x40ec94 mov byte ptr [edi + 0x27], 4",
+        "0x40ec98 jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 5,
+      "target": "0x40ec9a",
+      "instructions": [
+        "0x40ec9a mov byte ptr [edi + 0x27], 5",
+        "0x40ec9e jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 6,
+      "target": "0x40eca0",
+      "instructions": [
+        "0x40eca0 mov byte ptr [edi + 0x27], 6",
+        "0x40eca4 jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 7,
+      "target": "0x40eca6",
+      "instructions": [
+        "0x40eca6 mov byte ptr [edi + 0x27], 7",
+        "0x40ecaa jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 8,
+      "target": "0x40ecac",
+      "instructions": [
+        "0x40ecac mov byte ptr [edi + 0x27], 8",
+        "0x40ecb0 jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 9,
+      "target": "0x40ecb2",
+      "instructions": [
+        "0x40ecb2 mov byte ptr [edi + 0x27], 9",
+        "0x40ecb6 jmp 0x40ecc2"
+      ]
+    },
+    {
+      "index": 10,
+      "target": "0x40ecb8",
+      "instructions": [
+        "0x40ecb8 mov byte ptr [edi + 0x27], 0xa",
+        "0x40ecbc jmp 0x40ecc2"
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "va": "0x557f0c",
+      "label": "0.7mm",
+      "sha256": "b03e4320aa0a2e1f25734bb00889517f910274400e5384d022fbbb8562c04b97"
+    },
+    {
+      "va": "0x557f18",
+      "label": "0.8mm",
+      "sha256": "806281a67870b837684104f06d5ae50f67d13cd722faba6fe4e5c6a366bcbc3c"
+    },
+    {
+      "va": "0x557f24",
+      "label": "0.9mm",
+      "sha256": "83d22dace9fdf387928013b890f40852be483c8464ed021722c2d6b2ddcf08e3"
+    },
+    {
+      "va": "0x557f30",
+      "label": "1.0mm",
+      "sha256": "97a35710911f8fc8e18431bfe4b56e4152c0e54b7396c5c6e4d3a42363b8f272"
+    },
+    {
+      "va": "0x557f3c",
+      "label": "1.1mm",
+      "sha256": "4bcdf750fbe822246afae543d5fd666965c1ba07918ddf79dbc1f5f28ed526ea"
+    },
+    {
+      "va": "0x557f48",
+      "label": "1.2mm",
+      "sha256": "affc20b3fc4399034f3c916e72e3dd12751344c41414b308997e748fe491d259"
+    },
+    {
+      "va": "0x557f54",
+      "label": "1.3mm",
+      "sha256": "6ae202fb5f1f1df52c10554e54cb717d9e81e9a4445ba815fcaa52f0a4db2b15"
+    },
+    {
+      "va": "0x557f60",
+      "label": "1.4mm",
+      "sha256": "0bbd99bc57ad50664dfd8cc4f08bf9edc172547dc2aec82f5d82721894db47ff"
+    },
+    {
+      "va": "0x557f6c",
+      "label": "1.5mm",
+      "sha256": "c6107f725d27a817e680813bfdab593b84acaaa2c85f05480dc788619d93b851"
+    },
+    {
+      "va": "0x557f78",
+      "label": "1.6mm",
+      "sha256": "a00e57e968bcfdc9ea9d9afee70a8af7ed6e429488ff06a8cceb49ca13919d79"
+    },
+    {
+      "va": "0x557f84",
+      "label": "1.7mm",
+      "sha256": "8525fb0ea8b7e3e8380e01f67b6587a0af9fea8dcb38eba7640d846d7354473d"
+    },
+    {
+      "va": "0x557f90",
+      "label": "2.0mm",
+      "sha256": "eb21c1118c4c93718fbdaa5b13ca476f48e7a054862366b91921801d1b24d092"
+    }
+  ]
+}

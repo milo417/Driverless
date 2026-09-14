@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-09",
+  "device": {
+    "vendorId": "33e4",
+    "wiredProductId": "5608",
+    "receiverProductId": "5617",
+    "model": "HTXU",
+    "uiFolder": "GW_056",
+    "settingsIndex": 1,
+    "activeProfileClaim": false,
+    "hardwareVerified": false
+  },
+  "sources": {
+    "sdk": {
+      "url": "https://www.mouse.xyz/static/js/index-BvT4fMO1.js",
+      "bytes": 1828413,
+      "sha256": "1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3"
+    },
+    "ui": {
+      "url": "https://www.mouse.xyz/static/js/index-BM3jT5ry.js",
+      "bytes": 220115,
+      "sha256": "bc0525c09f6fd756175cfb28693f807ea79fc00aba855c418969502b0190b7e4"
+    },
+    "catalog": {
+      "url": "https://www.mouse.xyz/Config/env-models.json",
+      "bytes": 64849,
+      "sha256": "b49278c4f1806ea79226188f1245a458daeac1ea86dc30a635f7d384ef8155d7"
+    }
+  },
+  "provenance": "Downloaded official bytes were inspected as inert text only. No vendor JavaScript, HID read/write, firmware updater or native vendor program was executed for this review. Synthetic tests are not device captures. mouse.xyz files match previously pinned mouse.fit files by full hash.",
+  "facts": [
+    {
+      "control": "clickDebounce",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1386204,
+        "endByteExclusive": 1386475,
+        "sha256": "7812808733ab707b8e087190a74b203e382aed5315b563dbf16093c97fc7d664"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1386475,
+        "endByteExclusive": 1386805,
+        "sha256": "65e665e15ce185561cb6c5a9c17229f189826356afa71029e1e74910adb95bb6"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 89800,
+        "endByteExclusive": 93150,
+        "sha256": "b5543930c22b257587409933917fdd025c4755da7174b8d35c7d14c330f892f2"
+      },
+      "details": "GET/SET page0 commands88/08 length5: settings index1 then beforePress,beforeRelease,afterPress,afterRelease; each0..50ms. Six presets A–F are four values, DIY is browser preference, not another hardware field.",
+      "presetFieldOrder": [
+        "pressBefore",
+        "releaseBefore",
+        "pressAfter",
+        "releaseAfter"
+      ],
+      "presets": {
+        "A": [
+          2,
+          5,
+          35,
+          10
+        ],
+        "B": [
+          3,
+          10,
+          35,
+          20
+        ],
+        "C": [
+          3,
+          15,
+          40,
+          20
+        ],
+        "D": [
+          4,
+          20,
+          40,
+          30
+        ],
+        "E": [
+          4,
+          25,
+          40,
+          30
+        ],
+        "F": [
+          5,
+          25,
+          45,
+          30
+        ]
+      }
+    },
+    {
+      "control": "switchMode",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1389046,
+        "endByteExclusive": 1389332,
+        "sha256": "016dfda722affb228da77bfd6595672b759c62fd577d35688f7ac5345c258d25"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1389332,
+        "endByteExclusive": 1389606,
+        "sha256": "d3f6c380814a52917d6469eb7d863de22962e20e9910273486efd80d3f215cbe"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 96100,
+        "endByteExclusive": 96360,
+        "sha256": "58bd5dca7f3744c882419eeba454c78621302ce66c6d1c8a330b361f26874f68"
+      },
+      "details": "GET/SET page3 commands83/03 length3: settings index1,left,right. Both are separate0/1 values written together."
+    },
+    {
+      "control": "competitiveMode",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1387881,
+        "endByteExclusive": 1388221,
+        "sha256": "0b311fab9a68158ed8896b5729c09a542b0ef03b5ccdb0306f109d54049bd88e"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1388221,
+        "endByteExclusive": 1388512,
+        "sha256": "6499941d7479f37d1be541625b79d81541b3d92b3984778c64c5f42f8226151f"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 97000,
+        "endByteExclusive": 97350,
+        "sha256": "ab3451e3ca4ef1cfa79f51dc7fdfe139b0231c042fd68ad278c6a26072fbfb72"
+      },
+      "details": "New GW_056 uses trackingMode page1 commands93/13 length2,index1,bool. No fixed performance gain or power claim."
+    },
+    {
+      "control": "wheelSettings",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1390129,
+        "endByteExclusive": 1390412,
+        "sha256": "fd944df58133f8f1c4db447d69c3f66f50794aeeb8acb0f18a3625629a709047"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1390412,
+        "endByteExclusive": 1390684,
+        "sha256": "ed9fa0284a669f95c3309a7cc863b9ae9b766b6f056ad55e624fa77e6786f488"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 85000,
+        "endByteExclusive": 86400,
+        "sha256": "34691c96f90fa02e44e224f11ffc13310f2ee1f285646f3f492d44df65b3fbe8"
+      },
+      "details": "page0 commands9c/1c length3,index1,scanLevel0..3,debounce0..240ms. Levels are A–D, not Hz. Preserve both values."
+    },
+    {
+      "control": "liftOffDebounce",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1385102,
+        "endByteExclusive": 1385401,
+        "sha256": "ea4c67a025ef714ad16f00fc098ca3c0d8ed673eb2529bc592a060223e1e9e11"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1385401,
+        "endByteExclusive": 1385666,
+        "sha256": "f9f4134846afd210b7afff570bfcb122bf901ea4cdf53676d7dc2d9ce76d728c"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 198253,
+        "endByteExclusive": 198412,
+        "sha256": "d140a418d9b2301725e39e6ce20d557f9971893426e831cd74055cfb0aa8c22a"
+      },
+      "details": "page0 commands9b/1b length2,index1,milliseconds0..20."
+    },
+    {
+      "control": "sleepTimeout",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1391215,
+        "endByteExclusive": 1391581,
+        "sha256": "a1b95e5a1fc843ad9a88379b8f9da030c09654a3e09a568d84fc8d45ba98b765"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1391581,
+        "endByteExclusive": 1391899,
+        "sha256": "57ec8c0fff16d603f2f9b608114cab6c664c41bfbf3a24503bd951c088e4bd0c"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 195700,
+        "endByteExclusive": 196100,
+        "sha256": "109a372c65c812feff00461c4d894dc382faeadf8f715b64d27a579bd591f84a"
+      },
+      "details": "page0 commands87/07 length3,index1,secondsBE16. UI30..600s step5. Disabled0/ff00/ffff remain read-only; no off setter inferred."
+    },
+    {
+      "control": "angleTuning",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1392419,
+        "endByteExclusive": 1392753,
+        "sha256": "cdd91f81fdd16e098df714838c5e33b870024d8b7ef2c4e6d6d256860e5e92fd"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1392753,
+        "endByteExclusive": 1393071,
+        "sha256": "650b3d39d38de427092b9fa3728955cb58e7f78dfe8d1d6b8dccfbe44375859f"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 196254,
+        "endByteExclusive": 196408,
+        "sha256": "6e28dd1acfd7e0205924b91834f45607e922f461a7f454b2e178a4b277183aad"
+      },
+      "details": "page1 commands94/14 length2,index1,signed8. UI−30..30 degrees step1."
+    },
+    {
+      "control": "dpiColors",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1407504,
+        "endByteExclusive": 1407778,
+        "sha256": "70d39611c6ca28dcf2e36ca4628039fb4313ba437af02b2d1fcb419f3ef52e3b"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1407778,
+        "endByteExclusive": 1408045,
+        "sha256": "eee20091abe93ca09e0f208669bd44978139e526a0fd751aa1eaea5886715874"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 129300,
+        "endByteExclusive": 130100,
+        "sha256": "3d24fe9e2864d5e0019616c883cc4e2b69fd0487461213c32c30f29b1869ba58"
+      },
+      "details": "page2 commands81/01 length22,index1 and seven RGB triples, including inactive slots. GET settle50ms. Every edit writes the complete seven colors and verifies all settings."
+    },
+    {
+      "control": "buttonActions",
+      "getter": {
+        "source": "sdk",
+        "startByte": 1412885,
+        "endByteExclusive": 1413253,
+        "sha256": "d4778f38138ab6699d81cf2d9cb52d982fcf8412422ad16bc84c156a3ed8318e"
+      },
+      "setter": {
+        "source": "sdk",
+        "startByte": 1412519,
+        "endByteExclusive": 1412885,
+        "sha256": "9ef732b0302e5390a10b206417c93b0ca46914bd4c640b4372ef9c9ebe7c563f"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 102482,
+        "endByteExclusive": 105700,
+        "sha256": "ad719659176d21714d42b48144f9645c808fbfba7440ceb07e0042c3d8edf879"
+      },
+      "details": "GET page3 cmd80 length15,index1,button1..5,reserved0,typeff,parameterCapacity10. Decode only declared parameter length<=10; preserve unknown types/data. SET cmd00 length5+n,index,button,0,type,n,data. Sixteen finite semantic actions; no arbitrary raw write. Full enum and UI mapping anchors below."
+    },
+    {
+      "control": "dpiTable",
+      "source": {
+        "source": "sdk",
+        "startByte": 1403459,
+        "endByteExclusive": 1406295,
+        "sha256": "08cc422d25aa73cd5fd2fa5864cd7bb79a68c8eb24c7aae95e07363659b31813"
+      },
+      "ui": {
+        "source": "ui",
+        "startByte": 202000,
+        "endByteExclusive": 204900,
+        "sha256": "f6ac8917112d66ea8451206e53254596a1e73e802e4150a6347540ce120874ea"
+      },
+      "details": "Existing DPI GET requests seven slots, SET page1 cmd01 declared30 with count1..7 and XY BE16 pairs. Each axis50..30000 step50. Changing count must retain current active stage; caller explicitly supplies the full table. Synchronizing axes is an explicit full-table edit, not a sensor sync bit."
+    },
+    {
+      "control": "dpiLighting",
+      "getEffect": {
+        "source": "sdk",
+        "startByte": 1408399,
+        "endByteExclusive": 1408795,
+        "sha256": "67d89c9085065bf324cc71b10e838318ba56421babd8036fe4700d2337ef09a4"
+      },
+      "setEffect": {
+        "source": "sdk",
+        "startByte": 1408045,
+        "endByteExclusive": 1408399,
+        "sha256": "9700eef9cd5c5f97d94189246a61e38f233cc6bd97f0a4ecd00ab5c8be4ae688"
+      },
+      "getBrightness": {
+        "source": "sdk",
+        "startByte": 1408795,
+        "endByteExclusive": 1409102,
+        "sha256": "6ff288065aeab94f25ededf66d791e55231d69800df24a6a4e79980722c66457"
+      },
+      "setBrightness": {
+        "source": "sdk",
+        "startByte": 1409102,
+        "endByteExclusive": 1409375,
+        "sha256": "3a5eb5e80f8686bb001d952e016e5ca2c31905b9261030610e2bb9379894136d"
+      },
+      "initialize": {
+        "source": "ui",
+        "startByte": 130130,
+        "endByteExclusive": 131250,
+        "sha256": "ce8e7446125354b8640cf9174051e8e32a8707e4e91049e1a199b25fedf237b7"
+      },
+      "apply": {
+        "source": "ui",
+        "startByte": 148990,
+        "endByteExclusive": 149860,
+        "sha256": "3b7721dbcf6c55398776ed6cbd90bd4b75610f534d7fcc798ca4e8cfe88f3f0b"
+      },
+      "render": {
+        "source": "ui",
+        "startByte": 202000,
+        "endByteExclusive": 203150,
+        "sha256": "e701574e15719869d000c887bfb73cd67d3f8411fd2e88deab65b87db7a54e5c"
+      },
+      "catalogGate": {
+        "source": "catalog",
+        "startByte": 4138,
+        "endByteExclusive": 6141,
+        "sha256": "5a5118f4dd78d9db22310d9be6ad39e9f2db433b37fef8bf814b0ac07a724d09"
+      },
+      "details": "Catalog HTXU GW_056 LightEnablePID5608,LightDeviceID2. SDK compares LightEnablePID to the model wired PID even when matched through its receiver, enabling isLightEnable; both admitted transports support the same mouse lighting target2. UI explicitly chooses brightness selector1 when wired and0 when receiver. GET effect length26,p+selector+effect+mode+speed+21colorBytes; brightness length3,p+transport selector+raw. Expose effect0/4/5 only for effect selector0,mode0 and the expected brightness selector. Apply original raw brightness first, then effect SET length8 with selector0,mode0,preserved speed and first RGB. Independently read full snapshot and receiver identity after each SET; preserve the remaining six lighting colors, do not publish partial success. No brightness percentage rounding or inferred speed edits.",
+      "sdkModelTransportAndLightGate": {
+        "source": "sdk",
+        "startByte": 1646900,
+        "endByteExclusive": 1652910,
+        "sha256": "e0c1205bceedf8a036f1f6d9f34510b9048a0e7cd44555d5291cff92f1d4b7e6"
+      }
+    }
+  ],
+  "actionEnums": {
+    "source": "sdk",
+    "startByte": 1640551,
+    "endByteExclusive": 1642373,
+    "sha256": "62b38e1be396af2f00f53ecd95b017912a62e11a8e987a337cc3f3e71f6607a9"
+  },
+  "actionImportAliases": {
+    "source": "ui",
+    "startByte": 2450,
+    "endByteExclusive": 3150,
+    "sha256": "174c81b293942ec9b06adc65f5beaa4c74a13aaa1adaf851d6293286a09d7721"
+  },
+  "finiteButtonActions": [
+    {
+      "id": "mouse.left",
+      "type": 1,
+      "parameters": [
+        1
+      ]
+    },
+    {
+      "id": "mouse.right",
+      "type": 1,
+      "parameters": [
+        2
+      ]
+    },
+    {
+      "id": "mouse.middle",
+      "type": 1,
+      "parameters": [
+        3
+      ]
+    },
+    {
+      "id": "mouse.back",
+      "type": 1,
+      "parameters": [
+        4
+      ]
+    },
+    {
+      "id": "mouse.forward",
+      "type": 1,
+      "parameters": [
+        5
+      ]
+    },
+    {
+      "id": "mouse.disabled",
+      "type": 0,
+      "parameters": []
+    },
+    {
+      "id": "mouse.scroll-up",
+      "type": 1,
+      "parameters": [
+        16
+      ]
+    },
+    {
+      "id": "mouse.scroll-down",
+      "type": 1,
+      "parameters": [
+        17
+      ]
+    },
+    {
+      "id": "mouse.double-click",
+      "type": 2,
+      "parameters": [
+        1,
+        1,
+        2,
+        0,
+        100
+      ]
+    },
+    {
+      "id": "dpi.cycle",
+      "type": 7,
+      "parameters": [
+        6
+      ]
+    },
+    {
+      "id": "dpi.up",
+      "type": 7,
+      "parameters": [
+        1
+      ]
+    },
+    {
+      "id": "dpi.down",
+      "type": 7,
+      "parameters": [
+        2
+      ]
+    },
+    {
+      "id": "polling.cycle",
+      "type": 13,
+      "parameters": [
+        3
+      ]
+    },
+    {
+      "id": "polling.up",
+      "type": 13,
+      "parameters": [
+        1
+      ]
+    },
+    {
+      "id": "polling.down",
+      "type": 13,
+      "parameters": [
+        2
+      ]
+    },
+    {
+      "id": "lod.cycle",
+      "type": 14,
+      "parameters": [
+        3
+      ]
+    }
+  ],
+  "writeInvariants": [
+    "Exact admitted model, descriptor, dialect and settings index. Receiver identities checked before/after all setting transactions.",
+    "Copy caller input and displayed configuration at invocation; reject queued edits after a different write changes the published snapshot.",
+    "Read complete configuration twice including all new fields. Unknown semantic values hide only their related control and remain compared during other writes.",
+    "No SET on invalid input, absent confirmation or unavailable capabilities. Preserve one exact single left-click binding; unknown bindings are not editable.",
+    "A1 is only an acknowledgement. Verify independent GETs and full configuration after every SET; no optimistic or partial publication, no SET retries or automatic rollback.",
+    "No profile85 or sensor-model query for GW_056. No new USB endpoints or old protocol reuse."
+  ],
+  "remaining": [
+    "Parameterized keyboard and media bindings, DPI-lock parameters and arbitrary double-click timings are not admitted by the finite action API.",
+    "Macro allocation/data/deletion and macro references require independent capacity, readback and cross-reference handling.",
+    "Profile switch/reset and factory reset are not ordinary setting writes; profile is not rendered by this GW_056 page.",
+    "No claim about persistence across power loss: the official setting page immediately issues setters and contains no global Save transaction."
+  ]
+}

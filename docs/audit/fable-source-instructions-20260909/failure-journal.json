@@ -1,0 +1,55 @@
+{
+  "attribution": "Exact selected service result fields and verification workflow events; no fabricated completion.",
+  "events": [
+    {
+      "run": "main",
+      "sourceTranscriptSha256": "d2093ccf8f5febc8538266373d3e5f1253ad4a5d003c50f1702616f8d042dcc6",
+      "event": {
+        "session_id": "3a2ba288-10ed-4123-ab52-4a5e05abee68",
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "terminal_reason": "api_error",
+        "api_error_status": 429,
+        "result": "You've hit your session limit \u00b7 resets 4:50am (America/Chicago)",
+        "duration_ms": 1632669,
+        "num_turns": 12,
+        "uuid": "78110b89-a4a1-45a1-b564-f2fa4639b405"
+      }
+    },
+    {
+      "run": "native-supplement",
+      "sourceTranscriptSha256": "08663faaf47d885e2ea50902f178329ee2123e159806fbbe5c74993469697d07",
+      "event": {
+        "session_id": "20060567-1ce0-46a3-8df8-6d9fa257bab4",
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "terminal_reason": "api_error",
+        "api_error_status": 429,
+        "result": "You've hit your session limit \u00b7 resets 4:50am (America/Chicago)",
+        "duration_ms": 789,
+        "num_turns": 1,
+        "uuid": "315b0aeb-6a7b-482f-8a4c-2878064fd2d5"
+      }
+    },
+    {
+      "run": "main-verification",
+      "event": {
+        "type": "started",
+        "key": "v2:a3480a987c9b4d7e7e2dc2a5a0395f54694300c77f0f35aa22a8192e1ad734ff",
+        "agentId": "a519b8d74451ed6b1",
+        "label": "Executable instruction verification",
+        "phase": "Reconcile concrete implementation queue"
+      }
+    },
+    {
+      "run": "main-verification",
+      "event": {
+        "type": "failed",
+        "key": "v2:a3480a987c9b4d7e7e2dc2a5a0395f54694300c77f0f35aa22a8192e1ad734ff",
+        "agentId": "a519b8d74451ed6b1"
+      }
+    }
+  ]
+}

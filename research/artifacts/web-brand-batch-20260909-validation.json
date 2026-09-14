@@ -1,0 +1,1334 @@
+{
+  "schemaVersion": 1,
+  "kind": "web-brand-batch-validation",
+  "batch": "web-brand-batch-20260909",
+  "recordedAtUtc": "2026-09-09T22:40:42.725802+00:00",
+  "status": "automated-and-browser-checks-passed",
+  "scope": {
+    "includedFamilies": [
+      "valkyrie",
+      "scyrox",
+      "darmoshark"
+    ],
+    "includedWork": "Three newly integrated mouse runtime components and the final targeted shared catalog, control, coverage, harness and UI regression selection.",
+    "excludedFromTestTotals": [
+      "Prior protocol batches",
+      "Earlier repeated runs of the same tests",
+      "Fable/browser checks",
+      "Physical mouse or receiver validation"
+    ],
+    "physicalHardwareTested": false,
+    "hardwareVerifiedModels": 0,
+    "vendorProgramsExecuted": false,
+    "syntheticProtocolFixtures": true,
+    "mockedHidSessions": true
+  },
+  "currentRuntimeCatalog": {
+    "runtimeComponentCount": 25,
+    "runtimeComponents": [
+      "valkyrie",
+      "scyrox",
+      "darmoshark",
+      "koone",
+      "hidpp",
+      "compx",
+      "finalmouse",
+      "razer",
+      "pulsar",
+      "pulsar-cmouse",
+      "mchose",
+      "corsair",
+      "rapoo",
+      "asus",
+      "roccat",
+      "ninjutso",
+      "eeprom16",
+      "endgame",
+      "keychron-m6",
+      "gwolves",
+      "steelseries",
+      "keychron-nape",
+      "glorious",
+      "ksnake",
+      "zaunkoenig"
+    ],
+    "uniqueUsbCandidatePairs": 402,
+    "candidateRows": 402,
+    "newRuntimeComponents": 3,
+    "newUsbCandidatePairs": 24,
+    "derivation": "Runtime IDs counted from the current MOUSE_DRIVERS declaration; exact VID/PID pairs deduplicated from the current locally bundled ADAPTER_CANDIDATES metadata. This count is distinct from all-inventory harness component/source-row counts.",
+    "meaning": "USB endpoints include wired and receiver routes. Neither endpoint counts nor runtime components are counts of independently hardware-verified mouse models.",
+    "newFamilies": [
+      {
+        "adapterId": "valkyrie-m5-config",
+        "rows": [
+          {
+            "vendorId": 14154,
+            "productId": 41761,
+            "model": "Valkyrie VK M5",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 14154,
+            "productId": 41752,
+            "model": "Valkyrie VK M5 Lite",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 14154,
+            "productId": 41768,
+            "model": "Valkyrie VK M5 Pro",
+            "connection": "wired"
+          }
+        ]
+      },
+      {
+        "adapterId": "scyrox-config",
+        "rows": [
+          {
+            "vendorId": 13652,
+            "productId": 62964,
+            "model": "Scyrox receiver",
+            "connection": "receiver"
+          },
+          {
+            "vendorId": 13652,
+            "productId": 62967,
+            "model": "Scyrox receiver",
+            "connection": "receiver"
+          },
+          {
+            "vendorId": 13652,
+            "productId": 62743,
+            "model": "Scyrox receiver",
+            "connection": "receiver"
+          },
+          {
+            "vendorId": 13652,
+            "productId": 62966,
+            "model": "Scyrox wired mouse",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 13652,
+            "productId": 62741,
+            "model": "Scyrox wired mouse",
+            "connection": "wired"
+          }
+        ]
+      },
+      {
+        "adapterId": "darmoshark-config",
+        "rows": [
+          {
+            "vendorId": 6421,
+            "productId": 1837,
+            "model": "Darmoshark M3 Pro",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1852,
+            "model": "Darmoshark M3XS Pro",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1846,
+            "model": "Darmoshark M3XS",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1850,
+            "model": "Darmoshark M3 Pro Max",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1856,
+            "model": "Darmoshark M3S Max",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1854,
+            "model": "Darmoshark M3 Micro Pro",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1843,
+            "model": "Darmoshark M2",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1855,
+            "model": "Darmoshark M2 Pro",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1853,
+            "model": "Darmoshark M5 Pro",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1865,
+            "model": "Darmoshark M5 Air",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1847,
+            "model": "Darmoshark M5",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1826,
+            "model": "Darmoshark M3S Pro",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1860,
+            "model": "Darmoshark N7",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1861,
+            "model": "Darmoshark N7 Max",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1845,
+            "model": "Darmoshark N5",
+            "connection": "wired"
+          },
+          {
+            "vendorId": 6421,
+            "productId": 1848,
+            "model": "Darmoshark M3 Micro",
+            "connection": "wired"
+          }
+        ]
+      }
+    ],
+    "sourceFingerprints": [
+      {
+        "path": "lib/protocols/registry.ts",
+        "bytes": 6519,
+        "sha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676"
+      },
+      {
+        "path": "lib/protocols/adapter-metadata.ts",
+        "bytes": 27459,
+        "sha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe"
+      }
+    ]
+  },
+  "testTotals": {
+    "newProtocolTests": 137,
+    "sharedRegressionTests": 129,
+    "uniquePassedTests": 266,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "deduplication": "One final selected result per protocol family, plus shared-tests-final.log. All 266 top-level TAP test names are distinct across the four retained results. Historical and repeated test runs are excluded."
+  },
+  "protocolHarnessRuns": [
+    {
+      "family": "valkyrie",
+      "adapterIds": [
+        "valkyrie-m5-config"
+      ],
+      "runId": "2026-09-09T22-32-36-416Z-3347b17f",
+      "nodeVersion": "v22.19.0",
+      "report": {
+        "path": "research/runs/web-brand-batch-20260909-valkyrie/report.json",
+        "bytes": 9376075,
+        "sha256": "b2998f887a89ff8ecd5799c0ead9e1cd97cf58855fe66c6455ca30995404020b"
+      },
+      "reportMarkdown": "research/runs/web-brand-batch-20260909-valkyrie/REPORT.md",
+      "resultLocator": "components[id=valkyrie].result.value",
+      "status": "passed",
+      "evidenceKind": "offline protocol fixtures and mocked sessions",
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "testNames": [
+        "packet fixtures use report zero, complementary header sum, literal LE X/Y and the official rate codes",
+        "only the three reviewed wired IDs and a unique 64-byte FFFF/2 feature-zero channel match",
+        "runtime whoAmI separates both Pro versions; read publishes current settings and source-scoped USB limits",
+        "DPI writes preserve linked/split axes, disabled entries, RGB and all eight payload slots",
+        "polling, lift-off, motion sync and snapping use individual SETs followed by complete independent GETs",
+        "nonzero slots 7/8 or all-zero colors disable DPI writes while allowing verified scalar controls",
+        "invalid writes, disabled stage and missing consent fail before any I/O",
+        "live profile/table/rate changes and already queued edits cannot reuse a displayed snapshot",
+        "profile and runtime identity guards cover reads and post-SET changes",
+        "ignored SET and unrelated changed payloads never publish success or repeat the SET",
+        "GET correlation accepts arbitrary unused header bytes, rejects malformed replies and has bounded retries",
+        "unavailable optional sensor GETs do not block primary configuration or become writable defaults",
+        "ownership, disconnect, cancellation, hung operations and late opens retain safe close behavior"
+      ],
+      "fingerprints": [
+        {
+          "path": "lib/protocols/valkyrie-codec.ts",
+          "bytes": 4326,
+          "sha256": "c8ac267f80c5ae40771b0a919533b3b61accf6248af3a88d212b2dafbd5cf8af",
+          "reportSha256": "c8ac267f80c5ae40771b0a919533b3b61accf6248af3a88d212b2dafbd5cf8af",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/valkyrie-candidates.ts",
+          "bytes": 2727,
+          "sha256": "8ae3f1ad4a46f670a77edd7c58a0418d60b709b03a3f9c02109cbb75f45bfe50",
+          "reportSha256": "8ae3f1ad4a46f670a77edd7c58a0418d60b709b03a3f9c02109cbb75f45bfe50",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/valkyrie-session.ts",
+          "bytes": 16418,
+          "sha256": "df9b4bb7bcc49756f5ed188d5a6ba79b8b3225093c5c7968b7f51312a0f3c314",
+          "reportSha256": "df9b4bb7bcc49756f5ed188d5a6ba79b8b3225093c5c7968b7f51312a0f3c314",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "bytes": 1950,
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "reportSha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "matchesCurrent": true
+        },
+        {
+          "path": "tests/hid-valkyrie.test.mjs",
+          "bytes": 16175,
+          "sha256": "98d4cf396f645a24c8517f5cbf602e51930ac9899a0215b5ae22c305f80256b9",
+          "reportSha256": "98d4cf396f645a24c8517f5cbf602e51930ac9899a0215b5ae22c305f80256b9",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research-harness.mjs",
+          "bytes": 7920,
+          "sha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11",
+          "reportSha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-core.mjs",
+          "bytes": 2886,
+          "sha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27",
+          "reportSha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-components.mjs",
+          "bytes": 5355,
+          "sha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0",
+          "reportSha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-cases.mjs",
+          "bytes": 7462,
+          "sha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6",
+          "reportSha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-families.mjs",
+          "bytes": 10670,
+          "sha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6",
+          "reportSha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-inventory.mjs",
+          "bytes": 14410,
+          "sha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965",
+          "reportSha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-report.mjs",
+          "bytes": 10533,
+          "sha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91",
+          "reportSha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-research-links.mjs",
+          "bytes": 12939,
+          "sha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41",
+          "reportSha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/registry.ts",
+          "bytes": 6519,
+          "sha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676",
+          "reportSha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/adapter-metadata.ts",
+          "bytes": 27459,
+          "sha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe",
+          "reportSha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/hid.ts",
+          "bytes": 3335,
+          "sha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d",
+          "reportSha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d",
+          "matchesCurrent": true
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 503160,
+          "sha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7",
+          "reportSha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7",
+          "matchesCurrent": true
+        }
+      ],
+      "warnings": [],
+      "physicalHardwareTested": false
+    },
+    {
+      "family": "scyrox",
+      "adapterIds": [
+        "scyrox-config"
+      ],
+      "runId": "2026-09-09T22-32-36-421Z-3256bdc0",
+      "nodeVersion": "v22.19.0",
+      "report": {
+        "path": "research/runs/web-brand-batch-20260909-scyrox/report.json",
+        "bytes": 9377178,
+        "sha256": "456be92c200d26bd002738d2eab43bc9471d35d2b5cf17d46035db1be4d0b0ba"
+      },
+      "reportMarkdown": "research/runs/web-brand-batch-20260909-scyrox/REPORT.md",
+      "resultLocator": "components[id=scyrox].result.value",
+      "status": "passed",
+      "evidenceKind": "offline protocol fixtures and mocked sessions",
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "testNames": [
+        "source candidate routes and every CID/MID branch use the confirmed sensor layout",
+        "DPI boundary vectors follow 3950 and 3955 formulas independently",
+        "exact restricted writes include no profile, button, pairing or firmware commands",
+        "descriptor guard admits only unique vendor report-8 16-byte input/output pairs",
+        "connect reads two complete profile/identity-bracketed snapshots, including non-target bytes",
+        "3950 DPI, rate and active-stage writes preserve all unrelated bytes",
+        "3955 DPI, rate and active-stage writes preserve all unrelated bytes",
+        "source controls and coupled sleep fields retain non-target state",
+        "performance dependencies and invalid controls reject before any I/O",
+        "unknown model, mismatched transport, offline receiver and malformed identity never enable writes",
+        "a changed receiver pairing, MID or transport prevents edits even with an unchanged USB endpoint",
+        "stale full snapshots require refresh and queued edits cannot inherit a newer display",
+        "post-write GET detects a lying echo, non-target drift and receiver swap without retries",
+        "coupled sleep edit stops before the second write if its intermediate readback changed",
+        "wrong report/device/address is ignored; corrupt reply bounds/status/checksum fail closed",
+        "read instability and profile movement fail before a state is published",
+        "read consent, simultaneous ownership, cancel during open and close retry protect the handle",
+        "timeout and unplug invalidate queued commands without retrying a write"
+      ],
+      "fingerprints": [
+        {
+          "path": "lib/protocols/scyrox-codec.ts",
+          "bytes": 4865,
+          "sha256": "daf782dc4f32d174cb3c699ad04511663887243a7ca90efc74b4f13bc093806a",
+          "reportSha256": "daf782dc4f32d174cb3c699ad04511663887243a7ca90efc74b4f13bc093806a",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/scyrox-candidates.ts",
+          "bytes": 1798,
+          "sha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836",
+          "reportSha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/scyrox-session.ts",
+          "bytes": 24836,
+          "sha256": "fe8edbbf387d406fae417298e5e240bff095f25af80061cab2681d0b8c2c5202",
+          "reportSha256": "fe8edbbf387d406fae417298e5e240bff095f25af80061cab2681d0b8c2c5202",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/eeprom16-codec.ts",
+          "bytes": 7804,
+          "sha256": "6e7733c2dfa6a737123d3d6919e52a37458cdfc79434a6e6ef031747434f6570",
+          "reportSha256": "6e7733c2dfa6a737123d3d6919e52a37458cdfc79434a6e6ef031747434f6570",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "bytes": 1950,
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "reportSha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "matchesCurrent": true
+        },
+        {
+          "path": "tests/hid-scyrox.test.mjs",
+          "bytes": 18779,
+          "sha256": "1bb3e526be7a101702eb054692c169e9d0720f9f5f8e4701646c1757e46732a9",
+          "reportSha256": "1bb3e526be7a101702eb054692c169e9d0720f9f5f8e4701646c1757e46732a9",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research-harness.mjs",
+          "bytes": 7920,
+          "sha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11",
+          "reportSha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-core.mjs",
+          "bytes": 2886,
+          "sha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27",
+          "reportSha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-components.mjs",
+          "bytes": 5355,
+          "sha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0",
+          "reportSha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-cases.mjs",
+          "bytes": 7462,
+          "sha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6",
+          "reportSha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-families.mjs",
+          "bytes": 10670,
+          "sha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6",
+          "reportSha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-inventory.mjs",
+          "bytes": 14410,
+          "sha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965",
+          "reportSha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-report.mjs",
+          "bytes": 10533,
+          "sha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91",
+          "reportSha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-research-links.mjs",
+          "bytes": 12939,
+          "sha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41",
+          "reportSha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/registry.ts",
+          "bytes": 6519,
+          "sha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676",
+          "reportSha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/adapter-metadata.ts",
+          "bytes": 27459,
+          "sha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe",
+          "reportSha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/hid.ts",
+          "bytes": 3335,
+          "sha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d",
+          "reportSha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d",
+          "matchesCurrent": true
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 503160,
+          "sha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7",
+          "reportSha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7",
+          "matchesCurrent": true
+        }
+      ],
+      "warnings": [
+        "WebSocket server error: Port 24678 is already in use"
+      ],
+      "physicalHardwareTested": false
+    },
+    {
+      "family": "darmoshark",
+      "adapterIds": [
+        "darmoshark-config"
+      ],
+      "runId": "2026-09-09T22-35-09-853Z-c6311117",
+      "nodeVersion": "v22.19.0",
+      "report": {
+        "path": "research/runs/web-brand-batch-20260909-darmoshark/report.json",
+        "bytes": 9394544,
+        "sha256": "52d4bf6dc2bcf563015693c53e9bdf8a0f6e91e3c99d82d4dcacd5cc210d71d3"
+      },
+      "reportMarkdown": "research/runs/web-brand-batch-20260909-darmoshark/REPORT.md",
+      "resultLocator": "components[id=darmoshark].result.value",
+      "status": "passed",
+      "evidenceKind": "offline protocol fixtures and mocked sessions",
+      "counts": {
+        "tests": 106,
+        "pass": 106,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "testNames": [
+        "admission requires exact independent model declarations and one 64-byte configuration collection",
+        "Darmoshark M3 Pro dms reads the exact model and full configuration without writes",
+        "Darmoshark M3 Pro dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3XS Pro dms reads the exact model and full configuration without writes",
+        "Darmoshark M3XS Pro dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3XS dms reads the exact model and full configuration without writes",
+        "Darmoshark M3XS dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3 Pro Max dms reads the exact model and full configuration without writes",
+        "Darmoshark M3 Pro Max dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3S Max dms reads the exact model and full configuration without writes",
+        "Darmoshark M3S Max dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3 Micro Pro dms reads the exact model and full configuration without writes",
+        "Darmoshark M3 Micro Pro dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M2 dms reads the exact model and full configuration without writes",
+        "Darmoshark M2 dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M2 Pro dms reads the exact model and full configuration without writes",
+        "Darmoshark M2 Pro dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M5 Pro dms reads the exact model and full configuration without writes",
+        "Darmoshark M5 Pro dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M5 Air dms reads the exact model and full configuration without writes",
+        "Darmoshark M5 Air dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M5 dms reads the exact model and full configuration without writes",
+        "Darmoshark M5 dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3S Pro dms reads the exact model and full configuration without writes",
+        "Darmoshark M3S Pro dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark N7 dms reads the exact model and full configuration without writes",
+        "Darmoshark N7 dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark N7 Max dms reads the exact model and full configuration without writes",
+        "Darmoshark N7 Max dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark N5 dms reads the exact model and full configuration without writes",
+        "Darmoshark N5 dms_v2 reads the exact model and full configuration without writes",
+        "Darmoshark M3 Micro dms reads the exact model and full configuration without writes",
+        "Darmoshark M3 Micro dms_v2 reads the exact model and full configuration without writes",
+        "read vectors and replies use 64 payload bytes and no invented input checksum or status",
+        "dms independent X edits preserve Y, disabled stages, neighboring fields and reserved bytes",
+        "dms linked stage edits keep X/Y linked and table resizing retains unused records",
+        "dms active stage is zero based on the wire",
+        "dms polling 125 uses the source code and preserves all other settings",
+        "dms polling 500 uses the source code and preserves all other settings",
+        "dms polling 2000 uses the source code and preserves all other settings",
+        "dms polling 4000 uses the source code and preserves all other settings",
+        "dms polling 8000 uses the source code and preserves all other settings",
+        "dms sensor scalars patch just the selected field",
+        "dms debounce preserves distinct sleep values and sleep updates only its two fields",
+        "dms setting group validates the whole draft and preserves unknown fields",
+        "dms invalid edits and missing confirmation cause no I/O",
+        "dms stale profile is rejected before SET",
+        "dms stale rate count is rejected before SET",
+        "dms stale X is rejected before SET",
+        "dms stale Y is rejected before SET",
+        "dms stale reserved is rejected before SET",
+        "dms stale disabled is rejected before SET",
+        "dms ignored write cannot publish write success",
+        "dms ignored save cannot publish write success",
+        "dms reserved mutation cannot publish write success",
+        "dms profile switch cannot publish write success",
+        "dms_v2 independent X edits preserve Y, disabled stages, neighboring fields and reserved bytes",
+        "dms_v2 linked stage edits keep X/Y linked and table resizing retains unused records",
+        "dms_v2 active stage is zero based on the wire",
+        "dms_v2 polling 125 uses the source code and preserves all other settings",
+        "dms_v2 polling 500 uses the source code and preserves all other settings",
+        "dms_v2 polling 2000 uses the source code and preserves all other settings",
+        "dms_v2 polling 4000 uses the source code and preserves all other settings",
+        "dms_v2 polling 8000 uses the source code and preserves all other settings",
+        "dms_v2 sensor scalars patch just the selected field",
+        "dms_v2 debounce preserves distinct sleep values and sleep updates only its two fields",
+        "dms_v2 setting group validates the whole draft and preserves unknown fields",
+        "dms_v2 invalid edits and missing confirmation cause no I/O",
+        "dms_v2 stale profile is rejected before SET",
+        "dms_v2 stale rate count is rejected before SET",
+        "dms_v2 stale X is rejected before SET",
+        "dms_v2 stale Y is rejected before SET",
+        "dms_v2 stale reserved is rejected before SET",
+        "dms_v2 stale disabled is rejected before SET",
+        "dms_v2 ignored write cannot publish write success",
+        "dms_v2 ignored save cannot publish write success",
+        "dms_v2 reserved mutation cannot publish write success",
+        "dms_v2 profile switch cannot publish write success",
+        "v2 DPI colors change only one RGB triple",
+        "v1 cannot send a DPI color write",
+        "reported polling capability restricts options and edits",
+        "normal sensor mode cannot be selected at 4/8 kHz",
+        "non-contiguous stage mask blocks publication",
+        "no stages blocks publication",
+        "active stage outside mask blocks publication",
+        "unknown polling code blocks publication",
+        "invalid enabled DPI blocks publication",
+        "invalid LOD blocks publication",
+        "invalid angle blocks publication",
+        "profile outside range blocks publication",
+        "invalid rate count blocks publication",
+        "invalid battery blocks publication",
+        "v2 reported identity must match the selected USB model",
+        "profile changes during read and full-record changes between reads are rejected",
+        "volatile battery changes do not make a displayed configuration stale",
+        "unknown sleep values are read as telemetry without inventing an editable preset",
+        "queued edits stay bound to the snapshot visible when requested",
+        "queued refresh cannot authorize a stale edit",
+        "unrelated reports, devices and receiver routes do not resolve a command",
+        "matching truncated replies terminate instead of publishing",
+        "input byte one is opaque on the source GET and ACK paths",
+        "missing SET acknowledgement prevents SAVE and any retry",
+        "hung send is terminal even after a valid input report arrives",
+        "disconnect cancels a pending read and late input cannot restart work",
+        "a late open is closed once after cancellation without issuing a command",
+        "another session cannot close the current owner and reads need confirmation"
+      ],
+      "fingerprints": [
+        {
+          "path": "lib/protocols/darmoshark-codec.ts",
+          "bytes": 12288,
+          "sha256": "c543a4a745f689664a13e602a1c066ba8bf2bd02952765b76b85aca9b4fe4173",
+          "reportSha256": "c543a4a745f689664a13e602a1c066ba8bf2bd02952765b76b85aca9b4fe4173",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/darmoshark-candidates.ts",
+          "bytes": 3806,
+          "sha256": "ee0e9f6d9a0277cb29ad63f576673652fc621d1f04e4c9cbf22e6bccbcbd92ae",
+          "reportSha256": "ee0e9f6d9a0277cb29ad63f576673652fc621d1f04e4c9cbf22e6bccbcbd92ae",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/darmoshark-session.ts",
+          "bytes": 16057,
+          "sha256": "359b4c54a4d860f3ce14a81305c5fb9622ffcfb9767ec0b0b5b990df822c8291",
+          "reportSha256": "359b4c54a4d860f3ce14a81305c5fb9622ffcfb9767ec0b0b5b990df822c8291",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "bytes": 1950,
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "reportSha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "matchesCurrent": true
+        },
+        {
+          "path": "tests/hid-darmoshark.test.mjs",
+          "bytes": 23913,
+          "sha256": "46b6c3e173b7e12ca019487124ada590b66836a3df2924eda23158aa329f14f0",
+          "reportSha256": "46b6c3e173b7e12ca019487124ada590b66836a3df2924eda23158aa329f14f0",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research-harness.mjs",
+          "bytes": 7920,
+          "sha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11",
+          "reportSha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-core.mjs",
+          "bytes": 2886,
+          "sha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27",
+          "reportSha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-components.mjs",
+          "bytes": 5355,
+          "sha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0",
+          "reportSha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-cases.mjs",
+          "bytes": 7462,
+          "sha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6",
+          "reportSha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-families.mjs",
+          "bytes": 10670,
+          "sha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6",
+          "reportSha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-inventory.mjs",
+          "bytes": 14410,
+          "sha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965",
+          "reportSha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-report.mjs",
+          "bytes": 10533,
+          "sha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91",
+          "reportSha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91",
+          "matchesCurrent": true
+        },
+        {
+          "path": "scripts/research/harness-research-links.mjs",
+          "bytes": 12939,
+          "sha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41",
+          "reportSha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/registry.ts",
+          "bytes": 6519,
+          "sha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676",
+          "reportSha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/protocols/adapter-metadata.ts",
+          "bytes": 27459,
+          "sha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe",
+          "reportSha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe",
+          "matchesCurrent": true
+        },
+        {
+          "path": "lib/hid.ts",
+          "bytes": 3335,
+          "sha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d",
+          "reportSha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d",
+          "matchesCurrent": true
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 503160,
+          "sha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7",
+          "reportSha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7",
+          "matchesCurrent": true
+        }
+      ],
+      "warnings": [],
+      "physicalHardwareTested": false
+    }
+  ],
+  "sharedRegressionRun": {
+    "command": "node --test --test-concurrency=2 tests/catalog-support.test.mjs tests/catalog-connection.test.mjs tests/catalog-grouping.test.mjs tests/hardware-session-ui.test.mjs tests/hardware-settings-ui.test.mjs tests/control-actions.test.mjs tests/driver-coverage.test.mjs tests/research-harness-inventory.test.mjs tests/research-harness-links.test.mjs tests/research-harness-report.test.mjs tests/ui-components.test.mjs",
+    "status": "passed",
+    "counts": {
+      "tests": 129,
+      "pass": 129,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": {
+      "path": ".mouselab-local/web-brand-batch-20260909/shared-tests-final.log",
+      "bytes": 34552,
+      "sha256": "a7db124b8b22d325dead9fb2d39853b0ad8f8746cb8b3c647f4db6fa1e4c4c4d"
+    },
+    "testNames": [
+      "catalog selection requests only the target USB IDs within the original click",
+      "a target without USB IDs opens a generic chooser for identification only",
+      "an empty selection and browser cancellation do not supply a replacement device",
+      "a mismatched device cannot be selected for the requested catalog product",
+      "invalid USB IDs cannot accidentally widen the chooser",
+      "grouping preserves every source entry while folding exact display labels",
+      "confirmed product aliases fold without collapsing endpoint identity",
+      "variants and shared receiver identities remain distinct groups",
+      "generic Link-KM accessory names require their exact USB identities",
+      "a repeated brand prefix does not leave duplicate visible product names",
+      "options deduplicate source evidence and never expand filtered support",
+      "group filtering keeps product endpoints for text and narrows exact USB searches",
+      "group filtering keeps source evidence scoped and never combines endpoint capabilities",
+      "all catalog adapter candidates match the runtime without expanding descriptor acceptance",
+      "every model uses its registered driver factory without sending I/O during selection",
+      "unknown IDs never fall back to another driver even with a known product label",
+      "KO-ONE catalog and public runtime route retain narrow connection-specific controls",
+      "Razer and Pulsar USB matching retains numeric-only product IDs",
+      "Sora V2 fixed-rate connections stay out of change-polling results",
+      "new OpenMouse-derived controls retain shared-receiver and interface limits",
+      "new G-Wolves Feature0 endpoints route separately from the report-8 variant",
+      "same name or non-USB identifiers never imply adapter support",
+      "Rival 3 and Nape catalog controls expose only established telemetry and exact interfaces",
+      "multiple USB IDs preserve partial coverage and deduplicate identities",
+      "collapsed catalog rows use concise controls and keep USB identifiers in the connection selector",
+      "complete source catalog preserves rows and adds exactly missing runtime USB candidates",
+      "non-USB records do not suppress missing adapters and duplicate source identities remain separate",
+      "filters cover late-page brands and USB formats with all conditions applied before pagination",
+      "source verification, declared specifications and missing connection claims never invent runtime support",
+      "USB, connection and function filters cannot combine capabilities from two different candidates",
+      "loader obtains every unfiltered source page before returning a complete snapshot",
+      "loader rejects failed, duplicate, incomplete or cross-revision pages",
+      "unspecified wireless is never inferred to mean Bluetooth",
+      "the shared action table exposes current values and dispatches every write kind exactly once",
+      "state bounds, current values and per-session methods independently gate writes",
+      "unknown JavaScript keys cannot reach inherited object properties or a session method",
+      "linked X/Y DPI writes remain actionable when only Y differs",
+      "discrete device choices allow sub-minute sleep and exact debounce values only",
+      "named LOD levels preserve zero option IDs without treating them as millimeters",
+      "DPI stage writes use the target stage axis binding independently of the active stage",
+      "coverage retains every source row, duplicate and connection variant without expanding multi-ID rows",
+      "name relationships preserve +, revisions, misspellings and request noise",
+      "row identity includes snapshot revision so an older review cannot silently attach to a newer snapshot",
+      "a PID alone and matching names never produce an exact adapter match",
+      "source policy exclusions do not drop OpenMouse rows or import prohibited vendor URLs",
+      "reviewed artifact bytes must match SHA256 and source rows must match exact original labels",
+      "unvalidated review fields, runtime promotion and unknown sources are rejected",
+      "source discovery is separate from artifact inspection and never makes hardware verified",
+      "markdown covers every retained source row and escapes untrusted model text",
+      "invalid source statuses and out-of-range USB declarations fail closed",
+      "committed snapshots preserve the full 668 + 226 + 340 source population",
+      "current derived ledger accounts for 345 protocol records and preserves review scope",
+      "local candidate manifest contains reviewed descriptor scope and never claims hardware verification",
+      "a failed session close blocks replacement until an explicit retry releases it",
+      "a remounted device can retry its retained session without closing another device",
+      "a matched adapter waits for actual readback before showing settings",
+      "unknown and descriptor-mismatched interfaces explain the failure without fabricated settings",
+      "top status labels distinguish USB selection, protocol progress and terminal outcomes",
+      "only the current connected device epoch can update the top hardware status",
+      "unavailable categories never show blank editors or invented device features",
+      "KO-ONE shows actual DPI stages and only enables editing the current one",
+      "disconnected and busy controls are disabled, and disconnection removes current read values",
+      "linked-axis DPI actions disclose both axes while independent-Y Pulsar keeps its behavior",
+      "read-only sessions show only reported values while retaining unavailable editable controls",
+      "DPI and polling write validation reject unsupported, noninteger and out-of-range values",
+      "power and profile tabs preserve real zero values and never invent an unread battery",
+      "report evidence remains in technical details and rejects executable source URLs",
+      "pairing help is collapsed and keeps RF pairing separate from WebHID permission",
+      "auto read and direct Apply preserve session ownership, validation, cancellation and protocol consent",
+      "partial readback renders only returned fields and handles unavailable battery",
+      "verified performance capabilities enable only reported LOD, debounce and stage choices",
+      "shared LOD renders named levels for any driver without inventing millimeter measurements",
+      "one capability-driven control renders stage editing and switching across current and future adapter IDs",
+      "linked-axis Apply stays enabled when X matches the draft but Y still needs normalization",
+      "LOD allows exactly advertised fractional millimeters and each new write kind rejects missing or invalid bounds",
+      "each explicitly editable DPI stage has its own Apply and unadvertised stages cannot be edited",
+      "new capabilities remain disabled while busy or read-only and disappear on disconnect",
+      "direct Apply routes one operation with explicit consent and never writes other stage drafts",
+      "all new actions retain the shared session lock and explicit single-stage handlers",
+      "device-reported discrete controls render exact debounce and sleep choices",
+      "mixed stage axis bindings show the target behavior and do not offer an unbound Y-only change",
+      "advanced controls preserve actual false and zero values and do not infer missing capabilities",
+      "advanced controls and actions stay disabled while busy, read-only or disconnected",
+      "toggle guards accept only numeric zero or one and require actual boolean capability state",
+      "angle and sleep values obey their returned ranges and never interpret a sleep sentinel as an editable value",
+      "advanced dispatch performs exactly one optional setter with strict boolean conversion and no fallback",
+      "readback captions describe actual settings without asserting only the active DPI stage is editable",
+      "button mappings display each actual action independently without an unimplemented DPI button",
+      "missing, unknown, busy, read-only and disconnected button mappings never gain defaults or writable rows",
+      "button write guards require the exact physical row, its advertised action, and only basic mouse actions",
+      "per-row button Apply routes only that button and action with consent, without any fallback",
+      "stored DPI stages remain editable without inventing a current stage or scalar DPI",
+      "capability navigation shows implemented sections and falls back from missing tabs",
+      "whole-table controls display both device axes and count operations without inventing Y",
+      "multi-field settings render raw zero and exact independent debounce fields",
+      "named button actions use their own semantic options and preserve the restricted left button",
+      "numeric button parameters display exact saved values and independent bounds",
+      "indicator colors and lighting option labels represent actual capabilities",
+      "busy and read-only states lock structured controls and disconnection removes device values",
+      "category panels stay mounted to preserve independent unsaved drafts",
+      "a restricted boolean explains its prerequisite and disables the unavailable transition",
+      "keyboard controls show the readback combination and only advertised keys and modifiers",
+      "a setting group color edits its exact RGB fields while retaining other group fields",
+      "macro capabilities expose actual stored events, empty slots and parameterized bindings",
+      "a finite modifier list is rendered as an exact choice instead of unrestricted checkboxes",
+      "inventory retains every source row once, including unknown and non-mouse entries",
+      "shared USB declarations keep different model groups and exact source links",
+      "historical labels and PIDs and discovery metadata never become USB identities or family matches",
+      "local candidate additions have their own source keys and do not inflate original source counts",
+      "every actual runtime candidate reaches a harness component and a full report",
+      "HID++ extended DPI and KOONE button codecs remain fingerprinted family inputs",
+      "duplicate origins and incomplete discovery coverage fail explicitly",
+      "loader reports the fixed discovery file when it is missing instead of returning a partial inventory",
+      "six research variants retain distinct identities and grant no model, hardware or runtime coverage",
+      "MCHOSE joins only its exact protocol identity and never treats protocol PID as USB",
+      "Aerox requires exact source product, label and USB while staying source-only",
+      "G-Wolves old-generation rows get endpoint evidence without linking the current HTX codec",
+      "shared 3854 identities receive only unresolved negative evidence across generations",
+      "all 25 confirmed legacy source records link and unrelated or altered source rows do not",
+      "shared component results preserve every model candidate without granting model or hardware coverage",
+      "source protocol names, unknown labels and non-mouse rows cannot become runtime components",
+      "a newly registered runtime adapter without a harness component cannot be silently omitted",
+      "duplicate source provenance is rejected rather than counted twice",
+      "protocol identifiers remain identity work and failed evidence is not labeled unrun",
+      "emits the catalog's animation and scrolling utilities",
+      "forwards progress semantics to the primitive",
+      "emits chart themes for the starter's media dark mode",
+      "renders sidebar skeletons deterministically",
+      "translations preserve device identifiers and translate compound status and errors"
+    ],
+    "testFilesAtValidation": [
+      {
+        "path": "tests/catalog-support.test.mjs",
+        "bytes": 25760,
+        "sha256": "dac9cd24f2584f2349faa9cf7fc244d45c7f63930e998e338bb89e61d2c3ef15"
+      },
+      {
+        "path": "tests/catalog-connection.test.mjs",
+        "bytes": 3309,
+        "sha256": "5c3843dc66f666ab07cb200d517b731cd88b4b433d98cf4b12d31a079b9e7f62"
+      },
+      {
+        "path": "tests/catalog-grouping.test.mjs",
+        "bytes": 9054,
+        "sha256": "e2d176377e7f488d125cb41b062c47ee797d2f2bed947bd2735ca272bc11df45"
+      },
+      {
+        "path": "tests/hardware-session-ui.test.mjs",
+        "bytes": 44925,
+        "sha256": "d723c3760217c1564ef470100c9071408c2b40adc7c3bd49513d49cb9f0bdb1a"
+      },
+      {
+        "path": "tests/hardware-settings-ui.test.mjs",
+        "bytes": 15993,
+        "sha256": "30c70471f3b2a8916455b8084d68d41bad215ba608af22480b14b9bf4d96d37b"
+      },
+      {
+        "path": "tests/control-actions.test.mjs",
+        "bytes": 10360,
+        "sha256": "7e283871c6206ce990ee4899b5fa204d852b40242a45e1e77e983317e7a4ddbf"
+      },
+      {
+        "path": "tests/driver-coverage.test.mjs",
+        "bytes": 14085,
+        "sha256": "dec808bb937be42af37690a6b1c944d17196cafeb2a2e00e5883310a5d53fc8f"
+      },
+      {
+        "path": "tests/research-harness-inventory.test.mjs",
+        "bytes": 11533,
+        "sha256": "5545000bf3d7605b75980f3d13e539d46ac797331e168c7ffdc9463ca78f2aad"
+      },
+      {
+        "path": "tests/research-harness-links.test.mjs",
+        "bytes": 6283,
+        "sha256": "06da2c0401cc1ed31182f0cedfd3f03330d6474e88875aa6ae318778f502e439"
+      },
+      {
+        "path": "tests/research-harness-report.test.mjs",
+        "bytes": 3976,
+        "sha256": "e31f5cbb3a80d80c1b5202207380adf6bbc7a54ec9e1199352fe87a2da65b0fa"
+      },
+      {
+        "path": "tests/ui-components.test.mjs",
+        "bytes": 3514,
+        "sha256": "5c26ac544fef539995d1684d3b50efd44bf68f9df36c7fa25152a748584b1309"
+      }
+    ]
+  },
+  "qualityChecks": [
+    {
+      "check": "types",
+      "command": "npm run check:types",
+      "status": "passed",
+      "exitCode": 0,
+      "exitCodeBasis": "Originating execution completed successfully; retained log reviewed for this validation record. Checks were not repeated by this evidence-only pass.",
+      "log": {
+        "path": ".mouselab-local/web-brand-batch-20260909/types.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      },
+      "warnings": []
+    },
+    {
+      "check": "lint",
+      "command": "npx eslint lib/protocols/valkyrie-*.ts lib/protocols/scyrox-*.ts lib/protocols/darmoshark-*.ts lib/protocols/registry.ts lib/protocols/adapter-metadata.ts scripts/driver-coverage.mjs scripts/research/harness-families.mjs tests/catalog-support.test.mjs tests/hid-valkyrie.test.mjs tests/hid-scyrox.test.mjs tests/hid-darmoshark.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "exitCodeBasis": "Originating execution completed successfully; retained log reviewed for this validation record. Checks were not repeated by this evidence-only pass.",
+      "log": {
+        "path": ".mouselab-local/web-brand-batch-20260909/lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "warnings": []
+    },
+    {
+      "check": "build",
+      "command": "npm run build:vps",
+      "status": "passed",
+      "exitCode": 0,
+      "exitCodeBasis": "Originating execution completed successfully; retained log reviewed for this validation record. Checks were not repeated by this evidence-only pass.",
+      "log": {
+        "path": ".mouselab-local/web-brand-batch-20260909/build.log",
+        "bytes": 1029,
+        "sha256": "930df7c3d0c2972db08ffbb78ac95511075914078b2e5009b0704365737e2866"
+      },
+      "warnings": [
+        "Vite reports a minified chunk over 500 kB."
+      ]
+    }
+  ],
+  "fingerprintVerification": {
+    "status": "matched",
+    "algorithm": "SHA-256",
+    "checkedReportEntries": 52,
+    "uniqueReportedPaths": 26,
+    "mismatches": [],
+    "scope": "Each selected protocol component runtime/test lineage and each report implementation fingerprint was compared with current bytes. Additional shared integration/test hashes below record the current validation snapshot.",
+    "newRuntimeAndTestFiles": [
+      {
+        "path": "lib/protocols/valkyrie-codec.ts",
+        "bytes": 4326,
+        "sha256": "c8ac267f80c5ae40771b0a919533b3b61accf6248af3a88d212b2dafbd5cf8af"
+      },
+      {
+        "path": "lib/protocols/valkyrie-candidates.ts",
+        "bytes": 2727,
+        "sha256": "8ae3f1ad4a46f670a77edd7c58a0418d60b709b03a3f9c02109cbb75f45bfe50"
+      },
+      {
+        "path": "lib/protocols/valkyrie-session.ts",
+        "bytes": 16418,
+        "sha256": "df9b4bb7bcc49756f5ed188d5a6ba79b8b3225093c5c7968b7f51312a0f3c314"
+      },
+      {
+        "path": "tests/hid-valkyrie.test.mjs",
+        "bytes": 16175,
+        "sha256": "98d4cf396f645a24c8517f5cbf602e51930ac9899a0215b5ae22c305f80256b9"
+      },
+      {
+        "path": "lib/protocols/scyrox-codec.ts",
+        "bytes": 4865,
+        "sha256": "daf782dc4f32d174cb3c699ad04511663887243a7ca90efc74b4f13bc093806a"
+      },
+      {
+        "path": "lib/protocols/scyrox-candidates.ts",
+        "bytes": 1798,
+        "sha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836"
+      },
+      {
+        "path": "lib/protocols/scyrox-session.ts",
+        "bytes": 24836,
+        "sha256": "fe8edbbf387d406fae417298e5e240bff095f25af80061cab2681d0b8c2c5202"
+      },
+      {
+        "path": "tests/hid-scyrox.test.mjs",
+        "bytes": 18779,
+        "sha256": "1bb3e526be7a101702eb054692c169e9d0720f9f5f8e4701646c1757e46732a9"
+      },
+      {
+        "path": "lib/protocols/darmoshark-codec.ts",
+        "bytes": 12288,
+        "sha256": "c543a4a745f689664a13e602a1c066ba8bf2bd02952765b76b85aca9b4fe4173"
+      },
+      {
+        "path": "lib/protocols/darmoshark-candidates.ts",
+        "bytes": 3806,
+        "sha256": "ee0e9f6d9a0277cb29ad63f576673652fc621d1f04e4c9cbf22e6bccbcbd92ae"
+      },
+      {
+        "path": "lib/protocols/darmoshark-session.ts",
+        "bytes": 16057,
+        "sha256": "359b4c54a4d860f3ce14a81305c5fb9622ffcfb9767ec0b0b5b990df822c8291"
+      },
+      {
+        "path": "tests/hid-darmoshark.test.mjs",
+        "bytes": 23913,
+        "sha256": "46b6c3e173b7e12ca019487124ada590b66836a3df2924eda23158aa329f14f0"
+      }
+    ],
+    "sharedProtocolDependencies": [
+      {
+        "path": "lib/protocols/hid-close.ts",
+        "bytes": 1950,
+        "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+      },
+      {
+        "path": "lib/protocols/eeprom16-codec.ts",
+        "bytes": 7804,
+        "sha256": "6e7733c2dfa6a737123d3d6919e52a37458cdfc79434a6e6ef031747434f6570"
+      }
+    ],
+    "sharedBatchIntegration": [
+      {
+        "path": "lib/protocols/registry.ts",
+        "bytes": 6519,
+        "sha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676"
+      },
+      {
+        "path": "lib/protocols/adapter-metadata.ts",
+        "bytes": 27459,
+        "sha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe"
+      },
+      {
+        "path": "scripts/driver-coverage.mjs",
+        "bytes": 31672,
+        "sha256": "b3d9916f9df83a3ede129df798b8d0d50a8987382bcee3685a4f254670962c34"
+      },
+      {
+        "path": "scripts/research/harness-families.mjs",
+        "bytes": 10670,
+        "sha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6"
+      }
+    ],
+    "sharedHarnessImplementation": [
+      {
+        "path": "scripts/research-harness.mjs",
+        "bytes": 7920,
+        "sha256": "39ce0aa12593beb7fdd47ae5d563e6c9774979cef01c2367d407f1e134c3df11"
+      },
+      {
+        "path": "scripts/research/harness-core.mjs",
+        "bytes": 2886,
+        "sha256": "df9839ec1a0b92ac830ceefad5055b3061e5f1ff80f09da3b19b8d181823da27"
+      },
+      {
+        "path": "scripts/research/harness-components.mjs",
+        "bytes": 5355,
+        "sha256": "ef3fb9567fcad63e43c8c6772c5e114286c735120df7f5646d53821a4df371f0"
+      },
+      {
+        "path": "scripts/research/harness-cases.mjs",
+        "bytes": 7462,
+        "sha256": "48f695a283064161b3fbb3b8ef7f0a854e26b5ed1934e5747ac5629e6eeb7ef6"
+      },
+      {
+        "path": "scripts/research/harness-families.mjs",
+        "bytes": 10670,
+        "sha256": "315412ae008a3207ab4db3d2544dd44b9a2db0ef0a1538356505e957e6eecec6"
+      },
+      {
+        "path": "scripts/research/harness-inventory.mjs",
+        "bytes": 14410,
+        "sha256": "3bc7d7ae382ac78cfeb031c5e8de25d4b46780bb3cfa45cc5d9df8205a6ab965"
+      },
+      {
+        "path": "scripts/research/harness-report.mjs",
+        "bytes": 10533,
+        "sha256": "7247a91a42aa75e906d4827fc2fee0cd671c9d75a832f8c95622c291eec04a91"
+      },
+      {
+        "path": "scripts/research/harness-research-links.mjs",
+        "bytes": 12939,
+        "sha256": "62f7b5bea25468e27be95f3d58abe385fd7d47b17058eb43b1eb65cf25658c41"
+      },
+      {
+        "path": "lib/protocols/registry.ts",
+        "bytes": 6519,
+        "sha256": "b01099544b67fc7bf7e85ce6f32b858f9ac3828bc775d6a1bed26450d534c676"
+      },
+      {
+        "path": "lib/protocols/adapter-metadata.ts",
+        "bytes": 27459,
+        "sha256": "a2d64f6aeda145b8dffe271c154a4e5bf83678d7dd0a3c81d32c4577fd9dd4fe"
+      },
+      {
+        "path": "lib/hid.ts",
+        "bytes": 3335,
+        "sha256": "80d32f91543930de402514320777216a30d43341ea887abd48ae5520059b126d"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 503160,
+        "sha256": "13d9923d1b69bd4569bd12e507131ab890207697c60c44cf7201f1d16f1224e7"
+      }
+    ]
+  },
+  "browser": {
+    "status": "passed",
+    "browser": "Ego Lite",
+    "includedIn266TestTotal": false,
+    "physicalHidOpened": false,
+    "vendorProgramsExecuted": false,
+    "scenarios": [
+      {
+        "id": "valkyrie",
+        "scenario": "Valkyrie M5 wired",
+        "status": "passed",
+        "writes": 4,
+        "close": {
+          "scenario": "valkyrie",
+          "closed": true,
+          "closes": 1
+        },
+        "resultPath": "output/browser/web-brand-batch-20260909/valkyrie-result.json",
+        "resultSha256": "a9635d69d466da7f0ae50ee99e28860be6268ecdc2c720d46e748729e05fde81"
+      },
+      {
+        "id": "scyrox3950",
+        "scenario": "Scyrox 3950 receiver",
+        "status": "passed",
+        "writes": 4,
+        "close": {
+          "closed": true,
+          "closes": 1
+        },
+        "resultPath": "output/browser/web-brand-batch-20260909/scyrox3950-result.json",
+        "resultSha256": "2567b58643588131d54284b17a56c802f3dd1643349655800006a2f3fd4f69cc"
+      },
+      {
+        "id": "scyrox3955",
+        "scenario": "Scyrox 3955 receiver MID 5",
+        "status": "passed",
+        "writes": 3,
+        "close": {
+          "closed": true,
+          "closes": 1
+        },
+        "resultPath": "output/browser/web-brand-batch-20260909/scyrox3955-result.json",
+        "resultSha256": "87ee40420f05ed1637f15b76e6cd67186847007d641f1a74c3c95e93829ee14c"
+      },
+      {
+        "id": "darmoshark-v1",
+        "scenario": "Darmoshark dms wired",
+        "status": "passed",
+        "writes": 3,
+        "close": {
+          "closed": true,
+          "closes": 1
+        },
+        "resultPath": "output/browser/web-brand-batch-20260909/darmoshark-v1-result.json",
+        "resultSha256": "95ca4beaaa66e338dba16b32b6eacf2f9390790a2d6f8ea151d44ce149ea053c"
+      },
+      {
+        "id": "darmoshark-v2",
+        "scenario": "Darmoshark dms_v2 wired",
+        "status": "passed",
+        "writes": 5,
+        "close": {
+          "closed": true,
+          "closes": 1
+        },
+        "resultPath": "output/browser/web-brand-batch-20260909/darmoshark-v2-result.json",
+        "resultSha256": "0f75c08c778146ff3c4b1fe8535b38b0fc8c31b63945fe2b8d1782611e159a5d"
+      }
+    ],
+    "visualInspection": {
+      "status": "passed",
+      "eightStageButtons": "No horizontal overflow at 1512px desktop and 390px narrow viewport",
+      "recordPath": "output/browser/web-brand-batch-20260909/valkyrie-layout-result.json"
+    },
+    "allFixtureSessionsClosed": true,
+    "note": "Five real workbench UI flows with injected independent synthetic HID devices; no real USB communication. An additional read-only fixture verified eight-stage responsive layout. Screenshots inspected by root."
+  }
+}

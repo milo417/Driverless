@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T06:25:03.540701+00:00",
+  "attribution": {
+    "reviewer": "Codex independent static source review",
+    "fableProduced": false,
+    "fableNativeReview": "Not performed: fresh-native Fable request failed at first turn with API 429. This report is not attributed to Fable."
+  },
+  "status": "NOT_READY_FOR_RUNTIME_WRITE",
+  "scope": "Product229 actual selected Orca5Plus calibration engine, shared Protocol25 methods and UI range/coupling. Static reads only, no vendor code/HID execution or Razer production changes.",
+  "sources": [
+    {
+      "url": "https://apps.razer.com/synapse/products/229/mw/main.24850cff313f320ff46e.js",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.24850cff313f320ff46e.js",
+      "bytes": 169483,
+      "sha256": "f6275eb65c76033cbbe36e50eef73bd8cb390714ebc2f4b5cfcb7cc76cd86b05",
+      "spans": [
+        {
+          "anchor": "useFeature(\"calibrationInterfaces\",\"orca5PlusCalibrationEngine\")",
+          "startByte": 168651,
+          "endByte": 169151,
+          "spanSha256": "2158cfdcc7ebe6fe849a21eb522d6a82eed73771f38d0d6bb0cc640902984a6e"
+        }
+      ]
+    },
+    {
+      "url": "https://apps.razer.com/synapse/products/229/mw/9318.b9cd11bc9a92d890ce50.js",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/9318.b9cd11bc9a92d890ce50.js",
+      "bytes": 4573,
+      "sha256": "1e38b328bfe33f2aba88fe1cef21029a765ed6c13344ee59d9441016111d3e04",
+      "spans": [
+        {
+          "anchor": "this.pixartSensorId=",
+          "startByte": 2293,
+          "endByte": 2793,
+          "spanSha256": "6fbff68f40eb1a65b4812a60cff025199eb46f62862d3f124a3d82aa3a257c5d"
+        },
+        {
+          "anchor": "smartTracking(){",
+          "startByte": 2439,
+          "endByte": 2939,
+          "spanSha256": "fdb6ffd0bf00e9acb48afa0ff110d0d3ff69b2290b66e945dc7cba30b5e01cee"
+        },
+        {
+          "anchor": "presetTracking(){",
+          "startByte": 3185,
+          "endByte": 3685,
+          "spanSha256": "c8a7b43219b4a096a4631fecd58c78bd7ad029205b77a2e5ab760064b61c3023"
+        }
+      ]
+    },
+    {
+      "url": "https://apps.razer.com/synapse/products/229/mw/6259.141ba832625a163d2a51.js",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/6259.141ba832625a163d2a51.js",
+      "bytes": 2327798,
+      "sha256": "e9371f69bd9b0e86f1323c453e09be4c69924198bff8d5a999740ba558a119ba",
+      "spans": [
+        {
+          "anchor": "Avago_Proximity_sensor:4",
+          "startByte": 444249,
+          "endByte": 444749,
+          "spanSha256": "c00c670e182e52a12b8a85c8fcd3ac04c71ab0f1bcd92fb1f2500a087fed34e0"
+        },
+        {
+          "anchor": "Universal_Lift_Cut_off:1",
+          "startByte": 444603,
+          "endByte": 445103,
+          "spanSha256": "e62276b2634f00a21a97953a7f1b3270baa33cee04f4b91a8f2747bba7d73bea"
+        },
+        {
+          "anchor": "getProximitySensorState(",
+          "startByte": 804372,
+          "endByte": 804872,
+          "spanSha256": "12fa6a0f715ec2531b996f9caadfe58a3eb6ffbe69acaafe36e4436fd8c42a7c"
+        },
+        {
+          "anchor": "getProximitySensorConfiguration(",
+          "startByte": 806045,
+          "endByte": 806545,
+          "spanSha256": "71f502a85cd0245c2455593722c44e988dbb04bc8621cb6dddd814508ae9675c"
+        },
+        {
+          "anchor": "setProximitySensorLiftSetting(",
+          "startByte": 812350,
+          "endByte": 812850,
+          "spanSha256": "93fe17bf3432033b77f1774fdc8c85922c9b1ca2d4b4cca669dc715679317570"
+        },
+        {
+          "anchor": "new Uint8Array([4,11,139])",
+          "startByte": 753204,
+          "endByte": 753704,
+          "spanSha256": "94e9f6a832f1d9e06b013f539b14101df4dc2392ed42ca32b5105025b90f3828"
+        },
+        {
+          "anchor": "getProximitySensorControl(",
+          "startByte": 810697,
+          "endByte": 811197,
+          "spanSha256": "30105a293189767c440a47ea97d97444bdbf549495738aad0275a3620664ddde"
+        }
+      ]
+    },
+    {
+      "url": "https://apps.razer.com/synapse/products/229/ui/static/js/main.cf16b04c.js",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "bytes": 5706106,
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "spans": [
+        {
+          "anchor": "min:1,max:3,step:1",
+          "startByte": 5442670,
+          "endByte": 5443170,
+          "spanSha256": "03e2ed51cee27cefd29d4a9253cd02836f256d83891ffdeb6a8a8e034a726066"
+        },
+        {
+          "anchor": "min:2,max:e.maxLiftOffDistance||26",
+          "startByte": 5441982,
+          "endByte": 5442482,
+          "spanSha256": "49b6002ca806456765745b0442705040a21e3a516c8f49dc887ae06a7af4d8f4"
+        },
+        {
+          "anchor": "min:1,max:e.maxLandingDistance||25",
+          "startByte": 5442272,
+          "endByte": 5442772,
+          "spanSha256": "295069fcc4345e546ef60897ae08ad2ac0fb940c8521c6d750bc5898a03cb7b4"
+        },
+        {
+          "anchor": "a<=E.landingDistance",
+          "startByte": 5440675,
+          "endByte": 5441175,
+          "spanSha256": "2e671892beeee2aa5344b4b07a702a80ee1b3206f91322757ef7be65781b9c38"
+        },
+        {
+          "anchor": "WA=e=>async E=>",
+          "startByte": 5439266,
+          "endByte": 5439766,
+          "spanSha256": "0b47570fede6fda0b49939217608e5e370a35ae2a3f16e8743ca2f4f55b24da1"
+        }
+      ]
+    }
+  ],
+  "entrypointProof": "Current /mw/ and /ui/ pages were checked at 2026-09-09T06:23:29Z; middleware r.p is empty and r.u maps chunk IDs6259/9318 to their exact names. Native device-info/229-mw.html and 229-ui.html also preserve original entrypoints.",
+  "actualEngine": {
+    "productAppId": 229,
+    "selection": "calibrationInterfaces/orca5PlusCalibrationEngine",
+    "module": 69318,
+    "chunk": 9318,
+    "constructor": "activeEngine = new h(rzDevice); h explicitly takes enum Avago_Proximity_sensor and SURFACE_CALIBRATION_CLASS_ID",
+    "surfaceClassId": 0,
+    "sensorId": 4,
+    "genericDefaultNotUsedAsGate": true,
+    "physicalIdentityScope": "Current Driverless Viper V4 exact1532:00e5/00e6 candidates and captured-v4 transport are a separate gate. Do not infer00be/00bf from the inconsistent dependency INF."
+  },
+  "protocol25": {
+    "bodyBytes": 90,
+    "featureReportId": 0,
+    "nativeReportBytes": 91,
+    "checksum": "XOR body[2..87] at body[88]",
+    "headerOffsets": {
+      "status": 0,
+      "transaction": 1,
+      "payloadLength": 5,
+      "commandClass": 6,
+      "commandId": 7,
+      "payloadStart": 8
+    },
+    "replyValidation": "Require correlated transaction/class/id, success status2, valid checksum, exact established payload length and class/sensor echo; ACK alone is not independent readback."
+  },
+  "commands": {
+    "stateGet": {
+      "header": [
+        3,
+        11,
+        131
+      ],
+      "payload": [
+        0,
+        4,
+        0
+      ],
+      "replyPayload": "[class0,sensor4,state]"
+    },
+    "stateSet": {
+      "header": [
+        3,
+        11,
+        3
+      ],
+      "payload": [
+        0,
+        4,
+        1
+      ]
+    },
+    "configurationGet": {
+      "header": [
+        10,
+        11,
+        133
+      ],
+      "payload": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replyPayload": "class0,sensor4,8 opaque configuration bytes; helper erroneously also reads data[10] as parm8 despite declared length10, so do not assume an eleventh byte"
+    },
+    "configurationSet": {
+      "header": [
+        10,
+        11,
+        5
+      ],
+      "payload": "[0,4,liftOff-1,landing-1,0,0,0,0,0,0] in the actual presetTracking path"
+    },
+    "liftSet": {
+      "header": [
+        4,
+        11,
+        11
+      ],
+      "payload": "[0,4,liftMode,liftHeight]"
+    },
+    "liftGetUnestablished": {
+      "headerLiteral": [
+        4,
+        11,
+        139
+      ],
+      "status": "Constructed and discarded in comma expression; no callable getter, dispatch use, decoder or current-mode readback in this product graph. Not sufficient evidence for a working GET."
+    }
+  },
+  "smartTrackingSequence": [
+    "SET0B/03 [0,4,1] and inspect status",
+    "SET0B/0B [0,4,1,trackingDistance-1] and inspect status; no independent GET in actual engine"
+  ],
+  "asymmetricSequence": [
+    "SET0B/03 [0,4,1]",
+    "SET0B/0B [0,4,4,0]",
+    "SET0B/05 [0,4,liftOff-1,landing-1,0,0,0,0,0,0]; no independent GET in actual engine"
+  ],
+  "uiRanges": {
+    "trackingDistance": {
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "wire": "minus1",
+      "unit": "Low/Medium/High level; millimeters not established by inspected UI"
+    },
+    "liftOffDistance": {
+      "min": 2,
+      "max": 26,
+      "step": 1,
+      "wire": "minus1"
+    },
+    "landingDistance": {
+      "min": 1,
+      "max": 25,
+      "step": 1,
+      "wire": "minus1"
+    },
+    "constraint": "landingDistance < liftOffDistance; official handlers adjust the counterpart to keep this true",
+    "doNotTreatAsMillimeters": true
+  },
+  "blockingEvidence": [
+    "No established independent GET for current liftMode/liftHeight. StateGET83 and opaqueConfigGET85 do not replace it.",
+    "GET89 returns calibration control type/stage, and GET8A reports currently lifted; neither is current cutoff mode/height.",
+    "Actual UI uses local redux/storage smartTracking plus SET status. Defaults tracking2/lift13/landing12 are not device reads.",
+    "Universal↔asymmetric switching couples state/mode/height/config. Inactive-mode retention and six config tail bytes are not established as preserved or legitimately changed."
+  ],
+  "nextImplementationPacket": {
+    "status": "Blocked pending specified read evidence; no production API exposure now",
+    "requiredEvidence": [
+      "A vendor implementation or authorized capture of independent current lift-setting GET on exact00e5/00e6, showing request/response length, class/sensor echo, mode and height.",
+      "Mode-switch reads before/after showing state, all8 configuration bytes and lift-setting values, including inactive-mode retained values.",
+      "Confirm applicability of source class0/sensor4 plus exact transport endpoint without borrowing unrelated product dependency PIDs."
+    ],
+    "afterEvidence": {
+      "targetFiles": [
+        "lib/protocols/razer-codec.ts",
+        "lib/protocols/razer-session.ts",
+        "tests/hid-razer.test.mjs"
+      ],
+      "semanticApi": "one settingGroup with mode and active mode fields, using only read current values; no default-filled missing fields",
+      "writePolicy": "Capture invocation snapshot; fresh independent reads of all coupled fields; minimal ordered setters with per-step correlated status; independent target/full readback; publish only on exact expected change/preserved remainder; fail closed on partial result, no blind rollback",
+      "tests": [
+        "Unknown or missing coupled field hides group without emittingSET",
+        "Malformed checksum/status/transaction/echo and short replies rejected",
+        "Unknown raw bytes preserved",
+        "Stale/queued changes reject beforeSET",
+        "IgnoredSET and ACK-only path never publish success",
+        "Mode switching updates only proven coupled bytes and preserves inactive data"
+      ]
+    }
+  },
+  "supersededForSmartHeightBy": {
+    "path": "research/protocol-extraction/razer/product229-web-smart-height.json",
+    "explanation": "This native-only review remains a historical report of that graph. The later Web graph has a callable lift GET, decoder and actual hydration call. Narrow height edits in already-enabled mode1 are implemented; asymmetric and mode-transition writes remain excluded."
+  }
+}

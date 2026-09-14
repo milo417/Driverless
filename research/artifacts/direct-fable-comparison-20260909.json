@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "savedAt": "2026-09-09T14:35:05.986866+00:00",
+  "method": "Codex root direct static analysis without the reverse-engineering skill workflow; actual Fable independently interpreted selected raw assembly and official JSON. Codex conclusions were frozen before reading the Fable final response.",
+  "independenceLimit": "Codex selected the source ranges using known navigation addresses. Fable did not receive Codex conclusions, prior reports, skill instructions or final production code. This compares independent interpretations within selected material, not blind full-binary coverage or a controlled skill benchmark.",
+  "rootPrecomparison": {
+    "path": "research/artifacts/codex-direct-buttons-precomparison-20260909.json",
+    "bytes": 8542,
+    "sha256": "b59daa2cc65e187857499f0f4fd1daab9b8fabb080a39a61a4b452ce7444c4af"
+  },
+  "successfulRun": {
+    "model": "claude-fable-5-1",
+    "sessionId": "4519c5f4-c61e-42e4-8219-6dbb93063c95",
+    "pid": 14711,
+    "startedUtc": "2026-09-09T14:25:08.048038+00:00",
+    "scope": "Independent read-only assembly/configuration interpretation; no skill, no executable inputs, no Shell, no Codex conclusions",
+    "exitCode": 0,
+    "finishedUtc": "2026-09-09T14:29:09.798254+00:00",
+    "actualAssistantModels": [
+      "claude-fable-5-1"
+    ],
+    "toolCalls": 21,
+    "toolsActuallyUsed": [
+      "Glob",
+      "Read"
+    ],
+    "numTurns": 22,
+    "durationMs": 240388,
+    "subagentsSpawned": 0,
+    "resultIsError": false,
+    "fallbackEvents": 0
+  },
+  "finalResponse": {
+    "path": "docs/audit/direct-fable-comparison-20260909/fable.md",
+    "bytes": 6763,
+    "sha256": "1257ed58a58b2e65f3a162827ec0eeea9ff19bbd4e582a616e274998d641e668"
+  },
+  "finalResponsePolicy": "Exact result.result text with one appended LF; no reasoning transcript is copied into the human report.",
+  "successfulRunFiles": [
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/launch.json",
+      "bytes": 365,
+      "sha256": "898f8e4131dabe67cc6a62e4eea837aff06bef54a230009d7896c73cb3d08aad"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/launch.py",
+      "bytes": 1437,
+      "sha256": "8742e2ff865b86caf79bf31a24ef1f780ec206f74e62a53d92964c090a16bc41"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/request.txt",
+      "bytes": 1550,
+      "sha256": "cd9a44e6b1d6ca355c392b6e5a4a7c5ad74352fd8710af6d850d440d12df9cb6"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/settings.json",
+      "bytes": 197,
+      "sha256": "b7bf841595fbcabc0c73312a6de21fe89fced644cccc85c2e04fb44b8c1fa96c"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/mcp-empty.json",
+      "bytes": 18,
+      "sha256": "e93fc8db2b1bd77107fe6c758bca9545fa864cf7cce8ab93a7b2b93a1d566a7b"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/input-manifest.json",
+      "bytes": 8766,
+      "sha256": "7b4f09da6db96a73272225799887cd1093ca4a1f65a950ae97756373190ba52b"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/result.jsonl",
+      "bytes": 689575,
+      "sha256": "637acd0dedd716ed5c84d0e828e0b151c118d053a007b4382cf80027ec593582"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs": [
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x140eff0e0.asm",
+      "bytes": 2651,
+      "sha256": "d4ae533407d3b931520a24707651aeaf905bbbdec2acf753ad15357ac1dfd62b"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1411d0000.asm",
+      "bytes": 74355,
+      "sha256": "6995b6c8d10f623584865123ed2d752356fd599ec662058bb9a214e4757f79b8"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1411d1870.asm",
+      "bytes": 7803,
+      "sha256": "3267c0dd0c126c766a50f4d8b3f276d14f88e2f0231b0d15db2a110cabfb83c9"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1411d1bb0.asm",
+      "bytes": 613,
+      "sha256": "af96084cd49899274f0b28d221d1543831fe79b7bd4764ddda3d223b8ac53e04"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x14145e5b0.asm",
+      "bytes": 6067,
+      "sha256": "df225a5dbebb0e70f0dc4015c4c19bd0fb430bf135df3340ffd8e3c38b9a71cd"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x14145edd0.asm",
+      "bytes": 597,
+      "sha256": "7110e0b691cb02ddedc0ca6f0bd7f34d41308d4231b74067201efb536804b243"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x14145ee60.asm",
+      "bytes": 21506,
+      "sha256": "66fece8878cd6460b69fae00f7ff759c6eb4960ac838d73d4ade28fd671d532d"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141488da0.asm",
+      "bytes": 7675,
+      "sha256": "f8856ac42697c5f3b9a66c81518cbefd6e056deb330d7301ee484886a357dc95"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141489460.asm",
+      "bytes": 16637,
+      "sha256": "17c5338564acb0c8ab2e1087ebba171ef807a3f702da38a789da51e0d9de5725"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x14148cf30.asm",
+      "bytes": 4046,
+      "sha256": "13dc575536574b26233251cf6d133ac1289924960c5f016e938f4f25ce42dd76"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141493860.asm",
+      "bytes": 23977,
+      "sha256": "f24a4ea3abaca632435705ec3ce954ec7bca8f6b11efe06ff76ed1c36740c654"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141493d20.asm",
+      "bytes": 11993,
+      "sha256": "fcdfa06af734e322575483e73f9ec96a482fb04d22a93182e8ff427c2421e1e8"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141493fb0.asm",
+      "bytes": 4125,
+      "sha256": "9d17af93bf7cad65a47d02917b7e7cd4c985fee1a640ef2289cafc3762593f3f"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1414940a0.asm",
+      "bytes": 3413,
+      "sha256": "8cb87907bf1fabce592f28bc66abbf7571ac3597032b520d4524110ca900a5a7"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1419aeed0.asm",
+      "bytes": 5183,
+      "sha256": "36899f0389b3c13458d06c79e6078029291171abb91348a48cb9a68696f0bb4e"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141a4e0c0.asm",
+      "bytes": 5888,
+      "sha256": "bcb925368e1bc32d243c8b999f8bfd298799900eb7830c0548080f0f83de14c7"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141a4e1e0.asm",
+      "bytes": 5183,
+      "sha256": "b62dd072da193072659feed698edb714cc52d23b024891bb96ce0859e80f9329"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141a4e2f0.asm",
+      "bytes": 13186,
+      "sha256": "c9344971c1fc879cda03aebeda7f1799b9a9845a3012e25b6e855a8a6a632456"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141a4e550.asm",
+      "bytes": 7191,
+      "sha256": "08d635ecfb73f12c1e74047f3e09c2dc0e4adc5849313310388f78f31031691e"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141a4e6c0.asm",
+      "bytes": 4662,
+      "sha256": "e527ffe2f2df6da3d3d842b1f04cfbb5b864c54664b4bfad9358e542a91109a8"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141e550d0.asm",
+      "bytes": 4687,
+      "sha256": "5ef5f4b0c158399f3a5947f3565bd6700dba7fd4bed87942bd619ae98f473040"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x141fe61a0.asm",
+      "bytes": 60134,
+      "sha256": "9f3f593337a91ba89520a7ae25cfe33def9e042a2673263fc4bb14c49158c5f1"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x142657ea0.asm",
+      "bytes": 850,
+      "sha256": "714eb0a7a9bb367826be97dad2597a011e03c6cd46fe9099a24f2b99b193dfd1"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x142657f40.asm",
+      "bytes": 558,
+      "sha256": "6f47caadf99c86da845d8c66e494490fe41797b57001910cb76f723b05ba554c"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x142657f60.asm",
+      "bytes": 7137,
+      "sha256": "60918d2b086220896a7cb3319bf7e69421c117102e822a274ac24fa9d660c34b"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1427d8560.asm",
+      "bytes": 3345,
+      "sha256": "b074bc0ab99dd8d4960a74b25864da938c2b1f1be869d610ab3a427231a76de4"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1427dbd80.asm",
+      "bytes": 10318,
+      "sha256": "7a7b44bceef4cc8928a0babbfa9d4333bd6e6460ca6c9b6bf4c6fba66ad1004f"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1427dbff0.asm",
+      "bytes": 2396,
+      "sha256": "3b876826d24df42c3f8eaafa36c207ff973cba4eff147f7269286a0d6f459b72"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1427dc1d0.asm",
+      "bytes": 1850,
+      "sha256": "27dac5b85a388278017e906001171ac164b032289b6f21196849d07fb48da2a9"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/0x1427dd170.asm",
+      "bytes": 15131,
+      "sha256": "ddcbbeaf87692f16de8e352bf2d5e02bf40690189adcfbd6d65c6c165bd964b1"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/default-configurations.json",
+      "bytes": 7395,
+      "sha256": "3f7ca9e97c55910f7ff595c81d21bc0cb0ba2b457589d0380acdfe6ec09a1f04"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/image-metadata.json",
+      "bytes": 1754,
+      "sha256": "2846581164d0a1105a6220f0e4d54673dcb863e7a68f108ff821ade8526daec1"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/manifest.json",
+      "bytes": 5028,
+      "sha256": "c5da8fe4baa069122437d9099909b55265c02a05388a2e303227c8ba68d8f79c"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/model.json",
+      "bytes": 6474,
+      "sha256": "2c0f5b85c970faf593e0f4b91e99604da1cebfc906898770a609bc002c0e2442"
+    },
+    {
+      "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/referenced-strings.json",
+      "bytes": 3986,
+      "sha256": "8e421eb36a3834b19c4dfb692e5685e80dfd09af77b33e1f6130d890ed54d2c0"
+    }
+  ],
+  "source": {
+    "path": ".mouselab-local/native-drivers-20260909/ghub-followup/unpacked/core/LGHUB/lghub_agent.exe",
+    "bytes": 89707672,
+    "sha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2"
+  },
+  "inputChecks": {
+    "assembly": [
+      {
+        "path": "0x140eff0e0.asm",
+        "textSha256": "d4ae533407d3b931520a24707651aeaf905bbbdec2acf753ad15357ac1dfd62b",
+        "originalBytesSha256": "5882703a2eb7fb7e2e31adf72d4fe3541729a676cf8f5b855fce56eb942d9075"
+      },
+      {
+        "path": "0x1411d0000.asm",
+        "textSha256": "6995b6c8d10f623584865123ed2d752356fd599ec662058bb9a214e4757f79b8",
+        "originalBytesSha256": "da9129017da7bbd9097501c8301bc1d1fb7e5c15240bdaaa13b6202a1c1b558e"
+      },
+      {
+        "path": "0x1411d1870.asm",
+        "textSha256": "3267c0dd0c126c766a50f4d8b3f276d14f88e2f0231b0d15db2a110cabfb83c9",
+        "originalBytesSha256": "b6894de871d188399db600a152042947b51a5fa3bf50e3664811dccebbca7d7b"
+      },
+      {
+        "path": "0x1411d1bb0.asm",
+        "textSha256": "af96084cd49899274f0b28d221d1543831fe79b7bd4764ddda3d223b8ac53e04",
+        "originalBytesSha256": "f2079a67ed23c3d51e19f441db173964f76a9601cf657771e74fc8c501d62317"
+      },
+      {
+        "path": "0x14145e5b0.asm",
+        "textSha256": "df225a5dbebb0e70f0dc4015c4c19bd0fb430bf135df3340ffd8e3c38b9a71cd",
+        "originalBytesSha256": "81ec10574bbbc5b5684eccf156993876dfa0a899d8a8ed48d546d4929c239735"
+      },
+      {
+        "path": "0x14145edd0.asm",
+        "textSha256": "7110e0b691cb02ddedc0ca6f0bd7f34d41308d4231b74067201efb536804b243",
+        "originalBytesSha256": "397a3cfaa419cf70ff0c45a6f10ac6971ed6d79e33855d124e6c3aeec0530a48"
+      },
+      {
+        "path": "0x14145ee60.asm",
+        "textSha256": "66fece8878cd6460b69fae00f7ff759c6eb4960ac838d73d4ade28fd671d532d",
+        "originalBytesSha256": "7b4d921f04ed965bb30dbe662c754df3d66188244b3a06bc784ff4aea6fa2cbc"
+      },
+      {
+        "path": "0x141488da0.asm",
+        "textSha256": "f8856ac42697c5f3b9a66c81518cbefd6e056deb330d7301ee484886a357dc95",
+        "originalBytesSha256": "81dc890388081f030db687099b308d6ead34389e4b3746d8f79ce2fcd0800400"
+      },
+      {
+        "path": "0x141489460.asm",
+        "textSha256": "17c5338564acb0c8ab2e1087ebba171ef807a3f702da38a789da51e0d9de5725",
+        "originalBytesSha256": "29dbe10498a8b9a6628038d22f65b0fc9fe4ede4c1f881831558f207fe72fe99"
+      },
+      {
+        "path": "0x14148cf30.asm",
+        "textSha256": "13dc575536574b26233251cf6d133ac1289924960c5f016e938f4f25ce42dd76",
+        "originalBytesSha256": "d0f6f3e61db4de65cc99c15144d1bc9dd0a8bd4de1d4e353266d4248e878880f"
+      },
+      {
+        "path": "0x141493860.asm",
+        "textSha256": "f24a4ea3abaca632435705ec3ce954ec7bca8f6b11efe06ff76ed1c36740c654",
+        "originalBytesSha256": "78d6d0a60565624529870a4be5a204b730adfe603efc74fb6024b8818dbbe0fa"
+      },
+      {
+        "path": "0x141493d20.asm",
+        "textSha256": "fcdfa06af734e322575483e73f9ec96a482fb04d22a93182e8ff427c2421e1e8",
+        "originalBytesSha256": "05cb96938584175c5102464eccaa3628e45d03f542481342d625a462ba65c97f"
+      },
+      {
+        "path": "0x141493fb0.asm",
+        "textSha256": "9d17af93bf7cad65a47d02917b7e7cd4c985fee1a640ef2289cafc3762593f3f",
+        "originalBytesSha256": "e3c4ef6abcd1767f41695204d32740a4a77974bac582e3aa84e66af13d265358"
+      },
+      {
+        "path": "0x1414940a0.asm",
+        "textSha256": "8cb87907bf1fabce592f28bc66abbf7571ac3597032b520d4524110ca900a5a7",
+        "originalBytesSha256": "358f22cc2183d780278268433d1dee8dd88f0ecc71949c241e50eae958d79159"
+      },
+      {
+        "path": "0x1419aeed0.asm",
+        "textSha256": "36899f0389b3c13458d06c79e6078029291171abb91348a48cb9a68696f0bb4e",
+        "originalBytesSha256": "ab8bdb756b61cea952e29f5d6e807006d1d23e162ab49c96d5faebc8dd0a59cd"
+      },
+      {
+        "path": "0x141a4e0c0.asm",
+        "textSha256": "bcb925368e1bc32d243c8b999f8bfd298799900eb7830c0548080f0f83de14c7",
+        "originalBytesSha256": "9d869c1ba7722f241b425ff4cad4e95774d1ae85898c9e3dcebe6993b6de3a79"
+      },
+      {
+        "path": "0x141a4e1e0.asm",
+        "textSha256": "b62dd072da193072659feed698edb714cc52d23b024891bb96ce0859e80f9329",
+        "originalBytesSha256": "10846ae0301e8102e6e09612b94cd45c7b6007287ee7fa4e85754ef4bf9c164c"
+      },
+      {
+        "path": "0x141a4e2f0.asm",
+        "textSha256": "c9344971c1fc879cda03aebeda7f1799b9a9845a3012e25b6e855a8a6a632456",
+        "originalBytesSha256": "2830eb3b309905500ddba10b1cbbbafbb50f06b921bf3cb7189340192864fd8d"
+      },
+      {
+        "path": "0x141a4e550.asm",
+        "textSha256": "08d635ecfb73f12c1e74047f3e09c2dc0e4adc5849313310388f78f31031691e",
+        "originalBytesSha256": "19a192aa143517018db866e379e5fe7c249298347540297266ec26fb048cf9f7"
+      },
+      {
+        "path": "0x141a4e6c0.asm",
+        "textSha256": "e527ffe2f2df6da3d3d842b1f04cfbb5b864c54664b4bfad9358e542a91109a8",
+        "originalBytesSha256": "5b4161b1f31932ac83eaa368eb744304c20a685a3317c4f1ec7789204c76dc6a"
+      },
+      {
+        "path": "0x141e550d0.asm",
+        "textSha256": "5ef5f4b0c158399f3a5947f3565bd6700dba7fd4bed87942bd619ae98f473040",
+        "originalBytesSha256": "18868860b0dd119d874325511efb4ce6f914515f0c7c705eea4c361b4012faf4"
+      },
+      {
+        "path": "0x141fe61a0.asm",
+        "textSha256": "9f3f593337a91ba89520a7ae25cfe33def9e042a2673263fc4bb14c49158c5f1",
+        "originalBytesSha256": "f8fa2fbc268bac3c3529b975c9aab4d71f96aa55c22637a962f1fcb0825997e9"
+      },
+      {
+        "path": "0x142657ea0.asm",
+        "textSha256": "714eb0a7a9bb367826be97dad2597a011e03c6cd46fe9099a24f2b99b193dfd1",
+        "originalBytesSha256": "570224f62c63030432e28254734786dbf384282933c2394151a516f01a41cc23"
+      },
+      {
+        "path": "0x142657f40.asm",
+        "textSha256": "6f47caadf99c86da845d8c66e494490fe41797b57001910cb76f723b05ba554c",
+        "originalBytesSha256": "df226874e0a2ca7ed01287910a6ce7576bac30984391f8e98bcedec000ec7a36"
+      },
+      {
+        "path": "0x142657f60.asm",
+        "textSha256": "60918d2b086220896a7cb3319bf7e69421c117102e822a274ac24fa9d660c34b",
+        "originalBytesSha256": "cad5cf8fcb8ed295ab6f9cf9970ceea87cbbe764d0bc5524bfde60eef27de9cb"
+      },
+      {
+        "path": "0x1427d8560.asm",
+        "textSha256": "b074bc0ab99dd8d4960a74b25864da938c2b1f1be869d610ab3a427231a76de4",
+        "originalBytesSha256": "321199ac516b4c9b54a47b37c7a20a02cd9b323dc9b875177e7319e081f28207"
+      },
+      {
+        "path": "0x1427dbd80.asm",
+        "textSha256": "7a7b44bceef4cc8928a0babbfa9d4333bd6e6460ca6c9b6bf4c6fba66ad1004f",
+        "originalBytesSha256": "d0a71f882914fb7408abe10b12ae14d02aa1109651aa47f5b3f7fff022ac30c8"
+      },
+      {
+        "path": "0x1427dbff0.asm",
+        "textSha256": "3b876826d24df42c3f8eaafa36c207ff973cba4eff147f7269286a0d6f459b72",
+        "originalBytesSha256": "cac288c8a9d1fb212e1c346cb01fb2c133413c8c048239208e080961c3bef627"
+      },
+      {
+        "path": "0x1427dc1d0.asm",
+        "textSha256": "27dac5b85a388278017e906001171ac164b032289b6f21196849d07fb48da2a9",
+        "originalBytesSha256": "8ba5b9f3a2b89a548a30d03272669a99618c1316b08e6089750b8527db8700f2"
+      },
+      {
+        "path": "0x1427dd170.asm",
+        "textSha256": "ddcbbeaf87692f16de8e352bf2d5e02bf40690189adcfbd6d65c6c165bd964b1",
+        "originalBytesSha256": "1a13f3f0a1ec7afdcaf8b1791bc72e52bba78bac29fe31760b03aed952256a71"
+      }
+    ],
+    "strings": [
+      {
+        "va": "0x1438540a8",
+        "fileOffset": 59060392,
+        "byteLength": 15,
+        "sha256": "e5dc04efc35222ead00370957666e6133af15c31776424d9d9df032e18eb1f24"
+      },
+      {
+        "va": "0x1438540a0",
+        "fileOffset": 59060384,
+        "byteLength": 7,
+        "sha256": "f1c65e14817efef2b77973a4f63446a7d462cd2636bbe721207107b7d126a001"
+      },
+      {
+        "va": "0x143854098",
+        "fileOffset": 59060376,
+        "byteLength": 4,
+        "sha256": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769"
+      },
+      {
+        "va": "0x143854088",
+        "fileOffset": 59060360,
+        "byteLength": 12,
+        "sha256": "3fd256357792ad9f103cca45ad9350e9788c0612a7836c58b943a831d5390fb7"
+      },
+      {
+        "va": "0x143854078",
+        "fileOffset": 59060344,
+        "byteLength": 15,
+        "sha256": "cf9b3ecbe8acb0403270fca124ff4f801732b0a235dc39bf00aaa7d42c386771"
+      },
+      {
+        "va": "0x143854068",
+        "fileOffset": 59060328,
+        "byteLength": 13,
+        "sha256": "6a2d3c409e371a03217bd8f824ae3f65659c1174a0b7054725ba4fbe9a7061f3"
+      },
+      {
+        "va": "0x143886580",
+        "fileOffset": 59266432,
+        "byteLength": 24,
+        "sha256": "df9eea3e9f9b5be2df319b63d2865a0976205285678f99580c8fa567e4a55833"
+      },
+      {
+        "va": "0x144241b60",
+        "fileOffset": 69470560,
+        "byteLength": 14,
+        "sha256": "e07f7b6cde467d5cafc253b829301f903eab035973b511e9344b8a1b20ccf238"
+      },
+      {
+        "va": "0x143913870",
+        "fileOffset": 59844720,
+        "byteLength": 49,
+        "sha256": "427ba2d72ea4fcb37564a4cb9d78d35b128f4d2b756b6945466f5adb45159a7b"
+      },
+      {
+        "va": "0x143913880",
+        "fileOffset": 59844736,
+        "byteLength": 33,
+        "sha256": "1a33eb076b17058c7cd1c666ca0bc6f0bde75820335e46613ef2fde7c23da144"
+      },
+      {
+        "va": "0x143913890",
+        "fileOffset": 59844752,
+        "byteLength": 17,
+        "sha256": "ff2183b70255a96c1b05950a81ce3081b310637c2cff4fb60f62f76808a59d10"
+      },
+      {
+        "va": "0x144d01ce0",
+        "fileOffset": 80743136,
+        "byteLength": 5,
+        "sha256": "92521fc3cbd964bdc9f584a991b89fddaa5754ed1cc96d6d42445338669c1305"
+      },
+      {
+        "va": "0x144d01d20",
+        "fileOffset": 80743200,
+        "byteLength": 8,
+        "sha256": "81b816c212b1834a3d1e8a33932c44704ec1650627eb51f1ef8cf7cc8d51c37a"
+      },
+      {
+        "va": "0x144d01d40",
+        "fileOffset": 80743232,
+        "byteLength": 8,
+        "sha256": "628c64115220e62d1a729fe08f41d57d5e13b83bbe21c0b780bbe0428122b29b"
+      },
+      {
+        "va": "0x144d01d60",
+        "fileOffset": 80743264,
+        "byteLength": 13,
+        "sha256": "ea268d04610677b96ed8f2c257173bb7e5d748fca5a9d42fcb9941ed6f748a30"
+      },
+      {
+        "va": "0x143b12e40",
+        "fileOffset": 61939264,
+        "byteLength": 42,
+        "sha256": "d4cc7a34e8a42391959ce97d86e65b777a0e741a987fc745138e05d4006b5b9d"
+      },
+      {
+        "va": "0x1437cbc70",
+        "fileOffset": 58502256,
+        "byteLength": 28,
+        "sha256": "25ac72951cb8a9b0ff5f38d3fe11ea7404d5ada795cd2578511d1c3a70f0d6a6"
+      },
+      {
+        "va": "0x1437d4448",
+        "fileOffset": 58537032,
+        "byteLength": 41,
+        "sha256": "98fda186a14fd74b924461b8ec996c4b9bcb8fdaaa51cb77c7e77c0cc7565a2e"
+      },
+      {
+        "va": "0x143c48ee8",
+        "fileOffset": 63209192,
+        "byteLength": 60,
+        "sha256": "17dd014af24eb56ff076b8d12bb81dc7b887d7b5b190d3c9ba758a131073d994"
+      },
+      {
+        "va": "0x143c48f28",
+        "fileOffset": 63209256,
+        "byteLength": 45,
+        "sha256": "265a6d3eaf93fbdf64d215f5cdba7c9c163abb59bf54063a1d3469ef9e49e1eb"
+      },
+      {
+        "va": "0x144d1dd40",
+        "fileOffset": 80857920,
+        "byteLength": 15,
+        "sha256": "8c5485809c32342515c7ce650263bae363ced5a209b3444e121cc3477409ca84"
+      },
+      {
+        "va": "0x144e78a60",
+        "fileOffset": 82278496,
+        "byteLength": 42,
+        "sha256": "18d1164556cd8a1bba1dee1358ba3804510660b659ac93def323443c7e31b2cf"
+      },
+      {
+        "va": "0x144e5c808",
+        "fileOffset": 82163208,
+        "byteLength": 46,
+        "sha256": "75f637e6f84b5cf141f34cf38300468a9241ffbcdc9299fa992d68aa270b726f"
+      }
+    ],
+    "officialJson": [
+      {
+        "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/model.json",
+        "bytes": 6474,
+        "sha256": "2c0f5b85c970faf593e0f4b91e99604da1cebfc906898770a609bc002c0e2442"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/manifest.json",
+        "bytes": 5028,
+        "sha256": "c5da8fe4baa069122437d9099909b55265c02a05388a2e303227c8ba68d8f79c"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/image-metadata.json",
+        "bytes": 1754,
+        "sha256": "2846581164d0a1105a6220f0e4d54673dcb863e7a68f108ff821ade8526daec1"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-readonly-20260909/inputs/default-configurations.json",
+        "bytes": 7395,
+        "sha256": "3f7ca9e97c55910f7ff595c81d21bc0cb0ba2b457589d0380acdfe6ec09a1f04"
+      }
+    ]
+  },
+  "postComparisonSourceChecks": {
+    "jumpTable": {
+      "va": "0x1411d10bc",
+      "fileOffset": 18678972,
+      "byteLength": 52,
+      "sha256": "f54477fe78d4cf0f2d1bd20f3c3a34bce42cf5d8502dc8773626ed5abb3e6bb2",
+      "encoding": "13 little-endian uint32 RVAs; UUID byte 10 minus 1 indexes the table, then image base is added",
+      "targets": [
+        {
+          "typeByte": 1,
+          "rva": "0x11d0273",
+          "targetVa": "0x1411d0273"
+        },
+        {
+          "typeByte": 2,
+          "rva": "0x11d078f",
+          "targetVa": "0x1411d078f"
+        },
+        {
+          "typeByte": 3,
+          "rva": "0x11d0ada",
+          "targetVa": "0x1411d0ada"
+        },
+        {
+          "typeByte": 4,
+          "rva": "0x11d09e3",
+          "targetVa": "0x1411d09e3"
+        },
+        {
+          "typeByte": 5,
+          "rva": "0x11d0b5d",
+          "targetVa": "0x1411d0b5d"
+        },
+        {
+          "typeByte": 6,
+          "rva": "0x11d0bf8",
+          "targetVa": "0x1411d0bf8"
+        },
+        {
+          "typeByte": 7,
+          "rva": "0x11d0cf2",
+          "targetVa": "0x1411d0cf2"
+        },
+        {
+          "typeByte": 8,
+          "rva": "0x11d0dec",
+          "targetVa": "0x1411d0dec"
+        },
+        {
+          "typeByte": 9,
+          "rva": "0x11d0e87",
+          "targetVa": "0x1411d0e87"
+        },
+        {
+          "typeByte": 10,
+          "rva": "0x11d0f22",
+          "targetVa": "0x1411d0f22"
+        },
+        {
+          "typeByte": 11,
+          "rva": "0x11d1095",
+          "targetVa": "0x1411d1095"
+        },
+        {
+          "typeByte": 12,
+          "rva": "0x11d1095",
+          "targetVa": "0x1411d1095"
+        },
+        {
+          "typeByte": 13,
+          "rva": "0x11d0fbd",
+          "targetVa": "0x1411d0fbd"
+        }
+      ]
+    },
+    "nativeInterfaceVtable": {
+      "va": "0x1439137d8",
+      "fileOffset": 59844568,
+      "byteLength": 48,
+      "sha256": "8890f48b06372c41c173bd192116dedc7095004255030d84068937ebe43ca984",
+      "entries": [
+        {
+          "offset": "0x0",
+          "targetVa": "0x141a4da38"
+        },
+        {
+          "offset": "0x8",
+          "targetVa": "0x141a4e0c0"
+        },
+        {
+          "offset": "0x10",
+          "targetVa": "0x1419aeed0"
+        },
+        {
+          "offset": "0x18",
+          "targetVa": "0x141a4e1e0"
+        },
+        {
+          "offset": "0x20",
+          "targetVa": "0x141a4e2f0"
+        },
+        {
+          "offset": "0x28",
+          "targetVa": "0x141a4e550"
+        }
+      ]
+    },
+    "eventReceiver": {
+      "va": "0x141a4e6c0",
+      "fileOffset": 27581120,
+      "byteLength": 272,
+      "sha256": "5b4161b1f31932ac83eaa368eb744304c20a685a3317c4f1ec7789204c76dc6a",
+      "checkedBehavior": "Event function 0, callback vector length >= 8, first two bytes decoded as BE16 into button-state callback. Full physical HID envelope remains unverified."
+    },
+    "heldButtonDeferral": {
+      "va": "0x141493b73",
+      "fileOffset": 21573491,
+      "byteLength": 219,
+      "sha256": "21060bd7efa6577d8bf5be6f88ccc0ac5e7dd1ee173afbe6a145649ded32e641",
+      "checkedBehavior": "Keep previously applied bytes for the held-button set, and send only a changed candidate table."
+    },
+    "releaseAppliesDeferredEntry": {
+      "va": "0x141493dd0",
+      "fileOffset": 21574096,
+      "byteLength": 378,
+      "sha256": "8ca366919d94583be9fb0c7caebdd2e16ed0a028890d559d3760e17eadef2cfc",
+      "checkedBehavior": "On release, if desired entry differs, copy applied table and replace that entry before virtual setter +0x28."
+    }
+  },
+  "discardedFirstAttempt": {
+    "reason": {
+      "stoppedAt": "2026-09-09T14:24:06.538139+00:00",
+      "reason": "Provider model_refusal_fallback changed requested Fable to Opus 4.8; stop rather than label its result Fable",
+      "requestedModel": "claude-fable-5-1",
+      "fallbackModel": "claude-opus-4-8",
+      "apiRefusalCategory": "cyber"
+    },
+    "conclusionsUsed": false,
+    "files": [
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/launch.json",
+        "bytes": 358,
+        "sha256": "ef269ab0e358e6129d1e72b004042b91e1067381972394ea8a6553a4744fc16e"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/request.txt",
+        "bytes": 2730,
+        "sha256": "ea81c95a50fc97d716448d0fb4ac7bb1b7715ab2f5544c88fb644db8d789b70d"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/settings.json",
+        "bytes": 183,
+        "sha256": "2d925b4fd9d63f0d4ff0f2f2805d3913d81f49982381422a11b16b7c573aa6c1"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/result.jsonl",
+        "bytes": 310283,
+        "sha256": "7b8cd7f5461a05a70dff0d73ff58e58ad2f5dd16ad7a01e8247486cb08f2c537"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/inputs.json",
+        "bytes": 1498,
+        "sha256": "481eb7e432c7283cb2d956c1d33faa14e4c4bab84875fb383795d2ec00f90b8d"
+      },
+      {
+        "path": ".mouselab-local/fable-direct-buttons-20260909/stop-reason.json",
+        "bytes": 289,
+        "sha256": "001f7e660b881ed3205d72214982a435c417a092f37697f96e461d20215d74c7"
+      }
+    ]
+  },
+  "adjudication": [
+    "Agreement: built-in mouse-button macro IDs can become direct per-button table values; complex host macro request handling is a separate path.",
+    "Fable contribution adopted after byte checks: held-button assignments are deferred until release.",
+    "Fable said the jump table was absent; its bytes were present as linearly disassembled data. Explicit little-endian RVA decoding confirms type byte 2 reaches the mouse branch. The sixth virtual slot and event decoder are also now checked from the original PE.",
+    "Narrowed claim: zero table entries take native observer dispatch. Firmware suppression of native HID output is still an inference without device evidence.",
+    "Narrowed claim: no power-loss persistence proof was found in this selected path. Reconnect readback and lack of a flash write here do not prove that onboard persistence is unsupported."
+  ],
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "runtimePromotion": false
+}

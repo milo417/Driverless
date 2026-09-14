@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "official-source-static-reading",
+  "physicalHidTested": false,
+  "vendorCodeExecuted": false,
+  "sources": [
+    {
+      "id": "ui",
+      "path": ".mouselab-local/official-web-full-20260909/koone/f635560f42de.js",
+      "sha256": "f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831",
+      "sizeBytes": 259487,
+      "url": "https://panel.crdrako.com/static/js/index-473cc18d.js",
+      "spans": [
+        {
+          "anchor": "KeyOptions:[",
+          "startByte": 162014,
+          "endByte": 164214,
+          "sha256": "ca370396ee030641ddde1c47c256f1e239a2baf30b4df154ec4a323847101510"
+        },
+        {
+          "anchor": "Ct=a=>",
+          "startByte": 172781,
+          "endByte": 175881,
+          "sha256": "3b8bab23f00d936b5a589d50c935b1432be13e3e024eff80ad1a019bb769934b"
+        },
+        {
+          "anchor": "yi=",
+          "startByte": 180296,
+          "endByte": 180796,
+          "sha256": "0365225893cb636180e465fdec55d2d2397bd556df66ca45d1abdda3157481ab"
+        },
+        {
+          "anchor": "function Ie(",
+          "startByte": 188836,
+          "endByte": 188909,
+          "sha256": "c297d01f2e2fa2979647b5cc085e4e2fe0a8d9f4a5039b655ecae54ace93df64"
+        }
+      ]
+    },
+    {
+      "id": "sdk",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "sizeBytes": 1617373,
+      "url": "https://panel.crdrako.com/static/js/index-fc0939af.js",
+      "spans": [
+        {
+          "anchor": "\"SetButton\"",
+          "startByte": 1373848,
+          "endByte": 1374228,
+          "sha256": "151d9a4c564b46cea58299336dea2c9085c32f9030679418a3e9d6f58cb7ff93"
+        },
+        {
+          "anchor": "\"GetButton\"",
+          "startByte": 1374215,
+          "endByte": 1374595,
+          "sha256": "4527376b674c71c36b36f2751e6faf85dc12ffdb54636f84f9f479bc5bf9191e"
+        },
+        {
+          "anchor": "Xfe=(e=>",
+          "startByte": 1558091,
+          "endByte": 1558311,
+          "sha256": "45f1684e82edb0a8ac3d68d39c0b41af5d9d2dba96272c13cf724c8ba97ef27a"
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "url": "https://panel.crdrako.com/Config/env-models.json",
+      "path": ".mouselab-local/official-web-full-20260909/koone/0b74c19fdbff.json",
+      "sha256": "0b74c19fdbffba0fd7a640ffc00e971677b4085841089f9855987c45ac5c1586",
+      "sizeBytes": 2404,
+      "rowIndex": 1,
+      "row": {
+        "ModelEN": "KO-ONE",
+        "ModelCN": "KO-ONE",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "https://chn.wlmouse.com/",
+        "WebSiteUrlEN": "https://wlmouse.com/",
+        "UIFolder": "TD013",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "006A",
+        "VIDWireless": "373E",
+        "PIDWireless": "006B",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "006B",
+        "LightEnablePID": "006B",
+        "LightDeviceID": "1",
+        "LightEffects": "4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "ReceiverOneMcuMultiHex": "1",
+        "DPIMax": "30000",
+        "LOD": "0.7;1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "1",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;04;05;02;03",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "5",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "WiredDeviceID": "0",
+        "MacroEnable": "1",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "006B",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "FWFolder": "TD013",
+        "UpdateTipsEN": "1.UpdateTips01\n2.UpdateTips02",
+        "UpdateTipsZH": "1.更新说明01\n2.更新说明02",
+        "UpdateTipsJP": "1.UpdateTips01\n2.UpdateTips02",
+        "UpdateTipsKR": "1.UpdateTips01\n2.UpdateTips02",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B06A",
+        "DeviceFWFile_00": "54H_mouse_Cpurad_App_v01.09.02.05.hex",
+        "DeviceFWFile_01": "",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B06B",
+        "Receiver4K8KFWFile_00": "54H_dongle_Cpuapp_App_v01.09.02.05.hex",
+        "Receiver4K8KFWFile_01": "54H_dongle_Cpurad_App_v01.09.02.05.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "retrievedOn": "2026-09-09"
+    }
+  ],
+  "scope": {
+    "vid": "373e",
+    "pid": "006a",
+    "transport": "wired",
+    "firmwarePayload": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": 1,
+    "buttons": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "receiverAdded": false
+  },
+  "command": {
+    "actionId": "dpi.lock",
+    "type": 7,
+    "data": [
+      5,
+      "dpiHi",
+      "dpiLo",
+      "dpiHi",
+      "dpiLo"
+    ],
+    "framePrefix": [
+      0,
+      0,
+      2,
+      10,
+      3,
+      0,
+      1,
+      "button",
+      0,
+      7,
+      5
+    ],
+    "dpi": {
+      "min": 50,
+      "max": 30000,
+      "step": 50
+    }
+  },
+  "state": "Supported symmetric parameter rows expose parameters.dpi. Asymmetric, invalid-range and unknown rows remain opaque and preserved.",
+  "writeContract": "Typed values and action ID checked before queuing; exact frame captures caller data. Existing changeButton enforces wired firmware/profile/capability, full displayed/preflight state equality, left-click preservation, one SET and independent full snapshot readback. No-op does not send SET; failures close the session without retry.",
+  "verification": "All600 allowed DPI values have independent exact-vector checks; synthetic session verifies copied drafts, no-op/restoration, receiver/firmware/profile/last-left/opaque/asymmetric guards, stale inputs, ignored SET, ACK mismatch, unrelated drift and queued edits.",
+  "limitation": "No physical DPI Lock write or power-cycle persistence test."
+}

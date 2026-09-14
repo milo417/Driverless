@@ -1,0 +1,18 @@
+digraph "One verified setting change" {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.22", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#dadddb", fontcolor="#303433", fontname="PingFang SC", fontsize=17, margin="0.15,0.13", penwidth=1, width=2.05, height=0.85];
+  edge [color="#8a8c8d", fontcolor="#606563", fontname="PingFang SC", fontsize=17, penwidth=1, arrowsize=0.65];
+  current [label="读取当前值",pos="1.3,3.6!",pin=true];
+  confirm [label="用户确认变更",pos="3.8,3.6!",pin=true];
+  write [label="发送一次写入",pos="6.3,3.6!",pin=true];
+  device [label="设备",pos="9.1,3.6!",pin=true];
+  readback [label="读回核对",pos="6.3,1.8!",pin=true];
+  success [label="一致，已确认\n更新当前值",pos="3.8,0.2!",pin=true];
+  unconfirmed [label="不一致或超时\n状态未确认",pos="9.1,0.2!",pin=true];
+  current -> confirm -> write -> device;
+  device -> readback;
+  readback -> success;
+  readback -> unconfirmed;
+  success:n -> confirm:s [style=dashed];
+  again [shape=plain,width=0,height=0,margin=0,label="用户\n再次编辑",fontcolor="#606563",pos="2.65,1.8!",pin=true];
+}

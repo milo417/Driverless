@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "source": "research/artifacts/verified-driver-reviews.json",
+  "sourceSha256": "f2d3052ebe93daf67035f40a0533d98595dc9edf062f7cd6926233fecf688f56",
+  "oldCommit": "eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf",
+  "currentCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "mappings": [
+    {
+      "reviewId": "razer-viper-v4-pro-static-review",
+      "recordId": "openmouse-3376d0b31d5cd5055c84",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-279",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-284",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "razer-viper-v4-pro-static-review",
+      "recordId": "openmouse-dc22f6bfadcafb62613a",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-280",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-285",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "finalmouse-ulx-receiver-static-review",
+      "recordId": "openmouse-3dfa31ae5a4624fefe51",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-25",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-27",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "endgame-op1-8k-original-static-review",
+      "recordId": "openmouse-7f9b50e8e1876fe378dc",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-10",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-12",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "endgame-xm2-8k-v2-static-review",
+      "recordId": "openmouse-36dc73555236af2556a7",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-16",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-18",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "glorious-model-o-wireless-pairing-source",
+      "recordId": "openmouse-e3b6f724208bf45611c7",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-91",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-95",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "glorious-model-o-wireless-pairing-source",
+      "recordId": "openmouse-ffc44a7520b760533876",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-92",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-96",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "glorious-model-d-wireless-pairing-source",
+      "recordId": "openmouse-00edb74bc34714fd61ab",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-74",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-78",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "glorious-model-d-wireless-pairing-source",
+      "recordId": "openmouse-95cc3b01d63e819bd068",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-75",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-79",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "pulsar-3710-5405-official-route",
+      "recordId": "openmouse-2d8b43733bbb3acf3066",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-163",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-168",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "lamzu-maya-x-original-web-review",
+      "recordId": "openmouse-1de4d5e8db046e2edf39",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-110",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-114",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "lamzu-maya-x-original-web-review",
+      "recordId": "openmouse-87b1ccb70a94be30f49b",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-111",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-115",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    },
+    {
+      "reviewId": "lamzu-maya-x-original-web-review",
+      "recordId": "openmouse-a5b0129269972fcc3291",
+      "from": "openmouse-mouse-protocol:eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf:row-112",
+      "to": "openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-116",
+      "reason": "stable record ID and unchanged catalog semantics; original review evidence and locator preserved"
+    }
+  ],
+  "reviewEntries": 8,
+  "totalReviewModels": 22,
+  "hardwarePromotion": false
+}

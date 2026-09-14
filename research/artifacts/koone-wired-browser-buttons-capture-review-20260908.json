@@ -1,0 +1,365 @@
+{
+  "evidenceKind": "hardware-browser-button-mapping-capture-reviewed-offline",
+  "reviewedAt": "2026-09-08T07:54:49.232628+00:00",
+  "capture": "research/artifacts/koone-wired-browser-buttons-capture-20260908.json",
+  "verifier": "scripts/research/koone-browser-review.mjs",
+  "verificationScope": "Offline byte/schema validation only; physical acquisition and UI behavior require separately attributed observation",
+  "captureId": "a9f3e7d6-c1d5-47e4-b4b3-3f597234464b",
+  "sha256": "1fb8132c6810f64b64e217ca83c06d7e239193d46a0253f6c316d1423481a49f",
+  "bytes": 59180,
+  "sourceOrigin": "http://127.0.0.1:4173",
+  "startedAt": "2026-09-08T07:49:45.076Z",
+  "stopReason": "manual",
+  "usb": "373e:006a",
+  "frames": 164,
+  "pairs": 82,
+  "writeFrames": 2,
+  "commands": [
+    {
+      "page": 0,
+      "command": 129,
+      "kind": "read",
+      "field": "firmware",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 133,
+      "kind": "read",
+      "field": "profile",
+      "count": 8
+    },
+    {
+      "page": 1,
+      "command": 129,
+      "kind": "read",
+      "field": "dpiStages",
+      "count": 8
+    },
+    {
+      "page": 1,
+      "command": 130,
+      "kind": "read",
+      "field": "activeStage",
+      "count": 8
+    },
+    {
+      "page": 1,
+      "command": 128,
+      "kind": "read",
+      "field": "pollingRateHz",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 131,
+      "kind": "read",
+      "field": "battery",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 136,
+      "kind": "read",
+      "field": "debounce",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 136,
+      "kind": "read",
+      "field": "liftOffDistance",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 137,
+      "kind": "read",
+      "field": "motionSync",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 132,
+      "kind": "read",
+      "field": "angleSnapping",
+      "count": 4
+    },
+    {
+      "page": 1,
+      "command": 148,
+      "kind": "read",
+      "field": "angleTuning",
+      "count": 4
+    },
+    {
+      "page": 0,
+      "command": 135,
+      "kind": "read",
+      "field": "sleepTimeoutSeconds",
+      "count": 4
+    },
+    {
+      "page": 3,
+      "command": 128,
+      "kind": "read",
+      "field": "button1",
+      "count": 4
+    },
+    {
+      "page": 3,
+      "command": 128,
+      "kind": "read",
+      "field": "button2",
+      "count": 4
+    },
+    {
+      "page": 3,
+      "command": 128,
+      "kind": "read",
+      "field": "button3",
+      "count": 4
+    },
+    {
+      "page": 3,
+      "command": 128,
+      "kind": "read",
+      "field": "button4",
+      "count": 4
+    },
+    {
+      "page": 3,
+      "command": 128,
+      "kind": "read",
+      "field": "button5",
+      "count": 4
+    },
+    {
+      "page": 3,
+      "command": 0,
+      "kind": "write",
+      "field": "button4",
+      "count": 2
+    }
+  ],
+  "writes": [
+    {
+      "sequence": 40,
+      "ackSequence": 41,
+      "field": "button4",
+      "before": 4,
+      "after": 5,
+      "requestHeader": [
+        0,
+        0,
+        2,
+        6,
+        3,
+        0,
+        1,
+        4
+      ],
+      "fullAckMatched": true,
+      "confirmedBySequence": 73
+    },
+    {
+      "sequence": 122,
+      "ackSequence": 123,
+      "field": "button4",
+      "before": 5,
+      "after": 4,
+      "requestHeader": [
+        0,
+        0,
+        2,
+        6,
+        3,
+        0,
+        1,
+        4
+      ],
+      "fullAckMatched": true,
+      "confirmedBySequence": 155
+    }
+  ],
+  "baseline": {
+    "firmware": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": 1,
+    "dpiStages": [
+      {
+        "x": 400,
+        "y": 400
+      },
+      {
+        "x": 800,
+        "y": 800
+      },
+      {
+        "x": 1600,
+        "y": 1600
+      },
+      {
+        "x": 3200,
+        "y": 3200
+      },
+      {
+        "x": 6400,
+        "y": 6400
+      }
+    ],
+    "activeStage": 3,
+    "pollingRateHz": 1000,
+    "battery": {
+      "percent": 96,
+      "charging": false
+    },
+    "debounce": 5,
+    "liftOffDistance": 1,
+    "motionSync": false,
+    "angleSnapping": false,
+    "angleTuning": 0,
+    "sleepTimeoutSeconds": 300,
+    "button1": 1,
+    "button2": 2,
+    "button3": 3,
+    "button4": 4,
+    "button5": 5
+  },
+  "final": {
+    "firmware": [
+      1,
+      7,
+      1,
+      14,
+      0,
+      106
+    ],
+    "profile": 1,
+    "dpiStages": [
+      {
+        "x": 400,
+        "y": 400
+      },
+      {
+        "x": 800,
+        "y": 800
+      },
+      {
+        "x": 1600,
+        "y": 1600
+      },
+      {
+        "x": 3200,
+        "y": 3200
+      },
+      {
+        "x": 6400,
+        "y": 6400
+      }
+    ],
+    "activeStage": 3,
+    "pollingRateHz": 1000,
+    "battery": {
+      "percent": 96,
+      "charging": false
+    },
+    "debounce": 5,
+    "liftOffDistance": 1,
+    "motionSync": false,
+    "angleSnapping": false,
+    "angleTuning": 0,
+    "sleepTimeoutSeconds": 300,
+    "button1": 1,
+    "button2": 2,
+    "button3": 3,
+    "button4": 4,
+    "button5": 5
+  },
+  "configurationFieldsChecked": [
+    "firmware",
+    "profile",
+    "dpiStages",
+    "activeStage",
+    "pollingRateHz",
+    "debounce",
+    "liftOffDistance",
+    "motionSync",
+    "angleSnapping",
+    "angleTuning",
+    "sleepTimeoutSeconds",
+    "button1",
+    "button2",
+    "button3",
+    "button4",
+    "button5"
+  ],
+  "allObservedConfigurationRestored": true,
+  "checks": {
+    "schema": true,
+    "uniqueKnownVendorFeature": true,
+    "allFrames64Bytes": true,
+    "allPairsClosed": true,
+    "target2": true,
+    "a1AndCommandMatched": true,
+    "readWhitelist": true,
+    "writeWhitelist": true,
+    "fullWriteAcks": true,
+    "allWritesReadBack": true
+  },
+  "uiBehaviorInferred": false,
+  "sourceCopyVerifiedByteIdentical": true,
+  "verifierSha256": "d82b8f1b0f0ad93040d439fb50f0983d1a433d77ad65d67be5b24ac8d179c746",
+  "buttonRestoration": {
+    "physicalButton": 4,
+    "baselineAction": 4,
+    "changedAction": 5,
+    "restoredAction": 4,
+    "setterSequences": [
+      40,
+      122
+    ],
+    "independentReadbackSequences": [
+      73,
+      155
+    ],
+    "otherFourButtonsUnchanged": true,
+    "allObservedConfigurationRestored": true
+  },
+  "observedUI": {
+    "evidenceSource": "Root agent direct Chrome UI observation, separately attributed and not inferred from the capture",
+    "flow": "Buttons tab: rear side button action4 → action5 → action4; UI reported applied after both writes; manually stopped and exported 164 frames",
+    "returnedToPerformanceTab": true,
+    "technicalDetailsCollapsed": true,
+    "deviceStillConnected": true
+  },
+  "physicalClickEventsObserved": false,
+  "uploadPerformedByThisReview": false,
+  "validation": {
+    "currentCaptureFrames": 164,
+    "currentCapturePairs": 82,
+    "compatiblePreviousCaptureFrames": [
+      184,
+      124
+    ],
+    "compatiblePreviousCapturePairs": [
+      92,
+      62
+    ],
+    "rejectedMutationCases": 10,
+    "hardwareIOByVerifier": false,
+    "networkIOByVerifier": false
+  },
+  "limitations": [
+    "Only button4 basic action4→5→4 writes are admitted by this offline verifier; read identities are limited to buttons1..5.",
+    "Browser configuration writes and UI applied results do not establish actual physical click-event behavior.",
+    "No receiver, macros, keyboard actions or power-cycle persistence verified.",
+    "Existing raw captures were not modified and no payload was uploaded."
+  ]
+}

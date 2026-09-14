@@ -1,0 +1,1414 @@
+{
+  "schemaVersion": 1,
+  "id": "koone-r11-protocol-audit",
+  "reviewedAt": "2026-09-07",
+  "scope": {
+    "brand": "CRDRAKO",
+    "model": "KO-ONE 8K / TD013",
+    "dialect": "koone-r11",
+    "usbCandidates": [
+      "373e:006a",
+      "373e:006b"
+    ],
+    "existingCapturedUsb": "373e:006b",
+    "existingCapturedFirmware": "1.7.1.14",
+    "existingCaptureDate": "2026-06-25",
+    "newHardwareAccess": false,
+    "hardwareVerified": false,
+    "identityVerified": false,
+    "readOnly": true,
+    "newUsbIds": [],
+    "newWrites": [],
+    "newPairingCommands": [],
+    "newFirmwareCommands": []
+  },
+  "coordinateConventions": {
+    "lines": "1-based inclusive",
+    "fileByteRange": "0-based UTF-8 byte offsets, end-exclusive",
+    "reportOffsets": "0-based within the 64-byte report payload, report ID supplied separately as 0",
+    "roots": {
+      "author-project": "Author local TD013_KO-ONE_8K project; originals are not redistributed.",
+      "driverless": "Repository root.",
+      "pipeline": ".mouselab-local/pipelines/eloshapes-20260907/"
+    }
+  },
+  "sources": [
+    {
+      "id": "frame-builder",
+      "root": "author-project",
+      "path": "01_panel/app/src/device/td013/frameBuilder.ts",
+      "kind": "author-panel-source",
+      "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+      "bytes": 13906,
+      "lines": 436
+    },
+    {
+      "id": "panel-adapter",
+      "root": "author-project",
+      "path": "01_panel/app/src/device/td013/adapter.ts",
+      "kind": "author-panel-source",
+      "sha256": "00d3fa126463a799ea9b6dd4b1a4c693f75b8ea8e21b9a0b1624ed0f0f4638b6",
+      "bytes": 56158,
+      "lines": 1167
+    },
+    {
+      "id": "panel-codec",
+      "root": "author-project",
+      "path": "01_panel/app/src/device/td013/codec.ts",
+      "kind": "author-panel-source",
+      "sha256": "119faa9dfea9dbc6ad4614cd0920de8184dba1d89453c5bc6e809557c13d3e40",
+      "bytes": 4864,
+      "lines": 134
+    },
+    {
+      "id": "panel-constants",
+      "root": "author-project",
+      "path": "01_panel/app/src/device/td013/constants.ts",
+      "kind": "author-panel-source",
+      "sha256": "b33b24bb3ddddad67bd2bccf0d769a64896690bac6501fa042935e21e05eaec0",
+      "bytes": 3141,
+      "lines": 56
+    },
+    {
+      "id": "panel-sdk",
+      "root": "author-project",
+      "path": "01_panel/hid-sdk/src/HidProtocol.ts",
+      "kind": "author-recovered-sdk-source",
+      "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+      "bytes": 56359,
+      "lines": 2347
+    },
+    {
+      "id": "r11-capture",
+      "root": "author-project",
+      "path": "02_protocol/live_capture.json",
+      "kind": "existing-hardware-capture",
+      "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+      "bytes": 14950,
+      "lines": 891
+    },
+    {
+      "id": "r11-spec",
+      "root": "author-project",
+      "path": "02_protocol/PROTOCOL_HW_VALIDATED.md",
+      "kind": "hardware-reconciliation",
+      "sha256": "71594fb7c3c4304de9e8141c690951c114eccb9d5cc7fe1e2a7493ecce26a067",
+      "bytes": 9097,
+      "lines": 155
+    },
+    {
+      "id": "r11-core",
+      "root": "author-project",
+      "path": "02_protocol/reconcile_settings_core.md",
+      "kind": "hardware-reconciliation",
+      "sha256": "95295e16814152e853cd67fb5e4277dd1cac5c4208333a8c9fd117d5d9e54431",
+      "bytes": 7716,
+      "lines": 134
+    },
+    {
+      "id": "r11-device",
+      "root": "author-project",
+      "path": "02_protocol/reconcile_device_version.md",
+      "kind": "hardware-reconciliation",
+      "sha256": "ba89963059872ea3844346e9f0b1ada7179e3da561b716e05a87a99d8537d94f",
+      "bytes": 7799,
+      "lines": 126
+    },
+    {
+      "id": "hardware-record",
+      "root": "author-project",
+      "path": "02_protocol/HARDWARE_VALIDATION.md",
+      "kind": "earlier-hardware-record-with-superseded-value-prose",
+      "sha256": "776c22f695ac5d32957b7aa13535e93c20716d07a003502b7595db95b27f08c8",
+      "bytes": 5790,
+      "lines": 66
+    },
+    {
+      "id": "recovered-dispatch",
+      "root": "author-project",
+      "path": "00_firmware/buildable_source_skeleton/apps/mouse_cpurad/src/td013_mouse_feature_dispatch_recovered.c",
+      "kind": "recovered-factory-handler-map",
+      "sha256": "4974a6fe0538f47033256877cfc6decb5e89f3a45d122ecba54635f8952b0f13",
+      "bytes": 4588,
+      "lines": 107
+    },
+    {
+      "id": "functional-skeleton",
+      "root": "author-project",
+      "path": "00_firmware/functional_app/src/td013_protocol.c",
+      "kind": "ram-backed-reimplementation-not-factory-firmware",
+      "sha256": "3298acd43679bd450df63d67539044451eebc7c3d27ac91d750b20a6ef51ef14",
+      "bytes": 15047,
+      "lines": 557
+    },
+    {
+      "id": "r12-sensor",
+      "root": "author-project",
+      "path": "03_reverse_engineering/subsystems/SENSOR_PAW3950_DATASHEET_GROUNDED.md",
+      "kind": "disassembly-anchored-sensor-research",
+      "sha256": "b60c981c11bfaa882257634756da17dc86d958071052afa42434a259fb59ff31",
+      "bytes": 23022,
+      "lines": 359
+    },
+    {
+      "id": "driverless-codec",
+      "root": "driverless",
+      "path": "lib/protocols/compx-codec.ts",
+      "kind": "implementation",
+      "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+      "bytes": 5156,
+      "lines": 84
+    },
+    {
+      "id": "driverless-session",
+      "root": "driverless",
+      "path": "lib/protocols/compx-session.ts",
+      "kind": "implementation",
+      "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+      "bytes": 14145,
+      "lines": 225
+    },
+    {
+      "id": "driverless-fixture",
+      "root": "driverless",
+      "path": "tests/fixtures/ko-one-r11-readback.json",
+      "kind": "sanitized-existing-capture-extract",
+      "sha256": "6338fa957097b87a600b64b4ae21da4a1cc4e0fca1633fcd4298b39375d82b4b",
+      "bytes": 9937,
+      "lines": 830
+    },
+    {
+      "id": "lamzu-official",
+      "root": "pipeline",
+      "path": "web/lamzu/javascript/c67c4b9a5a87-index-93e057a1.js",
+      "kind": "official-bundle-static-source",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "bytes": 1727122,
+      "lines": 6168
+    }
+  ],
+  "transport": {
+    "reportId": 0,
+    "payloadBytes": 64,
+    "receiverInterface": 2,
+    "receiverUsagePage": "0xffff",
+    "receiverUsage": "0x0000",
+    "replyHeaderValidation": [
+      "Exactly 64 bytes, no automatic report-ID stripping.",
+      "Reserved [1]=0; target [2], page [4], command [5] match request.",
+      "Argument length [3]<=58; per-command decoder validates payload shape."
+    ],
+    "evidence": [
+      {
+        "source": "hardware-record",
+        "sha256": "776c22f695ac5d32957b7aa13535e93c20716d07a003502b7595db95b27f08c8",
+        "lines": [
+          7,
+          20
+        ]
+      },
+      {
+        "source": "r11-spec",
+        "sha256": "71594fb7c3c4304de9e8141c690951c114eccb9d5cc7fe1e2a7493ecce26a067",
+        "lines": [
+          15,
+          45
+        ]
+      },
+      {
+        "source": "driverless-codec",
+        "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+        "lines": [
+          30,
+          41
+        ]
+      }
+    ]
+  },
+  "koone-status-policy": {
+    "0xa1": "Only data-ready success accepted for the six reviewed reads; all six old capture entries have this marker.",
+    "0xa0": "Existing processing/pending fallback: poll GET at 20 ms, maximum eight reads, never resend. Not observed in the six capture responses.",
+    "0xa2": "Reject in this limited read scope. Earlier broad R11 prose calls this alternate/long-buffer OK, while index-zero core probes have no usable value. Do not assert a universal unsupported meaning.",
+    "0xa3": "Fail immediately as not-serviced, matching indexed R11 GetDPIMax evidence; do not retry as busy.",
+    "0xa4": "Reject; original panel describes this as mouse powered off behind an attached receiver. Only a synthetic negative test was added here.",
+    "unknown": "Reject and terminate the session.",
+    "evidence": [
+      {
+        "source": "r11-core",
+        "sha256": "95295e16814152e853cd67fb5e4277dd1cac5c4208333a8c9fd117d5d9e54431",
+        "lines": [
+          24,
+          31
+        ]
+      },
+      {
+        "source": "r11-core",
+        "sha256": "95295e16814152e853cd67fb5e4277dd1cac5c4208333a8c9fd117d5d9e54431",
+        "lines": [
+          80,
+          92
+        ]
+      },
+      {
+        "source": "r11-spec",
+        "sha256": "71594fb7c3c4304de9e8141c690951c114eccb9d5cc7fe1e2a7493ecce26a067",
+        "lines": [
+          34,
+          42
+        ]
+      },
+      {
+        "source": "panel-adapter",
+        "sha256": "00d3fa126463a799ea9b6dd4b1a4c693f75b8ea8e21b9a0b1624ed0f0f4638b6",
+        "lines": [
+          401,
+          427
+        ]
+      },
+      {
+        "source": "driverless-codec",
+        "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+        "lines": [
+          30,
+          41
+        ]
+      }
+    ]
+  },
+  "reads": [
+    {
+      "operation": "firmware",
+      "target": {
+        "receiverMouseOverRf": "0x02",
+        "wiredCandidate": "0x00",
+        "wiredEvidence": "source-reviewed candidate; six response fixtures are receiver captures only",
+        "evidence": [
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              58,
+              66
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        ]
+      },
+      "page": "0x00",
+      "command": "0x81",
+      "requestLength": 16,
+      "requestIndex": null,
+      "requestPrefixHex": "00 00 02 10 00 81 00 00",
+      "requestSha256": "1ece888c29fed5294003455f41fb3c0c69d566d3b448753af961909cdfbf60c7",
+      "requestConstruction": "Reconstructed 64-byte zero-filled request from original capture query map; original map is not a timestamped TX transfer.",
+      "capturedResponse": {
+        "captureIndex": 0,
+        "captureName": "getFirmwareVersionDebugGet",
+        "status": "0xa1",
+        "argumentLength": 6,
+        "reportBytes": 64,
+        "prefixHex": "a1 00 02 06 00 81 01 07 01 0e 00 6a",
+        "sha256": "a56dd438b1acf061115532f8adc3510b589270c4807ff16ad965cf28c13ab7ea",
+        "hexFieldLine": 19,
+        "evidence": {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            2,
+            20
+          ],
+          "fileByteRange": [
+            3,
+            318
+          ]
+        }
+      },
+      "statusPolicyRef": "koone-status-policy",
+      "timing": {
+        "beforeFirstGetMs": 100,
+        "afterReadyGetMs": 0,
+        "betweenPendingGetsMs": 20,
+        "maxFeatureReads": 8,
+        "retransmits": 0,
+        "evidence": [
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              233,
+              254
+            ]
+          },
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              2322,
+              2329
+            ]
+          },
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              110,
+              133
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              139,
+              166
+            ]
+          }
+        ],
+        "classification": "Source-derived client waits; capture has no timestamps, so these are not measured hardware latency limits."
+      },
+      "responseValidation": [
+        "Report argument length 4..16 (existing decoder envelope); recorded R11 length is 6.",
+        "Use only response bytes [6..9] for decimal four-part version; require at least one nonzero version byte.",
+        "Bytes [10..11] are excluded; their identity/checksum meaning is unresolved and they do not verify the RF peer."
+      ],
+      "evidence": [
+        {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            2,
+            20
+          ],
+          "fileByteRange": [
+            3,
+            318
+          ]
+        },
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            233,
+            254
+          ]
+        },
+        {
+          "source": "r11-device",
+          "sha256": "ba89963059872ea3844346e9f0b1ada7179e3da561b716e05a87a99d8537d94f",
+          "lines": [
+            39,
+            46
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            21,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "battery",
+      "target": {
+        "receiverMouseOverRf": "0x02",
+        "wiredCandidate": "0x00",
+        "wiredEvidence": "source-reviewed candidate; six response fixtures are receiver captures only",
+        "evidence": [
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              58,
+              66
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        ]
+      },
+      "page": "0x00",
+      "command": "0x83",
+      "requestLength": 2,
+      "requestIndex": null,
+      "requestPrefixHex": "00 00 02 02 00 83 00 00",
+      "requestSha256": "938890bcf7d41b2c03508d0ce961c9e9ac745c826d1e4bfa01db7b7f317d77c1",
+      "requestConstruction": "Reconstructed 64-byte zero-filled request from original capture query map; original map is not a timestamped TX transfer.",
+      "capturedResponse": {
+        "captureIndex": 4,
+        "captureName": "getBatPer",
+        "status": "0xa1",
+        "argumentLength": 2,
+        "reportBytes": 64,
+        "prefixHex": "a1 00 02 02 00 83 00 54",
+        "sha256": "02df8ddde8cac2d15b346060389e02269ef0806b8ddcc148e1f28499d95668e6",
+        "hexFieldLine": 94,
+        "evidence": {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            77,
+            95
+          ],
+          "fileByteRange": [
+            1256,
+            1554
+          ]
+        }
+      },
+      "statusPolicyRef": "koone-status-policy",
+      "timing": {
+        "beforeFirstGetMs": 100,
+        "afterReadyGetMs": 0,
+        "betweenPendingGetsMs": 20,
+        "maxFeatureReads": 8,
+        "retransmits": 0,
+        "evidence": [
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              428,
+              447
+            ]
+          },
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              2322,
+              2329
+            ]
+          },
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              110,
+              133
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              139,
+              166
+            ]
+          }
+        ],
+        "classification": "Source-derived client waits; capture has no timestamps, so these are not measured hardware latency limits."
+      },
+      "responseValidation": [
+        "Argument length exactly 2.",
+        "Response [6] charge state must be 0 or 1; [7] percentage must be 0..100."
+      ],
+      "evidence": [
+        {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            77,
+            95
+          ],
+          "fileByteRange": [
+            1256,
+            1554
+          ]
+        },
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            428,
+            447
+          ]
+        },
+        {
+          "source": "r11-device",
+          "sha256": "ba89963059872ea3844346e9f0b1ada7179e3da561b716e05a87a99d8537d94f",
+          "lines": [
+            54,
+            59
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            21,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "profile",
+      "target": {
+        "receiverMouseOverRf": "0x02",
+        "wiredCandidate": "0x00",
+        "wiredEvidence": "source-reviewed candidate; six response fixtures are receiver captures only",
+        "evidence": [
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              58,
+              66
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        ]
+      },
+      "page": "0x00",
+      "command": "0x85",
+      "requestLength": 1,
+      "requestIndex": null,
+      "requestPrefixHex": "00 00 02 01 00 85 00 00",
+      "requestSha256": "a0b23853a09581813a710f17196b9ffc43d52c47b5af610d7b47d58640ae4264",
+      "requestConstruction": "Reconstructed 64-byte zero-filled request from original capture query map; original map is not a timestamped TX transfer.",
+      "capturedResponse": {
+        "captureIndex": 5,
+        "captureName": "getProfileID",
+        "status": "0xa1",
+        "argumentLength": 1,
+        "reportBytes": 64,
+        "prefixHex": "a1 00 02 01 00 85 00",
+        "sha256": "396c4b5336449235c1c0b7272d733c02f32b24adff6a9b7083af55e165dad20d",
+        "hexFieldLine": 113,
+        "evidence": {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            96,
+            114
+          ],
+          "fileByteRange": [
+            1557,
+            1857
+          ]
+        }
+      },
+      "statusPolicyRef": "koone-status-policy",
+      "timing": {
+        "beforeFirstGetMs": 20,
+        "afterReadyGetMs": 0,
+        "betweenPendingGetsMs": 20,
+        "maxFeatureReads": 8,
+        "retransmits": 0,
+        "evidence": [
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              489,
+              500
+            ]
+          },
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              2322,
+              2329
+            ]
+          },
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              110,
+              133
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              139,
+              166
+            ]
+          }
+        ],
+        "classification": "Source-derived client waits; capture has no timestamps, so these are not measured hardware latency limits."
+      },
+      "responseValidation": [
+        "Argument length exactly 1.",
+        "Raw response [6] must equal 0 for the recorded R11 read session.",
+        "Repeat profile at the end; reject a changed profile instead of publishing the snapshot."
+      ],
+      "evidence": [
+        {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            96,
+            114
+          ],
+          "fileByteRange": [
+            1557,
+            1857
+          ]
+        },
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            489,
+            500
+          ]
+        },
+        {
+          "source": "r11-device",
+          "sha256": "ba89963059872ea3844346e9f0b1ada7179e3da561b716e05a87a99d8537d94f",
+          "lines": [
+            68,
+            74
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            21,
+            41
+          ]
+        },
+        {
+          "source": "frame-builder",
+          "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+          "lines": [
+            373,
+            379
+          ]
+        },
+        {
+          "source": "driverless-session",
+          "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+          "lines": [
+            189,
+            202
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "polling-rate",
+      "target": {
+        "receiverMouseOverRf": "0x02",
+        "wiredCandidate": "0x00",
+        "wiredEvidence": "source-reviewed candidate; six response fixtures are receiver captures only",
+        "evidence": [
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              58,
+              66
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        ]
+      },
+      "page": "0x01",
+      "command": "0x80",
+      "requestLength": 2,
+      "requestIndex": 1,
+      "requestPrefixHex": "00 00 02 02 01 80 01 00",
+      "requestSha256": "cdfa3162d94151891cf7a0fbbd1f50bdd7325ee082c340791725d5e337931d12",
+      "requestConstruction": "Reconstructed 64-byte zero-filled request from original capture query map; original map is not a timestamped TX transfer.",
+      "capturedResponse": {
+        "captureIndex": 38,
+        "captureName": "getPollingRate",
+        "status": "0xa1",
+        "argumentLength": 2,
+        "reportBytes": 64,
+        "prefixHex": "a1 00 02 02 01 80 01 20",
+        "sha256": "bc9fb2937662955cf915c906701ce89ebcc3208a566471cb74015dd8e7be21e8",
+        "hexFieldLine": 770,
+        "evidence": {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            761,
+            772
+          ],
+          "fileByteRange": [
+            12036,
+            12301
+          ]
+        }
+      },
+      "statusPolicyRef": "koone-status-policy",
+      "timing": {
+        "beforeFirstGetMs": 20,
+        "afterReadyGetMs": 0,
+        "betweenPendingGetsMs": 20,
+        "maxFeatureReads": 8,
+        "retransmits": 0,
+        "evidence": [
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              534,
+              558
+            ]
+          },
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              2322,
+              2329
+            ]
+          },
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              110,
+              133
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              139,
+              166
+            ]
+          }
+        ],
+        "classification": "Source-derived client waits; capture has no timestamps, so these are not measured hardware latency limits."
+      },
+      "responseValidation": [
+        "Argument length exactly 2; response [6] must echo settings index 1.",
+        "Response [7] must map to a known polling code; 0x20 maps to 2000 Hz."
+      ],
+      "evidence": [
+        {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            761,
+            772
+          ],
+          "fileByteRange": [
+            12036,
+            12301
+          ]
+        },
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            534,
+            558
+          ]
+        },
+        {
+          "source": "r11-core",
+          "sha256": "95295e16814152e853cd67fb5e4277dd1cac5c4208333a8c9fd117d5d9e54431",
+          "lines": [
+            35,
+            44
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            21,
+            41
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            66,
+            71
+          ]
+        },
+        {
+          "source": "panel-codec",
+          "sha256": "119faa9dfea9dbc6ad4614cd0920de8184dba1d89453c5bc6e809557c13d3e40",
+          "lines": [
+            12,
+            22
+          ]
+        },
+        {
+          "source": "panel-constants",
+          "sha256": "b33b24bb3ddddad67bd2bccf0d769a64896690bac6501fa042935e21e05eaec0",
+          "lines": [
+            3,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "dpi-stage",
+      "target": {
+        "receiverMouseOverRf": "0x02",
+        "wiredCandidate": "0x00",
+        "wiredEvidence": "source-reviewed candidate; six response fixtures are receiver captures only",
+        "evidence": [
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              58,
+              66
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        ]
+      },
+      "page": "0x01",
+      "command": "0x82",
+      "requestLength": 2,
+      "requestIndex": 1,
+      "requestPrefixHex": "00 00 02 02 01 82 01 00",
+      "requestSha256": "8084bef882467a23615c34f872e2bebe3b89ed529795391fa3330b6ef7d82b13",
+      "requestConstruction": "Reconstructed 64-byte zero-filled request from original capture query map; original map is not a timestamped TX transfer.",
+      "capturedResponse": {
+        "captureIndex": 43,
+        "captureName": "getActiveDPI",
+        "status": "0xa1",
+        "argumentLength": 2,
+        "reportBytes": 64,
+        "prefixHex": "a1 00 02 02 01 82 01 02",
+        "sha256": "e89185d046356221be4330fe29f7f70d1b332b1ff69c1b48da0d697db3f341a7",
+        "hexFieldLine": 830,
+        "evidence": {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            821,
+            832
+          ],
+          "fileByteRange": [
+            13367,
+            13630
+          ]
+        }
+      },
+      "statusPolicyRef": "koone-status-policy",
+      "timing": {
+        "beforeFirstGetMs": 20,
+        "afterReadyGetMs": 20,
+        "betweenPendingGetsMs": 20,
+        "maxFeatureReads": 8,
+        "retransmits": 0,
+        "evidence": [
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              1373,
+              1388
+            ]
+          },
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              2322,
+              2329
+            ]
+          },
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              110,
+              133
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              139,
+              166
+            ]
+          }
+        ],
+        "classification": "Source-derived client waits; capture has no timestamps, so these are not measured hardware latency limits."
+      },
+      "responseValidation": [
+        "Argument length exactly 2; response [6] must echo settings index 1.",
+        "Response [7] is zero-based; require raw index < stage count.",
+        "Convert raw 2 to UI stage 3 and select the third table entry (1600 DPI)."
+      ],
+      "evidence": [
+        {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            821,
+            832
+          ],
+          "fileByteRange": [
+            13367,
+            13630
+          ]
+        },
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            1373,
+            1388
+          ]
+        },
+        {
+          "source": "r11-core",
+          "sha256": "95295e16814152e853cd67fb5e4277dd1cac5c4208333a8c9fd117d5d9e54431",
+          "lines": [
+            55,
+            64
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            21,
+            41
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            60,
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "dpi-stages",
+      "target": {
+        "receiverMouseOverRf": "0x02",
+        "wiredCandidate": "0x00",
+        "wiredEvidence": "source-reviewed candidate; six response fixtures are receiver captures only",
+        "evidence": [
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              58,
+              66
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              63,
+              65
+            ]
+          }
+        ]
+      },
+      "page": "0x01",
+      "command": "0x81",
+      "requestLength": 10,
+      "requestIndex": 1,
+      "requestPrefixHex": "00 00 02 0a 01 81 01 00",
+      "requestSha256": "fb4f7e2260d694f49f69395e5e78b5f7ece1755d12431d14a7374c9e6900db30",
+      "requestConstruction": "Reconstructed 64-byte zero-filled request from original capture query map; original map is not a timestamped TX transfer.",
+      "capturedResponse": {
+        "captureIndex": 44,
+        "captureName": "getDPIStageInfo",
+        "status": "0xa1",
+        "argumentLength": 22,
+        "reportBytes": 64,
+        "prefixHex": "a1 00 02 16 01 81 01 05 01 90 01 90 03 20 03 20 06 40 06 40 0c 80 0c 80 19 00 19 00",
+        "sha256": "ded5305aaf03248dcd57001e89a3445eba82587a476a002b5a5d4746a730dcc7",
+        "hexFieldLine": 842,
+        "evidence": {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            833,
+            844
+          ],
+          "fileByteRange": [
+            13633,
+            13900
+          ]
+        }
+      },
+      "statusPolicyRef": "koone-status-policy",
+      "timing": {
+        "beforeFirstGetMs": 100,
+        "afterReadyGetMs": 20,
+        "betweenPendingGetsMs": 20,
+        "maxFeatureReads": 8,
+        "retransmits": 0,
+        "evidence": [
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              1320,
+              1353
+            ]
+          },
+          {
+            "source": "panel-sdk",
+            "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+            "lines": [
+              2322,
+              2329
+            ]
+          },
+          {
+            "source": "frame-builder",
+            "sha256": "3b78a1d6d9af0dc844af9b27dbf2a11e33b0422c4f448238d57f9489125e5872",
+            "lines": [
+              110,
+              133
+            ]
+          },
+          {
+            "source": "driverless-session",
+            "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+            "lines": [
+              139,
+              166
+            ]
+          }
+        ],
+        "classification": "Source-derived client waits; capture has no timestamps, so these are not measured hardware latency limits."
+      },
+      "responseValidation": [
+        "Response [6] must echo settings index 1, [7] is stage count (accepted 1..6; captured 5).",
+        "Argument length must equal 2 + 4 * count; captured 22 includes the settings-index byte.",
+        "Read BE16 X/Y pairs starting at [8]; require nonzero X/Y; do not multiply by 50 or clamp read values."
+      ],
+      "evidence": [
+        {
+          "source": "r11-capture",
+          "sha256": "0b903017207efdf791688d2ad18a352c6fd434a9bd03dd797d19b3449e7d0517",
+          "lines": [
+            833,
+            844
+          ],
+          "fileByteRange": [
+            13633,
+            13900
+          ]
+        },
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            1320,
+            1353
+          ]
+        },
+        {
+          "source": "r11-core",
+          "sha256": "95295e16814152e853cd67fb5e4277dd1cac5c4208333a8c9fd117d5d9e54431",
+          "lines": [
+            66,
+            78
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            21,
+            41
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            49,
+            57
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "captureReplaySequence": [
+      0,
+      5,
+      44,
+      43,
+      38,
+      4,
+      5
+    ],
+    "expected": {
+      "firmware": "1.7.1.14",
+      "activeProfile": 0,
+      "settingsIndex": 1,
+      "activeStage": 3,
+      "dpiX": 1600,
+      "dpiY": 1600,
+      "pollingRateHz": 2000,
+      "batteryPercent": 84,
+      "charging": false
+    },
+    "defaultIoTimeoutMs": 1800,
+    "timeoutScope": "Default per HID operation; intentional finite protocol waits are separate and cancellable.",
+    "claim": "Offline replay of old responses, not a new hardware acceptance or atomic hardware snapshot.",
+    "evidence": [
+      {
+        "source": "driverless-session",
+        "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+        "lines": [
+          83,
+          87
+        ]
+      },
+      {
+        "source": "driverless-session",
+        "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+        "lines": [
+          124,
+          166
+        ]
+      },
+      {
+        "source": "driverless-session",
+        "sha256": "181e4d4b039972841180c39d15950478374e081c184684d5eeda971fd74c89b4",
+        "lines": [
+          189,
+          207
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "koone-initial-read-delay",
+      "severity": "correctness",
+      "before": "SET_FEATURE was immediately followed by GET_FEATURE, with only a 30 ms wait after pending replies. A stale or not-yet-ready buffer could fail strict correlation before the original SDK settling interval.",
+      "change": "Apply KO-ONE-specific pre-GET waits of 100 ms or 20 ms and 20 ms post-GET gaps for the DPI table/active stage. Keep all waits cancellable; no command resend.",
+      "newHardwareClaim": false
+    },
+    {
+      "id": "complete-firmware-version",
+      "severity": "correctness",
+      "before": "LAMZU used only version payload bytes 2 and 3. Both branches could accept four zero version bytes when a trailer byte was nonzero.",
+      "change": "Both reviewed dialects now render the first four version bytes and reject an all-zero four-byte version prefix.",
+      "evidence": [
+        {
+          "source": "panel-sdk",
+          "sha256": "518139b857bf4014f0b82bdf5cc731fa46731650833889fc7fcf0f023d39044c",
+          "lines": [
+            233,
+            254
+          ]
+        },
+        {
+          "source": "lamzu-official",
+          "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+          "fileByteRange": [
+            1402401,
+            1402780
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            79,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lamzu-unverified-status",
+      "severity": "source-boundary",
+      "before": "LAMZU A2 was labeled unsupported and A3 busy, causing repeated GETs for A3. The official wrapper only branches to request retransmission for markers above 0xa1; those semantic labels were not established.",
+      "change": "Under coordinator review, reject A2/A3 with the raw status code as unverified; retain A0 bounded GET-only polling. Do not copy automatic retransmission into Driverless.",
+      "evidence": [
+        {
+          "source": "lamzu-official",
+          "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+          "fileByteRange": [
+            1429906,
+            1430575
+          ]
+        },
+        {
+          "source": "driverless-codec",
+          "sha256": "75257d807a450b57546235559ff4d5f7517d04c8549539f0f06d64bf2d112ff6",
+          "lines": [
+            30,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-field-conformance",
+      "severity": "confirmed",
+      "finding": "Existing raw profile 0 / settings index 1 split, zero-based DPI-stage decoding, BE16 unscaled DPI table, 22-byte table length and A3 rejection already match R11 bytes."
+    },
+    {
+      "id": "source-precedence",
+      "severity": "source-conflict",
+      "finding": "Earlier HARDWARE_VALIDATION prose says profile 1 and 85% battery; exact capture entries 5/4 and final R11 say profile 0 and 84%. The earlier record still supplies descriptor/method provenance. Footer identity/checksum interpretations conflict across source prose, so bytes [10..11] of firmware are not used to prove identity."
+    },
+    {
+      "id": "firmware-evidence-boundary",
+      "severity": "scope",
+      "finding": "Recovered feature-dispatch map corroborates group 0 handler 0x0E06F3B0 and group 1 handler 0x0E06E59C only. functional_app is explicitly a RAM-backed reimplementation, not a factory image or independent hardware proof. R12 rejects per-sample firmware delta scaling; the configuration read decoder uses the raw BE16 ladder without inventing sensor-register write behavior.",
+      "evidence": [
+        {
+          "source": "recovered-dispatch",
+          "sha256": "4974a6fe0538f47033256877cfc6decb5e89f3a45d122ecba54635f8952b0f13",
+          "lines": [
+            5,
+            28
+          ]
+        },
+        {
+          "source": "recovered-dispatch",
+          "sha256": "4974a6fe0538f47033256877cfc6decb5e89f3a45d122ecba54635f8952b0f13",
+          "lines": [
+            52,
+            66
+          ]
+        },
+        {
+          "source": "functional-skeleton",
+          "sha256": "3298acd43679bd450df63d67539044451eebc7c3d27ac91d750b20a6ef51ef14",
+          "lines": [
+            4,
+            14
+          ]
+        },
+        {
+          "source": "functional-skeleton",
+          "sha256": "3298acd43679bd450df63d67539044451eebc7c3d27ac91d750b20a6ef51ef14",
+          "lines": [
+            161,
+            183
+          ]
+        },
+        {
+          "source": "functional-skeleton",
+          "sha256": "3298acd43679bd450df63d67539044451eebc7c3d27ac91d750b20a6ef51ef14",
+          "lines": [
+            199,
+            239
+          ]
+        },
+        {
+          "source": "r12-sensor",
+          "sha256": "b60c981c11bfaa882257634756da17dc86d958071052afa42434a259fb59ff31",
+          "lines": [
+            250,
+            278
+          ]
+        }
+      ]
+    }
+  ],
+  "remainingGaps": [
+    "No new Driverless connection/read/reconnect acceptance on physical hardware.",
+    "USB 373e:006a wired candidate has no matching 64-byte response capture in this fixture; synthetic target substitution does not prove wired behavior.",
+    "Nonzero raw profile contexts, other firmware versions, alternate/long-buffer status handling and exact RF peer identity need separate evidence.",
+    "No hardware timing timestamps or worst-case latency distribution in live_capture.json.",
+    "Before/after profile reads reject changed profile but cannot detect same-profile DPI changes or another process issuing the same command.",
+    "No writes, pairing or firmware update enabled."
+  ],
+  "validation": {
+    "commands": [
+      {
+        "command": "node --test tests/hid-compx.test.mjs",
+        "passed": 34,
+        "failed": 0,
+        "hardwareAccess": false
+      },
+      {
+        "command": "npm run check:types",
+        "result": "passed"
+      },
+      {
+        "command": "node node_modules/eslint/bin/eslint.js lib/protocols/compx-codec.ts lib/protocols/compx-session.ts tests/hid-compx.test.mjs",
+        "result": "passed",
+        "note": "The scripts/sites-env.sh wrapper could not resolve eslint on PATH; the verified direct Node entry succeeded."
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/research/verify-koone-audit.py --author-project /Users/milo/Projects/Unsorted/OpenLock/TD013_KO-ONE_8K",
+        "result": "passed",
+        "hardwareAccess": false,
+        "sourcesVerified": 17,
+        "evidenceReferencesVerified": 95,
+        "lineRangesVerified": 93,
+        "fileByteRangesVerified": 14,
+        "requestMapsVerified": 6,
+        "originalResponsesVerified": 6,
+        "fixtureFramesVerified": 6,
+        "captureLocationsVerified": 6
+      }
+    ],
+    "captureIntegrity": {
+      "selectedResponses": 6,
+      "matchedOriginalRequestMaps": 6,
+      "matchedOriginalResponseBytes": 6,
+      "fixtureUnchanged": true
+    },
+    "testsAdded": [
+      "Four-byte LAMZU firmware / nonzero trailer with zero version rejection.",
+      "Delayed KO-ONE feature response and post-read gap simulation.",
+      "Cancellation during KO-ONE settle delay produces no GET or further SET.",
+      "A0 GET-only polling, eight-read bound and A4 terminal rejection (synthetic).",
+      "LAMZU A2/A3 terminate after exactly one SEND and one GET, without asserting unsupported/busy meanings."
+    ]
+  }
+}

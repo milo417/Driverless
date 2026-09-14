@@ -1,0 +1,18 @@
+digraph "One verified setting change" {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.22", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#dadddb", fontcolor="#303433", fontname="Arial", fontsize=17, margin="0.15,0.13", penwidth=1, width=2.05, height=0.85];
+  edge [color="#8a8c8d", fontcolor="#606563", fontname="Arial", fontsize=17, penwidth=1, arrowsize=0.65];
+  current [label="Read current\nvalues",pos="1.3,3.6!",pin=true];
+  confirm [label="User confirms\nthe change",pos="3.8,3.6!",pin=true];
+  write [label="Send one write",pos="6.3,3.6!",pin=true];
+  device [label="Device",pos="9.1,3.6!",pin=true];
+  readback [label="Read back\nand compare",pos="6.3,1.8!",pin=true];
+  success [label="Match confirmed\nUpdate current value",pos="3.8,0.2!",pin=true];
+  unconfirmed [label="Mismatch / timeout\nUnconfirmed",pos="9.1,0.2!",pin=true];
+  current -> confirm -> write -> device;
+  device -> readback;
+  readback -> success;
+  readback -> unconfirmed;
+  success:n -> confirm:s [style=dashed];
+  again [shape=plain,width=0,height=0,margin=0,label="User edits\nagain",fontcolor="#606563",pos="2.65,1.8!",pin=true];
+}

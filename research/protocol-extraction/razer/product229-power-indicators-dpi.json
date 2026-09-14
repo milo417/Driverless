@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T15:01:46.442055+00:00",
+  "status": "SOURCE_REVIEWED_SYNTHETIC_TESTED",
+  "staticOnly": true,
+  "hardwareVerified": false,
+  "noVendorCodeExecuted": true,
+  "method": "Direct inspection of official product-specific Web and native UI bundles; no reverse-engineering skill workflow used. Independently written adapter and simulated transport.",
+  "scope": {
+    "vendorId": 5426,
+    "productIds": [
+      229,
+      230
+    ],
+    "descriptor": "Existing exact single Consumer Control collection, Feature report 0, 90 bytes",
+    "receiverIndicatorsProductIds": [
+      230
+    ]
+  },
+  "sources": [
+    {
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "url": "https://synapse.razer.com/products/229/static/js/main.a022140a.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea",
+      "spans": [
+        {
+          "fact": "Exact Viper V4 product IDs and XY support",
+          "startByte": 230000,
+          "endByte": 231700,
+          "spanSha256": "53b8667cb9727b8dd6bd70d08b22fab8f1194c5c091f10365acb11c21f026dbd"
+        },
+        {
+          "fact": "Actual product DPI bounds and unit step",
+          "startByte": 2036000,
+          "endByte": 2037000,
+          "spanSha256": "1d04feb96c446ac301d52ee108d82f4e8529437a8fd3b5662d316f7b9bd6c450"
+        },
+        {
+          "fact": "Protocol25 length-limited 90-byte packet writer",
+          "startByte": 385326,
+          "endByte": 385746,
+          "spanSha256": "85deffe0015b863031cca286b38f25e8b499dcacfe757956fc52a41595315f0c"
+        },
+        {
+          "fact": "Profile-selected high-speed polling getter and setter",
+          "startByte": 494900,
+          "endByte": 495550,
+          "spanSha256": "3abf7deb2a1389a4583b88eaadc64bdf3cdc71c86e3471bc41102e6d2d326d47"
+        },
+        {
+          "fact": "Visible DPI stage mapping and X/Y encoding",
+          "startByte": 1795800,
+          "endByte": 1798000,
+          "spanSha256": "bec8ca939ee4fb1d95ec478c589d49ba7fa879a8360c59c732b12585e07e08be"
+        },
+        {
+          "fact": "Battery threshold floor/ceil conversion and sleep BE16 encoding",
+          "startByte": 1447750,
+          "endByte": 1449850,
+          "spanSha256": "8c1c391cb21a5d10fd58ae748b3f38d11e65f013da26c70c1bcc7062822f9bca"
+        },
+        {
+          "fact": "Three-light GET decoder and three-byte SET",
+          "startByte": 1454200,
+          "endByte": 1455050,
+          "spanSha256": "67a408a68e2ddbd6f8aecbb10ae4345e47908a3e4cb762d0a810f4b24a3e6880"
+        },
+        {
+          "fact": "Power/indicator header constants",
+          "startByte": 1802140,
+          "endByte": 1805140,
+          "spanSha256": "be3bcf743e9c2637f0c44328d0221de09be64a1de270e6bd9a3e86512f0fc94a"
+        },
+        {
+          "fact": "Minutes to seconds UI action",
+          "startByte": 888900,
+          "endByte": 889750,
+          "spanSha256": "7d5f248f0b8c0503a9a0b574e806e33d5b03ed62e0e65035629205dcd9a1712a"
+        },
+        {
+          "fact": "Receiver-only indicator hydration gate",
+          "startByte": 2522694,
+          "endByte": 2523344,
+          "spanSha256": "9ca360d787917b55215786a862ca0f580b8bf6bb735987274acb044d0f0cf2f6"
+        },
+        {
+          "fact": "Indicator menu values 0 through 4",
+          "startByte": 1901600,
+          "endByte": 1904000,
+          "spanSha256": "45701e422d230e3cedbd8f6f963be021f0216ee05c9d55651d803e4d098ca6ee"
+        },
+        {
+          "fact": "LED and indication enum definitions",
+          "startByte": 1943700,
+          "endByte": 1944600,
+          "spanSha256": "ff77b590d5b12c074325503fa4f9b00dfa768bbb225678a9bc66b0a378bd1301"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.cf16b04c.js",
+      "url": "https://apps.razer.com/synapse/products/229/ui/static/js/main.cf16b04c.js",
+      "bytes": 5706106,
+      "sha256": "8ab5e369f1e7c8c3b6cbf345205fdb329258443c0f4992b2ce62aed1f82ea5a4",
+      "spans": [
+        {
+          "fact": "DPI stage count choices two through five",
+          "startByte": 4737219,
+          "endByte": 4737919,
+          "spanSha256": "67f8637a17e790cfaa1c1352c1743f6d7b54fb3b6090b6cb69b1f066e5670ecd"
+        },
+        {
+          "fact": "Product DPI bounds, XY support and unit step",
+          "startByte": 4848619,
+          "endByte": 4850319,
+          "spanSha256": "a3b50225cd8ca4a4906da808ddaffb4a29e3b63fe99ca0083a7674a948cc173d"
+        },
+        {
+          "fact": "Independent X/Y stage editor",
+          "startByte": 5396182,
+          "endByte": 5399682,
+          "spanSha256": "12b7bc23479cea5da3cb5aeaf85832e2dedc1b3942d0da482646cf3b481b0ec7"
+        },
+        {
+          "fact": "Visible stage count change mapping",
+          "startByte": 5408582,
+          "endByte": 5409882,
+          "spanSha256": "1b01fb10c789c002d2fdfd84a4bbb2d0747ef0e70f4e26a41aff02e7fcbca4cc"
+        },
+        {
+          "fact": "Sleep 1–15 minutes and battery threshold 5–100 percent in steps of 5, polling dependent",
+          "startByte": 5461086,
+          "endByte": 5464386,
+          "spanSha256": "a6a45c580ddc4f27245713d0c415d1ba26a12dd1fb6f79feefdfc36009ab7398"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "dpiTable",
+      "axes": "independent",
+      "range": {
+        "min": 100,
+        "max": 50000,
+        "step": 1
+      },
+      "stages": {
+        "min": 1,
+        "max": 5
+      },
+      "get": {
+        "class": 4,
+        "command": 134,
+        "length": 80
+      },
+      "set": {
+        "class": 4,
+        "command": 6,
+        "length": "3 + 7 * count"
+      },
+      "facts": [
+        "GET IDs are one-based, SET IDs are zero-based. Existing capture validates a single-stage SET; source UI offers 2–5 enabled stages and separate single-stage mode.",
+        "Keep the active stage present; each row independently contains BE16 X/Y."
+      ]
+    },
+    {
+      "id": "sleepTimeout",
+      "unit": "minutes",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "get": {
+        "class": 7,
+        "command": 131,
+        "length": 2
+      },
+      "set": {
+        "class": 7,
+        "command": 3,
+        "length": 2
+      },
+      "wire": "BE16 seconds = minutes * 60",
+      "unknownPolicy": "Preserve exact raw seconds; omit control unless a whole minute from 60 through 900."
+    },
+    {
+      "id": "lowPowerThreshold",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "get": {
+        "class": 7,
+        "command": 129,
+        "length": 1
+      },
+      "set": {
+        "class": 7,
+        "command": 1,
+        "length": 1
+      },
+      "decode": "floor(raw / 255 * 100)",
+      "encode": "ceil(percent / 100 * 255)",
+      "availableWhen": "Read threshold is in the UI range/step and current endpoint polling rate <= 1000 Hz; polling rechecked after hydration."
+    },
+    {
+      "id": "receiverIndicators",
+      "get": {
+        "class": 7,
+        "command": 149,
+        "length": 3
+      },
+      "set": {
+        "class": 7,
+        "command": 21,
+        "length": 3
+      },
+      "values": {
+        "0": "Off",
+        "1": "Battery level",
+        "2": "Connection quality",
+        "3": "Polling rate",
+        "4": "DPI stage"
+      },
+      "fields": [
+        "led1",
+        "led2",
+        "led3"
+      ],
+      "facts": [
+        "Selected Protocol25 packet writer limits copied bytes to declared size 3 although helper allocates 80 input bytes.",
+        "SET helper returns requested JSON, not independently decoded echo; success requires independent GET.",
+        "Any unknown indicator value hides the entire editable group but preserves all raw values."
+      ]
+    }
+  ],
+  "preservation": [
+    "Active DPI stage and every X/Y row",
+    "Polling rate",
+    "Complete smart-tracking state, mode, height and opaque ten-byte configuration",
+    "Exact sleep seconds, battery threshold byte and all receiver indicator bytes"
+  ],
+  "validation": {
+    "testFile": "tests/hid-razer.test.mjs",
+    "scenarios": [
+      "Exact source request vectors",
+      "Strict UI bounds, sparse arrays, no default input",
+      "Caller draft isolation",
+      "No I/O for unavailable targets or invalid consent",
+      "Displayed-state drift requires refresh before SET",
+      "Independent GET rejects ignored SET and unrelated changes",
+      "Unknown raw settings preserved across other writes",
+      "Receiver-only lights; no V4 extras on other Razer families",
+      "Power-hydration polling drift cannot expose an incorrectly enabled threshold"
+    ]
+  },
+  "remaining": [
+    "No physical hardware, radio settling or persistence verification",
+    "No USB/model allowlist expansion",
+    "Smart-tracking asymmetric configuration offset discrepancy remains unresolved"
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-09-09T14:35:06.171726+00:00",
+  "runId": "2026-09-09T13-53-29-343Z-9ba477ff",
+  "report": {
+    "path": ".mouselab-local/harness/continuation-final-lineage-20260909/report.json",
+    "bytes": 9003463,
+    "sha256": "c4686d66a8b7f53cf4cf567a8f64bba36ab35703e56d1f58a3a3be542b2fb61f"
+  },
+  "events": {
+    "path": ".mouselab-local/harness/continuation-final-lineage-20260909/events.jsonl",
+    "bytes": 225127,
+    "sha256": "31bd0d78e2f2c17351f9020cb8cbb3a1f235cfcab1d99eb29b59adf3b4cf8248"
+  },
+  "families": [
+    {
+      "id": "hidpp",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 61,
+        "pass": 61,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "koone",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "compx",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 130,
+        "pass": 130,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "finalmouse",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "razer",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "pulsar",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "ninjutso",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 80,
+        "pass": 80,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "eeprom16",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 102,
+        "pass": 102,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "endgame",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "keychron-m6",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 40,
+        "pass": 40,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "gwolves",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "steelseries-rival3",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "keychron-nape",
+      "kind": "runtime-implementation",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "glorious-eternal",
+      "kind": "research-codec",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "mchose-a7-v2-pro",
+      "kind": "research-codec",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "attackshark-ch585",
+      "kind": "research-codec",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "attackshark-pan1080",
+      "kind": "research-codec",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "tests": {
+    "tests": 721,
+    "pass": 721,
+    "fail": 0,
+    "skipped": 0
+  },
+  "inventory": {
+    "rows": 3283,
+    "sourceRows": 3159,
+    "mappedSourceRows": 3159,
+    "omittedSourceRows": 0,
+    "currentRows": 718,
+    "currentSourceRows": 594,
+    "localAdapterRows": 124,
+    "historicalRows": 894,
+    "liveObservationRows": 668,
+    "staticListRows": 226,
+    "discoveryRows": 1671,
+    "bySource": {
+      "driverless-adapters": 124,
+      "eloshapes-mouse-discovery": 1671,
+      "openmouse-live-observation": 668,
+      "openmouse-mouse-protocol": 345,
+      "openmouse-supported-list": 226,
+      "vendor-public-catalog": 249
+    },
+    "byClassification": {
+      "mouse-candidate": 2385,
+      "non-mouse": 2,
+      "unknown": 896
+    },
+    "plannedRows": 3283,
+    "plannedSourceRows": 3159,
+    "exactNormalizedModelLabels": 2354,
+    "implementedMouseComponents": 17,
+    "sourceDeclaredProtocolLabels": 57,
+    "checkedComponents": 17,
+    "rowsWithRuntimeCandidate": 224,
+    "sourceRowsWithRuntimeCandidate": 100,
+    "rowsWithResearchEvidenceLinks": 48,
+    "rowsNeedingProtocolOrIdentity": 2160,
+    "stages": {
+      "classification-needed": 896,
+      "identity-needed": 1680,
+      "non-mouse-retained": 2,
+      "offline-codec-unverified": 1,
+      "protocol-review-needed": 433,
+      "runtime-candidate-unverified": 224,
+      "source-evidence-unresolved": 47
+    },
+    "newHardwareVerifiedModels": 0,
+    "runtimePromotions": 0
+  },
+  "currentCatalogCounts": {
+    "sourceRows": 594,
+    "localAdapterRows": 124,
+    "entries": 718,
+    "groups": 435,
+    "options": 741,
+    "usbOptions": 728,
+    "identityOnlyOptions": 13,
+    "distinctUsbIdentities": 664,
+    "optionsWithRuntimeCandidates": 208,
+    "groupsWithRuntimeCandidates": 130,
+    "groupsWithoutRuntimeCandidates": 305
+  },
+  "lineage": {
+    "uniqueFiles": 62,
+    "allCurrentHashesMatch": true,
+    "files": [
+      {
+        "path": "lib/protocols/atk-eeprom-candidates.ts",
+        "sha256": "0e07c678bc2d71e955cb3a5b67a37f0d0396e8038466d5c53758b9767f213e86"
+      },
+      {
+        "path": "lib/protocols/attackshark-codec.ts",
+        "sha256": "cf358d7a9f08617e0e7e7b14ba4306ce3f30b661a33ef996be6ae9f4f84f88ad"
+      },
+      {
+        "path": "lib/protocols/attackshark-pan1080-codec.ts",
+        "sha256": "720bd99be704ccb50e3057a8c5bf558d72048508133f230f470f584f67078819"
+      },
+      {
+        "path": "lib/protocols/compx-candidates.ts",
+        "sha256": "f1aab69794cb00b7ba5b2303ce914effab50cfed417d9b749977cc2616b2dfd1"
+      },
+      {
+        "path": "lib/protocols/compx-codec.ts",
+        "sha256": "bd16242cf3ee15b3d45f14386676ed7ef6af6ab85cc8220961b00fe2d19f4ad3"
+      },
+      {
+        "path": "lib/protocols/compx-session.ts",
+        "sha256": "6904bf9bf6631adff535d802be1b5bf36166d7902b21331dab103b879f0b6443"
+      },
+      {
+        "path": "lib/protocols/eeprom16-codec.ts",
+        "sha256": "6e7733c2dfa6a737123d3d6919e52a37458cdfc79434a6e6ef031747434f6570"
+      },
+      {
+        "path": "lib/protocols/eeprom16-controlprofiles.ts",
+        "sha256": "8f282eaedb1c54e9e2c3a2768c84f8e200885b9a0d94d1d85f38c00720e4087b"
+      },
+      {
+        "path": "lib/protocols/eeprom16-session.ts",
+        "sha256": "e762cf176edc1ddd2cd7ad015f1cc08388f8ec3e16cf74c6e060dbac497633d5"
+      },
+      {
+        "path": "lib/protocols/endgame-candidates.ts",
+        "sha256": "c1e0e92354c1dad1b1e0cd8af78419815fdd62be1dd44a9ed185828462ae10c4"
+      },
+      {
+        "path": "lib/protocols/endgame-codec.ts",
+        "sha256": "5258f51a2f2352da59868e0ac54b6edf2f944fb7ee733c795ba7f8e53cfc7e27"
+      },
+      {
+        "path": "lib/protocols/endgame-session.ts",
+        "sha256": "0643694a580f86a1643ee2de9ec1caf805eac55d4d23338f8229f983c24d6a13"
+      },
+      {
+        "path": "lib/protocols/finalmouse-codec.ts",
+        "sha256": "1a9ad47c61cf93d17d9ec6cee060ee41895ed0a25fd21b743386c50d41e54f8e"
+      },
+      {
+        "path": "lib/protocols/finalmouse-session.ts",
+        "sha256": "387c766396daa723e269c3958baa7ec01e3e8957b5d8241b737d213518737d7d"
+      },
+      {
+        "path": "lib/protocols/glorious-candidates.ts",
+        "sha256": "9f35b3f8e04161888997cf18a2161786eb82dca7770a21f396c7edd7138ee974"
+      },
+      {
+        "path": "lib/protocols/glorious-codec.ts",
+        "sha256": "ac4e0f47aa3904efa262808b85f87958e0675ab3f97728dab77fe7f44095ae04"
+      },
+      {
+        "path": "lib/protocols/gwolves-candidates.ts",
+        "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
+      },
+      {
+        "path": "lib/protocols/gwolves-codec.ts",
+        "sha256": "bb6f8f2938b64ab7cd5a2321797e2d9f3c618283c8222ff2db4425d2953669fa"
+      },
+      {
+        "path": "lib/protocols/gwolves-session.ts",
+        "sha256": "659c0609883afc9de51c366dff9f5e1f7c273bb7dabe892ca8ae22d6d9284641"
+      },
+      {
+        "path": "lib/protocols/hid-close.ts",
+        "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+      },
+      {
+        "path": "lib/protocols/hidpp-codec.ts",
+        "sha256": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769"
+      },
+      {
+        "path": "lib/protocols/hidpp-discovery.ts",
+        "sha256": "90f0d9c2d1b31531cc722d6396d5f85a2a0573e17ee231f5313d75bea8ff4252"
+      },
+      {
+        "path": "lib/protocols/hidpp-extended-codec.ts",
+        "sha256": "58f4a9dc8eaae70b13fa04d8dc85f58412a02c13ddde3efae11d00bce4f1f84d"
+      },
+      {
+        "path": "lib/protocols/keychron-candidates.ts",
+        "sha256": "6b6107309a40a0461233b745813d872605d516c7815ecc553d2490bd35affe19"
+      },
+      {
+        "path": "lib/protocols/keychron-codec.ts",
+        "sha256": "6d3951eeb6a6a5f4b4d71b6007e83ac72509c8330f1781311832f7300aec9c22"
+      },
+      {
+        "path": "lib/protocols/keychron-session.ts",
+        "sha256": "219026bab59ac7395a36745f680520b97651b77018b37de156ba0e980723eacf"
+      },
+      {
+        "path": "lib/protocols/koone-button-codec.ts",
+        "sha256": "6adfc891e01268e3815839f7061b267005aec6fd685bade52dd32186b06e3362"
+      },
+      {
+        "path": "lib/protocols/koone-session.ts",
+        "sha256": "aea4cb827a35867f331baf18f5078388a493fd1bacbd9745eaeb43e4fe0d8a05"
+      },
+      {
+        "path": "lib/protocols/mchose-codec.ts",
+        "sha256": "8582da8a8c8034ff83b2352b0a44e40903f8638f818aeec33589cdd8b4c576ad"
+      },
+      {
+        "path": "lib/protocols/nape-candidates.ts",
+        "sha256": "ede9de5972720f00c4aa63406b8713983761e1ab9653ab11ec3548a59557b03d"
+      },
+      {
+        "path": "lib/protocols/nape-codec.ts",
+        "sha256": "8817272e187e49ac83136db9addba0edba77c0b9fe17e1b4f48778e901babeb1"
+      },
+      {
+        "path": "lib/protocols/nape-session.ts",
+        "sha256": "c2843a2f88fb3833b220d253efed1be693e9e229a46f2a6dc812929f27af6849"
+      },
+      {
+        "path": "lib/protocols/ninjutso-codec.ts",
+        "sha256": "9c54b14fb05df45d7d8757ea442cf4633a7c6a69e4f50264d481d5278924fe0a"
+      },
+      {
+        "path": "lib/protocols/ninjutso-session.ts",
+        "sha256": "f86b4ca0002991e5a16da05a107fc9bac0e8e92380690b7aaea3c7508000bb64"
+      },
+      {
+        "path": "lib/protocols/pulsar-vmouse-codec.ts",
+        "sha256": "08d5c820e334c7441b77aeb03ce6d21db01befa0f2bf8adbcc4b42960c2efc37"
+      },
+      {
+        "path": "lib/protocols/pulsar-vmouse-session.ts",
+        "sha256": "7ae9e8c849267109661fb9591dc486b167851b751ba105d560ce74457e0af19d"
+      },
+      {
+        "path": "lib/protocols/razer-candidates.ts",
+        "sha256": "f6341cb91b10729af52850ec6249b9b2df54f527c7999b19ffc5c9b26b2df51c"
+      },
+      {
+        "path": "lib/protocols/razer-codec.ts",
+        "sha256": "23fb824f065ff6a857e4c01bf0487a5f74cd3daa2ea221c0f2e5ebfc9bc57849"
+      },
+      {
+        "path": "lib/protocols/razer-session.ts",
+        "sha256": "ff256f9cc57b43542d3c829e0b352beb00df5e08bf4be6e6d272692fab1af97f"
+      },
+      {
+        "path": "lib/protocols/runtime.ts",
+        "sha256": "e26216a18edb1854ccb19f93f8e9871da7dc4c66b25b7257f33438019b308085"
+      },
+      {
+        "path": "lib/protocols/steelseries-candidates.ts",
+        "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
+      },
+      {
+        "path": "lib/protocols/steelseries-codec.ts",
+        "sha256": "ed1a2eb38796fd6c062f26d213c376bcabbcd41505cbd50af4ed994e552699a1"
+      },
+      {
+        "path": "lib/protocols/steelseries-session.ts",
+        "sha256": "359208be70ba02f0499e97582977f5bfa6a3b109dbd1ad9ff07ac492c94dc580"
+      },
+      {
+        "path": "lib/protocols/vgn-candidates.ts",
+        "sha256": "962a7faed7ca3d68db678e5e8ce31b93ae0d1b3b708651c1e46c3858c5e33da9"
+      },
+      {
+        "path": "tests/hid-attackshark-pan1080.test.mjs",
+        "sha256": "5356d885de4dce6fc957fe5aea2c093d3f8f9a4d68eae2be69ee167f35a68417"
+      },
+      {
+        "path": "tests/hid-attackshark.test.mjs",
+        "sha256": "2e2187824b29dd99d474a2aceae6e8c038d25c179eec35a4a3d0e4613eb09236"
+      },
+      {
+        "path": "tests/hid-compx.test.mjs",
+        "sha256": "64205aafb2f2bc487b5f7b9729c41ca190387fed53fe71b70d51bf98d227149b"
+      },
+      {
+        "path": "tests/hid-eeprom16.test.mjs",
+        "sha256": "cec4bb1570a048e31b401b4e77f066413567ab28f86abe8b180f41982b3d0afd"
+      },
+      {
+        "path": "tests/hid-endgame.test.mjs",
+        "sha256": "7d6c898cfb47811057fc7e61f2dfd43007275d34b3d8b43bbb870c820fbdf8db"
+      },
+      {
+        "path": "tests/hid-finalmouse.test.mjs",
+        "sha256": "3d5ec12d6a1243be3d150b400ae1f16dd3ae7aecf12873079582792b8eae2536"
+      },
+      {
+        "path": "tests/hid-glorious.test.mjs",
+        "sha256": "72a456dd5e964766261b02c9318354db16e62c13bbe97c0b01f73065ac6c0347"
+      },
+      {
+        "path": "tests/hid-gwolves-new.test.mjs",
+        "sha256": "af20dbcfac76a002f88830f7cde814a0cd551eb1719dcb1b37f1252fd8b82889"
+      },
+      {
+        "path": "tests/hid-gwolves.test.mjs",
+        "sha256": "fc7ef93d6686ed4195ed2a308ba04c50a58b08f96e1a2b232b7677b516a9c99f"
+      },
+      {
+        "path": "tests/hid-keychron.test.mjs",
+        "sha256": "ceb14408852e4f4c1504e3d2f580561fe397ef478199c38ed22e0d0e7999e856"
+      },
+      {
+        "path": "tests/hid-koone.test.mjs",
+        "sha256": "7a3eb0031ec3c52855443dfd31e3c7f22f2f3d8afc62763cfba455c07b33aea0"
+      },
+      {
+        "path": "tests/hid-mchose.test.mjs",
+        "sha256": "f126b8b92ccefce7350e238006306a98f3bfaaf55c3de270d292f8a6bf2ed373"
+      },
+      {
+        "path": "tests/hid-nape.test.mjs",
+        "sha256": "e590331e75dda98b3cfa1d006b02c38e51d06c3a4f5dc74d71b227791f3abb3d"
+      },
+      {
+        "path": "tests/hid-ninjutso.test.mjs",
+        "sha256": "fd2292f506b247e65149a835182290e2786c743e34d83d994de00a1d14f03aec"
+      },
+      {
+        "path": "tests/hid-pulsar.test.mjs",
+        "sha256": "9f356e9db373b63adfd041dfac1f4f8f4d34f47d5dc892533831842f6c74302f"
+      },
+      {
+        "path": "tests/hid-razer.test.mjs",
+        "sha256": "16016a639fda2cbe7fd52ffda05208eac5844a4dd31db0913c9e4816648de316"
+      },
+      {
+        "path": "tests/hid-runtime.test.mjs",
+        "sha256": "e3213f3d8490f965073bdaf2b00dc7046db70412b6c989f3b0cd06b61216c846"
+      },
+      {
+        "path": "tests/hid-steelseries.test.mjs",
+        "sha256": "f42f80aba0a83db3c1b679128bb7cd350fc272cd1b159c5b4fe6aea5f19e401e"
+      }
+    ]
+  },
+  "hardwareVerifiedAdded": false,
+  "runtimePromotions": 0
+}

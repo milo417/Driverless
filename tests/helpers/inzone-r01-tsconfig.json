@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": []
+  },
+  "files": [
+    "../../lib/protocols/inzone-r01-codec.ts",
+    "../../lib/protocols/inzone-r01-profile.ts",
+    "../../lib/protocols/inzone-r01-session.ts"
+  ]
+}

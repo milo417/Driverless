@@ -1,0 +1,425 @@
+{
+  "reviewedAt": "2026-09-09",
+  "hardwareVerified": false,
+  "scope": "Only 49 existing exact LAMZU/WLMOUSE endpoints; 21 catalog rows. Shared receivers, HUAN, 54H20/LM20, GW and KO-ONE are not added.",
+  "sources": [
+    {
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "bytes": 1727122,
+      "spans": [
+        {
+          "anchor": "\"getDPIXYOnOff\"",
+          "startByte": 1411329,
+          "endByte": 1412329,
+          "sha256": "1636996ab12c9b9bd0fa4e63a2e4ce22352aec1520535312d66481adabf2210a"
+        },
+        {
+          "anchor": "\"setDPIXYOnOff\"",
+          "startByte": 1411668,
+          "endByte": 1412668,
+          "sha256": "fd50b8949ab719fafb1fda558bc693b45c47cea847d8f16b117645c1da071886"
+        },
+        {
+          "anchor": "\"setDPIStageInfo\"",
+          "startByte": 1418258,
+          "endByte": 1419258,
+          "sha256": "21705ac0f83ca6e5da2bd30d58fdebeaee34e07c37b0270e54769ecb7e0ae9c5"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "bytes": 895464,
+      "spans": [
+        {
+          "anchor": "lr=n=>",
+          "startByte": 751449,
+          "endByte": 752449,
+          "sha256": "727a839e448d029c024ae71046925079ec5e913381527c96ad17eae707424214"
+        },
+        {
+          "anchor": "e.cardData.DPIXYEnable&&",
+          "startByte": 817579,
+          "endByte": 818579,
+          "sha256": "484324a0cbcff5cedaf82a10cc8b5ec2febde980e8bce7c3fb3a8138bd63739d"
+        }
+      ]
+    },
+    {
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "bytes": 1872171,
+      "spans": [
+        {
+          "anchor": "\"getDPIXYOnOff\"",
+          "startByte": 1538815,
+          "endByte": 1539815,
+          "sha256": "43ebec32dfa08546a72cf7efa3b5ba0f7a3d5bc1d4cd1ffd6c151f5d9177fb87"
+        },
+        {
+          "anchor": "\"setDPIXYOnOff\"",
+          "startByte": 1539154,
+          "endByte": 1540154,
+          "sha256": "6fc62659f723d16e2afec345da275952b655f97e5af0322dae22182dbc76a73c"
+        },
+        {
+          "anchor": "\"setDPIStageInfo\"",
+          "startByte": 1544624,
+          "endByte": 1545624,
+          "sha256": "27bf798da11b41517476f375a84a154237c19431ca5b1cf80a66753c572fb514"
+        }
+      ]
+    },
+    {
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "bytes": 710237,
+      "spans": [
+        {
+          "anchor": "Sb=l=>",
+          "startByte": 524429,
+          "endByte": 525429,
+          "sha256": "9904513d631df8147f0b8b3b1ab1a3cb7844cb7aa36f3a23b4d40fe60a4a70c1"
+        },
+        {
+          "anchor": "e.cardData.DPIXYEnable&&",
+          "startByte": 578787,
+          "endByte": 579787,
+          "sha256": "4785f6e5ca34fbfba447781909939e349ccde0ec4cf3aed551eef80714f167d3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lamzu.net/Config/env-models.json",
+      "sha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "bytes": 45237
+    },
+    {
+      "url": "https://gm.wlmouse.gg/Config/env-models.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "bytes": 29537
+    }
+  ],
+  "models": [
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 1,
+      "ModelEN": "Maya X",
+      "VIDWired": "373E",
+      "PIDWired": "001C",
+      "VIDWireless": "373E",
+      "PIDWireless": "001D",
+      "VIDWireless4K8K": "373E",
+      "PIDWireless4K8K": "001E",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 2,
+      "ModelEN": "TACHI",
+      "VIDWired": "37B0",
+      "PIDWired": "0005",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000B",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "000C",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 3,
+      "ModelEN": "INCA",
+      "VIDWired": "37B0",
+      "PIDWired": "0009",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000F",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0010",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 4,
+      "ModelEN": "Maya",
+      "VIDWired": "37B0",
+      "PIDWired": "0011",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0013",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0015",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 5,
+      "ModelEN": "PARO",
+      "VIDWired": "37B0",
+      "PIDWired": "0007",
+      "VIDWireless": "37B0",
+      "PIDWireless": "000D",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "000E",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 6,
+      "ModelEN": "THORN",
+      "VIDWired": "37B0",
+      "PIDWired": "0017",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0019",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "001B",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 7,
+      "ModelEN": "THORN V2",
+      "VIDWired": "37B0",
+      "PIDWired": "0021",
+      "VIDWireless": "37B0",
+      "PIDWireless": "0003",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0023",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 8,
+      "ModelEN": "Tachi Lite",
+      "VIDWired": "37B0",
+      "PIDWired": "001C",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "001E",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 9,
+      "ModelEN": "MayaX V2",
+      "VIDWired": "37B0",
+      "PIDWired": "001F",
+      "VIDWireless": "37B0",
+      "PIDWireless": "00ff",
+      "VIDWireless4K8K": "373E",
+      "PIDWireless4K8K": "0016",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 11,
+      "ModelEN": "Atlantis OG Champion",
+      "VIDWired": "37B0",
+      "PIDWired": "0025",
+      "VIDWireless": "37B0",
+      "PIDWireless": "",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "0027",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "4ff9fafef545256077b21506f80f50510b48be7f237ab25b08e4410ace2f31ad",
+      "rowIndex": 12,
+      "ModelEN": "Atlantis Mini",
+      "VIDWired": "37B0",
+      "PIDWired": "0028",
+      "VIDWireless": "37B0",
+      "PIDWireless": "002B",
+      "VIDWireless4K8K": "37B0",
+      "PIDWireless4K8K": "002A",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "5"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 3,
+      "ModelEN": "BEAST MIAO",
+      "VIDWired": "36A7",
+      "PIDWired": "A867",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A866",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 4,
+      "ModelEN": "STRIDER",
+      "VIDWired": "36A7",
+      "PIDWired": "A873",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A872",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 5,
+      "ModelEN": "YING",
+      "VIDWired": "36A7",
+      "PIDWired": "A875",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A874",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 6,
+      "ModelEN": "SWORD X",
+      "VIDWired": "36A7",
+      "PIDWired": "A879",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A878",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 7,
+      "ModelEN": "BEAST MINI",
+      "VIDWired": "36A7",
+      "PIDWired": "A886",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A885",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 8,
+      "ModelEN": "BEAST MINI PRO",
+      "VIDWired": "36A7",
+      "PIDWired": "A869",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A868",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 9,
+      "ModelEN": "BEAST MAX",
+      "VIDWired": "36A7",
+      "PIDWired": "A881",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A880",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 10,
+      "ModelEN": "BEAST X",
+      "VIDWired": "36A7",
+      "PIDWired": "A884",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A883",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 11,
+      "ModelEN": "BEAST X PRO",
+      "VIDWired": "36A7",
+      "PIDWired": "A871",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A870",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    },
+    {
+      "sourceSha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "rowIndex": 12,
+      "ModelEN": "BEAST G",
+      "VIDWired": "36A7",
+      "PIDWired": "A861",
+      "VIDWireless": "36A7",
+      "PIDWireless": "A882",
+      "VIDWireless4K8K": "36A7",
+      "PIDWireless4K8K": "A860",
+      "DPIXYEnable": "1",
+      "DPIMaxStageNum": "6"
+    }
+  ],
+  "protocol": {
+    "read": [
+      0,
+      0,
+      2,
+      2,
+      1,
+      141,
+      "profile"
+    ],
+    "reply": [
+      "A1",
+      0,
+      2,
+      2,
+      1,
+      141,
+      "profile",
+      "flag"
+    ],
+    "write": [
+      0,
+      0,
+      2,
+      2,
+      1,
+      13,
+      "profile",
+      "flag"
+    ],
+    "values": [
+      0,
+      1
+    ],
+    "fullTable": {
+      "page": 1,
+      "set": 1,
+      "declaredLength": 26,
+      "stages": "1..5 LAMZU, 1..6 WLMOUSE",
+      "values": "BE16 X,Y per enabled stage"
+    }
+  },
+  "sourceCoupling": "Both official UI handlers set the flag then write the complete table. Enabling retains X/Y. Disabling builds every Y from X. SDK flag setter is independent.",
+  "implementationPolicy": "One flag SET only. Disable is available only after every enabled stage has equal X/Y; otherwise boolean options=[1] and bilingual description explains synchronizing then applying the table first. Independent table available only for known flag 1. Full table writes preserve active stage and reject removing it. Unknown raw flag hides only axes group/table and remains preserved by all writes. Full snapshot and independent flag reread verify setting and unrelated state before publication.",
+  "limits": "Protocol/source and synthetic verification only. No physical HID or vendor program execution. No persistence claim."
+}

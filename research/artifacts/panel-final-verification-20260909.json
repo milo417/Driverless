@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-09-09T07:21:31.201116+00:00",
+  "tests": {
+    "total": 994,
+    "passed": 993,
+    "failed": 0,
+    "skipped": 1
+  },
+  "groups": {
+    "protocol": {
+      "total": 662,
+      "passed": 662
+    },
+    "application": {
+      "total": 293,
+      "passed": 293
+    },
+    "server": {
+      "total": 39,
+      "passed": 38,
+      "skipped": 1
+    }
+  },
+  "skipReason": "Real PostgreSQL integration environment not configured",
+  "browser": {
+    "operationAssertions": 55,
+    "disconnectFlows": 2,
+    "bilingualResponsiveLayouts": 4,
+    "scope": "Synthetic HID fixtures in real Chromium; no new physical HID acceptance",
+    "ownedSessionsClosed": true,
+    "finalResponsiveDisconnect": "passed; repeated G-Wolves flow, not counted again"
+  },
+  "checks": {
+    "typescript": "passed",
+    "productionBuild": "passed",
+    "vpsBuild": "passed",
+    "eslint": {
+      "errors": 0,
+      "warnings": 3
+    },
+    "diffFormat": "passed"
+  },
+  "logs": [
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-harness-final.log",
+      "bytes": 1061,
+      "sha256": "745d60bb8fbc47bd0959a9abf1126d3ea1bb7cbf612e5649e2b30cd89e61622f"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-application-tests.log",
+      "bytes": 66580,
+      "sha256": "fe7adee94a899045193e2871d499c64850d49ade787d65fb01a4fce8f1f1b82a"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-server-tests.log",
+      "bytes": 9318,
+      "sha256": "8718318efe56f0db3b788b958a9cec7777b8d62486d43e258dbac4b432fa954f"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-types.log",
+      "bytes": 68,
+      "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-build.log",
+      "bytes": 1318,
+      "sha256": "d37cdc1ea22685137a2fbe9bd34371eebed15b4b27a222e11313b2034e02a54f"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-build-vps.log",
+      "bytes": 1029,
+      "sha256": "e4046967338b5b351b426e980fe98824bdfb73a936b9ade58883c0e09bb64249"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-all-lint.log",
+      "bytes": 859,
+      "sha256": "72ebe173a9387a4cff159520d61e413a515dcb6c9a433600045b1317d102db93"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-coverage.log",
+      "bytes": 696,
+      "sha256": "5fe6d1fd8941b68ece81ed2fc1a3b8347b20490d6bcd7721d55dc2ad009cd3d6"
+    },
+    {
+      "path": ".mouselab-local/verification/panel-20260909/driverless-panel-final-diff-check.log",
+      "bytes": 39,
+      "sha256": "78ea4dc689493226e745f2f65cddde85a6572245de5d2770a068be24c6bcdb62"
+    }
+  ],
+  "protocolEvidence": "research/artifacts/component-harness-20260909-panel.json",
+  "browserEvidence": "output/playwright/panel-redesign-20260909/README.md",
+  "hardwareVerifiedAdded": false
+}

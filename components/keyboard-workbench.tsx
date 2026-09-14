@@ -1,0 +1,325 @@
+"use client";
+
+import {useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties} from 'react';
+import {ArrowRight, Download, FileJson, LoaderCircle, RefreshCw, Search, Unplug, Usb} from 'lucide-react';
+import {PanelShell} from '@/components/panel/panel-shell';
+import {Button} from '@/components/ui/button';
+import {I18nProvider, useI18n} from '@/lib/i18n';
+import {downloadJson, getHid} from '@/lib/hid';
+import {createViaSession, createVialSession, matchViaDevice, matchVialDevice, parseViaDefinition, type ViaDefinition, type ViaSession, type ViaState} from '@/lib/protocols/via-session';
+import {createDemoKeymap, DEMO_KEYBOARD_DEFINITION, KEYCODE_OPTIONS, keycodeLabel, parseKeyboardLayout, type KeyboardKey, type KeyboardLayout} from '@/lib/keyboard-layout';
+import {closeRetainedKeyboardSessions, retainedKeyboardSessions} from '@/lib/protocols/keyboard-session-cleanup';
+import './keyboard-workbench.css';
+
+const subscribe = () => () => {};
+const available = () => !!getHid() && window.isSecureContext;
+type KeyboardDraft = {model:string; sessionId:number; layer:number; row:number; col:number; before:number; target:number};
+type Operation = 'connect' | 'read' | 'write' | 'close' | null;
+const emptySelection = {row:0, col:0};
+const groups = ['all', 'letters', 'numbers', 'navigation', 'modifiers', 'functions'] as const;
+
+/** A refresh may retain the active edit only while its original target is unchanged. */
+export function keyboardDraftMatchesReadback(draft:KeyboardDraft, next:ViaState, layout:KeyboardLayout | null):boolean {
+  return draft.model === next.model && draft.layer >= 0 && draft.layer < next.layerCount
+    && next.keymap[draft.layer]?.[draft.row]?.[draft.col] === draft.before
+    && !!layout?.keys.some(key => key.row === draft.row && key.col === draft.col);
+}
+const sameDraftTarget = (a:KeyboardDraft, b:KeyboardDraft) => a.sessionId === b.sessionId && a.model === b.model && a.layer === b.layer && a.row === b.row && a.col === b.col;
+export function retainKeyboardDraft(previous:KeyboardDraft[], pending:KeyboardDraft):KeyboardDraft[] {
+  return [...previous.filter(item => !sameDraftTarget(item, pending)), pending];
+}
+export function removeKeyboardDraft(previous:KeyboardDraft[], resolved:KeyboardDraft):KeyboardDraft[] {
+  return previous.filter(item => !sameDraftTarget(item, resolved));
+}
+
+export function KeyboardCanvas({layout, keymap, selected, onSelect, disabled = false, en = false}:{layout:KeyboardLayout; keymap?:number[][]; selected:{row:number; col:number}; onSelect:(key:KeyboardKey)=>void; disabled?:boolean; en?:boolean}) {
+  return <div className="kw-board-scroll" tabIndex={0} aria-label={en ? 'Keyboard layout, scroll horizontally if needed' : '键盘布局，可横向滚动'}>
+    <div className="kw-board" style={{'--kw-board-ratio':`${layout.width} / ${layout.height}`, '--kw-board-min':`${layout.width * 38}px`} as CSSProperties}>
+      {layout.keys.map(key => {
+        const code = keymap?.[key.row]?.[key.col]; const active = selected.row === key.row && selected.col === key.col;
+        const label = keycodeLabel(code);
+        return <button type="button" key={key.id} className={`kw-key${active ? ' is-selected' : ''}${code !== undefined && (code <= 1 || code >= 224) ? ' is-modifier' : ''}`} aria-pressed={active} disabled={disabled} onClick={() => onSelect(key)}
+          aria-label={`${en ? 'Row' : '行'} ${key.row}, ${en ? 'column' : '列'} ${key.col}, ${label}`}
+          style={{left:`${key.x / layout.width * 100}%`, top:`${key.y / layout.height * 100}%`, width:`calc(${key.w / layout.width * 100}% - 5px)`, height:`calc(${key.h / layout.height * 100}% - 5px)`, ...(key.rotation ? {transform:`rotate(${key.rotation}deg)`, transformOrigin:'0 0'} : {})}}>
+          <span>{code === undefined ? `${key.row},${key.col}` : label}</span>
+        </button>;
+      })}
+    </div>
+  </div>;
+}
+
+export function KeyboardDraftRecovery({draft, currentModel, currentSessionId, compact = false, en, onDismiss}:{draft:KeyboardDraft; currentModel?:string; currentSessionId?:number; compact?:boolean; en:boolean; onDismiss:()=>void}) {
+  return <div className="kw-recovery" role={compact ? undefined : 'status'}>
+    <span>{!compact && (en ? 'Unfinished edit: ' : '未完成的修改：')}{draft.model !== currentModel && `${draft.model} · `}{currentSessionId !== undefined && draft.sessionId !== currentSessionId && (en ? 'Earlier connection · ' : '旧连接 · ')}{en ? 'Layer' : '层'} {draft.layer} · {en ? 'row' : '行'} {draft.row} · {en ? 'column' : '列'} {draft.col} → <strong>{keycodeLabel(draft.target)}</strong></span>
+    <button type="button" onClick={onDismiss}>{en ? 'Dismiss' : '清除'}</button>
+  </div>;
+}
+
+function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
+  const {locale} = useI18n(); const en = locale === 'en'; const l = (zh:string, english:string) => en ? english : zh;
+  const [demo, setDemo] = useState(initialDemo);
+  const [definition, setDefinition] = useState<ViaDefinition | null>(initialDemo ? parseViaDefinition(DEMO_KEYBOARD_DEFINITION) : null);
+  const [layout, setLayout] = useState<KeyboardLayout | null>(initialDemo ? parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix) : null);
+  const [demoMap, setDemoMap] = useState(createDemoKeymap);
+  const [state, setState] = useState<ViaState | null>(null);
+  const [selected, setSelected] = useState(emptySelection);
+  const [layer, setLayer] = useState(0);
+  const [draft, setDraft] = useState<number | null>(null);
+  const [operation, setOperation] = useState<Operation>(null);
+  const [error, setError] = useState('');
+  const [failedDrafts, setFailedDrafts] = useState<KeyboardDraft[]>([]);
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState<(typeof groups)[number]>('all');
+  const supported = useSyncExternalStore(subscribe, available, () => null);
+  const session = useRef<ViaSession | null>(null);
+  const [closingSessions] = useState(retainedKeyboardSessions);
+  const [pendingClose, setPendingClose] = useState(() => closingSessions.size > 0);
+  const sessionId = useRef(0);
+  const [visibleSessionId, setVisibleSessionId] = useState(0);
+  const generation = useRef(0);
+  const alive = useRef(true);
+  const lock = useRef(false);
+  const writing = useRef(false);
+  const latestDraft = useRef<KeyboardDraft | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const keymap = demo ? demoMap : state?.keymap;
+  const layerCount = demo ? demoMap.length : state?.layerCount ?? 0;
+  const currentCode = keymap?.[layer]?.[selected.row]?.[selected.col];
+  const busy = operation !== null;
+  const options = useMemo(() => KEYCODE_OPTIONS.filter(option => (group === 'all' || option.group === group) && `${option.label} ${option.name}`.toLowerCase().includes(query.toLowerCase().trim())), [group, query]);
+
+  useEffect(() => {
+    alive.current = true;
+    const closing = closingSessions;
+    return () => {
+      alive.current = false; generation.current++;
+      const current = session.current; session.current = null;
+      if (current) { closing.add(current); current.cancel(); }
+      void closeRetainedKeyboardSessions(closing).catch(() => undefined);
+    };
+  }, [closingSessions]);
+
+  function rememberDraft() {
+    const pending = latestDraft.current;
+    if (pending) setFailedDrafts(previous => retainKeyboardDraft(previous, pending));
+    latestDraft.current = null;
+  }
+  function clearReadback() {setState(null); setDraft(null);}
+  async function release() {
+    const current = session.current; session.current = null;
+    if (current) { closingSessions.add(current); rememberDraft(); clearReadback(); }
+    try { await closeRetainedKeyboardSessions(closingSessions); }
+    finally { if (alive.current) setPendingClose(closingSessions.size > 0); }
+  }
+  function disconnected(current:ViaSession, event:Event) {
+    if (!alive.current || session.current !== current) return;
+    const uncertainWrite = writing.current; generation.current++; session.current = null; lock.current = false; writing.current = false;
+    closingSessions.add(current); setPendingClose(true);
+    rememberDraft(); setOperation(null); clearReadback();
+    const detail = (event as CustomEvent<Error>).detail;
+    setError(detail instanceof Error ? detail.message : uncertainWrite ? l('连接已断开，保存结果未知。重新连接后核对该按键。', 'Disconnected. Save result is unknown; reconnect and check this key.') : l('键盘已断开，请重新连接。', 'The keyboard disconnected. Connect again.'));
+    // end() emits before starting its automatic closer. Join that same attempt;
+    // a failure stays retained and is never retried here.
+    void current.disconnect().then(() => {
+      closingSessions.delete(current);
+      if (alive.current) setPendingClose(closingSessions.size > 0);
+    }, closeError => {
+      if (alive.current && closingSessions.has(current)) setError(previous => `${previous} ${closeError instanceof Error ? closeError.message : ''}`.trim());
+    });
+  }
+
+  async function importDefinition(file?:File) {
+    if (!file || lock.current) return;
+    lock.current = true; const token = ++generation.current; setOperation('close'); setError('');
+    try {
+      if (file.size > 256 * 1024) throw new Error(l('定义文件不能超过 256 KB。', 'Definition files must be 256 KB or smaller.'));
+      const raw:unknown = JSON.parse(await file.text()); const parsed = parseViaDefinition(raw); const geometry = parseKeyboardLayout(raw, parsed.matrix);
+      await release();
+      if (!alive.current || token !== generation.current) return;
+      rememberDraft(); clearReadback(); setDemo(false); setDefinition(parsed); setLayout(geometry); setLayer(0); setSelected(geometry.keys[0]);
+    } catch (cause) {if (alive.current && token === generation.current) setError(cause instanceof Error ? cause.message : l('无法读取定义文件。', 'Could not read the definition file.'));}
+    finally {if (alive.current && token === generation.current) {lock.current = false; setOperation(null);} if (fileInput.current) fileInput.current.value = '';}
+  }
+
+  async function startDemo() {
+    if (lock.current) return;
+    lock.current = true; const token = ++generation.current; setOperation('close');
+    try {
+      await release();
+      if (!alive.current || token !== generation.current) return;
+      rememberDraft(); clearReadback(); setDemo(true); setDefinition(parseViaDefinition(DEMO_KEYBOARD_DEFINITION)); setLayout(parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix));
+      setDemoMap(createDemoKeymap()); setLayer(0); setSelected(emptySelection); setError('');
+    } catch (cause) { if (alive.current && token === generation.current) setError(cause instanceof Error ? cause.message : l('断开未完成，请重试。', 'Disconnect did not finish. Retry it.')); }
+    finally { if (alive.current && token === generation.current) { lock.current = false; setOperation(null); } }
+  }
+
+  async function disconnect() {
+    if (operation === 'close') return;
+    const uncertainWrite = writing.current; rememberDraft(); const token = ++generation.current; writing.current = false; lock.current = true; setOperation('close'); clearReadback();
+    try {
+      await release();
+      if (!alive.current || token !== generation.current) return;
+      setDemo(false); setDefinition(null); setLayout(null); setLayer(0); setSelected(emptySelection); setError(uncertainWrite ? l('保存结果未确认，重新连接后核对该按键。', 'Save was not verified. Reconnect and check this key.') : '');
+    } catch (cause) { if (alive.current && token === generation.current) setError(cause instanceof Error ? cause.message : l('断开未完成，请重试。', 'Disconnect did not finish. Retry it.')); }
+    finally { if (alive.current && token === generation.current) { lock.current = false; setOperation(null); } }
+  }
+
+  async function read(connect:false | 'via' | 'vial') {
+    if (demo || lock.current || (connect === 'via' && !definition)) return;
+    const hid = getHid();
+    if (!hid || !window.isSecureContext) {setError(l('此浏览器无法连接 USB 键盘。请使用支持 WebHID 的桌面浏览器。', 'This browser cannot connect to USB keyboards. Use a desktop browser with WebHID.')); return;}
+    const readingSession = session.current;
+    lock.current = true; const token = ++generation.current; setOperation(connect ? 'connect' : 'read'); setError('');
+    try {
+      if (connect) {
+        rememberDraft(); clearReadback();
+        await release();
+        if (!alive.current || token !== generation.current) return;
+        const via = connect === 'via' ? definition! : null;
+        const devices = await hid.requestDevice({filters:[{...(via ? {vendorId:via.vendorId, productId:via.productId} : {}), usagePage:0xff60, usage:0x61}]});
+        if (!alive.current || token !== generation.current) return;
+        if (!devices.length) return;
+        const matches = devices.filter(device => via ? matchViaDevice(device, via) : matchVialDevice(device));
+        if (matches.length !== 1) throw new Error(l('所选接口与键盘协议不匹配。请重新选择。', 'The selected interface does not match this keyboard protocol. Choose again.'));
+        const current = via ? createViaSession(matches[0], via, {confirmRead:true, hidApi:hid}) : createVialSession(matches[0], {confirmRead:true, hidApi:hid});
+        current.addEventListener('disconnect', (event:Event) => disconnected(current, event), {once:true}); session.current = current; sessionId.current++; setVisibleSessionId(sessionId.current);
+      }
+      const current = session.current;
+      if (!current) throw new Error(l('请先连接键盘。', 'Connect the keyboard first.'));
+      const next = connect ? await current.connect() : await current.read();
+      if (!alive.current || token !== generation.current) return;
+      const geometry = next.adapterId === 'vial-keyboard' ? parseKeyboardLayout(next.definition, next.matrix) : layout;
+      if (next.adapterId === 'vial-keyboard') {setDefinition(null); setLayout(geometry);}
+      const pending = latestDraft.current;
+      const retain = !connect && readingSession === current && pending && pending.layer === layer && pending.row === selected.row && pending.col === selected.col && keyboardDraftMatchesReadback(pending, next, geometry);
+      if (retain) setDraft(pending.target);
+      else {rememberDraft(); setDraft(null);}
+      if (geometry && (connect || !geometry.keys.some(key => key.row === selected.row && key.col === selected.col))) setSelected(geometry.keys[0]);
+      setState(next); setLayer(previous => connect ? 0 : Math.min(previous, next.layerCount - 1));
+    } catch (cause) {
+      if (!alive.current || token !== generation.current) return;
+      rememberDraft(); clearReadback(); const detail = cause instanceof Error ? cause.message : l('读取失败，请重新连接。', 'Read failed. Connect again.'); setError(detail);
+      if (session.current) try { await release(); } catch (closeError) { if (alive.current && token === generation.current) setError(`${detail} ${closeError instanceof Error ? closeError.message : ''}`.trim()); }
+    } finally {if (alive.current && token === generation.current) {lock.current = false; setOperation(null);}}
+  }
+
+  async function saveKey() {
+    if (busy || lock.current || draft === null || currentCode === undefined || draft === currentCode || !KEYCODE_OPTIONS.some(option => option.value === draft)) return;
+    if (demo) {
+      const next = structuredClone(demoMap); next[layer][selected.row][selected.col] = draft; setDemoMap(next); setDraft(null); return;
+    }
+    const current = session.current;
+    if (!current || !state) return;
+    const change = {layer, row:selected.row, col:selected.col, before:currentCode, after:draft};
+    if (state.keymap[change.layer]?.[change.row]?.[change.col] !== change.before) return;
+    const submitted = {model:state.model, sessionId:sessionId.current, layer:change.layer, row:change.row, col:change.col, before:change.before, target:change.after};
+    latestDraft.current = submitted;
+    lock.current = true; writing.current = true; const token = ++generation.current; setOperation('write'); setError('');
+    try {
+      const next = await current.setKeycode(change.layer, change.row, change.col, change.after, {confirm:true, expectedKeycode:change.before});
+      if (!alive.current || token !== generation.current) return;
+      latestDraft.current = null; setFailedDrafts(previous => removeKeyboardDraft(previous, submitted)); setState(next); setDraft(null);
+    } catch (cause) {
+      if (!alive.current || token !== generation.current) return;
+      rememberDraft(); clearReadback();
+      const detail = cause instanceof Error ? cause.message : '';
+      const message = l(`保存未完成，请重新连接核对该按键。${detail}`, `Save did not finish. Reconnect and check this key. ${detail}`); setError(message);
+      if (session.current) try { await release(); } catch (closeError) { if (alive.current && token === generation.current) setError(`${message} ${closeError instanceof Error ? closeError.message : ''}`.trim()); }
+    } finally {if (alive.current && token === generation.current) {writing.current = false; lock.current = false; setOperation(null);}}
+  }
+
+  function selectKey(key:KeyboardKey) {if (key.row === selected.row && key.col === selected.col) return; rememberDraft(); setSelected({row:key.row, col:key.col}); setDraft(null);}
+  function changeLayer(next:number) {if (next === layer) return; rememberDraft(); setLayer(next); setDraft(null);}
+  function chooseCode(value:number) {
+    const pending = state && currentCode !== undefined && value !== currentCode ? {model:state.model, sessionId:sessionId.current, layer, row:selected.row, col:selected.col, before:currentCode, target:value} : null;
+    latestDraft.current = pending; setDraft(value);
+    if (pending) setFailedDrafts(previous => removeKeyboardDraft(previous, pending));
+  }
+  const title = demo ? l('60% 键盘', '60% keyboard') : state?.model ?? definition?.name ?? l('键盘', 'Keyboard');
+  const groupLabel = (value:(typeof groups)[number]) => ({all:l('全部', 'All'), letters:l('字母', 'Letters'), numbers:l('数字与符号', 'Numbers'), navigation:l('编辑与导航', 'Navigation'), modifiers:l('修饰键', 'Modifiers'), functions:l('功能键', 'Functions')})[value];
+
+  const status = operation === 'connect' || operation === 'read' ? l('正在读取…', 'Reading…') : operation === 'write' ? l('正在保存…', 'Saving…') : operation === 'close' ? l('正在断开…', 'Disconnecting…') : pendingClose ? l('断开未完成', 'Disconnect incomplete') : demo ? l('本地演示', 'Local demo') : state ? l('已连接', 'Connected') : l('未连接', 'Disconnected');
+
+  return <div className="app-shell kw-app">
+    <PanelShell title={title} status={status} statusTone={state ? 'connected' : ''} actions={<>{(demo || state || definition || pendingClose) && <button type="button" className="device-text-action" onClick={() => void disconnect()} disabled={operation === 'close'}>
+      <Unplug size={15}/>{pendingClose ? l('重试断开', 'Retry disconnect') : demo ? l('退出演示', 'Exit demo') : l('断开', 'Disconnect')}
+    </button>}<a className="device-text-action" href="/app">{l('鼠标', 'Mouse')}</a></>}>
+      <main className="kw-workspace" id="main-content" aria-busy={busy}>
+        <input ref={fileInput} className="sr-only" type="file" accept="application/json,.json" aria-label={l('导入 VIA 定义', 'Import VIA definition')} disabled={busy} onChange={event => void importDefinition(event.target.files?.[0])} />
+        {!demo && !state && <section className="kw-connect" aria-label={l('连接键盘', 'Connect keyboard')}>
+          <div className="kw-actions">
+            <Button onClick={() => void read('vial')} disabled={busy || supported === false}><Usb/>{l('连接 Vial', 'Connect Vial')}</Button>
+            <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={busy}><FileJson/>{definition ? l('更换 VIA JSON', 'Change VIA JSON') : l('导入 VIA JSON', 'Import VIA JSON')}</Button>
+            {definition && <Button variant="outline" onClick={() => void read('via')} disabled={busy || supported === false}>{l('连接 VIA', 'Connect VIA')}</Button>}
+            {!definition && <button type="button" className="kw-text-button" onClick={() => void startDemo()} disabled={busy}>{l('体验演示', 'Try demo')}</button>}
+          </div>
+          <p>{definition ? l('请确认定义文件对应这块键盘的 PCB 和固件。', 'Use a definition matching this keyboard’s PCB and firmware.') : l('Vial 自动读取键盘布局；VIA 需要对应型号的定义文件。', 'Vial loads the keyboard layout automatically. VIA requires its model definition.')}</p>
+        </section>}
+        {!demo && supported === false && <p className="kw-notice">{l('此浏览器不支持 WebHID，可使用演示。', 'This browser does not support WebHID. The demo is available.')}</p>}
+        {error && <p className="kw-error" role="alert">{error}</p>}
+        {pendingClose && <p className="kw-notice" role="status">{l('键盘连接尚未确认关闭。请重试断开后再连接。', 'The keyboard connection has not been confirmed closed. Retry disconnect before reconnecting.')}</p>}
+        {failedDrafts.length > 0 && <section className="kw-recovery-stack" aria-label={l('未完成的修改', 'Unfinished edits')}><p className="kw-recovery-heading" aria-live="polite">{l('未完成的修改', 'Unfinished edits')} · {failedDrafts.length}</p><div className="kw-recovery-items">{failedDrafts.map(item => <KeyboardDraftRecovery key={`${item.sessionId}:${item.model}:${item.layer}:${item.row}:${item.col}`} draft={item} currentModel={state?.model} currentSessionId={visibleSessionId} compact en={en} onDismiss={() => setFailedDrafts(previous => removeKeyboardDraft(previous, item))}/>)}</div></section>}
+        {layout && <div className="kw-console">
+          <section className="kw-layout-panel" aria-label={l('键位布局', 'Keymap')}>
+            <div className="kw-toolbar">
+              <div className="kw-layer-row">
+                <span>{l('层', 'Layer')}</span>
+                <div role="group" aria-label={l('选择键盘层', 'Choose keyboard layer')}>
+                  {Array.from({length:layerCount}, (_, index) => <button type="button" key={index} aria-pressed={layer === index} onClick={() => changeLayer(index)} disabled={busy}>{index}</button>)}
+                  {!layerCount && <span className="kw-layer-placeholder">{l('待读取', 'Not loaded')}</span>}
+                </div>
+              </div>
+            </div>
+            {layout.kind === 'matrix' && <p className="kw-layout-warning">{l('物理布局暂无法显示，按矩阵行列排列。', 'Physical layout unavailable; keys are shown by matrix position.')}</p>}
+            <div className="kw-keyboard-case" style={{'--kw-case-width':`${layout.width * 58 + 32}px`} as CSSProperties}>
+              <KeyboardCanvas layout={layout} keymap={keymap?.[layer]} selected={selected} onSelect={selectKey} disabled={busy || !keymap} en={en}/>
+            </div>
+          </section>
+          {keymap && <section className="kw-editor" aria-label={l('修改按键', 'Remap key')}>
+            <div className="kw-selected">
+              <span className="kw-selected-position">{l('行', 'Row')} {selected.row} · {l('列', 'Column')} {selected.col}</span>
+              <div className="kw-change-preview" aria-live="polite">
+                <kbd aria-label={l('当前功能', 'Current function')}>{keycodeLabel(currentCode)}</kbd>
+                {draft !== null && draft !== currentCode && <><ArrowRight size={16}/><kbd className="is-draft" aria-label={l('待保存功能', 'Function to save')}>{keycodeLabel(draft)}</kbd></>}
+              </div>
+              <Button className="kw-apply" onClick={() => void saveKey()} disabled={busy || draft === null || draft === currentCode || currentCode === undefined}>
+                {operation === 'write' && <LoaderCircle className="animate-spin" size={14}/>}{demo ? l('应用到演示', 'Apply to demo') : l('保存到键盘', 'Save to keyboard')}
+              </Button>
+              {demo && <p className="kw-demo-note">{l('刷新后清除', 'Resets on reload')}</p>}
+            </div>
+            <div className="kw-palette">
+              <div className="kw-palette-toolbar">
+                <div className="kw-filter-tabs" role="group" aria-label={l('按键功能分类', 'Key function categories')}>
+                  {groups.map(value => <button type="button" key={value} aria-pressed={group === value} onClick={() => setGroup(value)}>{groupLabel(value)}</button>)}
+                </div>
+                <label className="kw-search"><Search size={14}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder={l('搜索按键', 'Search keys')} aria-label={l('搜索按键功能', 'Search key functions')}/></label>
+              </div>
+              <div className="kw-options">
+                {options.map(option => <button type="button" key={option.value} title={`${option.label} (${option.name})`} aria-label={`${option.label} (${option.name})`} aria-pressed={draft === option.value} disabled={busy || currentCode === undefined} onClick={() => chooseCode(option.value)}>{option.value === 42 ? '⌫' : option.value === 227 ? 'Win / ⌘' : option.label}</button>)}
+                {!options.length && <p className="kw-no-results">{l('没有匹配的按键', 'No matching keys')}</p>}
+              </div>
+            </div>
+          </section>}
+        </div>}
+        <details className="kw-details">
+          <summary>{state || demo ? l('其他设置', 'Other settings') : l('兼容性', 'Compatibility')}</summary>
+          {(state || keymap) && <div className="kw-secondary-actions">
+            {state && <button type="button" className="kw-text-button" onClick={() => void read(false)} disabled={busy} aria-label={l('重新读取', 'Refresh')}><RefreshCw size={14}/>{l('重新读取', 'Refresh')}</button>}
+            {keymap && <button type="button" className="kw-text-button" disabled={busy} onClick={() => downloadJson({schemaVersion:1, kind:demo ? 'local-keyboard-demo' : state?.adapterId === 'vial-keyboard' ? 'vial-keymap-readback' : 'via-keymap-readback', definition:state?.definition ?? definition, keymap, layerCount, hardwareVerified:false}, demo ? 'keyboard-demo.json' : 'keyboard-readback.json')} aria-label={l('导出键位', 'Export keymap')}><Download size={14}/>{l('导出键位', 'Export keymap')}</button>}
+          </div>}
+          {state ? <>
+            <dl>
+              <div><dt>{l('协议', 'Protocol')}</dt><dd>{state.adapterId === 'vial-keyboard' ? `Vial ${state.vial?.protocolVersion} / VIA ${state.protocolVersion}` : `VIA ${state.protocolVersion}`}</dd></div>
+              <div><dt>{l('矩阵', 'Matrix')}</dt><dd>{state.matrix.rows} × {state.matrix.cols}</dd></div>
+              {state.vial && <div><dt>{l('固件安全锁', 'Firmware security lock')}</dt><dd>{state.vial.unlocked ? l('已解锁', 'Unlocked') : l('已锁定，基础改键可用', 'Locked; basic remapping available')}</dd></div>}
+            </dl>
+            <p>{l('当前适配尚未实机验证。', 'This integration has not been verified on physical hardware.')}</p>
+          </> : !demo && <p>{l('支持 Vial 自动识别与 VIA 9–13，读取全部键位层并保存基础键码。宏、灯光和旋钮尚未接入；适配尚未实机验证。', 'Vial autodetection and VIA 9–13: read all keymap layers and save basic keycodes. Macros, lighting and encoders are not integrated. Physical hardware validation is pending.')}</p>}
+          {!demo && <div className="kw-official-links"><a href="https://get.vial.today/" target="_blank" rel="noreferrer">Vial</a><a href="https://www.usevia.app/" target="_blank" rel="noreferrer">VIA</a></div>}
+        </details>
+      </main>
+    </PanelShell>
+  </div>;
+}
+
+export function KeyboardWorkbench(props:{initialDemo?:boolean}) {return <I18nProvider><KeyboardContent {...props}/></I18nProvider>;}

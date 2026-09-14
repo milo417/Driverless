@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "acquisitionManifestSha256": "244404ff25c46cae05270a2f841d622f89b4ed2ee31b36e82f50a4ca4acc8143",
+  "method": "Whole acquired artifact integrity checks; JavaScript AST indexing; separately reviewed static facts with original byte spans. No source execution, network or HID access.",
+  "hardwareVerified": false,
+  "runtimeEnabled": false,
+  "counts": {
+    "routes": 17,
+    "assets": 523,
+    "bytes": 160932371,
+    "javascript": 501,
+    "wasm": 1,
+    "config": 21,
+    "parseFailures": 0,
+    "transportCallSites": 602,
+    "operationNameCandidates": 1576,
+    "reviewedFacts": 49
+  },
+  "routes": [
+    {
+      "brandId": "ninjutso",
+      "brand": "Ninjutso",
+      "officialWebUrls": [
+        "https://www.ninjaforce.co",
+        "https://ninjaforce.ninjutso.cn/"
+      ],
+      "assets": 72,
+      "bytes": 3767578,
+      "parseFailures": [],
+      "transportCallSites": 186,
+      "operationNameCandidates": 0,
+      "literalDeviceObjects": 28,
+      "reviewedFacts": [
+        "ninja-dpi",
+        "ninja-polling",
+        "ninja-buttons",
+        "ninja-macro"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "sora-v2-feature",
+        "other-ninja-controllers-unresolved"
+      ],
+      "gaps": [
+        "Sora V2 and other controllers use different report IDs/lengths. Do not infer profile/selector meaning across them.",
+        "73/703-byte configuration response and checksum edge cases remain source-only."
+      ]
+    },
+    {
+      "brandId": "darmoshark",
+      "brand": "Darmoshark",
+      "officialWebUrls": [
+        "https://www.darmoshark.cc"
+      ],
+      "assets": 3,
+      "bytes": 1673006,
+      "parseFailures": [],
+      "transportCallSites": 29,
+      "operationNameCandidates": 70,
+      "literalDeviceObjects": 43,
+      "reviewedFacts": [
+        "darmo-settings",
+        "darmoshark-macro-b3"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "report-b3-b5-command",
+        "other-controller-branches-unresolved"
+      ],
+      "gaps": [
+        "Shared keyboard/mouse bundles contain mock and alternative controllers. Only reviewed mouse command branch is described.",
+        "Obtain model descriptors, matching branch and real macro save/readback trace before enabling writes."
+      ]
+    },
+    {
+      "brandId": "mchose",
+      "brand": "MCHOSE",
+      "officialWebUrls": [
+        "https://www.mchose.com.cn/#/home",
+        "https://www.mchose.com.cn:9999/#/home"
+      ],
+      "assets": 26,
+      "bytes": 11618784,
+      "parseFailures": [],
+      "transportCallSites": 43,
+      "operationNameCandidates": 29,
+      "literalDeviceObjects": 201,
+      "reviewedFacts": [
+        "mchose-dpi-response",
+        "mchose-button-response"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "mchose-layout-parser",
+        "new-obfuscated-controller-unresolved"
+      ],
+      "gaps": [
+        "Shared bundle contains many keyboard commands and 519-byte packets; those cannot be labeled mouse protocol.",
+        "Mouse response fields found, but full write transport and obfuscated newest mouse controller not decoded."
+      ]
+    },
+    {
+      "brandId": "delux",
+      "brand": "DELUX",
+      "officialWebUrls": [
+        "https://www.controlhub.top/delux/"
+      ],
+      "assets": 3,
+      "bytes": 1218659,
+      "parseFailures": [],
+      "transportCallSites": 14,
+      "operationNameCandidates": 27,
+      "literalDeviceObjects": 2,
+      "reviewedFacts": [
+        "delux-eeprom-write",
+        "delux-macro-write",
+        "delux-button-write"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "eeprom-16-sum55"
+      ],
+      "gaps": [
+        "Device IDs, connected mode and transport report ID require descriptor/capture admission.",
+        "Do not apply one sensor DPI encoding to all devices; 3955 variants and DPI-lock branches differ."
+      ]
+    },
+    {
+      "brandId": "waizowl",
+      "brand": "Waizowl",
+      "officialWebUrls": [
+        "https://uwb.waizowl.com/"
+      ],
+      "assets": 2,
+      "bytes": 775902,
+      "parseFailures": [],
+      "transportCallSites": 17,
+      "operationNameCandidates": 5,
+      "literalDeviceObjects": 0,
+      "reviewedFacts": [
+        "waizowl-macro-records"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "waizowl-original-feature"
+      ],
+      "gaps": [
+        "Action encoding is source-reviewed; full old transport/configuration packet and loop-mode admission not completed."
+      ]
+    },
+    {
+      "brandId": "atk-vxe",
+      "brand": "ATK",
+      "officialWebUrls": [
+        "https://desktop.atkgear.com/home?hiddenNav=true",
+        "https://hub.atk.pro"
+      ],
+      "assets": 19,
+      "bytes": 17906060,
+      "parseFailures": [],
+      "transportCallSites": 56,
+      "operationNameCandidates": 357,
+      "literalDeviceObjects": 859,
+      "reviewedFacts": [
+        "atk-waizowl-transport",
+        "atk-waizowl-macro",
+        "atk-waizowl-filter"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "waizowl-feature-63",
+        "other-atk-controllers-unresolved"
+      ],
+      "gaps": [
+        "Other controllers and the acquired WASM are not fully decoded; matching one branch does not cover all ATK/VXE devices.",
+        "WASM hashed only, not executed or decompiled."
+      ]
+    },
+    {
+      "brandId": "wlmouse",
+      "brand": "WLMOUSE",
+      "officialWebUrls": [
+        "https://gm.wlmouse.gg/"
+      ],
+      "assets": 20,
+      "bytes": 18934115,
+      "parseFailures": [],
+      "transportCallSites": 9,
+      "operationNameCandidates": 54,
+      "literalDeviceObjects": 0,
+      "reviewedFacts": [
+        "wlmouse-macro-allocate",
+        "wlmouse-macro-chunk",
+        "wlmouse-macro-size",
+        "wlmouse-button",
+        "prior-page-firmware",
+        "prior-page-firmware-local-target",
+        "prior-page-battery",
+        "prior-page-active-profile",
+        "prior-page-dpi-stages",
+        "prior-page-active-dpi-stage",
+        "prior-page-polling-rate-new",
+        "prior-page-receiver-attached-identity",
+        "prior-page-wlmouse-rf-address"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "page-feature-64"
+      ],
+      "gaps": [
+        "The registry dispatches different legacy/new branches; vendor IDs alone do not authorize a common encoder.",
+        "Macro allocation/write/read exist in source; action format and hardware roundtrip not validated."
+      ]
+    },
+    {
+      "brandId": "keychron",
+      "brand": "Keychron",
+      "officialWebUrls": [
+        "https://launcher.keychron.com/"
+      ],
+      "assets": 38,
+      "bytes": 9239085,
+      "parseFailures": [],
+      "transportCallSites": 58,
+      "operationNameCandidates": 261,
+      "literalDeviceObjects": 5,
+      "reviewedFacts": [
+        "keychron-macro-b3"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "report-b3-b5-command",
+        "other-controller-branches-unresolved"
+      ],
+      "gaps": [
+        "Shared keyboard/mouse bundles contain mock and alternative controllers. Only reviewed mouse command branch is described.",
+        "Obtain model descriptors, matching branch and real macro save/readback trace before enabling writes."
+      ]
+    },
+    {
+      "brandId": "attack-shark",
+      "brand": "Attack Shark",
+      "officialWebUrls": [
+        "https://qmk.top/",
+        "https://iotdriver.qmk.top/",
+        "https://controlhub.top/AttackShark/"
+      ],
+      "assets": 3,
+      "bytes": 29503314,
+      "parseFailures": [],
+      "transportCallSites": 22,
+      "operationNameCandidates": 80,
+      "literalDeviceObjects": 375,
+      "reviewedFacts": [
+        "attack-shark-eeprom-write",
+        "attack-shark-macro-write",
+        "attack-shark-button-write"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "eeprom-16-sum55"
+      ],
+      "gaps": [
+        "Device IDs, connected mode and transport report ID require descriptor/capture admission.",
+        "Do not apply one sensor DPI encoding to all devices; 3955 variants and DPI-lock branches differ."
+      ]
+    },
+    {
+      "brandId": "pulsar",
+      "brand": "Pulsar",
+      "officialWebUrls": [
+        "https://bbb.pulsar.gg/"
+      ],
+      "assets": 2,
+      "bytes": 998310,
+      "parseFailures": [],
+      "transportCallSites": 9,
+      "operationNameCandidates": 12,
+      "literalDeviceObjects": 2,
+      "reviewedFacts": [
+        "pulsar-acquired-updater"
+      ],
+      "status": "updater-only-source-gap",
+      "families": [],
+      "gaps": [
+        "Acquired entry is firmware-updater logic; no configuration operation decoded."
+      ]
+    },
+    {
+      "brandId": "lamzu",
+      "brand": "LAMZU",
+      "officialWebUrls": [
+        "https://www.lamzu.net/"
+      ],
+      "assets": 20,
+      "bytes": 14604554,
+      "parseFailures": [],
+      "transportCallSites": 19,
+      "operationNameCandidates": 96,
+      "literalDeviceObjects": 1,
+      "reviewedFacts": [
+        "lamzu-macro-allocate",
+        "lamzu-macro-chunk",
+        "lamzu-macro-size",
+        "lamzu-button",
+        "prior-page-firmware",
+        "prior-page-firmware-local-target",
+        "prior-page-battery",
+        "prior-page-active-profile",
+        "prior-page-dpi-stages",
+        "prior-page-active-dpi-stage",
+        "prior-page-polling-rate-new",
+        "prior-page-receiver-attached-identity"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "page-feature-64",
+        "legacy-eeprom-16"
+      ],
+      "gaps": [
+        "The registry dispatches different legacy/new branches; vendor IDs alone do not authorize a common encoder.",
+        "Macro allocation/write/read exist in source; action format and hardware roundtrip not validated."
+      ]
+    },
+    {
+      "brandId": "vgn",
+      "brand": "VGN",
+      "officialWebUrls": [
+        "https://hub.vgnlab.com/"
+      ],
+      "assets": 5,
+      "bytes": 3569074,
+      "parseFailures": [],
+      "transportCallSites": 59,
+      "operationNameCandidates": 284,
+      "literalDeviceObjects": 145,
+      "reviewedFacts": [
+        "vgn-eeprom-write",
+        "vgn-macro-write"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "eeprom-16-sum55",
+        "other-vgn-branches-unresolved"
+      ],
+      "gaps": [
+        "Bundle includes multiple independent protocol implementations. Device-to-controller dispatch and non-EEPROM branches remain unresolved."
+      ]
+    },
+    {
+      "brandId": "scyrox",
+      "brand": "Scyrox",
+      "officialWebUrls": [
+        "https://www.scyrox.net/"
+      ],
+      "assets": 1,
+      "bytes": 753055,
+      "parseFailures": [],
+      "transportCallSites": 9,
+      "operationNameCandidates": 1,
+      "literalDeviceObjects": 2,
+      "reviewedFacts": [
+        "scyrox-eeprom-write",
+        "scyrox-macro-write",
+        "scyrox-button-write"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "eeprom-16-sum55"
+      ],
+      "gaps": [
+        "Device IDs, connected mode and transport report ID require descriptor/capture admission.",
+        "Do not apply one sensor DPI encoding to all devices; 3955 variants and DPI-lock branches differ."
+      ]
+    },
+    {
+      "brandId": "asus",
+      "brand": "ASUS",
+      "officialWebUrls": [
+        "https://gearlink.asus.com/en"
+      ],
+      "assets": 98,
+      "bytes": 1611321,
+      "parseFailures": [],
+      "transportCallSites": 1,
+      "operationNameCandidates": 8,
+      "literalDeviceObjects": 0,
+      "reviewedFacts": [
+        "asus-dynamic-model-assets"
+      ],
+      "status": "dynamic-model-source-gap",
+      "families": [],
+      "gaps": [
+        "Per-model /view/{pid} bundles are dynamically selected and missing from acquired graph; shell-only evidence."
+      ]
+    },
+    {
+      "brandId": "corsair",
+      "brand": "Corsair",
+      "officialWebUrls": [
+        "https://www.corsair.com/web-hub"
+      ],
+      "assets": 74,
+      "bytes": 6709295,
+      "parseFailures": [],
+      "transportCallSites": 6,
+      "operationNameCandidates": 53,
+      "literalDeviceObjects": 7,
+      "reviewedFacts": [
+        "corsair-polling",
+        "corsair-dpi",
+        "corsair-macro"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "corsair-property-file"
+      ],
+      "gaps": [
+        "Property/file serializers are source-confirmed; shared services alone cannot grant mouse macro capability.",
+        "Full authenticated command transport and per-model manifest mapping remain to be decoded."
+      ]
+    },
+    {
+      "brandId": "g-wolves",
+      "brand": "G-Wolves",
+      "officialWebUrls": [
+        "https://www.mouse.xyz",
+        "https://www.mouse.wiki"
+      ],
+      "assets": 42,
+      "bytes": 36816998,
+      "parseFailures": [],
+      "transportCallSites": 40,
+      "operationNameCandidates": 234,
+      "literalDeviceObjects": 0,
+      "reviewedFacts": [
+        "gw-macro-stub",
+        "gw-legacy-macro"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "page-feature-64",
+        "legacy-eeprom-16"
+      ],
+      "gaps": [
+        "Shared public macro method names include both real implementations and no-ops. Runtime branch admission and macro page action format remain to be validated."
+      ]
+    },
+    {
+      "brandId": "finalmouse",
+      "brand": "Finalmouse",
+      "officialWebUrls": [
+        "https://xpanel.finalmouse.com/"
+      ],
+      "assets": 95,
+      "bytes": 1233261,
+      "parseFailures": [],
+      "transportCallSites": 25,
+      "operationNameCandidates": 5,
+      "literalDeviceObjects": 9,
+      "reviewedFacts": [
+        "finalmouse-dpi-polling"
+      ],
+      "status": "partial-static-command-extraction",
+      "families": [
+        "finalmouse-ulx-slx"
+      ],
+      "gaps": [
+        "Configuration read/write source established for DPI/polling; no macro/ordinary remap implementation established.",
+        "Other acquired finalmouse scripts include update/device-service code and are not configuration evidence."
+      ]
+    }
+  ]
+}

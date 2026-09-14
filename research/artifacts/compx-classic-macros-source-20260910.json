@@ -1,0 +1,207 @@
+{
+  "reviewedAt": "2026-09-10",
+  "hardwareVerified": false,
+  "sourceExecution": false,
+  "scope": "Existing 49 writable exact LAMZU / WLMOUSE classic endpoints only. Global macro slots plus five normal buttons in three profiles; no receiver-only controls or identity expansion.",
+  "sources": [
+    {
+      "id": "lamzu-sdk",
+      "url": "https://www.lamzu.net/static/js/index-93e057a1.js",
+      "localPath": ".mouselab-local/official-web-full-20260909/compx-lamzu/5d8b1b793c0f.js",
+      "sha256": "5d8b1b793c0f734ae82a1f1d1045ec875bb11e0f4dd18353e4e501294df3ac21",
+      "bytes": 1727122,
+      "spans": [
+        {
+          "anchor": "\"AllocateMacroDataSize\"",
+          "startByte": 1423518,
+          "endByte": 1424718,
+          "sha256": "04965e9151570041f8e2fa9849baf89ef4cbeb4b740ddd099b4185ae4265e4a6"
+        },
+        {
+          "anchor": "\"GetMacroDataSize\"",
+          "startByte": 1424414,
+          "endByte": 1425614,
+          "sha256": "5d1d671f080a2baaf91914689e360c8f81a5b7a1fecff0482d7b89bdfd729050"
+        },
+        {
+          "anchor": "\"SetMacroData\"",
+          "startByte": 1423948,
+          "endByte": 1425148,
+          "sha256": "1f58724f06b80398d78129f12291354cc14d2381826b2266210cf19426aff542"
+        },
+        {
+          "anchor": "\"GetMacroData\"",
+          "startByte": 1424767,
+          "endByte": 1425967,
+          "sha256": "b6d9047ba387451c4f74c26c977718c49d772f0bca85a164bbc6786e98c36bd9"
+        },
+        {
+          "anchor": "\"DeleteMacro\"",
+          "startByte": 1427171,
+          "endByte": 1428371,
+          "sha256": "560fa762a83c05885ad71aeb3c8482818a1ce3ebad5ce2d48fddec3dc513d8f9"
+        }
+      ]
+    },
+    {
+      "id": "lamzu-ui",
+      "url": "https://www.lamzu.net/static/js/index-bcd8cc15.js",
+      "localPath": ".mouselab-local/official-web-full-20260909/compx-lamzu/72374adedeee.js",
+      "sha256": "72374adedeee4f50795a59a4157540894a99f04f0c3485a1323a88fdc24b5577",
+      "bytes": 895464,
+      "spans": [
+        {
+          "anchor": "macroList:",
+          "startByte": 741861,
+          "endByte": 743461,
+          "sha256": "ccd6c55a803931fe4cbdbe99150bba4f07be40cb5242825b1829c4a87a08a882"
+        },
+        {
+          "anchor": "case 32:",
+          "startByte": 803239,
+          "endByte": 804439,
+          "sha256": "1d30cbf09afacb94d12ca3dfd3b0b4f86e3a2a42c35b16259b958876961590bd"
+        },
+        {
+          "anchor": "case 33:",
+          "startByte": 803377,
+          "endByte": 804577,
+          "sha256": "74fa9975133ff71dbed4735993e0c48b07d2c778a5bb4ec3d90c1f88d53626a5"
+        },
+        {
+          "anchor": "case 34:",
+          "startByte": 803528,
+          "endByte": 804728,
+          "sha256": "d94396179ffcabcc73fc44b22f661ecd38f940a88c56e15361d54be02accbc52"
+        },
+        {
+          "anchor": "case 35:",
+          "startByte": 803694,
+          "endByte": 804894,
+          "sha256": "468626089c27b27617308fa289d5da3f762fcd169e4251c4c189b71a6ef38f46"
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-sdk",
+      "url": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+      "localPath": ".mouselab-local/vendor-virtual-hid-wlmouse-20260909/index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "bytes": 1872171,
+      "spans": [
+        {
+          "anchor": "\"AllocateMacroDataSize\"",
+          "startByte": 1550660,
+          "endByte": 1551860,
+          "sha256": "3b677dc6ddf5ab15ec310632b303c7b40363a36b4d4aa642558b27f5d97af012"
+        },
+        {
+          "anchor": "\"GetMacroDataSize\"",
+          "startByte": 1551552,
+          "endByte": 1552752,
+          "sha256": "4140f1ad1a4d929bfe1733a53089e3febbfbe02c3852c3f856e71b892d761941"
+        },
+        {
+          "anchor": "\"SetMacroData\"",
+          "startByte": 1551090,
+          "endByte": 1552290,
+          "sha256": "ceacbd949732a245f90e1ecbd21a4a661b6089ad46456ebd95ce89570062ebb6"
+        },
+        {
+          "anchor": "\"GetMacroData\"",
+          "startByte": 1551847,
+          "endByte": 1553047,
+          "sha256": "0e00c664f8776233f146973bf7a93ab7ced97e6e168db8746357c2fb755ad62d"
+        },
+        {
+          "anchor": "\"DeleteMacro\"",
+          "startByte": 1555059,
+          "endByte": 1556259,
+          "sha256": "e2bd44e3cec5924e3d4cde7602600229b84c74b88156497833b38b4c48546291"
+        }
+      ]
+    },
+    {
+      "id": "wlmouse-ui",
+      "url": "https://gm.wlmouse.gg/static/js/index-1Ml30T8K.js",
+      "localPath": ".mouselab-local/vendor-virtual-hid-wlmouse-20260909/index-1Ml30T8K.js",
+      "sha256": "6dc1f6ef35df574b23e7ce07634440419b38d75b18430d5ea7d6ffb163cd4c8a",
+      "bytes": 710237,
+      "spans": [
+        {
+          "anchor": "macroList:",
+          "startByte": 479987,
+          "endByte": 481587,
+          "sha256": "69746f9ff5106c6ebc50dd937f5ccc1c0d76712069888359d5105f402c44f92d"
+        },
+        {
+          "anchor": "case 32:",
+          "startByte": 560905,
+          "endByte": 562105,
+          "sha256": "37c6121e58bf2f267d0d482917b27b93c2c7fe2c26a5091c51c8aab580959e21"
+        },
+        {
+          "anchor": "case 33:",
+          "startByte": 561032,
+          "endByte": 562232,
+          "sha256": "76639db9f4a034e157f9f69c460d39da6c934fcf1fa9267197e3980593404a9d"
+        },
+        {
+          "anchor": "case 34:",
+          "startByte": 561172,
+          "endByte": 562372,
+          "sha256": "29be2e9a21712879830a15eab58ea09db9c87ed0c5a7d214ce6e16c0783d05c6"
+        },
+        {
+          "anchor": "case 35:",
+          "startByte": 561327,
+          "endByte": 562527,
+          "sha256": "080068e61fbe0ec40c2d04511caa038929d8499705611b4f685e50d884d6c206"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "lamzuGlobalSlots": 3,
+    "wlmouseGlobalSlots": 4,
+    "profileCount": 3,
+    "buttonIds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "page": 4,
+    "allocateCommand": 1,
+    "sizeCommand": 129,
+    "writeCommand": 3,
+    "readCommand": 131,
+    "deleteCommand": 2,
+    "uploadChunkBytes": 51,
+    "readChunkBytes": 50,
+    "fields": "slot uint16 BE; offset and size uint32 BE",
+    "bindings": "type 16 repeat, 17 hold, 18 toggle; BE slot; repeat adds one count byte",
+    "eventTags": {
+      "keyDown": 2,
+      "keyUp": 3,
+      "modifierDown": 9,
+      "modifierUp": 10,
+      "mouseMask": 1,
+      "wheel": 16,
+      "delay1Byte": 32,
+      "delay2Bytes": 33,
+      "delay3Bytes": 34,
+      "delay4Bytes": 35
+    }
+  },
+  "implementationLimits": {
+    "maxEditableBytes": 4090,
+    "maxEvents": 2045,
+    "capacityClaim": false,
+    "unknownOrUnreadSlot": "preserved, not empty",
+    "unknownProfileReference": "blocks storage mutation",
+    "boundSlot": "readable, reusable and replaceable after complete contents/reference reads; explicit unbind before delete",
+    "writeFailure": "closes session with retained draft; no automatic retry or rollback"
+  }
+}

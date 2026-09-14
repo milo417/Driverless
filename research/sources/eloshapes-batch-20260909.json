@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "eloshapes-batch-20260909",
+  "scope": "Representative MCU/sensor intake from public comparison pages. Model labels and MCU names do not grant protocol or runtime support.",
+  "sources": [
+    {"id":"mixed","url":"https://www.eloshapes.com/mouse/compare?p=attack-shark-r3-vs.-logitech-g305-lightspeed-vs.-mchose-g3-pro-vs.-pulsar-x2h-vs.-razer-orochi-v2-vs.-vgn-dragonfly-f1-pro-vs.-vxe-r1-pro","cache":"compare-mixed.html"},
+    {"id":"mchose","url":"https://www.eloshapes.com/mouse/compare?p=mchose-a5-ultra-vs.-mchose-a7-ultra-vs.-mchose-g3-ultra-vs.-mchose-l7-ultra-vs.-mchose-m7-ultra","cache":"compare-mchose.html"},
+    {"id":"new-mcu","url":"https://www.eloshapes.com/mouse/compare?p=atk-a9-air-vs.-mchose-l7-ultra-plus-vs.-atk-zero-vs.-vxe-mad-r-major-vs.-vxe-r1-pro-vs.-atk-f1-v2-ultimate-vs.-razer-viper-mini","cache":"compare-new-mcu.html"},
+    {"id":"zaunkoenig","url":"https://www.eloshapes.com/mouse/compare?p=zaunkoenig-m3k","cache":"compare-zaunkoenig.html"},
+    {"id":"vaxee-beken","url":"https://www.eloshapes.com/mouse/compare?p=vaxee-xe-v2-vs.-vxe-r1","cache":"compare-vaxee-beken.html"}
+  ],
+  "similarLabelLeads": {
+    "VXE MAD R Major": ["MAD R MAJOR"],
+    "VGN Dragonfly F1 Pro": ["ATK Dragonfly F1 PRO"],
+    "ATK F1 V2 Ultimate": ["ATK F1 Ultimate 2.0"]
+  },
+  "driverSourceArtifacts": {
+    "https://www.pulsar.gg/pages/download": ["research/artifacts/pulsar.json"],
+    "https://vcc.vaxee.co/": ["research/protocol-extraction/sources/vaxee-manifest.json"],
+    "https://www.vaxee.co/en/feature.php?c=usermanual": ["research/protocol-extraction/sources/vaxee-manifest.json"]
+  },
+  "familyLeads": {
+    "Attack Shark": {"priority":1,"driverUrls":["https://attackshark.com/pages/driver-download"],"sourceFiles":["docs/reverse-engineering/attackshark-round2.md","lib/protocols/attackshark-codec.ts","lib/protocols/attackshark-pan1080-codec.ts"],"next":"Find R3's exact native model/filter row and its selected protocol class. Existing X3PRO evidence has distinct PAN1080 and RY6608/CH585 implementations; the MCU observation alone cannot choose either path."},
+    "MCHOSE": {"priority":1,"driverUrls":["https://www.mchose.store/pages/mchose-hub","https://www.mchose.com/pages/driver","https://www.mchose.com.cn/"],"sourceFiles":["docs/reverse-engineering/mchose-round2.md","docs/reverse-engineering/mchose-component.md","lib/protocols/mchose-codec.ts"],"next":"Join the exact A5/A7/G3/L7/M7 variant to current M HUB or legacy-package filter and GET06 identity. Reuse GET67 field decoding only after its model/transport is selected; A7 V2 Pro evidence does not identify A7 Ultra or the older variants."},
+    "ATK": {"priority":2,"driverUrls":["https://www.atk.store/pages/atk-hub","https://desktop.atkgear.com/home?hiddenNav=true"],"sourceFiles":["lib/protocols/atk-eeprom-candidates.ts","lib/protocols/eeprom16-session.ts","docs/reverse-engineering/atk-vgn-write-support.md"],"next":"Compare the exact current HUB USB plus CID/MID model row against ATK candidates, including sensor-specific EEPROM layout. nRF54L15 is a prioritization tag only; do not inherit nRF52840 report behavior."},
+    "VXE": {"priority":2,"driverUrls":["https://www.atk.store/pages/atk-hub","https://desktop.atkgear.com/home?hiddenNav=true","https://www.atk.store/products/vxe-dragonfly-r1-series-wireless-mouse"],"sourceFiles":["lib/protocols/atk-eeprom-candidates.ts","docs/reverse-engineering/atk-vgn-write-support.md"],"next":"Map each R1/R1 Pro/MAD R variant through official HUB model IDs. Keep base R1's unspecified Beken MCU separate from the Pro/Major Nordic observations; shared shop and USB rows do not establish matching firmware layouts."},
+    "VGN": {"priority":2,"driverUrls":["https://vgnlab.com/pages/vgn-hub","https://hub.vgnlab.com/"],"sourceFiles":["lib/protocols/vgn-candidates.ts","docs/reverse-engineering/keychron-atk-vgn-round2.md"],"next":"Resolve Dragonfly F1 Pro's own hub filter, model identity and readback format. Existing F2 Master runtime cannot establish F1 compatibility."},
+    "Logitech": {"priority":2,"driverUrls":["https://www.logitechg.com/en-us/software/ghub"],"sourceFiles":["lib/protocols/hidpp-discovery.ts","lib/protocols/runtime.ts","docs/reverse-engineering/hidpp-extended-dpi.md"],"next":"Establish G305 receiver target/slot routing and negotiate the actual DPI feature version. The wired/discovered target-FF path and MCU choice do not establish receiver support."},
+    "Pulsar": {"priority":2,"driverUrls":["https://www.pulsar.gg/pages/download","https://bbb.pulsar.gg/","https://bbb.pulsar.gg/cMouse/"],"sourceFiles":["lib/protocols/pulsar-vmouse-session.ts","docs/reverse-engineering/pulsar-ninjutso-write-support.md"],"next":"Map X2H to its actual cMouse/vMouse model and settings schema; current eS Xlite adapter coverage does not follow from sharing nRF52840."},
+    "Razer": {"priority":3,"driverUrls":["https://synapse.razer.com/dashboard/"],"sourceFiles":["lib/protocols/razer-candidates.ts","lib/protocols/razer-session.ts","docs/reverse-engineering/razer-family-controls.md"],"next":"Use the existing model-specific Protocol25 row and actual accessible configuration interface; compare remaining feature coverage instead of adding another MCU-specific driver."},
+    "Zaunkoenig": {"priority":1,"driverUrls":["https://zaunkoenig.co/zaunkoenfigurator"],"sourceFiles":["research/artifacts/official-web-acquisition-20260909.json"],"next":"Inspect the already acquired official Zaunkoenfigurator M3K command path, establish configuration GET and descriptor, then implement a dedicated session with independent readback. STM32 part identity is not a protocol specification."},
+    "VAXEE": {"priority":1,"driverUrls":["https://vcc.vaxee.co/","https://www.vaxee.co/en/feature.php?c=usermanual"],"sourceFiles":["research/protocol-extraction/sources/vaxee-manifest.json","research/protocol-extraction/sources/vaxee-symbol-index.json"],"next":"Confirm XE v2 is in the VCC model scope and distinguish configuration controls from firmware-only tooling. The prior manual-page fetch returned 403; retain the URL as a lead and do not bypass that response."}
+  }
+}

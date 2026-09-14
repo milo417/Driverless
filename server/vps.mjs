@@ -5,6 +5,8 @@ import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { handleApi } from './api.mjs';
 import { openConfiguredDatabase } from './database.mjs';
+import { importCompatibility } from './compatibility.mjs';
+import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
 
 const root=resolve(fileURLToPath(new URL('../dist-vps/',import.meta.url)));
 if(!process.env.ADMIN_TOKEN || process.env.ADMIN_TOKEN.length<32) throw new Error('Set ADMIN_TOKEN to a random secret of at least 32 characters.');
@@ -16,6 +18,14 @@ if(origin.protocol!=='https:' && !['localhost','127.0.0.1'].includes(origin.host
 const originSecret=process.env.ORIGIN_SHARED_SECRET;
 if(originSecret && (originSecret.length<32 || originSecret.startsWith('REPLACE_'))) throw new Error('ORIGIN_SHARED_SECRET must be a random secret of at least 32 characters.');
 const {DB,storage}=await openConfiguredDatabase();
+if(process.env.SEED_PUBLIC_CATALOG==='1') {
+  try {
+    for(const filename of ['openmouse-catalog.json','vendor-catalog.json']) {
+      const source=new URL(`../data/upstream/${filename}`,import.meta.url);
+      await importCompatibility(DB,JSON.parse(await readFile(source,'utf8')));
+    }
+  } catch(error) { await DB.close(); throw error; }
+}
 const env={DB,ADMIN_TOKEN:process.env.ADMIN_TOKEN,RATE_LIMIT_SALT:process.env.RATE_LIMIT_SALT||process.env.ADMIN_TOKEN,PUBLIC_ORIGIN:origin.origin,STORAGE_LABEL:storage};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json; charset=utf-8'};
 const securityHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'hid=(self), camera=(), microphone=(), geolocation=()','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
@@ -28,7 +38,8 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
       const trustedEdge=Boolean(originSecret && typeof suppliedSecret==='string' && Buffer.byteLength(suppliedSecret)===Buffer.byteLength(originSecret) && timingSafeEqual(Buffer.from(suppliedSecret),Buffer.from(originSecret)));
       if(originSecret && !trustedEdge){res.writeHead(401,{'Content-Type':'application/json','Cache-Control':'no-store',...securityHeaders});res.end(JSON.stringify({error:'Origin authentication required.'}));return;}
       const chunks=[];let size=0;
-      for await(const chunk of req){size+=chunk.length;if(size>65536){res.writeHead(413,{'Content-Type':'application/json',...securityHeaders});res.end(JSON.stringify({error:'上报内容超过 64 KB。'}));return;}chunks.push(chunk);}
+      const maxBody=url.pathname.replace(/\/$/,'')==='/api/v1/protocol-captures'?CAPTURE_MAX_BODY:65536;
+      for await(const chunk of req){size+=chunk.length;if(size>maxBody){res.writeHead(413,{'Content-Type':'application/json',...securityHeaders});res.end(JSON.stringify({error:`上报内容超过 ${maxBody/1024} KB。`}));return;}chunks.push(chunk);}
       const headers=new Headers();
       for(const [name,value]of Object.entries(req.headers)){if(value&&name!=='host')headers.set(name,Array.isArray(value)?value.join(', '):value);}
       headers.delete('cf-connecting-ip');headers.delete('x-mouselab-client-ip');headers.delete('x-mouselab-origin-token');

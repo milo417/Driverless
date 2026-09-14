@@ -19,7 +19,25 @@
     "dev:edge": "vite --config vite.edge.config.ts",
     "build:edge": "vite build --config vite.edge.config.ts",
     "deploy:edge": "npm run build:edge && wrangler deploy",
-    "check:types": "tsc --noEmit --incremental false"
+    "check:types": "tsc --noEmit --incremental false",
+    "verify": "node scripts/verify.mjs",
+    "research": "node scripts/research-run.mjs",
+    "research:check": "node scripts/research-run.mjs --check",
+    "research:harness": "node scripts/research-harness.mjs",
+    "driver:inspect": "node scripts/driver-inspect.mjs",
+    "driver:coverage": "node scripts/driver-coverage.mjs",
+    "driver:coverage:check": "node scripts/driver-coverage.mjs --check",
+    "test:research": "node --test tests/research-*.test.mjs",
+    "test:drivers": "node --test tests/driver-*.test.mjs",
+    "test:hid": "node --test tests/hid-*.test.mjs",
+    "driver:pipeline": "node scripts/driver-pipeline.mjs",
+    "driver:pipeline:check": "node scripts/driver-pipeline.mjs --check",
+    "research:protocols": "node scripts/research/protocol-research-report.mjs",
+    "research:protocols:check": "node scripts/research/protocol-research-report.mjs --check",
+    "capture:build": "node scripts/research/build-capture-hook.mjs",
+    "virtual:build": "node scripts/research/build-virtual-hid-hook.mjs",
+    "test:virtual-hid": "node --test --test-concurrency=2 tests/virtual-hid-*.test.mjs tests/vendor-virtual-hid*.test.mjs",
+    "test:capture": "node --test tests/protocol-capture.test.mjs server/protocol-capture.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -48,6 +66,7 @@
     "sonner": "^2.0.8",
     "tailwind-merge": "3.6.0",
     "vaul": "^1.1.2",
+    "xz-decompress": "0.2.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {

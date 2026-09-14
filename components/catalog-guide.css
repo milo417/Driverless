@@ -160,7 +160,7 @@
 .catalog .detail-facts dt { margin-bottom: 8px; color: #626970; font-size: 12px; }
 .catalog .detail-facts dd { color: #30343a; font-size: 14px; overflow-wrap: anywhere; }
 
-.admin-gate.panel { max-width: 440px; margin: 40px auto 80px; padding: 32px; border: 1px solid #e8e9eb; border-radius: 8px; background: #fff; text-align: left; }
+.admin-gate.panel { max-width: 440px; margin: 0 0 48px; padding: 32px; border: 1px solid #e8e9eb; border-radius: 8px; background: #fff; text-align: left; }
 .admin-gate .gate-icon { display: grid; place-items: center; width: 24px; height: 24px; background: transparent; color: #626871; margin: 0 0 16px; }
 .admin-gate h2 { margin: 0 0 8px; color: #181a1c; font-size: 20px; font-weight: 600; letter-spacing: normal; }
 .admin-gate > p { color: #626970; font-size: 14px; line-height: 1.8; }

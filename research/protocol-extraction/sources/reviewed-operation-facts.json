@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "status": "source-reviewed-not-hardware-verified",
+  "warning": "Research facts are not executable adapters and must not authorize commands on unknown devices.",
+  "facts": [
+    {
+      "brand": "Akko",
+      "name": "configuration-transport",
+      "value": {
+        "api": "sendReport",
+        "reportId": 4,
+        "reportPayloadBytes": 63,
+        "reply": "inputreport",
+        "wiredDataChunkBytes": 56,
+        "receiverDataChunkBytes": 24
+      },
+      "evidence": {
+        "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+        "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+        "byteOffset": 86785,
+        "needle": "function Ot(e,a=1,o=3)",
+        "byteLength": 22,
+        "segmentSha256": "441d20d1e4c32b8679574371f20508699ca72e0baa24e2ef11f31cda116fc75c",
+        "locatorKind": "routine-entry",
+        "scope": "Routine entry; supporting command literals are elsewhere in this routine."
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Akko",
+      "name": "profile-read",
+      "value": {
+        "command": 5,
+        "profileSelectorInFirstByte": true
+      },
+      "evidence": {
+        "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+        "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+        "byteOffset": 153070,
+        "needle": "\"05\"",
+        "byteLength": 4,
+        "segmentSha256": "449f34cbc729dfa686d50fb760e160b5da36d88372ad077ab27bd308ee05e01f",
+        "locatorKind": "command-literal",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+        "valueField": "command",
+        "context": {
+          "needle": "const e=\"07\",a=\"05\",o=\"08\"",
+          "byteOffset": 153055,
+          "byteLength": 26,
+          "segmentSha256": "d603f58a54db585e712f4f60ea80ba1c50424603dcc2cc3ba135dd18ab2b4c41"
+        },
+        "relatedLocators": [
+          {
+            "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+            "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+            "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+            "byteOffset": 153100,
+            "needle": "Fo(a,1)",
+            "byteLength": 7,
+            "segmentSha256": "74b1d2935fd50389dfe26790fc50893998691c8d0f1566505309e27f74deee60",
+            "locatorKind": "call-site",
+            "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+            "scopeAnchor": {
+              "needle": "async function h0()",
+              "byteOffset": 153010,
+              "byteLength": 19,
+              "segmentSha256": "c75d1fd078ce44efb3b08caa3691fc5b65dba38feec12967fb026df79b2f88c7"
+            }
+          },
+          {
+            "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+            "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+            "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+            "byteOffset": 153108,
+            "needle": "ht.profileNumber=parseInt(t[0],16)",
+            "byteLength": 34,
+            "segmentSha256": "83c8d53a42204b9487b5a1a2e1e181d2d1f4cc3d93ce39e65f0a47e2664fe5cc",
+            "locatorKind": "response-field-access",
+            "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+            "valueField": "profileSelectorInFirstByte",
+            "scopeAnchor": {
+              "needle": "async function h0()",
+              "byteOffset": 153010,
+              "byteLength": 19,
+              "segmentSha256": "c75d1fd078ce44efb3b08caa3691fc5b65dba38feec12967fb026df79b2f88c7"
+            }
+          }
+        ]
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Akko",
+      "name": "profile-write",
+      "value": {
+        "command": 6,
+        "method": "$o",
+        "offsetEncoding": "little-endian 16-bit"
+      },
+      "evidence": {
+        "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+        "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+        "byteOffset": 317720,
+        "needle": "\"06\"",
+        "byteLength": 4,
+        "segmentSha256": "46accb2a7507de04e47f86fa02e387043ee11695dfde9c3c409c485d60a82a4d",
+        "locatorKind": "command-literal",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+        "valueField": "command",
+        "context": {
+          "needle": "await $o(\"06\",o.profileSize",
+          "byteOffset": 317711,
+          "byteLength": 27,
+          "segmentSha256": "4ab213d4232054ef67760fe0295858be73edf2f45fc3ff7ef4bf662ac53bdebd"
+        }
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Akko",
+      "name": "key-matrix-read",
+      "value": {
+        "defaultMatrixCommand": 7,
+        "currentMatrixCommand": 8
+      },
+      "evidence": {
+        "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+        "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+        "byteOffset": 153063,
+        "needle": "\"07\"",
+        "byteLength": 4,
+        "segmentSha256": "50fd1513a346ff6cb5903be2d6f4bdd717364213ee6ef42d405f413150508759",
+        "locatorKind": "command-literal",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+        "valueField": "defaultMatrixCommand",
+        "context": {
+          "needle": "const e=\"07\",a=\"05\",o=\"08\"",
+          "byteOffset": 153055,
+          "byteLength": 26,
+          "segmentSha256": "d603f58a54db585e712f4f60ea80ba1c50424603dcc2cc3ba135dd18ab2b4c41"
+        },
+        "relatedLocators": [
+          {
+            "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+            "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+            "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+            "byteOffset": 153077,
+            "needle": "\"08\"",
+            "byteLength": 4,
+            "segmentSha256": "20f3c1616f9fce60308d92bc7606f06e1c08f8834a8ff685252fa906f6ca58bf",
+            "locatorKind": "command-literal",
+            "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+            "valueField": "currentMatrixCommand",
+            "context": {
+              "needle": "const e=\"07\",a=\"05\",o=\"08\"",
+              "byteOffset": 153055,
+              "byteLength": 26,
+              "segmentSha256": "d603f58a54db585e712f4f60ea80ba1c50424603dcc2cc3ba135dd18ab2b4c41"
+            }
+          }
+        ]
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Akko",
+      "name": "key-matrix-write",
+      "value": {
+        "command": 9,
+        "method": "Vn",
+        "entryBytes": 3,
+        "sessionStart": 1,
+        "sessionEnd": 2
+      },
+      "evidence": {
+        "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+        "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+        "byteOffset": 164042,
+        "needle": "\"0x09\"",
+        "byteLength": 6,
+        "segmentSha256": "828dc9db217627e9f0b96fe0f7b3f59fd5b754568cc9e48889b2c03df1d8e7b7",
+        "locatorKind": "command-literal",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+        "valueField": "command",
+        "context": {
+          "needle": "await g0(\"0x09\",eo.value,Xt.value,_a.value)",
+          "byteOffset": 164033,
+          "byteLength": 43,
+          "segmentSha256": "d826c8d48b0db9c409fe49566a90700741d53a988ec816d95cbdc884feffea49"
+        }
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Akko",
+      "name": "macro-write",
+      "value": {
+        "command": 21,
+        "method": "Pi",
+        "headerMagicHex": "aa55",
+        "eventRecordBytes": 4,
+        "scope": "Mouse macro uploader; requires full payload/allocator review before runtime use"
+      },
+      "evidence": {
+        "url": "https://driver.akkogear.com/assets/driveGather-C3OVzWBc.js",
+        "sha256": "0cbe09ef9b8452378b87ff57230a79d0b7fe1973b0b273b2d40790524c221959",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/akko/b4b03bbd7073-driveGather-C3OVzWBc.js",
+        "byteOffset": 155011,
+        "needle": "\"15\"",
+        "byteLength": 4,
+        "segmentSha256": "47cea6234e51694af3ba37750e249b15a6cd79dce68ac582e3075bb28393b5ea",
+        "locatorKind": "command-literal",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+        "valueField": "command",
+        "context": {
+          "needle": "y=[\"00\",\"00\",\"15\",h",
+          "byteOffset": 154998,
+          "byteLength": 19,
+          "segmentSha256": "d68feb4bda0c6d515e40fe2f86354559c6a7c9dceed0f914b440f4af9de69c5a"
+        },
+        "scopeAnchor": {
+          "needle": "function Pi(e,a,o=!1,t,l,i)",
+          "byteOffset": 154621,
+          "byteLength": 27,
+          "segmentSha256": "2151c94fbd72f9514dd93e4a74ebcda9b64075a05b9b9408ec89dcab32206f5a"
+        }
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Rapoo",
+      "name": "transport",
+      "value": {
+        "api": "sendReport",
+        "defaultOutputReportId": 6,
+        "replyApi": "receiveFeatureReport",
+        "featureReportId": "model-declared",
+        "wiredPrefix": 255,
+        "receiverPrefix": 165,
+        "telinkReceiverCommandDelta": 32,
+        "busyReplyByte": 2
+      },
+      "evidence": {
+        "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+        "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+        "byteOffset": 316345,
+        "needle": "async executeSendCMD(r,n)",
+        "byteLength": 25,
+        "segmentSha256": "0e43a14cf9b78b9382cc49188d63c6dc7692071b500b471a9a9b5c1e748d62cf",
+        "locatorKind": "routine-entry",
+        "scope": "Routine entry; supporting command literals are elsewhere in this routine.",
+        "relatedLocators": [
+          {
+            "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+            "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+            "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+            "byteOffset": 316411,
+            "needle": "255",
+            "byteLength": 3,
+            "segmentSha256": "9556b82499cc0aaf86aee7f0d253e17c61b7ef73d48a295f37d98f08b04ffa7f",
+            "locatorKind": "prefix-literal",
+            "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+            "valueField": "wiredPrefix",
+            "context": {
+              "needle": "let a=[255];this.connectType===Y3.WirelessReceiver&&(a=[165]",
+              "byteOffset": 316404,
+              "byteLength": 60,
+              "segmentSha256": "2b5cb60a337aa82f1c6a063f7b44e04ba392bfbb2a8607a0c6fa941620099561"
+            }
+          },
+          {
+            "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+            "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+            "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+            "byteOffset": 316460,
+            "needle": "165",
+            "byteLength": 3,
+            "segmentSha256": "bc52dd634277c4a34a2d6210994a9a5e2ab6d33bb4a3a8963410e00ca6c15a02",
+            "locatorKind": "prefix-literal",
+            "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+            "valueField": "receiverPrefix",
+            "context": {
+              "needle": "let a=[255];this.connectType===Y3.WirelessReceiver&&(a=[165]",
+              "byteOffset": 316404,
+              "byteLength": 60,
+              "segmentSha256": "2b5cb60a337aa82f1c6a063f7b44e04ba392bfbb2a8607a0c6fa941620099561"
+            }
+          }
+        ]
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Rapoo",
+      "name": "eeprom",
+      "value": {
+        "readCommand": 164,
+        "writeCommand": 165,
+        "maxDataBytes": 24,
+        "writeAddressFieldBytes": 4,
+        "ackByte": 1
+      },
+      "evidence": {
+        "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+        "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+        "byteOffset": 302081,
+        "needle": "164",
+        "byteLength": 3,
+        "segmentSha256": "3f9807cb9ae9fb6c30942af6139909d27753a5e03fe5a5c6e93b014f5b17366f",
+        "locatorKind": "command-literal",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+        "valueField": "readCommand",
+        "context": {
+          "needle": "hh={get_work_mode:[162],get_firmware:[163],read_eeprom:[164],write_eeprom:[165]",
+          "byteOffset": 302025,
+          "byteLength": 79,
+          "segmentSha256": "ca9a3d88a042abe24ad71c2fadf20e4d8e0b47039f4a39023243db4d14819667"
+        },
+        "relatedLocators": [
+          {
+            "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+            "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+            "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+            "byteOffset": 302100,
+            "needle": "165",
+            "byteLength": 3,
+            "segmentSha256": "bc52dd634277c4a34a2d6210994a9a5e2ab6d33bb4a3a8963410e00ca6c15a02",
+            "locatorKind": "command-literal",
+            "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code.",
+            "valueField": "writeCommand",
+            "context": {
+              "needle": "hh={get_work_mode:[162],get_firmware:[163],read_eeprom:[164],write_eeprom:[165]",
+              "byteOffset": 302025,
+              "byteLength": 79,
+              "segmentSha256": "ca9a3d88a042abe24ad71c2fadf20e4d8e0b47039f4a39023243db4d14819667"
+            }
+          }
+        ]
+      },
+      "hardwareVerified": false
+    },
+    {
+      "brand": "Rapoo",
+      "name": "VT_nrf54L-addresses",
+      "value": {
+        "profileBases": [
+          1536,
+          2560,
+          3584,
+          4608,
+          5632,
+          6656,
+          7680,
+          8704
+        ],
+        "relativeOffsets": {
+          "buttonLeft": 0,
+          "buttonMiddle": 4,
+          "buttonRight": 8,
+          "buttonForward": 20,
+          "buttonBack": 24,
+          "polling": 640,
+          "dpiXTable": 648,
+          "dpiEnabledGear": 662,
+          "dpiCurrent": 664,
+          "dpiYTable": 712
+        },
+        "encoding": "little-endian"
+      },
+      "evidence": {
+        "url": "https://hub.rapoo.com/assets/index-BUVEkzlC.js",
+        "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+        "localPath": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+        "byteOffset": 303322,
+        "needle": "xh=[1536,2560,3584,4608,5632,6656,7680,8704]",
+        "byteLength": 44,
+        "segmentSha256": "e2de8f7f254e3e53f3a640966a3eeb6e9138948647e1458b4a0df1ac7c9e75eb",
+        "locatorKind": "source-segment",
+        "scope": "Exact source segment identified by needle; other fields in the fact may require surrounding code."
+      },
+      "hardwareVerified": false
+    }
+  ]
+}

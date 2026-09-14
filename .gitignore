@@ -55,3 +55,16 @@ next-env.d.ts
 /vendor/openmouse*
 /.openai/
 /vendor/geometry/
+/research/private/
+/research/latest/
+/research/collected/
+
+# Local browser snapshots and Python test caches
+/.playwright-cli/
+__pycache__/
+
+# Analysis artifacts (21 GB, still being written to by running jobs)
+/output/
+# Research run logs. The rest of research/ holds fixtures the test suite
+# reads, so it stays tracked.
+/research/runs/

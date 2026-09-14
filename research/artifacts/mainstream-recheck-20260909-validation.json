@@ -1,0 +1,163 @@
+{
+  "id": "mainstream-recheck-20260909",
+  "validatedAt": "2026-09-09T18:56:40.796306+00:00",
+  "runtimeFamilies": 19,
+  "uniqueUsbCandidates": 371,
+  "addedUsbCandidates": 102,
+  "hardwareVerified": false,
+  "deployed": false,
+  "scope": "Four mainstream paths; source-derived protocol and synthetic HID integration, not complete-brand coverage",
+  "validation": {
+    "tests": {
+      "command": "node --test tests/hid-runtime.test.mjs tests/hid-mchose.test.mjs tests/hid-pulsar-cmouse.test.mjs tests/hid-corsair.test.mjs tests/catalog-support.test.mjs tests/catalog-grouping.test.mjs tests/catalog-connection.test.mjs tests/research-harness-inventory.test.mjs tests/hardware-session-ui.test.mjs tests/hardware-settings-ui.test.mjs tests/driver-coverage.test.mjs tests/control-actions.test.mjs",
+      "total": 272,
+      "passed": 272,
+      "failed": 0
+    },
+    "types": {
+      "command": "npm run check:types",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build:vps",
+      "exitCode": 0
+    },
+    "lint": {
+      "scope": "Changed implementation, shared integration and tests; owner checks cover new MCHOSE/Pulsar/HID++ files",
+      "exitCode": 0
+    },
+    "generatedChecks": [
+      "node scripts/driver-coverage.mjs --check",
+      "node scripts/research-run.mjs --check"
+    ],
+    "browser": {
+      "runtime": "ego-browser; actual localhost4173 workbench and protocol sessions with injected synthetic HID",
+      "scenarios": [
+        "Corsair NIGHTSWORD",
+        "Logitech LIGHTSPEED receiver slot2",
+        "MCHOSE A7 V2 Ultra+ receiver",
+        "MCHOSE M7 wired 5253:0020",
+        "Pulsar x1",
+        "Pulsar3950",
+        "Pulsar3955"
+      ],
+      "successfulSettingsReadback": 7,
+      "artifactDirectory": "output/browser/mainstream-recheck-20260909",
+      "allSyntheticDevicesClosed": true
+    }
+  },
+  "files": [
+    {
+      "path": "lib/protocols/runtime.ts",
+      "sha256": "bac3dc542c91d987aa359c9ea43a62e90b69f1405828b702e2e0034752b99da5"
+    },
+    {
+      "path": "lib/protocols/hidpp-routing.ts",
+      "sha256": "5a124ff853f24f0a5be7c8b29a92cd94e9cf4a63faabe53f000e3a0adf8d2988"
+    },
+    {
+      "path": "lib/protocols/mchose-candidates.ts",
+      "sha256": "abd0ccaccb2351d34dbdea31bf2488d5e1ce5262819b9578beb60be4022a4854"
+    },
+    {
+      "path": "lib/protocols/mchose-codec.ts",
+      "sha256": "533972b35fc5ca7e22a53adaeca7372f9ecf3c866570abbfcd3345c596047745"
+    },
+    {
+      "path": "lib/protocols/mchose-session.ts",
+      "sha256": "f0bf6d52d60eda0e4a70c4a44b688f9a4c03bbf7928f34791dc079fadca34cf9"
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-candidates.ts",
+      "sha256": "0d04a1d1827a9d30a81164c549bfbeaafdbe0aa1707daca7929b3650ff68304a"
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-codec.ts",
+      "sha256": "61bcfae3262b92c2986026e73e921ace2381326f2e0f80dd799fc18ad68c2def"
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-session.ts",
+      "sha256": "ef1d6ecaa00630575216ef3f085be5ee895bbaad4b11b1e45223091f2d269955"
+    },
+    {
+      "path": "lib/protocols/corsair-codec.ts",
+      "sha256": "8e74ff20bc32ad3dc69512196f0f1f631e171c129023aa590109a019437c1cd3"
+    },
+    {
+      "path": "lib/protocols/corsair-session.ts",
+      "sha256": "c9e33edc1dc3537de8967832f26581b12453a1105a551a68fc17f4db15277682"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "sha256": "ea0ff38e11cfab72d6ea8e5e784a84aa620afc78902c37322addfd53144db5a5"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "sha256": "560a0c24c5caf157a2e7ad2dc9d5fd102e2052bfe0e97ab8fe667889be62db0b"
+    },
+    {
+      "path": "lib/protocols/control-actions.ts",
+      "sha256": "bed8427508c8ecafecc808757077493e65d0d31bb7deafe5ab9d16b2fdd6619a"
+    },
+    {
+      "path": "components/mouse-controls/hardware-controls.tsx",
+      "sha256": "7b22e148cd6a2683e92600e6c2774a98bdb238c0394334761a5faf20e732b758"
+    },
+    {
+      "path": "scripts/driver-coverage.mjs",
+      "sha256": "b95b69f892d978c1bb012108898663c1dd0a1042cf6c82a723472e0af5bf7811"
+    },
+    {
+      "path": "scripts/research/harness-families.mjs",
+      "sha256": "096b20860154c79c3f8ae3a48d7b54c8f6da82c33893af521038378aa46d3ea2"
+    },
+    {
+      "path": "tests/hid-runtime.test.mjs",
+      "sha256": "abbdd6abac5da14b9bf78d84eca97985d5b747e94d4a69177d4eaff87c96d31a"
+    },
+    {
+      "path": "tests/hid-mchose.test.mjs",
+      "sha256": "bba91e3e51b817e1f5ae4b3becbcd6d185ae28c50923540c76cc095372a4995e"
+    },
+    {
+      "path": "tests/hid-pulsar-cmouse.test.mjs",
+      "sha256": "0e65e0dee19ea23995dd9b7206a114a8250f7abbfce36d339ad1708ffd7cecc2"
+    },
+    {
+      "path": "tests/hid-corsair.test.mjs",
+      "sha256": "37a312192d60dad353782129069577c68b7b0a700f8b16acd5703dde7c7d5ab2"
+    },
+    {
+      "path": "tests/catalog-support.test.mjs",
+      "sha256": "86a1a1685cde64628902cba5f14bfb8854ba65412baad8ee3bba2621fba148ce"
+    },
+    {
+      "path": "tests/catalog-grouping.test.mjs",
+      "sha256": "e2d176377e7f488d125cb41b062c47ee797d2f2bed947bd2735ca272bc11df45"
+    },
+    {
+      "path": "tests/catalog-connection.test.mjs",
+      "sha256": "5c3843dc66f666ab07cb200d517b731cd88b4b433d98cf4b12d31a079b9e7f62"
+    },
+    {
+      "path": "tests/research-harness-inventory.test.mjs",
+      "sha256": "5545000bf3d7605b75980f3d13e539d46ac797331e168c7ffdc9463ca78f2aad"
+    },
+    {
+      "path": "tests/hardware-session-ui.test.mjs",
+      "sha256": "d723c3760217c1564ef470100c9071408c2b40adc7c3bd49513d49cb9f0bdb1a"
+    },
+    {
+      "path": "tests/hardware-settings-ui.test.mjs",
+      "sha256": "30c70471f3b2a8916455b8084d68d41bad215ba608af22480b14b9bf4d96d37b"
+    },
+    {
+      "path": "tests/driver-coverage.test.mjs",
+      "sha256": "dec808bb937be42af37690a6b1c944d17196cafeb2a2e00e5883310a5d53fc8f"
+    },
+    {
+      "path": "tests/control-actions.test.mjs",
+      "sha256": "7e283871c6206ce990ee4899b5fa204d852b40242a45e1e77e983317e7a4ddbf"
+    }
+  ]
+}

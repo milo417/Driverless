@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-08",
+  "method": "Static text/AST analysis only. Vendor code was never executed. Source bundles excluded from distributed tree. Spans are zero-based UTF-8 bytes, end exclusive.",
+  "sources": [
+    {
+      "family": "atk",
+      "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js",
+      "byteLength": 16366976,
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "spans": [
+        {
+          "fact": "scalar LOD packet",
+          "startByte": 12207192,
+          "endByteExclusive": 12207711,
+          "sha256": "2708f028df7f3568eb26b4b28ad9c5402d06a1bf95ab9acfbfb3ffb3794683c1"
+        },
+        {
+          "fact": "control row packet",
+          "startByte": 12213012,
+          "endByteExclusive": 12214361,
+          "sha256": "214b3e4ce111cc9f294ffed535ff912ab5545761c191894f48e4dc2c6b0ed63b"
+        },
+        {
+          "fact": "performance row packet",
+          "startByte": 12214361,
+          "endByteExclusive": 12215316,
+          "sha256": "d4bd39782c7607ae011f9084d494764137f03080bb0f94377d735b8ffe073c1b"
+        },
+        {
+          "fact": "coupled sleep method",
+          "startByte": 12260923,
+          "endByteExclusive": 12261121,
+          "sha256": "cb92a7bee1dd84cb899c01be46feac78a14bc6fe77d74dcc37dbfd20e39bacc2"
+        },
+        {
+          "fact": "sensor-dependent UI routing",
+          "startByte": 14740588,
+          "endByteExclusive": 14740757,
+          "sha256": "1b7bfab0aec1a5330098bb850064944eaf5b4f1b62d9aa2856278a68c002eba9"
+        },
+        {
+          "fact": "debounce and sleep option tables",
+          "startByte": 14743208,
+          "endByteExclusive": 14743729,
+          "sha256": "17c00caff5fac5215f00870d14105aee1f944005041163507d3422c134e704b0"
+        },
+        {
+          "fact": "ordinary LOD UI",
+          "startByte": 14818025,
+          "endByteExclusive": 14819890,
+          "sha256": "e3d50959e0ace5dfa41ddc8566d4ed02dc04ab5c70af39d878aa25870d941b87"
+        },
+        {
+          "fact": "Ultra LOD UI",
+          "startByte": 14819890,
+          "endByteExclusive": 14821456,
+          "sha256": "e68ec4c5c9cc1b074e8a12fc824641eaa1758319c739cda877ca4c0c86164562"
+        },
+        {
+          "fact": "noZeroKeyDebounce CID/MID 1,6",
+          "startByte": 12293030,
+          "endByteExclusive": 12293117,
+          "sha256": "91e8fbd0dc7452490c8143cb3894258dfa4a1abb752c03ecde7a6618310e19fb"
+        },
+        {
+          "fact": "noZeroKeyDebounce CID/MID 1,15",
+          "startByte": 12293253,
+          "endByteExclusive": 12293341,
+          "sha256": "f2a98daead118e3bfbeb7773552d80938748f8ba2546c6f823fcf7e635710c50"
+        },
+        {
+          "fact": "noZeroKeyDebounce CID/MID 1,37",
+          "startByte": 12306645,
+          "endByteExclusive": 12306733,
+          "sha256": "6a79cae406a172be6eb66d7012e23a31ffe0adf6d2cb35c1203858de9ca05536"
+        },
+        {
+          "fact": "noZeroKeyDebounce CID/MID 1,38",
+          "startByte": 12306860,
+          "endByteExclusive": 12306948,
+          "sha256": "66d0cf5d75da83a1df1cf72082cb417c95c95ac32bfd46625bcda0b4b0ebcfcd"
+        },
+        {
+          "fact": "noZeroKeyDebounce CID/MID 2,132",
+          "startByte": 12308900,
+          "endByteExclusive": 12308975,
+          "sha256": "a9bcfafe79021628949ba2dd8193b5cc5d84d3426738df133a3c31f26a2240cf"
+        }
+      ]
+    },
+    {
+      "family": "vgn",
+      "url": "https://hub.vgnlab.com/assets/index-LRMymwW9.js",
+      "byteLength": 3115240,
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "spans": [
+        {
+          "fact": "LOD and sleep options",
+          "startByte": 1292485,
+          "endByteExclusive": 1293126,
+          "sha256": "e0a2b07ed71ae3e9f7aff801472d602a27ccdc29ce8578da88b6e42aaaecd38f"
+        },
+        {
+          "fact": "individual scalar setters",
+          "startByte": 1324914,
+          "endByteExclusive": 1325570,
+          "sha256": "7d0db24bde385b06c89b3ee460adb39710def53b6199482a9bf91a30e9dcec15"
+        },
+        {
+          "fact": "identity-specific sensor mapping",
+          "startByte": 1301753,
+          "endByteExclusive": 1302290,
+          "sha256": "e8e183bb525b18b7344108f630b47c75b9188b68bfb485aca87a5f404499e760"
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "reportId": 8,
+    "payloadLength": 16,
+    "readCommand": 8,
+    "writeCommand": 7,
+    "scalarChecksumSum": 85,
+    "controls": [
+      {
+        "name": "liftOffDistance",
+        "address": 10,
+        "length": 2
+      },
+      {
+        "name": "debounce",
+        "address": 169,
+        "length": 2
+      },
+      {
+        "name": "motionSync",
+        "address": 171,
+        "length": 2
+      },
+      {
+        "name": "sleepTimeout",
+        "address": 173,
+        "length": 2,
+        "unitSeconds": 10
+      },
+      {
+        "name": "angleSnapping",
+        "address": 175,
+        "length": 2
+      }
+    ],
+    "atkWrites": {
+      "lod": [
+        10,
+        2
+      ],
+      "functionRow": [
+        169,
+        10
+      ],
+      "sleepSecondRow": [
+        181,
+        6
+      ],
+      "sleepEnableOffset": 0,
+      "sleepTimeOffset": 2,
+      "sleepTimeUnitSeconds": 10
+    },
+    "vgnWrites": "two-byte addressed scalar only"
+  },
+  "limits": {
+    "hardwareVerified": false,
+    "vgnDebounce": "Pinned jm UI [0,1,2,4,8,10,15,20] ms; same exact handshake identity gate as other controls.",
+    "vgnLod": "Only handshake CID 109/118 with explicitly mapped MID values. Unknown identities do not expose LOD.",
+    "sleep": "Only known option values are exposed. ATK requires both timers equal and sensor sleep enabled; unsupported or inconsistent values hide the capability.",
+    "vgnAdvancedControls": "LOD, debounce, MotionSync, angle snapping, sleep and ripple require mapped handshake CID109/118 MID. Unknown identities expose none. Existing DPI/rate unchanged."
+  },
+  "vgnAdditionalControls": {
+    "ripple": {
+      "address": 177,
+      "length": 2,
+      "values": [
+        0,
+        1
+      ],
+      "api": "settingGroups.rippleControl.enabled",
+      "atkEnabled": true
+    },
+    "debounce": {
+      "address": 169,
+      "values": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        10,
+        15,
+        20
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://hub.vgnlab.com/assets/index-LRMymwW9.js",
+        "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+        "bytes": 3115240,
+        "spans": [
+          {
+            "anchor": "async setMsRipple(",
+            "startByte": 1325570,
+            "endByte": 1326270,
+            "sha256": "49a97c90e239a0efd32a13b7d99c10da5a064cd2267e544fdb911222f8ffa389"
+          },
+          {
+            "anchor": "async setMsDebounceTime(",
+            "startByte": 1325035,
+            "endByte": 1325735,
+            "sha256": "756a6ea9caea651c9c95f1718fd3fbae099befc07431a80be9ae291bac14ccd6"
+          },
+          {
+            "anchor": "async setDeviceEepromValue(",
+            "startByte": 1299006,
+            "endByte": 1299706,
+            "sha256": "3f016a2ac12e22b1f4b150d9ef1cd0a199d7c398c015d5c5609d70f16607a3d2"
+          },
+          {
+            "anchor": "serveProvider:\"jm\"",
+            "startByte": 1295628,
+            "endByte": 1296328,
+            "sha256": "c72cd258a57e180aa2e940e19b2470f7bd471570b7413574676023aff4b4fbd4"
+          },
+          {
+            "anchor": "wavyLineState:!0",
+            "startByte": 1296790,
+            "endByte": 1297490,
+            "sha256": "dbe61beb23fa1906998bf9151a127d90c24d2f6ee7d2d29f2ea303d98ce26975"
+          }
+        ]
+      },
+      {
+        "url": "https://hub.vgnlab.com/assets/index-DlPRjJI1.js",
+        "sha256": "7a98107fb9a03672596b9c445b1e19720d37ff80cf245d078e4b074260e1bf1d",
+        "bytes": 63556,
+        "spans": [
+          {
+            "anchor": "let W=",
+            "startByte": 34922,
+            "endByte": 35622,
+            "sha256": "8e03c9b4f34f78eab6509d371960da9771679e073cf16dd19a0eb1873a73f461"
+          },
+          {
+            "anchor": "case\"rippleControlEnable\"",
+            "startByte": 39299,
+            "endByte": 39999,
+            "sha256": "010c5de7ac58c662895d74aefc747cb07f2d2daecfa1b3123910d58f09c665b6"
+          }
+        ]
+      }
+    ]
+  },
+  "atkAdditionalControls": {
+    "reviewDate": "2026-09-09",
+    "source": {
+      "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js",
+      "byteLength": 16366976,
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "spans": [
+        {
+          "fact": "Performance row 181/6: paired-checksum sleep enable, sleep timer, sensor mode.",
+          "startByte": 12214361,
+          "endByteExclusive": 12215338,
+          "sha256": "ba38df2e2d7d23252f65163cecec8b8d6c30dcddc65add9991f8752214d947f6"
+        },
+        {
+          "fact": "Compx performance setter passes complete current configuration to d5t.",
+          "startByte": 12256643,
+          "endByteExclusive": 12256764,
+          "sha256": "d7c9206446e912624025c52988752c9783bcdac803e60623c42c974b3cb9a998"
+        },
+        {
+          "fact": "Independent Compx performance getter reads same row.",
+          "startByte": 12270344,
+          "endByteExclusive": 12270499,
+          "sha256": "00e89e372923ce2c5b51a68a03a7ac1810a7ece61455a02fdec7e5ab3323fac2"
+        },
+        {
+          "fact": "Public mode enumeration 0 Basic, 1 Competitive, 2 Competitive MAX.",
+          "startByte": 11801714,
+          "endByteExclusive": 11801827,
+          "sha256": "dfb3fd02351befd95920446cd899e4e8241ac5cfedb61f0a3996dcabc4edc554"
+        },
+        {
+          "fact": "Performance UI MAX gate: Compx CID1 unconditional, other CIDs require external model firmware table; Basic/Competitive always in Compx options.",
+          "startByte": 14735607,
+          "endByteExclusive": 14736826,
+          "sha256": "0827f9f5bda574082c9565fb3e8e3c9a16218222858de0ed097d6b442ae04bd9"
+        },
+        {
+          "fact": "Performance UI forwards selected enum to Compx setter.",
+          "startByte": 14737733,
+          "endByteExclusive": 14737813,
+          "sha256": "2e644554e717197238681a269a42f61cf70fded27516faf023d7a4b9db47268b"
+        },
+        {
+          "fact": "Ripple setter writes function row with complete current configuration.",
+          "startByte": 12261220,
+          "endByteExclusive": 12261359,
+          "sha256": "cbe171850c801cad69d3d30d7f26f46362a4110a2f49f978a0a0a3dc01804ae0"
+        },
+        {
+          "fact": "GeneralConfig ripple UI and boolean setter dispatch, without ripple-specific model gate.",
+          "startByte": 14796376,
+          "endByteExclusive": 14798137,
+          "sha256": "536125c12ee105075f1b2fe3cfa944329a10c280cb0108961996f34ed6fb5239"
+        }
+      ]
+    },
+    "sensorMode": {
+      "groupId": "sensorMode",
+      "field": "mode",
+      "address": 185,
+      "writeAddress": 181,
+      "writeBytes": 6,
+      "values": {
+        "0": "Basic",
+        "1": "Competitive",
+        "2": "Competitive MAX"
+      },
+      "admission": "Existing admitted Compx ATK identities only. CID1 options 0/1/2; all other CIDs 0/1. Current codes outside those options hide the group and remain preserved. External firmware upgrade tables are not inferred.",
+      "preserves": "Both current sleep scalars including uninterpreted checksum-valid values."
+    },
+    "rippleControl": {
+      "groupId": "rippleControl",
+      "field": "enabled",
+      "address": 177,
+      "writeAddress": 169,
+      "writeBytes": 10,
+      "values": [
+        0,
+        1
+      ],
+      "admission": "Existing admitted Compx ATK identities; strict known current boolean.",
+      "preserves": "Other four function scalars and all other snapshot bytes."
+    },
+    "hardwareVerified": false,
+    "newUsbCandidates": 0,
+    "method": "Vendor JavaScript inspected as text only; never executed; no physical HID."
+  }
+}

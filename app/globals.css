@@ -1,4 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+@source "../lib";
+@source "../hooks";
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
 @font-face { font-family:"Geist Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); }
@@ -74,6 +78,10 @@ h1,h2,h3 {font-weight:600;letter-spacing:normal}
 .connection-status>span {height:6px;width:6px;border-radius:50%;background:#9da29a}
 .connection-status.connected {color:#5e7e3b}
 .connection-status.connected>span {background:#78a549}
+.connection-status.unsupported {color:#805614}
+.connection-status.unsupported>span {background:#b9822c}
+.connection-status.failed {color:#a23830}
+.connection-status.failed>span {background:#c55047}
 .device-session__identity {margin-top:8px;color:var(--muted-foreground);font-size:12px}
 .device-session__identity code {margin-left:6px}
 .device-session__description {max-width:760px;margin-top:8px;color:var(--muted-foreground);font-size:14px;line-height:1.8}
@@ -142,3 +150,25 @@ h1,h2,h3 {font-weight:600;letter-spacing:normal}
  .workspace {padding:24px 20px}.workspace-heading h2 {font-size:22px}.device-workspace--quiet {margin-top:8px}.device-welcome {grid-template-columns:minmax(0,1fr);gap:24px}.device-welcome__copy h2,.device-session>h2 {font-size:24px}.device-welcome__copy>p {max-width:350px}.device-welcome__image {height:270px}.device-welcome__image img {height:240px}.device-welcome__help {margin-top:0;flex-wrap:wrap}.device-session__actions {gap:16px}.device-technical__facts {grid-template-columns:1fr}.device-notice {flex-wrap:wrap}.device-notice>span {min-width:200px}.form-grid {grid-template-columns:1fr}.report-dialog {padding:20px;max-height:calc(100dvh - 32px)}
 }
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+:root { --page-content: 1120px; --page-gutter: 32px; }
+.workspace { width: min(var(--page-content), calc(100% - 2 * var(--page-gutter))); max-width: none; padding: 32px 0 48px; }
+.device-workspace--quiet, .device-workspace--configured { max-width: none; margin-top: 0; }
+.device-welcome { align-items: start; gap: 24px 32px; }
+.device-welcome__copy h2, .device-session-header h2 { font-size: 24px; line-height: 1.45; margin: 0; }
+.device-session-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.device-session__status { margin: 0; }
+@media (max-width:700px) {
+  :root { --page-gutter: 20px; }
+  .workspace { padding: 24px 0 40px; }
+  .device-workspace--quiet { margin-top: 0; }
+  .device-session-header { flex-wrap: wrap; gap: 8px; }
+  .device-welcome__copy h2, .device-session-header h2 { font-size: 22px; }
+}
+/* Advanced recording tools stay within the device's technical disclosure. */
+.protocol-capture {margin-top:24px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;line-height:1.7}
+.protocol-capture summary {cursor:pointer;font-weight:500}
+.protocol-capture p,.protocol-capture label {display:block;margin:12px 0}
+.protocol-capture input:not([type=checkbox]) {display:block;max-width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:5px;margin-top:5px}
+.protocol-capture pre {max-height:320px;overflow:auto;font-size:11px;background:var(--muted);padding:12px}
+.protocol-capture code {overflow-wrap:anywhere}

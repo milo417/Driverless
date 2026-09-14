@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<device>
+		<mouse name="speedlink VELOX" device_type="101" device_attr="mouse">
+			<mode value="0" desc="USB" vid="A8A4" pid="2255" hid_interface="VID_A8A4&PID_2255&MI_02"/>
+			<mode value="1" desc="2.4G TYPE-A" vid="A8A5" pid="2255" hid_interface="VID_A8A5&PID_2255&MI_02"/>
+		</mouse>
+	</device>
+	<software caption="speedlink VELOX Software" version="1.2.5">
+		<website url=""/>
+		<store url=""/>
+		<upgrade url=""/>
+		<copyright info=""/>
+	</software>
+</config>

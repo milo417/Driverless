@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "brand": "Zowie",
+    "entry": [],
+    "official": [
+      "https://zowie.benq.com/en-us/support/faq-search.html",
+      "https://zowie.benq.com/en-ca/support/products/mouse/fk2-b-blue.html"
+    ],
+    "hosts": [],
+    "outcome": "Official pages describe bottom-button settings and OS HID driver; no configuration software acquired. This is not proof of absence for every model."
+  },
+  "files": [
+    {
+      "url": "https://zowie.benq.com/en-us/support/faq-search.html",
+      "parentUrl": null,
+      "depth": 0,
+      "kind": "official-source-page",
+      "fetchedAt": "2026-09-08T05:18:32.288358+00:00",
+      "status": 200,
+      "finalUrl": "https://zowie.benq.com/en-us/support/faq-search.html",
+      "contentType": "text/html; charset=UTF-8",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/zowie/e14ec6312513-faq-search.html",
+      "bytes": 235600,
+      "sha256": "64f3635ffbb09640a1d2c176d5d7932af57b34ff862e0ef68d4e1431d1306291",
+      "result": "downloaded"
+    },
+    {
+      "url": "https://zowie.benq.com/en-ca/support/products/mouse/fk2-b-blue.html",
+      "parentUrl": null,
+      "depth": 0,
+      "kind": "official-source-page",
+      "fetchedAt": "2026-09-08T05:18:32.288495+00:00",
+      "status": 200,
+      "finalUrl": "https://zowie.benq.com/en-ca/support/products/mouse/fk2-b-blue/faq.html",
+      "contentType": "text/html; charset=UTF-8",
+      "localPath": ".mouselab-local/protocol-extraction-20260908/sources/zowie/3ba86d0dd9b0-fk2-b-blue.html",
+      "bytes": 218574,
+      "sha256": "a995cb4377ed89b619698767b27e21d0c792f96519982112169c908913698c42",
+      "result": "downloaded"
+    }
+  ],
+  "deferred": [],
+  "execution": "static-download-only",
+  "hardwareVerified": false
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-09-10",
+  "method": "Static byte/text inspection of official pinned bundles; vendor code was not executed. Byte spans are UTF-8, zero-based, end-exclusive.",
+  "hardwareVerified": false,
+  "sources": [
+    {
+      "brand": "atk",
+      "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js",
+      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
+      "byteLength": 16366976,
+      "spans": [
+        {
+          "startByte": 12187200,
+          "endByteExclusive": 12191381,
+          "sha256": "f7a71760b419b321a0e1915534d77457ae5cb64d26c4817533d43db751a5795f",
+          "fact": "Button, shortcut and macro addresses; button classes; event tag/state enums."
+        },
+        {
+          "startByte": 12198000,
+          "endByteExclusive": 12200600,
+          "sha256": "ff578411e54e446e1a8adf41b8271f59c1ed6e66ab9c89da8de0759d1210da3c",
+          "fact": "Five-byte event fields: status/type, low and high value bytes, BE16 delay."
+        },
+        {
+          "startByte": 12215500,
+          "endByteExclusive": 12216900,
+          "sha256": "1b07501121d0c7070aae11176216e875f975cecd563f38a708ad6819e2b2dcbb",
+          "fact": "Button records use three fields plus additive checksum; bounded EEPROM writes."
+        },
+        {
+          "startByte": 12250049,
+          "endByteExclusive": 12250780,
+          "sha256": "831de741e045dc77695f2530112c14bc5e2da6e254f29894cb3325f2d73bf22d",
+          "fact": "Six physical button records and default values; macro mode table."
+        },
+        {
+          "startByte": 12253200,
+          "endByteExclusive": 12254800,
+          "sha256": "32a924eb8a6ada25aa4c771d3a6402cae311e6f26f23f84d0ec9340bc2e6ee4a",
+          "fact": "Button mutation and shortcut count / three-byte event / checksum serializer."
+        },
+        {
+          "startByte": 12261400,
+          "endByteExclusive": 12265030,
+          "sha256": "3d33c7399909017d058697d6be3d92e0342879cdc22d0178f767f3e98d5ee037",
+          "fact": "Twelve macro slots, count at +31, 70-event read limit, native event serializer and checksum."
+        },
+        {
+          "startByte": 11874560,
+          "endByteExclusive": 11874700,
+          "sha256": "7db6723fc6135f3681a7045c37669ee3c1501949158e2413551b1bb27c84fec9",
+          "fact": "Admitted sensors have no per-sensor delay override; macro writer uses at least 1 ms."
+        }
+      ]
+    },
+    {
+      "brand": "vgn",
+      "url": "https://hub.vgnlab.com/assets/index-LRMymwW9.js",
+      "sha256": "482cbdbd6066d752b009547d0c29a7bdcc12740073f82a9c63cc20c28be2ff2d",
+      "byteLength": 3115240,
+      "spans": [
+        {
+          "startByte": 1290726,
+          "endByteExclusive": 1292190,
+          "sha256": "dc91fb9efa13eb1d9e8d722e91814a6b709a71c5194a80e2335811be35646cdc",
+          "fact": "EEPROM addresses and button class enumeration."
+        },
+        {
+          "startByte": 1296500,
+          "endByteExclusive": 1296800,
+          "sha256": "5f4f005ee13f622d46b161931e879f67ba352aa082922655ad3d6b1e730afff9",
+          "fact": "JM controller has six physical button slots."
+        },
+        {
+          "startByte": 1310600,
+          "endByteExclusive": 1313500,
+          "sha256": "e962aca16c1a03b866bc47e664b11349bac26b38759f7d80fd1c8f37e9d867cf",
+          "fact": "Per-button shortcut/macro reads and embedded delay decoding."
+        },
+        {
+          "startByte": 1326541,
+          "endByteExclusive": 1330220,
+          "sha256": "f69283123dddaeaf43d3cbe3b9de9e0856144292c0595734eb3e7d1b889e0c8f",
+          "fact": "Button, shortcut, macro writes and per-slot restore; mouse mask conversion."
+        }
+      ]
+    },
+    {
+      "brand": "vgn-ui",
+      "url": "https://hub.vgnlab.com/assets/index-DlPRjJI1.js",
+      "sha256": "7a98107fb9a03672596b9c445b1e19720d37ff80cf245d078e4b074260e1bf1d",
+      "byteLength": 63556,
+      "spans": [
+        {
+          "startByte": 9750,
+          "endByteExclusive": 10250,
+          "sha256": "5a83f8c8abe2eaf495a164cd42f4a995d113880489ec976dba50b8e2c0a79569",
+          "fact": "JM bindings encode current physical button index in parameter high byte; low byte 254 hold, 253 toggle, 255 stop-on-other-button, or explicit loop count."
+        }
+      ]
+    }
+  ],
+  "implementation": {
+    "physicalButtons": 6,
+    "buttonRecord": {
+      "base": 96,
+      "stride": 4,
+      "fields": [
+        "type",
+        "parameterHighOrIndex",
+        "parameterLowOrMode",
+        "sum55Checksum"
+      ]
+    },
+    "keyboardShortcut": {
+      "base": 256,
+      "stride": 32,
+      "maxNativeEvents": 6,
+      "eventBytes": 3,
+      "supportedModifiers": "At most two of the eight individually encoded modifier bits plus one keyboard usage; release order reverses press order."
+    },
+    "macro": {
+      "base": 768,
+      "stride": 384,
+      "atkSlots": 12,
+      "vgnSlots": 6,
+      "countOffset": 31,
+      "eventOffset": 32,
+      "maxNativeEvents": 70,
+      "eventBytes": 5,
+      "valueEndian": "little",
+      "delayEndian": "big",
+      "checksum": "count + event bytes + final checksum == 0x55 modulo 256",
+      "uiTiming": "Each action includes an explicit following delay; capacity is the exact native record count times five. ATK wheel uses a signed wheel record followed by its zero record, with matching delay. VGN wheel is not advertised without matching decoder/recorder evidence.",
+      "repeatRange": [
+        1,
+        249
+      ],
+      "bindings": "ATK may select any read slot; VGN button N can bind only macro slot N."
+    },
+    "writeVerification": "Capture displayed snapshot; independently read all admitted button, shortcut and active macro contents twice. Recheck identity, profile and expected snapshot before each changed chunk, verify chunk readback, and compare final snapshot. Disable known affected bindings before multi-chunk edits; restore them only after exact macro readback. Deletion leaves them disabled.",
+    "limits": [
+      "Unknown current actions, shortcut sequences, macro tags, checksums or bindings are preserved and withheld from the edit path.",
+      "Source stop-on-any-button macro mode 255 is not mapped onto the shared three-mode editor.",
+      "A failed multi-chunk edit may leave disabled bindings or partial storage; the session closes and drafts remain in the UI.",
+      "No physical device writes were performed during development."
+    ]
+  }
+}

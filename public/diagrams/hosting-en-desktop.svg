@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="144" viewBox="0.00 0.00 750.00 150.00" role="img" aria-labelledby="hosting-en-desktop-title hosting-en-desktop-desc" preserveAspectRatio="xMidYMid meet">
+<title id="hosting-en-desktop-title">Website and data hosting</title><desc id="hosting-en-desktop-desc">The browser requests pages and same-origin APIs from a Cloudflare Worker. The Worker forwards API requests over an authenticated private connection to the Node.js API on a VPS, which accesses PostgreSQL. Double arrows show requests and responses. Hardware communication stays between the browser and the USB device.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 133.98)">
+<title>Website and data hosting</title>
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-133.98 734.04,-133.98 734.04,15.84 -15.84,15.84" />
+
+<g id="node1" class="node">
+<title>browser</title>
+<path fill="white" stroke="#dadddb" d="M128.4,-118.14C128.4,-118.14 12,-118.14 12,-118.14 6,-118.14 0,-112.14 0,-106.14 0,-106.14 0,-61.74 0,-61.74 0,-55.74 6,-49.74 12,-49.74 12,-49.74 128.4,-49.74 128.4,-49.74 134.4,-49.74 140.4,-55.74 140.4,-61.74 140.4,-61.74 140.4,-106.14 140.4,-106.14 140.4,-112.14 134.4,-118.14 128.4,-118.14" />
+<text xml:space="preserve" text-anchor="middle" x="70.2" y="-77.34" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#303433">Your browser</text>
+</g>
+
+<g id="node2" class="node">
+<title>worker</title>
+<path fill="white" stroke="#dadddb" d="M351.6,-118.14C351.6,-118.14 192,-118.14 192,-118.14 186,-118.14 180,-112.14 180,-106.14 180,-106.14 180,-61.74 180,-61.74 180,-55.74 186,-49.74 192,-49.74 192,-49.74 351.6,-49.74 351.6,-49.74 357.6,-49.74 363.6,-55.74 363.6,-61.74 363.6,-61.74 363.6,-106.14 363.6,-106.14 363.6,-112.14 357.6,-118.14 351.6,-118.14" />
+<text xml:space="preserve" text-anchor="middle" x="271.8" y="-87.84" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#303433">Cloudflare Worker</text>
+<text xml:space="preserve" text-anchor="middle" x="271.8" y="-66.84" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#303433">Pages + API proxy</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>browser-&gt;worker</title>
+<path fill="none" stroke="#8a8c8d" d="M148.47,-83.94C156.15,-83.94 164.01,-83.94 171.87,-83.94" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="148.72,-81.67 142.22,-83.94 148.72,-86.22 148.72,-81.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="171.7,-86.22 178.2,-83.94 171.7,-81.67 171.7,-86.22" />
+</g>
+
+<g id="node3" class="node">
+<title>api</title>
+<path fill="white" stroke="#dadddb" d="M528,-118.14C528,-118.14 418.8,-118.14 418.8,-118.14 412.8,-118.14 406.8,-112.14 406.8,-106.14 406.8,-106.14 406.8,-61.74 406.8,-61.74 406.8,-55.74 412.8,-49.74 418.8,-49.74 418.8,-49.74 528,-49.74 528,-49.74 534,-49.74 540,-55.74 540,-61.74 540,-61.74 540,-106.14 540,-106.14 540,-112.14 534,-118.14 528,-118.14" />
+<text xml:space="preserve" text-anchor="middle" x="473.4" y="-87.84" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#303433">VPS</text>
+<text xml:space="preserve" text-anchor="middle" x="473.4" y="-66.84" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#303433">Node.js API</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>worker-&gt;api</title>
+<path fill="none" stroke="#8a8c8d" d="M371.77,-83.94C380.79,-83.94 389.81,-83.94 398.56,-83.94" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="372.06,-81.67 365.56,-83.94 372.06,-86.22 372.06,-81.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="398.49,-86.22 404.99,-83.94 398.49,-81.67 398.49,-86.22" />
+</g>
+
+<g id="node4" class="node">
+<title>postgres</title>
+<path fill="white" stroke="#dadddb" d="M706.2,-118.14C706.2,-118.14 586.2,-118.14 586.2,-118.14 580.2,-118.14 574.2,-112.14 574.2,-106.14 574.2,-106.14 574.2,-61.74 574.2,-61.74 574.2,-55.74 580.2,-49.74 586.2,-49.74 586.2,-49.74 706.2,-49.74 706.2,-49.74 712.2,-49.74 718.2,-55.74 718.2,-61.74 718.2,-61.74 718.2,-106.14 718.2,-106.14 718.2,-112.14 712.2,-118.14 706.2,-118.14" />
+<text xml:space="preserve" text-anchor="middle" x="646.2" y="-77.34" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#303433">PostgreSQL</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>api-&gt;postgres</title>
+<path fill="none" stroke="#8a8c8d" d="M548.02,-83.94C554.04,-83.94 560.14,-83.94 566.2,-83.94" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="548.22,-81.67 541.72,-83.94 548.22,-86.22 548.22,-81.67" />
+<polygon fill="#8a8c8d" stroke="#8a8c8d" points="565.82,-86.22 572.32,-83.94 565.82,-81.67 565.82,-86.22" />
+</g>
+
+<g id="node5" class="node">
+<title>private</title>
+<path fill="white" stroke="none" d="M494.6,-21C494.6,-21 250.6,-21 250.6,-21 247.1,-21 243.6,-17.5 243.6,-14 243.6,-14 243.6,-7 243.6,-7 243.6,-3.5 247.1,0 250.6,0 250.6,0 494.6,0 494.6,0 498.1,0 501.6,-3.5 501.6,-7 501.6,-7 501.6,-14 501.6,-14 501.6,-17.5 498.1,-21 494.6,-21" />
+<text xml:space="preserve" text-anchor="middle" x="372.6" y="-3.9" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#606563">Authenticated private connection</text>
+</g>
+</g>
+</svg>

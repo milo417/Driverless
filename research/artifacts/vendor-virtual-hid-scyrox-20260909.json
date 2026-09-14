@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-09-09T23:07:30.635052+00:00",
+  "vendorUrl": "https://www.scyrox.net/",
+  "scope": "Actual official Scyrox S-center UI running in Ego Lite Chromium with an injected virtual WebHID device. Official outbound SET commands are captured independently of Driverless encoders; all device identity and GET responses are modeled. No native Windows execution or physical HID verification.",
+  "hardwareVerified": false,
+  "device": {
+    "vid": 13652,
+    "pid": 62966,
+    "cid": 62,
+    "mid": 1,
+    "transport": 3
+  },
+  "vendorSource": {
+    "url": "https://www.scyrox.net/assets/index-DUfu8aky.js",
+    "localPath": ".mouselab-local/eloshapes-other-brands-20260909/scyrox-app.js",
+    "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f"
+  },
+  "fixture": {
+    "path": "output/browser/native-batch-20260909/scyrox-virtual-hid.js",
+    "sha256": "6c484e89ad212addf4cb45e09bd79ec8222431aa2e29e7acf127ad3bb51a0b0d"
+  },
+  "initial": {
+    "dpiX": 800,
+    "dpiY": 1000,
+    "pollingHz": 1000,
+    "settingsWrites": 0,
+    "configHex": "015403520154dead00550154070700470f1300331f1f00170f0f00370f0f00370f0f00370f0f00370f0f0037ff000056ff000056ff000056ff000056ff000056ff000056ff000056ff0000560055005500550055000000000000000000000000010001530100025201000351010004500100054f0100064e0100074d0100084c0000000000000000000000000000000000000000000000000000000000000000005500000000000000084d0154064f0055005500550154064f0055000000550055000000000000000000000000000000000000000000000000000000000000000000550000000000000000000000000000000000000000000000000000000000"
+  },
+  "actions": [
+    {
+      "name": "Set DPI 1200",
+      "writes": [
+        [
+          7,
+          0,
+          0,
+          16,
+          4,
+          23,
+          23,
+          0,
+          39,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          221
+        ]
+      ]
+    },
+    {
+      "name": "Set polling 500 Hz",
+      "writes": [
+        [
+          7,
+          0,
+          0,
+          0,
+          2,
+          2,
+          83,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          239
+        ]
+      ]
+    },
+    {
+      "name": "Set LOD 2mm",
+      "writes": [
+        [
+          7,
+          0,
+          0,
+          10,
+          2,
+          2,
+          83,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          229
+        ]
+      ]
+    },
+    {
+      "name": "Set debounce 6ms",
+      "writes": [
+        [
+          7,
+          0,
+          0,
+          169,
+          2,
+          6,
+          79,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          70
+        ]
+      ]
+    },
+    {
+      "name": "Set sleep 5 minutes",
+      "writes": [
+        [
+          7,
+          0,
+          0,
+          173,
+          2,
+          30,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          66
+        ],
+        [
+          7,
+          0,
+          0,
+          183,
+          2,
+          30,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56
+        ]
+      ]
+    },
+    {
+      "name": "Enable angle snapping",
+      "writes": [
+        [
+          7,
+          0,
+          0,
+          175,
+          2,
+          1,
+          84,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          64
+        ]
+      ]
+    }
+  ],
+  "final": {
+    "dpi": 1200,
+    "pollingHz": 500,
+    "lod": 2,
+    "debounce": 6,
+    "sleepMinutes": 5,
+    "angleSnapping": true,
+    "configHex": "025303520154dead0055025307070047171700271f1f00170f0f00370f0f00370f0f00370f0f00370f0f0037ff000056ff000056ff000056ff000056ff000056ff000056ff000056ff0000560055005500550055000000000000000000000000010001530100025201000351010004500100054f0100064e0100074d0100084c0000000000000000000000000000000000000000000000000000000000000000005500000000000000064f01541e3701540055005501541e370055000000550055000000000000000000000000000000000000000000000000000000000000000000550000000000000000000000000000000000000000000000000000000000",
+    "errors": []
+  },
+  "captureFiles": [
+    "output/browser/native-batch-20260909/scyrox-official-initial.json",
+    "output/browser/native-batch-20260909/scyrox-official-final.json"
+  ],
+  "screenshot": "output/browser/native-batch-20260909/scyrox-official-controls.png",
+  "independentOracleValidation": {
+    "actualOfficialUiExecuted": true,
+    "rawCapture": "output/browser/native-batch-20260909/scyrox-independent-final.json",
+    "sha256": "1d7e2ff79a839b282b982167de848ad0e9a13c904e6b5dcbcd488c588bf1d266",
+    "oracleModule": "scripts/research/virtual-hid/scyrox-device.mjs",
+    "oracleSha256": "683b846327e5fc841676b11e4be1669990361589ea8bebc8cf0b0f31bd079cb0",
+    "sourceImportsDriverlessCode": false,
+    "officialVendorSource": {
+      "url": "https://www.scyrox.net/assets/index-DUfu8aky.js",
+      "bytes": 753055,
+      "sha256": "d560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f"
+    },
+    "sameInitialConfig": true,
+    "sameSevenSetFrames": true,
+    "sameFinalConfig": true,
+    "noClientErrors": true,
+    "screenshot": "output/browser/native-batch-20260909/scyrox-independent-official.png",
+    "hardwareVerified": false,
+    "browserHook": "public/research/scyrox-virtual-hid.js",
+    "browserHookSha256": "ac7ab1c020a4c27e29ac1e13457d7586164aab52e515a784d36a6b53d9530d94",
+    "initialCapture": "output/browser/native-batch-20260909/scyrox-independent-initial.json",
+    "initialSha256": "8242891a0724d3879b49dcf904f5055f8ea24d5ced4cd39e7ee6c8dcf5ea48b9"
+  }
+}

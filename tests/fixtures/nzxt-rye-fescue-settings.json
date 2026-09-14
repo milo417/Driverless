@@ -1,0 +1,31 @@
+{
+  "source": {
+    "bundle": ".mouselab-local/brand-acquisition-20260912/nzxt/asar-static/421.bundle.js",
+    "bundleSha256": "a0f2d0879e5afff427ea461b8f08589eec6b1696b98e0adf1c0ae302940dbfa1",
+    "defaultProfileByteRange": [988880, 989600],
+    "emitterByteOffset": 2610565,
+    "nativeSha256": "d5089dc32f62cce126cf0b82b4bd47a6c0459995fe08023bc498a53d580f4765",
+    "nativeCpiConversionVa": "0x180965640",
+    "sourceLabel": "crates\\protocols\\devex-keeb-mouse-protocol\\src\\revision\\rye_fescue.rs:184:49",
+    "derivation": "Independent handwritten Rye/Fescue vector: five big-endian canonical words, CPI = (word + 1) * 50. The default values are from this family's own saved CAM profile. No captured HID bytes and no MouseV1 vector is reused."
+  },
+  "packedCpi": [0, 7, 0, 15, 0, 31, 0, 63, 0, 127],
+  "expectedCpi": [400, 800, 1600, 3200, 6400],
+  "boundaryPackedCpi": [0, 0, 0, 1, 0, 255, 1, 0, 2, 7],
+  "boundaryExpectedCpi": [50, 100, 12800, 12850, 26000],
+  "snapshot": {
+    "kind": 1,
+    "pollingRate": "Hz1000",
+    "liftOffDistance": "Mm1",
+    "activeCpiIndices": 5,
+    "initialCpiIndex": 2,
+    "cpiIndices": [400, 800, 1600, 3200, 6400]
+  },
+  "expectedSnapshot": {
+    "family": "RyeFescueSettings",
+    "activeCpiCount": 5,
+    "initialCpiIndex": 2,
+    "pollingRateHz": 1000,
+    "liftOffDistanceMm": 1
+  }
+}

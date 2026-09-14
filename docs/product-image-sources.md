@@ -40,3 +40,57 @@ Showing a product image is not a compatibility claim. Live connection state, ver
 Suggested compact public attribution:
 
 > Product images: Logitech G, Razer, Endgame Gear. All trademarks belong to their respective owners. Independent project; no affiliation.
+
+## EloShapes additions — 2026-09-07
+
+Six additional transparent PNGs were downloaded unchanged from the public image storage used by [EloShapes Browse](https://www.eloshapes.com/mouse/browse). Model attribution follows the product listing, which may share an image across hardware revisions. These images illustrate the listed models and do not establish device support.
+
+### Pulsar X2 v3
+
+- Local asset: `/images/devices/pulsar-x2-v3.png`
+- [EloShapes product listing](https://www.eloshapes.com/mouse/compare?p=pulsar-x2-v3)
+- [Original PNG](https://qyjffrmfirkwcwempawu.supabase.co/storage/v1/object/public/images/products/pulsar-x2.png)
+- Dimensions: 800 × 800; 126,338 bytes.
+- SHA-256: `6c2637fbb6c967c95868114b9a7db375777d219237aa6bb414ca8bde84ce48d3`
+
+### WLMOUSE Beast X
+
+- Local asset: `/images/devices/wlmouse-beast-x.png`
+- [EloShapes product listing](https://www.eloshapes.com/mouse/compare?p=wlmouse-beast-x)
+- [Original PNG](https://qyjffrmfirkwcwempawu.supabase.co/storage/v1/object/public/images/products/wlmouse-beast-x.png)
+- Dimensions: 800 × 800; 125,751 bytes.
+- SHA-256: `599e220d11f32ec2049e590ad2f1f1d781e616c11cfe564fd087a848c2929f37`
+
+### Endgame Gear XM2w 4k
+
+- Local asset: `/images/devices/endgame-gear-xm2w-4k.png`
+- [EloShapes product listing](https://www.eloshapes.com/mouse/compare?p=endgame-gear-xm2w-4k)
+- [Original PNG](https://qyjffrmfirkwcwempawu.supabase.co/storage/v1/object/public/images/products/endgame-gear-xm2-wireless.png)
+- Dimensions: 800 × 800; 68,943 bytes.
+- SHA-256: `c6d0527e0cbbf78d61784fd85cce4a77d80dc0b0906fd3e2c3c6e37120e07456`
+
+### Pulsar X2H
+
+- Local asset: `/images/devices/pulsar-x2h.png`
+- [EloShapes product listing](https://www.eloshapes.com/mouse/compare?p=pulsar-x2h)
+- [Original PNG](https://qyjffrmfirkwcwempawu.supabase.co/storage/v1/object/public/images/products/pulsar-x2h.png)
+- Dimensions: 800 × 800; 78,619 bytes.
+- SHA-256: `4c3fa124ae59fc176ebb636f1fed11f2c2127a4d5df9ec2712ec5484512fd268`
+
+### WLMOUSE Sword X
+
+- Local asset: `/images/devices/wlmouse-sword-x.png`
+- [EloShapes product listing](https://www.eloshapes.com/mouse/compare?p=wlmouse-sword-x)
+- [Original PNG](https://qyjffrmfirkwcwempawu.supabase.co/storage/v1/object/public/images/products/wlmouse-sword-x.png)
+- Dimensions: 800 × 800; 244,475 bytes.
+- SHA-256: `d50e48ebfdc65203be0b17ca0ed4743748644d9600d45d1f5b0a2bc9eab60592`
+
+### Endgame Gear OP1w 4k
+
+- Local asset: `/images/devices/endgame-gear-op1w-4k.png`
+- [EloShapes product listing](https://www.eloshapes.com/mouse/compare?p=endgame-gear-op1w-4k)
+- [Original PNG](https://qyjffrmfirkwcwempawu.supabase.co/storage/v1/object/public/images/products/endgame-gear-op1-wireless.png)
+- Dimensions: 800 × 800; 71,778 bytes.
+- SHA-256: `6415d55422dd53c7708f9fca7f14ac0c7ab8fe05c17622686c9509e2996192e1`
+
+Product imagery and trademarks belong to Pulsar, WLMOUSE, Endgame Gear and their respective owners. No open-content license or endorsement is implied.

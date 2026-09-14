@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-09-09T06:37:29.093395+00:00",
+  "reviewerAttribution": {
+    "agent": "Codex independent static source review",
+    "fableProduced": false
+  },
+  "scope": "Finalmouse TMR family, wire format, conversion, and UI gates; static official XPanel text only, with no vendor execution or HID.",
+  "findings": {
+    "tmrPredicate": "ZBMmZATE r is exported as i; true only for slx_dongle or slx_mouse. Do-R1UTi imports i as _t and gates pollMouse click/actuation/MSP reads on _t(K.get()).",
+    "pidMapping": {
+      "vendor": "361d",
+      "slx_dongle": [
+        "0300",
+        "0301"
+      ],
+      "slx_mouse": [
+        "0310",
+        "0311"
+      ],
+      "ulx_dongle": [
+        "0100"
+      ]
+    },
+    "route": "/tmr-ds has family slx; layout gate reports no-device for null and wrong-family for ULX. SLX filters use usagePage FF00. No firmware-version minimum occurs in this route or TMR component.",
+    "uiInput": "Per-side mechanical/analog selects use 0/1. Actuation is editable only in analog mode, with range .01.. .4 mm and step .01. Shared conversion is piecewise and MSP-dependent; it is not raw mm*1000.",
+    "unknowns": "Official UI defaults unknown mode to analog; waits at most 2s for MSP then assumes 700um and defaults actuation to .3. These are UI fallback behavior, not hardware evidence. Analog mode may fail if that side is not calibrated. Do not adopt these defaults to authorize Driverless writes.",
+    "fableCorrection": "model-specific.md table assigned click/TMR SRC to ULX and ABS to SLX. That table row is reversed; preserve original Fable text and attach this correction."
+  },
+  "sources": [
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ZBMmZATE.js",
+      "sha256": "e1f84f6a019215e037628b13786cf64a4b28e7bab390bedd9aade5cb5b23977e",
+      "bytes": 1989,
+      "spans": [
+        {
+          "anchor": "const B=13853",
+          "startByte": 34,
+          "endByte": 684,
+          "spanSha256": "0daf117e5955af8fa0845fa37611abf1984f3de9014ae9403983f863e033fe6c",
+          "text": "const B=13853,P=256,H=258,g=768,v=769,m=784,x=785,X=512,h=514,y=65280,p=3,W=4;var R=(s=>(s.ULX_DONGLE=\"ulx_dongle\",s.SLX_DONGLE=\"slx_dongle\",s.SLX_MOUSE=\"slx_mouse\",s))(R||{});function r(s){return s===\"slx_dongle\"||s===\"slx_mouse\"}function K(s){return s===null||r(s)}function b(s){return s===\"ulx_dongle\"||s===\"slx_dongle\"}var i=(s=>(s[s.OK=0]=\"OK\",s[s.ERR_UNLOCK=1]=\"ERR_UNLOCK\",s[s.ERR_LENGTH=2]=\"ERR_LENGTH\",s[s.ERR_STORAGE=3]=\"ERR_STORAGE\",s))(i||{});const k={DONGLE_RF_LATEST:\"8.0.3\",DONGLE_USB_LATEST:\"8.0.3\",DONGLE_RF_BETA_LATEST:\"8.0.4\",DONGLE_USB_BETA_LATEST:\"8.0.4\",MOUSE_LATEST:\"8.0.3\",MOUSE_BETA_LATEST:\"8.0.4\"},O={OFF:0,UP:1,DOWN:2,BOTH:"
+        },
+        {
+          "anchor": "function r(s){",
+          "startByte": 210,
+          "endByte": 860,
+          "spanSha256": "255bf5350f5fd39059affefca4e96d75fae9a2bb299a9844395e797643be0e00",
+          "text": "function r(s){return s===\"slx_dongle\"||s===\"slx_mouse\"}function K(s){return s===null||r(s)}function b(s){return s===\"ulx_dongle\"||s===\"slx_dongle\"}var i=(s=>(s[s.OK=0]=\"OK\",s[s.ERR_UNLOCK=1]=\"ERR_UNLOCK\",s[s.ERR_LENGTH=2]=\"ERR_LENGTH\",s[s.ERR_STORAGE=3]=\"ERR_STORAGE\",s))(i||{});const k={DONGLE_RF_LATEST:\"8.0.3\",DONGLE_USB_LATEST:\"8.0.3\",DONGLE_RF_BETA_LATEST:\"8.0.4\",DONGLE_USB_BETA_LATEST:\"8.0.4\",MOUSE_LATEST:\"8.0.3\",MOUSE_BETA_LATEST:\"8.0.4\"},O={OFF:0,UP:1,DOWN:2,BOTH:3},Y={[O.OFF]:\"OFF\",[O.UP]:\"SCROLL UP\",[O.DOWN]:\"SCROLL DOWN\",[O.BOTH]:\"BOTH\"},_={OFF:0,BATTERY:1,CUSTOM:2,TMR_DS:4},L={[_.OFF]:\"Off\",[_.BATTERY]:\"Battery Level\",[_.CUSTOM]:\"Cu"
+        },
+        {
+          "anchor": "r as i",
+          "startByte": 1859,
+          "endByte": 1989,
+          "spanSha256": "16e70752e5c00ea9f4215baf6d2c9ae246bedd40f8c3e02f0aa1860408438f81",
+          "text": "r as i,Q as j,b as k,C as l,z as m,es as n,ss as o,N as p,A as q,K as r,q as s,u as t,M as u,w as v,_ as w,f as x,I as y,V as z};\n"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/B8wiu7R1.js",
+      "sha256": "069164397e5bd4f7a75c071be389273968250f0a446ef2be64ecb83647f81664",
+      "bytes": 6313,
+      "spans": [
+        {
+          "anchor": "import{H as S",
+          "startByte": 0,
+          "endByte": 650,
+          "spanSha256": "c5db7f11824f7cbf9c83d332fc11b5d388af903a0713eaba40521e72cc09ae39",
+          "text": "import{H as S,a as w,b as _,c as I,d as f,D as m,e as D,S as g,i as L,s as o,f as l,g as c,h as a,j as d,k as C,l as O,m as P,n as E,o as G}from\"./ZBMmZATE.js\";import{f as U,r as A,a as b}from\"./BC8pvWOt.js\";import{c as T,r as u,d as v,p as F,u as k}from\"./Do-R1UTi.js\";const p=[S,w,_,I],h=[_,I],y=[S,w];class R{constructor(){this.slots={primary:{device:null},secondary:{device:null}},this.initialPollTimeout=null,this.dongleCheckTimeout=null,this.globalListenersBound=!1,this.userDisconnected=!1}isSlxDevice(e){return p.includes(e.productId)}kindOf(e){return y.includes(e.productId)?\"dongle\":h.includes(e.productId)?\"mouse\":e.productId===f?\"dongle\":"
+        },
+        {
+          "anchor": "const p=[S,w,_,I]",
+          "startByte": 270,
+          "endByte": 920,
+          "spanSha256": "cdf0cf7f09b2476dc5343e1d67c89fc02dd521dc37f6a18f9441a6ddf177f450",
+          "text": "const p=[S,w,_,I],h=[_,I],y=[S,w];class R{constructor(){this.slots={primary:{device:null},secondary:{device:null}},this.initialPollTimeout=null,this.dongleCheckTimeout=null,this.globalListenersBound=!1,this.userDisconnected=!1}isSlxDevice(e){return p.includes(e.productId)}kindOf(e){return y.includes(e.productId)?\"dongle\":h.includes(e.productId)?\"mouse\":e.productId===f?\"dongle\":null}determineDeviceType(e){return h.includes(e.productId)?m.SLX_MOUSE:y.includes(e.productId)?m.SLX_DONGLE:m.ULX_DONGLE}isDeviceClaimed(e){return this.slots.primary.device===e||this.slots.secondary.device===e}async reapStaleSlots(e){for(const t of[\"primary\",\"secondary\""
+        },
+        {
+          "anchor": "determineDeviceType(e){",
+          "startByte": 655,
+          "endByte": 1305,
+          "spanSha256": "c78d618314bc60407a55f6ca2e20ea355fba47406a5bc5d8e119933978b3a98f",
+          "text": "determineDeviceType(e){return h.includes(e.productId)?m.SLX_MOUSE:y.includes(e.productId)?m.SLX_DONGLE:m.ULX_DONGLE}isDeviceClaimed(e){return this.slots.primary.device===e||this.slots.secondary.device===e}async reapStaleSlots(e){for(const t of[\"primary\",\"secondary\"]){const i=this.slots[t].device;if(!i)continue;const s=e.includes(i);(!s||!i.opened)&&(`${t}${s}${i.opened}`,await this.disconnectSlot(t))}}async listGrantedSupported(){if(!(\"hid\"in navigator))return[];const e=await navigator.hid.getDevices();return await this.reapStaleSlots(e),e.filter(t=>{var i;return t.vendorId!==D?!1:t.productId===f?!0:p.includes(t.productId)?((i=t.collections)="
+        },
+        {
+          "anchor": "requestFilters({kind:e,family:t}={})",
+          "startByte": 1837,
+          "endByte": 2487,
+          "spanSha256": "01b0ac841905ccbc7ea9b5c7b930a6b49a52435396cfa5bd76657f1ad4cbb044",
+          "text": "requestFilters({kind:e,family:t}={}){const s=t===\"ulx\"?[]:(e===\"mouse\"?h:e===\"dongle\"?y:p).map(n=>({vendorId:D,productId:n,usagePage:g}));return e!==\"mouse\"&&t!==\"slx\"&&s.unshift({vendorId:D,productId:f}),s}matchesTarget(e,{kind:t,family:i}){if(t&&this.kindOf(e)!==t)return!1;if(!i)return!0;const s=L(this.determineDeviceType(e));return i===\"slx\"?s:!s}async requestDevice(e){if(!(\"hid\"in navigator))return o(\"WebHID API not available in this browser\"),null;const t=this.requestFilters(typeof e==\"string\"?{kind:e}:e);try{const i=await navigator.hid.requestDevice({filters:t});return i.length>0?i[0]:null}catch(i){return i instanceof Error&&i.name!==\"N"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/2.DoOFwEnu.js",
+      "sha256": "6b97d50ee38ea7137d6fc47bfb1d93e622ff2bca3d0d88da59af3eacb75419bd",
+      "bytes": 23819,
+      "spans": [
+        {
+          "anchor": "{link:\"/tmr-ds\"",
+          "startByte": 3999,
+          "endByte": 4649,
+          "spanSha256": "af8756677782a8e56bbf207613d86e0871f783ba31ae4a37c9148471c2e66251",
+          "text": "{link:\"/tmr-ds\",name:\"TMR-DS™ Actuation\",icon:\"tmr-ds\",family:\"slx\"},{link:\"/perfect-polling\",name:\"PerfectPolling™\",icon:\"perfect-polling\",family:\"slx\"},{link:\"/polling-rate\",name:\"Polling Rate\",icon:\"polling\",family:\"ulx\"},{link:\"/lod\",name:\"LOD\",icon:\"lod\"},{link:\"/motion-sync\",name:\"Motion Sync\",icon:\"motion\",family:\"ulx\"},{link:\"/tournament-scroll\",name:\"Bhop Mode\",icon:\"tscroll\"},{link:\"/dongle-led\",name:\"Dongle LED\",icon:\"led\",needsDongle:!0},{link:\"/firmware\",name:\"Firmware\",icon:\"firmware\",noDevice:\"desktop\"},{link:\"/desktop\",name:\"Xpanel Desktop\",icon:\"desktop\",family:\"ulx\",noDevice:\"always\"},{link:\"/firmware-beta\",name:\"Firmwar"
+        },
+        {
+          "anchor": "function n2(c,i,n){",
+          "startByte": 5013,
+          "endByte": 5663,
+          "spanSha256": "a70aa1ea056d3f04b23b4919c46e2e19e969eb37bf54e681b667f3c3efde1dbd",
+          "text": "function n2(c,i,n){const r=w1(c);return(r==null?void 0:r.noDevice)===\"always\"||(r==null?void 0:r.noDevice)===\"desktop\"&&!n?\"ok\":i===null?\"no-device\":(r==null?void 0:r.family)===\"slx\"&&!s1(i)||(r==null?void 0:r.family)===\"ulx\"&&s1(i)?\"wrong-family\":r!=null&&r.needsDongle&&!z1(i)?\"needs-dongle\":\"ok\"}const d1={slx:\"Starlight X\",ulx:\"Ultralight X\"};function s2(c){return c===J.SLX_MOUSE?\"Starlight X (mouse)\":c===J.SLX_DONGLE?\"Starlight X (dongle)\":\"Ultralight X\"}var l2=m('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2L2 7V9H22V7L12 2Z\"></path><path d=\"M6.5 10H5.5C5.22386 10 5 1"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Do-R1UTi.js",
+      "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6",
+      "bytes": 33830,
+      "spans": [
+        {
+          "anchor": "import{k as le",
+          "startByte": 0,
+          "endByte": 650,
+          "spanSha256": "8b7183c1a6292d2b8559e7b2a452b17f1ae151c034e80a904927b4fad55446d1",
+          "text": "import{k as le,l as K,i as _t,D as re,m as lt,z as Dt,n as ft,o as It,A as Pe,B as Tt}from\"./ZBMmZATE.js\";import{a as Mt}from\"./DHbKP23Y.js\";import{M as qe,C as Ve,D as Et,E as dt,F as xe,G as St,H as ht,I as Rt,J as Ot,K as Lt,L as At,N as pt,O as gt,x as Ct,Q as Nt,R as ve,g as Pt,S as vt,b as bt,T as Ut,l as Ft,U as Gt,p as wt,V as yt,e as kt,W as Bt,i as $t,u as mt}from\"./BC8pvWOt.js\";var D=(e=>(e[e.CMD_ID_HELLO=0]=\"CMD_ID_HELLO\",e[e.CMD_ID_NRF_RESET=1]=\"CMD_ID_NRF_RESET\",e[e.CMD_ID_NRF_BOOTLOADER=2]=\"CMD_ID_NRF_BOOTLOADER\",e[e.CMD_ID_ULX_GET_DPI=3]=\"CMD_ID_ULX_GET_DPI\",e[e.CMD_ID_ULX_GET_POLLING_RATE=4]=\"CMD_ID_ULX_GET_POLLING_RATE\",e[e."
+        },
+        {
+          "anchor": "_t(K.get())&&",
+          "startByte": 31553,
+          "endByte": 32203,
+          "spanSha256": "6764aad9135ea7b33d86894c54a068d207d9f19fe901c39a1ee43b2b902ad220",
+          "text": "_t(K.get())&&(t.requestClickMode(),t.requestTmrActuation(),t.requestTmrMsp(),Es(e))}function Es(e=\"primary\"){const t=T(e);if(!t)return Ie(e,\"pollProfiles\");if(t.requestProfile(),t.requestProfileEnable(),!!le(K.get()))for(let r=0;r<qe;r++)t.requestProfileName(r),t.requestDongleLedData(r)}function vs(e=\"primary\"){const t=T(e);if(!t)return Ie(e,\"pollTmr\");t.requestClickMode(),t.requestTmrActuation(),t.requestTmrMsp()}function bs(e,t=\"primary\"){var r;(r=T(t))==null||r.setDpi(e)}function Us(e,t=\"primary\"){var r;(r=T(t))==null||r.setPollingRate(e)}function Fs(e,t=\"primary\"){var r;(r=T(t))==null||r.setMotionSync(!!e)}function Gs(e,t=\"primary\"){var r"
+        },
+        {
+          "anchor": "const Os=0,X=.01",
+          "startByte": 24956,
+          "endByte": 25606,
+          "spanSha256": "9f1ebeb2d0c63f887675cba893642a00564ea54643f2d37c3f85b4cc87ff80be",
+          "text": "const Os=0,X=.01,as=.4,$e=.01,w=90,Y=.3,_s=70,Je=.29,ze=.1,ls=1,Ls=700;function ie(e,...t){`${e}`,[...t]}function He(e){const t=Math.max(w,e);return{starUm:Math.min(t,Math.max(w,e-_s)),topUm:t}}function me(e){const t=Math.round(e/$e)*$e;return Math.min(as,Math.max(X,Number(t.toFixed(2))))}function As(e,t){const{starUm:r,topUm:n}=He(t),u=e<=Y?\"lower\":\"upper\",o=Math.round(u===\"lower\"?w+(e-X)*(r-w)/Je:r+(e-Y)*(n-r)/ze),a=Math.min(qt,Math.max(ls,o));return{um:a,rawUm:o,clamped:a!==o,segment:u}}function ps(e,t){const{starUm:r,topUm:n}=He(t);if(e<=r){const o=(r-w)/Je;return o===0?X:me(X+(e-w)/o)}const u=(n-r)/ze;return u===0?Y:me(Y+(e-r)/u)}const j"
+        },
+        {
+          "anchor": "function kr(e,t,r,n,u){",
+          "startByte": 8184,
+          "endByte": 8834,
+          "spanSha256": "5c06aed85d25d6f63c6c95fb5222c3cae95753773a755e61f173bfa450301653",
+          "text": "function kr(e,t,r,n,u){const o=[...R(r),...R(t)];return n!==void 0&&u!==void 0&&o.push(...R(u),...R(n)),s(e,i,53,o)}function Br(e){return e.length<8?null:{thrR:h(e,0),thrL:h(e,2),hystR:h(e,4),hystL:h(e,6)}}function $r(e){return s(e,i,55)}function mr(e,t,r){return s(e,i,55,[...R(r),...R(t)])}function qr(e){return e.length<4?null:{mspR:h(e,0),mspL:h(e,2)}}function Vr(e){return s(e,i,56)}var Qe=32;function xr(e){return[...R(e.dpi),e.lod&255,e.motionSync&255,e.jscrollMode&255,e.jscrollTimeout100ms&255,...R(e.thrUmR),...R(e.thrUmL),e.modeR&255,e.modeL&255,e.enabled&255]}function Wr(e){return s(e,i,57)}function Kr(e,t){return s(e,i,57,[t&255])}func"
+        }
+      ]
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/nodes/19.hLw4Z5AK.js",
+      "sha256": "c532727b62024009916a045d94b6483d43d210b939016a7a1a076adb2b193097",
+      "bytes": 11473,
+      "spans": [
+        {
+          "anchor": "let w=te(l,\"scaleMin\"",
+          "startByte": 3352,
+          "endByte": 4002,
+          "spanSha256": "194be014b55fee925b4bfe22324a5346b489aa206df3c7bfcebbe0b5ab0d1258",
+          "text": "let w=te(l,\"scaleMin\",3,Je),S=te(l,\"min\",3,We),C=te(l,\"max\",3,Ze),O=te(l,\"step\",3,Qe),c=te(l,\"flip\",3,!1),j=_(void 0),F=_(!1);function V(i){return T+(i-w())/(C()-w())*(N-T)}const ge=M(()=>V(l.value)),he=M(()=>c()?100-g:g),le=[0,.1,.2,.3,.4].filter(i=>i>=w()&&i<=C());function ie(i){const o=Math.round(i/O())*O();return Math.min(C(),Math.max(S(),Number(o.toFixed(2))))}function re(i){if(!t(j))return l.value;const o=t(j).getBoundingClientRect(),d=o.height*(T/100),G=o.height*((N-T)/100),ee=(i-o.top-d)/G;return ie(w()+ee*(C()-w()))}function pe(i){l.mode!==\"mechanical\"&&(r(F,!0),i.currentTarget.setPointerCapture(i.pointerId),l.onValueChange(re(i.clie"
+        },
+        {
+          "anchor": "x.disabled=l.mode===",
+          "startByte": 6800,
+          "endByte": 7450,
+          "spanSha256": "32142af6ec0ccdf7424d8f1e8db8a121663f0554b477fd6112c38341073df3e5",
+          "text": "x.disabled=l.mode===\"mechanical\",Se=I(me,1,\"srt svelte-1yh0859\",null,Se,{disabled:l.mode!==\"analog\",flip:c()}),P(me,`grid-column: ${c()?2:1}`),Ae=I(ye,1,\"srt-info svelte-1yh0859\",null,Ae,{flip:c()}),Ee(Ye,l.mode===\"analog\"?\"Enabled\":\"Disabled\")}),W(\"click\",B,()=>l.onModeChange(\"mechanical\")),W(\"click\",Z,()=>l.onModeChange(\"analog\")),W(\"pointerdown\",y,pe),W(\"pointermove\",y,b),W(\"pointerup\",y,X),ke(\"pointercancel\",y,X),ke(\"focus\",x,()=>r(Y,!0)),W(\"input\",x,_e),W(\"change\",x,ce),ke(\"blur\",x,k),ne(fe,q),Ke()}Xe([\"click\",\"pointerdown\",\"pointermove\",\"pointerup\",\"input\",\"change\"]);var gt=ae('<div class=\"tmr-ds-page svelte-tjin6h\"><!> <div class=\"mous"
+        },
+        {
+          "anchor": "const C=2e3",
+          "startByte": 8679,
+          "endByte": 9329,
+          "spanSha256": "971f1a8462b50d4061864f88fdbb15c36ab597a74a7ae6ce5ee708bb90242671",
+          "text": "const C=2e3;let O=_(!1);const c={l:!1,r:!1},j=M(()=>t(T).l!=null&&t(T).r!=null);function F(e){const n=t(T)[e];return n??(c[e]||(c[e]=!0,z(`${e.toUpperCase()}: MSP unknown, assuming firmware default ${De}µm`)),De)}function V(e){if(!t(g))return ve;if(t(T)[e]==null&&!t(O))return ve;const n=e===\"l\"?t(g).thrL:t(g).thrR;return nt(n,F(e))}const ge=M(()=>t(h).l??V(\"l\")),he=M(()=>t(h).r??V(\"r\"));function le(e){const n=t(p)[e]??t(N)[e];return n==null||n===1?\"analog\":\"mechanical\"}const ie=M(()=>le(\"l\")),re=M(()=>le(\"r\")),pe=3e3;let b=null;function X(e,n){r(h,{...t(h),[e]:n},!0)}function E(e,n){r(h,{...t(h),[e]:n},!0),oe()}function Y(e){const n=F(e),a=t"
+        },
+        {
+          "anchor": "function oe(){",
+          "startByte": 9775,
+          "endByte": 10425,
+          "spanSha256": "e73833da499c18df9455b0742f0624a745f0371295df42eab1d1034e184174de",
+          "text": "function oe(){if(!t(j)&&!t(O)){z(\"ignoring edit: MSP not known yet\"),r(h,{l:null,r:null},!0);return}const e=Y(\"l\"),n=Y(\"r\");U={l:e.um,r:n.um},tt(e.um,n.um),b&&clearTimeout(b),b=setTimeout(_e,pe)}function se(e){let n=!1;for(const a of[\"l\",\"r\"]){const u=U[a];u!=null&&((a===\"l\"?e.thrL:e.thrR)===u?(U={...U,[a]:null},r(h,{...t(h),[a]:null},!0)):n=!0)}!n&&b&&(clearTimeout(b),b=null)}function _e(){b=null;for(const e of[\"l\",\"r\"]){const n=U[e],a=t(g)?e===\"l\"?t(g).thrL:t(g).thrR:null;n!=null&&a!=null&&z(`${e.toUpperCase()}: asked ${n}µm, device kept ${a}µm`)}U={l:null,r:null},r(h,{l:null,r:null},!0)}const ce=2e3,k={l:null,r:null};function q(e,n){cons"
+        },
+        {
+          "anchor": "function q(e,n){",
+          "startByte": 10405,
+          "endByte": 11055,
+          "spanSha256": "681747db5e881492bf65e0acabb7085ba46b1e6b7720ee2ac47f731ad4dda240",
+          "text": "function q(e,n){const a=n===\"analog\"?1:0;r(p,{...t(p),[e]:a},!0);const u=A=>t(p)[A]??t(N)[A]??1,s=e===\"l\"?a:u(\"l\"),R=e===\"r\"?a:u(\"r\");z(`set click mode: L=${s} R=${R} (0=mechanical, 1=analog)`),et(s,R),k[e]&&clearTimeout(k[e]),k[e]=setTimeout(()=>{k[e]=null,t(p)[e]!=null&&(z(`${e.toUpperCase()}: click mode ${a} not applied within ${ce}ms, device on ${t(N)[e]} (analog needs that side calibrated)`),r(p,{...t(p),[e]:null},!0))},ce)}function H(e){for(const n of[\"l\",\"r\"])t(p)[n]==null||e[n]!==t(p)[n]||(r(p,{...t(p),[n]:null},!0),k[n]&&(clearTimeout(k[n]),k[n]=null))}var J=gt(),D=v(J);Be(D,{label:\"Left Click\",get value(){return t(ge)},get mode(){re"
+        }
+      ]
+    }
+  ],
+  "implementation": {
+    "status": "implemented and synthetic-tested",
+    "files": [
+      "lib/protocols/finalmouse-codec.ts",
+      "lib/protocols/finalmouse-session.ts",
+      "tests/hid-finalmouse.test.mjs"
+    ],
+    "controls": [
+      "two-side mechanical/analog click mode",
+      "per-side analog actuation when that side has valid MSP and threshold readback"
+    ],
+    "excluded": [
+      "calibration lifecycle commands",
+      "profile records and switching",
+      "fallback MSP or fabricated analog defaults"
+    ],
+    "syntheticTests": {
+      "passed": 64,
+      "failed": 0
+    },
+    "hardwareVerified": false
+  },
+  "validation": {
+    "command": "node --test tests/hid-finalmouse.test.mjs",
+    "passed": 64,
+    "failed": 0,
+    "eslint": "passed for Finalmouse codec, session, and tests",
+    "typescript": "whole-project check passed",
+    "hardwareUsed": false
+  }
+}

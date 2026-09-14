@@ -1,18 +1,21 @@
-import { submissionSchema, reviewSchema, canonicalDevice, sha256, hex } from '../shared/device-schema.mjs';
+import { submissionSchema, reviewSchema, supportLookupSchema, featureEvidenceSchema, canonicalDevice, sha256, hex } from '../shared/device-schema.mjs';
 import { listCompatibility } from './compatibility.mjs';
+import {matchSupport,recordFeatureEvidence,researchQueue} from './support.mjs';
+import { captureSubmissionSchema, CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
 
 const json = (data,status=200,headers={}) => new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}});
 const fail = (message,status=400) => Object.assign(new Error(message),{status});
 const uuid = () => crypto.randomUUID();
 const PUBLIC_COLUMNS = 'fingerprint, vendor_id, product_id, display_name, status, reports_count, first_seen, last_seen, protocol, tested_firmware, tested_connection, version';
+const reportMatches=(saved,report)=>saved.product_name===report.device.productName&&saved.model===report.context.model&&saved.connection===report.context.connection&&saved.firmware===report.context.firmware&&saved.notes===report.context.notes&&saved.consent_version===report.consentVersion;
 
-async function parseBody(request,schema) {
+async function parseBody(request,schema,maxBytes=65536) {
   if(!request.headers.get('content-type')?.includes('application/json')) throw fail('请发送 JSON 数据。',415);
-  if(Number(request.headers.get('content-length')||0)>65536) throw fail('上报内容超过 64 KB。',413);
+  if(Number(request.headers.get('content-length')||0)>maxBytes) throw fail(`上报内容超过 ${maxBytes / 1024} KB。`,413);
   const reader=request.body?.getReader();
   if(!reader) throw fail('缺少请求内容。');
   let size=0; const parts=[];
-  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>65536){await reader.cancel();throw fail('上报内容超过 64 KB。',413);}parts.push(value);}
+  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>maxBytes){await reader.cancel();throw fail(`上报内容超过 ${maxBytes / 1024} KB。`,413);}parts.push(value);}
   const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}
   let data;try{data=JSON.parse(new TextDecoder().decode(bytes));}catch{throw fail('JSON 格式无效。');}
   const parsed=schema.safeParse(data);
@@ -56,16 +59,34 @@ export async function handleApi(request,env) {
       return json({ok:true,version:'0.1.0',storage:env.STORAGE_LABEL || 'cloud-preview',mode:'read-only-hid'});
     }
     if(path==='/api/v1/devices' && request.method==='GET') return json(await listDevices(db));
+    if(path==='/api/v1/protocol-captures' && request.method==='POST') {
+      await limit(db,request,env,'protocol-captures',10,3600);
+      const {capture,consentVersion}=await parseBody(request,captureSubmissionSchema,CAPTURE_MAX_BODY);
+      if(capture.device.vendorId===65535&&capture.device.productId===1) throw fail('演示设备不能提交真实录制。');
+      const payload=JSON.stringify(capture),contentHash=await sha256(payload);
+      const fingerprint=await sha256(canonicalDevice(capture.device));
+      const result=await db.prepare('INSERT INTO protocol_captures (id,fingerprint,content_hash,payload_json,source_origin,frame_count,consent_version,created_at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(capture.captureId,fingerprint,contentHash,payload,capture.sourceOrigin,capture.frames.length,consentVersion,new Date().toISOString()).run();
+      const saved=await db.prepare('SELECT content_hash FROM protocol_captures WHERE id=?').bind(capture.captureId).first();
+      if(saved?.content_hash!==contentHash) throw fail('录制编号已用于不同内容，请保留原始文件。',409);
+      return json({ok:true,captureId:capture.captureId,fingerprint,contentHash,duplicate:!result.meta.changes},result.meta.changes?201:200);
+    }
     if(['/api/v1/compatibility','/api/compatibility'].includes(path) && request.method==='GET') return json(await listCompatibility(db,url.searchParams));
+    if(path==='/api/v1/support/match'&&request.method==='POST') {
+      await limit(db,request,env,'support-lookup',60,300);
+      const lookup=await parseBody(request,supportLookupSchema);
+      if(lookup.device.vendorId===65535&&lookup.device.productId===1) throw fail('演示设备不能查询真实支持状态。');
+      return json(await matchSupport(db,lookup.device));
+    }
     if(path==='/api/v1/reports' && request.method==='POST') {
       await limit(db,request,env,'reports',20,3600);
       const report=await parseBody(request,submissionSchema);
       if(report.device.vendorId===65535 && report.device.productId===1) throw fail('演示设备不能提交到真实数据库。');
       const fingerprint=await sha256(canonicalDevice(report.device));
-      const existing=await db.prepare('SELECT fingerprint FROM reports WHERE id=?').bind(report.submissionId).first();
+      const existing=await db.prepare('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=?').bind(report.submissionId).first();
       if(existing) {
         if(existing.fingerprint!==fingerprint) throw fail('上报编号已用于其他设备。',409);
-        return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate:true});
+        if(!reportMatches(existing,report)) throw fail('上报编号已用于其他内容，请使用新的上报编号。',409);
+        return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate:true,support:await matchSupport(db,report.device)});
       }
       const now=new Date().toISOString();
       const name=`USB ${hex(report.device.vendorId)}:${hex(report.device.productId)}`;
@@ -74,21 +95,39 @@ export async function handleApi(request,env) {
         db.prepare('INSERT INTO reports (id,fingerprint,product_name,model,connection,firmware,notes,consent_version,created_at) SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM devices WHERE fingerprint=?) ON CONFLICT(id) DO NOTHING').bind(report.submissionId,fingerprint,report.device.productName,report.context.model,report.context.connection,report.context.firmware,report.context.notes,report.consentVersion,now,fingerprint),
         db.prepare('UPDATE devices SET reports_count=(SELECT COUNT(*) FROM reports WHERE fingerprint=?), last_seen=? WHERE fingerprint=?').bind(fingerprint,now,fingerprint),
       ]);
-      const saved=await db.prepare('SELECT fingerprint FROM reports WHERE id=?').bind(report.submissionId).first();
-      if(saved.fingerprint!==fingerprint) throw fail('上报编号冲突，请重新连接后重试。',409);
-      return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate:false},201);
+      const saved=await db.prepare('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=?').bind(report.submissionId).first();
+      if(saved.fingerprint!==fingerprint||!reportMatches(saved,report)) throw fail('上报编号冲突，请重新连接后重试。',409);
+      return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate:false,support:await matchSupport(db,report.device)},201);
     }
     if(path.startsWith('/api/v1/admin')) {
       await limit(db,request,env,'admin',60,300);
       if(!await isAdmin(request,env)) throw fail('管理员密钥不正确或已失效。',401);
+      if(path==='/api/v1/admin/protocol-captures' && request.method==='GET') {
+        const rows=await db.prepare('SELECT id,fingerprint,content_hash,source_origin,frame_count,consent_version,created_at FROM protocol_captures ORDER BY created_at DESC LIMIT 100').all();
+        return json({captures:rows.results,limit:100});
+      }
+      const captureDetail=path.match(/^\/api\/v1\/admin\/protocol-captures\/([a-f0-9-]{36})$/);
+      if(captureDetail&&request.method==='GET') {
+        const row=await db.prepare('SELECT payload_json FROM protocol_captures WHERE id=?').bind(captureDetail[1]).first();
+        if(!row) throw fail('录制不存在。',404);
+        return json(JSON.parse(row.payload_json));
+      }
       if(path==='/api/v1/admin/devices' && request.method==='GET') return json(await listDevices(db,true));
+      if(path==='/api/v1/admin/research-queue'&&request.method==='GET') return json(await researchQueue(db,url.searchParams),200,{'Content-Disposition':'attachment; filename="driverless-research-queue.json"'});
+      const evidencePath=path.match(/^\/api\/v1\/admin\/devices\/([a-f0-9]{64})\/evidence$/);
+      if(evidencePath&&request.method==='POST') {
+        const evidence=await parseBody(request,featureEvidenceSchema);
+        const result=await recordFeatureEvidence(db,evidencePath[1],evidence);
+        return json(result,result.duplicate?200:201);
+      }
       const detail=path.match(/^\/api\/v1\/admin\/devices\/([a-f0-9]{64})$/);
       if(detail && request.method==='GET') {
         const device=await db.prepare('SELECT * FROM devices WHERE fingerprint=?').bind(detail[1]).first();
         if(!device) throw fail('设备记录不存在。',404);
         const reports=await db.prepare('SELECT * FROM reports WHERE fingerprint=? ORDER BY created_at DESC LIMIT 50').bind(detail[1]).all();
         const audits=await db.prepare('SELECT * FROM review_events WHERE fingerprint=? ORDER BY created_at DESC LIMIT 30').bind(detail[1]).all();
-        return json({device,reports:reports.results,history:audits.results});
+        const evidence=await db.prepare('SELECT * FROM feature_evidence WHERE fingerprint=? ORDER BY created_at DESC LIMIT 100').bind(detail[1]).all();
+        return json({device,reports:reports.results,history:audits.results,featureEvidence:evidence.results});
       }
       if(detail && request.method==='PATCH') {
         const review=await parseBody(request,reviewSchema);

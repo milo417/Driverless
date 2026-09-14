@@ -1,0 +1,173 @@
+{
+  "checkedAt": "2026-09-09T14:26:15.589841+00:00",
+  "sourceSha256": "7a3813b91c52fffd746f98081a8dae7f230b3855342e4d11c712cc6d31768ae2",
+  "traceArtifactSha256": "bbf6c790c793aeed02b117592ef3c2b1733f48504ce6b22bd3ed994518075552",
+  "staticOnly": true,
+  "hardwareVerified": false,
+  "checks": [
+    {
+      "id": "Fn0-read-byte",
+      "sha256": "9d869c1ba7722f241b425ff4cad4e95774d1ae85898c9e3dcebe6993b6de3a79"
+    },
+    {
+      "id": "Fn1-start-command",
+      "sha256": "ab8bdb756b61cea952e29f5d6e807006d1d23e162ab49c96d5faebc8dd0a59cd"
+    },
+    {
+      "id": "Fn2-stop-command",
+      "sha256": "10846ae0301e8102e6e09612b94cd45c7b6007287ee7fa4e85754ef4bf9c164c"
+    },
+    {
+      "id": "Fn3-read-table",
+      "sha256": "2830eb3b309905500ddba10b1cbbbafbb50f06b921bf3cb7189340192864fd8d"
+    },
+    {
+      "id": "Fn4-write-table",
+      "sha256": "19a192aa143517018db866e379e5fe7c249298347540297266ec26fb048cf9f7"
+    },
+    {
+      "id": "event0-receiver",
+      "sha256": "5b4161b1f31932ac83eaa368eb744304c20a685a3317c4f1ec7789204c76dc6a"
+    },
+    {
+      "id": "wrapper-start",
+      "sha256": "e3c4ef6abcd1767f41695204d32740a4a77974bac582e3aa84e66af13d265358"
+    },
+    {
+      "id": "wrapper-stop",
+      "sha256": "358f22cc2183d780278268433d1dee8dd88f0ecc71949c241e50eae958d79159"
+    },
+    {
+      "id": "wrapper-build-mapping-table",
+      "sha256": "78d6d0a60565624529870a4be5a204b730adfe603efc74fb6024b8818dbbe0fa"
+    },
+    {
+      "id": "wrapper-button-report",
+      "sha256": "05cb96938584175c5102464eccaa3628e45d03f542481342d625a462ba65c97f"
+    },
+    {
+      "id": "reporter-observer-dispatch",
+      "sha256": "29dbe10498a8b9a6628038d22f65b0fc9fe4ede4c1f881831558f207fe72fe99"
+    },
+    {
+      "id": "reporter-trigger-event",
+      "sha256": "81dc890388081f030db687099b308d6ead34389e4b3746d8f79ce2fcd0800400"
+    },
+    {
+      "id": "mouse-worker-button-report",
+      "sha256": "d0f6f3e61db4de65cc99c15144d1bc9dd0a8bd4de1d4e353266d4248e878880f"
+    },
+    {
+      "id": "worker-entry-lookup",
+      "sha256": "321199ac516b4c9b54a47b37c7a20a02cd9b323dc9b875177e7319e081f28207"
+    },
+    {
+      "id": "entry-change-state",
+      "sha256": "18868860b0dd119d874325511efb4ce6f914515f0c7c705eea4c361b4012faf4"
+    },
+    {
+      "id": "worker-setup-entry-factory",
+      "sha256": "7b4d921f04ed965bb30dbe662c754df3d66188244b3a06bc784ff4aea6fa2cbc"
+    },
+    {
+      "id": "entry-factory-thunk",
+      "sha256": "397a3cfaa419cf70ff0c45a6f10ac6971ed6d79e33855d124e6c3aeec0530a48"
+    },
+    {
+      "id": "entry-factory-allocation",
+      "sha256": "81ec10574bbbc5b5684eccf156993876dfa0a899d8a8ed48d546d4929c239735"
+    },
+    {
+      "id": "button-input-constructor",
+      "sha256": "8ba5b9f3a2b89a548a30d03272669a99618c1316b08e6089750b8527db8700f2"
+    },
+    {
+      "id": "button-input-event-selection",
+      "sha256": "1a13f3f0a1ec7afdcaf8b1791bc72e52bba78bac29fe31760b03aed952256a71"
+    },
+    {
+      "id": "button-event-change-state",
+      "sha256": "cac288c8a9d1fb212e1c346cb01fb2c133413c8c048239208e080961c3bef627"
+    },
+    {
+      "id": "macro-playback-message-builder",
+      "sha256": "d0a71f882914fb7408abe10b12ae14d02aa1109651aa47f5b3f7fff022ac30c8"
+    },
+    {
+      "id": "configuration-load-layer-map",
+      "sha256": "f8fa2fbc268bac3c3529b975c9aab4d71f96aa55c22637a962f1fcb0825997e9"
+    },
+    {
+      "id": "8110-native-interface-vtable",
+      "sha256": "8890f48b06372c41c173bd192116dedc7095004255030d84068937ebe43ca984"
+    },
+    {
+      "id": "mouse-worker-event-vtable",
+      "sha256": "4c9fd092943925ff9df23a2d989ed2c203d9a68ae3e582f5aaa3349a849f42b4"
+    },
+    {
+      "id": "button-input-vtable",
+      "sha256": "2cf10a377a4b338810f1c31a5921ef602a13fd7f47dca9980fa6c12268575989"
+    },
+    {
+      "id": "worker-entry-factory-vtable",
+      "sha256": "cf7ee5d0094d9cc37cf8fdf7185b44c5b2bde8ea8c5007a03a80534870a4d6e1"
+    },
+    {
+      "id": "MacroPlayback-vtable-and-COL-pointer",
+      "sha256": "0ca1d38cdce5ea3d1fc1e893e95e004112bf531063061f18f0816b1d88ecd700"
+    },
+    {
+      "id": "MacroPlayback-COL",
+      "sha256": "8f83013b6939281e98a77d2c07b446161c1403b514d62c165a5af2962a5c6575"
+    },
+    {
+      "id": "macro-playback-route",
+      "sha256": "8c5485809c32342515c7ce650263bae363ced5a209b3444e121cc3477409ca84"
+    },
+    {
+      "id": "trigger-event-route",
+      "sha256": "e07f7b6cde467d5cafc253b829301f903eab035973b511e9344b8a1b20ccf238"
+    },
+    {
+      "id": "macro-playback-message-rtti",
+      "sha256": "18d1164556cd8a1bba1dee1358ba3804510660b659ac93def323443c7e31b2cf"
+    },
+    {
+      "id": "button-input-rtti",
+      "sha256": "75f637e6f84b5cf141f34cf38300468a9241ffbcdc9299fa992d68aa270b726f"
+    },
+    {
+      "callVa": "0x141493dc4",
+      "decodedTarget": "0x141489460"
+    },
+    {
+      "callVa": "0x141493dcb",
+      "decodedTarget": "0x141488da0"
+    },
+    {
+      "callVa": "0x14148cf94",
+      "decodedTarget": "0x1427d8560"
+    },
+    {
+      "callVa": "0x14148cfa8",
+      "decodedTarget": "0x141e550d0"
+    },
+    {
+      "callVa": "0x14145eddd",
+      "decodedTarget": "0x14145e5b0"
+    },
+    {
+      "callVa": "0x14145e60d",
+      "decodedTarget": "0x1427dc1d0"
+    },
+    {
+      "callVa": "0x1427dc03b",
+      "decodedTarget": "0x1427dbd80"
+    },
+    {
+      "callVa": "0x1427dbf27",
+      "decodedTarget": "0x14173cae0"
+    }
+  ]
+}

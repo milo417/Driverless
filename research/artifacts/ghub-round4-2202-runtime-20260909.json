@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "validatedAt": "2026-09-09T13:15:20.601961+00:00",
+  "staticEvidence": "research/artifacts/ghub-round4-2202-native-20260909.json",
+  "implemented": true,
+  "hardwareVerified": false,
+  "physicalHidAccessed": false,
+  "supportedFeatureVersions": [
+    0
+  ],
+  "selectedSensor": 0,
+  "files": [
+    {
+      "path": "lib/protocols/runtime.ts",
+      "sha256": "97ce8a7a6192510a6f79d00b28d1f324b36ecee1258d66d462d3d6b9abce0793",
+      "byteLength": 27132
+    },
+    {
+      "path": "lib/protocols/hidpp-extended-codec.ts",
+      "sha256": "58f4a9dc8eaae70b13fa04d8dc85f58412a02c13ddde3efae11d00bce4f1f84d",
+      "byteLength": 5811
+    },
+    {
+      "path": "tests/hid-runtime.test.mjs",
+      "sha256": "e3213f3d8490f965073bdaf2b00dc7046db70412b6c989f3b0cd06b61216c846",
+      "byteLength": 49914
+    },
+    {
+      "path": "docs/reverse-engineering/hidpp-extended-dpi.md",
+      "sha256": "1246303fae17a0446e65dad2ab04387de21623101b96b6d8c1c66547bf721de3",
+      "byteLength": 5754
+    }
+  ],
+  "validation": {
+    "runtimeTests": {
+      "passed": 61,
+      "failed": 0,
+      "log": ".mouselab-local/native-drivers-20260909/ghub-round4-1228/2202-runtime-tests.log"
+    },
+    "typescript": "passed",
+    "targetedEslint": "passed",
+    "missingDocumentLinks": []
+  },
+  "limitations": [
+    "Version zero is an explicit runtime support boundary, not an inferred vendor whitelist.",
+    "Enabled-axis raw zero and supported LOD raw zero withhold grouped writes while preserving raw telemetry and connection.",
+    "Only sensor zero; page limit 64, multi-range expansion limit 4096.",
+    "No mode switches, profile writes, receiver slot scans, hardware verification or persistence claim."
+  ],
+  "readbackPolicy": "Compare X, supported current Y/LOD, both defaults, count/capabilities/LOD option list and canonical X/Y ranges. Unsupported current Y/LOD may retain old data or become zero."
+}

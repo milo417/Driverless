@@ -1,0 +1,98 @@
+{
+  "base": "/private/tmp/driverless-source-fable-20260909-ec7e546f",
+  "snapshot": "/private/tmp/driverless-source-fable-20260909-ec7e546f/snapshot",
+  "model": "claude-fable-5-1",
+  "sessionId": "3a2ba288-10ed-4123-ab52-4a5e05abee68",
+  "pid": 72463,
+  "startedUtc": "2026-09-09T05:39:16.378572+00:00",
+  "manifestSha256": "3fb7eea5817e7024c18660a562792eaef7345b2c81ae877a1f14da17c768f1df",
+  "files": 1177,
+  "officialSources": 853,
+  "bytes": 143140555,
+  "status": "partial: four source groups completed; fifth verification failed with API 429 session limit",
+  "workflowId": "wf_bfa69c95-2f9",
+  "groupResults": [
+    {
+      "agentId": "ad1b3ec1a561e9e3b",
+      "path": "native-components.md",
+      "model": "claude-fable-5-1",
+      "verifiedByCoordinator": false
+    },
+    {
+      "agentId": "af0ecb3f9fff09aac",
+      "path": "model-specific.md",
+      "model": "claude-fable-5-1",
+      "verifiedByCoordinator": false
+    },
+    {
+      "agentId": "ac9b2229bf077108f",
+      "path": "structured.md",
+      "model": "claude-fable-5-1",
+      "verifiedByCoordinator": false
+    },
+    {
+      "agentId": "a236f38c6feae2f9e",
+      "path": "expanded.md",
+      "model": "claude-fable-5-1",
+      "verifiedByCoordinator": false
+    }
+  ],
+  "coordinatorChecks": [
+    {
+      "task": "SteelSeries Rival 3 active DPI stage",
+      "status": "Existing codec/session and attributed firmware/resource fact sidecar checked; root has first implementation packet. No physical test."
+    },
+    {
+      "task": "Ninjutso Slam-Click",
+      "status": "Dispatched to independent peer for source verification and implementation. Finalmouse firmware gating and Nape orientation coupling are not accepted as established."
+    }
+  ],
+  "supplement": {
+    "base": "/private/tmp/driverless-native-source-fable-20260909-00e44c3b",
+    "snapshot": "/private/tmp/driverless-native-source-fable-20260909-00e44c3b/snapshot",
+    "model": "claude-fable-5-1",
+    "sessionId": "20060567-1ce0-46a3-8df8-6d9fa257bab4",
+    "pid": 77220,
+    "startedUtc": "2026-09-09T06:08:22.648105+00:00",
+    "manifestSha256": "2058a0809f92e254b99edcf3a9fcfde54dbf21005b6aa314c8930861bc3eb52e",
+    "files": 339,
+    "bytes": 70845624,
+    "status": "not reviewed: first request failed with API 429 session limit",
+    "initVerifiedModel": "claude-fable-5-1",
+    "scope": "Fresh G HUB/Razer static extraction and late-acquired official JS/config. Separate frozen snapshot; main source snapshot unmodified.",
+    "resultAvailable": false,
+    "exitCode": 1
+  },
+  "verification": {
+    "agentId": "a519b8d74451ed6b1",
+    "status": "failed",
+    "reason": "API 429 session limit",
+    "serviceMessage": "You've hit your session limit · resets 4:50am (America/Chicago)",
+    "resultAvailable": false
+  },
+  "noSubstitution": "No alternate model was substituted; no automatic quota retry.",
+  "localArchives": {
+    "createdUtc": "2026-09-09T06:45:23.251942+00:00",
+    "snapshots": [
+      {
+        "key": "official-source",
+        "source": "/private/tmp/driverless-source-fable-20260909-ec7e546f/snapshot",
+        "archive": ".mouselab-local/audit-snapshots-20260909/official-source",
+        "files": 1177,
+        "bytes": 143140555,
+        "manifestSha256": "3fb7eea5817e7024c18660a562792eaef7345b2c81ae877a1f14da17c768f1df",
+        "allHashesVerifiedBeforeAndAfter": true
+      },
+      {
+        "key": "native-supplement",
+        "source": "/private/tmp/driverless-native-source-fable-20260909-00e44c3b/snapshot",
+        "archive": ".mouselab-local/audit-snapshots-20260909/native-supplement",
+        "files": 339,
+        "bytes": 70845624,
+        "manifestSha256": "2058a0809f92e254b99edcf3a9fcfde54dbf21005b6aa314c8930861bc3eb52e",
+        "allHashesVerifiedBeforeAndAfter": true
+      }
+    ],
+    "policy": "Exact local copies of frozen snapshots; original review paths and manifests remain unchanged. Archives do not mean failed Fable reviews completed."
+  }
+}

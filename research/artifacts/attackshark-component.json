@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "attackshark-x3pro-ch585-offline-component",
+  "researchedAt": "2026-09-08",
+  "scope": "Pure offline decoding of explicit normalized Feature report bodies for the CH585/RY6608 X3 Pro branch only.",
+  "candidate": {
+    "model": "Attack Shark X3 Pro",
+    "vendorId": "0x3151",
+    "productId": "0x503a",
+    "internalId": 3015,
+    "family": "CH585/RY6608",
+    "usagePage": "0xffff",
+    "usage": 2,
+    "interfaceNumber": 2,
+    "sourceDeclaredReportId": 0,
+    "normalizedBodyBytes": 64,
+    "configuredStages": 6,
+    "protocolStageCapacity": 8,
+    "dpi": {
+      "min": 50,
+      "max": 26000,
+      "step": 50
+    }
+  },
+  "excludedFamily": {
+    "model": "Attack Shark X3 Pro",
+    "vendorId": "0x3151",
+    "productId": "0x402a",
+    "internalId": 1660,
+    "family": "Pan1080-8K",
+    "reason": "The official package routes this same marketing name to a different class and command family. Internal ID 1660 is rejected explicitly."
+  },
+  "officialSource": {
+    "landingUrl": "https://attackshark.com/pages/driver-download",
+    "packageUrl": "https://download.attackshark.pro/ATTACKSHARK/X3PRO/ATTACKSHARKX3PRO.zip",
+    "packageBytes": 108000166,
+    "packageSha256": "80d4bd198fbc70b4ea9e3382079c1d990a3385d8f1e1ab4231d08d0022cd9867",
+    "componentSource": ".mouselab-local/pipelines/brand-round2-20260908/root/attackshark/app/resources/app/dist/js/65d74469.js",
+    "componentSourceBytes": 15269,
+    "componentSourceSha256": "24b4e84d32aa65eaf8c2674541a66967c689ceb321d831cbbc8ef78bdc86ad6c",
+    "sharedSource": ".mouselab-local/pipelines/brand-round2-20260908/root/attackshark/app/resources/app/dist/js/index.90ab6ab4.js",
+    "sharedSourceBytes": 2601126,
+    "sharedSourceSha256": "be46ddbeafb6f8d69473f20c7c8898006d0fa0da9d9f607db608aa7a344c264a",
+    "method": "Static byte-span and control-flow review only; no vendor code execution and no physical HID access."
+  },
+  "evidenceSpans": [
+    {
+      "id": "x3pro-3015-model",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 547016,
+      "byteEndExclusive": 547304,
+      "sha256": "d7f8a14a5e709634dc4a54b3ed1d32a4fe55f22d55b123f239e36aabd0c41c8f"
+    },
+    {
+      "id": "x3pro-20538-interface",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 1173475,
+      "byteEndExclusive": 1173576,
+      "sha256": "61bb146af979de11b92a68cd7f9bca2592ae05cb7d75448cd025df0d5a018fcc"
+    },
+    {
+      "id": "native-default-report",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 1702603,
+      "byteEndExclusive": 1703054,
+      "sha256": "e430c023cf770b4b789cd809265397e9a675bd5dcee37558b6162572e0b715d7"
+    },
+    {
+      "id": "native-whoami",
+      "source": "index.90ab6ab4.js",
+      "byteStart": 1723110,
+      "byteEndExclusive": 1723328,
+      "sha256": "b400c817b221a094485baf1432a5d199642d0cce4e8c8540f94c9a8902244b30"
+    },
+    {
+      "id": "ch585-commands",
+      "source": "65d74469.js",
+      "byteStart": 143,
+      "byteEndExclusive": 1419,
+      "sha256": "fb12ce54337e2653077405cc6787d462534fcba4b8f50119f7c4e9b5084fab55"
+    },
+    {
+      "id": "ch585-rate-decoder",
+      "source": "65d74469.js",
+      "byteStart": 2197,
+      "byteEndExclusive": 2379,
+      "sha256": "b7747f6e916ac169d27f26bc0ff8894769bbd560aaf141e23760c7662da34166"
+    },
+    {
+      "id": "ch585-rate",
+      "source": "65d74469.js",
+      "byteStart": 6777,
+      "byteEndExclusive": 7107,
+      "sha256": "a543cb83f338afcac0e64a747040d8f8d0766f0a7d9c86d940278ad25c2b532d"
+    },
+    {
+      "id": "ch585-dpi",
+      "source": "65d74469.js",
+      "byteStart": 8712,
+      "byteEndExclusive": 9422,
+      "sha256": "12f69e5f21867b65487fab2ecd0844dcde01e3dcf780272102b96b9563a754ba"
+    },
+    {
+      "id": "pan1080-rate",
+      "source": "e433cdfc.js",
+      "byteStart": 7563,
+      "byteEndExclusive": 7843,
+      "sha256": "387beda3ed55dc0777bfdebb6141b767df86ba141303030358d25634bfc8e940"
+    }
+  ],
+  "normalizationBoundary": {
+    "accepted": "An explicit Uint8Array view of exactly 64 bytes with no separately prepended report-ID byte. Exact Uint8Array and Node Buffer subviews are copied with Uint8Array.from and decoded using their own boundaries.",
+    "rejected": [
+      "63-byte or 65-byte data",
+      "identity responses without the source-checked 8f byte"
+    ],
+    "reason": "The official WebHID wrapper constructs from DataView.buffer and does not honor DataView.byteOffset; the offline component corrects that mistake by honoring the supplied view. Native bridge normalization and physical framing remain unverified, so this component does not guess raw framing."
+  },
+  "decoders": {
+    "identity8f": {
+      "command": "0x8f",
+      "internalIdType": "uint32le",
+      "internalIdOffset": 1,
+      "acceptedInternalId": 3015,
+      "hardwareAuthentication": false
+    },
+    "dpi90": {
+      "requestCommand": "0x90",
+      "responseCommandChecked": false,
+      "currentStageOffset": 2,
+      "uninterpretedHeaderOffsets": [
+        0,
+        1,
+        3
+      ],
+      "getReadEvidence": "The official GET method consumes offset2 and the X/Y/RGB arrays only. Meanings written to offsets1 and3 by SET are not projected onto the GET reply.",
+      "configuredStageCount": 6,
+      "configuredStageCountSource": "Static X3 Pro model declaration, not GET byte3",
+      "x": "uint16le[8] at offsets 8..23",
+      "y": "uint16le[8] at offsets 24..39",
+      "colors": "RGB[8] at offsets 40..63",
+      "unusedSlotsReturnedAndPreserved": [6, 7]
+    },
+    "reportRate88": {
+      "requestCommand": "0x88",
+      "responseCommandChecked": false,
+      "codeOffset": 1,
+      "codesHz": {
+        "0x08": 125,
+        "0x04": 250,
+        "0x02": 500,
+        "0x01": 1000,
+        "0x84": 2000,
+        "0x82": 4000,
+        "0x81": 8000
+      },
+      "differenceFromVendor": "The vendor reader returns undefined for an unknown code; the offline decoder throws as a fail-closed policy."
+    }
+  },
+  "implementation": {
+    "source": "lib/protocols/attackshark-codec.ts",
+    "tests": "tests/hid-attackshark.test.mjs",
+    "exports": [
+      "decodeAttackSharkCh585IdentityBody",
+      "decodeAttackSharkCh585DpiBody",
+      "patchAttackSharkCh585DpiBody",
+      "decodeAttackSharkCh585ReportRateBody",
+      "ATTACKSHARK_CH585_BODY_BYTES",
+      "ATTACKSHARK_CH585_INTERNAL_ID",
+      "ATTACKSHARK_PAN1080_INTERNAL_ID",
+      "ATTACKSHARK_CH585_CONFIGURED_STAGES",
+      "ATTACKSHARK_CH585_COMMAND"
+    ],
+    "setPacketEncoderAdded": false,
+    "transportAdded": false,
+    "sessionAdded": false,
+    "registryEntryAdded": false
+  },
+  "verification": {
+    "syntheticTests": 7,
+    "hardwareVerified": false,
+    "vendorCodeExecuted": false,
+    "physicalHidAccessed": false
+  },
+  "blockers": [
+    "Source-declared descriptor facts have not been checked against a physical descriptor or capture.",
+    "Native and WebHID raw report-ID normalization has not been independently measured.",
+    "The 2.4 GHz path requires F6/F7/FC/FE routing and readiness synchronization and is outside this component.",
+    "No hardware acknowledgement, independent readback or persistence trace exists."
+  ]
+}
