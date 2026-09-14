@@ -23,6 +23,14 @@ function specification(query:CompxQuery):readonly [number, number, number] {
   const advanced = ['hyper-mode','tracking-mode','lod','debounce','motion-sync','angle-snapping','ripple-control','dpi-xy','angle-tuning','sleep-timeout','sensor-model','switch-mode','competitive-mode','lift-off-debounce','wheel-settings','dpi-colors','button-mapping','dpi-lighting','light-brightness'].includes(query.operation);
   if (advanced && (query.target !== 2 || (!['lamzu','wlmouse','gwolves'].includes(query.dialect ?? '') && !(query.dialect === 'koone-r11' && query.operation === 'sensor-model')))) throw new Error('Unsupported CompX advanced read dialect.');
   if(['switch-mode','competitive-mode','lift-off-debounce','wheel-settings','dpi-lighting','light-brightness'].includes(query.operation)&&query.dialect!=='gwolves')throw new Error('Unsupported G-Wolves-only read.');
+  // GW_056 (5608/5617) selects cm with isNewProtocol=true. Its UI only calls
+  // getSensorModel under !isNewProtocol; that getter sends the OLD [0,7,129,1]
+  // Feature0 layout, not page1/0x8f. Keep the latter outside this adapter's scope;
+  // this is source evidence, not proof that hardware rejects every such query.
+  // UI SHA256 bc0525c09f6fd756175cfb28693f807ea79fc00aba855c418969502b0190b7e4:
+  // search if(!e.cardData.hidHelper.isNewProtocol){e.tmpModel=yield
+  // SDK SHA256 1af622fa1fb4d7efdbeb445c9f4dc247565fd8f4842c7b139679bf53065aa7f3:
+  // search "getSensorModel" and r[1]=7,r[2]=129,r[3]=1.
   if(query.dialect==='gwolves'&&['sensor-model','profile'].includes(query.operation))throw new Error('G-Wolves uses fixed settings index 1 and no sensor-model query.');
   if(query.dialect==='gwolves'&&['ripple-control','dpi-xy','hyper-mode','tracking-mode'].includes(query.operation))throw new Error('G-Wolves ripple control is not established.');
   if(query.operation==='button-mapping' ? !Number.isInteger(query.button)||query.button!<1||query.button!>5 : query.button!==undefined)throw new Error('Invalid CompX button query.');
