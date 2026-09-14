@@ -247,7 +247,21 @@ class KooneSession extends EventTarget implements MouseSession {
       const view=await this.io(()=>this.device.receiveFeatureReport(0));
       if(view.byteLength!==64)throw new Error('Invalid KO-ONE macro response size.');
       const bytes=new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
-      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[4]!==4||bytes[5]!==frame[5]||bytes[3]>58)throw new Error('KO-ONE macro response identity mismatch.');
+      // A reply whose header does not match the request is not our answer: it is a
+      // frame left in the stream by an earlier operation. Drain it and keep waiting
+      // within the same bounded loop, exactly as the 0xa0 pending case does. Raising
+      // here aborted the whole snapshot, and because snapshot() also runs as the
+      // post-write readback, a write that had already landed was reported to the
+      // user as unfinished with the device possibly changed. Reconnecting "fixed"
+      // it only because that clears the stream.
+      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[4]!==4||bytes[5]!==frame[5]||bytes[3]>58) {
+        // Transient: drain and keep waiting. Persistent: still a fault. A reply that
+        // never matches across every attempt means the transport is desynchronised
+        // or the device is answering something else entirely, and that must stay
+        // loud. Only the stale-frame case is downgraded here.
+        if(attempt<7){await this.pause(30);continue;}
+        throw new Error('KO-ONE macro response identity mismatch.');
+      }
       raw={status:bytes[0],declaredLength:bytes[3],payload:[...bytes.slice(6,6+bytes[3])]};
       if(bytes[0]===0xa1) {
         const echoEnd=operation.operation==='size'?8:13;
