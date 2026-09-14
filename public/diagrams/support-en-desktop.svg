@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="304" viewBox="0.00 0.00 607.00 256.00" role="img" aria-labelledby="support-en-desktop-title support-en-desktop-desc" preserveAspectRatio="xMidYMid meet">
+<title id="support-en-desktop-title">Four support statuses</title><desc id="support-en-desktop-desc">Supported: read and change settings. Experimental support: usable with known issues. Read-only device: no editing. Not yet supported: no driver is available.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 237.6)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-237.6 589.32,-237.6 589.32,18 -18,18" />
+
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf6ef" stroke="#d9dde2" d="M222.42,-219.6C222.42,-219.6 14.25,-219.6 14.25,-219.6 8.25,-219.6 2.25,-213.6 2.25,-207.6 2.25,-207.6 2.25,-163.2 2.25,-163.2 2.25,-157.2 8.25,-151.2 14.25,-151.2 14.25,-151.2 222.42,-151.2 222.42,-151.2 228.42,-151.2 234.42,-157.2 234.42,-163.2 234.42,-163.2 234.42,-207.6 234.42,-207.6 234.42,-213.6 228.42,-219.6 222.42,-219.6" />
+<text xml:space="preserve" text-anchor="middle" x="118.34" y="-189.3" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Supported</text>
+<text xml:space="preserve" text-anchor="middle" x="118.34" y="-168.3" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Read and change settings</text>
+</g>
+
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fff4df" stroke="#d9dde2" d="M559.32,-219.6C559.32,-219.6 282.15,-219.6 282.15,-219.6 276.15,-219.6 270.15,-213.6 270.15,-207.6 270.15,-207.6 270.15,-163.2 270.15,-163.2 270.15,-157.2 276.15,-151.2 282.15,-151.2 282.15,-151.2 559.32,-151.2 559.32,-151.2 565.32,-151.2 571.32,-157.2 571.32,-163.2 571.32,-163.2 571.32,-207.6 571.32,-207.6 571.32,-213.6 565.32,-219.6 559.32,-219.6" />
+<text xml:space="preserve" text-anchor="middle" x="420.73" y="-189.3" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Experimental support</text>
+<text xml:space="preserve" text-anchor="middle" x="420.73" y="-168.3" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Some features vary or have issues</text>
+</g>
+
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eaf2ff" stroke="#d9dde2" d="M224.67,-68.4C224.67,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 224.67,0 224.67,0 230.67,0 236.67,-6 236.67,-12 236.67,-12 236.67,-56.4 236.67,-56.4 236.67,-62.4 230.67,-68.4 224.67,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="118.34" y="-38.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Read-only device</text>
+<text xml:space="preserve" text-anchor="middle" x="118.34" y="-17.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Read settings, no changes</text>
+</g>
+
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f1f3f5" stroke="#d9dde2" d="M509.53,-68.4C509.53,-68.4 331.93,-68.4 331.93,-68.4 325.93,-68.4 319.93,-62.4 319.93,-56.4 319.93,-56.4 319.93,-12 319.93,-12 319.93,-6 325.93,0 331.93,0 331.93,0 509.53,0 509.53,0 515.53,0 521.53,-6 521.53,-12 521.53,-12 521.53,-56.4 521.53,-56.4 521.53,-62.4 515.53,-68.4 509.53,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="420.73" y="-38.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Not yet supported</text>
+<text xml:space="preserve" text-anchor="middle" x="420.73" y="-17.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">No driver available</text>
+</g>
+</g>
+</svg>

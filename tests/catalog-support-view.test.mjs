@@ -9,8 +9,8 @@ after(() => vite.close());
 const {getCatalogOptionStatus, getCatalogSupportCounts, getCatalogFeatureCoverage} = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
 const {buildCatalogView, groupCatalogEntries} = await vite.ssrLoadModule('/lib/catalog-view.ts');
 
-function match(features, {productId = 1, connection = 'wired', adapterId = 'fixture'} = {}) {
-  return {vendorId: 0xffff, productId, connection, adapterId, features};
+function match(features, {readOnlyFeatures = [], conditionalFeatures = [], productId = 1, connection = 'wired', adapterId = 'fixture'} = {}) {
+  return {vendorId: 0xffff, productId, connection, adapterId, features, readOnlyFeatures, conditionalFeatures};
 }
 function option(status, matches = [], {productId = 1, connection = 'wired'} = {}) {
   return {key: `${connection}:${productId}`, identifier: {vendorId: 0xffff, productId}, connection, status, matches, entries: []};
@@ -19,85 +19,59 @@ function group(key, options) {
   return {key, name: key, brand: 'Fixture', brandKey: 'fixture', entries: [], options};
 }
 
-test('group status preserves the existing priority regardless of option order', () => {
-  const priorities = ['experimental-controls', 'supported', 'experimental-readonly', 'not-adapted'];
-  for (let i = 0; i < priorities.length; i++) {
-    const options = priorities.slice(i).map(status => option(status));
-    assert.equal(getCatalogOptionStatus(options), priorities[i]);
-    assert.equal(getCatalogOptionStatus(options.toReversed()), priorities[i]);
+test('a setting is adjustable only when every matched endpoint guarantees write access', () => {
+  const writable = option('supported', [match(['dpi', 'polling'])]);
+  const readonly = option('read-only', [match(['dpi'], {readOnlyFeatures: ['dpi']})]);
+  const conditional = option('experimental-support', [match([], {conditionalFeatures: ['dpi']})]);
+  assert.equal(getCatalogFeatureCoverage([writable], 'dpi'), 'adjustable');
+  assert.equal(getCatalogFeatureCoverage([readonly], 'dpi'), 'read-only');
+  assert.equal(getCatalogFeatureCoverage([conditional], 'dpi'), 'conditional');
+  assert.equal(getCatalogFeatureCoverage([writable], 'macros'), 'none');
+  for (const other of [readonly, conditional, option('not-adapted')]) {
+    assert.equal(getCatalogFeatureCoverage([writable, other], 'dpi'), 'conditional');
+    assert.equal(getCatalogFeatureCoverage([other, writable], 'dpi'), 'conditional');
   }
+});
+
+test('uncertain or partially provided features appear only on experimental rows', () => {
+  const writable = option('supported', [match(['dpi'])]);
+  const fixedRate = option('supported', [match(['dpi', 'polling'], {readOnlyFeatures: ['polling']})]);
+  for (const options of [[writable, fixedRate], [writable, option('not-adapted')], [option('experimental-support', [match([], {conditionalFeatures:['lod']})])]]) {
+    assert.equal(getCatalogOptionStatus(options), 'experimental-support');
+    assert.equal(getCatalogOptionStatus(options.toReversed()), 'experimental-support');
+  }
+  assert.equal(getCatalogOptionStatus([writable]), 'supported');
+  assert.equal(getCatalogOptionStatus([option('read-only', [match(['dpi'], {readOnlyFeatures:['dpi']})])]), 'read-only');
   assert.equal(getCatalogOptionStatus([]), 'not-adapted');
 });
 
-test('support counts classify each product once even when its USB options have several statuses', () => {
+test('support counts classify each product once without mutating source evidence', () => {
   const groups = [
-    group('adjustable mixed', [option('supported'), option('experimental-readonly'), option('experimental-controls'), option('not-adapted')]),
-    group('verified mixed', [option('experimental-readonly'), option('supported'), option('not-adapted')]),
-    group('readonly mixed', [option('not-adapted'), option('experimental-readonly')]),
-    group('unadapted', [option('not-adapted'), option('not-adapted')]),
-    group('no options', []),
+    group('supported', [option('supported', [match(['dpi'])])]),
+    group('experimental', [option('supported', [match(['dpi'])]), option('not-adapted')]),
+    group('readonly', [option('read-only', [match(['dpi'], {readOnlyFeatures:['dpi']})])]),
+    group('unadapted', [option('not-adapted')]),
   ];
   const before = structuredClone(groups);
-  const counts = getCatalogSupportCounts(groups);
-  assert.deepEqual(counts, {total: 5, adjustable: 1, readonly: 1, unadapted: 2, verified: 1});
-  assert.equal(counts.adjustable + counts.readonly + counts.unadapted + counts.verified, counts.total);
+  assert.deepEqual(getCatalogSupportCounts(groups), {total:4, adjustable:1, experimental:1, readonly:1, unadapted:1, supported:3});
   assert.deepEqual(groups, before);
-  assert.deepEqual(getCatalogSupportCounts([]), {total: 0, adjustable: 0, readonly: 0, unadapted: 0, verified: 0});
 });
 
-test('mixed USB connections show partial coverage rather than combining their features', () => {
-  const wired = option('experimental-controls', [match(['read-dpi', 'write-dpi'])]);
-  const receiverIdentity = {productId: 2, connection: 'receiver'};
-  const receiver = option('experimental-readonly', [match(['read-dpi', 'read-battery'], receiverIdentity)], receiverIdentity);
-  assert.equal(getCatalogFeatureCoverage([wired, receiver], 'read-dpi'), 'available');
-  assert.equal(getCatalogFeatureCoverage([wired, receiver], 'write-dpi'), 'partial');
-  assert.equal(getCatalogFeatureCoverage([wired, receiver], 'read-battery'), 'partial');
-  assert.equal(getCatalogFeatureCoverage([wired, receiver], 'write-polling'), 'unavailable');
-  assert.equal(getCatalogFeatureCoverage([wired], 'write-dpi'), 'available');
-  assert.equal(getCatalogFeatureCoverage([receiver], 'write-dpi'), 'unavailable');
+test('conflicting candidates for the same USB ID cannot produce a guaranteed check', () => {
+  const options = [option('supported', [match(['dpi']), match([], {conditionalFeatures:['dpi']})])];
+  assert.equal(getCatalogFeatureCoverage(options, 'dpi'), 'conditional');
+  assert.equal(getCatalogOptionStatus(options), 'experimental-support');
 });
 
-test('every candidate for the same USB option must support a feature for full coverage', () => {
-  const candidates = [
-    match(['read-dpi', 'write-dpi'], {adapterId: 'candidate-a'}),
-    match(['read-dpi', 'read-battery'], {adapterId: 'candidate-b'}),
-  ];
-  const options = [option('experimental-controls', candidates)];
-  const before = structuredClone(options);
-  assert.equal(getCatalogFeatureCoverage(options, 'read-dpi'), 'available');
-  assert.equal(getCatalogFeatureCoverage(options, 'write-dpi'), 'partial');
-  assert.equal(getCatalogFeatureCoverage(options, 'read-battery'), 'partial');
-  assert.equal(getCatalogFeatureCoverage(options, 'read-polling'), 'unavailable');
-  assert.deepEqual(options, before);
+test('empty and unmatched options never claim a feature', () => {
+  for (const options of [[], [option('not-adapted')], [option('supported', [match([])])]]) {
+    assert.equal(getCatalogFeatureCoverage(options, 'dpi'), 'none');
+  }
 });
 
-test('unmatched options and empty inputs cannot receive full feature coverage', () => {
-  const adjustable = option('experimental-controls', [match(['write-dpi'])]);
-  const unmatched = option('not-adapted', [], {productId: 2, connection: 'receiver'});
-  assert.equal(getCatalogFeatureCoverage([adjustable, unmatched], 'write-dpi'), 'partial');
-  assert.equal(getCatalogFeatureCoverage([unmatched, adjustable], 'write-dpi'), 'partial');
-  assert.equal(getCatalogFeatureCoverage([unmatched], 'write-dpi'), 'unavailable');
-  assert.equal(getCatalogFeatureCoverage([option('supported')], 'write-dpi'), 'unavailable');
-  assert.equal(getCatalogFeatureCoverage([option('experimental-controls', [match([])])], 'write-dpi'), 'unavailable');
-  assert.equal(getCatalogFeatureCoverage([], 'write-dpi'), 'unavailable');
-});
-
-test('verified source evidence cannot promote runtime support or imply missing features', () => {
-  const record = (id, vendorId, productId) => ({
-    id, sourceId: 'verified-source', brand: 'Fixture', model: id, protocol: 'fixture',
-    identifiers: [{vendorId, productId}], identityKind: 'usb-product', sourceUrl: 'https://example.com',
-    upstreamStatus: 'verified', upstreamVerified: true, mouseLabStatus: 'catalog-only',
-    capabilities: {'write-dpi': true, 'read-battery': true},
-  });
-  const groups = groupCatalogEntries(buildCatalogView([
-    record('source-only', 0xffff, 0xffff),
-    record('local-candidate', 0x046d, 0xc084),
-  ], false));
-  const unsupported = groups.find(item => item.name === 'source-only');
-  const local = groups.find(item => item.name === 'local-candidate');
-  assert.equal(getCatalogOptionStatus(unsupported.options), 'not-adapted');
-  assert.equal(getCatalogFeatureCoverage(unsupported.options, 'write-dpi'), 'unavailable');
-  assert.equal(getCatalogOptionStatus(local.options), 'experimental-controls');
-  assert.equal(getCatalogFeatureCoverage(local.options, 'read-battery'), 'unavailable');
-  assert.deepEqual(getCatalogSupportCounts(groups), {total: 2, adjustable: 1, readonly: 0, unadapted: 1, verified: 0});
+test('upstream capabilities cannot fabricate a locally unsupported setting', () => {
+  const records = [{id:'source-only',brand:'Fixture',model:'Unknown',protocol:'unknown',identifiers:[{vendorId:65535,productId:65535}],identityKind:'usb-product',sourceUrl:'https://example.com',upstreamVerified:true,capabilities:{dpi:true,macros:true}}];
+  const groups = groupCatalogEntries(buildCatalogView(records, false));
+  assert.equal(getCatalogOptionStatus(groups[0].options), 'not-adapted');
+  assert.equal(getCatalogFeatureCoverage(groups[0].options, 'dpi'), 'none');
 });

@@ -4,7 +4,10 @@ import {resolve} from 'node:path';
 const stamp=new Date().toISOString().replace(/[-:.]/g,'').replace('Z','Z');
 const root=resolve('outputs',`api-${stamp}`);
 await mkdir(root,{recursive:true});
-for(const dir of ['server','shared','drizzle']) await cp(dir,`${root}/${dir}`,{recursive:true});
+for(const dir of ['server','shared','drizzle']) await cp(dir,`${root}/${dir}`,{
+  recursive:true,
+  filter:source=>!source.endsWith('.test.mjs')&&!source.endsWith('.md'),
+});
 await mkdir(`${root}/lib`,{recursive:true});
 await cp('lib/protocol-capture.mjs',`${root}/lib/protocol-capture.mjs`);
 await mkdir(`${root}/data/upstream`,{recursive:true});

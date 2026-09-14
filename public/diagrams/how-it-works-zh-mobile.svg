@@ -1,52 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="389" viewBox="0.00 0.00 284.00 345.00" role="img" aria-labelledby="how-it-works-zh-mobile-title how-it-works-zh-mobile-desc" preserveAspectRatio="xMidYMid meet">
-<title id="how-it-works-zh-mobile-title">Driverless 工作原理</title><desc id="how-it-works-zh-mobile-desc">网页控制面板通过设备协议适配器和浏览器 WebHID 与鼠标、键盘或接收器固件通信。居中的双向箭头表示请求与响应经过同一条完整通信链路。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 329.04)">
-<title>Driverless communication</title>
-<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-329.04 267.84,-329.04 267.84,15.84 -15.84,15.84" />
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="379" viewBox="0.00 0.00 238.00 282.00" role="img" aria-labelledby="how-it-works-zh-mobile-title how-it-works-zh-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="how-it-works-zh-mobile-title">网页如何连接设备</title><desc id="how-it-works-zh-mobile-desc">网页通过浏览器读取和修改你的鼠标或键盘设置。设备通信发生在你的电脑上。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 264.24)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-264.24 219.6,-264.24 219.6,18 -18,18" />
 
 <g id="node1" class="node">
-<title>panel</title>
-<path fill="white" stroke="#d9dde2" d="M240,-313.2C240,-313.2 12,-313.2 12,-313.2 6,-313.2 0,-307.2 0,-301.2 0,-301.2 0,-271.2 0,-271.2 0,-265.2 6,-259.2 12,-259.2 12,-259.2 240,-259.2 240,-259.2 246,-259.2 252,-265.2 252,-271.2 252,-271.2 252,-301.2 252,-301.2 252,-307.2 246,-313.2 240,-313.2" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-282.42" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">网页面板</text>
+<title>n0</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-246.24C189.6,-246.24 12,-246.24 12,-246.24 6,-246.24 0,-240.24 0,-234.24 0,-234.24 0,-189.84 0,-189.84 0,-183.84 6,-177.84 12,-177.84 12,-177.84 189.6,-177.84 189.6,-177.84 195.6,-177.84 201.6,-183.84 201.6,-189.84 201.6,-189.84 201.6,-234.24 201.6,-234.24 201.6,-240.24 195.6,-246.24 189.6,-246.24" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-208.07" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">网页上的设置</text>
 </g>
 
 <g id="node2" class="node">
-<title>adapter</title>
-<path fill="white" stroke="#d9dde2" d="M240,-226.8C240,-226.8 12,-226.8 12,-226.8 6,-226.8 0,-220.8 0,-214.8 0,-214.8 0,-184.8 0,-184.8 0,-178.8 6,-172.8 12,-172.8 12,-172.8 240,-172.8 240,-172.8 246,-172.8 252,-178.8 252,-184.8 252,-184.8 252,-214.8 252,-214.8 252,-220.8 246,-226.8 240,-226.8" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-196.02" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">协议适配器</text>
+<title>n1</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-157.32C189.6,-157.32 12,-157.32 12,-157.32 6,-157.32 0,-151.32 0,-145.32 0,-145.32 0,-100.92 0,-100.92 0,-94.92 6,-88.92 12,-88.92 12,-88.92 189.6,-88.92 189.6,-88.92 195.6,-88.92 201.6,-94.92 201.6,-100.92 201.6,-100.92 201.6,-145.32 201.6,-145.32 201.6,-151.32 195.6,-157.32 189.6,-157.32" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-119.15" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">浏览器连接设备</text>
 </g>
 
 <g id="edge1" class="edge">
-<title>panel:s-&gt;adapter:n</title>
-<path fill="none" stroke="#828991" d="M126,-251.36C126,-246.26 126,-239.65 126,-234.57" />
-<polygon fill="#828991" stroke="#828991" points="123.73,-251.19 126,-257.69 128.28,-251.19 123.73,-251.19" />
-<polygon fill="#828991" stroke="#828991" points="128.28,-234.81 126,-228.31 123.73,-234.81 128.28,-234.81" />
+<title>n0-&gt;n1</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-168.84C100.8,-168.03 100.8,-167.22 100.8,-166.41" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-168.59 100.8,-175.59 103.25,-168.59 98.35,-168.59" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-166.62 100.8,-159.62 98.35,-166.62 103.25,-166.62" />
 </g>
 
 <g id="node3" class="node">
-<title>webhid</title>
-<path fill="white" stroke="#d9dde2" d="M240,-140.4C240,-140.4 12,-140.4 12,-140.4 6,-140.4 0,-134.4 0,-128.4 0,-128.4 0,-98.4 0,-98.4 0,-92.4 6,-86.4 12,-86.4 12,-86.4 240,-86.4 240,-86.4 246,-86.4 252,-92.4 252,-98.4 252,-98.4 252,-128.4 252,-128.4 252,-134.4 246,-140.4 240,-140.4" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-109.62" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">浏览器 WebHID</text>
+<title>n2</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M189.6,-68.4C189.6,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 189.6,0 189.6,0 195.6,0 201.6,-6 201.6,-12 201.6,-12 201.6,-56.4 201.6,-56.4 201.6,-62.4 195.6,-68.4 189.6,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-30.22" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">你的鼠标或键盘</text>
 </g>
 
 <g id="edge2" class="edge">
-<title>adapter:s-&gt;webhid:n</title>
-<path fill="none" stroke="#828991" d="M126,-164.96C126,-159.86 126,-153.25 126,-148.17" />
-<polygon fill="#828991" stroke="#828991" points="123.73,-164.79 126,-171.29 128.28,-164.79 123.73,-164.79" />
-<polygon fill="#828991" stroke="#828991" points="128.28,-148.41 126,-141.91 123.73,-148.41 128.28,-148.41" />
-</g>
-
-<g id="node4" class="node">
-<title>device</title>
-<path fill="white" stroke="#d9dde2" d="M240,-54C240,-54 12,-54 12,-54 6,-54 0,-48 0,-42 0,-42 0,-12 0,-12 0,-6 6,0 12,0 12,0 240,0 240,0 246,0 252,-6 252,-12 252,-12 252,-42 252,-42 252,-48 246,-54 240,-54" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-23.23" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">设备固件</text>
-</g>
-
-<g id="edge3" class="edge">
-<title>webhid:s-&gt;device:n</title>
-<path fill="none" stroke="#828991" d="M126,-78.56C126,-73.46 126,-66.85 126,-61.77" />
-<polygon fill="#828991" stroke="#828991" points="123.73,-78.39 126,-84.89 128.28,-78.39 123.73,-78.39" />
-<polygon fill="#828991" stroke="#828991" points="128.28,-62.01 126,-55.51 123.73,-62.01 128.28,-62.01" />
+<title>n1-&gt;n2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M100.8,-79.92C100.8,-79.11 100.8,-78.3 100.8,-77.49" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="98.35,-79.67 100.8,-86.67 103.25,-79.67 98.35,-79.67" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="103.25,-77.7 100.8,-70.7 98.35,-77.7 103.25,-77.7" />
 </g>
 </g>
 </svg>

@@ -44,13 +44,13 @@ function WorkbenchContent({ initialTab = 'device', initialCatalog = null, initia
   }
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>{t("跳转到主要内容")}</a>
-    <div className={`main-shell${tab === 'device' ? ' main-shell--panel' : ''}`}>
-      {tab !== 'device' && <SiteHeader active={tab === 'catalog' ? 'devices' : tab === 'guide' ? 'docs' : 'app'} onWorkspaceNavigate={navigate}/>}
-      <main className={`workspace${tab === 'device' ? ' workspace--panel' : ''}`} id="main-content" tabIndex={-1}>
+    <div className="main-shell">
+      <SiteHeader active={tab === 'catalog' ? 'devices' : tab === 'guide' ? 'docs' : 'app'} onWorkspaceNavigate={navigate}/>
+      <main className="workspace" id="main-content" tabIndex={-1}>
         <h1 className="sr-only">{t(current.name)}</h1>
         <div hidden={tab !== 'device'}><DevicePanel ref={devicePanel} initialDemo={initialDemo} active={tab === 'device'} onSubmitted={() => setRevision(value => value + 1)} onNavigate={navigate}/></div>
         <div hidden={tab !== 'catalog'}>
-          <div className="catalog-heading"><div className="workspace-heading"><h2>{locale === 'en' ? 'Device support' : '设备支持'}</h2><p>{locale === 'en' ? 'View controls by model and connection.' : '按型号和连接方式查看功能范围。'}</p></div>
+          <div><div className="workspace-heading"><h2>{locale === 'en' ? 'Device support' : '设备支持'}</h2></div>
           <div className="catalog-view-tabs"><button aria-pressed={catalogView === 'models'} onClick={() => setCatalogView('models')}>{t("型号目录")}</button><button aria-pressed={catalogView === 'community'} onClick={() => setCatalogView('community')}>{t("用户上报")}</button></div></div>
           <div hidden={catalogView !== 'models'}>{catalogMounted && <CompatibilityCatalog initialData={initialCatalog} initialQuery={initialQuery} onConnect={connectCatalogTarget}/>}</div>
           {tab === 'catalog' && catalogView === 'community' && <Catalog revision={revision}/>}

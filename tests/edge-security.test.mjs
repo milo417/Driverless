@@ -99,3 +99,15 @@ test('legacy page origins redirect to the canonical domain while API and backups
   assert.equal(calls.length,2);
   assert.equal((await worker.fetch(new Request(origin+'/'),env,ctx)).status,200);
 });
+
+
+test('renamed website routes preserve query parameters and leave API routes alone', async () => {
+  const {env, calls} = fixture();
+  for (const [from, to] of [['/app?demo=1', '/mouse?demo=1'], ['/devices/?query=Pwnage&query=AULA', '/support?query=Pwnage&query=AULA']]) {
+    const response = await worker.fetch(new Request(origin + from), env, ctx);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), origin + to);
+  }
+  await worker.fetch(new Request(origin + '/api/v1/devices'), env, ctx);
+  assert.equal(calls.at(-1).target, 'http://mouselab-api.internal/api/v1/devices');
+});

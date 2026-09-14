@@ -12,8 +12,9 @@ after(() => vite.close());
 const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions, COMPX_DEVICES} = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
 const {MOUSE_DRIVERS, resolveMouseDriver, createMouseSession, matchRuntimeAdapter} = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {matchRuntimeAdapter:matchPublicAdapter} = await vite.ssrLoadModule('/lib/hid.ts');
-const {buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = await vite.ssrLoadModule('/lib/catalog-view.ts');
-const {CompatibilityCatalog} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = await vite.ssrLoadModule('/lib/catalog-view.ts');
+const {getCatalogFeatureCoverage} = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
+const {CompatibilityCatalog,catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
@@ -116,9 +117,9 @@ test('KO-ONE catalog preserves exact admission while describing newly connected 
     assert.equal(matchPublicAdapter({...device,collections:[{...device.collections[0],usagePage:0xff00}]}),null);
     assert.equal(matchPublicAdapter({...device,productId:String(productId)}),null);
     const view=buildCatalogView([record(0x373e,productId)],false);
-    assert.equal(view[0].status,'experimental-controls');
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:'supported'}).length,0);
-    for(const feature of ['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling']) {
+    assert.equal(view[0].status,'experimental-support');
+    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:'experimental-support'}).length,1);
+    for(const feature of ['dpi','polling','battery','firmware']) {
       assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature,connection}).length,1);
     }
     const description=adapterFunctions(adapter,true);
@@ -127,7 +128,7 @@ test('KO-ONE catalog preserves exact admission while describing newly connected 
     assert.match(description,/the 006A model marker and profile 1/);
     assert.doesNotMatch(description,/firmware 1\.7\.1\.14/);
     assert.match(description,/active stage/);
-    assert.match(description,/performance, power, colors, five-button actions, keyboard shortcuts and three device-macro slots/);
+    assert.match(description,/DPI colors, five-button actions, keyboard shortcuts and three device-macro slots/);
     assert.match(description,/all-profile references/);
     assert.match(description,/deletion/);
     if(connection==='receiver') {
@@ -145,9 +146,11 @@ test('Razer and Pulsar USB matching retains numeric-only product IDs', () => {
 test('Sora V2 fixed-rate connections stay out of change-polling results', () => {
   for (const productId of [0xae11,0xae12,0xae13,0xae14,0xae15,0xae16,0xae1c,0xae8c,0xae8a]) {
     const view=buildCatalogView([record(0x1915,productId)],false);
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'read-polling'}).length,1);
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'write-dpi'}).length,1);
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'write-polling'}).length,[0xae8c,0xae8a].includes(productId)?1:0);
+    const option=groupCatalogEntries(view)[0].options[0];
+    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'polling'}).length,1);
+    assert.equal(getCatalogFeatureCoverage([option],'dpi'),'conditional');
+    assert.equal(getCatalogFeatureCoverage([option],'polling'),'conditional');
+    assert.equal(option.matches[0].readOnlyFeatures.includes('polling'),![0xae8c,0xae8a].includes(productId));
   }
 });
 test('new OpenMouse-derived controls retain shared-receiver and interface limits', () => {
@@ -160,7 +163,7 @@ test('new OpenMouse-derived controls retain shared-receiver and interface limits
   assert.equal(ADAPTER_CANDIDATES.some(row=>row.vendorId===0x33e4 && row.productId===0x3854),false);
   const receiver=buildCatalogView([record(0x33e4,0x3854,{brand:'G-Wolves',model:'HTX Ultra receiver',upstreamVerified:true})],false);
   assert.equal(receiver[0].status,'not-adapted');
-  assert.equal(filterCatalog(receiver,{...EMPTY_CATALOG_FILTERS,feature:'write-dpi'}).length,0);
+  assert.equal(filterCatalog(receiver,{...EMPTY_CATALOG_FILTERS,feature:'dpi'}).length,0);
 });
 
 test('new G-Wolves Feature0 endpoints route separately from the report-8 variant', () => {
@@ -188,10 +191,10 @@ test('Rival 3 and Nape catalog controls expose only established telemetry and ex
     const device=descriptor(adapter);
     assert.equal(matchPublicAdapter(device)?.adapterId,adapter.adapterId);
     const view=buildCatalogView([record(adapter.vendorId,adapter.productId)],false);
-    assert.equal(view[0].status,'experimental-controls');
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'read-firmware'}).length,1);
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'read-battery'}).length,0);
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:'supported'}).length,0);
+    assert.equal(view[0].status,adapter.conditionalFeatures.length?'experimental-support':'supported');
+    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'firmware'}).length,1);
+    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'battery'}).length,0);
+    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:view[0].status}).length,1);
     const description=adapterFunctions(adapter,true);
     if(adapter.adapterId==='steelseries-rival3') assert.match(description,/firmware 0\.81 only/);
     else assert.match(description,/trackball.*exactly one active Nape Pro/);
@@ -208,25 +211,28 @@ test('multiple USB IDs preserve partial coverage and deduplicate identities', ()
   const result = catalogSupport(item);assert.equal(result.partial,true);assert.equal(result.matches.length,1);assert.equal(result.matches[0].productId,9);
 });
 test('catalog rows show scoped feature coverage and keep USB identifiers in the connection selector', () => {
-  const devices = [record(0x361d,0x0100,{id:'ulx',model:'ULX',identityKind:'receiver-or-accessory',identifiers:[{vendorId:0x361d,productId:0x0100},{vendorId:0x361d,productId:0x0101}]}),record(0x046d,0xc084,{id:'g102',model:'G102'}),record(0x1532,0xffff,{id:'unknown',model:'Unadapted'})];
-  const html = renderToStaticMarkup(React.createElement(CompatibilityCatalog,{onConnect:()=>{},initialData:{devices,stats:{devices:3,sources:1,upstreamVerified:3,mouseLabValidated:0},pagination:{offset:0,limit:40,total:3,hasMore:false},hardwareControlAvailable:false}}));
+  const devices = [record(0x361d,0x0100,{id:'ulx',model:'ULX',identityKind:'receiver-or-accessory',identifiers:[{vendorId:0x361d,productId:0x0100},{vendorId:0x361d,productId:0x0101}]}),record(0x046d,0xc084,{id:'g102',model:'G102'}),record(0x258a,0x0027,{id:'readonly',model:'Read only fixture'}),record(0x33e4,0x5618,{id:'supported',model:'Supported fixture'}),record(0x1532,0xffff,{id:'unknown',model:'Unadapted'})];
+  const html = renderToStaticMarkup(React.createElement(CompatibilityCatalog,{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length,mouseLabValidated:0},pagination:{offset:0,limit:40,total:devices.length,hasMore:false},hardwareControlAvailable:false}}));
   const rows = [...html.matchAll(/<tr class="compatibility-record"[^>]*>([\s\S]*?)<\/tr>/g)].map(match=>match[1]);
-  const ulx=rows.find(row=>row.includes('<span>ULX</span>'));const g102=rows.find(row=>row.includes('<span>G102</span>'));const unknown=rows.find(row=>row.includes('<span>Unadapted</span>'));
-  assert.match(ulx,/实验性调节/);assert.equal((ulx.match(/data-coverage="partial"/g)||[]).length,4);
-  assert.doesNotMatch(ulx,/data-coverage="available"/);assert.match(ulx,/仅部分连接/);
-  assert.match(g102,/实验性调节/);assert.equal((g102.match(/data-coverage="available"/g)||[]).length,4);
-  assert.equal((unknown.match(/data-coverage="unavailable"/g)||[]).length,6);assert.match(unknown,/aria-label="尝试识别 Unadapted"/);
-  assert.match(g102,/调节 DPI · 识别后可尝试/);assert.match(g102,/读取 DPI · 识别后可尝试/);
+  const ulx=rows.find(row=>row.includes('<span>ULX</span>'));const g102=rows.find(row=>row.includes('<span>G102</span>'));const readonly=rows.find(row=>row.includes('<span>Read only fixture</span>'));const supported=rows.find(row=>row.includes('<span>Supported fixture</span>'));const unknown=rows.find(row=>row.includes('<span>Unadapted</span>'));
+  assert.match(ulx,/data-status="experimental-support"/);assert.equal((ulx.match(/data-coverage="conditional"/g)||[]).length,4);
+  assert.equal((ulx.match(/data-coverage="none"/g)||[]).length,catalogFeatures.length-4);assert.match(ulx,/仅部分连接/);
+  assert.match(g102,/data-status="experimental-support"/);assert.equal((g102.match(/data-coverage="conditional"/g)||[]).length,2);
+  assert.equal((g102.match(/data-coverage="none"/g)||[]).length,catalogFeatures.length-2);
+  assert.match(readonly,/data-status="read-only"/);assert.equal((readonly.match(/data-coverage="read-only"/g)||[]).length,2);
+  assert.match(supported,/data-status="supported"/);assert.equal((supported.match(/data-coverage="adjustable"/g)||[]).length,2);
+  assert.equal((unknown.match(/data-coverage="none"/g)||[]).length,catalogFeatures.length);assert.match(unknown,/aria-label="尝试识别 Unadapted"/);
+  assert.match(g102,/title="DPI · 实验性支持 · 需连接确认"/);assert.match(readonly,/title="DPI · 只读"/);assert.match(supported,/title="DPI · 可调节"/);
   assert.match(ulx,/<option value=""[^>]*>[^<]*2 个编号<\/option>/);
   assert.match(ulx,/<option[^>]+>接收器 · 361D:0100<\/option>/);
   assert.doesNotMatch(g102,/<select/);assert.match(g102,/class="compatibility-connection-label"/);
   assert.equal((g102.match(/<td[ >]/g)||[]).length,4);
-  assert.match(g102,/aria-label="尝试连接 G102"/);assert.doesNotMatch(g102,/class="compatibility-(?:connect|status)"/);
+  assert.match(g102,/aria-label="连接 G102"/);assert.doesNotMatch(g102,/class="compatibility-(?:connect|status)"/);
   assert.doesNotMatch(ulx,/class="compatibility-usb"|读取和修改 DPI、回报率/);
   assert.doesNotMatch(html,/<strong>0<\/strong><span>已验证支持<\/span>|已验证可用/);
   assert.match(html,/<details class="compatibility-brand-group"/);
-  assert.equal((html.match(/<details class="compatibility-brand-group" open/g)||[]).length,1);
-  assert.match(html,/完整目录适配概览/);assert.match(html,/已有真机验证记录/);
+  assert.equal((html.match(/<details class="compatibility-brand-group" open/g)||[]).length,0);
+  assert.match(html,/个型号与配件 · \d+ 个品牌/);assert.match(html,/可调节/);assert.match(html,/需连接确认/);assert.doesNotMatch(html,/已有真机验证记录/);
 });
 
 const sourceRecords=(await Promise.all(['openmouse-catalog','vendor-catalog'].map(async name=>{const snapshot=JSON.parse(await readFile(new URL(`../data/upstream/${name}.json`,import.meta.url),'utf8'));return snapshot.records.map(item=>({...item,sourceId:snapshot.id}));}))).flat();
@@ -236,8 +242,9 @@ test('complete source catalog preserves rows and adds exactly missing runtime US
   assert.equal(view.length,sourceRecords.length+supplemental.length);
   const sourceUsb=new Set(sourceRecords.filter(row=>['usb-product','receiver','receiver-or-accessory','vendor-declared-transport'].includes(row.identityKind)).flatMap(row=>row.identifiers.map(id=>`${id.vendorId}:${id.productId}`)));
   const expected=ADAPTER_CANDIDATES.filter(candidate=>!sourceUsb.has(`${candidate.vendorId}:${candidate.productId}`));
-  assert.deepEqual(supplemental.flatMap(row=>row.record.identifiers.map(id=>`${id.vendorId}:${id.productId}`)).sort(),expected.map(id=>`${id.vendorId}:${id.productId}`).sort());
-  assert.equal(catalogCounts(view).supported,0);
+  assert.deepEqual([...new Set(supplemental.flatMap(row=>row.record.identifiers.map(id=>`${id.vendorId}:${id.productId}`)))].sort(),expected.map(id=>`${id.vendorId}:${id.productId}`).sort());
+  const counts=catalogCounts(view);
+  assert.equal(counts.supported+counts['experimental-support'],view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
   assert.equal(new Set(view.flatMap(item=>item.support.matches.map(adapter=>`${adapter.vendorId}:${adapter.productId}`))).size,ADAPTER_CANDIDATES.length);
   assert.ok(catalogBrands(view).length>=30);
   assert.equal(catalogBrands(view).filter(brand=>brand.key==='lamzu').length,1);
@@ -251,7 +258,7 @@ test('non-USB records do not suppress missing adapters and duplicate source iden
 test('filters cover late-page brands and USB formats with all conditions applied before pagination',()=>{
   const view=buildCatalogView(sourceRecords);
   for(const query of ['046D:C084','0x046D:0xC084','046D / C084']) {
-    const result=filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query,brand:'logitech',feature:'write-dpi',connection:'wired'});
+    const result=filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query,brand:'logitech',feature:'dpi',connection:'wired'});
     assert.equal(result.length,1);assert.equal(result[0].record.identifiers[0].productId,0xc084);
   }
   const lamzu=filterCatalog(view,{...EMPTY_CATALOG_FILTERS,brand:'LaMzU'});
@@ -261,21 +268,21 @@ test('filters cover late-page brands and USB formats with all conditions applied
 });
 test('source verification, declared specifications and missing connection claims never invent runtime support',()=>{
   const records=[record(1,1,{id:'verified',upstreamVerified:true,capabilities:{maxDpi:30000,pollingRate:8000}}),record(1,2,{id:'unverified',upstreamVerified:false}),record(1,3,{id:'unmarked',upstreamVerified:null})];
-  const view=buildCatalogView(records);
+  const view=buildCatalogView(records,false);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:'supported'}).length,0);
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,source:'unverified'}).map(item=>item.record.id),['unverified']);
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,source:'unmarked'}).map(item=>item.record.id),['unmarked']);
-  assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,source:'verified',feature:'write-dpi'}).length,0);
+  assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,source:'verified',feature:'dpi'}).length,0);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,source:'verified',connection:'wired'}).length,0);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,source:'verified',connection:'unknown'}).length,1);
 });
 test('USB, connection and function filters cannot combine capabilities from two different candidates',()=>{
   const mixed=record(0x046d,0xc084,{identifiers:[{vendorId:0x046d,productId:0xc084},{vendorId:0x1532,productId:0x00e6},{vendorId:1,productId:2}]});
   const view=buildCatalogView([mixed],false);
-  assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',feature:'write-dpi'}).length,1);
-  assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'046D:C084',connection:'receiver',feature:'write-dpi'}).length,0);
-  const read=filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',connection:'receiver',feature:'read-battery'});
-  assert.equal(read.length,1);assert.equal(read[0].status,'experimental-controls');assert.equal(read[0].support.matches.length,1);
+  assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',feature:'dpi'}).length,1);
+  assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'046D:C084',connection:'receiver',feature:'dpi'}).length,0);
+  const read=filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',connection:'receiver',feature:'battery'});
+  assert.equal(read.length,1);assert.equal(read[0].status,'experimental-support');assert.equal(read[0].support.matches.length,1);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'0001:0002',status:'not-adapted'}).length,1);
 });
 const paged=(offset,records=sourceRecords,extra={})=>({devices:records.slice(offset,offset+200),sources:[{id:'fixture',commit:'stable'}],stats:{devices:records.length,sources:1,upstreamVerified:0,mouseLabValidated:0},pagination:{offset,limit:200,total:records.length,hasMore:offset+200<records.length},hardwareControlAvailable:false,...extra});
@@ -297,4 +304,20 @@ test('unspecified wireless is never inferred to mean Bluetooth',()=>{
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,connection:'bluetooth'}).map(item=>item.record.id),['bluetooth']);
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,connection:'wireless'}).map(item=>item.record.id).sort(),['high-rate','wireless']);
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,connection:'unknown'}).map(item=>item.record.id),['unknown']);
+});
+
+
+test('shared Incott and AULA interfaces list their named models without inventing extra USB endpoints', () => {
+  const view = buildCatalogView([]);
+  for (const [brand, names, endpointCount] of [
+    ['incott', ['Ghero','G23','G24','G29','G23V2','FM23'], 2],
+    ['aula', ['V1','V1 Pro','V3','V3 Pro','V3 SE'], 4],
+  ]) {
+    const entries = view.filter(item => item.brandKey === brand);
+    const groups = groupCatalogEntries(entries);
+    assert.deepEqual(groups.map(group => group.name).sort(), names.sort());
+    assert.equal(new Set(entries.flatMap(item=>item.identifiers.map(id=>`${id.vendorId}:${id.productId}`))).size, endpointCount);
+    assert.ok(entries.every(item => item.status === 'experimental-support'));
+    if (brand === 'aula') assert.ok(entries.every(item => item.support.matches.every(adapter=>!adapter.conditionalFeatures.includes('dpi')&&!adapter.features.includes('dpi'))));
+  }
 });

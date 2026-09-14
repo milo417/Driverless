@@ -4,11 +4,11 @@
 
 Driverless 是完全免费的公益项目，浏览、连接、使用已开放的功能与贡献设备资料均不收费。
 
-**当前代码：2026-09-14 发布候选。** PR #15、#16 已合并，新增驱动、统一控件和写入阶段提示已进入 GitHub。线上入口为 [driverless.click](https://driverless.click)；本次发布完成后在此更新线上状态。部署与回退步骤见 [DEPLOY.md](DEPLOY.md)，旧交接和 9 月 7 日发布记录仅供历史参考。
+**当前代码：2026-09-14 更新。** PR #15、#16 已合并；支持页面、使用文档与图示已同步当前功能。线上 [driverless.click](https://driverless.click) 暂时保留原版前端，新首页仅在本地预览。部署与回退见 [DEPLOY.md](DEPLOY.md)。
 
 **支持数量分开统计：31 个鼠标运行时组件、449 个精确 USB 接口候选、594 条公开来源记录。** 接口候选包含有线、接收器及硬件版本，不能当成 449 款鼠标。共享接口和内部 CID/MID 也不能直接换算成商品型号。来源矩阵保留 1,239 行、832 个严格型号标签，目录资料与实际驱动支持分别记录。
 
-**已有真实 WebHID 读写代码；多数适配仍为实验性。** KO-ONE 有限定型号、固件和功能的原生写入、回读、恢复及有限浏览器观察，见[实机记录](docs/reverse-engineering/koone-live-debug.md)。其余新增能力主要依据厂商源码分析和模拟通信验证；发布网站不等于新增实机验收。所有候选仍保留 `hardwareVerified:false`，功能由连接后的身份、固件和实际读回结果决定。
+**支持状态按可用功能区分。** 已接入驱动的型号标为「支持」，可用但有已知问题，或功能取决于连接、型号和设备回复的标为「实验性支持」，只能读取的标为「只读设备」，其余标为「暂未接入」。缺少个别功能不等于整款不支持；具体功能与连接限制按型号列出。自动化和实机测试记录保留在技术文档中，不作为支持计数的门槛。
 
 ## 本版可执行范围
 
@@ -25,6 +25,7 @@ Driverless 是完全免费的公益项目，浏览、连接、使用已开放的
 | Pulsar | eS Xlite vMouse，以及 cMouse 的 62 个接口和内部身份表 | DPI、档位、回报率及实际读回的传感器设置；内部编号尚未全部映射商品名，不能按接口数声称型号数 |
 | ATK / VXE | 厂商 3.2.25 提取的 EEPROM 型号/身份表，包括指定 F1、X1、Z1、U2、Y9、A9、MAD、R2/V3/X3 等分支 | DPI、档位、回报率，型号限定的传感器、休眠、按键、快捷键与宏。仅接入 EEPROM 通道；名称中出现 ZERO 不证明支持 `ff05` BITMOUSE 分支 |
 | VGN | Dragonfly F2 Master `3554:fb56/fb57` | DPI、档位、回报率、传感器、休眠、按键、快捷键和六槽宏；要求准确内部身份 |
+| Ninjutso | Sora V2 | DPI、档位、回报率、LOD、Motion Sync 与 Slam-Click |
 | MCHOSE | M7/L7/A7 指定版本、A7X Ultra、A7 Ultra(RE)、K7 Ultra、AX5 V2，共 19 个鼠标版本 | DPI、档位、回报率、传感器、休眠、按键与快捷键；型号和连接身份先核验 |
 | Darmoshark | 16 个指定有线型号，见[型号表](lib/protocols/darmoshark-candidates.ts) | 五档 X/Y DPI、档位、回报率、传感器、休眠、按键/滚轮动作及快捷键；部分布局有 DPI 颜色 |
 | Endgame Gear | OP1 8K / v2 / Purple Frost、XM2 8K / v2，以及 XM1r、OP1、OP1 RGB | 8K 分支编辑已保存 DPI 档、回报率与限定传感器设置，不虚构活动档；profile 分支另有档位、X/Y、按键、快捷键和颜色，OP1 RGB 有外壳灯光 |
@@ -46,6 +47,8 @@ Driverless 是完全免费的公益项目，浏览、连接、使用已开放的
 | VIA 键盘 | 协议 9–13，导入定义的精确 VID/PID 和 Raw HID 通道 | 层/键位读取、逐键持久写入及回读；**不计入鼠标组件数** |
 
 USB 编号只是第一道门槛，还须通过描述符、协议、身份和回复校验。目录补齐不会修改运行时权限。未知型号、bootloader 和共享接收器不会因目录状态或管理员审核而解锁写入。每次写入需要用户确认与独立回读；回读成功不证明断电持久化或全部固件兼容。KO-ONE 和 CompX 会显示“检查当前设置 → 发送修改 → 回读确认”，阶段提示不代表提前成功，也不改变设备 I/O 或重试行为。
+
+旧地址 `/app` 与 `/devices` 分别跳转到 `/mouse` 与 `/support`，保留查询参数。`/keyboard` 与 `/docs` 保持不变。
 
 ## 当前架构
 
@@ -72,11 +75,11 @@ flowchart TD
 - 独立的用户上报、管理员审核、测试证据及审核历史。
 - PostgreSQL 迁移和事务；Worker 到 VPS 的私有隧道与服务认证；私有 R2 备份通道。
 - 界面支持中文和英文，首次按浏览器语言选择，可在右上角切换并记住偏好。切换语言保留设备连接、筛选和表单输入，原始设备数据不翻译。
-- 独立首页、配置工作台 `/app`、设备目录 `/devices` 与九章中英文文档 `/docs`；首页使用可追溯的厂商原始顶部图片。文档包含设备通信、写入回读、服务器托管和用户贡献流程图。
+- 独立首页、配置工作台 `/mouse`、设备目录 `/support` 与九章中英文文档 `/docs`；首页使用可追溯的厂商原始顶部图片。文档包含设备通信、写入回读、服务器托管和用户贡献流程图。
 - VIA 键盘工作台 `/keyboard`：导入厂商定义、布局与层、按键搜索、单键修改对照、明确持久化确认；`/keyboard?demo=1` 为独立演示。复杂 KLE 布局退回带提示的电气矩阵，保留未知 16 位键码。
-- 完整本地配置演示 `/app?demo=1`：DPI 档位、回报率、LOD、Motion Sync、直线修正、去抖、按键映射、宏步骤、RGB 与休眠设置。
+- 完整本地配置演示 `/mouse?demo=1`：DPI 档位、回报率、LOD、Motion Sync、直线修正、去抖、按键映射、宏步骤、RGB 与休眠设置。
 - 演示草稿校验、修改对照、撤销、恢复默认值与 JSON 导出。演示中的宏仅编辑，不在电脑上执行；演示配置刷新后重置。
-- 独立能力模型按功能描述范围和状态；KO-ONE、ULX Sakura 提供待验证能力清单，不填入虚构实机读数。
+- 各型号按功能列出支持范围；连接后显示设备返回的实际设置。
 
 WebHID 授权不等于鼠标与接收器的无线对码。鼠标已开放上述有限配置写入，其中 EEPROM 或厂商设置命令可能写入板载存储；断开连接不等于撤销。没有开放原生对码、固件刷写或任意报文功能。VIA 单键修改会持久保存到键盘，操作前明确提示。界面提供分品牌官方对码入口，兼容范围见 [接收器对码研究](docs/receiver-pairing.md)。
 
@@ -129,18 +132,18 @@ npm run driver:inspect -- /absolute/path/to/vendor-driver.exe
 npm run verify
 ```
 
-统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。最新记录见 [验证记录](docs/verification.md)。
+统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。2026-09-14 完整回归仍发现主分支既有失败：部分测试依赖未入库的厂商归档或本地浏览器环境，另有 MCHOSE 独立 Y、Pulsar 灯光和 Valkyrie 设置组测试与当前接口不一致；不得把本次发布检查描述为全量测试通过。最新记录见 [验证记录](docs/verification.md)。
 
-前端发布命令为 `npm run deploy:edge`；后端使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，需配置部署凭据。API 打包会检查完整模块导入，VPS 发布会导入公开目录、执行迁移并检查健康状态，失败时恢复上一版程序链接。发布前应验证数据库备份；2026-09-14 的发布准备已完成私有 R2 备份校验和独立 PostgreSQL 数据库集成测试。独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录；Dockerfile 包含锁定的 API 依赖与目录文件，本次未验证 Docker 镜像。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
+官网仅上传 Cloudflare Worker 构建产物和 `dist/client` 静态资源；`public/.assetsignore` 排除图表源文件与虚拟设备研究脚本，保留网页明确提供下载的录制工具。研究原始材料、测试、本地数据库和开发依赖不随网站上传。前端发布命令为 `npm run deploy:edge`；后端使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，需配置部署凭据。API 打包会检查完整模块导入，VPS 发布会导入公开目录、执行迁移并检查健康状态，失败时恢复上一版程序链接。发布前应验证数据库备份；2026-09-14 已完成私有 R2 备份校验、独立 PostgreSQL 数据库测试和后端健康检查；前端按要求暂不切换。独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录；Dockerfile 包含锁定的 API 依赖与目录文件，本次未验证 Docker 镜像。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
 
 ## 主要文件
 
 | 位置 | 用途 |
 | --- | --- |
 | `app/page.tsx`, `components/site/` | 首页、共享导航与中英文文档 |
-| `app/app/page.tsx`, `components/mouse-controls/`, `lib/mouse-config.ts` | 配置工作台、可复用控件与能力校验 |
+| `app/mouse/page.tsx`, `components/mouse-controls/`, `lib/mouse-config.ts` | 配置工作台、可复用控件与能力校验 |
 | `app/keyboard/page.tsx`, `components/keyboard-workbench.tsx` | VIA 键盘工作台、单键修改与独立演示 |
-| `app/devices/page.tsx` | 设备目录 SSR 页面与服务端搜索 |
+| `app/support/page.tsx` | 设备目录 SSR 页面与服务端搜索 |
 | `components/device-panel.tsx`, `lib/hid.ts` | 浏览器授权、HID 结构与上报预览 |
 | `components/hardware-session.tsx`, `lib/protocols/` | 真实协议会话、精确适配器注册器与回读 |
 | `worker/edge.ts`, `wrangler.jsonc` | Cloudflare SSR、API 代理、VPC 与 R2 bindings |

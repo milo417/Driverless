@@ -13,7 +13,7 @@ export type IncottAxis = 0 | 1 | 2; // Both, X, Y respectively; never inferred f
 export type IncottLink = 'wired' | 'receiver';
 export type IncottReadKind = 'identity' | 'stages' | 'rate' | 'online' | 'profile';
 
-const MODEL_NAMES: Readonly<Record<number, string>> = Object.freeze({
+export const INCOTT_MODEL_NAMES: Readonly<Record<number, string>> = Object.freeze({
   1: 'Ghero', 2: 'G23', 3: 'G24', 6: 'G29', 8: 'G23V2', 14: 'G23V2', 9: 'FM23',
 });
 const RATE_VALUES = Object.freeze([1000, 500, 250, 125, 8000, 4000, 2000]);
@@ -137,7 +137,7 @@ export function decodeIncottIdentity(body: Uint8Array, link: IncottLink): Incott
   if (raw[1] !== 1 || (link !== 'wired' && link !== 'receiver')) throw new Error('Invalid Incott identity or link.');
   const sensorTag = raw[link === 'receiver' ? 5 : 4];
   return {
-    raw, modelId: raw[2], model: MODEL_NAMES[raw[2]] ?? null,
+    raw, modelId: raw[2], model: INCOTT_MODEL_NAMES[raw[2]] ?? null,
     sensor: sensorTag === 0xf0 ? 0x3395 : sensorTag === 0xf1 ? 0x3950 : null,
     sensorTag, is8kReceiver: link === 'receiver' && raw[3] === 2, link,
   };

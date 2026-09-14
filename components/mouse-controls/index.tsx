@@ -87,7 +87,7 @@ export function MouseControls({ demo, connected = false, deviceName, profileId, 
     if (path === 'dpi.activeStage' && typeof value === 'number') return l(`档位 ${value + 1}`, `Stage ${value + 1}`);
     return describeValue(value);
   }
-  return <section className="mouse-controls hardware-controls mc-demo" data-navigation="sidebar" aria-label={l('鼠标设置', 'Mouse settings')}>
+  return <section className="mouse-controls hardware-controls mc-demo" data-navigation="tabs" aria-label={l('鼠标设置', 'Mouse settings')}>
     {demo && <div className="mc-context"><ChoiceField label={l('演示内容', 'Demo content')} value={selectedProfile} options={MOUSE_PROFILES.map(item => ({ value: item.id, label: item.name[locale] }))} onChange={next => { setSelectedProfile(next); setNotice(''); }}/></div>}
     {!editable ? <div className="mc-readonly">
       <div className="mc-readonly-heading"><p>{demo ? l('这是待验证设备的能力清单。切换到「完整功能演示」可试用所有控件。', 'This is a checklist for an unverified device. Choose Full feature demo to try the controls.') : connected ? l('已连接设备，但尚未验证控制协议。这里不展示未经读取的设置值。', 'The device is connected, but its control protocol is unverified. No unread settings are presented as device values.') : l('设备已断开。连接与协议验证完成前，设置保持只读。', 'The device is disconnected. Settings remain read-only until connection and protocol verification are complete.')}</p></div>

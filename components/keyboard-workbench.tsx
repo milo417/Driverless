@@ -1,8 +1,8 @@
 "use client";
 
 import {useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties} from 'react';
-import {ArrowRight, Download, FileJson, LoaderCircle, RefreshCw, Search, Unplug, Usb} from 'lucide-react';
-import {PanelShell} from '@/components/panel/panel-shell';
+import {ArrowRight, Check, Download, FileJson, FlaskConical, Layers, LoaderCircle, RefreshCw, Search, Unplug, Usb} from 'lucide-react';
+import {SiteHeader} from '@/components/site/site-header';
 import {Button} from '@/components/ui/button';
 import {I18nProvider, useI18n} from '@/lib/i18n';
 import {downloadJson, getHid} from '@/lib/hid';
@@ -240,85 +240,76 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
 
   const status = operation === 'connect' || operation === 'read' ? l('正在读取…', 'Reading…') : operation === 'write' ? l('正在保存…', 'Saving…') : operation === 'close' ? l('正在断开…', 'Disconnecting…') : pendingClose ? l('断开未完成', 'Disconnect incomplete') : demo ? l('本地演示', 'Local demo') : state ? l('已连接', 'Connected') : l('未连接', 'Disconnected');
 
-  return <div className="app-shell kw-app">
-    <PanelShell title={title} status={status} statusTone={state ? 'connected' : ''} actions={<>{(demo || state || definition || pendingClose) && <button type="button" className="device-text-action" onClick={() => void disconnect()} disabled={operation === 'close'}>
-      <Unplug size={15}/>{pendingClose ? l('重试断开', 'Retry disconnect') : demo ? l('退出演示', 'Exit demo') : l('断开', 'Disconnect')}
-    </button>}<a className="device-text-action" href="/app">{l('鼠标', 'Mouse')}</a></>}>
-      <main className="kw-workspace" id="main-content" aria-busy={busy}>
+  return <div className="app-shell">
+    <SiteHeader active="keyboard" />
+    <main className="kw-workspace" id="main-content" aria-busy={busy}>
+      <div className="kw-heading">
+        <h1>{l('键盘', 'Keyboard')}</h1>
+        <span className={`kw-status${state ? ' is-connected' : ''}`} role="status" aria-live="polite">{demo && <FlaskConical size={16}/>}<span>{status}</span></span>
+      </div>
+      <section className="kw-connection" aria-labelledby="keyboard-connection-title">
+        <div className="kw-connection-copy"><div>
+          <h2 id="keyboard-connection-title">{title}</h2>
+          {definition && !demo ? <div className="kw-coordinates"><span>USB {definition.vendorId.toString(16).padStart(4, '0')}:{definition.productId.toString(16).padStart(4, '0')}</span><span>{definition.matrix.rows} × {definition.matrix.cols} {l('矩阵', 'matrix')}</span></div> : !demo && <p>{l('导入与键盘型号、PCB 版本和固件对应的 VIA JSON，或直接连接 Vial 键盘。', 'Import a VIA JSON that matches the keyboard, PCB revision and firmware, or connect a Vial keyboard directly.')}</p>}
+        </div></div>
+        <div className="kw-actions">
         <input ref={fileInput} className="sr-only" type="file" accept="application/json,.json" aria-label={l('导入 VIA 定义', 'Import VIA definition')} disabled={busy} onChange={event => void importDefinition(event.target.files?.[0])} />
-        {!demo && !state && <section className="kw-connect" aria-label={l('连接键盘', 'Connect keyboard')}>
-          <div className="kw-actions">
-            <Button onClick={() => void read('vial')} disabled={busy || supported === false}><Usb/>{l('连接 Vial', 'Connect Vial')}</Button>
-            <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={busy}><FileJson/>{definition ? l('更换 VIA JSON', 'Change VIA JSON') : l('导入 VIA JSON', 'Import VIA JSON')}</Button>
-            {definition && <Button variant="outline" onClick={() => void read('via')} disabled={busy || supported === false}>{l('连接 VIA', 'Connect VIA')}</Button>}
-            {!definition && <button type="button" className="kw-text-button" onClick={() => void startDemo()} disabled={busy}>{l('体验演示', 'Try demo')}</button>}
-          </div>
-          <p>{definition ? l('请确认定义文件对应这块键盘的 PCB 和固件。', 'Use a definition matching this keyboard’s PCB and firmware.') : l('Vial 自动读取键盘布局；VIA 需要对应型号的定义文件。', 'Vial loads the keyboard layout automatically. VIA requires its model definition.')}</p>
-        </section>}
+        <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={busy}><FileJson/>{l('导入 VIA JSON', 'Import VIA JSON')}</Button>
+        {!demo && !state && <Button onClick={() => void read(definition ? 'via' : 'vial')} disabled={busy || supported === false}><Usb/>{definition ? l('连接并读取', 'Connect and read') : l('连接 Vial', 'Connect Vial')}</Button>}
+        {!definition && !state && <button type="button" className="kw-text-button" onClick={() => void startDemo()} disabled={busy}>{l('体验演示', 'Try the demo')}<ArrowRight size={14}/></button>}
+        {(demo || state || definition || pendingClose) && <Button variant="ghost" onClick={() => void disconnect()} disabled={operation === 'close'} aria-label={pendingClose ? l('重试断开', 'Retry disconnect') : demo ? l('退出演示', 'Exit demo') : l('断开键盘', 'Disconnect keyboard')}><Unplug/></Button>}
+        </div>
+      </section>
         {!demo && supported === false && <p className="kw-notice">{l('此浏览器不支持 WebHID，可使用演示。', 'This browser does not support WebHID. The demo is available.')}</p>}
         {error && <p className="kw-error" role="alert">{error}</p>}
         {pendingClose && <p className="kw-notice" role="status">{l('键盘连接尚未确认关闭。请重试断开后再连接。', 'The keyboard connection has not been confirmed closed. Retry disconnect before reconnecting.')}</p>}
         {failedDrafts.length > 0 && <section className="kw-recovery-stack" aria-label={l('未完成的修改', 'Unfinished edits')}><p className="kw-recovery-heading" aria-live="polite">{l('未完成的修改', 'Unfinished edits')} · {failedDrafts.length}</p><div className="kw-recovery-items">{failedDrafts.map(item => <KeyboardDraftRecovery key={`${item.sessionId}:${item.model}:${item.layer}:${item.row}:${item.col}`} draft={item} currentModel={state?.model} currentSessionId={visibleSessionId} compact en={en} onDismiss={() => setFailedDrafts(previous => removeKeyboardDraft(previous, item))}/>)}</div></section>}
-        {layout && <div className="kw-console">
-          <section className="kw-layout-panel" aria-label={l('键位布局', 'Keymap')}>
-            <div className="kw-toolbar">
+        {layout && <>
+          <section className="kw-layout-panel" aria-labelledby="keyboard-layout-title">
+            <div className="kw-section-heading"><div><h2 id="keyboard-layout-title">{l('键位布局', 'Keymap')}</h2></div><div className="kw-actions">
+              {state && <Button variant="ghost" onClick={() => void read(false)} disabled={busy}><RefreshCw/>{l('重新读取', 'Refresh')}</Button>}
+              {keymap && <Button variant="ghost" disabled={busy} onClick={() => downloadJson({schemaVersion:1, kind:demo ? 'local-keyboard-demo' : state?.adapterId === 'vial-keyboard' ? 'vial-keymap-readback' : 'via-keymap-readback', definition:state?.definition ?? definition, keymap, layerCount, hardwareVerified:false}, demo ? 'keyboard-demo.json' : 'keyboard-readback.json')}><Download/>{l('导出键位', 'Export')}</Button>}
+            </div></div>
               <div className="kw-layer-row">
-                <span>{l('层', 'Layer')}</span>
+                <span><Layers size={15}/>{l('层', 'Layer')}</span>
                 <div role="group" aria-label={l('选择键盘层', 'Choose keyboard layer')}>
-                  {Array.from({length:layerCount}, (_, index) => <button type="button" key={index} aria-pressed={layer === index} onClick={() => changeLayer(index)} disabled={busy}>{index}</button>)}
+                  {Array.from({length:layerCount}, (_, index) => <button type="button" key={index} aria-pressed={layer === index} className={layer === index ? 'is-active' : ''} onClick={() => changeLayer(index)} disabled={busy}>{index}</button>)}
                   {!layerCount && <span className="kw-layer-placeholder">{l('待读取', 'Not loaded')}</span>}
                 </div>
+                <span className="kw-key-count">{l(`${layout.keys.length} 个位置`, `${layout.keys.length} positions`)}</span>
               </div>
-            </div>
             {layout.kind === 'matrix' && <p className="kw-layout-warning">{l('物理布局暂无法显示，按矩阵行列排列。', 'Physical layout unavailable; keys are shown by matrix position.')}</p>}
-            <div className="kw-keyboard-case" style={{'--kw-case-width':`${layout.width * 58 + 32}px`} as CSSProperties}>
+            <div className="kw-keyboard-case">
               <KeyboardCanvas layout={layout} keymap={keymap?.[layer]} selected={selected} onSelect={selectKey} disabled={busy || !keymap} en={en}/>
             </div>
+            {!demo && <p className="kw-board-footer">{state ? `${state.adapterId === 'vial-keyboard' ? 'Vial / ' : ''}VIA ${state.protocolVersion}` : l('请连接键盘以读取键位。', 'Connect the keyboard to read its keymap.')}</p>}
           </section>
           {keymap && <section className="kw-editor" aria-label={l('修改按键', 'Remap key')}>
             <div className="kw-selected">
-              <span className="kw-selected-position">{l('行', 'Row')} {selected.row} · {l('列', 'Column')} {selected.col}</span>
+              <h2>{l('修改按键', 'Remap key')}</h2><div className="kw-coordinates"><span>{l('层', 'Layer')} {layer}</span><span>{l('行', 'Row')} {selected.row}</span><span>{l('列', 'Column')} {selected.col}</span></div>
               <div className="kw-change-preview" aria-live="polite">
-                <kbd aria-label={l('当前功能', 'Current function')}>{keycodeLabel(currentCode)}</kbd>
-                {draft !== null && draft !== currentCode && <><ArrowRight size={16}/><kbd className="is-draft" aria-label={l('待保存功能', 'Function to save')}>{keycodeLabel(draft)}</kbd></>}
+                <span>{l('当前', 'Current')}<strong>{keycodeLabel(currentCode)}</strong></span><ArrowRight size={16}/><span>{l('改为', 'Change to')}<strong>{draft === null ? l('待选择', 'Choose a key') : keycodeLabel(draft)}</strong></span>
               </div>
               <Button className="kw-apply" onClick={() => void saveKey()} disabled={busy || draft === null || draft === currentCode || currentCode === undefined}>
-                {operation === 'write' && <LoaderCircle className="animate-spin" size={14}/>}{demo ? l('应用到演示', 'Apply to demo') : l('保存到键盘', 'Save to keyboard')}
+                {operation === 'write' && <LoaderCircle className="animate-spin" size={14}/>}{demo ? l('应用到演示', 'Apply to demo') : l('保存到键盘', 'Save to keyboard')}<ArrowRight/>
               </Button>
-              {demo && <p className="kw-demo-note">{l('刷新后清除', 'Resets on reload')}</p>}
+              <p className="kw-save-note">{demo ? l('演示改动在刷新页面后清除。', 'Demo changes reset when you reload.') : l('保存后断开连接仍会保留。', 'Saved changes remain after disconnecting.')}</p>
             </div>
             <div className="kw-palette">
-              <div className="kw-palette-toolbar">
-                <div className="kw-filter-tabs" role="group" aria-label={l('按键功能分类', 'Key function categories')}>
+              <div className="kw-palette-heading"><h3>{l('按键功能', 'Key functions')}</h3><label className="kw-search"><Search size={15}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder={l('搜索名称或 KC_A…', 'Search a name or KC_A…')} aria-label={l('搜索按键功能', 'Search key functions')}/></label></div>
+              <div className="kw-filter-tabs" role="group" aria-label={l('按键功能分类', 'Key function categories')}>
                   {groups.map(value => <button type="button" key={value} aria-pressed={group === value} onClick={() => setGroup(value)}>{groupLabel(value)}</button>)}
-                </div>
-                <label className="kw-search"><Search size={14}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder={l('搜索按键', 'Search keys')} aria-label={l('搜索按键功能', 'Search key functions')}/></label>
               </div>
               <div className="kw-options">
-                {options.map(option => <button type="button" key={option.value} title={`${option.label} (${option.name})`} aria-label={`${option.label} (${option.name})`} aria-pressed={draft === option.value} disabled={busy || currentCode === undefined} onClick={() => chooseCode(option.value)}>{option.value === 42 ? '⌫' : option.value === 227 ? 'Win / ⌘' : option.label}</button>)}
+                {options.map(option => <button type="button" key={option.value} title={option.name} aria-pressed={draft === option.value} disabled={busy || currentCode === undefined} onClick={() => chooseCode(option.value)}><strong>{option.label}</strong><span>{option.name}</span>{draft === option.value && <Check size={12}/>}</button>)}
                 {!options.length && <p className="kw-no-results">{l('没有匹配的按键', 'No matching keys')}</p>}
               </div>
             </div>
           </section>}
-        </div>}
-        <details className="kw-details">
-          <summary>{state || demo ? l('其他设置', 'Other settings') : l('兼容性', 'Compatibility')}</summary>
-          {(state || keymap) && <div className="kw-secondary-actions">
-            {state && <button type="button" className="kw-text-button" onClick={() => void read(false)} disabled={busy} aria-label={l('重新读取', 'Refresh')}><RefreshCw size={14}/>{l('重新读取', 'Refresh')}</button>}
-            {keymap && <button type="button" className="kw-text-button" disabled={busy} onClick={() => downloadJson({schemaVersion:1, kind:demo ? 'local-keyboard-demo' : state?.adapterId === 'vial-keyboard' ? 'vial-keymap-readback' : 'via-keymap-readback', definition:state?.definition ?? definition, keymap, layerCount, hardwareVerified:false}, demo ? 'keyboard-demo.json' : 'keyboard-readback.json')} aria-label={l('导出键位', 'Export keymap')}><Download size={14}/>{l('导出键位', 'Export keymap')}</button>}
-          </div>}
-          {state ? <>
-            <dl>
-              <div><dt>{l('协议', 'Protocol')}</dt><dd>{state.adapterId === 'vial-keyboard' ? `Vial ${state.vial?.protocolVersion} / VIA ${state.protocolVersion}` : `VIA ${state.protocolVersion}`}</dd></div>
-              <div><dt>{l('矩阵', 'Matrix')}</dt><dd>{state.matrix.rows} × {state.matrix.cols}</dd></div>
-              {state.vial && <div><dt>{l('固件安全锁', 'Firmware security lock')}</dt><dd>{state.vial.unlocked ? l('已解锁', 'Unlocked') : l('已锁定，基础改键可用', 'Locked; basic remapping available')}</dd></div>}
-            </dl>
-            <p>{l('当前适配尚未实机验证。', 'This integration has not been verified on physical hardware.')}</p>
-          </> : !demo && <p>{l('支持 Vial 自动识别与 VIA 9–13，读取全部键位层并保存基础键码。宏、灯光和旋钮尚未接入；适配尚未实机验证。', 'Vial autodetection and VIA 9–13: read all keymap layers and save basic keycodes. Macros, lighting and encoders are not integrated. Physical hardware validation is pending.')}</p>}
-          {!demo && <div className="kw-official-links"><a href="https://get.vial.today/" target="_blank" rel="noreferrer">Vial</a><a href="https://www.usevia.app/" target="_blank" rel="noreferrer">VIA</a></div>}
-        </details>
-      </main>
-    </PanelShell>
+        </>}
+      {!layout && <section className="kw-support" aria-labelledby="keyboard-support-title"><h2 id="keyboard-support-title">{l('支持范围', 'Support')}</h2><p>{l('支持 Vial 自动识别与 VIA 9–13：读取键位层，保存单个按键的基础键码。尚未实机验证。', 'Vial autodetection and VIA 9–13 support: read keymap layers and save one basic keycode at a time. No hardware validation yet.')}</p><p>{l('暂不支持宏、灯光、旋钮、磁轴触发行程、快速触发或固件更新。', 'Macros, lighting, encoders, magnetic actuation, Rapid Trigger and firmware updates are not supported.')}</p><div className="kw-official-links"><a href="https://get.vial.today/" target="_blank" rel="noreferrer">Vial</a><a href="https://www.usevia.app/" target="_blank" rel="noreferrer">VIA</a></div></section>}
+      {layout && !demo && <p className="kw-evidence-note">{l('实验性键盘适配，尚未实机验证。', 'Experimental keyboard support, without hardware validation.')}</p>}
+    </main>
   </div>;
 }
 

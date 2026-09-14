@@ -1,4 +1,4 @@
-type DiagramKind = 'how-it-works' | 'setting-write' | 'hosting' | 'contribution-flow';
+type DiagramKind = 'how-it-works' | 'setting-write' | 'hosting' | 'contribution-flow' | 'support';
 
 export function DocsDiagram({ kind, language, alt, caption }: {
   kind: DiagramKind;

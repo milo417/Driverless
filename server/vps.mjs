@@ -53,6 +53,8 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
     }
     if(process.env.API_ONLY==='1'){res.writeHead(404,securityHeaders);res.end('Not found');return;}
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,securityHeaders);res.end();return;}
+    const renamedPath = ['/app','/app/'].includes(url.pathname) ? '/mouse' : ['/devices','/devices/'].includes(url.pathname) ? '/support' : null;
+    if (renamedPath) {res.writeHead(308,{...securityHeaders,Location:renamedPath+url.search});res.end();return;}
     const decoded=decodeURIComponent(url.pathname);
     if(decoded.includes('\0')||decoded.split('/').some(p=>p.startsWith('.'))){res.writeHead(404,securityHeaders);res.end('Not found');return;}
     let filename=resolve(root,`.${decoded}`);

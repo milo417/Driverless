@@ -1,0 +1,4 @@
+# Keep authoring sources and virtual-device research helpers off the public site.
+**/*.dot
+/research/*
+!/research/driverless-capture.js

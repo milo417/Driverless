@@ -108,6 +108,11 @@ const edge = {
     if ([env.LEGACY_PUBLIC_ORIGIN, ...(env.LEGACY_PUBLIC_ORIGINS || "").split(",")].includes(url.origin) && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
       return Response.redirect(new URL(path + url.search, env.PUBLIC_ORIGIN), 308);
     }
+    const renamedPath = path === '/app' || path === '/app/' ? '/mouse'
+      : path === '/devices' || path === '/devices/' ? '/support' : null;
+    if (renamedPath && ['GET', 'HEAD'].includes(request.method)) {
+      return Response.redirect(new URL(renamedPath + url.search, url.origin), 308);
+    }
     let response: Response;
     if (path.startsWith('/internal/backups/')) response = await backup(request, env);
     else if (path.startsWith('/api/')) response = await proxyApi(request, env);

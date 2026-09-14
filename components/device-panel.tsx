@@ -5,7 +5,6 @@ import { Usb, ArrowRight, Info, Unplug, LoaderCircle, ChevronRight, RotateCcw } 
 import { Button } from '@/components/ui/button';
 import { MouseControls } from '@/components/mouse-controls';
 import { HardwareSession, hardwareSessionPhaseLabel, type HardwareSessionPhase, type SupportMatch } from '@/components/hardware-session';
-import { PanelShell } from '@/components/panel/panel-shell';
 import { DeviceResearch } from '@/components/panel/device-research';
 import { getHid, snapshotDevice, matchRuntimeAdapter, prepareMouseChooserSelection, type HidDevice, type DeviceSnapshot } from '@/lib/hid';
 import { hidDeviceIncludes } from '@/lib/protocols/hid-feature-group';
@@ -149,17 +148,20 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
         onSupportMatch={setSupportMatch}
       /> : null;
 
-  return <PanelShell title={panelTitle} status={snapshot ? stateLabel : undefined} statusTone={statusTone} actions={<>{panelActions}<a className="device-text-action" href="/keyboard">{en ? 'Keyboard' : '键盘'}</a></>} onCatalogNavigate={() => onNavigate('catalog')}>
-  <div className={`device-workspace ${snapshot ? 'device-workspace--configured' : 'device-workspace--quiet'}${demo ? ' device-workspace--demo' : ''}`}>
-    {!snapshot ? <section className="device-connect" aria-label={t("连接鼠标")}>
-      <div className="device-connect__actions">
-        <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}</Button>
-        {knownDevices > 0 && <button className="device-text-action" onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}
-        <button className="device-text-action" onClick={explore}>{t("体验演示")}</button>
-        <button className="device-text-action" onClick={() => onNavigate('guide')}>{t("连接帮助")}</button>
+  return <div className={`device-workspace ${snapshot ? 'device-workspace--configured' : 'device-workspace--quiet'}${demo ? ' device-workspace--demo' : ''}`}>
+    {!snapshot ? <section className="device-welcome" aria-labelledby="connect-title">
+      <div className="device-welcome__copy">
+        <h2 id="connect-title">{t("连接你的鼠标")}</h2>
+        <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>
+        <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/></Button>
+        <button className="device-text-action device-demo" onClick={explore}>{t("体验演示")}<ArrowRight size={13}/></button>
       </div>
-      <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>
+      <figure className="device-welcome__image">
+        <img src="/images/devices/logitech-pro-x-superlight-2-se-white.png" alt="Logitech G PRO X SUPERLIGHT 2 SE" width={500} height={500}/>
+      </figure>
+      <div className="device-welcome__help"><button onClick={() => onNavigate('guide')}>{t("连接遇到问题？")}</button>{knownDevices > 0 && <button onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}</div>
     </section> : <section className="device-session">
+      <header className="device-session-header"><h2>{panelTitle}</h2><div className="device-session__status"><span className={`connection-status ${statusTone}`} role="status">{stateLabel}</span>{panelActions}</div></header>
       {!demo && catalogSelectionUnresolved && <p className="device-session__description">{en ? 'These are your previous device’s details. Select a device to resume reading its settings.' : '这里保留的是先前设备的资料。重新选择设备后再读取设置。'}</p>}
       {identificationOnly && <p className="device-session__description">{en ? 'Identification only: this catalog entry has no USB IDs. Use “Connect another device” to try the selected device’s settings.' : '本次仅识别设备：该目录条目没有 USB 编号。如需尝试当前设备的设置，请点击「连接其他设备」。'}</p>}
       {demo ? <MouseControls key={`controls-${submissionId}`} demo={true} connected={!disconnected} deviceName={snapshot.productName} deviceTools={deviceTools}/> : !catalogSelectionUnresolved && !identificationOnly && device && active ? <HardwareSession key={`hardware-${submissionId}-${sessionEpoch}-${selected}-${disconnected}`} device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch} onStatusChange={handleHardwareStatus} deviceTools={deviceTools}/> : <details className="device-tools-only"><summary>{en ? 'Other settings' : '其他设置'}</summary>{deviceTools}</details>}
@@ -167,6 +169,5 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     </section>}
     {message && <div className="device-notice" role="status"><Info size={17}/><span>{t(message)}</span>{fromCatalog ? <button onClick={() => onNavigate('catalog')}>{en ? 'Back to catalog' : '返回设备目录'}<ArrowRight size={14}/></button> : <button onClick={() => onNavigate('guide')}>{t("连接帮助")}<ChevronRight size={14}/></button>}</div>}
     {supported === false && !snapshot && <div className="device-notice" role="status"><Info size={17}/><span>{t("连接设备需要桌面 Chrome / Edge。当前浏览器可以查看设备库或体验演示。")}</span></div>}
-  </div>
-  </PanelShell>;
+  </div>;
 });

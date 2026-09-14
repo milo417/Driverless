@@ -7,6 +7,7 @@ export const AULA_RATES=[125,250,500,1000,2000,4000,8000] as const;
 export type AulaSetting=keyof typeof AULA_ADDRESSES;
 export interface AulaIdentity {cid:number;mid:number;type:number;model:string;connection:'wired'|'receiver'}
 const models:Record<string,string>={'5:2':'V1','5:0':'V1','4:3':'V1 Pro','4:5':'V1 Pro','8:2':'V3','8:0':'V3','7:3':'V3 Pro','7:5':'V3 Pro','9:0':'V3 SE','9:2':'V3 SE'};
+export const AULA_MODEL_NAMES = Object.freeze([...new Set(Object.values(models))]);
 
 export function encodeAulaIdentityRead():Uint8Array<ArrayBuffer>{
   return encodeEepromHandshake(Uint8Array.of(211,49,94,112));

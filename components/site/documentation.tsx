@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { SiteHeader, SiteFooter } from './site-header';
 import { DocsDiagram } from './docs-diagram';
+import { SUPPORT_OVERVIEW } from '@/lib/support-overview';
 import './docs.css';
 
 const docSlugs = ['how-it-works', 'data-and-hosting', 'settings', 'keyboard', 'compatibility', 'privacy', 'contributing', 'about'] as const;
@@ -39,9 +40,9 @@ function Table({ headers, children, label }: { headers: string[]; children: Reac
 function GettingStarted({ l }: { l: Localize }) {
   return <>
     <Section id="available" title={l('当前可以做什么', 'What is available')}>
-      <p>{l('Driverless 提供鼠标工作台和 VIA 键盘工作台。设备目录按品牌列出已验证支持、实验性调节、实验性只读和未适配状态，并可以按连接方式、功能及资料来源筛选。', 'Driverless provides mouse and VIA keyboard workspaces. The device catalog groups records by brand and separates supported, experimental controls, experimental read-only and not-adapted states, with connection, function and source filters.')}</p>
-      <p>{l('匹配的鼠标可读取当前设置，并使用适配器已开放的 DPI、回报率、传感器、按键或灯光控件。实际出现的选项取决于设备身份、连接方式、固件与读回结果。部分 KO-ONE 操作已有实机验证记录；本轮新增控件仍需逐项实机验证。VIA 键盘可读取键位层并确认单键修改。', 'Matching mice can read current settings and use the DPI, polling, sensor, button or lighting controls exposed by their adapter. Available options depend on the device identity, connection, firmware and readback. Some KO-ONE operations have hardware validation records; newly added controls still need individual hardware validation. VIA keyboards can read layers and confirm a single-key edit.')}</p>
-      <p><a href="/devices">{l('查看设备支持', 'Check device support')}</a>{l('，先确认具体 USB 编号和可尝试功能。完整鼠标控件也可以通过本地演示体验。', ' to check the exact USB IDs and functions available to try. The complete mouse controls can also be explored in the local demo.')}</p>
+      <p>{l('Driverless 可以在网页中设置多品牌鼠标和 VIA 键盘，无需安装客户端。先在设备目录搜索型号，查看支持的连接方式和功能，再打开工作台连接。', 'Driverless configures mice from multiple brands and VIA keyboards in your browser, without a desktop client. Find your model in the catalog, check its supported connections and features, then open the workspace to connect.')}</p>
+      <p>{l('匹配的鼠标可读取当前设置，并使用适配器已开放的 DPI、回报率、传感器、按键或灯光控件。实际出现的选项取决于设备身份、连接方式、固件与读回结果。VIA 键盘可读取键位层并确认单键修改。', 'Matching mice can read current settings and use the DPI, polling, sensor, button or lighting controls exposed by their adapter. Available options depend on the device identity, connection, firmware and readback.  VIA keyboards can read layers and confirm a single-key edit.')}</p>
+      <p><a href="/support">{l('查看设备支持', 'Check device support')}</a>{l('，确认你的型号能调什么。还没有鼠标在手边，也可以先体验演示。', ' to see the controls available for your model. You can also try the demo without a mouse connected.')}</p>
     </Section>
     <Section id="try" title={l('体验设置', 'Try the controls')}>
       <ol>
@@ -49,8 +50,8 @@ function GettingStarted({ l }: { l: Localize }) {
         <li>{l('在「完整功能演示」中切换性能、按键、宏、灯光和电源，调整你想了解的选项。', 'In Full feature demo, explore Performance, Buttons, Macros, Lighting and Power, and change the options you want to understand.')}</li>
         <li>{l('在「配置」中查看修改，选择「应用到演示」。也可以撤销修改或导出配置文件。', 'Review changes under Configuration and choose Apply to demo. You can also revert changes or export a configuration file.')}</li>
       </ol>
-      <p>{l('这些修改只保留在当前页面，刷新后重置，不会改变鼠标。选择某个真实型号时，看到的是它的待验证功能清单。', 'These changes stay on the current page and reset on refresh. They do not change your mouse. Selecting a real model shows its list of features awaiting verification.')}</p>
-      <a className="site-text-link docs-action" href="/app?demo=1">{l('打开演示', 'Open demo')}<ArrowRight size={16}/></a>
+      <p>{l('这些修改只保留在当前页面，刷新后重置，不会改变鼠标。连接真实鼠标后，页面会显示该型号可用的设置。', 'These changes stay on the current page and reset on refresh. They do not change your mouse. Connecting a real mouse shows the settings available for that model.')}</p>
+      <a className="site-text-link docs-action" href="/mouse?demo=1">{l('打开演示', 'Open demo')}<ArrowRight size={16}/></a>
     </Section>
     <Section id="connect" title={l('连接真实鼠标', 'Connect a mouse')}>
       <ol>
@@ -82,7 +83,7 @@ function HowItWorks({ l }: { l: Localize }) {
     <Section id="device-path" title={l('设备通信发生在本机', 'Device communication stays on your computer')}>
       <p>{l('页面将操作交给对应的协议适配器，再通过浏览器的 WebHID 接口与设备固件通信。用户先选择并授权设备；硬件读写不会经过目录服务器。', 'The page passes an operation to a protocol adapter, which communicates with device firmware through the browser’s WebHID interface. You select and authorize the device first. Hardware reads and writes do not pass through the catalog server.')}</p>
       <DocsDiagram kind="how-it-works" language={language}
-        alt={l('网页面板、协议适配器、浏览器 WebHID 与设备之间双向传输：命令到达设备，设备响应沿原路径返回面板。', 'Two-way communication between the web panel, protocol adapter, browser WebHID and device: commands reach the device, and replies return to the panel along the same path.')}
+        alt={l('网页通过浏览器与本机鼠标或键盘双向通信。', 'The page communicates with your mouse or keyboard through the browser.')}
         caption={l('请求送往设备，响应沿完整链路返回，转换成面板上的值。', 'Requests travel to the device; replies return through the same layers and become values on the panel.')}
       />
       <p>{l('普通光标移动和键盘输入仍由操作系统处理。Driverless 使用设备开放的配置接口，不采集实际按键或指针轨迹。浏览器授权也不等于设备已经适配，更不会完成接收器配对。', 'The operating system continues to handle ordinary pointer movement and keyboard input. Driverless uses the device’s configuration interface and does not collect real keystrokes or pointer trails. Browser permission does not establish protocol support or pair a receiver.')}</p>
@@ -155,7 +156,7 @@ function DataAndHosting({ l }: { l: Localize }) {
 function Keyboard({ l }: { l: Localize }) {
   return <>
     <Section id="via-scope" title={l('当前范围', 'Current scope')}>
-      <p>{l('键盘工作台实验性支持 VIA 协议 9–13：读取键位层、查看保存的键码，并在确认后修改单个基础键码。设备必须同时匹配定义文件中的 USB 标识和所需的 Raw HID 接口；当前没有实机键盘验证记录。', 'The keyboard workspace experimentally supports VIA protocols 9–13: read keymap layers, inspect stored keycodes and confirm a single basic-keycode edit. The device must match both the definition’s USB IDs and the required Raw HID interface. Physical keyboard validation is still pending.')}</p>
+      <p>{l('键盘工作台支持 VIA 协议 9–13：读取键位层、查看保存的键码，并在确认后修改单个基础键码。设备必须同时匹配定义文件中的 USB 标识和所需的 Raw HID 接口；当前没有实机键盘验证记录。', 'The keyboard workspace supports VIA protocols 9–13: read keymap layers, inspect stored keycodes and confirm a single basic-keycode edit. The device must match both the definition’s USB IDs and the required Raw HID interface. Physical keyboard validation is still pending.')}</p>
       <p>{l('目前不支持宏、灯光、旋钮、磁轴触发行程、快速触发或固件更新。这些能力不能通过导入一个 VIA JSON 自动获得。', 'Macros, lighting, encoders, Hall-effect actuation, rapid trigger and firmware updates are not implemented. Importing a VIA JSON does not add these capabilities.')}</p>
     </Section>
     <Section id="via-steps" title={l('读取和改键', 'Read and remap a key')}>
@@ -202,8 +203,8 @@ function Settings({ l }: { l: Localize }) {
       <p>{l('例如，Ninjutso Sora V2 8K 的官方标称档位为 0.7、1、2 mm；已确认的旧款协议保留官方“低 / 中”等级，当前没有采用推测的毫米数。网页读取的是设备配置，真实离垫停止高度需要实物测量。', 'For example, Ninjutso Sora V2 8K lists nominal settings of 0.7, 1 and 2 mm. The reviewed older protocol retains the official Low / Medium levels without an assumed millimeter conversion. The page reads device configuration; the physical height at which tracking stops requires measurement.')} <Source href="https://ninjutso.com/products/ninjutso-sora-v2">{l('Ninjutso 官方规格', 'Ninjutso specifications')}</Source></p>
     </Section>
     <Section id="buttons" title={l('按键映射与宏', 'Button mapping and macros')}>
-      <p>{l('真实设备只显示已开放的按键和动作。例如，KO-ONE 有线支持基础鼠标操作，部分 G-Wolves 支持更丰富但有限的动作列表；修改时会保留至少一个左键。未知或不支持的原绑定不能直接覆盖。演示还可体验快捷键、媒体操作、DPI 切换和宏分配，但不代表这些动作已能写入真实设备。', 'Hardware controls show only supported buttons and actions. For example, wired KO-ONE supports basic mouse actions, while some G-Wolves devices offer a broader, finite action list. Edits preserve at least one left click, and unknown or unsupported original bindings cannot be overwritten. The demo also offers shortcuts, media actions, DPI switching and macro assignments; these are not all available as hardware writes.')}</p>
-      <p>{l('宏编辑和配置文件管理目前仍属于演示。宏由按下、释放和延迟组成，可以调整顺序和循环次数；每个按下事件需要对应的释放事件。先修正容量、延迟或引用错误，再应用到演示。演示不会执行宏或模拟真实按键。', 'Macro editing and profile management remain demo features. A macro contains presses, releases and delays, with editable order and repeat count. Each press needs a matching release. Fix capacity, delay or reference errors before applying to the demo. The demo does not execute macros or simulate real input.')}</p>
+      <p>{l('连接后，按键页会列出该型号支持的动作。KO-ONE、LAMZU、WLMOUSE、ATK 等提供按键映射和快捷键，部分型号还支持 DPI 动作、媒体控制或宏绑定。修改时会保留至少一个左键；无法识别的原绑定会保留。', 'After connecting, the Buttons page lists the actions supported by your model. KO-ONE, LAMZU, WLMOUSE and ATK offer button mapping and shortcuts; select models also support DPI actions, media controls or macro bindings. Edits preserve at least one left click and retain unrecognized existing bindings.')}</p>
+      <p>{l('KO-ONE、LAMZU、WLMOUSE、ATK、VGN、Scyrox 及部分 G-Wolves 已提供设备宏。连接后可以查看设备支持的槽位、容量和触发方式，再编辑、保存并绑定到按键。宏通常由按下、释放和延迟组成。演示中的宏只用于体验，不会执行真实按键。', 'KO-ONE, LAMZU, WLMOUSE, ATK, VGN, Scyrox and selected G-Wolves models offer onboard macros. Connect to see the available slots, capacity and triggers, then edit, save and assign a macro to a button. Macros usually contain presses, releases and delays. Demo macros never produce real input.')}</p>
       <p>{l('板载宏和依赖桌面软件的宏不同。即使鼠标有板载内存，也需要确认它能保存哪些操作。', 'Onboard macros differ from macros that depend on desktop software. Even when a mouse has onboard memory, the actions it can store still need to be confirmed.')}</p>
     </Section>
     <Section id="lighting-power" title={l('灯光与电源', 'Lighting and power')}>
@@ -220,50 +221,34 @@ function Settings({ l }: { l: Localize }) {
 
 function Compatibility({ l }: { l: Localize }) {
   return <>
-    <Section id="support" title={l('适配状态怎样读', 'Reading support status')}>
-      <Table label={l('Driverless 适配状态', 'Driverless support states')} headers={[l('状态', 'State'), l('当前含义', 'Meaning')]}>
-        <tr><th scope="row">{l('已验证支持', 'Supported')}</th><td>{l('需要覆盖具体适配器、设备、固件和功能的验证。目录不会仅凭型号或 USB 编号进入此状态；当前记录仍保留各自的实验性范围。', 'Requires validation of the adapter, device, firmware and features. A model name or USB ID alone does not establish this status; current catalog records retain their experimental scope.')}</td></tr>
-        <tr><th scope="row">{l('实验性调节', 'Experimental controls')}</th><td>{l('已实现部分设置修改，由用户应用并回读核对。部分 KO-ONE 操作已有实机记录，具体连接、固件和取值范围分别注明。', 'Select changes are implemented with user-applied writes and readback. Some KO-ONE operations have hardware records, with connection, firmware and tested values stated separately.')}</td></tr>
-        <tr><th scope="row">{l('实验性只读', 'Experimental read-only')}</th><td>{l('已实现指定参数的读取，不开放设置修改；接口和固件仍可能不匹配。', 'Reads of specified settings are implemented without setting changes. Interface or firmware differences may still prevent a successful read.')}</td></tr>
-        <tr><th scope="row">{l('未适配', 'Not adapted')}</th><td>{l('已有型号或协议资料，但当前没有匹配的 Driverless 适配器。', 'Model or protocol information exists, but no current Driverless adapter matches.')}</td></tr>
+    <Section id="status" title={l('怎样看支持状态', 'Understanding support')}>
+      <p>{l('支持表示 Driverless 已提供对应驱动，可以读取或修改该型号的部分设置。具体支持的功能会逐项列出。', 'Supported means Driverless has a driver that can read or change settings for the model. The available features are listed for each model.')}</p>
+      <Table label={l('支持状态说明', 'Support status guide')} headers={[l('状态', 'Status'), l('你可以做什么', 'What you can do')]}>
+        <tr><th scope="row">{l('支持', 'Supported')}</th><td>{l('连接后读取设置，并使用该型号已提供的调节功能。', 'Connect, read settings and use the controls available for that model.')}</td></tr>
+        <tr><th scope="row">{l('实验性支持', 'Experimental support')}</th><td>{l('可以使用，但部分功能有已知问题，或取决于连接方式、型号及设备返回的设置。型号详情会说明范围。', 'Usable with known issues, or features that depend on the connection, model or returned settings. Model details explain the scope.')}</td></tr>
+        <tr><th scope="row">{l('只读设备', 'Read-only device')}</th><td>{l('查看设备信息或当前设置，暂不提供修改。', 'View device information or current settings. Editing is not available.')}</td></tr>
+        <tr><th scope="row">{l('暂未接入', 'Not yet supported')}</th><td>{l('已有型号资料，但尚未接入可用驱动。可以提交设备资料帮助适配。', 'A catalog record exists, but a working driver has not been added. You can contribute device details.')}</td></tr>
       </Table>
-      <p>{l('来源标记已验证只描述来源项目，不会把一条记录变成 Driverless 已验证支持。原项目实测、自动化测试与当前移植代码的实机验证分别记录。', 'Verified by source describes the source project; it does not turn a record into verified Driverless support. Original-project hardware evidence, automated tests and hardware validation of the current port are recorded separately.')}</p>
+
+      <p>{l('功能表中的勾表示可调节，空心圈表示仅可读取，横线表示未提供。实验性支持中，虚线圈表示该项需由连接后的型号或设备回复确认。', 'In the feature table, a check means adjustable, an empty circle means read-only, and a dash means unavailable. Within experimental support, a dashed circle marks a feature that depends on the connected model or device reply.')}</p>
+      <DocsDiagram kind="support" language={l('zh','en')} alt={l('四种状态：支持、实验性支持、只读设备、暂未接入。', 'Four statuses: supported, experimental support, read-only device and not yet supported.')} caption={l('先找到型号，再看你需要的功能。', 'Find your model, then check the features you need.')}/>
     </Section>
-    <Section id="catalog-filters" title={l('品牌、编号与筛选', 'Brands, identities and filters')}>
-      <p>{l('目录按品牌分组，初次打开时收起，点击品牌后展开型号；各品牌超过 40 条时独立分页。品牌、状态、连接方式、Driverless 功能和资料来源条件同时生效。功能筛选只使用本项目适配器能力，不根据厂商规格推断。USB 搜索支持 046D:C084、0x046D:0xC084 和 046D / C084。', 'Brand groups start collapsed; select a brand heading to reveal its models. Brands with over 40 records paginate separately. Brand, status, connection, Driverless function and source filters apply together. Function filters use implemented adapter capabilities, not inferred manufacturer specifications. USB search accepts 046D:C084, 0x046D:0xC084 and 046D / C084.')}</p>
-      <p>{l('统计单位是记录，不是独立鼠标数量。同一型号的有线、接收器、硬件修订或不同来源可能分别列出。多个 USB 编号只适配了一部分时，会标注具体可用编号。未标注的连接方式不会从型号名猜测。「无线（类型未注明）」不等于 Bluetooth；只有来源明确写明蓝牙时才归入 Bluetooth。', 'Counts refer to records, not unique mice. Wired interfaces, receivers, hardware revisions or different sources may have separate records for one model. Partial USB coverage identifies the specific applicable IDs. Unspecified connections are not guessed from model names. Wireless (type unspecified) does not mean Bluetooth; a record enters the Bluetooth filter only when its source explicitly says so.')}</p>
-      <a className="site-text-link docs-action" href="/devices">{l('打开设备支持目录', 'Open device support')}<ArrowRight size={16}/></a>
-    </Section>
-    <Section id="adapter-scope" title={l('当前已实现的范围', 'Implemented adapter scope')}>
-      <Table label={l('鼠标适配范围', 'Mouse adapter scope')} headers={[l('适配器与候选设备', 'Adapter and candidate devices'), l('可以尝试', 'Available to try')]}>
-        <tr><th scope="row">Logitech HID++ 2.0<br/>G102 / G103 / G203</th><td>{l('指定有线 USB 身份的 DPI、回报率读取和当前值调节，具体范围取决于固件。', 'DPI and polling-rate reads and current-value changes for exact wired USB identities; available ranges depend on firmware.')}</td></tr>
-        <tr><th scope="row">KO-ONE 8K</th><td>{l('指定有线或接收器、固件和配置的 DPI、回报率调节；有线另有逐档 DPI 编辑、指示色、切档、LOD、消抖、Motion Sync、直线修正、角度、休眠和基础鼠标按键映射。部分既有操作已有实机回读与恢复记录；新增控件待实机验证。', 'DPI and polling changes for exact wired or receiver firmware/profile combinations; wired also offers individual DPI-stage editing, indicator colors, stage selection, LOD, debounce, Motion Sync, angle snapping, angle tuning, sleep and basic mouse button mapping. Some earlier operations have hardware readback and restore records; new controls await hardware validation.')}</td></tr>
-        <tr><th scope="row">CompX / G-Wolves</th><td>{l('指定型号的 DPI、档位表、切档和回报率；部分型号另有独立轴模式、传感器、消抖、休眠、按键和灯光。具体功能按 USB 身份与当前配置开放。', 'DPI, stage tables, stage selection and polling for exact models; some also offer independent-axis mode, sensor, debounce, sleep, button and lighting controls. USB identity and current configuration determine the available features.')}</td></tr>
-        <tr><th scope="row">Finalmouse ULX / SLX</th><td>{l('指定设置端点的 DPI、回报率、LOD、Motion Sync，以及满足型号和固件条件时的 Bhop 滚轮过滤设置。有线和接收器的用途不同。', 'DPI, polling, LOD and Motion Sync for exact settings endpoints, plus Bhop scroll filtering when model and firmware requirements are met. Wired and receiver endpoints have different roles.')}</td></tr>
-        <tr><th scope="row">Razer</th><td>{l('已实现指定型号的 DPI、档位编辑、切档和回报率协议。浏览器候选限 Viper V4 Pro 的已知接口；其他型号仍需确认浏览器能否访问配置接口。', 'DPI, stage editing, stage selection and polling protocols are implemented for exact models. Browser candidates are limited to known Viper V4 Pro interfaces; other models still need evidence of browser-accessible configuration interfaces.')}</td></tr>
-        <tr><th scope="row">Pulsar eS Xlite</th><td>{l('指定有线或接收器的 DPI、档位编辑、切档、回报率、LOD 和 Motion Sync，以及设备状态读取。', 'DPI, stage editing, stage selection, polling, LOD and Motion Sync for exact wired or receiver identities, plus device status reads.')}</td></tr>
-        <tr><th scope="row">Ninjutso Sora V2</th><td>{l('指定鼠标和接收器的 DPI、档位、回报率、LOD、Motion Sync 和 Slam-Click 等级，范围按传感器与接收器区分。', 'DPI, stages, polling, LOD, Motion Sync and Slam-Click levels for exact mouse and receiver identities, with ranges determined by sensor and receiver.')}</td></tr>
-        <tr><th scope="row">ATK / VGN</th><td>{l('指定型号和内部身份的 DPI、档位、回报率及部分传感器选项；VGN F2 Master 另有已确认的消抖档位和波纹修正。', 'DPI, stages, polling and selected sensor options for exact model and internal identities; VGN F2 Master also has established debounce options and ripple control.')}</td></tr>
-        <tr><th scope="row">Endgame Gear OP1 8k / XM2 8k v2</th><td>{l('指定有线身份的已启用 DPI 档位、回报率和 Motion Sync；两款均有对应 LOD，XM2 另有传感器最高帧率开关。尚未开放切档或档数调整。', 'Enabled DPI-stage values, polling and Motion Sync for exact wired identities; both expose their corresponding LOD ranges, and XM2 also offers the maximum sensor FPS toggle. Active-stage and stage-count changes are not available.')}</td></tr>
-        <tr><th scope="row">Keychron M6</th><td>{l('指定有线或匹配接收器的 DPI、五个存储档位、切档和回报率。', 'DPI, five stored stages, active-stage selection and polling for exact wired or matched receiver identities.')}</td></tr>
-        <tr><th scope="row">Keychron Nape Pro</th><td>{l('指定轨迹球或匹配接收器的 DPI 档位、切档和回报率，以及方向、层和电量等状态读取。', 'DPI-stage edits, active-stage selection and polling for the exact trackball or matched receiver, plus status reads such as orientation, layer and battery.')}</td></tr>
-        <tr><th scope="row">SteelSeries Rival 3</th><td>{l('指定有线身份及固件的 DPI、回报率和当前档位调节；档数调整尚未开放。', 'DPI, polling and active-stage changes for an exact wired identity and firmware; stage-count changes are not available.')}</td></tr>
+    <Section id="adapter-scope" title={l('各品牌支持什么', 'Support by brand')}>
+      <p>{l('以下是当前已接入的品牌与型号范围。表中列出主要功能；同名鼠标的有线、接收器和不同版本可能有所区别。点击品牌查看具体型号与连接方式。', 'These brands and model families currently have drivers. The table lists their main features; wired, receiver and hardware variants can differ. Select a brand to find exact models and connections.')}</p>
+      <Table label={l('品牌与支持功能', 'Brands and supported features')} headers={[l('品牌与型号', 'Brand and models'), l('支持功能', 'Supported features')]}>
+        {SUPPORT_OVERVIEW.map(row => <tr key={row.brand}><th scope="row"><a href={`/support?query=${encodeURIComponent(row.brand === 'ATK / VXE' ? 'ATK' : row.brand)}`}>{row.brand}</a><br/><span className="docs-model-list">{l(row.models.zh,row.models.en)}</span></th><td>{l(row.features.zh,row.features.en)}</td></tr>)}
+        <tr><th scope="row"><a href="/docs/keyboard">VIA {l('键盘', 'keyboards')}</a></th><td>{l('支持 VIA 9–13：读取键位层，查看和修改单个键位。需要导入对应键盘的定义文件。', 'VIA 9–13: read keymap layers and view or change individual keys. Import the definition file for your keyboard.')}</td></tr>
       </Table>
-      <p>{l('这些范围不自动扩展到同品牌其他型号。VIA 键盘按定义文件和协议版本独立匹配，', 'These scopes do not automatically extend to other models from the same brand. VIA keyboards match separately by definition and protocol version; ')}<a href="/docs/keyboard">{l('详见 VIA 键盘', 'see VIA keyboards')}</a>{l('。', '.')}</p>
+      <p>{l('共享平台不代表所有型号都已接入。Redragon、Microsoft、moddoMOUSE 等仍只有研究或离线模块，暂不列为网站支持。', 'A shared platform does not mean every model has a driver. Redragon, Microsoft and moddoMOUSE currently have research or offline modules only and are not listed as website support.')}</p>
+      <a className="site-text-link docs-action" href="/support">{l('查询我的鼠标', 'Find my mouse')}<ArrowRight size={16}/></a>
     </Section>
-    <Section id="ko-one" title={l('KO-ONE 的既有实测与本次移植', 'KO-ONE hardware evidence and this port')}>
-      <p>{l('作者在 CRDRAKO 官方授权合作下制作的 Preludia panel 已有完整固件逆向、PAW3950 寄存器分析和真实设备验证。2026 年 6 月 25 日记录了 373E:006B 接收器、固件 v01.07.01.14 的 49 条读取响应，以及 MotionSync 修改、回读和恢复的闭环。', 'The author’s Preludia panel, developed in an authorized collaboration with CRDRAKO, includes complete firmware reverse engineering, PAW3950 register analysis and hardware validation. Records dated June 25, 2026 contain 49 read responses from receiver 373E:006B with firmware v01.07.01.14, plus a MotionSync change, readback and restore cycle.')}</p>
-      <p>{l('2026 年 9 月 8 日，Driverless 对有线 373E:006A 和接收器 373E:006B 完成了 DPI、回报率修改、回读和恢复。写入限型号标记 006A（固件回复的末两字节）、配置 1，连接后再次核对。上述记录在固件 1.7.1.14 上取得，但写入不限定固件版本。旧 R11 的配置 0 读取记录保留原有解释，不作为当前写入依据。', 'On September 8, 2026, Driverless completed DPI and polling changes, readback and restoration for wired 373E:006A and receiver 373E:006B. Writes require the 006A model marker (the last two bytes of the firmware reply) and profile 1, checked again after connecting. That record was taken on firmware 1.7.1.14, but writes are not tied to a firmware version. Historical R11 profile-0 reads retain their original interpretation and do not authorize current writes.')}</p>
-      <p>{l('有线模式还可独立编辑每档 DPI、切换当前档位、调节 LOD（0.7、1、2 mm）与消抖（0–8 ms），以及 Motion Sync、直线修正、角度（−30° 至 30°）和休眠（1–30 分钟）。读取到禁用休眠的特殊值时保持只读。接收器未开放这些额外调节。', 'Wired mode also offers independent DPI-stage editing, active-stage selection, LOD (0.7, 1, 2 mm), debounce (0–8 ms), Motion Sync, angle snapping, angle tuning (−30° to 30°) and sleep (1–30 minutes). Disabled-sleep sentinel values remain read-only. These extra changes are not enabled for the receiver.')}</p>
-      <p>{l('原生实测记录包含这些参数的指定修改与恢复；浏览器记录已覆盖第一档 DPI 400→450→400 和 LOD 1→0.7→1 mm。并非每个可选值都已实测，也未验证断电后的保存行为。有线基础鼠标按键映射已开放，非基础原绑定禁改并保留至少一个左键；原生实测仅覆盖侧键4的后退→前进→后退。新增 DPI 档位表和指示色控件仍待实机验证。键盘绑定、宏和独立灯效尚未开放，其他型号或固件不继承这份验证结果。', 'Native records cover specific changes and restoration for these settings; browser records cover stage 1 DPI 400→450→400 and LOD 1→0.7→1 mm. Not every selectable value has been tested, and power-cycle persistence is unverified. Wired basic mouse mapping is available, with non-basic original bindings disabled and at least one left click preserved; native testing covers only side button 4 backward→forward→backward. The newly added DPI table and indicator-color controls still await hardware validation. Keyboard bindings, macros and separate lighting effects remain unavailable; other models or firmware do not inherit these results.')}</p>
-      <p><Source href="https://preludia.net/panel/">CRDRAKO panel</Source>{l('：作者的官方授权合作测试版 Web 驱动。', ': the author’s test web driver developed in an authorized collaboration.')}</p>
+    <Section id="catalog" title={l('怎样找到对应型号', 'Finding your model')}>
+      <ol><li>{l('输入品牌或型号，再选择有线或接收器连接。', 'Search for a brand or model, then select wired or receiver mode.')}</li><li>{l('查看 DPI、回报率等功能标记；展开详情可查看其他设置和版本限制。', 'Check the DPI, polling and other feature indicators. Open Details for additional controls and version limits.')}</li><li>{l('连接鼠标后，网页会读取实际设置。以面板显示的选项和范围进行调节。', 'Connect your mouse to read its settings. Use the options and ranges shown in the panel.')}</li></ol>
+      <p>{l('目录会合并同名型号的来源记录和连接方式；不同硬件版本仍可能分别列出。因此条目数表示目录覆盖范围，不是严格去重的零售型号总数。', 'The catalog combines source records and connections for matching model names. Hardware variants may remain separate, so the entry count describes catalog coverage rather than a fully deduplicated retail-model total.')}</p>
     </Section>
-    <Section id="parts" title={l('为什么同型号也可能不同', 'Why the same model may behave differently')}>
-      <p>{l('传感器负责追踪；MCU 运行固件；固件决定设置范围、板载保存与命令格式；接收器还有自己的无线链路和固件。相同传感器或相似外观都不能证明配置协议相同，1K、4K、8K 接收器也不能当作同一设备。', 'The sensor tracks movement, the MCU runs firmware, firmware defines ranges, storage and commands, and a receiver has its own wireless link and firmware. A shared sensor or similar appearance does not establish a shared configuration protocol. A 1K, 4K and 8K receiver cannot be treated as one device.')}</p>
-    </Section>
-    <Section id="verified" title={l('怎样完成实机验证', 'Completing hardware validation')}>
-      <p>{l('记录确切型号、USB 接口、连接方式、鼠标与接收器固件，将读回值与原厂工具对照。可写功能还需逐项验证修改、回读、恢复原值和重连后的保存行为，并标明所测代码版本。', 'Record the exact model, USB interface, connection type and mouse/receiver firmware, then compare readback with the manufacturer’s utility. Writable functions also need individual changes, readback, original-value restoration and reconnect/persistence checks, tied to the tested code version.')}</p>
-      <p><a href="/docs/contributing">{l('提交设备资料与验证结果', 'Contribute device details and validation results')}</a></p>
+    <Section id="parts" title={l('同一型号为什么会有不同功能', 'Why versions can differ')}>
+      <p>{l('鼠标、接收器和固件共同决定可调功能。同一传感器不代表设置方式相同，换用 1K、4K 或 8K 接收器也可能改变回报率范围。如果目录写支持但无法连接，先关闭原厂驱动，再尝试有线或原装接收器。', 'The mouse, receiver and firmware determine available controls. Sharing a sensor does not guarantee identical settings, and switching between 1K, 4K and 8K receivers can change the polling range. If a supported model will not connect, close the manufacturer utility and try wired mode or the original receiver.')}</p>
+      <p><a href="/docs/contributing">{l('提供型号和使用结果，帮助完善支持', 'Contribute your model and results to improve support')}</a></p>
     </Section>
   </>;
 }
@@ -310,7 +295,7 @@ function Contributing({ l }: { l: Localize }) {
         <li>{l('查看完整上报内容，确认不含个人信息后勾选同意并提交。', 'Review the full report, check that it contains no personal information, then give consent and submit.')}</li>
       </ol>
       <p>{l('第一次提交不需要注册账号。相同设备结构的上报会归并，提交次数不等于独立鼠标型号数或独立用户数。', 'No account is needed for a first submission. Reports with the same device structure are grouped together. Report counts are not counts of unique mouse models or unique users.')}</p>
-      <a className="site-text-link docs-action" href="/app">{l('连接设备', 'Connect a device')}<ArrowRight size={16}/></a>
+      <a className="site-text-link docs-action" href="/mouse">{l('连接设备', 'Connect a device')}<ArrowRight size={16}/></a>
     </Section>
     <Section id="useful-report" title={l('什么信息最有帮助', 'What makes a useful report')}>
       <ul>
@@ -342,8 +327,8 @@ function About({ l }: { l: Localize }) {
   return <>
     <Section id="project" title="Driverless">
       <p>{l('Driverless 是完全免费的公益项目，希望让更多人直接在浏览器里了解和使用自己的外设。浏览、连接、使用已开放的功能和贡献设备资料都不收费，不需要付费订阅或解锁。', 'Driverless is a completely free public-interest project that helps people understand and use their peripherals directly in a browser. Browsing, connecting, using available features and contributing device details are free, with no paid subscription or feature unlocks.')}</p>
-      <p>{l('Driverless 是浏览器里的鼠标与 VIA 键盘工作台，提供设备资料、实验性协议适配器和独立的设置控件。适配范围以当前代码、设备身份和验证记录为准。', 'Driverless is a browser workspace for mice and VIA keyboards, with sourced device records, experimental protocol adapters and reusable setting controls. Scope is tied to the current code, device identities and validation records.')}</p>
-      <p>{l('完整设置控件用于本地演示，另有按精确设备标识限定的实验性硬件会话。未知鼠标保持结构只读，设备上传需确认。项目不隶属于任何鼠标厂商；产品图片、目录记录或上游声明均不代表厂商背书或实机验证。', 'The complete control set runs as a local demo, with separate experimental hardware sessions restricted to exact device identities. Unknown mice remain descriptor-only, and uploads require consent. The project is independent of manufacturers; images, catalog records and upstream claims do not establish endorsement or hardware validation.')}</p>
+      <p>{l('Driverless 是浏览器里的鼠标与 VIA 键盘工作台，提供设备资料、多品牌驱动和设置控件。适配范围以当前代码、设备身份和验证记录为准。', 'Driverless is a browser workspace for mice and VIA keyboards, with sourced device records, drivers for multiple brands and setting controls. Scope is tied to the current code, device identities and validation records.')}</p>
+      <p>{l('完整设置控件用于本地演示，连接支持的鼠标后可读取和修改真实设置。未知鼠标保持结构只读，设备上传需确认。项目不隶属于任何鼠标厂商；产品图片、目录记录或上游声明均不代表厂商背书或实机验证。', 'The complete control set runs as a local demo, with real settings available after connecting a supported mouse. Unknown mice remain descriptor-only, and uploads require consent. The project is independent of manufacturers; images, catalog records and upstream claims do not establish endorsement or hardware validation.')}</p>
       <p><Source href="https://github.com/milo417/Driverless">{l('项目代码', 'Project repository')}</Source></p>
     </Section>
     <Section id="references" title={l('设备与功能资料', 'Device and feature references')}>
@@ -363,7 +348,7 @@ function About({ l }: { l: Localize }) {
       </ul>
     </Section>
     <Section id="images" title={l('产品图片', 'Product images')}>
-      <p>{l('首页使用以下品牌的产品图片，部分图片来自 EloShapes，型号按原产品页标注。图片用于展示对应硬件，不会被当作已连接设备的识别结果。', 'The homepage uses product images of the following brands, including images sourced through EloShapes, labeled with the models listed on their original product pages. Images illustrate that hardware and are not treated as identification of a connected device.')}</p>
+      <p>{l('首页使用以下产品图片，部分图片来自 EloShapes，型号按原产品页标注。', 'The homepage uses these product images, including images from EloShapes, labeled with the models on their original product pages.')}</p>
       <ul className="docs-source-list">
         <li><Source href="https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-se.910-006628">Logitech G PRO X SUPERLIGHT 2 SE</Source><span>{l('白色，顶部视图。', 'White, top view.')}</span></li>
         <li><Source href="https://www.razer.com/gaming-mice/Razer-Viper-V3-Pro/RZ01-05120200-R3G1">Razer Viper V3 Pro</Source><span>{l('白色，顶部视图。', 'White, top view.')}</span></li>

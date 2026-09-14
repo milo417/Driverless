@@ -84,7 +84,7 @@ test('options deduplicate source evidence and never expand filtered support',()=
   const fixtures=buildCatalogView([record('wired-a',0x046d,0xc084),record('wired-b',0x046d,0xc084),record('receiver',0x1532,0x00e6)],false);
   const complete=groupCatalogEntries(fixtures)[0];
   assert.equal(complete.options.length,2);assert.equal(complete.options.find(option=>option.identifier.productId===0xc084).entries.length,2);
-  const filtered=filterCatalog(fixtures,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',connection:'receiver',feature:'read-battery'});
+  const filtered=filterCatalog(fixtures,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',connection:'receiver',feature:'battery'});
   const narrowed=groupCatalogEntries(filtered)[0];
   assert.equal(narrowed.key,complete.key);assert.equal(narrowed.options.length,1);
   assert.equal(narrowed.options[0].identifier.productId,0x00e6);
@@ -117,9 +117,9 @@ test('group filtering keeps source evidence scoped and never combines endpoint c
     record('wired','source-a',0x046d,0xc084),
     record('receiver','source-a',0x1532,0x00e6),
   ],false);
-  const impossible=filterCatalogGroups(groupCatalogEntries(mixed),{...EMPTY_CATALOG_FILTERS,connection:'wired',feature:'read-battery'});
+  const impossible=filterCatalogGroups(groupCatalogEntries(mixed),{...EMPTY_CATALOG_FILTERS,connection:'wired',feature:'battery'});
   assert.equal(impossible.length,0);
-  const receiver=filterCatalogGroups(groupCatalogEntries(mixed),{...EMPTY_CATALOG_FILTERS,connection:'receiver',feature:'read-battery'});
+  const receiver=filterCatalogGroups(groupCatalogEntries(mixed),{...EMPTY_CATALOG_FILTERS,connection:'receiver',feature:'battery'});
   assert.equal(receiver.length,1);assert.equal(receiver[0].options.length,1);
   assert.equal(receiver[0].options[0].identifier.productId,0x00e6);
 });

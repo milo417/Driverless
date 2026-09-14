@@ -47,7 +47,7 @@ export function PanelShell({
       <div className="panel-shell__header-actions">
         {status && <span className={`connection-status${statusTone ? ` ${statusTone}` : ''}`} role="status" aria-live="polite"><span aria-hidden="true"/>{status}</span>}
         {actions}
-        <a className="panel-shell__catalog-link" href="/devices" onClick={event => handlePanelCatalogNavigation(event, onCatalogNavigate)}>{en ? 'Device support' : '设备支持'}</a>
+        <a className="panel-shell__catalog-link" href="/support" onClick={event => handlePanelCatalogNavigation(event, onCatalogNavigate)}>{en ? 'Device support' : '设备支持'}</a>
         <button className="panel-shell__language" type="button" onClick={() => setLocale(en ? 'zh' : 'en')} lang={en ? 'zh-CN' : 'en'} aria-label={en ? '切换为中文' : 'Switch to English'}>{en ? '中文' : 'EN'}</button>
       </div>
     </header>

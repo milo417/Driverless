@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "3fec3599b898bd0e2a1d54db97aa519c55fdb61a259995b922c8ff51ec84fe25",
+  "inputDigest": "4beba212f6f29c31baea8d0dc9152f4cc5cc2b1fd8880989cc01887504381dc6",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1542,7 +1542,7 @@
     },
     {
       "path": "lib/protocols/adapter-metadata.ts",
-      "sha256": "c9344203a908f9386d40f2e7f41ecc71c467615d1536270ac2350d2d7601f62b"
+      "sha256": "d71b7be425567ffb154d767bcba73a759c045720fe9b80d5c06070597d8d2f59"
     },
     {
       "path": "lib/protocols/asus-candidates.ts",
@@ -1558,7 +1558,7 @@
     },
     {
       "path": "lib/protocols/aula-codec.ts",
-      "sha256": "c32ff98056781696b083a5ef63a5b7b91f8dbf760d3713859422b74e4d5ce97f"
+      "sha256": "aa15ae2577000f90a8d884bc397f074b7ade394688629ef1c520f2c3ec88fc73"
     },
     {
       "path": "lib/protocols/compx-candidates.ts",
@@ -1599,6 +1599,10 @@
     {
       "path": "lib/protocols/hidpp-routing.ts",
       "sha256": "a1a470584aca29e7b9b22981d580433c6f293b4394fbee75bcbfd719a83c7131"
+    },
+    {
+      "path": "lib/protocols/incott-codec.ts",
+      "sha256": "c542382b85d9f879534de7b59ff7345743c8b6394b95cce1308690f92bb3bcdc"
     },
     {
       "path": "lib/protocols/keychron-candidates.ts",
