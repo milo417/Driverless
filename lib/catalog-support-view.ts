@@ -13,11 +13,9 @@ export type CatalogSupportCounts = {
 export function getCatalogOptionStatus(options: readonly CatalogOption[]): SupportStatus {
   const available = options.filter(option => option.status !== 'not-adapted');
   if (!available.length) return 'not-adapted';
-  // A row with mixed connection scopes is experimental: no uncertain cell is
-  // presented as an unconditional supported feature.
-  if (available.length !== options.length || available.some(option => option.status === 'experimental-support')) return 'experimental-support';
-  const featureNames = new Set(options.flatMap(option => option.matches.flatMap(match => [...match.features, ...(match.conditionalFeatures ?? [])])));
-  if ([...featureNames].some(feature => getCatalogFeatureCoverage(options, feature) === 'conditional')) return 'experimental-support';
+  // Model and connection differences affect individual cells, not product support.
+  // Only a documented issue makes an available product experimental.
+  if (available.some(option => option.status === 'experimental-support')) return 'experimental-support';
   return available.some(option => option.status === 'supported') ? 'supported' : 'read-only';
 }
 

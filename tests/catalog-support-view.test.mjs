@@ -33,14 +33,18 @@ test('a setting is adjustable only when every matched endpoint guarantees write 
   }
 });
 
-test('uncertain or partially provided features appear only on experimental rows', () => {
+test('model and connection differences do not make a supported product experimental', () => {
   const writable = option('supported', [match(['dpi'])]);
   const fixedRate = option('supported', [match(['dpi', 'polling'], {readOnlyFeatures: ['polling']})]);
-  for (const options of [[writable, fixedRate], [writable, option('not-adapted')], [option('experimental-support', [match([], {conditionalFeatures:['lod']})])]]) {
-    assert.equal(getCatalogOptionStatus(options), 'experimental-support');
-    assert.equal(getCatalogOptionStatus(options.toReversed()), 'experimental-support');
+  const conditional = option('supported', [match([], {conditionalFeatures: ['lod']})]);
+  for (const options of [[writable, fixedRate], [writable, option('not-adapted')], [conditional]]) {
+    assert.equal(getCatalogOptionStatus(options), 'supported');
+    assert.equal(getCatalogOptionStatus(options.toReversed()), 'supported');
   }
-  assert.equal(getCatalogOptionStatus([writable]), 'supported');
+  assert.equal(getCatalogFeatureCoverage([conditional], 'lod'), 'conditional');
+  const issue = option('experimental-support', [match(['dpi'])]);
+  assert.equal(getCatalogOptionStatus([writable, issue]), 'experimental-support');
+  assert.equal(getCatalogOptionStatus([issue, writable]), 'experimental-support');
   assert.equal(getCatalogOptionStatus([option('read-only', [match(['dpi'], {readOnlyFeatures:['dpi']})])]), 'read-only');
   assert.equal(getCatalogOptionStatus([]), 'not-adapted');
 });
@@ -48,7 +52,7 @@ test('uncertain or partially provided features appear only on experimental rows'
 test('support counts classify each product once without mutating source evidence', () => {
   const groups = [
     group('supported', [option('supported', [match(['dpi'])])]),
-    group('experimental', [option('supported', [match(['dpi'])]), option('not-adapted')]),
+    group('experimental', [option('experimental-support', [match(['dpi'])]), option('not-adapted')]),
     group('readonly', [option('read-only', [match(['dpi'], {readOnlyFeatures:['dpi']})])]),
     group('unadapted', [option('not-adapted')]),
   ];
@@ -57,10 +61,10 @@ test('support counts classify each product once without mutating source evidence
   assert.deepEqual(groups, before);
 });
 
-test('conflicting candidates for the same USB ID cannot produce a guaranteed check', () => {
+test('different feature scopes for the same USB ID cannot produce a guaranteed check', () => {
   const options = [option('supported', [match(['dpi']), match([], {conditionalFeatures:['dpi']})])];
   assert.equal(getCatalogFeatureCoverage(options, 'dpi'), 'conditional');
-  assert.equal(getCatalogOptionStatus(options), 'experimental-support');
+  assert.equal(getCatalogOptionStatus(options), 'supported');
 });
 
 test('empty and unmatched options never claim a feature', () => {

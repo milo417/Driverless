@@ -117,8 +117,8 @@ test('KO-ONE catalog preserves exact admission while describing newly connected 
     assert.equal(matchPublicAdapter({...device,collections:[{...device.collections[0],usagePage:0xff00}]}),null);
     assert.equal(matchPublicAdapter({...device,productId:String(productId)}),null);
     const view=buildCatalogView([record(0x373e,productId)],false);
-    assert.equal(view[0].status,'experimental-support');
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:'experimental-support'}).length,1);
+    assert.equal(view[0].status,adapter.knownIssues?.length?'experimental-support':'supported');
+    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:view[0].status}).length,1);
     for(const feature of ['dpi','polling','battery','firmware']) {
       assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature,connection}).length,1);
     }
@@ -191,7 +191,7 @@ test('Rival 3 and Nape catalog controls expose only established telemetry and ex
     const device=descriptor(adapter);
     assert.equal(matchPublicAdapter(device)?.adapterId,adapter.adapterId);
     const view=buildCatalogView([record(adapter.vendorId,adapter.productId)],false);
-    assert.equal(view[0].status,adapter.conditionalFeatures.length?'experimental-support':'supported');
+    assert.equal(view[0].status,adapter.knownIssues?.length?'experimental-support':'supported');
     assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'firmware'}).length,1);
     assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature:'battery'}).length,0);
     assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:view[0].status}).length,1);
@@ -215,14 +215,14 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
   const html = renderToStaticMarkup(React.createElement(CompatibilityCatalog,{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length,mouseLabValidated:0},pagination:{offset:0,limit:40,total:devices.length,hasMore:false},hardwareControlAvailable:false}}));
   const rows = [...html.matchAll(/<tr class="compatibility-record"[^>]*>([\s\S]*?)<\/tr>/g)].map(match=>match[1]);
   const ulx=rows.find(row=>row.includes('<span>ULX</span>'));const g102=rows.find(row=>row.includes('<span>G102</span>'));const readonly=rows.find(row=>row.includes('<span>Read only fixture</span>'));const supported=rows.find(row=>row.includes('<span>Supported fixture</span>'));const unknown=rows.find(row=>row.includes('<span>Unadapted</span>'));
-  assert.match(ulx,/data-status="experimental-support"/);assert.equal((ulx.match(/data-coverage="conditional"/g)||[]).length,4);
+  assert.match(ulx,/data-status="supported"/);assert.equal((ulx.match(/data-coverage="conditional"/g)||[]).length,4);
   assert.equal((ulx.match(/data-coverage="none"/g)||[]).length,catalogFeatures.length-4);assert.match(ulx,/仅部分连接/);
-  assert.match(g102,/data-status="experimental-support"/);assert.equal((g102.match(/data-coverage="conditional"/g)||[]).length,2);
+  assert.match(g102,/data-status="supported"/);assert.equal((g102.match(/data-coverage="conditional"/g)||[]).length,2);
   assert.equal((g102.match(/data-coverage="none"/g)||[]).length,catalogFeatures.length-2);
   assert.match(readonly,/data-status="read-only"/);assert.equal((readonly.match(/data-coverage="read-only"/g)||[]).length,2);
   assert.match(supported,/data-status="supported"/);assert.equal((supported.match(/data-coverage="adjustable"/g)||[]).length,2);
   assert.equal((unknown.match(/data-coverage="none"/g)||[]).length,catalogFeatures.length);assert.match(unknown,/aria-label="尝试识别 Unadapted"/);
-  assert.match(g102,/title="DPI · 实验性支持 · 需连接确认"/);assert.match(readonly,/title="DPI · 只读"/);assert.match(supported,/title="DPI · 可调节"/);
+  assert.match(g102,/title="DPI · 依型号或连接方式而异"/);assert.match(readonly,/title="DPI · 只读"/);assert.match(supported,/title="DPI · 可调节"/);
   assert.match(ulx,/<option value=""[^>]*>[^<]*2 个编号<\/option>/);
   assert.match(ulx,/<option[^>]+>接收器 · 361D:0100<\/option>/);
   assert.doesNotMatch(g102,/<select/);assert.match(g102,/class="compatibility-connection-label"/);
@@ -232,7 +232,7 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
   assert.doesNotMatch(html,/<strong>0<\/strong><span>已验证支持<\/span>|已验证可用/);
   assert.match(html,/<details class="compatibility-brand-group"/);
   assert.equal((html.match(/<details class="compatibility-brand-group" open/g)||[]).length,0);
-  assert.match(html,/个型号与配件 · \d+ 个品牌/);assert.match(html,/可调节/);assert.match(html,/需连接确认/);assert.doesNotMatch(html,/已有真机验证记录/);
+  assert.match(html,/个型号与配件 · \d+ 个品牌/);assert.match(html,/可调节/);assert.match(html,/依型号或连接方式而异/);assert.doesNotMatch(g102,/需连接确认/);assert.doesNotMatch(html,/已有真机验证记录/);
 });
 
 const sourceRecords=(await Promise.all(['openmouse-catalog','vendor-catalog'].map(async name=>{const snapshot=JSON.parse(await readFile(new URL(`../data/upstream/${name}.json`,import.meta.url),'utf8'));return snapshot.records.map(item=>({...item,sourceId:snapshot.id}));}))).flat();
@@ -282,7 +282,7 @@ test('USB, connection and function filters cannot combine capabilities from two 
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',feature:'dpi'}).length,1);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'046D:C084',connection:'receiver',feature:'dpi'}).length,0);
   const read=filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'1532:00E6',connection:'receiver',feature:'battery'});
-  assert.equal(read.length,1);assert.equal(read[0].status,'experimental-support');assert.equal(read[0].support.matches.length,1);
+  assert.equal(read.length,1);assert.equal(read[0].status,'supported');assert.equal(read[0].support.matches.length,1);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'0001:0002',status:'not-adapted'}).length,1);
 });
 const paged=(offset,records=sourceRecords,extra={})=>({devices:records.slice(offset,offset+200),sources:[{id:'fixture',commit:'stable'}],stats:{devices:records.length,sources:1,upstreamVerified:0,mouseLabValidated:0},pagination:{offset,limit:200,total:records.length,hasMore:offset+200<records.length},hardwareControlAvailable:false,...extra});
@@ -317,7 +317,7 @@ test('shared Incott and AULA interfaces list their named models without inventin
     const groups = groupCatalogEntries(entries);
     assert.deepEqual(groups.map(group => group.name).sort(), names.sort());
     assert.equal(new Set(entries.flatMap(item=>item.identifiers.map(id=>`${id.vendorId}:${id.productId}`))).size, endpointCount);
-    assert.ok(entries.every(item => item.status === 'experimental-support'));
+    assert.ok(entries.every(item => item.status === (item.support.matches.some(adapter=>adapter.knownIssues?.length)?'experimental-support':'supported')));
     if (brand === 'aula') assert.ok(entries.every(item => item.support.matches.every(adapter=>!adapter.conditionalFeatures.includes('dpi')&&!adapter.features.includes('dpi'))));
   }
 });

@@ -60,12 +60,13 @@ const featureGridStyle = {'--feature-count':catalogFeatures.length} as CSSProper
 const PAGE_SIZE = 12;
 
 function FeatureMatrix({ options, en }: { options: CatalogOption[]; en: boolean }) {
+  const experimental = getCatalogOptionStatus(options) === 'experimental-support';
   return <div className="compatibility-feature-matrix" style={featureGridStyle}>{catalogFeatures.map(feature => {
     const coverage = getCatalogFeatureCoverage(options, feature.id);
     const label = en ? feature.en : feature.zh;
     const explanation = coverage === 'adjustable' ? (en ? 'Can be changed' : '可调节')
       : coverage === 'read-only' ? (en ? 'Read-only' : '只读')
-      : coverage === 'conditional' ? (en ? 'Experimental support · Connect to confirm' : '实验性支持 · 需连接确认')
+      : coverage === 'conditional' ? (experimental ? (en ? 'Experimental support · Connect to confirm' : '实验性支持 · 需连接确认') : (en ? 'Varies by model or connection' : '依型号或连接方式而异'))
       : (en ? 'Not available' : '不可用');
     const Icon = coverage === 'adjustable' ? Check : coverage === 'read-only' ? Circle : coverage === 'conditional' ? CircleDashed : Minus;
     return <span key={feature.id} className="compatibility-feature" data-coverage={coverage} title={`${label} · ${explanation}`}>
@@ -189,7 +190,7 @@ export function CompatibilityCatalog({
       {busy && <LoaderCircle size={14} className="animate-spin" aria-label={t('正在加载')}/>}
       <button type="button" className="compatibility-reset" disabled={!ready || !activeFilters} onClick={clearFilters}>{l('清除筛选', 'Clear filters')}</button>
     </div>
-    {Object.values(brandExpansions).some(Boolean) && <div className="compatibility-matrix-guide"><p className="compatibility-scope">{onConnect && l('点击型号连接，展开详情查看支持功能。', 'Click a model to connect; expand details for its full scope.')}</p><div className="compatibility-feature-legend"><span data-coverage="adjustable"><Check size={13} aria-hidden="true"/>{l('可调节', 'Adjustable')}</span><span data-coverage="read-only"><Circle size={13} aria-hidden="true"/>{l('只读', 'Read-only')}</span><span data-coverage="conditional"><CircleDashed size={13} aria-hidden="true"/>{l('实验性支持', 'Experimental support')}</span><span data-coverage="none"><Minus size={13} aria-hidden="true"/>{l('不可用', 'Unavailable')}</span></div></div>}
+    {Object.values(brandExpansions).some(Boolean) && <div className="compatibility-matrix-guide"><p className="compatibility-scope">{onConnect && l('点击型号连接，展开详情查看支持功能。', 'Click a model to connect; expand details for its full scope.')}</p><div className="compatibility-feature-legend"><span data-coverage="adjustable"><Check size={13} aria-hidden="true"/>{l('可调节', 'Adjustable')}</span><span data-coverage="read-only"><Circle size={13} aria-hidden="true"/>{l('只读', 'Read-only')}</span><span data-coverage="conditional"><CircleDashed size={13} aria-hidden="true"/>{l('依型号或连接而异', 'Varies by model or connection')}</span><span data-coverage="none"><Minus size={13} aria-hidden="true"/>{l('不可用', 'Unavailable')}</span></div></div>}
     {error ? <div className="compatibility-empty" role="alert"><p>{l('完整目录加载失败，请重试。', 'The complete catalog could not be loaded.')}</p><button type="button" onClick={retryCatalog}>{t('重新加载')}</button></div> : <>
       <div className="compatibility-brands" aria-busy={busy}>
         {brandsWithResults.map(brand => {

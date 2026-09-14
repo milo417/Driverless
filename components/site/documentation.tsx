@@ -225,12 +225,12 @@ function Compatibility({ l }: { l: Localize }) {
       <p>{l('支持表示 Driverless 已提供对应驱动，可以读取或修改该型号的部分设置。具体支持的功能会逐项列出。', 'Supported means Driverless has a driver that can read or change settings for the model. The available features are listed for each model.')}</p>
       <Table label={l('支持状态说明', 'Support status guide')} headers={[l('状态', 'Status'), l('你可以做什么', 'What you can do')]}>
         <tr><th scope="row">{l('支持', 'Supported')}</th><td>{l('连接后读取设置，并使用该型号已提供的调节功能。', 'Connect, read settings and use the controls available for that model.')}</td></tr>
-        <tr><th scope="row">{l('实验性支持', 'Experimental support')}</th><td>{l('可以使用，但部分功能有已知问题，或取决于连接方式、型号及设备返回的设置。型号详情会说明范围。', 'Usable with known issues, or features that depend on the connection, model or returned settings. Model details explain the scope.')}</td></tr>
+        <tr><th scope="row">{l('实验性支持', 'Experimental support')}</th><td>{l('可以使用，但此前研究发现了尚未解决的协议冲突或功能问题。型号详情会说明具体问题。', 'Usable, with unresolved protocol conflicts or feature issues identified in prior research. Model details describe the issue.')}</td></tr>
         <tr><th scope="row">{l('只读设备', 'Read-only device')}</th><td>{l('查看设备信息或当前设置，暂不提供修改。', 'View device information or current settings. Editing is not available.')}</td></tr>
         <tr><th scope="row">{l('暂未接入', 'Not yet supported')}</th><td>{l('已有型号资料，但尚未接入可用驱动。可以提交设备资料帮助适配。', 'A catalog record exists, but a working driver has not been added. You can contribute device details.')}</td></tr>
       </Table>
 
-      <p>{l('功能表中的勾表示可调节，空心圈表示仅可读取，横线表示未提供。实验性支持中，虚线圈表示该项需由连接后的型号或设备回复确认。', 'In the feature table, a check means adjustable, an empty circle means read-only, and a dash means unavailable. Within experimental support, a dashed circle marks a feature that depends on the connected model or device reply.')}</p>
+      <p>{l('功能表中的勾表示可调节，空心圈表示仅可读取，横线表示未提供。虚线圈表示功能依型号或连接方式而异，不影响整款鼠标的支持状态；实验性支持中的待确认功能会另外标注「需连接确认」。', 'In the feature table, a check means adjustable, an empty circle means read-only, and a dash means unavailable. A dashed circle marks a feature that varies by model or connection; this does not change the mouse’s support status. Uncertain features on experimental models additionally say “Connect to confirm”.')}</p>
       <DocsDiagram kind="support" language={l('zh','en')} alt={l('四种状态：支持、实验性支持、只读设备、暂未接入。', 'Four statuses: supported, experimental support, read-only device and not yet supported.')} caption={l('先找到型号，再看你需要的功能。', 'Find your model, then check the features you need.')}/>
     </Section>
     <Section id="adapter-scope" title={l('各品牌支持什么', 'Support by brand')}>
@@ -332,9 +332,8 @@ function About({ l }: { l: Localize }) {
       <p><Source href="https://github.com/milo417/Driverless">{l('项目代码', 'Project repository')}</Source></p>
     </Section>
     <Section id="references" title={l('设备与功能资料', 'Device and feature references')}>
-      <p>{l('设备目录与协议实现分别保留来源。KO-ONE 使用作者既有的固件逆向与实测资料作为研究依据；其他适配器也记录所参考的规范、协议资料和官方应用。OpenMouse 的固定版本目录与 CompX 协议研究资料是其中一项来源，项目没有导入其运行时驱动包。', 'Catalog data and protocol implementations retain separate sources. KO-ONE research includes the author’s firmware reverse engineering and hardware records. Other adapters document their specifications, protocol references and official applications. A pinned OpenMouse catalog and CompX protocol research are among these sources; its runtime driver package is not imported.')}</p>
+      <p>{l('设备目录与协议实现分别保留来源。KO-ONE 使用作者既有的固件逆向与实测资料作为研究依据；其他适配器也记录所参考的规范、协议资料和官方应用。', 'Catalog data and protocol implementations retain separate sources. KO-ONE research includes the author’s firmware reverse engineering and hardware records. Other adapters document their specifications, protocol references and official applications.')}</p>
       <ul className="docs-source-list">
-        <li><Source href="https://github.com/OpenMouse-Project/mouse-protocol/tree/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf">OpenMouse mouse-protocol</Source><span>{l('设备目录及 CompX 协议研究的固定参考版本。', 'Pinned reference for device records and CompX protocol research.')}</span></li>
         <li><Source href="https://preludia.net/panel/">CRDRAKO panel</Source><span>{l('作者在 CRDRAKO 官方授权合作下，为 KO-ONE 制作的测试版 Web 驱动。基于完整固件逆向、内部寄存器与配置参数分析，包含 PAW3950 研究及真实设备的读取、修改、回读和恢复记录。', 'The author’s test web driver for KO-ONE, developed in an authorized collaboration with CRDRAKO. It is based on complete firmware reverse engineering, internal register and configuration analysis, including PAW3950 research and recorded hardware reads, changes, readback and restoration.')}</span></li>
         <li><Source href="https://finalmouse.com/products/ulx-sakura">Finalmouse ULX Sakura</Source><span>{l('产品与 ULX 功能资料；配置工具为 ', 'Product and ULX feature information; configuration utility: ')}<Source href="https://xpanel.finalmouse.com/">Xpanel</Source>{l('。', '.')}</span></li>
         <li><Source href="https://www.logitechg.com/en-gb/products/gaming-mice/pro-x-superlight-2-dex.910-007358.html?intsrc=CATF_7085">Logitech G</Source><span>{l('连接方式、回报率与板载功能的产品规格。', 'Product specifications for connection modes, polling rates and onboard features.')}</span></li>

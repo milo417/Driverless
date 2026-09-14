@@ -38,7 +38,7 @@ function supportStatus(matches:readonly AdapterCandidate[]):SupportStatus {
   if (!matches.length) return 'not-adapted';
   const writable = matches.filter(adapter => adapter.writeMode !== 'read-only');
   if (!writable.length) return 'read-only';
-  return matches.some(adapter => adapter.knownIssues?.length || adapter.conditionalFeatures?.length) ? 'experimental-support' : 'supported';
+  return matches.some(adapter => adapter.knownIssues?.length) ? 'experimental-support' : 'supported';
 }
 function declaredConnection(record:CompatibilityRecord):CatalogConnection {
   if (record.declaredConnection === 'wired' || record.declaredConnection === 'receiver') return record.declaredConnection;
