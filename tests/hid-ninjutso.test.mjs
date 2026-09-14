@@ -67,7 +67,7 @@ function offline(result) {
 test('fixed control read vectors match the reviewed request bytes', () => {
   const vectors = [
     [{ operation: 'profile' }, [13, 0, 0, 1, 0, 0, 22, 0]],
-    [{ operation: 'status' }, [21, 0, 0, 1, 0, 0, 4, 0]],
+    [{ operation: 'status' }, [21, 0, 0, 1, 0, 0, 0, 0]],
     [{ operation: 'paired-mouse-pid' }, [40, 0, 0, 1, 0, 0, 2, 0]],
     [{ operation: 'firmware', target: 'device' }, [9, 0, 0, 1, 0, 0, 4, 0]],
     [{ operation: 'firmware', target: 'paired-mouse' }, [9, 0, 0, 1, 0, 0, 0, 0]],

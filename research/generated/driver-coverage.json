@@ -1501,7 +1501,7 @@
     "excludedVendorPolicyRows": 83,
     "hardwareVerifiedSourceRows": 0,
     "inspectedArtifactSourceRows": 0,
-    "localAdapterUsbIdentities": 408,
+    "localAdapterUsbIdentities": 410,
     "localExactUsbCandidateRows": 132,
     "manualIdentityReviewRows": 4,
     "mappedSourceRows": 1239,
@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "2cc852e98ffec14f2961486dc33f52bae9d5a93ea57b8f7169ab8b75953f9f97",
+  "inputDigest": "fadde40297b20483461e871bf1b80d01a846e025370b29136adcdeaeeb7c5922",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1542,7 +1542,7 @@
     },
     {
       "path": "lib/protocols/adapter-metadata.ts",
-      "sha256": "7bd94cf02877d825ee1197af353946b6367ad621a68a336e35f15b33395a33c5"
+      "sha256": "7eb55e2383f5c41ff6412d82e23fc6b55f001d9111889ac98ab457dcfa2bf215"
     },
     {
       "path": "lib/protocols/asus-candidates.ts",
@@ -1550,7 +1550,7 @@
     },
     {
       "path": "lib/protocols/atk-eeprom-candidates.ts",
-      "sha256": "0e07c678bc2d71e955cb3a5b67a37f0d0396e8038466d5c53758b9767f213e86"
+      "sha256": "89fbaf9b815f5fe6cce5ba5ed6fbfc2c4aaeb32e9ee0c4f9e2dd098ff01bc0db"
     },
     {
       "path": "lib/protocols/compx-candidates.ts",
@@ -1582,7 +1582,7 @@
     },
     {
       "path": "lib/protocols/hidpp-routing.ts",
-      "sha256": "5a124ff853f24f0a5be7c8b29a92cd94e9cf4a63faabe53f000e3a0adf8d2988"
+      "sha256": "a1a470584aca29e7b9b22981d580433c6f293b4394fbee75bcbfd719a83c7131"
     },
     {
       "path": "lib/protocols/keychron-candidates.ts",
@@ -4750,6 +4750,24 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 4890,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4671,
+      "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
+      "sourcePath": "lib/protocols/eeprom16-session.ts",
+      "vendorId": 14139
+    },
+    {
+      "adapterId": "atk-eeprom-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 4672,
       "requiredDescriptor": "Unique FF02 or FF04 usage 2 input/output report 8 with 16 bytes; validate internal model identity, online receiver identity and checksum.",
       "sourcePath": "lib/protocols/eeprom16-session.ts",
       "vendorId": 14139

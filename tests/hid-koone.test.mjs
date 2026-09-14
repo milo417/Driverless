@@ -24,6 +24,8 @@ const buttonCapture = JSON.parse(await readFile(new URL('../research/artifacts/k
 const buttonSource = JSON.parse(await readFile(new URL('../research/artifacts/koone-button-actions-source-20260909.json',import.meta.url),'utf8'));
 const baseline = capture.baseline;
 const basicDefaults={
+  // No sensor capture exists; 0 exercises the source-defined unchanged fallback.
+  sensor:[0],
   dpiColors:[1,255,0,0,0,255,0,0,0,255,255,255,0,255,0,255,0,255,255],
   ripple:[1,0],
   competitive:[1,0],
@@ -41,7 +43,7 @@ class Receiver extends EventTarget {
     assert.equal(id,0);
     const q=this.sends.at(-1),key=`${q[4]}:${q[5]}`;
     let reply;
-    if(this.productId===0x006b&&!this.extendedReads&&!['0:129','0:133','1:129','1:130','1:128','0:131'].includes(key)&&q[5]>=128){
+    if(this.productId===0x006b&&!this.extendedReads&&!['0:129','0:133','1:129','1:130','1:128','0:131','1:143'].includes(key)&&q[5]>=128){
       reply=Array(64).fill(0);reply.splice(0,6,0xa2,0,2,q[3],q[4],q[5]);
     }else if(q[4]===4){
       reply=Array(64).fill(0);reply.splice(0,6,this.data.macros?0xa1:0xa2,0,2,q[3],4,q[5]);
@@ -87,7 +89,7 @@ class Receiver extends EventTarget {
       if(!this.ignoreWrite)this.data[{'0:8':'debounce','1:8':'lod','1:2':'stage','1:9':'motionSync','1:4':'angleSnap','1:20':'angleTune','0:7':'sleep'}[key]]=q.slice(6,6+q[3]);
       reply=[...q];reply[0]=0xa1;
     }else{
-      const mapping={'0:129':'firmware','0:133':'profile','1:129':'table','1:130':'stage','1:128':'rate','0:131':'battery','0:136':'debounce','1:136':'lod','1:137':'motionSync','1:132':'angleSnap','1:148':'angleTune','0:135':'sleep','2:129':'dpiColors','1:138':'ripple','1:147':'competitive','0:153':'wheel'};
+      const mapping={'1:143':'sensor','0:129':'firmware','0:133':'profile','1:129':'table','1:130':'stage','1:128':'rate','0:131':'battery','0:136':'debounce','1:136':'lod','1:137':'motionSync','1:132':'angleSnap','1:148':'angleTune','0:135':'sleep','2:129':'dpiColors','1:138':'ripple','1:147':'competitive','0:153':'wheel'};
       assert.ok(mapping[key],`Unexpected command ${key}`);
       const payload=this.data[mapping[key]]??extendedCapture.baseline[mapping[key]]??basicDefaults[mapping[key]];
       reply=Array(64).fill(0);reply.splice(0,6,0xa1,0,2,payload.length,q[4],q[5]);reply.splice(6,payload.length,...payload);
@@ -115,6 +117,53 @@ test('receiver and wired modes have distinct routes; unrelated interfaces stay o
   }
 });
 
+test('FIX-06 sensor request matches the unprofiled vendor frame and keeps other advanced reads closed',async()=>{
+  const {encodeCompxRead}=await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
+  assert.deepEqual([...encodeCompxRead({target:2,dialect:'koone-r11',operation:'sensor-model'})],[0,0,2,1,1,0x8f,...Array(58).fill(0)]);
+  assert.throws(()=>encodeCompxRead({target:2,dialect:'koone-r11',operation:'sensor-model',profile:1}),/profile/);
+  assert.throws(()=>encodeCompxRead({target:0,dialect:'koone-r11',operation:'sensor-model'}));
+  for(const operation of ['lod','debounce','hyper-mode','dpi-xy'])assert.throws(()=>encodeCompxRead({target:2,dialect:'koone-r11',operation,profile:1}),/dialect/);
+});
+
+for(const productId of [0x006a,0x006b])for(const sensor of [1,2,0,255])test(`FIX-06 sensor ${sensor} capabilities on ${productId.toString(16)}`,async()=>{
+  const d=new Receiver();d.productId=productId;d.extendedReads=true;d.data.sensor=[sensor];const s=create(d);
+  try {
+    const state=await s.connect(),max=sensor===1?26000:30000;
+    assert.equal(state.telemetry.kooneSensorModel,sensor);assert.equal(state.dpi.max,max);
+    assert.deepEqual(state.liftOffDistance.options,sensor===1?[1,2]:[0.7,1,2]);
+    assert.equal(state.buttonActions.parameters.find(row=>row.actionId==='dpi.lock').fields[0].max,max);
+    assert.deepEqual(d.sends.find(q=>q[5]===0x8f),[0,0,2,1,1,0x8f,...Array(58).fill(0)]);
+    const count=d.sends.length;
+    await assert.rejects(s.setDpi(max+50,{confirm:true}));
+    await assert.rejects(s.setDpiStage(1,max+50,{confirm:true}));
+    await assert.rejects(s.setButtonParameters(4,'dpi.lock',{dpi:max+50},{confirm:true}));
+    if(sensor===1)await assert.rejects(s.setLiftOffDistance(0.7,{confirm:true}));
+    assert.equal(d.sends.length,count);assert.equal(d.opened,true);
+    assert.equal((await s.setDpi(max,{confirm:true})).dpi.current,max);
+    if(sensor===1)assert.equal((await s.setLiftOffDistance(2,{confirm:true})).liftOffDistance.current,2);
+    else assert.equal((await s.setLiftOffDistance(0.7,{confirm:true})).liftOffDistance.current,0.7);
+  }finally{await s.disconnect();}
+});
+
+test('FIX-06 sensor capability changes stop pending DPI and DPI Lock writes before SET',async()=>{
+  for(const action of ['dpi','lock']) {
+    const d=new Receiver();d.productId=0x006a;d.data.sensor=[2];const s=create(d);
+    try {
+      await s.connect();d.data.sensor=[1];
+      await assert.rejects(action==='dpi'?s.setDpi(27000,{confirm:true}):s.setButtonParameters(4,'dpi.lock',{dpi:27000},{confirm:true}),/settings changed/);
+      assert.ok(d.sends.every(q=>q[5]>=128));
+    }finally{await s.disconnect();}
+  }
+});
+
+test('FIX-06 sensor 1 retains existing high DPI as read-only telemetry',async()=>{
+  const d=new Receiver();d.productId=0x006a;d.data.sensor=[1];d.data.table[2]=27000>>8;d.data.table[3]=27000&255;const s=create(d);
+  try {
+    const state=await s.connect();assert.equal(state.telemetry.dpiStages[0].x,27000);assert.equal(state.writeMode,'read-only');
+    assert.equal(state.dpi,undefined);assert.equal(state.telemetry.kooneSensorModel,1);
+  }finally{await s.disconnect();}
+});
+
 test('wired profile 1 replays captured target-2 reads and enables only the verified variant',async()=>{
   const d=new Receiver();d.productId=0x006a;d.data=structuredClone(wiredCapture.baseline);
   const s=registry.createMouseSession(d,{confirmRead:true});
@@ -122,6 +171,8 @@ test('wired profile 1 replays captured target-2 reads and enables only the verif
     assert.equal(id,0);
     const sent=d.sends.at(-1),record=[...wiredCapture.frames,...performanceCapture.frames.filter(f=>['debounce-ms','lift-off-distance'].includes(f.label)),...extendedReadCapture.frames,...buttonCapture.frames].find(f=>f.request.every((byte,index)=>byte===sent[index]));
     if(record)return new DataView(Uint8Array.from(record.responses.at(-1)).buffer);
+    // Synthetic sensor fallback; this request was absent from the hardware capture.
+    if(sent[4]===1&&sent[5]===0x8f){const reply=Array(64).fill(0);reply.splice(0,7,0xa1,0,2,1,1,0x8f,0);return new DataView(Uint8Array.from(reply).buffer);}
     // These three reads were added from SHA-pinned official source after the
     // hardware capture. An unserviced A2 response must hide only the new group.
     if(['2:129','1:138','1:147','0:153','4:129'].includes(`${sent[4]}:${sent[5]}`)){
@@ -219,9 +270,30 @@ test('polling notification is accepted only with an independent successful readb
   await assert.rejects(other.setPollingRate(500,{confirm:true}),/readback did not match/);await other.disconnect();
 });
 
-test('legacy profile 0 and different firmware cannot enable writes',async()=>{
-  for(const [productId,variant] of [[0x006a,'legacy'],[0x006a,'firmware'],[0x006b,'legacy'],[0x006b,'firmware']]){
-    const d=new Receiver();d.productId=productId;if(variant==='legacy'){d.data.profile=[0];d.data.stage=[1,2];}else d.data.firmware[3]=15;
+// Regression: the gate used to require the firmware payload to equal one exact
+// build, so every other firmware — newer ones included — was demoted to
+// read-only across DPI, polling rate and the whole performance block. The
+// official configurator has no firmware gate; capabilities come from the model
+// table. Only the trailing model id may gate writes.
+test('a newer firmware on the same model keeps writes enabled',async()=>{
+  for(const productId of [0x006a,0x006b]){
+    const d=new Receiver();d.productId=productId;d.data.firmware[3]=15;
+    const s=create(d);try{
+      const state=await s.connect();
+      assert.equal(state.telemetry.firmware,'1.7.1.15');
+      assert.equal(state.hardwareVerified,true);
+      assert.equal(state.writeMode,'experimental-device');
+      assert.equal(state.dpi.current,1600);
+      assert.equal(state.activeDpiStage.current,3);
+      assert.equal(state.pollingRate.current,1000);
+      assert.equal((await s.setDpi(1700,{confirm:true})).dpi.current,1700);
+    }finally{await s.disconnect();}
+  }
+});
+
+test('legacy profile 0 and a different model id cannot enable writes',async()=>{
+  for(const [productId,variant] of [[0x006a,'legacy'],[0x006a,'model-id'],[0x006b,'legacy'],[0x006b,'model-id']]){
+    const d=new Receiver();d.productId=productId;if(variant==='legacy'){d.data.profile=[0];d.data.stage=[1,2];}else d.data.firmware[5]=107;
     const s=create(d);try{
       const state=await s.connect();assert.equal(state.writeMode,'read-only');assert.equal(state.dpi,undefined);assert.equal(state.activeDpiStage,undefined);
       if(variant==='legacy')assert.equal(state.telemetry.activeStage,3);
@@ -354,12 +426,12 @@ test('receiver selects stored DPI slots without changing their values using inde
 });
 
 test('receiver stage selection rejects stale stage, profile, table, rate, and firmware before SET',async()=>{
-  for(const fault of ['stage','profile','table','rate','firmware']){
+  for(const fault of ['stage','profile','table','rate','model-id']){
     const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
     try{
       await s.connect();
       if(fault==='table')d.data.table[3]=194;
-      else if(fault==='firmware')d.data.firmware[3]=15;
+      else if(fault==='model-id')d.data.firmware[5]=107;
       else d.data[fault]=fault==='stage'?[1,3]:fault==='profile'?[0]:[1,2];
       await assert.rejects(s.setActiveDpiStage(5,{confirm:true}),/changed/);
       assert.equal(d.sends.filter(q=>q[5]<128).length,0);
@@ -368,7 +440,7 @@ test('receiver stage selection rejects stale stage, profile, table, rate, and fi
 });
 
 test('receiver stage selection needs exact ACK and full independent readback after a single SET',async()=>{
-  for(const fault of ['ignored','table','rate','profile','stage','firmware','ack']){
+  for(const fault of ['ignored','table','rate','profile','stage','model-id','ack']){
     const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
     try{
       await s.connect();
@@ -379,7 +451,7 @@ test('receiver stage selection needs exact ACK and full independent readback aft
           else if(fault==='rate')d.data.rate=[1,2];
           else if(fault==='profile')d.data.profile=[0];
           else if(fault==='stage')d.data.stage=[1,4];
-          else if(fault==='firmware')d.data.firmware[3]=15;
+          else if(fault==='model-id')d.data.firmware[5]=107;
           else reply[7]=4;
         }
         return reply;
@@ -499,15 +571,55 @@ test('out-of-range values in any existing DPI stage cannot unlock whole-table wr
   }
 });
 
-test('performance queries reject wrong page, index, value, size, and status before publishing state',async()=>{
-  for(const fault of ['page','index','value','size','status']){
+test('performance queries reject wrong page, index, size, and status before publishing state',async()=>{
+  for(const fault of ['page','index','size','status']){
     const d=new Receiver();d.productId=0x006a;d.alterReply=(reply,q)=>{
       if(q[5]!==0x88)return reply;
-      if(fault==='page')reply[4]^=1;else if(fault==='index')reply[6]=0;else if(fault==='value')reply[7]=9;else if(fault==='size')reply.pop();else reply[0]=0xa2;
+      if(fault==='page')reply[4]^=1;else if(fault==='index')reply[6]=0;else if(fault==='size')reply.pop();else reply[0]=0xa2;
       return reply;
     };
     const s=create(d);try{await assert.rejects(s.connect(),/performance/);assert.equal(d.sends.filter(q=>q[5]<128).length,0);}finally{await s.disconnect();}
   }
+});
+
+// Valid replies with unfamiliar setting values must not discard the whole device.
+for(const [field,kind,payload,setter,value] of [
+  ['debounce','debounce',[1,9],'setDebounce',4],
+  ['lod','liftOffDistance',[1,3],'setLiftOffDistance',1],
+  ['motionSync','motionSync',[1,2],'setMotionSync',true],
+  ['angleSnap','angleSnapping',[1,2],'setAngleSnapping',true],
+  ['angleTune','angleTuning',[1,31],'setAngleTuning',0],
+  ['angleTune','angleTuning',[1,225],'setAngleTuning',0],
+  ['sleep','sleepTimeout',[1,0,59],'setSleepTimeout',5],
+])test(`FIX-05 wired unknown ${field} ${payload.join(',')} preserves the snapshot and raw value`,async()=>{
+  const d=new Receiver();d.productId=0x006a;d.data[field]=payload;const s=create(d);
+  try {
+    const state=await s.connect();
+    assert.equal(state[kind],undefined);assert.equal(state.dpi.current,1600);assert.equal(state.pollingRate.current,1000);
+    assert.equal(state.writeMode,'experimental-device');assert.equal(d.opened,true);
+    if(kind!=='debounce')assert.equal(state.debounce.current,5);
+    if(kind!=='motionSync')assert.equal(state.motionSync.current,false);
+    if(kind==='sleepTimeout')assert.equal(state.telemetry.sleepTimeoutSeconds,59);
+    assert.deepEqual(state.telemetry.koonePerformanceReads[kind],{status:0xa1,declaredLength:payload.length,payload});
+    assert.ok(state.featureIssues.some(issue=>issue.message.includes(kind)&&issue.message.includes(payload.join(','))));
+    const sends=d.sends.length;await assert.rejects(s[setter](value,{confirm:true}),/unavailable/);
+    assert.equal(d.sends.length,sends);assert.ok(d.sends.every(q=>q[5]>=128));
+    if(kind==='debounce') {
+      const after=await s.setMotionSync(true,{confirm:true});
+      assert.equal(after.motionSync.current,true);assert.equal(after.debounce,undefined);
+      assert.deepEqual(after.telemetry.koonePerformanceReads.debounce.payload,payload);
+      assert.equal(d.sends.filter(q=>q[5]<128).length,1);
+    }
+  }finally{await s.disconnect();}
+});
+
+test('FIX-05 wired changes to an unknown raw value stop unrelated edits before SET',async()=>{
+  const d=new Receiver();d.productId=0x006a;d.data.debounce=[1,9];const s=create(d);
+  try {
+    await s.connect();d.data.debounce=[1,10];
+    await assert.rejects(s.setDpi(1700,{confirm:true}),/settings changed/);
+    assert.ok(d.sends.every(q=>q[5]>=128));
+  }finally{await s.disconnect();}
 });
 
 test('performance write ACK mismatch or unrelated-setting drift stops after one write',async()=>{
@@ -572,8 +684,8 @@ test('angle encoding handles negative values, and unchanged false/zero settings 
   }finally{await s.disconnect();}
 });
 
-test('extended value and length violations cannot publish writable settings',async()=>{
-  for(const [field,payload] of [['motionSync',[1,2]],['angleSnap',[1,2]],['angleTune',[1,31]],['angleTune',[1,225]],['sleep',[1,0,59]],['sleep',[1,1]],['sleep',[0,1,44]]]){
+test('extended length and profile violations cannot publish writable settings',async()=>{
+  for(const [field,payload] of [['sleep',[1,1]],['sleep',[0,1,44]]]){
     const d=new Receiver();d.productId=0x006a;d.data[field]=payload;const s=create(d);try{
       await assert.rejects(s.connect(),/performance/);assert.equal(d.sends.filter(q=>q[5]<128).length,0);
     }finally{await s.disconnect();}
@@ -915,10 +1027,10 @@ test('keyboard setter captures caller data, exposes decoded binding, preserves u
   }finally{await s.disconnect();}
 });
 
-test('named and keyboard actions retain wired firmware profile identity scope and reject invalid writes without I/O',async()=>{
-  for(const variant of ['wired','receiver','firmware','profile']){
+test('named and keyboard actions retain wired model and profile identity scope and reject invalid writes without I/O',async()=>{
+  for(const variant of ['wired','receiver','model-id','profile']){
     const d=new Receiver();if(variant!=='receiver')d.productId=0x006a;
-    if(variant==='firmware')d.data.firmware[3]=15;
+    if(variant==='model-id')d.data.firmware[5]=107;
     if(variant==='profile'){d.data.profile=[0];d.data.stage=[1,2];}
     const s=create(d);try{
       const state=await s.connect(),sends=d.sends.length;
@@ -970,7 +1082,7 @@ test('named actions preserve the final left click and can repair a layout that l
 });
 
 test('named button writes reject stale preflight, ACK mismatch, ignored SET, and full raw readback drift',async()=>{
-  for(const fault of ['stale','ack','ignored','target-parameter','other-unknown','performance','firmware']){
+  for(const fault of ['stale','ack','ignored','target-parameter','other-unknown','performance','model-id']){
     const d=new Receiver();d.productId=0x006a;d.data=structuredClone(buttonCapture.baseline);const s=create(d);
     try{
       await s.connect();
@@ -982,7 +1094,7 @@ test('named button writes reject stale preflight, ACK mismatch, ignored SET, and
           if(fault==='target-parameter')d.data.buttons[4][9]=99;
           if(fault==='other-unknown')d.data.buttons[5]=[1,5,0,9,2,255,3,...Array(8).fill(0)];
           if(fault==='performance')d.data.debounce=[1,6];
-          if(fault==='firmware')d.data.firmware[3]=15;
+          if(fault==='model-id')d.data.firmware[5]=107;
         }return reply;
       };
       await assert.rejects(s.setButtonAction(4,'mouse.double-click',{confirm:true}),fault==='stale'?/settings changed/:fault==='ack'?/write response/:/readback/);
@@ -1023,10 +1135,10 @@ test('KO-ONE DPI Lock captures the complete draft, applies independently, preser
     await s.setButtonAction(4,'mouse.back',{confirm:true});assert.equal((await s.read()).buttonActions.buttons.find(r=>r.id===4).current,'mouse.back');
   }finally{await s.disconnect();}
 });
-test('KO-ONE DPI Lock stays wired and firmware/profile gated, preserves left click and rejects opaque rows',async()=>{
-  await Promise.all(['receiver','firmware','profile','opaque','asymmetric','left','invalid'].map(async fault=>{
+test('KO-ONE DPI Lock stays wired and model/profile gated, preserves left click and rejects opaque rows',async()=>{
+  await Promise.all(['receiver','model-id','profile','opaque','asymmetric','left','invalid'].map(async fault=>{
     const d=new Receiver();d.productId=fault==='receiver'?0x006b:0x006a;
-    if(fault==='firmware')d.data.firmware[3]=15;
+    if(fault==='model-id')d.data.firmware[5]=107;
     if(fault==='profile'){d.data.profile=[0];d.data.stage=[1,2];}
     if(fault==='opaque'||fault==='asymmetric'){d.data.buttons=structuredClone(buttonCapture.baseline.buttons);d.data.buttons[4]=fault==='opaque'?[1,4,0,254,2,8,9,...Array(8).fill(0)]:[1,4,0,7,5,5,3,32,6,64,...Array(5).fill(0)];}
     const s=create(d);try{
@@ -1257,4 +1369,55 @@ test('KO-ONE macro disconnect stops after allocation and ignored deletion fails 
       assert.equal(d.opened,false);
     }finally{await s.disconnect();}
   }
+});
+
+// Integration regression. PRs #2, #6 and #7 were built in parallel on the same
+// base and each carried tests for its own scenario only. Merging them required
+// resolving two reverts by hand in this file's session: #7 had restored the exact
+// firmware pin that #2 removed, and #7's wired branch had restored the throwing
+// reads that #6 replaced. Either revert passes every single-axis test above.
+// This case puts all three conditions on one device at once. Each resolution was
+// individually reverted against it and each revert turned it red:
+//   #2  swap KOONE_MODEL_ID.every(...) back for the exact-build comparison
+//   #7  replace the sensor-derived dpiMax/lodOptions with the 30000 defaults
+//   #6  make readSetting reject an out-of-range payload instead of returning it
+// Note for #6 the mechanism is the value path, not the status path: an unknown
+// setting still answers 0xa1, so making `raw.status!==0xa1` throw proves nothing.
+test('integration: newer firmware, sensor 1 and an unknown wired setting hold together',async()=>{
+  const d=new Receiver();
+  d.productId=0x006a;                 // wired transport
+  d.data.firmware[3]=15;              // 1.7.1.15, not the build the old gate pinned
+  d.data.sensor=[1];                  // 26000 ceiling, LOD 1/2
+  d.data.debounce=[1,9];              // out of range, only this control may degrade
+  const s=create(d);
+  try {
+    const state=await s.connect();
+
+    // PR #2: a firmware that is not the pinned build still reaches the write path.
+    assert.equal(state.telemetry.firmware,'1.7.1.15');
+    assert.equal(state.writeMode,'experimental-device');
+    assert.equal(state.hardwareVerified,true);
+
+    // PR #7: the ceiling and lift-off options come from the sensor reply, not defaults.
+    assert.equal(state.telemetry.kooneSensorModel,1);
+    assert.equal(state.dpi.max,26000);
+    assert.deepEqual(state.liftOffDistance.options,[1,2]);
+
+    // PR #6: the unknown value hides its own control and nothing else, and the
+    // raw bytes survive for the report rather than ending the whole read.
+    assert.equal(state.debounce,undefined);
+    assert.deepEqual(state.telemetry.koonePerformanceReads.debounce,{status:0xa1,declaredLength:2,payload:[1,9]});
+    assert.ok(state.featureIssues.some(issue=>issue.message.includes('debounce')&&issue.message.includes('1,9')));
+    assert.equal(state.motionSync.current,false);
+    assert.equal(state.dpi.current,1600);
+    assert.equal(state.pollingRate.current,1000);
+
+    // All three at once: a write inside the sensor ceiling still lands, one above
+    // it is refused, and the degraded control stays unavailable throughout.
+    assert.equal((await s.setDpi(26000,{confirm:true})).dpi.current,26000);
+    const sends=d.sends.length;
+    await assert.rejects(s.setDpi(26050,{confirm:true}));
+    await assert.rejects(s.setDebounce(4,{confirm:true}),/unavailable/);
+    assert.equal(d.sends.length,sends);
+  } finally { await s.disconnect(); }
 });

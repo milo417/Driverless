@@ -5,9 +5,10 @@
   "sources": {
     "atk": {
       "file": "atk.js",
-      "sha256": "41835541a8a1ea564aedb71268746304c70aefb40cfd9eb40826f56b4230a7a4",
-      "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js",
-      "bytes": 16366976
+      "sha256": "9e597801d933b5956c58f044a3743caa9ecd975a93806cf8dd798be0da4a7ac3",
+      "url": "https://bpcdn.atkgear.com/hub-v3/production/3.2.25/static/index-M8vylvoC.js",
+      "appVersion": "3.2.25",
+      "bytes": 16377947
     },
     "vgn": {
       "file": "vgn.js",
@@ -809,6 +810,33 @@
       "cid": 2,
       "mid": 132,
       "evidenceId": "atk-filter-373b-131a-2,132"
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4671,
+      "model": "VXE R2 PLUS",
+      "sensor": "PAW3395",
+      "cid": 2,
+      "mid": 101,
+      "evidenceId": "atk-filter-373b-123f-2,101"
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4672,
+      "model": "VXE R2 PRO MAX",
+      "sensor": "PAW3395",
+      "cid": 2,
+      "mid": 114,
+      "evidenceId": "atk-filter-373b-1240-2,114"
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4580,
+      "model": "ATK F1 Ultimate 2.0",
+      "sensor": "PAW3950Ultra",
+      "cid": 1,
+      "mid": 8,
+      "evidenceId": "atk-filter-373b-11e4-1,8"
     }
   ],
   "receivers": [
@@ -1123,1005 +1151,935 @@
   ],
   "anchors": [
     {
-      "id": "atk-pqt",
-      "brand": "atk",
-      "byteStart": 11863282,
-      "byteEnd": 11863538,
-      "sha256": "fc4df74fa4ffe79ace1ef40fc2ccfeb561df448049230ceab5eeb0c312455757"
-    },
-    {
-      "id": "atk-Lqt",
-      "brand": "atk",
-      "byteStart": 11868241,
-      "byteEnd": 11869869,
-      "sha256": "c9bc582def6d50ed1568eb1441547334b4b202391b6ed692d9c25edb3fdb502d"
-    },
-    {
-      "id": "atk-A3t",
-      "brand": "atk",
-      "byteStart": 12182237,
-      "byteEnd": 12183338,
-      "sha256": "34c1e6589f6a997b23a13d61709a78e45c0e7cbe0d0a25eed1c8439a0b10ab70"
-    },
-    {
-      "id": "atk-Y3t",
-      "brand": "atk",
-      "byteStart": 12200926,
-      "byteEnd": 12201414,
-      "sha256": "558082cdbdd5953784748679190df2861ba95ae9dee72ce5dd005df8504194f2"
-    },
-    {
-      "id": "atk-e5t",
-      "brand": "atk",
-      "byteStart": 12204755,
-      "byteEnd": 12205330,
-      "sha256": "51e51ddd1db5a23bba5b9f3ef1dc78ce5558f944d3fb530e1be89c1f3806670c"
-    },
-    {
-      "id": "atk-t5t",
-      "brand": "atk",
-      "byteStart": 12205330,
-      "byteEnd": 12207192,
-      "sha256": "877db7ed8fcce5f7f91c3aef606d5b8e55faa76e7a1462cee3453c722e20bd51"
-    },
-    {
-      "id": "atk-r5t",
-      "brand": "atk",
-      "byteStart": 12208790,
-      "byteEnd": 12209454,
-      "sha256": "afa829cb8e25b12734812a6ed96ce46ada10be14941c97d7ced3bb97ba95db95"
-    },
-    {
-      "id": "atk-D5t",
-      "brand": "atk",
-      "byteStart": 12229799,
-      "byteEnd": 12230120,
-      "sha256": "b567073e479bc4201c0aff8f2236f61daf0b948fcf33525b7cbedadfe024e190"
-    },
-    {
-      "id": "atk-I5t",
-      "brand": "atk",
-      "byteStart": 12233721,
-      "byteEnd": 12234904,
-      "sha256": "f7b735865e6abc288cec40fe559da8f18d1a91ef7c2fd0c0a49db44b9ce3414a"
-    },
-    {
-      "id": "atk-R5t",
-      "brand": "atk",
-      "byteStart": 12246962,
-      "byteEnd": 12247012,
-      "sha256": "0981c30ec5feeff19ab69fc1a3820f839b8651f4bcd12cb3d4db740a42bdc95b"
-    },
-    {
-      "id": "atk-G5t",
-      "brand": "atk",
-      "byteStart": 12247372,
-      "byteEnd": 12248304,
-      "sha256": "cd9619debe327b2dc121da866f8674514c92960729809fc4ac573ccf4f9e8048"
-    },
-    {
-      "id": "atk-V5t",
-      "brand": "atk",
-      "byteStart": 12248304,
-      "byteEnd": 12249419,
-      "sha256": "1f119556612568f788cbae79d3a74e68ebcef272e728230ca34f18999ec23638"
-    },
-    {
-      "id": "atk-q5t",
-      "brand": "atk",
-      "byteStart": 12250222,
-      "byteEnd": 12273965,
-      "sha256": "dfe6ad105fe65af823a111edb152e47612668634825c91dea541497b0e3cc383"
-    },
-    {
       "id": "atk-filter-3554-f502-2,1",
       "brand": "atk",
-      "byteStart": 12281042,
-      "byteEnd": 12281291,
-      "sha256": "66f6c900c75d1547afa425373fbabc53108b74ba0d9c56a7f92d0c01f9c355b7"
+      "byteStart": 12201802,
+      "byteEnd": 12202051,
+      "sha256": "3fdf5075a5ef532a80ba397943204a3ddab2c40da88111ac33d599e95d940ff7"
     },
     {
       "id": "atk-filter-3554-f502-2,2",
       "brand": "atk",
-      "byteStart": 12281292,
-      "byteEnd": 12281541,
-      "sha256": "5c288719cb2b734d401999639ce51ebabe03d6264831eb45b902d900f0a06542"
+      "byteStart": 12202052,
+      "byteEnd": 12202301,
+      "sha256": "1a1f11272f8557d423a1f896aab68fb22a2718c6f4143f294c50684cdef9a02c"
     },
     {
       "id": "atk-filter-3554-f502-2,104",
       "brand": "atk",
-      "byteStart": 12281542,
-      "byteEnd": 12281725,
-      "sha256": "eb67a9e8dd401bf461c5322dbcd8efc3f88c45bc61ed0bc7d5f7df33053171bf"
+      "byteStart": 12202302,
+      "byteEnd": 12202485,
+      "sha256": "844132582dd3dd29b3ea37096d38342eb779367a6028268bc27af11f0f3de2eb"
     },
     {
       "id": "atk-filter-3554-f506-2,3",
       "brand": "atk",
-      "byteStart": 12281726,
-      "byteEnd": 12281983,
-      "sha256": "0b8b1ddfa41b43bc756b996f6618d153bd3017c3d1efa18a9f08eea2d917f8e4"
+      "byteStart": 12202486,
+      "byteEnd": 12202743,
+      "sha256": "1696a1cd9e0b373eada6507163794ad65e936fb842292d7402a0dcb8a6b0b6ac"
     },
     {
       "id": "atk-filter-3554-f506-2,4",
       "brand": "atk",
-      "byteStart": 12281984,
-      "byteEnd": 12282241,
-      "sha256": "3bdf09fc629b2f4b39165b91246e0986128e537c133c7daeb075acac6c53b04e"
+      "byteStart": 12202744,
+      "byteEnd": 12203001,
+      "sha256": "2c621033a8c3d34393c717b637446333d43b637e9b4a84fa59efd619380d5bbf"
     },
     {
       "id": "atk-filter-3554-f506-2,105",
       "brand": "atk",
-      "byteStart": 12282242,
-      "byteEnd": 12282433,
-      "sha256": "3cbc240ca8225a075c9299d8bf7a28085f23424e1e1ff98f5029e451ed637576"
+      "byteStart": 12203002,
+      "byteEnd": 12203193,
+      "sha256": "f48074d325cf372a8788a6d4abb6772d37e0d2dd8dfb1335fd81777712f59ff9"
     },
     {
       "id": "atk-filter-3554-f506-2,5",
       "brand": "atk",
-      "byteStart": 12282434,
-      "byteEnd": 12282617,
-      "sha256": "181b8687e18db5d1160b81cde5a10adf61388879fa4121a08e50a11d06533299"
+      "byteStart": 12203194,
+      "byteEnd": 12203377,
+      "sha256": "bc52e2b00ae7ed6227821c0141ff817845a8f1e37d58b2e01c01c5ede1faf34b"
     },
     {
       "id": "atk-filter-3554-f506-2,6",
       "brand": "atk",
-      "byteStart": 12282618,
-      "byteEnd": 12282801,
-      "sha256": "687f414aaef4d4c5034266b77705c18d5ce88250405f743dfd4a0d6090e7cbe1"
+      "byteStart": 12203378,
+      "byteEnd": 12203561,
+      "sha256": "0b3db76602654d9b03dc330fb2500582f4223cd7d1a677bc363e85de881ead13"
     },
     {
       "id": "atk-filter-3554-f506-2,33",
       "brand": "atk",
-      "byteStart": 12282802,
-      "byteEnd": 12282986,
-      "sha256": "afb5b599280f904ae99001b87fa909a027026ecc34e32151510abc08d1b5b492"
+      "byteStart": 12203562,
+      "byteEnd": 12203746,
+      "sha256": "aa577f5a4b55c1a9562a9fad0da16a653e6c1494117258fa741753ec3da1a77c"
     },
     {
       "id": "atk-filter-3554-f506-2,106",
       "brand": "atk",
-      "byteStart": 12282987,
-      "byteEnd": 12283172,
-      "sha256": "e746d248df000143b9c14df717cb8bd8bc9a77209fb452e5916405346bcfe558"
+      "byteStart": 12203747,
+      "byteEnd": 12203932,
+      "sha256": "17ff32fd926c6d08e4ceba3ac8b1f07003ca4f5e68517019743163d2ac089c62"
     },
     {
       "id": "atk-filter-3554-f506-2,48",
       "brand": "atk",
-      "byteStart": 12283173,
-      "byteEnd": 12283375,
-      "sha256": "226cc3674de5c96cc4ea10a6b0acd7284592d79feec89638fa9a48e72600a9ec"
+      "byteStart": 12203933,
+      "byteEnd": 12204135,
+      "sha256": "749119815ee02f0d07bcb14dc811dce8921d9cc6cf4c4fbc370e38271349587b"
     },
     {
       "id": "atk-filter-3554-f506-2,52",
       "brand": "atk",
-      "byteStart": 12283376,
-      "byteEnd": 12283576,
-      "sha256": "fe87ddfdf0ac0907d8114a3ead67f7bff55104dfc26b588d6c468cadd27a1c0b"
+      "byteStart": 12204136,
+      "byteEnd": 12204336,
+      "sha256": "7c497e132842cb2958808443e2c0f83ec1ce282ef8ac60672826ecc94d5b5497"
     },
     {
       "id": "atk-filter-3554-f50a-2,19",
       "brand": "atk",
-      "byteStart": 12283577,
-      "byteEnd": 12283822,
-      "sha256": "7481b6e63d1ae376fa7e146f1e06fbe618c5c2baea61b4801f348d1d9bc3874b"
+      "byteStart": 12204337,
+      "byteEnd": 12204582,
+      "sha256": "96379ad5b979cd70b19e664f5653240b78da109e5c34f88c63fc0096d1465801"
     },
     {
       "id": "atk-filter-3554-f50a-2,20",
       "brand": "atk",
-      "byteStart": 12283823,
-      "byteEnd": 12284078,
-      "sha256": "ac8bd014c456b7c23a4cf2d34642a9858a1b8d1af5e5638fa3c404b8ebc7ad47"
+      "byteStart": 12204583,
+      "byteEnd": 12204838,
+      "sha256": "be24eb15c03032901a615e2a4dcfc39485559dc4c71d14417376d463343f8296"
     },
     {
       "id": "atk-filter-373b-103f-2,49",
       "brand": "atk",
-      "byteStart": 12285939,
-      "byteEnd": 12286102,
-      "sha256": "dc43a61c0bb1a032492abc11c0c4ec12f540cd1846f86bcf19623b9f95607a25"
+      "byteStart": 12206699,
+      "byteEnd": 12206862,
+      "sha256": "72ac82087d8fba6bf8845e97ea6c4319fd54e49bbab619283304cc60b19ca64e"
     },
     {
       "id": "atk-filter-373b-104b-2,54",
       "brand": "atk",
-      "byteStart": 12286103,
-      "byteEnd": 12286268,
-      "sha256": "d21ac1a51369b8ac8ed3cd2c73d537395dd6c6589ed344a70e561864e29ccf3c"
+      "byteStart": 12206863,
+      "byteEnd": 12207028,
+      "sha256": "1de7cec75b5df46e9b2a310a3ed495a3c647217e84e4cb156410eaba287799a2"
     },
     {
       "id": "atk-filter-373b-113e-2,89",
       "brand": "atk",
-      "byteStart": 12286269,
-      "byteEnd": 12286439,
-      "sha256": "f5c2eda023606658d3c02772a061630fcc5cbac80bb0fd7d86443e30cb92edda"
+      "byteStart": 12207029,
+      "byteEnd": 12207199,
+      "sha256": "6b18713f7b6ac0668d7bbb035ca4f0b79b00afc0d7e9d9ae2348dad03ed85116"
     },
     {
       "id": "atk-filter-373b-1106-2,76",
       "brand": "atk",
-      "byteStart": 12286440,
-      "byteEnd": 12286610,
-      "sha256": "a844955feb0316715062427d98fe7a9c468edf365941297b26f2b874e2bf6333"
+      "byteStart": 12207200,
+      "byteEnd": 12207370,
+      "sha256": "e6a916fb355f6b1eb6679e3593179f4ba550cb6191d01fe45068a080549c2890"
     },
     {
       "id": "atk-filter-373b-1115-2,83",
       "brand": "atk",
-      "byteStart": 12286611,
-      "byteEnd": 12286869,
-      "sha256": "86a4e232bd32cd19a06c0ed3230449efa2113aa24f44915f28949e75d036f1ab"
+      "byteStart": 12207371,
+      "byteEnd": 12207629,
+      "sha256": "444fd2e108cfa261413838d5e095b890545fb4b28f9a2f8d72552d7c46a5592b"
     },
     {
       "id": "atk-filter-373b-110d-2,78",
       "brand": "atk",
-      "byteStart": 12286870,
-      "byteEnd": 12287038,
-      "sha256": "f9d535e390f082f553fdc272376354eca32028c40b2ec4a90f572c9f976f99e1"
+      "byteStart": 12207630,
+      "byteEnd": 12207798,
+      "sha256": "e23633a70bc1aea4f44b8126ef5f5d16f7612e9a61df399ca3eef50f079aaec3"
     },
     {
       "id": "atk-filter-373b-115b-2,96",
       "brand": "atk",
-      "byteStart": 12287039,
-      "byteEnd": 12287212,
-      "sha256": "33da473cddadde13284824296364f95a5c4ba3bcbd6e4738f31932ce9a457718"
+      "byteStart": 12207799,
+      "byteEnd": 12207972,
+      "sha256": "d226b0c8530c0dd442a15c4eb87db9aebbfacc6d854578d7088826a0b7d9313b"
     },
     {
       "id": "atk-filter-373b-114a-2,93",
       "brand": "atk",
-      "byteStart": 12287213,
-      "byteEnd": 12287390,
-      "sha256": "91b90384f537eca4c02ab946c5fa74d8914bfe0066c2ce13320339551bf0cf90"
+      "byteStart": 12207973,
+      "byteEnd": 12208150,
+      "sha256": "ab7fca7c934d3200e6f84d47d6a286399905bf5bdd80ad7d43c842a3787fdef2"
     },
     {
       "id": "atk-filter-373b-1117-2,85",
       "brand": "atk",
-      "byteStart": 12292261,
-      "byteEnd": 12292507,
-      "sha256": "772eabfaf58dbb68bc182a665476454782ce91625ec3c33a2f9dd6c8c80f661a"
+      "byteStart": 12213021,
+      "byteEnd": 12213267,
+      "sha256": "bca0c6f230701571f001a89ca5258f382abb738badb4d0eb1ed4d7689237498d"
     },
     {
       "id": "atk-filter-373b-1158-2,100",
       "brand": "atk",
-      "byteStart": 12292508,
-      "byteEnd": 12292670,
-      "sha256": "f6128c071003db81c1b0e9c16404353354d94b79fc8df40150d116b83e531561"
+      "byteStart": 12213268,
+      "byteEnd": 12213430,
+      "sha256": "3dcd655be6e253970ee484abd4fa107f6201b413a970d9a63d7155df415169b0"
     },
     {
       "id": "atk-filter-373b-11ab-2,110",
       "brand": "atk",
-      "byteStart": 12292671,
-      "byteEnd": 12292905,
-      "sha256": "9b47ef9db2fbee6ed34d8bf66e0acc7beaa3d4062617c6000f4dd39d6df68c39"
+      "byteStart": 12213431,
+      "byteEnd": 12213665,
+      "sha256": "dad7480bd85fa4738a12b9f98003ef5a0d7989c0101db8db546285d4f48896f2"
     },
     {
       "id": "atk-filter-373b-11dd-1,6",
       "brand": "atk",
-      "byteStart": 12292906,
-      "byteEnd": 12293119,
-      "sha256": "2f08a5df1505af5fd85ac7b64cf628db99aa968f318f9877cb3c99392bba69e9"
+      "byteStart": 12213666,
+      "byteEnd": 12213879,
+      "sha256": "4a72eae122b4600381d676e571efe543975ff2ef479f5814cbd504624287966c"
     },
     {
       "id": "atk-filter-373b-11f2-1,15",
       "brand": "atk",
-      "byteStart": 12293120,
-      "byteEnd": 12293343,
-      "sha256": "0355277de29dcb6af277b0c6ed43bde651124f8761e1c4c465f1470b0ad85a27"
+      "byteStart": 12213880,
+      "byteEnd": 12214103,
+      "sha256": "6931a4570a2ee2e34a80c140941fb486ed7fa1d258cbe2017e40bd34693c2489"
     },
     {
       "id": "atk-filter-373b-11ed-1,12",
       "brand": "atk",
-      "byteStart": 12293344,
-      "byteEnd": 12293542,
-      "sha256": "5d9379b89c295b4c2a0b7d1b8ae3126e8e8b4862c4a95f400947fc2915225d70"
+      "byteStart": 12214104,
+      "byteEnd": 12214302,
+      "sha256": "a91516730e9ab55352048309afff3a3207acd54a79f5b88571a7fa7562201682"
     },
     {
       "id": "atk-filter-373b-11ec-1,11",
       "brand": "atk",
-      "byteStart": 12293543,
-      "byteEnd": 12293747,
-      "sha256": "0d91ae524a72da0b1bec590fbd78f4a6daf01b3d5a52e9e95b0995efba721712"
+      "byteStart": 12214303,
+      "byteEnd": 12214507,
+      "sha256": "4136acf3e7710957a46f6f4f0b4f4ebe7e45c113e4475fa035979ff2fe541293"
     },
     {
       "id": "atk-filter-373b-11f7-1,18",
       "brand": "atk",
-      "byteStart": 12293748,
-      "byteEnd": 12293934,
-      "sha256": "8e4abc754503c0cbe3dbf68685f3f3cd0db3a0c9340648bd37a2c150153bedb3"
+      "byteStart": 12214508,
+      "byteEnd": 12214694,
+      "sha256": "f2cf12260e802149e98864352df3c3f826ec973186aa180e62c9787482281fc0"
     },
     {
       "id": "atk-filter-373b-1014-2,36",
       "brand": "atk",
-      "byteStart": 12294202,
-      "byteEnd": 12294349,
-      "sha256": "6187793657fc4e0561067dd1466b4a97bef7a234b7acb6e54e9daedd78dbbc53"
+      "byteStart": 12214962,
+      "byteEnd": 12215109,
+      "sha256": "af5bee2be37fd8a4b555b26e8b9dd5b246eb506e2367b4efe4182438b2541724"
     },
     {
       "id": "atk-filter-373b-1015-2,37",
       "brand": "atk",
-      "byteStart": 12294350,
-      "byteEnd": 12294501,
-      "sha256": "9862bce245629a72ac99ef53cc4db2a38d8e7d03723ab5496c558f25f38cd49c"
+      "byteStart": 12215110,
+      "byteEnd": 12215261,
+      "sha256": "8801f5a0ffe5ca0d5a30ce967343c905032e8ad5f074fd0e454c1d4ccf166b5d"
     },
     {
       "id": "atk-filter-373b-1016-2,38",
       "brand": "atk",
-      "byteStart": 12294502,
-      "byteEnd": 12294654,
-      "sha256": "4d47bfad70098c8a22b45ee59bba060f77bf5b8f6bfedc864bd09ed734ec107a"
+      "byteStart": 12215262,
+      "byteEnd": 12215414,
+      "sha256": "f8c58bd9f6519da8735b83ebfd168234edff1f6df9c6d0cdaa4b7ddf47f7aba2"
     },
     {
       "id": "atk-filter-373b-1017-2,39",
       "brand": "atk",
-      "byteStart": 12294655,
-      "byteEnd": 12294811,
-      "sha256": "0754bdffef83e68cfe1b64e9bcc070a6850247ee394f2901ad762cc472b0c718"
+      "byteStart": 12215415,
+      "byteEnd": 12215571,
+      "sha256": "d5285a895cf3e7f5ccfa9ddf65ecde81c70b85b0034f4751cf6d90b6c87c9d71"
     },
     {
       "id": "atk-filter-373b-1018-2,40",
       "brand": "atk",
-      "byteStart": 12294812,
-      "byteEnd": 12294959,
-      "sha256": "cb66a09dc5d3d454fdd88a498b741ef270a05e09b321ca383aafa6b8f7c9b7d2"
+      "byteStart": 12215572,
+      "byteEnd": 12215719,
+      "sha256": "92007f81e6b0cdab142fe9a481c8b13ec5b45440087294b1490a3d69a8263bef"
     },
     {
       "id": "atk-filter-373b-1019-2,41",
       "brand": "atk",
-      "byteStart": 12294960,
-      "byteEnd": 12295111,
-      "sha256": "2a5494c803399376e396ff162e1e974d011accaf873e8a34f0e3b1c48c94f03d"
+      "byteStart": 12215720,
+      "byteEnd": 12215871,
+      "sha256": "3eade7bd273becbd9846f35856bd696012d3b271b288ad6743698cfd196c3e6e"
     },
     {
       "id": "atk-filter-373b-1086-2,64",
       "brand": "atk",
-      "byteStart": 12295112,
-      "byteEnd": 12295399,
-      "sha256": "049d14288ba22be7afa9ab3b9c3de9a9d071c173ea7fa58ef0b256b38b590ab5"
+      "byteStart": 12215872,
+      "byteEnd": 12216159,
+      "sha256": "d68ba7824893756b3a397d36704d830837c0f938a2b76929e9f4e087b42dcc36"
     },
     {
       "id": "atk-filter-373b-10ac-2,66",
       "brand": "atk",
-      "byteStart": 12295400,
-      "byteEnd": 12295549,
-      "sha256": "3b670c4b00f3eba4bb480d51fbf12f10ada4037b30e3310675ec7d1cbb54327f"
+      "byteStart": 12216160,
+      "byteEnd": 12216309,
+      "sha256": "0fed90ef54d72e952d8ccba2e009658f7337851a7dc01fb3ca377bc35c37bc59"
     },
     {
       "id": "atk-filter-373b-10fd-2,108",
       "brand": "atk",
-      "byteStart": 12295550,
-      "byteEnd": 12295792,
-      "sha256": "5119a81102e213578c659a7fe57c7dd44d48b87c98c91029b09e05fe10e094ca"
+      "byteStart": 12216310,
+      "byteEnd": 12216552,
+      "sha256": "f26cec99bec84d1800fb2bdd69bd70bd14b2955565d2eed34d03eeb1eaacb933"
     },
     {
       "id": "atk-filter-373b-103e-2,47",
       "brand": "atk",
-      "byteStart": 12295793,
-      "byteEnd": 12295962,
-      "sha256": "7cf3f582a6283bcd8d8ca7814ee2a105fbd78e31000ed6ebbfd6b7a1242d45c1"
+      "byteStart": 12216553,
+      "byteEnd": 12216722,
+      "sha256": "6534acfb79aafe3650545b961bdebff119c79ed14ee7508cb6b370b70f42f46b"
     },
     {
       "id": "atk-filter-373b-104c-2,55",
       "brand": "atk",
-      "byteStart": 12295963,
-      "byteEnd": 12296133,
-      "sha256": "7bf66a70f32a87b0aa1844df57887b829e2e8fc3ea840f9d3d26a06c76dca1a6"
+      "byteStart": 12216723,
+      "byteEnd": 12216893,
+      "sha256": "bfd1c83751c0e654e094a4f0aa6ad0337dd6174fb6a394e3d0bf9f582bdbdd06"
     },
     {
       "id": "atk-filter-373b-12ff-1,87",
       "brand": "atk",
-      "byteStart": 12296134,
-      "byteEnd": 12296335,
-      "sha256": "5708bcfcb6821b0e0bc72a0ed9e716cdf0b8fb32869e646f4d712ef56af59910"
+      "byteStart": 12216894,
+      "byteEnd": 12217095,
+      "sha256": "3ddfc2d6c5d701ee568a4aa8e28a0a8c8e76327d46c0efbbef8ae4a06aa9354c"
     },
     {
       "id": "atk-filter-373b-102e-2,42",
       "brand": "atk",
-      "byteStart": 12296424,
-      "byteEnd": 12296611,
-      "sha256": "4999e8c3134cc68b0ab03a4bf1449b11b62072f814af55f1ffc362e86fb4d0b5"
+      "byteStart": 12217184,
+      "byteEnd": 12217371,
+      "sha256": "532b7249d5727a2cdd8295c5d085f2cc0717fcd519eb577871be9ece39927b43"
     },
     {
       "id": "atk-filter-373b-102f-2,43",
       "brand": "atk",
-      "byteStart": 12296612,
-      "byteEnd": 12296771,
-      "sha256": "a034e744577448ae22225ee110d6bbbed985041ae1ead49383384213b96d14b4"
+      "byteStart": 12217372,
+      "byteEnd": 12217531,
+      "sha256": "ae18326c73a3b474b0e6c5acaa73d56b52dbbfa26a130fa7870a2b72018d1e2f"
     },
     {
       "id": "atk-filter-373b-1030-2,44",
       "brand": "atk",
-      "byteStart": 12296772,
-      "byteEnd": 12296932,
-      "sha256": "5705dff0fe1ad6f973dcb356d3de2e6acaefbeaa0afacf6cef07e3a3baa6d618"
+      "byteStart": 12217532,
+      "byteEnd": 12217692,
+      "sha256": "5030841df65b05bb6a57d255f9c8e8574ac108b484c9dd0609139c4ed49ff125"
     },
     {
       "id": "atk-filter-373b-103c-2,45",
       "brand": "atk",
-      "byteStart": 12296933,
-      "byteEnd": 12297117,
-      "sha256": "62e033f52a25d9c941b8a7f8ee031294e4acf13cf8bce642e8fcb92bbe907bd4"
+      "byteStart": 12217693,
+      "byteEnd": 12217877,
+      "sha256": "4113b922c3c6adc3e32dffa419c4af195831d588c69897fd44f24da51a1adc91"
     },
     {
       "id": "atk-filter-373b-103d-2,46",
       "brand": "atk",
-      "byteStart": 12297118,
-      "byteEnd": 12297463,
-      "sha256": "f519ad4130716089c883c2d4373de70af76fe17faaa8e6ee7edad2d851162699"
+      "byteStart": 12217878,
+      "byteEnd": 12218223,
+      "sha256": "c2d40a268288b4ce78f4398d7bfa21857d60efaabb0db1a678e9a2075f4bab32"
     },
     {
       "id": "atk-filter-373b-1045-2,50",
       "brand": "atk",
-      "byteStart": 12297464,
-      "byteEnd": 12297650,
-      "sha256": "196d27b3bf94296344dc2c8d8c9e90ccce544b85ecb9d172e5f178b69555ef56"
+      "byteStart": 12218224,
+      "byteEnd": 12218410,
+      "sha256": "4ff65fe59ff6e8044da25b9733ee2ed904e6f9579e8cb440b5b739907242dad7"
     },
     {
       "id": "atk-filter-373b-104a-2,53",
       "brand": "atk",
-      "byteStart": 12297651,
-      "byteEnd": 12297879,
-      "sha256": "0d1215d2b4a8fbf208dd1ab443bf2d95028459df3fceaad0236ad19093c2ba10"
+      "byteStart": 12218411,
+      "byteEnd": 12218639,
+      "sha256": "f06714df7426cddc0a61a343aa1018327f6f1e1a46f108fb92572637cdfb4553"
     },
     {
       "id": "atk-filter-373b-105b-2,56",
       "brand": "atk",
-      "byteStart": 12297880,
-      "byteEnd": 12298111,
-      "sha256": "3f6df4119e1571471a909ab1c8de83c1a7a136b63c01b5c5a1abbecaacd24d17"
+      "byteStart": 12218640,
+      "byteEnd": 12218871,
+      "sha256": "8bc464afe0b3c43cb9de181733a3894a76f17a50dd99c56d093e96570f655389"
     },
     {
       "id": "atk-filter-373b-1087-2,65",
       "brand": "atk",
-      "byteStart": 12298112,
-      "byteEnd": 12298269,
-      "sha256": "94c83c8da979e0201929cf8a862f95767fd0546ef5dd67d0f46aa374ee185459"
+      "byteStart": 12218872,
+      "byteEnd": 12219029,
+      "sha256": "76256853d933a535b787079801898207f9ab8a9e8a2fadf508a82ae034c1c62b"
     },
     {
       "id": "atk-filter-373b-10e9-2,70",
       "brand": "atk",
-      "byteStart": 12298270,
-      "byteEnd": 12298431,
-      "sha256": "4b830b26ac755b487d3ae5b762f5bbd72cac7cd6557b2fea3613a50af51d26ea"
+      "byteStart": 12219030,
+      "byteEnd": 12219191,
+      "sha256": "e0c445dd2fffa7331b3081bdfe381a398098eba799b1bf977563f46418a01da3"
     },
     {
       "id": "atk-filter-373b-1119-2,87",
       "brand": "atk",
-      "byteStart": 12298432,
-      "byteEnd": 12298676,
-      "sha256": "3b0715701b64311ff34b1ed25d6acdd5fa6256f4968c3cc0a2abe5ecfc39eeeb"
+      "byteStart": 12219192,
+      "byteEnd": 12219436,
+      "sha256": "affcee910b3e055e4512d09d34e01d895b30806eb923f404dc41abd12b366853"
     },
     {
       "id": "atk-filter-373b-11f3-2,115",
       "brand": "atk",
-      "byteStart": 12298677,
-      "byteEnd": 12298997,
-      "sha256": "f821fb9a71d985e26d1afa00ee46a87eb7742f279790aa1ff391c03d2c209cd2"
+      "byteStart": 12219437,
+      "byteEnd": 12219757,
+      "sha256": "db4f799b5a5b757720ee0ab328fbd4070441d46295d03ed516339d802fdb1f7e"
     },
     {
       "id": "atk-filter-373b-11b6-1,3",
       "brand": "atk",
-      "byteStart": 12298998,
-      "byteEnd": 12299335,
-      "sha256": "b2a4a18ee5d43db2a6f7aedc232e7129d345cfa08f45182d640aefae29ce08f9"
+      "byteStart": 12219758,
+      "byteEnd": 12220095,
+      "sha256": "c71cd55983f31081f2238ba0341d746c33d8656969c6587ba694e8d06f9b04f3"
     },
     {
       "id": "atk-filter-373b-120a-1,21",
       "brand": "atk",
-      "byteStart": 12299336,
-      "byteEnd": 12299699,
-      "sha256": "613ceae16e10f7d0f692ef3a2a450cf07ae974611ab06d564ea9e361884ed30e"
+      "byteStart": 12220096,
+      "byteEnd": 12220459,
+      "sha256": "c99bfdde646111b7e26f3c1de4067f32c07b5080bc424a452bc856ea2fed2475"
     },
     {
       "id": "atk-filter-373b-11cf-1,5",
       "brand": "atk",
-      "byteStart": 12299700,
-      "byteEnd": 12300024,
-      "sha256": "b99c6537d4d5643768bb5a7293e315ea6f867a9752a5c3962d4db8cbdfcca062"
+      "byteStart": 12220460,
+      "byteEnd": 12220784,
+      "sha256": "2b9d6a068c66eff9ea2888399939a43886d4958799e5efd109490e5a1fd284d6"
     },
     {
       "id": "atk-filter-373b-11e4-1,8",
       "brand": "atk",
-      "byteStart": 12300025,
-      "byteEnd": 12300378,
-      "sha256": "edcf2461ab5a627d731ad621c49470ef21c2f22e23f4e67e3e6c753c47ba6e12"
+      "byteStart": 12220785,
+      "byteEnd": 12221138,
+      "sha256": "ee3263de46936c7936428cc0526ed9e336388482f0fcbaa61e9dbe12286eeb54"
     },
     {
       "id": "atk-filter-373b-11e7-1,10",
       "brand": "atk",
-      "byteStart": 12300379,
-      "byteEnd": 12300751,
-      "sha256": "9ce560b7338eb38a124ab387d3f7b71951d5c104712cebab52136e7690778036"
+      "byteStart": 12221139,
+      "byteEnd": 12221511,
+      "sha256": "7f7d3a2c62d637a02e565f08367e0b6717fb123f9f295d28abdabed5cc5c1dea"
     },
     {
       "id": "atk-filter-373b-11a6-1,2",
       "brand": "atk",
-      "byteStart": 12300752,
-      "byteEnd": 12301038,
-      "sha256": "9fe6c953539f6cc056b4ae5d984589b5b1d9cfd9bb419fb656a077ec7cbdc1db"
+      "byteStart": 12221512,
+      "byteEnd": 12221798,
+      "sha256": "ff1c67e6577ddb5dd5edc6030e0ac67fc94fab8e5f9554f958e3e14751cbfc64"
     },
     {
       "id": "atk-filter-373b-1230-1,25",
       "brand": "atk",
-      "byteStart": 12301039,
-      "byteEnd": 12301328,
-      "sha256": "379622020342d3b7e6650d92ad331509ac54c3f1e14acc3ac33ddcc4100faa4b"
+      "byteStart": 12221799,
+      "byteEnd": 12222088,
+      "sha256": "88de2f99f69956f4030fe1d64e7b069261782ec9347bb7d254c5c1ad2af4cecf"
     },
     {
       "id": "atk-filter-373b-11cc-1,4",
       "brand": "atk",
-      "byteStart": 12301329,
-      "byteEnd": 12301848,
-      "sha256": "ac926a47a556c254cdc856a9038b3bd491db276734c54f7502a372aae78664b6"
+      "byteStart": 12222089,
+      "byteEnd": 12222608,
+      "sha256": "90b295fa809a1bf9b368ce57600f5d60d429b59399eae7aa98b1b18ba06a5502"
     },
     {
       "id": "atk-filter-373b-11e5-1,9",
       "brand": "atk",
-      "byteStart": 12301849,
-      "byteEnd": 12302223,
-      "sha256": "0d6817aa05a17a01af96d46f99877f70407c7bf0033feedc815b1a4f0e93f115"
+      "byteStart": 12222609,
+      "byteEnd": 12222983,
+      "sha256": "649a6387fb47b4c846f0c033ac18482e7831f23097ede06925dd9a19cddcb05f"
     },
     {
       "id": "atk-filter-373b-120b-1,22",
       "brand": "atk",
-      "byteStart": 12302224,
-      "byteEnd": 12302598,
-      "sha256": "569ee671c361bc09591a75e153d523dda1ed91b3c3798575c06dc28b2c4e1cd5"
+      "byteStart": 12222984,
+      "byteEnd": 12223358,
+      "sha256": "48b7465bd5642b53860c82921ca04cb1788d8ed707b54f03abae6b3f25b19832"
     },
     {
       "id": "atk-filter-373b-11e3-1,7",
       "brand": "atk",
-      "byteStart": 12302599,
-      "byteEnd": 12302883,
-      "sha256": "f004c2f76a36d0519ac2d0108beda73b4ea842651e14c1e0b90f59171c313ff7"
+      "byteStart": 12223359,
+      "byteEnd": 12223643,
+      "sha256": "3c67f27220b12c5afc51605b4aa10766f6a3ffe3e66a9a4ab4e081842d859460"
     },
     {
       "id": "atk-filter-373b-11f0-1,13",
       "brand": "atk",
-      "byteStart": 12302884,
-      "byteEnd": 12303167,
-      "sha256": "395e4a474dd02a5f7a330b0d37a85d11a2bf81b6d1e1b1162979f5aad79ffbc5"
+      "byteStart": 12223644,
+      "byteEnd": 12223927,
+      "sha256": "e678c6d36edf94cf7d90fa548e75fb3f88e526d87634d6fc7f92d32c30696966"
     },
     {
       "id": "atk-filter-373b-11f6-1,17",
       "brand": "atk",
-      "byteStart": 12303168,
-      "byteEnd": 12303486,
-      "sha256": "0bafa7cf20fe0ee91be94b3a1a48c0f39c1cb78ee3c853580c40c33ece56cc30"
+      "byteStart": 12223928,
+      "byteEnd": 12224246,
+      "sha256": "91cbedb7668df0e7eab0bf738f62c129e3d000c01936d93cac9f41e32417f8f4"
     },
     {
       "id": "atk-filter-373b-1201-1,19",
       "brand": "atk",
-      "byteStart": 12303487,
-      "byteEnd": 12303872,
-      "sha256": "535b401aebdd74883a0f1497af9af37e839725e1b2aebca15f773746bc329ab0"
+      "byteStart": 12224247,
+      "byteEnd": 12224632,
+      "sha256": "f2619a84735914cf088b3f7f7bf7dd47b6559abac99c9343b05c67722129e45d"
     },
     {
       "id": "atk-filter-373b-11f5-1,16",
       "brand": "atk",
-      "byteStart": 12303873,
-      "byteEnd": 12304337,
-      "sha256": "68b2d2018bf3344689e85a41153d6d5e7074bdfde03f24c8999fec03f3de10c4"
+      "byteStart": 12224633,
+      "byteEnd": 12225097,
+      "sha256": "cb7868193a2f659ca23ad0157fec94709dc2443249a5ac876469175e2b1f5a21"
     },
     {
       "id": "atk-filter-373b-120d-1,23",
       "brand": "atk",
-      "byteStart": 12304338,
-      "byteEnd": 12304774,
-      "sha256": "2d3fa8ec4657d70ce1e3cc1c66e7496b09487cdefa3d163abcd5136dc5b3265f"
+      "byteStart": 12225098,
+      "byteEnd": 12225534,
+      "sha256": "92b2d2455123b5349e8f9b8dab001fc4b0493d75f0d1d17d86cf3dc9636e62b5"
     },
     {
       "id": "atk-filter-373b-120e-1,24",
       "brand": "atk",
-      "byteStart": 12304775,
-      "byteEnd": 12305186,
-      "sha256": "5370070ae368382c365a34884925c02c30cd9e153eec808e13593571fb02512f"
+      "byteStart": 12225535,
+      "byteEnd": 12225946,
+      "sha256": "cb88ed42f1984d3b5da72774442b1cc0bdfa1d719c913294e875f6d16d867553"
     },
     {
       "id": "atk-filter-373b-124e-1,26",
       "brand": "atk",
-      "byteStart": 12305187,
-      "byteEnd": 12305723,
-      "sha256": "a4fd5b1c01b86362e30658eec3e85d7f28c59ebbd094537518b705fd785d4739"
+      "byteStart": 12225947,
+      "byteEnd": 12226483,
+      "sha256": "145144f5e3a3d03a4dbdd52112b3d00b168cb455e130b8fb93aa4b28445de9a5"
     },
     {
       "id": "atk-filter-373b-1256-1,27",
       "brand": "atk",
-      "byteStart": 12305724,
-      "byteEnd": 12305913,
-      "sha256": "596bc12abb67a0c625e8f6ffd9969ca0b88b37d5ecd5960f4e3a174d8b9640b1"
+      "byteStart": 12226484,
+      "byteEnd": 12226673,
+      "sha256": "f3ab44c6a358c1f2c1ed8b764ff05234e8edabfbe74b16a408686c1dbcfb4345"
     },
     {
       "id": "atk-filter-373b-1266-1,30",
       "brand": "atk",
-      "byteStart": 12305914,
-      "byteEnd": 12306107,
-      "sha256": "719890516f513b9ba67fa1d49c0622608d94e500a3ac33a9228d5f76b1f763c6"
+      "byteStart": 12226674,
+      "byteEnd": 12226867,
+      "sha256": "55f3f5882191f79a3e4babc2588a6200200f674e39881c6e2bfe6c94bc2a24b9"
     },
     {
       "id": "atk-filter-373b-1274-1,32",
       "brand": "atk",
-      "byteStart": 12306108,
-      "byteEnd": 12306312,
-      "sha256": "24e5152ac364ec4be975e740ea0536076745c6c9acbe3f6fe9612fc9fe466d2b"
+      "byteStart": 12226868,
+      "byteEnd": 12227072,
+      "sha256": "f3311b862e73a18cb1ae779bba25089a87d8c55300f5902f897e025ea0161b15"
     },
     {
       "id": "atk-filter-373b-126e-1,33",
       "brand": "atk",
-      "byteStart": 12306313,
-      "byteEnd": 12306511,
-      "sha256": "005ab3f84b9f4ef525dac3c22e3a203394078ac1c284af783f9bfb2a5d0d8e4e"
+      "byteStart": 12227073,
+      "byteEnd": 12227271,
+      "sha256": "98c2e2ae28222d2ffce0058bbe41313bf5203b080458a0c9f122c7d17f533637"
     },
     {
       "id": "atk-filter-373b-1270-1,37",
       "brand": "atk",
-      "byteStart": 12306512,
-      "byteEnd": 12306735,
-      "sha256": "d79bb73fec31bfe05b8c3c290022ba5a84ebc00826193c529c97d5cd31c56fea"
+      "byteStart": 12227272,
+      "byteEnd": 12227495,
+      "sha256": "95bdecd70b52faf6dd5f0ca76985dbcf1ba7835373a207d856020f1cfe78ae6b"
     },
     {
       "id": "atk-filter-373b-126f-1,38",
       "brand": "atk",
-      "byteStart": 12306736,
-      "byteEnd": 12306950,
-      "sha256": "9a786d8dbd72449ff7bb01cc6bc966b94b79d326d76415510b3e718e305d6c5f"
+      "byteStart": 12227496,
+      "byteEnd": 12227710,
+      "sha256": "e66411d1506d3f8be91b219a1c683785d81937e924db335740f463f7d0e9ee1e"
     },
     {
       "id": "atk-filter-373b-126c-2,124",
       "brand": "atk",
-      "byteStart": 12306951,
-      "byteEnd": 12307125,
-      "sha256": "605b803330648e993dd4c6eb7da9c2c6b948d07a3da3f661bed5c85c43adfecf"
+      "byteStart": 12227711,
+      "byteEnd": 12227885,
+      "sha256": "e439ca932376b146609cb6eef2998b25ef2316a7dd989d5d8f3477136b0f8261"
     },
     {
       "id": "atk-filter-373b-125a-1,28",
       "brand": "atk",
-      "byteStart": 12307588,
-      "byteEnd": 12307777,
-      "sha256": "cca034550b1cddd7094620bab1a590075210df012f7103d56ef2783b3dd6a67a"
+      "byteStart": 12228348,
+      "byteEnd": 12228537,
+      "sha256": "b65abf744e7834d83f5f628dd4a729d94765889f6c311836cfbafb82cd402009"
     },
     {
       "id": "atk-filter-373b-126d-2,128",
       "brand": "atk",
-      "byteStart": 12307778,
-      "byteEnd": 12307997,
-      "sha256": "517ad252004bbc13d49fbbe798481aed3ca172d2673a0c237b009bad70c0e615"
+      "byteStart": 12228538,
+      "byteEnd": 12228700,
+      "sha256": "8d7927989ec33b386c992a2c34090f7070af5f5e7c6e9419aed7a2a59856e7aa"
     },
     {
       "id": "atk-filter-373b-12d7-2,131",
       "brand": "atk",
-      "byteStart": 12307998,
-      "byteEnd": 12308120,
-      "sha256": "8cff5c0e656a0e5dbda09d3c592b82f9784d300b408797e3c9c8a050a30562c3"
+      "byteStart": 12228701,
+      "byteEnd": 12228823,
+      "sha256": "192c4d0c9e2608d6397dcce91b2666845d9912bb80b1a2ba095de8a9775687f7"
     },
     {
       "id": "atk-filter-373b-12fa-1,85",
       "brand": "atk",
-      "byteStart": 12308121,
-      "byteEnd": 12308609,
-      "sha256": "7104ad7d95c8218f8082be378add04bfd755bc8840c76ddfc98377861f49ba3e"
+      "byteStart": 12228824,
+      "byteEnd": 12229312,
+      "sha256": "c1a687a9fe6cc86ee3448644fd71c19e7fdb9687a06846f47dc2e3988f84094b"
     },
     {
       "id": "atk-filter-373b-132b-2,133",
       "brand": "atk",
-      "byteStart": 12308610,
-      "byteEnd": 12308779,
-      "sha256": "03d2040cd98bd02e48615f571cd745637daf065fe8bc10e7ceb0da885963075e"
+      "byteStart": 12229313,
+      "byteEnd": 12229482,
+      "sha256": "dffe62330ad881b355f87f41bf10bec809f202c589943e6ed33be2899b4168e4"
     },
     {
       "id": "atk-filter-373b-131a-2,132",
       "brand": "atk",
-      "byteStart": 12308780,
-      "byteEnd": 12308977,
-      "sha256": "98c43dae958345ca8209e505bdf8e01814af6aefc12e73bf3b589895202d9bd7"
+      "byteStart": 12229483,
+      "byteEnd": 12229680,
+      "sha256": "5a392d5c02739f2c78e1a975104cae7c6c9c7af3f1c83958773aeffee2716d55"
+    },
+    {
+      "id": "atk-filter-373b-123f-2,101",
+      "brand": "atk",
+      "byteStart": 12241045,
+      "byteEnd": 12241272,
+      "sha256": "ab046988873435061fcaf04b5359ce69f6792aed9537954a54b0fd72d9eced4d"
+    },
+    {
+      "id": "atk-filter-373b-1240-2,114",
+      "brand": "atk",
+      "byteStart": 12241273,
+      "byteEnd": 12241751,
+      "sha256": "c0e090e8fab77d373c0c791ae3d6e5f119d4932de42f300693025465c626d80c"
     },
     {
       "id": "atk-filter-3554-f503-receiver",
       "brand": "atk",
-      "byteStart": 12320873,
-      "byteEnd": 12320973,
+      "byteStart": 12245400,
+      "byteEnd": 12245500,
       "sha256": "bc5b7723c8b4c6900a697cbff3e4805b6471e55aa9d3aa812bcf0083aa00f84e"
     },
     {
       "id": "atk-filter-3554-f505-receiver",
       "brand": "atk",
-      "byteStart": 12320974,
-      "byteEnd": 12321074,
+      "byteStart": 12245501,
+      "byteEnd": 12245601,
       "sha256": "66e33f8350377e2751dfcb3007fa6d2242dfa3a0c941d0768a3d54d16834f69b"
     },
     {
       "id": "atk-filter-3554-f50b-receiver",
       "brand": "atk",
-      "byteStart": 12321075,
-      "byteEnd": 12321175,
+      "byteStart": 12245602,
+      "byteEnd": 12245702,
       "sha256": "08951bbb9fbfea4d424c1e65b2ad635a75fdade4f95bf7b11d61be63077ce4cd"
     },
     {
       "id": "atk-filter-3554-f58a-receiver",
       "brand": "atk",
-      "byteStart": 12321176,
-      "byteEnd": 12321276,
+      "byteStart": 12245703,
+      "byteEnd": 12245803,
       "sha256": "010cbdb88d0300aabca6082e187ca0735b501c004c2da92414b0dde93b5bd918"
     },
     {
       "id": "atk-filter-3554-f58d-receiver",
       "brand": "atk",
-      "byteStart": 12321277,
-      "byteEnd": 12321377,
+      "byteStart": 12245804,
+      "byteEnd": 12245904,
       "sha256": "ba0e8396abe7fbf12b7a1c3fa8599e8dc43d2695ae9f69c685767c5f5a8ebb43"
     },
     {
       "id": "atk-filter-3554-f58e-receiver",
       "brand": "atk",
-      "byteStart": 12321378,
-      "byteEnd": 12321478,
+      "byteStart": 12245905,
+      "byteEnd": 12246005,
       "sha256": "89a56eb10cef4409a467b344d2a31b5b27d9023b1badb0b4f8cf8a2aca147fd6"
     },
     {
       "id": "atk-filter-373b-104d-receiver",
       "brand": "atk",
-      "byteStart": 12321479,
-      "byteEnd": 12321576,
+      "byteStart": 12246006,
+      "byteEnd": 12246103,
       "sha256": "26f4295a9586c426e21674cfc9194374c35b61c5fe020bf6eeac48dc7ee93162"
     },
     {
       "id": "atk-filter-3554-fb12-receiver",
       "brand": "atk",
-      "byteStart": 12321577,
-      "byteEnd": 12321681,
+      "byteStart": 12246104,
+      "byteEnd": 12246208,
       "sha256": "bc058295687a5e2093ee6b081de06cb37564bd9bf20b1ea3e45f620656581ff1"
     },
     {
       "id": "atk-filter-373b-1085-receiver",
       "brand": "atk",
-      "byteStart": 12321682,
-      "byteEnd": 12321792,
+      "byteStart": 12246209,
+      "byteEnd": 12246319,
       "sha256": "00feba39e61da6cbdd602264d017f3187aa013814dd8b81817f6acf2b9f152d6"
     },
     {
       "id": "atk-filter-373b-1067-receiver",
       "brand": "atk",
-      "byteStart": 12321793,
-      "byteEnd": 12321882,
+      "byteStart": 12246320,
+      "byteEnd": 12246409,
       "sha256": "dbb4e76dae1f57a236ad23962d457c606ed30c689642f1fe27d2f33331d1b16a"
     },
     {
       "id": "atk-filter-373b-1068-receiver",
       "brand": "atk",
-      "byteStart": 12321883,
-      "byteEnd": 12321972,
+      "byteStart": 12246410,
+      "byteEnd": 12246499,
       "sha256": "30cd89e7873aa6dcbfeb1b8125f30688082a07dce171c72cc73849ea097b6056"
     },
     {
       "id": "atk-filter-373b-1069-receiver",
       "brand": "atk",
-      "byteStart": 12321973,
-      "byteEnd": 12322062,
+      "byteStart": 12246500,
+      "byteEnd": 12246589,
       "sha256": "f2418b2d1c6f721509439b1b3e7514f3796bb676e570a5904cbf5f20660d672c"
     },
     {
       "id": "atk-filter-373b-106a-receiver",
       "brand": "atk",
-      "byteStart": 12322063,
-      "byteEnd": 12322152,
+      "byteStart": 12246590,
+      "byteEnd": 12246679,
       "sha256": "fc3eb20cb25fa5079b2f07405f6bc5bc9c4d6f0c9367f29521e4dbc50261345f"
     },
     {
       "id": "atk-filter-373b-10c9-receiver",
       "brand": "atk",
-      "byteStart": 12322153,
-      "byteEnd": 12322274,
+      "byteStart": 12246680,
+      "byteEnd": 12246801,
       "sha256": "eb2c9b1139bbcc7f47782c234447826c68891e368992cb037c1af890b6533db8"
     },
     {
       "id": "atk-filter-373b-10ca-receiver",
       "brand": "atk",
-      "byteStart": 12322275,
-      "byteEnd": 12322364,
+      "byteStart": 12246802,
+      "byteEnd": 12246891,
       "sha256": "68761c0cace1856f425a70a3ac183dad9b068581acbf41511e180d60690bebd7"
     },
     {
       "id": "atk-filter-373b-10cb-receiver",
       "brand": "atk",
-      "byteStart": 12322365,
-      "byteEnd": 12322454,
+      "byteStart": 12246892,
+      "byteEnd": 12246981,
       "sha256": "11d28eea07610a64644a6f75d5d9af33349d20b84ad665609afc5738197a537d"
     },
     {
       "id": "atk-filter-373b-10cc-receiver",
       "brand": "atk",
-      "byteStart": 12322455,
-      "byteEnd": 12322544,
+      "byteStart": 12246982,
+      "byteEnd": 12247071,
       "sha256": "95e3947447cb4dd869296ea308565b51bf034d8edb8260ca1f2bd67bb5ab6725"
     },
     {
       "id": "atk-filter-373b-101a-receiver",
       "brand": "atk",
-      "byteStart": 12322545,
-      "byteEnd": 12322670,
+      "byteStart": 12247072,
+      "byteEnd": 12247197,
       "sha256": "7a7e741522c9bf97766840b6b3e4b6f30a96a40cb638c9587eb9fa631026f406"
     },
     {
       "id": "atk-filter-373b-101b-receiver",
       "brand": "atk",
-      "byteStart": 12322671,
-      "byteEnd": 12322796,
+      "byteStart": 12247198,
+      "byteEnd": 12247323,
       "sha256": "706272b0d86fe6ad21e49dad3b435c953dfd88b545714f4419bcbfa4b5b05b1e"
     },
     {
       "id": "atk-filter-373b-111a-receiver",
       "brand": "atk",
-      "byteStart": 12322797,
-      "byteEnd": 12322948,
+      "byteStart": 12247324,
+      "byteEnd": 12247475,
       "sha256": "ecfcc196058b68bcccde8d283e0f35e412b784d7bae82d574f52422b4acfc253"
     },
     {
       "id": "atk-filter-373b-111b-receiver",
       "brand": "atk",
-      "byteStart": 12322949,
-      "byteEnd": 12323100,
+      "byteStart": 12247476,
+      "byteEnd": 12247627,
       "sha256": "01a4fdb0bc0b9ccb7cf6c0a873eb7e440fee861dc49eb808a75216a2a7074af1"
     },
     {
       "id": "atk-filter-373b-11a7-receiver",
       "brand": "atk",
-      "byteStart": 12323101,
-      "byteEnd": 12323226,
+      "byteStart": 12247628,
+      "byteEnd": 12247753,
       "sha256": "3521951f8eb66f869a60db01c38b785d29d2919fd4430088060b91b26403612c"
     },
     {
       "id": "atk-filter-373b-11a9-receiver",
       "brand": "atk",
-      "byteStart": 12323227,
-      "byteEnd": 12323372,
+      "byteStart": 12247754,
+      "byteEnd": 12247899,
       "sha256": "ee64eabfb2f4f4d79aa4b0a8e5f6ffc533243e07c925d87259a5db072e0ea90e"
     },
     {
       "id": "atk-filter-373b-1040-receiver",
       "brand": "atk",
-      "byteStart": 12323373,
-      "byteEnd": 12323507,
+      "byteStart": 12247900,
+      "byteEnd": 12248034,
       "sha256": "5f1af04b8954f9fa2f47cdacbefa323b91435ac9cd4037311ca548ee75b0704a"
     },
     {
       "id": "atk-filter-373b-1031-receiver",
       "brand": "atk",
-      "byteStart": 12323508,
-      "byteEnd": 12323641,
+      "byteStart": 12248035,
+      "byteEnd": 12248168,
       "sha256": "ad4edd9676082dc6a2dd7a9e245fc194aee16a7ce215432947625af36f92c9dc"
     },
     {
       "id": "atk-filter-373b-11a9-receiver",
       "brand": "atk",
-      "byteStart": 12323642,
-      "byteEnd": 12323787,
+      "byteStart": 12248169,
+      "byteEnd": 12248314,
       "sha256": "ee64eabfb2f4f4d79aa4b0a8e5f6ffc533243e07c925d87259a5db072e0ea90e"
     },
     {
       "id": "atk-filter-373b-1159-receiver",
       "brand": "atk",
-      "byteStart": 12323788,
-      "byteEnd": 12323921,
+      "byteStart": 12248315,
+      "byteEnd": 12248448,
       "sha256": "7624d16f30db3293922982fc8b8e2b9f14f9fef51d600a8cfb71fd130a7d3655"
     },
     {
       "id": "atk-filter-373b-115e-receiver",
       "brand": "atk",
-      "byteStart": 12323922,
-      "byteEnd": 12324052,
+      "byteStart": 12248449,
+      "byteEnd": 12248579,
       "sha256": "48e5325076095c7a6d6afd5dc946a48d816e768feed255fb8f145799ee3c5131"
     },
     {
       "id": "atk-filter-373b-11c8-receiver",
       "brand": "atk",
-      "byteStart": 12324053,
-      "byteEnd": 12324190,
+      "byteStart": 12248580,
+      "byteEnd": 12248717,
       "sha256": "18b491ca84932994441a85345630ad2fbb9bc85cd26023460f741aa15a0caf40"
     },
     {
       "id": "atk-filter-373b-11ce-receiver",
       "brand": "atk",
-      "byteStart": 12324191,
-      "byteEnd": 12324326,
+      "byteStart": 12248718,
+      "byteEnd": 12248853,
       "sha256": "0bbe123f437344ab23af445db9ceb344c78bcf8fce8c7b4d23e1ed4a0b5d52f5"
     },
     {
       "id": "atk-filter-373b-11cd-receiver",
       "brand": "atk",
-      "byteStart": 12324327,
-      "byteEnd": 12324477,
+      "byteStart": 12248854,
+      "byteEnd": 12249004,
       "sha256": "e6fcd4903d008223ddbec2a2de56d108fbd6e9aab8523a14172846639cc27d9e"
     },
     {
       "id": "atk-filter-373b-11d8-receiver",
       "brand": "atk",
-      "byteStart": 12324478,
-      "byteEnd": 12324653,
+      "byteStart": 12249005,
+      "byteEnd": 12249180,
       "sha256": "73a76d6a40f049e94b17461105752ac4454233b80125d781f21e223262d4ad8b"
     },
     {
       "id": "atk-filter-373b-11d9-receiver",
       "brand": "atk",
-      "byteStart": 12324654,
-      "byteEnd": 12324818,
+      "byteStart": 12249181,
+      "byteEnd": 12249345,
       "sha256": "c2217cab9a2144ae15b790f9f09582ab88af90753246e8fb8a38b79ee4b71a35"
     },
     {
       "id": "atk-filter-373b-1278-receiver",
       "brand": "atk",
-      "byteStart": 12324819,
-      "byteEnd": 12324983,
+      "byteStart": 12249346,
+      "byteEnd": 12249510,
       "sha256": "256a2492c92e4832a34bd19d5eaa3e2048cff77961ae43bef07db3584cc2aef9"
     },
     {
       "id": "atk-filter-373b-11fe-receiver",
       "brand": "atk",
-      "byteStart": 12324984,
-      "byteEnd": 12325155,
+      "byteStart": 12249511,
+      "byteEnd": 12249682,
       "sha256": "e3c177e283a2b56ee5e5db88488ba02c886827f6f581a1b65f78a4653c113853"
     },
     {
       "id": "atk-filter-373b-127a-receiver",
       "brand": "atk",
-      "byteStart": 12325156,
-      "byteEnd": 12325327,
+      "byteStart": 12249683,
+      "byteEnd": 12249854,
       "sha256": "3b645f95e7bcad547620e5c679a94b896b8f108696e7be2f254e83d7f3792d61"
     },
     {
       "id": "atk-filter-373b-11fd-receiver",
       "brand": "atk",
-      "byteStart": 12325328,
-      "byteEnd": 12325497,
+      "byteStart": 12249855,
+      "byteEnd": 12250024,
       "sha256": "46f74cdcf9722c86c2e7e40223d90d44435611041d85ebb59e2531b273fef29d"
     },
     {
       "id": "atk-filter-373b-1279-receiver",
       "brand": "atk",
-      "byteStart": 12325498,
-      "byteEnd": 12325667,
+      "byteStart": 12250025,
+      "byteEnd": 12250194,
       "sha256": "c4bea882e112cb086bc334cea4a2730bb5684f7bd151b779f19a24ce90124108"
     },
     {
       "id": "atk-filter-373b-11f4-receiver",
       "brand": "atk",
-      "byteStart": 12325668,
-      "byteEnd": 12325805,
+      "byteStart": 12250195,
+      "byteEnd": 12250332,
       "sha256": "6e2cdb168c9156108f26ad8410024ad54c26f3fda523376756f03b2ea7737f43"
     },
     {
       "id": "atk-filter-373b-1246-receiver",
       "brand": "atk",
-      "byteStart": 12325806,
-      "byteEnd": 12325943,
+      "byteStart": 12250333,
+      "byteEnd": 12250470,
       "sha256": "97f037a92df9b2b5b977efd20d379579e9d1356d7ef5d61452e075ef2807762c"
     },
     {
       "id": "atk-filter-373b-12cc-receiver",
       "brand": "atk",
-      "byteStart": 12325944,
-      "byteEnd": 12326119,
+      "byteStart": 12250471,
+      "byteEnd": 12250646,
       "sha256": "2adf639dab18684ecae1e8af64ad3e7a2ea3a10ec724fbb60bc8f91708af81f5"
     },
     {
       "id": "atk-filter-373b-11b3-receiver",
       "brand": "atk",
-      "byteStart": 12326120,
-      "byteEnd": 12326232,
+      "byteStart": 12250647,
+      "byteEnd": 12250759,
       "sha256": "88a6e39a2eb008bb2bd99e1213c0e8632ca7f8703cbed123857a72d9c0b56773"
     },
     {
       "id": "atk-filter-373b-12e9-receiver",
       "brand": "atk",
-      "byteStart": 12326233,
-      "byteEnd": 12326383,
+      "byteStart": 12250760,
+      "byteEnd": 12250910,
       "sha256": "b06b3d988679be52e67bd92053e11ab3b29043980ce1ccfca93231bb3fa84e5f"
     },
     {
       "id": "atk-filter-373b-1303-receiver",
       "brand": "atk",
-      "byteStart": 12326384,
-      "byteEnd": 12326529,
+      "byteStart": 12250911,
+      "byteEnd": 12251056,
       "sha256": "d9598209159a8a462622749adc19c99276101887f14000fac9214f53c48c0778"
     },
     {
       "id": "atk-filter-373b-12da-receiver",
       "brand": "atk",
-      "byteStart": 12326530,
-      "byteEnd": 12326664,
+      "byteStart": 12251057,
+      "byteEnd": 12251191,
       "sha256": "7382db558ea5bd84198a59ff9932d1ea0a5ba3995e23d034cc82787fde422d8a"
+    },
+    {
+      "id": "atk-filter-373b-11e4-1,8",
+      "brand": "atk",
+      "byteStart": 13369462,
+      "byteEnd": 13369850,
+      "sha256": "85a1ea4bbf907ab92a37f946359b12ece19a556aa3a2ba8fffad3c45596f167f"
     },
     {
       "id": "vgn-read",
@@ -2176,7 +2134,7 @@
   "limits": [
     "Only the five explicitly decoded ATK sensor formats are admitted. VXE R1 is excluded because live and persistent settings differ.",
     "Receiver USB identity alone cannot enable controls: an attached CID/MID from the admitted identity table must be read.",
-    "No bootloader, firmware, pairing, profile switch or arbitrary address write API is exposed. Buttons, shortcuts and bounded macros were added in the separately pinned 2026-09-10 button-macro-facts.json review.",
+    "No bootloader, firmware, pairing, profile switch, macro or arbitrary address write API is exposed.",
     "VGN scope is Dragonfly F2 Master transport 3554:fb56/fb57; only 50–26000 DPI is offered."
   ]
 }

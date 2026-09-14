@@ -8,7 +8,8 @@ import { KOONE_BUTTON_ACTIONS, KOONE_KEYBOARD_MODIFIERS, KOONE_KEYBOARD_USAGES, 
 
 import { KOONE_MACRO_MAX_BYTES, KOONE_MACRO_MAX_EVENTS, KOONE_MACRO_MODIFIERS, encodeKooneMacroEvents, decodeKooneMacroEvents, encodeKooneMacroOperation, encodeKooneMacroBinding, kooneMacroBinding, validKooneMacroBinding } from './koone-macro-codec';
 
-// Writes: 373e:006a wired / 006b receiver, FW 1.7.1.14 / marker 006a, profile 1.
+// Writes: 373e:006a wired / 006b receiver, model marker 006a, profile 1.
+// Hardware evidence was recorded on FW 1.7.1.14; the version is not gated.
 // Live evidence: koone-live-write-verified-20260908.json and
 // koone-wired-write-verified-20260908.json under research/artifacts/.
 // 373e:006a wired reads target 2 (koone-wired-read-20260908.json), not the
@@ -34,7 +35,7 @@ type KooneBasicSettings = {
 type KooneAssignment = {id:number;type:number;data:number[]};
 type KooneMacroSnapshot = {slots:{id:number;read:KooneOptionalRead;size?:number;data?:number[];unavailable?:KooneOptionalRead}[];bindings:{profile:number;id:number;read:KooneOptionalRead;assignment?:KooneAssignment}[]};
 type KooneState = DeviceRuntimeState & {
-  telemetry?:NonNullable<DeviceRuntimeState['telemetry']> & {kooneSettings?:KooneBasicSettings;kooneReceiverReads?:{performance:Partial<Record<Setting,KooneOptionalRead>>;buttons:KooneOptionalRead[]};kooneMacroStore?:KooneMacroSnapshot};
+  telemetry?:NonNullable<DeviceRuntimeState['telemetry']> & {kooneSensorModel?:number;kooneSettings?:KooneBasicSettings;koonePerformanceReads?:Partial<Record<Setting,KooneOptionalRead>>;kooneReceiverReads?:{performance:Partial<Record<Setting,KooneOptionalRead>>;buttons:KooneOptionalRead[]};kooneMacroStore?:KooneMacroSnapshot};
 };
 const owners = new WeakSet<object>();
 interface Device extends HidDevice {
@@ -43,6 +44,14 @@ interface Device extends HidDevice {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 interface KooneAdapterMatch extends RuntimeAdapterMatch { target:0 | 2 }
+
+/**
+ * Trailing bytes of the six-byte firmware reply. Bytes 0-3 are the version
+ * (decodeCompxFirmware renders them as 1.7.1.14); these two are constant
+ * across both the wired and the receiver captures, so they identify the
+ * model. Writes are gated on them, never on the version bytes.
+ */
+const KOONE_MODEL_ID = [0, 106] as const;
 
 export function matchKooneAdapter(device:HidDevice):KooneAdapterMatch | null {
   const match = matchCompxAdapter(device);
@@ -73,7 +82,7 @@ export function encodeKooneDpiTable(stages:{x:number; y:number}[]):Uint8Array<Ar
 }
 
 function sameSettings(a:DeviceRuntimeState, b:DeviceRuntimeState):boolean {
-  const pick = (s:DeviceRuntimeState) => { const t=s.telemetry!; return [t.firmware,t.activeProfile,t.activeStage,t.dpiStages,t.pollingRateHz,s.liftOffDistance?.current,s.debounce?.current,s.motionSync?.current,s.angleSnapping?.current,s.angleTuning?.current,t.sleepTimeoutSeconds,t.buttonAssignments,(s as KooneState).telemetry?.kooneSettings,(s as KooneState).telemetry?.kooneReceiverReads,(s as KooneState).telemetry?.kooneMacroStore]; };
+  const pick = (s:DeviceRuntimeState) => { const t=s.telemetry!; return [t.firmware,(s as KooneState).telemetry?.kooneSensorModel,t.activeProfile,t.activeStage,t.dpiStages,t.pollingRateHz,s.liftOffDistance?.current,s.debounce?.current,s.motionSync?.current,s.angleSnapping?.current,s.angleTuning?.current,t.sleepTimeoutSeconds,t.buttonAssignments,(s as KooneState).telemetry?.kooneSettings,(s as KooneState).telemetry?.kooneReceiverReads,(s as KooneState).telemetry?.koonePerformanceReads,(s as KooneState).telemetry?.kooneMacroStore]; };
   return JSON.stringify(pick(a)) === JSON.stringify(pick(b));
 }
 
@@ -163,9 +172,7 @@ class KooneSession extends EventTarget implements MouseSession {
     }
     throw new Error('KO-ONE did not return a ready response.');
   }
-  private readSetting(kind:Exclude<Setting,'sleepTimeout'>):Promise<number>;
-  private readSetting(kind:'sleepTimeout'):Promise<number|null>;
-  private async readSetting(kind:Setting):Promise<number|null> {
+  private async readSetting(kind:Setting):Promise<KooneOptionalRead> {
     // Closed operation list from the selected official sv driver. Each layout
     // has independent wired read/write/restoration evidence in research/artifacts.
     const {page,command,length}=SETTING_READS[kind];
@@ -177,18 +184,9 @@ class KooneSession extends EventTarget implements MouseSession {
       if(view.byteLength!==64) throw new Error('Invalid KO-ONE performance response size.');
       const bytes = new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
       if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[3]!==length||bytes[4]!==page||bytes[5]!==command||bytes[6]!==1) throw new Error('KO-ONE performance response did not match the request.');
-      if(bytes[0]===0xa1) {
-        const value=bytes[7];
-        if(kind==='sleepTimeout') {
-          const seconds=value*256+bytes[8];
-          if([0,0xff00,0xffff].includes(seconds))return null;
-          if(seconds>=60&&seconds<=1800&&seconds%60===0)return seconds/60;
-        } else if(kind==='debounce'&&value<=8)return value;
-        else if(kind==='liftOffDistance'&&[0x87,1,2].includes(value))return value===0x87?0.7:value;
-        else if((kind==='motionSync'||kind==='angleSnapping')&&[0,1].includes(value))return value;
-        else if(kind==='angleTuning') {const signed=value<128?value:value-256;if(signed>=-30&&signed<=30)return signed;}
-        throw new Error('KO-ONE performance value is outside the supported range.');
-      }
+      // Keep transport validation strict; interpret unfamiliar values in the
+      // same non-throwing path used by the receiver below.
+      if(bytes[0]===0xa1)return {status:bytes[0],declaredLength:length,payload:[...bytes.slice(6,6+length)]};
       if(bytes[0]!==0xa0) throw new Error('KO-ONE performance response status is unsupported.');
       if(attempt<7) await this.pause(20);
     }
@@ -317,40 +315,49 @@ class KooneSession extends EventTarget implements MouseSession {
     const activeStage = decodeCompxActiveStage(await this.query('dpi-stage', 1), 1, stages.length, profile === 0 ? 'koone-r11' : 'lamzu');
     const rate = decodeCompxPolling(await this.query('polling-rate', 1), 1);
     const battery = decodeCompxBattery(await this.query('battery'));
-    const writable = [0x006a,0x006b].includes(this.match.productId) && profile === 1 && version.length === 6 && [...version].join(',') === '1,7,1,14,0,106'
-      && stages.every(stage=>[stage.x,stage.y].every(value=>value>=50&&value<=30000&&value%50===0));
+    // Official getSensorModel: 0a01ddd146dc.js, search "getSensorModel".
+    // Current no-report-ID replies use hidIndex=1, so o[7-hidIndex] is payload[0].
+    const sensorReply=await this.query('sensor-model');
+    if(sensorReply.length!==1)throw new Error('Invalid KO-ONE sensor response length.');
+    const sensorModel=sensorReply[0];
+    // f635560f42de.js: "T==0||(T==1?". Codes identify capability branches;
+    // chip names are not established. Zero/unknown codes keep the model defaults.
+    const dpiMax=sensorModel===1?26000:30000,lodOptions=sensorModel===1?[1,2]:[0.7,1,2];
+    // Gate on model identity, not firmware version. The official configurator
+    // has no firmware gate at all: the firmware reply only selects hidIndex,
+    // and every capability is switched by a model-table field (MacroEnable,
+    // HyperModeEnable, DPIXYEnable, ...). The six-byte reply is four version
+    // bytes followed by KOONE_MODEL_ID, which is identical across the wired
+    // and receiver captures, so it identifies the model rather than the build.
+    // Pinning all six locked writes to one exact build and sent every other
+    // firmware, newer ones included, down the read-only path.
+    const writable = [0x006a,0x006b].includes(this.match.productId) && profile === 1 && version.length === 6
+      && KOONE_MODEL_ID.every((byte,index) => version[4 + index] === byte)
+      && stages.every(stage=>[stage.x,stage.y].every(value=>value>=50&&value<=dpiMax&&value%50===0));
     const active = stages[activeStage-1];
     const result:DeviceRuntimeState = {adapterId:this.match.adapterId, model:this.match.connection === 'receiver' ? 'CRDRAKO KO-ONE 8K' : 'CRDRAKO KO-ONE', protocolVersion:'CompX / KO-ONE', hardwareVerified:writable,
       writeMode:writable ? 'experimental-device' : 'read-only',
       telemetry:{firmware, activeProfile:profile, activeStage, dpiX:active.x, dpiY:active.y, dpiStages:stages, pollingRateHz:rate, batteryPercent:battery.percent, charging:battery.charging},
       // Both routes share the source-defined table SET (01/01) and independent
       // active-stage SET (01/02). Editing a stored value never selects its slot.
-      ...(writable ? {dpi:{current:active.x, min:50, max:30000, step:50, axes:'xy', editableStages:stages.map((_,i)=>i+1)}, activeDpiStage:{current:activeStage,options:stages.map((_,i)=>i+1)}, pollingRate:{current:rate, options:Object.keys(RATES).map(Number)}} : {})};
+      ...(writable ? {dpi:{current:active.x, min:50, max:dpiMax, step:50, axes:'xy', editableStages:stages.map((_,i)=>i+1)}, activeDpiStage:{current:activeStage,options:stages.map((_,i)=>i+1)}, pollingRate:{current:rate, options:Object.keys(RATES).map(Number)}} : {})};
+    (result as KooneState).telemetry!.kooneSensorModel=sensorModel;
     if(writable) {
       const receiver=this.match.connection==='receiver';
       const receiverReads:NonNullable<NonNullable<KooneState['telemetry']>['kooneReceiverReads']>={performance:{},buttons:[]};
       if(receiver)(result as KooneState).telemetry!.kooneReceiverReads=receiverReads;
-      if(!receiver) {
-        result.debounce={current:await this.readSetting('debounce'),min:0,max:8,step:1};
-        result.liftOffDistance={current:await this.readSetting('liftOffDistance'),options:[0.7,1,2]};
-        result.motionSync={current:(await this.readSetting('motionSync'))===1};
-        result.angleSnapping={current:(await this.readSetting('angleSnapping'))===1};
-        result.angleTuning={current:await this.readSetting('angleTuning'),min:-30,max:30,step:1};
-        const sleep=await this.readSetting('sleepTimeout');
-        result.telemetry!.sleepTimeoutSeconds=sleep===null?null:sleep*60;
-        if(sleep!==null)result.sleepTimeout={current:sleep,min:1,max:30,step:1};
-      } else {
-        for(const kind of Object.keys(SETTING_READS) as Setting[]) {
-          const spec=SETTING_READS[kind],raw=await this.readOptional(spec.page,spec.command,spec.length,20);receiverReads.performance[kind]=raw;
-          if(raw.status!==0xa1)continue;const value=raw.payload[1];
-          if(kind==='debounce'&&value<=8)result.debounce={current:value,min:0,max:8,step:1};
-          else if(kind==='liftOffDistance'&&[0x87,1,2].includes(value))result.liftOffDistance={current:value===0x87?0.7:value,options:[0.7,1,2]};
-          else if((kind==='motionSync'||kind==='angleSnapping')&&[0,1].includes(value))result[kind]={current:value===1};
-          else if(kind==='angleTuning'){const signed=value<128?value:value-256;if(signed>=-30&&signed<=30)result.angleTuning={current:signed,min:-30,max:30,step:1};}
-          else if(kind==='sleepTimeout'){
-            const seconds=value*256+raw.payload[2];result.telemetry!.sleepTimeoutSeconds=[0,0xff00,0xffff].includes(seconds)?null:seconds;
-            if(seconds>=60&&seconds<=1800&&seconds%60===0)result.sleepTimeout={current:seconds/60,min:1,max:30,step:1};
-          }
+      const performanceReads=receiverReads.performance;
+      if(!receiver)(result as KooneState).telemetry!.koonePerformanceReads=performanceReads;
+      for(const kind of Object.keys(SETTING_READS) as Setting[]) {
+        const spec=SETTING_READS[kind],raw=receiver?await this.readOptional(spec.page,spec.command,spec.length,20):await this.readSetting(kind);performanceReads[kind]=raw;
+        if(raw.status!==0xa1)continue;const value=raw.payload[1];
+        if(kind==='debounce'&&value<=8)result.debounce={current:value,min:0,max:8,step:1};
+        else if(kind==='liftOffDistance'&&[0x87,1,2].includes(value))result.liftOffDistance={current:value===0x87?0.7:value,options:[...lodOptions]};
+        else if((kind==='motionSync'||kind==='angleSnapping')&&[0,1].includes(value))result[kind]={current:value===1};
+        else if(kind==='angleTuning'){const signed=value<128?value:value-256;if(signed>=-30&&signed<=30)result.angleTuning={current:signed,min:-30,max:30,step:1};}
+        else if(kind==='sleepTimeout'){
+          const seconds=value*256+raw.payload[2];result.telemetry!.sleepTimeoutSeconds=[0,0xff00,0xffff].includes(seconds)?null:seconds;
+          if(seconds>=60&&seconds<=1800&&seconds%60===0)result.sleepTimeout={current:seconds/60,min:1,max:30,step:1};
         }
       }
       // Both transports use the same profile-1 button query. Wired layout verified by
@@ -368,7 +375,7 @@ class KooneSession extends EventTarget implements MouseSession {
         return current?[{id:row.id,current,...(keyboard?{keyboard}:{}),...(parameters?{parameters}:{})}]:[];
       });
       const actions=[...KOONE_BUTTON_ACTIONS.map(({id,label,category})=>({id,label:{...label},category})),{id:'keyboard.combo',label:{zh:'键盘按键 / 组合键',en:'Keyboard key / shortcut'},category:'keyboard' as const},{id:'dpi.lock',label:{zh:'DPI 锁定',en:'DPI lock'},category:'dpi' as const}];
-      result.buttonActions={actions,parameters:[{actionId:'dpi.lock',fields:[{key:'dpi',label:{zh:'DPI',en:'DPI'},kind:'number',min:50,max:30000,step:50}]}],keyboard:{actionId:'keyboard.combo',usages:structuredClone([...KOONE_KEYBOARD_USAGES]),modifierMask:15,modifierOptions:[...KOONE_KEYBOARD_MODIFIERS]},buttons:known.map(row=>({...row,options:leftCount===0?[...new Set([row.current,'mouse.left'])]:row.current==='mouse.left'&&leftCount===1?['mouse.left']:actions.map(action=>action.id)}))};
+      result.buttonActions={actions,parameters:[{actionId:'dpi.lock',fields:[{key:'dpi',label:{zh:'DPI',en:'DPI'},kind:'number',min:50,max:dpiMax,step:50}]}],keyboard:{actionId:'keyboard.combo',usages:structuredClone([...KOONE_KEYBOARD_USAGES]),modifierMask:15,modifierOptions:[...KOONE_KEYBOARD_MODIFIERS]},buttons:known.map(row=>({...row,options:leftCount===0?[...new Set([row.current,'mouse.left'])]:row.current==='mouse.left'&&leftCount===1?['mouse.left']:actions.map(action=>action.id)}))};
 
       if(assignments.length===0){delete result.buttonMappings;delete result.buttonActions;}
       const basicSettings:KooneBasicSettings={
@@ -410,8 +417,13 @@ class KooneSession extends EventTarget implements MouseSession {
       const issues:NonNullable<DeviceRuntimeState['featureIssues']>=[];
       if(assignments.length!==5||assignments.some(row=>kooneButtonActionId(row)===undefined&&kooneDpiLock(row)===undefined&&kooneMacroBinding(row)===undefined))issues.push({feature:'buttons',message:'Some KO-ONE button records could not be read or decoded. Raw replies are preserved.'});
       if(macroStore.slots.some(slot=>slot.data===undefined||decodeKooneMacroEvents(slot.data)===undefined)||macroStore.bindings.length!==15||macroStore.bindings.some(row=>!row.assignment||(kooneButtonActionId(row.assignment)===undefined&&kooneDpiLock(row.assignment)===undefined&&kooneMacroBinding(row.assignment)===undefined)))issues.push({feature:'macros',message:'Complete KO-ONE macro contents or all-profile button references could not be read. No empty slots or defaults were inferred.'});
-      const sleepRead=receiverReads.performance.sleepTimeout;
-      if(receiver&&sleepRead&&(sleepRead.status!==0xa1||(!result.sleepTimeout&&result.telemetry!.sleepTimeoutSeconds!==null)))issues.push({feature:'power',message:'The KO-ONE sleep setting could not be read as an editable minute value. Its raw reply is preserved.'});
+      for(const kind of Object.keys(SETTING_READS) as Setting[]) {
+        if(kind==='sleepTimeout'||result[kind])continue;
+        const raw=performanceReads[kind]!,spec=SETTING_READS[kind];
+        issues.push({feature:'sensor',message:`KO-ONE ${kind} (page ${spec.page}, command 0x${spec.command.toString(16)}) is unknown: status ${raw.status}, raw [${raw.payload.join(',')}]. The control is hidden; its raw reply is preserved.`});
+      }
+      const sleepRead=performanceReads.sleepTimeout;
+      if(sleepRead&&(sleepRead.status!==0xa1||(!result.sleepTimeout&&result.telemetry!.sleepTimeoutSeconds!==null)))issues.push({feature:'power',message:`KO-ONE sleepTimeout (page 0, command 0x87) could not be read as an editable minute value: status ${sleepRead.status}, raw [${sleepRead.payload.join(',')}]. Its raw reply is preserved.`});
       if(issues.length)result.featureIssues=issues;
     }
     if(writable && JSON.stringify(decodeCompxDpiStages(await this.query('dpi-stages',1),1))!==JSON.stringify(stages)) throw new Error('KO-ONE DPI table changed during reading.');
@@ -450,7 +462,7 @@ class KooneSession extends EventTarget implements MouseSession {
         case 'motionSync':case 'angleSnapping':return value===0||value===1;
         case 'angleTuning':return value>=-30&&value<=30;
         case 'sleepTimeout':return value>=1&&value<=30;
-        default:return value>=50&&value<=30000&&value%50===0;
+        default:return value>=50&&value<=(this.state?.dpi?.max??30000)&&value%50===0;
       }
     })();
     if (!valid || (kind==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>6))) return Promise.reject(new Error('Invalid KO-ONE setting value.'));
@@ -511,9 +523,10 @@ class KooneSession extends EventTarget implements MouseSession {
       if(reads)reads.buttons[frame[7]-1]={status:0xa1,declaredLength:15,payload};
       const reference=store?.bindings.find(row=>row.profile===1&&row.id===frame[7]);
       if(reference){reference.assignment=structuredClone(assignment);reference.read={status:0xa1,declaredLength:15,payload:[...payload]};}
-    } else if(reads) {
+    } else {
+      const performance=(state as KooneState).telemetry?.koonePerformanceReads??reads?.performance;
       const kind=(Object.keys(SETTING_READS) as Setting[]).find(kind=>SETTING_READS[kind].page===frame[4]&&SETTING_READS[kind].command===frame[5]+128);
-      if(kind)reads.performance[kind]={status:0xa1,declaredLength:frame[3],payload:[...frame.slice(6,6+frame[3])]};
+      if(kind&&performance)performance[kind]={status:0xa1,declaredLength:frame[3],payload:[...frame.slice(6,6+frame[3])]};
     }
   }
   private macroChange(slot:number,data:number[]|undefined):Promise<DeviceRuntimeState> {
@@ -616,6 +629,7 @@ class KooneSession extends EventTarget implements MouseSession {
     if(actionId!=='dpi.lock')return Promise.reject(new Error('Invalid KO-ONE parameterized action.'));
     let frame:Uint8Array<ArrayBuffer>;
     try{frame=encodeKooneDpiLock(button,values);}catch(error){return Promise.reject(error);}
+    if(values.dpi>(this.state?.dpi?.max??30000))return Promise.reject(new Error('KO-ONE DPI Lock exceeds the current sensor limit.'));
     return this.changeButton(button,actionId,frame,consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState> {

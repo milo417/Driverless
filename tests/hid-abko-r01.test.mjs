@@ -123,12 +123,52 @@ test('bad checksum and asymmetric DPI bytes remain unclaimed', () => {
   assert.equal(asymmetric.checksumValid, true);
   assert.equal(asymmetric.canonicalDpi, null);
 });
-test('known unresolved defect: noncanonical 20100-DPI record must remain raw without throwing', () => {
+test('noncanonical 20100-DPI record remains raw without throwing', () => {
   const vector = vectors.noncanonicalDpi;
   const result = abkoR01DecodeDpiRecord(bytes(vector.bytes));
+  assert.equal(result.checksumValid, true);
   assert.equal(result.sourceStoreDpi, vector.sourceStoreDpi);
+  assert.equal(result.sourceExporterDpi, 5140100);
   assert.equal(result.canonicalDpi, null);
   assert.deepEqual(Array.from(result.raw), vector.bytes);
+});
+test('noncanonical DPI at the lower scale transition remains unclaimed', () => {
+  const raw = bytes([200,200,0,197]);
+  const result = abkoR01DecodeDpiRecord(raw);
+  assert.equal(result.checksumValid, true);
+  assert.equal(result.sourceStoreDpi, 10050);
+  assert.equal(result.sourceExporterDpi, 2570050);
+  assert.equal(result.canonicalDpi, null);
+  assert.deepEqual(result.raw, raw);
+});
+test('canonical reads retain their 50-DPI floor independently of the write floor', () => {
+  assert.equal(abkoR01DecodeDpiRecord(bytes([0,0,0,85])).canonicalDpi, 50);
+  throwsCode(() => abkoR01EncodeDpiRecord(50), 'range');
+});
+test('DPI writes still reject noncanonical 20100 without changing the image', () => {
+  throwsCode(() => abkoR01EncodeDpiRecord(20100), 'quantization');
+  const raw = image(), before = raw.slice();
+  throwsCode(() => abkoR01PatchConfig(raw, { dpi: [{ stage: 0, value: 20100 }] }), 'quantization');
+  assert.deepEqual(raw, before);
+});
+test('a noncanonical DPI record does not interrupt the rest of a profile', () => {
+  const raw = image();
+  raw.set(vectors.noncanonicalDpi.bytes, 12);
+  const document = { rawData: Array.from(raw), unknown: { keep: true } };
+  const { profile, config } = abkoR01ParseProfileConfig(JSON.stringify(document));
+  assert.deepEqual(profile.image, raw);
+  assert.deepEqual(profile.envelope, document);
+  assert.deepEqual(config.raw, raw);
+  assert.equal(config.dpi[0].checksumValid, true);
+  assert.equal(config.dpi[0].canonicalDpi, null);
+  assert.equal(config.dpi[0].sourceStoreDpi, 20100);
+  assert.equal(config.dpi[0].sourceExporterDpi, 5140100);
+  assert.deepEqual(Array.from(config.dpi[0].raw), vectors.noncanonicalDpi.bytes);
+  assert.ok(config.dpi.slice(1).every(record => record.canonicalDpi === 800));
+  assert.equal(config.settings.reportRate.hz, 1000);
+  assert.equal(config.settings.sleep.seconds, 60);
+  assert.deepEqual(config.issues, [{ address: 12, code: 'noncanonical-dpi' }]);
+  assert.deepEqual(JSON.parse(abkoR01SerializeProfile(profile)), document);
 });
 test('config parse preserves every byte and exposes checksums and units', () => {
   const raw = image(), parsed = abkoR01ParseConfig(raw);
