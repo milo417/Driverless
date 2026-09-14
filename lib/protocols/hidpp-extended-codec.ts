@@ -5,11 +5,17 @@ import { validDpi, type DpiLimits } from './hidpp-codec';
 export const HIDPP_EXTENDED_MAX_PAGES = 64;
 const MAX_VALUES = 4096;
 
-export interface ExtendedDpiCapabilities { lodCount:number; flags:number; independentY:boolean; lod:boolean }
+export interface ExtendedDpiCapabilities {
+  lodCount:number; flags:number; independentY:boolean; lod:boolean; tuning:boolean;
+  /** Flag bits the vendor contract does not define. Present bits withhold writes, never reads. */
+  unknownFlags:number;
+}
 export interface ExtendedDpiParameters { x:number; defaultX:number; y:number; defaultY:number; lod:number }
 export interface ExtendedDpiSnapshot {
   count:number;
   capabilities:ExtendedDpiCapabilities;
+  /** Fields read but not decoded. A non-empty list makes the snapshot read-only. */
+  issues?:string[];
   x:DpiLimits;
   y?:DpiLimits;
   lodOptions:number[];
@@ -22,13 +28,19 @@ export function decodeExtendedCapabilities(data:Uint8Array, sensor = 0):Extended
   // information at all, and the reply is the only evidence a user can supply.
   // Vendor contract, Fn1: byte0 echoes the sensor, byte1 is the LOD option count,
   // byte2 is a flag field in which G HUB defines bits 0-3 only.
+  // Only the two conditions the native decoder itself enforces are fatal: without a
+  // 3-byte reply and a matching sensor echo there is no record to read.
+  // An unbounded count and undefined flag bits are NOT fatal. G HUB copies byte1 with
+  // no upper bound, and no Fn2/Fn3/Fn4/Fn5 parser branches on a capability bit, so an
+  // unknown bit cannot shift a later offset. Both facts are proven against
+  // lghub_agent.exe 7a3813b9…31768ae2 in the 03-logitech-razer hidpp2202-boundaries-v3
+  // stage, findings CAP-COUNT, CAP-LAYOUT and CAP-APPLICABILITY.
   const reason = data.length < 3 ? `reply is ${data.length} bytes, expected at least 3`
     : data[0] !== sensor ? `sensor echo is ${data[0]}, expected ${sensor}`
-    : data[1] > 4 ? `LOD option count is ${data[1]}, above the 4 this build reads`
-    : data[2] & 0xf0 ? `flags 0x${data[2].toString(16).padStart(2,'0')} set undefined bits 0x${(data[2] & 0xf0).toString(16).padStart(2,'0')}; the vendor contract defines bits 0-3 only`
     : '';
   if (reason) throw new Error(`Invalid extended DPI capabilities: ${reason}. Reply bytes: ${hex(data)}`);
-  return {lodCount:data[1], flags:data[2], independentY:!!(data[2] & 1), lod:!!(data[2] & 2)};
+  return {lodCount:data[1], flags:data[2], independentY:!!(data[2] & 1), lod:!!(data[2] & 2),
+    tuning:!!(data[2] & 4), unknownFlags:data[2] & 0xf0};
 }
 
 /** A byte can finish on the following page: each long reply has 13 stream bytes. */
@@ -79,10 +91,23 @@ function decodeExtendedRangeWords(bytes:readonly number[]):DpiLimits {
   return {min:values[0], max:values.at(-1)!, step:1, values};
 }
 
+/** Marks a failure the caller may treat as a local gap. Identity failures never carry it. */
+export const EXTENDED_DPI_DEGRADABLE = Symbol.for('driverless.extendedDpiDegradable');
+const degradable = (message:string) => Object.assign(new Error(message), {[EXTENDED_DPI_DEGRADABLE]:true});
+export function isExtendedDpiDegradable(error:unknown):boolean {
+  return !!error && typeof error === 'object' && (error as Record<symbol,unknown>)[EXTENDED_DPI_DEGRADABLE] === true;
+}
 export function decodeExtendedLodOptions(data:Uint8Array, count:number, sensor = 0):number[] {
-  if (!Number.isInteger(count) || count < 1 || count > 4 || data.length < count + 1 || data[0] !== sensor) throw new Error('Invalid extended LOD list.');
+  // A wrong sensor echo or a truncated reply is an identity/framing failure: this
+  // reply is not the one that was asked for, so it stays fatal and is never degraded.
+  if (data.length < 1 || data[0] !== sensor) throw new Error(`Invalid extended LOD list: sensor echo is ${data[0]}, expected ${sensor}.`);
+  if (!Number.isInteger(count) || count < 1 || data.length < count + 1) throw new Error('Invalid extended LOD list: reply is shorter than the reported option count.');
+  // The remaining two are value problems inside an optional feature. The vendor's Fn4
+  // enforces neither, so refusing the whole device over them has no support; they make
+  // LOD unavailable and withhold writes instead.
+  if (count > 4) throw degradable(`Unsupported extended LOD option count ${count}: this build reads at most 4.`);
   const options = Array.from(data.slice(1, count + 1));
-  if (options.some(value => value > 3) || new Set(options).size !== options.length) throw new Error('Invalid extended LOD options.');
+  if (options.some(value => value > 3) || new Set(options).size !== options.length) throw degradable('Invalid extended LOD options.');
   return options;
 }
 
@@ -96,11 +121,17 @@ export function validateExtendedParameters(snapshot:ExtendedDpiSnapshot):void {
   const {parameters:p, capabilities:c, x, y} = snapshot;
   // Zero is observable but its enabled-axis write semantics are not established.
   const reported = (value:number, limits:DpiLimits) => value === 0 || validDpi(value, limits);
-  if (!reported(p.x, x) || !reported(p.defaultX, x) || (c.independentY && (!y || !reported(p.y, y) || !reported(p.defaultY, y))) || (c.lod && p.lod !== 0 && !snapshot.lodOptions.includes(p.lod))) throw new Error('Extended DPI readback is outside the reported options.');
+  // The LOD membership test is skipped when the option list itself could not be read:
+  // there is nothing to test against, and that gap already forces the snapshot read-only.
+  const lodUnknown = !!snapshot.issues?.length && !snapshot.lodOptions.length;
+  if (!reported(p.x, x) || !reported(p.defaultX, x) || (c.independentY && (!y || !reported(p.y, y) || !reported(p.defaultY, y))) || (c.lod && !lodUnknown && p.lod !== 0 && !snapshot.lodOptions.includes(p.lod))) throw new Error('Extended DPI readback is outside the reported options.');
 }
 
 export function extendedDpiWritable(snapshot:ExtendedDpiSnapshot):boolean {
   const {parameters:p, capabilities:c} = snapshot;
+  // A write re-sends the whole parameter group, so anything this build did not read
+  // would be replaced by a guess. Undefined flag bits and undecoded fields both stop it.
+  if (c.unknownFlags || snapshot.issues?.length) return false;
   return p.x !== 0 && (!c.independentY || p.y !== 0) && (!c.lod || p.lod !== 0);
 }
 
