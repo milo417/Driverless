@@ -24,6 +24,8 @@ const buttonCapture = JSON.parse(await readFile(new URL('../research/artifacts/k
 const buttonSource = JSON.parse(await readFile(new URL('../research/artifacts/koone-button-actions-source-20260909.json',import.meta.url),'utf8'));
 const baseline = capture.baseline;
 const basicDefaults={
+  // No sensor capture exists; 0 exercises the source-defined unchanged fallback.
+  sensor:[0],
   dpiColors:[1,255,0,0,0,255,0,0,0,255,255,255,0,255,0,255,0,255,255],
   ripple:[1,0],
   competitive:[1,0],
@@ -41,7 +43,7 @@ class Receiver extends EventTarget {
     assert.equal(id,0);
     const q=this.sends.at(-1),key=`${q[4]}:${q[5]}`;
     let reply;
-    if(this.productId===0x006b&&!this.extendedReads&&!['0:129','0:133','1:129','1:130','1:128','0:131'].includes(key)&&q[5]>=128){
+    if(this.productId===0x006b&&!this.extendedReads&&!['0:129','0:133','1:129','1:130','1:128','0:131','1:143'].includes(key)&&q[5]>=128){
       reply=Array(64).fill(0);reply.splice(0,6,0xa2,0,2,q[3],q[4],q[5]);
     }else if(q[4]===4){
       reply=Array(64).fill(0);reply.splice(0,6,this.data.macros?0xa1:0xa2,0,2,q[3],4,q[5]);
@@ -87,7 +89,7 @@ class Receiver extends EventTarget {
       if(!this.ignoreWrite)this.data[{'0:8':'debounce','1:8':'lod','1:2':'stage','1:9':'motionSync','1:4':'angleSnap','1:20':'angleTune','0:7':'sleep'}[key]]=q.slice(6,6+q[3]);
       reply=[...q];reply[0]=0xa1;
     }else{
-      const mapping={'0:129':'firmware','0:133':'profile','1:129':'table','1:130':'stage','1:128':'rate','0:131':'battery','0:136':'debounce','1:136':'lod','1:137':'motionSync','1:132':'angleSnap','1:148':'angleTune','0:135':'sleep','2:129':'dpiColors','1:138':'ripple','1:147':'competitive','0:153':'wheel'};
+      const mapping={'1:143':'sensor','0:129':'firmware','0:133':'profile','1:129':'table','1:130':'stage','1:128':'rate','0:131':'battery','0:136':'debounce','1:136':'lod','1:137':'motionSync','1:132':'angleSnap','1:148':'angleTune','0:135':'sleep','2:129':'dpiColors','1:138':'ripple','1:147':'competitive','0:153':'wheel'};
       assert.ok(mapping[key],`Unexpected command ${key}`);
       const payload=this.data[mapping[key]]??extendedCapture.baseline[mapping[key]]??basicDefaults[mapping[key]];
       reply=Array(64).fill(0);reply.splice(0,6,0xa1,0,2,payload.length,q[4],q[5]);reply.splice(6,payload.length,...payload);
@@ -115,6 +117,53 @@ test('receiver and wired modes have distinct routes; unrelated interfaces stay o
   }
 });
 
+test('FIX-06 sensor request matches the unprofiled vendor frame and keeps other advanced reads closed',async()=>{
+  const {encodeCompxRead}=await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
+  assert.deepEqual([...encodeCompxRead({target:2,dialect:'koone-r11',operation:'sensor-model'})],[0,0,2,1,1,0x8f,...Array(58).fill(0)]);
+  assert.throws(()=>encodeCompxRead({target:2,dialect:'koone-r11',operation:'sensor-model',profile:1}),/profile/);
+  assert.throws(()=>encodeCompxRead({target:0,dialect:'koone-r11',operation:'sensor-model'}));
+  for(const operation of ['lod','debounce','hyper-mode','dpi-xy'])assert.throws(()=>encodeCompxRead({target:2,dialect:'koone-r11',operation,profile:1}),/dialect/);
+});
+
+for(const productId of [0x006a,0x006b])for(const sensor of [1,2,0,255])test(`FIX-06 sensor ${sensor} capabilities on ${productId.toString(16)}`,async()=>{
+  const d=new Receiver();d.productId=productId;d.extendedReads=true;d.data.sensor=[sensor];const s=create(d);
+  try {
+    const state=await s.connect(),max=sensor===1?26000:30000;
+    assert.equal(state.telemetry.kooneSensorModel,sensor);assert.equal(state.dpi.max,max);
+    assert.deepEqual(state.liftOffDistance.options,sensor===1?[1,2]:[0.7,1,2]);
+    assert.equal(state.buttonActions.parameters.find(row=>row.actionId==='dpi.lock').fields[0].max,max);
+    assert.deepEqual(d.sends.find(q=>q[5]===0x8f),[0,0,2,1,1,0x8f,...Array(58).fill(0)]);
+    const count=d.sends.length;
+    await assert.rejects(s.setDpi(max+50,{confirm:true}));
+    await assert.rejects(s.setDpiStage(1,max+50,{confirm:true}));
+    await assert.rejects(s.setButtonParameters(4,'dpi.lock',{dpi:max+50},{confirm:true}));
+    if(sensor===1)await assert.rejects(s.setLiftOffDistance(0.7,{confirm:true}));
+    assert.equal(d.sends.length,count);assert.equal(d.opened,true);
+    assert.equal((await s.setDpi(max,{confirm:true})).dpi.current,max);
+    if(sensor===1)assert.equal((await s.setLiftOffDistance(2,{confirm:true})).liftOffDistance.current,2);
+    else assert.equal((await s.setLiftOffDistance(0.7,{confirm:true})).liftOffDistance.current,0.7);
+  }finally{await s.disconnect();}
+});
+
+test('FIX-06 sensor capability changes stop pending DPI and DPI Lock writes before SET',async()=>{
+  for(const action of ['dpi','lock']) {
+    const d=new Receiver();d.productId=0x006a;d.data.sensor=[2];const s=create(d);
+    try {
+      await s.connect();d.data.sensor=[1];
+      await assert.rejects(action==='dpi'?s.setDpi(27000,{confirm:true}):s.setButtonParameters(4,'dpi.lock',{dpi:27000},{confirm:true}),/settings changed/);
+      assert.ok(d.sends.every(q=>q[5]>=128));
+    }finally{await s.disconnect();}
+  }
+});
+
+test('FIX-06 sensor 1 retains existing high DPI as read-only telemetry',async()=>{
+  const d=new Receiver();d.productId=0x006a;d.data.sensor=[1];d.data.table[2]=27000>>8;d.data.table[3]=27000&255;const s=create(d);
+  try {
+    const state=await s.connect();assert.equal(state.telemetry.dpiStages[0].x,27000);assert.equal(state.writeMode,'read-only');
+    assert.equal(state.dpi,undefined);assert.equal(state.telemetry.kooneSensorModel,1);
+  }finally{await s.disconnect();}
+});
+
 test('wired profile 1 replays captured target-2 reads and enables only the verified variant',async()=>{
   const d=new Receiver();d.productId=0x006a;d.data=structuredClone(wiredCapture.baseline);
   const s=registry.createMouseSession(d,{confirmRead:true});
@@ -122,6 +171,8 @@ test('wired profile 1 replays captured target-2 reads and enables only the verif
     assert.equal(id,0);
     const sent=d.sends.at(-1),record=[...wiredCapture.frames,...performanceCapture.frames.filter(f=>['debounce-ms','lift-off-distance'].includes(f.label)),...extendedReadCapture.frames,...buttonCapture.frames].find(f=>f.request.every((byte,index)=>byte===sent[index]));
     if(record)return new DataView(Uint8Array.from(record.responses.at(-1)).buffer);
+    // Synthetic sensor fallback; this request was absent from the hardware capture.
+    if(sent[4]===1&&sent[5]===0x8f){const reply=Array(64).fill(0);reply.splice(0,7,0xa1,0,2,1,1,0x8f,0);return new DataView(Uint8Array.from(reply).buffer);}
     // These three reads were added from SHA-pinned official source after the
     // hardware capture. An unserviced A2 response must hide only the new group.
     if(['2:129','1:138','1:147','0:153','4:129'].includes(`${sent[4]}:${sent[5]}`)){
