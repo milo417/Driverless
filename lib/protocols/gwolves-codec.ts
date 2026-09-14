@@ -53,23 +53,67 @@ export function validGWolvesDpi(value:number):boolean {
 export function validGWolvesDpiValue(value:GWolvesDpiValue):boolean {
   return typeof value === 'number' ? validGWolvesDpi(value) : !!value && !Array.isArray(value) && validGWolvesDpi(value.x) && validGWolvesDpi(value.y);
 }
-export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
+/** One field this decoder could not read. The bytes behind it are preserved, never rewritten. */
+export interface GWolvesProfileIssue {
+  scope:'polling-rate' | 'dpi';
+  /** One-based stage number when the issue belongs to a single stage. */
+  stage?:number;
+  reason:string;
+}
+/** Read view: an unreadable field becomes null instead of discarding the whole record. */
+export interface GWolvesProfileReading {
+  bytes:Uint8Array; activeStage:number;
+  stages:({x:number; y:number} | null)[];
+  pollingRateHz:number | null;
+  issues:GWolvesProfileIssue[];
+}
+/**
+ * Tolerant read. Length and the stage-count/selection scalars stay fatal because
+ * nothing else can be located without them; every other field degrades to null so
+ * one unreviewed bit cannot make the whole device unreadable.
+ */
+export function readGWolvesProfile(bytes:Uint8Array):GWolvesProfileReading {
   if (!(bytes instanceof Uint8Array) || bytes.length !== GWOLVES_PROFILE_BYTES) throw new Error('Invalid G-Wolves profile length.');
   const count = scalar(bytes,2); const activeStage = scalar(bytes,4);
   if (count < 1 || count > 7 || activeStage >= count) throw new Error('Invalid G-Wolves DPI stage selection.');
-  const rateCode = scalar(bytes,0); const rateIndex = RATE_CODES.findIndex(code => code === rateCode);
-  if (rateIndex < 0) throw new Error('Unknown G-Wolves polling rate.');
-  const stages = Array.from({length:count},(_,index) => {
+  const issues:GWolvesProfileIssue[] = [];
+  let pollingRateHz:number | null = null;
+  // Checked before the stages so the strict contract below reports the same field
+  // the previous single-pass decoder reported first.
+  try {
+    const rateCode = scalar(bytes,0); const rateIndex = RATE_CODES.findIndex(code => code === rateCode);
+    if (rateIndex < 0) throw new Error('Unknown G-Wolves polling rate.');
+    pollingRateHz = GWOLVES_RATES[rateIndex];
+  } catch (error) {
+    issues.push({scope:'polling-rate', reason:error instanceof Error ? error.message : String(error)});
+  }
+  const stages = Array.from({length:count},(_,index):{x:number; y:number} | null => {
     const offset = 12 + index * 4; const [lowX,lowY,flags,checksum] = bytes.subarray(offset,offset+4);
-    if (((lowX + lowY + flags + checksum) & 255) !== 0x55) throw new Error('Invalid G-Wolves DPI stage checksum.');
-    // Scaling/mode bits have not been fully reviewed. Never erase or guess them.
-    if ((flags & 0x33) !== 0) throw new Error('Unreviewed G-Wolves DPI stage mode.');
-    const x = (lowX + (((flags >> 2) & 3) << 8) + 1) * 50;
-    const y = (lowY + (((flags >> 6) & 3) << 8) + 1) * 50;
-    if (!validGWolvesDpi(x) || !validGWolvesDpi(y)) throw new Error('G-Wolves DPI is outside the reviewed range.');
-    return {x,y};
+    try {
+      if (((lowX + lowY + flags + checksum) & 255) !== 0x55) throw new Error('Invalid G-Wolves DPI stage checksum.');
+      // Scaling/mode bits have not been fully reviewed. Never erase or guess them.
+      if ((flags & 0x33) !== 0) throw new Error('Unreviewed G-Wolves DPI stage mode.');
+      const x = (lowX + (((flags >> 2) & 3) << 8) + 1) * 50;
+      const y = (lowY + (((flags >> 6) & 3) << 8) + 1) * 50;
+      if (!validGWolvesDpi(x) || !validGWolvesDpi(y)) throw new Error('G-Wolves DPI is outside the reviewed range.');
+      return {x,y};
+    } catch (error) {
+      issues.push({scope:'dpi', stage:index + 1, reason:error instanceof Error ? error.message : String(error)});
+      return null;
+    }
   });
-  return {bytes:Uint8Array.from(bytes), activeStage, stages, pollingRateHz:GWOLVES_RATES[rateIndex]};
+  return {bytes:Uint8Array.from(bytes), activeStage, stages, pollingRateHz, issues};
+}
+/**
+ * Strict contract, required by every write path: a record with any unreadable field
+ * is refused outright, because an edit rewrites bytes this decoder did not understand.
+ * Expressed on the tolerant reader so the two can never disagree about a field.
+ */
+export function decodeGWolvesProfile(bytes:Uint8Array):GWolvesProfile {
+  const reading = readGWolvesProfile(bytes);
+  if (reading.issues.length) throw new Error(reading.issues[0].reason);
+  return {bytes:reading.bytes, activeStage:reading.activeStage,
+    stages:reading.stages as {x:number; y:number}[], pollingRateHz:reading.pollingRateHz as number};
 }
 export function encodeGWolvesDpi(profile:GWolvesProfile,value:GWolvesDpiValue,stage?:number):{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array} {
   if (!validGWolvesDpiValue(value)) throw new Error(`G-Wolves DPI must be ${GWOLVES_DPI_LIMITS.min}–${GWOLVES_DPI_LIMITS.max} in steps of ${GWOLVES_DPI_LIMITS.step}.`);

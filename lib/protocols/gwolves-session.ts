@@ -1,7 +1,7 @@
 import { createHidCloser } from './hid-close';
 import type {HidApi,HidDevice,HidReport} from '../hid';
 import {GWOLVES_CANDIDATES,GWOLVES_SOURCE} from './gwolves-candidates';
-import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfile} from './gwolves-codec';
+import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,readGWolvesProfile,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfileReading} from './gwolves-codec';
 
 export interface GwolvesAdapterMatch {
   adapterId:'gwolves-htx-config'; model:string; vendorId:number; productId:number;
@@ -9,11 +9,17 @@ export interface GwolvesAdapterMatch {
 }
 export interface GwolvesDeviceState {
   adapterId:'gwolves-htx-config'; model:string; protocolVersion:string; connection:'wired';
-  hardwareVerified:false; identityVerified:false; writeMode:'experimental-device';
+  hardwareVerified:false; identityVerified:false;
+  /** Read-only whenever any stored field failed to decode; writes would rewrite bytes we did not read. */
+  writeMode:'experimental-device' | 'read-only';
   evidenceLevel:'source-reviewed-synthetic-tested';
   dpi:{current:number; min:number; max:number; step:number; axes:'x'; editableStages:number[]};
-  pollingRate:{current:number; options:number[]};
-  telemetry:{dpiX:number; dpiY:number; dpiStages:{x:number; y:number}[]; activeStage:number; pollingRateHz:number};
+  /** Absent when the stored polling code is outside the reviewed table. */
+  pollingRate?:{current:number; options:number[]};
+  /** Omitted entirely when any stage failed to decode: a shortened table would make
+   *  the surviving values look like they belong to the wrong stage numbers. */
+  telemetry:{dpiX:number; dpiY:number; dpiStages?:{x:number; y:number}[]; activeStage:number; pollingRateHz?:number};
+  featureIssues?:{feature:'dpi' | 'polling-rate'; kind:'limitation'; label:{zh:string; en:string}; message:string}[];
 }
 export interface GwolvesSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
 export interface GwolvesSession extends EventTarget {
@@ -168,24 +174,40 @@ class Session extends EventTarget implements GwolvesSession {
     });
     this.tail = result.catch(() => undefined); return result;
   }
-  private async readProfile():Promise<GWolvesProfile> {
+  private async readProfile():Promise<GWolvesProfileReading> {
     this.connected(); const bytes = new Uint8Array(GWOLVES_PROFILE_BYTES);
     for (let address = 0; address < bytes.length; address += 10) {
       const length = Math.min(10,bytes.length-address);
       bytes.set(await this.exchange(encodeGWolvesRead(address,length)),address);
     }
-    return decodeGWolvesProfile(bytes);
+    return readGWolvesProfile(bytes);
   }
-  private async stableProfile():Promise<GWolvesProfile> {
+  private async stableProfile():Promise<GWolvesProfileReading> {
     const before = await this.readProfile(); const after = await this.readProfile();
     if (!sameGWolvesProfile(before.bytes,after.bytes)) throw new Error('G-Wolves profile changed during the read. Reconnect to refresh.');
     return after;
   }
-  private publish(profile:GWolvesProfile):GwolvesDeviceState {
+  private publish(profile:GWolvesProfileReading):GwolvesDeviceState {
     this.connected(); const active = profile.stages[profile.activeStage];
-    const state:GwolvesDeviceState = {adapterId:'gwolves-htx-config',model:this.match.model,protocolVersion:'G-Wolves EEPROM report 8',connection:'wired',hardwareVerified:false,identityVerified:false,writeMode:'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
-      dpi:{current:active.x,...GWOLVES_DPI_LIMITS,axes:'x',editableStages:profile.stages.map((_,index)=>index+1)},pollingRate:{current:profile.pollingRateHz,options:[...GWOLVES_RATES]},
-      telemetry:{dpiX:active.x,dpiY:active.y,dpiStages:profile.stages.map(stage => ({...stage})),activeStage:profile.activeStage+1,pollingRateHz:profile.pollingRateHz}};
+    // The selected stage carries the device's current DPI. Without it there is no
+    // state worth showing, so this one field stays fatal in both contracts.
+    if (!active) throw new Error('G-Wolves active DPI stage could not be decoded.');
+    const degraded = profile.issues.length > 0;
+    const state:GwolvesDeviceState = {adapterId:'gwolves-htx-config',model:this.match.model,protocolVersion:'G-Wolves EEPROM report 8',connection:'wired',hardwareVerified:false,identityVerified:false,writeMode:degraded ? 'read-only' : 'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
+      // A partially decoded record is never editable: every write rewrites the whole
+      // stage table, which would have to carry back bytes this decoder did not read.
+      dpi:{current:active.x,...GWOLVES_DPI_LIMITS,axes:'x',editableStages:degraded ? [] : profile.stages.map((_,index)=>index+1)},
+      telemetry:{dpiX:active.x,dpiY:active.y,activeStage:profile.activeStage+1}};
+    if (profile.stages.every(stage => stage)) state.telemetry.dpiStages = profile.stages.map(stage => ({...stage!}));
+    if (profile.pollingRateHz !== null) {
+      state.pollingRate = {current:profile.pollingRateHz,options:[...GWOLVES_RATES]};
+      state.telemetry.pollingRateHz = profile.pollingRateHz;
+    }
+    if (degraded) state.featureIssues = profile.issues.map(issue => issue.scope === 'polling-rate'
+      ? {feature:'polling-rate',kind:'limitation',label:{zh:'回报率暂不可读',en:'Polling rate unreadable'},
+         message:`${issue.reason} The stored code is outside the reviewed table, so polling is not shown and writes are refused.`}
+      : {feature:'dpi',kind:'limitation',label:{zh:'部分 DPI 档位暂不可读',en:'Some DPI stages unreadable'},
+         message:`DPI stage ${issue.stage} of ${profile.stages.length}: ${issue.reason} The stage table is withheld so no value is shown against the wrong stage, its bytes are preserved, and every write is refused while it stays undecoded.`});
     this.state = structuredClone(state); this.published = Uint8Array.from(profile.bytes);
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)})); return structuredClone(state);
   }
@@ -195,16 +217,22 @@ class Session extends EventTarget implements GwolvesSession {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for G-Wolves writes.'));
     if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value)) return Promise.reject(new Error('Unsupported G-Wolves setting value.'));
     if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the G-Wolves device first.'));
+    // Refused before any I/O: a write re-emits the whole record, so a field this
+    // decoder never read would be replaced by a guess.
+    if (this.state.writeMode === 'read-only') return Promise.reject(new Error('This G-Wolves record is read-only: a stored field was not decoded, so writes are refused.'));
     if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage))) return Promise.reject(new Error('G-Wolves DPI stage is not enabled.'));
     // Capture explicit axes before queuing so caller mutation cannot change a SET.
     const captured = typeof value === 'number' ? value : {x:value.x,y:value.y};
     const shown = this.published ? Uint8Array.from(this.published) : undefined;
     return this.enqueue(async () => {
       if (!shown || !this.published || !sameGWolvesProfile(shown,this.published)) throw new Error('G-Wolves displayed configuration changed while this edit was queued. Refresh before editing again.');
-      const before = await this.stableProfile();
-      if (!sameGWolvesProfile(before.bytes,shown)) throw new Error('G-Wolves configuration changed since it was displayed. Reconnect to refresh before editing.');
+      const reading = await this.stableProfile();
+      if (!sameGWolvesProfile(reading.bytes,shown)) throw new Error('G-Wolves configuration changed since it was displayed. Reconnect to refresh before editing.');
+      // Strict decode at the write boundary, not at display time: the record has to be
+      // fully readable right now, or this edit would rewrite bytes nobody decoded.
+      const before = decodeGWolvesProfile(reading.bytes);
       const {frame,expected} = operation === 'polling' && typeof captured === 'number' ? encodeGWolvesPolling(before,captured) : encodeGWolvesDpi(before,captured,stage);
-      if (sameGWolvesProfile(before.bytes,expected)) return this.publish(before);
+      if (sameGWolvesProfile(before.bytes,expected)) return this.publish(reading);
       await this.exchange(frame);
       const after = await this.stableProfile();
       if (!sameGWolvesProfile(after.bytes,expected)) throw new Error('G-Wolves configuration readback mismatch. Reconnect to read the device.');
