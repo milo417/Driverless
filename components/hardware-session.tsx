@@ -16,6 +16,7 @@ import { retainedSettingDraftsFor } from '@/lib/protocols/setting-drafts';
 import { canDispatchHardwareCommand, performHardwareCommand, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { confirmMacroDraftWrite, retainedMacroDraftsFor } from '@/lib/protocols/macro-drafts';
 import { closeRetainedMouseSessions, retainedMouseSessionsFor } from '@/lib/protocols/session-cleanup';
+import { observeWriteProgress, type DeviceWritePhase } from '@/lib/protocols/write-progress';
 import './hardware-session.css';
 
 export { performHardwareWrite } from '@/lib/protocols/control-actions';
@@ -29,7 +30,7 @@ export interface SupportMatch {
 }
 
 type Operation = 'connect' | 'read' | 'write' | 'close' | null;
-export type HardwareSessionPhase = 'usb-selected' | 'reading' | 'ready' | 'applying' | 'unsupported' | 'failed' | 'closing' | 'closed';
+export type HardwareSessionPhase = 'usb-selected' | 'reading' | 'ready' | 'applying' | 'unsupported' | 'failed' | 'closing' | 'closed' | DeviceWritePhase;
 
 export function hardwareSessionPhaseLabel(phase: HardwareSessionPhase, locale: 'zh' | 'en'): string {
   const labels:Record<HardwareSessionPhase,readonly [string,string]> = {
@@ -37,12 +38,29 @@ export function hardwareSessionPhaseLabel(phase: HardwareSessionPhase, locale: '
     reading:['正在读取设置','Reading settings'],
     ready:['设置读取成功','Settings ready'],
     applying:['正在应用设置','Applying settings'],
+    checking:['检查当前设置','Checking current settings'],
+    sending:['发送修改','Sending changes'],
+    verifying:['回读确认','Verifying readback'],
     unsupported:['当前接口未适配','Interface not adapted'],
     failed:['设置操作未完成','Settings operation failed'],
     closing:['正在关闭设置会话','Closing settings session'],
     closed:['设置会话已关闭','Settings session closed'],
   };
   return labels[phase][locale === 'en' ? 1 : 0];
+}
+
+export function observeHardwareWriteProgress(
+  current: EventTarget,
+  token: number,
+  context: () => { alive: boolean; generation: number; session: EventTarget | null; operation: Operation },
+  onPhase: (phase: DeviceWritePhase) => void,
+): () => void {
+  let active = true;
+  const stop = observeWriteProgress(current, phase => {
+    const now = context();
+    if (active && now.alive && now.generation === token && now.session === current && now.operation === 'write') onPhase(phase);
+  });
+  return () => { active = false; stop(); };
 }
 
 export function hardwareSessionErrorMessage(cause: unknown, locale: 'zh' | 'en'): string {
@@ -128,8 +146,10 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const generation = useRef(0);
   const operationLock = useRef(false);
   const activeOperation = useRef<Operation>(null);
+  const writeProgressCleanup = useRef<(() => void) | null>(null);
   const initialRead = useRef(false);
   const [operation, setOperation] = useState<Operation>(null);
+  const [writePhase, setWritePhase] = useState<DeviceWritePhase | null>(null);
   const [state, setState] = useState<DeviceRuntimeState | null>(null);
   const [sessionClosed, setSessionClosed] = useState(false);
   const [notice, setNotice] = useState('');
@@ -159,6 +179,8 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
       alive.current = false;
       generation.current += 1;
       lookupRequest.current += 1;
+      writeProgressCleanup.current?.();
+      writeProgressCleanup.current = null;
       if (session.current) closingSessions.add(session.current);
       session.current?.cancel();
       session.current = null;
@@ -171,12 +193,15 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     const interruptedWrite = activeOperation.current === 'write';
     const detail = (event as CustomEvent<{ reason?: string; error?: Error } | Error | undefined>).detail;
     const reason = detail instanceof Error ? detail.message : detail?.reason;
+    writeProgressCleanup.current?.();
+    writeProgressCleanup.current = null;
     generation.current += 1;
     operationLock.current = false;
     activeOperation.current = null;
     closingSessions.add(current);
     session.current = null;
     setOperation(null);
+    setWritePhase(null);
     setSessionClosed(true);
     setError(hardwareSessionErrorMessage(detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.'), locale));
     setNotice(interruptedWrite ? l('设置操作未完成，请重新连接并读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Reconnect and read it to check its current values.') : '');
@@ -188,7 +213,9 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     operationLock.current = true;
     activeOperation.current = kind;
     const token = ++generation.current;
+    let stopObserving: (() => void) | undefined;
     setOperation(kind);
+    setWritePhase(null);
     setError('');
     setNotice('');
     onStatusChange(kind === 'write' ? 'applying' : 'reading');
@@ -203,7 +230,15 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
         session.current = current;
         sessionIdentity.current = crypto.randomUUID();
       }
-      const next = await action(session.current);
+      const current = session.current;
+      if (kind === 'write') {
+        stopObserving = observeHardwareWriteProgress(current, token, () => ({
+          alive: alive.current, generation: generation.current, session: session.current, operation: activeOperation.current,
+        }), phase => { setWritePhase(phase); onStatusChange(phase); });
+        writeProgressCleanup.current = stopObserving;
+      }
+      const next = await action(current);
+      stopObserving?.();
       if (!alive.current || token !== generation.current) return;
       onAccepted?.(next);
       setState(next);
@@ -211,6 +246,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
       onStatusChange('ready');
       return next;
     } catch (cause) {
+      stopObserving?.();
       if (!alive.current || token !== generation.current) return;
       setError(hardwareSessionErrorMessage(cause, locale));
       onStatusChange('failed');
@@ -226,10 +262,13 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
       if (previous) closingSessions.add(previous);
       previous?.cancel();
     } finally {
+      stopObserving?.();
+      if (writeProgressCleanup.current === stopObserving) writeProgressCleanup.current = null;
       if (alive.current && token === generation.current) {
         operationLock.current = false;
         activeOperation.current = null;
         setOperation(null);
+        setWritePhase(null);
       }
     }
   }, [adapter, connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange]);
@@ -248,6 +287,8 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   async function closeSession() {
     if (activeOperation.current === 'close') return;
     const interruptedWrite = activeOperation.current === 'write';
+    writeProgressCleanup.current?.();
+    writeProgressCleanup.current = null;
     const token = ++generation.current;
     operationLock.current = true;
     activeOperation.current = 'close';
@@ -255,6 +296,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     session.current = null;
     if (previous) closingSessions.add(previous);
     setOperation('close');
+    setWritePhase(null);
     setState(null);
     setSessionClosed(true);
     setError('');
@@ -334,7 +376,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
 
   return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
     {(busy || !connected || sessionClosed || error || notice) && <div className="hs-statusbar" aria-live="polite">
-      <p className={error ? 'hs-error hs-error-visible' : undefined} role={error ? 'alert' : 'status'}>{busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? l('正在应用…', 'Applying…') : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</> : error ? <>{t(error)}{notice && <> {notice}</>}</> : !connected ? l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.') : notice || l('配置连接已停止。', 'Configuration connection stopped.')}</p>
+      <p className={error ? 'hs-error hs-error-visible' : undefined} role={error ? 'alert' : 'status'}>{busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</> : error ? <>{t(error)}{notice && <> {notice}</>}</> : !connected ? l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.') : notice || l('配置连接已停止。', 'Configuration connection stopped.')}</p>
       {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
     </div>}
     {connected && !adapter && <div className="hs-unsupported" role="status"><Info size={18}/><div><h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4><p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p></div></div>}

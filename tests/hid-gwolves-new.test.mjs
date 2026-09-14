@@ -629,3 +629,33 @@ test('GW decoded macro references remain replaceable when their slot contents ar
     assert.deepEqual([...d.macroSlots],contents);assert.deepEqual(d.nativeBindings.filter(row=>row.id!==4||row.mode!==0),bindings.filter(row=>row.id!==4||row.mode!==0));
   }finally{await s.disconnect();}
 });
+
+test('write progress follows CompX scalar and structured writes through independent readback',async()=>{
+  for(const structured of [false,true]) {
+    const d=new Mouse(),s=createCompxSession(d,{confirmRead:true});await s.connect();
+    const phases=[],traffic=[];let phase;
+    s.addEventListener('writephasechange',event=>{phase=event.detail;phases.push(phase);});
+    d.onSend=q=>traffic.push({write:q[5]<128,phase});
+    const next=structured?await s.setDpiTable(d.stages.map(row=>({x:row.x+50,y:row.y})),{confirm:true}):await s.setDpi(1700,{confirm:true});
+    assert.ok(next.dpi);
+    assert.deepEqual(phases,['checking','sending','verifying']);
+    const at=traffic.findIndex(row=>row.write);
+    assert.ok(at>0&&at<traffic.length-1);
+    assert.ok(traffic.slice(0,at).every(row=>row.phase==='checking'&&!row.write));
+    assert.equal(traffic[at].phase,'sending');assert.equal(traffic.filter(row=>row.write).length,1);
+    assert.ok(traffic.slice(at+1).every(row=>row.phase==='verifying'&&!row.write));
+    await s.disconnect();
+  }
+});
+
+test('write progress keeps a CompX readback failure distinct from completion and a no-op from sending',async()=>{
+  const d=new Mouse(),s=createCompxSession(d,{confirmRead:true});const initial=await s.connect(),phases=[];
+  s.addEventListener('writephasechange',event=>phases.push(event.detail));
+  await s.setDpiTable(d.stages.map(row=>({...row})),{confirm:true});
+  assert.deepEqual(phases,['checking']);assert.equal(d.writes.length,0);
+  phases.length=0;d.ignoreWrites=true;
+  await assert.rejects(s.setDpi(1700,{confirm:true}),/readback/);
+  assert.deepEqual(phases,['checking','sending','verifying']);assert.equal(d.writes.length,1);
+  assert.equal(d.stages.at(-1).x,initial.dpi.current);
+  await s.disconnect();
+});

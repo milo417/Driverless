@@ -1,3 +1,4 @@
+import { emitWritePhase } from './write-progress';
 import { CLASSIC_MACRO_MAX_BYTES, classicMacroSlots, classicMacroReferencesKnown, classicMacroBinding, validClassicMacroBinding, encodeClassicMacroBinding, encodeClassicMacroOperation, decodeClassicMacroReply, encodeClassicMacroEvents, classicMacroCapabilities, type ClassicMacroDialect, type ClassicMacroOperation, type ClassicMacroSnapshot } from './compx-classic-macros';
 import { COMPX_CLASSIC_BUTTON_ACTIONS, compxClassicKeyboardUsages, compxClassicActionId, compxClassicKeyboard, compxClassicParameters, validCompxClassicKeyboard, validCompxClassicParameters, compxClassicParameterRow } from './compx-classic-buttons';
 import type { DeviceDpiTable, DeviceSettingGroup, DeviceKeyboardBinding, DeviceMacroEvent, DeviceMacroBinding, DeviceMacroStore } from './settings-types';
@@ -393,6 +394,7 @@ class Session extends EventTarget implements CompxReadSession {
     try{if(events)data=encodeClassicMacroEvents(events,this.match.dialect as ClassicMacroDialect);}catch(error){return Promise.reject(error);}
     const shown=structuredClone(this.state),signature=this.firmwareSignature;
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw Error('Classic macro settings changed since this request.');
       await this.verifyReceiverMouse();const before=await this.readState(false);
       const beforeSlot=before.macros?.slots.find(s=>s.id===slot);
@@ -402,19 +404,27 @@ class Session extends EventTarget implements CompxReadSession {
       const expected=structuredClone(before);
       await this.verifyReceiverMouse();
       if(data) {
+        emitWritePhase(this,'sending');
         await this.classicMacroOperation({operation:'allocate',slot,size:data.length});
+        emitWritePhase(this,'verifying');
         const size=(await this.classicMacroOperation({operation:'size',slot})).slice(2).reduce((a,b)=>a*256+b,0);
         if(size!==data.length)throw Error('Classic macro allocation readback mismatch. The allocation may have applied.');
         for(let offset=0;offset<data.length;offset+=51) {
           await this.verifyReceiverMouse();const chunk=data.slice(offset,offset+51);
+          emitWritePhase(this,'sending');
           await this.classicMacroOperation({operation:'write',slot,offset,data:chunk});
+          emitWritePhase(this,'verifying');
           const read:number[]=[];
           for(let i=0;i<chunk.length;i+=50)read.push(...(await this.classicMacroOperation({operation:'read',slot,offset:offset+i,count:Math.min(50,chunk.length-i)})).slice(7));
           if(JSON.stringify(read)!==JSON.stringify(chunk))throw Error('Classic macro chunk readback mismatch. The upload may be partial.');
         }
-      } else await this.classicMacroOperation({operation:'delete',slot});
+      } else {
+        emitWritePhase(this,'sending');
+        await this.classicMacroOperation({operation:'delete',slot});
+      }
       const slots=expected.telemetry.classicMacroStore!.slots;
       slots[slots.findIndex(s=>s.id===slot)]={id:slot,size:data?.length??0,data:data??[]};
+      emitWritePhase(this,'verifying');
       const after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro full readback mismatch. Reconnect and inspect the device.');
       this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
@@ -426,6 +436,7 @@ class Session extends EventTarget implements CompxReadSession {
     if(consent?.confirm!==true||!validClassicMacroBinding(binding,dialect)||!this.state||!available(this.state))return Promise.reject(Error('Classic macro binding is unavailable. Keep a left-click binding.'));
     const captured={...binding},shown=structuredClone(this.state),signature=this.firmwareSignature;
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw Error('Classic macro settings changed since this request.');
       await this.verifyReceiverMouse();const before=await this.readState(false);
       if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!available(before,captured))throw Error('Classic macro settings changed since the displayed read.');
@@ -434,7 +445,7 @@ class Session extends EventTarget implements CompxReadSession {
       const rows=expected.telemetry.compxSettings!.buttonAssignments!;rows[rows.findIndex(r=>r.id===button)]=row;this.replaceClassicBinding(expected,row);
       if(!sameConfiguration(before,expected)) {
         if(!rows.some(row=>compxClassicActionId(row,dialect)==='mouse.left'))throw Error('Keep at least one classic left-click binding.');
-        await this.verifyReceiverMouse();await this.bounded(()=>this.device.sendFeatureReport(0,q));await this.pause(30);
+        await this.verifyReceiverMouse();emitWritePhase(this,'sending');await this.bounded(()=>this.device.sendFeatureReport(0,q));await this.pause(30);
         let acknowledged=false;
         for(let n=0;n<8;n++) {
           const view=await this.bounded(()=>this.device.receiveFeatureReport(0));
@@ -445,6 +456,7 @@ class Session extends EventTarget implements CompxReadSession {
         }
         if(!acknowledged)throw Error('Classic macro binding did not complete.');
       }
+      emitWritePhase(this,'verifying');
       const after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro binding readback mismatch. The binding may have applied.');
       this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
@@ -524,7 +536,9 @@ class Session extends EventTarget implements CompxReadSession {
   }
   private async writeMacroBinding(row:GwolvesStoredBinding):Promise<void> {
     await this.verifyReceiverMouse();
+    emitWritePhase(this,'sending');
     await this.macroOperation({operation:'binding-write',binding:row});
+    emitWritePhase(this,'verifying');
     const read=await this.readMacroBinding(row.id,row.mode);
     await this.verifyReceiverMouse();
     if(JSON.stringify(read)!==JSON.stringify(row))throw new Error('G-Wolves macro binding readback mismatch. The write may have applied.');
@@ -540,6 +554,7 @@ class Session extends EventTarget implements CompxReadSession {
   private macroChange(slot:number,data:number[]|undefined):Promise<CompxDeviceState> {
     const shown=structuredClone(this.state!),signature=this.firmwareSignature;
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw new Error('G-Wolves macro settings changed since this edit was requested.');
       await this.verifyReceiverMouse();
       const before=await this.readState(false);
@@ -558,23 +573,29 @@ class Session extends EventTarget implements CompxReadSession {
       const expectedStore=expected.telemetry.gwolvesMacroStore!;
       await this.verifyReceiverMouse();
       if(data) {
+        emitWritePhase(this,'sending');
         await this.macroOperation({operation:'allocate',slot,size:data.length});
+        emitWritePhase(this,'verifying');
         const size=await this.macroOperation({operation:'size',slot});
         if(size.slice(2).reduce((a,b)=>a*256+b,0)!==data.length)throw new Error('G-Wolves macro allocation readback mismatch.');
         for(let offset=0;offset<data.length;offset+=51) {
           await this.verifyReceiverMouse();
+          emitWritePhase(this,'sending');
           await this.macroOperation({operation:'chunk-write',slot,offset,data:data.slice(offset,offset+51)});
         }
         expectedStore.slots=expectedStore.slots.filter(row=>row.id!==slot).concat({id:slot,size:data.length,data:[...data]}).sort((a,b)=>a.id-b.id);
         if(!old)expectedStore.freeBytes-=4096;
       } else {
+        emitWritePhase(this,'sending');
         await this.macroOperation({operation:'delete',slot});
         expectedStore.slots=expectedStore.slots.filter(row=>row.id!==slot);expectedStore.freeBytes+=4096;
       }
+      emitWritePhase(this,'verifying');
       let after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro readback mismatch. The operation may have partially applied; reconnect and inspect the device.');
       if(data&&references.length) {
         for(const reference of references){await this.writeMacroBinding(reference);this.replaceExpectedBinding(expected,reference);}
+        emitWritePhase(this,'verifying');
         after=await this.readState(false);await this.verifyReceiverMouse();
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro reference restoration readback mismatch. Reconnect and inspect the device.');
       }
@@ -603,11 +624,13 @@ class Session extends EventTarget implements CompxReadSession {
     if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!validGwolvesMacroBinding(binding)||!this.state.macros?.slots.find(slot=>slot.id===binding.slot&&slot.byteLength>0)?.editable||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))return Promise.reject(new Error('G-Wolves macro binding is unavailable. Keep at least one left-click binding.'));
     const captured={slot:binding.slot,mode:binding.mode,repeat:binding.repeat},shown=structuredClone(this.state),signature=this.firmwareSignature;
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw new Error('G-Wolves macro settings changed since this edit was requested.');
       await this.verifyReceiverMouse();const before=await this.readState(false);
       if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(slot=>slot.id===captured.slot&&slot.byteLength>0)?.editable||!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw new Error('G-Wolves macro settings changed since the displayed read.');
       const expected=structuredClone(before),row=gwolvesMacroBindingRow(button,0,captured);this.replaceExpectedBinding(expected,row);
       if(!sameConfiguration(expected,before))await this.writeMacroBinding(row);
+      emitWritePhase(this,'verifying');
       const after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro binding readback mismatch. The write may have applied.');
       this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
@@ -723,6 +746,7 @@ class Session extends EventTarget implements CompxReadSession {
 
   private async write(write:CompxWrite):Promise<void> {
     const frame = encodeCompxWrite(write);
+    emitWritePhase(this,'sending');
     await this.bounded(() => this.device.sendFeatureReport(0,frame));
     const common = this.match.dialect === 'gwolves'?20:this.match.dialect === 'wlmouse' ? 30 : 15;
     await this.pause(common);
@@ -752,6 +776,7 @@ class Session extends EventTarget implements CompxReadSession {
     if (requestedStage !== undefined && (!Number.isInteger(requestedStage) || !this.state.dpi?.editableStages.includes(requestedStage))) return Promise.reject(new Error('CompX DPI stage is not enabled.'));
     const shown = structuredClone(this.state), shownSignature = this.firmwareSignature;
     return this.enqueue(async () => {
+      emitWritePhase(this,'checking');
       if(!this.state||!sameConfiguration(shown,this.state)||shownSignature!==this.firmwareSignature)throw new Error('CompX settings changed since this edit was requested. Read again before writing.');
       await this.verifyReceiverMouse();
       const before = await this.readState(false), beforeSignature = this.firmwareSignature;
@@ -811,6 +836,7 @@ class Session extends EventTarget implements CompxReadSession {
       }
       await this.verifyReceiverMouse();
       await this.write(write);
+      emitWritePhase(this,'verifying');
       const after = await this.readState(false);
       await this.verifyReceiverMouse();
       if (after.writeMode !== 'experimental-device' || this.firmwareSignature !== beforeSignature || !sameConfiguration(expected,after)) throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
@@ -825,6 +851,7 @@ class Session extends EventTarget implements CompxReadSession {
   private structuredChange(prepare:(before:CompxDeviceState,expected:CompxDeviceState)=>CompxWrite|{write:CompxWrite;expected:CompxDeviceState}[]):Promise<CompxDeviceState> {
     const shown=structuredClone(this.state!),shownSignature=this.firmwareSignature;
     return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
       if(!this.state||!sameConfiguration(shown,this.state)||shownSignature!==this.firmwareSignature)throw new Error('CompX settings changed since this edit was requested. Read again before writing.');
       await this.verifyReceiverMouse();
       const before=await this.readState(false),beforeSignature=this.firmwareSignature;
@@ -838,6 +865,7 @@ class Session extends EventTarget implements CompxReadSession {
         let after=before;
         for(const step of steps) {
           await this.verifyReceiverMouse();await this.write(step.write);
+          emitWritePhase(this,'verifying');
           after=await this.readState(false);await this.verifyReceiverMouse();
           if(after.writeMode!=='experimental-device'||this.firmwareSignature!==beforeSignature||!sameConfiguration(step.expected,after))throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
         }
