@@ -83,7 +83,7 @@ export interface CompxProfileReading {profile:number|null; raw:number; issue?:st
 /** C75-length stays fatal (framing). C75-profile-zero degrades: zero is also the vendor
  *  getter's failure default, so it is reported unknown rather than guessed as 1. */
 export function readCompxProfile(payload:Uint8Array, dialect:CompxDialect = 'lamzu'):CompxProfileReading {
-  if (payload.length !== 1) throw new Error('Invalid active CompX profile.');
+  if (payload.length !== 1) throw new Error('Unexpected CompX active-profile reply length.');
   if (dialect !== 'koone-r11' && payload[0] === 0) return {profile:null, raw:payload[0],
     issue:'active profile reported 0, which is also the vendor getter\'s failure default; it is not assumed to mean profile 1'};
   return {profile:payload[0], raw:payload[0]};
@@ -109,7 +109,7 @@ export interface CompxDpiStagesReading {
  * disabled stage, and a zero Y never mirrors X.
  */
 export function readCompxDpiStages(payload:Uint8Array, profile:number, dialect:CompxDialect='lamzu'):CompxDpiStagesReading {
-  if (payload.length < 6 || payload[0] !== profile || payload[1] < 1 || payload[1] > (dialect==='gwolves'?7:6) || payload.length !== 2 + payload[1] * 4) throw new Error('Invalid CompX DPI stage list or profile.');
+  if (payload.length < 6 || payload[0] !== profile || payload[1] < 1 || payload[1] > (dialect==='gwolves'?7:6) || payload.length !== 2 + payload[1] * 4) throw new Error('Malformed CompX DPI stage reply: length, profile echo or declared stage count.');
   const values = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
   const issues:string[] = [];
   const stages = Array.from({length:payload[1]}, (_, index):CompxDpiStage|null => {
@@ -134,7 +134,7 @@ export interface CompxActiveStageReading {stage:number|null; raw:number; issue?:
  * is explicit that `active-1` array access and write-target selection stop here.
  */
 export function readCompxActiveStage(payload:Uint8Array, profile:number, count:number, dialect:CompxDialect = 'lamzu'):CompxActiveStageReading {
-  if (payload.length !== 2 || payload[0] !== profile) throw new Error('Invalid active CompX DPI stage.');
+  if (payload.length !== 2 || payload[0] !== profile) throw new Error('Malformed CompX active-stage reply: length or profile echo.');
   const stage = payload[1] + (dialect === 'koone-r11' ? 1 : 0);
   if (stage < 1 || stage > count) return {stage:null, raw:payload[1],
     issue:`active stage ${stage} is outside the ${count} stages this profile reported; the raw byte is preserved and is not used as an index`};
@@ -182,7 +182,7 @@ export interface CompxBatteryReading {
  * charging", because only 1 has an established meaning.
  */
 export function readCompxBattery(payload:Uint8Array):CompxBatteryReading {
-  if (payload.length !== 2) throw new Error('Invalid CompX battery response.');
+  if (payload.length !== 2) throw new Error('Unexpected CompX battery reply length.');
   const issues:string[] = [];
   const charging = payload[0] > 1 ? null : payload[0] === 1;
   if (charging === null) issues.push(`charging flag ${payload[0]} is outside the established 0/1 meaning; the raw byte is preserved and no charge state is asserted`);

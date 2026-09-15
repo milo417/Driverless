@@ -5,17 +5,17 @@
   "byFile": {
     "lib/protocols/asus-codec.ts": 7,
     "lib/protocols/aula-codec.ts": 1,
-    "lib/protocols/compx-codec.ts": 78,
+    "lib/protocols/compx-codec.ts": 74,
     "lib/protocols/corsair-codec.ts": 1,
     "lib/protocols/darmoshark-button-codec.ts": 3,
-    "lib/protocols/darmoshark-codec.ts": 39,
+    "lib/protocols/darmoshark-codec.ts": 35,
     "lib/protocols/darmoshark-light-codec.ts": 4,
     "lib/protocols/darmoshark-macro-codec.ts": 11,
     "lib/protocols/eeprom16-codec.ts": 8,
-    "lib/protocols/endgame-codec.ts": 4,
+    "lib/protocols/endgame-codec.ts": 5,
     "lib/protocols/endgame-profile-codec.ts": 18,
     "lib/protocols/finalmouse-codec.ts": 6,
-    "lib/protocols/glorious-codec.ts": 9,
+    "lib/protocols/glorious-codec.ts": 10,
     "lib/protocols/gwolves-codec.ts": 2,
     "lib/protocols/gwolves-htm-codec.ts": 1,
     "lib/protocols/hidpp-codec.ts": 9,
@@ -27,7 +27,7 @@
     "lib/protocols/mchose-codec.ts": 7,
     "lib/protocols/nape-bindings-codec.ts": 2,
     "lib/protocols/nape-codec.ts": 11,
-    "lib/protocols/ninjutso-codec.ts": 14,
+    "lib/protocols/ninjutso-codec.ts": 17,
     "lib/protocols/pulsar-cmouse-codec.ts": 3,
     "lib/protocols/pulsar-vmouse-codec.ts": 12,
     "lib/protocols/pwnage-button-codec.ts": 3,
@@ -46,11 +46,11 @@
     "lib/protocols/zaunkoenig-codec.ts": 9
   },
   "counts": {
-    "deviceReply": 289,
+    "deviceReply": 286,
     "encoderViaDecoder": 74,
     "files": 41,
     "requestShape": 35,
-    "value": 398
+    "value": 395
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
@@ -467,26 +467,6 @@
       "message": "Invalid macro binding."
     },
     {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "readCompxActiveStage",
-      "message": "Invalid active CompX DPI stage."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "readCompxBattery",
-      "message": "Invalid CompX battery response."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "readCompxDpiStages",
-      "message": "Invalid CompX DPI stage list or profile."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "readCompxProfile",
-      "message": "Invalid active CompX profile."
-    },
-    {
       "file": "lib/protocols/corsair-codec.ts",
       "function": "corsairStageWrite",
       "message": "Invalid Corsair numbered DPI stage."
@@ -530,16 +510,6 @@
       "file": "lib/protocols/darmoshark-codec.ts",
       "function": "decodeDarmosharkPower → integer(rateCount,1,6,'polling capability')",
       "message": "Invalid Darmoshark ${label}."
-    },
-    {
-      "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings",
-      "message": "Inconsistent Darmoshark snapshot."
-    },
-    {
-      "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings",
-      "message": "Missing Darmoshark system record."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
@@ -683,16 +653,6 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "readDarmosharkSettings",
-      "message": "Inconsistent Darmoshark snapshot."
-    },
-    {
-      "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "readDarmosharkSettings",
-      "message": "Missing Darmoshark system record."
-    },
-    {
-      "file": "lib/protocols/darmoshark-codec.ts",
       "function": "validateDarmosharkDpi",
       "message": "Darmoshark DPI must use a 50-DPI step."
     },
@@ -819,7 +779,17 @@
     {
       "file": "lib/protocols/endgame-codec.ts",
       "function": "decodeEndgameConfig",
-      "message": "ISSUE_MESSAGE[config.issues[0].field]"
+      "message": "Invalid Endgame enabled DPI stage count."
+    },
+    {
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "decodeEndgameConfig",
+      "message": "Invalid Endgame enabled DPI stage."
+    },
+    {
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "decodeEndgameConfig",
+      "message": "Invalid Endgame polling divider."
     },
     {
       "file": "lib/protocols/endgame-codec.ts",
@@ -830,11 +800,6 @@
       "file": "lib/protocols/endgame-codec.ts",
       "function": "decodeEndgameFeature",
       "message": "Unknown Endgame feature report."
-    },
-    {
-      "file": "lib/protocols/endgame-codec.ts",
-      "function": "readEndgameConfig",
-      "message": "Invalid Endgame configuration response."
     },
     {
       "file": "lib/protocols/endgame-profile-codec.ts",
@@ -974,7 +939,17 @@
     {
       "file": "lib/protocols/glorious-codec.ts",
       "function": "decodeGloriousEternalResearchBlock",
-      "message": "reading.issues[0].strictMessage"
+      "message": "Invalid Eternal stage metadata."
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "decodeGloriousEternalResearchBlock",
+      "message": "Unsupported Eternal DPI."
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "decodeGloriousEternalResearchBlock",
+      "message": "Unsupported Eternal polling code."
     },
     {
       "file": "lib/protocols/glorious-codec.ts",
@@ -995,11 +970,6 @@
       "file": "lib/protocols/glorious-codec.ts",
       "function": "patchGloriousEternalResearchBlock",
       "message": "Unsupported Eternal research change."
-    },
-    {
-      "file": "lib/protocols/glorious-codec.ts",
-      "function": "readGloriousEternalResearchBlock",
-      "message": "Expected an explicit 123-byte Eternal profile block."
     },
     {
       "file": "lib/protocols/gwolves-codec.ts",
@@ -1349,7 +1319,22 @@
     {
       "file": "lib/protocols/ninjutso-codec.ts",
       "function": "inspectNinjutsoV2Configuration",
-      "message": "reading.issues[0].strictMessage"
+      "message": "Invalid Ninjutso DPI stage count or selected stage."
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2Configuration",
+      "message": "Ninjutso battery byte is outside the percentage range."
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2Configuration",
+      "message": "Unknown Ninjutso charging byte."
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2Configuration",
+      "message": "Unknown Ninjutso polling rate code."
     },
     {
       "file": "lib/protocols/ninjutso-codec.ts",

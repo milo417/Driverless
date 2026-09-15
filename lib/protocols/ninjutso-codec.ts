@@ -219,10 +219,25 @@ export function readNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Fo
     issues,
   };
 }
-/** Strict entry: signature and every message unchanged, built on the tolerant reader. */
+/**
+ * Strict entry: signature and every message unchanged, built on the tolerant reader.
+ *
+ * One literal message per field, never `issues[0].strictMessage`:
+ * scripts/decode-throw-scan.mjs can only record a computed message's source text, so that
+ * property read froze all four as one opaque baseline entry and a fifth would have moved
+ * nothing. The `battery` and `charging` literals repeat what `batteryPercent` and
+ * `charging` throw, and tests/hid-ninjutso.test.mjs asserts each of the four against the
+ * issue's own strictMessage, so the two copies cannot drift apart. The annotation on
+ * `field` is the exhaustiveness check: widen NinjutsoReadIssue['field'] without adding a
+ * branch here and this assignment stops compiling.
+ */
 export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
   const reading = readNinjutsoV2Configuration(view, format);
-  if (reading.issues.length) throw new Error(reading.issues[0].strictMessage);
+  const field:'battery' | 'charging' | 'dpi-stages' | 'polling-rate' | undefined = reading.issues[0]?.field;
+  if (field === 'dpi-stages') throw new Error('Invalid Ninjutso DPI stage count or selected stage.');
+  if (field === 'polling-rate') throw new Error('Unknown Ninjutso polling rate code.');
+  if (field === 'battery') throw new Error('Ninjutso battery byte is outside the percentage range.');
+  if (field === 'charging') throw new Error('Unknown Ninjutso charging byte.');
   return reading;
 }
 

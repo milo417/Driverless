@@ -64,7 +64,7 @@ test('invalid research blocks and stages fail without returning a patch',()=>{
 // every read-side limit here is this build's own — the vendor imposes none, never reading.
 test('an Eternal value this build cannot read is reported, not thrown away',()=>{
   // The 123-byte length and the record identity stay fatal.
-  for(const length of [0,122,124]) assert.throws(()=>codec.readGloriousEternalResearchBlock(new Uint8Array(length)),/123-byte/);
+  for(const length of [0,122,124]) assert.throws(()=>codec.readGloriousEternalResearchBlock(new Uint8Array(length)),/must contain exactly 123 bytes/);
 
   // block[3] carries the count in the low nibble and the selected stage in the high one.
   const meta=fixture();meta[3]=0x07;
@@ -393,5 +393,23 @@ test('a Glorious stored profile with an unreadable value stays connected and rea
       assert.equal(data.sends.length,before,`${label}: a read-only profile receives no write`);
       assert.equal(severed,0,`${label}: refusing a write must not disconnect`);
     }finally{await s.disconnect();}
+  }
+});
+
+// decodeGloriousEternalResearchBlock used to rethrow `issues[0].strictMessage`, which
+// scripts/decode-throw-scan.mjs can only record as that expression's source text: all three
+// value messages were frozen as one opaque baseline entry and a fourth would have moved
+// nothing. The strict entry now carries a literal per branch, and this pins each literal to
+// the tolerant reader's own strictMessage so the two copies cannot drift apart.
+test('the strict Eternal entry throws exactly what the tolerant read recorded',()=>{
+  const faults=[['stage-metadata',block=>{block[3]=0x07;}],['polling-code',block=>{block[2]=5;}],['dpi',block=>{block[5+5]=220;}]];
+  for(const [field,mutate] of faults){
+    const block=fixture();mutate(block);
+    const reading=codec.readGloriousEternalResearchBlock(block);
+    assert.equal(reading.issues[0].field,field);
+    assert.throws(()=>codec.decodeGloriousEternalResearchBlock(block),error=>{
+      assert.equal(error.message,reading.issues[0].strictMessage,field);
+      return true;
+    });
   }
 });

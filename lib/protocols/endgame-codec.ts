@@ -59,11 +59,6 @@ export function decodeEndgameFeature(view:DataView, reportId:number):{status:'re
   return {status:'ready', payload:Uint8Array.from(data)};
 }
 
-const ISSUE_MESSAGE:Readonly<Record<EndgameReadIssue['field'],string>> = Object.freeze({
-  'stage-count':'Invalid Endgame enabled DPI stage count.',
-  'polling-divider':'Invalid Endgame polling divider.',
-  'dpi-stage':'Invalid Endgame enabled DPI stage.',
-});
 /**
  * Tolerant read of the A0 configuration reply.
  *
@@ -90,7 +85,7 @@ const ISSUE_MESSAGE:Readonly<Record<EndgameReadIssue['field'],string>> = Object.
  * belonged to stage 4. Evidence: audits/endgame/AUDIT.json.
  */
 export function readEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate):EndgameConfig {
-  if (!(payload instanceof Uint8Array) || payload.length !== ENDGAME_CONFIG_REPORT_BYTES || payload[0] !== 1) throw new Error('Invalid Endgame configuration response.');
+  if (!(payload instanceof Uint8Array) || payload.length !== ENDGAME_CONFIG_REPORT_BYTES || payload[0] !== 1) throw new Error('Unexpected Endgame configuration reply length or status byte.');
   const bytes = payload.slice(15, 15 + ENDGAME_CONFIG_BYTES);
   const issues:EndgameReadIssue[] = [];
   const enabledStages = bytes[OFFSET.stageCount];
@@ -130,10 +125,19 @@ export function readEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate
  * Strict contract for every write path, expressed on the tolerant reader. The message and
  * the order in which the three conditions are reported are unchanged, so existing callers
  * and their tests see exactly what they saw before.
+ *
+ * One literal message per branch, never a lookup table: scripts/decode-throw-scan.mjs can
+ * only record the source text of a computed message, so `ISSUE_MESSAGE[field]` froze all
+ * three of these as one opaque baseline entry and a fourth would have moved nothing. The
+ * annotation on `field` is the exhaustiveness check the table used to provide: widen
+ * EndgameReadIssue['field'] without adding a branch here and this assignment stops compiling.
  */
 export function decodeEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate):EndgameConfig {
   const config = readEndgameConfig(payload, candidate);
-  if (config.issues.length) throw new Error(ISSUE_MESSAGE[config.issues[0].field]);
+  const field:'stage-count' | 'polling-divider' | 'dpi-stage' | undefined = config.issues[0]?.field;
+  if (field === 'stage-count') throw new Error('Invalid Endgame enabled DPI stage count.');
+  if (field === 'polling-divider') throw new Error('Invalid Endgame polling divider.');
+  if (field === 'dpi-stage') throw new Error('Invalid Endgame enabled DPI stage.');
   return config;
 }
 
