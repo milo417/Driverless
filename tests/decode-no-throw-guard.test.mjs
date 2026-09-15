@@ -183,7 +183,7 @@ export function decodeD(data:Uint8Array):number { return helper(data[2]); }
 export function decodeE(data:Uint8Array):number { const err = new RangeError('DPI is out of range.'); if (data[0] > 5) throw err; return data[0]; }
 function aliased(code:number):number { if (code > 3) throw new Error('unknown enum code'); return code; }
 export { aliased as decodeAliased };
-export class Decoder { decode():void { throw new Error('class methods are not scanned'); } }
+export class Decoder { decode():void { throw new Error('a method of an exported class is scanned'); } }
 `;
   const throws = scanSource(sample, 'sample-codec.ts');
   assert.deepEqual(throws.map(({function:name, message, classification, callee, via}) => [name, callee, message, classification, via.join(',')]), [
@@ -207,8 +207,11 @@ export class Decoder { decode():void { throw new Error('class methods are not sc
     // throw it was built as, not a rethrow. Only a catch binding is a rethrow (line 9).
     ['decodeE', 'RangeError', 'DPI is out of range.', 'value', ''],
     ['aliased', 'Error', 'unknown enum code', 'value', ''],
+    // Critic finding 4: hidpp-extended's decodeExtendedRangeWords is private and reached
+    // only through ExtendedDpiRangeDecoder.add, so five throws were invisible.
+    ['Decoder.decode', 'Error', 'a method of an exported class is scanned', 'value', ''],
   ]);
-  assert.deepEqual(throws.map(entry => entry.file), Array(15).fill('sample-codec.ts'));
+  assert.deepEqual(throws.map(entry => entry.file), Array(16).fill('sample-codec.ts'));
 });
 test('scanner: only value imports make a module reachable', () => {
   const sample = "import type { A } from './a';\nimport { b, type C } from './b';\nexport type { D } from './d';\nexport { e } from './e';\nimport x from 'pkg';\nimport './side';\n";
@@ -218,7 +221,9 @@ test('scan scope: codecs the registry reaches, through session and runtime modul
   const files = await reachableCodecFiles(root);
   for (const file of ['gwolves-codec', 'eeprom16-codec', 'hidpp-codec', 'hidpp-extended-codec', 'compx-codec', 'razer-codec', 'pulsar-cmouse-codec', 'glorious-codec', 'mchose-codec']) assert.ok(files.includes(`lib/protocols/${file}.ts`), file);
   assert.ok(!files.includes('lib/protocols/abko-r01-codec.ts'), 'a codec no registered driver imports is out of scope');
-  assert.ok(files.every(file => /^lib\/protocols\/[a-z0-9-]+-codec\.ts$/.test(file)));
+  // razer-current-dpi.ts is a read-path module that is not named -codec (critic finding 4).
+  assert.ok(files.includes('lib/protocols/razer-current-dpi.ts'), 'queue #3 must be in scope');
+  assert.ok(files.every(file => /^lib\/protocols\/[a-z0-9-]+(-codec|-current-dpi)\.ts$/.test(file)));
   assert.deepEqual(files, [...files].sort((a, b) => a.localeCompare(b, 'en')));
 });
 test('diffBaseline: a second throw with an already-frozen message is reported, and so is a removal', () => {

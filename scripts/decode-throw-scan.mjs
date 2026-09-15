@@ -14,8 +14,20 @@ import { stableJson } from './research-core.mjs';
 export const SCAN_VERSION = 'decode-throw-scan-v1';
 export const REGISTRY_PATH = 'lib/protocols/registry.ts';
 export const BASELINE_PATH = 'tests/fixtures/decode-value-throws.baseline.json';
-export const CODEC_FILE = /-codec\.ts$/;
-export const DECODER_NAME = /^(decode|read)/;
+// Critic finding 4: the scan saw only `*-codec.ts`, so razer-current-dpi.ts — queue #3,
+// 13 throws, named in this guard's own pending block — was never looked at. Read-path
+// modules that are not named `-codec` are listed here explicitly rather than by widening
+// the pattern to every protocol file, which would pull in sessions and candidate tables.
+export const CODEC_FILE = /(?:-codec|-current-dpi)\.ts$/;
+/**
+ * A root is any exported function that is not an encoder. The old `^(decode|read)` prefix
+ * rule missed whole read paths: ninjutso's inspectNinjutsoV2Configuration, corsair's
+ * corsairReply/corsairIdentity/corsairStage, roccatProfile, roccatStatus, steelSeriesDpi
+ * and the verifyAerox* trio are all reached from their sessions and all throw on values.
+ * Encoders are still followed as callees when a decoder calls one — that is the Glorious
+ * pattern this guard exists to freeze — they just do not start a scan of their own.
+ */
+export const DECODER_NAME = /^(?!encode)/;
 // Identity/framing vocabulary. A message matching it names a reply that is not the
 // one asked for, which is always fatal (DECODE_THROW_PROGRAM.md, question 1).
 export const IDENTITY_MESSAGE = /length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command/i;
@@ -82,6 +94,18 @@ function topLevelFunctions(source) {
     if (ts.isFunctionDeclaration(statement) && statement.name && statement.body) register(statement.name.text, statement, statement.body, hasExport(statement));
     else if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) {
       if (ts.isIdentifier(declaration.name) && functionLike(declaration.initializer)) register(declaration.name.text, declaration, declaration.initializer.body, hasExport(statement));
+    }
+    // Critic finding 4: hidpp-extended's decodeExtendedRangeWords is private and reached
+    // only through ExtendedDpiRangeDecoder.add, so five throws including 'Invalid extended
+    // DPI bounds.' were invisible. A method of an exported class is registered under
+    // `Class.method` and is a root unless its own name is an encoder's.
+    else if (ts.isClassDeclaration(statement) && statement.name && hasExport(statement)) {
+      for (const member of statement.members) {
+        if ((ts.isMethodDeclaration(member) || ts.isConstructorDeclaration(member)) && member.body) {
+          const label = ts.isConstructorDeclaration(member) ? 'constructor' : member.name.getText(source);
+          register(`${statement.name.text}.${label}`, member, member.body, true);
+        }
+      }
     }
   }
   return functions;
