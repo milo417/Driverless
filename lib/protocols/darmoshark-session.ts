@@ -7,7 +7,7 @@ import type {DeviceKeyboardBinding,DeviceMacroBinding} from './settings-types';
 import {DARMOSHARK_LIGHT_PIDS,DARMOSHARK_COLOR_EFFECTS,darmosharkLightColor,planDarmosharkLightColor,decodeDarmosharkLightMode,encodeDarmosharkLightRead,encodeDarmosharkLightMode,expectedDarmosharkLightMode,sameDarmosharkLights,type DarmosharkLightPages} from './darmoshark-light-codec';
 import {DarmosharkMacroReader,encodeDarmosharkMacroRead,sameDarmosharkMacros,darmosharkMacroStore,decodeDarmosharkMacroBinding,type DarmosharkMacroTable} from './darmoshark-macro-codec';
 import {
-  DARMOSHARK_SLEEP_MINUTES, decodeDarmosharkPower, decodeDarmosharkReply, decodeDarmosharkSettings,
+  DARMOSHARK_SLEEP_MINUTES, decodeDarmosharkPower, decodeDarmosharkReply, decodeDarmosharkSettings, readDarmosharkSettings, type DarmosharkReadIssue,
   encodeDarmosharkRead, encodeDarmosharkSave, encodeDarmosharkProfile, encodeDarmosharkButtonRead, planDarmosharkChange, sameDarmosharkSnapshot,
   type DarmosharkChange, type DarmosharkSnapshot,
 } from './darmoshark-codec';
@@ -144,7 +144,8 @@ class Session extends EventTarget implements MouseSession {
     const power=await this.command(encodeDarmosharkRead('power')),last=decodeDarmosharkPower(power,this.candidate);
     if(identity.variant!==last.variant||identity.profile!==last.profile||identity.rateCount!==last.rateCount)throw new Error('Darmoshark identity or profile changed during the read.');
     const snapshot={...last,power,sensor,buttons,...(system?{system}:{}),...(macros?{macros}:{}),...(lightPages?{lightPages}:{})};
-    decodeDarmosharkSettings(snapshot,this.candidate);return snapshot;
+    // Tolerant on v2, unchanged on the non-v2 layout the audit could not reach.
+    this.readIssues=readDarmosharkSettings(snapshot,this.candidate).issues;return snapshot;
   }
   private async snapshot():Promise<DarmosharkSnapshot> {
     this.connected();const first=await this.readOnce(),second=await this.readOnce();
@@ -163,8 +164,32 @@ class Session extends EventTarget implements MouseSession {
       return pages;
     }catch(error){if(!(error instanceof OptionalDarmosharkRead))throw error;this.lightReadIssue='Darmoshark lighting readback is unavailable. Refresh to retry this feature.';return;}
   }
+  private readIssues:DarmosharkReadIssue[]=[];
   private publish(snapshot:DarmosharkSnapshot):DeviceRuntimeState {
-    this.connected();const config=decodeDarmosharkSettings(snapshot,this.candidate),power=decodeDarmosharkPower(snapshot.power,this.candidate);
+    this.connected();
+    const reading=readDarmosharkSettings(snapshot,this.candidate);
+    this.readIssues=reading.issues;
+    const power=decodeDarmosharkPower(snapshot.power,this.candidate);
+    // A value this build cannot interpret keeps the device, read-only, with the field
+    // named. Everything the unread value would have positioned is withheld whole rather
+    // than shortened; the battery record is independent and still reads.
+    if(!reading.settings){
+      const degraded:DeviceRuntimeState={
+        adapterId:'darmoshark-config',model:this.candidate.model,protocolVersion:snapshot.variant,
+        connection:'wired',settingsTarget:`${snapshot.variant}:profile:${snapshot.profile}`,
+        hardwareVerified:false,writeMode:'read-only',
+        featureIssues:reading.issues.map(issue=>({
+          feature:issue.field==='polling-rate'?'polling-rate' as const:issue.field==='lift-off'||issue.field==='angle'||issue.field==='sensor-boolean'?'sensor' as const:'dpi' as const,
+          kind:'limitation' as const,
+          label:{zh:'部分设置暂不可读',en:'Some settings unreadable'},
+          message:`Darmoshark ${issue.field}${issue.offset===undefined?'':` at byte ${issue.offset}`}: ${issue.reason}`})),
+        telemetry:{batteryPercent:power.battery,charging:power.charge===1},
+      };
+      this.displayed=structuredClone(snapshot);
+      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(degraded)}));
+      return structuredClone(degraded);
+    }
+    const config=reading.settings;
     const stages=config.stages.slice(0,config.stageCount),numbers=stages.map((_,index)=>index+1),current=stages[config.activeStage],v2=snapshot.variant==='dms_v2';
     const stageAxes=Object.fromEntries(stages.map((stage,index)=>[index+1,stage.x===stage.y?'xy':'x'])) as Record<number,'x'|'xy'>;
     const state:DeviceRuntimeState={
@@ -258,6 +283,10 @@ class Session extends EventTarget implements MouseSession {
       this.macroReadIssue=undefined;this.lightReadIssue=undefined;
       const after=await this.snapshot();
       if(after.profile!==profile||after.variant!==before.variant||after.rateCount!==before.rateCount)throw new Error('Darmoshark profile readback mismatch. Reconnect to inspect the selected profile.');
+      // A profile switch is a write, so its destination is re-decoded strictly at the
+      // write boundary: a destination this build cannot read whole is not a confirmed
+      // switch, and must not publish success. Reads elsewhere stay tolerant.
+      decodeDarmosharkSettings(after,this.candidate);
       return this.publish(after);
     });
   }
@@ -283,6 +312,9 @@ class Session extends EventTarget implements MouseSession {
     });
   }
   private change(change:DarmosharkChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    // Every public setter funnels through here. A field this build could not read is a
+    // field it cannot preserve across a write, so nothing is sent while any issue stands.
+    if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
     if(!this.displayed)return Promise.reject(this.failure??new Error('Read Darmoshark settings before editing.'));
     let requested:DarmosharkChange;const shown=structuredClone(this.displayed);

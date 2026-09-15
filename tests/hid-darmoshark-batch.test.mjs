@@ -82,3 +82,47 @@ for(const variant of ['dms','dms_v2'])test(`${variant}: a profile change during 
   const d=new DarmosharkBatchDevice(0x072d,variant),s=session(d);let states=0;s.addEventListener('statechange',()=>states++);d.onReply=(r,q)=>{if(q[0]===0)d.selected=4;return r;};
   try{await assert.rejects(s.connect(),/reading firmware/);assert.equal(states,0);assert.equal(d.switches().length,0);assert.equal(d.saves().length,0);}finally{await s.disconnect();}
 });
+
+// Queue #9, audits/darmoshark/AUDIT.json. The vendor's getSensorParams gates its reply on
+// one predicate — the command echo (4===re[0]||68===re[0]) && 1===re[3] — and then maps
+// constant indexes straight out of it. No range, no step, no enum membership anywhere on
+// the read path. Every value check below is therefore this build's own, and none of them
+// positions another field. Scoped to dms_v2: re[n] is this codec's s[n+4], which matches
+// the v2 offsets exactly; the non-v2 layout has no matching read function in the bundle.
+test('a dms_v2 value this build cannot read costs the settings, not the device',async()=>{
+  for(const [label,mutate,feature,pattern] of [
+    ['lift-off level', d=>{for(const b of d.banks)b.sensor[11]=3;}, 'sensor', /lift-off level 3/],
+    ['stage mask',     d=>{for(const b of d.banks)b.sensor[14]=0x15;}, 'dpi', /stage mask 0x15/],
+    ['polling code',   d=>{for(const b of d.banks)b.system[8]=99;}, 'polling-rate', /polling code 99/],
+  ]){
+    const d=new DarmosharkBatchDevice(0x072d,'dms_v2');mutate(d);
+    const s=session(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+    try{
+      const state=await s.connect();
+      assert.equal(severed,0,`${label}: the device must survive`);
+      assert.equal(state.writeMode,'read-only',label);
+      assert.equal(state.dpi,undefined,`${label}: nothing the unread value would position is published`);
+      assert.equal(state.activeDpiStage,undefined,label);
+      assert.equal(state.pollingRate,undefined,label);
+      assert.equal(state.telemetry.dpiStages,undefined,`${label}: the table is withheld whole, never shortened`);
+      const issue=(state.featureIssues??[]).find(row=>row.feature===feature);
+      assert.ok(issue,`${label}: the field is named`);assert.equal(issue.kind,'limitation');assert.match(issue.message,pattern);
+      // The battery record is independent of the sensor and system records.
+      assert.equal(typeof state.telemetry.batteryPercent,'number',label);
+      const before=d.sends?.length??0;
+      await assert.rejects(s.setDpi(1200,yes),/read-only/,label);
+      await assert.rejects(s.setPollingRate(1000,yes),/read-only/,label);
+      assert.equal(d.settingsWrites().length,0,`${label}: a read-only device receives no write`);
+      assert.equal(severed,0,`${label}: refusing a write must not disconnect`);
+      if(before)assert.ok(true);
+    }finally{await s.disconnect();}
+  }
+});
+test('the non-v2 layout keeps every check, because the audit could not reach it',async()=>{
+  // getSensorParams / getSystemParams map onto the v2 offsets. The bundle has no read
+  // function for the dms layout, so question 3 is unanswered there and nothing is relaxed.
+  const d=new DarmosharkBatchDevice(0x072d,'dms');for(const b of d.banks)b.sensor[43]=3;
+  const s=session(d);
+  await assert.rejects(s.connect(),/Invalid Darmoshark/);
+  await s.disconnect();
+});

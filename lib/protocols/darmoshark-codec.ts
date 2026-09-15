@@ -69,6 +69,58 @@ export function validateDarmosharkDpi(value:number,candidate:DarmosharkCandidate
 }
 const u16=(bytes:Uint8Array,offset:number)=>bytes[offset]|bytes[offset+1]<<8;
 function put16(bytes:Uint8Array,offset:number,value:number):void {bytes[offset]=value&255;bytes[offset+1]=value>>>8;}
+/** A value in an already-framed Darmoshark reply that this build cannot interpret. */
+export interface DarmosharkReadIssue {field:'dpi-stage-mask'|'active-stage'|'dpi'|'polling-rate'|'lift-off'|'angle'|'sensor-boolean'|'system-boolean'; offset?:number; raw:number[]; reason:string}
+export interface DarmosharkSettingsReading {settings:DarmosharkSettings|null; issues:DarmosharkReadIssue[]}
+/**
+ * The vendor's own read path applies none of the value checks below.
+ *
+ * getSensorParams builds the same 64-byte request this codec does (D[0]=4, D[2]=129,
+ * D[3]=1) and gates the reply on one predicate only — the command echo
+ * `(4===re[0]||68===re[0]) && 1===re[3]`. Everything after it is a plain map of constant
+ * indexes into the reply: angleSnapping re[0] .. dpiCurrentLevel re[9], dpiFlag re[10],
+ * dpiTable at 11+4*floor(i/2) for a literal ten entries, dpiRGB at 39+3*i for five. No
+ * range, no step, no enum membership. getSystemParams reads reportRate as re[4] the same
+ * way. Vendor bundle SHA256 6eb9d758…, audits/darmoshark/AUDIT.json.
+ *
+ * Because `re` is `reply.slice(4)`, re[n] is this codec's s[n+4]; that maps onto the
+ * dms_v2 offsets exactly (re[7]=s[11] lod, re[10]=s[14] mask, table from s[15]). The
+ * non-v2 layout has no matching read function in the bundle, so question 3 is unanswered
+ * for it and it keeps every check. Degrading is scoped to v2 on purpose.
+ */
+export function readDarmosharkSettings(snapshot:DarmosharkSnapshot,candidate:DarmosharkCandidate):DarmosharkSettingsReading {
+  if (snapshot.variant!=='dms_v2') return {settings:decodeDarmosharkSettings(snapshot,candidate), issues:[]};
+  const s=snapshot.sensor,system=snapshot.system;
+  const issues:DarmosharkReadIssue[]=[];
+  // Framing and identity first, exactly as the strict decoder orders them.
+  const p=decodeDarmosharkPower(snapshot.power,candidate);
+  if (p.variant!==snapshot.variant||p.profile!==snapshot.profile||p.rateCount!==snapshot.rateCount||s.length!==64||s[0]!==4||s[3]!==1) throw new Error('Inconsistent Darmoshark snapshot.');
+  if (!system||system.length!==64||system[0]!==4||system[3]!==3) throw new Error('Missing Darmoshark system record.');
+  const maskIndex=masks.indexOf(s[14]);
+  if (maskIndex<0) issues.push({field:'dpi-stage-mask',offset:14,raw:[s[14]],
+    reason:`DPI stage mask 0x${s[14].toString(16)} is not one of the five contiguous masks this build reads; the vendor counts set bits instead, so no stage count is assumed and the table is withheld whole`});
+  const stageCount=maskIndex+1,activeStage=s[13];
+  if (maskIndex>=0&&!(Number.isInteger(activeStage)&&activeStage>=0&&activeStage<=stageCount-1)) issues.push({field:'active-stage',offset:13,raw:[activeStage],
+    reason:`active DPI stage ${activeStage} is outside the 0-${stageCount-1} the mask declares; no stage is assumed current`});
+  const rateCode=system[8],rateIndex=DARMOSHARK_POLLING_CODES.indexOf(rateCode);
+  const pollingOptions=DARMOSHARK_POLLING_RATES.slice(0,p.rateCount),pollingRate=DARMOSHARK_POLLING_RATES[rateIndex];
+  if (!pollingOptions.includes(pollingRate)) issues.push({field:'polling-rate',offset:8,raw:[rateCode],
+    reason:`polling code ${rateCode} is not in this build's table for a device declaring ${p.rateCount} rates; the raw code is preserved and no rate is assumed`});
+  const lod=s[11];
+  if (!(Number.isInteger(lod)&&lod>=0&&lod<=2)) issues.push({field:'lift-off',offset:11,raw:[lod],reason:`lift-off level ${lod} is outside the 0-2 this build reads`});
+  const rawAngle=s[12],angle=rawAngle>127?rawAngle-256:rawAngle;
+  if (!(Number.isInteger(angle)&&angle>=-30&&angle<=30)) issues.push({field:'angle',offset:12,raw:[rawAngle],reason:`angle tuning ${angle} is outside the -30..30 this build reads; byte 12 is ${rawAngle}`});
+  for (const offset of [4,5,6,7,8,9,10]) if (s[offset]>1) issues.push({field:'sensor-boolean',offset,raw:[s[offset]],reason:`sensor byte ${offset} is ${s[offset]}, which has no established boolean meaning`});
+  for (const offset of [10,14]) if (system[offset]>1) issues.push({field:'system-boolean',offset,raw:[system[offset]],reason:`system byte ${offset} is ${system[offset]}, which has no established boolean meaning`});
+  if (maskIndex>=0) for (const [index,stage] of Array.from({length:5},(_,i)=>({x:u16(s,15+i*4),y:u16(s,17+i*4)})).slice(0,stageCount).entries()) {
+    for (const [axis,value] of [['x',stage.x],['y',stage.y]] as const) {
+      if (!Number.isInteger(value)||value<candidate.dpiMin||value>candidate.dpiMax||value%candidate.dpiStep) issues.push({field:'dpi',offset:15+index*4,raw:[...s.slice(15+index*4,19+index*4)],
+        reason:`stage ${index+1} ${axis} is ${value}, which is not a whole ${candidate.dpiStep}-DPI step within this model's ${candidate.dpiMin}-${candidate.dpiMax} range; the raw record is preserved and the table is withheld whole`});
+    }
+  }
+  if (issues.length) return {settings:null, issues};
+  return {settings:decodeDarmosharkSettings(snapshot,candidate), issues};
+}
 export function decodeDarmosharkSettings(snapshot:DarmosharkSnapshot,candidate:DarmosharkCandidate):DarmosharkSettings {
   const p=decodeDarmosharkPower(snapshot.power,candidate),s=snapshot.sensor,v2=snapshot.variant==='dms_v2';
   if (p.variant!==snapshot.variant||p.profile!==snapshot.profile||p.rateCount!==snapshot.rateCount||s.length!==64||s[0]!==4||s[3]!==1) throw new Error('Inconsistent Darmoshark snapshot.');
