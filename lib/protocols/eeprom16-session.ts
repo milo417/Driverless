@@ -9,7 +9,7 @@ import { VGN_EEPROM_CANDIDATES } from './vgn-candidates';
 import { canApplyHardwareCommand, type HardwareCommand } from './hardware-commands';
 import { EEPROM_BUTTON_ACTIONS, decodeEepromMacro, eepromButtonCapabilities, eepromButtonRecord, eepromMacroBinding, eepromMacroCapabilities, eepromMacroSlotCount, encodeEepromMacroBinding, encodeEepromMacroEvents, encodeEepromShortcut } from './eeprom16-buttons-macros';
 import {
-  decodeEepromScalar, decodeEepromDpi, decodeEepromResponse, decodeEepromProfileResponse, decodeEepromSystem, eepromDpiValues,
+  decodeEepromScalar, readEepromDpi, decodeEepromResponse, decodeEepromProfileResponse, readEepromSystem, eepromDpiValues,
   encodeEepromConfigWrite, encodeEepromDpi, encodeEepromHandshake, encodeEepromRate,
   encodeEepromRead, encodeEepromSimple, updateEepromScalar, type EepromDpiFormat,
   encodeEepromButtonWrite, encodeEepromShortcutWrite, encodeEepromMacroWrite,
@@ -19,7 +19,7 @@ const ATK_SOURCE = 'https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/in
 const VGN_SOURCE = 'https://hub.vgnlab.com/assets/index-LRMymwW9.js';
 type Match = RuntimeAdapterMatch & {family:'atk'|'vgn';candidate:AtkEepromCandidate | typeof VGN_EEPROM_CANDIDATES[number]};
 interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
-type Snapshot = {profile:number|null;system:Uint8Array;rawStages:Uint8Array;controls:Uint8Array;performance:Uint8Array;lod:Uint8Array;buttons:Uint8Array;shortcuts:Uint8Array[];macros:Uint8Array[];stages:{x:number;y:number}[];count:number;active:number;rate:number};
+type Snapshot = {profile:number|null;system:Uint8Array;rawStages:Uint8Array;controls:Uint8Array;performance:Uint8Array;lod:Uint8Array;buttons:Uint8Array;shortcuts:Uint8Array[];macros:Uint8Array[];stages:({x:number;y:number}|null)[];count:number;active:number;rate:number|null;stagesUsable:boolean;issues:string[]};
 const owners = new WeakMap<object,symbol>();
 const asError = (error:unknown) => error instanceof Error ? error : new Error(String(error));
 const equal = (a:Uint8Array,b:Uint8Array) => a.length === b.length && a.every((byte,i) => byte === b[i]);
@@ -207,10 +207,18 @@ class EepromSession extends EventTarget implements MouseSession {
     return {buttons,shortcuts,macros};
   }
   private async snapshot(includeMacros=true):Promise<Snapshot> {
-    const profile=await this.profile();const system=await this.query(encodeEepromRead(0,10));const parsed=decodeEepromSystem(system);
+    const profile=await this.profile();const system=await this.query(encodeEepromRead(0,10));const parsed=readEepromSystem(system);
     const rawStages=new Uint8Array(32);
+    // Both vendors read these four fixed blocks unconditionally; the stage count never
+    // sizes the transfer, so a bad count cannot shorten or lengthen what is read.
     for(let pair=0;pair<4;pair++) {rawStages.set(await this.query(encodeEepromRead(12+pair*8,8)),pair*8);if(this.connection==='receiver')await this.delay(10);}
-    const stages=Array.from({length:parsed.count},(_,i)=>decodeEepromDpi(rawStages.slice(i*4,i*4+4),this.sensor));
+    const issues=[...parsed.issues];
+    const stageCount=parsed.stagesUsable?parsed.count:8;
+    const stages=Array.from({length:stageCount},(_,i)=>{
+      const reading=readEepromDpi(rawStages.slice(i*4,i*4+4),this.sensor);
+      if(reading.x===null||reading.y===null){issues.push(`DPI stage ${i+1} of ${stageCount}: ${reading.issues.join('; ')}`);return null;}
+      return {x:reading.x,y:reading.y};
+    });
     const nativeCoreOnly=isNativeEepromSensor(this.sensor);
     const lod=nativeCoreOnly?new Uint8Array():await this.query(encodeEepromRead(10,2));
     const controls=nativeCoreOnly?new Uint8Array():await this.query(encodeEepromRead(169,10));
@@ -223,11 +231,16 @@ class EepromSession extends EventTarget implements MouseSession {
     if(!equal(extra.buttons,again.buttons)||!sameRows(extra.shortcuts,again.shortcuts)||!sameRows(extra.macros,again.macros))throw new Error('Mouse buttons or macros changed while being read.');
     const after=await this.query(encodeEepromRead(0,10));
     if(!equal(system,after) || await this.profile()!==profile)throw new Error('Mouse settings changed while being read. Reconnect and try again.');
-    if(parsed.rate>this.maxRate)throw new Error('Polling rate exceeds the reported transport capability.');
-    return {profile,system,rawStages,controls,performance,lod,stages,...extra,...parsed};
+    if(parsed.rate!==null&&parsed.rate>this.maxRate)throw new Error('Polling rate exceeds the reported transport capability.');
+    return {profile,system,rawStages,controls,performance,lod,stages,...extra,...parsed,issues};
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState {
-    this.check();const values=eepromDpiValues(this.sensor);const {count,active,stages,rate}=snapshot;
+    this.check();const values=eepromDpiValues(this.sensor);const {count,active,stages,rate,stagesUsable,issues}=snapshot;
+    // A partially read record is never editable: every write re-emits a whole stage
+    // record, which would have to carry back bytes this build did not decode.
+    const degraded=issues.length>0;
+    const activeStage=stagesUsable?stages[active]??null:null;
+    const stageNumbers=stagesUsable?Array.from({length:count},(_,i)=>i+1):[];
     const options=[125,250,500,1000,2000,4000,8000].filter(value=>value<=this.maxRate);
     const profile=eepromControlProfile(this.match.family,this.sensor,this.identityKey!);
     const scalar=(bytes:Uint8Array,offset=0)=>bytes.length>offset+1?decodeEepromScalar(bytes,offset):undefined;
@@ -244,8 +257,8 @@ class EepromSession extends EventTarget implements MouseSession {
         optionLabels:{0:{zh:'基础',en:'Basic'},1:{zh:'竞技',en:'Competitive'},2:{zh:'竞技 MAX',en:'Competitive MAX'}},
       }]});
     }
-    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.model,protocolVersion:`${this.match.family.toUpperCase()} EEPROM report 8`,connection:this.connection,hardwareVerified:false,writeMode:'experimental-device',
-      dpi:{current:stages[active].x,min:values[0],max:values.at(-1)!,step:isNativeEepromSensor(this.sensor)?NATIVE_EEPROM_RANGES[this.sensor].xStep:this.sensor==='PAW3950Ultra'?10:50,axes:'xy',editableStages:Array.from({length:count},(_,i)=>i+1),...(this.sensor==='PAW3950Ultra'||isNativeEepromSensor(this.sensor)?{values}: {})},
+    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.model,protocolVersion:`${this.match.family.toUpperCase()} EEPROM report 8`,connection:this.connection,hardwareVerified:false,writeMode:degraded?'read-only':'experimental-device',
+      ...(activeStage===null?{}:{dpi:{current:activeStage.x,min:values[0],max:values.at(-1)!,step:isNativeEepromSensor(this.sensor)?NATIVE_EEPROM_RANGES[this.sensor].xStep:this.sensor==='PAW3950Ultra'?10:50,axes:'xy',editableStages:degraded?[]:stageNumbers,...(this.sensor==='PAW3950Ultra'||isNativeEepromSensor(this.sensor)?{values}: {})}}),
       ...(lod===undefined?{}:{liftOffDistance:{current:lod,options:profile.lod.map(([mm])=>mm)}}),
       ...(debounce!==undefined && profile.debounce.includes(debounce)?{debounce:{current:debounce,min:profile.debounce[0],max:20,step:1,values:profile.debounce}}:{}),
       ...(profile.advancedControlsKnown && motion!==undefined && [0,1].includes(motion)?{motionSync:{current:motion===1}}:{}),
@@ -253,8 +266,19 @@ class EepromSession extends EventTarget implements MouseSession {
       ...(groups.length?{settingGroups:groups}:{}),
       ...(snapshot.buttons.length?{buttonActions:eepromButtonCapabilities(snapshot.buttons,snapshot.shortcuts,this.match.family),macros:eepromMacroCapabilities(snapshot.macros,snapshot.buttons,this.match.family)}:{}),
       ...(sleepKnown?{sleepTimeout:{current:seconds/60,min:profile.sleepSeconds[0]/60,max:profile.sleepSeconds.at(-1)!/60,step:1/6,values:profile.sleepSeconds.map(value=>value/60)}}:{}),
-      pollingRate:{current:rate,options},activeDpiStage:{current:active+1,options:Array.from({length:count},(_,i)=>i+1)},
-      telemetry:{...(snapshot.profile===null?{}:{activeProfile:snapshot.profile}),dpiX:stages[active].x,dpiY:stages[active].y,dpiStages:stages,activeStage:active+1,pollingRateHz:rate}};
+      ...(rate===null?{}:{pollingRate:{current:rate,options}}),
+      ...(stagesUsable?{activeDpiStage:{current:active+1,options:stageNumbers}}:{}),
+      // The stage table is withheld whole when any stage failed: a shortened list would
+      // read as if a later stage's value belonged to an earlier stage number.
+      telemetry:{...(snapshot.profile===null?{}:{activeProfile:snapshot.profile}),
+        ...(activeStage===null?{}:{dpiX:activeStage.x,dpiY:activeStage.y}),
+        ...(stages.every(stage=>stage)?{dpiStages:stages as {x:number;y:number}[]}:{}),
+        ...(stagesUsable?{activeStage:active+1}:{}),...(rate===null?{}:{pollingRateHz:rate})}};
+    if(degraded)state.featureIssues=issues.map(issue=>issue.startsWith('polling rate')
+      ? {feature:'polling-rate',kind:'limitation',label:{zh:'回报率暂不可读',en:'Polling rate unreadable'},
+         message:`${issue}. 本次只读不写。`}
+      : {feature:'dpi',kind:'limitation',label:{zh:'部分 DPI 档位暂不可读',en:'Some DPI stages unreadable'},
+         message:`${issue}. 其字节原样保留，未解码期间一律拒绝写入。`});
     this.lastSnapshot=structuredClone(snapshot);this.state=structuredClone(state);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state){await this.open();await this.identify(true);}return this.publish(await this.snapshot());});}
@@ -266,6 +290,9 @@ class EepromSession extends EventTarget implements MouseSession {
     const shownState=this.state?structuredClone(this.state):undefined;
     const shown=this.lastSnapshot?structuredClone(this.lastSnapshot):undefined;
     if(!shownState || !shown)return Promise.reject(new Error('Connect the mouse first.'));
+    // Refused before any I/O. A write re-emits a whole record, so a field this build
+    // never decoded would be replaced by a guess.
+    if(shownState.writeMode==='read-only')return Promise.reject(new Error('This mouse record is read-only: a stored field was not decoded, so writes are refused.'));
     if(kind==='dpi') {
       const dpi=shownState.dpi;
       const valid=!!dpi && (dpi.values ? dpi.values.includes(value) : value>=dpi.min && value<=dpi.max && (value-dpi.min)%dpi.step===0);

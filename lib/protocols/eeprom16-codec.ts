@@ -85,9 +85,22 @@ export function encodeEepromRate(rate:number):number {
   if (!Number.isInteger(rate) || !Object.hasOwn(rates,rate)) throw new Error('Unsupported EEPROM polling rate.');
   return rates[rate];
 }
-export function decodeEepromRate(value:number):number {
+/**
+ * Tolerant read. An unrecognised code returns null instead of failing the record.
+ * Vendor behaviour, proven against ATK hub 3.2.25 and the VGN bundle in the
+ * 05-other-required eeprom16-value-audit stage, finding RATE-90: a table miss
+ * yields NaN without throwing, the vendor keeps reading DPI and the wheel, and the
+ * raw byte is preserved. The code never enters an address, step or length
+ * computation, so an unknown value cannot move any later field.
+ */
+export function readEepromRate(value:number):number | null {
   const rate = Object.keys(rates).find(key => rates[Number(key)] === value);
-  if (!rate) throw new Error('Unknown EEPROM polling rate code.'); return Number(rate);
+  return rate === undefined ? null : Number(rate);
+}
+export function decodeEepromRate(value:number):number {
+  const rate = readEepromRate(value);
+  if (rate === null) throw new Error('Unknown EEPROM polling rate code.');
+  return rate;
 }
 export function encodeEepromRateScalarWrite(rate:number):Uint8Array<ArrayBuffer> {
   const value=encodeEepromRate(rate);
@@ -128,27 +141,84 @@ export function encodeEepromDpi(x:number,y:number,format:EepromDpiFormat):Uint8A
   const flags = ax.mode | ax.high << 2 | ay.mode << 4 | ay.high << 6;
   return Uint8Array.of(ax.low,ay.low,flags,(0x55-ax.low-ay.low-flags)&255);
 }
-export function decodeEepromDpi(bytes:Uint8Array,format:EepromDpiFormat):{x:number;y:number} {
+/** One axis that was read but not decoded. Its stored bytes are preserved untouched. */
+export interface EepromDpiReading {x:number | null; y:number | null; issues:string[]}
+/**
+ * Tolerant read. The checksum stays fatal: it is framing, and a record that fails it
+ * is not the record that was asked for. Every value condition below degrades instead,
+ * because none of them moves a later field and the vendor rejects none of them.
+ * Evidence: eeprom16-value-audit findings NATIVE-DPI-136, DPI-MODE-142, DPI-RANGE-144.
+ */
+export function readEepromDpi(bytes:Uint8Array,format:EepromDpiFormat):EepromDpiReading {
   if (!(bytes instanceof Uint8Array) || bytes.length !== 4 || (bytes.reduce((sum,b)=>sum+b,0)&255)!==0x55) throw new Error('EEPROM DPI checksum is invalid.');
-  const axis = (low:number,nibble:number):number => {
+  const issues:string[] = [];
+  const axis = (label:'X' | 'Y',low:number,nibble:number):number | null => {
+    const unknown = (reason:string) => {issues.push(`${label}: ${reason}`); return null;};
     if(isNativeEepromSensor(format)){
       const row=nativeEepromTable(format).find(row=>row[0]===low),value=row?.[nibble&2?2:1];
-      if((nibble&~2)!==0||!value)throw new Error('Unknown native EEPROM DPI code.');
+      // The vendor keeps a preset (18000, or 16000 on PAW3315) when the table misses.
+      // That preset is not the device's setting, so it is never reported as one.
+      if((nibble&~2)!==0||!value)return unknown(`native DPI code ${low} with flags 0x${nibble.toString(16)} is not in the ${format} table`);
       return value;
     }
     const raw = low + ((nibble >> 2) & 3)*256;
     let value:number;
     if (format === 'PAW3950Ultra') value = nibble & 2 ? 10050 + raw*50 : (raw+1)*10;
-    else { if (nibble & 2) throw new Error('Unknown EEPROM DPI mode.'); value = (raw+1)*50; }
+    else {
+      // ATK's ordinary branch ignores this bit; VGN has in-source configuration that
+      // uses it, and that meaning is not established here. Neither family may be given
+      // a guessed number, so the axis is reported as unread.
+      if (nibble & 2) return unknown(`mode bit set on ${format}: ATK ignores it, VGN assigns it a meaning this build has not established`);
+      value = (raw+1)*50;
+    }
     if (nibble & 1) value *= 2;
-    if (!Number.isInteger(value) || value < 1 || value > (format === 'PAW3950Ultra' ? 42000 : 102400)) throw new Error('Invalid decoded EEPROM DPI.');
+    // No vendor rejection exists here. The ordinary formula is already bounded by its
+    // byte domain; the one substantive limit is the PAW3950Ultra 42000 threshold.
+    if (!Number.isInteger(value) || value < 1 || value > (format === 'PAW3950Ultra' ? 42000 : 102400)) return unknown(`decoded DPI ${value} is outside the reviewed range for ${format}`);
     return value;
   };
-  return {x:axis(bytes[0],bytes[2]&15),y:axis(bytes[1],bytes[2]>>4)};
+  const x = axis('X',bytes[0],bytes[2]&15), y = axis('Y',bytes[1],bytes[2]>>4);
+  return {x,y,issues};
 }
-export function decodeEepromSystem(system:Uint8Array):{count:number;active:number;rate:number} {
+/** Strict contract for every write path, expressed on the tolerant reader. */
+export function decodeEepromDpi(bytes:Uint8Array,format:EepromDpiFormat):{x:number;y:number} {
+  const reading = readEepromDpi(bytes,format);
+  if (reading.x === null || reading.y === null) throw new Error(
+    reading.issues.some(issue => issue.includes('not in the')) ? 'Unknown native EEPROM DPI code.'
+      : reading.issues.some(issue => issue.includes('mode bit set')) ? 'Unknown EEPROM DPI mode.'
+      : 'Invalid decoded EEPROM DPI.');
+  return {x:reading.x,y:reading.y};
+}
+export interface EepromSystemReading {
+  count:number; active:number; rate:number | null;
+  /** False when count/active cannot index the stage table. Callers must not use them. */
+  stagesUsable:boolean;
+  issues:string[];
+}
+/**
+ * Tolerant read. Row length stays fatal because it is framing. Neither vendor
+ * validates count or active: the ATK getter writes the raw bytes straight into
+ * dpiTotal/dpiLevel and keeps going, and neither uses them to size a read. ATK always
+ * reads the four fixed eight-byte blocks at 12/20/28/36, and VGN bounds its loop by
+ * min(enableMaxDpi, dpis.length) rather than by this field, so a bad value cannot
+ * change the record layout. Evidence: eeprom16-value-audit findings COUNT-ACTIVE-152
+ * and RATE-90. They are reported as unusable rather than trusted, because the audit
+ * is explicit that a bad index must never reach a consumer unchecked.
+ */
+export function readEepromSystem(system:Uint8Array):EepromSystemReading {
   if (system.length !== 10) throw new Error('EEPROM system row must contain ten bytes.');
   const count = decodeEepromScalar(system,2); const active = decodeEepromScalar(system,4);
-  if (count < 1 || count > 8 || active >= count) throw new Error('Invalid EEPROM active DPI stage or stage count.');
-  return {count,active,rate:decodeEepromRate(decodeEepromScalar(system))};
+  const issues:string[] = [];
+  const stagesUsable = count >= 1 && count <= 8 && active < count;
+  if (!stagesUsable) issues.push(`stage count ${count} with active stage ${active} cannot index the eight-stage table`);
+  const code = decodeEepromScalar(system); const rate = readEepromRate(code);
+  if (rate === null) issues.push(`polling rate code ${code} is not in the reviewed table`);
+  return {count,active,rate,stagesUsable,issues};
+}
+/** Strict contract, expressed on the tolerant reader; message order is unchanged. */
+export function decodeEepromSystem(system:Uint8Array):{count:number;active:number;rate:number} {
+  const reading = readEepromSystem(system);
+  if (!reading.stagesUsable) throw new Error('Invalid EEPROM active DPI stage or stage count.');
+  if (reading.rate === null) throw new Error('Unknown EEPROM polling rate code.');
+  return {count:reading.count,active:reading.active,rate:reading.rate};
 }
