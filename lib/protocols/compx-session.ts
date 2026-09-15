@@ -7,7 +7,7 @@ import { createHidCloser } from './hid-close';
 import { COMPX_DEVICES } from './adapter-metadata';
 import { COMPX_CONFIG_CANDIDATES, type CompxConfigCandidate } from './compx-candidates';
 import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
-import { decodeCompxSetting, encodeCompxLod, compxLodValue, GWOLVES_BUTTON_ACTIONS, GWOLVES_KEYBOARD_USAGES, compxKeyboardBinding, validGwolvesKeyboardBinding, compxButtonActionId, validCompxRgb, decodeCompxButton, type CompxRgb, type CompxLightingEffect, type CompxAdvancedSettings, type CompxAdvancedRead, decodeCompxActiveStage, decodeCompxBattery, decodeCompxDpiStages, decodeCompxFirmware, decodeCompxPolling, decodeCompxProfile, decodeCompxReply, decodeCompxWriteReply, decodeCompxMouseIdentity, encodeCompxRead, encodeCompxWrite, validCompxDpi, type CompxWrite, type CompxDialect, type CompxDpiStage, type CompxQuery } from './compx-codec';
+import { decodeCompxSetting, encodeCompxLod, compxLodValue, GWOLVES_BUTTON_ACTIONS, GWOLVES_KEYBOARD_USAGES, compxKeyboardBinding, validGwolvesKeyboardBinding, compxButtonActionId, validCompxRgb, decodeCompxButton, type CompxRgb, type CompxLightingEffect, type CompxAdvancedSettings, type CompxAdvancedRead, readCompxActiveStage, readCompxBattery, readCompxDpiStages, decodeCompxFirmware, readCompxPolling, decodeCompxProfile, decodeCompxReply, decodeCompxWriteReply, decodeCompxMouseIdentity, encodeCompxRead, encodeCompxWrite, validCompxDpi, type CompxWrite, type CompxDialect, type CompxDpiStage, type CompxQuery } from './compx-codec';
 
 export interface CompxAdapterMatch {
   adapterId:'compx-page-readonly' | 'compx-page-config'; model:string; vendorId:number; productId:number;
@@ -15,6 +15,17 @@ export interface CompxAdapterMatch {
   writeMode:'read-only' | 'experimental-device'; configuration?:CompxConfigCandidate;
 }
 interface GwolvesMacroSnapshot {totalBytes:number;freeBytes:number;slots:{id:number;size:number;data?:number[]}[];bindings:GwolvesStoredBinding[]}
+/** Every write re-emits a whole record, so a write may only start from a snapshot in
+ *  which each field it preserves was actually decoded. writeMode already becomes
+ *  read-only when anything degraded; this makes that invariant checkable at the boundary
+ *  instead of assumed. */
+type CompxDecodedTelemetry = CompxDeviceState['telemetry'] & {dpiX:number; dpiY:number; dpiStages:CompxDpiStage[]; activeStage:number};
+function requireDecodedSnapshot(state:CompxDeviceState):asserts state is CompxDeviceState & {telemetry:CompxDecodedTelemetry} {
+  const t = state.telemetry;
+  if (t.dpiX === undefined || t.dpiY === undefined || !t.dpiStages || t.activeStage === undefined) {
+    throw new Error('CompX writes need a fully decoded snapshot: a stored field was not read, so the record cannot be preserved.');
+  }
+}
 export interface CompxDeviceState {
   adapterId:'compx-page-readonly' | 'compx-page-config'; model:string; protocolVersion:'CompX page-command';
   connection:'wired' | 'receiver'; hardwareVerified:false; identityVerified:false;
@@ -22,7 +33,7 @@ export interface CompxDeviceState {
   dpi?:{axes:'xy'; current:number; min:number; max:number; step:number; editableStages:number[]};
   dpiTable?:DeviceDpiTable; settingGroups?:DeviceSettingGroup[];
   macros?:DeviceMacroStore;
-  featureIssues?:{feature:'buttons'|'macros'|'power';message:string}[];
+  featureIssues?:{feature:'buttons'|'macros'|'power'|'dpi'|'polling-rate';message:string}[];
   buttonActions?:{actions:{id:string;label:{zh:string;en:string};category?:'mouse'|'dpi'|'sensor'|'media'|'keyboard'|'macro'}[];buttons:{id:number;current:string;options:string[];keyboard?:DeviceKeyboardBinding;macro?:DeviceMacroBinding;parameters?:Record<string,number>}[];parameters?:{actionId:string;fields:Omit<DeviceSettingGroup['fields'][number],'current'>[]}[];macro?:{actionId:string;modes:('repeat'|'hold'|'toggle')[]};keyboard?:{actionId:string;usages:{usage:number;label:{zh:string;en:string}}[];modifierMask:number}};
   dpiColors?:{colors:CompxRgb[]}; buttonMappings?:{buttons:{id:number;current:number;options:number[]}[]};
   activeDpiStage?:{current:number; options:number[]};
@@ -34,7 +45,7 @@ export interface CompxDeviceState {
   angleTuning?:{current:number; min:number; max:number; step:number};
   sleepTimeout?:{current:number; min:number; max:number; step:number; values:number[]};
   evidenceLevel:'source-reviewed-synthetic-tested' | 'source-capture-replayed';
-  telemetry:{classicMacroStore?:ClassicMacroSnapshot;gwolvesMacroStore?:GwolvesMacroSnapshot;firmware:string; activeProfile?:number; settingsIndex?:number; dpiX:number; dpiY:number; dpiStages:CompxDpiStage[]; activeStage:number; pollingRateHz?:number; pollingRateCode?:number; batteryPercent:number; charging:boolean; compxSettings?:CompxAdvancedSettings; sleepTimeoutSeconds?:number | null};
+  telemetry:{classicMacroStore?:ClassicMacroSnapshot;gwolvesMacroStore?:GwolvesMacroSnapshot;firmware:string; activeProfile?:number; settingsIndex?:number; dpiX?:number; dpiY?:number; dpiStages?:CompxDpiStage[]; activeStage?:number; pollingRateHz?:number; pollingRateCode?:number; batteryPercent?:number; charging?:boolean; compxSettings?:CompxAdvancedSettings; sleepTimeoutSeconds?:number | null};
 }
 export interface CompxSessionOptions { hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean }
 export interface CompxReadSession extends EventTarget {
@@ -250,20 +261,33 @@ class Session extends EventTarget implements CompxReadSession {
     // generalize this into profile+1 or claim unrecorded profile contexts.
     if (dialect === 'koone-r11' && profile !== 0) throw new Error('KO-ONE profile is outside the recorded R11 scope.');
     const settingsIndex = config?.fixedSettingsIndex ?? (dialect === 'koone-r11' ? 1 : profile!);
-    const stages = decodeCompxDpiStages(await this.query('dpi-stages', settingsIndex), settingsIndex,dialect);
-    const activeStage = decodeCompxActiveStage(await this.query('dpi-stage', settingsIndex), settingsIndex, stages.length, dialect);
+    // Framing, the profile echo and the stage-count bounds stay fatal inside the codec.
+    // Only the values the compx-value-audit cleared reach here as nulls.
+    const stageReading = readCompxDpiStages(await this.query('dpi-stages', settingsIndex), settingsIndex,dialect);
+    const stages = stageReading.stages;
+    const activeReading = readCompxActiveStage(await this.query('dpi-stage', settingsIndex), settingsIndex, stages.length, dialect);
+    const activeStage = activeReading.stage;
     const ratePayload=await this.query('polling-rate', settingsIndex);
-    const rate = gwolves?decodeCompxPolling(ratePayload,settingsIndex,'gwolves'):decodeCompxPolling(ratePayload,settingsIndex);
-    const battery = decodeCompxBattery(await this.query('battery'));
+    const rateReading = readCompxPolling(ratePayload,settingsIndex);
+    const rate = rateReading.rate;
+    const batteryReading = readCompxBattery(await this.query('battery'));
+    const valueIssues:{feature:'dpi'|'polling-rate'|'power';message:string}[] = [
+      ...stageReading.issues.map(message=>({feature:'dpi' as const,message})),
+      ...(activeReading.issue?[{feature:'dpi' as const,message:activeReading.issue}]:[]),
+      ...(rateReading.issue&&!gwolves?[{feature:'polling-rate' as const,message:rateReading.issue}]:[]),
+      ...batteryReading.issues.map(message=>({feature:'power' as const,message})),
+    ];
     const validContext=settingsIndex>=1&&settingsIndex<=(config?.profileCount??255);
     const advanced = config && validContext ? await this.readAdvanced(settingsIndex,config,firmware) : undefined;
     const finalProfile = gwolves?undefined:decodeCompxProfile(await this.query('profile'), dialect);
     if (finalProfile !== profile) throw new Error('CompX profile changed during the read. Reconnect to refresh.');
-    const finalStages = decodeCompxDpiStages(await this.query('dpi-stages', settingsIndex), settingsIndex,dialect);
-    const finalActiveStage = decodeCompxActiveStage(await this.query('dpi-stage', settingsIndex), settingsIndex, finalStages.length, dialect);
+    const finalStageReading = readCompxDpiStages(await this.query('dpi-stages', settingsIndex), settingsIndex,dialect);
+    const finalActiveReading = readCompxActiveStage(await this.query('dpi-stage', settingsIndex), settingsIndex, finalStageReading.stages.length, dialect);
     const finalRatePayload=await this.query('polling-rate', settingsIndex);
-    const finalRate = gwolves?decodeCompxPolling(finalRatePayload,settingsIndex,'gwolves'):decodeCompxPolling(finalRatePayload,settingsIndex);
-    if (JSON.stringify(finalStages) !== JSON.stringify(stages) || finalActiveStage !== activeStage || finalRate !== rate) {
+    const finalRateReading = readCompxPolling(finalRatePayload,settingsIndex);
+    // Stability is compared on the raw bytes, not the decoded values, so a change
+    // inside a field that degraded to null is still detected rather than hidden.
+    if (JSON.stringify(finalStageReading.stages) !== JSON.stringify(stages) || finalActiveReading.raw !== activeReading.raw || finalRateReading.raw !== rateReading.raw) {
       throw new Error('CompX settings changed during the read. Reconnect to refresh.');
     }
     if(config?.dpiXyEnable && advanced && advanced.dpiXy!==decodeCompxSetting(await this.query('dpi-xy',settingsIndex),settingsIndex,'dpi-xy',config.dialect))throw new Error('CompX DPI axes changed during the read.');
@@ -294,9 +318,9 @@ class Session extends EventTarget implements CompxReadSession {
     }
     const dpiMax = advanced?.sensorModel === 1 ? Math.min(config!.dpiMax,26000) : config?.dpiMax;
     const contextWritable=!!config&&validContext&&stages.length<=config.maxStages;
-    const dpiWritable=contextWritable&&stages.every(stage=>validCompxDpi(stage.x,dpiMax)&&validCompxDpi(stage.y,dpiMax));
+    const dpiWritable=contextWritable&&stages.every(stage=>!!stage&&validCompxDpi(stage.x,dpiMax)&&validCompxDpi(stage.y,dpiMax));
     const rateWritable=contextWritable&&rate!==undefined&&config.pollingRates.includes(rate);
-    const advancedCaps=advanced&&contextWritable?this.advancedCapabilities(advanced,config!,stages):{};
+    const advancedCaps=advanced&&contextWritable&&stages.every(stage=>stage)?this.advancedCapabilities(advanced,config!,stages as CompxDpiStage[]):{};
     const writable=gwolves?contextWritable:!!(dpiWritable&&rateWritable);
     const classicStore=writable&&['lamzu','wlmouse'].includes(dialect)?await this.readClassicMacroStore():undefined;
     if(classicStore) {
@@ -311,15 +335,25 @@ class Session extends EventTarget implements CompxReadSession {
       await this.verifyReceiverMouse();
     }
     this.check();
-    const active = stages[activeStage - 1];
+    // A write re-emits a whole record, so any undecoded value stops every write.
+    const degraded = valueIssues.length > 0;
+    const active = activeStage === null ? null : stages[activeStage - 1] ?? null;
+    const everyStageRead = stages.every(stage => stage);
     const state:CompxDeviceState = {adapterId:this.match.adapterId, model:this.match.model, protocolVersion:'CompX page-command', connection:this.match.connection,
-      hardwareVerified:false, identityVerified:false, writeMode:writable ? 'experimental-device' : 'read-only',
-      ...(writable && dpiWritable ? {dpi:{axes:'xy',current:active.x,min:50,max:dpiMax!,step:50,editableStages:stages.map((_,index)=>index+1)}} : {}),
-      ...((gwolves||config?.dpiXyEnable&&advanced?.dpiXy===1)&&writable&&dpiWritable?{dpiTable:{min:50,max:dpiMax!,step:50,minStages:1,maxStages:config!.maxStages,axes:'independent' as const,...(gwolves?{}:{modeGroupId:'dpiAxes'})}}:{}),
-      ...(writable?{activeDpiStage:{current:activeStage,options:stages.map((_,index)=>index+1)}}:{}),
-      ...(writable&&rateWritable?{pollingRate:{current:rate!,options:[...config!.pollingRates]}}:{}), evidenceLevel:dialect === 'koone-r11' ? 'source-capture-replayed' : 'source-reviewed-synthetic-tested',
-      ...(writable ? advancedCaps : {}),
-      telemetry:{...(classicStore?{classicMacroStore:classicStore}:{}),...(macroStore?{gwolvesMacroStore:macroStore}:{}),firmware,...(gwolves?{settingsIndex,pollingRateCode:ratePayload[1]}:{activeProfile:profile}), dpiX:active.x, dpiY:active.y, dpiStages:stages, activeStage,...(rate===undefined?{}:{pollingRateHz:rate}), batteryPercent:battery.percent, charging:battery.charging,...(advanced ? {compxSettings:advanced,sleepTimeoutSeconds:[0,0xff00,0xffff].includes(advanced.sleepSeconds) ? null : advanced.sleepSeconds} : {})}};
+      hardwareVerified:false, identityVerified:false, writeMode:writable && !degraded ? 'experimental-device' : 'read-only',
+      ...(writable && !degraded && dpiWritable && active ? {dpi:{axes:'xy',current:active.x,min:50,max:dpiMax!,step:50,editableStages:stages.map((_,index)=>index+1)}} : {}),
+      ...((gwolves||config?.dpiXyEnable&&advanced?.dpiXy===1)&&writable&&!degraded&&dpiWritable?{dpiTable:{min:50,max:dpiMax!,step:50,minStages:1,maxStages:config!.maxStages,axes:'independent' as const,...(gwolves?{}:{modeGroupId:'dpiAxes'})}}:{}),
+      ...(writable&&!degraded&&activeStage!==null?{activeDpiStage:{current:activeStage,options:stages.map((_,index)=>index+1)}}:{}),
+      ...(writable&&!degraded&&rateWritable&&rate!==undefined?{pollingRate:{current:rate,options:[...config!.pollingRates]}}:{}), evidenceLevel:dialect === 'koone-r11' ? 'source-capture-replayed' : 'source-reviewed-synthetic-tested',
+      ...(writable && !degraded ? advancedCaps : {}),
+      telemetry:{...(classicStore?{classicMacroStore:classicStore}:{}),...(macroStore?{gwolvesMacroStore:macroStore}:{}),firmware,...(gwolves?{settingsIndex,pollingRateCode:ratePayload[1]}:{activeProfile:profile}), ...(active?{dpiX:active.x, dpiY:active.y}:{}),
+      // Withheld whole rather than shortened: a partial list would read as if a later
+      // stage's value belonged to an earlier stage number.
+      ...(everyStageRead?{dpiStages:stages as CompxDpiStage[]}:{}),
+      ...(activeStage===null?{}:{activeStage}),...(rate===undefined?{}:{pollingRateHz:rate}),
+      ...(batteryReading.percent===null?{}:{batteryPercent:batteryReading.percent}),
+      ...(batteryReading.charging===null?{}:{charging:batteryReading.charging}),...(advanced ? {compxSettings:advanced,sleepTimeoutSeconds:[0,0xff00,0xffff].includes(advanced.sleepSeconds) ? null : advanced.sleepSeconds} : {})}};
+    if(degraded)state.featureIssues=[...(state.featureIssues??[]),...valueIssues];
     if(macroStore&&writable)this.macroCapabilities(state,macroStore);
     if(classicStore)this.publishClassicMacros(state,classicStore);
     if(publish)this.state = structuredClone(state);
@@ -781,6 +815,7 @@ class Session extends EventTarget implements CompxReadSession {
       await this.verifyReceiverMouse();
       const before = await this.readState(false), beforeSignature = this.firmwareSignature;
       if (before.writeMode !== 'experimental-device' || shownSignature !== beforeSignature || !sameConfiguration(shown,before)) throw new Error('CompX settings changed since the displayed read. Reconnect and read again before writing.');
+      requireDecodedSnapshot(before);
       const expected = structuredClone(before);
       const settingsIndex=before.telemetry.settingsIndex??before.telemetry.activeProfile!;
       let write:CompxWrite;
@@ -848,7 +883,8 @@ class Session extends EventTarget implements CompxReadSession {
   // Structured operations use the same invocation snapshot, full preflight and
   // independent post-ACK readback as scalar changes. Caller input is copied
   // before queuing, so later edits cannot change a pending hardware operation.
-  private structuredChange(prepare:(before:CompxDeviceState,expected:CompxDeviceState)=>CompxWrite|{write:CompxWrite;expected:CompxDeviceState}[]):Promise<CompxDeviceState> {
+  /** `before` is narrowed because structuredChange asserts it below before calling in. */
+  private structuredChange(prepare:(before:CompxDeviceState&{telemetry:CompxDecodedTelemetry},expected:CompxDeviceState)=>CompxWrite|{write:CompxWrite;expected:CompxDeviceState}[]):Promise<CompxDeviceState> {
     const shown=structuredClone(this.state!),shownSignature=this.firmwareSignature;
     return this.enqueue(async()=>{
       emitWritePhase(this,'checking');
@@ -856,6 +892,7 @@ class Session extends EventTarget implements CompxReadSession {
       await this.verifyReceiverMouse();
       const before=await this.readState(false),beforeSignature=this.firmwareSignature;
       if(before.writeMode!=='experimental-device'||shownSignature!==beforeSignature||!sameConfiguration(shown,before))throw new Error('CompX settings changed since the displayed read. Reconnect and read again before writing.');
+      requireDecodedSnapshot(before);
       const expected=structuredClone(before),prepared=prepare(before,expected);
       if(this.match.dialect!=='gwolves'&&JSON.stringify(before.telemetry.compxSettings?.buttonAssignments)!==JSON.stringify(expected.telemetry.compxSettings?.buttonAssignments)&&!expected.telemetry.compxSettings?.buttonAssignments?.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1))throw new Error('Keep at least one CompX left-click binding.');
       if(expected.telemetry.gwolvesMacroStore)for(const row of expected.telemetry.compxSettings!.buttonAssignments!)this.replaceExpectedBinding(expected,{...row,mode:0});
@@ -866,8 +903,11 @@ class Session extends EventTarget implements CompxReadSession {
         for(const step of steps) {
           await this.verifyReceiverMouse();await this.write(step.write);
           emitWritePhase(this,'verifying');
-          after=await this.readState(false);await this.verifyReceiverMouse();
-          if(after.writeMode!=='experimental-device'||this.firmwareSignature!==beforeSignature||!sameConfiguration(step.expected,after))throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
+          const readback=await this.readState(false);await this.verifyReceiverMouse();
+          if(readback.writeMode!=='experimental-device'||this.firmwareSignature!==beforeSignature||!sameConfiguration(step.expected,readback))throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
+          // A readback that cannot be fully decoded is not a confirmed write.
+          requireDecodedSnapshot(readback);
+          after=readback;
         }
         this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
       }
@@ -878,7 +918,9 @@ class Session extends EventTarget implements CompxReadSession {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
     const table=this.state?.dpiTable;
     if(!this.match.configuration||!table||this.state?.writeMode!=='experimental-device')return Promise.reject(new Error('CompX DPI table is not available.'));
-    if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<this.state.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))return Promise.reject(new Error('Invalid CompX DPI table. Keep the active stage in the table.'));
+    const current=this.state;
+    try{requireDecodedSnapshot(current);}catch(error){return Promise.reject(error);}
+    if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<current.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))return Promise.reject(new Error('Invalid CompX DPI table. Keep the active stage in the table.'));
     const captured=stages.map(({x,y})=>({x,y}));
     return this.structuredChange((before,expected)=>{
       if(!before.dpiTable||captured.length<before.telemetry.activeStage)throw new Error('CompX active stage is outside the requested table.');

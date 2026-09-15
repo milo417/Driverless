@@ -209,17 +209,39 @@ test('LAMZU A2 and A3 are unverified terminal replies and never cause polling or
   }
 });
 
-test('wrong response target, profile echo or stage index fails closed', async () => {
-  for (const fault of ['target', 'profile', 'stage']) {
+test('wrong response target or profile echo fails closed', async () => {
+  // Framing and identity stay fatal. compx-value-audit is explicit that stable offsets
+  // do not make a mismatched echo safe, so these two are unchanged.
+  for (const fault of ['target', 'profile']) {
     const r = new Receiver(); r.onRead = q => {
       const reply = r.response(q);
       if (fault === 'target') reply.setUint8(2, 0);
       if (fault === 'profile' && q[4] === 1) reply.setUint8(6, 2);
-      if (fault === 'stage' && q[4] === 1 && q[5] === 130) reply.setUint8(7, 0);
       return reply;
     };
     const s = sessionFor(r); await assert.rejects(s.connect()); await assert.rejects(s.read()); await s.disconnect();
   }
+});
+
+test('an out-of-range active stage costs the writes, not the device', async () => {
+  // C92-stage-lower degrades per the audit, on the condition that the raw byte is never
+  // used as an index. The property this previously asserted, that a bad stage cannot
+  // produce a usable write target, is what is pinned here.
+  const r = new Receiver(); r.onRead = q => {
+    const reply = r.response(q);
+    if (q[4] === 1 && q[5] === 130) reply.setUint8(7, 0);
+    return reply;
+  };
+  const s = sessionFor(r);
+  const state = await s.connect();
+  assert.equal(state.writeMode, 'read-only');
+  assert.equal(state.activeDpiStage, undefined, 'a bad stage must not become a write target');
+  assert.equal(state.dpi, undefined);
+  assert.equal(state.telemetry.activeStage, undefined, 'the out-of-range value is never published as a stage');
+  const issue = (state.featureIssues ?? []).find(item => item.feature === 'dpi');
+  assert.ok(issue); assert.match(issue.message, /not used as an index/);
+  await assert.rejects(s.setDpi(1600, {confirm: true}));
+  await s.disconnect();
 });
 
 test('profile changes during a snapshot invalidate the snapshot', async () => {
