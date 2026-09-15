@@ -7,10 +7,10 @@ import './mouse-showcase.css';
 
 const mice = [
   {name: 'Pulsar X2 v3', src: '/images/devices/pulsar-x2-v3.png'},
-  {name: 'CRDRAKO KO-ONE', src: '/mice/eloshapes/crdrako-ko-one.png'},
-  {name: 'Razer Viper V3 Pro', src: '/mice/eloshapes/razer-viper-v3-pro.png'},
-  {name: 'Logitech G PRO X SUPERLIGHT', src: '/mice/eloshapes/logitech-g-pro-x-superlight.png'},
-  {name: 'LAMZU Atlantis Mini', src: '/mice/eloshapes/lamzu-atlantis-mini.png'},
+  {name: 'CRDRAKO KO-ONE', src: '/mice/eloshapes/crdrako-ko-one.webp'},
+  {name: 'Razer Viper V3 Pro', src: '/mice/eloshapes/razer-viper-v3-pro.webp'},
+  {name: 'Logitech G PRO X SUPERLIGHT', src: '/mice/eloshapes/logitech-g-pro-x-superlight.webp'},
+  {name: 'LAMZU Atlantis Mini', src: '/mice/eloshapes/lamzu-atlantis-mini.webp'},
 ];
 
 /** Swap while the single figure is offscreen, so two mice never overlap. */
