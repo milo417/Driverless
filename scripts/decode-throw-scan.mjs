@@ -1,0 +1,231 @@
+import ts from 'typescript';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stableJson } from './research-core.mjs';
+
+// Static guard for FIX_SPEC BLOCKED-02 step 3: every throw inside a decode- or read-prefixed
+// function of a codec the registry can reach is classified, and the VALUE throws
+// (out-of-range DPI, unknown enum code, unknown flag bit) are frozen in a baseline.
+// A new value throw changes the baseline and fails `--check`; a removed one does
+// too, so the baseline shrinks only through a deliberate regeneration that the PR
+// diff shows. Identity and framing throws (echo, length, checksum, unknown device)
+// are the correct behaviour and stay free to change.
+export const SCAN_VERSION = 'decode-throw-scan-v1';
+export const REGISTRY_PATH = 'lib/protocols/registry.ts';
+export const BASELINE_PATH = 'tests/fixtures/decode-value-throws.baseline.json';
+export const CODEC_FILE = /-codec\.ts$/;
+export const DECODER_NAME = /^(decode|read)/;
+// Identity/framing vocabulary. A message matching it names a reply that is not the
+// one asked for, which is always fatal (DECODE_THROW_PROGRAM.md, question 1).
+export const IDENTITY_MESSAGE = /length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command/i;
+// A throw whose line ends in `// identity` or `// framing` is allowed by annotation;
+// `// value` forces the value class when the vocabulary above would let it through.
+export const IDENTITY_COMMENT = /\/\/\s*(identity|framing)\b/;
+export const VALUE_COMMENT = /\/\/\s*value\b/;
+const object = value => value && typeof value === 'object' && !Array.isArray(value);
+
+function parse(file, text) { return ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS); }
+const hasExport = node => !!ts.getModifiers?.(node)?.some(modifier => modifier.kind === ts.SyntaxKind.ExportKeyword);
+const functionLike = node => node && (ts.isArrowFunction(node) || ts.isFunctionExpression(node));
+
+function resolveImport(from, specifier) {
+  if (!specifier.startsWith('.')) return null;
+  const base = path.resolve(path.dirname(from), specifier);
+  return [base + '.ts', base + '.tsx', path.join(base, 'index.ts')];
+}
+
+/** Module specifiers that make code (not only types) reachable from `file`. */
+export function moduleImports(text, file = 'module.ts') {
+  const source = parse(file, text); const specifiers = [];
+  for (const statement of source.statements) {
+    if (ts.isImportDeclaration(statement)) {
+      if (statement.importClause?.isTypeOnly) continue;
+      specifiers.push(statement.moduleSpecifier.text);
+    } else if (ts.isExportDeclaration(statement) && statement.moduleSpecifier && !statement.isTypeOnly) specifiers.push(statement.moduleSpecifier.text);
+  }
+  return specifiers;
+}
+
+/** Codec files reachable from the registry through value imports, sorted, repo-relative. */
+export async function reachableCodecFiles(root = process.cwd(), registry = REGISTRY_PATH) {
+  const start = path.resolve(root, registry); const seen = new Set([start]); const queue = [start]; const codecs = [];
+  const exists = async file => { try { return (await readFile(file)).toString(); } catch { return null; } };
+  while (queue.length) {
+    const file = queue.shift(); const text = await exists(file);
+    if (text === null) continue;
+    if (CODEC_FILE.test(file)) codecs.push(path.relative(root, file).split(path.sep).join('/'));
+    for (const specifier of moduleImports(text, file)) {
+      const candidates = resolveImport(file, specifier);
+      if (!candidates) continue;
+      for (const candidate of candidates) {
+        if (seen.has(candidate)) break;
+        if (await exists(candidate) === null) continue;
+        seen.add(candidate); queue.push(candidate); break;
+      }
+    }
+  }
+  return codecs.sort((a, b) => a.localeCompare(b, 'en'));
+}
+
+/** Top-level functions by local name. `exportedAs` lists every public name, so
+ * `export { helper as decodeX }` is scanned under the name the registry sees. */
+function topLevelFunctions(source) {
+  const functions = new Map(); const aliases = new Map();
+  for (const statement of source.statements) {
+    if (ts.isExportDeclaration(statement) && !statement.moduleSpecifier && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+      for (const element of statement.exportClause.elements) if (!element.isTypeOnly) aliases.set((element.propertyName ?? element.name).text, [...(aliases.get((element.propertyName ?? element.name).text) ?? []), element.name.text]);
+    }
+  }
+  for (const statement of source.statements) {
+    const register = (name, node, body, exported) => functions.set(name, {node, body, exportedAs:[...(exported ? [name] : []), ...(aliases.get(name) ?? [])]});
+    if (ts.isFunctionDeclaration(statement) && statement.name && statement.body) register(statement.name.text, statement, statement.body, hasExport(statement));
+    else if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) {
+      if (ts.isIdentifier(declaration.name) && functionLike(declaration.initializer)) register(declaration.name.text, declaration, declaration.initializer.body, hasExport(statement));
+    }
+  }
+  return functions;
+}
+
+function collect(node, predicate, out = []) {
+  if (predicate(node)) out.push(node);
+  ts.forEachChild(node, child => { collect(child, predicate, out); });
+  return out;
+}
+
+/** Same-file top-level functions referenced from `body`, excluding property names. */
+function references(body, names) {
+  const found = new Set();
+  collect(body, node => ts.isIdentifier(node) && names.has(node.text) && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)).forEach(node => found.add(node.text));
+  return found;
+}
+
+/** The thrown constructor/callee and its first argument as message text. A computed
+ * message (conditional, concatenation) is reduced to the string literals it contains,
+ * joined by ' | ', so an unrelated reformat of the expression cannot move the baseline. */
+function messageOf(expression, source) {
+  if (ts.isNewExpression(expression) || ts.isCallExpression(expression)) {
+    const argument = expression.arguments?.[0];
+    const callee = expression.expression.getText(source);
+    if (!argument) return {callee, message:''};
+    if (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument)) return {callee, message:argument.text};
+    if (ts.isTemplateExpression(argument)) return {callee, message:argument.getText(source).slice(1, -1)};
+    const literals = branchLiterals(argument, source);
+    return {callee, message:literals.length ? literals.join(' | ') : argument.getText(source).replace(/\s+/g, ' ')};
+  }
+  return {callee:expression.getText(source), message:''};
+}
+/** String literals a message expression can evaluate to: conditional branches and
+ * concatenation operands, never the literals inside its conditions. */
+function branchLiterals(node, source) {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return [node.text];
+  if (ts.isTemplateExpression(node)) return [node.getText(source).slice(1, -1)];
+  if (ts.isParenthesizedExpression(node)) return branchLiterals(node.expression, source);
+  if (ts.isConditionalExpression(node)) return [...branchLiterals(node.whenTrue, source), ...branchLiterals(node.whenFalse, source)];
+  if (ts.isBinaryExpression(node) && [ts.SyntaxKind.PlusToken, ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) return [...branchLiterals(node.left, source), ...branchLiterals(node.right, source)];
+  return [];
+}
+
+/** True when the throw sits in a try block whose catch clause never throws. */
+function caughtLocally(node, boundary) {
+  for (let child = node, parent = node.parent; parent && child !== boundary; child = parent, parent = parent.parent) {
+    if (ts.isTryStatement(parent) && parent.tryBlock === child && parent.catchClause && !collect(parent.catchClause, ts.isThrowStatement).length) return true;
+  }
+  return false;
+}
+
+/**
+ * Every throw reachable from an exported decode- or read-prefixed function of one file.
+ * Same-file top-level helpers called from those functions are followed, encoders
+ * included: a decoder that validates by calling the write encoder's range check (the
+ * Glorious case in FIX_SPEC BLOCKED-02) is exactly what this guard exists to freeze.
+ * A helper's throws carry the helper's own name; `via` lists the decoders reaching it.
+ * Not followed: class methods, callees in other files, and dynamic dispatch.
+ */
+export function scanSource(text, file = 'codec.ts') {
+  const source = parse(file, text); const functions = topLevelFunctions(source); const names = new Set(functions.keys());
+  const roots = [...functions].filter(([, entry]) => entry.exportedAs.some(name => DECODER_NAME.test(name))).map(([name]) => name);
+  const calls = new Map(); const callees = name => { if (!calls.has(name)) calls.set(name, references(functions.get(name).body, names)); return calls.get(name); };
+  // via: helper name -> the exported decoders that reach it (roots map to an empty set).
+  const via = new Map(roots.map(root => [root, new Set()]));
+  for (const root of roots) {
+    const seen = new Set([root]); const stack = [root];
+    while (stack.length) for (const callee of callees(stack.pop())) {
+      if (seen.has(callee)) continue;
+      seen.add(callee); stack.push(callee);
+      if (roots.includes(callee)) continue;
+      if (!via.has(callee)) via.set(callee, new Set());
+      via.get(callee).add(root);
+    }
+  }
+  const lineOf = position => source.getLineAndCharacterOfPosition(position).line + 1;
+  const restOfLine = position => { const end = text.indexOf('\n', position); return text.slice(position, end < 0 ? text.length : end); };
+  const throws = [];
+  for (const [name, entry] of functions) {
+    if (!via.has(name)) continue;
+    for (const statement of collect(entry.body, ts.isThrowStatement)) {
+      const {callee, message} = messageOf(statement.expression, source);
+      const rethrow = ts.isIdentifier(statement.expression);
+      const tail = restOfLine(statement.end);
+      const classification = rethrow ? 'rethrow' : caughtLocally(statement, entry.node) ? 'caught' : VALUE_COMMENT.test(tail) ? 'value' : IDENTITY_COMMENT.test(tail) ? 'comment' : IDENTITY_MESSAGE.test(message) ? 'identity' : 'value';
+      throws.push({file, function:name, line:lineOf(statement.getStart(source)), callee, message, classification, via:[...via.get(name)].sort()});
+    }
+  }
+  return throws;
+}
+
+export async function scanDecodeThrows(root = process.cwd(), registry = REGISTRY_PATH) {
+  const files = await reachableCodecFiles(root, registry); const throws = [];
+  for (const file of files) throws.push(...scanSource(await readFile(path.resolve(root, file), 'utf8'), file));
+  return {files, throws};
+}
+
+/** The frozen part of a scan: value throws only, so identity checks may come and go freely. */
+export function buildBaseline({throws}) {
+  const value = throws.filter(entry => entry.classification === 'value').map(({file, function:name, message}) => ({file, function:name, message}))
+    .sort((a, b) => a.file.localeCompare(b.file, 'en') || a.function.localeCompare(b.function, 'en') || a.message.localeCompare(b.message, 'en'));
+  const byFile = {};
+  for (const entry of value) byFile[entry.file] = (byFile[entry.file] ?? 0) + 1;
+  return {schemaVersion:1, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length}, byFile, value};
+}
+
+const key = entry => `${entry.file} ${entry.function} ${JSON.stringify(entry.message)}`;
+/** Multiset difference so a second throw with an already-frozen message still shows up. */
+export function diffBaseline(live, baseline) {
+  const count = entries => { const map = new Map(); for (const entry of entries ?? []) map.set(key(entry), (map.get(key(entry)) ?? 0) + 1); return map; };
+  const before = count(baseline?.value), after = count(live.value); const added = [], removed = [];
+  for (const [entry, n] of after) for (let i = (before.get(entry) ?? 0); i < n; i++) added.push(entry);
+  for (const [entry, n] of before) for (let i = (after.get(entry) ?? 0); i < n; i++) removed.push(entry);
+  return {added:added.sort(), removed:removed.sort()};
+}
+
+export function summarize({files, throws}) {
+  const counts = {files:files.length, functions:new Set(throws.map(entry => `${entry.file}#${entry.function}`)).size, throws:throws.length};
+  for (const entry of throws) counts[entry.classification] = (counts[entry.classification] ?? 0) + 1;
+  return counts;
+}
+
+async function main(args) {
+  let check = false, list = false, out = BASELINE_PATH;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--check') check = true;
+    else if (args[i] === '--list') list = true;
+    else if (args[i] === '--out' && args[i + 1]) out = args[++i];
+    else throw new Error(`Unknown argument: ${args[i]}`);
+  }
+  const scan = await scanDecodeThrows(); const baseline = buildBaseline(scan); const contents = stableJson(baseline);
+  if (list) for (const entry of scan.throws) console.log(`${entry.file}:${entry.line}\t${entry.function}${entry.via.length ? ` (via ${entry.via.join(', ')})` : ''}\t[${entry.classification}]\t${entry.callee}: ${entry.message}`);
+  if (check) {
+    let current = null;
+    try { current = JSON.parse(await readFile(out, 'utf8')); } catch { /* a missing baseline is reported below */ }
+    if (!object(current) || await readFile(out, 'utf8') !== contents) {
+      const {added, removed} = diffBaseline(baseline, current);
+      for (const entry of added) console.error(`+ ${entry}`);
+      for (const entry of removed) console.error(`- ${entry}`);
+      throw new Error(`Decode value-throw baseline is stale: ${out} (${added.length} new, ${removed.length} removed). Regenerate deliberately with \`npm run decode:scan\` and review the diff.`);
+    }
+  } else { await mkdir(path.dirname(out), {recursive:true}); await writeFile(out, contents); }
+  console.log(JSON.stringify({check, ...summarize(scan), value:baseline.counts.value}));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
