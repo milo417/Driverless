@@ -13,7 +13,7 @@ export interface HtmProfile {
 }
 
 function feature(view:DataView,id:number,length:number):Uint8Array {
-  if(!(view instanceof DataView))throw new Error('Invalid HTM Feature response.');
+  if(!(view instanceof DataView))throw new Error('Malformed HTM Feature response.');
   const offset=view.byteLength===length+1&&view.getUint8(0)===id?1:0;
   if(view.byteLength!==length+offset)throw new Error('Invalid HTM Feature response length or report ID.');
   return Uint8Array.from(new Uint8Array(view.buffer,view.byteOffset+offset,length));
