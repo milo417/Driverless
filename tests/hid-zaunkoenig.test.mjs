@@ -200,3 +200,52 @@ test('descriptor changes stop access and ownership survives late open and reject
   const opening=session(late,{timeoutMs:25});await assert.rejects(opening.connect(),/timed out/);await assert.rejects(session(late).connect(),/already open/);
   completeOpen();await tick();await opening.disconnect();assert.equal(late.opened,false);assert.equal(late.gets.length,0);assert.equal(late.sends.length,0);
 });
+
+test('a Zaunkoenig value this build cannot read costs the settings, not the device',async()=>{
+  // The vendor page splits the two halves: deviceParseConfig masks and shifts the six
+  // fields with no bound, no comparison and no throw; deviceBuildConfig throws for every
+  // field, per productId. So the model range is a write rule and this read must survive it.
+  const overRange=new Device();overRange.word=0xa3f4; // M3K, CPI index 500 -> 25050 > 20000
+  {
+    const s=session(overRange);const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.dpi,undefined);
+    assert.equal(state.telemetry.dpiX,undefined);
+    assert.ok(state.featureIssues.some(issue=>/CPI index 500/.test(issue.message)),JSON.stringify(state.featureIssues));
+    // Everything else in the same word is still published.
+    assert.equal(state.pollingRate.current,8000);
+    assert.equal(state.liftOffDistance.current,2);
+    const word=overRange.word;
+    await assert.rejects(s.setDpi(1600,confirm),/read-only/);
+    await assert.rejects(s.setLiftOffDistance(2,confirm),/read-only/);
+    assert.equal(overRange.word,word);
+    assert.equal(overRange.sends.length,0);
+  }
+
+  const unknownLod=new Device();unknownLod.word=0xa60f; // M3K, lift-off code 3 has no mm value here
+  {
+    const state=await session(unknownLod).connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.liftOffDistance,undefined);
+    assert.ok(state.featureIssues.some(issue=>/lift-off code 3/.test(issue.message)));
+    // The DPI came out of the same word and is unaffected.
+    assert.equal(state.dpi.current,800);
+  }
+
+  const m2k=new Device(0xa3cf);m2k.word=0xa007; // M2K, lift-off code 0 is outside its 2/3
+  {
+    const state=await session(m2k).connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.liftOffDistance,undefined);
+    assert.ok(state.featureIssues.some(issue=>/lift-off code 0/.test(issue.message)));
+  }
+});
+test('Zaunkoenig word shape and firmware family stay fatal',()=>{
+  const m3k=candidate(0xa462);
+  assert.throws(()=>codec.readZaunkoenigWord(0x10000,m3k),/Malformed Zaunkoenig configuration word\./);
+  assert.throws(()=>codec.readZaunkoenigWord(-1,m3k),/Malformed Zaunkoenig configuration word\./);
+  assert.throws(()=>codec.readZaunkoenigConfig(configView(0xa20f,5),m3k),/Malformed Zaunkoenig configuration word alignment\./);
+  // The strict decoders keep their exact messages so existing callers are unaffected.
+  assert.throws(()=>codec.decodeZaunkoenigWord(0xa3f4,m3k),/Zaunkoenig DPI exceeds the connected model range\./);
+  assert.throws(()=>codec.decodeZaunkoenigWord(0xa60f,m3k),/Unknown Zaunkoenig lift-off distance for this model\./);
+});
