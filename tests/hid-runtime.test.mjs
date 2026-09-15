@@ -863,11 +863,33 @@ test('2202 malformed or unterminated range streams never publish partial limits 
   assert.equal(extendedWrites(mouse).length, 0); await session.disconnect();
 });
 
-test('2202 rejects mismatched sensor/axis/page echoes, reserved capability bits and malformed LOD lists', async () => {
-  const cases = [[0x10, [1, 3, 3]], [0x10, [0, 3, 0x13]], [0x20, [1, 0, 0, 0, 0]], [0x20, [0, 1, 0, 0, 0]], [0x20, [0, 0, 1, 0, 0]], [0x40, [1, 1, 2, 3]], [0x40, [0, 1, 1, 3]], [0x40, [0, 1, 2, 4]], [0x50, [1, ...be16(800), ...be16(400), ...be16(1200), ...be16(600), 2]]];
+// Identity and framing failures stay fatal: the reply is not the one that was asked
+// for. Capability-value problems moved to the degradation test below, because the
+// native Fn1 bounds neither the count nor the high flag bits, and no Fn2-Fn5 parser
+// branches on a capability bit (lghub_agent.exe 7a3813b9…31768ae2, stage
+// hidpp2202-boundaries-v3, findings CAP-COUNT, CAP-LAYOUT, CAP-APPLICABILITY).
+test('2202 rejects mismatched sensor/axis/page echoes and malformed LOD framing', async () => {
+  const cases = [[0x10, [1, 3, 3]], [0x20, [1, 0, 0, 0, 0]], [0x20, [0, 1, 0, 0, 0]], [0x20, [0, 0, 1, 0, 0]], [0x40, [1, 1, 2, 3]], [0x50, [1, ...be16(800), ...be16(400), ...be16(1200), ...be16(600), 2]]];
   for (const [command, reply] of cases) {
     const mouse = new ExtendedMouseMock(); mouse.onSend = p => p[1] === mouse.extendedIndex && (p[2] & 0xf0) === command ? mouse.reply(p, reply) : mouse.defaultReply(p);
     const session = sessionFor(mouse); await assert.rejects(session.connect()); assert.equal(extendedWrites(mouse).length, 0); await session.disconnect();
+  }
+});
+
+test('2202 capability values this build does not know cost the writes, not the device', async () => {
+  // Undefined flag bits and unusable LOD values. The vendor bounds neither, and no
+  // later reply's offsets depend on them, so the read survives and every write stops.
+  for (const [command, reply, what] of [[0x10, [0, 3, 0x13], 'undefined flag bit 4'],
+    [0x40, [0, 1, 1, 3], 'duplicate LOD option'], [0x40, [0, 1, 2, 4], 'LOD option above 3']]) {
+    const mouse = new ExtendedMouseMock();
+    mouse.onSend = p => p[1] === mouse.extendedIndex && (p[2] & 0xf0) === command ? mouse.reply(p, reply) : mouse.defaultReply(p);
+    const session = sessionFor(mouse);
+    const state = await session.connect();
+    assert.equal(state.telemetry.dpiX, mouse.currentDpi, what);
+    assert.equal(state.dpi, undefined, `${what} must not offer a DPI control`);
+    await assert.rejects(session.setDpi(1600, {confirm:true}), undefined, what);
+    assert.equal(extendedWrites(mouse).length, 0, what);
+    await session.disconnect();
   }
 });
 
@@ -919,9 +941,12 @@ test('2202 feature versions use the native capability contract instead of a vers
 test('2202 feature versions still require valid capabilities and an independent full-group readback', async () => {
   for (const version of [1, 3, 255]) {
     const malformed = new ExtendedMouseMock(); malformed.extendedVersion = version; malformed.flags = 0x13;
-    const rejected = sessionFor(malformed);
-    try { await assert.rejects(rejected.connect(), /capabilities/); assert.equal(extendedWrites(malformed).length, 0); }
-    finally { await rejected.disconnect(); }
+    const degraded = sessionFor(malformed);
+    try {
+      await degraded.connect();
+      await assert.rejects(degraded.setDpi(1600, {confirm:true}));
+      assert.equal(extendedWrites(malformed).length, 0);
+    } finally { await degraded.disconnect(); }
     const ignored = new ExtendedMouseMock(); ignored.extendedVersion = version; ignored.ignoreDpiWrite = true;
     const session = sessionFor(ignored);
     try {

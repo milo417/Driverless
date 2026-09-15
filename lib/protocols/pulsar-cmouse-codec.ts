@@ -63,9 +63,32 @@ export function encodePulsarCRate(value:number):Uint8Array {
   if(!(PULSAR_C_RATES as readonly number[]).includes(value))throw new Error('Unsupported Pulsar polling rate.');
   return encodePulsarCScalar(value<=1000?1000/value:value/2000*16);
 }
-export function decodePulsarCRate(bytes:Uint8Array):number {
+export interface PulsarCRateReading {
+  /** The scalar as stored. Preserved whether or not this build can name its rate. */
+  code:number;
+  hz:number | null;
+  issue?:string;
+}
+/**
+ * The scalar's length and checksum stay fatal: they establish that these two bytes are a
+ * scalar at all. Only the frequency the code maps to is graded as a value. The rate lives
+ * at a fixed flash address and neither its code nor its Hz derives any other field's
+ * offset, so an unnamed rate costs the rate alone.
+ *
+ * The vendor's own FlashData_To_ReportRate computes a frequency for every code and hands
+ * it on. That substitution is not copied: a code such as 0x18 computes 3000 Hz, and
+ * reporting it would state a rate no reviewed source says the firmware can be set to.
+ */
+export function readPulsarCRate(bytes:Uint8Array):PulsarCRateReading {
   const code=decodePulsarCScalar(bytes);const value=code>=16?code/16*2000:1000/code;
-  if(!(PULSAR_C_RATES as readonly number[]).includes(value))throw new Error('Unknown Pulsar polling-rate encoding.');return value;
+  if((PULSAR_C_RATES as readonly number[]).includes(value))return {code,hz:value};
+  // Code 0 divides to infinity rather than a frequency. Say that, instead of printing it.
+  const computed=Number.isFinite(value)?`computes ${value} Hz, which is not`:'divides to no frequency and is not';
+  return {code,hz:null,issue:`report-rate code 0x${code.toString(16)} ${computed} one of the seven rates the reviewed vendor table names`};
+}
+export function decodePulsarCRate(bytes:Uint8Array):number {
+  const reading=readPulsarCRate(bytes);
+  if(reading.hz===null)throw new Error('Unknown Pulsar polling-rate encoding.');return reading.hz;
 }
 export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
   const values:number[]=[];
@@ -79,19 +102,46 @@ export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
   }else for(let v=50;v<=identity.dpiMax;v++)values.push(v);
   return values;
 }
-function axis(value:number,identity:PulsarCIdentity):{raw:number;mode:number} {
-  if(!integer(value,identity.sensor==='pulsar x1'?10:50,identity.dpiMax))throw new Error('Unsupported Pulsar DPI.');
+/** Which of the three value conditions rejected an axis. Never a framing condition. */
+export type PulsarCAxisIssueCode = 'range' | 'gap' | 'step';
+const AXIS_MESSAGES:Readonly<Record<PulsarCAxisIssueCode,string>> = Object.freeze({
+  range:'Unsupported Pulsar DPI.', gap:'Unsupported Pulsar DPI range.', step:'Unsupported Pulsar DPI step.',
+});
+/**
+ * The three value conditions this build applies to one axis, returned rather than thrown.
+ *
+ * None of them selects an offset. The vendor assembles the raw from a record whose base
+ * and stride come from the already-decoded sensor type: 12+4*i with the flags at +2 for
+ * pulsar x1 and 3950, 6912+6*i with the flags at +4 for 3955. The mode bits change only
+ * the arithmetic inside this function. So an axis this build cannot express leaves every
+ * other field, the next stage and the stage colors at 44+4*i exactly where they were.
+ *
+ * 'range' and 'gap' come from the vendor's editor: the model maximum and the per-segment
+ * steps constrain what its UI will normalise a value to before writing. Its read path
+ * applies neither, which is why they are a write rule here and not a read rule. 'step' is
+ * this build's own re-encode of the value it just computed; the vendor never feeds a
+ * decoded DPI back through its encoder.
+ */
+function readAxis(value:number,identity:PulsarCIdentity):{raw:number;mode:number;issue?:undefined}|{raw?:undefined;mode?:undefined;issue:{code:PulsarCAxisIssueCode;reason:string}} {
+  const floor=identity.sensor==='pulsar x1'?10:50;
+  if(!integer(value,floor,identity.dpiMax))return {issue:{code:'range',reason:`${value} is not a whole DPI within this model's ${floor}-${identity.dpiMax} range`}};
   let raw:number,mode=0;
   if(identity.sensor==='pulsar x1'){
     if(value>=30100){raw=(value/2-10050)/50;mode=3;}
     else if(value>=10050&&value<=30000){raw=(value-10050)/50;mode=2;}
     else if(value<=10000)raw=value/10-1;
-    else throw new Error('Unsupported Pulsar DPI range.');
+    else return {issue:{code:'gap',reason:`${value} falls between the x1 editor segments`}};
   }else if(identity.sensor==='3950'){
-    if(value>=30100){raw=value/100-1;mode=1;}else if(value<=30000)raw=value/50-1;else throw new Error('Unsupported Pulsar DPI range.');
+    if(value>=30100){raw=value/100-1;mode=1;}else if(value<=30000)raw=value/50-1;
+    else return {issue:{code:'gap',reason:`${value} falls between the 3950 editor segments`}};
   }else raw=value-1;
-  if(!Number.isInteger(raw)||raw<0||raw>(identity.sensor==='3955'?262143:1023))throw new Error('Unsupported Pulsar DPI step.');
+  if(!Number.isInteger(raw)||raw<0||raw>(identity.sensor==='3955'?262143:1023))return {issue:{code:'step',reason:`${value} does not re-encode to a whole ${identity.sensor} step`}};
   return {raw,mode};
+}
+function axis(value:number,identity:PulsarCIdentity):{raw:number;mode:number} {
+  const reading=readAxis(value,identity);
+  if(reading.issue)throw new Error(AXIS_MESSAGES[reading.issue.code]);
+  return {raw:reading.raw,mode:reading.mode};
 }
 export function encodePulsarCDpi(x:number,y:number,identity:PulsarCIdentity):Uint8Array {
   const a=axis(x,identity),b=axis(y,identity),extended=identity.sensor==='3955';
@@ -100,20 +150,44 @@ export function encodePulsarCDpi(x:number,y:number,identity:PulsarCIdentity):Uin
   else{bytes.set([a.raw&255,b.raw&255]);bytes[2]=((a.raw>>8)<<2)|((b.raw>>8)<<6)|a.mode|(b.mode<<4);}
   bytes[bytes.length-1]=(0x55-sum(bytes))&255;return bytes;
 }
-export function decodePulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):{x:number;y:number} {
+export interface PulsarCDpiIssue {axis:'x' | 'y'; code:PulsarCAxisIssueCode; reason:string}
+export interface PulsarCDpiReading {
+  /** null where this build cannot express the axis the record actually holds. */
+  x:number | null; y:number | null;
+  issues:PulsarCDpiIssue[];
+}
+/**
+ * Record length and checksum stay fatal, for two different reasons. The 4-vs-6-byte
+ * length is chosen by the already-decoded sensor and fixes the record stride, so
+ * degrading it would move every following offset. The checksum does not select an
+ * offset: it is what establishes that these bytes are one intact DPI record at all,
+ * and a record whose integrity cannot be confirmed is not a reading.
+ *
+ * Noncanonical aliases can be observed. An axis this build cannot express is reported
+ * as unread with its reason; the raw bytes stay with the caller, which is what the
+ * vendor's own read path does before its editor ever applies a range.
+ */
+export function readPulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):PulsarCDpiReading {
   const extended=identity.sensor==='3955';
   if(bytes.length!==(extended?6:4)||sum(bytes)!==0x55)throw new Error('Invalid Pulsar DPI record checksum.');
   const flags=bytes[extended?4:2];
-  const decode=(offset:number,nibble:number)=>{
+  const issues:PulsarCDpiIssue[]=[];
+  const read=(offset:number,nibble:number,name:'x'|'y')=>{
     const raw=bytes[offset]+(extended?(bytes[offset+1]<<8)+((nibble>>2)<<16):((nibble>>2)<<8));
     let value=(raw+1)*(identity.sensor==='pulsar x1'?10:identity.sensor==='3950'?50:1);
     if(nibble&2)value=identity.sensor==='pulsar x1'?value*5+10000:value*2;
     if(nibble&1)value*=2;
-    // Noncanonical aliases can be observed; only values representable by the
-    // official sensor's configured ranges are offered for subsequent editing.
-    axis(value,identity);return value;
+    const reading=readAxis(value,identity);
+    if(reading.issue){issues.push({axis:name,code:reading.issue.code,reason:reading.issue.reason});return null;}
+    return value;
   };
-  return {x:decode(0,flags&15),y:decode(extended?2:1,flags>>4)};
+  const x=read(0,flags&15,'x');
+  return {x,y:read(extended?2:1,flags>>4,'y'),issues};
+}
+export function decodePulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):{x:number;y:number} {
+  const reading=readPulsarCDpi(bytes,identity);
+  if(reading.issues.length)throw new Error(AXIS_MESSAGES[reading.issues[0].code]);
+  return {x:reading.x as number,y:reading.y as number};
 }
 export function encodePulsarCColor(color:{r:number;g:number;b:number}):Uint8Array {
   if(![color.r,color.g,color.b].every(value=>integer(value,0,255)))throw new Error('Invalid Pulsar DPI color.');

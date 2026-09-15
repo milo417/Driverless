@@ -78,6 +78,20 @@ The `Protocol research` workflow runs these evidence tests and snapshot checks w
 
 Its existing weekly schedule and optional manual refresh fetch only the public OpenMouse static source through the research collector. Refreshed reports are uploaded for review, and committed evidence remains unchanged. The workflow does not download or execute vendor binaries, inspect arbitrary user URLs, or promote research findings into runtime HID permissions. A newly downloaded local artifact can be inspected explicitly with `driver:inspect` and reviewed before its evidence is committed.
 
+## Decode throw guard
+
+A decoder must refuse a reply that is not the one it asked for (wrong length, checksum, echo, unknown device identity) and must not refuse a whole device over one value it does not recognise (out-of-range DPI, unknown enum code, unknown flag bit). The second kind returns issues from a tolerant `read*` function, and the strict `decode*` wrapper is built on that reader (`lib/protocols/gwolves-codec.ts`, `eeprom16-codec.ts`, `hidpp-extended-codec.ts`). `scripts/decode-throw-scan.mjs` freezes the remaining value throws so that number only moves on purpose:
+
+```sh
+npm run decode:scan          # regenerate tests/fixtures/decode-value-throws.baseline.json
+npm run decode:scan:check    # fail when the live scan differs from the baseline
+node scripts/decode-throw-scan.mjs --list   # every throw with file:line, class and reaching decoders
+```
+
+The scan parses `lib/protocols/registry.ts` and follows value imports to every `*-codec.ts` it reaches; inside each, every exported `decode*`/`read*` function and the same-file helpers it calls are searched for `throw` statements. A throw is allowed when its message carries identity or framing vocabulary (`length`, `checksum`, `mismatch`, `echo`, `identity`, `reply`, `packet`, `malformed`, ...), when its line ends in `// identity` or `// framing`, or when a local `catch` turns it into an issue. Everything else is a value throw and belongs to the baseline. `// value` at the end of a line overrides the vocabulary in the other direction. Not scanned: class methods, callees in other files, and the session modules themselves.
+
+`tests/decode-no-throw-guard.test.mjs` asserts the tolerant-reader contracts, checks the scanner's own classification on a sample, and compares the live scan with the baseline: a new value throw fails CI and names the function; a removed one fails too, so a shrinking baseline is committed with the fix that earned it.
+
 ## Limits
 
 This is a first-pass static inspection tool. It does not download files, parse archive members, validate Authenticode signatures, resolve PE imports, disassemble instructions, defeat packing, recover encrypted protocols or perform radio pairing. None of its output establishes report layouts or command semantics. No automatic pipeline stage should translate these findings directly into hardware permissions.

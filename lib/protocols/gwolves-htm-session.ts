@@ -2,7 +2,7 @@ import type {HidApi,HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import {createHidCloser} from './hid-close';
 import {groupSelectedFeatureInterfaces,hidDeviceIncludes} from './hid-feature-group';
-import {HTM_COMMAND_REPORT,HTM_DATA_REPORT,decodeHtmActiveProfile,decodeHtmProfile,encodeHtmActiveProfileRead,encodeHtmProfileRead,sameHtmProfile,type HtmProfile} from './gwolves-htm-codec';
+import {HTM_COMMAND_REPORT,HTM_DATA_REPORT,readHtmActiveProfile,decodeHtmProfile,encodeHtmActiveProfileRead,encodeHtmProfileRead,sameHtmProfile,type HtmProfile} from './gwolves-htm-codec';
 
 import {HTM_ENDPOINTS} from './gwolves-htm-candidates';
 export {HTM_ENDPOINTS} from './gwolves-htm-candidates';
@@ -99,20 +99,24 @@ class Session extends EventTarget implements MouseSession {
     await this.io(()=>this.device.sendFeatureReport(HTM_COMMAND_REPORT,command));await this.delay();
     const result=await this.io(()=>this.device.receiveFeatureReport(reportId));await this.delay();return result;
   }
-  private async sample():Promise<{activeProfile:number;record:HtmProfile}> {
-    const activeProfile=decodeHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT));
-    const record=decodeHtmProfile(await this.query(encodeHtmProfileRead(activeProfile),HTM_DATA_REPORT));
-    if(decodeHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT))!==activeProfile)throw new Error('HTM active profile changed during the read. Reconnect to refresh.');
-    return {activeProfile,record};
+  private async sample():Promise<{activeProfile:number|null;record?:HtmProfile;issue?:{feature:'profile';message:string}}> {
+    const reading=readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT));
+    // Without a profile number there is no stored profile to ask for, so none is requested.
+    const record=reading.profile===null?undefined:decodeHtmProfile(await this.query(encodeHtmProfileRead(reading.profile),HTM_DATA_REPORT));
+    if(readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT)).profile!==reading.profile)throw new Error('HTM active profile changed during the read. Reconnect to refresh.');
+    return {activeProfile:reading.profile,...(record?{record}:{}),...(reading.issue?{issue:reading.issue}:{})};
   }
   private async readState():Promise<DeviceRuntimeState> {
     const first=await this.sample(),last=await this.sample();
-    if(first.activeProfile!==last.activeProfile||!sameHtmProfile(first.record,last.record))throw new Error('HTM configuration changed during the read. Reconnect to refresh.');
+    if(first.activeProfile!==last.activeProfile||(first.record?!last.record||!sameHtmProfile(first.record,last.record):!!last.record))throw new Error('HTM configuration changed during the read. Reconnect to refresh.');
     this.check();const {activeProfile,record}=last;
-    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.match.model,connection:'wired',protocolVersion:'HTM MsFw4 / readback only',settingsTarget:`htm:active-profile:${activeProfile}`,hardwareVerified:false,writeMode:'read-only',telemetry:{activeProfile},featureIssues:[...record.issues,
+    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.match.model,connection:'wired',protocolVersion:'HTM MsFw4 / readback only',
+      settingsTarget:activeProfile===null?'htm:active-profile:unreadable':`htm:active-profile:${activeProfile}`,
+      hardwareVerified:false,writeMode:'read-only',telemetry:activeProfile===null?{}:{activeProfile},
+      featureIssues:[...(record?record.issues:[]),...(last.issue?[{...last.issue,kind:'limitation' as const,label:{zh:'当前 profile 暂不可读',en:'Active profile unreadable'}}]:[]),
       {feature:'profile',kind:'limitation',label:{zh:'仅提供配置读取；写入目标关联尚未验证。',en:'Readback only; write-target association remains unverified.'},message:'HTM settings writes, buttons and macros are not implemented.'}]};
-    if(record.pollingRate!==undefined)state.telemetry!.pollingRateHz=record.pollingRate;
-    if(record.dpi){
+    if(record?.pollingRate!==undefined)state.telemetry!.pollingRateHz=record.pollingRate;
+    if(record?.dpi){
       const {stages,activeStage}=record.dpi,current=stages[activeStage-1];
       state.telemetry!.activeStage=activeStage;state.telemetry!.dpiX=current.x;
       if(current.y!==undefined){state.telemetry!.dpiY=current.y;state.telemetry!.dpiStages=stages.map(stage=>({x:stage.x,y:stage.y!}));}

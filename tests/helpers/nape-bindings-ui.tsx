@@ -1,3 +1,4 @@
+import type { HidApi } from '../../lib/hid';
 import React, {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {HardwareControls} from '../../components/mouse-controls/hardware-controls';

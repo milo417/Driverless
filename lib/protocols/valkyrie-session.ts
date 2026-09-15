@@ -2,7 +2,7 @@ import type {HidApi,HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import {createHidCloser} from './hid-close';
 import {VALKYRIE_DPI_UI_SOURCE,VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,valkyrieCandidate,type ValkyrieCandidate} from './valkyrie-candidates';
-import {VALKYRIE_RATES,decodeValkyrieDpi,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity} from './valkyrie-codec';
+import {VALKYRIE_RATES,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity, readValkyrieDpi, type ValkyrieReadIssue} from './valkyrie-codec';
 
 interface FeatureDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>}
 export interface ValkyrieSessionOptions extends MouseSessionOptions {commandDelayMs?:number;settleAfterWriteMs?:number}
@@ -64,13 +64,22 @@ class ValkyrieSession extends EventTarget implements MouseSession {
     const current=await this.query(0x8f,[],raw=>decodeValkyrieIdentity(raw,this.candidate),identityKey);
     if(this.identity&&identityKey(current)!==identityKey(this.identity))throw new Error('Valkyrie runtime model or firmware changed. Reconnect before editing.');this.identity=current;return current;
   }
-  private profile():Promise<number>{return this.query(0x82,[],raw=>{if(raw[1]>7)throw new Error('Invalid Valkyrie profile.');return raw[1];},String);}
+  /** The vendor's getProfile is `if(t!==void 0)return t[1]` — raw, no bound. Ours is a
+   *  value check, so it degrades rather than losing the device. */
+  private profile():Promise<number>{return this.query(0x82,[],raw=>raw[1],String);}
   private async optional(command:number,valid:(value:number)=>boolean):Promise<number|undefined>{
     try{return await this.query(command,[],raw=>{if(!valid(raw[1]))throw new Error('Unsupported Valkyrie sensor value.');return raw[1];},String);}catch(error){if(error instanceof ValkyrieReadError)return undefined;throw error;}
   }
   private async snapshotOnce():Promise<Snapshot>{
     this.connected();const identity=await this.readIdentity(),profile=await this.profile();
-    const dpi=await this.query(0x90,[profile],decodeValkyrieDpi,valkyrieDpiKey);
+    // Tolerant: the 64-byte length and the 0x90 echo stay fatal inside readValkyrieDpi,
+    // the two value conditions come back as issues. The key still uses the raw bytes, so
+    // the two-read stability check is unaffected by which fields decoded.
+    const reading=await this.query(0x90,[profile],readValkyrieDpi,r=>valkyrieDpiKey(r.dpi));
+    const dpi=reading.dpi;
+    this.readIssues=[...reading.issues,
+      ...(profile>7?[{field:'profile' as const,offset:1,raw:[profile],
+        reason:`active profile ${profile} is outside the eight this build reads; the raw byte is preserved and no profile is assumed`}]:[])];
     const rate=await this.query(0x88,[],raw=>{const value=decodeValkyrieRate(raw[1]);if(value===undefined)throw new Error('Unknown Valkyrie rate.');return value;},String);
     let lod:number|undefined,angle:boolean|undefined,motion:boolean|undefined;
     if(this.candidate.lod.length){
@@ -88,16 +97,24 @@ class ValkyrieSession extends EventTarget implements MouseSession {
     if(snapshotKey(first)!==snapshotKey(second))throw new ValkyrieStaleState('Valkyrie configuration changed during the full read. Refresh before editing.');
     return second;
   }
+  private readIssues:ValkyrieReadIssue[]=[];
   private publish(snapshot:Snapshot):DeviceRuntimeState {
     this.connected();this.displayed=structuredClone(snapshot);this.refreshRequired=false;
-    const {dpi}=snapshot,stages=dpi.stages,active=stages[dpi.active],rates=VALKYRIE_RATES.filter(rate=>rate<=this.candidate.pollingMax),writable=valkyrieDpiWritable(dpi,this.candidate);
-    const state:DeviceRuntimeState={adapterId:'valkyrie-m5-config',model:this.candidate.model,connection:'wired',protocolVersion:`Valkyrie CH585 / model ${snapshot.identity.id}`,settingsTarget:`valkyrie:${snapshot.identity.id}:profile:${snapshot.profile}`,hardwareVerified:false,writeMode:'experimental-device',
-      telemetry:{firmware:`0x${snapshot.identity.firmware.toString(16).padStart(4,'0')}`,activeProfile:snapshot.profile+1,activeStage:dpi.active+1,dpiX:active.x,dpiY:active.y,dpiStages:stages.map(({x,y})=>({x,y})),pollingRateHz:snapshot.rate}};
+    const {dpi}=snapshot,stages=dpi.stages,active=stages[dpi.active],rates=VALKYRIE_RATES.filter(rate=>rate<=this.candidate.pollingMax);
+    // A field this build could not read is a field it cannot preserve across a write.
+    const usable=this.readIssues.length===0,writable=usable&&valkyrieDpiWritable(dpi,this.candidate);
+    const state:DeviceRuntimeState={adapterId:'valkyrie-m5-config',model:this.candidate.model,connection:'wired',protocolVersion:`Valkyrie CH585 / model ${snapshot.identity.id}`,settingsTarget:`valkyrie:${snapshot.identity.id}:profile:${snapshot.profile}`,hardwareVerified:false,writeMode:usable?'experimental-device':'read-only',
+      telemetry:{firmware:`0x${snapshot.identity.firmware.toString(16).padStart(4,'0')}`,...(usable?{activeProfile:snapshot.profile+1,activeStage:dpi.active+1,dpiX:active.x,dpiY:active.y,dpiStages:stages.map(({x,y})=>({x,y}))}:{}),pollingRateHz:snapshot.rate}};
     if(rates.includes(snapshot.rate))state.pollingRate={current:snapshot.rate,options:rates};
     if(writable){
       const editable=stages.slice(0,6).flatMap((stage,index)=>validValkyrieDpi(stage.x,this.candidate)?[index+1]:[]),stageAxes=Object.fromEntries(editable.map(stage=>[stage,stages[stage-1].x===stages[stage-1].y?'xy':'x'])) as Record<number,'x'|'xy'>;
       state.dpi={current:active.x,min:50,max:this.candidate.dpiMax,step:50,axes:stageAxes[dpi.active+1],stageAxes,editableStages:editable};state.activeDpiStage={current:dpi.active+1,options:editable};
     }
+    if(this.readIssues.length)(state.featureIssues??=[]).push(...this.readIssues.map(issue=>({
+      feature:issue.field==='profile'?'profile' as const:'dpi' as const,
+      kind:'limitation' as const,
+      label:{zh:'部分设置暂不可读',en:'Some settings unreadable'},
+      message:`Valkyrie ${issue.field} at byte ${issue.offset}: ${issue.reason}`})));
     if(snapshot.lod!==undefined)state.liftOffDistance={current:snapshot.lod,options:[...this.candidate.lod]};
     if(snapshot.angle!==undefined)state.angleSnapping={current:snapshot.angle};if(snapshot.motion!==undefined)state.motionSync={current:snapshot.motion};
     if(snapshot.ripple!==undefined)state.settingGroups=[{id:'valkyrie-ripple',section:'performance',label:{zh:'波纹修正',en:'Ripple correction'},
@@ -111,7 +128,11 @@ class ValkyrieSession extends EventTarget implements MouseSession {
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private mutate(change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm Valkyrie settings writes first.'));const displayed=this.displayed?snapshotKey(this.displayed):undefined;
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm Valkyrie settings writes first.'));
+    // Every setter funnels through here. A field this build could not read is a field it
+    // cannot preserve across a write, so nothing is sent while any issue stands.
+    if(this.readIssues.length)return Promise.reject(new Error(`This Valkyrie mouse is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
+    const displayed=this.displayed?snapshotKey(this.displayed):undefined;
     return this.enqueue(async()=>{
       this.connected();if(!displayed||!this.displayed||this.refreshRequired||snapshotKey(this.displayed)!==displayed)throw new ValkyrieStaleState('Refresh Valkyrie settings before applying this edit.');
       const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw new ValkyrieStaleState('Valkyrie settings changed since they were displayed. Refresh before editing.');

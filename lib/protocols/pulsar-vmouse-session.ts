@@ -4,12 +4,16 @@ import type { DeviceRuntimeState } from './runtime';
 import { PULSAR_DEVICES } from './adapter-metadata';
 import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
 import {
-  encodePulsarVDpiColorWrite, decodePulsarVBattery, decodePulsarVAngleTune, encodePulsarVAngleTuneWrite, encodePulsarVAngleSnapWrite,
-  decodePulsarVBoolean,
-  decodePulsarVDpi,
+  encodePulsarVDpiColorWrite, decodePulsarVAngleTune, encodePulsarVAngleTuneWrite, encodePulsarVAngleSnapWrite,
+  readPulsarVBoolean,
+  readPulsarVDpi,
+  readPulsarVProfile,
+  readPulsarVSelection,
+  readPulsarVPolling,
+  readPulsarVBattery,
+  type PulsarVReadIssue,
   decodePulsarVFirmware,
   decodePulsarVPid,
-  decodePulsarVPolling,
   decodePulsarVProfile,
   decodePulsarVReply,
   decodePulsarVSelection,
@@ -38,10 +42,14 @@ export interface PulsarVDeviceState {
   connection: 'wired' | 'receiver';
   hardwareVerified: false;
   identityVerified: false;
-  writeMode: 'experimental-device';
-  dpi: NonNullable<DeviceRuntimeState['dpi']>;
-  activeDpiStage: NonNullable<DeviceRuntimeState['activeDpiStage']>;
-  pollingRate: NonNullable<DeviceRuntimeState['pollingRate']>;
+  /** 'read-only' whenever a value in the reply could not be decoded. */
+  writeMode: 'experimental-device' | 'read-only';
+  /** Withheld whole when the stage table cannot be trusted; never published short. */
+  dpi?: NonNullable<DeviceRuntimeState['dpi']>;
+  activeDpiStage?: NonNullable<DeviceRuntimeState['activeDpiStage']>;
+  pollingRate?: NonNullable<DeviceRuntimeState['pollingRate']>;
+  /** Names the field that could not be read. Present only alongside writeMode 'read-only'. */
+  featureIssues?: DeviceRuntimeState['featureIssues'];
   liftOffDistance?:{current:number;options:number[]};
   motionSync?:{current:boolean};
   angleSnapping?:{current:boolean};
@@ -56,16 +64,16 @@ export interface PulsarVDeviceState {
     dpiStageColors:number[][];
     liftOffDistanceRaw?:number;
     firmware: string;
-    activeProfile: number;
-    dpiX: number;
-    dpiY: number;
-    dpiStages: PulsarVDpiStage[];
-    activeStage: number;
-    pollingRateHz: number;
-    batteryPercent: number | null;
-    charging: boolean;
+    activeProfile?: number;
+    dpiX?: number;
+    dpiY?: number;
+    dpiStages?: PulsarVDpiStage[];
+    activeStage?: number;
+    pollingRateHz?: number;
+    batteryPercent?: number | null;
+    charging?: boolean;
     mouseProductId: number;
-    wirelessConnected: boolean;
+    wirelessConnected?: boolean;
   };
 }
 export interface PulsarVSessionOptions {
@@ -331,33 +339,49 @@ class Session extends EventTarget implements PulsarVReadSession {
   }
   private async identity(): Promise<{
     mouseProductId: number;
-    wirelessConnected: boolean;
+    wirelessConnected: boolean | null;
+    issue?: PulsarVReadIssue;
   }> {
     const mouseProductId = decodePulsarVPid(await this.query('mouse-pid'));
     if (mouseProductId !== this.match.expectedMousePid) {
       throw new Error('Pulsar attached mouse PID does not match the reviewed eS Xlite identity.');
     }
-    const wirelessConnected = decodePulsarVBoolean(await this.query('wireless'));
-    if (this.match.connection === 'receiver' && !wirelessConnected) {
+    const link = readPulsarVBoolean(await this.query('wireless'), 'wireless link');
+    // An explicit "no mouse" is still fatal: there is nothing behind the receiver to read.
+    // A byte that is neither state degrades instead, because it does not say that.
+    if (this.match.connection === 'receiver' && link.value === false) {
       throw new Error('Pulsar receiver has no connected mouse.');
     }
-    return { mouseProductId, wirelessConnected };
+    return { mouseProductId, wirelessConnected: link.value, ...(link.issue ? {issue: link.issue} : {}) };
   }
   private async readState(publish=true): Promise<PulsarVDeviceState> {
     if (!this.owned || !this.device.opened || OWNERS.get(this.device) !== this.token) {
       throw new Error('Connect the Pulsar device first.');
     }
+    const issues: PulsarVReadIssue[] = [];
     const identity = await this.identity();
-    const profile = decodePulsarVProfile(await this.query('profile'));
+    if (identity.issue) issues.push(identity.issue);
+    const profileReading = readPulsarVProfile(await this.query('profile'));
+    if (profileReading.issue) issues.push(profileReading.issue);
+    const profile = profileReading.value;
     const firmware = decodePulsarVFirmware(await this.query('firmware'));
-    const selection = decodePulsarVSelection(await this.query('dpi-selection'));
-    const stages: PulsarVDpiStage[] = [];
+    const selectionReading = readPulsarVSelection(await this.query('dpi-selection'));
+    if (selectionReading.issue) issues.push(selectionReading.issue);
+    const selection = selectionReading.value;
+    const stageReadings: {value: PulsarVDpiStage | null; issue?: PulsarVReadIssue}[] = [];
     const dpiStageColors:number[][]=[];
-    for (let stage = 1; stage <= selection.count; stage++) {
-      stages.push(decodePulsarVDpi(await this.query('dpi-value', stage), stage));
+    // Without a trusted count there is no stage list to read, so none is requested.
+    for (let stage = 1; selection && stage <= selection.count; stage++) {
+      const reading = readPulsarVDpi(await this.query('dpi-value', stage), stage);
+      if (reading.issue) issues.push(reading.issue);
+      stageReadings.push(reading);
       dpiStageColors.push([...await this.query('dpi-color',stage,true)]);
     }
-    const rate = decodePulsarVPolling(await this.query('polling-rate'));
+    const stagesUsable = selection !== null && stageReadings.every(reading => reading.value !== null);
+    const stages: PulsarVDpiStage[] = stagesUsable ? stageReadings.map(reading => reading.value!) : [];
+    const rateReading = readPulsarVPolling(await this.query('polling-rate'));
+    if (rateReading.issue) issues.push(rateReading.issue);
+    const rate = rateReading.value;
     const sensorSettings=await this.query('sensor-settings',undefined,true);
     const lodReply=await this.query('lod',undefined,true);
     const snapReply=await this.query('angle-snap',undefined,true);
@@ -367,7 +391,7 @@ class Session extends EventTarget implements PulsarVReadSession {
     const snapAgain=await this.query('angle-snap',undefined,true);
     const tuneAgain=await this.query('angle-tune',undefined,true);
     if(JSON.stringify([...snapReply])!==JSON.stringify([...snapAgain])||JSON.stringify([...tuneReply])!==JSON.stringify([...tuneAgain]))throw new Error('Pulsar angle controls changed during the read.');
-    for(let stage=1;stage<=selection.count;stage++){
+    for(let stage=1;selection&&stage<=selection.count;stage++){
       const repeated=[...await this.query('dpi-color',stage,true)];
       if(JSON.stringify(repeated)!==JSON.stringify(dpiStageColors[stage-1]))throw new Error('Pulsar DPI colors changed during the read.');
     }
@@ -375,21 +399,27 @@ class Session extends EventTarget implements PulsarVReadSession {
     const sensorKnown=sensorSettings.length===2 && [...sensorSettings].every(byte=>[0,1].includes(byte));
     if(JSON.stringify([...sensorSettings])!==JSON.stringify([...sensorAgain]) || JSON.stringify([...lodReply])!==JSON.stringify([...lodAgain]))throw new Error('Pulsar advanced controls changed during the read.');
     const lod=lodReply.length===1?PULSAR_V_LOD.find(([,code])=>code===lodReply[0])?.[0]:undefined;
-    const batteryPercent = decodePulsarVBattery(await this.query('battery'));
-    const charging = decodePulsarVBoolean(await this.query('charging'));
+    const batteryReading = readPulsarVBattery(await this.query('battery'));
+    if (batteryReading.issue) issues.push(batteryReading.issue);
+    const batteryPercent = batteryReading.value;
+    const chargingReading = readPulsarVBoolean(await this.query('charging'), 'charging');
+    if (chargingReading.issue) issues.push(chargingReading.issue);
+    const charging = chargingReading.value;
     // Optional angle/color reads extend the snapshot. Recheck every DPI axis
     // and polling rate after them so a late change cannot pass preflight or
     // publish a successful write with settings that were only read earlier.
-    for(let stage=1;stage<=selection.count;stage++){
-      const repeated=decodePulsarVDpi(await this.query('dpi-value',stage),stage);
-      if(JSON.stringify(repeated)!==JSON.stringify(stages[stage-1]))throw new Error('Pulsar DPI values changed during the read.');
+    // Compared through the whole reading, so a value that stayed unreadable is stable rather
+    // than an error, while one that actually moved is still caught.
+    for(let stage=1;selection&&stage<=selection.count;stage++){
+      const repeated=readPulsarVDpi(await this.query('dpi-value',stage),stage);
+      if(JSON.stringify(repeated)!==JSON.stringify(stageReadings[stage-1]))throw new Error('Pulsar DPI values changed during the read.');
     }
-    if(decodePulsarVPolling(await this.query('polling-rate'))!==rate)throw new Error('Pulsar polling rate changed during the read.');
-    if (decodePulsarVProfile(await this.query('profile')) !== profile) {
+    if(readPulsarVPolling(await this.query('polling-rate')).value!==rate)throw new Error('Pulsar polling rate changed during the read.');
+    if (readPulsarVProfile(await this.query('profile')).value !== profile) {
       throw new Error('Pulsar profile changed during the read.');
     }
-    const finalSelection = decodePulsarVSelection(await this.query('dpi-selection'));
-    if (finalSelection.count !== selection.count || finalSelection.active !== selection.active) {
+    const finalSelection = readPulsarVSelection(await this.query('dpi-selection')).value;
+    if (finalSelection?.count !== selection?.count || finalSelection?.active !== selection?.active) {
       throw new Error('Pulsar DPI selection changed during the read.');
     }
     const finalIdentity = await this.identity();
@@ -398,7 +428,7 @@ class Session extends EventTarget implements PulsarVReadSession {
     }
     if(decodePulsarVFirmware(await this.query('firmware'))!==firmware)throw new Error('Pulsar firmware changed during the read.');
     this.check();
-    const active = stages[selection.active - 1];
+    const active = stagesUsable ? stages[selection!.active - 1] : undefined;
     const settingGroups:DeviceSettingGroup[]=[];
     if(sensorKnown)settingGroups.push({id:'sensorMode',label:{zh:'传感器模式',en:'Sensor mode'},section:'performance',
       fields:[{key:'mode',label:{zh:'模式',en:'Mode'},kind:'number',current:sensorSettings[0],options:[0,1],
@@ -412,10 +442,20 @@ class Session extends EventTarget implements PulsarVReadSession {
       connection: this.match.connection,
       hardwareVerified: false,
       identityVerified: false,
-      writeMode: 'experimental-device',
-      dpi:{current:active.x,min:50,max:42000,step:1,axes:active.bound ? 'xy' : 'x',stageAxes:Object.fromEntries(stages.map((stage,index)=>[index+1,stage.bound ? 'xy' : 'x'])),editableStages:stages.map((_stage,index)=>index+1)},
-      activeDpiStage:{current:selection.active,options:stages.map((_stage,index)=>index+1)},
-      pollingRate:{current:rate,options:[...PULSAR_V_POLLING_RATES]},
+      // Every write re-reads and compares the whole snapshot, so one undecoded field stops all of them.
+      writeMode: issues.length ? 'read-only' : 'experimental-device',
+      // Withheld whole rather than shortened: a partial list would read as if a later
+      // stage's value belonged to an earlier stage number.
+      ...(active && selection ? {dpi:{current:active.x,min:50,max:42000,step:1,axes:active.bound ? 'xy' : 'x',stageAxes:Object.fromEntries(stages.map((stage,index)=>[index+1,stage.bound ? 'xy' : 'x'])),editableStages:stages.map((_stage,index)=>index+1)},
+      activeDpiStage:{current:selection.active,options:stages.map((_stage,index)=>index+1)}} : {}),
+      ...(rate === null ? {} : {pollingRate:{current:rate,options:[...PULSAR_V_POLLING_RATES]}}),
+      ...(issues.length ? {featureIssues: issues.map(issue => ({
+        feature: issue.field === 'polling-rate' ? 'polling-rate' as const : issue.field === 'battery' ? 'power' as const : 'dpi' as const,
+        kind: 'limitation' as const,
+        label: issue.field === 'polling-rate' ? {zh:'回报率暂不可读',en:'Polling rate unreadable'}
+          : issue.field === 'battery' ? {zh:'电量暂不可读',en:'Battery unreadable'}
+          : {zh:'部分设置暂不可读',en:'Some settings unreadable'},
+        message: `Pulsar ${issue.field}${issue.stage === undefined ? '' : ` (stage ${issue.stage})`}: ${issue.reason}`}))} : {}),
       ...(lod===undefined?{}:{liftOffDistance:{current:lod,options:PULSAR_V_LOD.map(([mm])=>mm)}}),
       ...(sensorKnown?{motionSync:{current:sensorSettings[1]===1}}:{}),
       ...(settingGroups.length?{settingGroups}:{}),
@@ -430,15 +470,13 @@ class Session extends EventTarget implements PulsarVReadSession {
         ...(sensorSettings.length===2?{sensorSettings:[...sensorSettings]}:{}),
         ...(lodReply.length===1?{liftOffDistanceRaw:lodReply[0]}:{}),
         firmware,
-        activeProfile: profile,
-        dpiX: active.x,
-        dpiY: active.y,
-        dpiStages: stages,
-        activeStage: selection.active,
-        pollingRateHz: rate,
-        batteryPercent,
-        charging,
-        ...identity,
+        ...(profile === null ? {} : {activeProfile: profile}),
+        ...(active && selection ? {dpiX: active.x, dpiY: active.y, dpiStages: stages, activeStage: selection.active} : {}),
+        ...(rate === null ? {} : {pollingRateHz: rate}),
+        ...(batteryReading.issue ? {} : {batteryPercent}),
+        ...(charging === null ? {} : {charging}),
+        mouseProductId: identity.mouseProductId,
+        ...(identity.wirelessConnected === null ? {} : {wirelessConnected: identity.wirelessConnected}),
       },
     };
     if(publish){
@@ -470,25 +508,29 @@ class Session extends EventTarget implements PulsarVReadSession {
       kind==='angle-tune'?value>=-30&&value<=30:kind==='active-stage'||value>=50&&value<=42000);
     if(!valid)return Promise.reject(new Error('Invalid Pulsar setting value.'));
     if(!this.state)return Promise.reject(new Error('Read the Pulsar configuration before writing.'));
+    if(this.state.writeMode==='read-only')return Promise.reject(new Error(`Pulsar is read-only because a value could not be decoded: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`));
     if(kind==='lod'&&!this.state.liftOffDistance)return Promise.reject(new Error('Pulsar LOD is unavailable in the displayed configuration.'));
     if(kind==='motion-sync'&&(!this.state.motionSync||![0,1].includes(value)))return Promise.reject(new Error('Pulsar MotionSync is unavailable in the displayed configuration.'));
     if(kind==='angle-snap'&&!this.state.angleSnapping)return Promise.reject(new Error('Pulsar angle snapping is unavailable.'));
     if(kind==='angle-tune'&&!this.state.angleTuning)return Promise.reject(new Error('Pulsar angle tuning is unavailable.'));
     if(kind==='sensor-mode'&&!this.state.settingGroups?.some(group=>group.id==='sensorMode'))return Promise.reject(new Error('Pulsar sensor mode is unavailable.'));
-    const targetStage=kind==='dpi'?this.state.activeDpiStage.current:kind==='dpi-stage'?requestedStage:undefined;
-    if(kind==='dpi-stage'&&(!Number.isInteger(targetStage)||!this.state.dpi.editableStages?.includes(targetStage!)))return Promise.reject(new Error('Pulsar DPI stage is not enabled.'));
-    if(kind==='active-stage'&&!this.state.activeDpiStage.options.includes(value))return Promise.reject(new Error('Pulsar DPI stage is not enabled.'));
+    // writeMode is not 'read-only' past this point, so every control below was published.
+    const targetStage=kind==='dpi'?this.state.activeDpiStage!.current:kind==='dpi-stage'?requestedStage:undefined;
+    if(kind==='dpi-stage'&&(!Number.isInteger(targetStage)||!this.state.dpi!.editableStages?.includes(targetStage!)))return Promise.reject(new Error('Pulsar DPI stage is not enabled.'));
+    if(kind==='active-stage'&&!this.state.activeDpiStage!.options.includes(value))return Promise.reject(new Error('Pulsar DPI stage is not enabled.'));
     // Bind consent to the published settings now, not when this queue entry runs.
     const displayed=structuredClone(this.state);
     return this.enqueue(async()=>{
       if(!this.state||!this.sameSettings(displayed,this.state))throw new Error('Pulsar settings changed since this edit was requested. Reconnect and read again before applying the change.');
       const before=await this.readState(false);
+      // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
+      if(before.writeMode==='read-only')throw new Error(`Pulsar is read-only because a value could not be decoded: ${(before.featureIssues??[]).map(issue=>issue.message).join('; ')}`);
       if(!this.sameSettings(displayed,before))throw new Error('Pulsar settings changed. Read again before applying the change.');
-      if(kind==='dpi-stage'&&!before.dpi.editableStages?.includes(targetStage!))throw new Error('Pulsar DPI stage is not enabled.');
-      if(kind==='active-stage'&&!before.activeDpiStage.options.includes(value))throw new Error('Pulsar DPI stage is not enabled.');
-      const current=kind==='angle-snap'?Number(before.angleSnapping!.current):kind==='angle-tune'?before.angleTuning!.current:kind==='sensor-mode'?before.telemetry.sensorSettings![0]:kind==='lod'?before.liftOffDistance!.current:kind==='motion-sync'?Number(before.motionSync!.current):kind==='rate'?before.pollingRate.current:kind==='active-stage'?before.activeDpiStage.current
-        :before.telemetry.dpiStages[targetStage!-1].x;
-      const targetDpiStage=kind==='dpi'||kind==='dpi-stage'?before.telemetry.dpiStages[targetStage!-1]:undefined;
+      if(kind==='dpi-stage'&&!before.dpi!.editableStages?.includes(targetStage!))throw new Error('Pulsar DPI stage is not enabled.');
+      if(kind==='active-stage'&&!before.activeDpiStage!.options.includes(value))throw new Error('Pulsar DPI stage is not enabled.');
+      const current=kind==='angle-snap'?Number(before.angleSnapping!.current):kind==='angle-tune'?before.angleTuning!.current:kind==='sensor-mode'?before.telemetry.sensorSettings![0]:kind==='lod'?before.liftOffDistance!.current:kind==='motion-sync'?Number(before.motionSync!.current):kind==='rate'?before.pollingRate!.current:kind==='active-stage'?before.activeDpiStage!.current
+        :before.telemetry.dpiStages![targetStage!-1].x;
+      const targetDpiStage=kind==='dpi'||kind==='dpi-stage'?before.telemetry.dpiStages![targetStage!-1]:undefined;
       if(current===value&&(!targetDpiStage?.bound||targetDpiStage.y===value)){
         this.state=structuredClone(before);
         this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));
@@ -496,7 +538,7 @@ class Session extends EventTarget implements PulsarVReadSession {
       }
       const expected=structuredClone(before);
       if(kind==='dpi'||kind==='dpi-stage'){
-        const active=expected.telemetry.activeStage,stage=expected.telemetry.dpiStages[targetStage!-1];
+        const active=expected.telemetry.activeStage!,stage=expected.telemetry.dpiStages![targetStage!-1];
         stage.x=value;if(stage.bound)stage.y=value;
         await this.submit(encodePulsarVDpiWrite(targetStage!,stage.x,stage.y,stage.bound));
         // The official DPI setter re-submits the same count and active stage.
@@ -504,7 +546,7 @@ class Session extends EventTarget implements PulsarVReadSession {
         const profile=decodePulsarVProfile(await this.query('profile'));
         const selection=decodePulsarVSelection(await this.query('dpi-selection'));
         const identity=await this.identity();
-        if(profile!==before.telemetry.activeProfile||selection.count!==before.telemetry.dpiStages.length||selection.active!==active
+        if(profile!==before.telemetry.activeProfile||selection.count!==before.telemetry.dpiStages!.length||selection.active!==active
           ||identity.wirelessConnected!==before.telemetry.wirelessConnected)throw new Error('Pulsar context changed after DPI submission. Reconnect to inspect the device.');
         await this.submit(encodePulsarVSelectionWrite(selection.count,active));
       }else if(kind==='lod'){
@@ -524,7 +566,7 @@ class Session extends EventTarget implements PulsarVReadSession {
         await this.submit(encodePulsarVAngleTuneWrite(value));
       }else if(kind==='active-stage'){
         expected.telemetry.activeStage=value;
-        await this.submit(encodePulsarVSelectionWrite(expected.telemetry.dpiStages.length,value));
+        await this.submit(encodePulsarVSelectionWrite(expected.telemetry.dpiStages!.length,value));
       }else{expected.telemetry.pollingRateHz=value;await this.submit(encodePulsarVPollingWrite(value));}
       const after=await this.readState(false);
       if(!this.sameSettings(expected,after))throw new Error('Pulsar write readback did not match. Reconnect to inspect the device.');

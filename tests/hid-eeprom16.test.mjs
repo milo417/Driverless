@@ -574,3 +574,56 @@ for(const family of ['atk','vgn'])test(`${family} seventy-record macro still ver
   const d=new Mouse();if(family==='atk')Object.assign(d,atkOptions);putMacro(d,4);const raw=new Uint8Array(352);raw[0]=70;for(let i=0;i<70;i++)raw.set([129,4,0,0,1],1+i*5);raw[351]=(85-raw.slice(0,351).reduce((sum,byte)=>sum+byte,0))&255;d.memory.set(raw,1951);d.memory[2303]=0xa6;d.memory.set([6,3,254,78],108);const s=sessionFor(d);let changed=false;
   try{await s.connect();d.afterWrite=q=>{const at=q[2]*256+q[3];if(!changed&&at>=1920&&at<2304){changed=true;d.memory[2303]^=1;}};const events=Array.from({length:70},()=>[{type:'key',usage:6,pressed:true},{type:'delay',milliseconds:1}]).flat();await assert.rejects(s.setMacro(4,events,consent),/slot/i);assert.equal(changed,true);assert.equal(d.writes().some(q=>q[2]*256+q[3]===108&&q[5]===6),false);}finally{await s.disconnect();}
 });
+
+// eeprom16-value-audit proved all five strict rejections are this project's own:
+// each is a value check, none moves a later field, and both vendors keep reading.
+// One unreadable value must therefore cost the writes, not the whole device.
+const mark=(d,offset,value)=>{d.memory.set([value,(85-value)&255],offset);};
+const modeBit=(d,stage)=>{const at=12+stage*4;d.memory.set([d.memory[at],d.memory[at+1],2,(85-d.memory[at]-d.memory[at+1]-2)&255],at);};
+
+test('an unknown polling code leaves DPI readable and only withholds the rate',async()=>{
+  const {d,s,state}=await connected({});
+  await s.disconnect();
+  mark(d,0,9);                       // code 9 is absent from the reviewed table
+  const bad=new Mouse(); mark(bad,0,9);
+  const session=sessionFor(bad); const degraded=await session.connect();
+  assert.equal(degraded.dpi.current,800,'DPI must survive an unreadable rate');
+  assert.equal(degraded.pollingRate,undefined);
+  assert.equal(degraded.writeMode,'read-only');
+  assert.ok((degraded.featureIssues??[]).some(i=>i.feature==='polling-rate'));
+  assert.equal(bad.writes().length,0);
+  await session.disconnect();
+  assert.equal(state.writeMode,'experimental-device');
+});
+
+test('an unreadable non-active stage keeps the device and drops only the stage table',async()=>{
+  const d=new Mouse(); modeBit(d,2);   // third stage; active is stage 2
+  const s=sessionFor(d); const state=await s.connect();
+  assert.equal(state.dpi.current,800,'the active stage still decodes');
+  assert.deepEqual(state.dpi.editableStages,[]);
+  assert.equal(state.writeMode,'read-only');
+  const issue=(state.featureIssues??[]).find(i=>i.feature==='dpi');
+  assert.ok(issue); assert.match(issue.message,/3/);
+  assert.equal(d.writes().length,0);
+  await s.disconnect();
+});
+
+test('an unreadable active stage keeps identity but offers no DPI control',async()=>{
+  const d=new Mouse(); modeBit(d,1);   // active stage
+  const s=sessionFor(d); const state=await s.connect();
+  assert.equal(state.dpi,undefined);
+  assert.equal(state.writeMode,'read-only');
+  assert.ok((state.featureIssues??[]).some(i=>i.feature==='dpi'));
+  assert.equal(d.writes().length,0);
+  await s.disconnect();
+});
+
+test('a stage count that cannot index the table is reported unusable, never trusted',async()=>{
+  const d=new Mouse(); mark(d,2,9);    // count 9 exceeds the eight-stage table
+  const s=sessionFor(d); const state=await s.connect();
+  assert.equal(state.writeMode,'read-only');
+  assert.equal(state.dpi,undefined,'a bad count must not reach a consumer as a stage index');
+  assert.ok((state.featureIssues??[]).some(i=>i.feature==='dpi'));
+  assert.equal(d.writes().length,0);
+  await s.disconnect();
+});

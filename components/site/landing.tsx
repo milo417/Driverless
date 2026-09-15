@@ -9,14 +9,14 @@ import { SiteHeader, SiteFooter } from './site-header';
 import './site.css';
 
 const photographs = [
-  { name: 'Logitech G PRO X SUPERLIGHT 2 SE', src: '/images/devices/logitech-pro-x-superlight-2-se-white.png', query: 'PRO X SUPERLIGHT 2' },
-  { name: 'Razer Viper V3 Pro', src: '/images/devices/razer-viper-v3-pro-white.png', query: 'Viper V3 Pro' },
-  { name: 'Pulsar X2 v3', src: '/images/devices/pulsar-x2-v3.png', query: 'X2' },
-  { name: 'WLMOUSE Beast X', src: '/images/devices/wlmouse-beast-x.png', query: 'Beast X' },
-  { name: 'Endgame Gear XM2w 4k', src: '/images/devices/endgame-gear-xm2w-4k.png', query: 'XM2' },
-  { name: 'Pulsar X2H', src: '/images/devices/pulsar-x2h.png', query: 'X2H' },
-  { name: 'WLMOUSE Sword X', src: '/images/devices/wlmouse-sword-x.png', query: 'Sword X' },
-  { name: 'Endgame Gear OP1w 4k', src: '/images/devices/endgame-gear-op1w-4k.png', query: 'OP1' },
+  { name: 'Logitech G PRO X SUPERLIGHT 2 SE', src: '/images/devices/logitech-pro-x-superlight-2-se-white.webp', query: 'PRO X SUPERLIGHT 2' },
+  { name: 'Razer Viper V3 Pro', src: '/images/devices/razer-viper-v3-pro-white.webp', query: 'Viper V3 Pro' },
+  { name: 'Pulsar X2 v3', src: '/images/devices/pulsar-x2-v3.webp', query: 'X2' },
+  { name: 'WLMOUSE Beast X', src: '/images/devices/wlmouse-beast-x.webp', query: 'Beast X' },
+  { name: 'Endgame Gear XM2w 4k', src: '/images/devices/endgame-gear-xm2w-4k.webp', query: 'XM2' },
+  { name: 'Pulsar X2H', src: '/images/devices/pulsar-x2h.webp', query: 'X2H' },
+  { name: 'WLMOUSE Sword X', src: '/images/devices/wlmouse-sword-x.webp', query: 'Sword X' },
+  { name: 'Endgame Gear OP1w 4k', src: '/images/devices/endgame-gear-op1w-4k.webp', query: 'OP1' },
 ];
 function ProductCarousel({en}:{en:boolean}) {
   const [viewport, carousel] = useEmblaCarousel({loop:true, align:'center'});

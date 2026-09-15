@@ -238,3 +238,49 @@ test('FIX-04 queued paired writes retain the displayed profile and reject stale 
  const results=await Promise.allSettled([s.setDpi({x:800,y:850},{confirm:true}),s.setDpiStage(2,{x:900,y:950},{confirm:true})]);
  assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/queued/);assert.equal(writes(d).length,1);await s.disconnect();
 });
+
+// IG-output8-read-failure: one unreadable field used to kill the whole session,
+// because enqueue() routes any decode throw into end(). Reads must degrade; writes
+// must still refuse a record this decoder does not fully understand.
+function modeBit(bytes,index,mask){const o=12+index*4;bytes[o+2]|=mask;bytes[o+3]=(85-bytes[o]-bytes[o+1]-bytes[o+2])&255;}
+
+test('an unreviewed mode bit on one stage degrades that stage instead of losing the device',async()=>{
+ const d=new Device();modeBit(d.bytes,1,0x01);const s=session(d);
+ const state=await s.connect();
+ assert.equal(state.dpi.current,1600);
+ // The stage table is withheld rather than shortened: [stage1, stage3] would read as
+ // if stage 3's value belonged to stage 2.
+ assert.equal(state.telemetry.dpiStages,undefined);
+ assert.deepEqual(state.dpi.editableStages,[]);
+ assert.equal(state.writeMode,'read-only');
+ const issue=(state.featureIssues??[]).find(item=>item.feature==='dpi');
+ assert.ok(issue,'a dpi featureIssue must explain the undecoded stage');
+ assert.equal(issue.kind,'limitation');
+ assert.match(issue.message,/stage 2 of 3/);
+ await assert.rejects(s.setDpi(800,{confirm:true}),/read-only|not enabled|Connect/);
+ await assert.rejects(s.setDpiStage(2,800,{confirm:true}),/read-only|not enabled|Connect/);
+ assert.equal(writes(d).length,0);
+ await s.disconnect();
+});
+
+test('an unknown polling code leaves DPI readable and reports only the rate as unavailable',async()=>{
+ const d=new Device();scalar(d.bytes,0,3);const s=session(d);
+ const state=await s.connect();
+ assert.equal(state.dpi.current,1600);
+ assert.equal(state.pollingRate,undefined);
+ const issue=(state.featureIssues??[]).find(item=>item.feature==='polling-rate');
+ assert.ok(issue,'a polling-rate featureIssue must explain the unknown code');
+ assert.equal(state.writeMode,'read-only');
+ await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only|Unsupported|Connect/);
+ assert.equal(writes(d).length,0);
+ await s.disconnect();
+});
+
+test('a clean profile keeps every existing affordance and stays writable',async()=>{
+ const d=new Device();const s=session(d);const state=await s.connect();
+ assert.equal(state.writeMode,'experimental-device');
+ assert.equal(state.featureIssues,undefined);
+ assert.deepEqual(state.dpi.editableStages,[1,2,3]);
+ assert.equal(state.pollingRate.current,1000);
+ await s.disconnect();
+});

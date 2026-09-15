@@ -7,7 +7,7 @@ import {createHidCloser} from './hid-close';
 import {decodeScyroxBattery, decodeScyroxFirmware, decodeScyroxInfoReply} from './scyrox-info-codec';
 import {SCYROX_CANDIDATES, SCYROX_SOURCE, SCYROX_CONFIG_SOURCE, SCYROX_SENSOR_SOURCE, SCYROX_SLEEP_CODES, findScyroxModel, scyroxLod, type ScyroxModel} from './scyrox-candidates';
 import {decodeEepromProfileResponse, decodeEepromResponse, encodeEepromHandshake, encodeEepromRate, encodeEepromRead, encodeEepromSimple, updateEepromScalar} from './eeprom16-codec';
-import {SCYROX_ADDRESS as A, SCYROX_DPI_BRIGHTNESS_CODES, decodeScyroxSnapshot, encodeScyroxDpi, encodeScyroxDpiColor, encodeScyroxWrite, scyroxAngleTune, scyroxDpiColor, scyroxDpiEffect, scyroxDpiValid, scyroxDpiValues, scyroxScalar, scyroxSnapshotKey, scyroxStageCountOptions, type ScyroxSnapshot} from './scyrox-codec';
+import {SCYROX_ADDRESS as A, SCYROX_DPI_BRIGHTNESS_CODES, decodeScyroxSnapshot, readScyroxSnapshot, encodeScyroxDpi, encodeScyroxDpiColor, encodeScyroxWrite, scyroxAngleTune, scyroxDpiColor, scyroxDpiEffect, scyroxDpiValid, scyroxDpiValues, scyroxScalar, scyroxSnapshotKey, scyroxStageCountOptions, type ScyroxSnapshot} from './scyrox-codec';
 import {SCYROX_BUTTON_ACTIONS,SCYROX_MEDIA_ACTIONS,SCYROX_KEYBOARD_USAGES,SCYROX_KEYBOARD_MODIFIERS,encodeScyroxButtonRecord,encodeScyroxKeyboard,encodeScyroxMedia,encodeScyroxShortcutWrite,scyroxButtonCurrent,scyroxButtonKeepsLeft,scyroxButtonRecord,validScyroxKeyboard} from './scyrox-button-codec';
 
 interface OutputDevice extends HidDevice, EventTarget {opened: boolean; open(): Promise<void>; close(): Promise<void>; sendReport(id: number, data: BufferSource): Promise<void>}
@@ -156,8 +156,15 @@ class ScyroxSession extends EventTarget implements MouseSession {
       else macros.push(header);
     }
     if (await this.profile() !== profile) throw new Error('Scyrox profile changed during the read.'); await this.identify();
-    const snapshot = decodeScyroxSnapshot(config, extended, profile, this.model!, shortcuts, macros);
-    if (snapshot.rate > this.maxRate) throw new Error('Scyrox polling rate exceeds the reported transport capability.');
+    const snapshot = readScyroxSnapshot(config, extended, profile, this.model!, shortcuts, macros);
+    // The vendor clamps here rather than rejecting: V2() does
+    // `reportRate > maxReportRate && (reportRate = maxReportRate)`. That substitution is not
+    // copied, because it would state a rate the device is not at. The rate is withheld instead.
+    if (snapshot.rate !== null && snapshot.rate > this.maxRate) {
+      snapshot.issues.push({field: 'polling-rate', raw: [config[0], config[1]],
+        reason: `stored rate ${snapshot.rate} Hz is above the ${this.maxRate} Hz this transport reported; the raw code is preserved and no rate is assumed`});
+      snapshot.rate = null;
+    }
     return snapshot;
   }
   private async readInformation() {
@@ -190,13 +197,13 @@ class ScyroxSession extends EventTarget implements MouseSession {
     booleanGroup('competitiveMode', '竞技模式', 'Competitive mode', A.competitive);
     booleanGroup('scanning20k', '20K 扫描', '20K scanning', A.scanning20k, scalar(A.competitive) === 1);
     const sensorMode = scalar(A.sensorMode);
-    if (this.match.connection === 'receiver' && snapshot.rate < 2000 && scalar(A.fps20k) === 0 && sensorMode !== undefined && [0, 1].includes(sensorMode)) groups.push({id: 'sensorMode', label: {zh: '传感器模式', en: 'Sensor mode'}, section: 'performance', fields: [{key: 'mode', label: {zh: '模式', en: 'Mode'}, kind: 'number', current: sensorMode, options: [0, 1], optionLabels: {0: {zh: '普通', en: 'LP'}, 1: {zh: '高性能', en: 'HP'}}}]});
+    if (this.match.connection === 'receiver' && snapshot.rate !== null && snapshot.rate < 2000 && scalar(A.fps20k) === 0 && sensorMode !== undefined && [0, 1].includes(sensorMode)) groups.push({id: 'sensorMode', label: {zh: '传感器模式', en: 'Sensor mode'}, section: 'performance', fields: [{key: 'mode', label: {zh: '模式', en: 'Mode'}, kind: 'number', current: sensorMode, options: [0, 1], optionLabels: {0: {zh: '普通', en: 'LP'}, 1: {zh: '高性能', en: 'HP'}}}]});
     const tuning = scyroxAngleTune(snapshot), counts = scyroxStageCountOptions(snapshot, model);
     if (tuning) groups.push({id: 'angleTune', label: {zh: '角度调整', en: 'Angle adjustment'}, section: 'performance',
       description: tuning.enabled ? {zh: '调整当前已启用的角度，保存后独立回读确认。', en: 'Adjust the enabled angle and verify it with independent readback.'} :
         {zh: '显示已存储角度。保存一个不同的角度会先启用角度调整，再保存新值。', en: 'Shows the stored angle. Saving a different angle enables adjustment before storing the new value.'},
       fields: [{key: 'degrees', label: {zh: '角度（°）', en: 'Angle (°)'}, kind: 'number', current: tuning.degrees, min: -30, max: 30, step: 1, options: Array.from({length: 61}, (_, index) => index - 30)}]});
-    if (counts.includes(snapshot.count)) groups.push({id: 'stageCount', label: {zh: '启用的 DPI 档数', en: 'Enabled DPI stages'}, section: 'performance',
+    if (snapshot.stagesUsable && counts.includes(snapshot.count)) groups.push({id: 'stageCount', label: {zh: '启用的 DPI 档数', en: 'Enabled DPI stages'}, section: 'performance',
       description: {zh: '只启用已读取且有效的存储档位。减少档数前，请先选择要保留的活动档位；其他档位内容保持不变。', en: 'Enable only valid stored stages. Select a retained active stage before reducing the count; other stored values stay unchanged.'},
       fields: [{key: 'count', label: {zh: '档数', en: 'Stage count'}, kind: 'number', current: snapshot.count, min: 1, max: 5, step: 1, options: counts}]});
     for (let stage = 1; stage <= 5; stage++) {
@@ -216,16 +223,26 @@ class ScyroxSession extends EventTarget implements MouseSession {
       description: {zh: '保存原厂滑块的速度档位，不改变灯效或开启状态。', en: 'Save a native slider speed level without changing the mode or enabling the light.'},
       fields: [{key: 'level', label: {zh: '速度档位', en: 'Speed level'}, kind: 'number', current: effect.speed, options: [1, 2, 3, 4, 5]}]});
     const values = model.sensor === '3955' ? scyroxDpiValues(model) : undefined;
+    const readIssues: NonNullable<DeviceRuntimeState['featureIssues']> = snapshot.issues.map(issue => ({
+      feature: issue.field === 'polling-rate' ? 'polling-rate' as const : 'dpi' as const, kind: 'limitation' as const,
+      label: issue.field === 'polling-rate' ? {zh: '回报率暂不可读', en: 'Polling rate unreadable'} : {zh: 'DPI 档位暂不可读', en: 'DPI stages unreadable'},
+      message: `Scyrox ${issue.field}${issue.stage === undefined ? '' : ` (stage ${issue.stage})`}: ${issue.reason}`}));
     const state: DeviceRuntimeState = {adapterId: this.match.adapterId, model: model.sensor === '3950' ? model.model : `${model.model} (MID ${this.mid})`, connection: this.match.connection,
-      protocolVersion: `Scyrox EEPROM report 8 / PAW${model.sensor}`, settingsTarget: `CID 62 / MID ${this.mid} / ${snapshot.profile === null ? 'fixed profile' : `profile ${snapshot.profile}`}`, hardwareVerified: false, writeMode: 'experimental-device',
-      dpi: {current: stages[snapshot.active].x, min: model.sensor === '3950' ? 50 : 1, max: model.maxDpi, step: model.sensor === '3950' ? 50 : 1, axes: 'xy', editableStages: stages.map((_, i) => i + 1), ...(values ? {values} : {})},
-      pollingRate: {current: snapshot.rate, options: this.rates()}, activeDpiStage: {current: snapshot.active + 1, options: stages.map((_, i) => i + 1)},
+      protocolVersion: `Scyrox EEPROM report 8 / PAW${model.sensor}`, settingsTarget: `CID 62 / MID ${this.mid} / ${snapshot.profile === null ? 'fixed profile' : `profile ${snapshot.profile}`}`, hardwareVerified: false,
+      // Every write re-decodes the whole snapshot strictly, so one undecoded field stops all of them.
+      writeMode: snapshot.issues.length ? 'read-only' : 'experimental-device',
+      // Withheld whole rather than shortened: a partial list would read as if a later
+      // stage's value belonged to an earlier stage number.
+      ...(snapshot.stagesUsable ? {dpi: {current: stages[snapshot.active].x, min: model.sensor === '3950' ? 50 : 1, max: model.maxDpi, step: model.sensor === '3950' ? 50 : 1, axes: 'xy', editableStages: stages.map((_, i) => i + 1), ...(values ? {values} : {})},
+      activeDpiStage: {current: snapshot.active + 1, options: stages.map((_, i) => i + 1)}} : {}),
+      ...(snapshot.rate === null ? {} : {pollingRate: {current: snapshot.rate, options: this.rates()}}),
       ...(lodValue !== undefined ? {liftOffDistance: {current: lodValue, options: lod.map(([mm]) => mm)}} : {}),
       ...(debounce !== undefined && debounce <= model.maxDebounce ? {debounce: {current: debounce, min: 0, max: model.maxDebounce, step: 1}} : {}),
       ...(motion !== undefined && [0, 1].includes(motion) ? {motionSync: {current: motion === 1}} : {}),
       ...(angle !== undefined && [0, 1].includes(angle) ? {angleSnapping: {current: angle === 1}} : {}),
       ...(sleep !== undefined && sleep === scalar(A.performance) && SCYROX_SLEEP_CODES.includes(sleep) ? {sleepTimeout: {current: sleep / 6, min: 1 / 6, max: 30, step: 1 / 6, values: SCYROX_SLEEP_CODES.map(code => code / 6)}} : {}),
-      ...(groups.length ? {settingGroups: groups} : {}), ...(this.informationIssues.length ? {featureIssues: structuredClone(this.informationIssues)} : {}), telemetry: {...this.information, dpiX: stages[snapshot.active].x, dpiY: stages[snapshot.active].y, dpiStages: stages, activeStage: snapshot.active + 1, pollingRateHz: snapshot.rate, ...(snapshot.profile === null ? {} : {activeProfile: snapshot.profile}), ...(sleep === undefined ? {} : {sleepTimeoutSeconds: sleep * 10})}};
+      ...(groups.length ? {settingGroups: groups} : {}), ...(readIssues.length || this.informationIssues.length ? {featureIssues: [...structuredClone(this.informationIssues), ...readIssues]} : {}),
+      telemetry: {...this.information, ...(snapshot.stagesUsable ? {dpiX: stages[snapshot.active].x, dpiY: stages[snapshot.active].y, dpiStages: stages, activeStage: snapshot.active + 1} : {}), ...(snapshot.rate === null ? {} : {pollingRateHz: snapshot.rate}), ...(snapshot.profile === null ? {} : {activeProfile: snapshot.profile}), ...(sleep === undefined ? {} : {sleepTimeoutSeconds: sleep * 10})}};
     state.buttonActions={
       actions:[...SCYROX_BUTTON_ACTIONS.map(({id,label,category})=>({id,label:{...label},category})),...SCYROX_MEDIA_ACTIONS.map(({id,label,category})=>({id,label:{...label},category})),{id:'keyboard.combo',label:{zh:'键盘按键 / 组合键',en:'Keyboard key / shortcut'},category:'keyboard'},{id:'macro.binding',label:{zh:'宏',en:'Macro'},category:'macro'}],
       keyboard:{actionId:'keyboard.combo',usages:structuredClone([...SCYROX_KEYBOARD_USAGES]),modifierMask:15,modifierOptions:[...SCYROX_KEYBOARD_MODIFIERS]},
@@ -259,6 +276,8 @@ class ScyroxSession extends EventTarget implements MouseSession {
     return this.enqueue(async () => {
       if (this.refreshRequired || !this.snapshot || scyroxSnapshotKey(this.snapshot) !== shown) throw new StaleSettings('Refresh Scyrox settings before applying this queued edit.');
       const before = await this.readSnapshot(); if (scyroxSnapshotKey(before) !== shown) throw new StaleSettings('Scyrox settings changed since they were displayed. Refresh before editing.');
+      // A snapshot with an undecoded value cannot be preserved across a write.
+      if (before.issues.length) throw new StaleSettings(`Scyrox is read-only because a field could not be decoded: ${before.issues.map(issue => issue.reason).join('; ')}`);
       let config: Uint8Array = before.config.slice();
       const extended = model.sensor === '3955' ? before.dpi.slice() : new Uint8Array();
       const writes: {address: number; data: Uint8Array}[] = [];
@@ -333,6 +352,8 @@ class ScyroxSession extends EventTarget implements MouseSession {
     return this.enqueue(async()=>{
       if(this.refreshRequired||!this.snapshot||scyroxSnapshotKey(this.snapshot)!==shown)throw new StaleSettings('Refresh Scyrox settings before applying this queued edit.');
       const before=await this.readSnapshot();if(scyroxSnapshotKey(before)!==shown)throw new StaleSettings('Scyrox settings changed since they were displayed. Refresh before editing.');
+      // A snapshot with an undecoded value cannot be preserved across a write.
+      if (before.issues.length) throw new StaleSettings(`Scyrox is read-only because a field could not be decoded: ${before.issues.map(issue => issue.reason).join('; ')}`);
       if(!scyroxButtonKeepsLeft(before.config,button,type,value))throw new StaleSettings('The Scyrox left-click binding changed. Refresh before editing.');
       const config=before.config.slice(),shortcuts=before.shortcuts.slice(),address=96+(button-1)*4;
       const writes:{address:number;data:Uint8Array;shortcutOffset?:number}[]=[];
@@ -378,6 +399,8 @@ class ScyroxSession extends EventTarget implements MouseSession {
     return this.enqueue(async()=>{
       if(this.refreshRequired||!this.snapshot||scyroxSnapshotKey(this.snapshot)!==shown)throw new StaleSettings('Refresh Scyrox settings before applying this queued edit.');
       const before=await this.readSnapshot();if(scyroxSnapshotKey(before)!==shown)throw new StaleSettings('Scyrox settings changed since they were displayed. Refresh before editing.');
+      // A snapshot with an undecoded value cannot be preserved across a write.
+      if (before.issues.length) throw new StaleSettings(`Scyrox is read-only because a field could not be decoded: ${before.issues.map(issue => issue.reason).join('; ')}`);
       const expected=structuredClone(before);
       let verifyMacroTarget:(()=>Promise<Uint8Array>)|undefined;
       const editingMacro=command.kind==='macro'||command.kind==='deleteMacro';

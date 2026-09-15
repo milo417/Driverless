@@ -27,6 +27,8 @@
     "driver:inspect": "node scripts/driver-inspect.mjs",
     "driver:coverage": "node scripts/driver-coverage.mjs",
     "driver:coverage:check": "node scripts/driver-coverage.mjs --check",
+    "decode:scan": "node scripts/decode-throw-scan.mjs",
+    "decode:scan:check": "node scripts/decode-throw-scan.mjs --check",
     "test:research": "node --test tests/research-*.test.mjs",
     "test:drivers": "node --test tests/driver-*.test.mjs",
     "test:hid": "node --test tests/hid-*.test.mjs",

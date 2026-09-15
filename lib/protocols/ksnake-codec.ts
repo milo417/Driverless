@@ -72,7 +72,7 @@ export function encodeKsnakeConfig(config:KsnakeConfig):Uint8Array<ArrayBuffer> 
 }
 export function decodeKsnakeBattery(view:DataView):{percent:number;charging:boolean} {
   const raw=body(view,10);
-  if(raw[8]>100 || raw[9]>1)throw new Error('Invalid K-snake battery reply.');
+  if(raw[8]>100 || raw[9]>1)throw new Error('Invalid K-snake battery reply.'); // value: battery percent and the charging flag are values
   return {percent:raw[8],charging:raw[9]===1};
 }
 export function decodeKsnakeFirmware(view:DataView):string {

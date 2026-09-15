@@ -123,7 +123,7 @@ function settings(){
   return bytes;
 }
 class Device extends EventTarget {
-  vendorId=0x3837;productId=0x100b;productName='MCHOSE receiver';collections=[collection()];opened=false;opens=0;closes=0;sent=[];raw=settings();mouseId=0x4021;mouseVendorId=0x3837;mode=1;native=true;receiveCount=0;readReplies=[];
+  vendorId=0x3837;productId=0x100b;productName='MCHOSE receiver';collections=[collection()];opened=false;opens=0;closes=0;sent=[];raw=settings();mouseId=0x4021;mouseVendorId=0x3837;mode=1;linkStatus=1;native=true;receiveCount=0;readReplies=[];
   async open(){this.opens++;if(this.openBarrier)await this.openBarrier;this.opened=true;}
   async close(){this.closes++;this.opened=false;}
   async sendFeatureReport(id,frame){
@@ -142,7 +142,7 @@ class Device extends EventTarget {
   async receiveFeatureReport(id){
     this.receiveCount++;if(this.receiveBarrier)await this.receiveBarrier;
     let body;
-    if(this.command===0x06){body=new Uint8Array(11);put16(body,0,this.mouseVendorId);put16(body,2,this.mouseId);new DataView(body.buffer).setUint32(4,0xdeadc0de,true);body[8]=(this.mode<<5)|0x10;body[9]=83;body[10]=1;}
+    if(this.command===0x06){body=new Uint8Array(11);put16(body,0,this.mouseVendorId);put16(body,2,this.mouseId);new DataView(body.buffer).setUint32(4,0xdeadc0de,true);body[8]=(this.mode<<5)|((this.linkStatus??1)<<4);body[9]=83;body[10]=1;}
     else body=this.raw.slice();
     let reply=this.readReplies.shift();if(typeof reply==='function')reply=reply(this.command,body);
     if(reply){body=reply.body??body;}
@@ -582,4 +582,64 @@ test('SET52 ignores no fault: missed writes, opaque drift and receiver handoff f
     await assert.rejects(s.setButtonAction(5,'mouse.right',{confirm:true}),/readback mismatch|mouse or connection changed/);
     assert.equal(d.writes().length,1);assert.equal(published,0);await assert.rejects(s.read());assert.equal(d.writes().length,1);await s.disconnect();
   }
+});
+
+// Queue #6, audits/mchose/AUDIT.json: four of MCHOSE's twelve read-path throws are value
+// checks the audit graded 已证实 degradable, and they live in the session's stability
+// predicates rather than in the codec. Today each one retries twelve times and then
+// throws 'did not return stable settings', so the device disappears.
+test('an unrecorded MCHOSE link mode keeps the device and withholds only what the link selects',async()=>{
+  const d=new Device();d.mode=2;const s=session(d);try{
+    const state=await s.connect();
+    assert.equal(state.connection,'unknown','neither wired nor receiver may be assumed');
+    assert.match(state.settingsTarget,/link:unknown/);
+    assert.equal(state.writeMode,'read-only');
+    for(const key of ['dpi','activeDpiStage','pollingRate','dpiStageControls'])assert.equal(state[key],undefined,`${key} is selected by the link`);
+    assert.equal(state.telemetry.pollingRateHz,undefined);assert.equal(state.telemetry.dpiX,undefined);assert.equal(state.telemetry.activeStage,undefined);
+    // Everything the link does not select still reads.
+    assert.deepEqual(state.telemetry.dpiStages.map(row=>row.x),[400,800,1600,3200]);
+    assert.equal(state.debounce.current,9);assert.equal(state.sleepTimeout.current,17);
+    const issue=(state.featureIssues??[]).find(row=>row.feature==='profile'||row.feature==='sensor');
+    assert.ok(issue,'the unread field is named');assert.match(issue.message,/link mode 2/);
+    const before=d.sent.length;await assert.rejects(s.setDpi(800,{confirm:true}),/read-only/);assert.equal(d.sent.length,before);
+  }finally{await s.disconnect();}
+});
+test('an MCHOSE link reported disconnected is not treated as connected',async()=>{
+  const d=new Device();d.linkStatus=0;const s=session(d);try{
+    const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.connection,'receiver','the mode is still known, only the status is not');
+    for(const key of ['dpi','activeDpiStage','pollingRate'])assert.equal(state[key],undefined);
+    assert.deepEqual(state.telemetry.dpiStages.map(row=>row.x),[400,800,1600,3200],'the stored table is independent of the link');
+    assert.ok((state.featureIssues??[]).some(row=>/link status/.test(row.message)));
+  }finally{await s.disconnect();}
+});
+test('an out-of-range MCHOSE stage count withholds the whole DPI table, never a short one',async()=>{
+  const d=new Device();d.raw[16]=7;const s=session(d);try{
+    const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    for(const key of ['dpi','activeDpiStage','dpiStageControls'])assert.equal(state[key],undefined);
+    for(const key of ['dpiStages','dpiX','dpiY','activeStage'])assert.equal(state.telemetry[key],undefined,`${key} must not be published from an unusable count`);
+    assert.equal(state.pollingRate.current,1000,'the rate is independent of the stage count');
+    assert.equal(state.debounce.current,9);
+    const issue=(state.featureIssues??[]).find(row=>row.feature==='dpi');
+    assert.ok(issue);assert.match(issue.message,/7/);
+  }finally{await s.disconnect();}
+});
+test('a zero X on an enabled MCHOSE stage withholds the table; a disabled slot or Y does not',async()=>{
+  const d=new Device();put16(d.raw,6,0);const s=session(d);try{
+    const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.telemetry.dpiStages,undefined,'a short table would renumber the stages');
+    const issue=(state.featureIssues??[]).find(row=>row.feature==='dpi');
+    assert.ok(issue);assert.match(issue.message,/stage 2/);
+  }finally{await s.disconnect();}
+  // Count is 4, so slot 5 is not enabled; and the Y table is not part of this check.
+  const ok=new Device();put16(ok.raw,12,0);put16(ok.raw,51,0);const s2=session(ok);try{
+    const state=await s2.connect();
+    assert.equal(state.writeMode,'experimental-device','a disabled slot and a zero Y are not issues');
+    assert.equal(state.featureIssues,undefined);
+    assert.equal(state.dpi.current,1600);
+    assert.equal(state.telemetry.dpiStages.length,4);
+  }finally{await s2.disconnect();}
 });

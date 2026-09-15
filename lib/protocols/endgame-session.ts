@@ -2,7 +2,8 @@ import { createHidCloser } from './hid-close';
 import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceSettingGroup } from './settings-types';
 import { endgameCandidate, endgameDpiValues, validEndgameDpi, type EndgameCandidate } from './endgame-candidates';
-import { ENDGAME_REPORT, decodeEndgameConfig, decodeEndgameFeature, encodeEndgameConfigQuery, encodeEndgameDpiStage, encodeEndgameDpiAxes, encodeEndgamePolling, encodeEndgameLiftOffDistance, encodeEndgameMotionSync, encodeEndgameForceMaxSensorFps, encodeEndgameSensorTuning, sameEndgameConfig, type EndgameConfig } from './endgame-codec';
+import { ENDGAME_REPORT, readEndgameConfig, decodeEndgameFeature, encodeEndgameConfigQuery, encodeEndgameDpiStage, encodeEndgameDpiAxes, encodeEndgamePolling, encodeEndgameLiftOffDistance, encodeEndgameMotionSync, encodeEndgameForceMaxSensorFps, encodeEndgameSensorTuning, sameEndgameConfig, type EndgameConfig } from './endgame-codec';
+import type { DeviceRuntimeState } from './runtime';
 
 export interface EndgameAdapterMatch {
   adapterId:'endgame-op1-config'; model:string; vendorId:number; productId:number;
@@ -10,14 +11,19 @@ export interface EndgameAdapterMatch {
 }
 export interface EndgameDeviceState {
   adapterId:'endgame-op1-config'; model:string; protocolVersion:string; connection:'wired';
-  hardwareVerified:false; identityVerified:false; writeMode:'experimental-device';
+  hardwareVerified:false; identityVerified:false;
+  /** 'read-only' whenever a field in the reply could not be decoded. */
+  writeMode:'experimental-device' | 'read-only';
   evidenceLevel:'source-reviewed-synthetic-tested';
-  dpiStageControls:{min:number; max:number; step:number; values?:number[]; stages:{stage:number; value:number}[]; axes:'xy'};
+  /** Withheld whole when the stage table cannot be trusted; never published short. */
+  dpiStageControls?:{min:number; max:number; step:number; values?:number[]; stages:{stage:number; value:number}[]; axes:'xy'};
   pollingRate?:{current:number; options:number[]};
   liftOffDistance?:{current:number; options:number[]};
   motionSync?:{current:boolean};
   settingGroups?:DeviceSettingGroup[];
-  telemetry:{dpiStages:{x:number; y:number}[]; pollingRateHz:number};
+  /** Names the field that could not be read. Present only alongside writeMode 'read-only'. */
+  featureIssues?:DeviceRuntimeState['featureIssues'];
+  telemetry:{dpiStages?:{x:number; y:number}[]; pollingRateHz?:number};
 }
 export interface EndgameSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
 export interface EndgameSession extends EventTarget {
@@ -175,7 +181,7 @@ class Session extends EventTarget implements EndgameSession {
     this.connected();
     await this.io(() => this.device.sendFeatureReport(ENDGAME_REPORT.command, encodeEndgameConfigQuery()));
     await this.delay(80);
-    return decodeEndgameConfig(await this.receive(ENDGAME_REPORT.config), this.candidate);
+    return readEndgameConfig(await this.receive(ENDGAME_REPORT.config), this.candidate);
   }
 
   private async stableConfig():Promise<EndgameConfig> {
@@ -188,7 +194,7 @@ class Session extends EventTarget implements EndgameSession {
     this.connected();
     const settingGroups:DeviceSettingGroup[]=[];
     const dpiValues = endgameDpiValues(this.candidate);
-    for (const [index, pair] of config.stages.slice(0, config.enabledStages).entries()) {
+    for (const [index, pair] of (config.stagesUsable ? config.stages.slice(0, config.enabledStages) : []).entries()) {
       const stage = index + 1;
       settingGroups.push({id:`endgame-dpi-${stage}-axes`, label:{zh:`存储档位 ${stage} 独立轴`,en:`Stored stage ${stage} axes`},section:'performance',
         description:{zh:'分别保存 X、Y；两个值相等时同步双轴。当前运行档位尚未确认。',en:'Save X and Y separately; equal values link both axes. The running stage is not reported.'},
@@ -202,18 +208,27 @@ class Session extends EventTarget implements EndgameSession {
     if(config.smoothing!==undefined)settingGroups.push({id:'smoothing',label:{zh:'平滑调节',en:'Smoothing Tuning'},section:'performance',fields:[{key:'mode',label:{zh:'模式',en:'Mode'},kind:'number',current:config.smoothing,options:[2,0,1],optionLabels:{
       2:{zh:'强制关闭',en:'Force Off'},0:{zh:'关闭波纹抑制',en:'Ripple Control Off'},1:{zh:'开启波纹抑制',en:'Ripple Control On'},
     }}]});
+    const rate = config.pollingRateHz;
     const state:EndgameDeviceState = {adapterId:'endgame-op1-config', model:this.match.model, protocolVersion:'Endgame Gear A0/A1 configuration', connection:'wired',
-      hardwareVerified:false, identityVerified:false, writeMode:'experimental-device', evidenceLevel:'source-reviewed-synthetic-tested',
-      dpiStageControls:{min:this.candidate.dpiMin, max:this.candidate.dpiMax, step:this.candidate.dpiStep, axes:'xy',
+      hardwareVerified:false, identityVerified:false, evidenceLevel:'source-reviewed-synthetic-tested',
+      // Every write re-emits the whole 1024-byte body, so one undecoded field stops all of them.
+      writeMode:config.issues.length ? 'read-only' : 'experimental-device',
+      ...(config.stagesUsable ? {dpiStageControls:{min:this.candidate.dpiMin, max:this.candidate.dpiMax, step:this.candidate.dpiStep, axes:'xy',
         ...(endgameDpiValues(this.candidate) ? {values:endgameDpiValues(this.candidate)} : {}),
-        stages:config.stages.slice(0, config.enabledStages).map((entry, index) => ({stage:index + 1, value:entry.x}))},
+        stages:config.stages.slice(0, config.enabledStages).map((entry, index) => ({stage:index + 1, value:entry.x}))}} : {}),
       // OP1 hides 8000 Hz while Motion Sync is stored, except when 8000 Hz is the observed current rate: the shared
       // control validator requires the current value in options, so dropping it would block lowering the rate.
-      ...(!config.glassMode ? {pollingRate:{current:config.pollingRateHz, options:this.candidate.pollingRates.filter(rate => !(this.candidate.family === 'op1-8k' && rate === 8000 && config.motionSync && config.pollingRateHz !== 8000))}} : {}),
+      ...(!config.glassMode && rate !== undefined ? {pollingRate:{current:rate, options:this.candidate.pollingRates.filter(entry => !(this.candidate.family === 'op1-8k' && entry === 8000 && config.motionSync && rate !== 8000))}} : {}),
       ...(config.liftOffDistance === undefined || !config.liftOffDistanceOptions ? {} : {liftOffDistance:{current:config.liftOffDistance, options:[...config.liftOffDistanceOptions]}}),
       ...(config.motionSyncWritable ? {motionSync:{current:config.motionSync}} : {}),
       ...(settingGroups.length?{settingGroups}:{}),
-      telemetry:{dpiStages:config.stages.map(({x, y}) => ({x, y})), pollingRateHz:config.pollingRateHz}};
+      ...(config.issues.length ? {featureIssues:config.issues.map(issue => ({
+        feature:issue.field === 'polling-divider' ? 'polling-rate' as const : 'dpi' as const, kind:'limitation' as const,
+        label:issue.field === 'polling-divider' ? {zh:'回报率暂不可读', en:'Polling rate unreadable'} : {zh:'DPI 档位暂不可读', en:'DPI stages unreadable'},
+        message:`Endgame ${issue.field} at body byte ${issue.offset}: ${issue.reason}`}))} : {}),
+      // Withheld whole rather than shortened: a partial list would read as if a later
+      // stage's value belonged to an earlier stage number.
+      telemetry:{...(config.stagesUsable ? {dpiStages:config.stages.map(({x, y}) => ({x, y}))} : {}), ...(rate === undefined ? {} : {pollingRateHz:rate})}};
     this.state = structuredClone(state);
     this.publishedConfig = structuredClone(config);
     this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
@@ -233,9 +248,17 @@ class Session extends EventTarget implements EndgameSession {
   read():Promise<EndgameDeviceState> {return this.enqueue(async () => this.publish(await this.stableConfig()));}
   setDpi():Promise<never> {return Promise.reject(new Error('The running Endgame DPI stage is not reported. Select a specific DPI stage to edit.'));}
 
+  /** Every setter funnels through write(), so one gate here covers all of them. */
+  private requireWritableRead(config:EndgameConfig):void {
+    if (config.issues.length) throw new Error(`This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`);
+  }
+
   private async write(displayed:EndgameConfig, build:(config:EndgameConfig)=>{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array}):Promise<EndgameDeviceState> {
+    this.requireWritableRead(displayed);
     if (!this.publishedConfig || !sameEndgameConfig(displayed.bytes, this.publishedConfig.bytes)) throw new Error('Endgame configuration changed since this edit was requested. Reconnect to refresh before editing.');
     const config = await this.stableConfig();
+    // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
+    this.requireWritableRead(config);
     if (!sameEndgameConfig(config.bytes, displayed.bytes)) throw new Error('Endgame configuration changed since it was displayed. Reconnect to refresh before editing.');
     const {frame, expected} = build(config);
     if (sameEndgameConfig(config.bytes, expected)) return this.publish(config);
@@ -250,7 +273,8 @@ class Session extends EventTarget implements EndgameSession {
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
     if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the Endgame device first.'));
-    if (!this.state.dpiStageControls.stages.some(entry => entry.stage === stage) || !validEndgameDpi(this.candidate, value)) return Promise.reject(new Error('Unsupported Endgame DPI stage, value or step.'));
+    if (this.publishedConfig?.issues.length) return Promise.reject(new Error(`This Endgame device is read-only because a field could not be decoded: ${this.publishedConfig.issues.map(issue => issue.reason).join('; ')}`));
+    if (!this.state.dpiStageControls?.stages.some(entry => entry.stage === stage) || !validEndgameDpi(this.candidate, value)) return Promise.reject(new Error('Unsupported Endgame DPI stage, value or step.'));
     if (!this.publishedConfig) return Promise.reject(new Error('Read the Endgame configuration before writing.'));
     const displayed = structuredClone(this.publishedConfig);
     return this.enqueue(() => this.write(displayed, config => encodeEndgameDpiStage(config, this.candidate, stage, value)));

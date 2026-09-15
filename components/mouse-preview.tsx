@@ -4,6 +4,6 @@ import './mouse-preview.css';
 export function MousePreview() {
   return <div className="mouse-preview" aria-hidden="true">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/images/mouse/ceramic.png" alt="" width={559} height={419} draggable={false}/>
+    <img src="/images/mouse/ceramic.webp" alt="" width={559} height={419} draggable={false}/>
   </div>;
 }
