@@ -12,6 +12,7 @@ const frame=(q,payload,status=0xa1)=>{const raw=new Uint8Array(64);raw.set([stat
 // Synthetic storage and byte layouts transcribed from official GW_056 sources.
 // No real-device capture is represented by this fixture.
 class Mouse extends EventTarget{
+  battery;
   vendorId=0x33e4;productId=0x5617;collections=[channel()];opened=false;closes=0;sends=[];reads=0;
   firmware=[1,2,3,4,0x56,0x08];mouseVid=0x33e4;mousePid=0x5608;
   stages=Array.from({length:7},(_,i)=>({x:(i+1)*400,y:(i+1)*400+50}));active=7;rate=128;
@@ -51,7 +52,7 @@ class Mouse extends EventTarget{
     if(q[4]===0&&q[5]===136)assert.equal(q[3],5);
     if(q[4]===3&&q[5]===128){assert.deepEqual(q.slice(8,11),[0,255,10]);const row=this.bindings[q[7]-1];return frame(q,[1,row.id,0,row.type,row.data.length,...row.data,...Array(10-row.data.length).fill(0)]);}
     const payload={
-      '0:129':this.firmware,'0:139':[2,1,this.mouseVid>>8,this.mouseVid&255,this.mousePid>>8,this.mousePid&255],'0:131':[0,87],
+      '0:129':this.firmware,'0:139':[2,1,this.mouseVid>>8,this.mouseVid&255,this.mousePid>>8,this.mousePid&255],'0:131':this.battery??[0,87],
       '1:129':[1,this.stages.length,...this.stages.flatMap(({x,y})=>[x>>8,x&255,y>>8,y&255])],
       '1:130':[1,this.active],'1:128':[1,this.rate],'1:136':[1,this.lod],'1:137':[1,this.motion],'1:132':[1,this.angleSnap],
       '2:128':[1,this.lighting.selector,this.lighting.effect,this.lighting.mode,this.lighting.speed,...this.lighting.colors.flatMap(color=>[color.r,color.g,color.b])],'2:130':[1,this.lighting.brightnessSelector??(this.productId===0x5608?1:0),this.lighting.brightness],
@@ -537,6 +538,35 @@ test('GW native macro frames validate bounds and source-proven request echoes',(
   for(const op of operations){const q=[...codec.encodeGwolvesMacroOperation(op)];assert.equal(q.length,64);assert.equal(q[2],2);const reply=d.response(q);assert.equal(codec.decodeGwolvesMacroReply(reply,op).pending,false);const wrong=new Uint8Array(reply.buffer.slice(0));wrong[2]=1;assert.throws(()=>codec.decodeGwolvesMacroReply(new DataView(wrong.buffer),op));}
   for(const op of [{operation:'allocate',slot:1,size:4091},{operation:'allocate',slot:1,size:0},{operation:'delete',slot:4},{operation:'chunk-read',slot:1,offset:4090,count:1},{operation:'chunk-read',slot:1,offset:0,count:0},{operation:'chunk-read',slot:1,offset:0,count:51},{operation:'chunk-write',slot:1,offset:4080,data:Array(11).fill(1)},{operation:'binding-read',button:6,mode:0},{operation:'binding-read',button:1,mode:2},{operation:'binding-write',binding:{id:1,mode:0,type:255,data:[1]}}])assert.throws(()=>codec.encodeGwolvesMacroOperation(op));
   const op={operation:'chunk-read',slot:1,offset:0,count:6},q=[...codec.encodeGwolvesMacroOperation(op)],raw=new Uint8Array(d.response(q).buffer);for(const index of [3,6,7,8,9,10,11,12]){const wrong=raw.slice();wrong[index]++;assert.throws(()=>codec.decodeGwolvesMacroReply(new DataView(wrong.buffer),op));}
+});
+// Pro review PR20-01, severity blocker: read-only was published but the macro paths
+// never looked at it. requireDecodedSnapshot only checked the four telemetry DPI fields,
+// so a device that became read-only on the pre-write refresh — here an unknown battery
+// percentage, which the audit clears as degradable and which touches nothing else —
+// still allocated, wrote chunks, deleted and restored references.
+test('a G-Wolves macro device that turns read-only on refresh accepts no macro write',async()=>{
+  const d=new MacroMouse();d.productId=0x5608;const s=sessionFor(d);try{
+    const initial=await s.connect();
+    assert.equal(initial.writeMode,'experimental-device');
+    assert.ok(initial.macros.slots.some(row=>row.editable),'writable to begin with');
+    // 200 is above 100: the percentage degrades, the charge flag and every other field stay.
+    d.battery=[0,200];
+    const refreshed=await s.read();
+    assert.equal(refreshed.writeMode,'read-only');
+    assert.equal(refreshed.telemetry.batteryPercent,undefined);
+    assert.ok(refreshed.macros.slots.every(row=>!row.editable),'no slot may stay editable while read-only');
+    const before=d.writes.length;
+    await assert.rejects(s.setMacro(3,macroEvents,{confirm:true}),/read-only/);
+    await assert.rejects(s.deleteMacro(1,{confirm:true}),/read-only/);
+    await assert.rejects(s.setMacroBinding(2,{slot:1,mode:'hold',repeat:1},{confirm:true}),/read-only/);
+    assert.equal(d.writes.length,before,'a read-only device receives no macro write at all');
+    // The refusal names the field that made it read-only, not just "unavailable".
+    // PR20-05: a macro diagnostic must not erase the value issue that caused read-only.
+    const issue=(refreshed.featureIssues??[]).find(item=>item.feature==='power');
+    assert.ok(issue,'the field that made the device read-only is still named');
+    assert.match(issue.message,/battery percentage 200/);
+    await assert.rejects(s.setMacro(3,macroEvents,{confirm:true}),/battery percentage 200/);
+  }finally{await s.disconnect();}
 });
 test('GW firmware-gated macros create, replace, bind and delete with all fourteen references preserved or repaired',async()=>{
   await Promise.all([0x5608,0x5617].map(async productId=>{
