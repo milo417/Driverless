@@ -30,7 +30,12 @@ export const CODEC_FILE = /(?:-codec|-current-dpi)\.ts$/;
 export const DECODER_NAME = /^(?!encode)/;
 // Identity/framing vocabulary. A message matching it names a reply that is not the
 // one asked for, which is always fatal (DECODE_THROW_PROGRAM.md, question 1).
-export const IDENTITY_MESSAGE = /length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command/i;
+// Critic finding 10 added the last seven alternatives. Each names a framing or identity
+// fact and nothing else: a fixed byte count, a reply that never arrived, a truncated or
+// incomplete record, a capacity trailer, a constant version prefix, a malformed frame.
+// `padding` is deliberately NOT here: razer's 'Unexpected Razer DPI table padding.' is
+// STAGE-EXTRA-WORD, which the audit graded a degradable value.
+export const IDENTITY_MESSAGE = /length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command|must contain exactly|did not answer|truncated|incomplete|oversized|capacity trailer|version prefix|information frame/i;
 // A throw whose line ends in `// identity` or `// framing` is allowed by annotation;
 // `// value` forces the value class when the vocabulary above would let it through.
 export const IDENTITY_COMMENT = /\/\/\s*(identity|framing)\b/;
@@ -261,7 +266,13 @@ export function buildBaseline({throws}) {
   const annotated = throws.filter(entry => entry.classification === 'comment').map(shape).sort(order);
   const byFile = {};
   for (const entry of value) byFile[entry.file] = (byFile[entry.file] ?? 0) + 1;
-  return {schemaVersion:2, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length}, byFile, value, annotated};
+  // Critic finding 9: not every frozen entry is "a value problem in a device reply". Some
+  // validate the request object this build is about to send, and some are encoder throws a
+  // write-reply decoder reaches. Both belong in the freeze — a new one is still a change —
+  // but the headline number must not be read as a count of device-reply value checks.
+  const requestShape = value.filter(entry => /(^|\u2192 )(specification|finalmouseCommand)/.test(entry.function)).length;
+  const encoderViaDecoder = value.filter(entry => /\u2192 encode/i.test(entry.function) || /^encode/i.test(entry.function)).length;
+  return {schemaVersion:2, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length, requestShape, encoderViaDecoder, deviceReply:value.length - requestShape - encoderViaDecoder}, byFile, value, annotated};
 }
 
 const key = entry => `${entry.file} ${entry.function} ${JSON.stringify(entry.message)}`;

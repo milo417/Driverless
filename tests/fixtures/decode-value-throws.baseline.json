@@ -1,25 +1,25 @@
 {
-  "allowlist": "length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command",
+  "allowlist": "length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command|must contain exactly|did not answer|truncated|incomplete|oversized|capacity trailer|version prefix|information frame",
   "annotated": [],
   "annotation": "\\/\\/\\s*(identity|framing)\\b",
   "byFile": {
     "lib/protocols/asus-codec.ts": 7,
     "lib/protocols/aula-codec.ts": 1,
-    "lib/protocols/compx-codec.ts": 76,
+    "lib/protocols/compx-codec.ts": 75,
     "lib/protocols/corsair-codec.ts": 1,
     "lib/protocols/darmoshark-button-codec.ts": 3,
     "lib/protocols/darmoshark-codec.ts": 37,
     "lib/protocols/darmoshark-light-codec.ts": 4,
-    "lib/protocols/darmoshark-macro-codec.ts": 14,
-    "lib/protocols/eeprom16-codec.ts": 10,
+    "lib/protocols/darmoshark-macro-codec.ts": 11,
+    "lib/protocols/eeprom16-codec.ts": 8,
     "lib/protocols/endgame-codec.ts": 6,
     "lib/protocols/endgame-profile-codec.ts": 18,
-    "lib/protocols/finalmouse-codec.ts": 12,
+    "lib/protocols/finalmouse-codec.ts": 6,
     "lib/protocols/glorious-codec.ts": 10,
     "lib/protocols/gwolves-codec.ts": 2,
     "lib/protocols/gwolves-htm-codec.ts": 3,
     "lib/protocols/hidpp-codec.ts": 9,
-    "lib/protocols/hidpp-extended-codec.ts": 11,
+    "lib/protocols/hidpp-extended-codec.ts": 10,
     "lib/protocols/incott-codec.ts": 10,
     "lib/protocols/keychron-codec.ts": 4,
     "lib/protocols/koone-macro-codec.ts": 9,
@@ -27,29 +27,30 @@
     "lib/protocols/mchose-codec.ts": 7,
     "lib/protocols/nape-bindings-codec.ts": 2,
     "lib/protocols/nape-codec.ts": 11,
-    "lib/protocols/ninjutso-codec.ts": 16,
+    "lib/protocols/ninjutso-codec.ts": 15,
     "lib/protocols/pulsar-cmouse-codec.ts": 5,
     "lib/protocols/pulsar-vmouse-codec.ts": 12,
     "lib/protocols/pwnage-button-codec.ts": 3,
-    "lib/protocols/pwnage-codec.ts": 3,
+    "lib/protocols/pwnage-codec.ts": 2,
     "lib/protocols/pwnage-dpi-codec.ts": 19,
     "lib/protocols/pwnage-power-codec.ts": 4,
     "lib/protocols/rapoo-codec.ts": 20,
-    "lib/protocols/razer-codec.ts": 23,
-    "lib/protocols/razer-current-dpi.ts": 7,
+    "lib/protocols/razer-codec.ts": 21,
+    "lib/protocols/razer-current-dpi.ts": 5,
     "lib/protocols/roccat-codec.ts": 8,
     "lib/protocols/scyrox-button-codec.ts": 1,
     "lib/protocols/scyrox-codec.ts": 3,
-    "lib/protocols/scyrox-info-codec.ts": 1,
-    "lib/protocols/scyrox-macro-codec.ts": 1,
     "lib/protocols/steelseries-aerox-codec.ts": 6,
     "lib/protocols/steelseries-codec.ts": 5,
     "lib/protocols/valkyrie-codec.ts": 7,
     "lib/protocols/zaunkoenig-codec.ts": 10
   },
   "counts": {
-    "files": 43,
-    "value": 425
+    "deviceReply": 294,
+    "encoderViaDecoder": 75,
+    "files": 41,
+    "requestShape": 35,
+    "value": 404
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
@@ -427,11 +428,6 @@
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroReply",
-      "message": "Invalid macro capacity trailer."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
       "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid G-Wolves macro slot."
     },
@@ -712,11 +708,6 @@
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "DarmosharkMacroReader.finish",
-      "message": "Darmoshark macro store is incomplete."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
       "function": "DarmosharkMacroReader.push",
       "message": "Darmoshark macro store exceeds its page address range."
     },
@@ -729,16 +720,6 @@
       "file": "lib/protocols/darmoshark-macro-codec.ts",
       "function": "decodeDarmosharkMacroTable",
       "message": "Invalid Darmoshark macro record boundary or duplicate index."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeDarmosharkMacroTable",
-      "message": "Truncated Darmoshark macro record."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeDarmosharkMacroTable",
-      "message": "Truncated or oversized Darmoshark macro store."
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
@@ -787,18 +768,8 @@
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
-      "function": "decodeEepromProfileResponse → responseFrame(view,request)",
-      "message": "EEPROM response must contain exactly 16 bytes."
-    },
-    {
-      "file": "lib/protocols/eeprom16-codec.ts",
       "function": "decodeEepromRate",
       "message": "Unknown EEPROM polling rate code."
-    },
-    {
-      "file": "lib/protocols/eeprom16-codec.ts",
-      "function": "decodeEepromResponse → responseFrame(view,request)",
-      "message": "EEPROM response must contain exactly 16 bytes."
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
@@ -942,38 +913,8 @@
     },
     {
       "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "decodeFinalmouseActuation → responseBytes(view, family, 'tmr-actuation')",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
-    },
-    {
-      "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "decodeFinalmouseClickModes → responseBytes(view, family, 'click-mode')",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
-    },
-    {
-      "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "decodeFinalmouseColor → responseBytes(view, family, 'indicator-color')",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
-    },
-    {
-      "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "decodeFinalmouseFirmware → responseBytes(view, family, 'mouse-firmware')",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
-    },
-    {
-      "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "decodeFinalmouseMsp → responseBytes(view, family, 'tmr-msp')",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
-    },
-    {
-      "file": "lib/protocols/finalmouse-codec.ts",
       "function": "decodeFinalmouseValue",
       "message": "Finalmouse returned an invalid zero value."
-    },
-    {
-      "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "decodeFinalmouseValue → responseBytes(view, family, operation)",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
     },
     {
       "file": "lib/protocols/finalmouse-codec.ts",
@@ -1154,11 +1095,6 @@
       "file": "lib/protocols/hidpp-extended-codec.ts",
       "function": "ExtendedDpiRangeDecoder.add → decodeExtendedRangeWords(this.bytes.slice(0, i))",
       "message": "Extended DPI option limit exceeded."
-    },
-    {
-      "file": "lib/protocols/hidpp-extended-codec.ts",
-      "function": "ExtendedDpiRangeDecoder.add → decodeExtendedRangeWords(this.bytes.slice(0, i))",
-      "message": "Incomplete extended DPI range."
     },
     {
       "file": "lib/protocols/hidpp-extended-codec.ts",
@@ -1438,11 +1374,6 @@
     {
       "file": "lib/protocols/ninjutso-codec.ts",
       "function": "inspectNinjutsoV2ControlReply",
-      "message": "Invalid Ninjutso firmware opcode or version prefix."
-    },
-    {
-      "file": "lib/protocols/ninjutso-codec.ts",
-      "function": "inspectNinjutsoV2ControlReply",
       "message": "Use the configuration inspector for report 4."
     },
     {
@@ -1599,11 +1530,6 @@
       "file": "lib/protocols/pwnage-codec.ts",
       "function": "decodePwnageValue",
       "message": "Pwnage setting has an uneditable value."
-    },
-    {
-      "file": "lib/protocols/pwnage-codec.ts",
-      "function": "decodePwnageValue",
-      "message": "Truncated Pwnage setting."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
@@ -1843,11 +1769,6 @@
     {
       "file": "lib/protocols/razer-codec.ts",
       "function": "decodeRazerReply",
-      "message": "Razer feature replies must contain exactly 90 bytes."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "decodeRazerReply",
       "message": "Razer read failed or returned an unknown status."
     },
     {
@@ -1859,11 +1780,6 @@
       "file": "lib/protocols/razer-codec.ts",
       "function": "decodeRazerReply",
       "message": "The Razer device does not support this read."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "decodeRazerReply",
-      "message": "The Razer mouse did not answer. The receiver may still be connected."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
@@ -1958,17 +1874,7 @@
     {
       "file": "lib/protocols/razer-current-dpi.ts",
       "function": "decodeRazerCurrentDpiReply",
-      "message": "Razer feature replies must contain exactly 90 bytes."
-    },
-    {
-      "file": "lib/protocols/razer-current-dpi.ts",
-      "function": "decodeRazerCurrentDpiReply",
       "message": "The Razer device does not support this DPI command."
-    },
-    {
-      "file": "lib/protocols/razer-current-dpi.ts",
-      "function": "decodeRazerCurrentDpiReply",
-      "message": "The Razer mouse did not answer. The receiver may still be connected."
     },
     {
       "file": "lib/protocols/roccat-codec.ts",
@@ -2029,16 +1935,6 @@
       "file": "lib/protocols/scyrox-codec.ts",
       "function": "decodeScyroxSnapshot",
       "message": "Invalid Scyrox macro storage."
-    },
-    {
-      "file": "lib/protocols/scyrox-info-codec.ts",
-      "function": "decodeScyroxInfoReply",
-      "message": "Invalid Scyrox information frame."
-    },
-    {
-      "file": "lib/protocols/scyrox-macro-codec.ts",
-      "function": "scyroxMacroSnapshot",
-      "message": "Incomplete Scyrox macro header."
     },
     {
       "file": "lib/protocols/steelseries-aerox-codec.ts",
