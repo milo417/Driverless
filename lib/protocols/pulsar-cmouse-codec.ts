@@ -157,9 +157,11 @@ export interface PulsarCDpiReading {
   issues:PulsarCDpiIssue[];
 }
 /**
- * Record length and checksum stay fatal. They establish that these bytes are one DPI
- * record at all, and the 4-vs-6-byte choice is what sets where the next record starts,
- * so neither can be degraded without moving every following offset.
+ * Record length and checksum stay fatal, for two different reasons. The 4-vs-6-byte
+ * length is chosen by the already-decoded sensor and fixes the record stride, so
+ * degrading it would move every following offset. The checksum does not select an
+ * offset: it is what establishes that these bytes are one intact DPI record at all,
+ * and a record whose integrity cannot be confirmed is not a reading.
  *
  * Noncanonical aliases can be observed. An axis this build cannot express is reported
  * as unread with its reason; the raw bytes stay with the caller, which is what the
