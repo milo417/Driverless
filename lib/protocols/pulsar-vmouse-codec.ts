@@ -90,7 +90,7 @@ export function decodePulsarVReply(view: DataView, query: PulsarVQuery): PulsarV
  * `t >= 50 && t <= …`. Evidence: audits/pulsar-vmouse/AUDIT.json.
  */
 export interface PulsarVReadIssue {
-  field: 'boolean' | 'profile' | 'dpi-selection' | 'dpi-stage' | 'polling-rate' | 'battery';
+  field: 'boolean' | 'profile' | 'dpi-selection' | 'dpi-binding' | 'dpi-stage' | 'polling-rate' | 'battery';
   /** One-based stage number when the issue belongs to a single stage. */
   stage?: number;
   /** The payload as received. Never replaced by a default or by a vendor clamp. */
@@ -172,7 +172,7 @@ export function readPulsarVDpi(payload: Uint8Array, stage: number): {value: Puls
   }
   const x = payload[2] | (payload[3] << 8);
   const y = payload[4] | (payload[5] << 8);
-  if (payload[1] > 1) return {value: null, issue: {field: 'dpi-stage', stage, raw: [...payload],
+  if (payload[1] > 1) return {value: null, issue: {field: 'dpi-binding', stage, raw: [...payload],
     reason: `stage ${stage} reports binding flag ${payload[1]}, which is neither bound nor independent here; the raw record is preserved and no axis link is assumed`}};
   // The official getter returns the binding flag and both values independently.
   // A bound stage can need its Y value aligned by an explicit DPI edit.
@@ -182,9 +182,11 @@ export function readPulsarVDpi(payload: Uint8Array, stage: number): {value: Puls
   }
   return {value: { x, y, bound: payload[1] === 1 }};
 }
+/** Strict contract for every write path, expressed on the tolerant reader. Messages unchanged. */
 export function decodePulsarVDpi(payload: Uint8Array, stage: number): PulsarVDpiStage {
   const reading = readPulsarVDpi(payload, stage);
-  if (reading.value === null) throw new Error(reading.issue!.reason.includes('binding flag') ? 'Pulsar DPI stage echo or binding mismatch.' : 'Invalid Pulsar DPI values.');
+  if (reading.issue?.field === 'dpi-binding') throw new Error('Pulsar DPI stage echo or binding mismatch.'); // value: the binding flag is a value, split out of the stage echo in readPulsarVDpi
+  if (reading.value === null) throw new Error('Invalid Pulsar DPI values.'); // value: the 50-42000 range is the vendor's writeDpiValue rule, not a read rule
   return reading.value;
 }
 /**
