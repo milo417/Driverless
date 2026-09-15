@@ -5,19 +5,19 @@
   "byFile": {
     "lib/protocols/asus-codec.ts": 7,
     "lib/protocols/aula-codec.ts": 1,
-    "lib/protocols/compx-codec.ts": 75,
+    "lib/protocols/compx-codec.ts": 78,
     "lib/protocols/corsair-codec.ts": 1,
     "lib/protocols/darmoshark-button-codec.ts": 3,
-    "lib/protocols/darmoshark-codec.ts": 37,
+    "lib/protocols/darmoshark-codec.ts": 39,
     "lib/protocols/darmoshark-light-codec.ts": 4,
     "lib/protocols/darmoshark-macro-codec.ts": 11,
     "lib/protocols/eeprom16-codec.ts": 8,
-    "lib/protocols/endgame-codec.ts": 6,
+    "lib/protocols/endgame-codec.ts": 4,
     "lib/protocols/endgame-profile-codec.ts": 18,
     "lib/protocols/finalmouse-codec.ts": 6,
-    "lib/protocols/glorious-codec.ts": 10,
+    "lib/protocols/glorious-codec.ts": 9,
     "lib/protocols/gwolves-codec.ts": 2,
-    "lib/protocols/gwolves-htm-codec.ts": 3,
+    "lib/protocols/gwolves-htm-codec.ts": 1,
     "lib/protocols/hidpp-codec.ts": 9,
     "lib/protocols/hidpp-extended-codec.ts": 10,
     "lib/protocols/incott-codec.ts": 10,
@@ -27,30 +27,30 @@
     "lib/protocols/mchose-codec.ts": 7,
     "lib/protocols/nape-bindings-codec.ts": 2,
     "lib/protocols/nape-codec.ts": 11,
-    "lib/protocols/ninjutso-codec.ts": 15,
-    "lib/protocols/pulsar-cmouse-codec.ts": 5,
+    "lib/protocols/ninjutso-codec.ts": 14,
+    "lib/protocols/pulsar-cmouse-codec.ts": 3,
     "lib/protocols/pulsar-vmouse-codec.ts": 12,
     "lib/protocols/pwnage-button-codec.ts": 3,
     "lib/protocols/pwnage-codec.ts": 2,
     "lib/protocols/pwnage-dpi-codec.ts": 19,
     "lib/protocols/pwnage-power-codec.ts": 4,
-    "lib/protocols/rapoo-codec.ts": 20,
-    "lib/protocols/razer-codec.ts": 21,
+    "lib/protocols/rapoo-codec.ts": 18,
+    "lib/protocols/razer-codec.ts": 22,
     "lib/protocols/razer-current-dpi.ts": 5,
     "lib/protocols/roccat-codec.ts": 8,
     "lib/protocols/scyrox-button-codec.ts": 1,
-    "lib/protocols/scyrox-codec.ts": 3,
+    "lib/protocols/scyrox-codec.ts": 2,
     "lib/protocols/steelseries-aerox-codec.ts": 6,
     "lib/protocols/steelseries-codec.ts": 5,
     "lib/protocols/valkyrie-codec.ts": 7,
-    "lib/protocols/zaunkoenig-codec.ts": 10
+    "lib/protocols/zaunkoenig-codec.ts": 9
   },
   "counts": {
-    "deviceReply": 294,
-    "encoderViaDecoder": 75,
+    "deviceReply": 289,
+    "encoderViaDecoder": 74,
     "files": 41,
     "requestShape": 35,
-    "value": 404
+    "value": 398
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
@@ -115,11 +115,6 @@
       "file": "lib/protocols/compx-codec.ts",
       "function": "decodeCompxDpiStages",
       "message": "CompX returned a zero DPI value."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeCompxDpiStages",
-      "message": "Invalid CompX DPI stage list or profile."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
@@ -472,6 +467,26 @@
       "message": "Invalid macro binding."
     },
     {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "readCompxActiveStage",
+      "message": "Invalid active CompX DPI stage."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "readCompxBattery",
+      "message": "Invalid CompX battery response."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "readCompxDpiStages",
+      "message": "Invalid CompX DPI stage list or profile."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "readCompxProfile",
+      "message": "Invalid active CompX profile."
+    },
+    {
       "file": "lib/protocols/corsair-codec.ts",
       "function": "corsairStageWrite",
       "message": "Invalid Corsair numbered DPI stage."
@@ -668,6 +683,16 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings",
+      "message": "Inconsistent Darmoshark snapshot."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings",
+      "message": "Missing Darmoshark system record."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
       "function": "validateDarmosharkDpi",
       "message": "Darmoshark DPI must use a 50-DPI step."
     },
@@ -794,22 +819,7 @@
     {
       "file": "lib/protocols/endgame-codec.ts",
       "function": "decodeEndgameConfig",
-      "message": "Invalid Endgame configuration response."
-    },
-    {
-      "file": "lib/protocols/endgame-codec.ts",
-      "function": "decodeEndgameConfig",
-      "message": "Invalid Endgame enabled DPI stage count."
-    },
-    {
-      "file": "lib/protocols/endgame-codec.ts",
-      "function": "decodeEndgameConfig",
-      "message": "Invalid Endgame enabled DPI stage."
-    },
-    {
-      "file": "lib/protocols/endgame-codec.ts",
-      "function": "decodeEndgameConfig",
-      "message": "Invalid Endgame polling divider."
+      "message": "ISSUE_MESSAGE[config.issues[0].field]"
     },
     {
       "file": "lib/protocols/endgame-codec.ts",
@@ -820,6 +830,11 @@
       "file": "lib/protocols/endgame-codec.ts",
       "function": "decodeEndgameFeature",
       "message": "Unknown Endgame feature report."
+    },
+    {
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "readEndgameConfig",
+      "message": "Invalid Endgame configuration response."
     },
     {
       "file": "lib/protocols/endgame-profile-codec.ts",
@@ -959,17 +974,7 @@
     {
       "file": "lib/protocols/glorious-codec.ts",
       "function": "decodeGloriousEternalResearchBlock",
-      "message": "Expected an explicit 123-byte Eternal profile block."
-    },
-    {
-      "file": "lib/protocols/glorious-codec.ts",
-      "function": "decodeGloriousEternalResearchBlock",
-      "message": "Invalid Eternal stage metadata."
-    },
-    {
-      "file": "lib/protocols/glorious-codec.ts",
-      "function": "decodeGloriousEternalResearchBlock",
-      "message": "Unsupported Eternal polling code."
+      "message": "reading.issues[0].strictMessage"
     },
     {
       "file": "lib/protocols/glorious-codec.ts",
@@ -992,6 +997,11 @@
       "message": "Unsupported Eternal research change."
     },
     {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "readGloriousEternalResearchBlock",
+      "message": "Expected an explicit 123-byte Eternal profile block."
+    },
+    {
       "file": "lib/protocols/gwolves-codec.ts",
       "function": "decodeGWolvesProfile",
       "message": "reading.issues[0].reason"
@@ -1005,16 +1015,6 @@
       "file": "lib/protocols/gwolves-htm-codec.ts",
       "function": "decodeHtmActiveProfile",
       "message": "HTM returned an unknown active profile."
-    },
-    {
-      "file": "lib/protocols/gwolves-htm-codec.ts",
-      "function": "decodeHtmActiveProfile → feature(view,HTM_COMMAND_REPORT,5)",
-      "message": "Invalid HTM Feature response."
-    },
-    {
-      "file": "lib/protocols/gwolves-htm-codec.ts",
-      "function": "decodeHtmProfile → feature(view,HTM_DATA_REPORT,519)",
-      "message": "Invalid HTM Feature response."
     },
     {
       "file": "lib/protocols/hidpp-codec.ts",
@@ -1349,27 +1349,7 @@
     {
       "file": "lib/protocols/ninjutso-codec.ts",
       "function": "inspectNinjutsoV2Configuration",
-      "message": "Invalid Ninjutso DPI stage count or selected stage."
-    },
-    {
-      "file": "lib/protocols/ninjutso-codec.ts",
-      "function": "inspectNinjutsoV2Configuration",
-      "message": "Unknown Ninjutso polling rate code."
-    },
-    {
-      "file": "lib/protocols/ninjutso-codec.ts",
-      "function": "inspectNinjutsoV2Configuration → batteryPercent(raw[16])",
-      "message": "Ninjutso battery byte is outside the percentage range."
-    },
-    {
-      "file": "lib/protocols/ninjutso-codec.ts",
-      "function": "inspectNinjutsoV2Configuration → charging(raw[17])",
-      "message": "Unknown Ninjutso charging byte."
-    },
-    {
-      "file": "lib/protocols/ninjutso-codec.ts",
-      "function": "inspectNinjutsoV2Configuration → payloadSize(format)",
-      "message": "Unknown Ninjutso offline report format."
+      "message": "reading.issues[0].strictMessage"
     },
     {
       "file": "lib/protocols/ninjutso-codec.ts",
@@ -1418,28 +1398,33 @@
     },
     {
       "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "readNinjutsoV2Configuration → batteryPercent(raw[16])",
+      "message": "Ninjutso battery byte is outside the percentage range."
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "readNinjutsoV2Configuration → charging(raw[17])",
+      "message": "Unknown Ninjutso charging byte."
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "readNinjutsoV2Configuration → payloadSize(format)",
+      "message": "Unknown Ninjutso offline report format."
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
       "function": "specification → payloadSize(query.format)",
       "message": "Unknown Ninjutso offline report format."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi → axis(value,identity)",
-      "message": "Unsupported Pulsar DPI range."
+      "function": "axis",
+      "message": "AXIS_MESSAGES[reading.issue.code]"
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi → axis(value,identity)",
-      "message": "Unsupported Pulsar DPI range."
-    },
-    {
-      "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi → axis(value,identity)",
-      "message": "Unsupported Pulsar DPI step."
-    },
-    {
-      "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi → axis(value,identity)",
-      "message": "Unsupported Pulsar DPI."
+      "function": "decodePulsarCDpi",
+      "message": "AXIS_MESSAGES[reading.issues[0].code]"
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
@@ -1674,17 +1659,7 @@
     {
       "file": "lib/protocols/rapoo-codec.ts",
       "function": "decodeRapooSettings",
-      "message": "Invalid Rapoo configuration snapshot."
-    },
-    {
-      "file": "lib/protocols/rapoo-codec.ts",
-      "function": "decodeRapooSettings",
       "message": "Unknown Rapoo polling code."
-    },
-    {
-      "file": "lib/protocols/rapoo-codec.ts",
-      "function": "decodeRapooSettings → encodeRapooPolling(rate)",
-      "message": "Unsupported Rapoo polling rate."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
@@ -1750,16 +1725,6 @@
       "file": "lib/protocols/razer-codec.ts",
       "function": "decodeRazerDpiStages",
       "message": "Invalid Razer DPI stage entry."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "decodeRazerDpiStages",
-      "message": "Invalid Razer DPI stage table."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "decodeRazerDpiStages",
-      "message": "Unexpected Razer DPI table padding."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
@@ -1852,6 +1817,21 @@
       "message": "Razer reports must contain 90 bytes."
     },
     {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "readRazerDpiStages",
+      "message": "Invalid Razer DPI stage entry."
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "readRazerDpiStages",
+      "message": "Invalid Razer DPI stage table."
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "readRazerDpiStages",
+      "message": "Unexpected Razer DPI table padding."
+    },
+    {
       "file": "lib/protocols/razer-current-dpi.ts",
       "function": "decodeRazerCurrentDpiReply",
       "message": "Invalid Razer current DPI request."
@@ -1924,16 +1904,11 @@
     {
       "file": "lib/protocols/scyrox-codec.ts",
       "function": "decodeScyroxDpi",
-      "message": "Scyrox DPI is outside the model range."
+      "message": "Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
     },
     {
       "file": "lib/protocols/scyrox-codec.ts",
-      "function": "decodeScyroxDpi",
-      "message": "Unsupported Scyrox DPI sensor mode."
-    },
-    {
-      "file": "lib/protocols/scyrox-codec.ts",
-      "function": "decodeScyroxSnapshot",
+      "function": "readScyroxSnapshot",
       "message": "Invalid Scyrox macro storage."
     },
     {
@@ -2030,11 +2005,6 @@
       "file": "lib/protocols/zaunkoenig-codec.ts",
       "function": "decodeZaunkoenigVersion",
       "message": "Unsupported Zaunkoenig firmware. The configurator requires parawizard new v0.8 firmware."
-    },
-    {
-      "file": "lib/protocols/zaunkoenig-codec.ts",
-      "function": "decodeZaunkoenigWord",
-      "message": "Invalid Zaunkoenig configuration word."
     },
     {
       "file": "lib/protocols/zaunkoenig-codec.ts",
