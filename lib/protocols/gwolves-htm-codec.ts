@@ -23,10 +23,34 @@ export function encodeHtmActiveProfileRead():Uint8Array<ArrayBuffer> {
   return Uint8Array.of(2,0,0,0,0);
 }
 
-export function decodeHtmActiveProfile(view:DataView):number {
+/**
+ * Tolerant read of the active-profile reply.
+ *
+ * The report id and the five-byte length stay fatal; both are framing. The profile number
+ * degrades, and the vendor's own native reader is the reason. At 0x4152b0 in the 2024 HTM
+ * application it ends:
+ *
+ *   mov al, byte ptr [esp+5]       ; the profile byte out of the reply
+ *   cmp al, 1 / je   / cmp al, 2 / je / cmp al, 3 / je
+ *   or  al, 0xff                   ; anything else becomes 0xFF
+ *   ret
+ *
+ * So the 1-3 set is the vendor's, and it does apply it on the read - but its answer is a
+ * sentinel, not an abort. The caller at 0x414785 stores the 0xFF and carries on. This build
+ * does the same thing with a named issue instead of a magic number, and never reports 255
+ * as a profile. Evidence: audits/gwolves-htm/AUDIT.json.
+ */
+export function readHtmActiveProfile(view:DataView):{profile:number|null; raw:number; issue?:{feature:'profile'; message:string}} {
   const profile=feature(view,HTM_COMMAND_REPORT,5)[1];
-  if(profile<1||profile>3)throw new Error('HTM returned an unknown active profile.');
-  return profile;
+  if(profile<1||profile>3)return {profile:null, raw:profile,
+    issue:{feature:'profile', message:`HTM active profile ${profile} is not one of the three the vendor's own reader accepts; the raw byte is preserved, no profile is assumed and no stored profile is read.`}};
+  return {profile, raw:profile};
+}
+/** Strict contract, expressed on the tolerant reader; the message is unchanged. */
+export function decodeHtmActiveProfile(view:DataView):number {
+  const reading=readHtmActiveProfile(view);
+  if(reading.profile===null)throw new Error('HTM returned an unknown active profile.');
+  return reading.profile;
 }
 
 export function encodeHtmProfileRead(profile:number):Uint8Array<ArrayBuffer> {
