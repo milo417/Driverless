@@ -7,22 +7,63 @@ export const GLORIOUS_ETERNAL_PROFILE_BYTES = 123;
 export type GloriousEternalResearchChange = {kind:'dpi-stage'; stage:number; dpi:number} | {kind:'polling'; hz:number};
 const POLLING = [125, 250, 500, 1000] as const;
 
+/** The vendor's bundled Eternal capability data caps DPI here (glorious-core-round2.md). */
+export const GLORIOUS_ETERNAL_DPI_CEILING = 12000;
 export function gloriousEternalDpiCode(dpi:number):number {
   if (!Number.isInteger(dpi) || dpi < 50 || dpi > 12000 || dpi % (dpi <= 10000 ? 50 : 100)) throw new Error('Unsupported Eternal DPI.');
   return dpi <= 10000 ? dpi / 50 - 1 : (dpi - 10100) / 100 + 200;
 }
 
-export function decodeGloriousEternalResearchBlock(block:Uint8Array) {
+/** A value in an already-framed Eternal profile block that this build cannot interpret. */
+export interface GloriousReadIssue {field:'stage-metadata' | 'polling-code' | 'dpi'; stage?:number; offset:number; raw:number[]; reason:string; strictMessage:string}
+/**
+ * Tolerant read of a stored Eternal profile.
+ *
+ * The 123-byte length and the record identity stay fatal. The three value conditions are
+ * collected, on the strength of a decisive fact: **Glorious CORE 2.1.21 has no read path
+ * for this record at all.** Its app source contains the write formula
+ * `outBuffer[8 + 5 + i] = DpiValue` exactly once and no inverse anywhere — none of the six
+ * JS files above 20 KB converts a DPI code back to a DPI value — and
+ * MouseOEternalDeviceHandler.handleDeviceMessage only handles the 0x07/0x83 profile
+ * notification and the 0x07/0x53 shortcut key. So every read-side limit here is this
+ * build's own invention: the vendor imposes none, because it never reads.
+ * audits/glorious/AUDIT.json.
+ *
+ * Layout: count and selectedStage share block[3] (low and high nibble), DPI codes sit at
+ * the constant block[5 + i] and colors at block[21 + 3i]. The count bounds a loop over
+ * fixed offsets and moves nothing.
+ */
+export function readGloriousEternalResearchBlock(block:Uint8Array) {
   if (!(block instanceof Uint8Array) || block.length !== GLORIOUS_ETERNAL_PROFILE_BYTES) throw new Error('Expected an explicit 123-byte Eternal profile block.');
+  const issues:GloriousReadIssue[] = [];
   const count = block[3] & 15; const selectedStage = block[3] >>> 4;
-  if (count < 1 || count > 6 || selectedStage < 1 || selectedStage > count) throw new Error('Invalid Eternal stage metadata.');
-  if (block[2] < 1 || block[2] > 4) throw new Error('Unsupported Eternal polling code.');
-  const stages = Array.from({length:count}, (_, index) => {
+  const metadataUsable = count >= 1 && count <= 6 && selectedStage >= 1 && selectedStage <= count;
+  if (!metadataUsable) issues.push({field:'stage-metadata', offset:3, raw:[block[3]],
+    strictMessage:'Invalid Eternal stage metadata.',
+    reason:`byte 3 declares ${count} stages with stage ${selectedStage} selected, outside the 1-6 and 1-${count} this build reads; the two nibbles are read together, so neither is trusted alone`});
+  const pollingUsable = block[2] >= 1 && block[2] <= 4;
+  if (!pollingUsable) issues.push({field:'polling-code', offset:2, raw:[block[2]],
+    strictMessage:'Unsupported Eternal polling code.',
+    reason:`polling code ${block[2]} is not one of the four this build reads; the raw code is preserved and no rate is assumed`});
+  const stages = metadataUsable ? Array.from({length:count}, (_, index) => {
     const code = block[5 + index]; const dpi = code < 200 ? (code + 1) * 50 : (code - 200) * 100 + 10100;
-    gloriousEternalDpiCode(dpi);
+    // The inverse formula produces whole 50s below 10000 and whole 100s above, so the only
+    // condition gloriousEternalDpiCode can still fail on here is the 12000 ceiling, which
+    // comes from the vendor's capability data — an editor bound, not a read rejection.
+    if (dpi > GLORIOUS_ETERNAL_DPI_CEILING) issues.push({field:'dpi', stage:index + 1, offset:5 + index, raw:[code],
+      strictMessage:'Unsupported Eternal DPI.',
+      reason:`stage ${index + 1} code ${code} computes ${dpi}, above the ${GLORIOUS_ETERNAL_DPI_CEILING} this build reads; the raw code is preserved and the table is withheld whole`});
     return {stage:index + 1, dpi, color:Array.from(block.subarray(21 + index * 3, 24 + index * 3))};
-  });
-  return {bytes:Uint8Array.from(block), stages, selectedStage, pollingHz:POLLING[block[2] - 1], runtimeEligible:false as const};
+  }) : [];
+  const usable = !issues.length;
+  return {bytes:Uint8Array.from(block), stages:usable ? stages : [], selectedStage,
+    pollingHz:pollingUsable ? POLLING[block[2] - 1] : undefined, issues, runtimeEligible:false as const};
+}
+/** Strict entry: signature and every message unchanged, built on the tolerant reader. */
+export function decodeGloriousEternalResearchBlock(block:Uint8Array) {
+  const reading = readGloriousEternalResearchBlock(block);
+  if (reading.issues.length) throw new Error(reading.issues[0].strictMessage);
+  return {...reading, pollingHz:reading.pollingHz!};
 }
 
 /** Patches only a copied profile block. It does not encode a hardware write packet. */
@@ -61,7 +102,10 @@ export function decodeGloriousEternalReport(view:DataView, profile:number):Glori
   if (payload.length===520 && payload[0]===4) payload=payload.subarray(1);
   else if (payload.length!==519) throw new Error('Eternal feature response length or report ID mismatch.');
   const block=Uint8Array.from(payload.subarray(7,130));
-  decodeGloriousEternalResearchBlock(block);
+  // Tolerant on purpose: this call exists to reject a reply that is not a 123-byte profile
+  // record, not to reject the values inside one. The session re-reads the block and decides
+  // what to publish; the identity check below stays fatal.
+  readGloriousEternalResearchBlock(block);
   // Constants written by the official performance builder; this is a reviewed
   // record-shape restriction, not an inferred transport status or firmware ID.
   if (block[0]!==100 || block[1]!==24) throw new Error('Unrecognized Eternal performance record.');

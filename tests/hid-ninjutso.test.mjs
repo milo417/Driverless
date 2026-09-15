@@ -112,6 +112,9 @@ test('control observations preserve valid zero profile and unpaired PID', () => 
   assert.equal(profile.profile, 0);
   assert.equal(control(view(controlFrame(40, [0, 0])), { operation: 'paired-mouse-pid' }).productId, 0);
   assert.equal(control(view(controlFrame(40, [0x14, 0xae])), { operation: 'paired-mouse-pid' }).productId, 0xae14);
+  // I06: the vendor's readPaired checks R[1] === 0x28 before trusting R[9..10]. A reply
+  // for another opcode that happens to carry a legal PID is not a paired-mouse answer.
+  assert.throws(() => control(view(controlFrame(21, [0x14, 0xae])), { operation: 'paired-mouse-pid' }), /paired-mouse reply command/);
   const status = control(view(controlFrame(21, [83, 1, 0, 1])), { operation: 'status' });
   assert.equal(status.batteryPercent, 83);
   assert.equal(status.charging, true);
@@ -294,6 +297,44 @@ test('Ninjutso runtime reads profile zero, actual enabled stages, variants and r
   }
 });
 
+// I06 (output/reviews/pro-tasks-20260912/ninjutso/CODE_COMPARISON.md 6.2): the vendor's
+// readPaired re-issues the 0x28 query once when the reply carries another opcode and once
+// when the PID is zero. Both retries are ported as-is; a second miss still fails the connect.
+test('Ninjutso receiver retries a paired-PID reply that answers another opcode, once',async()=>{
+  const clean=new NinjutsoDevice();const c=sessionFor(clean);try{await c.connect();}finally{await c.disconnect();}
+  const baseline=clean.sends.filter(q=>q.data[0]===40).length;
+  const d=new NinjutsoDevice();let first=true;
+  d.onRead=(raw,q)=>{if(q.data[0]===40&&first){first=false;return controlFrame(21,[0x11,0xae]);}return raw;};
+  const s=sessionFor(d);try{
+    await s.connect();
+    assert.equal(d.sends.filter(q=>q.data[0]===40).length,baseline+1,'exactly one retry');
+  }finally{await s.disconnect();}
+});
+test('Ninjutso receiver retries a zero paired PID once and fails on a second miss',async()=>{
+  const d=new NinjutsoDevice();let zeros=0;d.onRead=(raw,q)=>{if(q.data[0]===40&&zeros<1){zeros++;return controlFrame(40,[0,0]);}return raw;};
+  const clean=new NinjutsoDevice();const c=sessionFor(clean);try{await c.connect();}finally{await c.disconnect();}
+  const baseline=clean.sends.filter(q=>q.data[0]===40).length;
+  const s=sessionFor(d);try{await s.connect();assert.equal(d.sends.filter(q=>q.data[0]===40).length,baseline+1);}finally{await s.disconnect();}
+  const d2=new NinjutsoDevice();d2.onRead=(raw,q)=>q.data[0]===40?controlFrame(21,[0x11,0xae]):raw;
+  const s2=sessionFor(d2);await assert.rejects(s2.connect(),/paired-mouse reply command/);assert.equal(d2.sends.filter(q=>q.data[0]===40).length,2,'initial read plus one retry, then fail');await s2.disconnect();
+});
+// I05 in output/reviews/pro-tasks-20260912/ninjutso/CODE_COMPARISON.md: the LE16 word 0
+// decodes to 50 DPI and the encoder can write it, but the runtime declares min 100 and
+// refuses writes below it. The vendor UI's real floor is not in the reviewed sources, so
+// the two limits are kept deliberately different: a 50 the device reports is displayed,
+// and 100 stays the write floor until a vendor source says otherwise. This pins that.
+test('Ninjutso displays a 50 DPI stage the device reports but does not write below 100',async()=>{
+  const d=new NinjutsoDevice();const raw=configFrame();raw.set([0,0],21);raw[29]=0;d.raw=checksum(raw);const s=sessionFor(d);try{
+    const state=await s.connect();
+    assert.deepEqual(state.telemetry.dpiStages.map(row=>row.x),[50,800,1600,3200]);
+    assert.equal(state.dpi.current,50,'a reported 50 is a reading and is shown as read');
+    assert.equal(state.dpi.min,100,'the write floor is not lowered to the formula width');
+    assert.equal(state.writeMode,'experimental-device');
+    const before=d.sends.length;await assert.rejects(s.setDpi(50,{confirm:true}),/outside the supported range/);assert.equal(d.sends.length,before);
+    assert.equal((await s.setDpi(100,{confirm:true})).dpi.current,100);
+  }finally{await s.disconnect();}
+});
+
 test('Ninjutso short/long reports with and without report prefix honor DataView boundaries',async()=>{
   for(const size of [73,703])for(const noPrefix of [false,true]){
     const d=new NinjutsoDevice();d.collections=[channel(size)];d.raw=configFrame(size+1);d.noPrefix=noPrefix;const s=sessionFor(d);try{assert.equal((await s.connect()).dpi.current,1600);}finally{await s.disconnect();}
@@ -385,8 +426,13 @@ test('Ninjutso ignored SET and unrelated configuration drift fail readback witho
   }
 });
 
+// audits/ninjutso/AUDIT.json split this test's ten faults into the two classes the method
+// separates. The five below are identity or framing — a reply that is not the one we asked
+// for, or one whose integrity cannot be confirmed — plus the profile index, which is read
+// by the control-reply inspector this round does not touch. They still reject.
+// The four value faults moved to their own test below.
 test('Ninjutso rejects established malformed reply fields without publishing state',async()=>{
-  for(const fault of ['report','length','firmware-opcode','firmware-prefix','checksum','profile','stage','dpi','rate','battery']){
+  for(const fault of ['report','length','firmware-opcode','firmware-prefix','checksum','profile']){
     const d=new NinjutsoDevice();d.onRead=(raw,q)=>{
       if(fault==='report'){raw[0]=99;return raw;}if(fault==='length')return raw.subarray(2);
       if(q.data[0]===9){if(fault==='firmware-opcode')raw[1]=38;if(fault==='firmware-prefix')raw[12]=0;}
@@ -905,4 +951,44 @@ for(const fault of ['stale-data','stale-other-slot','ignored','unrelated','profi
 test('Ninjutso double macro reads reject contents changing within one snapshot',async()=>{
   const d=new NinjutsoDevice();d.macros.set(0,ninjaBytes());let passes=0;d.onRead=(raw,q)=>{if(q.data[0]===16&&q.data[5]===0&&q.data[3]===1&&++passes===2)raw[11]=21;return raw;};const s=sessionFor(d);
   try{await assert.rejects(s.connect(),/macros changed during/);assert.equal(writes(d).length,0);}finally{await s.disconnect();}
+});
+
+// Queue #10, audits/ninjutso/AUDIT.json: five value checks, all three questions 已证实.
+// The vendor's init() takes battery res[7], stages res[11], stage res[20] and rate res[24]
+// straight out of the reply and rejects none of them, and its DPI table is the constant
+// res.slice(12,20) — the stage count sizes nothing, so none of these can move a field.
+// Its three fallbacks are deliberately not copied: battery 0 -> 100, "any non-zero is
+// charging" with wired always true, and rate 0 for every non-8K device.
+test('a Ninjutso value this build cannot read costs the field, not the device',async()=>{
+  for(const [fault,mutate,feature,pattern] of [
+    ['stage',   raw=>{raw[20]=0;},                 'dpi',          /stage count 0/],
+    ['dpi',     raw=>{raw[21]=255;raw[22]=255;},   'dpi',          /outside this model/],
+    ['rate',    raw=>{raw[33]=4;},                 'polling-rate', /polling code 4/],
+    ['battery', raw=>{raw[16]=101;},               'power',        /byte 16 is 101/],
+  ]){
+    const d=new NinjutsoDevice();d.productId=0xae8c;
+    d.onRead=(raw,q)=>{if(q.id===4){mutate(raw);checksum(raw);}return raw;};
+    const s=sessionFor(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+    try{
+      const state=await s.connect();
+      assert.equal(severed,0,`${fault}: the device must survive`);
+      assert.equal(state.writeMode,'read-only',fault);
+      const issue=(state.featureIssues??[]).find(row=>row.feature===feature);
+      assert.ok(issue,`${fault}: the field is named`);assert.equal(issue.kind,'limitation');assert.match(issue.message,pattern);
+      if(feature==='dpi'){
+        assert.equal(state.dpi,undefined,`${fault}: a short table would renumber the stages`);
+        assert.equal(state.activeDpiStage,undefined,fault);
+        assert.equal(state.telemetry.dpiStages,undefined,fault);
+      }
+      if(feature==='polling-rate'){
+        assert.equal(state.pollingRate,undefined,'no rate is substituted for an unknown code');
+        assert.equal(state.telemetry.pollingRateHz,undefined,fault);
+      }
+      if(feature==='power')assert.equal(state.telemetry.batteryPercent,undefined,'0 -> 100 is a vendor fallback, not a reading');
+      const before=writes(d).length;
+      await assert.rejects(s.setDpi(1600,{confirm:true}),/read-only/,fault);
+      assert.equal(writes(d).length,before,`${fault}: a read-only device receives no write`);
+      assert.equal(severed,0,`${fault}: refusing a write must not disconnect`);
+    }finally{await s.disconnect();}
+  }
 });

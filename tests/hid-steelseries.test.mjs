@@ -55,8 +55,11 @@ test('consent gates all I/O; firmware and hardware GETs precede first state',asy
  await assert.rejects(s.setDpi(1600),/confirmation/);assert.equal(mutations(x).length,0);await s.disconnect();
 });
 test('unreviewed firmware, recovery silence, malformed replies and hidden DCPI fail closed',async()=>{
- for(const mode of ['firmware','silent','short','dcpi','unknown']){
-  const d=new Device();if(mode==='firmware')d.fw=37;if(mode==='silent')d.onSend=()=>false;if(mode==='short')d.onSend=()=>{d.emit(new Uint8Array(31));return false;};if(mode==='dcpi')d.dcpi[4]=0xaa;if(mode==='unknown')d.slots[0]=7;
+ // 'unknown' (an unreviewed DPI code) moved out of this list deliberately: it is a value,
+ // and the firmware's own 1B handler sends whatever is in RAM without checking it. It now
+ // costs the settings instead of the device - see the tolerant-read test below.
+ for(const mode of ['firmware','silent','short','dcpi']){
+  const d=new Device();if(mode==='firmware')d.fw=37;if(mode==='silent')d.onSend=()=>false;if(mode==='short')d.onSend=()=>{d.emit(new Uint8Array(31));return false;};if(mode==='dcpi')d.dcpi[4]=0xaa;
   const s=session(d);let states=0;s.addEventListener('statechange',()=>states++);await assert.rejects(s.connect());assert.equal(states,0);assert.equal(mutations(d).length,0);assert.equal(d.opened,false);
  }
 });
@@ -158,4 +161,61 @@ test('active-stage post-save mutation never publishes success and queued edits r
  const queued=new Device(),q=session(queued);try{
   await q.connect();const results=await Promise.allSettled([q.setDpi(1600,{confirm:true}),q.setActiveDpiStage(1,{confirm:true})]);assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/displayed/);assert.equal(queued.active,2);assert.deepEqual(mutations(queued).map(bytes=>bytes[0]),[0x0b,0x09]);
  }finally{await q.disconnect();}
+});
+
+test('a SteelSeries value this build cannot read costs the settings, not the device',async()=>{
+ // Evidence is the firmware itself. Its 1B handler at file offset 0x1230 reads seven bytes
+ // out of RAM, adds one to two of them and sends; it validates nothing. Its 0B setter at
+ // 0x1108 is where `cmp #5 / bls` lives, and even there the five DPI codes are stored raw.
+ const code=new Device();code.slots[0]=7; // an unreviewed DPI code in an enabled stage
+ {
+  const d=code;const s=session(d);const state=await s.connect();
+  assert.equal(state.writeMode,'read-only');
+  assert.equal(d.opened,true,'the device stays open');
+  assert.equal(state.dpi,undefined);
+  assert.equal(state.activeDpiStage,undefined);
+  assert.equal(state.telemetry.dpiStages,undefined);
+  assert.equal(state.dpiTable,undefined);
+  assert.ok(state.featureIssues.some(issue=>/DPI code 7/.test(issue.message)),JSON.stringify(state.featureIssues));
+  // The polling rate came from a different reply and is unaffected.
+  assert.equal(state.pollingRate.current,1000);
+  await assert.rejects(s.setDpi(1600,{confirm:true}),/read-only/);
+  await assert.rejects(s.setActiveDpiStage(1,{confirm:true}),/read-only/);
+  assert.equal(mutations(d).length,0);
+  await s.disconnect();
+ }
+
+ const count=new Device();count.count=6;count.active=6; // above the 5 the firmware's setter allows
+ {
+  const s=session(count);const state=await s.connect();
+  assert.equal(state.writeMode,'read-only');
+  assert.equal(state.dpi,undefined);
+  assert.ok(state.featureIssues.some(issue=>/stage count 6/.test(issue.message)));
+  assert.equal(mutations(count).length,0);
+  await s.disconnect();
+ }
+
+ const poll=new Device();poll.poll=5; // the firmware names 1, 2, 4 and 8 only
+ {
+  const s=session(poll);const state=await s.connect();
+  assert.equal(state.writeMode,'read-only');
+  assert.equal(state.pollingRate,undefined);
+  assert.equal(state.telemetry.pollingRateHz,undefined);
+  assert.ok(state.featureIssues.some(issue=>/polling code 5/.test(issue.message)));
+  // The DPI table came from a different reply and is unaffected.
+  assert.equal(state.dpi.current,800);
+  await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only/);
+  assert.equal(mutations(poll).length,0);
+  await s.disconnect();
+ }
+});
+test('SteelSeries framing, echo and padding stay fatal',()=>{
+ const table=new Uint8Array(32);table.set([0x1b,0,3,2,8,18,36,0,0]);
+ for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.readSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
+ assert.throws(()=>c.readSteelSeriesTable(table.slice(0,31)),/Invalid SteelSeries DPI table reply\./);
+ const polling=new Uint8Array(32);polling[0]=1;polling[5]=1;
+ assert.throws(()=>c.readSteelSeriesPolling(polling),/Invalid SteelSeries polling reply\./);
+ // The strict decoders keep their exact messages so existing callers are unaffected.
+ for(const change of [t=>t[2]=0,t=>t[3]=4]){const x=table.slice();change(x);assert.throws(()=>c.decodeSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
+ const bad=table.slice();bad[4]=7;assert.throws(()=>c.decodeSteelSeriesTable(bad),/Unknown SteelSeries DPI encoding\./);
 });

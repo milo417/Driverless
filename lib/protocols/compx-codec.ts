@@ -71,41 +71,129 @@ export function decodeCompxReply(view:DataView, query:CompxQuery):CompxReply {
   return {status, payload:data.slice(6, 6 + data[3])};
 }
 
+/**
+ * Every tolerant reader below follows one rule, established per sub-condition in the
+ * 05-other-required compx-value-audit stage: framing and identity stay fatal, and only
+ * a value that controls nothing else may degrade. Two sub-conditions that look like
+ * plain values are NOT degradable and are deliberately left strict:
+ * C80-count-lower and C80-count-upper, because payload[1] also derives the reply span
+ * (2 + N*4) and bounds the loop. Degrading them would reinterpret the byte boundary.
+ */
+export interface CompxProfileReading {profile:number|null; raw:number; issue?:string}
+/** C75-length stays fatal (framing). C75-profile-zero degrades: zero is also the vendor
+ *  getter's failure default, so it is reported unknown rather than guessed as 1. */
+export function readCompxProfile(payload:Uint8Array, dialect:CompxDialect = 'lamzu'):CompxProfileReading {
+  if (payload.length !== 1) throw new Error('Invalid active CompX profile.');
+  if (dialect !== 'koone-r11' && payload[0] === 0) return {profile:null, raw:payload[0],
+    issue:'active profile reported 0, which is also the vendor getter\'s failure default; it is not assumed to mean profile 1'};
+  return {profile:payload[0], raw:payload[0]};
+}
 export function decodeCompxProfile(payload:Uint8Array, dialect:CompxDialect = 'lamzu'):number {
-  if (payload.length !== 1 || (dialect !== 'koone-r11' && payload[0] === 0)) throw new Error('Invalid active CompX profile.');
-  return payload[0];
+  const reading = readCompxProfile(payload, dialect);
+  if (reading.profile === null) throw new Error('Invalid active CompX profile.');
+  return reading.profile;
 }
 
-export function decodeCompxDpiStages(payload:Uint8Array, profile:number, dialect:CompxDialect='lamzu'):CompxDpiStage[] {
+export interface CompxDpiStagesReading {
+  stages:(CompxDpiStage|null)[];
+  /** The reply verbatim. A nulled stage hides its own bytes, so read-stability has to
+   *  compare this rather than the decoded stages (Pro review PR20-04). */
+  raw:number[];
+  issues:string[];
+}
+/**
+ * The whole C80 group stays fatal: minimum length and the declared-span consistency are
+ * framing, the profile echo is identity, and the count bounds control the byte span.
+ * Only C85, a zero axis inside an otherwise complete record, degrades. A zero stage
+ * keeps its position: it is never dropped, never rewritten to 1, never treated as a
+ * disabled stage, and a zero Y never mirrors X.
+ */
+export function readCompxDpiStages(payload:Uint8Array, profile:number, dialect:CompxDialect='lamzu'):CompxDpiStagesReading {
   if (payload.length < 6 || payload[0] !== profile || payload[1] < 1 || payload[1] > (dialect==='gwolves'?7:6) || payload.length !== 2 + payload[1] * 4) throw new Error('Invalid CompX DPI stage list or profile.');
   const values = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-  return Array.from({length:payload[1]}, (_, index) => {
+  const issues:string[] = [];
+  const stages = Array.from({length:payload[1]}, (_, index):CompxDpiStage|null => {
     const x = values.getUint16(2 + index * 4);
     const y = values.getUint16(4 + index * 4);
-    if (!x || !y) throw new Error('CompX returned a zero DPI value.');
+    if (!x || !y) {issues.push(`DPI stage ${index + 1} of ${payload[1]} reported ${!x?'X':''}${!x&&!y?' and ':''}${!y?'Y':''} as zero; the raw value is preserved and the stage is not assumed disabled`); return null;}
     return {x, y};
   });
+  return {stages, raw:[...payload], issues};
+}
+export function decodeCompxDpiStages(payload:Uint8Array, profile:number, dialect:CompxDialect='lamzu'):CompxDpiStage[] {
+  const reading = readCompxDpiStages(payload, profile, dialect);
+  if (reading.issues.length) throw new Error('CompX returned a zero DPI value.');
+  return reading.stages as CompxDpiStage[];
 }
 
-export function decodeCompxActiveStage(payload:Uint8Array, profile:number, count:number, dialect:CompxDialect = 'lamzu'):number {
+export interface CompxActiveStageReading {stage:number|null; raw:number; issue?:string}
+/**
+ * C92-length is framing and C92-profile-echo is identity: both stay fatal, because a
+ * reply belonging to another profile is not made safe by having stable offsets. Only
+ * the stage number degrades. Callers must never use a null stage as an index: the audit
+ * is explicit that `active-1` array access and write-target selection stop here.
+ */
+export function readCompxActiveStage(payload:Uint8Array, profile:number, count:number, dialect:CompxDialect = 'lamzu'):CompxActiveStageReading {
+  if (payload.length !== 2 || payload[0] !== profile) throw new Error('Invalid active CompX DPI stage.');
   const stage = payload[1] + (dialect === 'koone-r11' ? 1 : 0);
-  if (payload.length !== 2 || payload[0] !== profile || stage < 1 || stage > count) throw new Error('Invalid active CompX DPI stage.');
-  return stage;
+  if (stage < 1 || stage > count) return {stage:null, raw:payload[1],
+    issue:`active stage ${stage} is outside the ${count} stages this profile reported; the raw byte is preserved and is not used as an index`};
+  return {stage, raw:payload[1]};
+}
+export function decodeCompxActiveStage(payload:Uint8Array, profile:number, count:number, dialect:CompxDialect = 'lamzu'):number {
+  const reading = readCompxActiveStage(payload, profile, count, dialect);
+  if (reading.stage === null) throw new Error('Invalid active CompX DPI stage.');
+  return reading.stage;
 }
 
-export function decodeCompxPolling(payload:Uint8Array, profile:number):number;
-export function decodeCompxPolling(payload:Uint8Array, profile:number, dialect:'gwolves'):number|undefined;
-export function decodeCompxPolling(payload:Uint8Array, profile:number, dialect?:'gwolves'):number|undefined {
+export interface CompxPollingReading {rate:number|undefined; raw:number; issue?:string}
+/**
+ * Length and the profile echo stay fatal. The rate code degrades: the layout switch that
+ * moves this field lives in the parsed model/protocol configuration, not in this byte,
+ * so an unrecognised code cannot relocate anything. The raw code is kept, and it is
+ * never defaulted to the first option nor offered as a writable value.
+ */
+export function readCompxPolling(payload:Uint8Array, profile:number):CompxPollingReading {
   if (payload.length !== 2 || payload[0] !== profile) throw new Error('CompX polling profile mismatch.');
   const rates:Record<number, number> = {8:125, 4:250, 2:500, 1:1000, 16:1000, 32:2000, 64:4000, 128:8000};
   const rate = rates[payload[1]];
-  if (!rate && dialect!=='gwolves') throw new Error('Unknown CompX polling rate.');
-  return rate;
+  return rate ? {rate, raw:payload[1]} : {rate:undefined, raw:payload[1],
+    issue:`polling code ${payload[1]} is not in the reviewed table; the raw code is preserved and no rate is assumed`};
+}
+export function decodeCompxPolling(payload:Uint8Array, profile:number):number;
+export function decodeCompxPolling(payload:Uint8Array, profile:number, dialect:'gwolves'):number|undefined;
+export function decodeCompxPolling(payload:Uint8Array, profile:number, dialect?:'gwolves'):number|undefined {
+  const reading = readCompxPolling(payload, profile);
+  // The gwolves overload returns undefined rather than throwing: that dialect reports
+  // codes outside the reviewed table in normal operation, and the session withholds the
+  // rate control instead of losing the device. See the PR20-03 note in compx-session.ts.
+  if (reading.rate === undefined && dialect!=='gwolves') throw new Error('Unknown CompX polling rate.');
+  return reading.rate;
 }
 
+export interface CompxBatteryReading {
+  percent:number|null; charging:boolean|null; percentRaw:number; chargeRaw:number; issues:string[];
+}
+/**
+ * Length stays fatal: a shape mismatch must not be papered over with a [0,0] default
+ * presented as a real battery reading. Both field values degrade independently, and an
+ * unreadable percentage never removes the DPI or polling data read alongside it.
+ * A charge byte above 1 leaves the boolean unestablished rather than asserting "not
+ * charging", because only 1 has an established meaning.
+ */
+export function readCompxBattery(payload:Uint8Array):CompxBatteryReading {
+  if (payload.length !== 2) throw new Error('Invalid CompX battery response.');
+  const issues:string[] = [];
+  const charging = payload[0] > 1 ? null : payload[0] === 1;
+  if (charging === null) issues.push(`charging flag ${payload[0]} is outside the established 0/1 meaning; the raw byte is preserved and no charge state is asserted`);
+  const percent = payload[1] > 100 ? null : payload[1];
+  if (percent === null) issues.push(`battery percentage ${payload[1]} is above 100; the raw byte is preserved and no percentage is shown`);
+  return {percent, charging, percentRaw:payload[1], chargeRaw:payload[0], issues};
+}
 export function decodeCompxBattery(payload:Uint8Array):{percent:number; charging:boolean} {
-  if (payload.length !== 2 || payload[0] > 1 || payload[1] > 100) throw new Error('Invalid CompX battery response.');
-  return {percent:payload[1], charging:payload[0] === 1};
+  const reading = readCompxBattery(payload);
+  if (reading.issues.length) throw new Error('Invalid CompX battery response.');
+  return {percent:reading.percent!, charging:reading.charging!};
 }
 
 export function decodeCompxFirmware(payload:Uint8Array, dialect:CompxDialect = 'lamzu'):string {

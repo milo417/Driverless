@@ -433,3 +433,72 @@ test('Scyrox seventy-record macro still verifies the final slot byte',async()=>{
   const device=new ScyroxFixture();seedScyroxMacros(device);const raw=new Uint8Array(352);raw[0]=70;for(let i=0;i<70;i++)raw.set([129,4,0,0,1],1+i*5);raw[351]=(85-raw.slice(0,351).reduce((sum,byte)=>sum+byte,0))&255;device.memory.set(raw,1951);device.memory[2303]=0xa6;const session=sessionFor(device);let changed=false;
   try{await session.connect();device.afterWrite=q=>{const at=q[2]*256+q[3];if(!changed&&at>=1920&&at<2304){changed=true;device.memory[2303]^=1;}};const events=Array.from({length:70},()=>[{type:'key',usage:6,pressed:true},{type:'delay',milliseconds:1}]).flat();await assert.rejects(session.setMacro(4,events,consent),/slot/i);assert.equal(changed,true);assert.equal(device.writes().some(q=>q[2]*256+q[3]===108&&q[5]===6),false);}finally{await session.disconnect();}
 });
+
+test('a Scyrox value this build cannot read costs the settings, not the device', async () => {
+  // The vendor reads eight DPI records at constant offsets whatever the count says (d5()),
+  // computes any DPI from any mode bits without a bound (S0()), and clamps an out-of-range
+  // rate instead of rejecting it (V2()). None of the four conditions below is the device's.
+  const unknownRate = new ScyroxFixture(); unknownRate.memory.set([3, 82], 0);
+  {
+    const session = sessionFor(unknownRate); const state = await session.connect();
+    assert.equal(state.writeMode, 'read-only');
+    assert.equal(state.pollingRate, undefined);
+    assert.equal(state.telemetry.pollingRateHz, undefined);
+    assert.ok(state.featureIssues.some(issue => /polling-rate/.test(issue.message)), JSON.stringify(state.featureIssues));
+    // The DPI stages arrived in the same read and are unaffected.
+    assert.equal(state.dpi.current, 800); // the fixture stores active stage 2
+    assert.equal(state.telemetry.dpiStages.length, 3);
+    // The withheld control refuses before the queue; the stage edit reaches the read-only
+    // gate inside the queue, after its fresh read. Either way no byte of storage changes.
+    const stored = unknownRate.memory.slice();
+    await assert.rejects(session.setPollingRate(1000, consent), /outside the displayed/);
+    await assert.rejects(session.setDpiStage(1, 800, consent), /read-only/);
+    assert.deepEqual(unknownRate.memory, stored);
+  }
+
+  const badCount = new ScyroxFixture(); badCount.memory.set([9, 76], 2);
+  {
+    const session = sessionFor(badCount); const state = await session.connect();
+    assert.equal(state.writeMode, 'read-only');
+    // Withheld whole: a three-row table under a count of 9 would read as if stage 9's
+    // value belonged to stage 3.
+    assert.equal(state.dpi, undefined);
+    assert.equal(state.activeDpiStage, undefined);
+    assert.equal(state.telemetry.dpiStages, undefined);
+    assert.ok(state.featureIssues.some(issue => /stage count 9/.test(issue.message)));
+    assert.equal(state.pollingRate.current, 1000);
+    const stored = badCount.memory.slice();
+    await assert.rejects(session.setActiveDpiStage(1, consent), /outside the displayed/);
+    await assert.rejects(session.setMotionSync(true, consent), /read-only/);
+    assert.deepEqual(badCount.memory, stored);
+  }
+
+  // Stage 2's record is [15, 19, 0, 51] at address 16; set its mode bit and re-sum.
+  const modeBit = new ScyroxFixture(); modeBit.memory.set([15, 19, 2, (0x55 - 15 - 19 - 2) & 255], 16);
+  {
+    const session = sessionFor(modeBit); const state = await session.connect();
+    assert.equal(state.writeMode, 'read-only');
+    assert.equal(state.dpi, undefined);
+    assert.ok(state.featureIssues.some(issue => /stage 2/.test(issue.message) && /mode bit/.test(issue.message)), JSON.stringify(state.featureIssues));
+  }
+
+  // Transport index 0 reports a 1000 Hz receiver; store the 8000 Hz code against it.
+  const overRate = new ScyroxFixture(); overRate.transport = 0; overRate.memory.set([64, 21], 0);
+  {
+    const session = sessionFor(overRate); const state = await session.connect();
+    assert.equal(state.writeMode, 'read-only');
+    assert.equal(state.pollingRate, undefined);
+    // The vendor would clamp to 1000 here. That number is never published as the reading.
+    assert.equal(state.telemetry.pollingRateHz, undefined);
+    assert.ok(state.featureIssues.some(issue => /8000 Hz is above the 1000 Hz/.test(issue.message)), JSON.stringify(state.featureIssues));
+  }
+});
+test('Scyrox lengths and checksums stay fatal', async () => {
+  const model = candidates.SCYROX_CANDIDATES.find(row => row.sensor === '3950') ?? {sensor: '3950', maxDpi: 26000};
+  // A record whose checksum does not hold is not a reading at all.
+  assert.throws(() => codec.readScyroxDpi(Uint8Array.of(7, 7, 0, 70), model), /Invalid Scyrox DPI record checksum\./);
+  assert.throws(() => codec.readScyroxDpi(Uint8Array.of(7, 7, 0), model), /Invalid Scyrox DPI record checksum\./);
+  assert.throws(() => codec.readScyroxSnapshot(new Uint8Array(255), new Uint8Array(), null, model), /Invalid Scyrox configuration length\./);
+  // The strict decoder keeps its exact messages so existing callers are unaffected.
+  assert.throws(() => codec.decodeScyroxDpi(Uint8Array.of(7, 7, 2, (0x55 - 16) & 255), model), /Unsupported Scyrox DPI sensor mode\./);
+});

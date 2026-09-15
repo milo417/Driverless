@@ -8,6 +8,8 @@ export interface RazerCurrentDpiReply {
   /** Present only for a successful GET. A SET acknowledgement is not a readback. */
   x?:number;
   y?:number;
+  /** Fields read but not decoded. A non-empty list means x and y are absent on purpose. */
+  issues?:string[];
 }
 
 function request(transaction:number, storage:number, command:0x85|0x05):Uint8Array<ArrayBuffer> {
@@ -58,6 +60,20 @@ export function decodeRazerCurrentDpiReply(view:DataView, queryFrame:Uint8Array,
   const x=(payload[1]<<8)|payload[2];
   const y=(payload[3]<<8)|payload[4];
   // Firmware may answer with either store byte, including 0 for a request using 1.
-  if (payload[0]>1 || x<1 || y<1 || x>dpiMax || y>dpiMax) throw new Error('Invalid Razer current DPI reply.');
+  //
+  // The razer-read-boundaries-v5 audit graded these three conditions separately.
+  // The vendor's Protocol25 decoder reads classId and the three BE16 quantities
+  // unconditionally: no value here selects an offset, so none of them can make a later
+  // field be read from the wrong place. All three therefore report the field as unread
+  // rather than discarding the reply, and none of them authorises a write:
+  //   CURRENT-SELECTOR  an unbound storage selector is isolated, never assumed current
+  //   CURRENT-ZERO      zero has no established device meaning, so it is not a value
+  //   CURRENT-CEILING   the read ceiling is this build's static model bound, which the
+  //                     audit says must not be conflated with the endpoint write range
+  const issues:string[] = [];
+  if (payload[0]>1) issues.push(`storage selector ${payload[0]} is outside the bound 0/1 range; it is not assumed to be the current store`);
+  if (x<1 || y<1) issues.push(`current DPI reported ${x},${y}; zero has no established device meaning and is not shown as a setting`);
+  else if (x>dpiMax || y>dpiMax) issues.push(`current DPI ${x},${y} exceeds this build's ${dpiMax} ceiling for the model; no higher ceiling is inferred from it`);
+  if (issues.length) return {status:'ready',payload,issues};
   return {status:'ready',payload,x,y};
 }

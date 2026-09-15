@@ -78,11 +78,41 @@ export function decodePulsarVReply(view: DataView, query: PulsarVQuery): PulsarV
   }
   return { status: 'data', payload: frame.slice(4, 4 + expectedLength), responseCode: frame[2] };
 }
+/**
+ * A value in an already-framed Pulsar vMouse reply that this build cannot interpret.
+ *
+ * Every reader below keeps its length check and its command echo fatal, and degrades only
+ * the value. The vendor bundle (pulsar-vmouse.js, SHA256 a27c8ce5976e7a4e…) validates
+ * exactly the same two things and nothing else: each of its read* helpers tests
+ * `!e || e.length < N || 165 !== e[0] || <cmd> !== e[1]` and then returns the payload
+ * bytes raw. Its bounds live on the write side, in the same class:
+ * `writeDpiSelection` clamps with `Math.max(1, Math.min(6, …))`, `writeDpiValue` tests
+ * `t >= 50 && t <= …`. Evidence: audits/pulsar-vmouse/AUDIT.json.
+ */
+export interface PulsarVReadIssue {
+  field: 'boolean' | 'profile' | 'dpi-selection' | 'dpi-binding' | 'dpi-stage' | 'polling-rate' | 'battery';
+  /** One-based stage number when the issue belongs to a single stage. */
+  stage?: number;
+  /** The payload as received. Never replaced by a default or by a vendor clamp. */
+  raw: number[];
+  reason: string;
+}
+/**
+ * The vendor's readDpiXyBinding is the template: `const t = e[4]; return {isBound: 1 === t,
+ * xyIndependent: 0 === t}`. It names three states, not two - anything that is neither 1 nor
+ * 0 is neither bound nor independent - and it never rejects. So an out-of-range byte is
+ * reported as unread here rather than silently read as false.
+ */
+export function readPulsarVBoolean(payload: Uint8Array, what = 'flag'): {value: boolean | null; issue?: PulsarVReadIssue} {
+  if (payload.length !== 1) throw new Error('Invalid Pulsar boolean response length.');
+  if (payload[0] > 1) return {value: null, issue: {field: 'boolean', raw: [...payload],
+    reason: `${what} byte ${payload[0]} is neither of the two states this build has evidence for; the raw byte is preserved and the flag is not assumed false`}};
+  return {value: payload[0] === 1};
+}
 export function decodePulsarVBoolean(payload: Uint8Array): boolean {
-  if (payload.length !== 1 || payload[0] > 1) {
-    throw new Error('Invalid Pulsar boolean response.');
-  }
-  return payload[0] === 1;
+  const reading = readPulsarVBoolean(payload);
+  if (reading.value === null) throw new Error('Invalid Pulsar boolean response.');
+  return reading.value;
 }
 export function decodePulsarVPid(payload: Uint8Array): number {
   if (payload.length !== 2) {
@@ -90,40 +120,103 @@ export function decodePulsarVPid(payload: Uint8Array): number {
   }
   return payload[0] | (payload[1] << 8);
 }
+/**
+ * The vendor's readCurrentProfile returns `e[4]` raw with no bound, and its UI then does
+ * `t >= 1 && t <= 4 && (e = t)` - it keeps its own previous value when the byte is outside
+ * that range. That substitution is not copied: reporting a profile the device may not be on
+ * is worse than reporting none.
+ */
+export function readPulsarVProfile(payload: Uint8Array): {value: number | null; issue?: PulsarVReadIssue} {
+  if (payload.length !== 1) throw new Error('Invalid Pulsar profile response length.');
+  if (payload[0] < 1 || payload[0] > 4) return {value: null, issue: {field: 'profile', raw: [...payload],
+    reason: `profile ${payload[0]} is outside the four this build has evidence for; the raw byte is preserved and no profile is assumed`}};
+  return {value: payload[0]};
+}
 export function decodePulsarVProfile(payload: Uint8Array): number {
-  if (payload.length !== 1 || payload[0] < 1 || payload[0] > 4) {
-    throw new Error('Invalid Pulsar profile.');
-  }
-  return payload[0];
+  const reading = readPulsarVProfile(payload);
+  if (reading.value === null) throw new Error('Invalid Pulsar profile.');
+  return reading.value;
+}
+/**
+ * The vendor's readDpiSelection returns `{totalDpiNumber: e[4], activeDpiIndex: e[5]}` with
+ * no bound on either. The 1-6 range exists on its write side only, as the clamp
+ * `Math.max(1, Math.min(6, Number(e) || 6))` in writeDpiSelection. So this is an editor
+ * rule, and applying it to a reading is this build's own choice.
+ */
+export function readPulsarVSelection(payload: Uint8Array): {value: {count: number; active: number} | null; issue?: PulsarVReadIssue} {
+  if (payload.length !== 2) throw new Error('Invalid Pulsar DPI selection response length.');
+  if (payload[0] < 1 || payload[0] > 6 || payload[1] < 1 || payload[1] > payload[0]) return {value: null, issue: {field: 'dpi-selection', raw: [...payload],
+    reason: `stage count ${payload[0]} with active stage ${payload[1]} is outside the 1-6 the vendor's editor offers; the raw bytes are preserved and no stage table is published`}};
+  return {value: {count: payload[0], active: payload[1]}};
 }
 export function decodePulsarVSelection(payload: Uint8Array): {
   count: number;
   active: number;
 } {
-  if (payload.length !== 2 || payload[0] < 1 || payload[0] > 6 || payload[1] < 1 || payload[1] > payload[0]) {
-    throw new Error('Invalid Pulsar DPI selection.');
-  }
-  return { count: payload[0], active: payload[1] };
+  const reading = readPulsarVSelection(payload);
+  if (reading.value === null) throw new Error('Invalid Pulsar DPI selection.');
+  return reading.value;
 }
-export function decodePulsarVDpi(payload: Uint8Array, stage: number): PulsarVDpiStage {
-  if (payload.length !== 6 || payload[0] !== stage || payload[1] > 1) {
-    throw new Error('Pulsar DPI stage echo or binding mismatch.'); // value: the binding flag is a value, mixed here with the stage echo
+/**
+ * Length and the stage echo stay fatal: `payload[0] !== stage` says this is a different
+ * stage's answer, which is identity. The binding flag and the two axes degrade.
+ *
+ * The vendor's readDpiValue is `const n = 1 === t[5], i = t[6] | t[7] << 8, s = t[8] | t[9] << 8;
+ * return {dpiIndex: t[4], isBound: n, xDpi: i, yDpi: s}` - no bound on any of the three, and
+ * the binding flag is a comparison against 1 rather than a rejection. The 50-42000 range is
+ * in writeDpiValue only.
+ */
+export function readPulsarVDpi(payload: Uint8Array, stage: number): {value: PulsarVDpiStage | null; issue?: PulsarVReadIssue} {
+  if (payload.length !== 6 || payload[0] !== stage) {
+    throw new Error('Pulsar DPI stage echo or binding mismatch.');
   }
   const x = payload[2] | (payload[3] << 8);
   const y = payload[4] | (payload[5] << 8);
+  if (payload[1] > 1) return {value: null, issue: {field: 'dpi-binding', stage, raw: [...payload],
+    reason: `stage ${stage} reports binding flag ${payload[1]}, which is neither bound nor independent here; the raw record is preserved and no axis link is assumed`}};
   // The official getter returns the binding flag and both values independently.
   // A bound stage can need its Y value aligned by an explicit DPI edit.
   if (x < 50 || x > 42000 || y < 50 || y > 42000) {
-    throw new Error('Invalid Pulsar DPI values.');
+    return {value: null, issue: {field: 'dpi-stage', stage, raw: [...payload],
+      reason: `stage ${stage} reports ${x}/${y} DPI, outside the 50-42000 the vendor's editor writes; the raw record is preserved and the stage is not rewritten`}};
   }
-  return { x, y, bound: payload[1] === 1 };
+  return {value: { x, y, bound: payload[1] === 1 }};
+}
+/** Strict contract for every write path, expressed on the tolerant reader. Messages unchanged. */
+export function decodePulsarVDpi(payload: Uint8Array, stage: number): PulsarVDpiStage {
+  const reading = readPulsarVDpi(payload, stage);
+  if (reading.issue?.field === 'dpi-binding') throw new Error('Pulsar DPI stage echo or binding mismatch.'); // value: the binding flag is a value, split out of the stage echo in readPulsarVDpi
+  if (reading.value === null) throw new Error('Invalid Pulsar DPI values.'); // value: the 50-42000 range is the vendor's writeDpiValue rule, not a read rule
+  return reading.value;
+}
+/**
+ * The vendor's readReportRate ends `const t = e[4], n = qo[t]; return void 0 === n ? null :
+ * {rateVal: t, hz: n}` - an unlisted code is null, not an error. Degrading here matches what
+ * the vendor already does with it.
+ */
+export function readPulsarVPolling(payload: Uint8Array): {value: number | null; issue?: PulsarVReadIssue} {
+  const rates = [125, 500, 1000, 2000, 4000, 8000];
+  if (payload.length !== 1) throw new Error('Invalid Pulsar polling-rate response length.');
+  if (payload[0] >= rates.length) return {value: null, issue: {field: 'polling-rate', raw: [...payload],
+    reason: `polling code ${payload[0]} is not in the reviewed table; the raw code is preserved and no rate is assumed`}};
+  return {value: rates[payload[0]]};
 }
 export function decodePulsarVPolling(payload: Uint8Array): number {
-  const rates = [125, 500, 1000, 2000, 4000, 8000];
-  if (payload.length !== 1 || payload[0] >= rates.length) {
-    throw new Error('Unknown Pulsar polling rate.');
-  }
-  return rates[payload[0]];
+  const reading = readPulsarVPolling(payload);
+  if (reading.value === null) throw new Error('Unknown Pulsar polling rate.');
+  return reading.value;
+}
+/**
+ * 255 is the vendor's own "not ready" sentinel (`255 === t ? {isReady: !1, levelPercent: 0}`)
+ * and keeps meaning that. Any other out-of-range code degrades instead of costing the read.
+ * The vendor clamps it - `Math.min(100, Math.max(0, 5 * t))` - and that is not copied: a
+ * stored 40 would clamp to 100%, which is a number the device never reported.
+ */
+export function readPulsarVBattery(payload: Uint8Array): {value: number | null; issue?: PulsarVReadIssue} {
+  if (payload.length !== 1) throw new Error('Invalid Pulsar battery response length.');
+  if (payload[0] > 20 && payload[0] !== 255) return {value: null, issue: {field: 'battery', raw: [...payload],
+    reason: `battery code ${payload[0]} is above the 20 steps this build has evidence for; the raw code is preserved and no percentage is assumed`}};
+  return {value: payload[0] === 255 ? null : payload[0] * 5};
 }
 export function decodePulsarVBattery(payload: Uint8Array): number | null {
   if (payload.length !== 1 || (payload[0] > 20 && payload[0] !== 255)) {

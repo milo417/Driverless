@@ -2,7 +2,7 @@ import type { HidApi, HidDevice } from '../hid';
 import { createHidCloser } from './hid-close';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { getZaunkoenigCandidate, getZaunkoenigTransport, ZAUNKOENIG_SOURCE, type ZaunkoenigCandidate } from './zaunkoenig-candidates';
-import { decodeZaunkoenigConfig, decodeZaunkoenigVersion, encodeZaunkoenigConfig, patchZaunkoenigConfig, zaunkoenigPollingOptions, type ZaunkoenigChange, type ZaunkoenigConfig } from './zaunkoenig-codec';
+import { readZaunkoenigConfig, decodeZaunkoenigVersion, encodeZaunkoenigConfig, patchZaunkoenigConfig, zaunkoenigPollingOptions, type ZaunkoenigChange, type ZaunkoenigConfig } from './zaunkoenig-codec';
 
 interface FeatureDevice extends HidDevice {
   opened:boolean;
@@ -90,19 +90,26 @@ class Session extends EventTarget implements MouseSession {
   private async snapshot():Promise<Snapshot> {
     this.connected();
     const version=decodeZaunkoenigVersion(await this.io(()=>this.device.receiveFeatureReport(2)));
-    const first=decodeZaunkoenigConfig(await this.io(()=>this.device.receiveFeatureReport(3)),this.candidate);
-    const config=decodeZaunkoenigConfig(await this.io(()=>this.device.receiveFeatureReport(3)),this.candidate);
+    const first=readZaunkoenigConfig(await this.io(()=>this.device.receiveFeatureReport(3)),this.candidate);
+    const config=readZaunkoenigConfig(await this.io(()=>this.device.receiveFeatureReport(3)),this.candidate);
     if (first.word!==config.word) throw new Error('Zaunkoenig configuration changed during the read. Refresh before editing.');
     return {version,config};
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState {
     this.connected();const {config}=snapshot;
     const state:DeviceRuntimeState={adapterId:'zaunkoenig-m2k-m3k-config',model:this.candidate.model,
-      protocolVersion:snapshot.version,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',
-      dpi:{current:config.dpi,min:this.candidate.dpiStep,max:this.candidate.dpiMax,step:this.candidate.dpiStep,axes:'xy'},
+      protocolVersion:snapshot.version,connection:'wired',hardwareVerified:false,
+      // One word carries every setting, and every write re-emits the whole word, so one
+      // undecoded field stops all of them.
+      writeMode:config.issues.length ? 'read-only' : 'experimental-device',
+      ...(config.issues.some(issue=>issue.field==='dpi') ? {} : {dpi:{current:config.dpi,min:this.candidate.dpiStep,max:this.candidate.dpiMax,step:this.candidate.dpiStep,axes:'xy'}}),
       pollingRate:{current:config.pollingRate,options:zaunkoenigPollingOptions(config)},
-      liftOffDistance:{current:config.liftOffDistance,options:Object.values(this.candidate.lod)},
+      ...(config.liftOffDistance===undefined ? {} : {liftOffDistance:{current:config.liftOffDistance,options:Object.values(this.candidate.lod)}}),
       angleSnapping:{current:config.angleSnapping},
+      ...(config.issues.length ? {featureIssues:config.issues.map(issue=>({
+        feature:issue.field==='dpi' ? 'dpi' as const : 'sensor' as const, kind:'limitation' as const,
+        label:issue.field==='dpi' ? {zh:'DPI 暂不可读',en:'DPI unreadable'} : {zh:'抬升高度暂不可读',en:'Lift-off distance unreadable'},
+        message:`Zaunkoenig ${issue.field} in word 0x${issue.word.toString(16).padStart(4,'0')}: ${issue.reason}`}))} : {}),
       settingGroups:[{id:'buttons',section:'buttons',label:{zh:'鼠标按键',en:'Mouse buttons'},fields:[{
         key:'swapButtons',label:{zh:'交换左右键',en:'Swap left and right buttons'},kind:'boolean',current:config.swapButtons?1:0,
       }]},{id:'usb-speed',section:'performance',label:{zh:'USB 速度配置',en:'USB speed configuration'},
@@ -110,7 +117,7 @@ class Session extends EventTarget implements MouseSession {
         fields:[{key:'mode',label:{zh:'USB 模式',en:'USB mode'},kind:'number',current:Number(config.highSpeedUsb),options:[0,1],optionLabels:{
           0:{zh:'全速（1000 Hz）',en:'Full speed (1000 Hz)'},1:{zh:'高速',en:'High speed'},
         }}]}],
-      telemetry:{firmware:snapshot.version,dpiX:config.dpi,dpiY:config.dpi,pollingRateHz:config.pollingRate}};
+      telemetry:{firmware:snapshot.version,...(config.issues.some(issue=>issue.field==='dpi') ? {} : {dpiX:config.dpi,dpiY:config.dpi}),pollingRateHz:config.pollingRate}};
     this.displayed=structuredClone(snapshot);
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
@@ -126,12 +133,15 @@ class Session extends EventTarget implements MouseSession {
   private change(change:ZaunkoenigChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if (consent?.confirm!==true) return Promise.reject(new Error('Explicit confirmation is required for Zaunkoenig writes.'));
     if (!this.displayed) return Promise.reject(this.failure??new Error('Read Zaunkoenig settings before editing.'));
+    if (this.displayed.config.issues.length) return Promise.reject(new Error(`Zaunkoenig is read-only because a value could not be decoded: ${this.displayed.config.issues.map(issue=>issue.reason).join('; ')}`));
     const shown=structuredClone(this.displayed);
     const requested={...change};
     try {patchZaunkoenigConfig(shown.config,this.candidate,requested);} catch(error){return Promise.reject(error);}
     return this.enqueue(async()=>{
       if (!this.displayed||!sameSnapshot(shown,this.displayed)) throw new StaleZaunkoenigSettings('Zaunkoenig settings changed since this edit was requested. Refresh before editing.');
       const before=await this.snapshot();
+      // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
+      if (before.config.issues.length) throw new Error(`Zaunkoenig is read-only because a value could not be decoded: ${before.config.issues.map(issue=>issue.reason).join('; ')}`);
       if (!sameSnapshot(shown,before)) throw new StaleZaunkoenigSettings('Zaunkoenig settings changed since they were displayed. Refresh before editing.');
       const config=patchZaunkoenigConfig(before.config,this.candidate,requested);
       if (config.word===before.config.word) return this.publish(before);

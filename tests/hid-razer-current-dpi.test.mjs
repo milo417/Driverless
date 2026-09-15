@@ -52,6 +52,31 @@ test('busy and unsupported statuses do not decode placeholder bytes as DPI',()=>
   for (const status of [0,3,4,255]) assert.throws(()=>decode(reply(query,[0,3,32,3,32,0,0],status),query,35000));
 });
 
+// razer-read-boundaries-v5 graded the storage selector, a zero axis and the model
+// ceiling separately from framing. None of them selects an offset in the vendor's own
+// Protocol25 decoder, so none can make a later field be read from the wrong place, and
+// all three report the field as unread instead of discarding a well-formed reply.
+test('an unread current-DPI field is reported, not thrown away',()=>{
+  const query=read(0x1f);
+  for (const [payload,expected] of [
+    [[2,3,32,3,32,0,0],/storage selector 2/],
+    [[0,0,0,3,32,0,0],/zero has no established device meaning/],
+    [[0,3,32,0,0,0,0],/zero has no established device meaning/],
+    [[0,0x21,0x35,3,32,0,0],/exceeds this build's 8500 ceiling/],
+  ]) {
+    const result=decode(reply(query,payload),query,8500);
+    assert.equal(result.status,'ready');
+    assert.equal(result.x,undefined,'an unread field must not be published as a value');
+    assert.equal(result.y,undefined);
+    assert.ok(result.issues?.length,`${payload} must record why the field is unread`);
+    assert.match(result.issues[0],expected);
+    assert.ok(result.payload,'the raw payload is always preserved');
+  }
+  // A fully readable reply is unchanged.
+  const good=decode(reply(query,[0,3,32,3,32,0,0]),query,8500);
+  assert.equal(good.x,800); assert.equal(good.y,800); assert.equal(good.issues,undefined);
+});
+
 test('correlation, framing, checksum and model ceiling reject wrong or malformed replies',()=>{
   const query=read(0x1f);
   for (const [offset,value] of [[1,0xff],[2,1],[3,1],[4,1],[5,6],[6,0],[7,0x05],[89,1]]) {
@@ -61,7 +86,6 @@ test('correlation, framing, checksum and model ceiling reject wrong or malformed
   const corrupt=reply(query,[0,3,32,3,32,0,0]);corrupt.setUint8(88,0);
   assert.throws(()=>decode(corrupt,query,35000),/checksum/);
   for (const size of [0,89,91]) assert.throws(()=>decode(new DataView(new ArrayBuffer(size)),query,35000));
-  for (const payload of [[2,3,32,3,32,0,0],[0,0,0,3,32,0,0],[0,3,32,0,0,0,0],[0,0x21,0x35,3,32,0,0]]) assert.throws(()=>decode(reply(query,payload),query,8500));
   for (const max of [0,65536,NaN,8500.5]) assert.throws(()=>decode(reply(query,[0,3,32,3,32,0,0]),query,max));
   const wrongRequest=read(0x1f);wrongRequest[7]=0x86;checksum(wrongRequest);
   assert.throws(()=>decode(reply(query,[0,3,32,3,32,0,0]),wrongRequest,35000));

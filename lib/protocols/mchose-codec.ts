@@ -62,6 +62,60 @@ function exactBody(view: DataView, expectedBytes: number, label: string): Uint8A
 }
 
 /** Decode the body parsed by the source-derived GET06 parser (excluding framing). */
+/**
+ * A value in an already-framed MCHOSE reply that this build cannot interpret.
+ *
+ * audits/mchose/AUDIT.json graded four such conditions 已证实 degradable. None selects an
+ * offset: the vendor's GET06 parser Fat and GET67 parser Zat are fixed schemas with no
+ * field whose length or position depends on any of these, and decodeIdentity/decodeSettings
+ * read every field at a constant offset too. Echo, length, checksum, the VID/PID identity
+ * and the before/after identity comparison stay fatal and are not represented here.
+ */
+export interface MchoseReadIssue {
+  field: 'link-mode' | 'link-status' | 'dpi-count' | 'dpi-stage';
+  /** One-based stage number when the issue belongs to a single stage. */
+  stage?: number;
+  /** Byte offset in the reply body, for the report the user sees. */
+  offset: number;
+  /** The bytes as received. They are never replaced by a default or a vendor fallback. */
+  raw: number[];
+  reason: string;
+}
+const hex = (bytes: readonly number[]) => bytes.map(byte => byte.toString(16).padStart(2, '0')).join(' ');
+/**
+ * GET06 byte 8 carries the link mode in bits 5..7 and the link status in bit 4.
+ *
+ * The vendor keeps both and never rejects either: init I stores Fat's result with only a
+ * pid!==0 gate, and its rate page treats any non-zero mode as wireless. That fallback is
+ * not copied — 2..7 is neither wired nor a receiver here, so no link is chosen at all.
+ * connectStatus is parsed by the vendor and then never read; refusing on it is this
+ * build's own rule, so it gates writes rather than losing the device.
+ */
+export function mchoseIdentityIssues(identity: MchoseIdentityBody): MchoseReadIssue[] {
+  const issues: MchoseReadIssue[] = [];
+  const byte = identity.raw[8];
+  if (identity.connectionMode > 1) issues.push({field:'link-mode', offset:8, raw:[byte],
+    reason:`link mode ${identity.connectionMode} is not one of the two this build has evidence for (0 wired, 1 receiver); byte 8 is ${hex([byte])} and no link is assumed`});
+  if (identity.connectionStatus !== 1) issues.push({field:'link-status', offset:8, raw:[byte],
+    reason:`link status ${identity.connectionStatus} is not the connected value this build edits against; byte 8 is ${hex([byte])} and the link is not assumed connected`});
+  return issues;
+}
+/**
+ * GET67 byte 16 is the enabled stage count and bytes 4..15 are the six X values.
+ *
+ * Zat declares dpi0..dpi5 as six uint16 at fixed offsets 4..15 and dpiSum as a plain uint8
+ * at 16; nothing downstream is positioned by either. The vendor's DPI page copies all six
+ * slots into a fixed six-row list without truncating to dpiSum and without a minimum, so
+ * both limits are this build's editor rules rather than the device's.
+ */
+export function mchoseSettingsIssues(settings: MchoseSettingsBody): MchoseReadIssue[] {
+  const count = settings.enabledDpiCount;
+  if (count < 1 || count > 6) return [{field:'dpi-count', offset:16, raw:[count],
+    reason:`enabled stage count ${count} is outside the 1-6 the vendor's editor offers; the six stored X values are ${hex([...settings.raw.slice(4, 16)])} and no stage table is published`}];
+  return settings.xDpi.slice(0, count).flatMap((value, index) => value !== 0 ? [] : [{
+    field:'dpi-stage' as const, stage:index + 1, offset:4 + index * 2, raw:[...settings.raw.slice(4 + index * 2, 6 + index * 2)],
+    reason:`stage ${index + 1} of ${count} reports X as zero at bytes ${4 + index * 2}..${5 + index * 2} (${hex([...settings.raw.slice(4 + index * 2, 6 + index * 2)])}); the stage is not assumed disabled and the table is withheld whole`}]);
+}
 export function decodeIdentity(view: DataView): MchoseIdentityBody {
   const raw = exactBody(view, MCHOSE_IDENTITY_BODY_BYTES, 'GET06 identity');
   const body = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);

@@ -20,11 +20,36 @@ export function decodeValkyrieIdentity(raw:Uint8Array,candidate:ValkyrieCandidat
   if(!candidate.modelIds.includes(id))throw new Error('Valkyrie runtime model does not match the selected USB device.');
   return {id,firmware:view.getUint16(5,true)};
 }
+/** A value in an already-framed Valkyrie reply that this build cannot interpret. */
+export interface ValkyrieReadIssue {field:'active-stage'|'dpi-table'|'profile'; offset:number; raw:number[]; reason:string}
+export interface ValkyrieDpiReading {dpi:ValkyrieDpi; issues:ValkyrieReadIssue[]}
+/**
+ * Tolerant read of the 0x90 sensor-DPI reply.
+ *
+ * The 64-byte length and the 0x90 command echo stay fatal — they are what says this reply
+ * is the one we asked for. The two value conditions are collected, because the vendor's own
+ * getter applies neither: `const i=e[2], n=8, s=[]; for(let r=0;r<n;r++){…}` takes the active
+ * stage raw and always reads eight stages at the constant offsets 8+2r, 24+2r and 40+3r,
+ * then returns `{current:i, dpis:s}` with no bound on i and no "at least one enabled"
+ * requirement. n=8 is a literal, so nothing here is sized by a value.
+ * Vendor: vkhub.valkyrie.com.cn/js/54f33508.js. audits/valkyrie/AUDIT.json.
+ */
+export function readValkyrieDpi(raw:Uint8Array):ValkyrieDpiReading {
+  if(raw.length!==64||raw[0]!==0x90)throw new Error('Invalid Valkyrie DPI reply.');
+  const view=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
+  const stages=Array.from({length:8},(_,index)=>({x:view.getUint16(8+index*2,true),y:view.getUint16(24+index*2,true),rgb:(raw[40+index*3]<<16)|(raw[41+index*3]<<8)|raw[42+index*3]}));
+  const issues:ValkyrieReadIssue[]=[];
+  if(raw[2]>7)issues.push({field:'active-stage',offset:2,raw:[raw[2]],
+    reason:`active stage ${raw[2]} is outside the eight this reply carries; the raw byte is preserved and no stage is assumed current`});
+  if(stages.every(stage=>stage.x===0))issues.push({field:'dpi-table',offset:8,raw:[...raw.slice(8,24)],
+    reason:'every stage reports X as zero; the raw table is preserved and no stage is assumed enabled'});
+  return {dpi:{raw:Uint8Array.from(raw),active:raw[2],stages},issues};
+}
 export function decodeValkyrieDpi(raw:Uint8Array):ValkyrieDpi {
-  if(raw.length!==64||raw[0]!==0x90||raw[2]>7)throw new Error('Invalid Valkyrie DPI reply.'); // value: the active-stage bound is a value, mixed here with length and header
-  const view=new DataView(raw.buffer,raw.byteOffset,raw.byteLength),stages=Array.from({length:8},(_,index)=>({x:view.getUint16(8+index*2,true),y:view.getUint16(24+index*2,true),rgb:(raw[40+index*3]<<16)|(raw[41+index*3]<<8)|raw[42+index*3]}));
-  if(stages.every(stage=>stage.x===0))throw new Error('Valkyrie did not return any enabled DPI stage.'); // value: an all-zero stage table is a value, not a missing answer
-  return {raw:Uint8Array.from(raw),active:raw[2],stages};
+  const reading=readValkyrieDpi(raw);
+  if(reading.issues.some(issue=>issue.field==='active-stage'))throw new Error('Invalid Valkyrie DPI reply.'); // value: the active-stage bound is a value; readValkyrieDpi degrades it and this strict layer guards the write boundary
+  if(reading.issues.length)throw new Error('Valkyrie did not return any enabled DPI stage.'); // value: an all-zero stage table is a value, not a missing answer
+  return reading.dpi;
 }
 export function valkyrieDpiKey(dpi:ValkyrieDpi):string{return `${dpi.active}:${Array.from(dpi.raw.slice(8)).join(',')}`;}
 export function validValkyrieDpi(value:number,candidate:ValkyrieCandidate):boolean{return Number.isInteger(value)&&value>=50&&value<=candidate.dpiMax&&value%50===0;}

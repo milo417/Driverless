@@ -3,7 +3,7 @@ import { createHidCloser } from './hid-close';
 import { groupSelectedFeatureInterfaces, hidDeviceIncludes } from './hid-feature-group';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { GLORIOUS_ETERNAL_CANDIDATE as C, gloriousRuntimeEligible } from './glorious-candidates';
-import { GLORIOUS_ETERNAL_DPI_VALUES, GLORIOUS_ETERNAL_PROFILES, decodeGloriousEternalReport, decodeGloriousEternalResearchBlock, encodeGloriousEternalQuery, encodeGloriousEternalWrite, sameGloriousEternalSnapshot, type GloriousEternalResearchChange, type GloriousEternalSnapshot } from './glorious-codec';
+import { GLORIOUS_ETERNAL_DPI_VALUES, GLORIOUS_ETERNAL_PROFILES, decodeGloriousEternalReport, readGloriousEternalResearchBlock, type GloriousReadIssue, encodeGloriousEternalQuery, encodeGloriousEternalWrite, sameGloriousEternalSnapshot, type GloriousEternalResearchChange, type GloriousEternalSnapshot } from './glorious-codec';
 
 interface FeatureDevice extends HidDevice {
   opened:boolean; open():Promise<void>; close():Promise<void>;
@@ -102,14 +102,25 @@ class Session extends EventTarget implements MouseSession {
     if (!sameGloriousEternalSnapshot(first,second)) throw new Error('Glorious stored profile changed during the read.');
     return second;
   }
+  private readIssues:GloriousReadIssue[]=[];
   private publish(snapshot:GloriousEternalSnapshot):DeviceRuntimeState {
-    this.connected();const parsed=decodeGloriousEternalResearchBlock(snapshot.block);
-    const state:DeviceRuntimeState={adapterId:'glorious-eternal-config',model:C.model,protocolVersion:`Glorious Eternal / stored profile ${snapshot.profile}`,connection:'wired',settingsTarget:`stored-profile:${snapshot.profile}`,hardwareVerified:false,writeMode:'experimental-device',
-      dpiStageControls:{min:50,max:12000,step:50,values:[...GLORIOUS_ETERNAL_DPI_VALUES],axes:'xy',stages:parsed.stages.map(row=>({stage:row.stage,value:row.dpi}))},
-      pollingRate:{current:parsed.pollingHz,options:[125,250,500,1000]},
+    this.connected();const parsed=readGloriousEternalResearchBlock(snapshot.block);
+    this.readIssues=parsed.issues;
+    const usable=parsed.issues.length===0;
+    const state:DeviceRuntimeState={adapterId:'glorious-eternal-config',model:C.model,protocolVersion:`Glorious Eternal / stored profile ${snapshot.profile}`,connection:'wired',settingsTarget:`stored-profile:${snapshot.profile}`,hardwareVerified:false,
+      // A field this build could not read is a field it cannot preserve across a write.
+      writeMode:usable?'experimental-device':'read-only',
+      // Withheld whole, never shortened: the stage numbers key every write address.
+      ...(usable?{dpiStageControls:{min:50,max:12000,step:50,values:[...GLORIOUS_ETERNAL_DPI_VALUES],axes:'xy' as const,stages:parsed.stages.map(row=>({stage:row.stage,value:row.dpi}))}}:{}),
+      ...(parsed.pollingHz===undefined?{}:{pollingRate:{current:parsed.pollingHz,options:[125,250,500,1000]}}),
       settingGroups:[{id:'gloriousStoredProfile',label:{zh:'正在编辑的已存配置',en:'Stored profile to edit'},section:'performance',draftScope:'device',
         description:{zh:'DPI 和回报率属于这里选择的已存配置；选择配置只读取其设置，不切换鼠标的活动配置。',en:'DPI and polling belong to this stored profile. Selecting a profile reads its settings without activating it on the mouse.'},
         fields:[{key:'profile',label:{zh:'配置编号',en:'Profile number'},kind:'number',current:snapshot.profile,options:[...GLORIOUS_ETERNAL_PROFILES]}]}]};
+    if(parsed.issues.length)(state.featureIssues??=[]).push(...parsed.issues.map(issue=>({
+      feature:issue.field==='polling-code'?'polling-rate' as const:'dpi' as const,
+      kind:'limitation' as const,
+      label:{zh:'部分设置暂不可读',en:'Some settings unreadable'},
+      message:`Glorious ${issue.field}${issue.stage?` stage ${issue.stage}`:''} at byte ${issue.offset}: ${issue.reason}`})));
     this.profile=snapshot.profile;this.displayed=structuredClone(snapshot);
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
@@ -126,6 +137,7 @@ class Session extends EventTarget implements MouseSession {
   private change(change:GloriousEternalResearchChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Glorious writes.'));
     if(!this.displayed)return Promise.reject(this.failure??new Error('Read a Glorious stored profile before editing.'));
+    if(this.readIssues.length)return Promise.reject(new Error(`This Glorious stored profile is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
     const shown=structuredClone(this.displayed);
     try{encodeGloriousEternalWrite(shown,change);}catch(error){return Promise.reject(error);}
     return this.enqueue(async()=>{
