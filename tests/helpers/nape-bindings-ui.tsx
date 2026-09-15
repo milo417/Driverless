@@ -1,3 +1,4 @@
+import type { HidApi } from '../../lib/hid';
 import React, {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {HardwareControls} from '../../components/mouse-controls/hardware-controls';
@@ -46,7 +47,7 @@ async function reset(options:{receiver?:boolean;drop?:string}={}){
   draftCache.clear();events.length=0;errors=[];releaseWrite=undefined;
   device=new NapeBindingsDevice({receiver:options.receiver});
   if(options.drop)device.drop.add(options.drop);
-  session=createNapeSession(device,{confirmRead:true,timeoutMs:40,hidApi:new EventTarget()});
+  session=createNapeSession(device,{confirmRead:true,timeoutMs:40,hidApi:new EventTarget() as unknown as HidApi});
   state=await session.connect();
   session.addEventListener('statechange',event=>update?.((event as CustomEvent).detail));
   root=createRoot(document.getElementById('root')!);root.render(<App/>);
