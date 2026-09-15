@@ -6,7 +6,7 @@ import {
   RAPOO_POLLING_SOURCE, RAPOO_SOURCE, type RapooCandidate,
 } from './rapoo-candidates';
 import {
-  applyRapooPatch, decodeRapooAck, decodeRapooRead, decodeRapooSettings,
+  applyRapooPatch, decodeRapooAck, decodeRapooRead, readRapooSettings,
   encodeRapooRead, encodeRapooWrite, planRapooChange, RAPOO_FEATURE_REPORT_ID,
   RAPOO_OUTPUT_REPORT_ID, RAPOO_POLLING_RATES, RAPOO_PROFILE_ADDRESS,
   rapooProfileBase, rapooReplyStatus, sameRapooSnapshot, type RapooChange, type RapooSnapshot,
@@ -135,7 +135,8 @@ class Session extends EventTarget implements MouseSession {
     const lastProfile=await this.readBytes(RAPOO_PROFILE_ADDRESS,4);
     if (!profileBytes.every((value,index)=>value===lastProfile[index])) throw new Error('Rapoo profile changed during the read.');
     const snapshot={profile,profileBytes,settings,y};
-    decodeRapooSettings(snapshot,this.candidate);return snapshot;
+    // Reads the whole snapshot without throwing on a value; framing and the profile echo still do.
+    readRapooSettings(snapshot,this.candidate);return snapshot;
   }
   private async snapshot():Promise<RapooSnapshot> {
     this.connected();const first=await this.readOnce(),second=await this.readOnce();
@@ -143,19 +144,30 @@ class Session extends EventTarget implements MouseSession {
     return second;
   }
   private publish(snapshot:RapooSnapshot):DeviceRuntimeState {
-    this.connected();const config=decodeRapooSettings(snapshot,this.candidate),current=config.stages[config.activeStage];
-    const stages=config.stages.slice(0,config.stageCount),stageNumbers=stages.map((_,index)=>index+1);
+    this.connected();const config=readRapooSettings(snapshot,this.candidate);
+    const current=config.stagesUsable?config.stages[config.activeStage]:undefined;
+    const stages=config.stagesUsable?config.stages.slice(0,config.stageCount):[],stageNumbers=stages.map((_,index)=>index+1);
     const stageAxes=Object.fromEntries(stages.map((stage,index)=>[index+1,stage.x===stage.y?'xy':'x'])) as Record<number,'x'|'xy'>;
     const state:DeviceRuntimeState={
       adapterId:'rapoo-vt-config',model:this.candidate.model,protocolVersion:'Rapoo VT_nrf54L EEPROM',
-      connection:'wired',settingsTarget:`profile:${config.profile}`,hardwareVerified:false,writeMode:'experimental-device',
-      dpi:{current:current.x,min:this.candidate.dpiMin,max:this.candidate.dpiMax,step:this.candidate.dpiStep,
+      connection:'wired',settingsTarget:`profile:${config.profile}`,hardwareVerified:false,
+      // Every write is bound to a snapshot that is re-read and compared, so one undecoded
+      // field stops all of them.
+      writeMode:config.issues.length?'read-only':'experimental-device',
+      // Withheld whole rather than shortened: a partial list would read as if a later
+      // stage's value belonged to an earlier stage number.
+      ...(current?{dpi:{current:current.x,min:this.candidate.dpiMin,max:this.candidate.dpiMax,step:this.candidate.dpiStep,
         axes:current.x===current.y?'xy':'x',stageAxes,editableStages:stageNumbers},
       activeDpiStage:{current:config.activeStage+1,options:stageNumbers},
-      dpiTable:{min:this.candidate.dpiMin,max:this.candidate.dpiMax,step:this.candidate.dpiStep,minStages:1,maxStages:7,axes:'independent'},
-      pollingRate:{current:config.pollingRate,options:[...RAPOO_POLLING_RATES]},
-      telemetry:{activeProfile:config.profile+1,activeStage:config.activeStage+1,dpiX:current.x,dpiY:current.y,
-        dpiStages:stages,pollingRateHz:config.pollingRate},
+      dpiTable:{min:this.candidate.dpiMin,max:this.candidate.dpiMax,step:this.candidate.dpiStep,minStages:1,maxStages:7,axes:'independent'}}:{}),
+      ...(config.pollingRate===null?{}:{pollingRate:{current:config.pollingRate,options:[...RAPOO_POLLING_RATES]}}),
+      ...(config.issues.length?{featureIssues:config.issues.map(issue=>({
+        feature:issue.field==='polling-code'?'polling-rate' as const:'dpi' as const, kind:'limitation' as const,
+        label:issue.field==='polling-code'?{zh:'回报率暂不可读',en:'Polling rate unreadable'}:{zh:'DPI 档位暂不可读',en:'DPI stages unreadable'},
+        message:`Rapoo ${issue.field}${issue.stage===undefined?'':` (stage ${issue.stage})`}: ${issue.reason}`}))}:{}),
+      telemetry:{activeProfile:config.profile+1,
+        ...(current?{activeStage:config.activeStage+1,dpiX:current.x,dpiY:current.y,dpiStages:stages}:{}),
+        ...(config.pollingRate===null?{}:{pollingRateHz:config.pollingRate})},
     };
     this.displayed=structuredClone(snapshot);
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
@@ -172,11 +184,17 @@ class Session extends EventTarget implements MouseSession {
   private change(change:RapooChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if (consent?.confirm!==true) return Promise.reject(new Error('Explicit confirmation is required for Rapoo writes.'));
     if (!this.displayed) return Promise.reject(this.failure??new Error('Read Rapoo settings before editing.'));
+    // Every setter funnels through here, so one gate covers all of them.
+    const displayedIssues=readRapooSettings(this.displayed,this.candidate).issues;
+    if (displayedIssues.length) return Promise.reject(new Error(`Rapoo is read-only because a value could not be decoded: ${displayedIssues.map(issue=>issue.reason).join('; ')}`));
     const shown=structuredClone(this.displayed);let requested:RapooChange;
     try {requested=structuredClone(change);planRapooChange(shown,this.candidate,requested);} catch(error) {return Promise.reject(error);}
     return this.enqueue(async()=>{
       if (!this.displayed||!sameRapooSnapshot(shown,this.displayed)) throw new StaleRapooSettings('Rapoo settings changed since this edit was requested. Refresh before editing.');
       const before=await this.snapshot();
+      // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
+      const issues=readRapooSettings(before,this.candidate).issues;
+      if (issues.length) throw new Error(`Rapoo is read-only because a value could not be decoded: ${issues.map(issue=>issue.reason).join('; ')}`);
       if (!sameRapooSnapshot(shown,before)) throw new StaleRapooSettings('Rapoo settings changed since they were displayed. Refresh before editing.');
       const patches=planRapooChange(before,this.candidate,requested);
       let expected=before;

@@ -176,10 +176,13 @@ for(const [name,mutate] of [
   await assert.rejects(client.setDpiStage(1,600,yes),/readback|changed|rejected/i);assert.equal(device.writes().length,1);assert.equal(publications,0);await client.disconnect();
 });
 
+// The four value cases that used to be in this list - stage count, active stage, polling
+// code and an enabled stage's DPI - moved into the tolerant-read test below. The vendor's
+// own module reads all four raw, so they are values and now cost the settings rather than
+// the device. What is left here is framing and identity, which still block.
 for(const [name,mutate] of [
-  ['profile outside table',d=>d.memory[0x10c]=8],['no valid stage count',d=>d.memory[0x1096]=255],
-  ['active stage outside enabled count',d=>d.memory[0x1098]=6],['unknown polling code',d=>d.memory[0x1080]=3],
-  ['invalid enabled DPI',d=>d.memory[0x1088]=0],['truncated reply',d=>d.transform=r=>r.slice(0,4)],
+  ['profile outside table',d=>d.memory[0x10c]=8],
+  ['truncated reply',d=>d.transform=r=>r.slice(0,4)],
   ['report-ID-prefixed reply',d=>d.transform=r=>Uint8Array.of(8,...r)],
 ])test(`${name} blocks settings publication`,async()=>{
   const device=new Device();mutate(device);const client=session(device);let publications=0;client.addEventListener('statechange',()=>publications++);
@@ -228,4 +231,42 @@ test('a competing session does not close the owner and read confirmation precede
   assert.equal((await client.read()).dpi.current,800);await client.disconnect();assert.equal(device.closes,1);
   const fresh=new Device(),unconfirmed=createRapooSession(fresh);
   await assert.rejects(unconfirmed.connect(),/confirmation/i);assert.equal(fresh.opens,0);assert.equal(fresh.sends.length,0);await unconfirmed.disconnect();
+});
+
+test('a Rapoo value this build cannot read costs the settings, not the device',async()=>{
+  // useDPI-sKWMo2oA.js reads all four raw: getGears pushes every LE16 with `enable:!0` and
+  // no range or step check, getCurrentGear and getEnableGear each `return n.getUint8(3+s)`,
+  // and setDeviceGears is where `[e.length-1]` - the 1..7 range - actually lives.
+  for(const [name,mutate,expect] of [
+    ['stage count',d=>d.memory[0x1096]=255,/enabled stage count 256/],
+    ['active stage',d=>d.memory[0x1098]=6,/active stage 6/],
+    ['enabled DPI',d=>d.memory[0x1088]=0,/stage 1 reports X as 256/],
+  ]){
+    const device=new Device();mutate(device);const client=session(device);
+    const state=await client.connect();
+    assert.equal(state.writeMode,'read-only',name);
+    assert.equal(state.dpi,undefined,name);
+    assert.equal(state.activeDpiStage,undefined,name);
+    assert.equal(state.dpiTable,undefined,name);
+    assert.equal(state.telemetry.dpiStages,undefined,name);
+    assert.ok(state.featureIssues.some(issue=>expect.test(issue.message)),`${name}: ${JSON.stringify(state.featureIssues)}`);
+    // The polling code came out of the same snapshot and is unaffected.
+    assert.equal(state.pollingRate.current,1000,name);
+    await assert.rejects(client.setDpiStage(1,1600,yes),/read-only/,name);
+    await assert.rejects(client.setPollingRate(500,yes),/read-only/,name);
+    assert.equal(device.writes().length,0,name);
+    await client.disconnect();
+  }
+
+  const rate=new Device();rate.memory[0x1080]=3;
+  const client=session(rate);const state=await client.connect();
+  assert.equal(state.writeMode,'read-only');
+  assert.equal(state.pollingRate,undefined);
+  assert.equal(state.telemetry.pollingRateHz,undefined);
+  assert.ok(state.featureIssues.some(issue=>/polling code 3/.test(issue.message)),JSON.stringify(state.featureIssues));
+  // The DPI table came out of the same snapshot and is unaffected.
+  assert.equal(state.dpi.current,800);
+  await assert.rejects(client.setPollingRate(500,yes),/read-only/);
+  assert.equal(rate.writes().length,0);
+  await client.disconnect();
 });

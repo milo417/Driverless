@@ -63,19 +63,87 @@ export interface RapooSnapshot {
   /** All seven Y values, including disabled stages. */
   y:Uint8Array;
 }
-export interface RapooSettings {profile:number;activeStage:number;stageCount:number;pollingRate:number;stages:{x:number;y:number}[]}
-export function decodeRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidate):RapooSettings {
+/** A value in an already-framed Rapoo snapshot that this build cannot interpret. */
+export interface RapooReadIssue {
+  field:'stage-count' | 'active-stage' | 'polling-code' | 'dpi-stage';
+  /** One-based stage number when the issue belongs to a single stage. */
+  stage?:number;
+  /** The bytes as received. Never replaced by a default. */
+  raw:number[];
+  reason:string;
+}
+export interface RapooSettings {
+  profile:number; activeStage:number; stageCount:number;
+  /** null when the stored code names no rate this build will state. */
+  pollingRate:number | null;
+  stages:{x:number;y:number}[];
+  /** False when the stage table must be withheld whole rather than shown partly. */
+  stagesUsable:boolean;
+  /** Empty on a clean read. Non-empty means the device is published read-only. */
+  issues:RapooReadIssue[];
+}
+/**
+ * Tolerant read of the scoped settings snapshot.
+ *
+ * Snapshot lengths and the profile echo stay fatal: they are framing and identity. Every
+ * value condition degrades, and the vendor's own DPI module settles all four.
+ * useDPI-sKWMo2oA.js, SHA256 d934ec90011a6076d7d904c7cc399c94dbce807527ed917642f73a04c03
+ * ace5a, is 2,021 bytes and contains the whole read path:
+ *
+ *   getGears        `for(let x=1;x<=o;x++){const L=a.getUint8(y),P=a.getUint8(y+1)<<8|L;
+ *                    h.push(P);y+=2}`, then `{x:E[a],y:S[a],independentXY:E[a]!==S[a],
+ *                    enable:!0}` - no range check, no step check, every stage enabled.
+ *   getCurrentGear  `return n.getUint8(3+s)` - the active stage byte, raw.
+ *   getEnableGear   `return n.getUint8(3+s)` - the enabled count byte, raw.
+ *   setDeviceGears  writes `[e.length-1]` - which is where the count-1 storage and the
+ *                   1..7 range actually live: on the write side.
+ *
+ * The seven polling codes are the same shape: in MousePerformanceUtil-DjjAGkM4.js they sit
+ * in option lists next to display properties (`{index:4,label:"2000HZ",h:"5.75rem",
+ * rateCode:132}`), which is an editor's menu, not a decode contract.
+ * Evidence: audits/rapoo/AUDIT.json.
+ */
+export function readRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidate):RapooSettings {
   rapooProfileBase(snapshot.profile);
   if (snapshot.profileBytes.length!==4||snapshot.profileBytes[0]!==snapshot.profile||snapshot.settings.length!==25||snapshot.y.length!==14) throw new Error('Invalid Rapoo configuration snapshot.');
+  const issues:RapooReadIssue[]=[];
   const stageCount=snapshot.settings[22]+1,activeStage=snapshot.settings[24];
-  integer(stageCount,1,7,'enabled DPI stage count');integer(activeStage,0,stageCount-1,'active DPI stage');
+  if (!Number.isInteger(stageCount)||stageCount<1||stageCount>7) issues.push({field:'stage-count',raw:[snapshot.settings[22]],
+    reason:`enabled stage count ${stageCount} is outside the 1-7 the vendor's own writer produces; the raw byte is preserved and no stage table is published`});
+  else if (!Number.isInteger(activeStage)||activeStage<0||activeStage>stageCount-1) issues.push({field:'active-stage',raw:[snapshot.settings[24],snapshot.settings[22]],
+    reason:`active stage ${activeStage} does not index the ${stageCount} enabled stages; the raw byte is preserved and is not used as an index`});
   const pollingRate=RAPOO_POLLING_RATES.find(rate=>encodeRapooPolling(rate)===snapshot.settings[0]);
-  if (pollingRate===undefined) throw new Error('Unknown Rapoo polling code.');
+  if (pollingRate===undefined) issues.push({field:'polling-code',raw:[snapshot.settings[0]],
+    reason:`polling code ${snapshot.settings[0]} is not in the reviewed table; the raw code is preserved and no rate is assumed`});
   const xView=new DataView(snapshot.settings.buffer,snapshot.settings.byteOffset+8,14);
   const yView=new DataView(snapshot.y.buffer,snapshot.y.byteOffset,14);
   const stages=Array.from({length:7},(_,index)=>({x:xView.getUint16(index*2,true),y:yView.getUint16(index*2,true)}));
-  for (const stage of stages.slice(0,stageCount)) {validateRapooDpi(stage.x,candidate);validateRapooDpi(stage.y,candidate);}
-  return {profile:snapshot.profile,activeStage,stageCount,pollingRate,stages};
+  const readable=issues.some(issue=>issue.field==='stage-count'||issue.field==='active-stage')?0:stageCount;
+  for (let index=0;index<readable;index++) {
+    const stage=stages[index];
+    for (const axis of ['x','y'] as const) {
+      const value=stage[axis];
+      if (!Number.isInteger(value)||value<candidate.dpiMin||value>candidate.dpiMax||value%candidate.dpiStep) {
+        issues.push({field:'dpi-stage',stage:index+1,raw:[value&255,value>>>8],
+          reason:`stage ${index+1} reports ${axis.toUpperCase()} as ${value}, outside this model's ${candidate.dpiMin}-${candidate.dpiMax} range or its ${candidate.dpiStep}-DPI step; the raw bytes are preserved and the stage is not rewritten`});
+      }
+    }
+  }
+  return {profile:snapshot.profile,activeStage,stageCount,pollingRate:pollingRate??null,stages,
+    stagesUsable:!issues.some(issue=>issue.field!=='polling-code'),issues};
+}
+/** Strict contract for every write path, expressed on the tolerant reader. Messages unchanged. */
+export function decodeRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidate):RapooSettings {
+  const settings=readRapooSettings(snapshot,candidate);
+  for (const issue of settings.issues) {
+    if (issue.field==='stage-count') throw new Error('Invalid Rapoo enabled DPI stage count.');
+    if (issue.field==='active-stage') throw new Error('Invalid Rapoo active DPI stage.');
+    if (issue.field==='polling-code') throw new Error('Unknown Rapoo polling code.');
+    const value=(issue.raw[1]<<8)|issue.raw[0];
+    if (!Number.isInteger(value)||value<candidate.dpiMin||value>candidate.dpiMax) throw new Error('Invalid Rapoo DPI.');
+    throw new Error('Rapoo DPI must use the declared 50-DPI step.');
+  }
+  return settings;
 }
 export function sameRapooSnapshot(left:RapooSnapshot,right:RapooSnapshot):boolean {
   return left.profile===right.profile&&(['profileBytes','settings','y'] as const).every(key=>
