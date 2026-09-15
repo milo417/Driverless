@@ -61,7 +61,7 @@ export interface ZaunkoenigReadIssue {field:'dpi'|'lift-off-distance'; word:numb
  * Evidence: audits/zaunkoenig/AUDIT.json.
  */
 export function readZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
-  if (!Number.isInteger(word) || word<0 || word>0xffff) throw new Error('Invalid Zaunkoenig configuration word.');
+  if (!Number.isInteger(word) || word<0 || word>0xffff) throw new Error('Malformed Zaunkoenig configuration word.');
   const issues:ZaunkoenigReadIssue[]=[];
   const dpiIndex=word&0x1ff;
   const dpi=(dpiIndex+1)*candidate.dpiStep;

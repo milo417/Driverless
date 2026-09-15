@@ -242,8 +242,8 @@ test('a Zaunkoenig value this build cannot read costs the settings, not the devi
 });
 test('Zaunkoenig word shape and firmware family stay fatal',()=>{
   const m3k=candidate(0xa462);
-  assert.throws(()=>codec.readZaunkoenigWord(0x10000,m3k),/Invalid Zaunkoenig configuration word\./);
-  assert.throws(()=>codec.readZaunkoenigWord(-1,m3k),/Invalid Zaunkoenig configuration word\./);
+  assert.throws(()=>codec.readZaunkoenigWord(0x10000,m3k),/Malformed Zaunkoenig configuration word\./);
+  assert.throws(()=>codec.readZaunkoenigWord(-1,m3k),/Malformed Zaunkoenig configuration word\./);
   assert.throws(()=>codec.readZaunkoenigConfig(configView(0xa20f,5),m3k),/Malformed Zaunkoenig configuration word alignment\./);
   // The strict decoders keep their exact messages so existing callers are unaffected.
   assert.throws(()=>codec.decodeZaunkoenigWord(0xa3f4,m3k),/Zaunkoenig DPI exceeds the connected model range\./);
