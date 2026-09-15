@@ -112,6 +112,9 @@ test('control observations preserve valid zero profile and unpaired PID', () => 
   assert.equal(profile.profile, 0);
   assert.equal(control(view(controlFrame(40, [0, 0])), { operation: 'paired-mouse-pid' }).productId, 0);
   assert.equal(control(view(controlFrame(40, [0x14, 0xae])), { operation: 'paired-mouse-pid' }).productId, 0xae14);
+  // I06: the vendor's readPaired checks R[1] === 0x28 before trusting R[9..10]. A reply
+  // for another opcode that happens to carry a legal PID is not a paired-mouse answer.
+  assert.throws(() => control(view(controlFrame(21, [0x14, 0xae])), { operation: 'paired-mouse-pid' }), /paired-mouse reply command/);
   const status = control(view(controlFrame(21, [83, 1, 0, 1])), { operation: 'status' });
   assert.equal(status.batteryPercent, 83);
   assert.equal(status.charging, true);
@@ -292,6 +295,28 @@ test('Ninjutso runtime reads profile zero, actual enabled stages, variants and r
       state.telemetry.dpiStages[0].x=9999;assert.equal((await s.read()).telemetry.dpiStages[0].x,400);
     }finally{await s.disconnect();}
   }
+});
+
+// I06 (output/reviews/pro-tasks-20260912/ninjutso/CODE_COMPARISON.md 6.2): the vendor's
+// readPaired re-issues the 0x28 query once when the reply carries another opcode and once
+// when the PID is zero. Both retries are ported as-is; a second miss still fails the connect.
+test('Ninjutso receiver retries a paired-PID reply that answers another opcode, once',async()=>{
+  const clean=new NinjutsoDevice();const c=sessionFor(clean);try{await c.connect();}finally{await c.disconnect();}
+  const baseline=clean.sends.filter(q=>q.data[0]===40).length;
+  const d=new NinjutsoDevice();let first=true;
+  d.onRead=(raw,q)=>{if(q.data[0]===40&&first){first=false;return controlFrame(21,[0x11,0xae]);}return raw;};
+  const s=sessionFor(d);try{
+    await s.connect();
+    assert.equal(d.sends.filter(q=>q.data[0]===40).length,baseline+1,'exactly one retry');
+  }finally{await s.disconnect();}
+});
+test('Ninjutso receiver retries a zero paired PID once and fails on a second miss',async()=>{
+  const d=new NinjutsoDevice();let zeros=0;d.onRead=(raw,q)=>{if(q.data[0]===40&&zeros<1){zeros++;return controlFrame(40,[0,0]);}return raw;};
+  const clean=new NinjutsoDevice();const c=sessionFor(clean);try{await c.connect();}finally{await c.disconnect();}
+  const baseline=clean.sends.filter(q=>q.data[0]===40).length;
+  const s=sessionFor(d);try{await s.connect();assert.equal(d.sends.filter(q=>q.data[0]===40).length,baseline+1);}finally{await s.disconnect();}
+  const d2=new NinjutsoDevice();d2.onRead=(raw,q)=>q.data[0]===40?controlFrame(21,[0x11,0xae]):raw;
+  const s2=sessionFor(d2);await assert.rejects(s2.connect(),/paired-mouse reply command/);assert.equal(d2.sends.filter(q=>q.data[0]===40).length,2,'initial read plus one retry, then fail');await s2.disconnect();
 });
 
 test('Ninjutso short/long reports with and without report prefix honor DataView boundaries',async()=>{

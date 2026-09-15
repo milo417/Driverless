@@ -127,6 +127,11 @@ export function inspectNinjutsoV2ControlReply(view: DataView, query: NinjutsoV2C
         onlineRaw: raw[12], online: raw[12] !== 0,
       };
     case 'paired-mouse-pid':
+      // The official readPaired checks R[1] === 0x28 before trusting R[9..10] (I06 in the
+      // Ninjutso comparison). A reply that answers another opcode is not this answer, even
+      // when it happens to carry a legal PID. The other seven header bytes stay unchecked:
+      // no reviewed source describes their echo rule.
+      if (raw[1] !== 40) throw new Error('Unexpected Ninjutso paired-mouse reply command.');
       return { ...base, operation: 'paired-mouse-pid' as const, productId: raw[9] | raw[10] << 8 };
     case 'firmware':
       // Both checks are explicit in the official firmware getter. They still do
