@@ -264,6 +264,13 @@ export function buildBaseline({throws}) {
   // Critic finding 6: `// identity` / `// framing` turned any value throw green with
   // nothing in the diff. Every annotation is frozen too, so adding one is reviewable.
   const annotated = throws.filter(entry => entry.classification === 'comment').map(shape).sort(order);
+  // A throw inside a try whose catch only records an issue is classified `caught`, on the
+  // reasoning that it never escapes. It does: gwolves-codec's decodeGWolvesProfile rethrows
+  // `issues[0].reason`, which is whichever of these four messages the reader caught, and a
+  // computed message records only its own source text. So the four value conditions behind
+  // it were frozen nowhere and a fifth would have moved nothing. A caught value condition a
+  // strict decoder can re-raise is a value throw in disguise; the caught set is frozen too.
+  const caught = throws.filter(entry => entry.classification === 'caught').map(shape).sort(order);
   const byFile = {};
   for (const entry of value) byFile[entry.file] = (byFile[entry.file] ?? 0) + 1;
   // Critic finding 9: not every frozen entry is "a value problem in a device reply". Some
@@ -272,7 +279,7 @@ export function buildBaseline({throws}) {
   // but the headline number must not be read as a count of device-reply value checks.
   const requestShape = value.filter(entry => /(^|\u2192 )(specification|finalmouseCommand)/.test(entry.function)).length;
   const encoderViaDecoder = value.filter(entry => /\u2192 encode/i.test(entry.function) || /^encode/i.test(entry.function)).length;
-  return {schemaVersion:2, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length, requestShape, encoderViaDecoder, deviceReply:value.length - requestShape - encoderViaDecoder}, byFile, value, annotated};
+  return {schemaVersion:3, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length, requestShape, encoderViaDecoder, deviceReply:value.length - requestShape - encoderViaDecoder, caught:caught.length}, byFile, value, annotated, caught};
 }
 
 const key = entry => `${entry.file} ${entry.function} ${JSON.stringify(entry.message)}`;
@@ -287,7 +294,13 @@ export function diffBaseline(live, baseline) {
   const annotated = [], unannotated = [];
   for (const [entry, n] of isAnnotated) for (let i = (wasAnnotated.get(entry) ?? 0); i < n; i++) annotated.push(entry);
   for (const [entry, n] of wasAnnotated) for (let i = (isAnnotated.get(entry) ?? 0); i < n; i++) unannotated.push(entry);
-  return {added:added.sort(), removed:removed.sort(), annotated:annotated.sort(), unannotated:unannotated.sort()};
+  // And so is the caught set, for the reason buildBaseline states.
+  const wasCaught = count(baseline?.caught), isCaught = count(live.caught);
+  const caughtAdded = [], caughtRemoved = [];
+  for (const [entry, n] of isCaught) for (let i = (wasCaught.get(entry) ?? 0); i < n; i++) caughtAdded.push(entry);
+  for (const [entry, n] of wasCaught) for (let i = (isCaught.get(entry) ?? 0); i < n; i++) caughtRemoved.push(entry);
+  return {added:added.sort(), removed:removed.sort(), annotated:annotated.sort(), unannotated:unannotated.sort(),
+    caughtAdded:caughtAdded.sort(), caughtRemoved:caughtRemoved.sort()};
 }
 
 export function summarize({files, throws}) {
@@ -312,14 +325,16 @@ async function main(args) {
     // Critic finding 7: comparing file text made a CRLF checkout or a missing trailing
     // newline fail with "0 new, 0 removed", which misdirects. The frozen lists are
     // compared structurally; formatting drift is reported as what it is.
-    const {added, removed, annotated, unannotated} = diffBaseline(baseline, current);
-    const drifted = added.length || removed.length || annotated.length || unannotated.length;
+    const {added, removed, annotated, unannotated, caughtAdded, caughtRemoved} = diffBaseline(baseline, current);
+    const drifted = added.length || removed.length || annotated.length || unannotated.length || caughtAdded.length || caughtRemoved.length;
     if (!object(current) || drifted) {
       for (const entry of added) console.error(`+ ${entry}`);
       for (const entry of removed) console.error(`- ${entry}`);
       for (const entry of annotated) console.error(`+ annotated ${entry}`);
       for (const entry of unannotated) console.error(`- annotated ${entry}`);
-      throw new Error(`Decode value-throw baseline is stale: ${out} (${added.length} new, ${removed.length} removed, ${annotated.length} newly annotated, ${unannotated.length} un-annotated). Regenerate deliberately with \`npm run decode:scan\` and review the diff.`);
+      for (const entry of caughtAdded) console.error(`+ caught ${entry}`);
+      for (const entry of caughtRemoved) console.error(`- caught ${entry}`);
+      throw new Error(`Decode value-throw baseline is stale: ${out} (${added.length} new, ${removed.length} removed, ${annotated.length} newly annotated, ${unannotated.length} un-annotated, ${caughtAdded.length} newly caught, ${caughtRemoved.length} no longer caught). Regenerate deliberately with \`npm run decode:scan\` and review the diff.`);
     }
     if (await readFile(out, 'utf8') !== contents) {
       throw new Error(`Decode value-throw baseline has the same contents but different formatting or metadata: ${out}. Regenerate with \`npm run decode:scan\`; check line endings (this file must be LF).`);

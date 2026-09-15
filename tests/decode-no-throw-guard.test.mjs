@@ -302,7 +302,7 @@ test('scan scope: codecs the registry reaches, through session and runtime modul
 });
 test('diffBaseline: a second throw with an already-frozen message is reported, and so is a removal', () => {
   const entry = {file:'f', function:'g', message:'m'};
-  const none = {annotated:[], unannotated:[]};
+  const none = {annotated:[], unannotated:[], caughtAdded:[], caughtRemoved:[]};
   assert.deepEqual(diffBaseline({value:[entry, entry]}, {value:[entry]}), {added:['f g "m"'], removed:[], ...none});
   assert.deepEqual(diffBaseline({value:[]}, {value:[entry]}), {added:[], removed:['f g "m"'], ...none});
   assert.deepEqual(diffBaseline({value:[entry]}, {}), {added:['f g "m"'], removed:[], ...none});
@@ -310,13 +310,32 @@ test('diffBaseline: a second throw with an already-frozen message is reported, a
   // Critic finding 6: annotations are frozen too. Silencing a value throw with
   // `// identity` is a baseline change, not an invisible one.
   assert.deepEqual(diffBaseline({value:[], annotated:[entry]}, {value:[entry], annotated:[]}),
-    {added:[], removed:['f g "m"'], annotated:['f g "m"'], unannotated:[]});
+    {added:[], removed:['f g "m"'], annotated:['f g "m"'], unannotated:[], caughtAdded:[], caughtRemoved:[]});
   assert.deepEqual(diffBaseline({value:[entry], annotated:[]}, {value:[], annotated:[entry]}),
-    {added:['f g "m"'], removed:[], annotated:[], unannotated:['f g "m"']});
+    {added:['f g "m"'], removed:[], annotated:[], unannotated:['f g "m"'], caughtAdded:[], caughtRemoved:[]});
+  // A caught throw is frozen for the same reason: gwolves-codec's strict decoder rethrows
+  // the message its tolerant reader caught, so a new one is a new value throw in practice.
+  assert.deepEqual(diffBaseline({caught:[entry]}, {caught:[]}),
+    {added:[], removed:[], ...none, caughtAdded:['f g "m"']});
+  assert.deepEqual(diffBaseline({caught:[]}, {caught:[entry]}),
+    {added:[], removed:[], ...none, caughtRemoved:['f g "m"']});
 });
+
 
 const scan = await scanDecodeThrows(root);
 const live = buildBaseline(scan);
+// decodeGWolvesProfile throws `reading.issues[0].reason`, whose source text is all the scan
+// can record. The four messages behind it are classified `caught` because the tolerant
+// reader's catch only records an issue -- but they escape through the strict decoder, so
+// every one of them must be in the frozen caught set, not merely somewhere in the scan.
+test('gwolves: the four messages the strict decoder can rethrow are all frozen', () => {
+  const rethrown = ['Unknown G-Wolves polling rate.', 'Invalid G-Wolves DPI stage checksum.',
+    'Unreviewed G-Wolves DPI stage mode.', 'G-Wolves DPI is outside the reviewed range.'];
+  const frozen = live.caught.filter(entry => entry.file === 'lib/protocols/gwolves-codec.ts').map(entry => entry.message);
+  assert.deepEqual([...frozen].sort(), [...rethrown].sort());
+  const bytes = profile(); scalar(bytes, 0, 3);
+  assert.throws(() => gwolves.decodeGWolvesProfile(bytes), error => frozen.includes(error.message));
+});
 
 // Remediated readers form the strict set outside the vocabulary allowlist: every throw
 // the scan classifies as value must be one the program kept on purpose (a layout-
@@ -401,7 +420,7 @@ test('npm run decode:scan:check fails on a stale baseline and names the differen
   const result = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check', '--out', stale], {cwd:root, encoding:'utf8'});
   assert.equal(result.status, 1);
   assert.match(result.stderr, /^\+ /m);
-  assert.match(result.stderr, /baseline is stale: .*\(1 new, 0 removed, 0 newly annotated, 0 un-annotated\)/);
+  assert.match(result.stderr, /baseline is stale: .*\(1 new, 0 removed, 0 newly annotated, 0 un-annotated, 0 newly caught, 0 no longer caught\)/);
   const fresh = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check'], {cwd:root, encoding:'utf8'});
   assert.equal(fresh.status, 0, fresh.stderr);
   assert.equal(JSON.parse(fresh.stdout.trim().split('\n').pop()).check, true);

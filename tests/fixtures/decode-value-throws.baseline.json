@@ -45,7 +45,30 @@
     "lib/protocols/valkyrie-codec.ts": 7,
     "lib/protocols/zaunkoenig-codec.ts": 9
   },
+  "caught": [
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "readGWolvesProfile",
+      "message": "G-Wolves DPI is outside the reviewed range."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "readGWolvesProfile",
+      "message": "Invalid G-Wolves DPI stage checksum."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "readGWolvesProfile",
+      "message": "Unknown G-Wolves polling rate."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "readGWolvesProfile",
+      "message": "Unreviewed G-Wolves DPI stage mode."
+    }
+  ],
   "counts": {
+    "caught": 4,
     "deviceReply": 283,
     "encoderViaDecoder": 74,
     "files": 41,
@@ -54,7 +77,7 @@
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "value": [
     {
       "file": "lib/protocols/asus-codec.ts",
