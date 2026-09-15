@@ -1109,3 +1109,34 @@ test('razer tolerant readers separate record association from value conditions',
   assert.equal(codec.decodeRazerCharging(Uint8Array.from([0, 0])), false);
   assert.throws(() => codec.decodeRazerCharging(Uint8Array.from([0, 4])));
 });
+
+test('a razer value this build cannot read costs the writes, not the device', async () => {
+  // An unrecognised polling code. The vendor's own GET would substitute 100 Hz or
+  // 8000 Hz here; reporting a substituted frequency as a reading is what this avoids.
+  const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x00c1));
+  Object.assign(mouse.collections[0], {usagePage:1, usage:2, featureReports:[]});
+  mouse.rate = 0x77;
+  const s = session(mouse);
+  const state = await s.connect();
+  assert.equal(state.pollingRate, undefined, 'no rate is offered for a code this build cannot read');
+  assert.equal(state.telemetry.pollingRateHz, undefined, 'no substituted frequency is published');
+  assert.equal(state.writeMode, 'read-only');
+  const issue = (state.featureIssues ?? []).find(item => item.feature === 'polling-rate');
+  assert.ok(issue, 'the unreadable field must be named');
+  assert.equal(issue.kind, 'limitation');
+  assert.match(issue.message, /no substituted frequency/);
+  // The rest of the device is still readable.
+  // The mock's active stage is the second row, so 1600 is the current DPI.
+  assert.equal(state.telemetry.dpiX, 1600);
+  await s.disconnect();
+
+  // A readable rate keeps every affordance.
+  const good = new FamilyMouse(getRazerCandidate(0x1532, 0x00c1));
+  Object.assign(good.collections[0], {usagePage:1, usage:2, featureReports:[]});
+  const clean = session(good);
+  const ok = await clean.connect();
+  assert.equal(ok.writeMode, 'experimental-device');
+  assert.equal(ok.featureIssues, undefined);
+  assert.ok(ok.pollingRate);
+  await clean.disconnect();
+});
