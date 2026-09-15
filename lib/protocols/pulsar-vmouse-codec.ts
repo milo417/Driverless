@@ -104,7 +104,7 @@ export interface PulsarVReadIssue {
  * reported as unread here rather than silently read as false.
  */
 export function readPulsarVBoolean(payload: Uint8Array, what = 'flag'): {value: boolean | null; issue?: PulsarVReadIssue} {
-  if (payload.length !== 1) throw new Error('Invalid Pulsar boolean response.');
+  if (payload.length !== 1) throw new Error('Invalid Pulsar boolean response.'); // framing: the length, not the value
   if (payload[0] > 1) return {value: null, issue: {field: 'boolean', raw: [...payload],
     reason: `${what} byte ${payload[0]} is neither of the two states this build has evidence for; the raw byte is preserved and the flag is not assumed false`}};
   return {value: payload[0] === 1};
@@ -127,7 +127,7 @@ export function decodePulsarVPid(payload: Uint8Array): number {
  * is worse than reporting none.
  */
 export function readPulsarVProfile(payload: Uint8Array): {value: number | null; issue?: PulsarVReadIssue} {
-  if (payload.length !== 1) throw new Error('Invalid Pulsar profile.');
+  if (payload.length !== 1) throw new Error('Invalid Pulsar profile.'); // framing: the length, not the value
   if (payload[0] < 1 || payload[0] > 4) return {value: null, issue: {field: 'profile', raw: [...payload],
     reason: `profile ${payload[0]} is outside the four this build has evidence for; the raw byte is preserved and no profile is assumed`}};
   return {value: payload[0]};
@@ -144,7 +144,7 @@ export function decodePulsarVProfile(payload: Uint8Array): number {
  * rule, and applying it to a reading is this build's own choice.
  */
 export function readPulsarVSelection(payload: Uint8Array): {value: {count: number; active: number} | null; issue?: PulsarVReadIssue} {
-  if (payload.length !== 2) throw new Error('Invalid Pulsar DPI selection.');
+  if (payload.length !== 2) throw new Error('Invalid Pulsar DPI selection.'); // framing: the length, not the value
   if (payload[0] < 1 || payload[0] > 6 || payload[1] < 1 || payload[1] > payload[0]) return {value: null, issue: {field: 'dpi-selection', raw: [...payload],
     reason: `stage count ${payload[0]} with active stage ${payload[1]} is outside the 1-6 the vendor's editor offers; the raw bytes are preserved and no stage table is published`}};
   return {value: {count: payload[0], active: payload[1]}};
@@ -196,7 +196,7 @@ export function decodePulsarVDpi(payload: Uint8Array, stage: number): PulsarVDpi
  */
 export function readPulsarVPolling(payload: Uint8Array): {value: number | null; issue?: PulsarVReadIssue} {
   const rates = [125, 500, 1000, 2000, 4000, 8000];
-  if (payload.length !== 1) throw new Error('Unknown Pulsar polling rate.');
+  if (payload.length !== 1) throw new Error('Unknown Pulsar polling rate.'); // framing: the length, not the code
   if (payload[0] >= rates.length) return {value: null, issue: {field: 'polling-rate', raw: [...payload],
     reason: `polling code ${payload[0]} is not in the reviewed table; the raw code is preserved and no rate is assumed`}};
   return {value: rates[payload[0]]};
@@ -213,7 +213,7 @@ export function decodePulsarVPolling(payload: Uint8Array): number {
  * stored 40 would clamp to 100%, which is a number the device never reported.
  */
 export function readPulsarVBattery(payload: Uint8Array): {value: number | null; issue?: PulsarVReadIssue} {
-  if (payload.length !== 1) throw new Error('Invalid Pulsar battery level.');
+  if (payload.length !== 1) throw new Error('Invalid Pulsar battery level.'); // framing: the length, not the code
   if (payload[0] > 20 && payload[0] !== 255) return {value: null, issue: {field: 'battery', raw: [...payload],
     reason: `battery code ${payload[0]} is above the 20 steps this build has evidence for; the raw code is preserved and no percentage is assumed`}};
   return {value: payload[0] === 255 ? null : payload[0] * 5};
