@@ -74,8 +74,11 @@ export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
   ...CORSAIR_NXP_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'corsair-nxp-config','experimental-volatile',['read-dpi','read-polling','read-firmware','write-dpi'])),
   ...MCHOSE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'mchose-mhub-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
   ...PULSAR_C_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'pulsar-cmouse-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
-  ...HIDPP_RECEIVER_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-receiver','experimental-volatile')),
-  ...HIDPP_USB_ROUTING_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-discovered','experimental-volatile')),
+  // runtime.ts:109 returns writeMode:'read-only' for this adapter. Declaring anything else
+  // makes the support page advertise writes the runtime will not perform.
+  ...HIDPP_RECEIVER_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-receiver','read-only')),
+  // runtime.ts:110 likewise. Only the three HIDPP_MODELS rows below are volatile-writable.
+  ...HIDPP_USB_ROUTING_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-discovered','read-only')),
   ...ZAUNKOENIG_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'zaunkoenig-m2k-m3k-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
   ...Object.entries(HIDPP_MODELS).map(([pid, model]) => candidate(0x046d, Number(pid), model, 'wired', 'logitech-hidpp20-wired', 'experimental-volatile')),
   ...Object.entries(COMPX_DEVICES).filter(([id]) => ['373e:6a','373e:6b'].includes(id)).map(([id, [model, connection]]) => {
