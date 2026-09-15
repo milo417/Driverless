@@ -9,12 +9,12 @@ export function steelSeriesInput(view:DataView):Uint8Array {
   return new Uint8Array(view.buffer,view.byteOffset,view.byteLength).slice();
 }
 export function decodeSteelSeriesTable(bytes:Uint8Array):Uint8Array {
-  if (bytes.length !== 32 || bytes[0] !== 0x1b || bytes[1] !== 0 || bytes[2] < 1 || bytes[2] > 5 || bytes[3] < 1 || bytes[3] > bytes[2] || bytes.slice(9).some(Boolean)) throw new Error('Invalid SteelSeries DPI table reply.');
+  if (bytes.length !== 32 || bytes[0] !== 0x1b || bytes[1] !== 0 || bytes[2] < 1 || bytes[2] > 5 || bytes[3] < 1 || bytes[3] > bytes[2] || bytes.slice(9).some(Boolean)) throw new Error('Invalid SteelSeries DPI table reply.'); // value: stage count and active index are values, mixed here with length and header
   for (let i=0;i<5;i++) if (!STEELSERIES_DPI_CODES.includes(bytes[4+i]) && !(i >= bytes[2] && bytes[4+i] === 0)) throw new Error('Unknown SteelSeries DPI encoding.');
   return bytes.slice();
 }
 export function decodeSteelSeriesPolling(bytes:Uint8Array):number {
-  if (bytes.length !== 32 || bytes[0] < 1 || bytes[0] > 4 || bytes.slice(1).some(Boolean)) throw new Error('Invalid SteelSeries polling reply.');
+  if (bytes.length !== 32 || bytes[0] < 1 || bytes[0] > 4 || bytes.slice(1).some(Boolean)) throw new Error('Invalid SteelSeries polling reply.'); // value: the polling code enum is a value, mixed here with length
   return bytes[0];
 }
 export function steelSeriesDpi(code:number):number {

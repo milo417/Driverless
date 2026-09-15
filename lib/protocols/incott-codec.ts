@@ -165,6 +165,6 @@ export function decodeIncottOnline(body: Uint8Array): boolean {
 export function decodeIncottProfile(body: Uint8Array): number {
   const raw = payload(body, 0x86);
   const profile = new DataView(raw.buffer).getUint32(2, true);
-  if (raw[1] !== 9 || profile > 3) throw new Error('Invalid Incott profile index reply.');
+  if (raw[1] !== 9 || profile > 3) throw new Error('Invalid Incott profile index reply.'); // value: the profile bound is a value, mixed here with the command echo
   return profile;
 }

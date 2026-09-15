@@ -126,6 +126,31 @@ function branchLiterals(node, source) {
   return [];
 }
 
+/**
+ * A bare `throw x` is a rethrow only when x is the enclosing catch clause's own binding.
+ * Critic finding 2: treating every identifier as a rethrow let `const err = new Error(
+ * 'DPI is out of range.'); if (bad) throw err;` disappear from the scan entirely, and
+ * that is one refactor away from the hidpp-extended degradable-marker pattern.
+ */
+function rethrowOf(statement, boundary) {
+  const expression = statement.expression;
+  if (!ts.isIdentifier(expression)) return null;
+  const name = expression.text;
+  for (let child = statement, parent = statement.parent; parent && child !== boundary; child = parent, parent = parent.parent) {
+    if (ts.isCatchClause(parent) && parent.variableDeclaration && ts.isIdentifier(parent.variableDeclaration.name)
+      && parent.variableDeclaration.name.text === name) return {rethrow:true};
+  }
+  // Not a catch binding: resolve the nearest initializer and classify that instead.
+  for (let scope = statement.parent; scope && scope !== boundary.parent; scope = scope.parent) {
+    for (const declaration of collect(scope, ts.isVariableDeclaration)) {
+      if (ts.isIdentifier(declaration.name) && declaration.name.text === name && declaration.initializer) {
+        return {rethrow:false, expression:declaration.initializer};
+      }
+    }
+  }
+  return {rethrow:false, expression:null};
+}
+
 /** True when the throw sits in a try block whose catch clause never throws. */
 function caughtLocally(node, boundary) {
   for (let child = node, parent = node.parent; parent && child !== boundary; child = parent, parent = parent.parent) {
@@ -160,15 +185,37 @@ export function scanSource(text, file = 'codec.ts') {
   }
   const lineOf = position => source.getLineAndCharacterOfPosition(position).line + 1;
   const restOfLine = position => { const end = text.indexOf('\n', position); return text.slice(position, end < 0 ? text.length : end); };
+  // Critic finding 1: a helper's throw was keyed once by (file, helper, message), so a new
+  // value check routed through an existing throwing helper moved nothing. darmoshark-codec
+  // has 19 `integer(...)` call sites behind a single baseline entry, and Darmoshark is the
+  // next codec in the queue. Every call site of a throwing helper is therefore its own
+  // frozen entry, named by the caller and the call text.
+  const callSitesOf = name => {
+    const sites = [];
+    for (const [caller, entry] of functions) {
+      if (caller === name || !via.has(caller)) continue;
+      for (const call of collect(entry.body, ts.isCallExpression)) {
+        if (ts.isIdentifier(call.expression) && call.expression.text === name) {
+          sites.push({caller, text:call.getText(source).replace(/\s+/g, ' ')});
+        }
+      }
+    }
+    return sites;
+  };
   const throws = [];
   for (const [name, entry] of functions) {
     if (!via.has(name)) continue;
+    const isHelper = via.get(name).size > 0;
     for (const statement of collect(entry.body, ts.isThrowStatement)) {
-      const {callee, message} = messageOf(statement.expression, source);
-      const rethrow = ts.isIdentifier(statement.expression);
+      const resolved = rethrowOf(statement, entry.node);
+      const {callee, message} = messageOf(resolved && !resolved.rethrow && resolved.expression ? resolved.expression : statement.expression, source);
+      const rethrow = resolved?.rethrow === true;
       const tail = restOfLine(statement.end);
       const classification = rethrow ? 'rethrow' : caughtLocally(statement, entry.node) ? 'caught' : VALUE_COMMENT.test(tail) ? 'value' : IDENTITY_COMMENT.test(tail) ? 'comment' : IDENTITY_MESSAGE.test(message) ? 'identity' : 'value';
-      throws.push({file, function:name, line:lineOf(statement.getStart(source)), callee, message, classification, via:[...via.get(name)].sort()});
+      const base = {file, line:lineOf(statement.getStart(source)), callee, message, classification, via:[...via.get(name)].sort()};
+      const sites = isHelper && classification === 'value' ? callSitesOf(name) : [];
+      if (sites.length) for (const site of sites) throws.push({...base, function:`${site.caller} \u2192 ${site.text}`, helper:name});
+      else throws.push({...base, function:name});
     }
   }
   return throws;
@@ -182,11 +229,15 @@ export async function scanDecodeThrows(root = process.cwd(), registry = REGISTRY
 
 /** The frozen part of a scan: value throws only, so identity checks may come and go freely. */
 export function buildBaseline({throws}) {
-  const value = throws.filter(entry => entry.classification === 'value').map(({file, function:name, message}) => ({file, function:name, message}))
-    .sort((a, b) => a.file.localeCompare(b.file, 'en') || a.function.localeCompare(b.function, 'en') || a.message.localeCompare(b.message, 'en'));
+  const shape = ({file, function:name, message}) => ({file, function:name, message});
+  const order = (a, b) => a.file.localeCompare(b.file, 'en') || a.function.localeCompare(b.function, 'en') || a.message.localeCompare(b.message, 'en');
+  const value = throws.filter(entry => entry.classification === 'value').map(shape).sort(order);
+  // Critic finding 6: `// identity` / `// framing` turned any value throw green with
+  // nothing in the diff. Every annotation is frozen too, so adding one is reviewable.
+  const annotated = throws.filter(entry => entry.classification === 'comment').map(shape).sort(order);
   const byFile = {};
   for (const entry of value) byFile[entry.file] = (byFile[entry.file] ?? 0) + 1;
-  return {schemaVersion:1, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length}, byFile, value};
+  return {schemaVersion:2, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length}, byFile, value, annotated};
 }
 
 const key = entry => `${entry.file} ${entry.function} ${JSON.stringify(entry.message)}`;
@@ -196,7 +247,12 @@ export function diffBaseline(live, baseline) {
   const before = count(baseline?.value), after = count(live.value); const added = [], removed = [];
   for (const [entry, n] of after) for (let i = (before.get(entry) ?? 0); i < n; i++) added.push(entry);
   for (const [entry, n] of before) for (let i = (after.get(entry) ?? 0); i < n; i++) removed.push(entry);
-  return {added:added.sort(), removed:removed.sort()};
+  // Annotations are frozen the same way: a new `// identity` on a value throw is a change.
+  const wasAnnotated = count(baseline?.annotated), isAnnotated = count(live.annotated);
+  const annotated = [], unannotated = [];
+  for (const [entry, n] of isAnnotated) for (let i = (wasAnnotated.get(entry) ?? 0); i < n; i++) annotated.push(entry);
+  for (const [entry, n] of wasAnnotated) for (let i = (isAnnotated.get(entry) ?? 0); i < n; i++) unannotated.push(entry);
+  return {added:added.sort(), removed:removed.sort(), annotated:annotated.sort(), unannotated:unannotated.sort()};
 }
 
 export function summarize({files, throws}) {
@@ -218,11 +274,20 @@ async function main(args) {
   if (check) {
     let current = null;
     try { current = JSON.parse(await readFile(out, 'utf8')); } catch { /* a missing baseline is reported below */ }
-    if (!object(current) || await readFile(out, 'utf8') !== contents) {
-      const {added, removed} = diffBaseline(baseline, current);
+    // Critic finding 7: comparing file text made a CRLF checkout or a missing trailing
+    // newline fail with "0 new, 0 removed", which misdirects. The frozen lists are
+    // compared structurally; formatting drift is reported as what it is.
+    const {added, removed, annotated, unannotated} = diffBaseline(baseline, current);
+    const drifted = added.length || removed.length || annotated.length || unannotated.length;
+    if (!object(current) || drifted) {
       for (const entry of added) console.error(`+ ${entry}`);
       for (const entry of removed) console.error(`- ${entry}`);
-      throw new Error(`Decode value-throw baseline is stale: ${out} (${added.length} new, ${removed.length} removed). Regenerate deliberately with \`npm run decode:scan\` and review the diff.`);
+      for (const entry of annotated) console.error(`+ annotated ${entry}`);
+      for (const entry of unannotated) console.error(`- annotated ${entry}`);
+      throw new Error(`Decode value-throw baseline is stale: ${out} (${added.length} new, ${removed.length} removed, ${annotated.length} newly annotated, ${unannotated.length} un-annotated). Regenerate deliberately with \`npm run decode:scan\` and review the diff.`);
+    }
+    if (await readFile(out, 'utf8') !== contents) {
+      throw new Error(`Decode value-throw baseline has the same contents but different formatting or metadata: ${out}. Regenerate with \`npm run decode:scan\`; check line endings (this file must be LF).`);
     }
   } else { await mkdir(path.dirname(out), {recursive:true}); await writeFile(out, contents); }
   console.log(JSON.stringify({check, ...summarize(scan), value:baseline.counts.value}));

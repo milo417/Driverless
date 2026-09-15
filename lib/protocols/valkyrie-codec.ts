@@ -21,9 +21,9 @@ export function decodeValkyrieIdentity(raw:Uint8Array,candidate:ValkyrieCandidat
   return {id,firmware:view.getUint16(5,true)};
 }
 export function decodeValkyrieDpi(raw:Uint8Array):ValkyrieDpi {
-  if(raw.length!==64||raw[0]!==0x90||raw[2]>7)throw new Error('Invalid Valkyrie DPI reply.');
+  if(raw.length!==64||raw[0]!==0x90||raw[2]>7)throw new Error('Invalid Valkyrie DPI reply.'); // value: the active-stage bound is a value, mixed here with length and header
   const view=new DataView(raw.buffer,raw.byteOffset,raw.byteLength),stages=Array.from({length:8},(_,index)=>({x:view.getUint16(8+index*2,true),y:view.getUint16(24+index*2,true),rgb:(raw[40+index*3]<<16)|(raw[41+index*3]<<8)|raw[42+index*3]}));
-  if(stages.every(stage=>stage.x===0))throw new Error('Valkyrie did not return any enabled DPI stage.');
+  if(stages.every(stage=>stage.x===0))throw new Error('Valkyrie did not return any enabled DPI stage.'); // value: an all-zero stage table is a value, not a missing answer
   return {raw:Uint8Array.from(raw),active:raw[2],stages};
 }
 export function valkyrieDpiKey(dpi:ValkyrieDpi):string{return `${dpi.active}:${Array.from(dpi.raw.slice(8)).join(',')}`;}

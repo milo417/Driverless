@@ -44,7 +44,7 @@ export function decodeZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):
   const dpi=(dpiIndex+1)*candidate.dpiStep;
   if (dpi>candidate.dpiMax) throw new Error('Zaunkoenig DPI exceeds the connected model range.');
   const lodCode=(word>>>9)&3;
-  if (!Object.hasOwn(candidate.lod,lodCode)) throw new Error('Unknown Zaunkoenig lift-off distance for this model.');
+  if (!Object.hasOwn(candidate.lod,lodCode)) throw new Error('Unknown Zaunkoenig lift-off distance for this model.'); // value: an unknown LOD code is a value, not an identity
   const highSpeedUsb=(word&0x2000)!==0;
   const pollingIndex=(word>>>11)&3;
   return {word,dpi,dpiIndex,lodCode,liftOffDistance:candidate.lod[lodCode],highSpeedUsb,pollingIndex,

@@ -107,7 +107,7 @@ export function decodePulsarVSelection(payload: Uint8Array): {
 }
 export function decodePulsarVDpi(payload: Uint8Array, stage: number): PulsarVDpiStage {
   if (payload.length !== 6 || payload[0] !== stage || payload[1] > 1) {
-    throw new Error('Pulsar DPI stage echo or binding mismatch.');
+    throw new Error('Pulsar DPI stage echo or binding mismatch.'); // value: the binding flag is a value, mixed here with the stage echo
   }
   const x = payload[2] | (payload[3] << 8);
   const y = payload[4] | (payload[5] << 8);

@@ -179,6 +179,8 @@ export function encodeA(value:number):Uint8Array { if (value > 9) throw new Erro
 export const readB = (data:Uint8Array):number => data.map(byte => { if (byte > 200) throw new Error('unknown enum code'); return byte; })[0];
 export function decodeC(value:number, flag:boolean):number { const bytes = encodeA(value); if (!bytes.length) throw new Error(flag ? 'empty encoding' : 'no ' + 'bytes'); return bytes[0]; }
 function unreached():void { throw new Error('not reachable from a decoder'); }
+export function decodeD(data:Uint8Array):number { return helper(data[2]); }
+export function decodeE(data:Uint8Array):number { const err = new RangeError('DPI is out of range.'); if (data[0] > 5) throw err; return data[0]; }
 function aliased(code:number):number { if (code > 3) throw new Error('unknown enum code'); return code; }
 export { aliased as decodeAliased };
 export class Decoder { decode():void { throw new Error('class methods are not scanned'); } }
@@ -191,16 +193,22 @@ export class Decoder { decode():void { throw new Error('class methods are not sc
     ['decodeA', 'Error', 'Unexpected mode reply.', 'value', ''],
     ['decodeA', 'Error', 'Unknown flag bit.', 'caught', ''],
     ['decodeA', 'error', '', 'rethrow', ''],
-    ['helper', 'RangeError', 'Unsupported enum code.', 'value', 'decodeA'],
-    ['check', 'Error', 'nine', 'value', 'decodeA'],
-    ['check', 'Error', 'wrapped: ${String(error)}', 'value', 'decodeA'],
-    ['encodeA', 'Error', 'write range', 'value', 'decodeC'],
+    // Critic finding 1: a throwing helper is frozen once per CALL SITE, named by the
+    // caller and the call text. helper() is reached from decodeA and decodeD, so it is
+    // two entries; routing a new value check through it can no longer be invisible.
+    ['decodeA \u2192 helper(data[1])', 'RangeError', 'Unsupported enum code.', 'value', 'decodeA,decodeD'],
+    ['decodeD \u2192 helper(data[2])', 'RangeError', 'Unsupported enum code.', 'value', 'decodeA,decodeD'],
+    ['decodeA \u2192 check(data)', 'Error', 'nine', 'value', 'decodeA'],
+    ['decodeA \u2192 check(data)', 'Error', 'wrapped: ${String(error)}', 'value', 'decodeA'],
+    ['decodeC \u2192 encodeA(value)', 'Error', 'write range', 'value', 'decodeC'],
     ['readB', 'Error', 'unknown enum code', 'value', ''],
     ['decodeC', 'Error', 'empty encoding | no  | bytes', 'value', ''],
+    // Critic finding 2: an error built on a prior line and thrown by name is the value
+    // throw it was built as, not a rethrow. Only a catch binding is a rethrow (line 9).
+    ['decodeE', 'RangeError', 'DPI is out of range.', 'value', ''],
     ['aliased', 'Error', 'unknown enum code', 'value', ''],
   ]);
-  assert.deepEqual(throws.map(entry => entry.line), [3, 4, 5, 6, 8, 9, 12, 13, 13, 14, 15, 16, 18]);
-  assert.deepEqual(throws.map(entry => entry.file), Array(13).fill('sample-codec.ts'));
+  assert.deepEqual(throws.map(entry => entry.file), Array(15).fill('sample-codec.ts'));
 });
 test('scanner: only value imports make a module reachable', () => {
   const sample = "import type { A } from './a';\nimport { b, type C } from './b';\nexport type { D } from './d';\nexport { e } from './e';\nimport x from 'pkg';\nimport './side';\n";
@@ -215,10 +223,17 @@ test('scan scope: codecs the registry reaches, through session and runtime modul
 });
 test('diffBaseline: a second throw with an already-frozen message is reported, and so is a removal', () => {
   const entry = {file:'f', function:'g', message:'m'};
-  assert.deepEqual(diffBaseline({value:[entry, entry]}, {value:[entry]}), {added:['f g "m"'], removed:[]});
-  assert.deepEqual(diffBaseline({value:[]}, {value:[entry]}), {added:[], removed:['f g "m"']});
-  assert.deepEqual(diffBaseline({value:[entry]}, {}), {added:['f g "m"'], removed:[]});
-  assert.deepEqual(diffBaseline({value:[entry]}, {value:[entry]}), {added:[], removed:[]});
+  const none = {annotated:[], unannotated:[]};
+  assert.deepEqual(diffBaseline({value:[entry, entry]}, {value:[entry]}), {added:['f g "m"'], removed:[], ...none});
+  assert.deepEqual(diffBaseline({value:[]}, {value:[entry]}), {added:[], removed:['f g "m"'], ...none});
+  assert.deepEqual(diffBaseline({value:[entry]}, {}), {added:['f g "m"'], removed:[], ...none});
+  assert.deepEqual(diffBaseline({value:[entry]}, {value:[entry]}), {added:[], removed:[], ...none});
+  // Critic finding 6: annotations are frozen too. Silencing a value throw with
+  // `// identity` is a baseline change, not an invisible one.
+  assert.deepEqual(diffBaseline({value:[], annotated:[entry]}, {value:[entry], annotated:[]}),
+    {added:[], removed:['f g "m"'], annotated:['f g "m"'], unannotated:[]});
+  assert.deepEqual(diffBaseline({value:[entry], annotated:[]}, {value:[], annotated:[entry]}),
+    {added:['f g "m"'], removed:[], annotated:[], unannotated:['f g "m"']});
 });
 
 const scan = await scanDecodeThrows(root);
@@ -266,7 +281,7 @@ test('npm run decode:scan:check fails on a stale baseline and names the differen
   const result = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check', '--out', stale], {cwd:root, encoding:'utf8'});
   assert.equal(result.status, 1);
   assert.match(result.stderr, /^\+ /m);
-  assert.match(result.stderr, /baseline is stale: .*\(1 new, 0 removed\)/);
+  assert.match(result.stderr, /baseline is stale: .*\(1 new, 0 removed, 0 newly annotated, 0 un-annotated\)/);
   const fresh = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check'], {cwd:root, encoding:'utf8'});
   assert.equal(fresh.status, 0, fresh.stderr);
   assert.equal(JSON.parse(fresh.stdout.trim().split('\n').pop()).check, true);

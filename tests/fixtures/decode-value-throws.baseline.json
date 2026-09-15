@@ -1,52 +1,53 @@
 {
   "allowlist": "length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command",
+  "annotated": [],
   "annotation": "\\/\\/\\s*(identity|framing)\\b",
   "byFile": {
     "lib/protocols/asus-codec.ts": 2,
     "lib/protocols/aula-codec.ts": 1,
     "lib/protocols/compx-codec.ts": 75,
-    "lib/protocols/darmoshark-codec.ts": 6,
+    "lib/protocols/darmoshark-codec.ts": 18,
     "lib/protocols/darmoshark-light-codec.ts": 1,
     "lib/protocols/darmoshark-macro-codec.ts": 9,
-    "lib/protocols/eeprom16-codec.ts": 8,
+    "lib/protocols/eeprom16-codec.ts": 9,
     "lib/protocols/endgame-codec.ts": 6,
     "lib/protocols/endgame-profile-codec.ts": 3,
-    "lib/protocols/finalmouse-codec.ts": 3,
+    "lib/protocols/finalmouse-codec.ts": 8,
     "lib/protocols/glorious-codec.ts": 7,
     "lib/protocols/gwolves-codec.ts": 2,
-    "lib/protocols/gwolves-htm-codec.ts": 2,
+    "lib/protocols/gwolves-htm-codec.ts": 3,
     "lib/protocols/hidpp-codec.ts": 9,
     "lib/protocols/hidpp-extended-codec.ts": 3,
-    "lib/protocols/incott-codec.ts": 5,
+    "lib/protocols/incott-codec.ts": 6,
     "lib/protocols/keychron-codec.ts": 4,
     "lib/protocols/koone-macro-codec.ts": 9,
-    "lib/protocols/ksnake-codec.ts": 3,
-    "lib/protocols/mchose-codec.ts": 1,
-    "lib/protocols/nape-bindings-codec.ts": 1,
-    "lib/protocols/nape-codec.ts": 9,
+    "lib/protocols/ksnake-codec.ts": 4,
+    "lib/protocols/mchose-codec.ts": 2,
+    "lib/protocols/nape-bindings-codec.ts": 2,
+    "lib/protocols/nape-codec.ts": 10,
     "lib/protocols/pulsar-cmouse-codec.ts": 5,
-    "lib/protocols/pulsar-vmouse-codec.ts": 11,
+    "lib/protocols/pulsar-vmouse-codec.ts": 12,
     "lib/protocols/pwnage-button-codec.ts": 1,
     "lib/protocols/pwnage-codec.ts": 3,
     "lib/protocols/pwnage-dpi-codec.ts": 5,
     "lib/protocols/pwnage-power-codec.ts": 1,
-    "lib/protocols/rapoo-codec.ts": 6,
+    "lib/protocols/rapoo-codec.ts": 11,
     "lib/protocols/razer-codec.ts": 23,
     "lib/protocols/roccat-codec.ts": 2,
     "lib/protocols/scyrox-codec.ts": 3,
     "lib/protocols/scyrox-info-codec.ts": 1,
     "lib/protocols/steelseries-aerox-codec.ts": 1,
-    "lib/protocols/steelseries-codec.ts": 1,
-    "lib/protocols/valkyrie-codec.ts": 1,
-    "lib/protocols/zaunkoenig-codec.ts": 3
+    "lib/protocols/steelseries-codec.ts": 3,
+    "lib/protocols/valkyrie-codec.ts": 3,
+    "lib/protocols/zaunkoenig-codec.ts": 4
   },
   "counts": {
     "files": 37,
-    "value": 236
+    "value": 271
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "value": [
     {
       "file": "lib/protocols/asus-codec.ts",
@@ -130,6 +131,66 @@
     },
     {
       "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "G-Wolves requires its source-declared settings index 1."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "G-Wolves ripple control is not established."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "G-Wolves uses fixed settings index 1 and no sensor-model query."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Invalid CompX brightness selector."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Invalid CompX button query."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Invalid CompX profile."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Unexpected CompX profile."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Unknown CompX dialect."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Unknown CompX read command."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Unknown CompX read target."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Unsupported CompX advanced read dialect."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply → specification(query)",
+      "message": "Unsupported G-Wolves-only read."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
       "function": "decodeCompxSetting",
       "message": "G-Wolves ripple control is not established."
     },
@@ -155,6 +216,181 @@
     },
     {
       "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "CompX writes require a source-declared profile 1..3."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX active DPI stage."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX angle."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX boolean setting."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX classic button parameters."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX debounce."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX DPI color table."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX DPI write table."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX keyboard binding."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX performance flag."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX polling write value."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid CompX sleep timeout."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves basic button mapping."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves button action."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves click debounce group."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves competitive mode."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves DPI lighting."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves lift-off debounce."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves light brightness."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves switch modes."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Invalid G-Wolves wheel settings."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Unexpected LAMZU LOD mode."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Unknown CompX write command."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Unknown CompX write target or dialect."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Unsupported G-Wolves setting or settings index."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Unsupported G-Wolves-only write."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply → encodeCompxWrite(write)",
+      "message": "Unsupported WLMOUSE LOD mode."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "A macro needs 1–2045 events."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro delay."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro key event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro mouse event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro wheel direction."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Macro exceeds the reviewed 4090-byte limit."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Unknown macro event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
       "function": "decodeGwolvesMacroReply",
       "message": "G-Wolves macro command failed; reconnect and inspect the device."
     },
@@ -165,283 +401,68 @@
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxLod",
-      "message": "Invalid classic CompX LOD."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "CompX writes require a source-declared profile 1..3."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX active DPI stage."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX angle."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX boolean setting."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX classic button parameters."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX debounce."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX DPI color table."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX DPI write table."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX keyboard binding."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX performance flag."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX polling write value."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid CompX sleep timeout."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves basic button mapping."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves button action."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves click debounce group."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves competitive mode."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves DPI lighting."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves lift-off debounce."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves light brightness."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves switch modes."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Invalid G-Wolves wheel settings."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Unexpected LAMZU LOD mode."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Unknown CompX write command."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Unknown CompX write target or dialect."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Unsupported G-Wolves setting or settings index."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Unsupported G-Wolves-only write."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeCompxWrite",
-      "message": "Unsupported WLMOUSE LOD mode."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "A macro needs 1–2045 events."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Invalid macro delay."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Invalid macro event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Invalid macro key event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Invalid macro mouse event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Invalid macro wheel direction."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Macro exceeds the reviewed 4090-byte limit."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroEvents",
-      "message": "Unknown macro event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid G-Wolves macro slot."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid macro allocation size."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid macro chunk bounds."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid macro directory offset."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid native macro-reference location."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Invalid native macro-reference write."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "encodeGwolvesMacroOperation",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
       "message": "Unknown G-Wolves macro operation."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "G-Wolves requires its source-declared settings index 1."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "G-Wolves ripple control is not established."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "G-Wolves uses fixed settings index 1 and no sensor-model query."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Invalid CompX brightness selector."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Invalid CompX button query."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Invalid CompX profile."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Unexpected CompX profile."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Unknown CompX dialect."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Unknown CompX read command."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Unknown CompX read target."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Unsupported CompX advanced read dialect."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "specification",
-      "message": "Unsupported G-Wolves-only read."
+      "function": "encodeCompxWrite → encodeCompxLod(write.value)",
+      "message": "Invalid classic CompX LOD."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
       "function": "decodeDarmosharkPower",
       "message": "Invalid Darmoshark power record."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(battery,0,100,'battery percentage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(charge,0,3,'charge state')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(profile,0,4,'profile')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(rateCount,1,6,'polling capability')",
+      "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
@@ -460,13 +481,53 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "integer",
+      "function": "decodeDarmosharkSettings → integer(activeStage,0,stageCount-1,'active DPI stage')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "validateDarmosharkDpi",
+      "function": "decodeDarmosharkSettings → integer(angle,-30,30,'angle tuning')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(lod,0,2,'lift-off level')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(s[offset],0,1,'sensor boolean')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(stageCount,1,5,'DPI stage mask')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(system[10],0,1,'quick response')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(system[14],0,1,'wheel direction')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → validateDarmosharkDpi(stage.x,candidate)",
       "message": "Darmoshark DPI must use a 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → validateDarmosharkDpi(stage.y,candidate)",
+      "message": "Darmoshark DPI must use a 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "validateDarmosharkDpi → integer(value,candidate.dpiMin,candidate.dpiMax,'DPI')",
+      "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-light-codec.ts",
@@ -495,27 +556,27 @@
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "encodeDarmosharkMacroEvents",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
       "message": "A Darmoshark macro leaves keys pressed."
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "encodeDarmosharkMacroEvents",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
       "message": "Invalid Darmoshark macro event count."
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "encodeDarmosharkMacroEvents",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
       "message": "Invalid Darmoshark macro timing."
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "encodeDarmosharkMacroEvents",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
       "message": "This Darmoshark macro event is not supported for binding."
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "encodeDarmosharkMacroEvents",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
       "message": "Unbalanced Darmoshark macro key events."
     },
     {
@@ -535,8 +596,18 @@
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
+      "function": "decodeEepromProfileResponse → responseFrame(view,request)",
+      "message": "EEPROM response must contain exactly 16 bytes."
+    },
+    {
+      "file": "lib/protocols/eeprom16-codec.ts",
       "function": "decodeEepromRate",
       "message": "Unknown EEPROM polling rate code."
+    },
+    {
+      "file": "lib/protocols/eeprom16-codec.ts",
+      "function": "decodeEepromResponse → responseFrame(view,request)",
+      "message": "EEPROM response must contain exactly 16 bytes."
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
@@ -552,11 +623,6 @@
       "file": "lib/protocols/eeprom16-codec.ts",
       "function": "readEepromSystem",
       "message": "EEPROM system row must contain ten bytes."
-    },
-    {
-      "file": "lib/protocols/eeprom16-codec.ts",
-      "function": "responseFrame",
-      "message": "EEPROM response must contain exactly 16 bytes."
     },
     {
       "file": "lib/protocols/endgame-codec.ts",
@@ -605,18 +671,43 @@
     },
     {
       "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseActuation → responseBytes(view, family, 'tmr-actuation')",
+      "message": "Finalmouse input report must contain exactly 63 bytes."
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseClickModes → responseBytes(view, family, 'click-mode')",
+      "message": "Finalmouse input report must contain exactly 63 bytes."
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseColor → responseBytes(view, family, 'indicator-color')",
+      "message": "Finalmouse input report must contain exactly 63 bytes."
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseFirmware → responseBytes(view, family, 'mouse-firmware')",
+      "message": "Finalmouse input report must contain exactly 63 bytes."
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseMsp → responseBytes(view, family, 'tmr-msp')",
+      "message": "Finalmouse input report must contain exactly 63 bytes."
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
       "function": "decodeFinalmouseValue",
       "message": "Finalmouse returned an invalid zero value."
     },
     {
       "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "finalmouseCommand",
-      "message": "Unsupported Finalmouse read command."
+      "function": "decodeFinalmouseValue → responseBytes(view, family, operation)",
+      "message": "Finalmouse input report must contain exactly 63 bytes."
     },
     {
       "file": "lib/protocols/finalmouse-codec.ts",
-      "function": "responseBytes",
-      "message": "Finalmouse input report must contain exactly 63 bytes."
+      "function": "responseBytes → finalmouseCommand(family, operation)",
+      "message": "Unsupported Finalmouse read command."
     },
     {
       "file": "lib/protocols/glorious-codec.ts",
@@ -627,6 +718,11 @@
       "file": "lib/protocols/glorious-codec.ts",
       "function": "decodeGloriousEternalReport",
       "message": "Unrecognized Eternal performance record."
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "decodeGloriousEternalReport → encodeGloriousEternalQuery(profile)",
+      "message": "Unsupported Eternal stored profile."
     },
     {
       "file": "lib/protocols/glorious-codec.ts",
@@ -645,12 +741,7 @@
     },
     {
       "file": "lib/protocols/glorious-codec.ts",
-      "function": "encodeGloriousEternalQuery",
-      "message": "Unsupported Eternal stored profile."
-    },
-    {
-      "file": "lib/protocols/glorious-codec.ts",
-      "function": "gloriousEternalDpiCode",
+      "function": "decodeGloriousEternalResearchBlock → gloriousEternalDpiCode(dpi)",
       "message": "Unsupported Eternal DPI."
     },
     {
@@ -670,7 +761,12 @@
     },
     {
       "file": "lib/protocols/gwolves-htm-codec.ts",
-      "function": "feature",
+      "function": "decodeHtmActiveProfile → feature(view,HTM_COMMAND_REPORT,5)",
+      "message": "Invalid HTM Feature response."
+    },
+    {
+      "file": "lib/protocols/gwolves-htm-codec.ts",
+      "function": "decodeHtmProfile → feature(view,HTM_DATA_REPORT,519)",
       "message": "Invalid HTM Feature response."
     },
     {
@@ -735,8 +831,18 @@
     },
     {
       "file": "lib/protocols/incott-codec.ts",
+      "function": "decodeIncottDpiReply → incottRawToDpi(rawCpi, sensor)",
+      "message": "Incott raw CPI is outside the confirmed sensor table."
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
       "function": "decodeIncottOnline",
       "message": "Invalid Incott online flag."
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "decodeIncottProfile",
+      "message": "Invalid Incott profile index reply."
     },
     {
       "file": "lib/protocols/incott-codec.ts",
@@ -750,13 +856,8 @@
     },
     {
       "file": "lib/protocols/incott-codec.ts",
-      "function": "incottDpiMaximum",
+      "function": "incottRawToDpi → incottDpiMaximum(sensor)",
       "message": "Unconfirmed Incott sensor."
-    },
-    {
-      "file": "lib/protocols/incott-codec.ts",
-      "function": "incottRawToDpi",
-      "message": "Incott raw CPI is outside the confirmed sensor table."
     },
     {
       "file": "lib/protocols/keychron-codec.ts",
@@ -780,48 +881,53 @@
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "A KO-ONE macro needs 1–512 events."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Invalid KO-ONE macro delay."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Invalid KO-ONE macro event."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Invalid KO-ONE macro key."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Invalid KO-ONE macro modifier."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Invalid KO-ONE macro mouse button."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Invalid KO-ONE macro wheel direction."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "KO-ONE macro exceeds the 1024-byte editor limit."
     },
     {
       "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "encodeKooneMacroEvents",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
       "message": "Unknown KO-ONE macro event."
+    },
+    {
+      "file": "lib/protocols/ksnake-codec.ts",
+      "function": "decodeKsnakeBattery",
+      "message": "Invalid K-snake battery reply."
     },
     {
       "file": "lib/protocols/ksnake-codec.ts",
@@ -840,12 +946,22 @@
     },
     {
       "file": "lib/protocols/mchose-codec.ts",
-      "function": "exactBody",
+      "function": "decodeIdentity → exactBody(view, MCHOSE_IDENTITY_BODY_BYTES, 'GET06 identity')",
+      "message": "Expected an explicit ${expectedBytes}-byte MCHOSE ${label} body."
+    },
+    {
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "decodeSettings → exactBody(view, MCHOSE_SETTINGS_BODY_BYTES, 'GET67 settings')",
       "message": "Expected an explicit ${expectedBytes}-byte MCHOSE ${label} body."
     },
     {
       "file": "lib/protocols/nape-bindings-codec.ts",
-      "function": "index",
+      "function": "decodeNapeEncoder → index(direction, 1, 'encoder direction')",
+      "message": "Invalid Nape ${label}."
+    },
+    {
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "layer → index(value, 7, 'layer')",
       "message": "Invalid Nape ${label}."
     },
     {
@@ -880,6 +996,16 @@
     },
     {
       "file": "lib/protocols/nape-codec.ts",
+      "function": "decodeNapePolling → pollingChannel(reply[10], reply[11])",
+      "message": "Unsupported Nape polling table."
+    },
+    {
+      "file": "lib/protocols/nape-codec.ts",
+      "function": "decodeNapePolling → pollingChannel(reply[5], reply[6])",
+      "message": "Unsupported Nape polling table."
+    },
+    {
+      "file": "lib/protocols/nape-codec.ts",
       "function": "decodeNapeReceiver",
       "message": "Receiver does not identify exactly one active Keychron Nape Pro."
     },
@@ -889,28 +1015,23 @@
       "message": "Unsupported Nape receiver slot status."
     },
     {
-      "file": "lib/protocols/nape-codec.ts",
-      "function": "pollingChannel",
-      "message": "Unsupported Nape polling table."
-    },
-    {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "decodePulsarCDpi → axis(value,identity)",
       "message": "Unsupported Pulsar DPI range."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "decodePulsarCDpi → axis(value,identity)",
       "message": "Unsupported Pulsar DPI range."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "decodePulsarCDpi → axis(value,identity)",
       "message": "Unsupported Pulsar DPI step."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "decodePulsarCDpi → axis(value,identity)",
       "message": "Unsupported Pulsar DPI."
     },
     {
@@ -935,6 +1056,11 @@
     },
     {
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVDpi",
+      "message": "Pulsar DPI stage echo or binding mismatch."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
       "function": "decodePulsarVFirmware",
       "message": "Invalid Pulsar firmware version."
     },
@@ -955,23 +1081,23 @@
     },
     {
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
-      "function": "decodePulsarVSelection",
-      "message": "Invalid Pulsar DPI selection."
-    },
-    {
-      "file": "lib/protocols/pulsar-vmouse-codec.ts",
-      "function": "specification",
+      "function": "decodePulsarVReply → specification(query)",
       "message": "Invalid Pulsar DPI stage."
     },
     {
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
-      "function": "specification",
+      "function": "decodePulsarVReply → specification(query)",
       "message": "Unexpected Pulsar DPI stage."
     },
     {
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
-      "function": "specification",
+      "function": "decodePulsarVReply → specification(query)",
       "message": "Unknown Pulsar read operation."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVSelection",
+      "message": "Invalid Pulsar DPI selection."
     },
     {
       "file": "lib/protocols/pwnage-button-codec.ts",
@@ -1030,6 +1156,11 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooRead → integer(length,1,24,'read length')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
       "function": "decodeRapooSettings",
       "message": "Invalid Rapoo configuration snapshot."
     },
@@ -1040,18 +1171,38 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "encodeRapooPolling",
+      "function": "decodeRapooSettings → encodeRapooPolling(rate)",
       "message": "Unsupported Rapoo polling rate."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "integer",
+      "function": "decodeRapooSettings → integer(activeStage,0,stageCount-1,'active DPI stage')",
       "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "validateRapooDpi",
+      "function": "decodeRapooSettings → integer(stageCount,1,7,'enabled DPI stage count')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings → validateRapooDpi(stage.x,candidate)",
       "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings → validateRapooDpi(stage.y,candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "rapooProfileBase → integer(profile,0,7,'profile')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "validateRapooDpi → integer(value,candidate.dpiMin,candidate.dpiMax,'DPI')",
+      "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
@@ -1100,72 +1251,72 @@
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "razerChecksum",
+      "function": "decodeRazerReply → razerChecksum(frame)",
       "message": "Razer reports must contain 90 bytes."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer DPI reserved fields."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer DPI write table."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer low power threshold."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer polling selector."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer receiver indicators."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer rotation."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer sleep timeout."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Invalid Razer smart height."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Smart tracking is only reviewed for Viper V4."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "These power and indicator commands are only reviewed for Viper V4."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Unknown Razer operation."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Unknown Razer read or transaction."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
-      "function": "specification",
+      "function": "decodeRazerReply → specification(query, profile)",
       "message": "Unsupported Razer polling rate."
     },
     {
@@ -1205,8 +1356,28 @@
     },
     {
       "file": "lib/protocols/steelseries-codec.ts",
+      "function": "decodeSteelSeriesPolling",
+      "message": "Invalid SteelSeries polling reply."
+    },
+    {
+      "file": "lib/protocols/steelseries-codec.ts",
+      "function": "decodeSteelSeriesTable",
+      "message": "Invalid SteelSeries DPI table reply."
+    },
+    {
+      "file": "lib/protocols/steelseries-codec.ts",
       "function": "decodeSteelSeriesTable",
       "message": "Unknown SteelSeries DPI encoding."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "decodeValkyrieDpi",
+      "message": "Invalid Valkyrie DPI reply."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "decodeValkyrieDpi",
+      "message": "Valkyrie did not return any enabled DPI stage."
     },
     {
       "file": "lib/protocols/valkyrie-codec.ts",
@@ -1222,6 +1393,11 @@
       "file": "lib/protocols/zaunkoenig-codec.ts",
       "function": "decodeZaunkoenigWord",
       "message": "Invalid Zaunkoenig configuration word."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigWord",
+      "message": "Unknown Zaunkoenig lift-off distance for this model."
     },
     {
       "file": "lib/protocols/zaunkoenig-codec.ts",
