@@ -1052,3 +1052,60 @@ test('classic first table GET rejects corrupt framing while an uninterpretable v
     let events=0;s.addEventListener('statechange',()=>events++);await assert.rejects(s.connect());assert.equal(events,0);await tick();assert.equal(m.opened,false);await s.disconnect();
   }
 });
+
+// razer-read-boundaries-v5 split the four conditions that shared one `if` at the stage
+// entry, and graded polling and charging separately. Record association stays fatal;
+// the value conditions report the field as unread.
+test('razer tolerant readers separate record association from value conditions', () => {
+  const v4 = codec.RAZER_V4_PROFILE;
+  const table = (entries) => {
+    const bytes = new Uint8Array(80);
+    bytes.set([1, 1, entries.length]);
+    entries.forEach((entry, index) => bytes.set(entry, 3 + index * 7));
+    return bytes;
+  };
+  const entry = (id, x, y, extra = [0, 0]) => [id, x >> 8, x & 255, y >> 8, y & 255, ...extra];
+
+  // A stage numbered for a different slot is identity, and stays fatal.
+  assert.throws(() => codec.readRazerDpiStages(table([entry(2, 800, 800)]), v4));
+
+  // STAGE-ZERO, STAGE-CEILING and STAGE-EXTRA-WORD each leave one stage unread while the
+  // others survive, and the slot is never dropped.
+  for (const [bad, expected] of [
+    [entry(2, 0, 800), /reported zero/],
+    [entry(2, v4.dpiMax + 50, 800), /exceeds this build's/],
+    [entry(2, 800, 800, [1, 0]), /reserved word/],
+  ]) {
+    const reading = codec.readRazerDpiStages(table([entry(1, 400, 400), bad, entry(3, 1600, 1600)]), v4);
+    assert.equal(reading.stages.length, 3, 'an unread stage keeps its slot');
+    assert.deepEqual(reading.stages[0], {x: 400, y: 400});
+    assert.equal(reading.stages[1], null);
+    assert.deepEqual(reading.stages[2], {x: 1600, y: 1600});
+    assert.equal(reading.issues.length, 1);
+    assert.match(reading.issues[0], expected);
+    assert.throws(() => codec.decodeRazerDpiStages(table([entry(1, 400, 400), bad, entry(3, 1600, 1600)]), v4));
+  }
+
+  // POLLING: framing stays fatal; an unknown code and an out-of-set rate both keep the
+  // raw code. The vendor's 100 Hz / 8000 Hz GET fallback is deliberately not copied.
+  assert.throws(() => codec.readRazerPolling(Uint8Array.from([1]), v4));
+  const unknownRate = codec.readRazerPolling(Uint8Array.from([1, 0x77]), v4);
+  assert.equal(unknownRate.rate, null); assert.equal(unknownRate.raw, 0x77);
+  assert.match(unknownRate.issue, /no substituted frequency/);
+  assert.equal(codec.readRazerPolling(Uint8Array.from([1, 8]), v4).rate, 1000);
+
+  // CHARGING: the vendor's Protocol25 names seven states, so a value above 1 leaves the
+  // boolean unestablished and carries the name instead of collapsing to "not charging".
+  assert.throws(() => codec.readRazerCharging(Uint8Array.from([0])));
+  const fastCharge = codec.readRazerCharging(Uint8Array.from([0, 4]));
+  assert.equal(fastCharge.charging, null, 'a multi-state value must not become a boolean');
+  assert.equal(fastCharge.status, 4);
+  assert.equal(fastCharge.statusName, 'FastCharging');
+  assert.equal(fastCharge.issues.length, 1);
+  const otherBattery = codec.readRazerCharging(Uint8Array.from([1, 1]));
+  assert.equal(otherBattery.charging, null, 'an unbound battery id must not assert a charge state');
+  assert.match(otherBattery.issues[0], /not assumed to describe the same battery/);
+  assert.equal(codec.readRazerCharging(Uint8Array.from([0, 1])).charging, true);
+  assert.equal(codec.decodeRazerCharging(Uint8Array.from([0, 0])), false);
+  assert.throws(() => codec.decodeRazerCharging(Uint8Array.from([0, 4])));
+});
