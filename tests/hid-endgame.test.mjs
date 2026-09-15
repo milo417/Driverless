@@ -438,3 +438,62 @@ test('failed close retains the actual session until explicit retry and never clo
   await first.disconnect(); assert.equal(device.opened, true);
   await replacement.disconnect(); assert.equal(device.opened, false);
 });
+
+test('an Endgame value this build cannot read costs the settings, not the device',async()=>{
+  // The vendor's own configuration read (OP1 0x404657-0x404692, XM2 0x403bc9-0x403c04) checks the
+  // status byte, copies 1024 bytes verbatim and unpacks them with a branchless movzx/mov block.
+  // None of the three conditions below exists on its side, so none of them may cost the device.
+  const rate=new Device();rate.bytes[5]=3;const s=session(rate);
+  try{
+    const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.pollingRate,undefined);
+    assert.equal(state.telemetry.pollingRateHz,undefined);
+    assert.ok(state.featureIssues.some(issue=>/polling divider 3/.test(issue.message)),JSON.stringify(state.featureIssues));
+    // Everything the reply did carry is still published.
+    assert.equal(state.dpiStageControls.stages.length,3);
+    assert.equal(state.telemetry.dpiStages.length,4);
+    const stores=rate.sends.filter(row=>row.id===0xa0).length;
+    await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only/);
+    await assert.rejects(s.setDpiStage(1,800,{confirm:true}),/read-only/);
+    await assert.rejects(s.setLiftOffDistance(2,{confirm:true}),/read-only/);
+    await assert.rejects(s.setMotionSync(true,{confirm:true}),/read-only/);
+    assert.equal(rate.sends.filter(row=>row.id===0xa0).length,stores);
+  }finally{await s.disconnect();}
+
+  const count=new Device();count.bytes[14]=9;const s2=session(count);
+  try{
+    const state=await s2.connect();
+    assert.equal(state.writeMode,'read-only');
+    // Withheld whole: a four-row table would read as if stage 9's setting belonged to stage 4.
+    assert.equal(state.dpiStageControls,undefined);
+    assert.equal(state.telemetry.dpiStages,undefined);
+    assert.equal(state.settingGroups,undefined);
+    assert.ok(state.featureIssues.some(issue=>/stage count 9/.test(issue.message)));
+    // The rate came through the same reply and is unaffected by the stage fault.
+    assert.equal(state.pollingRate.current,1000);
+    await assert.rejects(s2.setDpiStage(1,800,{confirm:true}),/read-only/);
+  }finally{await s2.disconnect();}
+
+  const stage=new Device();new DataView(stage.bytes.buffer).setUint16(36+1*5,333,true);const s3=session(stage);
+  try{
+    const state=await s3.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.dpiStageControls,undefined);
+    assert.ok(state.featureIssues.some(issue=>/stage 2/.test(issue.message)&&/333/.test(issue.message)));
+  }finally{await s3.disconnect();}
+});
+test('Endgame framing and status stay fatal',async()=>{
+  for(const mutate of [payload=>payload[0]=2,payload=>payload[0]=0]){
+    const payload=new Uint8Array(1040);payload[0]=1;payload.set(body(),15);mutate(payload);
+    assert.throws(()=>c.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Invalid Endgame configuration response\./);
+    assert.throws(()=>c.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Invalid Endgame configuration response\./);
+  }
+  const short=new Uint8Array(1039);short[0]=1;
+  assert.throws(()=>c.readEndgameConfig(short,ENDGAME_CANDIDATES[0]),/Invalid Endgame configuration response\./);
+  // The strict decoder keeps its exact messages so existing callers are unaffected.
+  const faulty=new Uint8Array(1040);faulty[0]=1;faulty.set(body(),15);faulty[15+5]=3;
+  assert.throws(()=>c.decodeEndgameConfig(faulty,ENDGAME_CANDIDATES[0]),/Invalid Endgame polling divider\./);
+  const counted=new Uint8Array(1040);counted[0]=1;counted.set(body(),15);counted[15+14]=9;
+  assert.throws(()=>c.decodeEndgameConfig(counted,ENDGAME_CANDIDATES[0]),/Invalid Endgame enabled DPI stage count\./);
+});

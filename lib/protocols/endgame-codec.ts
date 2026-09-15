@@ -13,9 +13,26 @@ function endgameLodOptions(candidate:EndgameCandidate,bytes:Uint8Array):number[]
   return candidate.family==='op1-8k-pfle'?[0.7,1,2]:[...XM2_LOD_MM];
 }
 export interface EndgameDpiStage {x:number; y:number; split:boolean}
+/** A value in an already-framed Endgame configuration that this build cannot interpret. */
+export interface EndgameReadIssue {
+  field:'stage-count' | 'polling-divider' | 'dpi-stage';
+  /** One-based stage number when the issue belongs to a single stage. */
+  stage?:number;
+  /** Offset in the 1024-byte body, without the native 16-byte header. */
+  offset:number;
+  /** The bytes as received. They are never replaced by a default or a computed rate. */
+  raw:number[];
+  reason:string;
+}
 export interface EndgameConfig {
   bytes:Uint8Array; stages:EndgameDpiStage[]; enabledStages:number;
-  pollingRateHz:number; motionSync:boolean; glassMode:boolean;
+  /** Absent when the stored divider names no rate this build will state. Never 8000/0. */
+  pollingRateHz?:number;
+  motionSync:boolean; glassMode:boolean;
+  /** False when the stage table must be withheld whole rather than shown short. */
+  stagesUsable:boolean;
+  /** Empty on a clean read. Non-empty means the device is published read-only. */
+  issues:EndgameReadIssue[];
   liftOffDistance?:number; liftOffDistanceOptions?:number[]; motionSyncWritable:boolean;
   forceMaxSensorFps?:boolean;
   cpiDownshift?:number; smoothing?:number;
@@ -42,32 +59,82 @@ export function decodeEndgameFeature(view:DataView, reportId:number):{status:'re
   return {status:'ready', payload:Uint8Array.from(data)};
 }
 
-export function decodeEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate):EndgameConfig {
+const ISSUE_MESSAGE:Readonly<Record<EndgameReadIssue['field'],string>> = Object.freeze({
+  'stage-count':'Invalid Endgame enabled DPI stage count.',
+  'polling-divider':'Invalid Endgame polling divider.',
+  'dpi-stage':'Invalid Endgame enabled DPI stage.',
+});
+/**
+ * Tolerant read of the A0 configuration reply.
+ *
+ * Framing stays fatal: the report length and the status byte are what say this reply is the
+ * configuration. Both vendor tools agree on exactly that much and on nothing more. Their
+ * read is, in full: request report 0xA0 for 0x411 bytes, require the status byte to equal 1,
+ * `rep movsd` the 1024-byte body verbatim, then unpack it with a straight-line movzx/mov
+ * block that contains no branch and no comparison.
+ *
+ *   OP1 8k v1.12   0x00404657-0x00404692 read, 0x004046c0- unpacker
+ *   XM2 8k v2 1.07 0x00403bc9-0x00403c04 read, 0x00403c40- unpacker
+ *
+ * So the three value conditions below are this build's, not the device's, and each degrades:
+ *
+ *   stage-count      the vendor copies body byte 14 into its structure unchecked
+ *   polling-divider  body byte 5 likewise; 8000/divider is computed for display only
+ *   dpi-stage        the bounds come from the editors' numeric inputs and sliders
+ *                    (OP1 0x40dfxx-0x40e0xx, XM2 0x40e430-0x40e48a), never from the read
+ *
+ * None of the three moves a later field: the unpacker addresses every byte by a constant,
+ * and this decoder's stage loop runs four times whatever the count says. A degraded read
+ * keeps the raw bytes, states no rate it cannot name, and withholds the stage table whole
+ * rather than short: a four-row table under a count of 9 would read as if stage 9's setting
+ * belonged to stage 4. Evidence: audits/endgame/AUDIT.json.
+ */
+export function readEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate):EndgameConfig {
   if (!(payload instanceof Uint8Array) || payload.length !== ENDGAME_CONFIG_REPORT_BYTES || payload[0] !== 1) throw new Error('Invalid Endgame configuration response.');
   const bytes = payload.slice(15, 15 + ENDGAME_CONFIG_BYTES);
+  const issues:EndgameReadIssue[] = [];
   const enabledStages = bytes[OFFSET.stageCount];
-  if (enabledStages < 1 || enabledStages > 4) throw new Error('Invalid Endgame enabled DPI stage count.');
+  if (enabledStages < 1 || enabledStages > 4) issues.push({field:'stage-count', offset:OFFSET.stageCount, raw:[enabledStages],
+    reason:`enabled stage count ${enabledStages} is outside the 1-4 this build has evidence for; the raw byte is preserved and no stage table is published`});
   const divider = bytes[OFFSET.pollingDivider];
-  if (!divider || 8000 % divider !== 0) throw new Error('Invalid Endgame polling divider.');
+  const dividerUsable = Boolean(divider) && 8000 % divider === 0;
+  if (!dividerUsable) issues.push({field:'polling-divider', offset:OFFSET.pollingDivider, raw:[divider],
+    reason:`polling divider ${divider} ${divider ? `makes 8000/${divider} a rate this build will not state` : 'divides to no frequency'}; the raw byte is preserved and no rate is assumed`});
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const stages = Array.from({length:4}, (_, index) => {
     const offset = OFFSET.firstStage + 5 * index;
     const x = view.getUint16(offset + 1, true); const y = view.getUint16(offset + 3, true);
-    if (index < enabledStages && (bytes[offset] > 1 || !validEndgameDpi(candidate, x) || !validEndgameDpi(candidate, y))) throw new Error('Invalid Endgame enabled DPI stage.');
+    if (index < Math.min(enabledStages, 4) && (bytes[offset] > 1 || !validEndgameDpi(candidate, x) || !validEndgameDpi(candidate, y))) {
+      issues.push({field:'dpi-stage', stage:index + 1, offset, raw:[...bytes.subarray(offset, offset + 5)],
+        reason:`stage ${index + 1} of ${enabledStages} reports split ${bytes[offset]} and ${x}/${y} DPI, which this model's reviewed range does not express; the stage is not rewritten and the table is withheld whole`});
+    }
     return {x, y, split:bytes[offset] !== 0};
   });
+  const stagesUsable = !issues.some(issue => issue.field !== 'polling-divider');
   const glassMode = candidate.family !== 'op1-8k' && bytes[OFFSET.glassMode] !== 0;
   const lodOptions = endgameLodOptions(candidate,bytes);
   const lodValue=candidate.family==='op1-8k-pfle'&&bytes[OFFSET.lod]===0xa7?0.7:bytes[OFFSET.lod];
   const liftOffDistance = lodOptions && (candidate.family === 'xm2-8k-v2' && bytes[OFFSET.glassMode] === 0
     ? lodOptions[bytes[OFFSET.lod]] : lodOptions.includes(lodValue) ? lodValue : undefined);
   const tuning=bytes[OFFSET.sensorTuning];
-  return {bytes, enabledStages, stages, pollingRateHz:8000 / divider,
+  return {bytes, enabledStages, stages, stagesUsable, issues,
+    ...(dividerUsable ? {pollingRateHz:8000 / divider} : {}),
     ...(candidate.family==='xm2-8k-v2'?{cpiDownshift:(tuning>>2)&3,...((tuning&3)<3?{smoothing:tuning&3}:{})}:{}),
     motionSync:bytes[OFFSET.motionSync] !== 0, glassMode,
-    motionSyncWritable:[0,1].includes(bytes[OFFSET.motionSync]) && !glassMode && !(candidate.family === 'op1-8k' && divider === 1),
+    // An unreadable divider cannot rule out OP1's 8 kHz case, so it cannot authorise this either.
+    motionSyncWritable:[0,1].includes(bytes[OFFSET.motionSync]) && !glassMode && dividerUsable && !(candidate.family === 'op1-8k' && divider === 1),
     ...(candidate.family === 'xm2-8k-v2' && [0,1].includes(bytes[OFFSET.forceMaxSensorFps]) ? {forceMaxSensorFps:bytes[OFFSET.forceMaxSensorFps] === 1} : {}),
     ...(liftOffDistance === undefined ? {} : {liftOffDistance,liftOffDistanceOptions:lodOptions})};
+}
+/**
+ * Strict contract for every write path, expressed on the tolerant reader. The message and
+ * the order in which the three conditions are reported are unchanged, so existing callers
+ * and their tests see exactly what they saw before.
+ */
+export function decodeEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate):EndgameConfig {
+  const config = readEndgameConfig(payload, candidate);
+  if (config.issues.length) throw new Error(ISSUE_MESSAGE[config.issues[0].field]);
+  return config;
 }
 
 function writePacket(config:Uint8Array):Uint8Array<ArrayBuffer> {
