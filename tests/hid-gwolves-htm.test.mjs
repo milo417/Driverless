@@ -143,3 +143,30 @@ test('close failure remains retryable without closing a replacement session',asy
   await assert.rejects(first.disconnect(),/refused/);assert.equal(d.opened,true);d.close=finish;await first.disconnect();
   const next=session(d);await next.connect();await first.disconnect();assert.equal(d.opened,true);await next.disconnect();
 });
+
+test('an HTM active profile this build cannot read costs the settings, not the device',async()=>{
+  // The vendor's own reader at 0x4152b0 ends `cmp al,1 / cmp al,2 / cmp al,3 / or al,0xff`:
+  // it applies the same 1-3 set on the read, but answers with a sentinel and keeps going.
+  // 0xFF is never reported here as a profile number.
+  const d=new Device();d.active=5;
+  const s=session(d);
+  const state=await s.connect();
+  assert.equal(d.opened,true,'the device stays open');
+  assert.equal(state.telemetry.activeProfile,undefined);
+  assert.equal(state.settingsTarget,'htm:active-profile:unreadable');
+  assert.ok(state.featureIssues.some(issue=>/active profile 5/.test(issue.message)),JSON.stringify(state.featureIssues));
+  // Without a profile number there is no stored profile to ask for, so none was requested.
+  assert.deepEqual(d.sends.map(bytes=>bytes[0]),[2,2,2,2]);
+  assert.equal(d.reads.includes(6),false);
+  assert.equal(state.telemetry.dpiX,undefined);
+  assert.equal(state.telemetry.pollingRateHz,undefined);
+  await s.disconnect();
+});
+test('HTM report id and length stay fatal',()=>{
+  // A reply of the wrong length or from the wrong report is not the one that was asked for.
+  assert.throws(()=>codec.readHtmActiveProfile(view([0,2,0,0],5)),/Invalid HTM Feature response length or report ID\./);
+  assert.throws(()=>codec.readHtmActiveProfile(view([6,0,2,0,0,0],5)),/Invalid HTM Feature response length or report ID\./);
+  // The strict decoder keeps its exact message so existing callers are unaffected.
+  for(const value of [0,4,255])assert.throws(()=>codec.decodeHtmActiveProfile(view([0,value,0,0,0],5)),/HTM returned an unknown active profile\./);
+  assert.equal(codec.readHtmActiveProfile(view([0,255,0,0,0],5)).raw,255);
+});
