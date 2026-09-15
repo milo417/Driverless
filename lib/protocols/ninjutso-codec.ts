@@ -151,23 +151,51 @@ export function inspectNinjutsoV2ControlReply(view: DataView, query: NinjutsoV2C
  * Reproduces the source checksum comparison exactly, including its uncovered byte
  * and unmasked sum. This is an offline observation, never a correlated HID reply.
  */
-export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
+/** A value in an already-framed Ninjutso reply that this build cannot interpret. */
+export interface NinjutsoReadIssue {field:'battery' | 'charging' | 'dpi-stages' | 'polling-rate'; offset:number; raw:number[]; reason:string; strictMessage:string}
+/**
+ * Runs one strict helper and turns its throw into an issue, so the tolerant and the strict
+ * path can never disagree about what a field means.
+ */
+function tolerant<T extends object>(issues:NinjutsoReadIssue[], field:NinjutsoReadIssue['field'], offset:number, value:number, read:() => T):Partial<T> {
+  try { return read(); }
+  catch (error) {
+    const strictMessage = error instanceof Error ? error.message : String(error);
+    issues.push({field, offset, raw:[value], strictMessage, reason:`byte ${offset} is ${value}: ${strictMessage}`});
+    return {};
+  }
+}
+/**
+ * Tolerant read. Report ID, length, the header and the source checksum stay fatal; the
+ * value conditions audits/ninjutso/AUDIT.json cleared are collected instead.
+ *
+ * Vendor evidence, createSoraV2-DL6g5ddD.js: init() takes battery res[7], stages res[11],
+ * stage res[20] and rate res[24] straight out of the reply and rejects none of them, and
+ * its DPI table is the constant res.slice(12, 20) — the stage count sizes nothing. Its
+ * three fallbacks are deliberately not copied: battery 0 -> 100, "any non-zero is
+ * charging" with wired always true, and rate 0 for every non-8K device.
+ */
+export function readNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
   const raw = rawReport(view, 4, payloadSize(format) + 1);
   const endExclusive = raw.length - 3;
   const sum = raw.subarray(0, endExclusive).reduce((total, byte) => total + byte, 0);
   const stored = raw[raw.length - 2] | raw[raw.length - 1] << 8;
   if (sum !== stored) throw new Error('Ninjutso source checksum comparison failed.');
+  const issues:NinjutsoReadIssue[] = [];
   const count = raw[20];
   const active = raw[29];
-  if (count < 1 || count > 4 || active >= count) {
-    throw new Error('Invalid Ninjutso DPI stage count or selected stage.');
-  }
-  const dpiStages = Array.from({ length: count }, (_, index) => {
+  const stagesUsable = count >= 1 && count <= 4 && active < count;
+  if (!stagesUsable) issues.push({field:'dpi-stages', offset:20, raw:[count, active],
+    strictMessage:'Invalid Ninjutso DPI stage count or selected stage.',
+    reason:`stage count ${count} with selected stage ${active} is outside the 1-4 and 0-${count - 1} this build reads; the raw bytes are preserved and the table is withheld whole`});
+  const dpiStages = stagesUsable ? Array.from({ length: count }, (_, index) => {
     const offset = 21 + index * 2;
     return ((raw[offset] | raw[offset + 1] << 8) + 1) * 50;
-  });
+  }) : [];
   const rateCode = raw[33];
-  if (rateCode > 3) throw new Error('Unknown Ninjutso polling rate code.');
+  if (rateCode > 3) issues.push({field:'polling-rate', offset:33, raw:[rateCode],
+    strictMessage:'Unknown Ninjutso polling rate code.',
+    reason:`polling code ${rateCode} is not in this build's table; the raw code is preserved and no rate is assumed`});
   return {
     ...OFFLINE,
     format,
@@ -178,16 +206,24 @@ export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV
       uncoveredOffset: endExclusive, uncoveredValue: raw[endExclusive],
     },
     observations: {
-      batteryPercent: batteryPercent(raw[16]), charging: charging(raw[17]),
+      ...tolerant(issues, 'battery', 16, raw[16], () => ({batteryPercent: batteryPercent(raw[16])})),
+      ...tolerant(issues, 'charging', 17, raw[17], () => ({charging: charging(raw[17])})),
       fullChargeRaw: raw[18], onlineRaw: raw[19], online: raw[19] !== 0,
       dpiStageCount: count, activeDpiStage: active, dpiStages,
-      activeDpi: dpiStages[active], systemModeRaw: raw[30], lodRaw: raw[31],
+      activeDpi: stagesUsable ? dpiStages[active] : undefined, systemModeRaw: raw[30], lodRaw: raw[31],
       motionSyncRaw: raw[32], pollingRateCode: rateCode,
       // This decodes the table only. The source uses the field only for AE8C/AE8A.
       pollingRateFromCodeHz: [1000, 2000, 4000, 8000][rateCode],
       buttonDelayRaw: raw[34],
     },
+    issues,
   };
+}
+/** Strict entry: signature and every message unchanged, built on the tolerant reader. */
+export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
+  const reading = readNinjutsoV2Configuration(view, format);
+  if (reading.issues.length) throw new Error(reading.issues[0].strictMessage);
+  return reading;
 }
 
 /** Source-derived setting vectors; transport success is not a device ACK. */

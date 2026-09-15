@@ -5,7 +5,7 @@ import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent } from
 import { NINJUTSO_BUTTON_ACTIONS, encodeNinjutsoButtonWrites, encodeNinjutsoKeyboard, ninjutsoButtonCapabilities, ninjutsoButtonCurrent, ninjutsoButtonOffset, ninjutsoButtonRecord } from './ninjutso-buttons';
 import { encodeNinjutsoMacroBinding, encodeNinjutsoMacroEvents, encodeNinjutsoMacroRead, encodeNinjutsoMacroWrites, ninjutsoMacroReferences, ninjutsoMacroStore, updateNinjutsoMacroDirectory, type NinjutsoMacroSlot } from './ninjutso-macros';
 import {
-  decodeNinjutsoV2Angle, encodeNinjutsoV2AngleWrite, encodeNinjutsoV2Read, inspectNinjutsoV2ControlReply, inspectNinjutsoV2Configuration,
+  decodeNinjutsoV2Angle, encodeNinjutsoV2AngleWrite, encodeNinjutsoV2Read, inspectNinjutsoV2ControlReply, inspectNinjutsoV2Configuration, readNinjutsoV2Configuration, type NinjutsoReadIssue,
   normalizeNinjutsoV2Reply, encodeNinjutsoV2DpiWrite, encodeNinjutsoV2PollingWrite, encodeNinjutsoV2ActiveStageWrite, encodeNinjutsoV2MotionSyncWrite, encodeNinjutsoV2LodWrite, encodeNinjutsoV2ButtonDelayWrite,
   type NinjutsoV2ControlQuery, type NinjutsoV2Format,
 } from './ninjutso-codec';
@@ -212,7 +212,10 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     if(mousePid>=0xae14)issues.push({feature:'macros',kind:'limitation',message:'Ninjutso 3950 macro reference directory is not established.',label:{zh:'宏内容可编辑，暂不支持更改宏绑定或删除已绑定宏。',en:'Macro contents can be edited. Binding changes and deletion of assigned macros are not supported yet.'}});
     else if(!directory)issues.push({feature:'macros',kind:'limitation',message:'Ninjutso macro directory does not match button records.',label:{zh:'设备宏引用目录与按键数据不一致，暂不更改宏绑定。',en:'The macro directory and button records disagree. Macro bindings cannot be changed.'}});
     if(!refs.complete)issues.push({feature:'macros',kind:'limitation',message:'Ninjutso macro references are incomplete.',label:{zh:'存在未识别的按键引用，暂不编辑宏存储。',en:'Some button references are unrecognized. Macro storage is currently read-only.'}});
-    if(issues.length)state.featureIssues=issues;
+    // Appended, not assigned: a macro diagnostic must not erase the value issues collected
+    // for this read — they are the reason the device is read-only. Same defect Pro found in
+    // CompX (PR20-05); it is easy to write and invisible until something depends on it.
+    if(issues.length)(state.featureIssues??=[]).push(...issues);
     const actions=state.buttonActions;if(!actions||!directory||!refs.complete)return;
     const slotsWithContent=state.macros.slots.filter(slot=>slot.events?.length&&slot.byteLength>0).map(slot=>slot.id);
     if(!slotsWithContent.length&&!refs.bindings.length)return;
@@ -229,18 +232,28 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     if(!this.owned||!this.device.opened||OWNERS.get(this.device)!==this.token)throw new Error('Connect Ninjutso first.');
     const identity=await this.identity(),profile=await this.profile();
     const frame=await this.exchange(encodeNinjutsoV2Read({operation:'configuration',format:this.match.format,profile}));
-    const parsed=inspectNinjutsoV2Configuration(frame,this.match.format),values=parsed.observations;
+    const parsed=readNinjutsoV2Configuration(frame,this.match.format),values=parsed.observations;
+    const issues:NinjutsoReadIssue[]=[...parsed.issues];
     const raw=new Uint8Array(frame.buffer,frame.byteOffset,frame.byteLength).slice();
     const maximum=identity.mousePid>=0xae14?30000:26000;
-    if(values.dpiStages.some(dpi=>dpi<50||dpi>maximum))throw new Error('Ninjutso returned an out-of-range DPI stage.');
+    // The model ceiling is this build's, not the device's: the vendor's computeDpi reads
+    // the constant res.slice(12,20) and applies no bound. Same shape as Razer STAGE-CEILING.
+    const outOfRange=values.dpiStages.filter(dpi=>dpi<50||dpi>maximum);
+    if(outOfRange.length)issues.push({field:'dpi-stages',offset:21,raw:[...raw.slice(21,29)],
+      strictMessage:'Ninjutso returned an out-of-range DPI stage.',
+      reason:`stage values ${outOfRange.join(', ')} are outside this model's 50-${maximum} range; the raw table is preserved and withheld whole`});
     if(this.match.connection==='receiver'&&!values.online)throw new Error('Ninjutso configuration reports an offline receiver.');
     const options=[0xae8c,0xae8a].includes(this.match.productId)?[1000,2000,4000,8000]:[1000];
     // Non-8K paths are fixed 1K in the official client; never invent support
     // from a stored rate code belonging to another connection mode.
     const rate=options.length===1?1000:values.pollingRateFromCodeHz;
+    const tableUsable=!issues.some(issue=>issue.field==='dpi-stages');
+    const rateUsable=!issues.some(issue=>issue.field==='polling-rate')&&rate!==undefined;
     const macros=await this.readMacroSlots(profile);
     const repeatedFrame=await this.exchange(encodeNinjutsoV2Read({operation:'configuration',format:this.match.format,profile}));
-    inspectNinjutsoV2Configuration(repeatedFrame,this.match.format);
+    // The repeat read is a stability check; its bytes are compared below, so it uses the
+    // same tolerant reader rather than re-imposing the value conditions.
+    readNinjutsoV2Configuration(repeatedFrame,this.match.format);
     const repeatedRaw=new Uint8Array(repeatedFrame.buffer,repeatedFrame.byteOffset,repeatedFrame.byteLength);
     if(JSON.stringify(configurationSettings(raw))!==JSON.stringify(configurationSettings(repeatedRaw)))throw new Error('Ninjutso settings changed during reading.');
     const repeatedMacros=await this.readMacroSlots(profile);
@@ -254,25 +267,37 @@ class NinjutsoSession extends EventTarget implements MouseSession {
       : ([1,2].includes(values.lodRaw)?{current:values.lodRaw,options:[1,2],levels:{1:'low' as const,2:'medium' as const}}:undefined);
     const angle=[0xae14,0xae15,0xae16,0xae8a].includes(this.match.productId)?decodeNinjutsoV2Angle(raw[35]):undefined;
     const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:'Ninjutso Sora V2',protocolVersion:`NinjaForce report 4/${this.match.format}`,
-      hardwareVerified:false,writeMode:'experimental-device',
+      hardwareVerified:false,
+      // A field this build could not read is a field it cannot preserve across a write.
+      writeMode:issues.length?'read-only':'experimental-device',
       ...ninjutsoButtonCapabilities(raw,identity.mousePid),
       // min 100 is the write floor, not the read floor: word 0 decodes to 50 and a device
       // reporting it is displayed, but no reviewed vendor source names the UI minimum, so
       // writes stay at 100 (I05 in the Ninjutso comparison). Reads accept 50 above.
-      dpi:{current:values.activeDpi,min:100,max:maximum,step:50,axes:'xy',editableStages:values.dpiStages.map((_value,index)=>index+1)},
+      // Withheld whole, never shortened: the stage numbers key every write address.
+      ...(tableUsable?{dpi:{current:values.activeDpi!,min:100,max:maximum,step:50,axes:'xy' as const,editableStages:values.dpiStages.map((_value,index)=>index+1)}}:{}),
       ...(lod?{liftOffDistance:lod}:{}),
       ...(angle===undefined?{}:{angleTuning:{current:angle,min:-30,max:30,step:1}}),
       ...([0,1].includes(values.motionSyncRaw)?{motionSync:{current:values.motionSyncRaw===1}}:{}),
       ...([0,1,2].includes(values.buttonDelayRaw)?{settingGroups:[{id:'slamClick',label:{zh:'防误触发',en:'Slam-Click'},section:'performance' as const,
         fields:[{key:'level',label:{zh:'档位',en:'Level'},kind:'number' as const,current:values.buttonDelayRaw,min:0,max:2,step:1,options:[0,1,2],
           optionLabels:{0:{zh:'低',en:'Low'},1:{zh:'中',en:'Medium'},2:{zh:'高',en:'High'}}}]}]}:{}),
-      activeDpiStage:{current:values.activeDpiStage+1,options:values.dpiStages.map((_value,index)=>index+1)},pollingRate:{current:rate,options},
-      telemetry:{firmware:identity.firmware,activeProfile:profile,dpiX:values.activeDpi,dpiY:values.activeDpi,
-        dpiStages:values.dpiStages.map(value=>({x:value,y:value})),activeStage:values.activeDpiStage+1,
-        pollingRateHz:rate,batteryPercent:values.batteryPercent,charging:values.charging}};
+      ...(tableUsable?{activeDpiStage:{current:values.activeDpiStage+1,options:values.dpiStages.map((_value,index)=>index+1)}}:{}),
+      ...(rateUsable?{pollingRate:{current:rate!,options}}:{}),
+      telemetry:{firmware:identity.firmware,activeProfile:profile,
+        ...(tableUsable?{dpiX:values.activeDpi,dpiY:values.activeDpi,
+          dpiStages:values.dpiStages.map(value=>({x:value,y:value})),activeStage:values.activeDpiStage+1}:{}),
+        ...(rateUsable?{pollingRateHz:rate}:{}),
+        ...(values.batteryPercent===undefined?{}:{batteryPercent:values.batteryPercent}),
+        ...(values.charging===undefined?{}:{charging:values.charging})}};
+    if(issues.length)state.featureIssues=issues.map(issue=>({
+      feature:issue.field==='polling-rate'?'polling-rate' as const:issue.field==='dpi-stages'?'dpi' as const:'power' as const,
+      kind:'limitation' as const,
+      label:{zh:'部分设置暂不可读',en:'Some settings unreadable'},
+      message:`Ninjutso ${issue.field} at byte ${issue.offset}: ${issue.reason}`}));
     // The source SET clears disabled table slots. Avoid modifying dormant data
     // when this firmware returns nonzero values outside the enabled stage count.
-    if(!raw.slice(21+values.dpiStageCount*2,29).every(value=>value===0))delete state.dpi;
+    if(tableUsable&&!raw.slice(21+values.dpiStageCount*2,29).every(value=>value===0))delete state.dpi;
     state.telemetry!.buttonAssignments=Array.from({length:7},(_,i)=>{
       const record=ninjutsoButtonRecord(raw,identity.mousePid,i+1);return {id:i+1,type:record[0],data:[...record.slice(1)]};
     });
@@ -297,6 +322,8 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Ninjutso write.'));
     if(kind==='lod'?!Number.isFinite(value):!Number.isInteger(value))return Promise.reject(new Error('Invalid Ninjutso setting value.'));
     const shown=this.snapshot;
+    // A field this build could not read is a field it cannot preserve across a write.
+    if(shown?.state.writeMode==='read-only')return Promise.reject(new Error(`This Ninjutso device is read-only: ${(shown.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`));
     if(!shown)return Promise.reject(new Error('Read the Ninjutso configuration before writing.'));
     const targetStage=kind==='dpi'?shown.state.activeDpiStage?.current:kind==='dpi-stage'?requestedStage:undefined;
     if(kind==='dpi'||kind==='dpi-stage'){
