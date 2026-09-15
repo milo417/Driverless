@@ -22,7 +22,7 @@ export interface DeviceSettingGroup {
     min?: number;
     max?: number;
     step?: number;
-    unit?: 'ms' | 's' | 'mm';
+    unit?: 'ms' | 's' | 'mm' | 'DPI';
     /** May restrict numeric booleans to their currently permitted 0/1 values. */
     options?: number[];
     optionLabels?: Record<number, { zh: string; en: string }>;
