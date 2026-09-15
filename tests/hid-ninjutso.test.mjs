@@ -426,8 +426,13 @@ test('Ninjutso ignored SET and unrelated configuration drift fail readback witho
   }
 });
 
+// audits/ninjutso/AUDIT.json split this test's ten faults into the two classes the method
+// separates. The five below are identity or framing — a reply that is not the one we asked
+// for, or one whose integrity cannot be confirmed — plus the profile index, which is read
+// by the control-reply inspector this round does not touch. They still reject.
+// The four value faults moved to their own test below.
 test('Ninjutso rejects established malformed reply fields without publishing state',async()=>{
-  for(const fault of ['report','length','firmware-opcode','firmware-prefix','checksum','profile','stage','dpi','rate','battery']){
+  for(const fault of ['report','length','firmware-opcode','firmware-prefix','checksum','profile']){
     const d=new NinjutsoDevice();d.onRead=(raw,q)=>{
       if(fault==='report'){raw[0]=99;return raw;}if(fault==='length')return raw.subarray(2);
       if(q.data[0]===9){if(fault==='firmware-opcode')raw[1]=38;if(fault==='firmware-prefix')raw[12]=0;}
@@ -946,4 +951,44 @@ for(const fault of ['stale-data','stale-other-slot','ignored','unrelated','profi
 test('Ninjutso double macro reads reject contents changing within one snapshot',async()=>{
   const d=new NinjutsoDevice();d.macros.set(0,ninjaBytes());let passes=0;d.onRead=(raw,q)=>{if(q.data[0]===16&&q.data[5]===0&&q.data[3]===1&&++passes===2)raw[11]=21;return raw;};const s=sessionFor(d);
   try{await assert.rejects(s.connect(),/macros changed during/);assert.equal(writes(d).length,0);}finally{await s.disconnect();}
+});
+
+// Queue #10, audits/ninjutso/AUDIT.json: five value checks, all three questions 已证实.
+// The vendor's init() takes battery res[7], stages res[11], stage res[20] and rate res[24]
+// straight out of the reply and rejects none of them, and its DPI table is the constant
+// res.slice(12,20) — the stage count sizes nothing, so none of these can move a field.
+// Its three fallbacks are deliberately not copied: battery 0 -> 100, "any non-zero is
+// charging" with wired always true, and rate 0 for every non-8K device.
+test('a Ninjutso value this build cannot read costs the field, not the device',async()=>{
+  for(const [fault,mutate,feature,pattern] of [
+    ['stage',   raw=>{raw[20]=0;},                 'dpi',          /stage count 0/],
+    ['dpi',     raw=>{raw[21]=255;raw[22]=255;},   'dpi',          /outside this model/],
+    ['rate',    raw=>{raw[33]=4;},                 'polling-rate', /polling code 4/],
+    ['battery', raw=>{raw[16]=101;},               'power',        /byte 16 is 101/],
+  ]){
+    const d=new NinjutsoDevice();d.productId=0xae8c;
+    d.onRead=(raw,q)=>{if(q.id===4){mutate(raw);checksum(raw);}return raw;};
+    const s=sessionFor(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+    try{
+      const state=await s.connect();
+      assert.equal(severed,0,`${fault}: the device must survive`);
+      assert.equal(state.writeMode,'read-only',fault);
+      const issue=(state.featureIssues??[]).find(row=>row.feature===feature);
+      assert.ok(issue,`${fault}: the field is named`);assert.equal(issue.kind,'limitation');assert.match(issue.message,pattern);
+      if(feature==='dpi'){
+        assert.equal(state.dpi,undefined,`${fault}: a short table would renumber the stages`);
+        assert.equal(state.activeDpiStage,undefined,fault);
+        assert.equal(state.telemetry.dpiStages,undefined,fault);
+      }
+      if(feature==='polling-rate'){
+        assert.equal(state.pollingRate,undefined,'no rate is substituted for an unknown code');
+        assert.equal(state.telemetry.pollingRateHz,undefined,fault);
+      }
+      if(feature==='power')assert.equal(state.telemetry.batteryPercent,undefined,'0 -> 100 is a vendor fallback, not a reading');
+      const before=writes(d).length;
+      await assert.rejects(s.setDpi(1600,{confirm:true}),/read-only/,fault);
+      assert.equal(writes(d).length,before,`${fault}: a read-only device receives no write`);
+      assert.equal(severed,0,`${fault}: refusing a write must not disconnect`);
+    }finally{await s.disconnect();}
+  }
 });
