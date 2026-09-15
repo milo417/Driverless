@@ -2,18 +2,21 @@ import { createHidCloser } from './hid-close';
 import type {HidApi,HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import {STEELSERIES_CANDIDATE as C,STEELSERIES_POLLING} from './steelseries-candidates';
-import {decodeSteelSeriesPolling,decodeSteelSeriesTable,encodeSteelSeriesDpi,encodeSteelSeriesActiveStage,encodeSteelSeriesDpiTable,encodeSteelSeriesPolling,sameSteelSeriesConfig,steelSeriesCommand,steelSeriesDpi,steelSeriesDpiCode,steelSeriesInput,type SteelSeriesConfig} from './steelseries-codec';
+import {readSteelSeriesPolling,readSteelSeriesTable,encodeSteelSeriesDpi,encodeSteelSeriesActiveStage,encodeSteelSeriesDpiTable,encodeSteelSeriesPolling,sameSteelSeriesConfig,steelSeriesCommand,steelSeriesDpi,steelSeriesDpiCode,steelSeriesInput,type SteelSeriesConfig} from './steelseries-codec';
 export interface SteelSeriesAdapterMatch {
   adapterId:'steelseries-rival3'; model:string; vendorId:number; productId:number;
   connection:'wired'; hardwareVerified:false; writeMode:'experimental-device'; evidence:string[];
 }
 export interface SteelSeriesDeviceState extends DeviceRuntimeState {
   adapterId:'steelseries-rival3'; model:string; protocolVersion:string; connection:'wired';
-  hardwareVerified:false; identityVerified:false; writeMode:'experimental-device'; evidenceLevel:'source-reviewed-synthetic-tested';
-  dpi:{current:number; min:number; max:number; step:number;editableStages:number[]};
-  activeDpiStage:{current:number;options:number[]};
-  pollingRate:{current:number;options:number[]};
-  telemetry:{firmware:string;activeStage:number;dpiStages:{x:number;y:number}[];dpiX:number;dpiY:number;pollingRateHz:number};
+  hardwareVerified:false; identityVerified:false;
+  /** 'read-only' whenever a value in the reply could not be decoded. */
+  writeMode:'experimental-device' | 'read-only'; evidenceLevel:'source-reviewed-synthetic-tested';
+  /** Withheld whole when the stage table cannot be trusted; never published short. */
+  dpi?:{current:number; min:number; max:number; step:number;editableStages:number[]};
+  activeDpiStage?:{current:number;options:number[]};
+  pollingRate?:{current:number;options:number[]};
+  telemetry:{firmware:string;activeStage?:number;dpiStages?:{x:number;y:number}[];dpiX?:number;dpiY?:number;pollingRateHz?:number};
 }
 export interface SteelSeriesSessionOptions {hidApi?:HidApi;timeoutMs?:number;confirmRead?:boolean}
 export interface SteelSeriesSession extends EventTarget {
@@ -113,7 +116,7 @@ class Session extends EventTarget implements SteelSeriesSession {
     });
   }
   private async readConfig():Promise<SteelSeriesConfig> {
-    const table=decodeSteelSeriesTable(await this.query(0x1b,0));
+    const reading=readSteelSeriesTable(await this.query(0x1b,0));const table=reading.table;
     const dcpi:number[]=[];
     // Firmware GET13 takes a zero-based preset selector. Account for hidden DCPI
     // bytes and reject unsupported multipliers rather than display a guessed DPI.
@@ -123,18 +126,31 @@ class Session extends EventTarget implements SteelSeriesSession {
       dcpi.push(reply[1]);
     }
     // GG's descriptor erroneously names 04 as GET. Firmware dispatch proves 14.
-    const pollingCode=decodeSteelSeriesPolling(await this.query(0x14,0));
-    return {table,pollingCode,dcpi};
+    const polling=readSteelSeriesPolling(await this.query(0x14,0));
+    return {table,pollingCode:polling.code,dcpi,stagesUsable:reading.stagesUsable,
+      issues:[...reading.issues,...(polling.issue ? [polling.issue] : [])]};
   }
   private async stableConfig():Promise<SteelSeriesConfig> {
     const a=await this.readConfig();const b=await this.readConfig();
     if (!sameSteelSeriesConfig(a,b)) throw new Error('SteelSeries settings changed during read.');return b;
   }
   private publish(config:SteelSeriesConfig):SteelSeriesDeviceState {
-    this.connected();const stages=Array.from(config.table.slice(4,4+config.table[2]),steelSeriesDpi);const hz=STEELSERIES_POLLING[config.pollingCode-1];
-    const state:SteelSeriesDeviceState={adapterId:'steelseries-rival3',model:C.model,protocolVersion:'Rival 3 firmware 0.81; output/input report 0',connection:'wired',hardwareVerified:false,identityVerified:false,writeMode:'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
-      dpi:{current:stages[config.table[3]-1],min:200,max:8500,step:100,editableStages:stages.map((_,i)=>i+1)},activeDpiStage:{current:config.table[3],options:stages.map((_,i)=>i+1)},pollingRate:{current:hz,options:[...STEELSERIES_POLLING]},telemetry:{firmware:`${C.firmwareMajor}.${C.firmwareMinor}`,activeStage:config.table[3],dpiStages:stages.map(x=>({x,y:x})),dpiX:stages[config.table[3]-1],dpiY:stages[config.table[3]-1],pollingRateHz:hz}};
-    state.dpiTable={min:200,max:8500,step:100,minStages:1,maxStages:5,axes:'linked'};
+    this.connected();
+    const stages=config.stagesUsable?Array.from(config.table.slice(4,4+config.table[2]),steelSeriesDpi):[];
+    const hz=config.pollingCode===null?undefined:STEELSERIES_POLLING[config.pollingCode-1];
+    const state:SteelSeriesDeviceState={adapterId:'steelseries-rival3',model:C.model,protocolVersion:'Rival 3 firmware 0.81; output/input report 0',connection:'wired',hardwareVerified:false,identityVerified:false,
+      // Every write re-emits the whole table, so one undecoded field stops all of them.
+      writeMode:config.issues.length?'read-only':'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
+      // Withheld whole rather than shortened: a partial list would read as if a later
+      // stage's value belonged to an earlier stage number.
+      ...(config.stagesUsable?{dpi:{current:stages[config.table[3]-1],min:200,max:8500,step:100,editableStages:stages.map((_,i)=>i+1)},activeDpiStage:{current:config.table[3],options:stages.map((_,i)=>i+1)}}:{}),
+      ...(hz===undefined?{}:{pollingRate:{current:hz,options:[...STEELSERIES_POLLING]}}),
+      ...(config.issues.length?{featureIssues:config.issues.map(issue=>({
+        feature:issue.field==='polling-code'?'polling-rate' as const:'dpi' as const, kind:'limitation' as const,
+        label:issue.field==='polling-code'?{zh:'回报率暂不可读',en:'Polling rate unreadable'}:{zh:'DPI 档位暂不可读',en:'DPI stages unreadable'},
+        message:`SteelSeries ${issue.field}${issue.stage===undefined?'':` (stage ${issue.stage})`}: ${issue.reason}`}))}:{}),
+      telemetry:{firmware:`${C.firmwareMajor}.${C.firmwareMinor}`,...(config.stagesUsable?{activeStage:config.table[3],dpiStages:stages.map(x=>({x,y:x})),dpiX:stages[config.table[3]-1],dpiY:stages[config.table[3]-1]}:{}),...(hz===undefined?{}:{pollingRateHz:hz})}};
+    if(config.stagesUsable)state.dpiTable={min:200,max:8500,step:100,minStages:1,maxStages:5,axes:'linked'};
     this.displayed=structuredClone(config);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
   connect():Promise<SteelSeriesDeviceState> {return this.enqueue(async()=>{
@@ -150,6 +166,8 @@ class Session extends EventTarget implements SteelSeriesSession {
   read():Promise<SteelSeriesDeviceState> {return this.enqueue(async()=>this.publish(await this.stableConfig()));}
   private async write(snapshot:SteelSeriesConfig,build:(c:SteelSeriesConfig)=>{frame:Uint8Array<ArrayBuffer>;expected:SteelSeriesConfig}):Promise<SteelSeriesDeviceState> {
     const before=await this.stableConfig();
+    // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
+    if (before.issues.length) throw new Error(`SteelSeries is read-only because a value could not be decoded: ${before.issues.map(issue=>issue.reason).join('; ')}`);
     if (!sameSteelSeriesConfig(before,snapshot)) throw new Error('SteelSeries settings changed since they were displayed. Reconnect and read settings before editing.');
     const {frame,expected}=build(before);if (sameSteelSeriesConfig(before,expected)) return this.publish(before);
     await this.io(()=>this.device.sendReport(0,frame));await this.delay(50);
@@ -160,7 +178,10 @@ class Session extends EventTarget implements SteelSeriesSession {
   }
   private snapshot(consent?:{confirm:true}):SteelSeriesConfig {
     if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for SteelSeries writes.');
-    if (!this.displayed) throw this.failure ?? new Error('Connect the SteelSeries device first.');return structuredClone(this.displayed);
+    if (!this.displayed) throw this.failure ?? new Error('Connect the SteelSeries device first.');
+    // Every setter funnels through here, so one gate covers all of them.
+    if (this.displayed.issues.length) throw new Error(`SteelSeries is read-only because a value could not be decoded: ${this.displayed.issues.map(issue=>issue.reason).join('; ')}`);
+    return structuredClone(this.displayed);
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<SteelSeriesDeviceState> {
     try {const snapshot=this.snapshot(consent);steelSeriesDpiCode(value);const stage=snapshot.table[3];return this.enqueue(()=>this.write(snapshot,c=>encodeSteelSeriesDpi(c,stage,value)));} catch(e) {return Promise.reject(e);}
