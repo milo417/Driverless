@@ -66,7 +66,7 @@ export function readSteelSeriesTable(bytes:Uint8Array):{table:Uint8Array; stages
 export function decodeSteelSeriesTable(bytes:Uint8Array):Uint8Array {
   const reading = readSteelSeriesTable(bytes);
   const first = reading.issues[0];
-  if (first && first.field !== 'dpi-code') throw new Error('Invalid SteelSeries DPI table reply.');
+  if (first && first.field !== 'dpi-code') throw new Error('Invalid SteelSeries DPI table reply.'); // value: stage count and active index are values, split out of the length and header checks in readSteelSeriesTable
   if (first) throw new Error('Unknown SteelSeries DPI encoding.');
   return reading.table;
 }
@@ -84,7 +84,7 @@ export function readSteelSeriesPolling(bytes:Uint8Array):{code:number | null; is
 }
 export function decodeSteelSeriesPolling(bytes:Uint8Array):number {
   const reading = readSteelSeriesPolling(bytes);
-  if (reading.code === null) throw new Error('Invalid SteelSeries polling reply.');
+  if (reading.code === null) throw new Error('Invalid SteelSeries polling reply.'); // value: the polling code enum is a value, split out of the length check in readSteelSeriesPolling
   return reading.code;
 }
 export function steelSeriesDpi(code:number):number {
