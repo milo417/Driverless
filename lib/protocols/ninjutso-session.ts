@@ -137,15 +137,30 @@ class NinjutsoSession extends EventTarget implements MouseSession {
   private async profile():Promise<number> {
     const reply=await this.control({operation:'profile'});if(reply.operation!=='profile')throw new Error('Invalid Ninjutso profile response.');return reply.profile;
   }
+  /**
+   * Ported from the official readPaired: the 0x28 query is issued once more when the PID
+   * comes back zero, and once more when the reply answers another opcode. A miss after
+   * those retries fails the connect; nothing is guessed from a frame that is not ours.
+   */
+  private async pairedMousePid():Promise<number> {
+    const read=async():Promise<number|undefined>=>{
+      try{const reply=await this.control({operation:'paired-mouse-pid'});return reply.operation==='paired-mouse-pid'?reply.productId:undefined;}
+      catch(error){if(error instanceof Error&&/paired-mouse reply command/.test(error.message))return undefined;throw error;}
+    };
+    let pid=await read();
+    if(pid===0)pid=await read();
+    if(pid===undefined)pid=await read();
+    if(pid===undefined)throw new Error('Unexpected Ninjutso paired-mouse reply command.');
+    return pid;
+  }
   private async identity() {
     let mousePid=this.match.productId;
     const endpoint=await this.control({operation:'firmware',target:'device'});
     if(endpoint.operation!=='firmware')throw new Error('Invalid Ninjutso firmware response.');
     let firmware=endpoint.firmwareHex;
     if(this.match.connection==='receiver') {
-      const paired=await this.control({operation:'paired-mouse-pid'});
-      if(paired.operation!=='paired-mouse-pid'||!MICE.includes(paired.productId))throw new Error('Ninjutso receiver has no supported attached mouse.');
-      mousePid=paired.productId;
+      mousePid=await this.pairedMousePid();
+      if(!MICE.includes(mousePid))throw new Error('Ninjutso receiver has no supported attached mouse.');
       // Each 8K receiver uses a different sensor branch in the official UI.
       if((this.match.productId===0xae8a)!==(mousePid>=0xae14))throw new Error('Ninjutso receiver and mouse variant do not match.');
       const mouse=await this.control({operation:'firmware',target:'paired-mouse'});
