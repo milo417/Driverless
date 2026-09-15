@@ -952,9 +952,12 @@ test('a Pulsar vMouse value this build cannot read costs the settings, not the d
   }
 });
 test('Pulsar vMouse lengths and stage echoes stay fatal', () => {
-  assert.throws(() => codec.readPulsarVPolling(Uint8Array.of(1, 1)), /Unknown Pulsar polling rate\./);
-  assert.throws(() => codec.readPulsarVProfile(new Uint8Array()), /Invalid Pulsar profile\./);
-  assert.throws(() => codec.readPulsarVSelection(Uint8Array.of(2)), /Invalid Pulsar DPI selection\./);
+  // A length fault is framing and says so, so it is never mistaken for a value fault.
+  assert.throws(() => codec.readPulsarVPolling(Uint8Array.of(1, 1)), /Invalid Pulsar polling-rate response length\./);
+  assert.throws(() => codec.readPulsarVProfile(new Uint8Array()), /Invalid Pulsar profile response length\./);
+  assert.throws(() => codec.readPulsarVSelection(Uint8Array.of(2)), /Invalid Pulsar DPI selection response length\./);
+  assert.throws(() => codec.readPulsarVBoolean(Uint8Array.of(1, 1)), /Invalid Pulsar boolean response length\./);
+  assert.throws(() => codec.readPulsarVBattery(new Uint8Array()), /Invalid Pulsar battery response length\./);
   // A reply belonging to another stage is not made safe by having stable offsets.
   assert.throws(() => codec.readPulsarVDpi(Uint8Array.of(2, 0, 144, 1, 144, 1), 1), /Pulsar DPI stage echo or binding mismatch\./);
   // The strict decoders keep their exact messages so existing callers are unaffected.
