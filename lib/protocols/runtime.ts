@@ -5,7 +5,7 @@ import { hasLongChannel, hasShortChannel, HIDPP_DISCOVERY_SOURCE, isHidppDiscove
 import { HIDPP_MODELS } from './adapter-metadata';
 import type { HidApi, HidDevice } from '../hid';
 import { decodeDpi, decodeDpiLimits, decodePollingOptions, decodePollingRate, encodeHidpp, validDpi } from './hidpp-codec';
-import { decodeExtendedCapabilities, decodeExtendedLodOptions, decodeExtendedParameters, encodeExtendedParameters, extendedDpiWritable, ExtendedDpiRangeDecoder, HIDPP_EXTENDED_MAX_PAGES, validateExtendedParameters, type ExtendedDpiParameters, type ExtendedDpiSnapshot } from './hidpp-extended-codec';
+import { decodeExtendedCapabilities, decodeExtendedLodOptions, decodeExtendedParameters, encodeExtendedParameters, extendedDpiWritable, ExtendedDpiRangeDecoder, HIDPP_EXTENDED_MAX_PAGES, isExtendedDpiDegradable, validateExtendedParameters, type ExtendedDpiParameters, type ExtendedDpiSnapshot } from './hidpp-extended-codec';
 import type { DpiLimits } from './hidpp-codec';
 import {HIDPP_DIRECT_MODELS,HIDPP_EXTENDED_RATES,HIDPP_PAIRED_MODELS,HIDPP_RECEIVER_SOURCE,HIDPP_ROUTING_SOURCE,decodeHidppExtendedRate,decodeHidppExtendedRates,decodeHidppIdentity,hidppHasBluetoothEvidence,hidppReceiverCandidate,hidppUsbRoutingCandidate,type HidppIdentity} from './hidpp-routing';
 
@@ -352,9 +352,20 @@ class HidppSession extends EventTarget implements MouseSession {
     const capabilities = decodeExtendedCapabilities(await this.command(this.extendedDpiFeature, 0x10, [0]));
     const x = await this.readExtendedRanges(0);
     const y = capabilities.independentY ? await this.readExtendedRanges(1) : undefined;
-    const lodOptions = capabilities.lod ? decodeExtendedLodOptions(await this.command(this.extendedDpiFeature, 0x40, [0]), capabilities.lodCount) : [];
+    const issues:string[] = [];
+    if (capabilities.unknownFlags) issues.push(`扩展 DPI 能力位 0x${capabilities.unknownFlags.toString(16).padStart(2,'0')} 未收录，本次只读不写。`);
+    // An unreadable LOD list stays local to LOD: the vendor's own Fn4 is the only
+    // count-dependent reply, and no other field's offset depends on it.
+    let lodOptions:number[] = [];
+    if (capabilities.lod) {
+      try { lodOptions = decodeExtendedLodOptions(await this.command(this.extendedDpiFeature, 0x40, [0]), capabilities.lodCount); }
+      catch (error) {
+        if (!isExtendedDpiDegradable(error)) throw error;
+        issues.push(`抬升高度选项未能解码（${error instanceof Error ? error.message : String(error)}），本次只读不写。`);
+      }
+    }
     const parameters = decodeExtendedParameters(await this.command(this.extendedDpiFeature, 0x50, [0]));
-    const snapshot = {count, capabilities, x, y, lodOptions, parameters};
+    const snapshot = {count, capabilities, x, y, lodOptions, parameters, ...(issues.length ? {issues} : {})};
     validateExtendedParameters(snapshot);
     return snapshot;
   }
