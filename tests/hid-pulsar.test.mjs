@@ -901,3 +901,65 @@ test('Pulsar late color reads cannot hide firmware, non-target DPI or polling dr
     }finally{await s.disconnect();}
   })))));
 });
+
+test('a Pulsar vMouse value this build cannot read costs the settings, not the device', async () => {
+  // The vendor's readers test `!e || e.length < N || 165 !== e[0] || <cmd> !== e[1]` and then
+  // return the payload raw. Its bounds are all on the write side. So none of these is fatal.
+  const rate = new Receiver(); rate.rate = 9;
+  {
+    const session = sessionFor(rate); const state = await session.connect();
+    assert.equal(state.writeMode, 'read-only');
+    assert.equal(state.pollingRate, undefined);
+    assert.equal(state.telemetry.pollingRateHz, undefined);
+    assert.ok(state.featureIssues.some(issue => /polling code 9/.test(issue.message)), JSON.stringify(state.featureIssues));
+    // The DPI stages arrived in the same read and are unaffected.
+    assert.equal(state.dpi.current, 1600); // the fixture stores active stage 2 at 1600
+    assert.equal(state.telemetry.dpiStages.length, 2);
+    const writes = rate.sends.length;
+    await assert.rejects(session.setDpiStage(1, 1600, { confirm: true }), /read-only/);
+    await assert.rejects(session.setPollingRate(1000, { confirm: true }), /read-only/);
+    assert.equal(rate.sends.length, writes);
+  }
+
+  const profile = new Receiver(); profile.profile = 7;
+  {
+    const state = await sessionFor(profile).connect();
+    assert.equal(state.writeMode, 'read-only');
+    assert.equal(state.telemetry.activeProfile, undefined);
+    assert.ok(state.featureIssues.some(issue => /profile 7/.test(issue.message)));
+    // The vendor UI keeps its own previous profile here. That number is never published.
+    assert.equal(state.pollingRate.current, 4000); // fixture rate code 4
+  }
+
+  const battery = new Receiver(); battery.battery = 30;
+  {
+    const state = await sessionFor(battery).connect();
+    assert.equal(state.writeMode, 'read-only');
+    // The vendor would clamp 30 to 100%. That number is never published as the reading.
+    assert.equal(state.telemetry.batteryPercent, undefined);
+    assert.ok(state.featureIssues.some(issue => /battery code 30/.test(issue.message)));
+  }
+
+  const binding = new Receiver(); binding.stages[0][1] = 2;
+  {
+    const state = await sessionFor(binding).connect();
+    assert.equal(state.writeMode, 'read-only');
+    // Withheld whole: a one-row table would read as if stage 2's value belonged to stage 1.
+    assert.equal(state.dpi, undefined);
+    assert.equal(state.activeDpiStage, undefined);
+    assert.equal(state.telemetry.dpiStages, undefined);
+    assert.ok(state.featureIssues.some(issue => /binding flag 2/.test(issue.message)));
+  }
+});
+test('Pulsar vMouse lengths and stage echoes stay fatal', () => {
+  assert.throws(() => codec.readPulsarVPolling(Uint8Array.of(1, 1)), /Unknown Pulsar polling rate\./);
+  assert.throws(() => codec.readPulsarVProfile(new Uint8Array()), /Invalid Pulsar profile\./);
+  assert.throws(() => codec.readPulsarVSelection(Uint8Array.of(2)), /Invalid Pulsar DPI selection\./);
+  // A reply belonging to another stage is not made safe by having stable offsets.
+  assert.throws(() => codec.readPulsarVDpi(Uint8Array.of(2, 0, 144, 1, 144, 1), 1), /Pulsar DPI stage echo or binding mismatch\./);
+  // The strict decoders keep their exact messages so existing callers are unaffected.
+  assert.throws(() => codec.decodePulsarVPolling(Uint8Array.of(9)), /Unknown Pulsar polling rate\./);
+  assert.throws(() => codec.decodePulsarVProfile(Uint8Array.of(7)), /Invalid Pulsar profile\./);
+  assert.throws(() => codec.decodePulsarVDpi(Uint8Array.of(1, 2, 144, 1, 144, 1), 1), /Pulsar DPI stage echo or binding mismatch\./);
+  assert.throws(() => codec.decodePulsarVDpi(Uint8Array.of(1, 0, 1, 0, 144, 1), 1), /Invalid Pulsar DPI values\./);
+});
