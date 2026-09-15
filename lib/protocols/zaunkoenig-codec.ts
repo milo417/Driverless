@@ -8,7 +8,10 @@ export interface ZaunkoenigConfig {
   pollingIndex:number;
   pollingRate:number;
   lodCode:number;
-  liftOffDistance:number;
+  /** Absent when this model has no reviewed millimetre value for the stored code. */
+  liftOffDistance?:number;
+  /** Empty on a clean read. Non-empty means the device is published read-only. */
+  issues:ZaunkoenigReadIssue[];
   highSpeedUsb:boolean;
   angleSnapping:boolean;
   swapButtons:boolean;
@@ -38,18 +41,52 @@ export function decodeZaunkoenigVersion(view:DataView):string {
   if (!/parawizard new v0\.8(?:\.|\s|$)/.test(version)) throw new Error('Unsupported Zaunkoenig firmware. The configurator requires parawizard new v0.8 firmware.');
   return version;
 }
-export function decodeZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
+/** A value in the 16-bit configuration word that this build cannot interpret. */
+export interface ZaunkoenigReadIssue {field:'dpi'|'lift-off-distance'; word:number; raw:number; reason:string}
+/**
+ * Tolerant read of the configuration word.
+ *
+ * The word's own 16-bit shape stays fatal; that is framing. Both value conditions degrade,
+ * and the vendor page settles question 3 by having the two halves in two functions:
+ *
+ *   deviceParseConfig  masks and shifts the six fields and returns them. It has no bound,
+ *                      no comparison and no throw of any kind.
+ *   deviceBuildConfig  throws for every field, per productId: on 0xa3cf the lift-off code
+ *                      must be 2 or 3 and cpi 0..119; otherwise the code is 0..3 and cpi
+ *                      0..399.
+ *
+ * So the model range is the vendor's rule and the vendor applies it on writes only, which
+ * is what this build now does too. Source: zaunkoenig.co/zaunkoenfigurator, SHA256
+ * ca20bc2da6cadc02b2f9d0e1e2ad45d2a6ffb5b3f2875344c129a406784fb188.
+ * Evidence: audits/zaunkoenig/AUDIT.json.
+ */
+export function readZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
   if (!Number.isInteger(word) || word<0 || word>0xffff) throw new Error('Invalid Zaunkoenig configuration word.');
+  const issues:ZaunkoenigReadIssue[]=[];
   const dpiIndex=word&0x1ff;
   const dpi=(dpiIndex+1)*candidate.dpiStep;
-  if (dpi>candidate.dpiMax) throw new Error('Zaunkoenig DPI exceeds the connected model range.');
+  if (dpi>candidate.dpiMax) issues.push({field:'dpi',word,raw:dpiIndex,
+    reason:`CPI index ${dpiIndex} decodes to ${dpi}, above the ${candidate.dpiMax} the vendor's builder will write for this model; the raw word is preserved and no DPI is shown`});
   const lodCode=(word>>>9)&3;
-  if (!Object.hasOwn(candidate.lod,lodCode)) throw new Error('Unknown Zaunkoenig lift-off distance for this model.');
+  if (!Object.hasOwn(candidate.lod,lodCode)) issues.push({field:'lift-off-distance',word,raw:lodCode,
+    reason:`lift-off code ${lodCode} has no reviewed millimetre value for this model; the raw word is preserved and no distance is shown`});
   const highSpeedUsb=(word&0x2000)!==0;
   const pollingIndex=(word>>>11)&3;
-  return {word,dpi,dpiIndex,lodCode,liftOffDistance:candidate.lod[lodCode],highSpeedUsb,pollingIndex,
+  return {word,dpi,dpiIndex,lodCode,...(Object.hasOwn(candidate.lod,lodCode) ? {liftOffDistance:candidate.lod[lodCode]} : {}),highSpeedUsb,pollingIndex,
     pollingRate:highSpeedUsb ? ZAUNKOENIG_POLLING_RATES[pollingIndex] : 1000,
-    angleSnapping:(word&0x4000)!==0,swapButtons:(word&0x8000)!==0};
+    angleSnapping:(word&0x4000)!==0,swapButtons:(word&0x8000)!==0,issues};
+}
+/** Strict contract for every write path, expressed on the tolerant reader. Messages unchanged. */
+export function decodeZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
+  const config=readZaunkoenigWord(word,candidate);
+  const first=config.issues[0];
+  if (first) throw new Error(first.field==='dpi' ? 'Zaunkoenig DPI exceeds the connected model range.' : 'Unknown Zaunkoenig lift-off distance for this model.');
+  return config;
+}
+export function readZaunkoenigConfig(view:DataView,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
+  featureView(view,3,2);
+  if ((view.byteLength-1)%2) throw new Error('Malformed Zaunkoenig configuration word alignment.');
+  return readZaunkoenigWord(view.getUint16(1,true),candidate);
 }
 export function decodeZaunkoenigConfig(view:DataView,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
   featureView(view,3,2);
