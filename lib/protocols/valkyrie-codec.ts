@@ -47,8 +47,8 @@ export function readValkyrieDpi(raw:Uint8Array):ValkyrieDpiReading {
 }
 export function decodeValkyrieDpi(raw:Uint8Array):ValkyrieDpi {
   const reading=readValkyrieDpi(raw);
-  if(reading.issues.some(issue=>issue.field==='active-stage'))throw new Error('Invalid Valkyrie DPI reply.');
-  if(reading.issues.length)throw new Error('Valkyrie did not return any enabled DPI stage.');
+  if(reading.issues.some(issue=>issue.field==='active-stage'))throw new Error('Invalid Valkyrie DPI reply.'); // value: the active-stage bound is a value; readValkyrieDpi degrades it and this strict layer guards the write boundary
+  if(reading.issues.length)throw new Error('Valkyrie did not return any enabled DPI stage.'); // value: an all-zero stage table is a value, not a missing answer
   return reading.dpi;
 }
 export function valkyrieDpiKey(dpi:ValkyrieDpi):string{return `${dpi.active}:${Array.from(dpi.raw.slice(8)).join(',')}`;}
