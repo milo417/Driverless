@@ -405,10 +405,21 @@ class Session extends EventTarget implements RazerSession {
     this.optionalIssues.clear();
     if (this.match.candidate.profile.format==='openrazer') return this.readFamilyState();
     const dpiBytes = await this.query('dpi-stages');
-    const {stages, activeStage} = decodeRazerDpiStages(dpiBytes, this.match.candidate.profile);
+    // Pro review PR21-V4-READERS-NOT-MIGRATED: the tolerant readers were wired into the
+    // openrazer family path only, so on captured-v4 an unreadable stage value or a
+    // charging status above 1 still closed the device. Same readers, same rules, here.
+    const reading = readRazerDpiStages(dpiBytes, this.match.candidate.profile);
+    const {stages, activeStage} = reading;
+    if (reading.issues.length) this.optionalIssues.set('dpi-stages',{feature:'dpi',kind:'limitation',
+      label:{zh:'部分 DPI 档位暂不可读',en:'Some DPI stages unreadable'},
+      message:`Razer DPI table: ${reading.issues.join('; ')}`});
     const pollingRateHz = await this.readPolling();
     const batteryPercent = this.match.candidate.battery ? await this.optionalRead('battery',decodeRazerBattery) : undefined;
-    const charging = this.match.candidate.charging ? await this.optionalRead('charging',decodeRazerCharging) : undefined;
+    const chargingReading = this.match.candidate.charging ? await this.optionalRead('charging',readRazerCharging) : undefined;
+    if (chargingReading?.issues.length) this.optionalIssues.set('charging',{feature:'power',kind:'limitation',
+      label:{zh:'充电状态暂不可读',en:'Charging state unreadable'},
+      message:`Razer charging: ${chargingReading.issues.join('; ')}`});
+    const charging = chargingReading?.charging ?? undefined;
     const smartTracking=await this.readSmartTracking();
     const smartAfter=await this.readSmartTracking();
     if (JSON.stringify(smartTracking)!==JSON.stringify(smartAfter)) throw new Error('Razer smart tracking changed during the read. Reconnect to refresh.');
@@ -421,16 +432,28 @@ class Session extends EventTarget implements RazerSession {
     if (expected && (JSON.stringify(v4Settings)!==JSON.stringify(expected.v4Settings) || JSON.stringify(smartTracking)!==JSON.stringify(expected.smartTracking) || pollingRateHz !== expected.rate || activeStage !== expected.activeStage || JSON.stringify(stages) !== JSON.stringify(expected.stages))) throw new Error('Razer setting readback mismatch.');
     const settingGroups=this.settingGroups(smartTracking,v4Settings,pollingRateHz);
     const active = stages[activeStage - 1];
+    // Withheld whole, never shortened: a list missing stage 3 reads as if stage 4's
+    // value belonged to stage 3, and the stage numbers key every write address.
+    const readableStages = stages.every(stage=>stage) ? stages as RazerDpiStage[] : undefined;
     const state:RazerDeviceState = {adapterId:this.match.adapterId, model:this.match.model, protocolVersion:'Razer 90-byte Feature', connection:this.match.connection,
-      hardwareVerified:false, identityVerified:false, writeMode:'experimental-device', evidenceLevel:'source-reviewed-synthetic-tested',
-      dpi:{axes:'xy', current:active.x, min:100, max:this.match.candidate.profile.dpiMax, step:1, editableStages:stages.map((_,index)=>index+1)},
-      activeDpiStage:{current:activeStage, options:stages.map((_,index)=>index+1)},
+      hardwareVerified:false, identityVerified:false,
+      writeMode:[...this.optionalIssues.values()].some(issue=>issue.kind==='limitation') ? 'read-only' : 'experimental-device',
+      evidenceLevel:'source-reviewed-synthetic-tested',
+      ...(active ? {dpi:{axes:'xy' as const, current:active.x, min:100, max:this.match.candidate.profile.dpiMax, step:1,
+        ...(readableStages ? {editableStages:readableStages.map((_,index)=>index+1)} : {})}} : {}),
+      ...(readableStages ? {activeDpiStage:{current:activeStage, options:readableStages.map((_,index)=>index+1)}} : {}),
       ...(pollingRateHz===undefined ? {} : {pollingRate:{current:pollingRateHz,options:[...this.match.candidate.profile.pollingRates]}}),
       ...(this.optionalIssues.size ? {featureIssues:[...this.optionalIssues.values()]} : {}),
       ...(settingGroups.length ? {settingGroups} : {}),
-      ...(this.smartTrackingEndpoint() && stages.every(stage=>stage.x>=100 && stage.y>=100) ? {dpiTable:{min:100,max:50000,step:1,minStages:1,maxStages:5,axes:'independent' as const}} : {}),
+      ...(this.smartTrackingEndpoint() && readableStages?.every(stage=>stage.x>=100 && stage.y>=100) ? {dpiTable:{min:100,max:50000,step:1,minStages:1,maxStages:5,axes:'independent' as const}} : {}),
       ...(sleepEditable(v4Settings?.sleepSeconds) ? {sleepTimeout:{current:v4Settings.sleepSeconds/60,min:1,max:15,step:1}} : {}),
-      telemetry:{...(smartTracking ? {smartTracking} : {}),...(v4Settings ? {v4Settings} : {}),...(v4Settings?.sleepSeconds===undefined ? {} : {sleepTimeoutSeconds:v4Settings.sleepSeconds}),dpiX:active.x, dpiY:active.y, dpiStages:stages, activeStage, ...(pollingRateHz===undefined ? {} : {pollingRateHz}), ...(batteryPercent===undefined ? {} : {batteryPercent}), ...(charging===undefined ? {} : {charging})}};
+      telemetry:{...(smartTracking ? {smartTracking} : {}),...(v4Settings ? {v4Settings} : {}),
+        ...(v4Settings?.sleepSeconds===undefined ? {} : {sleepTimeoutSeconds:v4Settings.sleepSeconds}),
+        ...(active ? {dpiX:active.x, dpiY:active.y} : {}),
+        ...(readableStages ? {dpiStages:readableStages, activeStage} : {}),
+        ...(chargingReading ? {chargingStatus:chargingReading.status,
+          ...(chargingReading.statusName ? {chargingStatusName:chargingReading.statusName} : {})} : {}),
+        ...(pollingRateHz===undefined ? {} : {pollingRateHz}), ...(batteryPercent===undefined ? {} : {batteryPercent}), ...(charging===undefined ? {} : {charging})}};
     this.state = structuredClone(state);
     this.refreshRequired = false;
     this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));

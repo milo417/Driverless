@@ -342,6 +342,31 @@ test('queued writes retain the snapshot visible at invocation and reject after a
   assert.equal(m.sends.filter(q=>q[6]===4&&q[7]===6).length,1);
   assert.equal(m.sends.filter(q=>q[6]===0&&q[7]===64).length,0);await s.disconnect();
 });
+// Pro review PR21-V4-READERS-NOT-MIGRATED: the tolerant readers were wired into the
+// openrazer family path only. On captured-v4 a charging status above 1 still went
+// through the strict decoder, whose throw reaches enqueue's catch and closes the device.
+test('a captured-v4 charging status this build cannot read costs the field, not the device',async()=>{
+  const m=new Mouse();
+  // 4 is FastCharging in the vendor's Protocol25 enumeration. A boolean cannot say it.
+  m.onRead=q=>q[6]===7&&q[7]===132?reply(q,Uint8Array.of(0,4)):m.respond(q);
+  const s=session(m);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+  const state=await s.connect();
+  assert.equal(severed,0,'an unreadable charging status must not close the device');
+  assert.equal(state.telemetry.charging,undefined,'no boolean is asserted for a status above 1');
+  assert.equal(state.telemetry.chargingStatus,4,'the raw status is preserved');
+  assert.equal(state.telemetry.chargingStatusName,'FastCharging');
+  assert.equal(state.writeMode,'read-only');
+  const issue=(state.featureIssues??[]).find(item=>item.feature==='power');
+  assert.ok(issue&&issue.kind==='limitation');assert.match(issue.message,/FastCharging/);
+  // The rest of the V4 device still reads, and the write gate holds.
+  assert.equal(state.telemetry.batteryPercent,50);
+  const before=m.sends.length;
+  await assert.rejects(s.setDpi(2000,{confirm:true}),/read-only/);
+  assert.equal(m.sends.length,before,'a refused write sends nothing');
+  assert.equal(severed,0);
+  await s.disconnect();
+});
+
 test('battery and charging fluctuations do not make configuration stale',async()=>{
   const m=new Mouse(),s=session(m);await s.connect();
   m.onRead=q=>q[6]===7&&[128,132].includes(q[7])?reply(q,Uint8Array.of(0,q[7]===128?200:0)):m.respond(q);
