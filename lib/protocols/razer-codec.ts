@@ -99,28 +99,72 @@ export function decodeRazerReply(view:DataView, query:RazerQuery, profile:RazerC
   return {status:frame[0] === 2 ? 'ready' : 'busy', payload:frame.slice(8, 8 + payloadSize)};
 }
 
-export function decodeRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):{stages:RazerDpiStage[]; activeStage:number} {
+/** A stage read but not decoded. Its stored bytes are preserved and never rewritten. */
+export interface RazerDpiStagesReading {stages:(RazerDpiStage|null)[]; activeStage:number; issues:string[]}
+/**
+ * The razer-read-boundaries-v5 audit split the four conditions that shared one `if`.
+ * The record-association check stays fatal: a stage numbered for a different slot is an
+ * identity failure, and the audit is explicit that a fixed layout does not make a
+ * misplaced echo ignorable. Table framing and the padding check also stay fatal.
+ * The three value conditions degrade, each per its own finding.
+ */
+export function readRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):RazerDpiStagesReading {
   if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5 || payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer DPI stage table.');
   const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-  const stages = Array.from({length:payload[2]}, (_, index) => {
+  const issues:string[] = [];
+  const stages = Array.from({length:payload[2]}, (_, index):RazerDpiStage|null => {
     const offset = 3 + index * 7;
     const x = view.getUint16(offset + 1);
     const y = view.getUint16(offset + 3);
-    if (payload[offset] !== index + 1 || (profile.format==='captured-v4' && (payload[offset + 5] !== 0 || payload[offset + 6] !== 0)) || !x || !y || x > profile.dpiMax || y > profile.dpiMax) throw new Error('Invalid Razer DPI stage entry.');
-    return {x, y, ...(profile.format==='openrazer' && (payload[offset+5] || payload[offset+6]) ? {reserved:[payload[offset+5],payload[offset+6]] as [number,number]} : {})};
+    if (payload[offset] !== index + 1) throw new Error('Invalid Razer DPI stage entry.');
+    const extra:[number,number] = [payload[offset+5], payload[offset+6]];
+    const unread = (reason:string) => {issues.push(`DPI stage ${index + 1} of ${payload[2]}: ${reason}`); return null;};
+    // STAGE-EXTRA-WORD: the vendor merges these two bytes into a third BE16 quantity and
+    // never tests them for zero. openrazer already preserves them here; captured-v4
+    // rejected instead, which was this build's inconsistency rather than the vendor's.
+    if (profile.format==='captured-v4' && (extra[0] || extra[1])) return unread(`reserved word ${extra[0]},${extra[1]} is non-zero and its meaning is not established`);
+    // STAGE-ZERO and STAGE-CEILING: values only, at fixed BE16 offsets. The read ceiling
+    // is deliberately not the write admission rule; writes keep their own bound.
+    if (!x || !y) return unread(`${!x?'X':''}${!x&&!y?' and ':''}${!y?'Y':''} reported zero, which is not established as a writable value on any model`);
+    if (x > profile.dpiMax || y > profile.dpiMax) return unread(`${x},${y} exceeds this build's ${profile.dpiMax} ceiling for the model; the raw value is preserved and no higher ceiling is inferred`);
+    return {x, y, ...(profile.format==='openrazer' && (extra[0] || extra[1]) ? {reserved:extra} : {})};
   });
   if (profile.format==='captured-v4' && payload.subarray(3 + stages.length * 7).some(byte => byte !== 0)) throw new Error('Unexpected Razer DPI table padding.');
-  return {stages, activeStage:payload[1]};
+  return {stages, activeStage:payload[1], issues};
+}
+export function decodeRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):{stages:RazerDpiStage[]; activeStage:number} {
+  const reading = readRazerDpiStages(payload, profile);
+  if (reading.issues.length) throw new Error('Invalid Razer DPI stage entry.');
+  return {stages:reading.stages as RazerDpiStage[], activeStage:reading.activeStage};
 }
 
-export function decodeRazerPolling(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):number {
+export interface RazerPollingReading {rate:number|null; raw:number; issue?:string}
+/**
+ * Framing stays fatal. Both value conditions degrade, for different reasons:
+ * POLLING-UNKNOWN-CODE, because the switch only selects an output frequency and never
+ * moves a later field; and POLLING-PROFILE-LIST, because that list is this build's
+ * endpoint whitelist applied after conversion, which the audit calls a layering of read
+ * coverage against write restriction rather than one condition.
+ *
+ * The vendor's own GET substitutes 100 Hz for an unrecognised legacy/profile code and
+ * 8000 Hz on extended. That fallback is deliberately NOT copied: reporting a substituted
+ * frequency as a reading would state something the device never said.
+ */
+export function readRazerPolling(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):RazerPollingReading {
   const legacy=profile.polling==='legacy';
   const rates:Record<number,number> = legacy ? {8:125,2:500,1:1000} : {0x40:125,0x10:500,8:1000,4:2000,2:4000,1:8000};
   if (!(payload instanceof Uint8Array) || payload.length !== (legacy ? 1 : 2)
     || (!legacy && (profile.format==='captured-v4' ? payload[0]!==1 : payload[0]>1))) throw new Error('Invalid Razer polling reply.');
-  const value=rates[payload[legacy ? 0 : 1]];
-  if (!value || !profile.pollingRates.includes(value)) throw new Error('Unknown or unsupported Razer polling rate for this endpoint.');
-  return value;
+  const raw = payload[legacy ? 0 : 1];
+  const value = rates[raw];
+  if (!value) return {rate:null, raw, issue:`polling code ${raw} is not in the reviewed table; the raw code is preserved and no substituted frequency is reported`};
+  if (!profile.pollingRates.includes(value)) return {rate:null, raw, issue:`${value} Hz decoded from code ${raw} is outside this endpoint's reviewed option set; the raw code is preserved and the rate is not offered`};
+  return {rate:value, raw};
+}
+export function decodeRazerPolling(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):number {
+  const reading = readRazerPolling(payload, profile);
+  if (reading.rate === null) throw new Error('Unknown or unsupported Razer polling rate for this endpoint.');
+  return reading.rate;
 }
 
 export function decodeRazerBattery(payload:Uint8Array):number {
@@ -128,9 +172,38 @@ export function decodeRazerBattery(payload:Uint8Array):number {
   return Math.round(payload[1] * 100 / 255);
 }
 
+/**
+ * The vendor's Protocol25 names seven charging states. A boolean cannot express them, so
+ * the raw status and its vendor name are reported alongside, and values above 1 leave the
+ * boolean unestablished instead of being flattened to "not charging". The audit is
+ * explicit that this list is the protocol's enumeration, NOT a claim that every model
+ * reports all seven.
+ */
+export const RAZER_CHARGING_STATES:Readonly<Record<number,string>> = Object.freeze({
+  0:'NoCharge_BatteryFull', 1:'Charging', 2:'ChargingFailed', 3:'ForeignObjectDetection',
+  4:'FastCharging', 5:'FullCharging', 6:'ReachChargingLimit',
+});
+export interface RazerChargingReading {
+  charging:boolean|null; status:number; statusName:string|null; batteryId:number; issues:string[];
+}
+/**
+ * Length stays fatal. The battery id is the vendor's own batteryId selector and is
+ * isolated rather than silently dropped: an unbound id makes this field unavailable and
+ * never asserts that the reply describes the same battery.
+ */
+export function readRazerCharging(payload:Uint8Array):RazerChargingReading {
+  if (!(payload instanceof Uint8Array) || payload.length !== 2) throw new Error('Invalid Razer charging reply.');
+  const issues:string[] = [];
+  const status = payload[1];
+  const statusName = RAZER_CHARGING_STATES[status] ?? null;
+  if (payload[0] !== 0) issues.push(`battery id ${payload[0]} is not the bound id 0; this reply is not assumed to describe the same battery`);
+  if (status > 1) issues.push(`charging status ${status}${statusName?` (${statusName})`:''} has no boolean equivalent; the raw status is preserved and no charge state is asserted`);
+  return {charging:payload[0] !== 0 || status > 1 ? null : status === 1, status, statusName, batteryId:payload[0], issues};
+}
 export function decodeRazerCharging(payload:Uint8Array):boolean {
-  if (!(payload instanceof Uint8Array) || payload.length !== 2 || payload[0] !== 0 || payload[1] > 1) throw new Error('Invalid Razer charging reply.');
-  return payload[1] === 1;
+  const reading = readRazerCharging(payload);
+  if (reading.charging === null) throw new Error('Invalid Razer charging reply.');
+  return reading.charging;
 }
 
 // Captured 04/06 writes use zero-based stage entry IDs, unlike 04/86 reads.
