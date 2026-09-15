@@ -256,6 +256,9 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:'Ninjutso Sora V2',protocolVersion:`NinjaForce report 4/${this.match.format}`,
       hardwareVerified:false,writeMode:'experimental-device',
       ...ninjutsoButtonCapabilities(raw,identity.mousePid),
+      // min 100 is the write floor, not the read floor: word 0 decodes to 50 and a device
+      // reporting it is displayed, but no reviewed vendor source names the UI minimum, so
+      // writes stay at 100 (I05 in the Ninjutso comparison). Reads accept 50 above.
       dpi:{current:values.activeDpi,min:100,max:maximum,step:50,axes:'xy',editableStages:values.dpiStages.map((_value,index)=>index+1)},
       ...(lod?{liftOffDistance:lod}:{}),
       ...(angle===undefined?{}:{angleTuning:{current:angle,min:-30,max:30,step:1}}),
