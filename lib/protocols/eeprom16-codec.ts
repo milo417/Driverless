@@ -218,7 +218,7 @@ export interface EepromSystemReading {
  * is explicit that a bad index must never reach a consumer unchecked.
  */
 export function readEepromSystem(system:Uint8Array):EepromSystemReading {
-  if (system.length !== 10) throw new Error('EEPROM system row must contain ten bytes.');
+  if (system.length !== 10) throw new Error('EEPROM system row must contain exactly ten bytes.');
   const count = decodeEepromScalar(system,2); const active = decodeEepromScalar(system,4);
   const issues:string[] = [];
   const stagesUsable = count >= 1 && count <= 8 && active < count;

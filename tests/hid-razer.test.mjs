@@ -604,7 +604,7 @@ test('extended polling second-write failure never publishes success or repeats e
   const mouse=new FamilyMouse(getRazerCandidate(0x1532,0xc1)),s=session(mouse);await s.connect();let events=0;
   s.addEventListener('statechange',()=>events++);
   mouse.onRead=q=>q[6]===0&&q[7]===64&&q[8]===1?reply(q,q.slice(8,10),3):mouse.respond(q);
-  await assert.rejects(s.setPollingRate(8000,{confirm:true}),/failed/);assert.equal(events,0);
+  await assert.rejects(s.setPollingRate(8000,{confirm:true}),/rejected the command/);assert.equal(events,0);
   assert.deepEqual(mouse.sends.filter(q=>q[7]===64).map(q=>q[8]),[0,1]);await assert.rejects(s.read());await s.disconnect();
 });
 

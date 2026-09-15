@@ -11,7 +11,7 @@
     "lib/protocols/darmoshark-codec.ts": 35,
     "lib/protocols/darmoshark-light-codec.ts": 4,
     "lib/protocols/darmoshark-macro-codec.ts": 11,
-    "lib/protocols/eeprom16-codec.ts": 8,
+    "lib/protocols/eeprom16-codec.ts": 7,
     "lib/protocols/endgame-codec.ts": 5,
     "lib/protocols/endgame-profile-codec.ts": 18,
     "lib/protocols/finalmouse-codec.ts": 6,
@@ -28,29 +28,29 @@
     "lib/protocols/nape-bindings-codec.ts": 2,
     "lib/protocols/nape-codec.ts": 11,
     "lib/protocols/ninjutso-codec.ts": 17,
-    "lib/protocols/pulsar-cmouse-codec.ts": 3,
+    "lib/protocols/pulsar-cmouse-codec.ts": 7,
     "lib/protocols/pulsar-vmouse-codec.ts": 12,
     "lib/protocols/pwnage-button-codec.ts": 3,
     "lib/protocols/pwnage-codec.ts": 2,
     "lib/protocols/pwnage-dpi-codec.ts": 19,
     "lib/protocols/pwnage-power-codec.ts": 4,
     "lib/protocols/rapoo-codec.ts": 18,
-    "lib/protocols/razer-codec.ts": 22,
-    "lib/protocols/razer-current-dpi.ts": 5,
+    "lib/protocols/razer-codec.ts": 19,
+    "lib/protocols/razer-current-dpi.ts": 3,
     "lib/protocols/roccat-codec.ts": 8,
     "lib/protocols/scyrox-button-codec.ts": 1,
-    "lib/protocols/scyrox-codec.ts": 2,
+    "lib/protocols/scyrox-codec.ts": 1,
     "lib/protocols/steelseries-aerox-codec.ts": 6,
     "lib/protocols/steelseries-codec.ts": 5,
     "lib/protocols/valkyrie-codec.ts": 7,
     "lib/protocols/zaunkoenig-codec.ts": 9
   },
   "counts": {
-    "deviceReply": 286,
+    "deviceReply": 283,
     "encoderViaDecoder": 74,
     "files": 41,
     "requestShape": 35,
-    "value": 395
+    "value": 392
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
@@ -768,11 +768,6 @@
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
-      "function": "readEepromSystem",
-      "message": "EEPROM system row must contain ten bytes."
-    },
-    {
-      "file": "lib/protocols/eeprom16-codec.ts",
       "function": "updateEepromScalar",
       "message": "Invalid EEPROM scalar."
     },
@@ -1404,12 +1399,32 @@
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
       "function": "axis",
-      "message": "AXIS_MESSAGES[reading.issue.code]"
+      "message": "Unsupported Pulsar DPI range."
+    },
+    {
+      "file": "lib/protocols/pulsar-cmouse-codec.ts",
+      "function": "axis",
+      "message": "Unsupported Pulsar DPI step."
+    },
+    {
+      "file": "lib/protocols/pulsar-cmouse-codec.ts",
+      "function": "axis",
+      "message": "Unsupported Pulsar DPI."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
       "function": "decodePulsarCDpi",
-      "message": "AXIS_MESSAGES[reading.issues[0].code]"
+      "message": "Unsupported Pulsar DPI range."
+    },
+    {
+      "file": "lib/protocols/pulsar-cmouse-codec.ts",
+      "function": "decodePulsarCDpi",
+      "message": "Unsupported Pulsar DPI step."
+    },
+    {
+      "file": "lib/protocols/pulsar-cmouse-codec.ts",
+      "function": "decodePulsarCDpi",
+      "message": "Unsupported Pulsar DPI."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
@@ -1719,11 +1734,6 @@
     {
       "file": "lib/protocols/razer-codec.ts",
       "function": "decodeRazerReply",
-      "message": "Razer read failed or returned an unknown status."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "decodeRazerReply",
       "message": "The Razer device does not support this read."
     },
     {
@@ -1804,16 +1814,6 @@
     {
       "file": "lib/protocols/razer-codec.ts",
       "function": "readRazerDpiStages",
-      "message": "Invalid Razer DPI stage entry."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "readRazerDpiStages",
-      "message": "Invalid Razer DPI stage table."
-    },
-    {
-      "file": "lib/protocols/razer-codec.ts",
-      "function": "readRazerDpiStages",
       "message": "Unexpected Razer DPI table padding."
     },
     {
@@ -1825,16 +1825,6 @@
       "file": "lib/protocols/razer-current-dpi.ts",
       "function": "decodeRazerCurrentDpiReply",
       "message": "Invalid Razer DPI ceiling."
-    },
-    {
-      "file": "lib/protocols/razer-current-dpi.ts",
-      "function": "decodeRazerCurrentDpiReply",
-      "message": "Razer current DPI payload must contain seven bytes."
-    },
-    {
-      "file": "lib/protocols/razer-current-dpi.ts",
-      "function": "decodeRazerCurrentDpiReply",
-      "message": "Razer DPI command failed or returned an unknown status."
     },
     {
       "file": "lib/protocols/razer-current-dpi.ts",
@@ -1890,11 +1880,6 @@
       "file": "lib/protocols/scyrox-codec.ts",
       "function": "decodeScyroxDpi",
       "message": "Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
-    },
-    {
-      "file": "lib/protocols/scyrox-codec.ts",
-      "function": "readScyroxSnapshot",
-      "message": "Invalid Scyrox macro storage."
     },
     {
       "file": "lib/protocols/steelseries-aerox-codec.ts",

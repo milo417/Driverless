@@ -22,6 +22,10 @@ after(() => vite.close());
 const gwolves = await vite.ssrLoadModule('/lib/protocols/gwolves-codec.ts');
 const eeprom = await vite.ssrLoadModule('/lib/protocols/eeprom16-codec.ts');
 const extended = await vite.ssrLoadModule('/lib/protocols/hidpp-extended-codec.ts');
+const compx = await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
+const razer = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
+const pulsar = await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-codec.ts');
+const razerDpi = await vite.ssrLoadModule('/lib/protocols/razer-current-dpi.ts');
 
 // ---------------------------------------------------------------------------------
 // Layer 1: remediated readers. Each block states the value case (issues, no throw),
@@ -131,29 +135,99 @@ test('HID++ 2202 LOD options: value errors are tagged degradable; identity error
   assert.throws(() => extended.decodeExtendedLodOptions(new Uint8Array(0), 1), error => !degradable(error));
 });
 
-// pending: #20 compx / #21 razer / #22 pulsar. Append one block each when the PR merges,
-// then move the reader into TOLERANT_READERS below. Intended assertions:
-test.todo('pending #20 compx: readCompx* return issues for value problems', () => {
-  // const compx = await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
-  // const reading = compx.readCompxDpiStages(<stage list with one zero DPI value>, profile);
-  // assert.ok(reading.issues.length); assert.equal(reading.stages[<index>], null);
-  // assert.throws(() => compx.decodeCompxDpiStages(<same bytes>, profile), {message:reading.issues[0].reason});
-  // assert.throws(() => compx.readCompxDpiStages(<wrong length / wrong profile echo>, profile), /length|profile/);
+// #20 compx, #21 razer and #22 pulsar have merged. These three blocks are the assertions
+// the pending comments specified, stated here as the layer-1 contract rather than left to
+// the per-family suites: a value problem yields issues, the strict wrapper throws, and the
+// framing check still throws and now says which framing fact failed.
+// CompX: payload[0] echoes the profile, payload[1] the stage count, then BE16 x,y per stage.
+test('CompX: zero DPI, an unindexable active stage and an unknown rate are issues; length and the profile echo stay fatal', () => {
+  const list = Uint8Array.from([1, 2, 0x06, 0x40, 0x06, 0x40, 0, 0, 0x06, 0x40]);
+  const reading = compx.readCompxDpiStages(list, 1);
+  assert.equal(reading.issues.length, 1);
+  assert.deepEqual(reading.stages, [{x:1600, y:1600}, null], 'the zero stage keeps its position and is never dropped');
+  assert.deepEqual(reading.raw, [...list], 'the reply is preserved verbatim');
+  assert.throws(() => compx.decodeCompxDpiStages(list, 1), /CompX returned a zero DPI value\./);
+  assert.throws(() => compx.readCompxDpiStages(list.slice(0, 9), 1), /length/);
+  assert.throws(() => compx.readCompxDpiStages(list, 2), /profile echo/);
+
+  const active = compx.readCompxActiveStage(Uint8Array.of(1, 9), 1, 2);
+  assert.equal(active.stage, null, 'an out-of-range stage is never used as an index');
+  assert.equal(active.raw, 9);
+  assert.throws(() => compx.decodeCompxActiveStage(Uint8Array.of(1, 9), 1, 2), /Invalid active CompX DPI stage\./);
+  assert.throws(() => compx.readCompxActiveStage(Uint8Array.of(2, 1), 1, 2), /profile echo/);
+
+  assert.equal(compx.readCompxProfile(Uint8Array.of(0)).profile, null, "0 is the vendor getter's failure default, not profile 1");
+  assert.throws(() => compx.readCompxProfile(Uint8Array.of(1, 1)), /length/);
+  assert.equal(compx.readCompxPolling(Uint8Array.of(1, 7), 1).rate, undefined, 'no rate is substituted for an unknown code');
+  assert.throws(() => compx.readCompxPolling(Uint8Array.of(2, 8), 1), /mismatch/);
+  assert.deepEqual(compx.readCompxBattery(Uint8Array.of(2, 101)).issues.length, 2, 'both fields degrade independently');
+  assert.equal(compx.readCompxBattery(Uint8Array.of(2, 101)).charging, null);
+  assert.throws(() => compx.readCompxBattery(Uint8Array.of(1)), /length/);
 });
-test.todo('pending #21 razer: readRazerDpiStages, readRazerPolling, readRazerCharging and decodeRazerCurrentDpiReply report issues', () => {
-  // const razer = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
-  // const current = await vite.ssrLoadModule('/lib/protocols/razer-current-dpi.ts');
-  // assert.deepEqual(razer.readRazerDpiStages(<table with one x/y out of range>).issues.map(i => i.stage), [<stage>]);
-  // assert.equal(razer.readRazerPolling(<unknown rate code>, profile).rateHz, null);
-  // assert.equal(razer.readRazerCharging(<payload[1] = 2>).charging, null);
-  // assert.ok(current.decodeRazerCurrentDpiReply(<reply with unreviewed value>).issues.length);
-  // assert.throws(() => razer.readRazerDpiStages(<stage echo mismatch>), /echo|mismatch/);
+
+// Razer captured-v4: 80 bytes, payload[0]=1, [1]=active, [2]=count, then 7 bytes per stage
+// at 3+7i as stage number, BE16 x, BE16 y, and the two reserved bytes.
+function razerTable({stageNumber = 1, x = 0xffff, y = 1600} = {}) {
+  const payload = new Uint8Array(80);
+  payload[0] = 1; payload[1] = 1; payload[2] = 1;
+  payload.set([stageNumber, x >> 8, x & 255, y >> 8, y & 255, 0, 0], 3);
+  return payload;
+}
+test('Razer: an out-of-range stage nulls that stage only; table framing and the record echo stay fatal', () => {
+  const reading = razer.readRazerDpiStages(razerTable());
+  assert.equal(reading.issues.length, 1);
+  assert.deepEqual(reading.stages, [null], 'the raw value is preserved and the stage is not rewritten');
+  assert.equal(reading.activeStage, 1);
+  assert.throws(() => razer.decodeRazerDpiStages(razerTable()), /Invalid Razer DPI stage entry\./);
+  assert.throws(() => razer.readRazerDpiStages(razerTable().slice(0, 79)), /length/);
+  assert.throws(() => razer.readRazerDpiStages(razerTable({stageNumber:2})), /echo mismatch/);
+
+  const polling = razer.readRazerPolling(Uint8Array.of(1, 0x20));
+  assert.equal(polling.rate, null, 'the vendor 100 Hz / 8000 Hz substitution is not copied');
+  assert.equal(polling.raw, 0x20);
+  assert.throws(() => razer.readRazerPolling(Uint8Array.of(1)), /reply/);
+
+  const charging = razer.readRazerCharging(Uint8Array.of(0, 3));
+  assert.equal(charging.charging, null, 'ForeignObjectDetection has no boolean equivalent');
+  assert.equal(charging.statusName, 'ForeignObjectDetection');
+  assert.throws(() => razer.readRazerCharging(Uint8Array.of(0)), /reply/);
+
+  // The checksum is recomputed here rather than imported, so a fixture cannot agree with a
+  // broken implementation of the thing it is testing.
+  const query = razerDpi.encodeRazerCurrentDpiRead(0x1f);
+  const currentReply = (payload, status = 2) => {
+    const frame = Uint8Array.from(query);
+    frame[0] = status; frame[5] = payload.length; frame.fill(0, 8, 88); frame.set(payload, 8);
+    frame[88] = frame.subarray(2, 88).reduce((a, b) => a ^ b, 0);
+    return new DataView(frame.buffer);
+  };
+  const unbound = razerDpi.decodeRazerCurrentDpiReply(currentReply([2, 0x06, 0x40, 0x06, 0x40, 0, 0]), query, 35000);
+  assert.equal(unbound.issues.length, 1, 'an unbound storage selector is isolated, never assumed current');
+  assert.equal(unbound.x, undefined, 'an unread field is absent, not guessed');
+  assert.deepEqual([...unbound.payload], [2, 0x06, 0x40, 0x06, 0x40, 0, 0], 'the payload is preserved');
+  assert.deepEqual(razerDpi.decodeRazerCurrentDpiReply(currentReply([0, 0x06, 0x40, 0x06, 0x40, 0, 0]), query, 35000).x, 1600);
+  assert.throws(() => razerDpi.decodeRazerCurrentDpiReply(currentReply([0, 0x06, 0x40, 0, 0, 0]), query, 35000), /exactly seven bytes/);
+  assert.throws(() => razerDpi.decodeRazerCurrentDpiReply(currentReply([0, 0, 0, 0, 0, 0, 0], 3), query, 35000), /rejected the command/);
 });
-test.todo('pending #22 pulsar: readPulsarCDpi and readPulsarCRate report issues', () => {
-  // const pulsar = await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-codec.ts');
-  // assert.ok(pulsar.readPulsarCDpi(<record with an unsupported DPI step>, identity).issues.length);
-  // assert.equal(pulsar.readPulsarCRate(<unknown polling encoding>).rateHz, null);
-  // assert.throws(() => pulsar.readPulsarCDpi(<record with a bad checksum>, identity), /checksum/);
+
+// Pulsar cMouse: a 4-byte DPI record whose bytes sum to 0x55, x at 0 and y at 1 with the
+// per-axis mode nibbles in byte 2.
+const pulsarRecord = values => Uint8Array.from([...values, (0x55 - values.reduce((a, b) => a + b, 0)) & 255]);
+test('Pulsar cMouse: an axis this build cannot express is an issue; record checksum and the scalar checksum stay fatal', () => {
+  const identity = {sensor:'3950', dpiMax:30000};
+  const record = pulsarRecord([601 & 255, 31, (601 >> 8) << 2]);
+  const reading = pulsar.readPulsarCDpi(record, identity);
+  assert.equal(reading.x, null, 'an unread axis must not be published as a value');
+  assert.equal(reading.y, 1600, 'a rejected X leaves Y readable');
+  assert.deepEqual(reading.issues.map(issue => [issue.axis, issue.code]), [['x', 'range']]);
+  assert.throws(() => pulsar.decodePulsarCDpi(record, identity), /Unsupported Pulsar DPI\./);
+  assert.throws(() => pulsar.readPulsarCDpi(Uint8Array.of(0, 0, 0, 0), identity), /checksum/);
+
+  const rate = pulsar.readPulsarCRate(Uint8Array.of(0x18, (0x55 - 0x18) & 255));
+  assert.equal(rate.hz, null, '3000 Hz is the vendor formula, not a rate this build will state');
+  assert.match(rate.issue, /3000/);
+  assert.match(pulsar.readPulsarCRate(Uint8Array.of(0, 85)).issue, /divides to no frequency/, 'code 0 must not print as Infinity Hz');
+  assert.throws(() => pulsar.readPulsarCRate(Uint8Array.of(1, 1)), /scalar checksum/);
 });
 
 // ---------------------------------------------------------------------------------
@@ -247,21 +321,62 @@ const live = buildBaseline(scan);
 // Remediated readers form the strict set outside the vocabulary allowlist: every throw
 // the scan classifies as value must be one the program kept on purpose (a layout-
 // bearing framing check, DECODE_THROW_PROGRAM.md question 2) or a degradable tag.
+const reader = (file, name, fatal = [], degradable) =>
+  ({file:`lib/protocols/${file}.ts`, function:name, fatal, ...(degradable ? {degradable} : {})});
+// Every reader the programme remediated, not only the first three families. The pending
+// comments this list used to carry named #20 compx, #21 razer and #22 pulsar, all three of
+// which merged; a reader that is remediated but unlisted is one nobody would notice
+// regaining a value throw, which is the single thing this file exists to prevent.
+// `fatal` is a claim that the throw is a deliberate keep, so each is quoted from the scan.
 const TOLERANT_READERS = [
-  {file:'lib/protocols/gwolves-codec.ts', function:'readGWolvesProfile', fatal:['Invalid G-Wolves DPI stage selection.']},
-  {file:'lib/protocols/eeprom16-codec.ts', function:'readEepromRate', fatal:[]},
-  {file:'lib/protocols/eeprom16-codec.ts', function:'readEepromDpi', fatal:[]},
-  {file:'lib/protocols/eeprom16-codec.ts', function:'readEepromSystem', fatal:['EEPROM system row must contain ten bytes.']},
-  {file:'lib/protocols/hidpp-extended-codec.ts', function:'decodeExtendedCapabilities', fatal:[]},
-  {file:'lib/protocols/hidpp-extended-codec.ts', function:'decodeExtendedLodOptions', fatal:[], degradable:'degradable'},
-  // pending: #20 compx / #21 razer / #22 pulsar
-  // {file:'lib/protocols/compx-codec.ts', function:'readCompxDpiStages', fatal:[...]},
-  // {file:'lib/protocols/razer-codec.ts', function:'readRazerDpiStages', fatal:[...]},
-  // {file:'lib/protocols/razer-codec.ts', function:'readRazerPolling', fatal:[...]},
-  // {file:'lib/protocols/razer-codec.ts', function:'readRazerCharging', fatal:[...]},
-  // {file:'lib/protocols/pulsar-cmouse-codec.ts', function:'readPulsarCDpi', fatal:[...]},
-  // {file:'lib/protocols/pulsar-cmouse-codec.ts', function:'readPulsarCRate', fatal:[...]},
+  reader('gwolves-codec', 'readGWolvesProfile', ['Invalid G-Wolves DPI stage selection.']),
+  reader('eeprom16-codec', 'readEepromRate'),
+  reader('eeprom16-codec', 'readEepromDpi'),
+  reader('eeprom16-codec', 'readEepromSystem'),
+  reader('hidpp-extended-codec', 'decodeExtendedCapabilities'),
+  reader('hidpp-extended-codec', 'decodeExtendedLodOptions', [], 'degradable'),
+  reader('compx-codec', 'readCompxProfile'),
+  reader('compx-codec', 'readCompxDpiStages'),
+  reader('compx-codec', 'readCompxActiveStage'),
+  reader('compx-codec', 'readCompxPolling'),
+  reader('compx-codec', 'readCompxBattery'),
+  // STAGE-EXTRA-WORD: the trailing-padding check is the one value condition the razer audit
+  // kept, which is why `padding` is deliberately absent from IDENTITY_MESSAGE.
+  reader('razer-codec', 'readRazerDpiStages', ['Unexpected Razer DPI table padding.']),
+  reader('razer-codec', 'readRazerPolling'),
+  reader('razer-codec', 'readRazerCharging'),
+  reader('pulsar-cmouse-codec', 'readPulsarCDpi'),
+  reader('pulsar-cmouse-codec', 'readPulsarCRate'),
+  reader('pulsar-vmouse-codec', 'readPulsarVBoolean'),
+  reader('pulsar-vmouse-codec', 'readPulsarVProfile'),
+  reader('pulsar-vmouse-codec', 'readPulsarVSelection'),
+  reader('pulsar-vmouse-codec', 'readPulsarVDpi'),
+  reader('pulsar-vmouse-codec', 'readPulsarVPolling'),
+  reader('pulsar-vmouse-codec', 'readPulsarVBattery'),
+  reader('mchose-codec', 'decodeIdentity'),
+  reader('mchose-codec', 'decodeSettings'),
+  reader('darmoshark-codec', 'readDarmosharkSettings'),
+  reader('glorious-codec', 'readGloriousEternalResearchBlock'),
+  reader('endgame-codec', 'readEndgameConfig'),
+  reader('valkyrie-codec', 'readValkyrieDpi'),
+  reader('scyrox-codec', 'readScyroxDpi'),
+  reader('scyrox-codec', 'readScyroxSnapshot'),
+  reader('zaunkoenig-codec', 'readZaunkoenigWord'),
+  reader('zaunkoenig-codec', 'readZaunkoenigConfig'),
+  reader('steelseries-codec', 'readSteelSeriesTable'),
+  reader('steelseries-codec', 'readSteelSeriesPolling'),
+  reader('gwolves-htm-codec', 'readHtmActiveProfile'),
+  reader('rapoo-codec', 'readRapooSettings'),
+  reader('ninjutso-codec', 'readNinjutsoV2Configuration'),
 ];
+// A misspelled entry matches no throw, so every assertion below passes vacuously and the
+// reader it was meant to cover is unguarded. Names are checked against the source first.
+test('strict set: every listed reader exists', async () => {
+  for (const reader of TOLERANT_READERS) {
+    const source = await readFile(path.join(root, reader.file), 'utf8');
+    assert.match(source, new RegExp(`(?:function|const)\\s+${reader.function}\\b`), `${reader.file} has no ${reader.function}`);
+  }
+});
 test('strict set: remediated readers throw only their documented framing checks', () => {
   for (const reader of TOLERANT_READERS) {
     const own = scan.throws.filter(entry => entry.file === reader.file && entry.function === reader.function && entry.classification === 'value');

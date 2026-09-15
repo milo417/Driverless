@@ -90,7 +90,7 @@ export function decodeRazerReply(view:DataView, query:RazerQuery, profile:RazerC
   const payloadSize=query.operation==='mouse-firmware' ? 80 : extendedRead ? 2 : size;
   if (frame[0] === 4) throw new Error('The Razer mouse did not answer. The receiver may still be connected.');
   if (frame[0] === 5) throw new RazerUnsupportedRead('The Razer device does not support this read.');
-  if (frame[0] !== 1 && frame[0] !== 2) throw new Error('Razer read failed or returned an unknown status.');
+  if (frame[0] !== 1 && frame[0] !== 2) throw new Error('The Razer device rejected the command or returned an unknown status.');
   if (profile.format==='captured-v4' && frame.subarray(8 + payloadSize, 88).some(byte => byte !== 0)) throw new Error('Unexpected Razer reply padding.');
   if (frame[0]===2 && (query.operation.startsWith('proximity-') || query.operation==='set-smart-height')) {
     if (frame[8]!==0 || frame[9]!==4) throw new Error('Razer proximity class or sensor echo mismatch.');
@@ -109,14 +109,14 @@ export interface RazerDpiStagesReading {stages:(RazerDpiStage|null)[]; activeSta
  * The three value conditions degrade, each per its own finding.
  */
 export function readRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):RazerDpiStagesReading {
-  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5 || payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer DPI stage table.');
+  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5 || payload[1] < 1 || payload[1] > payload[2]) throw new Error('Malformed Razer DPI stage table: length, report id or declared stage count.');
   const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
   const issues:string[] = [];
   const stages = Array.from({length:payload[2]}, (_, index):RazerDpiStage|null => {
     const offset = 3 + index * 7;
     const x = view.getUint16(offset + 1);
     const y = view.getUint16(offset + 3);
-    if (payload[offset] !== index + 1) throw new Error('Invalid Razer DPI stage entry.');
+    if (payload[offset] !== index + 1) throw new Error('Razer DPI stage record number echo mismatch.');
     const extra:[number,number] = [payload[offset+5], payload[offset+6]];
     const unread = (reason:string) => {issues.push(`DPI stage ${index + 1} of ${payload[2]}: ${reason}`); return null;};
     // STAGE-EXTRA-WORD: the vendor merges these two bytes into a third BE16 quantity and

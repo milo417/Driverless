@@ -104,9 +104,12 @@ export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
 }
 /** Which of the three value conditions rejected an axis. Never a framing condition. */
 export type PulsarCAxisIssueCode = 'range' | 'gap' | 'step';
-const AXIS_MESSAGES:Readonly<Record<PulsarCAxisIssueCode,string>> = Object.freeze({
-  range:'Unsupported Pulsar DPI.', gap:'Unsupported Pulsar DPI range.', step:'Unsupported Pulsar DPI step.',
-});
+/**
+ * The strict message for each of the three codes, written as one literal per branch in the
+ * two functions below rather than a table indexed by the code. scripts/decode-throw-scan.mjs
+ * can only record a computed message's source text, so `AXIS_MESSAGES[code]` froze all three
+ * as one opaque baseline entry and a fourth code would have moved nothing.
+ */
 /**
  * The three value conditions this build applies to one axis, returned rather than thrown.
  *
@@ -140,8 +143,11 @@ function readAxis(value:number,identity:PulsarCIdentity):{raw:number;mode:number
 }
 function axis(value:number,identity:PulsarCIdentity):{raw:number;mode:number} {
   const reading=readAxis(value,identity);
-  if(reading.issue)throw new Error(AXIS_MESSAGES[reading.issue.code]);
-  return {raw:reading.raw,mode:reading.mode};
+  const code:PulsarCAxisIssueCode|undefined=reading.issue?.code;
+  if(code==='range')throw new Error('Unsupported Pulsar DPI.');
+  if(code==='gap')throw new Error('Unsupported Pulsar DPI range.');
+  if(code==='step')throw new Error('Unsupported Pulsar DPI step.');
+  return {raw:reading.raw as number,mode:reading.mode as number};
 }
 export function encodePulsarCDpi(x:number,y:number,identity:PulsarCIdentity):Uint8Array {
   const a=axis(x,identity),b=axis(y,identity),extended=identity.sensor==='3955';
@@ -186,7 +192,10 @@ export function readPulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):Pulsar
 }
 export function decodePulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):{x:number;y:number} {
   const reading=readPulsarCDpi(bytes,identity);
-  if(reading.issues.length)throw new Error(AXIS_MESSAGES[reading.issues[0].code]);
+  const code:PulsarCAxisIssueCode|undefined=reading.issues[0]?.code;
+  if(code==='range')throw new Error('Unsupported Pulsar DPI.');
+  if(code==='gap')throw new Error('Unsupported Pulsar DPI range.');
+  if(code==='step')throw new Error('Unsupported Pulsar DPI step.');
   return {x:reading.x as number,y:reading.y as number};
 }
 export function encodePulsarCColor(color:{r:number;g:number;b:number}):Uint8Array {
