@@ -1128,6 +1128,23 @@ test('a razer value this build cannot read costs the writes, not the device', as
   // The rest of the device is still readable.
   // The mock's active stage is the second row, so 1600 is the current DPI.
   assert.equal(state.telemetry.dpiX, 1600);
+
+  // Pro review PR21-READONLY-WRITE-GATE: read-only was published but not enforced.
+  // The DPI table and current DPI decode fine here, so requireDecodedConfiguration was
+  // satisfied and a SET went out on a device this build had already declared read-only.
+  // The refusal must also not close the session: it is a stale-read refusal, not a fault.
+  let severed = 0;
+  s.addEventListener('disconnect', () => {severed++;});
+  const before = mouse.sends.length;
+  await assert.rejects(s.setDpi(2000, {confirm:true}), /read-only/);
+  assert.equal(mouse.sends.filter(q => q[6]===4 && q[7]===5).length, 0, 'no SET may reach a read-only device');
+  assert.equal(mouse.sends.length, before, 'a refused write sends nothing at all');
+  assert.equal(severed, 0, 'refusing a write must not disconnect the device');
+  assert.equal(mouse.opened, true);
+  // Still readable afterwards, with the same limitation.
+  const again = await s.read();
+  assert.equal(again.writeMode, 'read-only');
+  assert.equal(again.telemetry.dpiX, 1600);
   await s.disconnect();
 
   // A readable rate keeps every affordance.

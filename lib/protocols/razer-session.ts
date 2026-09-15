@@ -302,11 +302,30 @@ class Session extends EventTarget implements RazerSession {
     return structuredClone(state);
   }
 
+  /**
+   * Pro review PR21-READONLY-WRITE-GATE. read-only was published as a state flag but no
+   * public write path enforced it: requireDecodedConfiguration only covers the current
+   * DPI and the stage table, so an unreadable polling code or charging state left every
+   * SET reachable on a device this build had already declared read-only.
+   *
+   * StaleRazerSettings on purpose. enqueue() calls end() for every other Error, which
+   * closes the device; a field this build cannot read is a reason to refuse the write,
+   * not to drop the connection.
+   */
+  private requireWritableRead():void {
+    if (this.state?.writeMode==='read-only' || [...this.optionalIssues.values()].some(issue=>issue.kind==='limitation')) {
+      throw new StaleRazerSettings('Razer settings are read-only because a field could not be decoded. Read settings again before applying.');
+    }
+  }
+
   private async familyPreflight(displayed:string | undefined):Promise<FamilyConfiguration> {
     if (!this.familyConfiguration || !displayed) throw new Error('Connect the Razer device first.');
+    this.requireWritableRead();
     const stale=()=>{this.refreshRequired=true;return new StaleRazerSettings('Razer settings changed since they were displayed. Read settings again before applying.');};
     if (this.refreshRequired || familyKey(this.familyConfiguration)!==displayed) throw stale();
     const current=await this.readFamilyConfiguration();
+    // Re-checked after the fresh read: a field can become unreadable between the two.
+    this.requireWritableRead();
     if (familyKey(current)!==displayed) throw stale();
     return current;
   }
@@ -454,6 +473,7 @@ class Session extends EventTarget implements RazerSession {
   read():Promise<RazerDeviceState> { return this.enqueue(() => this.readState()); }
   private async preflight(displayed:string | undefined):Promise<RazerConfiguration> {
     if (!this.state || !this.device.opened || !displayed) throw new Error('Connect the Razer device first.');
+    this.requireWritableRead();
     const stale = () => {this.refreshRequired = true; return new StaleRazerSettings('Razer settings changed since they were displayed. Read settings again before applying.');};
     if (this.refreshRequired || configurationKey(this.state) !== displayed) throw stale();
     const first = await this.query('dpi-stages');
@@ -465,6 +485,8 @@ class Session extends EventTarget implements RazerSession {
     const v4After=await this.readV4Settings();
     const second = await this.query('dpi-stages');
     const rateAfter = await this.readPolling();
+    // Re-checked after the fresh reads above, which repopulate optionalIssues.
+    this.requireWritableRead();
     // The captured storage selector is fixed at 1 and validated by both decoders;
     // this protocol exposes no independent active-profile field. Battery is excluded.
     if (first.some((byte,index)=>byte!==second[index]) || rate!==rateAfter || JSON.stringify(smartTracking)!==JSON.stringify(smartAfter)
