@@ -318,6 +318,22 @@ test('Ninjutso receiver retries a zero paired PID once and fails on a second mis
   const d2=new NinjutsoDevice();d2.onRead=(raw,q)=>q.data[0]===40?controlFrame(21,[0x11,0xae]):raw;
   const s2=sessionFor(d2);await assert.rejects(s2.connect(),/paired-mouse reply command/);assert.equal(d2.sends.filter(q=>q.data[0]===40).length,2,'initial read plus one retry, then fail');await s2.disconnect();
 });
+// I05 in output/reviews/pro-tasks-20260912/ninjutso/CODE_COMPARISON.md: the LE16 word 0
+// decodes to 50 DPI and the encoder can write it, but the runtime declares min 100 and
+// refuses writes below it. The vendor UI's real floor is not in the reviewed sources, so
+// the two limits are kept deliberately different: a 50 the device reports is displayed,
+// and 100 stays the write floor until a vendor source says otherwise. This pins that.
+test('Ninjutso displays a 50 DPI stage the device reports but does not write below 100',async()=>{
+  const d=new NinjutsoDevice();const raw=configFrame();raw.set([0,0],21);raw[29]=0;d.raw=checksum(raw);const s=sessionFor(d);try{
+    const state=await s.connect();
+    assert.deepEqual(state.telemetry.dpiStages.map(row=>row.x),[50,800,1600,3200]);
+    assert.equal(state.dpi.current,50,'a reported 50 is a reading and is shown as read');
+    assert.equal(state.dpi.min,100,'the write floor is not lowered to the formula width');
+    assert.equal(state.writeMode,'experimental-device');
+    const before=d.sends.length;await assert.rejects(s.setDpi(50,{confirm:true}),/outside the supported range/);assert.equal(d.sends.length,before);
+    assert.equal((await s.setDpi(100,{confirm:true})).dpi.current,100);
+  }finally{await s.disconnect();}
+});
 
 test('Ninjutso short/long reports with and without report prefix honor DataView boundaries',async()=>{
   for(const size of [73,703])for(const noPrefix of [false,true]){
