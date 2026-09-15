@@ -55,6 +55,50 @@ test('invalid research blocks and stages fail without returning a patch',()=>{
   for(const value of [0,5,255]) {const bytes=fixture();bytes[2]=value;assert.throws(()=>codec.decodeGloriousEternalResearchBlock(bytes));}
   assert.throws(()=>codec.patchGloriousEternalResearchBlock(fixture(),{kind:'polling',hz:8000}));
 });
+// audits/glorious/AUDIT.json. FIX_SPEC BLOCKED-02 named this decoder: it calls the WRITE
+// encoder's range validator purely for the side effect of throwing — the same defect as
+// ABKO, found twice independently. The decisive fact is that Glorious CORE 2.1.21 has no
+// read path for this record at all: the write formula outBuffer[8 + 5 + i] appears exactly
+// once in its app source and no inverse appears anywhere in the six JS files above 20 KB,
+// and handleDeviceMessage only handles the profile notification and the shortcut key. So
+// every read-side limit here is this build's own — the vendor imposes none, never reading.
+test('an Eternal value this build cannot read is reported, not thrown away',()=>{
+  // The 123-byte length and the record identity stay fatal.
+  for(const length of [0,122,124]) assert.throws(()=>codec.readGloriousEternalResearchBlock(new Uint8Array(length)),/123-byte/);
+
+  // block[3] carries the count in the low nibble and the selected stage in the high one.
+  const meta=fixture();meta[3]=0x07;
+  const metaReading=codec.readGloriousEternalResearchBlock(meta);
+  assert.equal(metaReading.issues.length,1);
+  assert.equal(metaReading.issues[0].field,'stage-metadata');
+  assert.match(metaReading.issues[0].reason,/7 stages/);
+  assert.deepEqual(metaReading.stages,[],'the table is withheld whole, never shortened');
+  assert.deepEqual([...metaReading.bytes],[...meta],'the record is preserved verbatim');
+  assert.throws(()=>codec.decodeGloriousEternalResearchBlock(meta),/Invalid Eternal stage metadata\./);
+
+  const rate=fixture();rate[2]=5;
+  const rateReading=codec.readGloriousEternalResearchBlock(rate);
+  assert.equal(rateReading.issues[0].field,'polling-code');
+  assert.equal(rateReading.pollingHz,undefined,'no rate is substituted for an unknown code');
+  assert.throws(()=>codec.decodeGloriousEternalResearchBlock(rate),/Unsupported Eternal polling code\./);
+
+  // The fixture's last code is 219, which computes exactly 12000 — the ceiling. 220 is the
+  // first code above it, and the ceiling is the only condition the round-trip can still
+  // fail: the inverse formula yields whole 50s below 10000 and whole 100s above.
+  assert.equal(codec.readGloriousEternalResearchBlock(fixture()).issues.length,0,'219 -> 12000 is readable');
+  const dpi=fixture();dpi[5+5]=220;
+  const dpiReading=codec.readGloriousEternalResearchBlock(dpi);
+  assert.equal(dpiReading.issues[0].field,'dpi');
+  assert.equal(dpiReading.issues[0].stage,6);
+  assert.match(dpiReading.issues[0].reason,/12100/);
+  assert.deepEqual(dpiReading.stages,[]);
+  assert.throws(()=>codec.decodeGloriousEternalResearchBlock(dpi),/Unsupported Eternal DPI\./);
+
+  // The encoder is untouched: every write-side range and step check still holds.
+  for(const value of [0,49,12050,12100,800.5]) assert.throws(()=>codec.gloriousEternalDpiCode(value));
+  assert.equal(codec.gloriousEternalDpiCode(12000),219);
+});
+
 test('historical research identity facts alone never grant runtime access',()=>{
   const c=candidates.GLORIOUS_ETERNAL_RESEARCH_CANDIDATE;
   assert.equal(c.vendorId,0x3794);assert.equal(c.productId,0xa000);assert.equal(c.runtimeEligible,false);
@@ -284,12 +328,15 @@ test('failed or hanging transport and cancellation stop before publication and d
     await assert.rejects(s.setDpiStage(2,800,{confirm:true}),/failed|timed out|cancelled/);assert.equal(events,0);assert.ok(mutations(d).length<=1);await s.disconnect();
   }
 });
+// audits/glorious/AUDIT.json split this test's five faults into the two classes the method
+// separates. signature (the 100/24 record identity), changing (a torn read) and short (a
+// wrong reply length) are identity or framing and still reject. The dpi and poll faults are
+// values the audit cleared; they moved to the degradation test above, which pins the
+// stronger property — the device survives, the field is named, and no write is sent.
 test('unknown records or changing reads never publish defaults or grant write controls',async()=>{
-  for(const fault of ['signature','dpi','poll','changing','short']){
+  for(const fault of ['signature','changing','short']){
     const d=new Device();
     if(fault==='signature')d.profiles[0][7]=0;
-    if(fault==='dpi')d.profiles[0][12]=255;
-    if(fault==='poll')d.profiles[0][9]=0;
     if(fault==='changing')d.onReceive=()=>{d.profiles[0][500]++;return d.reply();};
     if(fault==='short')d.onReceive=()=>new DataView(new ArrayBuffer(100));
     const s=sessionFor(d);let events=0;s.addEventListener('statechange',()=>events++);await assert.rejects(s.connect());
@@ -316,4 +363,35 @@ test('shared UI command contract dispatches selected profile and stored-stage ed
   assert.equal(state.settingGroups[0].fields[0].current,2);assert.equal(state.dpiStageControls.stages[1].value,10100);
   assert.equal(state.pollingRate.current,1000);assert.equal(actions.canApplyHardwareValue(state,'dpiStage',10050,2),false);
   await s.disconnect();
+});
+
+test('a Glorious stored profile with an unreadable value stays connected and read-only',async()=>{
+  // The block lives at payload offset 7, so block[n] is payload[7+n].
+  for(const [label,mutate,feature,pattern] of [
+    ['polling code',  p=>{p[9]=5;},     'polling-rate', /polling code 5/],
+    ['stage metadata',p=>{p[10]=0x07;}, 'dpi',          /7 stages/],
+    ['DPI ceiling',   p=>{p[12+5]=220;},'dpi',          /12100/],
+    // The two faults that moved out of 'unknown records or changing reads', verbatim.
+    ['stage 1 DPI code 255', p=>{p[12]=255;},'dpi',          /15600/],
+    ['polling code 0',       p=>{p[9]=0;},   'polling-rate', /polling code 0/],
+  ]){
+    const data=new Device();
+    for(const profile of data.profiles)mutate(profile);
+    const s=sessionFor(data);
+    let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+    try{
+      const state=await s.connect();
+      assert.equal(severed,0,`${label}: the device must survive`);
+      assert.equal(state.writeMode,'read-only',label);
+      const issue=(state.featureIssues??[]).find(row=>row.feature===feature);
+      assert.ok(issue,`${label}: the field is named`);assert.equal(issue.kind,'limitation');assert.match(issue.message,pattern);
+      if(feature==='polling-rate')assert.equal(state.pollingRate,undefined,'no rate is substituted');
+      assert.equal(state.dpiStageControls,undefined,`${label}: the table is withheld whole`);
+      const before=data.sends.length;
+      await assert.rejects(s.setDpiStage(1,800,{confirm:true}),/read-only/,label);
+      await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only/,label);
+      assert.equal(data.sends.length,before,`${label}: a read-only profile receives no write`);
+      assert.equal(severed,0,`${label}: refusing a write must not disconnect`);
+    }finally{await s.disconnect();}
+  }
 });
