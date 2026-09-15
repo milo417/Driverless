@@ -80,7 +80,8 @@ export function readZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):Za
 export function decodeZaunkoenigWord(word:number,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
   const config=readZaunkoenigWord(word,candidate);
   const first=config.issues[0];
-  if (first) throw new Error(first.field==='dpi' ? 'Zaunkoenig DPI exceeds the connected model range.' : 'Unknown Zaunkoenig lift-off distance for this model.');
+  if (first?.field==='dpi') throw new Error('Zaunkoenig DPI exceeds the connected model range.'); // value: the model range is the vendor's deviceBuildConfig rule, applied on writes only
+  if (first) throw new Error('Unknown Zaunkoenig lift-off distance for this model.'); // value: an unknown LOD code is a value, not an identity
   return config;
 }
 export function readZaunkoenigConfig(view:DataView,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
