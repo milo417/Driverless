@@ -165,10 +165,22 @@ export function readEepromDpi(bytes:Uint8Array,format:EepromDpiFormat):EepromDpi
     let value:number;
     if (format === 'PAW3950Ultra') value = nibble & 2 ? 10050 + raw*50 : (raw+1)*10;
     else {
-      // ATK's ordinary branch ignores this bit; VGN has in-source configuration that
-      // uses it, and that meaning is not established here. Neither family may be given
-      // a guessed number, so the axis is reported as unread.
-      if (nibble & 2) return unknown(`mode bit set on ${format}: ATK ignores it, VGN assigns it a meaning this build has not established`);
+      // Both vendors were read directly for this one; the reason is not that the bit is
+      // a mystery, it is that the two families disagree about it.
+      //
+      // ATK (hub 3.2.25, SHA256 9e597801d933b595…) decodes PAW3950/3950DM/3395Ultra/3395
+      // as `o=50*(1+(e|(12&n)>>2<<8)); 1&n && (o*=2)`. Bits 1 and 5 are never read, so on
+      // ATK the bit carries nothing and the value is the same with it set or clear.
+      //
+      // VGN (index-LRMymwW9, SHA256 482cbdbd6066d752…) ends eepromValueToDpi with
+      // `r && (type=="OM76" ? i*=10 : type=="3315" ? i=i : i*=2)`, where r is this bit.
+      // On its generic branch the bit doubles the value.
+      //
+      // One codec serves both families, and a format label does not say which vendor's
+      // app last wrote the record. Reading the bit as ATK does halves a VGN setting;
+      // reading it as VGN does doubles an ATK one. Either way a real DPI would be
+      // misreported, so the axis is reported unread instead.
+      if (nibble & 2) return unknown(`mode bit set on ${format}: ATK never reads this bit, VGN doubles the value with it; one of the two readings would misreport a real setting`);
       value = (raw+1)*50;
     }
     if (nibble & 1) value *= 2;
