@@ -79,6 +79,107 @@ test('source boundary vectors cover all three distinct sensor layouts',()=>{
   for(const value of [49,30050,30150,32001])assert.throws(()=>codec.encodePulsarCDpi(value,value,p50));
   for(const value of [49,42001,800.5])assert.throws(()=>codec.encodePulsarCDpi(value,value,p55));
 });
+// targeted-cmouse-value-audit-61bcfae3262b graded five value checks 已证实: the rate
+// code (C68), the model range (C83), the x1 and 3950 editor-segment gaps (C89/C91) and
+// the canonical-raw re-encode (C93). None of them selects an offset: the record base and
+// stride come from the already-decoded sensor type, so an axis this build cannot express
+// leaves every other field's byte positions intact. Identity, record length and checksum
+// stay fatal and are asserted separately above.
+test('a value this build cannot express is reported, not thrown away',()=>{
+  const x1=candidates.getPulsarCIdentity(87,1),p50=candidates.getPulsarCIdentity(87,68),p55=candidates.getPulsarCIdentity(87,101);
+  // C93: x1 raw=1005 mode=0 computes 10060, which re-encodes to 0.2; 3950 raw=602 mode=0
+  // computes 30150, which re-encodes to 300.5. Both are source-level reachable.
+  for(const [identity,bytes,axis] of [
+    [x1,record([1005&255,39,(1005>>8)<<2]),'x'],
+    [p50,record([602&255,7,(602>>8)<<2]),'x'],
+  ]){
+    const reading=codec.readPulsarCDpi(Uint8Array.from(bytes),identity);
+    assert.equal(reading[axis],null,'an unread axis must not be published as a value');
+    assert.equal(reading.issues.length,1);assert.equal(reading.issues[0].axis,axis);assert.equal(reading.issues[0].code,'step');
+    assert.throws(()=>codec.decodePulsarCDpi(Uint8Array.from(bytes),identity),/Unsupported Pulsar DPI step\./);
+  }
+  // C89/C91: the editor-segment gaps. x1 raw=1 mode=2 computes 10100... choose a raw that
+  // lands inside the gap instead: x1 raw=1000 mode=0 computes 10010.
+  const gap=codec.readPulsarCDpi(Uint8Array.from(record([1000&255,39,(1000>>8)<<2])),x1);
+  assert.equal(gap.x,null);assert.equal(gap.issues[0].code,'gap');
+  assert.throws(()=>codec.readPulsarCDpi(Uint8Array.from([0,0,0,0]),x1),/checksum/,'record length and checksum stay fatal');
+  assert.throws(()=>codec.readPulsarCDpi(Uint8Array.from(record([39,39,0,0])),x1),/checksum/);
+  // A fully readable record is unchanged and carries no issues.
+  const good=codec.readPulsarCDpi(Uint8Array.from([31,3,63,6,0,238]),p55);
+  assert.deepEqual([good.x,good.y,good.issues],[800,1600,[]]);
+  // The audit grades C93 unreachable for 3955: its raw is assembled from an 18-bit field
+  // and every mode multiplies by two, so the re-encode is always whole. Only the model
+  // range can reject a 3955 axis, and reporting a 3955 'step' would misstate the audit.
+  const modes=[...Array(16).keys()].map(nibble=>codec.readPulsarCDpi(Uint8Array.from(record([15,164,49,0,nibble])),p55));
+  assert.equal(modes.flatMap(m=>m.issues).filter(issue=>issue.code==='step').length,0);
+  assert.deepEqual(modes[0].issues,[]);assert.equal(modes[0].x,42000);
+  assert.equal(modes[1].issues[0].code,'range');assert.equal(modes[1].x,null);assert.equal(modes[1].y,50,'a rejected X leaves Y readable');
+  // C68: the rate. 0x18 computes 3000 Hz, which is not one of the seven.
+  assert.equal(codec.readPulsarCRate(Uint8Array.from([1,84])).hz,1000);
+  const rate=codec.readPulsarCRate(Uint8Array.from([0x18,(0x55-0x18)&255]));
+  assert.equal(rate.hz,null);assert.equal(rate.code,0x18);assert.match(rate.issue,/3000/);
+  assert.throws(()=>codec.decodePulsarCRate(Uint8Array.from([0x18,(0x55-0x18)&255])),/Unknown Pulsar polling-rate encoding\./);
+  assert.throws(()=>codec.readPulsarCRate(Uint8Array.from([1,1])),/scalar checksum/,'the scalar checksum stays fatal');
+  assert.match(codec.readPulsarCRate(Uint8Array.from([0,85])).issue,/divides to no frequency/,'code 0 must not be printed as Infinity Hz');
+  // The strict wrapper's three messages are a shared contract and are unchanged.
+  assert.throws(()=>codec.decodePulsarCDpi(Uint8Array.from(record([232,39,12])),x1),/Unsupported Pulsar DPI range\./);
+  assert.throws(()=>codec.decodePulsarCDpi(Uint8Array.from(record([255,39,255&~0x30])),x1),/Unsupported Pulsar DPI\./);
+  // The write boundary holds even without the session's read-only guard: an unread Y
+  // cannot be re-encoded, and axis coupling cannot be decided from it.
+  const splitY=record([79,1005&255,((1005>>8)<<6)|0]);
+  const split=codec.readPulsarCDpi(Uint8Array.from(splitY),x1);
+  assert.equal(split.x,800);assert.equal(split.y,null);assert.equal(split.issues[0].axis,'y');
+  assert.throws(()=>codec.decodePulsarCDpi(Uint8Array.from(splitY),x1),/Unsupported Pulsar DPI step\./);
+  // The encoder is untouched: every write-side range, gap, step and bit-width guard holds.
+  for(const value of [0,10001,10010,30050,32001])assert.throws(()=>codec.encodePulsarCDpi(value,value,x1));
+  for(const value of [49,30050,30150,32001])assert.throws(()=>codec.encodePulsarCDpi(value,value,p50));
+  for(const value of [49,42001,800.5])assert.throws(()=>codec.encodePulsarCDpi(value,value,p55));
+  for(const value of [750,3000,0])assert.throws(()=>codec.encodePulsarCRate(value));
+});
+test('an unreadable DPI stage costs the whole table and the writes, not the device',async()=>{
+  const d=new Mouse('pulsar x1');
+  // Stage 3 holds an x1 raw of 1005, which computes 10060 and does not re-encode.
+  d.memory.set(record([1005&255,39,(1005>>8)<<2]),12+2*4);
+  const s=sessionFor(d);try{
+    const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.dpi,undefined,'a shortened table would read stage 3 as stage 3 with another stage\u2019s value');
+    assert.equal(state.telemetry.dpiStages,undefined);assert.equal(state.telemetry.dpiX,undefined);assert.equal(state.telemetry.dpiY,undefined);
+    assert.equal(state.activeDpiStage.current,2,'the stage scalar is checked separately and stays readable');
+    assert.equal(state.pollingRate.current,1000);
+    const issue=state.featureIssues.find(entry=>entry.feature==='dpi');
+    assert.equal(issue.kind,'limitation');assert.match(issue.message,/stage 3/);assert.match(issue.message,/10060/);
+    for(const operation of [()=>s.setDpi(1200,yes),()=>s.setDpiStage(1,600,yes),()=>s.setPollingRate(500,yes),()=>s.setActiveDpiStage(1,yes)]){
+      const before=d.sent.length;await assert.rejects(operation(),/read-only|cannot be read/i);assert.equal(d.sent.length,before);
+    }
+    assert.equal(d.writes().length,0);
+  }finally{await s.disconnect();}
+});
+test('an unread Y axis withholds the table it would otherwise be re-encoded from',async()=>{
+  const d=new Mouse('pulsar x1');
+  // Active stage 2 keeps a readable X of 800 and a Y that does not re-encode. Publishing
+  // X alone would let dpiPatch read the axes as split and write back a Y it never read.
+  d.memory.set(record([79,1005&255,((1005>>8)<<6)|0]),12+1*4);
+  const s=sessionFor(d);try{
+    const state=await s.connect();
+    assert.equal(state.dpi,undefined);assert.equal(state.telemetry.dpiX,undefined);
+    assert.match(state.featureIssues.find(entry=>entry.feature==='dpi').message,/stage 2 y/);
+    await assert.rejects(s.setDpi(1200,yes),/read-only/i);assert.equal(d.writes().length,0);
+  }finally{await s.disconnect();}
+});
+test('an unreadable polling rate costs the rate, not the DPI table',async()=>{
+  const d=new Mouse('3950');d.memory.set([0x18,(0x55-0x18)&255],0);
+  const s=sessionFor(d);try{
+    const state=await s.connect();
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.pollingRate,undefined,'a capped or default rate would state something the device never sent');
+    assert.equal(state.telemetry.pollingRateHz,undefined);assert.equal(state.telemetry.storedPollingRateHz,undefined);
+    assert.equal(state.dpi.current,800,'the DPI table is independent of the rate scalar');
+    assert.deepEqual(state.telemetry.dpiStages[1],{x:800,y:1600});
+    const issue=state.featureIssues.find(entry=>entry.feature==='polling-rate');
+    assert.equal(issue.kind,'limitation');assert.match(issue.message,/3000/);
+  }finally{await s.disconnect();}
+});
 test('simple reply count zero retains identity bytes and DataView bounds; malformed replies fail',()=>{
   const q=codec.encodePulsarCHandshake(Uint8Array.of(1,2,3,4)),r=reply(q,[9,9,9,9,87,101,5,0]);
   const backing=new Uint8Array(30);backing.set(r,7);
