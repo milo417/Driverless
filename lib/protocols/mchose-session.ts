@@ -4,7 +4,7 @@ import type {DeviceKeyboardBinding} from './settings-types';
 import {createHidCloser} from './hid-close';
 import {createDpiOperationRegistry,dpiRequestValue,dpiSlotForOffer,dpiSlotOffer,makeDpiSlotRequest,type DpiBankObservation,type DpiEditSlotOffer,type DpiOperationRequest,type DpiOperationResult} from './dpi-operations';
 import {MCHOSE_MODEL_SOURCE,MCHOSE_PROTOCOL_SOURCE,MCHOSE_VENDOR_IDS,findMchoseModel,mchosePollingRates,type MchoseModel} from './mchose-candidates';
-import {MCHOSE_ADVANCED_SOURCE,MCHOSE_COMMAND,decodeMchoseAngle,decodeIdentity,decodeSettings,decodeMchoseReply,encodeMchoseFrame,encodeMchosePerformance,mchoseSettingsKey,patchMchoseSettings,type MchoseIdentityBody,type MchoseSettingsBody} from './mchose-codec';
+import {MCHOSE_ADVANCED_SOURCE,MCHOSE_COMMAND,decodeMchoseAngle,decodeIdentity,decodeSettings,decodeMchoseReply,encodeMchoseFrame,encodeMchosePerformance,mchoseSettingsKey,patchMchoseSettings,type MchoseIdentityBody,type MchoseSettingsBody, mchoseIdentityIssues, mchoseSettingsIssues, type MchoseReadIssue} from './mchose-codec';
 import {MCHOSE_BUTTON_ACTIONS,MCHOSE_BUTTON_WIRE_INDEX,MCHOSE_KEYBOARD_USAGES,encodeMchoseButton,mchoseButtonActionId,mchoseButtonEditKeepsLeftClick,mchoseButtonsHaveKnownLayout,mchoseKeyboardBinding,patchMchoseButton,validMchoseKeyboardBinding} from './mchose-codec';
 
 export interface MchoseAdapterMatch extends RuntimeAdapterMatch {adapterId:'mchose-mhub-config';shortBytes:number;longBytes:64}
@@ -51,7 +51,9 @@ class Session extends EventTarget implements MouseSession {
   readonly dpiOperations=createDpiOperationRegistry({
     snapshot:()=>{
       const settings=this.snapshot,identity=this.identity,model=this.model;
-      if(!settings||!identity||this.terminal||!this.owned)return null;
+      // No offers while any value is unread: an offer is an edit affordance, and this
+      // build only edits a link and a table it has actually read.
+      if(!settings||!identity||this.terminal||!this.owned||this.issues.length)return null;
       const slots=settings.xDpi.slice(0,settings.enabledDpiCount).map((x,index)=>({id:String(index+1),stage:index+1,x,y:settings.yDpi[index]}));
       const active=this.currentStage(settings),linkId=this.wired()?'usb':'receiver';
       const observed:DpiBankObservation={target:{kind:'stored-bank',sessionId:this.dpiSessionId,deviceId:`${this.device.vendorId}:${this.device.productId}/${identity.vid}:${identity.pid}`,linkId,profileId:String(settings.profileIndex),bankId:'dpi'},enabledSlots:slots,activeSlotId:active>=0&&active<slots.length?String(active+1):undefined};
@@ -118,13 +120,18 @@ class Session extends EventTarget implements MouseSession {
     throw new Error('MCHOSE did not return stable settings. Wake the mouse and reconnect.');
   }
   private async readIdentity():Promise<MchoseIdentityBody>{
-    const raw=await this.request(MCHOSE_COMMAND.identity,11,bytes=>{const data=decodeIdentity(new DataView(bytes.buffer));return MCHOSE_VENDOR_IDS.some(vid=>vid===data.vid)&&data.pid!==0&&data.pid!==0xffff&&data.connectionMode<=1&&data.connectionStatus===1;},bytes=>`${bytes[0]},${bytes[1]},${bytes[2]},${bytes[3]},${bytes[8]&0xf0}`);
+    const raw=await this.request(MCHOSE_COMMAND.identity,11,bytes=>{const data=decodeIdentity(new DataView(bytes.buffer));// Identity only. The link mode and status moved out: the audit graded both as values
+      // that select no offset, so they degrade in publish() instead of costing the device.
+      return MCHOSE_VENDOR_IDS.some(vid=>vid===data.vid)&&data.pid!==0&&data.pid!==0xffff;},bytes=>`${bytes[0]},${bytes[1]},${bytes[2]},${bytes[3]},${bytes[8]&0xf0}`);
     return decodeIdentity(new DataView(raw.buffer));
   }
   private async readSettings():Promise<MchoseSettingsBody>{
     const raw=await this.request(MCHOSE_COMMAND.settings,63,bytes=>{
-      const current=decodeSettings(new DataView(bytes.buffer));
-      return current.enabledDpiCount>=1&&current.enabledDpiCount<=6&&current.xDpi.slice(0,current.enabledDpiCount).every(value=>value>0&&value<=65535);
+      // The stage count and a zero enabled X moved out for the same reason. What stays is
+      // a framing guard: an all-zero or all-0xff body is a scratch buffer, not a reply.
+      // The command echo and the 63-byte length are already enforced by decodeMchoseReply,
+      // and two consecutive equal bodies are still required by request() itself.
+      return !(bytes.every(byte=>byte===0)||bytes.every(byte=>byte===0xff));
     });return decodeSettings(new DataView(raw.buffer));
   }
   private async refreshIdentity():Promise<void>{
@@ -132,23 +139,41 @@ class Session extends EventTarget implements MouseSession {
     if(this.identity&&(next.vid!==this.identity.vid||next.pid!==this.identity.pid||next.connectionMode!==this.identity.connectionMode))throw new Error('MCHOSE mouse or connection changed. Reconnect to select it.');
     this.identity=next;this.model=findMchoseModel(next.pid);
   }
+  private issues:MchoseReadIssue[]=[];
+  private linkOf(identity:MchoseIdentityBody):'wired'|'receiver'|undefined{
+    return identity.connectionMode===0?'wired':identity.connectionMode===1?'receiver':undefined;
+  }
   private async readSnapshot():Promise<MchoseSettingsBody>{
     // GET67 carries no model ID. Verify GET06 on both sides so a receiver
     // handoff cannot attach another mouse's settings to the established model.
     // Battery, firmware and reserved identity bytes remain live telemetry.
-    await this.refreshIdentity();const settings=await this.readSettings();await this.refreshIdentity();return settings;
+    await this.refreshIdentity();const settings=await this.readSettings();await this.refreshIdentity();
+    // Recomputed from scratch every read: an issue set is never carried over or self-cleared.
+    this.issues=[...mchoseIdentityIssues(this.identity!),...mchoseSettingsIssues(settings)];
+    return settings;
   }
+  /** True only when the mode is the recorded wired value; an unrecorded mode is neither. */
   private wired():boolean{return this.identity?.connectionMode===0;}
+  private linkUsable():boolean{return !this.issues.some(issue=>issue.field==='link-mode'||issue.field==='link-status');}
+  private tableUsable():boolean{return !this.issues.some(issue=>issue.field==='dpi-count'||issue.field==='dpi-stage');}
   private rates():number[]{return this.model?mchosePollingRates(this.model,this.device.productId,this.wired(),this.device.vendorId):[];}
   private currentStage(settings:MchoseSettingsBody):number{return this.wired()?settings.usbDpiIndex:settings.wirelessDpiIndex;}
   private publish(settings:MchoseSettingsBody):DeviceRuntimeState {
     this.connected();if(!this.snapshot||mchoseSettingsKey(this.snapshot)!==mchoseSettingsKey(settings))this.dpiConfigRevision++;
     this.snapshot=structuredClone(settings);this.refreshRequired=false;
-    const stage=this.currentStage(settings),rateIndex=this.wired()?settings.usbRateIndex:settings.wirelessRateIndex,rates=this.rates(),rate=rates[rateIndex],model=this.model,identity=this.identity!;
-    const stages=settings.xDpi.slice(0,settings.enabledDpiCount),validStage=stage>=0&&stage<stages.length;
-    const writable=!!model;
-    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:model?.model??'MCHOSE M HUB mouse',connection:this.wired()?'wired':'receiver',settingsTarget:`profile:${settings.profileIndex};link:${this.wired()?'usb':'receiver'}`,protocolVersion:'M HUB inverted feature 11/12',hardwareVerified:false,writeMode:writable?'experimental-device':'read-only',telemetry:{
-      activeProfile:settings.profileIndex+1,dpiX:validStage?stages[stage]:undefined,dpiY:validStage?settings.yDpi[stage]:undefined,dpiStages:stages.map((x,index)=>({x,y:settings.yDpi[index]})),activeStage:validStage?stage+1:undefined,pollingRateHz:rate,
+    const link=this.linkOf(this.identity!),linkUsable=this.linkUsable(),tableUsable=this.tableUsable();
+    // Every link-selected field is withheld while the link is not established: which nibble
+    // is current and which rate table applies are both chosen by it, and the vendor's
+    // "any non-zero mode is wireless" fallback is not copied.
+    const stage=this.currentStage(settings),rateIndex=this.wired()?settings.usbRateIndex:settings.wirelessRateIndex,rates=this.rates(),rate=linkUsable?rates[rateIndex]:undefined,model=this.model,identity=this.identity!;
+    // Withheld whole, never shortened: a short list renumbers the stages that the active
+    // index and every write address are keyed on.
+    const stages=tableUsable?settings.xDpi.slice(0,settings.enabledDpiCount):[];
+    const validStage=tableUsable&&linkUsable&&stage>=0&&stage<stages.length;
+    const writable=!!model&&this.issues.length===0;
+    const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:model?.model??'MCHOSE M HUB mouse',connection:link??'unknown',settingsTarget:`profile:${settings.profileIndex};link:${link===undefined?'unknown':link==='wired'?'usb':'receiver'}`,protocolVersion:'M HUB inverted feature 11/12',hardwareVerified:false,writeMode:writable?'experimental-device':'read-only',telemetry:{
+      activeProfile:settings.profileIndex+1,dpiX:validStage?stages[stage]:undefined,dpiY:validStage?settings.yDpi[stage]:undefined,
+      ...(tableUsable?{dpiStages:stages.map((x,index)=>({x,y:settings.yDpi[index]}))}:{}),activeStage:validStage?stage+1:undefined,pollingRateHz:rate,
       ...(identity.batteryLevel<=100?{batteryPercent:identity.batteryLevel,charging:identity.chargeStatus!==0}:{}),firmware:`0x${identity.firmwareVersion.toString(16).padStart(8,'0')}`,sleepTimeoutSeconds:settings.sleep===0?null:settings.sleep*60,
       buttonAssignments:MCHOSE_BUTTON_WIRE_INDEX.map((wireIndex,index)=>{const button=settings.buttonRecords[wireIndex];return {id:index+1,type:button.type,data:[...button.value]};}),
     }};
@@ -164,7 +189,7 @@ class Session extends EventTarget implements MouseSession {
         if(domain.kind==='grid')state.dpiStageControls={min:domain.min,max:domain.max,step:domain.step,axes:'x',stages:editable};
       }
       if(validStage)state.activeDpiStage={current:stage+1,options:stages.map((_,index)=>index+1)};
-      if(rate!==undefined)state.pollingRate={current:rate,options:rates};
+      if(linkUsable&&rate!==undefined)state.pollingRate={current:rate,options:rates};
       if(settings.keyDebounce<=20)state.debounce={current:settings.keyDebounce,min:0,max:20,step:1};
       state.sleepTimeout={current:settings.sleep,min:0,max:255,step:1};
       const lod=settings.sensorFlags&3;
@@ -189,6 +214,11 @@ class Session extends EventTarget implements MouseSession {
         };
       }
     }
+    if(this.issues.length)state.featureIssues=this.issues.map(issue=>({
+      feature:issue.field==='link-mode'?'profile' as const:issue.field==='link-status'?'sensor' as const:'dpi' as const,
+      kind:'limitation' as const,
+      label:issue.field.startsWith('link')?{zh:'连接方式暂不可读',en:'Link not established'}:{zh:'部分 DPI 档位暂不可读',en:'Some DPI stages unreadable'},
+      message:`MCHOSE ${issue.field}${issue.stage?` stage ${issue.stage}`:''}: ${issue.reason}`}));
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
   private validDpi(value:number):boolean{return !!this.model&&Number.isInteger(value)&&value>=50&&value<=this.model.dpiMax&&value%50===0;}
@@ -205,6 +235,7 @@ class Session extends EventTarget implements MouseSession {
   private set(operation:'dpi'|'stage'|'rate'|'debounce'|'lod'|'motion'|'angle'|'sleep'|'ripple'|'rotation',value:number,consent?:{confirm:true},requestedStage?:number,progress?:DpiTransactionProgress):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for MCHOSE writes.'));
     if(!this.model)return Promise.reject(new Error('The MCHOSE model has no confirmed setting ranges.'));
+    if(this.issues.length)return Promise.reject(new Error(`This MCHOSE device is read-only: ${this.issues.map(issue=>issue.reason).join('; ')}`));
     const valid=operation==='dpi'?this.validDpi(value):operation==='rate'?this.rates().includes(value):operation==='lod'?this.model.lod.includes(value):operation==='rotation'?Number.isInteger(value)&&value>=-30&&value<=30:operation==='motion'||operation==='angle'||operation==='ripple'?[0,1].includes(value):Number.isInteger(value)&&value>=0&&value<=(operation==='debounce'?20:operation==='sleep'?255:6);
     if(!valid||requestedStage!==undefined&&(!Number.isInteger(requestedStage)||requestedStage<1||requestedStage>6)||operation==='stage'&&value<1)return Promise.reject(new Error('Unsupported MCHOSE setting value.'));
     if(operation==='rotation'&&(!this.snapshot||decodeMchoseAngle(this.snapshot.rotationValue)===undefined))return Promise.reject(new Error('The current MCHOSE angle cannot be decoded.'));
@@ -282,6 +313,7 @@ class Session extends EventTarget implements MouseSession {
   private setButton(button:number,type:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for MCHOSE writes.'));
     if(!this.model)return Promise.reject(new Error('The MCHOSE model has no confirmed button mapping.'));
+    if(this.issues.length)return Promise.reject(new Error(`This MCHOSE device is read-only: ${this.issues.map(issue=>issue.reason).join('; ')}`));
     if(!Number.isInteger(button)||button<1||button>6)return Promise.reject(new Error('Invalid MCHOSE button.'));
     if(!this.snapshot||!mchoseButtonsHaveKnownLayout(this.snapshot))return Promise.reject(new Error('Refresh the MCHOSE button map before editing.'));
     if(!mchoseButtonEditKeepsLeftClick(this.snapshot,button,type,value))return Promise.reject(new Error('Keep at least one MCHOSE left-click binding.'));
