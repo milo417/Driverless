@@ -1369,6 +1369,17 @@ test('compx tolerant readers degrade only the sub-conditions the audit cleared',
   assert.equal(oddCharge.percent, 55, 'an unreadable flag must not erase a good percentage');
   assert.equal(oddCharge.chargeRaw, 7);
 
+  // Pro review PR20-04: a zeroed axis nulls the whole stage, so two reads that differ
+  // only inside such a stage decoded identically and the read-stability comparison could
+  // not see the change. The reader keeps the payload so that comparison has something to
+  // compare; the session's comment claimed this before the reader provided it.
+  const tornA = codec.readCompxDpiStages(Uint8Array.from([1, 2, 0, 0, 3, 32, 3, 32, 3, 32]), 1);
+  const tornB = codec.readCompxDpiStages(Uint8Array.from([1, 2, 0, 0, 6, 64, 3, 32, 3, 32]), 1);
+  assert.deepEqual(tornA.stages, tornB.stages, 'both reads decode the same: stage 1 is null either way');
+  assert.deepEqual(tornA.stages, [null, {x: 800, y: 800}]);
+  assert.notDeepEqual(tornA.raw, tornB.raw, 'the payloads differ and the reading must say so');
+  assert.deepEqual(tornA.raw, [1, 2, 0, 0, 3, 32, 3, 32, 3, 32], 'the raw record is preserved verbatim');
+
   // The strict wrappers keep their exact previous behaviour.
   for (const bad of [[0, 101], [2, 50]]) assert.throws(() => codec.decodeCompxBattery(Uint8Array.from(bad)));
   assert.throws(() => codec.decodeCompxProfile(Uint8Array.from([0])));

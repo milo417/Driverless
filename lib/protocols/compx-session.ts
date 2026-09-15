@@ -291,7 +291,7 @@ class Session extends EventTarget implements CompxReadSession {
     const finalRateReading = readCompxPolling(finalRatePayload,settingsIndex);
     // Stability is compared on the raw bytes, not the decoded values, so a change
     // inside a field that degraded to null is still detected rather than hidden.
-    if (JSON.stringify(finalStageReading.stages) !== JSON.stringify(stages) || finalActiveReading.raw !== activeReading.raw || finalRateReading.raw !== rateReading.raw) {
+    if (JSON.stringify(finalStageReading.raw) !== JSON.stringify(stageReading.raw) || finalActiveReading.raw !== activeReading.raw || finalRateReading.raw !== rateReading.raw) {
       throw new Error('CompX settings changed during the read. Reconnect to refresh.');
     }
     if(config?.dpiXyEnable && advanced && advanced.dpiXy!==decodeCompxSetting(await this.query('dpi-xy',settingsIndex),settingsIndex,'dpi-xy',config.dialect))throw new Error('CompX DPI axes changed during the read.');

@@ -94,7 +94,13 @@ export function decodeCompxProfile(payload:Uint8Array, dialect:CompxDialect = 'l
   return reading.profile;
 }
 
-export interface CompxDpiStagesReading {stages:(CompxDpiStage|null)[]; issues:string[]}
+export interface CompxDpiStagesReading {
+  stages:(CompxDpiStage|null)[];
+  /** The reply verbatim. A nulled stage hides its own bytes, so read-stability has to
+   *  compare this rather than the decoded stages (Pro review PR20-04). */
+  raw:number[];
+  issues:string[];
+}
 /**
  * The whole C80 group stays fatal: minimum length and the declared-span consistency are
  * framing, the profile echo is identity, and the count bounds control the byte span.
@@ -112,7 +118,7 @@ export function readCompxDpiStages(payload:Uint8Array, profile:number, dialect:C
     if (!x || !y) {issues.push(`DPI stage ${index + 1} of ${payload[1]} reported ${!x?'X':''}${!x&&!y?' and ':''}${!y?'Y':''} as zero; the raw value is preserved and the stage is not assumed disabled`); return null;}
     return {x, y};
   });
-  return {stages, issues};
+  return {stages, raw:[...payload], issues};
 }
 export function decodeCompxDpiStages(payload:Uint8Array, profile:number, dialect:CompxDialect='lamzu'):CompxDpiStage[] {
   const reading = readCompxDpiStages(payload, profile, dialect);
