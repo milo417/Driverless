@@ -1285,3 +1285,70 @@ test('classic zero-left repair cannot mutate parameters behind an unchanged acti
     }finally{await s.disconnect();}
   }));
 });
+
+// compx-value-audit split the seven mixed predicates into 18 sub-conditions and graded
+// each separately. Only eight degrade. The two that look like plain values but are NOT
+// degradable are pinned here too, because payload[1] also derives the reply span.
+test('compx tolerant readers degrade only the sub-conditions the audit cleared', () => {
+  // C75: length is framing and stays fatal; profile zero degrades without guessing 1.
+  assert.throws(() => codec.readCompxProfile(Uint8Array.from([1, 1])));
+  const zeroProfile = codec.readCompxProfile(Uint8Array.from([0]));
+  assert.equal(zeroProfile.profile, null); assert.equal(zeroProfile.raw, 0);
+  assert.match(zeroProfile.issue, /failure default/);
+  assert.equal(codec.readCompxProfile(Uint8Array.from([0]), 'koone-r11').profile, 0);
+
+  // C80: every sub-condition stays fatal, including both count bounds, because
+  // payload[1] derives the declared span 2 + N*4 and bounds the loop.
+  const stage = (x) => [x >> 8, x & 255, x >> 8, x & 255];
+  for (const [label, p] of [
+    ['minimum length', [1, 0]],
+    ['profile echo', [2, 1, ...stage(800)]],
+    ['count lower bound', [1, 0, ...stage(800)]],
+    // count 7 with a matching 30-byte span: only the lamzu ceiling of 6 rejects it.
+    ['count upper bound', [1, 7, ...Array.from({length: 7}, () => stage(800)).flat()]],
+    ['declared span mismatch', [1, 2, ...stage(800)]],
+  ]) {
+    assert.throws(() => codec.readCompxDpiStages(Uint8Array.from(p), 1), undefined, `C80 ${label} must stay fatal`);
+  }
+  // The same 7-stage reply is legal on the G-Wolves dialect, which proves the rejection
+  // above is the dialect ceiling rather than the span check.
+  assert.equal(codec.readCompxDpiStages(Uint8Array.from([1, 7, ...Array.from({length: 7}, () => stage(800)).flat()]), 1, 'gwolves').stages.length, 7);
+
+  // C85: a zero axis inside an otherwise complete record degrades and keeps its slot.
+  // Two declared stages need the full 10-byte span: [profile, count, stage0, stage1].
+  const zeroStage = codec.readCompxDpiStages(Uint8Array.from([1, 2, 0, 0, 0, 0, ...stage(800)]), 1);
+  assert.equal(zeroStage.stages.length, 2, 'a zero stage is never dropped');
+  assert.equal(zeroStage.stages[0], null);
+  assert.deepEqual(zeroStage.stages[1], {x: 800, y: 800});
+  assert.equal(zeroStage.issues.length, 1);
+  assert.match(zeroStage.issues[0], /not assumed disabled/);
+
+  // C92: length and the profile echo stay fatal; the stage number degrades and the raw
+  // byte is preserved so no caller can use it as an index.
+  assert.throws(() => codec.readCompxActiveStage(Uint8Array.from([1]), 1, 5));
+  assert.throws(() => codec.readCompxActiveStage(Uint8Array.from([2, 1]), 1, 5));
+  const badStage = codec.readCompxActiveStage(Uint8Array.from([1, 9]), 1, 5);
+  assert.equal(badStage.stage, null); assert.equal(badStage.raw, 9);
+  assert.match(badStage.issue, /not used as an index/);
+
+  // C102: the profile echo stays fatal; an unknown rate keeps its raw code.
+  assert.throws(() => codec.readCompxPolling(Uint8Array.from([2, 1]), 1));
+  const badRate = codec.readCompxPolling(Uint8Array.from([1, 99]), 1);
+  assert.equal(badRate.rate, undefined); assert.equal(badRate.raw, 99);
+
+  // C107: length stays fatal; both fields degrade independently and neither erases the
+  // other. A charge byte above 1 leaves the boolean unestablished, not "not charging".
+  assert.throws(() => codec.readCompxBattery(Uint8Array.from([0])));
+  const overPercent = codec.readCompxBattery(Uint8Array.from([1, 200]));
+  assert.equal(overPercent.percent, null); assert.equal(overPercent.charging, true);
+  assert.equal(overPercent.percentRaw, 200);
+  const oddCharge = codec.readCompxBattery(Uint8Array.from([7, 55]));
+  assert.equal(oddCharge.charging, null, 'a non-0/1 flag must not be reported as not charging');
+  assert.equal(oddCharge.percent, 55, 'an unreadable flag must not erase a good percentage');
+  assert.equal(oddCharge.chargeRaw, 7);
+
+  // The strict wrappers keep their exact previous behaviour.
+  for (const bad of [[0, 101], [2, 50]]) assert.throws(() => codec.decodeCompxBattery(Uint8Array.from(bad)));
+  assert.throws(() => codec.decodeCompxProfile(Uint8Array.from([0])));
+  assert.throws(() => codec.decodeCompxDpiStages(Uint8Array.from([1, 2, 0, 0, 0, 0, ...stage(800)]), 1));
+});
