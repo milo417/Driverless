@@ -105,14 +105,17 @@ export interface RapooSettings {
  */
 export function readRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidate):RapooSettings {
   rapooProfileBase(snapshot.profile);
-  if (snapshot.profileBytes.length!==4||snapshot.profileBytes[0]!==snapshot.profile||snapshot.settings.length!==25||snapshot.y.length!==14) throw new Error('Invalid Rapoo configuration snapshot.');
+  if (snapshot.profileBytes.length!==4||snapshot.profileBytes[0]!==snapshot.profile||snapshot.settings.length!==25||snapshot.y.length!==14) throw new Error('Malformed Rapoo configuration snapshot.');
   const issues:RapooReadIssue[]=[];
   const stageCount=snapshot.settings[22]+1,activeStage=snapshot.settings[24];
   if (!Number.isInteger(stageCount)||stageCount<1||stageCount>7) issues.push({field:'stage-count',raw:[snapshot.settings[22]],
     reason:`enabled stage count ${stageCount} is outside the 1-7 the vendor's own writer produces; the raw byte is preserved and no stage table is published`});
   else if (!Number.isInteger(activeStage)||activeStage<0||activeStage>stageCount-1) issues.push({field:'active-stage',raw:[snapshot.settings[24],snapshot.settings[22]],
     reason:`active stage ${activeStage} does not index the ${stageCount} enabled stages; the raw byte is preserved and is not used as an index`});
-  const pollingRate=RAPOO_POLLING_RATES.find(rate=>encodeRapooPolling(rate)===snapshot.settings[0]);
+  // A reverse lookup over the table, not a call into the encoder: a decoder that reaches
+  // for an encoder inherits its write-side rules, which is the whole point of the guard in
+  // tests/decode-no-throw-guard.test.mjs.
+  const pollingRate=RAPOO_POLLING_RATES.find(rate=>RAPOO_POLLING_CODES[rate as keyof typeof RAPOO_POLLING_CODES]===snapshot.settings[0]);
   if (pollingRate===undefined) issues.push({field:'polling-code',raw:[snapshot.settings[0]],
     reason:`polling code ${snapshot.settings[0]} is not in the reviewed table; the raw code is preserved and no rate is assumed`});
   const xView=new DataView(snapshot.settings.buffer,snapshot.settings.byteOffset+8,14);
@@ -135,14 +138,13 @@ export function readRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidat
 /** Strict contract for every write path, expressed on the tolerant reader. Messages unchanged. */
 export function decodeRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidate):RapooSettings {
   const settings=readRapooSettings(snapshot,candidate);
-  for (const issue of settings.issues) {
-    if (issue.field==='stage-count') throw new Error('Invalid Rapoo enabled DPI stage count.');
-    if (issue.field==='active-stage') throw new Error('Invalid Rapoo active DPI stage.');
-    if (issue.field==='polling-code') throw new Error('Unknown Rapoo polling code.');
-    const value=(issue.raw[1]<<8)|issue.raw[0];
-    if (!Number.isInteger(value)||value<candidate.dpiMin||value>candidate.dpiMax) throw new Error('Invalid Rapoo DPI.');
-    throw new Error('Rapoo DPI must use the declared 50-DPI step.');
-  }
+  if (!settings.issues.length) return settings;
+  // Re-applied through the same validators, in the same order, so every message and every
+  // call site is byte-identical to what callers saw before the split.
+  const {stageCount,activeStage,stages}=settings;
+  integer(stageCount,1,7,'enabled DPI stage count');integer(activeStage,0,stageCount-1,'active DPI stage');
+  if (settings.pollingRate===null) throw new Error('Unknown Rapoo polling code.');
+  for (const stage of stages.slice(0,stageCount)) {validateRapooDpi(stage.x,candidate);validateRapooDpi(stage.y,candidate);}
   return settings;
 }
 export function sameRapooSnapshot(left:RapooSnapshot,right:RapooSnapshot):boolean {
