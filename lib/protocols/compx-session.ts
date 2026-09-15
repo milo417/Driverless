@@ -278,6 +278,15 @@ class Session extends EventTarget implements CompxReadSession {
     const valueIssues:{feature:'dpi'|'polling-rate'|'power';message:string}[] = [
       ...stageReading.issues.map(message=>({feature:'dpi' as const,message})),
       ...(activeReading.issue?[{feature:'dpi' as const,message:activeReading.issue}]:[]),
+      // The G-Wolves exception is deliberate and predates this round; Pro review PR20-03
+      // proposed flattening it. Not applied, because this round's rule — an unread value
+      // makes the whole device read-only — rests on "a field we cannot read is a field we
+      // cannot preserve across a write", and that does not hold here. G-Wolves DPI writes
+      // are targeted page commands that never carry the rate byte, and the post-write
+      // readback compares the whole settings block, so an unknown rate code is proven to
+      // survive rather than assumed to. The rate control itself is still withheld and
+      // setPollingRate still refuses. Every other dialect keeps rateWritable in `writable`
+      // below, so only G-Wolves may edit DPI while its rate code is unreadable.
       ...(rateReading.issue&&!gwolves?[{feature:'polling-rate' as const,message:rateReading.issue}]:[]),
       ...batteryReading.issues.map(message=>({feature:'power' as const,message})),
     ];
@@ -325,6 +334,7 @@ class Session extends EventTarget implements CompxReadSession {
     const dpiWritable=contextWritable&&stages.every(stage=>!!stage&&validCompxDpi(stage.x,dpiMax)&&validCompxDpi(stage.y,dpiMax));
     const rateWritable=contextWritable&&rate!==undefined&&config.pollingRates.includes(rate);
     const advancedCaps=advanced&&contextWritable&&stages.every(stage=>stage)?this.advancedCapabilities(advanced,config!,stages as CompxDpiStage[]):{};
+    // gwolves omits rateWritable on purpose: see the PR20-03 note above.
     const writable=gwolves?contextWritable:!!(dpiWritable&&rateWritable);
     const classicStore=writable&&['lamzu','wlmouse'].includes(dialect)?await this.readClassicMacroStore():undefined;
     if(classicStore) {

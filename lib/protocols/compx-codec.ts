@@ -164,6 +164,9 @@ export function decodeCompxPolling(payload:Uint8Array, profile:number):number;
 export function decodeCompxPolling(payload:Uint8Array, profile:number, dialect:'gwolves'):number|undefined;
 export function decodeCompxPolling(payload:Uint8Array, profile:number, dialect?:'gwolves'):number|undefined {
   const reading = readCompxPolling(payload, profile);
+  // The gwolves overload returns undefined rather than throwing: that dialect reports
+  // codes outside the reviewed table in normal operation, and the session withholds the
+  // rate control instead of losing the device. See the PR20-03 note in compx-session.ts.
   if (reading.rate === undefined && dialect!=='gwolves') throw new Error('Unknown CompX polling rate.');
   return reading.rate;
 }

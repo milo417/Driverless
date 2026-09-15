@@ -101,7 +101,13 @@ test('unknown raw settings hide only affected controls and survive a DPI write',
     const sends=d.sends.length;
     for(const [method,value] of [['setPollingRate',1000],['setLiftOffDistance',1],['setMotionSync',true],['setAngleSnapping',true],['setDebounce',2],['setAngleTuning',0],['setSleepTimeout',1]])await assert.rejects(s[method](value,{confirm:true}));
     assert.equal(d.sends.length,sends);
+    // This is why the G-Wolves unknown-rate exception is safe and was not flattened by
+    // PR20-03: the DPI write is one targeted page command, and the readback proves the
+    // unreadable rate byte survived it rather than assuming so. The rate control itself
+    // stays withheld and setPollingRate is refused above.
     const after=await s.setDpiStage(1,800,{confirm:true});assert.deepEqual(after.telemetry.compxSettings,state.telemetry.compxSettings);assert.equal(after.telemetry.pollingRateCode,3);assert.equal(d.writes.length,1);
+    assert.equal(after.pollingRate,undefined,'an unreadable rate is never offered for editing');
+    assert.equal(after.telemetry.pollingRateHz,undefined,'and no rate is substituted');
   }finally{await s.disconnect();}
 });
 test('invalid input, absent consent and unsupported settings issue no I/O',async()=>{
