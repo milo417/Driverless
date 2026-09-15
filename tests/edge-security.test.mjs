@@ -99,3 +99,28 @@ test('legacy page origins redirect to the canonical domain while API and backups
   assert.equal(calls.length,2);
   assert.equal((await worker.fetch(new Request(origin+'/'),env,ctx)).status,200);
 });
+
+
+test('renamed website routes preserve query parameters and leave API routes alone', async () => {
+  const {env, calls} = fixture();
+  for (const [from, to] of [['/app?demo=1', '/mouse?demo=1'], ['/devices/?query=Pwnage&query=AULA', '/support?query=Pwnage&query=AULA']]) {
+    const response = await worker.fetch(new Request(origin + from), env, ctx);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), origin + to);
+  }
+  await worker.fetch(new Request(origin + '/api/v1/devices'), env, ctx);
+  assert.equal(calls.at(-1).target, 'http://mouselab-api.internal/api/v1/devices');
+});
+
+test('website pages are forwarded to the VPS with RSC headers and never rendered at the edge', async () => {
+  const {env,calls}=fixture();
+  const response=await worker.fetch(new Request(origin+'/support?query=CRDRAKO',{headers:{rsc:'1',authorization:'Bearer spoof',cookie:'spoof=1','x-mouselab-origin-token':'spoof','x-forwarded-host':'evil.test'}}),env,ctx);
+  assert.equal(response.status,200);
+  assert.equal(calls[0].target,'http://mouselab-api.internal/support?query=CRDRAKO');
+  assert.equal(calls[0].options.headers.get('rsc'),'1');
+  assert.equal(calls[0].options.headers.get('x-mouselab-origin-token'),env.ORIGIN_SHARED_SECRET);
+  for (const key of ['authorization','cookie','x-forwarded-host']) assert.equal(calls[0].options.headers.has(key),false);
+  assert.equal((await worker.fetch(new Request(origin+'/mouse',{method:'POST',body:'x'}),env,ctx)).status,405);
+  assert.equal(calls.length,1);
+  assert.doesNotMatch(source,/vinext\/server\/app-router-entry/);
+});

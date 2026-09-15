@@ -1,0 +1,9 @@
+digraph G {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.25", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#d9dde2", fontcolor="#30363d", fontname="Arial", fontsize=18, margin="0.18,0.16", width=2.8, height=0.95, penwidth=1];
+  edge [color="#828991", penwidth=1.2, arrowsize=0.7];
+  n0 [label="Supported\nRead and change settings", pos="1.8,4.485!", pin=true, fillcolor="#edf6ef"];
+  n1 [label="Experimental support\nSome features vary or have issues", pos="1.8,3.185!", pin=true, fillcolor="#fff4df"];
+  n2 [label="Read-only device\nRead settings, no changes", pos="1.8,1.885!", pin=true, fillcolor="#eaf2ff"];
+  n3 [label="Not yet supported\nNo driver available", pos="1.8,0.585!", pin=true, fillcolor="#f1f3f5"];
+}

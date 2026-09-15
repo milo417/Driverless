@@ -1,0 +1,7 @@
+# Keep authoring sources and virtual-device research helpers off the public site.
+**/*.dot
+/research/*
+!/research/driverless-capture.js
+
+# Vite manifests describe the build graph, not public website content.
+/.vite/*

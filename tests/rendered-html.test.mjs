@@ -1,35 +1,35 @@
 import assert from "node:assert/strict";
-import { register } from "node:module";
 import test, { afterEach, beforeEach } from "node:test";
-import { env } from "./fixtures/cloudflare-workers.mjs";
+const env = {};
+const originalFetch = globalThis.fetch;
+const originalBackend = process.env.BACKEND_ORIGIN;
+const originalSecret = process.env.ORIGIN_SHARED_SECRET;
 
-register("./fixtures/cloudflare-workers-loader.mjs", import.meta.url);
-
-const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+const workerUrl = new URL("../dist-website/server/index.js", import.meta.url);
 const workerModule = import(workerUrl.href);
 const resetEnv = () => { for (const key of Object.keys(env)) delete env[key]; };
 beforeEach(resetEnv);
-afterEach(resetEnv);
+afterEach(() => {
+  resetEnv();
+  globalThis.fetch = originalFetch;
+  for (const [key, value] of [['BACKEND_ORIGIN', originalBackend], ['ORIGIN_SHARED_SECRET', originalSecret]]) {
+    if (value === undefined) delete process.env[key]; else process.env[key] = value;
+  }
+});
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
 
 async function render(path = "/") {
-  const { default: worker } = await workerModule;
-  return worker.fetch(
-    new Request(new URL(path, "http://localhost"), {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+  process.env.BACKEND_ORIGIN = env.BACKEND_ORIGIN || 'http://fixture-backend.test';
+  process.env.ORIGIN_SHARED_SECRET = env.ORIGIN_SHARED_SECRET || '';
+  globalThis.fetch = async (input, init) => {
+    if (env.BACKEND) return env.BACKEND.fetch(input, init);
+    throw new Error('No fixture backend');
+  };
+  const { default: handler } = await workerModule;
+  const request = new Request(new URL(path, 'http://localhost'), {headers: {accept: 'text/html'}});
+  return typeof handler === 'function' ? handler(request) : handler.fetch(request);
 }
 
 test("renders standalone application metadata without development branding", async () => {
@@ -44,7 +44,7 @@ test("renders standalone application metadata without development branding", asy
   assert.match(html, /<title>Driverless/);
 });
 
-test("server-renders device rows through the configured backend binding", async () => {
+test("server-renders device rows through the configured VPS backend", async () => {
   const requests = [];
   const fixtureModel = "SSR catalog fixture 8294";
   env.BACKEND_ORIGIN = "http://mouselab-api.test";
@@ -66,10 +66,10 @@ test("server-renders device rows through the configured backend binding", async 
     },
   };
 
-  const response = await render("/devices");
+  const response = await render("/support");
   assert.equal(response.status, 200);
   // The framework can render separate HTML/RSC passes. Every backend call
-  // must still use the configured binding and server-only credential.
+  // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
     assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
@@ -91,7 +91,7 @@ test("backend failure leaves a usable server-rendered device catalog shell", asy
   env.ORIGIN_SHARED_SECRET = "fixture-only-origin-secret-32-characters";
   env.BACKEND = { async fetch() { throw new Error("fixture-backend-unavailable"); } };
 
-  const response = await render("/devices");
+  const response = await render("/support");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /aria-label="设备支持目录"/);
@@ -102,12 +102,12 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   const home = await render('/');
   const homeHtml = await home.text();
   assert.equal(home.status, 200);
-  assert.match(homeHtml, /href="\/app"/);
+  assert.match(homeHtml, /href="\/mouse"/);
   assert.match(homeHtml, /<img[^>]+src="\/images\/devices\/logitech-pro-x-superlight-2-se-white\.png"/);
   assert.match(homeHtml, /在网页中使用的鼠标与键盘设置工具/);
   assert.doesNotMatch(homeHtml, /role="tablist" aria-label="设置分类"/);
 
-  const demo = await render('/app?demo=1');
+  const demo = await render('/mouse?demo=1');
   const demoHtml = await demo.text();
   assert.equal(demo.status, 200);
   assert.match(demoHtml, /配置演示/);
@@ -122,8 +122,8 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   assert.ok(configPanelId);
   const panels = demoMarkup.match(/<div\b[^>]*role="tabpanel"[^>]*>/g) || [];
   assert.match(panels.find(panel => panel.includes(`id="${configPanelId}"`)) || '', /\bhidden(?:="")?(?=\s|>)/);
-  // Performance saves a DPI draft; global apply lives in Other settings.
-  assert.match(demoMarkup, /<button\b[^>]*disabled=""[^>]*>保存<\/button>/);
+  // Restored demo exposes each DPI stage directly; hardware save controls are separate.
+  assert.equal((demoMarkup.match(/aria-label="档位 [1-5] DPI"/g) || []).length, 5);
   assert.doesNotMatch(demoMarkup, /应用到演示/);
   assert.doesNotMatch(demoMarkup, /data-hardware-controls="true"/);
   assert.match(demoMarkup, /role="tablist"/);
@@ -138,9 +138,9 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   const keyboardDemo = await render('/keyboard?demo=1');
   assert.equal(keyboardDemo.status, 200);
   const keyboardDemoHtml = await keyboardDemo.text();
-  assert.match(keyboardDemoHtml, /<h1>60% 键盘<\/h1>/);
+  assert.match(keyboardDemoHtml, /<h2 id="keyboard-connection-title">60% 键盘<\/h2>/);
   assert.match(keyboardDemoHtml, /role="status" aria-live="polite"[^>]*>[\s\S]*?本地演示<\/span>/);
-  assert.match(keyboardDemoHtml, /刷新后清除/);
+  assert.match(keyboardDemoHtml, /aria-label="退出演示"/);
   assert.match(keyboardDemoHtml, /aria-label="选择键盘层"/);
   assert.match(keyboardDemoHtml, /应用到演示/);
 
@@ -163,7 +163,7 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
     return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
   }};
-  const response = await render('/devices?query=Finalmouse');
+  const response = await render('/support?query=Finalmouse');
   assert.equal(response.status, 200);
   assert.ok(requests.length);
   // vinext may render a preliminary pass before resolving request props.
@@ -176,7 +176,7 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   assert.doesNotMatch(rows, /Unfiltered fixture/);
 
   requests.length = 0;
-  const usb = await render('/devices?query=373E%3A006B');
+  const usb = await render('/support?query=373E%3A006B');
   assert.equal(usb.status, 200);
   assert.ok(requests.length);
   assert.ok(requests.some(request => {

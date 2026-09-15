@@ -58,3 +58,16 @@
 .hc-setting-draft-review { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .hc-setting-draft-review [role="status"] { flex-basis: 100%; color: var(--muted-foreground); font-size: 12px; }
 .hc-setting-draft-review p { margin: 0 0 6px; }
+.hc-immediate-toggle {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding-block:14px}
+.hc-immediate-toggle__copy {min-width:0}
+.hc-immediate-toggle__copy h3 {font-size:14px}
+.hc-immediate-toggle__copy>p {margin-top:4px;color:var(--muted-foreground);font-size:12px;line-height:1.55}
+.hc-immediate-toggle>.mc-check {margin:0;justify-self:end}
+.hc-setting-group-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.hc-setting-group-grid:empty {display:none}
+.hc-setting-group-grid>.mc-section {margin:0}
+.hc-setting-group-grid>.mc-section:not(.hc-immediate-toggle) {grid-column:1/-1}
+@media (max-width:480px) {
+  .hc-immediate-toggle {grid-template-columns:1fr}
+  .hc-immediate-toggle>.mc-check {justify-self:start}
+}

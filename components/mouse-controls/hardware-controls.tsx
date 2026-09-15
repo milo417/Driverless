@@ -1,5 +1,7 @@
 "use client";
 
+import { MouseDeviceLayout } from '@/components/panel/mouse-device-layout';
+
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Battery, Check, Info, ListOrdered, MousePointer2, Palette, SlidersHorizontal } from 'lucide-react';
 import type { DeviceRuntimeState } from '@/lib/hid';
@@ -173,10 +175,10 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
   if (actual) tabs.push({ id: 'config', label: l('其他设置', 'Other settings'), icon: <Info size={17}/> });
   const selected = tabs.some(item => item.id === tab) ? tab : tabs[0]?.id;
   const pollingKey = JSON.stringify([actual?.pollingRate, telemetry?.pollingRateHz]);
-  const sectionGroups = (section: 'performance' | 'buttons' | 'power' | 'lighting') => groups.filter(group => group.section === section).map(group => {
+  const sectionGroups = (section: 'performance' | 'buttons' | 'power' | 'lighting') => <div className="hc-setting-group-grid">{groups.filter(group => group.section === section).map(group => {
     const blockedByDraft = dpiDraftDirty && actual?.dpiTable?.modeGroupId === group.id;
     return <SettingGroupControl key={group.id} state={actual!} group={group} settingDraftCache={settingDraftCache} sessionId={dpiSessionId} enabled={enabled && !blockedByDraft} onApply={onApplyCommand} disabledReason={blockedByDraft ? l('DPI 修改尚未保存，请先应用或取消修改。', 'Apply or discard the unsaved DPI changes first.') : undefined}/>;
-  });
+  })}</div>;
 
   if (!actual) return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-navigation={navigation} data-empty="true"><p className="hc-controls-empty">{connected ? l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.') : l('连接鼠标以查看设置。', 'Connect a mouse to view settings.')}</p><MacroDraftDownloads cache={drafts}/>{deviceTools && <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>}</div>;
 
@@ -190,6 +192,7 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
       else return;
       event.preventDefault(); setTab(tabs[next].id); tabButtons.current[tabs[next].id]?.focus();
     }}>{item.icon}{item.label}</button>)}</div>
+    <MouseDeviceLayout model={actual.model}>
     {tabs.map(item => <div key={item.id} hidden={selected !== item.id} className="mc-tab-panel" data-section={item.id} id={`${prefix}-panel-${item.id}`} role="tabpanel" aria-labelledby={`${prefix}-tab-${item.id}`} tabIndex={0}>
       {featureNotices(item.id)}
       {item.id === 'performance' && <>
@@ -227,6 +230,7 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
         <dl className="hc-config-values"><div><dt>{l('型号', 'Model')}</dt><dd>{actual.model}</dd></div>{currentDpi !== undefined && <div><dt>DPI</dt><dd>{currentDpi}</dd></div>}{(actual.pollingRate?.current ?? telemetry?.pollingRateHz) !== undefined && <div><dt>{l('回报率', 'Polling rate')}</dt><dd>{actual.pollingRate?.current ?? telemetry?.pollingRateHz} Hz</dd></div>}{telemetry?.activeProfile !== undefined && <div><dt>{l('配置编号', 'Profile number')}</dt><dd>{telemetry.activeProfile}</dd></div>}{telemetry?.firmware && <div><dt>{l('固件版本', 'Firmware version')}</dt><dd>{telemetry.firmware}</dd></div>}</dl>
       </SettingSection>{deviceTools}</>}
     </div>)}
+    </MouseDeviceLayout>
     {!actual.macros?.slots.length && <MacroDraftDownloads cache={drafts}/>}
   </div>;
 }

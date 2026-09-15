@@ -8,8 +8,9 @@ import {createServer} from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({root, configFile: false, appType: 'custom', resolve: {alias: {'@': root}}, optimizeDeps: {noDiscovery: true, include: []}, server: {middlewareMode: true, hmr: false, ws: false}});
 after(() => vite.close());
-const {PanelShell, handlePanelCatalogNavigation} = await vite.ssrLoadModule('/components/panel/panel-shell.tsx');
-const {DevicePanel} = await vite.ssrLoadModule('/components/device-panel.tsx');
+const {SiteHeader, handleWorkspaceNavigation: handlePanelCatalogNavigation} = await vite.ssrLoadModule('/components/site/site-header.tsx');
+const {KeyboardWorkbench} = await vite.ssrLoadModule('/components/keyboard-workbench.tsx');
+const {Workbench} = await vite.ssrLoadModule('/components/workbench.tsx');
 
 function click(overrides = {}) {
   return {
@@ -21,10 +22,11 @@ function click(overrides = {}) {
 }
 
 test('the demo has its own content scope and an always-visible catalog link in the header', () => {
-  const html = renderToStaticMarkup(React.createElement(DevicePanel, {initialDemo: true, active: true, onNavigate() {}, onSubmitted() {throw Error('Rendering must not submit');}}));
+  const html = renderToStaticMarkup(React.createElement(Workbench, {initialDemo: true}));
   const header = html.split('</header>')[0];
-  assert.match(header, /class="panel-shell__catalog-link" href="\/devices"[^>]*>设备支持<\/a>/);
-  assert.match(header, /配置演示/);
+  assert.match(header, /href="\/support"/);
+  assert.match(html, /配置演示/);
+  for (const path of ['mouse', 'support', 'keyboard', 'docs']) assert.match(header, new RegExp(`href="/${path}"`));
   assert.doesNotMatch(header, />Panel</);
   assert.match(html, /class="device-workspace device-workspace--configured device-workspace--demo"/);
   assert.equal((html.match(/演示 · 仅当前页面/g) || []).length, 1);
@@ -58,6 +60,16 @@ test('without a workspace callback the catalog entry remains an ordinary working
   const event = click();
   handlePanelCatalogNavigation(event);
   assert.equal(event.defaultPrevented, false);
-  const html = renderToStaticMarkup(React.createElement(PanelShell, {title: 'Standalone panel'}, 'Settings'));
-  assert.match(html.split('</header>')[0], /class="panel-shell__catalog-link" href="\/devices"/);
+  const html = renderToStaticMarkup(React.createElement(SiteHeader));
+  assert.match(html.split('</header>')[0], /href="\/support"/);
+});
+
+test('mouse and keyboard retain the same complete primary navigation', () => {
+  for (const Component of [Workbench, KeyboardWorkbench]) {
+    const html = renderToStaticMarkup(React.createElement(Component));
+    const header = html.split('</header>')[0];
+    for (const path of ['mouse', 'support', 'keyboard', 'docs']) assert.match(header, new RegExp(`href="/${path}"`));
+    assert.equal((html.match(/class="site-header"/g) || []).length, 1);
+    assert.doesNotMatch(html, /class="panel-shell"/);
+  }
 });

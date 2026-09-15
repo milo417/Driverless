@@ -1,11 +1,16 @@
-digraph "网站与数据托管结构" {
-  graph [layout=neato, overlap=true, bgcolor="white", pad="0.22", splines=line];
-  node [shape=box, style="rounded,filled", fillcolor="white", color="#dadddb", fontcolor="#303433", fontname="PingFang SC", fontsize=16, margin="0.15,0.13", penwidth=1, width=3.5, height=0.95];
-  edge [color="#8a8c8d", fontcolor="#606563", fontname="PingFang SC", fontsize=16, penwidth=1, arrowsize=0.65];
-  browser [label="你的浏览器",pos="2.1,6.5!",pin=true];
-  worker [label="Cloudflare Worker\n网页与 API 转发",pos="2.1,5!",pin=true];
-  api [label="VPS\nNode.js API",pos="2.1,2.8!",pin=true];
-  postgres [label="PostgreSQL",pos="2.1,1.3!",pin=true];
-  browser -> worker -> api -> postgres [dir=both];
-  private [shape=plain,width=0,height=0,margin=0,label="私有连接\n服务认证",fontcolor="#606563",pos="3.04,3.9!",pin=true];
+digraph G {
+  graph [layout=neato, overlap=true, bgcolor="white", pad="0.2", splines=line];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#d9dde2", fontcolor="#30363d", fontname="Arial", fontsize=16, margin="0.12,0.12", width=2.2, height=0.82, penwidth=1];
+  edge [color="#828991", penwidth=1.2, arrowsize=0.65];
+  browser [label="你的浏览器", pos="2.7,5.2!", pin=true];
+  cloudflare [label="Cloudflare\n静态资源与网关", pos="2.7,3.9!", pin=true];
+  ingress [label="VPS API 入口\n127.0.0.1:3000", pos="1.8,2.4!", pin=true];
+  postgres [label="PostgreSQL", pos="0.8,0.7!", pin=true, width=1.45];
+  website [label="网站 SSR\n:3001", pos="2.7,0.7!", pin=true, width=1.55];
+  r2 [label="私有 R2\n数据库备份", pos="4.6,0.7!", pin=true, width=1.55];
+  browser -> cloudflare;
+  cloudflare -> ingress;
+  ingress -> postgres;
+  ingress -> website;
+  cloudflare -> r2;
 }

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="527" viewBox="0.00 0.00 238.00 392.00" role="img" aria-labelledby="support-zh-mobile-title support-zh-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="support-zh-mobile-title">四种支持状态</title><desc id="support-zh-mobile-desc">支持：可以读取和调节。实验性支持：可用但有已知问题。只读设备：不能调节。暂未接入：还没有可用驱动。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 374.34)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-374.34 219.6,-374.34 219.6,18 -18,18" />
+
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf6ef" stroke="#d9dde2" d="M189.6,-356.34C189.6,-356.34 12,-356.34 12,-356.34 6,-356.34 0,-350.34 0,-344.34 0,-344.34 0,-292.8 0,-292.8 0,-286.8 6,-280.8 12,-280.8 12,-280.8 189.6,-280.8 189.6,-280.8 195.6,-280.8 201.6,-286.8 201.6,-292.8 201.6,-292.8 201.6,-344.34 201.6,-344.34 201.6,-350.34 195.6,-356.34 189.6,-356.34" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-327.72" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">支持</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-301.47" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">可以读取和调节</text>
+</g>
+
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#fff4df" stroke="#d9dde2" d="M189.6,-262.74C189.6,-262.74 12,-262.74 12,-262.74 6,-262.74 0,-256.74 0,-250.74 0,-250.74 0,-199.2 0,-199.2 0,-193.2 6,-187.2 12,-187.2 12,-187.2 189.6,-187.2 189.6,-187.2 195.6,-187.2 201.6,-193.2 201.6,-199.2 201.6,-199.2 201.6,-250.74 201.6,-250.74 201.6,-256.74 195.6,-262.74 189.6,-262.74" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-234.12" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">实验性支持</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-207.87" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">可用，有已知问题</text>
+</g>
+
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#eaf2ff" stroke="#d9dde2" d="M189.6,-169.14C189.6,-169.14 12,-169.14 12,-169.14 6,-169.14 0,-163.14 0,-157.14 0,-157.14 0,-105.6 0,-105.6 0,-99.6 6,-93.6 12,-93.6 12,-93.6 189.6,-93.6 189.6,-93.6 195.6,-93.6 201.6,-99.6 201.6,-105.6 201.6,-105.6 201.6,-157.14 201.6,-157.14 201.6,-163.14 195.6,-169.14 189.6,-169.14" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-140.52" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">只读设备</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-114.27" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">可以读取，不能调节</text>
+</g>
+
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f1f3f5" stroke="#d9dde2" d="M189.6,-75.54C189.6,-75.54 12,-75.54 12,-75.54 6,-75.54 0,-69.54 0,-63.54 0,-63.54 0,-12 0,-12 0,-6 6,0 12,0 12,0 189.6,0 189.6,0 195.6,0 201.6,-6 201.6,-12 201.6,-12 201.6,-63.54 201.6,-63.54 201.6,-69.54 195.6,-75.54 189.6,-75.54" />
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-46.92" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">暂未接入</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-20.67" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#30363d">还没有可用驱动</text>
+</g>
+</g>
+</svg>

@@ -1,121 +1,87 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="602" viewBox="0.00 0.00 349.00 657.00" role="img" aria-labelledby="setting-write-en-mobile-title setting-write-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
-<title id="setting-write-en-mobile-title">Write and verify one setting change</title><desc id="setting-write-en-mobile-desc">Read current values, obtain the user's confirmation, apply the setting through the adapter, then read back and compare. A match is confirmed and updates the current panel value. The dashed loop returns to confirmation only when the user edits again. A mismatch or timeout leaves the state unconfirmed and ends the flow without automatic retry or restore.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 641.03)">
-<title>One setting change and the next user edit</title>
-<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-641.03 333,-641.03 333,15.84 -15.84,15.84" />
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="640" viewBox="0.00 0.00 286.00 572.00" role="img" aria-labelledby="setting-write-en-mobile-title setting-write-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="setting-write-en-mobile-title">One setting change</title><desc id="setting-write-en-mobile-desc">Check current settings, choose Apply, send the change and read back. Matching values update the panel; an unconfirmed result needs another read.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 554.4)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-554.4 268.47,-554.4 268.47,18 -18,18" />
 
 <g id="node1" class="node">
-<title>current</title>
-<path fill="white" stroke="#dadddb" d="M265.56,-625.19C265.56,-625.19 66.36,-625.19 66.36,-625.19 60.36,-625.19 54.36,-619.19 54.36,-613.19 54.36,-613.19 54.36,-574.97 54.36,-574.97 54.36,-568.97 60.36,-562.97 66.36,-562.97 66.36,-562.97 265.56,-562.97 265.56,-562.97 271.56,-562.97 277.56,-568.97 277.56,-574.97 277.56,-574.97 277.56,-613.19 277.56,-613.19 277.56,-619.19 271.56,-625.19 265.56,-625.19" />
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-597.78" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Read current</text>
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-576.03" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">values</text>
+<title>n0</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M230.59,-536.4C230.59,-536.4 50.92,-536.4 50.92,-536.4 44.92,-536.4 38.92,-530.4 38.92,-524.4 38.92,-524.4 38.92,-480 38.92,-480 38.92,-474 44.92,-468 50.92,-468 50.92,-468 230.59,-468 230.59,-468 236.59,-468 242.59,-474 242.59,-480 242.59,-480 242.59,-524.4 242.59,-524.4 242.59,-530.4 236.59,-536.4 230.59,-536.4" />
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-495.6" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Check current settings</text>
 </g>
 
 <g id="node2" class="node">
-<title>confirm</title>
-<path fill="white" stroke="#dadddb" d="M265.56,-531.58C265.56,-531.58 66.36,-531.58 66.36,-531.58 60.36,-531.58 54.36,-525.58 54.36,-519.58 54.36,-519.58 54.36,-481.36 54.36,-481.36 54.36,-475.36 60.36,-469.36 66.36,-469.36 66.36,-469.36 265.56,-469.36 265.56,-469.36 271.56,-469.36 277.56,-475.36 277.56,-481.36 277.56,-481.36 277.56,-519.58 277.56,-519.58 277.56,-525.58 271.56,-531.58 265.56,-531.58" />
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-504.17" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">User confirms</text>
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-482.42" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">the change</text>
+<title>n1</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M229.56,-442.8C229.56,-442.8 51.96,-442.8 51.96,-442.8 45.96,-442.8 39.96,-436.8 39.96,-430.8 39.96,-430.8 39.96,-386.4 39.96,-386.4 39.96,-380.4 45.96,-374.4 51.96,-374.4 51.96,-374.4 229.56,-374.4 229.56,-374.4 235.56,-374.4 241.56,-380.4 241.56,-386.4 241.56,-386.4 241.56,-430.8 241.56,-430.8 241.56,-436.8 235.56,-442.8 229.56,-442.8" />
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-402" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">You choose Apply</text>
 </g>
 
 <g id="edge1" class="edge">
-<title>current-&gt;confirm</title>
-<path fill="none" stroke="#8a8c8d" d="M165.96,-562.65C165.96,-555.24 165.96,-547.25 165.96,-539.55" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-539.99 165.96,-533.49 163.69,-539.99 168.24,-539.99" />
+<title>n0-&gt;n1</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M140.76,-467.61C140.76,-462.48 140.76,-457.13 140.76,-451.84" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="143.21,-451.86 140.76,-444.86 138.31,-451.86 143.21,-451.86" />
 </g>
 
 <g id="node3" class="node">
-<title>write</title>
-<path fill="white" stroke="#dadddb" d="M265.56,-437.47C265.56,-437.47 66.36,-437.47 66.36,-437.47 60.36,-437.47 54.36,-431.47 54.36,-425.47 54.36,-425.47 54.36,-388.27 54.36,-388.27 54.36,-382.27 60.36,-376.27 66.36,-376.27 66.36,-376.27 265.56,-376.27 265.56,-376.27 271.56,-376.27 277.56,-382.27 277.56,-388.27 277.56,-388.27 277.56,-425.47 277.56,-425.47 277.56,-431.47 271.56,-437.47 265.56,-437.47" />
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-399.7" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Write settings</text>
+<title>n2</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M229.56,-349.2C229.56,-349.2 51.96,-349.2 51.96,-349.2 45.96,-349.2 39.96,-343.2 39.96,-337.2 39.96,-337.2 39.96,-292.8 39.96,-292.8 39.96,-286.8 45.96,-280.8 51.96,-280.8 51.96,-280.8 229.56,-280.8 229.56,-280.8 235.56,-280.8 241.56,-286.8 241.56,-292.8 241.56,-292.8 241.56,-337.2 241.56,-337.2 241.56,-343.2 235.56,-349.2 229.56,-349.2" />
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-308.4" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Send the change</text>
 </g>
 
 <g id="edge2" class="edge">
-<title>confirm-&gt;write</title>
-<path fill="none" stroke="#8a8c8d" d="M165.96,-469.05C165.96,-461.48 165.96,-453.31 165.96,-445.46" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-445.76 165.96,-439.26 163.69,-445.76 168.24,-445.76" />
+<title>n1-&gt;n2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M140.76,-374.01C140.76,-368.88 140.76,-363.53 140.76,-358.24" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="143.21,-358.26 140.76,-351.26 138.31,-358.26 143.21,-358.26" />
 </g>
 
 <g id="node4" class="node">
-<title>device</title>
-<path fill="white" stroke="#dadddb" d="M265.56,-343.87C265.56,-343.87 66.36,-343.87 66.36,-343.87 60.36,-343.87 54.36,-337.87 54.36,-331.87 54.36,-331.87 54.36,-294.67 54.36,-294.67 54.36,-288.67 60.36,-282.67 66.36,-282.67 66.36,-282.67 265.56,-282.67 265.56,-282.67 271.56,-282.67 277.56,-288.67 277.56,-294.67 277.56,-294.67 277.56,-331.87 277.56,-331.87 277.56,-337.87 271.56,-343.87 265.56,-343.87" />
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-306.1" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Device</text>
+<title>n3</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M238.47,-255.6C238.47,-255.6 43.05,-255.6 43.05,-255.6 37.05,-255.6 31.05,-249.6 31.05,-243.6 31.05,-243.6 31.05,-199.2 31.05,-199.2 31.05,-193.2 37.05,-187.2 43.05,-187.2 43.05,-187.2 238.47,-187.2 238.47,-187.2 244.47,-187.2 250.47,-193.2 250.47,-199.2 250.47,-199.2 250.47,-243.6 250.47,-243.6 250.47,-249.6 244.47,-255.6 238.47,-255.6" />
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-214.8" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Read back and compare</text>
 </g>
 
 <g id="edge3" class="edge">
-<title>write-&gt;device</title>
-<path fill="none" stroke="#8a8c8d" d="M165.96,-375.97C165.96,-368.3 165.96,-359.99 165.96,-352" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-352.16 165.96,-345.66 163.69,-352.16 168.24,-352.16" />
+<title>n2-&gt;n3</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M140.76,-280.41C140.76,-275.28 140.76,-269.93 140.76,-264.64" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="143.21,-264.66 140.76,-257.66 138.31,-264.66 143.21,-264.66" />
 </g>
 
 <g id="node5" class="node">
-<title>readback</title>
-<path fill="white" stroke="#dadddb" d="M265.56,-250.78C265.56,-250.78 66.36,-250.78 66.36,-250.78 60.36,-250.78 54.36,-244.78 54.36,-238.78 54.36,-238.78 54.36,-200.56 54.36,-200.56 54.36,-194.56 60.36,-188.56 66.36,-188.56 66.36,-188.56 265.56,-188.56 265.56,-188.56 271.56,-188.56 277.56,-194.56 277.56,-200.56 277.56,-200.56 277.56,-238.78 277.56,-238.78 277.56,-244.78 271.56,-250.78 265.56,-250.78" />
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-223.37" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Read back</text>
-<text xml:space="preserve" text-anchor="middle" x="165.96" y="-201.62" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">and compare</text>
+<title>n4</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M229.56,-162C229.56,-162 51.96,-162 51.96,-162 45.96,-162 39.96,-156 39.96,-150 39.96,-150 39.96,-105.6 39.96,-105.6 39.96,-99.6 45.96,-93.6 51.96,-93.6 51.96,-93.6 229.56,-93.6 229.56,-93.6 235.56,-93.6 241.56,-99.6 241.56,-105.6 241.56,-105.6 241.56,-150 241.56,-150 241.56,-156 235.56,-162 229.56,-162" />
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-131.7" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Confirmed: show</text>
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-110.7" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">new value</text>
 </g>
 
 <g id="edge4" class="edge">
-<title>device-&gt;readback</title>
-<path fill="none" stroke="#8a8c8d" d="M165.96,-282.37C165.96,-274.86 165.96,-266.73 165.96,-258.9" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="168.24,-259.2 165.96,-252.7 163.69,-259.2 168.24,-259.2" />
+<title>n3-&gt;n4</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M140.76,-186.81C140.76,-181.68 140.76,-176.33 140.76,-171.04" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="143.21,-171.06 140.76,-164.06 138.31,-171.06 143.21,-171.06" />
+</g>
+
+
+<g id="edge5" class="edge">
+<title>n3:w-&gt;route1</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M31.05,-221.4C31.05,-221.4 5.84,-221.4 1.12,-221.4" />
 </g>
 
 <g id="node6" class="node">
-<title>success</title>
-<path fill="white" stroke="#dadddb" d="M162.89,-131.99C162.89,-131.99 25.04,-131.99 25.04,-131.99 19.04,-131.99 13.04,-125.99 13.04,-119.99 13.04,-119.99 13.04,-81.77 13.04,-81.77 13.04,-75.77 19.04,-69.77 25.04,-69.77 25.04,-69.77 162.89,-69.77 162.89,-69.77 168.89,-69.77 174.89,-75.77 174.89,-81.77 174.89,-81.77 174.89,-119.99 174.89,-119.99 174.89,-125.99 168.89,-131.99 162.89,-131.99" />
-<text xml:space="preserve" text-anchor="middle" x="93.96" y="-104.58" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Match confirmed</text>
-<text xml:space="preserve" text-anchor="middle" x="93.96" y="-82.83" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Update value</text>
+<title>n5</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M229.56,-68.4C229.56,-68.4 51.96,-68.4 51.96,-68.4 45.96,-68.4 39.96,-62.4 39.96,-56.4 39.96,-56.4 39.96,-12 39.96,-12 39.96,-6 45.96,0 51.96,0 51.96,0 229.56,0 229.56,0 235.56,0 241.56,-6 241.56,-12 241.56,-12 241.56,-56.4 241.56,-56.4 241.56,-62.4 235.56,-68.4 229.56,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-38.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Unconfirmed: read</text>
+<text xml:space="preserve" text-anchor="middle" x="140.76" y="-17.1" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">again</text>
 </g>
 
-<g id="edge5" class="edge">
-<title>readback-&gt;success</title>
-<path fill="none" stroke="#8a8c8d" d="M146.85,-188.15C137.67,-172.99 126.58,-154.7 116.94,-138.79" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="119,-137.81 113.69,-133.43 115.11,-140.17 119,-137.81" />
-</g>
-
-<g id="node7" class="node">
-<title>unconfirmed</title>
-<path fill="white" stroke="#dadddb" d="M305.16,-142.86C305.16,-142.86 199.56,-142.86 199.56,-142.86 193.56,-142.86 187.56,-136.86 187.56,-130.86 187.56,-130.86 187.56,-70.89 187.56,-70.89 187.56,-64.89 193.56,-58.89 199.56,-58.89 199.56,-58.89 305.16,-58.89 305.16,-58.89 311.16,-58.89 317.16,-64.89 317.16,-70.89 317.16,-70.89 317.16,-130.86 317.16,-130.86 317.16,-136.86 311.16,-142.86 305.16,-142.86" />
-<text xml:space="preserve" text-anchor="middle" x="252.36" y="-115.45" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Mismatch /</text>
-<text xml:space="preserve" text-anchor="middle" x="252.36" y="-93.7" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">timeout</text>
-<text xml:space="preserve" text-anchor="middle" x="252.36" y="-71.95" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#303433">Unconfirmed</text>
-</g>
 
 <g id="edge6" class="edge">
-<title>readback-&gt;unconfirmed</title>
-<path fill="none" stroke="#8a8c8d" d="M188.89,-188.15C197.48,-176.34 207.46,-162.62 216.92,-149.61" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="218.64,-151.11 220.62,-144.51 214.96,-148.43 218.64,-151.11" />
+<title>route1-&gt;route2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M0.36,-220.57C0.36,-207.59 0.36,-47.46 0.36,-34.97" />
 </g>
-
 
 <g id="edge7" class="edge">
-<title>success:s-&gt;loop_start</title>
-<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M93.96,-69.77C93.96,-69.77 93.96,-18.01 93.96,-11.54" />
-</g>
-
-
-<g id="edge8" class="edge">
-<title>loop_start-&gt;loop_bottom</title>
-<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M93.36,-10.88C85.76,-10.88 8.16,-10.88 0.9,-10.88" />
-</g>
-
-
-<g id="edge9" class="edge">
-<title>loop_bottom-&gt;loop_top</title>
-<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M0.36,-11.67C0.36,-33.04 0.36,-478.83 0.36,-499.72" />
-</g>
-
-<g id="edge10" class="edge">
-<title>loop_top-&gt;confirm:w</title>
-<path fill="none" stroke="#8a8c8d" stroke-dasharray="5,2" d="M0.97,-500.47C5.37,-500.47 32.65,-500.47 46.42,-500.47" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="46.35,-502.75 52.85,-500.48 46.35,-498.2 46.35,-502.75" />
-</g>
-
-<g id="node11" class="node">
-<title>again</title>
-<path fill="white" stroke="none" d="M274.14,-21.75C274.14,-21.75 151.39,-21.75 151.39,-21.75 147.76,-21.75 144.14,-18.12 144.14,-14.5 144.14,-14.5 144.14,-7.25 144.14,-7.25 144.14,-3.62 147.76,0 151.39,0 151.39,0 274.14,0 274.14,0 277.76,0 281.39,-3.62 281.39,-7.25 281.39,-7.25 281.39,-14.5 281.39,-14.5 281.39,-18.12 277.76,-21.75 274.14,-21.75" />
-<text xml:space="preserve" text-anchor="middle" x="212.76" y="-3.7" font-family="Arial, Helvetica, sans-serif" font-size="19.00" fill="#606563">User edits again</text>
+<title>route2-&gt;n5:w</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M1.05,-34.2C4.58,-34.2 20.93,-34.2 31.28,-34.2" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="31.14,-36.65 38.14,-34.2 31.14,-31.75 31.14,-36.65" />
 </g>
 </g>
 </svg>

@@ -10,7 +10,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "directory": "dist-website/client"
   },
   "r2_buckets": [
     {

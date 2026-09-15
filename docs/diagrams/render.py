@@ -17,37 +17,27 @@ SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
 
-TEXT = {
-    "zh": (
-        "Driverless 工作原理",
-        "网页控制面板通过设备协议适配器和浏览器 WebHID 与鼠标、键盘或接收器固件通信。居中的双向箭头表示请求与响应经过同一条完整通信链路。",
-    ),
-    "en": (
-        "How Driverless works",
-        "The web control panel communicates with mouse, keyboard or receiver firmware through a device protocol adapter and browser WebHID. Centered double-headed arrows show requests and replies traveling through the same complete communication chain.",
-    ),
-}
-
-WRITE_TEXT = {
-    "zh": ("一次设置变更的写入与核对", "读取当前值后，由用户确认变更，再向设备发送一次写入并读回核对。一致时标为已确认并更新面板当前值；虚线回路表示用户再次编辑时回到确认变更。不一致或超时时状态未确认，流程在此结束，不会自动重试或恢复。"),
-    "en": ("Write and verify one setting change", "Read current values, obtain the user's confirmation, send one write to the device, then read back and compare. A match is confirmed and updates the current panel value. The dashed loop returns to confirmation only when the user edits again. A mismatch or timeout leaves the state unconfirmed and ends the flow without automatic retry or restore."),
-}
-
-HOSTING_TEXT = {
-    "zh": ("网站与数据托管结构", "浏览器向 Cloudflare Worker 请求网页和同源 API。Worker 通过带服务认证的私有连接转发到 VPS 上的 Node.js API，后者访问 PostgreSQL。往返箭头表示请求与响应；设备通信仍在浏览器与 USB 设备之间。"),
-    "en": ("Website and data hosting", "The browser requests pages and same-origin APIs from a Cloudflare Worker. The Worker forwards API requests over an authenticated private connection to the Node.js API on a VPS, which accesses PostgreSQL. Double arrows show requests and responses. Hardware communication stays between the browser and the USB device."),
-}
-
-CONTRIBUTION_TEXT = {
-    "zh": ("设备报告从提交到公开摘要", "用户预览内容并同意提交后，服务端校验内容，按设备描述指纹归组，同时保存完整的私有报告并立即更新公开摘要。摘要包含 USB 编号、计数、研究状态等有限字段，其他用户可以查询。管理员读取私有报告后可以更新公开字段；完整报告不会随之公开。"),
-    "en": ("From a device report to a public summary", "After the user previews and consents, the server validates the submission and groups it by device-descriptor fingerprint. It saves the full report privately and immediately updates a public summary containing limited fields such as USB IDs, counts and research status. Other users query that summary. Admins can read the private report and update public fields; the full report remains private."),
-}
-
 DIAGRAM_TEXT = {
-    "how-it-works": TEXT,
-    "setting-write": WRITE_TEXT,
-    "hosting": HOSTING_TEXT,
-    "contribution-flow": CONTRIBUTION_TEXT,
+    "how-it-works": {
+        "zh": ("网页如何连接设备", "网页通过浏览器读取和修改你的鼠标或键盘设置。设备通信发生在你的电脑上。"),
+        "en": ("How the page connects", "The page uses the browser to read and change mouse or keyboard settings. Device communication stays on your computer."),
+    },
+    "setting-write": {
+        "zh": ("一次设置修改", "检查当前设置，你点击应用，网页发送修改并回读确认。结果一致时显示新值；结果未确认时需要重新读取。"),
+        "en": ("One setting change", "Check current settings, choose Apply, send the change and read back. Matching values update the panel; an unconfirmed result needs another read."),
+    },
+    "hosting": {
+        "zh": ("网站与数据", "浏览器连接 Cloudflare，页面由欧洲 VPS 渲染。VPS API 访问 PostgreSQL，数据库备份保存在私有 R2。"),
+        "en": ("Website and data", "The browser connects to Cloudflare and pages are rendered on a European VPS. The VPS API accesses PostgreSQL, with database backups in private R2."),
+    },
+    "contribution-flow": {
+        "zh": ("分享设备使用结果", "填写型号和使用结果，预览后提交。网站保存资料并更新公开摘要，帮助其他用户查询。"),
+        "en": ("Share your device results", "Add your model and results, preview and submit. The website saves the details and updates a public summary to help other users."),
+    },
+    "support": {
+        "zh": ("四种支持状态", "支持：可以读取和调节。实验性支持：可用但有已知问题。只读设备：不能调节。暂未接入：还没有可用驱动。"),
+        "en": ("Four support statuses", "Supported: read and change settings. Experimental support: usable with known issues. Read-only device: no editing. Not yet supported: no driver is available."),
+    },
 }
 
 

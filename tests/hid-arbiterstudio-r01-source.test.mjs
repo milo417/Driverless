@@ -11,15 +11,20 @@ const read = path => fs.readFileSync(new URL(path, root));
 const json = path => JSON.parse(read(path));
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const directory = 'output/reviews/brand-parallel-20260912/pro/arbiterstudio-r01/';
-const evidence = json(directory + 'SOURCE_EVIDENCE.json');
-const ui = json(directory + 'UI_EVIDENCE.json');
+// Raw vendor archives are local research inputs, not repository fixtures.
+// Keep all committed packet-vector tests active in a clean checkout.
+const hasDocuments = ['SOURCE_EVIDENCE.json','UI_EVIDENCE.json'].every(name => fs.existsSync(new URL(directory + name, root)));
+const evidence = hasDocuments ? json(directory + 'SOURCE_EVIDENCE.json') : null;
+const ui = hasDocuments ? json(directory + 'UI_EVIDENCE.json') : null;
+const hasArchives = hasDocuments && [evidence.manifest.path,...evidence.sources.map(source=>source.path),...ui.sources.map(source=>source.path)].every(path=>fs.existsSync(new URL(path,root)));
+const sourceTest = (name, fn) => test(name, {skip:hasArchives ? false : 'Optional local vendor source archive is unavailable; committed protocol vectors still run'}, fn);
 const vectors = json('tests/fixtures/arbiterstudio-r01-vectors.json');
 
-test('source: frozen manifest matches assigned SHA', () => {
+sourceTest('source: frozen manifest matches assigned SHA', () => {
   assert.equal(sha(read(evidence.manifest.path)), '59ff7e4a8382fbf2bf13dda260251362211f8c53ff5f275d83faad8d421fe964');
 });
 
-test('source: three permitted originals match frozen size and hash', () => {
+sourceTest('source: three permitted originals match frozen size and hash', () => {
   for (const source of evidence.sources) {
     const bytes = read(source.path);
     assert.equal(bytes.length, source.bytes);
@@ -28,7 +33,7 @@ test('source: three permitted originals match frozen size and hash', () => {
 });
 
 for (const [name, document] of [['ordinary', evidence], ['UI', ui]]) {
-  test(`source: ${name} evidence has exact byte and UTF16 spans`, () => {
+  sourceTest(`source: ${name} evidence has exact byte and UTF16 spans`, () => {
     assert.ok(document.fragments.length > 20);
     const cache = new Map(document.sources.map(source => [source.path, read(source.path)]));
     for (const f of document.fragments) {
@@ -41,7 +46,7 @@ for (const [name, document] of [['ordinary', evidence], ['UI', ui]]) {
 }
 
 for (const model of ['TD006', 'Akitsu_M_3950']) {
-  test(`source: ${model} has only its declared identities and limits`, () => {
+  sourceTest(`source: ${model} has only its declared identities and limits`, () => {
     const source = evidence.records.find(record => record.UIFolder === model);
     const built = AKITSU_MODELS[model];
     assert.equal(built.vid, parseInt(source.VIDWired, 16));
@@ -58,7 +63,7 @@ for (const model of ['TD006', 'Akitsu_M_3950']) {
   });
 }
 
-test('source: 64-byte report zero and source ambiguity are retained', () => {
+sourceTest('source: 64-byte report zero and source ambiguity are retained', () => {
   const fragment = name => evidence.fragments.find(f => f.id === name).text;
   assert.match(fragment('setReport'), /sendFeatureReport\(0,t\)/);
   assert.match(fragment('getReport'), /receiveFeatureReport\(0\)/);
@@ -84,9 +89,13 @@ function runVector(vector) {
   }
 }
 
+sourceTest('source: committed vectors reference the frozen transport source', () => {
+  assert.equal(vectors.mainSourceSha256, evidence.sources[0].sha256);
+});
+
 for (const vector of vectors.vectors) {
   test(`source: golden ${vector.name}`, () => {
-    assert.equal(vectors.mainSourceSha256, evidence.sources[0].sha256);
+    assert.equal(vectors.mainSourceSha256, '8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d');
     assert.deepEqual(runVector(vector), expectedPacket(vector.prefix), vector.source);
   });
 }

@@ -1,52 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="389" viewBox="0.00 0.00 284.00 345.00" role="img" aria-labelledby="how-it-works-en-mobile-title how-it-works-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
-<title id="how-it-works-en-mobile-title">How Driverless works</title><desc id="how-it-works-en-mobile-desc">The web control panel communicates with mouse, keyboard or receiver firmware through a device protocol adapter and browser WebHID. Centered double-headed arrows show requests and replies traveling through the same complete communication chain.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 329.04)">
-<title>Driverless communication</title>
-<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-329.04 267.84,-329.04 267.84,15.84 -15.84,15.84" />
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="354" viewBox="0.00 0.00 255.00 282.00" role="img" aria-labelledby="how-it-works-en-mobile-title how-it-works-en-mobile-desc" preserveAspectRatio="xMidYMid meet">
+<title id="how-it-works-en-mobile-title">How the page connects</title><desc id="how-it-works-en-mobile-desc">The page uses the browser to read and change mouse or keyboard settings. Device communication stays on your computer.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 264.24)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-264.24 237.42,-264.24 237.42,18 -18,18" />
 
 <g id="node1" class="node">
-<title>panel</title>
-<path fill="white" stroke="#d9dde2" d="M240,-313.2C240,-313.2 12,-313.2 12,-313.2 6,-313.2 0,-307.2 0,-301.2 0,-301.2 0,-271.2 0,-271.2 0,-265.2 6,-259.2 12,-259.2 12,-259.2 240,-259.2 240,-259.2 246,-259.2 252,-265.2 252,-271.2 252,-271.2 252,-301.2 252,-301.2 252,-307.2 246,-313.2 240,-313.2" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-279.8" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Web panel</text>
+<title>n0</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M198.51,-246.24C198.51,-246.24 20.91,-246.24 20.91,-246.24 14.91,-246.24 8.91,-240.24 8.91,-234.24 8.91,-234.24 8.91,-189.84 8.91,-189.84 8.91,-183.84 14.91,-177.84 20.91,-177.84 20.91,-177.84 198.51,-177.84 198.51,-177.84 204.51,-177.84 210.51,-183.84 210.51,-189.84 210.51,-189.84 210.51,-234.24 210.51,-234.24 210.51,-240.24 204.51,-246.24 198.51,-246.24" />
+<text xml:space="preserve" text-anchor="middle" x="109.71" y="-205.44" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Settings on the page</text>
 </g>
 
 <g id="node2" class="node">
-<title>adapter</title>
-<path fill="white" stroke="#d9dde2" d="M240,-226.8C240,-226.8 12,-226.8 12,-226.8 6,-226.8 0,-220.8 0,-214.8 0,-214.8 0,-184.8 0,-184.8 0,-178.8 6,-172.8 12,-172.8 12,-172.8 240,-172.8 240,-172.8 246,-172.8 252,-178.8 252,-184.8 252,-184.8 252,-214.8 252,-214.8 252,-220.8 246,-226.8 240,-226.8" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-193.4" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Protocol adapter</text>
+<title>n1</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M198.51,-157.32C198.51,-157.32 20.91,-157.32 20.91,-157.32 14.91,-157.32 8.91,-151.32 8.91,-145.32 8.91,-145.32 8.91,-100.92 8.91,-100.92 8.91,-94.92 14.91,-88.92 20.91,-88.92 20.91,-88.92 198.51,-88.92 198.51,-88.92 204.51,-88.92 210.51,-94.92 210.51,-100.92 210.51,-100.92 210.51,-145.32 210.51,-145.32 210.51,-151.32 204.51,-157.32 198.51,-157.32" />
+<text xml:space="preserve" text-anchor="middle" x="109.71" y="-116.52" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Browser connection</text>
 </g>
 
 <g id="edge1" class="edge">
-<title>panel:s-&gt;adapter:n</title>
-<path fill="none" stroke="#828991" d="M126,-251.36C126,-246.26 126,-239.65 126,-234.57" />
-<polygon fill="#828991" stroke="#828991" points="123.73,-251.19 126,-257.69 128.28,-251.19 123.73,-251.19" />
-<polygon fill="#828991" stroke="#828991" points="128.28,-234.81 126,-228.31 123.73,-234.81 128.28,-234.81" />
+<title>n0-&gt;n1</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M109.71,-168.84C109.71,-168.03 109.71,-167.22 109.71,-166.41" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="107.26,-168.59 109.71,-175.59 112.16,-168.59 107.26,-168.59" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="112.16,-166.62 109.71,-159.62 107.26,-166.62 112.16,-166.62" />
 </g>
 
 <g id="node3" class="node">
-<title>webhid</title>
-<path fill="white" stroke="#d9dde2" d="M240,-140.4C240,-140.4 12,-140.4 12,-140.4 6,-140.4 0,-134.4 0,-128.4 0,-128.4 0,-98.4 0,-98.4 0,-92.4 6,-86.4 12,-86.4 12,-86.4 240,-86.4 240,-86.4 246,-86.4 252,-92.4 252,-98.4 252,-98.4 252,-128.4 252,-128.4 252,-134.4 246,-140.4 240,-140.4" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-107" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Browser WebHID</text>
+<title>n2</title>
+<path fill="#ffffff" stroke="#d9dde2" d="M207.42,-68.4C207.42,-68.4 12,-68.4 12,-68.4 6,-68.4 0,-62.4 0,-56.4 0,-56.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 207.42,0 207.42,0 213.42,0 219.42,-6 219.42,-12 219.42,-12 219.42,-56.4 219.42,-56.4 219.42,-62.4 213.42,-68.4 207.42,-68.4" />
+<text xml:space="preserve" text-anchor="middle" x="109.71" y="-27.6" font-family="Arial, Helvetica, sans-serif" font-size="18.00" fill="#30363d">Your mouse or keyboard</text>
 </g>
 
 <g id="edge2" class="edge">
-<title>adapter:s-&gt;webhid:n</title>
-<path fill="none" stroke="#828991" d="M126,-164.96C126,-159.86 126,-153.25 126,-148.17" />
-<polygon fill="#828991" stroke="#828991" points="123.73,-164.79 126,-171.29 128.28,-164.79 123.73,-164.79" />
-<polygon fill="#828991" stroke="#828991" points="128.28,-148.41 126,-141.91 123.73,-148.41 128.28,-148.41" />
-</g>
-
-<g id="node4" class="node">
-<title>device</title>
-<path fill="white" stroke="#d9dde2" d="M240,-54C240,-54 12,-54 12,-54 6,-54 0,-48 0,-42 0,-42 0,-12 0,-12 0,-6 6,0 12,0 12,0 240,0 240,0 246,0 252,-6 252,-12 252,-12 252,-42 252,-42 252,-48 246,-54 240,-54" />
-<text xml:space="preserve" text-anchor="middle" x="126" y="-20.6" font-family="Arial, Helvetica, sans-serif" font-size="17.00" fill="#30363d">Device firmware</text>
-</g>
-
-<g id="edge3" class="edge">
-<title>webhid:s-&gt;device:n</title>
-<path fill="none" stroke="#828991" d="M126,-78.56C126,-73.46 126,-66.85 126,-61.77" />
-<polygon fill="#828991" stroke="#828991" points="123.73,-78.39 126,-84.89 128.28,-78.39 123.73,-78.39" />
-<polygon fill="#828991" stroke="#828991" points="128.28,-62.01 126,-55.51 123.73,-62.01 128.28,-62.01" />
+<title>n1-&gt;n2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M109.71,-79.92C109.71,-79.11 109.71,-78.3 109.71,-77.49" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="107.26,-79.67 109.71,-86.67 112.16,-79.67 107.26,-79.67" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="112.16,-77.7 109.71,-70.7 107.26,-77.7 112.16,-77.7" />
 </g>
 </g>
 </svg>

@@ -1,3 +1,4 @@
+import { getCatalogOptionStatus } from './catalog-support-view';
 import { ADAPTER_CANDIDATES, catalogSupport, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
 
 export interface CompatibilityRecord {
@@ -14,11 +15,11 @@ export interface CompatibilityData {
   pagination: {offset: number; limit: number; total: number; hasMore: boolean};
   hardwareControlAvailable: boolean;
 }
-export type SupportStatus = 'supported' | 'experimental-controls' | 'experimental-readonly' | 'not-adapted';
+export type SupportStatus = 'supported' | 'experimental-support' | 'read-only' | 'not-adapted';
 export type CatalogFeature = AdapterFeature;
 export type CatalogConnection = 'wired' | 'receiver' | 'wireless' | 'bluetooth' | 'unknown';
 export type CatalogFilters = {
-  query: string; brand: string; status: SupportStatus | 'all' | 'experimental';
+  query: string; brand: string; status: SupportStatus | 'all' | 'available';
   connection: CatalogConnection | 'all'; feature: CatalogFeature | 'all';
   source: 'all' | 'verified' | 'unverified' | 'unmarked' | 'local';
 };
@@ -29,13 +30,15 @@ const usbKey = (id:{vendorId:number;productId:number}) => `${id.vendorId}:${id.p
 const brandKey = (brand:string) => brand.trim().toLowerCase();
 const localBrands = new Map(ADAPTER_CANDIDATES.map(adapter => {const name=adapter.model.split(' ')[0]; return [brandKey(name),name];}));
 export function adapterFeatures(adapter:AdapterCandidate): readonly CatalogFeature[] {
-  return adapter.features;
+  return [...new Set([...adapter.features, ...(adapter.conditionalFeatures ?? [])])];
 }
 function supportStatus(matches:readonly AdapterCandidate[]):SupportStatus {
-  // Source verification is deliberately not consulted. USB IDs alone cannot
-  // establish a runtime adapter's firmware/profile validation scope.
+  // Support describes implemented controls, independently of hardware validation.
+  // Source-only records still need a matching runtime adapter.
   if (!matches.length) return 'not-adapted';
-  return matches.some(adapter => adapter.writeMode !== 'read-only') ? 'experimental-controls' : 'experimental-readonly';
+  const writable = matches.filter(adapter => adapter.writeMode !== 'read-only');
+  if (!writable.length) return 'read-only';
+  return matches.some(adapter => adapter.knownIssues?.length) ? 'experimental-support' : 'supported';
 }
 function declaredConnection(record:CompatibilityRecord):CatalogConnection {
   if (record.declaredConnection === 'wired' || record.declaredConnection === 'receiver') return record.declaredConnection;
@@ -65,8 +68,8 @@ export function buildCatalogView(records:readonly CompatibilityRecord[], include
     const covered=new Set(entries.flatMap(item => item.support.matches.map(usbKey)));
     for (const adapter of ADAPTER_CANDIDATES) {
       if (covered.has(usbKey(adapter))) continue;
-      entries.push(entry({
-        id:usbKey(adapter),sourceId:'driverless-adapters',brand:adapter.model.split(' ')[0],model:adapter.model,
+      for (const model of adapter.catalogModels ?? [adapter.model]) entries.push(entry({
+        id:adapter.catalogModels ? `${usbKey(adapter)}:${model}` : usbKey(adapter),sourceId:'driverless-adapters',brand:adapter.model.split(' ')[0],model,
         protocol:adapter.adapterId,identifiers:[{vendorId:adapter.vendorId,productId:adapter.productId}],identityKind:'usb-product',
         declaredConnection:adapter.connection,sourceUrl:'/docs/compatibility',upstreamStatus:'not-applicable',upstreamVerified:null,mouseLabStatus:'experimental',
       }));
@@ -150,8 +153,8 @@ function filterGroupOptions(options:readonly CatalogOption[], filters:CatalogFil
     }
     if(filters.status==='not-adapted') return option.status==='not-adapted' && filters.feature==='all' ? [{...option,matches:[],status:'not-adapted' as SupportStatus}] : [];
     const status=supportStatus(matches);
-    if(filters.status==='experimental' && !status.startsWith('experimental')) return [];
-    if(filters.status!=='all' && filters.status!=='experimental' && status!==filters.status) return [];
+    if(filters.status==='available' && !matches.length) return [];
+    if(filters.status!=='all' && filters.status!=='available' && status!==filters.status) return [];
     return [{...option,matches,status}];
   });
 }
@@ -170,12 +173,16 @@ export function filterCatalogGroups(groups:readonly CatalogGroup[], filters:Cata
     }
     const scoped=groupCatalogEntries(selected).find(candidate=>candidate.key===group.key);
     if(!scoped) return [];
-    const options=filterGroupOptions(scoped.options,filters);
-    return options.length ? [{...scoped,options}] : [];
+    const options=filterGroupOptions(scoped.options,{...filters,status:'all'});
+    if (!options.length) return [];
+    const status=getCatalogOptionStatus(options);
+    if (filters.status==='available' && status==='not-adapted') return [];
+    if (filters.status!=='all' && filters.status!=='available' && filters.status!==status) return [];
+    return [{...scoped,options}];
   });
 }
 export function catalogCounts(entries:readonly CatalogEntry[]) {
-  const counts:Record<SupportStatus,number>={'supported':0,'experimental-controls':0,'experimental-readonly':0,'not-adapted':0};
+  const counts:Record<SupportStatus,number>={'supported':0,'experimental-support':0,'read-only':0,'not-adapted':0};
   entries.forEach(item=>counts[item.status]++);
   return counts;
 }
@@ -212,8 +219,8 @@ export function filterCatalog(entries:readonly CatalogEntry[], filters:CatalogFi
       if(!matches.length) return [];
     }
     const status=supportStatus(matches);
-    if(filters.status==='experimental' && !matches.length) return [];
-    if(filters.status!=='all' && filters.status!=='experimental' && status!==filters.status) return [];
+    if(filters.status==='available' && !matches.length) return [];
+    if(filters.status!=='all' && filters.status!=='available' && status!==filters.status) return [];
     return [{...item,identifiers,status,support:{matches,partial:matches.length>0 && matches.length<new Set(identifiers.map(usbKey)).size}}];
   });
 }

@@ -4,7 +4,7 @@ Every retained OpenMouse snapshot row is included. Rows from different snapshots
 
 Source rows: **1239**. Mapped: **1239**. Omitted: **0**. Exact normalized labels: **832**.
 
-Rows with local exact VID/PID candidates: **132**. Explicit source review entries: **8**, covering **22** source rows. Rows with imported inspected artifact bytes: **0**. Unresolved mouse rows: **1237**. Hardware-verified rows: **0**.
+Rows with local exact VID/PID candidates: **133**. Explicit source review entries: **8**, covering **22** source rows. Rows with imported inspected artifact bytes: **0**. Unresolved mouse rows: **1237**. Hardware-verified rows: **0**.
 
 未逐型号下载核验。This is complete snapshot catalog coverage; inspection evidence is counted separately. Upstream supported status, an equal label, a brand download page, and a matching VID/PID do not establish a working Driverless adapter. No native pairing support is claimed.
 
@@ -149,7 +149,7 @@ The JSON ledger includes exact source pointers, USB declarations, connection dis
 | smailwolf | 2 | 2 | 0 | 0 | 0 | 2 |
 | solakaka | 6 | 5 | 0 | 0 | 0 | 6 |
 | sprime | 1 | 1 | 0 | 0 | 0 | 1 |
-| steelseries | 50 | 34 | 18 | 1 | 0 | 50 |
+| steelseries | 50 | 34 | 18 | 2 | 0 | 50 |
 | swiftpoint | 4 | 2 | 0 | 0 | 0 | 4 |
 | t-dagger | 1 | 1 | 0 | 0 | 0 | 1 |
 | t-wolf | 4 | 4 | 0 | 0 | 0 | 4 |
@@ -1366,7 +1366,7 @@ The JSON ledger includes exact source pointers, USB declarations, connection dis
 | [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-283](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/devices.ts#L408) | Razer | Viper V3 Pro SE (Wired) | unknown | unverified | None | Unresolved | catalog-triaged | Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing. |
 | [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-284](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/v4.ts#L3) | Razer | Viper V4 Pro | unknown | not-stated | 1532:00e6 razer-viper-v4-config (experimental-device; descriptor pending) | [Scoped source review](https://synapse.razer.com/products/229/manifest.json) | source-located | Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware. |
 | [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-285](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/v4.ts#L3) | Razer | Viper V4 Pro | unknown | not-stated | 1532:00e5 razer-viper-v4-config (experimental-device; descriptor pending) | [Scoped source review](https://synapse.razer.com/products/229/manifest.json) | source-located | Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware. |
-| [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-286](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/steelseries/devices.ts#L96) | SteelSeries | Aerox 3 | unknown | unverified | None | Unresolved | catalog-triaged | Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing. |
+| [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-286](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/steelseries/devices.ts#L96) | SteelSeries | Aerox 3 | unknown | unverified | 1038:1836 steelseries-aerox3 (experimental-device; descriptor pending) | Unresolved | catalog-triaged | Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware. |
 | [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-287](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/steelseries/devices.ts#L96) | SteelSeries | Aerox 5 | unknown | unverified | None | Unresolved | catalog-triaged | Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing. |
 | [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-288](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/steelseries/devices.ts#L96) | SteelSeries | Aerox 5 Wireless (2.4 GHz mode) | unknown | unverified | None | Unresolved | catalog-triaged | Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing. |
 | [openmouse-mouse-protocol:3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4:row-289](https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/steelseries/devices.ts#L96) | SteelSeries | Aerox 5 Wireless (wired mode) | unknown | unverified | None | Unresolved | catalog-triaged | Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing. |

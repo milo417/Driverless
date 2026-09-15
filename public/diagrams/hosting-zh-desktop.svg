@@ -1,60 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="148" viewBox="0.00 0.00 750.00 154.00" role="img" aria-labelledby="hosting-zh-desktop-title hosting-zh-desktop-desc" preserveAspectRatio="xMidYMid meet">
-<title id="hosting-zh-desktop-title">网站与数据托管结构</title><desc id="hosting-zh-desktop-desc">浏览器向 Cloudflare Worker 请求网页和同源 API。Worker 通过带服务认证的私有连接转发到 VPS 上的 Node.js API，后者访问 PostgreSQL。往返箭头表示请求与响应；设备通信仍在浏览器与 USB 设备之间。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 138.01)">
-<title>网站与数据托管结构</title>
-<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-138.01 734.04,-138.01 734.04,15.84 -15.84,15.84" />
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="279" viewBox="0.00 0.00 637.00 247.00" role="img" aria-labelledby="hosting-zh-desktop-title hosting-zh-desktop-desc" preserveAspectRatio="xMidYMid meet">
+<title id="hosting-zh-desktop-title">网站与数据</title><desc id="hosting-zh-desktop-desc">浏览器连接 Cloudflare，页面由欧洲 VPS 渲染。VPS API 访问 PostgreSQL，数据库备份保存在私有 R2。</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 229.23)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-229.23 619.2,-229.23 619.2,18 -18,18" />
 
 <g id="node1" class="node">
 <title>browser</title>
-<path fill="white" stroke="#dadddb" d="M128.4,-120.76C128.4,-120.76 12,-120.76 12,-120.76 6,-120.76 0,-114.76 0,-108.76 0,-108.76 0,-64.36 0,-64.36 0,-58.36 6,-52.36 12,-52.36 12,-52.36 128.4,-52.36 128.4,-52.36 134.4,-52.36 140.4,-58.36 140.4,-64.36 140.4,-64.36 140.4,-108.76 140.4,-108.76 140.4,-114.76 134.4,-120.76 128.4,-120.76" />
-<text xml:space="preserve" text-anchor="middle" x="70.2" y="-82.59" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#303433">你的浏览器</text>
+<path fill="white" stroke="#d9dde2" d="M157.2,-208.8C157.2,-208.8 12,-208.8 12,-208.8 6,-208.8 0,-202.8 0,-196.8 0,-196.8 0,-156 0,-156 0,-150 6,-144 12,-144 12,-144 157.2,-144 157.2,-144 163.2,-144 169.2,-150 169.2,-156 169.2,-156 169.2,-196.8 169.2,-196.8 169.2,-202.8 163.2,-208.8 157.2,-208.8" />
+<text xml:space="preserve" text-anchor="middle" x="84.6" y="-172.62" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">你的浏览器</text>
 </g>
 
 <g id="node2" class="node">
-<title>worker</title>
-<path fill="white" stroke="#dadddb" d="M351.6,-122.17C351.6,-122.17 192,-122.17 192,-122.17 186,-122.17 180,-116.17 180,-110.17 180,-110.17 180,-62.95 180,-62.95 180,-56.95 186,-50.95 192,-50.95 192,-50.95 351.6,-50.95 351.6,-50.95 357.6,-50.95 363.6,-56.95 363.6,-62.95 363.6,-62.95 363.6,-110.17 363.6,-110.17 363.6,-116.17 357.6,-122.17 351.6,-122.17" />
-<text xml:space="preserve" text-anchor="middle" x="271.8" y="-95.71" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#303433">Cloudflare Worker</text>
-<text xml:space="preserve" text-anchor="middle" x="271.8" y="-69.46" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#303433">网页与 API 转发</text>
+<title>cloudflare</title>
+<path fill="white" stroke="#d9dde2" d="M373.2,-208.8C373.2,-208.8 228,-208.8 228,-208.8 222,-208.8 216,-202.8 216,-196.8 216,-196.8 216,-156 216,-156 216,-150 222,-144 228,-144 228,-144 373.2,-144 373.2,-144 379.2,-144 385.2,-150 385.2,-156 385.2,-156 385.2,-196.8 385.2,-196.8 385.2,-202.8 379.2,-208.8 373.2,-208.8" />
+<text xml:space="preserve" text-anchor="middle" x="300.6" y="-182.37" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">Cloudflare</text>
+<text xml:space="preserve" text-anchor="middle" x="300.6" y="-162.87" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">静态资源与网关</text>
 </g>
 
 <g id="edge1" class="edge">
-<title>browser-&gt;worker</title>
-<path fill="none" stroke="#8a8c8d" d="M148.47,-86.56C156.15,-86.56 164.01,-86.56 171.87,-86.56" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="148.72,-84.29 142.22,-86.57 148.72,-88.84 148.72,-84.29" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="171.7,-88.84 178.2,-86.57 171.7,-84.29 171.7,-88.84" />
+<title>browser-&gt;cloudflare</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M169.66,-176.4C181.94,-176.4 194.63,-176.4 207.06,-176.4" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="206.8,-178.85 213.8,-176.4 206.8,-173.95 206.8,-178.85" />
 </g>
 
 <g id="node3" class="node">
-<title>api</title>
-<path fill="white" stroke="#dadddb" d="M528,-122.17C528,-122.17 418.8,-122.17 418.8,-122.17 412.8,-122.17 406.8,-116.17 406.8,-110.17 406.8,-110.17 406.8,-62.95 406.8,-62.95 406.8,-56.95 412.8,-50.95 418.8,-50.95 418.8,-50.95 528,-50.95 528,-50.95 534,-50.95 540,-56.95 540,-62.95 540,-62.95 540,-110.17 540,-110.17 540,-116.17 534,-122.17 528,-122.17" />
-<text xml:space="preserve" text-anchor="middle" x="473.4" y="-95.71" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#303433">VPS</text>
-<text xml:space="preserve" text-anchor="middle" x="473.4" y="-69.46" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#303433">Node.js API</text>
+<title>r2</title>
+<path fill="white" stroke="#d9dde2" d="M589.2,-211.23C589.2,-211.23 444,-211.23 444,-211.23 438,-211.23 432,-205.23 432,-199.23 432,-199.23 432,-153.57 432,-153.57 432,-147.57 438,-141.57 444,-141.57 444,-141.57 589.2,-141.57 589.2,-141.57 595.2,-141.57 601.2,-147.57 601.2,-153.57 601.2,-153.57 601.2,-199.23 601.2,-199.23 601.2,-205.23 595.2,-211.23 589.2,-211.23" />
+<text xml:space="preserve" text-anchor="middle" x="516.6" y="-185" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">私有 R2</text>
+<text xml:space="preserve" text-anchor="middle" x="516.6" y="-160.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">数据库备份</text>
 </g>
 
 <g id="edge2" class="edge">
-<title>worker-&gt;api</title>
-<path fill="none" stroke="#8a8c8d" d="M371.77,-86.56C380.79,-86.56 389.81,-86.56 398.56,-86.56" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="372.06,-84.29 365.56,-86.57 372.06,-88.84 372.06,-84.29" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="398.49,-88.84 404.99,-86.57 398.49,-84.29 398.49,-88.84" />
+<title>cloudflare-&gt;r2</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M385.66,-176.4C397.94,-176.4 410.63,-176.4 423.06,-176.4" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="422.8,-178.85 429.8,-176.4 422.8,-173.95 422.8,-178.85" />
 </g>
 
 <g id="node4" class="node">
-<title>postgres</title>
-<path fill="white" stroke="#dadddb" d="M706.2,-120.76C706.2,-120.76 586.2,-120.76 586.2,-120.76 580.2,-120.76 574.2,-114.76 574.2,-108.76 574.2,-108.76 574.2,-64.36 574.2,-64.36 574.2,-58.36 580.2,-52.36 586.2,-52.36 586.2,-52.36 706.2,-52.36 706.2,-52.36 712.2,-52.36 718.2,-58.36 718.2,-64.36 718.2,-64.36 718.2,-108.76 718.2,-108.76 718.2,-114.76 712.2,-120.76 706.2,-120.76" />
-<text xml:space="preserve" text-anchor="middle" x="646.2" y="-82.59" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#303433">PostgreSQL</text>
+<title>ingress</title>
+<path fill="white" stroke="#d9dde2" d="M373.2,-64.8C373.2,-64.8 228,-64.8 228,-64.8 222,-64.8 216,-58.8 216,-52.8 216,-52.8 216,-12 216,-12 216,-6 222,0 228,0 228,0 373.2,0 373.2,0 379.2,0 385.2,-6 385.2,-12 385.2,-12 385.2,-52.8 385.2,-52.8 385.2,-58.8 379.2,-64.8 373.2,-64.8" />
+<text xml:space="preserve" text-anchor="middle" x="300.6" y="-38.38" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">VPS API 入口</text>
+<text xml:space="preserve" text-anchor="middle" x="300.6" y="-13.62" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">127.0.0.1:3000</text>
 </g>
 
 <g id="edge3" class="edge">
-<title>api-&gt;postgres</title>
-<path fill="none" stroke="#8a8c8d" d="M548.02,-86.56C554.04,-86.56 560.14,-86.56 566.2,-86.56" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="548.22,-84.29 541.72,-86.57 548.22,-88.84 548.22,-84.29" />
-<polygon fill="#8a8c8d" stroke="#8a8c8d" points="565.82,-88.84 572.32,-86.57 565.82,-84.29 565.82,-88.84" />
+<title>cloudflare-&gt;ingress</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M300.6,-143.72C300.6,-122.92 300.6,-95.8 300.6,-73.53" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="303.05,-73.76 300.6,-66.76 298.15,-73.76 303.05,-73.76" />
 </g>
 
 <g id="node5" class="node">
-<title>private</title>
-<path fill="white" stroke="none" d="M444.85,-26.25C444.85,-26.25 300.35,-26.25 300.35,-26.25 295.97,-26.25 291.6,-21.88 291.6,-17.5 291.6,-17.5 291.6,-8.75 291.6,-8.75 291.6,-4.37 295.97,0 300.35,0 300.35,0 444.85,0 444.85,0 449.22,0 453.6,-4.37 453.6,-8.75 453.6,-8.75 453.6,-17.5 453.6,-17.5 453.6,-21.88 449.22,-26.25 444.85,-26.25" />
-<text xml:space="preserve" text-anchor="middle" x="372.6" y="-9.15" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" fill="#606563">经过认证的私有连接</text>
+<title>postgres</title>
+<path fill="white" stroke="#d9dde2" d="M157.2,-64.8C157.2,-64.8 12,-64.8 12,-64.8 6,-64.8 0,-58.8 0,-52.8 0,-52.8 0,-12 0,-12 0,-6 6,0 12,0 12,0 157.2,0 157.2,0 163.2,0 169.2,-6 169.2,-12 169.2,-12 169.2,-52.8 169.2,-52.8 169.2,-58.8 163.2,-64.8 157.2,-64.8" />
+<text xml:space="preserve" text-anchor="middle" x="84.6" y="-26" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">PostgreSQL</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>ingress-&gt;postgres</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M215.54,-32.4C203.26,-32.4 190.57,-32.4 178.14,-32.4" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="178.4,-29.95 171.4,-32.4 178.4,-34.85 178.4,-29.95" />
+</g>
+
+<g id="node6" class="node">
+<title>website</title>
+<path fill="white" stroke="#d9dde2" d="M589.2,-64.8C589.2,-64.8 444,-64.8 444,-64.8 438,-64.8 432,-58.8 432,-52.8 432,-52.8 432,-12 432,-12 432,-6 438,0 444,0 444,0 589.2,0 589.2,0 595.2,0 601.2,-6 601.2,-12 601.2,-12 601.2,-52.8 601.2,-52.8 601.2,-58.8 595.2,-64.8 589.2,-64.8" />
+<text xml:space="preserve" text-anchor="middle" x="516.6" y="-38.38" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">网站 SSR</text>
+<text xml:space="preserve" text-anchor="middle" x="516.6" y="-13.62" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" fill="#30363d">127.0.0.1:3001</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>ingress-&gt;website</title>
+<path fill="none" stroke="#828991" stroke-width="1.2" d="M385.66,-32.4C397.94,-32.4 410.63,-32.4 423.06,-32.4" />
+<polygon fill="#828991" stroke="#828991" stroke-width="1.2" points="422.8,-34.85 429.8,-32.4 422.8,-29.95 422.8,-34.85" />
 </g>
 </g>
 </svg>

@@ -17,7 +17,7 @@ jobs:
     # Production secrets are intentionally not inherited by the build/test job.
 
   deploy:
-    name: Deploy Cloudflare SSR frontend
+    name: Deploy VPS website and Cloudflare gateway
     needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -35,6 +35,22 @@ jobs:
             echo '::error::CLOUDFLARE_API_TOKEN is not configured for the production environment or repository. No deployment was attempted. See docs/github-actions.md.'
             exit 1
           fi
+      - name: Configure the authorized VPS SSH connection
+        env:
+          VPS_KEY: ${{ secrets.MOUSELAB_SSH_PRIVATE_KEY }}
+          VPS_HOSTS: ${{ secrets.MOUSELAB_SSH_KNOWN_HOSTS }}
+          VPS_TARGET: ${{ secrets.MOUSELAB_SSH_HOST }}
+        run: |
+          if [ -z "$VPS_KEY" ] || [ -z "$VPS_HOSTS" ] || [ -z "$VPS_TARGET" ]; then
+            echo '::error::Configure the VPS SSH key, pinned known_hosts and target before deploying. No deployment was attempted.'
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$VPS_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          printf 'MOUSELAB_SSH_HOST=%s\n' "$VPS_TARGET" >> "$GITHUB_ENV"
+          ssh -o BatchMode=yes "$VPS_TARGET" true
       - name: Check out verified source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -46,11 +62,13 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build Cloudflare SSR application
-        run: npm run build:edge
-      - name: Deploy the existing Worker and bindings
+      - name: Build website runtime and browser assets
+        run: npm run build:website
+      - name: Deploy VPS website before publishing its gateway
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        # Vite writes the deployment config redirect for wrangler.jsonc.
-        # Resource creation is disabled: the bucket and VPC service must exist.
-        run: npx --no-install wrangler deploy --experimental-provision=false
+        # SSH must be configured on the runner. A failed VPS deployment stops
+        # before changing the public gateway or its matching client assets.
+        run: |
+          node scripts/deploy-website.mjs
+          npx --no-install wrangler deploy --config wrangler.jsonc --experimental-provision=false

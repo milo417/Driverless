@@ -1,5 +1,11 @@
-import { Workbench } from '@/components/workbench';
-export default async function AppPage({searchParams}: {searchParams: Promise<{demo?: string}>}) {
-  const params = await searchParams;
-  return <Workbench initialDemo={params.demo === '1'}/>;
+import { permanentRedirect } from 'next/navigation';
+
+export default async function LegacyPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    for (const item of Array.isArray(value) ? value : value === undefined ? [] : [value]) query.append(key, item);
+  }
+  permanentRedirect('/mouse' + (query.size ? `?${query}` : ''));
 }

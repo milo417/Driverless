@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-node_modules/
+node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -63,8 +63,30 @@ next-env.d.ts
 /.playwright-cli/
 __pycache__/
 
-# Analysis artifacts (21 GB, still being written to by running jobs)
+# Local analysis artifacts
 /output/
 # Research run logs. The rest of research/ holds fixtures the test suite
 # reads, so it stays tracked.
 /research/runs/
+
+# Local credentials, database backups and build archives
+*.key
+*.p12
+*.pfx
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.dump
+*.backup
+*.log
+*.tgz
+*.tar.gz
+*.zip
+*.exe
+*.msi
+*.dmg
+
+# VPS website render output and intermediate build metadata
+/dist-website/
+/deployment/dist/

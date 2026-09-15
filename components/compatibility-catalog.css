@@ -83,24 +83,29 @@
 .compatibility-detail-toggle { display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:8px 0; color:var(--muted-foreground); font-size:13px; white-space:nowrap; }
 .compatibility-detail-toggle[aria-expanded=true]>svg { transform:rotate(180deg); }
 .compatibility-record small { display:block; margin-top:4px; color:var(--muted-foreground); font-size:12px; line-height:1.5; }
-.compatibility-feature-headings,.compatibility-feature-matrix { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.compatibility-feature-headings,.compatibility-feature-matrix { display:grid; grid-template-columns:repeat(var(--feature-count),minmax(0,1fr)); gap:4px; }
 .compatibility-feature-headings>span { color:var(--muted-foreground); font-size:12px; line-height:1.4; text-align:center; overflow-wrap:anywhere; }
 .compatibility-feature-headings small { display:block; margin-top:4px; font-size:12px; font-weight:400; }
 .compatibility-feature { display:flex; justify-content:center; align-items:center; min-height:32px; color:var(--muted-foreground); }
 .compatibility-feature svg { width:16px; height:16px; flex-shrink:0; }
 .compatibility-feature[data-coverage=available] { color:var(--ring); }
 .compatibility-feature[data-coverage=partial] { color:var(--foreground); }
+.compatibility-feature[data-coverage=adjustable] { color:#357447; }
+.compatibility-feature[data-coverage=read-only] { color:#346f9d; }
+.compatibility-feature[data-coverage=conditional] { color:#a66519; }
+.compatibility-feature[data-coverage=none] { color:var(--muted-foreground); }
 .compatibility-feature-label { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .compatibility-support-badge { display:inline-flex; align-items:center; gap:4px; max-width:100%; color:var(--muted-foreground); font-size:13px; line-height:1.5; }
 .compatibility-support-badge svg { flex-shrink:0; width:16px; height:16px; }
-.compatibility-support-badge[data-status=experimental-controls] { color:var(--foreground); }
+.compatibility-support-badge[data-status=supported] { color:var(--foreground); }
 .compatibility-support-badge[data-status=supported] { color:var(--ring); }
 .compatibility-matrix-guide { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin:4px 0 16px; }
 .compatibility-feature-legend { display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--muted-foreground); font-size:12px; }
 .compatibility-feature-legend>span { display:flex; align-items:center; gap:4px; }
 .compatibility-feature-legend svg { width:16px; height:16px; }
-.compatibility-feature-legend>span:first-child svg { color:var(--ring); }
-.compatibility-feature-legend>span:nth-child(2) svg { color:var(--foreground); }
+.compatibility-feature-legend>span[data-coverage=adjustable] svg { color:#357447; }
+.compatibility-feature-legend>span[data-coverage=read-only] svg { color:#346f9d; }
+.compatibility-feature-legend>span[data-coverage=conditional] svg { color:#a66519; }
 .compatibility-actions { text-align:right; }
 .compatibility-detail-row[hidden] { display:none; }
 .compatibility-detail-row>td { padding:0; border-bottom:1px solid var(--border); }
@@ -170,7 +175,7 @@
   .compatibility-record td:nth-child(2) { grid-column:1/-1; grid-row:3; padding-top:8px; }
   .compatibility-record td:nth-child(3) { grid-column:1; grid-row:2; }
   .compatibility-record td:nth-child(4) { grid-column:2; grid-row:1; align-self:start; }
-  .compatibility-feature-matrix { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 8px; }
+  .compatibility-feature-matrix { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 8px; }
   .compatibility-feature { justify-content:flex-start; gap:8px; min-height:32px; padding:4px 0; }
   .compatibility-feature-label { position:static; width:auto; height:auto; margin:0; overflow:visible; clip-path:none; white-space:normal; font-size:12px; line-height:1.4; }
   .compatibility-status-cell small { display:inline; margin-left:8px; }
@@ -184,4 +189,38 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .catalog-view-tabs *,.compatibility * { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+}
+
+/* Preserve the original Device Support overview and catalog rhythm. */
+.compatibility-status-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 14px;border-bottom:1px solid var(--border)}
+.compatibility-status-groups button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:4px 0 18px;border-bottom:2px solid transparent;text-align:left}
+.compatibility-status-groups button>strong{font-size:30px;font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.compatibility-status-groups button>span{color:var(--muted-foreground);font-size:14px}
+.compatibility-status-groups button[data-status=supported]>strong{color:#357447}
+.compatibility-status-groups button[data-status=experimental-support]>strong{color:#a66519}
+.compatibility-status-groups button[data-status=read-only]>strong{color:#346f9d}
+.compatibility-status-groups button[data-status=not-adapted]>strong{color:#6f746d}
+.compatibility-status-groups button[aria-pressed=true]{border-bottom-color:currentColor}
+.compatibility-scope{margin:0 0 24px;color:var(--muted-foreground);font-size:13px;line-height:1.7}
+.compatibility-scope a{margin-left:6px;color:var(--foreground);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.compatibility-toolbar{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.compatibility-search{display:flex;flex:1;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid var(--input);border-radius:6px;background:var(--background);color:var(--muted-foreground)}
+.compatibility-search input{width:100%;min-width:0;border:0;background:transparent;outline:0;color:var(--foreground);font:inherit;font-size:13px}
+.compatibility-search:focus-within{outline:2px solid var(--ring);outline-offset:2px}
+.compatibility-brand-select{width:180px;flex-shrink:0}
+.compatibility-caption{margin:12px 0 4px}
+.compatibility-reset{margin-left:auto}
+.compatibility-brand-group>summary{min-height:52px;padding:12px 4px;background:var(--background)}
+.compatibility-brand-count{margin-left:auto}
+.compatibility-support-badge[data-status=supported]{color:#357447}
+.compatibility-support-badge[data-status=experimental-support]{color:#a66519}
+.compatibility-support-badge[data-status=read-only]{color:#346f9d}
+.compatibility-support-badge[data-status=not-adapted]{color:#6f746d}
+@media(max-width:700px){
+  .compatibility-status-groups{gap:12px}
+  .compatibility-status-groups button>strong{font-size:24px}
+  .compatibility-status-groups button>span{font-size:12px}
+  .compatibility-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .compatibility-search{grid-column:1/-1}
+  .compatibility-brand-select{width:auto}
 }

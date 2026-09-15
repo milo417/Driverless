@@ -4,39 +4,53 @@
 
 Driverless 是完全免费的公益项目，浏览、连接、使用已开放的功能与贡献设备资料均不收费。
 
-**接续开发先读 [Astra 交接](HANDOFF-ASTRA.md)**：9 月 7 日版本已发布到 [driverless.click](https://driverless.click)，发布和回退信息见 [发布记录](docs/releases/2026-09-07.md)。9 月 8–9 日新增协议、共用控件和驱动面板仍是主仓本地未提交、未部署的改动。当前范围与测试见下表和[验证记录](docs/verification.md)。
+**当前代码：2026-09-14 更新。** PR #15、#16 已合并；支持页面、使用文档与图示已同步当前功能。生产网站由欧洲 VPS 渲染，Cloudflare 作为 HTTPS 入口、静态资源服务和私有网关。部署与回退见 [DEPLOY.md](DEPLOY.md)。
 
-**已有真实 WebHID 读写代码；硬件证据按型号、固件和功能限定。** KO-ONE 已有用户提供设备上的原生写入、回读、恢复及有限浏览器观察，详见 [实机记录](docs/reverse-engineering/koone-live-debug.md)。2026-09-08 至 2026-09-09 新增或扩展的其他控制仍只有源码分析与模拟传输验证，没有新增品牌的本地实机验收。本次改动仅在本地，尚未部署。当前 594 条公开目录资料不能当作已适配型号数；OpenMouse 来源矩阵保留 1,239 行、832 个严格型号标签，来源声明、代码候选与硬件观测分别记录。
+**支持数量分开统计：31 个鼠标运行时组件、449 个精确 USB 接口候选、594 条公开来源记录。** 接口候选包含有线、接收器及硬件版本，不能当成 449 款鼠标。共享接口和内部 CID/MID 也不能直接换算成商品型号。来源矩阵保留 1,239 行、832 个严格型号标签，目录资料与实际驱动支持分别记录。
+
+**支持状态按可用功能区分。** 已接入驱动的型号标为「支持」，可用但此前研究发现尚未解决的协议冲突或功能问题的标为「实验性支持」，只能读取的标为「只读设备」，其余标为「暂未接入」。缺少个别功能不等于整款不支持；具体功能与连接限制按型号列出。自动化和实机测试记录保留在技术文档中，不作为支持计数的门槛。
 
 ## 本版可执行范围
 
-当前有25个鼠标运行时组件、402个精确USB端点候选。下表列出主要路径；完整清单见[运行时索引](lib/protocols/README.md)，Valkyrie、Scyrox、Darmoshark 的最新批量范围见[本批记录](docs/reverse-engineering/web-brand-batch-20260909.md)。
+以下是已注册到运行入口的范围。只有编解码器、离线研究或抽象传输的组件不计入；Redragon、Microsoft、moddoMOUSE 等研究模块不会因文件存在而自动开放连接。
 
-| 协议与范围 | 精确 USB 标识 | 可执行功能 |
+| 品牌 / 协议 | 已接入范围 | 主要功能与限制 |
 | --- | --- | --- |
-| Logitech HID++，G102/G103/G203 家族候选 | `046d:c084`、`046d:c092`、`046d:c09d`，以及通过严格描述符和动态功能发现的候选 | `2201` DPI 与 `8060` 回报率；`2202` v0 另提供当前 X/Y 整组编辑和低/中/高 LOD，标量 DPI 保留 Y；逐次同意后写入并独立回读 |
-| KO-ONE 专用 CompX 会话 | `373e:006a` 有线、`373e:006b` 接收器 | 固件 `01 07 01 0e 00 6a`、配置 1 可改 DPI/回报率；有线还可逐档编辑与切换、传感器/休眠、六档颜色、波纹/竞技/滚轮设置、26 种固定动作，以及 93 个普通键盘用途与限定修饰键；最后一个左键受保护 |
-| LAMZU classic 的 11 个型号 | 29 个精确端点，见 [CompX 清单](docs/reverse-engineering/compx-write-support.md) | 当前/逐档 DPI、活动档、独立 X/Y 开关与最多五档整表、回报率、型号限定传感器/休眠控制、六槽颜色与波纹修正；接收器核验实际鼠标身份 |
-| WLMOUSE classic 的 10 个型号 | VID `36a7` 的 20 个精确 PID，见 [清单](docs/reverse-engineering/compx-write-support.md) | 当前/逐档 DPI、活动档、独立 X/Y 与最多六档整表、回报率、型号限定传感器/休眠控制、六槽颜色与波纹修正；排除共享 1K、HUAN 及未列出的接口 |
-| Razer Viper V4 Pro | `1532:00e5/00e6` | 当前/逐档 X/Y DPI（100–50000，步进 1）、活动档、回报率；已开启 Universal Lift Cutoff 且当前代码可解释时可调低/中/高 Smart Tracking 高度，保留八个校准字节 |
-| Finalmouse ULX / SLX 控制接口 | `361d:0100/0300/0301/0310/0311` | DPI、回报率、1/2 mm LOD、Motion Sync、Bhop 方向/窗口；接收器提供型号限定灯光模式，SLX 接收器另有 RGB；SLX 四端点提供左右 Mechanical/Analog 与按实际 MSP 换算的 0.01–0.40 mm TMR 行程 |
-| Pulsar eS Xlite vMouse | `3710:9604/5602` | 当前/逐档 DPI（50–42000，步进 1）、活动档、连接限定回报率、LOD、Motion Sync；保留各档 X/Y 绑定与独立 Y |
-| Ninjutso Sora V2 | `1915:ae11`–`ae16`、`ae1c/ae8c/ae8a` | 当前/逐档 DPI、活动档、连接限定回报率、型号限定 LOD、Motion Sync 与 Slam-Click 等级；非零停用档数据会禁用 DPI 表写入，独立档位切换仍可用 |
-| ATK EEPROM 指定型号/接收器 | [生成的 USB 与 CID/MID 清单](lib/protocols/atk-eeprom-candidates.ts) | 当前/指定档 DPI、活动档、回报率；内部身份和传感器限定 LOD、消抖、Motion Sync、直线修正与休眠；核验在线/无线身份并保留其他 EEPROM 字节 |
-| VGN Dragonfly F2 Master | `3554:fb56/fb57` | 当前/指定档 DPI、活动档、回报率，以及准确 CID/MID 限定的 LOD、消抖、Motion Sync、直线修正、休眠和波纹修正；固定配置档设备不虚构配置档号 |
-| Endgame Gear OP1 8k / XM2 8k v2 | `3367:1964/1980` | 逐档修改已保存 DPI、按模式开放回报率与 Motion Sync；OP1 LOD 为 1/2 mm，XM2 普通模式为 0.7–1.7 mm、Glass Mode 为 1/2 mm；协议未提供当前活动档，不虚构当前 DPI 或档位切换 |
-| Keychron M6 | `3434:d060` 有线、`d029` Link-KM 接收器的 FFC1 接口 | 当前/五档 DPI（100–26000，步进 50）、活动档、设备实际回报率表和 1–240 分钟休眠；原始休眠值 0/255 只隐藏该控件，其他设置仍可用并保留原值 |
-| G-Wolves HTX Ultra / GW_056 | `33e4:5608` 有线、`33e4:5617` 接收器 | 七档 X/Y DPI、基础/传感器/灯光设置、32 种固定动作（含 16 种媒体动作）及 101 个有限键盘用途；仅精确固件回复 `00 00 09 04 56 08` 开放三个宏槽的新建、编辑、绑定、替换与引用清理删除 |
-| G-Wolves HTX Ultra 有线 | `33e4:5618` | 当前档双轴 DPI（50–26000，步进 50）、回报率；共享 `3854` 接收器排除，保持其他 EEPROM 字节 |
-| SteelSeries Rival 3 有线、固件 0.81 | `1038:1824` | 当前/逐档 DPI、活动档、回报率；保留五个存储槽、档数与 DCPI |
-| Keychron Nape Pro | `3434:0440`、接收器 `d026` 仅一个活动 `0440` | 当前/逐档 DPI、活动档、连接对应回报率；读取并保留固件、层、方向和内部身份 |
-| VIA 键盘协议 9 至 13 | 导入定义的 VID/PID + `ff60:0061` Raw HID 接口 | 层数与键位读取，逐键确认后持久写入并回读 |
-| Valkyrie M5 / M5 Lite / M5 Pro | `374a:a321/a318/a328` 有线 | 实际型号/配置核验，已有DPI档、活动档和回报率；M5/Pro可读的LOD、Motion Sync与直线修正，完整保留八槽X/Y/RGB |
-| Scyrox 3950 / 3955 | `3554:f5f4/f5f7/f517` 接收器、`f5f6/f515` 有线 | CID62与17个MID限定的DPI、档位、回报率及传感器/休眠/性能控件；接收器核验实际鼠标 |
-| Darmoshark dms / dms_v2 | 16个`1915`有线端点，见[型号清单](lib/protocols/darmoshark-candidates.ts) | 1–5档独立X/Y DPI表、档位、回报率、传感器/休眠/滚轮设置；v2另有DPI颜色；每条修改独立回读 |
-| 其他设备 | 无精确适配器 | 描述符查看、候选检索、主动上报，无猜测控制命令 |
+| Logitech HID++ | G102/G103/G203 指定端点，指定 PRO 系列与接收器；其它设备可按严格描述符动态发现 | DPI、回报率；实际功能表允许时提供 X/Y、LOD 和软件/板载模式切换。蓝牙排除，不写板载配置内存；共享接收器须识别实际鼠标 |
+| CRDRAKO KO-ONE | `373e:006a/006b`，内部型号标记 006A、配置 1 | DPI、档位、回报率；按已读回能力开放传感器、电源、颜色、按键、快捷键和三槽宏。型号门控与宏完整回读保留 |
+| LAMZU | Maya X、TACHI、INCA 8K、Maya、PARO、THORN、THORN V2、Tachi Lite、MayaX V2、Atlantis OG Champion、Atlantis Mini（11 款） | 逐档 X/Y DPI、档位、回报率、型号限定传感器/休眠/颜色、按键、快捷键和设备宏；接收器核验实际鼠标 |
+| WLMOUSE | BEAST MIAO、STRIDER、YING、SWORD X、BEAST MINI、MINI PRO、MAX、X、X PRO、G（10 款） | 经典 CompX 设置、按键、快捷键与限定宏；共享 1K 接收器和 HUAN 排除 |
+| Razer | 候选表中的 41 个型号/版本、64 个接口，含 Viper V4 Pro | 当前 DPI、回报率；有效档位表允许时编辑及切换档位。Viper V4 Pro 另有条件限定的 Smart Tracking 高度 |
+| Finalmouse | ULX / SLX 的五个控制接口 | DPI、回报率、LOD、Motion Sync、Bhop；指定接收器灯光，SLX 的 Mechanical/Analog 和 TMR 触发行程；不是全系列固件保证 |
+| Pulsar | eS Xlite vMouse，以及 cMouse 的 62 个接口和内部身份表 | DPI、档位、回报率及实际读回的传感器设置；内部编号尚未全部映射商品名，不能按接口数声称型号数 |
+| ATK / VXE | 厂商 3.2.25 提取的 EEPROM 型号/身份表，包括指定 F1、X1、Z1、U2、Y9、A9、MAD、R2/V3/X3 等分支 | DPI、档位、回报率，型号限定的传感器、休眠、按键、快捷键与宏。仅接入 EEPROM 通道；名称中出现 ZERO 不证明支持 `ff05` BITMOUSE 分支 |
+| VGN | Dragonfly F2 Master `3554:fb56/fb57` | DPI、档位、回报率、传感器、休眠、按键、快捷键和六槽宏；要求准确内部身份 |
+| Ninjutso | Sora V2 | DPI、档位、回报率、LOD、Motion Sync 与 Slam-Click |
+| MCHOSE | M7/L7/A7 指定版本、A7X Ultra、A7 Ultra(RE)、K7 Ultra、AX5 V2，共 19 个鼠标版本 | DPI、档位、回报率、传感器、休眠、按键与快捷键；型号和连接身份先核验 |
+| Darmoshark | 16 个指定有线型号，见[型号表](lib/protocols/darmoshark-candidates.ts) | 五档 X/Y DPI、档位、回报率、传感器、休眠、按键/滚轮动作及快捷键；部分布局有 DPI 颜色 |
+| Endgame Gear | OP1 8K / v2 / Purple Frost、XM2 8K / v2，以及 XM1r、OP1、OP1 RGB | 8K 分支编辑已保存 DPI 档、回报率与限定传感器设置，不虚构活动档；profile 分支另有档位、X/Y、按键、快捷键和颜色，OP1 RGB 有外壳灯光 |
+| Incott | Ghero、G23、G24、G29、G23V2、FM23（6 款，两个共享接口） | 识别型号、传感器和配置后，编辑 DPI、X/Y 档位表、活动档及连接限定回报率；初始匹配只读不代表整个驱动只读 |
+| Pwnage | StormBreaker V2、StormBreaker Max CF、Trinity、StormBreaker V3（4 款，8 个接口） | DPI、档位/颜色、回报率、传感器、电源、按键和快捷键；Symm 3 未接入 |
+| AULA | V1、V1 Pro、V3、V3 Pro、V3 SE（5 款，4 个共享接口） | CID132/MID/type 核验后开放回报率、LOD、消抖、Motion Sync、直线/波纹修正、休眠、传感器模式；**DPI 编辑未实现**。与 Redragon 共用 USB 编号不代表地址表兼容 |
+| Valkyrie | M5、M5 Lite、M5 Pro 的指定有线接口 | DPI 档位、活动档、回报率；按型号与回复开放 LOD、Motion Sync、直线修正 |
+| Scyrox | V8、V6 及未命名的 PAW3955 分支 | DPI、档位、回报率、传感器/休眠、按键、快捷键和六槽宏；接收器核验 CID/MID |
+| G-Wolves | HTX Ultra/GW_056 `5608/5617`、旧 EEPROM `5618`，以及旧 HTM 接口 | GW_056 有 DPI、性能、传感器、灯光、按键和特定固件的三槽宏；5618 由实际传感器能力限定 DPI/回报率；旧 HTM **仅只读** |
+| SteelSeries | Rival 3 有线固件 0.81；Aerox 3 有线固件 `1.0.22 +1922679c` | DPI、档位、回报率；Aerox 3 另有按键与限定灯光；严格固件和完整回读门控 |
+| Keychron | M6；Nape Pro 轨迹球 | DPI、档位、回报率；M6 另有 LOD、休眠。共享接收器须确认唯一活动设备 |
+| ASUS | ROG Keris、Gladius II Origin、Gladius II Origin PNK LTD 有线 | DPI、回报率；型号限定档位切换、直线修正与消抖 |
+| Rapoo | VT0、VT3S、VT3 指定有线版本 | DPI 档位表、活动档、回报率 |
+| ROCCAT | Kone EMP | DPI 档位、活动档、回报率 |
+| Corsair | NIGHTSWORD RGB | 读取设置、固件并修改 DPI；回报率写入未开放 |
+| Glorious | Model O Eternal | 指定存储配置的 DPI 档位和回报率；需要两个配置通道，不虚构活动配置 |
+| K-snake | X11 USB / 接收器 | DPI、档位、回报率、LOD 和限定按键动作 |
+| Zaunkoenig | M2K、M3K | DPI、回报率、LOD、直线修正和左右键交换 |
+| VIA 键盘 | 协议 9–13，导入定义的精确 VID/PID 和 Raw HID 通道 | 层/键位读取、逐键持久写入及回读；**不计入鼠标组件数** |
 
-USB 编号只是第一道门槛，还须通过集合、报告尺寸、协议版本和回复校验。表格表示代码候选范围，不保证同名产品的所有固件可用。未知型号、共享接收器、bootloader 不会因目录标记或管理员审核而解锁写入。各协议的参数上限、分段 DPI、身份验证和回读限制见 [协议运行时索引](lib/protocols/README.md)。新增范围均为 `experimental-device`，`hardwareVerified:false`；单次回读成功不证明断电后持久化或所有固件兼容。
+USB 编号只是第一道门槛，还须通过描述符、协议、身份和回复校验。目录补齐不会修改运行时权限。未知型号、bootloader 和共享接收器不会因目录状态或管理员审核而解锁写入。每次写入由用户操作触发，并独立回读；单项模式开关点击即提交，包含多个字段的修改保留保存步骤。回读成功不证明断电持久化或全部固件兼容。KO-ONE 和 CompX 会显示“检查当前设置 → 发送修改 → 回读确认”，阶段提示不代表提前成功，也不改变设备 I/O 或重试行为。
+
+Mouse 未连接页面右侧循环展示本地鼠标实图与型号名；连接后按已识别型号显示匹配图片。没有匹配图片时不显示占位图。波纹修正、竞技模式等单项开关点击即生效，页面等待设备回读后更新状态。
+
+旧地址 `/app` 与 `/devices` 分别跳转到 `/mouse` 与 `/support`，保留查询参数。`/keyboard` 与 `/docs` 保持不变。
 
 ## 当前架构
 
@@ -45,12 +59,13 @@ flowchart TD
   B[浏览器] --> W[Cloudflare Worker]
   B --> H[本机鼠标或接收器]
   W --> V[VPC 与 Tunnel]
-  V --> A[VPS Node API]
+  V --> A[VPS API 入口 127.0.0.1:3000]
+  A --> S[VPS 网站 SSR 127.0.0.1:3001]
   A --> P[PostgreSQL]
   W --> R[私有 R2]
 ```
 
-保留原 Cloudflare/VPS 架构。协议通信发生在用户电脑上，服务器不接收鼠标移动或按键数据。R2 用于文件和备份，结构化数据仍在数据库中。无需在 VPS 上插鼠标；网页用户的电脑提供本地硬件连接。
+Cloudflare 提供静态资源并把页面和 API 请求经现有私有 VPC/Tunnel 送到赫尔辛基 CX23 VPS。API 入口处理 `/api/*`，其它动态页面交给同机 SSR 进程；PostgreSQL 仍只由 API 访问。协议通信发生在用户电脑上，服务器不接收鼠标移动或按键数据。R2 用于文件和备份。无需在 VPS 上插鼠标；网页用户的电脑提供本地硬件连接。
 
 ## 已实现与边界
 
@@ -63,11 +78,11 @@ flowchart TD
 - 独立的用户上报、管理员审核、测试证据及审核历史。
 - PostgreSQL 迁移和事务；Worker 到 VPS 的私有隧道与服务认证；私有 R2 备份通道。
 - 界面支持中文和英文，首次按浏览器语言选择，可在右上角切换并记住偏好。切换语言保留设备连接、筛选和表单输入，原始设备数据不翻译。
-- 独立首页、配置工作台 `/app`、设备目录 `/devices` 与九章中英文文档 `/docs`；首页使用可追溯的厂商原始顶部图片。文档包含设备通信、写入回读、服务器托管和用户贡献流程图。
+- 独立首页、配置工作台 `/mouse`、设备目录 `/support` 与九章中英文文档 `/docs`；首页使用可追溯的厂商原始顶部图片。文档包含设备通信、写入回读、服务器托管和用户贡献流程图。
 - VIA 键盘工作台 `/keyboard`：导入厂商定义、布局与层、按键搜索、单键修改对照、明确持久化确认；`/keyboard?demo=1` 为独立演示。复杂 KLE 布局退回带提示的电气矩阵，保留未知 16 位键码。
-- 完整本地配置演示 `/app?demo=1`：DPI 档位、回报率、LOD、Motion Sync、直线修正、去抖、按键映射、宏步骤、RGB 与休眠设置。
+- 完整本地配置演示 `/mouse?demo=1`：DPI 档位、回报率、LOD、Motion Sync、直线修正、去抖、按键映射、宏步骤、RGB 与休眠设置。
 - 演示草稿校验、修改对照、撤销、恢复默认值与 JSON 导出。演示中的宏仅编辑，不在电脑上执行；演示配置刷新后重置。
-- 独立能力模型按功能描述范围和状态；KO-ONE、ULX Sakura 提供待验证能力清单，不填入虚构实机读数。
+- 各型号按功能列出支持范围；连接后显示设备返回的实际设置。
 
 WebHID 授权不等于鼠标与接收器的无线对码。鼠标已开放上述有限配置写入，其中 EEPROM 或厂商设置命令可能写入板载存储；断开连接不等于撤销。没有开放原生对码、固件刷写或任意报文功能。VIA 单键修改会持久保存到键盘，操作前明确提示。界面提供分品牌官方对码入口，兼容范围见 [接收器对码研究](docs/receiver-pairing.md)。
 
@@ -90,7 +105,7 @@ npm run dev:local
 
 启动时从 `data/upstream/openmouse-catalog.json`（345 条）和 `vendor-catalog.json`（249 条）幂等导入 594 条公开目录记录，不生成虚构用户报告。管理员密钥位于 `.mouselab-local/admin-token.txt`，仅当前用户可读写，每次启动轮换；在管理界面填入该值即可查看研究队列。不要提交该目录或使用本地密钥部署生产环境。可通过 `MOUSELAB_DEV_PORT` 固定本地端口。
 
-使用桌面 Chrome 或 Edge，在 HTTPS 或 localhost 下授权。手机 Safari 不提供本项目需要的 WebHID。请先关闭原厂配置工具和其它已连接设备的网页。生产 SSR 开发入口 `npm run dev:edge` 的远程 `BACKEND` binding 会使用已配置的 Cloudflare VPC 服务，不能把它视为完全离线环境。
+使用桌面 Chrome 或 Edge，在 HTTPS 或 localhost 下授权。手机 Safari 不提供本项目需要的 WebHID。请先关闭原厂配置工具和其它已连接设备的网页。`npm run dev:edge` 的远程 `BACKEND` binding 会使用已配置的 Cloudflare VPC 服务，不能把它视为完全离线环境；生产构建使用 `build:website`。
 
 ## 独立研究 pipeline
 
@@ -120,28 +135,28 @@ npm run driver:inspect -- /absolute/path/to/vendor-driver.exe
 npm run verify
 ```
 
-统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。最新记录见 [验证记录](docs/verification.md)。
+统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。2026-09-14 完整回归仍发现主分支既有失败：部分测试依赖未入库的厂商归档或本地浏览器环境，另有 MCHOSE 独立 Y、Pulsar 灯光和 Valkyrie 设置组测试与当前接口不一致；不得把本次发布检查描述为全量测试通过。最新记录见 [验证记录](docs/verification.md)。
 
-前端发布命令为 `npm run deploy:edge`；后端保留 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，需要你自己的部署凭据。本轮没有连接生产数据库或验证这些凭据。独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录；Dockerfile 包含锁定的 API 依赖与目录文件，但本轮未构建 Docker 镜像。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
+`npm run build:website` 生成 VPS SSR 运行包和浏览器静态资源；`npm run deploy:website` 构建网站、通过 `scripts/deploy-website.mjs` 发布并验证 CX23，再用显式 `wrangler.jsonc` 发布匹配的 Cloudflare 网关与静态资源。网站包只包含运行时依赖和客户端资源，不包含 `.git`、研究资料、测试、环境文件、source map 或构建 manifest。VPS 发布使用版本目录和原子 symlink 切换，健康检查失败时恢复上一版。Cloudflare Worker 只包含静态资源入口与网关代理；`npm run build:edge` 是网站构建的兼容别名。API 继续使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，并保留 PostgreSQL 迁移与目录导入流程。发布前应验证数据库备份；独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
 
 ## 主要文件
 
 | 位置 | 用途 |
 | --- | --- |
 | `app/page.tsx`, `components/site/` | 首页、共享导航与中英文文档 |
-| `app/app/page.tsx`, `components/mouse-controls/`, `lib/mouse-config.ts` | 配置工作台、可复用控件与能力校验 |
+| `app/mouse/page.tsx`, `components/mouse-controls/`, `lib/mouse-config.ts` | 配置工作台、可复用控件与能力校验 |
 | `app/keyboard/page.tsx`, `components/keyboard-workbench.tsx` | VIA 键盘工作台、单键修改与独立演示 |
-| `app/devices/page.tsx` | 设备目录 SSR 页面与服务端搜索 |
+| `app/support/page.tsx` | 设备目录 SSR 页面与服务端搜索 |
 | `components/device-panel.tsx`, `lib/hid.ts` | 浏览器授权、HID 结构与上报预览 |
 | `components/hardware-session.tsx`, `lib/protocols/` | 真实协议会话、精确适配器注册器与回读 |
-| `worker/edge.ts`, `wrangler.jsonc` | Cloudflare SSR、API 代理、VPC 与 R2 bindings |
-| `server/api.mjs`, `server/vps.mjs` | 共用业务 API 与 VPS HTTP 服务 |
+| `worker/edge.ts`, `wrangler.jsonc` | Cloudflare 静态入口、私有网关、VPC 与 R2 bindings |
+| `server/api.mjs`, `server/vps.mjs`, `server/website-proxy.mjs` | 业务 API、VPS HTTP 入口与网站 SSR 代理 |
 | `server/postgres.mjs`, `server/migrations/postgres/` | 生产数据库适配与迁移 |
 | `server/sqlite.mjs` | 本地开发和历史单机方案 |
 | `server/compatibility.mjs`, `data/upstream/` | 可追溯的公开来源目录 |
 | `server/support.mjs`, `server/SUPPORT_API.md` | 描述符匹配、研究队列和功能证据 |
 | `research/`, `scripts/research-*.mjs` | 公开研究快照、来源收集和候选生成 |
-| `deployment/`, `scripts/deploy-vps.mjs` | VPS 服务和发布入口 |
+| `deployment/`, `scripts/deploy-vps.mjs`, `scripts/deploy-website.mjs` | VPS API 与网站服务发布入口 |
 | `.github/workflows/` | CI 与手动前端部署 |
 
 旧 Sites/D1、`worker/index.ts` 和默认 Vite 配置目前保留为历史预览/构建测试入口，不参与当前生产数据链路。旧 Docker Compose + SQLite 方案见 [历史替代部署](docs/legacy-vps-sqlite.md)。

@@ -1,4 +1,3 @@
-import handler from 'vinext/server/app-router-entry';
 import { timingSafeEqual } from 'node:crypto';
 
 interface StoredObject {body: ReadableStream; size: number; httpEtag: string;}
@@ -79,6 +78,27 @@ export async function proxyApi(request: Request, env: EdgeEnv) {
     return json({error: '服务器连接暂时不可用，请稍后重试。'}, 502);
   }
 }
+/** Pages are rendered on the VPS; the edge only forwards the response. */
+export async function proxyWebsite(request: Request, env: EdgeEnv) {
+  if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', {status: 405, headers: {Allow: 'GET, HEAD'}});
+  if (!env.BACKEND || !env.ORIGIN_SHARED_SECRET || env.ORIGIN_SHARED_SECRET.length < 32) return json({error: 'Website origin is not configured'}, 503);
+  const incoming = new URL(request.url);
+  const target = new URL(incoming.pathname + incoming.search, env.BACKEND_ORIGIN);
+  // Preserve RSC navigation and language headers, but never trust client routing
+  // or credentials at the private origin.
+  const headers = new Headers(request.headers);
+  for (const key of ['host', 'cookie', 'authorization', 'connection', 'transfer-encoding', 'content-length', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-real-ip', 'cf-connecting-ip', 'x-mouselab-origin-token', 'x-mouselab-client-ip']) headers.delete(key);
+  headers.set('x-mouselab-origin-token', env.ORIGIN_SHARED_SECRET);
+  headers.set('accept-encoding', 'identity');
+  try {
+    const response = await env.BACKEND.fetch(target, {method: request.method, headers, redirect: 'manual', signal: AbortSignal.timeout(20000)});
+    const output = new Headers(response.headers);
+    output.delete('set-cookie');
+    output.set('cache-control', 'no-store');
+    return new Response(response.body, {status: response.status, statusText: response.statusText, headers: output});
+  } catch {return json({error: 'Website temporarily unavailable'}, 502);}
+}
+
 async function backup(request: Request, env: EdgeEnv) {
   if (!env.BACKUP_TOKEN || env.BACKUP_TOKEN.length < 32 || !matches(request.headers.get('authorization') || '', `Bearer ${env.BACKUP_TOKEN}`)) return json({error: 'Unauthorized'}, 401);
   const name = new URL(request.url).pathname.slice('/internal/backups/'.length);
@@ -108,10 +128,15 @@ const edge = {
     if ([env.LEGACY_PUBLIC_ORIGIN, ...(env.LEGACY_PUBLIC_ORIGINS || "").split(",")].includes(url.origin) && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
       return Response.redirect(new URL(path + url.search, env.PUBLIC_ORIGIN), 308);
     }
+    const renamedPath = path === '/app' || path === '/app/' ? '/mouse'
+      : path === '/devices' || path === '/devices/' ? '/support' : null;
+    if (renamedPath && ['GET', 'HEAD'].includes(request.method)) {
+      return Response.redirect(new URL(renamedPath + url.search, url.origin), 308);
+    }
     let response: Response;
     if (path.startsWith('/internal/backups/')) response = await backup(request, env);
     else if (path.startsWith('/api/')) response = await proxyApi(request, env);
-    else response = await handler.fetch(request, env, ctx);
+    else response = await proxyWebsite(request, env);
     const headers = new Headers(response.headers);
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'no-referrer');

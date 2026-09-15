@@ -1,4 +1,5 @@
 "use client";
+import { SUPPORT_OVERVIEW } from "@/lib/support-overview";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
@@ -62,7 +63,7 @@ function ProductCarousel({en}:{en:boolean}) {
     <div className="home-showcase__footer">
       <div className="home-showcase__caption">
         <p>{photographs[selected].name}</p>
-        <a href={`/devices?query=${encodeURIComponent(photographs[selected].query)}`}>{en ? 'Check support' : '查看适配状态'}<ArrowRight size={14}/></a>
+        <a href={`/support?query=${encodeURIComponent(photographs[selected].query)}`}>{en ? 'Check support' : '查看适配状态'}<ArrowRight size={14}/></a>
       </div>
       <div className="home-showcase__controls">
       <button type="button" aria-label={en ? 'Previous mouse' : '上一个鼠标'} onClick={event => step(-1, reduced || event.detail === 0)}><ArrowLeft size={16}/></button>
@@ -83,12 +84,18 @@ function LandingContent() {
         <h1 id="home-title">{en ? <>Mouse and keyboard settings,<br/>in your browser.</> : '在浏览器里设置鼠标与键盘。'}</h1>
         <p className="home-introduction">{en ? 'Driverless is a browser-based tool for mouse and keyboard settings. Read parameters from adapted mice, adjust DPI and polling rate on select models, and remap individual keys on VIA keyboards. No desktop client required.' : 'Driverless 是在网页中使用的鼠标与键盘设置工具。读取已适配鼠标的参数，调节部分型号的 DPI 和回报率，或修改 VIA 键盘的单个键位，无需安装客户端。'}</p>
         <div className="home-actions">
-          <a className="site-button site-button--primary" href="/app">{en ? 'Open the app' : '打开工作台'}<ArrowRight size={16}/></a>
-          <a className="site-button" href="/devices">{en ? 'Check device support' : '查看设备支持'}</a>
+          <a className="site-button site-button--primary" href="/mouse">{en ? 'Open the app' : '打开工作台'}<ArrowRight size={16}/></a>
+          <a className="site-button" href="/support">{en ? 'Check device support' : '查看设备支持'}</a>
         </div>
         <p className="home-support-note">{en ? 'Hardware adapters are experimental and have not been validated on physical devices.' : '硬件适配处于实验阶段，尚未通过实机验证。'}</p>
       </section>
       <ProductCarousel en={en}/>
+      <section className="home-brand-support" aria-labelledby="home-brands-title">
+        <h2 id="home-brands-title">{en ? 'Find your mouse.' : '找到你的鼠标。'}</h2>
+        <p>{en ? 'Choose a brand to browse models and their supported features.' : '选择品牌，查看支持型号和可调节的功能。'}</p>
+        <ul>{SUPPORT_OVERVIEW.map(row => <li key={row.brand}><a href={`/support?query=${encodeURIComponent(row.brand === 'ATK / VXE' ? 'ATK' : row.brand)}`}>{row.brand}</a></li>)}</ul>
+        <a className="site-text-link" href="/docs/compatibility">{en ? 'Features by brand' : '查看各品牌功能说明'}<ArrowRight size={16}/></a>
+      </section>
     </main>
     <SiteFooter />
   </div>;

@@ -1,10 +1,10 @@
 @import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
 @source "./";
 @source "../components";
 @source "../lib";
 @source "../hooks";
-@import "tw-animate-css";
-@import "../vendor/shadcn-tailwind-4.13.0.css";
 @font-face { font-family:"Geist Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family:"Geist Mono Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2"); }
 @utility scrollbar-thin { scrollbar-width: thin; }
@@ -30,6 +30,8 @@
   --font-mono:"Geist Mono Variable","SFMono-Regular",Consolas,monospace;
 }
 * { box-sizing:border-box; }
+/* Keep the shared grid fixed when switching between short and scrollable pages. */
+html { scrollbar-gutter:stable; }
 body { margin:0; background:var(--background); color:var(--foreground); font-family:var(--font-sans); font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
 h1,h2,h3,p,figure,dl,dd { margin:0; }
 button,input,textarea,select { font:inherit; }
@@ -56,7 +58,7 @@ h1,h2,h3 {font-weight:600;letter-spacing:normal}
 .device-workspace {display:flex;flex-direction:column;gap:24px;width:100%;margin-inline:auto}
 .device-workspace--quiet {max-width:900px;margin-top:48px}
 .device-workspace--configured {max-width:1120px}
-.device-welcome {display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:center}
+.device-welcome {display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
 .device-welcome__copy h2,.device-session>h2 {font-size:26px;line-height:1.5;font-weight:600}
 .device-welcome__copy>p {max-width:330px;margin:12px 0 24px;color:var(--muted-foreground);font-size:15px;line-height:1.85}
 .device-welcome__image {height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
