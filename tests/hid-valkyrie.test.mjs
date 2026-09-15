@@ -301,3 +301,47 @@ for(const fault of ['ignored','neighbor','profile','model','lost-read'])test(`Va
     assert.equal(publications,0);assert.equal(d.writes.length,1);await assert.rejects(s.read());
   }finally{await s.disconnect();}
 });
+
+// audits/valkyrie/AUDIT.json. The vendor's own DPI getter is
+//   const i=e[2], n=8, s=[]; for(let r=0;r<n;r++){ … } return {current:i, dpis:s};
+// n=8 is a literal, the offsets 8+2r / 24+2r / 40+3r are constants, the active stage is
+// taken raw with no bound, and there is no "at least one enabled" requirement. getProfile
+// is `if(t!==void 0)return t[1]` — also raw. So all three limits here are this build's own.
+// The command table in that file matches ours exactly: 144 sensor DPI, 143 version/ID,
+// 130 current profile, 8 set report rate.
+test('a Valkyrie value this build cannot read costs the settings, not the device',async()=>{
+  for(const [label,mutate,feature,pattern] of [
+    ['active stage', d=>{d.active=9;},                                      'dpi',     /active stage 9/],
+    ['all-zero table',d=>{for(let i=8;i<24;i++)d.dpi[i]=0;},                'dpi',     /every stage reports X as zero/],
+    ['profile',      d=>{d.profile=9;},                                     'profile', /active profile 9/],
+  ]){
+    const d=new Device();mutate(d);
+    const s=session(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+    try{
+      const state=await s.connect();
+      assert.equal(severed,0,`${label}: the device must survive`);
+      assert.equal(state.writeMode,'read-only',label);
+      assert.equal(state.dpi,undefined,`${label}: nothing positioned by the unread value is published`);
+      assert.equal(state.activeDpiStage,undefined,label);
+      assert.equal(state.telemetry.dpiStages,undefined,`${label}: the table is withheld whole`);
+      const issue=(state.featureIssues??[]).find(row=>row.feature===feature);
+      assert.ok(issue,`${label}: the field is named`);assert.equal(issue.kind,'limitation');assert.match(issue.message,pattern);
+      // Identity and firmware are independent of the unread value.
+      assert.match(state.telemetry.firmware,/^0x/);
+      const before=d.writes.length;
+      // setDpiValue has its own scope guard that fires first; what matters is that no write
+      // is sent. setPollingRate goes straight to the mutate funnel, so it reports the real
+      // reason — the field that could not be read.
+      await assert.rejects(s.setDpi(800,{confirm:true}),/read-only|write scope/,label);
+      await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only/,label);
+      assert.equal(d.writes.length,before,`${label}: a read-only device receives no write`);
+      assert.equal(severed,0,`${label}: refusing a write must not disconnect`);
+    }finally{await s.disconnect();}
+  }
+});
+test('Valkyrie length and command echo stay fatal',async()=>{
+  for(const mutate of [d=>{d.dpi[0]=0x91;}, d=>{d.dpi=d.dpi.slice(0,63);}]){
+    const d=new Device();mutate(d);const s=session(d);
+    await assert.rejects(s.connect());await s.disconnect();
+  }
+});
