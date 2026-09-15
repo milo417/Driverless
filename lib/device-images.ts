@@ -10,15 +10,15 @@ const image=(model:string,src:string,sourceUrl:string,aliases:readonly string[]=
 
 /** Existing checked-in product photos remain preferred for their exact models. */
 export const DEVICE_IMAGE_CATALOG:readonly CatalogImage[]=Object.freeze([
-  image('Logitech G PRO X SUPERLIGHT 2 SE','/images/devices/logitech-pro-x-superlight-2-se-white.png','https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-se.910-006628',['Logitech PRO X SUPERLIGHT 2 SE','PRO X SUPERLIGHT 2 SE']),
-  image('Razer Viper V3 Pro','/images/devices/razer-viper-v3-pro-white.png','https://www.razer.com/gaming-mice/Razer-Viper-V3-Pro/RZ01-05120200-R3G1',[],[{vendorId:0x1532,productId:0x00c0},{vendorId:0x1532,productId:0x00c1}]),
-  image('Pulsar X2 v3','/images/devices/pulsar-x2-v3.png','https://www.eloshapes.com/mouse/compare?p=pulsar-x2-v3',['Pulsar X2V3']),
-  image('Pulsar X2H','/images/devices/pulsar-x2h.png','https://www.eloshapes.com/mouse/compare?p=pulsar-x2h'),
-  image('WLMOUSE Beast X','/images/devices/wlmouse-beast-x.png','https://www.eloshapes.com/mouse/compare?p=wlmouse-beast-x',['WL Mouse Beast X'],[{vendorId:0x36a7,productId:0xa884},{vendorId:0x36a7,productId:0xa883}]),
-  image('WLMOUSE Sword X','/images/devices/wlmouse-sword-x.png','https://www.eloshapes.com/mouse/compare?p=wlmouse-sword-x',['WL Mouse Sword X'],[{vendorId:0x36a7,productId:0xa879},{vendorId:0x36a7,productId:0xa878}]),
-  image('Endgame Gear XM2w 4k','/images/devices/endgame-gear-xm2w-4k.png','https://www.eloshapes.com/mouse/compare?p=endgame-gear-xm2w-4k',['Endgame XM2w 4k']),
-  image('Endgame Gear OP1w 4k','/images/devices/endgame-gear-op1w-4k.png','https://www.eloshapes.com/mouse/compare?p=endgame-gear-op1w-4k',['Endgame OP1w 4k']),
-  image('Endgame Gear OP1 8k v2','/images/devices/endgame-op1-8k-v2-black.jpg','https://endgamegear.com/products/op1-8k-v2-wired-gaming-mouse',['Endgame OP1 8k v2'],[{vendorId:0x3367,productId:0x1978}]),
+  image('Logitech G PRO X SUPERLIGHT 2 SE','/images/devices/logitech-pro-x-superlight-2-se-white.webp','https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-se.910-006628',['Logitech PRO X SUPERLIGHT 2 SE','PRO X SUPERLIGHT 2 SE']),
+  image('Razer Viper V3 Pro','/images/devices/razer-viper-v3-pro-white.webp','https://www.razer.com/gaming-mice/Razer-Viper-V3-Pro/RZ01-05120200-R3G1',[],[{vendorId:0x1532,productId:0x00c0},{vendorId:0x1532,productId:0x00c1}]),
+  image('Pulsar X2 v3','/images/devices/pulsar-x2-v3.webp','https://www.eloshapes.com/mouse/compare?p=pulsar-x2-v3',['Pulsar X2V3']),
+  image('Pulsar X2H','/images/devices/pulsar-x2h.webp','https://www.eloshapes.com/mouse/compare?p=pulsar-x2h'),
+  image('WLMOUSE Beast X','/images/devices/wlmouse-beast-x.webp','https://www.eloshapes.com/mouse/compare?p=wlmouse-beast-x',['WL Mouse Beast X'],[{vendorId:0x36a7,productId:0xa884},{vendorId:0x36a7,productId:0xa883}]),
+  image('WLMOUSE Sword X','/images/devices/wlmouse-sword-x.webp','https://www.eloshapes.com/mouse/compare?p=wlmouse-sword-x',['WL Mouse Sword X'],[{vendorId:0x36a7,productId:0xa879},{vendorId:0x36a7,productId:0xa878}]),
+  image('Endgame Gear XM2w 4k','/images/devices/endgame-gear-xm2w-4k.webp','https://www.eloshapes.com/mouse/compare?p=endgame-gear-xm2w-4k',['Endgame XM2w 4k']),
+  image('Endgame Gear OP1w 4k','/images/devices/endgame-gear-op1w-4k.webp','https://www.eloshapes.com/mouse/compare?p=endgame-gear-op1w-4k',['Endgame OP1w 4k']),
+  image('Endgame Gear OP1 8k v2','/images/devices/endgame-op1-8k-v2-black.webp','https://endgamegear.com/products/op1-8k-v2-wired-gaming-mouse',['Endgame OP1 8k v2'],[{vendorId:0x3367,productId:0x1978}]),
 ]);
 
 function normalizeName(value:string){return value.normalize('NFKC').toLocaleLowerCase('en-US').replace(/\+/g,' plus ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}

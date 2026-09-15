@@ -6,7 +6,7 @@ import {useI18n} from '@/lib/i18n';
 import './mouse-showcase.css';
 
 const mice = [
-  {name: 'Pulsar X2 v3', src: '/images/devices/pulsar-x2-v3.png'},
+  {name: 'Pulsar X2 v3', src: '/images/devices/pulsar-x2-v3.webp'},
   {name: 'CRDRAKO KO-ONE', src: '/mice/eloshapes/crdrako-ko-one.webp'},
   {name: 'Razer Viper V3 Pro', src: '/mice/eloshapes/razer-viper-v3-pro.webp'},
   {name: 'Logitech G PRO X SUPERLIGHT', src: '/mice/eloshapes/logitech-g-pro-x-superlight.webp'},

@@ -22,7 +22,7 @@ test('every mapped EloShapes image is local and carries provenance',async()=>{
 
 test('resolver preserves existing photos and resolves exact supported models locally',()=>{
   assert.equal(DEVICE_IMAGE_CATALOG.length,9);
-  assert.equal(resolveDeviceImage('Razer Viper V3 Pro')?.src,'/images/devices/razer-viper-v3-pro-white.png');
+  assert.equal(resolveDeviceImage('Razer Viper V3 Pro')?.src,'/images/devices/razer-viper-v3-pro-white.webp');
   assert.equal(resolveDeviceImage('Keychron M6')?.src,'/mice/eloshapes/keychron-m6.webp');
   assert.match(resolveDeviceImage('Razer Viper Mini')?.src??'',/^\/mice\/eloshapes\//);
   assert.equal(resolveDeviceImage('Razer Viper Mini unknown edition'),null);
