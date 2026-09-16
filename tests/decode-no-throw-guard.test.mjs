@@ -387,6 +387,8 @@ const TOLERANT_READERS = [
   reader('gwolves-htm-codec', 'readHtmActiveProfile'),
   reader('rapoo-codec', 'readRapooSettings'),
   reader('ninjutso-codec', 'readNinjutsoV2Configuration'),
+  reader('asus-codec', 'readAsusProfile'),
+  reader('asus-codec', 'readAsusSettings'),
 ];
 // A misspelled entry matches no throw, so every assertion below passes vacuously and the
 // reader it was meant to cover is unguarded. Names are checked against the source first.
