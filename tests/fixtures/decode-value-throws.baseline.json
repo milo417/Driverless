@@ -40,7 +40,7 @@
     "lib/protocols/roccat-codec.ts": 8,
     "lib/protocols/scyrox-button-codec.ts": 1,
     "lib/protocols/scyrox-codec.ts": 1,
-    "lib/protocols/steelseries-aerox-codec.ts": 6,
+    "lib/protocols/steelseries-aerox-codec.ts": 7,
     "lib/protocols/steelseries-codec.ts": 5,
     "lib/protocols/valkyrie-codec.ts": 7,
     "lib/protocols/zaunkoenig-codec.ts": 9
@@ -69,11 +69,11 @@
   ],
   "counts": {
     "caught": 4,
-    "deviceReply": 283,
+    "deviceReply": 284,
     "encoderViaDecoder": 74,
     "files": 41,
     "requestShape": 35,
-    "value": 392
+    "value": 393
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
@@ -1918,6 +1918,11 @@
       "file": "lib/protocols/steelseries-aerox-codec.ts",
       "function": "decodeAeroxTable",
       "message": "Invalid Aerox DPI count or active stage."
+    },
+    {
+      "file": "lib/protocols/steelseries-aerox-codec.ts",
+      "function": "decodeAeroxTable",
+      "message": "Unknown SteelSeries DPI code."
     },
     {
       "file": "lib/protocols/steelseries-aerox-codec.ts",
