@@ -181,6 +181,7 @@ test('Razer: an out-of-range stage nulls that stage only; table framing and the 
   assert.throws(() => razer.decodeRazerDpiStages(razerTable()), /Invalid Razer DPI stage entry\./);
   assert.throws(() => razer.readRazerDpiStages(razerTable().slice(0, 79)), /length/);
   assert.throws(() => razer.readRazerDpiStages(razerTable({stageNumber:2})), /echo mismatch/);
+  for (const active of [0, 2]) { const table = razerTable(); table[1] = active; assert.throws(() => razer.readRazerDpiStages(table), /Invalid Razer active DPI stage\./); }
 
   const polling = razer.readRazerPolling(Uint8Array.of(1, 0x20));
   assert.equal(polling.rate, null, 'the vendor 100 Hz / 8000 Hz substitution is not copied');
@@ -361,7 +362,8 @@ const TOLERANT_READERS = [
   reader('compx-codec', 'readCompxBattery'),
   // STAGE-EXTRA-WORD: the trailing-padding check is the one value condition the razer audit
   // kept, which is why `padding` is deliberately absent from IDENTITY_MESSAGE.
-  reader('razer-codec', 'readRazerDpiStages', ['Unexpected Razer DPI table padding.']),
+  // The active-stage bound is a value the razer audit never graded; it stays fatal, worded as a value.
+  reader('razer-codec', 'readRazerDpiStages', ['Unexpected Razer DPI table padding.', 'Invalid Razer active DPI stage.']),
   reader('razer-codec', 'readRazerPolling'),
   reader('razer-codec', 'readRazerCharging'),
   reader('pulsar-cmouse-codec', 'readPulsarCDpi'),

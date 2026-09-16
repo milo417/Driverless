@@ -238,6 +238,7 @@ export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV
   if (field === 'polling-rate') throw new Error('Unknown Ninjutso polling rate code.');
   if (field === 'battery') throw new Error('Ninjutso battery byte is outside the percentage range.');
   if (field === 'charging') throw new Error('Unknown Ninjutso charging byte.');
+  field satisfies undefined; // every branch above is required: deleting one stops compiling here
   return reading;
 }
 

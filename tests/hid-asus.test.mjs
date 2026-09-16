@@ -318,3 +318,24 @@ test('an unreadable ASUS value costs the field and the writes, not the device',a
     }finally{await s.disconnect();}
   }
 });
+
+// Review finding: a bank byte this build cannot read must not be published as a bank.
+// settingsTarget scopes drafts and activeProfile is rendered as "Profile N"; both would
+// name a fourth bank on a three-bank device.
+test('an unreadable ASUS profile bank is not published as one',async()=>{
+  const d=new Device(ASUS_WIRED_CANDIDATES[0]);d.profile=3;
+  const s=session(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+  try{
+    const state=await s.connect();
+    assert.equal(severed,0);
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.settingsTarget,`asus:${d.productId}:unknown`,'drafts are not scoped under a bank that does not exist');
+    assert.equal(state.telemetry.activeProfile,undefined,'no bank is rendered');
+    assert.ok(state.telemetry.dpiStages,'the table itself is readable and stays');
+    const issue=(state.featureIssues??[]).find(row=>row.feature==='profile');
+    assert.ok(issue);assert.match(issue.message,/no bank is assumed/);
+    const before=d.writes.length;
+    await assert.rejects(s.setDpi(1600,consent),/read-only/);
+    assert.equal(d.writes.length,before);
+  }finally{await s.disconnect();}
+});

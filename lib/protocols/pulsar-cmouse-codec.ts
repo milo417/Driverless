@@ -105,11 +105,19 @@ export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
 /** Which of the three value conditions rejected an axis. Never a framing condition. */
 export type PulsarCAxisIssueCode = 'range' | 'gap' | 'step';
 /**
- * The strict message for each of the three codes, written as one literal per branch in the
- * two functions below rather than a table indexed by the code. scripts/decode-throw-scan.mjs
- * can only record a computed message's source text, so `AXIS_MESSAGES[code]` froze all three
- * as one opaque baseline entry and a fourth code would have moved nothing.
+ * The strict rejection for each of the three codes, one literal per branch rather than a
+ * table indexed by the code: scripts/decode-throw-scan.mjs can only record a computed
+ * message's source text, so a lookup froze all three as one opaque baseline entry and a
+ * fourth code would have moved nothing. Both strict entries call this, so the scan keys each
+ * literal by its call site. `satisfies` closes the chain: widening PulsarCAxisIssueCode
+ * without a branch here stops compiling.
  */
+function rejectPulsarCAxis(code:PulsarCAxisIssueCode):never {
+  if(code==='range')throw new Error('Unsupported Pulsar DPI.');
+  if(code==='gap')throw new Error('Unsupported Pulsar DPI range.');
+  code satisfies 'step';
+  throw new Error('Unsupported Pulsar DPI step.');
+}
 /**
  * The three value conditions this build applies to one axis, returned rather than thrown.
  *
@@ -143,11 +151,8 @@ function readAxis(value:number,identity:PulsarCIdentity):{raw:number;mode:number
 }
 function axis(value:number,identity:PulsarCIdentity):{raw:number;mode:number} {
   const reading=readAxis(value,identity);
-  const code:PulsarCAxisIssueCode|undefined=reading.issue?.code;
-  if(code==='range')throw new Error('Unsupported Pulsar DPI.');
-  if(code==='gap')throw new Error('Unsupported Pulsar DPI range.');
-  if(code==='step')throw new Error('Unsupported Pulsar DPI step.');
-  return {raw:reading.raw as number,mode:reading.mode as number};
+  if(reading.issue)rejectPulsarCAxis(reading.issue.code);
+  return {raw:reading.raw,mode:reading.mode};
 }
 export function encodePulsarCDpi(x:number,y:number,identity:PulsarCIdentity):Uint8Array {
   const a=axis(x,identity),b=axis(y,identity),extended=identity.sensor==='3955';
@@ -192,10 +197,7 @@ export function readPulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):Pulsar
 }
 export function decodePulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):{x:number;y:number} {
   const reading=readPulsarCDpi(bytes,identity);
-  const code:PulsarCAxisIssueCode|undefined=reading.issues[0]?.code;
-  if(code==='range')throw new Error('Unsupported Pulsar DPI.');
-  if(code==='gap')throw new Error('Unsupported Pulsar DPI range.');
-  if(code==='step')throw new Error('Unsupported Pulsar DPI step.');
+  if(reading.issues.length)rejectPulsarCAxis(reading.issues[0].code);
   return {x:reading.x as number,y:reading.y as number};
 }
 export function encodePulsarCColor(color:{r:number;g:number;b:number}):Uint8Array {

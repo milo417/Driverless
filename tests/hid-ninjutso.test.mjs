@@ -997,9 +997,9 @@ test('a Ninjutso value this build cannot read costs the field, not the device',a
 // inspectNinjutsoV2Configuration used to rethrow `issues[0].strictMessage`, which
 // scripts/decode-throw-scan.mjs can only record as that expression's source text: every
 // value message behind it was frozen as one opaque baseline entry, so a new one would have
-// moved nothing. The two conditions the reader checks inline now carry a literal each; the
-// battery and charging messages stay a rethrow because they are the strict helper's own,
-// already frozen at that helper's call site. This pins all four to what the read recorded.
+// moved nothing. All four fields now carry a literal; battery and charging repeat what the
+// strict helpers batteryPercent/charging throw. This pins all four to what the read recorded,
+// so the copies cannot drift apart.
 test('the strict Ninjutso configuration entry throws exactly what the tolerant read recorded',()=>{
   const faults=[['dpi-stages',raw=>{raw[20]=0;}],['polling-rate',raw=>{raw[33]=4;}],
     ['battery',raw=>{raw[16]=101;}],['charging',raw=>{raw[17]=9;}]];

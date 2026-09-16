@@ -74,6 +74,7 @@ export function decodeGloriousEternalResearchBlock(block:Uint8Array) {
   if (field === 'stage-metadata') throw new Error('Invalid Eternal stage metadata.');
   if (field === 'polling-code') throw new Error('Unsupported Eternal polling code.');
   if (field === 'dpi') throw new Error('Unsupported Eternal DPI.');
+  field satisfies undefined; // every branch above is required: deleting one stops compiling here
   return {...reading, pollingHz:reading.pollingHz!};
 }
 

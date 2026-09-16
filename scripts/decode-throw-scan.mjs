@@ -11,6 +11,8 @@ import { stableJson } from './research-core.mjs';
 // too, so the baseline shrinks only through a deliberate regeneration that the PR
 // diff shows. Identity and framing throws (echo, length, checksum, unknown device)
 // are the correct behaviour and stay free to change.
+// Throws inside a try whose catch only records an issue are frozen in a separate `caught`
+// list (see buildBaseline): gwolves-codec's strict decoder rethrows exactly those messages.
 export const SCAN_VERSION = 'decode-throw-scan-v1';
 export const REGISTRY_PATH = 'lib/protocols/registry.ts';
 export const BASELINE_PATH = 'tests/fixtures/decode-value-throws.baseline.json';

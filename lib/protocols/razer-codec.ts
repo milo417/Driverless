@@ -109,7 +109,14 @@ export interface RazerDpiStagesReading {stages:(RazerDpiStage|null)[]; activeSta
  * The three value conditions degrade, each per its own finding.
  */
 export function readRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):RazerDpiStagesReading {
-  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5 || payload[1] < 1 || payload[1] > payload[2]) throw new Error('Malformed Razer DPI stage table: length, report id or declared stage count.');
+  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5) throw new Error('Malformed Razer DPI stage table: length, report id or declared stage count.');
+  // The count stays in the framing check on purpose: it sizes the stage loop and fixes where
+  // the padding window at the end of this function begins, so a wrong count moves a later
+  // byte boundary (the CompX C80 shape). The active stage is different: it is only ever
+  // returned, never used as an offset, so it is a value.
+  // It is kept fatal because the razer audit never graded it, and worded as a value so the
+  // baseline keeps it in sight until that audit is done.
+  if (payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer active DPI stage.');
   const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
   const issues:string[] = [];
   const stages = Array.from({length:payload[2]}, (_, index):RazerDpiStage|null => {

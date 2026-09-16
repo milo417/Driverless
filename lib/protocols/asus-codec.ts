@@ -92,7 +92,8 @@ export function readAsusSettings(raw:Uint8Array,candidate:AsusCandidate):AsusSet
   const issues:AsusReadIssue[]=[];
   const unreadable=stages.filter(value=>!validAsusDpi(value,candidate));
   if(unreadable.length)issues.push({field:'dpi',offset:4,raw:Array.from(raw.subarray(4,4+candidate.dpiCount*2)),
-    reason:`stage values ${unreadable.join(', ')} are not whole 100-DPI steps within this model's 100-${candidate.dpiMax} range; the raw record is preserved and the table is withheld whole`});
+    // (u16+1)*100 is always a whole step >= 100, so the ceiling is the only condition this can reject on.
+    reason:`stage values ${unreadable.join(', ')} are above the ${candidate.dpiMax} DPI ceiling this build reads for the model; the raw record is preserved and the table is withheld whole`});
   if(rateIndex>=ASUS_POLLING_RATES.length)issues.push({field:'polling-rate',offset:4+candidate.dpiCount*2,raw:Array.from(raw.subarray(4+candidate.dpiCount*2,6+candidate.dpiCount*2)),
     reason:`polling code ${rateIndex} is not one of the four this build reads; the raw code is preserved and no rate is assumed`});
   const snapping=view.getUint16(8+candidate.dpiCount*2,true);

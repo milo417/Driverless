@@ -35,7 +35,7 @@
     "lib/protocols/pwnage-dpi-codec.ts": 19,
     "lib/protocols/pwnage-power-codec.ts": 4,
     "lib/protocols/rapoo-codec.ts": 18,
-    "lib/protocols/razer-codec.ts": 19,
+    "lib/protocols/razer-codec.ts": 20,
     "lib/protocols/razer-current-dpi.ts": 3,
     "lib/protocols/roccat-codec.ts": 8,
     "lib/protocols/scyrox-button-codec.ts": 1,
@@ -69,11 +69,11 @@
   ],
   "counts": {
     "caught": 4,
-    "deviceReply": 284,
+    "deviceReply": 285,
     "encoderViaDecoder": 74,
     "files": 41,
     "requestShape": 35,
-    "value": 393
+    "value": 394
   },
   "registry": "lib/protocols/registry.ts",
   "scanVersion": "decode-throw-scan-v1",
@@ -1421,32 +1421,32 @@
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "axis → rejectPulsarCAxis(reading.issue.code)",
       "message": "Unsupported Pulsar DPI range."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "axis → rejectPulsarCAxis(reading.issue.code)",
       "message": "Unsupported Pulsar DPI step."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis",
+      "function": "axis → rejectPulsarCAxis(reading.issue.code)",
       "message": "Unsupported Pulsar DPI."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi",
+      "function": "decodePulsarCDpi → rejectPulsarCAxis(reading.issues[0].code)",
       "message": "Unsupported Pulsar DPI range."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi",
+      "function": "decodePulsarCDpi → rejectPulsarCAxis(reading.issues[0].code)",
       "message": "Unsupported Pulsar DPI step."
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "decodePulsarCDpi",
+      "function": "decodePulsarCDpi → rejectPulsarCAxis(reading.issues[0].code)",
       "message": "Unsupported Pulsar DPI."
     },
     {
@@ -1833,6 +1833,11 @@
       "file": "lib/protocols/razer-codec.ts",
       "function": "razerChecksum",
       "message": "Razer reports must contain 90 bytes."
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "readRazerDpiStages",
+      "message": "Invalid Razer active DPI stage."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
