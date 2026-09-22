@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { createRequire } from 'node:module';
-import { cp, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
-import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { basename, join, relative, resolve, sep } from 'node:path';
+import { copyDependencyClosure } from './lib/runtime-dependency-closure.mjs';
 
 const projectRoot = resolve(import.meta.dirname, '..');
 const stamp = new Date().toISOString().replace(/[-:.]/g, '');
@@ -19,7 +19,7 @@ await cp(resolve(projectRoot, 'dist-website'), join(releaseRoot, 'dist-website')
 });
 
 const externals = JSON.parse(await readFile(resolve(projectRoot, 'dist-website/server/vinext-externals.json'), 'utf8'));
-await copyDependencyClosure(externals, releaseRoot);
+await copyDependencyClosure(externals, releaseRoot, projectRoot);
 await writeFile(join(releaseRoot, 'package.json'), `${JSON.stringify({
   name: 'mouselab-website-runtime',
   version: '0.1.0',
@@ -53,45 +53,4 @@ function runtimeFileFilter(root) {
     const name = basename(source);
     return !name.endsWith('.map') && !name.endsWith('.dot');
   };
-}
-
-async function copyDependencyClosure(initialPackages, destinationRoot) {
-  const queue = [...new Set(initialPackages)];
-  const copied = new Set();
-  const rootRequire = createRequire(resolve(projectRoot, 'package.json'));
-  while (queue.length) {
-    const packageName = queue.shift();
-    if (copied.has(packageName)) continue;
-    const packageJsonPath = await findPackageJson(packageName, rootRequire);
-    const packageDirectory = dirname(await realpath(packageJsonPath));
-    const manifest = JSON.parse(await readFile(packageJsonPath, 'utf8'));
-    const target = join(destinationRoot, 'node_modules', packageName);
-    await mkdir(dirname(target), { recursive: true });
-    await cp(packageDirectory, target, {
-      recursive: true,
-      dereference: true,
-      filter: (source) => !basename(source).endsWith('.map') && !basename(source).endsWith('.md'),
-    });
-    copied.add(packageName);
-    for (const dependency of Object.keys(manifest.dependencies ?? {})) {
-      if (!copied.has(dependency)) queue.push(dependency);
-    }
-  }
-}
-
-async function findPackageJson(packageName, resolver) {
-  try { return resolver.resolve(`${packageName}/package.json`); }
-  catch {
-    let cursor = dirname(resolver.resolve(packageName));
-    for (;;) {
-      const candidate = join(cursor, 'package.json');
-      try {
-        const manifest = JSON.parse(await readFile(candidate, 'utf8'));
-        if (manifest.name === packageName) return candidate;
-      } catch {}
-      const parent = dirname(cursor);
-      if (parent === cursor) throw new Error(`Cannot resolve package metadata for ${packageName}.`);
-      cursor = parent;
-    }
-  }
 }

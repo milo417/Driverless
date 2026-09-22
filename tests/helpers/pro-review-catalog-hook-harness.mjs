@@ -80,4 +80,3 @@ export async function mount(path, exportName, props, mocks = {}) {
     unmount() { mounted = false; for (const slot of slots) slot?.cleanup?.(); },
   };
 }
-

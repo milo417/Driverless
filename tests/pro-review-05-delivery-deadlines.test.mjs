@@ -6,6 +6,7 @@ import test from 'node:test';
 import {FILE_TIMEOUT_MS, runTests, testTimeoutMs} from '../scripts/verify.mjs';
 
 const slow = 'tests/hid-koone.test.mjs';
+const additionalSlow = ['tests/hid-razer.test.mjs', 'tests/hid-gwolves-new.test.mjs', 'tests/hid-compx.test.mjs'];
 const env = {...process.env, DATABASE_URL: '', TEST_DATABASE_URL: '', NODE_OPTIONS: '', NODE_TEST_CONTEXT: 'child-v8'};
 const pass = "import test from 'node:test';test('tiny fixture',()=>{});\n";
 
@@ -28,25 +29,32 @@ async function summary(result) {
 test('delivery deadlines: exact slow-file selection and explicit override precedence', () => {
   assert.equal(FILE_TIMEOUT_MS, 300_000);
   assert.equal(testTimeoutMs(slow), 900_000);
+  for (const file of additionalSlow) {
+    assert.equal(testTimeoutMs(file), 900_000);
+    for (const near of [file.replace('.test.', '-extra.test.'), file.replace('tests/', 'server/'), file.slice(6)]) assert.equal(testTimeoutMs(near), 300_000);
+  }
   for (const file of ['tests/ordinary.test.mjs', 'tests/hid-other.test.mjs', 'tests/hid-koone-extra.test.mjs', 'server/hid-koone.test.mjs', 'hid-koone.test.mjs', 'toString']) {
     assert.equal(testTimeoutMs(file), 300_000, file);
   }
   for (const value of [1, 1000, 300_000, 1_200_000]) {
     assert.equal(testTimeoutMs(slow, value), value);
+    for (const file of additionalSlow) assert.equal(testTimeoutMs(file, value), value);
     assert.equal(testTimeoutMs('tests/ordinary.test.mjs', value), value);
   }
   for (const invalid of [0, -1, 1.5, NaN, Infinity, 2_147_483_648, null, '900000']) {
     assert.throws(() => testTimeoutMs(slow, invalid), /deadline/);
+    for (const file of additionalSlow) assert.throws(() => testTimeoutMs(file, invalid), /deadline/);
   }
 });
 
 test('delivery deadlines: small fixtures record default and dedicated budgets per file', {timeout: 15_000}, async t => {
   // This path contains a tiny temporary fixture, never the protocol suite.
-  const options = await fixtures(t, {[slow]: pass, 'tests/ordinary.test.mjs': pass});
-  const result = await runTests([slow, 'tests/ordinary.test.mjs'], options);
+  const files = [slow, ...additionalSlow, 'tests/ordinary.test.mjs'];
+  const options = await fixtures(t, Object.fromEntries(files.map(file => [file, pass])));
+  const result = await runTests(files, options);
   assert.equal(result.exitCode, 0);
-  assert.deepEqual(result.rows.map(row => row.status), ['passed', 'passed']);
-  assert.deepEqual(result.rows.map(row => row.timeoutMs), [900_000, 300_000]);
+  assert.deepEqual(result.rows.map(row => row.status), ['passed', 'passed', 'passed', 'passed', 'passed']);
+  assert.deepEqual(result.rows.map(row => row.timeoutMs), [900_000, 900_000, 900_000, 900_000, 300_000]);
   assert.ok(result.rows.every(row => row.tests === 1 && row.childExitCode === 0));
   const saved = await summary(result);
   assert.equal(saved.timeoutMs, null);

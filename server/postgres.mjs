@@ -25,6 +25,28 @@ export function postgresStatement(sql, values = [], previousChanges = 0) {
 
 const resultMeta = result => ({ success: true, meta: { changes: result.rowCount ?? 0 } });
 
+function acquiredClient(client) {
+  let connectionError;
+  const onError = error => { connectionError ??= error; };
+  client.on?.('error', onError);
+  const check = () => { if (connectionError) throw connectionError; };
+  return {
+    get error() { return connectionError; },
+    check,
+    async query(...args) {
+      check();
+      const result = await client.query(...args);
+      check();
+      return result;
+    },
+    release(error) {
+      // pg-pool restores its idle listener synchronously during release.
+      try { client.release(error ?? connectionError); }
+      finally { client.removeListener?.('error', onError); }
+    },
+  };
+}
+
 export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
   if (!connectionString) throw new Error('DATABASE_URL is required for PostgreSQL.');
   if (schema && !/^[a-z][a-z0-9_]{0,62}$/.test(schema)) throw new Error('Invalid PostgreSQL schema.');
@@ -44,24 +66,25 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
   let client;
   try { client = await pool.connect(); }
   catch (error) { await pool.end().catch(() => {}); throw error; }
+  const acquired = acquiredClient(client);
   let migrationError, releaseError;
   try {
-    await client.query('BEGIN');
-    await client.query("SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))");
-    if (schema) await client.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
-    await client.query('CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)');
+    await acquired.query('BEGIN');
+    await acquired.query("SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))");
+    if (schema) await acquired.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
+    await acquired.query('CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)');
     const directory = new URL('./migrations/postgres/', import.meta.url);
     for (const name of (await readdir(directory)).filter(name => name.endsWith('.sql')).sort()) {
-      if ((await client.query('SELECT name FROM _mouselab_migrations WHERE name=$1', [name])).rowCount) continue;
-      await client.query(await readFile(new URL(name, directory), 'utf8'));
-      await client.query('INSERT INTO _mouselab_migrations (name,applied_at) VALUES ($1,$2)', [name, new Date().toISOString()]);
+      if ((await acquired.query('SELECT name FROM _mouselab_migrations WHERE name=$1', [name])).rowCount) continue;
+      await acquired.query(await readFile(new URL(name, directory), 'utf8'));
+      await acquired.query('INSERT INTO _mouselab_migrations (name,applied_at) VALUES ($1,$2)', [name, new Date().toISOString()]);
     }
-    await client.query('COMMIT');
+    await acquired.query('COMMIT');
   } catch (error) {
     migrationError = error;
     try { await client.query('ROLLBACK'); }
     catch (rollbackError) { releaseError = rollbackError; }
-  } finally { client.release(releaseError); }
+  } finally { acquired.release(releaseError); }
   if (migrationError) { await pool.end().catch(() => {}); throw migrationError; }
 
   const prepare = (sql, values = []) => ({
@@ -81,12 +104,17 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
       // concurrent reports cannot leave reports_count behind the actual count.
       for (let attempt = 0; attempt < 4; attempt++) {
         const transaction = await pool.connect();
+        const acquired = acquiredClient(transaction);
         let releaseError;
         try {
-          await transaction.query('BEGIN ISOLATION LEVEL SERIALIZABLE');
+          await acquired.query('BEGIN ISOLATION LEVEL SERIALIZABLE');
           const results = [];
-          for (const statement of statements) results.push(await statement.execute(transaction, results.at(-1)?.meta.changes ?? 0));
-          await transaction.query('COMMIT');
+          for (const statement of statements) {
+            acquired.check();
+            results.push(await statement.execute(transaction, results.at(-1)?.meta.changes ?? 0));
+            acquired.check();
+          }
+          await acquired.query('COMMIT');
           return results;
         } catch (error) {
           try { await transaction.query('ROLLBACK'); }
@@ -95,8 +123,8 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
             releaseError = rollbackError;
             throw error;
           }
-          if (!['40001', '40P01'].includes(error.code) || attempt === 3) throw error;
-        } finally { transaction.release(releaseError); }
+          if (acquired.error || !['40001', '40P01'].includes(error.code) || attempt === 3) throw error;
+        } finally { acquired.release(releaseError); }
       }
     },
     async close() { await pool.end(); },

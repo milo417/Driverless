@@ -135,7 +135,7 @@ npm run driver:inspect -- /absolute/path/to/vendor-driver.exe
 npm run verify
 ```
 
-本地与 CI 使用同一个 `scripts/verify.mjs`。派生快照检查先于构建；测试按文件独立运行，同时最多 2 个文件，每个文件包含加载和清理在内最多 300 秒，超时按失败记录并终止进程组。CI 固定分为 4 片，最多 2 个 job 同时运行，仍保留每片 25 分钟上限和必须全部成功的汇总检查。没有删除测试、把未完成当通过或自动重写证据。文件级 TAP、耗时和 `queued/running/failed/timed-out` 等状态保存在 `outputs/verify-tests/`；未开始的文件不算已验证。`node scripts/verify.mjs --list-tests` 可核对清单，`--tests-only tests/driver-coverage.test.mjs` 只做定向验证，不代表全量通过。
+本地与 CI 使用同一个 `scripts/verify.mjs`。派生快照检查先于构建；测试按文件独立运行，同时最多 2 个文件，每个文件包含加载和清理在内默认最多 300 秒。仅 `tests/hid-koone.test.mjs`、`tests/hid-razer.test.mjs`、`tests/hid-gwolves-new.test.mjs`、`tests/hid-compx.test.mjs` 使用 900 秒专属期限，显式 `timeoutMs` 优先；超时按失败记录并终止进程组。CI 固定分为 4 片，最多 2 个 job 同时运行，仍保留每片 25 分钟上限和必须全部成功的汇总检查。没有删除测试、把未完成当通过或自动重写证据。文件级 TAP、耗时、实际 `timeoutMs` 和 `queued/running/failed/timed-out` 等状态保存在 `outputs/verify-tests/`；未开始的文件不算已验证。`node scripts/verify.mjs --list-tests` 可核对清单，`--tests-only tests/driver-coverage.test.mjs` 只做定向验证，不代表全量通过。
 
 `driver-coverage` 记录适配器元数据及其传递源码依赖的 SHA256。协议源码即使只改解码而不改支持计数，也会使已提交 ledger 失效。所有共享源文件修改汇总后运行 `npm run driver:coverage`，审阅并一起提交 `research/generated/driver-coverage.json` 与 `research/generated/DRIVER-COVERAGE.md`，再运行 `npm run driver:coverage:check` 和 `npm run test:drivers`。CI 只检查，不替作者生成；多人审查时只在汇总结束后最终生成。引用的浏览器/厂商原始资料缺失时仍应报告失败并恢复可核验资料，不能用合成数据替代独立证据。
 
