@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
-import React from 'react';
+import {mount} from './helpers/pro-review-catalog-hook-harness.mjs';
 import {LOCAL_ADAPTERS} from '../scripts/driver-coverage.mjs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createServer} from 'vite';
@@ -12,9 +12,11 @@ after(() => vite.close());
 const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions, COMPX_DEVICES} = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
 const {MOUSE_DRIVERS, resolveMouseDriver, createMouseSession, matchRuntimeAdapter} = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {matchRuntimeAdapter:matchPublicAdapter} = await vite.ssrLoadModule('/lib/hid.ts');
-const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = await vite.ssrLoadModule('/lib/catalog-view.ts');
-const {getCatalogFeatureCoverage} = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
-const {CompatibilityCatalog,catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const catalogView = await vite.ssrLoadModule('/lib/catalog-view.ts');
+const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
+const supportView = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
+const {getCatalogFeatureCoverage} = supportView;
+const {catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
@@ -210,9 +212,21 @@ test('multiple USB IDs preserve partial coverage and deduplicate identities', ()
   const item = record(0x37b0,9);item.identifiers.push({vendorId:0x37b0,productId:0xffff},{vendorId:0x37b0,productId:9});
   const result = catalogSupport(item);assert.equal(result.partial,true);assert.equal(result.matches.length,1);assert.equal(result.matches[0].productId,9);
 });
-test('catalog rows show scoped feature coverage and keep USB identifiers in the connection selector', () => {
+test('catalog rows show scoped feature coverage and keep USB identifiers in the connection selector', async () => {
   const devices = [record(0x361d,0x0100,{id:'ulx',model:'ULX',identityKind:'receiver-or-accessory',identifiers:[{vendorId:0x361d,productId:0x0100},{vendorId:0x361d,productId:0x0101}]}),record(0x046d,0xc084,{id:'g102',model:'G102'}),record(0x258a,0x0027,{id:'readonly',model:'Read only fixture'}),record(0x33e4,0x5618,{id:'supported',model:'Supported fixture'}),record(0x1532,0xffff,{id:'unknown',model:'Unadapted'})];
-  const html = renderToStaticMarkup(React.createElement(CompatibilityCatalog,{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length,mouseLabValidated:0},pagination:{offset:0,limit:40,total:devices.length,hasMore:false},hardwareControlAvailable:false}}));
+  const h = await mount('components/compatibility-catalog.tsx','CompatibilityCatalog',{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length,mouseLabValidated:0},pagination:{offset:0,limit:40,total:devices.length,hasMore:false},hardwareControlAvailable:false}}, {
+    '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
+    '@/lib/hid': {api(){throw new Error('No network expected');}},
+    '@/lib/protocols/adapter-metadata': {adapterFunctions},
+    '@/lib/catalog-view': catalogView,
+    '@/lib/catalog-support-view': supportView,
+    'lucide-react': await import('lucide-react'),
+  });
+  try {
+  const collapsedHtml = renderToStaticMarkup(h.flush());
+  assert.doesNotMatch(collapsedHtml,/<tr class="compatibility-record"/);
+  h.find(node=>node.type==='details'&&node.key==='fixture').props.onToggle({currentTarget:{open:true}});
+  const html = renderToStaticMarkup(h.flush());
   const rows = [...html.matchAll(/<tr class="compatibility-record"[^>]*>([\s\S]*?)<\/tr>/g)].map(match=>match[1]);
   const ulx=rows.find(row=>row.includes('<span>ULX</span>'));const g102=rows.find(row=>row.includes('<span>G102</span>'));const readonly=rows.find(row=>row.includes('<span>Read only fixture</span>'));const supported=rows.find(row=>row.includes('<span>Supported fixture</span>'));const unknown=rows.find(row=>row.includes('<span>Unadapted</span>'));
   assert.match(ulx,/data-status="supported"/);assert.equal((ulx.match(/data-coverage="conditional"/g)||[]).length,4);
@@ -231,8 +245,9 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
   assert.doesNotMatch(ulx,/class="compatibility-usb"|读取和修改 DPI、回报率/);
   assert.doesNotMatch(html,/<strong>0<\/strong><span>已验证支持<\/span>|已验证可用/);
   assert.match(html,/<details class="compatibility-brand-group"/);
-  assert.equal((html.match(/<details class="compatibility-brand-group" open/g)||[]).length,0);
+  assert.equal((collapsedHtml.match(/<details class="compatibility-brand-group" open/g)||[]).length,0);
   assert.match(html,/个型号与配件 · \d+ 个品牌/);assert.match(html,/可调节/);assert.match(html,/依型号或连接方式而异/);assert.doesNotMatch(g102,/需连接确认/);assert.doesNotMatch(html,/已有真机验证记录/);
+  } finally {h.unmount();}
 });
 
 const sourceRecords=(await Promise.all(['openmouse-catalog','vendor-catalog'].map(async name=>{const snapshot=JSON.parse(await readFile(new URL(`../data/upstream/${name}.json`,import.meta.url),'utf8'));return snapshot.records.map(item=>({...item,sourceId:snapshot.id}));}))).flat();

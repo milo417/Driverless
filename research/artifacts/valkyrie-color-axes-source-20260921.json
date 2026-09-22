@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-21",
+  "reviewRound": 3,
+  "adapterId": "valkyrie-m5-config",
+  "method": "Independent static reading of hash-pinned local vendor text; no import or execution of vendor modules.",
+  "hardwareValidated": false,
+  "vendorCodeExecuted": false,
+  "networkUsed": false,
+  "offsetConvention": "Zero-based UTF-8 byte offsets, end exclusive, in the unchanged saved files. Protocol offsets exclude report ID.",
+  "sourceManifest": "research/artifacts/valkyrie-m5-runtime-20260909.json",
+  "sources": [
+    {
+      "id": "valkyrie-app.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-app.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/index.a72343d0.js",
+      "bytes": 2802232,
+      "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+      "reading": "bounded excerpts"
+    },
+    {
+      "id": "valkyrie-0e6106a9.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-0e6106a9.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/0e6106a9.js",
+      "bytes": 14958,
+      "sha256": "ee13070b3b6e3bba3e1c45a5c04a467f277860cb03cdbe239b9b5bb22747fb88",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-835d2000.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-835d2000.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/835d2000.js",
+      "bytes": 13243,
+      "sha256": "dfa43b566625e444ed589bf6ca98948e35469c616e6d5bdb549608e55b81541a",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-1d94c81b.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-1d94c81b.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/1d94c81b.js",
+      "bytes": 462,
+      "sha256": "932ab73fcffdc688bcbe2cb5c73b5a117879157ce9f18202618e8377fb5f4892",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-54f33508.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-54f33508.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/54f33508.js",
+      "bytes": 15311,
+      "sha256": "75e727d663293b6f86d5dea0b47094e00d0dca2e3e9988dc1874cdb8619e8ca6",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-3476358e.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-3476358e.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/3476358e.js",
+      "bytes": 302,
+      "sha256": "e426a73c41b981a489ac3d998aafb1b878699760f8f1a84c6fdf17e23ce2c795",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-c6f861b0.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-c6f861b0.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/c6f861b0.js",
+      "bytes": 301,
+      "sha256": "4a8f15e3e1463ee858d5d7cd8e7c0859c39af8f64d75fdb667fcbaba31aaa414",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-e1fedabf.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-e1fedabf.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/e1fedabf.js",
+      "bytes": 308,
+      "sha256": "030c7be7eae8c596d6ff9343e74c77bc5516c36c86795152736602b036408de2",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-813096a0.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-813096a0.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/813096a0.js",
+      "bytes": 317,
+      "sha256": "43d9b48aa207c5489014c550a21b4758d0bfd369de5e997e29aae99c3cce5269",
+      "reading": "full inert text"
+    },
+    {
+      "id": "valkyrie-66507183.js",
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-66507183.js",
+      "url": "https://vkhub.valkyrie.com.cn/js/66507183.js",
+      "bytes": 11937,
+      "sha256": "4a762fb35fa15e04768428ac86acfeb9643cd7e62400a0063546958cd12124d7",
+      "reading": "full inert text"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "common-set-dpi",
+      "source": "valkyrie-54f33508.js",
+      "startByte": 8685,
+      "endByteExclusive": 9143,
+      "sha256": "d8d9e61a89ce3ec450b2f3d45155622074942f902a3f769bf18cffcfd87b2f51",
+      "excerpt": "setDPI=async(t,e,i)=>{const n=new Uint8Array(64);n[0]=this.Set_设置SENSORDPI参数,n[1]=t>7?0:t,n[2]=e;const s=i.length;n[3]=s;let r=!0;for(let a=0;a<s;a++)if(i[a].rgb!==0){r=!1;break}if(r)return;for(let a=0;a<s;a++){const l=i[a].x;n[8+a*2]=l&255,n[9+a*2]=l>>8;const u=i[a].y;n[24+a*2]=u&255,n[25+a*2]=u>>8;const f=i[a].rgb,y=M.numToRgb(f);n[40+a*3]=y.r,n[41+a*3]=y.g,n[42+a*3]=y.b}const c=await this.sendMsg(n,o.Bit7);return c&&await this.vendorSleep(),c}",
+      "claim": "SET 0x10: profile byte1, active byte2, count byte3; each axis is LE16; RGB is R/G/B; an entirely zero color table returns without sending."
+    },
+    {
+      "id": "common-get-dpi",
+      "source": "valkyrie-54f33508.js",
+      "startByte": 9144,
+      "endByteExclusive": 9464,
+      "sha256": "a03dbe340c15681f8e1efe02e43690e7e8b6c1cf60b09422b80ee5aa0253a941",
+      "excerpt": "getDPI=async(t=0)=>{const e=await this.commonMsg(new Uint8Array([this.Get_获取SENSORDPI参数,t>7?0:t]),o.Bit7);if(e===void 0)return;const i=e[2],n=8,s=[];for(let r=0;r<n;r++){const c=e[8+r*2]|e[9+r*2]<<8,a=e[24+r*2]|e[25+r*2]<<8,l=e[40+r*3]<<16|e[41+r*3]<<8|e[42+r*3];s.push({x:c,y:a,rgb:l})}return{current:i,dpis:s}}",
+      "claim": "GET 0x90 always reads eight slots, active at byte2; X at8+2i, Y at24+2i, RGB at40+3i. Byte3 is not read as a count."
+    },
+    {
+      "id": "get-command",
+      "source": "valkyrie-54f33508.js",
+      "startByte": 452,
+      "endByteExclusive": 481,
+      "sha256": "2a6d79e3af97c1d183058b74c003059c93e0f5679ff6a42ba85bf3dd548e9109",
+      "excerpt": "Get_获取SENSORDPI参数=144",
+      "claim": "Literal DPI command constant."
+    },
+    {
+      "id": "set-command",
+      "source": "valkyrie-54f33508.js",
+      "startByte": 1073,
+      "endByteExclusive": 1101,
+      "sha256": "6e36b88fd659b3028cbe46739161c7d411123efd4042035d980495355cc84d60",
+      "excerpt": "Set_设置SENSORDPI参数=16",
+      "claim": "Literal DPI command constant."
+    },
+    {
+      "id": "independent-axis-eligibility",
+      "source": "valkyrie-app.js",
+      "startByte": 1663773,
+      "endByteExclusive": 1663909,
+      "sha256": "c4ecf58ed7d8bdddc0a9631f77572cda968b70e2229462e829955c0cae324548",
+      "excerpt": "supportIndependentXyDpi=()=>{const t=w.getCurrentDevice().deviceType.sensor;return[\"PAW3395\",\"PAW3399\",\"PAW3950\",\"PAW3955\"].includes(t)}",
+      "claim": "Independent axis UI admits PAW3395/3399/3950/3955 only. PAW3311 is absent."
+    },
+    {
+      "id": "model-2914",
+      "source": "valkyrie-app.js",
+      "startByte": 579331,
+      "endByteExclusive": 579625,
+      "sha256": "bfd8dce53c435250659e271639c725c30098a22b6fef6707489b3f25d933608b",
+      "excerpt": "{id:2914,vid:14154,pid:41761,name:\"mouse_ry6608_g11_3395_8k_8k\",displayName:\"VK M5\",type:\"mouse\",sensor:\"PAW3395\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:26e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,lowLatency:809}}",
+      "claim": "Exact runtime ID, USB VID/PID, sensor, six-slot DPI declaration and model limits."
+    },
+    {
+      "id": "loader-2914",
+      "source": "valkyrie-0e6106a9.js",
+      "startByte": 1466,
+      "endByteExclusive": 1689,
+      "sha256": "614614e604dfc82d216372e62e607a037ed1b54610fee98f0b065265c74d1794",
+      "excerpt": "mouse_ry6608_g11_3395_8k_8k:()=>e(()=>import(\"./3476358e.js\"),[\"./3476358e.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Mouse_ry6608_g11_3395_8k_8k}))",
+      "claim": "Model name selects the subclass in this local source file."
+    },
+    {
+      "id": "subclass-2914",
+      "source": "valkyrie-3476358e.js",
+      "startByte": 0,
+      "endByteExclusive": 302,
+      "sha256": "e426a73c41b981a489ac3d998aafb1b878699760f8f1a84c6fdf17e23ce2c795",
+      "excerpt": "import{CommonMSCH585 as o}from\"./54f33508.js\";import\"./index.a72343d0.js\";class m extends o{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{m as Mouse_ry6608_g11_3395_8k_8k};\n",
+      "claim": "Subclass only overrides defaultMatrix; getDPI/setDPI are inherited unchanged."
+    },
+    {
+      "id": "model-3090",
+      "source": "valkyrie-app.js",
+      "startByte": 583549,
+      "endByteExclusive": 583845,
+      "sha256": "296f4b72397e46627dec7ccd16a1db5499a9f03070c42f1353d75b84f3376bba",
+      "excerpt": "{id:3090,vid:14154,pid:41752,name:\"ry6601_g11yjzc683311_1k_1k\",displayName:\"VK M5 Lite\",type:\"mouse\",sensor:\"PAW3311\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:24e3,min:50,delt:50},other:{defaultDPI:[800,1200,2e3,5e3,8e3,12e3],defaultCurrentDPI:2,lowLatency:106}}",
+      "claim": "Exact runtime ID, USB VID/PID, sensor, six-slot DPI declaration and model limits."
+    },
+    {
+      "id": "loader-3090",
+      "source": "valkyrie-0e6106a9.js",
+      "startByte": 6489,
+      "endByteExclusive": 6710,
+      "sha256": "2cb04275d5685b185c91d877cf6b20892320eacc5ee937c2a289449c321cb837",
+      "excerpt": "ry6601_g11yjzc683311_1k_1k:()=>e(()=>import(\"./c6f861b0.js\"),[\"./c6f861b0.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Ry6601_g11yjzc683311_1k_1k}))",
+      "claim": "Model name selects the subclass in this local source file."
+    },
+    {
+      "id": "subclass-3090",
+      "source": "valkyrie-c6f861b0.js",
+      "startByte": 0,
+      "endByteExclusive": 301,
+      "sha256": "4a8f15e3e1463ee858d5d7cd8e7c0859c39af8f64d75fdb667fcbaba31aaa414",
+      "excerpt": "import{CommonMSCH585 as o}from\"./54f33508.js\";import\"./index.a72343d0.js\";class e extends o{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{e as Ry6601_g11yjzc683311_1k_1k};\n",
+      "claim": "Subclass only overrides defaultMatrix; getDPI/setDPI are inherited unchanged."
+    },
+    {
+      "id": "model-3395",
+      "source": "valkyrie-app.js",
+      "startByte": 588695,
+      "endByteExclusive": 589023,
+      "sha256": "feb68cd50f09729df32a5024793d5c06ea79048b933582a40f433914bc07d7d9",
+      "excerpt": "{id:3395,vid:14154,pid:41768,name:\"mouse_ry6608_g11yjzc68_3950_8k_8k\",displayName:\"VK M5 PRO\",type:\"mouse\",sensor:\"PAW3950\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:42e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,dpiDoubleStartValue:3e4,isCountDown:!0}}",
+      "claim": "Exact runtime ID, USB VID/PID, sensor, six-slot DPI declaration and model limits."
+    },
+    {
+      "id": "loader-3395",
+      "source": "valkyrie-0e6106a9.js",
+      "startByte": 10367,
+      "endByteExclusive": 10602,
+      "sha256": "4929459681555332d2a4c22464ee06f803419758a811bd231024478c43fb29f6",
+      "excerpt": "mouse_ry6608_g11yjzc68_3950_8k_8k:()=>e(()=>import(\"./e1fedabf.js\"),[\"./e1fedabf.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Mouse_ry6608_g11yjzc68_3950_8k_8k}))",
+      "claim": "Model name selects the subclass in this local source file."
+    },
+    {
+      "id": "subclass-3395",
+      "source": "valkyrie-e1fedabf.js",
+      "startByte": 0,
+      "endByteExclusive": 308,
+      "sha256": "030c7be7eae8c596d6ff9343e74c77bc5516c36c86795152736602b036408de2",
+      "excerpt": "import{CommonMSCH585 as o}from\"./54f33508.js\";import\"./index.a72343d0.js\";class m extends o{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{m as Mouse_ry6608_g11yjzc68_3950_8k_8k};\n",
+      "claim": "Subclass only overrides defaultMatrix; getDPI/setDPI are inherited unchanged."
+    },
+    {
+      "id": "model-3572",
+      "source": "valkyrie-app.js",
+      "startByte": 589024,
+      "endByteExclusive": 589376,
+      "sha256": "c1bba9b931a39235faa06acc282dbd982ecf3750e4b5e4eedf167132343f33bb",
+      "excerpt": "{id:3572,vid:14154,pid:41768,name:\"mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k\",displayName:\"VK M5 PRO\",type:\"mouse\",sensor:\"PAW3950\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:42e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,dpiDoubleStartValue:3e4,isCountDown:!0,lowLatency:802}}",
+      "claim": "Exact runtime ID, USB VID/PID, sensor, six-slot DPI declaration and model limits."
+    },
+    {
+      "id": "loader-3572",
+      "source": "valkyrie-0e6106a9.js",
+      "startByte": 10603,
+      "endByteExclusive": 10856,
+      "sha256": "9e27f1e3ff1c319fab7a63a11e9ce2b2dae3b66cf15f3f3065c33e35e797e6e1",
+      "excerpt": "mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k:()=>e(()=>import(\"./813096a0.js\"),[\"./813096a0.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k}))",
+      "claim": "Model name selects the subclass in this local source file."
+    },
+    {
+      "id": "subclass-3572",
+      "source": "valkyrie-813096a0.js",
+      "startByte": 0,
+      "endByteExclusive": 317,
+      "sha256": "43d9b48aa207c5489014c550a21b4758d0bfd369de5e997e29aae99c3cce5269",
+      "excerpt": "import{CommonMSCH585 as _}from\"./54f33508.js\";import\"./index.a72343d0.js\";class t extends _{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{t as Mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k};\n",
+      "claim": "Subclass only overrides defaultMatrix; getDPI/setDPI are inherited unchanged."
+    },
+    {
+      "id": "ui-selected-slot",
+      "source": "valkyrie-66507183.js",
+      "startByte": 5611,
+      "endByteExclusive": 5979,
+      "sha256": "c484a6dd3c87254c3d6cb13985e494c6869f1d470d358c1b1bd09a6fbf31b4e7",
+      "excerpt": "N=(t,u,o)=>{if(!c){ae.error(g.请开启DPI后设置,L.toastOptions);return}e.dpiList=[...e.dpiList.slice(0,x),{x:t,y:u,rgb:o},...e.dpiList.slice(x+1)],j(e.dpiList[x])},V=(t,u=!0)=>{let o=t;return r[o]?r[o].x===0?(o=t+(u?-1:1),r[o]?r[o].x===0?V(o,u):o:(o=u?r.findIndex(W=>W.x!==0):r.findLastIndex(W=>W.x!==0),o)):t:u?r.findIndex(H=>H.x!==0):r.findLastIndex(H=>H.x!==0)}",
+      "claim": "Selected slot update retains the other slots and requires nonzero X; the following navigation helper is contextual."
+    },
+    {
+      "id": "ui-x-save",
+      "source": "valkyrie-66507183.js",
+      "startByte": 8049,
+      "endByteExclusive": 8075,
+      "sha256": "10bc209695eae45254047d35f292d2b7f84ee471707624b26f62d8afc44667ca",
+      "excerpt": "onSave:o=>{N(o,l.y,l.rgb)}",
+      "claim": "Independent axis edit preserves the other axis and RGB."
+    },
+    {
+      "id": "ui-y-save",
+      "source": "valkyrie-66507183.js",
+      "startByte": 8273,
+      "endByteExclusive": 8299,
+      "sha256": "b9ad7776d5807059e797f8c5495d174df968b103c63f9c2d4af6a34b04eef483",
+      "excerpt": "onSave:o=>{N(l.x,o,l.rgb)}",
+      "claim": "Independent axis edit preserves the other axis and RGB."
+    },
+    {
+      "id": "app-dpi-change-dispatch",
+      "source": "valkyrie-app.js",
+      "startByte": 1925019,
+      "endByteExclusive": 1925752,
+      "sha256": "dce4ce8fa998a2622337d0751c4b7c1256bb1b12e9f0a1841eb540d1dc940ff4",
+      "excerpt": "const t=`${this.dj.deviceType.id}_${this.dj.deviceType.devAddr}`,i=this.dj.鼠标设置.currentDpiIndex,n=this.dj.鼠标设置.dpiList;if(!w.初始化设备列表.includes(t)&&n.length>0&&i>=0&&i<n.length&&n[i]?.x!==0&&await this.___checkChanges({current:this.prevCurrentDpiIndex,list:this.prevDpiList},{current:i,list:n},async()=>{const o=this.dj.KB改键设置.当前按键层,a=this.dev.deviceType.dpi?.count??8;this.dj.鼠标设置.dpiList.length>a&&(this.dj.鼠标设置.dpiList=this.dj.鼠标设置.dpiList.slice(0,a)),await this.dev.setDPI(o,this.dj.鼠标设置.currentDpiIndex,this.dj.鼠标设置.dpiList)&&(this.prevCurrentDpiIndex=this.dj.鼠标设置.currentDpiIndex,this.prevDpiList=pe(this.dj.鼠标设置.dpiList))}),",
+      "claim": "Mouse settings change dispatcher keeps the selected profile/active index, bounds the list by deviceType.dpi.count, and calls setDPI."
+    }
+  ],
+  "models": [
+    {
+      "runtimeId": 2914,
+      "vendorId": 14154,
+      "productId": 41761,
+      "sensor": "PAW3395",
+      "independentAxes": true,
+      "colorWrite": true,
+      "sourceName": "mouse_ry6608_g11_3395_8k_8k",
+      "evidence": [
+        "model-2914",
+        "loader-2914",
+        "subclass-2914",
+        "independent-axis-eligibility",
+        "common-set-dpi"
+      ]
+    },
+    {
+      "runtimeId": 3090,
+      "vendorId": 14154,
+      "productId": 41752,
+      "sensor": "PAW3311",
+      "independentAxes": false,
+      "colorWrite": true,
+      "sourceName": "ry6601_g11yjzc683311_1k_1k",
+      "evidence": [
+        "model-3090",
+        "loader-3090",
+        "subclass-3090",
+        "independent-axis-eligibility",
+        "common-set-dpi"
+      ]
+    },
+    {
+      "runtimeId": 3395,
+      "vendorId": 14154,
+      "productId": 41768,
+      "sensor": "PAW3950",
+      "independentAxes": true,
+      "colorWrite": true,
+      "sourceName": "mouse_ry6608_g11yjzc68_3950_8k_8k",
+      "evidence": [
+        "model-3395",
+        "loader-3395",
+        "subclass-3395",
+        "independent-axis-eligibility",
+        "common-set-dpi"
+      ]
+    },
+    {
+      "runtimeId": 3572,
+      "vendorId": 14154,
+      "productId": 41768,
+      "sensor": "PAW3950",
+      "independentAxes": true,
+      "colorWrite": true,
+      "sourceName": "mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k",
+      "evidence": [
+        "model-3572",
+        "loader-3572",
+        "subclass-3572",
+        "independent-axis-eligibility",
+        "common-set-dpi"
+      ]
+    }
+  ],
+  "implementationScope": {
+    "usbMatchUnchanged": true,
+    "transport": "existing wired FFFF:0002, Feature0, 64 bytes",
+    "slots": "Edit only already-enabled slots 1..6; preserve all other payload bytes and dormant slots. Nonzero X/Y in slots7/8 rejects table writes. Dormant RGB is preserved.",
+    "axes": "Exact runtime+USB eligibility; both old selected axes and new values must satisfy existing model write bounds. Lite remains excluded.",
+    "colors": "RGB bytes0..255; unknown selected Y hides the axis group only and remains untouched during color writes. Refuse an existing all-black six-slot table and a change making those six colors all zero.",
+    "writeLifecycle": "Existing mutate: explicit consent/read-only gate, displayed versus fresh snapshots, one SET, settle, two complete snapshots, exact existing semantic/raw-payload comparison. No SET retry, rollback or extra SAVE command.",
+    "header": "Outbound count6 is the model declaration. Unknown GET header bytes are retained in the reading; raw GET byte3 is not interpreted as a count. SET header follows the existing source-defined format.",
+    "notAdded": [
+      "new USB/runtime identities",
+      "profile switching",
+      "slot enable/disable/count edits",
+      "receiver or Bluetooth support",
+      "hardware validation"
+    ]
+  },
+  "limits": [
+    "The DPI page has explicit separate X/Y save handlers and carries RGB through them. A color-picker UI in that page was not established; RGB write support is evidenced by the inherited common setter.",
+    "Existing host 50-DPI write-step restrictions were retained; no new high-DPI range was inferred from the source.",
+    "Stable reads do not prove atomic device state or persistence across unplug/power cycles.",
+    "Main bundle was hash-checked fully and read only at the recorded bounded ranges; this is not whole-bundle semantic review."
+  ]
+}

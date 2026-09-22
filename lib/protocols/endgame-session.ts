@@ -42,6 +42,7 @@ interface FeatureDevice extends HidDevice {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 const OWNERS = new WeakMap<object, symbol>();
+class ReadOnlyWriteError extends Error {}
 
 function reportBytes(report:HidReport):number {
   if (!report || !Array.isArray(report.items) || report.items.length < 1 || report.items.length > 64) return -1;
@@ -162,7 +163,7 @@ class Session extends EventTarget implements EndgameSession {
   private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
     const task = this.tail.then(async () => {
       try {this.check(); return await operation();}
-      catch (error) {const failure = error instanceof Error ? error : new Error(String(error)); this.end(failure); throw failure;}
+      catch (error) {const failure = error instanceof Error ? error : new Error(String(error)); if (!(failure instanceof ReadOnlyWriteError)) this.end(failure); throw failure;}
     });
     this.tail = task.catch(() => undefined); return task;
   }
@@ -250,7 +251,7 @@ class Session extends EventTarget implements EndgameSession {
 
   /** Every setter funnels through write(), so one gate here covers all of them. */
   private requireWritableRead(config:EndgameConfig):void {
-    if (config.issues.length) throw new Error(`This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`);
+    if (config.issues.length) throw new ReadOnlyWriteError(`This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`);
   }
 
   private async write(displayed:EndgameConfig, build:(config:EndgameConfig)=>{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array}):Promise<EndgameDeviceState> {

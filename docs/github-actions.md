@@ -1,6 +1,6 @@
 # GitHub 构建与部署
 
-仓库保持私有。提交中提供两个工作流文件；本次没有写入 GitHub Secrets，也没有从 GitHub 触发部署、创建公开 Release 或上传构建产物。
+提交中提供 CI、手动部署和研究工作流。本文描述代码中的流程与配置，不代表已在 GitHub 设置 Secrets、执行部署或完成生产验权。
 
 ## 已配置的流程
 
@@ -8,6 +8,15 @@
 | --- | --- | --- |
 | `CI` | push、pull request，或被手动部署工作流调用 | Node.js 22、锁文件安装、TypeScript、VPS 网站构建、HTML/API/UI/Worker 边界测试和 PostgreSQL 18 集成测试 |
 | `Deploy frontend manually` | 仅 `workflow_dispatch` | 对所选版本先执行完整 CI，再发布并验证 VPS 网站，最后部署匹配的 Cloudflare 静态资源与网关 Worker |
+| `Protocol research` | 相关 PR、手动运行或每周调度 | 先核对已提交派生快照，再运行研究/driver 测试；公开来源刷新保持独立 |
+
+`CI` 调用与本地相同的 `node scripts/verify.mjs --shard=N/4`。排序后的全部 `server/*.test.mjs` 和 `tests/*.test.mjs` 以索引取模分片，每个文件恰好进入一片；4 片最多并行 2 片，每片最多并行 2 个文件。每片都保留类型检查、VPS 客户端、SSR 运行包和 Wrangler dry-run，25 分钟上限不变。`fail-fast: false` 保留其他片的独立诊断；最终 `Types, builds and database tests` 只有全部片成功才成功，取消、跳过和失败均不得放行手动部署。
+
+文件期限包含加载、执行和清理，默认 300 秒。仅已实测较慢的 `tests/hid-koone.test.mjs` 使用 900 秒；采用完整相对路径匹配，不扩大到其他 HID 测试。`runTests` 显式传入的 `timeoutMs` 优先于专属值和默认值，未传入时才自动选择；零、负数或非法值被拒绝。TAP 和逐文件 JSON 状态在 `outputs/verify-tests/`，每行 `files[].timeoutMs` 记录实际预算；顶层 `timeoutMs` 为显式覆盖值，自动选择时为 `null`，`defaultTimeoutMs` 为 300000。启动与结束日志也输出实际预算。CI 使用 `always()` 保留已产生的结果 7 天。
+
+POSIX 进程组先 TERM、1 秒后 KILL；本地 Windows 只保证直属子进程终止，未验证 Windows 进程树清理。超时仍返回非零，进程未结束不能仅凭最后一个 `ok` 判为通过；`queued/running` 只表示未完成。KO-ONE 本机 720 秒有界实测记录了 89 项连续通过，最终被外层期限截断；900 秒专属预算尚不构成该文件完整通过证明，远端分片吞吐及 25 分钟 job 总预算仍待验收。不可改动生产 USB 等待、跳过测试或删除时序断言来压缩耗时。
+
+派生快照必须在共享源码合并后重建。`driver-coverage` 的传递输入哈希改变也会触发失配；不要只看设备计数。按 README 的生成/复查命令更新两份 ledger，CI 本身不重建，也不跳过依赖缺失的证据测试。
 
 CI 使用临时 PostgreSQL 18 service，`TEST_DATABASE_URL` 指向该 runner 的数据库。文件里的数据库密码只用于这次临时容器，不是 VPS 密码。数据库测试创建隔离 schema 后清理；CI 不连接生产 PostgreSQL、R2 或 VPS。
 

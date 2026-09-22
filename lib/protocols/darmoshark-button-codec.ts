@@ -63,5 +63,9 @@ export function darmosharkButtonCurrent(raw:Uint8Array):{current:string;keyboard
 export function darmosharkKeepsLeft(records:readonly DarmosharkButtonRecord[],target:number,next:Uint8Array):boolean {
   // A wheel direction assigned Left click does not substitute for a click
   // target. Preserve at least one actual physical button with the left action.
-  return records.some(row=>row.index<=4&&(row.index===target?next:row.raw).every((value,index)=>value===[1,0,240,0][index]));
+  return records.some(row=>{
+    if(!row||!Number.isInteger(row.index)||row.index<0||row.index>4)return false;
+    const raw=row.index===target?next:row.raw;
+    return raw instanceof Uint8Array&&raw.length===4&&raw.every((value,index)=>value===[1,0,240,0][index]);
+  });
 }

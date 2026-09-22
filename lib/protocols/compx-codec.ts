@@ -637,6 +637,7 @@ export function gwolvesMacroBindingRow(button:number,mode:0|1,binding:GwolvesMac
 export function encodeGwolvesMacroOperation(operation:GwolvesMacroOperation):Uint8Array<ArrayBuffer> {
   const q=new Uint8Array(64),view=new DataView(q.buffer);q.set([0,0,2,0,4,0]);
   const slot='slot' in operation?operation.slot:undefined;
+  if(['size','delete','allocate','chunk-read','chunk-write'].includes(operation.operation)&&slot===undefined)throw new Error('Invalid G-Wolves macro slot.');
   if(slot!==undefined&&!macroInteger(slot,1,operation.operation==='size'||operation.operation==='chunk-read'?65534:3))throw new Error('Invalid G-Wolves macro slot.');
   if(slot!==undefined)view.setUint16(6,slot);
   if(operation.operation==='capacity')q.set([14,4,128],3);

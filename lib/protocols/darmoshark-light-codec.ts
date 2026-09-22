@@ -18,11 +18,12 @@ export function encodeDarmosharkLightMode(mode:number):Uint8Array {
   const bytes=new Uint8Array(64);bytes.set([5,0,0x82,5,mode]);return finishDarmosharkPacket(bytes);
 }
 export function decodeDarmosharkLightMode(pages:DarmosharkLightPages):number {
-  if(!Array.isArray(pages)||pages.length!==2||pages.some((p,i)=>!(p instanceof Uint8Array)||p.length!==64||p[0]!==5||p[1]!==i||p[3]!==1)||pages[0][6]>3)throw new Error('Invalid Darmoshark light pages or mode.');
+  if(!Array.isArray(pages)||pages.length!==2||Array.from(pages).some((p,i)=>!(p instanceof Uint8Array)||p.length!==64||p[0]!==5||p[1]!==i||p[3]!==1)||pages[0][6]>3)throw new Error('Invalid Darmoshark light pages or mode.');
   return pages[0][6];
 }
 export function sameDarmosharkLights(a:DarmosharkLightPages|undefined,b:DarmosharkLightPages|undefined):boolean {
   if(!a||!b)return a===b;
+  if(![a,b].every(pages=>Array.isArray(pages)&&pages.length===2&&Array.from(pages).every(p=>p instanceof Uint8Array&&p.length===64)))return false;
   return a.every((p,i)=>p.slice(4,63).every((value,j)=>value===b[i][j+4]));
 }
 export function expectedDarmosharkLightMode(pages:DarmosharkLightPages,mode:number):DarmosharkLightPages {

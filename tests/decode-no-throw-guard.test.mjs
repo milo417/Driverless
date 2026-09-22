@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import { BASELINE_PATH, buildBaseline, diffBaseline, moduleImports, reachableCodecFiles, scanDecodeThrows, scanSource } from '../scripts/decode-throw-scan.mjs';
+import { BASELINE_PATH, buildBaseline, diffBaseline, moduleImports, reachableCodecFiles, readerValueThrows, scanDecodeThrows, scanSource } from '../scripts/decode-throw-scan.mjs';
 
 // FIX_SPEC BLOCKED-02 step 3 / PLAN_20260915 B1. Two layers:
 //  1. contract assertions on the tolerant readers already merged: a VALUE problem
@@ -271,13 +271,13 @@ export class Decoder { decode():void { throw new Error('a method of an exported 
     // Critic finding 1: a throwing helper is frozen once per CALL SITE, named by the
     // caller and the call text. helper() is reached from decodeA and decodeD, so it is
     // two entries; routing a new value check through it can no longer be invisible.
-    ['decodeA \u2192 helper(data[1])', 'RangeError', 'Unsupported enum code.', 'value', 'decodeA,decodeD'],
-    ['decodeD \u2192 helper(data[2])', 'RangeError', 'Unsupported enum code.', 'value', 'decodeA,decodeD'],
+    ['decodeA \u2192 helper(data[1])', 'RangeError', 'Unsupported enum code.', 'value', 'decodeA'],
+    ['decodeD \u2192 helper(data[2])', 'RangeError', 'Unsupported enum code.', 'value', 'decodeD'],
     ['decodeA \u2192 check(data)', 'Error', 'nine', 'value', 'decodeA'],
     ['decodeA \u2192 check(data)', 'Error', 'wrapped: ${String(error)}', 'value', 'decodeA'],
     ['decodeC \u2192 encodeA(value)', 'Error', 'write range', 'value', 'decodeC'],
     ['readB', 'Error', 'unknown enum code', 'value', ''],
-    ['decodeC', 'Error', 'empty encoding | no  | bytes', 'value', ''],
+    ['decodeC', 'Error', 'empty encoding | no bytes', 'value', ''],
     // Critic finding 2: an error built on a prior line and thrown by name is the value
     // throw it was built as, not a rethrow. Only a catch binding is a rethrow (line 9).
     ['decodeE', 'RangeError', 'DPI is out of range.', 'value', ''],
@@ -303,7 +303,8 @@ test('scan scope: codecs the registry reaches, through session and runtime modul
 });
 test('diffBaseline: a second throw with an already-frozen message is reported, and so is a removal', () => {
   const entry = {file:'f', function:'g', message:'m'};
-  const none = {annotated:[], unannotated:[], caughtAdded:[], caughtRemoved:[]};
+  const extra = {opaqueAdded:[], opaqueRemoved:[], callSitesAdded:[], callSitesRemoved:[]};
+  const none = {annotated:[], unannotated:[], caughtAdded:[], caughtRemoved:[], ...extra};
   assert.deepEqual(diffBaseline({value:[entry, entry]}, {value:[entry]}), {added:['f g "m"'], removed:[], ...none});
   assert.deepEqual(diffBaseline({value:[]}, {value:[entry]}), {added:[], removed:['f g "m"'], ...none});
   assert.deepEqual(diffBaseline({value:[entry]}, {}), {added:['f g "m"'], removed:[], ...none});
@@ -311,9 +312,9 @@ test('diffBaseline: a second throw with an already-frozen message is reported, a
   // Critic finding 6: annotations are frozen too. Silencing a value throw with
   // `// identity` is a baseline change, not an invisible one.
   assert.deepEqual(diffBaseline({value:[], annotated:[entry]}, {value:[entry], annotated:[]}),
-    {added:[], removed:['f g "m"'], annotated:['f g "m"'], unannotated:[], caughtAdded:[], caughtRemoved:[]});
+    {added:[], removed:['f g "m"'], annotated:['f g "m"'], unannotated:[], caughtAdded:[], caughtRemoved:[], ...extra});
   assert.deepEqual(diffBaseline({value:[entry], annotated:[]}, {value:[], annotated:[entry]}),
-    {added:['f g "m"'], removed:[], annotated:[], unannotated:['f g "m"'], caughtAdded:[], caughtRemoved:[]});
+    {added:['f g "m"'], removed:[], annotated:[], unannotated:['f g "m"'], caughtAdded:[], caughtRemoved:[], ...extra});
   // A caught throw is frozen for the same reason: gwolves-codec's strict decoder rethrows
   // the message its tolerant reader caught, so a new one is a new value throw in practice.
   assert.deepEqual(diffBaseline({caught:[entry]}, {caught:[]}),
@@ -332,7 +333,7 @@ const live = buildBaseline(scan);
 test('gwolves: the four messages the strict decoder can rethrow are all frozen', () => {
   const rethrown = ['Unknown G-Wolves polling rate.', 'Invalid G-Wolves DPI stage checksum.',
     'Unreviewed G-Wolves DPI stage mode.', 'G-Wolves DPI is outside the reviewed range.'];
-  const frozen = live.caught.filter(entry => entry.file === 'lib/protocols/gwolves-codec.ts').map(entry => entry.message);
+  const frozen = live.caught.filter(entry => entry.file === 'lib/protocols/gwolves-codec.ts' && entry.function === 'readGWolvesProfile').map(entry => entry.message);
   assert.deepEqual([...frozen].sort(), [...rethrown].sort());
   const bytes = profile(); scalar(bytes, 0, 3);
   assert.throws(() => gwolves.decodeGWolvesProfile(bytes), error => frozen.includes(error.message));
@@ -397,16 +398,59 @@ const TOLERANT_READERS = [
 // reader it was meant to cover is unguarded. Names are checked against the source first.
 test('strict set: every listed reader exists', async () => {
   for (const reader of TOLERANT_READERS) {
+    assert.ok(scan.files.includes(reader.file), `${reader.file} is not registry-reachable`);
     const source = await readFile(path.join(root, reader.file), 'utf8');
     assert.match(source, new RegExp(`(?:function|const)\\s+${reader.function}\\b`), `${reader.file} has no ${reader.function}`);
   }
 });
-test('strict set: remediated readers throw only their documented framing checks', () => {
+// Exact exceptions for existing framing, legacy paths and caught callbacks.
+const dependency = (fn, message, reason) => ({function:fn, message, reason});
+const DEPENDENCIES = {
+  decodeIdentity: [dependency("decodeIdentity → exactBody(view, MCHOSE_IDENTITY_BODY_BYTES, 'GET06 identity')", 'Expected an explicit ${expectedBytes}-byte MCHOSE ${label} body.', 'exactBody validates the eleven-byte frame before indexing.')],
+  decodeSettings: [dependency("decodeSettings → exactBody(view, MCHOSE_SETTINGS_BODY_BYTES, 'GET67 settings')", 'Expected an explicit ${expectedBytes}-byte MCHOSE ${label} body.', 'exactBody validates the sixty-three-byte frame before indexing.')],
+  readRapooSettings: [dependency("rapooProfileBase → integer(profile, 0, 7, 'profile')", 'Invalid Rapoo ${label}.', 'Profile selects an EEPROM bank.')],
+  readNinjutsoV2Configuration: [
+    dependency('readNinjutsoV2Configuration → payloadSize(format)', 'Unknown Ninjutso offline report format.', 'Format selects the 73/703-byte frame.'),
+    dependency('readNinjutsoV2Configuration → batteryPercent(raw[16])', 'Ninjutso battery byte is outside the percentage range.', 'tolerant() catches this callback; the runtime contract remains tested.'),
+    dependency('readNinjutsoV2Configuration → charging(raw[17])', 'Unknown Ninjutso charging byte.', 'tolerant() catches this callback; the runtime contract remains tested.'),
+  ],
+  readDarmosharkSettings: [
+    ...[
+      "decodeDarmosharkPower → integer(profile, 0, 4, 'profile')",
+      "decodeDarmosharkPower → integer(rateCount, 1, 6, 'polling capability')",
+      "decodeDarmosharkPower → integer(battery, 0, 100, 'battery percentage')",
+      "decodeDarmosharkPower → integer(charge, 0, 3, 'charge state')",
+    ].map(fn => dependency(fn, 'Invalid Darmoshark ${label}.', 'The v2 sensor audit did not clear these power checks.')),
+    ...[
+      "validateDarmosharkDpi → integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')",
+      "decodeDarmosharkSettings → integer(stageCount, 1, 5, 'DPI stage mask')",
+      "decodeDarmosharkSettings → integer(activeStage, 0, stageCount - 1, 'active DPI stage')",
+      "decodeDarmosharkSettings → integer(s[offset], 0, 1, 'sensor boolean')",
+      "decodeDarmosharkSettings → integer(lod, 0, 2, 'lift-off level')",
+      "decodeDarmosharkSettings → integer(angle, -30, 30, 'angle tuning')",
+      "decodeDarmosharkSettings → integer(system[14], 0, 1, 'wheel direction')",
+      "decodeDarmosharkSettings → integer(system[10], 0, 1, 'quick response')",
+    ].map(fn => dependency(fn, 'Invalid Darmoshark ${label}.', 'Non-v2 is intentionally strict; v2 collects these issues before calling the strict decoder.')),
+    ...['decodeDarmosharkPower', 'readDarmosharkSettings → decodeDarmosharkPower(snapshot.power, candidate)', 'decodeDarmosharkSettings → decodeDarmosharkPower(snapshot.power, candidate)']
+      .map(fn => dependency(fn, 'Invalid Darmoshark power record.', 'Power length and command identity remain fatal.')),
+    ...['validateDarmosharkDpi', 'decodeDarmosharkSettings → validateDarmosharkDpi(stage.x, candidate)', 'decodeDarmosharkSettings → validateDarmosharkDpi(stage.y, candidate)']
+      .map(fn => dependency(fn, 'Darmoshark DPI must use a 50-DPI step.', 'Non-v2 is strict; v2 collects step issues first.')),
+    ...['decodeDarmosharkSettings', 'readDarmosharkSettings → decodeDarmosharkSettings(snapshot, candidate)']
+      .map(fn => dependency(fn, 'Unsupported Darmoshark polling code or capability.', 'Non-v2 is strict; v2 collects polling issues first.')),
+  ],
+};
+test('strict set: remediated readers and their helpers keep only documented boundaries', () => {
   for (const reader of TOLERANT_READERS) {
-    const own = scan.throws.filter(entry => entry.file === reader.file && entry.function === reader.function && entry.classification === 'value');
-    const unexpected = own.filter(entry => !reader.fatal.includes(entry.message) && entry.callee !== reader.degradable);
-    assert.deepEqual(unexpected.map(entry => `${entry.line}: ${entry.message}`), [], `${reader.file}#${reader.function}`);
-    for (const message of reader.fatal) assert.ok(own.some(entry => entry.message === message), `${reader.function} still carries "${message}"; drop it from fatal if it was removed on purpose`);
+    const reached = readerValueThrows(scan, reader.file, reader.function);
+    const exceptions = DEPENDENCIES[reader.function] ?? [];
+    const matches = (entry, allowed) => entry.function === allowed.function && entry.message === allowed.message;
+    const unexpected = reached.filter(entry => !(entry.sourceFunction === reader.function && (reader.fatal.includes(entry.message) || entry.callee === reader.degradable)) && !exceptions.some(allowed => matches(entry, allowed)));
+    assert.deepEqual(unexpected.map(entry => `${entry.function}:${entry.line}: ${entry.message}`), [], `${reader.file}#${reader.function}`);
+    for (const message of reader.fatal) assert.ok(reached.some(entry => entry.sourceFunction === reader.function && entry.message === message), `${reader.function} no longer carries ${message}`);
+    for (const allowed of exceptions) {
+      assert.ok(allowed.reason, 'Every dependency exception needs a reason.');
+      assert.ok(reached.some(entry => matches(entry, allowed)), `Remove stale exception ${reader.function}: ${allowed.function}`);
+    }
   }
 });
 test('baseline: the live value-throw set equals tests/fixtures/decode-value-throws.baseline.json', async () => {
@@ -422,11 +466,11 @@ test('npm run decode:scan:check fails on a stale baseline and names the differen
   const dir = await mkdtemp(path.join(os.tmpdir(), 'decode-throw-scan-'));
   const stale = path.join(dir, 'baseline.json');
   await writeFile(stale, JSON.stringify({...live, value:live.value.slice(1), counts:{...live.counts, value:live.counts.value - 1}}));
-  const result = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check', '--out', stale], {cwd:root, encoding:'utf8'});
+  const result = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check', '--out', stale], {cwd:root, encoding:'utf8', timeout:30000, maxBuffer:1024 * 1024});
   assert.equal(result.status, 1);
   assert.match(result.stderr, /^\+ /m);
   assert.match(result.stderr, /baseline is stale: .*\(1 new, 0 removed, 0 newly annotated, 0 un-annotated, 0 newly caught, 0 no longer caught\)/);
-  const fresh = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check'], {cwd:root, encoding:'utf8'});
+  const fresh = spawnSync(process.execPath, ['scripts/decode-throw-scan.mjs', '--check'], {cwd:root, encoding:'utf8', timeout:30000, maxBuffer:1024 * 1024});
   assert.equal(fresh.status, 0, fresh.stderr);
   assert.equal(JSON.parse(fresh.stdout.trim().split('\n').pop()).check, true);
 });

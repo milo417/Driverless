@@ -51,15 +51,20 @@ export function encodeEndgameProfileQuery(page:EndgameProfilePage, profile:numbe
   return encodeEndgameProfileCommand(51, [page, profile]);
 }
 
-export function decodeEndgameProfilePages(pages:EndgameProfilePages, candidate:EndgameProfileCandidate):EndgameProfileSnapshot {
+function copyEndgameProfilePages(pages:EndgameProfilePages):EndgameProfilePages {
   const copy = {} as EndgameProfilePages;
   const base = pages[0];
-  if (!base || base.length !== 50 || base[0] !== 0 || base[3] < 1 || base[3] > 5 || base[1] >= base[3] || base[2] !== base[1]) throw new Error('Invalid or inactive Endgame profile target.');
+  if (!(base instanceof Uint8Array) || base.length !== 50 || base[0] !== 0 || base[3] < 1 || base[3] > 5 || base[1] >= base[3] || base[2] !== base[1]) throw new Error('Invalid or inactive Endgame profile target.');
   for (const page of ENDGAME_PROFILE_READ_ORDER) {
     const bytes = pages[page];
-    if (!bytes || bytes.length !== ENDGAME_PROFILE_PAGE_SIZES[page] || bytes[0] !== page || bytes[1] !== base[1] || bytes[2] !== base[2] || bytes[3] !== base[3]) throw new Error('Endgame profile pages disagree on their target.');
+    if (!(bytes instanceof Uint8Array) || bytes.length !== ENDGAME_PROFILE_PAGE_SIZES[page] || bytes[0] !== page || bytes[1] !== base[1] || bytes[2] !== base[2] || bytes[3] !== base[3]) throw new Error('Endgame profile pages disagree on their target.');
     copy[page] = bytes.slice();
   }
+  return copy;
+}
+
+export function decodeEndgameProfilePages(pages:EndgameProfilePages, candidate:EndgameProfileCandidate):EndgameProfileSnapshot {
+  const copy = copyEndgameProfilePages(pages), base = copy[0];
   const xView = view(base), yView = view(copy[3]);
   const stages = Array.from({length:4}, (_, index) => {
     const rawX = xView.getUint16(4 + index * 2, true), rawY = yView.getUint16(4 + index * 2, true);
@@ -83,7 +88,8 @@ export function sameEndgameProfilePages(left:EndgameProfilePages, right:EndgameP
 }
 
 export function encodeEndgameProfileSave(pages:EndgameProfilePages):Uint8Array<ArrayBuffer>[] {
-  return ENDGAME_PROFILE_SAVE_ORDER.map(page => encodeEndgameProfileCommand(52, pages[page]));
+  const checked = copyEndgameProfilePages(pages);
+  return ENDGAME_PROFILE_SAVE_ORDER.map(page => encodeEndgameProfileCommand(52, checked[page]));
 }
 
 export type EndgameProfileChange =
@@ -113,7 +119,7 @@ export function changeEndgameProfile(snapshot:EndgameProfileSnapshot, candidate:
       break;
     }
     case 'table': {
-      if (!Array.isArray(change.stages) || change.stages.length !== 4) throw new Error('Endgame stores exactly four DPI slots.');
+      if (!Array.isArray(change.stages) || change.stages.length !== 4 || Array.from(change.stages).some(stage => !stage)) throw new Error('Endgame stores exactly four DPI slots.');
       change.stages.forEach((stage,index) => {
         stageIndex(index+1); dpi(stage.x); dpi(stage.y);
         xView.setUint16(4+index*2,stage.x+Number(snapshot.stages[index].enabled),true);
@@ -135,7 +141,7 @@ export function changeEndgameProfile(snapshot:EndgameProfileSnapshot, candidate:
     }
     case 'rate': {
       const index = Array.from(base.slice(18,21)).findIndex(interval => rateFor(interval) === change.value);
-      if (!snapshot.polling || index < 0) throw new Error('Unavailable Endgame polling rate.');
+      if (!snapshot.polling || !Number.isInteger(change.value) || !snapshot.polling.options.includes(change.value) || index < 0) throw new Error('Unavailable Endgame polling rate.');
       base[17] = index;
       break;
     }

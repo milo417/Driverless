@@ -20,22 +20,21 @@ function WorkbenchContent({ initialTab = 'device', initialCatalog = null, initia
   const [tab, setTab] = useState<Tab>(initialTab);
   const [catalogMounted, setCatalogMounted] = useState(initialTab === 'catalog');
   const [revision, setRevision] = useState(0);
-  const searchRequested = useRef(false);
+  const [searchFocusRequest, setSearchFocusRequest] = useState(0);
   const devicePanel = useRef<DevicePanelHandle>(null);
   const [catalogView, setCatalogView] = useState<'models' | 'community'>('models');
   const current = pages.find(page => page.id === tab)!;
   useEffect(() => {
     const sync = () => { const value = location.hash.slice(1); const next = pages.some(page => page.id === value) ? value as Tab : initialTab; setTab(next); if (next === 'catalog') setCatalogMounted(true); };
-    const shortcut = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); searchRequested.current = true; setCatalogView('models'); setCatalogMounted(true); setTab('catalog'); location.hash = 'catalog'; document.querySelector<HTMLInputElement>('.compatibility-search input')?.focus(); } };
+    const shortcut = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      setSearchFocusRequest(request => request + 1);
+      setCatalogView('models'); setCatalogMounted(true); setTab('catalog'); location.hash = 'catalog';
+    };
     sync(); window.addEventListener('hashchange', sync); window.addEventListener('keydown', shortcut);
     return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('keydown', shortcut); };
   }, [initialTab]);
-  useEffect(() => {
-    if (searchRequested.current && tab === 'catalog' && catalogView === 'models') {
-      document.querySelector<HTMLInputElement>('.compatibility-search input')?.focus();
-      searchRequested.current = false;
-    }
-  }, [tab, catalogView]);
   function navigate(next: Tab) { setTab(next); if (next === 'catalog') setCatalogMounted(true); location.hash = next; window.scrollTo(0, 0); }
   function connectCatalogTarget(target: CatalogConnectTarget) {
     // The mounted panel invokes WebHID within this same user click.
@@ -52,7 +51,7 @@ function WorkbenchContent({ initialTab = 'device', initialCatalog = null, initia
         <div hidden={tab !== 'catalog'}>
           <div><div className="workspace-heading"><h2>{locale === 'en' ? 'Device support' : '设备支持'}</h2></div>
           <div className="catalog-view-tabs"><button aria-pressed={catalogView === 'models'} onClick={() => setCatalogView('models')}>{t("型号目录")}</button><button aria-pressed={catalogView === 'community'} onClick={() => setCatalogView('community')}>{t("用户上报")}</button></div></div>
-          <div hidden={catalogView !== 'models'}>{catalogMounted && <CompatibilityCatalog initialData={initialCatalog} initialQuery={initialQuery} onConnect={connectCatalogTarget}/>}</div>
+          <div hidden={catalogView !== 'models'}>{catalogMounted && <CompatibilityCatalog initialData={initialCatalog} initialQuery={initialQuery} onConnect={connectCatalogTarget} searchFocusRequest={searchFocusRequest} searchActive={tab === 'catalog' && catalogView === 'models'}/>}</div>
           {tab === 'catalog' && catalogView === 'community' && <Catalog revision={revision}/>}
         </div>
         {tab === 'guide' && <Guide/>}{tab === 'admin' && <Catalog admin revision={revision}/>}

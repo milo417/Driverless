@@ -256,6 +256,6 @@ test('existing SQLite catalog databases gain evidence table without losing repor
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM compatibility_devices').first()).count,2);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM feature_evidence').first()).count,0);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,4);
+    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,5);
   } finally {DB.close();rmSync(directory,{recursive:true,force:true});}
 });

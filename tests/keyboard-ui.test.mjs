@@ -65,14 +65,14 @@ test('unconnected panel offers Vial discovery and VIA import without inventing a
   assert.match(html, /<h1>键盘<\/h1>/); assert.match(html, /VIA JSON/); assert.match(html, /VIA 9–13/);
   assert.match(html, /连接 Vial/); assert.doesNotMatch(html, /连接 VIA<\/button>/);
   assert.doesNotMatch(html, /kw-board"/); assert.doesNotMatch(html, /kw-change-preview/);
-  assert.doesNotMatch(html, /<h[23]|<select|role="combobox"/);
+  assert.doesNotMatch(html, /<select|role="combobox"/);
   assert.match(html, /https:\/\/www\.usevia\.app\//);
 });
 
 test('demo page renders 61 physical keys, real layer controls and separate local copy', () => {
   const html = render(true);
   assert.equal((html.match(/class="kw-key(?: |")/g) ?? []).length, 61); assert.match(html, /60% 键盘/); assert.match(html, /应用到演示/);
-  assert.match(html, /刷新后清除/); assert.match(html, /aria-label="选择键盘层"/);
+  assert.match(html, /演示改动在刷新页面后清除。/); assert.match(html, /aria-label="选择键盘层"/);
   assert.doesNotMatch(html, /连接并读取/); assert.doesNotMatch(html, /确认保存/); assert.doesNotMatch(html, /固件更新|灯光预设|宏录制/);
 });
 
@@ -129,8 +129,8 @@ test('blank legends are harmless but encoder and variant labels are never expose
 test('keyboard hardware and demo panels keep a direct link to the mouse driver', () => {
   for (const demo of [false, true]) {
     const header = render(demo).split('</header>')[0];
-    assert.match(header, /class="device-text-action" href="\/app">鼠标<\/a>/);
-    assert.equal((header.match(/>鼠标<\/a>/g) ?? []).length, 1);
+    assert.match(header, /<a href="\/mouse"><span class="nav-wide">鼠标<\/span><span class="nav-short">鼠标<\/span><\/a>/);
+    assert.equal((header.match(/href="\/mouse"/g) ?? []).length, 1);
   }
 });
 
@@ -147,10 +147,10 @@ test('an unfinished edit keeps its exact target as reference with no replay acti
 });
 
 
-test('compact palette labels retain their full accessible name and tooltip', () => {
+test('palette buttons expose their visible label, keycode name and tooltip', () => {
   const html = render(true);
-  assert.match(html, /title="Backspace \(KC_BSPC\)" aria-label="Backspace \(KC_BSPC\)"[^>]*>⌫<\/button>/);
-  assert.match(html, /title="Win \/ Cmd \(KC_LGUI\)" aria-label="Win \/ Cmd \(KC_LGUI\)"[^>]*>Win \/ ⌘<\/button>/);
+  assert.match(html, /<button[^>]*title="KC_BSPC"[^>]*><strong>Backspace<\/strong><span>KC_BSPC<\/span>/);
+  assert.match(html, /<button[^>]*title="KC_LGUI"[^>]*><strong>Win \/ Cmd<\/strong><span>KC_LGUI<\/span>/);
 });
 
 
@@ -166,12 +166,13 @@ test('refresh retains a pending key only while its model, layer, matrix target a
   assert.equal(draft.target,6);assert.equal(draft.before,1);
 });
 
-test('keyboard secondary actions live inside closed Other settings, outside the keymap toolbar', () => {
-  const html=render(true),toolbar=html.split('class="kw-toolbar"')[1].split('class="kw-keyboard-case"')[0];
-  assert.doesNotMatch(toolbar,/导出键位|重新读取/);
-  const details=html.match(/<details class="kw-details">([\s\S]*?)<\/details>/)?.[1];
-  assert.ok(details);assert.match(details,/<summary>其他设置<\/summary>/);assert.match(details,/aria-label="导出键位"/);
-  assert.doesNotMatch(html,/<details[^>]*open/);
+test('demo export lives in the keymap heading without a hardware refresh action', () => {
+  const html=render(true);
+  const layoutPanel=html.match(/<section class="kw-layout-panel"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(layoutPanel);assert.match(layoutPanel,/<div class="kw-section-heading">[\s\S]*>导出键位<\/button>/);
+  assert.doesNotMatch(layoutPanel,/重新读取/);
+  const editor=html.match(/<section class="kw-editor"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(editor);assert.doesNotMatch(editor,/导出键位|重新读取/);
 });
 
 

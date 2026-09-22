@@ -270,6 +270,7 @@ class Session extends EventTarget implements MouseSession {
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.macroReadIssue=undefined;this.lightReadIssue=undefined;return this.publish(await this.snapshot());});}
   private switchProfile(profile:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
+    if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
     if(!this.displayed)return Promise.reject(this.failure??new Error('Read Darmoshark settings before selecting a profile.'));
     const shown=structuredClone(this.displayed);
     let packet:Uint8Array;
@@ -292,6 +293,7 @@ class Session extends EventTarget implements MouseSession {
   }
   private changeLight(mode:number,consent?:{confirm:true},color?:{r:number;g:number;b:number}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
+    if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
     if(!this.displayed?.lightPages||this.displayed.variant!=='dms_v2'||!DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId))return Promise.reject(new Error('Read the supported Darmoshark lighting mode before editing.'));
     const shown=structuredClone(this.displayed);
     let packet:Uint8Array,expected:DarmosharkLightPages;
@@ -312,8 +314,7 @@ class Session extends EventTarget implements MouseSession {
     });
   }
   private change(change:DarmosharkChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    // Every public setter funnels through here. A field this build could not read is a
-    // field it cannot preserve across a write, so nothing is sent while any issue stands.
+    // Record edits share this gate; profile and lighting paths check it separately.
     if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
     if(!this.displayed)return Promise.reject(this.failure??new Error('Read Darmoshark settings before editing.'));

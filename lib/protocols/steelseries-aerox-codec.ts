@@ -91,6 +91,7 @@ export function decodeAeroxTable(bytes: Uint8Array): AeroxTable {
   const field: 'stage-layout' | 'dpi-code' | undefined = reading.issues[0]?.field;
   if (field === 'stage-layout') throw new Error('Invalid Aerox DPI count or active stage.');
   if (field === 'dpi-code') throw new Error('Unknown SteelSeries DPI code.');
+  field satisfies undefined;
   return reading.table as AeroxTable;
 }
 export function verifyAeroxSlot(bytes: Uint8Array, table: AeroxTable, index: number): void {

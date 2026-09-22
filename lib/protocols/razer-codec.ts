@@ -50,7 +50,7 @@ function specification(query:RazerQuery, profile:RazerCodecProfile):readonly [nu
   }
   if (query.operation === 'set-dpi-stages') {
     if (!Array.isArray(query.stages) || query.stages.length < 1 || query.stages.length > 5 || !Number.isInteger(query.activeStage) || query.activeStage < 1 || query.activeStage > query.stages.length || Array.from(query.stages).some(stage => !stage || ![stage.x, stage.y].every(value => Number.isInteger(value) && value >= 1 && value <= profile.dpiMax))) throw new Error('Invalid Razer DPI write table.');
-    if (query.stages.some(stage=>stage.reserved!==undefined && (profile.format!=='openrazer' || !Array.isArray(stage.reserved) || stage.reserved.length!==2 || stage.reserved.some(byte=>!Number.isInteger(byte)||byte<0||byte>255)))) throw new Error('Invalid Razer DPI reserved fields.');
+    if (query.stages.some(stage=>stage.reserved!==undefined && (profile.format!=='openrazer' || !Array.isArray(stage.reserved) || stage.reserved.length!==2 || Array.from(stage.reserved).some(byte=>!Number.isInteger(byte)||byte<0||byte>255)))) throw new Error('Invalid Razer DPI reserved fields.');
     return [4, 6, profile.format==='openrazer' ? 38 : 3 + 7 * query.stages.length, 1];
   }
   if (!Object.hasOwn(READS, query.operation)) throw new Error('Unknown Razer operation.');
@@ -114,8 +114,8 @@ export function readRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile
   // the padding window at the end of this function begins, so a wrong count moves a later
   // byte boundary (the CompX C80 shape). The active stage is different: it is only ever
   // returned, never used as an offset, so it is a value.
-  // It is kept fatal because the razer audit never graded it, and worded as a value so the
-  // baseline keeps it in sight until that audit is done.
+  // Scoped source audit: research/artifacts/pro-review-resume-codecs-razer-active-stage.json.
+  // Keep strict until both session paths can withhold the table and preserve raw stability.
   if (payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer active DPI stage.');
   const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
   const issues:string[] = [];
@@ -277,7 +277,7 @@ export function decodeRazerMouseFirmware(payload:Uint8Array):number[] {
   return [...payload];
 }
 export function razerRotationFirmwareSupported(raw:number[] | undefined):boolean {
-  if (!raw || raw.length!==80 || raw.slice(0,4).some(byte=>!Number.isInteger(byte)||byte<0||byte>=255)) return false;
+  if (!raw || raw.length!==80 || Array.from(raw.slice(0,4)).some(byte=>!Number.isInteger(byte)||byte<0||byte>=255)) return false;
   const [major,minor,internal,reserved]=raw;
   // Native product229 UI U5 is strict, including its string fourth-component comparison.
   return major>0 || minor>0 || internal>18 || (internal===18 && String(reserved)>'8');

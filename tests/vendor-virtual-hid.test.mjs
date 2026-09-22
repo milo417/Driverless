@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 
@@ -77,7 +78,18 @@ test('Driverless reproduces all five SET frames emitted by the actual official W
 });
 
 test('official identity batch covers every admitted classic endpoint using exact catalog card names', async () => {
-  const batch = JSON.parse(await readFile(new URL('../output/browser/vendor-virtual-hid-20260909/classic-official-identity-results.json', import.meta.url), 'utf8'));
+  const evidence = JSON.parse(await readFile(new URL('../research/artifacts/direct-batch-final-verification-20260909.json', import.meta.url), 'utf8'));
+  const path = 'output/browser/vendor-virtual-hid-20260909/classic-official-identity-results.json';
+  const original = evidence.artifacts.find(row => row.path === path);
+  const retained = evidence.retainedBrowserEvidence?.artifacts.find(row => row.path === path);
+  assert.ok(original && retained, 'The SHA-pinned original browser capture must be retained');
+  assert.equal(retained.encoding, 'utf8');
+  assert.equal(typeof retained.content, 'string');
+  const bytes = Buffer.from(retained.content, 'utf8');
+  assert.equal(bytes.length, original.bytes);
+  assert.equal(original.sha256, '0e8fe25292b3ff83e98b9a732b63ffded292a9eee29e7cc2b56d845efc9053cd');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), original.sha256);
+  const batch = JSON.parse(bytes);
   const facts = JSON.parse(await readFile(new URL('../research/protocol-extraction/compx/classic-performance-buttons-source-facts.json', import.meta.url), 'utf8'));
   const {COMPX_CONFIG_CANDIDATES} = await vite.ssrLoadModule('/lib/protocols/compx-candidates.ts');
   const candidates = COMPX_CONFIG_CANDIDATES.filter(candidate=>candidate.dialect!=='gwolves');

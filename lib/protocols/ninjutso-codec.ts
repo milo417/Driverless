@@ -246,7 +246,7 @@ export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV
 export function encodeNinjutsoV2DpiWrite(profile:number, stages:readonly number[], maximum:26000|30000) {
   if (!Number.isInteger(profile) || profile < 0 || profile > 2 || ![26000,30000].includes(maximum)
     || !Array.isArray(stages) || stages.length < 1 || stages.length > 4
-    || stages.some(value => !Number.isInteger(value) || value < 50 || value > maximum || value % 50 !== 0)) throw new Error('Invalid Ninjutso DPI table.');
+    || Array.from(stages).some(value => !Number.isInteger(value) || value < 50 || value > maximum || value % 50 !== 0)) throw new Error('Invalid Ninjutso DPI table.');
   const data = new Uint8Array(31);
   data.set([5,0,0,1,0,profile,22,0,stages.length]);
   stages.forEach((value,index) => { const word=value/50-1; data[9+index*2]=word&255; data[10+index*2]=word>>8; });

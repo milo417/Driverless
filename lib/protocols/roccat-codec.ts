@@ -66,6 +66,7 @@ export type RoccatChange = {field: 'dpi'; stage: number; value: number}
 
 /** Stage numbers are one-based; only the selected bytes and checksum are changed. */
 export function patchRoccatSettings(original: Uint8Array, change: RoccatChange): Uint8Array<ArrayBuffer> {
+  if (!change || !['dpi', 'active', 'polling'].includes(change.field)) throw new Error('Unknown ROCCAT setting change.');
   const decoded = decodeRoccatSettings(original);
   const bytes = Uint8Array.from(original);
   if (change.field === 'polling') {

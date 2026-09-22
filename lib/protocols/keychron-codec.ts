@@ -86,6 +86,7 @@ export function encodeKeychronWrite(status:KeychronM6Status, operation:KeychronM
     expectedRaw[1]=active;
     if(operation!=='active-stage')new DataView(expectedRaw.buffer).setUint16(5+2*target!,value,true);
   } else if(operation==='polling-rate') {
+    if(!KEYCHRON_M6_RATES.some(rate=>rate===value)||baseline.rate===undefined)throw new Error('Polling rate is not present in the Keychron M6 device table.');
     const index=baseline.rate===value?baseline.pollingIndex:baseline.pollingCodes.findIndex(code=>KEYCHRON_M6_RATES[code]===value);
     if(index<0) throw new Error('Polling rate is not present in the Keychron M6 device table.');
     packet.set([0x41,index,index]);packet.set(baseline.pollingCodes,3);packet[9]=baseline.pollingCodes.length;

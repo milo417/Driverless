@@ -4,6 +4,7 @@ import type { DeviceRuntimeState } from './runtime';
 import { PULSAR_DEVICES } from './adapter-metadata';
 import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
 import {
+  decodePulsarVMouseLed, decodePulsarVDongleLed, encodePulsarVMouseLedWrite, encodePulsarVDongleLedWrite,
   encodePulsarVDpiColorWrite, decodePulsarVAngleTune, encodePulsarVAngleTuneWrite, encodePulsarVAngleSnapWrite,
   readPulsarVBoolean,
   readPulsarVDpi,
@@ -58,6 +59,8 @@ export interface PulsarVDeviceState {
   dpiColors?:{colors:{r:number;g:number;b:number}[]};
   evidenceLevel: 'source-reviewed-synthetic-tested';
   telemetry: {
+    mouseLed?:number[];
+    dongleLed?:number;
     sensorSettings?:number[];
     angleSnapRaw?:number;
     angleTuneRaw?:number[];
@@ -286,7 +289,9 @@ class Session extends EventTarget implements PulsarVReadSession {
     const query: PulsarVQuery = { operation, ...(stage === undefined ? {} : { stage }) };
     await this.bounded(() => this.device.sendFeatureReport(14, encodePulsarVRead(query)));
     this.queried = true;
-    for (let attempt = 0; attempt < 8; attempt++) {
+    // The OEM's fourth readDongleLed argument limits host polling, not payload.
+    const attempts=operation==='dongle-led'?5:8;
+    for (let attempt = 0; attempt < attempts; attempt++) {
       const view=await this.bounded(() => this.device.receiveFeatureReport(14));
       let reply;
       try {reply=decodePulsarVReply(view,query);} catch(error) {
@@ -300,7 +305,7 @@ class Session extends EventTarget implements PulsarVReadSession {
       if (reply.status === 'data') {
         return reply.payload;
       }
-      if (attempt < 7) {
+      if (attempt < attempts-1) {
         await this.pause(10);
       }
     }
@@ -382,10 +387,15 @@ class Session extends EventTarget implements PulsarVReadSession {
     const rateReading = readPulsarVPolling(await this.query('polling-rate'));
     if (rateReading.issue) issues.push(rateReading.issue);
     const rate = rateReading.value;
+    const mouseLedReply=await this.query('mouse-led',undefined,true);
+    const dongleLedReply=this.match.connection==='receiver'?await this.query('dongle-led',undefined,true):new Uint8Array();
     const sensorSettings=await this.query('sensor-settings',undefined,true);
     const lodReply=await this.query('lod',undefined,true);
     const snapReply=await this.query('angle-snap',undefined,true);
     const tuneReply=await this.query('angle-tune',undefined,true);
+    const mouseLedAgain=await this.query('mouse-led',undefined,true);
+    const dongleLedAgain=this.match.connection==='receiver'?await this.query('dongle-led',undefined,true):new Uint8Array();
+    if(JSON.stringify([...mouseLedReply])!==JSON.stringify([...mouseLedAgain])||JSON.stringify([...dongleLedReply])!==JSON.stringify([...dongleLedAgain]))throw new Error('Pulsar lighting changed during the read.');
     const sensorAgain=await this.query('sensor-settings',undefined,true);
     const lodAgain=await this.query('lod',undefined,true);
     const snapAgain=await this.query('angle-snap',undefined,true);
@@ -430,6 +440,12 @@ class Session extends EventTarget implements PulsarVReadSession {
     this.check();
     const active = stagesUsable ? stages[selection!.active - 1] : undefined;
     const settingGroups:DeviceSettingGroup[]=[];
+    const mouseLed=decodePulsarVMouseLed(mouseLedReply),dongleLed=decodePulsarVDongleLed(dongleLedReply);
+    if(mouseLed)settingGroups.push({id:'mouseLed',label:{zh:'鼠标灯光',en:'Mouse lighting'},section:'lighting',
+      fields:[{key:'enabled',label:{zh:'鼠标灯光开关',en:'Mouse light enabled'},kind:'boolean',current:Number(mouseLed.enabled)},
+        {key:'brightness',label:{zh:'灯光亮度',en:'Light brightness'},kind:'number',current:mouseLed.brightness,min:1,max:10,step:1}]});
+    if(dongleLed!==undefined)settingGroups.push({id:'dongleLed',label:{zh:'接收器指示灯',en:'Receiver indicator'},section:'lighting',
+      fields:[{key:'enabled',label:{zh:'接收器指示灯开关',en:'Receiver indicator enabled'},kind:'boolean',current:Number(dongleLed)}]});
     if(sensorKnown)settingGroups.push({id:'sensorMode',label:{zh:'传感器模式',en:'Sensor mode'},section:'performance',
       fields:[{key:'mode',label:{zh:'模式',en:'Mode'},kind:'number',current:sensorSettings[0],options:[0,1],
         optionLabels:{0:{zh:'标准',en:'Standard'},1:{zh:'游戏',en:'Gaming'}}}],
@@ -465,6 +481,8 @@ class Session extends EventTarget implements PulsarVReadSession {
       evidenceLevel: 'source-reviewed-synthetic-tested',
       telemetry: {
         dpiStageColors,
+        ...(mouseLedReply.length===2?{mouseLed:[...mouseLedReply]}:{}),
+        ...(dongleLedReply.length===1?{dongleLed:dongleLedReply[0]}:{}),
         ...(snapReply.length===1?{angleSnapRaw:snapReply[0]}:{}),
         ...(tuneReply.length===2?{angleTuneRaw:[...tuneReply]}:{}),
         ...(sensorSettings.length===2?{sensorSettings:[...sensorSettings]}:{}),
@@ -497,7 +515,7 @@ class Session extends EventTarget implements PulsarVReadSession {
     await this.pause(this.interval);
   }
   private sameSettings(a:PulsarVDeviceState,b:PulsarVDeviceState):boolean {
-    const pick=(s:PulsarVDeviceState)=>{const t=s.telemetry;return [t.firmware,t.activeProfile,t.mouseProductId,t.wirelessConnected,t.activeStage,t.dpiStages,t.pollingRateHz,t.sensorSettings,t.liftOffDistanceRaw,t.angleSnapRaw,t.angleTuneRaw,t.dpiStageColors];};
+    const pick=(s:PulsarVDeviceState)=>{const t=s.telemetry;return [t.firmware,t.activeProfile,t.mouseProductId,t.wirelessConnected,t.activeStage,t.dpiStages,t.pollingRateHz,t.sensorSettings,t.liftOffDistanceRaw,t.angleSnapRaw,t.angleTuneRaw,t.dpiStageColors,t.mouseLed,t.dongleLed];};
     return JSON.stringify(pick(a))===JSON.stringify(pick(b));
   }
   private change(kind:'dpi'|'dpi-stage'|'active-stage'|'rate'|'lod'|'motion-sync'|'angle-snap'|'angle-tune'|'sensor-mode',value:number,consent?:{confirm:true},requestedStage?:number):Promise<PulsarVDeviceState> {
@@ -590,7 +608,34 @@ class Session extends EventTarget implements PulsarVReadSession {
     return this.change('angle-snap',Number(value),consent);
   }
   setAngleTuning(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState>{return this.change('angle-tune',value,consent);}
+  private changeLighting(id:'mouseLed'|'dongleLed',values:Record<string,number>,consent?:{confirm:true}):Promise<PulsarVDeviceState>{
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Pulsar write.'));
+    const keys=id==='mouseLed'?['enabled','brightness']:['enabled'];
+    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==keys.length||!keys.every(key=>Object.hasOwn(values,key)))return Promise.reject(new Error('Invalid Pulsar lighting fields.'));
+    const {enabled,brightness}=values;
+    if(![0,1].includes(enabled)||(id==='mouseLed'&&(!Number.isInteger(brightness)||brightness<1||brightness>10)))return Promise.reject(new Error('Invalid Pulsar lighting value.'));
+    if(!this.state)return Promise.reject(new Error('Read the Pulsar configuration before writing.'));
+    if(this.state.writeMode==='read-only')return Promise.reject(new Error(`Pulsar is read-only because a value could not be decoded: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`));
+    if((id==='dongleLed'&&this.match.connection!=='receiver')||!this.state.settingGroups?.some(group=>group.id===id))return Promise.reject(new Error('Pulsar lighting is unavailable in the displayed configuration.'));
+    const displayed=structuredClone(this.state);
+    return this.enqueue(async()=>{
+      if(!this.state||!this.sameSettings(displayed,this.state))throw new Error('Pulsar settings changed since this lighting edit was requested.');
+      const before=await this.readState(false);
+      if(before.writeMode==='read-only')throw new Error(`Pulsar is read-only because a value could not be decoded: ${(before.featureIssues??[]).map(issue=>issue.message).join('; ')}`);
+      if(!this.sameSettings(displayed,before)||!before.settingGroups?.some(group=>group.id===id))throw new Error('Pulsar lighting or settings changed before the edit.');
+      const expected=structuredClone(before);
+      if(id==='mouseLed')expected.telemetry.mouseLed=[enabled,brightness];else expected.telemetry.dongleLed=enabled;
+      if(this.sameSettings(before,expected)){
+        this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;
+      }
+      await this.submit(id==='mouseLed'?encodePulsarVMouseLedWrite(enabled===1,brightness):encodePulsarVDongleLedWrite(enabled===1));
+      const after=await this.readState(false);
+      if(after.writeMode==='read-only'||!this.sameSettings(expected,after))throw new Error('Pulsar lighting readback did not confirm the complete writable settings. Reconnect to inspect the device.');
+      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+    });
+  }
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<PulsarVDeviceState>{
+    if(id==='mouseLed'||id==='dongleLed')return this.changeLighting(id,values,consent);
     if(id==='sensorMode'){
       if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'mode'))return Promise.reject(new Error('Unsupported Pulsar setting group.'));
       return this.change('sensor-mode',values.mode,consent);
@@ -602,10 +647,12 @@ class Session extends EventTarget implements PulsarVReadSession {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Pulsar write.'));
     if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==3||!(['r','g','b'] as const).every(key=>Object.hasOwn(values,key)&&Number.isInteger(values[key])&&values[key]>=0&&values[key]<=255))return Promise.reject(new Error('Invalid Pulsar DPI color.'));
     if(!this.state?.dpiColors||!Number.isInteger(stage)||stage<1||stage>this.state.dpiColors.colors.length)return Promise.reject(new Error('Pulsar DPI stage color is unavailable.'));
+    if(this.state.writeMode==='read-only')return Promise.reject(new Error(`Pulsar is read-only because a value could not be decoded: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`));
     const displayed=structuredClone(this.state),color=[stage,values.r,values.g,values.b];
     return this.enqueue(async()=>{
       if(!this.state||!this.sameSettings(displayed,this.state))throw new Error('Pulsar settings changed since this color edit was requested.');
       const before=await this.readState(false);
+      if(before.writeMode==='read-only')throw new Error(`Pulsar is read-only because a value could not be decoded: ${(before.featureIssues??[]).map(issue=>issue.message).join('; ')}`);
       if(!this.sameSettings(displayed,before))throw new Error('Pulsar settings changed before the color edit.');
       if(JSON.stringify(before.telemetry.dpiStageColors[stage-1])===JSON.stringify(color)){
         this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;

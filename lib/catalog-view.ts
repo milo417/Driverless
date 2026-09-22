@@ -11,6 +11,8 @@ export interface CompatibilityRecord {
 export interface CompatibilityData {
   devices: CompatibilityRecord[];
   sources?: Array<Record<string, unknown>>;
+  sourcePagination?: {offset: number; limit: number; total: number; hasMore: boolean};
+  catalogRevision?: string;
   stats: {devices: number; sources: number; upstreamVerified: number; mouseLabValidated: number};
   pagination: {offset: number; limit: number; total: number; hasMore: boolean};
   hardwareControlAvailable: boolean;
@@ -228,17 +230,27 @@ export function isCompleteCatalog(data:CompatibilityData | null):data is Compati
   return !!data && data.pagination.offset===0 && !data.pagination.hasMore && data.devices.length===data.pagination.total && data.pagination.total===data.stats.devices;
 }
 function snapshotIdentity(data:CompatibilityData) {
+  if (data.sourcePagination && (!/^sha256:[a-f0-9]{64}$/.test(data.catalogRevision || '') || data.sourcePagination.total !== data.stats.sources)) throw new Error('Invalid catalog source snapshot');
+  if (data.catalogRevision) return JSON.stringify({total:data.pagination.total,stats:data.stats,revision:data.catalogRevision});
   return JSON.stringify({total:data.pagination.total,stats:data.stats,sources:(data.sources || []).map(source=>({id:source.id,commit:source.commit,revision:source.revision,importedAt:source.importedAt})).sort((a,b)=>String(a.id).localeCompare(String(b.id)))});
 }
-export async function loadCompleteCatalog(fetchPage:(params:URLSearchParams)=>Promise<CompatibilityData>):Promise<CompatibilityData> {
-  const first=await fetchPage(new URLSearchParams({limit:'200',offset:'0'}));
+export async function loadCompleteCatalog(fetchPage:(params:URLSearchParams)=>Promise<CompatibilityData>, options:{sources?:'page'}={}):Promise<CompatibilityData> {
+  const paramsFor=(offset:number, revision?:string)=>{
+    const params=new URLSearchParams({limit:'200',offset:String(offset)});
+    if(options.sources==='page') {
+      params.set('sources','page');params.set('sourceLimit','1');
+      if(revision) params.set('catalogRevision',revision);
+    }
+    return params;
+  };
+  const first=await fetchPage(paramsFor(0));
   const total=first.pagination.total;
   if(!Number.isSafeInteger(total) || total<0 || total>10000 || first.pagination.offset!==0 || first.pagination.limit<1) throw new Error('Invalid catalog pagination');
   const devices=[...first.devices], snapshot=snapshotIdentity(first);
   let page=first;
   while(page.pagination.hasMore) {
     if(!page.devices.length || devices.length>=total) throw new Error('Incomplete catalog page');
-    page=await fetchPage(new URLSearchParams({limit:'200',offset:String(devices.length)}));
+    page=await fetchPage(paramsFor(devices.length,first.catalogRevision));
     if(page.pagination.offset!==devices.length || snapshotIdentity(page)!==snapshot) throw new Error('Catalog changed while loading');
     devices.push(...page.devices);
   }

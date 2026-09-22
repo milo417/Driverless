@@ -40,8 +40,8 @@ const adapterRequirements = {
   'ksnake-x11-config':['ksnake-session.ts','X11 USB A8A4:2255 or receiver A8A5:2255; unique FF01:0010 Input0 56–64-byte and Output0 64-byte channel; repeated valid configuration GETs, source-defined write layout and independent readback, without a firmware allowlist or invented header echo.'],
   'zaunkoenig-m2k-m3k-config':['zaunkoenig-session.ts','M2K 0483:A3CF or M3K 0483:A462; unique vendor FF00 Feature2 firmware and Feature3 configuration roles, valid declared byte lengths when present, parawizard new v0.8 firmware and stable model-valid configuration word; isolated field writes preserve the other bits and require independent complete-word readback.'],
   'logitech-hidpp20-wired':['runtime.ts','Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.'],
-  'koone-wired-config':['koone-session.ts','Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.'],
-  'koone-receiver-config':['koone-session.ts','Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.'],
+  'koone-wired-config':['koone-session.ts','Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require model marker 0,106 and profile 1, not an exact firmware version; actual sensor and settings readback determine controls.'],
+  'koone-receiver-config':['koone-session.ts','Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require model marker 0,106 and profile 1, not an exact firmware version; actual sensor and settings readback determine controls.'],
   'compx-page-config':['compx-session.ts','Unique vendor-page feature report 0 with 64 bytes; INCA requires FFFF/0000; receiver companion identity and independent readback required.'],
   'finalmouse-xpanel-config':['finalmouse-session.ts','Unique vendor collection; ULX output/input 4/5, SLX FF00 output/input 1/2, each 63 bytes.'],
   'razer-viper-v4-config':['razer-session.ts','Known V4 identity; Feature0 configuration transport with correlated 90-byte replies and captured V4 command profile.'],
@@ -221,6 +221,23 @@ export function coverageMarkdown(report) {
   return out.join('\n') + '\n';
 }
 
+// Keep byte-for-byte validation, but do not print two multi-megabyte ledgers
+// through assert.equal's actual/expected fields when provenance changes.
+export function assertCoverageOutput(actual, expected, target = 'research/generated/driver-coverage.json') {
+  if (actual === expected) return;
+  let changed = [];
+  try {
+    const oldInputs = new Map(JSON.parse(actual).inputs.map(input => [input.path, input.sha256]));
+    const newInputs = new Map(JSON.parse(expected).inputs.map(input => [input.path, input.sha256]));
+    changed = [...new Set([...oldInputs.keys(), ...newInputs.keys()])]
+      .filter(file => oldInputs.get(file) !== newInputs.get(file)).sort();
+  } catch { /* Malformed JSON or Markdown must still fail exact comparison. */ }
+  const detail = changed.length
+    ? ` Changed inputs (${changed.length}): ${changed.slice(0, 12).map(file => String(file).slice(0, 160)).join(', ')}${changed.length > 12 ? ', ...' : ''}.`
+    : ' Content differs (including possible formatting or descriptor-scope changes).';
+  throw new Error(`Coverage output is stale: ${target}. Committed SHA256=${sha256(actual)}; expected SHA256=${sha256(expected)}.${detail} After all source edits, run npm run driver:coverage, review both generated files, then npm run driver:coverage:check.`);
+}
+
 async function main(args) {
   let check = false; let reviewPath = DEFAULT_REVIEW_PATH; let outDir = 'research/generated';
   for (let i = 0; i < args.length; i++) {
@@ -246,7 +263,7 @@ async function main(args) {
   if (!check) await mkdir(outDir, {recursive:true});
   for (const [filename, contents] of Object.entries(files)) {
     const target = path.join(outDir, filename);
-    if (check) { if (await readFile(target, 'utf8') !== contents) throw new Error(`Coverage output is stale: ${target}`); }
+    if (check) assertCoverageOutput(await readFile(target, 'utf8'), contents, target);
     else await writeFile(target, contents);
   }
   console.log(JSON.stringify({check, ...report.counts}));

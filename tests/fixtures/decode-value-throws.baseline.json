@@ -5,47 +5,863 @@
   "byFile": {
     "lib/protocols/asus-codec.ts": 7,
     "lib/protocols/aula-codec.ts": 1,
-    "lib/protocols/compx-codec.ts": 74,
+    "lib/protocols/compx-codec.ts": 67,
     "lib/protocols/corsair-codec.ts": 1,
     "lib/protocols/darmoshark-button-codec.ts": 3,
-    "lib/protocols/darmoshark-codec.ts": 35,
-    "lib/protocols/darmoshark-light-codec.ts": 4,
-    "lib/protocols/darmoshark-macro-codec.ts": 11,
+    "lib/protocols/darmoshark-codec.ts": 46,
+    "lib/protocols/darmoshark-light-codec.ts": 6,
+    "lib/protocols/darmoshark-macro-codec.ts": 8,
     "lib/protocols/eeprom16-codec.ts": 7,
     "lib/protocols/endgame-codec.ts": 5,
     "lib/protocols/endgame-profile-codec.ts": 18,
-    "lib/protocols/finalmouse-codec.ts": 6,
-    "lib/protocols/glorious-codec.ts": 10,
-    "lib/protocols/gwolves-codec.ts": 2,
+    "lib/protocols/finalmouse-codec.ts": 7,
+    "lib/protocols/glorious-codec.ts": 14,
+    "lib/protocols/gwolves-codec.ts": 3,
     "lib/protocols/gwolves-htm-codec.ts": 1,
     "lib/protocols/hidpp-codec.ts": 9,
     "lib/protocols/hidpp-extended-codec.ts": 10,
-    "lib/protocols/incott-codec.ts": 10,
+    "lib/protocols/incott-codec.ts": 14,
     "lib/protocols/keychron-codec.ts": 4,
-    "lib/protocols/koone-macro-codec.ts": 9,
     "lib/protocols/ksnake-codec.ts": 4,
     "lib/protocols/mchose-codec.ts": 7,
     "lib/protocols/nape-bindings-codec.ts": 2,
     "lib/protocols/nape-codec.ts": 11,
     "lib/protocols/ninjutso-codec.ts": 17,
-    "lib/protocols/pulsar-cmouse-codec.ts": 7,
+    "lib/protocols/pulsar-cmouse-codec.ts": 4,
     "lib/protocols/pulsar-vmouse-codec.ts": 12,
-    "lib/protocols/pwnage-button-codec.ts": 3,
+    "lib/protocols/pwnage-button-codec.ts": 4,
     "lib/protocols/pwnage-codec.ts": 2,
     "lib/protocols/pwnage-dpi-codec.ts": 19,
-    "lib/protocols/pwnage-power-codec.ts": 4,
-    "lib/protocols/rapoo-codec.ts": 18,
-    "lib/protocols/razer-codec.ts": 20,
+    "lib/protocols/pwnage-power-codec.ts": 6,
+    "lib/protocols/rapoo-codec.ts": 26,
+    "lib/protocols/razer-codec.ts": 23,
     "lib/protocols/razer-current-dpi.ts": 3,
-    "lib/protocols/roccat-codec.ts": 8,
+    "lib/protocols/roccat-codec.ts": 11,
     "lib/protocols/scyrox-button-codec.ts": 1,
-    "lib/protocols/scyrox-codec.ts": 1,
+    "lib/protocols/scyrox-codec.ts": 2,
     "lib/protocols/steelseries-aerox-codec.ts": 7,
-    "lib/protocols/steelseries-codec.ts": 5,
-    "lib/protocols/valkyrie-codec.ts": 7,
-    "lib/protocols/zaunkoenig-codec.ts": 9
+    "lib/protocols/steelseries-codec.ts": 6,
+    "lib/protocols/valkyrie-codec.ts": 21,
+    "lib/protocols/zaunkoenig-codec.ts": 15
   },
+  "callSites": [
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply",
+      "message": "specification: specification(query)"
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply",
+      "message": "encodeCompxWrite: encodeCompxWrite(write)"
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents",
+      "message": "caught encodeGwolvesMacroEvents: encodeGwolvesMacroEvents(events)"
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroReply",
+      "message": "encodeGwolvesMacroOperation: encodeGwolvesMacroOperation(operation)"
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "encodeCompxWrite",
+      "message": "encodeCompxLod: encodeCompxLod(write.value)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower",
+      "message": "integer: integer(battery, 0, 100, 'battery percentage')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower",
+      "message": "integer: integer(charge, 0, 3, 'charge state')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower",
+      "message": "integer: integer(profile, 0, 4, 'profile')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower",
+      "message": "integer: integer(rateCount, 1, 6, 'polling capability')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "decodeDarmosharkPower: decodeDarmosharkPower(snapshot.power, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(activeStage, 0, stageCount - 1, 'active DPI stage')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(angle, -30, 30, 'angle tuning')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(lod, 0, 2, 'lift-off level')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(s[offset], 0, 1, 'sensor boolean')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(stageCount, 1, 5, 'DPI stage mask')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(system[10], 0, 1, 'quick response')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "integer: integer(system[14], 0, 1, 'wheel direction')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "validateDarmosharkDpi: validateDarmosharkDpi(stage.x, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings",
+      "message": "validateDarmosharkDpi: validateDarmosharkDpi(stage.y, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "decodeDarmosharkSettings: decodeDarmosharkSettings(before, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "decodeDarmosharkSettings: decodeDarmosharkSettings(next, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.color[key], 0, 255, 'DPI color')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.stage, 1, config.stageCount, 'DPI color stage')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.stages.length, 1, 5, 'DPI stage count')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.value, -30, 30, 'angle tuning')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.value, 0, 2, 'lift-off level')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.value, 0, 255, 'debounce')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.value, 1, config.stageCount, 'DPI stage')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(change.values[key], 0, key === 'performanceMode' ? 2 : 1, key)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(stage, 1, 5, 'DPI stage')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "integer: integer(stage, 1, config.stageCount, 'DPI stage')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "validateDarmosharkDpi: validateDarmosharkDpi(change.value, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "validateDarmosharkDpi: validateDarmosharkDpi(value.x, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange",
+      "message": "validateDarmosharkDpi: validateDarmosharkDpi(value.y, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings",
+      "message": "decodeDarmosharkPower: decodeDarmosharkPower(snapshot.power, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings",
+      "message": "decodeDarmosharkSettings: decodeDarmosharkSettings(snapshot, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings",
+      "message": "decodeDarmosharkSettings: decodeDarmosharkSettings(snapshot, candidate)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "validateDarmosharkDpi",
+      "message": "integer: integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')"
+    },
+    {
+      "file": "lib/protocols/darmoshark-light-codec.ts",
+      "function": "darmosharkLightColor",
+      "message": "decodeDarmosharkLightMode: decodeDarmosharkLightMode(pages)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-light-codec.ts",
+      "function": "expectedDarmosharkLightMode",
+      "message": "decodeDarmosharkLightMode: decodeDarmosharkLightMode(pages)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-light-codec.ts",
+      "function": "expectedDarmosharkLightMode",
+      "message": "encodeDarmosharkLightMode: encodeDarmosharkLightMode(mode)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-light-codec.ts",
+      "function": "planDarmosharkLightColor",
+      "message": "darmosharkLightColor: darmosharkLightColor(pages, mode)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "DarmosharkMacroReader.finish",
+      "message": "decodeDarmosharkMacroTable: decodeDarmosharkMacroTable(this.buffer!)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeDarmosharkMacroTable",
+      "message": "decodeEvents: decodeEvents(data)"
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeEvents",
+      "message": "caught encodeDarmosharkMacroEvents: encodeDarmosharkMacroEvents(events)"
+    },
+    {
+      "file": "lib/protocols/endgame-profile-codec.ts",
+      "function": "decodeEndgameProfilePages",
+      "message": "copyEndgameProfilePages: copyEndgameProfilePages(pages)"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseActuation",
+      "message": "responseBytes: responseBytes(view, family, 'tmr-actuation')"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseClickModes",
+      "message": "responseBytes: responseBytes(view, family, 'click-mode')"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseColor",
+      "message": "responseBytes: responseBytes(view, family, 'indicator-color')"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseFirmware",
+      "message": "responseBytes: responseBytes(view, family, 'mouse-firmware')"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseMsp",
+      "message": "responseBytes: responseBytes(view, family, 'tmr-msp')"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "decodeFinalmouseValue",
+      "message": "responseBytes: responseBytes(view, family, operation)"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "finalmouseActuationMmToUm",
+      "message": "finalmouseTmrScale: finalmouseTmrScale(mspUm)"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "finalmouseActuationUmToMm",
+      "message": "finalmouseTmrScale: finalmouseTmrScale(mspUm)"
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "responseBytes",
+      "message": "finalmouseCommand: finalmouseCommand(family, operation)"
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "decodeGloriousEternalReport",
+      "message": "encodeGloriousEternalQuery: encodeGloriousEternalQuery(profile)"
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "patchGloriousEternalResearchBlock",
+      "message": "decodeGloriousEternalResearchBlock: decodeGloriousEternalResearchBlock(block)"
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "patchGloriousEternalResearchBlock",
+      "message": "gloriousEternalDpiCode: gloriousEternalDpiCode(change.dpi)"
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile",
+      "message": "readGWolvesProfile: readGWolvesProfile(bytes)"
+    },
+    {
+      "file": "lib/protocols/hidpp-extended-codec.ts",
+      "function": "ExtendedDpiRangeDecoder.add",
+      "message": "decodeExtendedRangeWords: decodeExtendedRangeWords(this.bytes.slice(0, i))"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "decodeIncottDpiReply",
+      "message": "incottRawToDpi: incottRawToDpi(rawCpi, sensor)"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiReadRequest",
+      "message": "stageAndAxis: stageAndAxis(stage, axis)"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiToRaw",
+      "message": "incottDpiMaximum: incottDpiMaximum(sensor)"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiWriteRequest",
+      "message": "decodeIncottDpiReply: decodeIncottDpiReply(sourceReply, sensor)"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiWriteRequest",
+      "message": "incottDpiToRaw: incottDpiToRaw(dpi, sensor)"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiWriteRequest",
+      "message": "stageAndAxis: stageAndAxis(stage, axis)"
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottRawToDpi",
+      "message": "incottDpiMaximum: incottDpiMaximum(sensor)"
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents",
+      "message": "caught encodeKooneMacroEvents: encodeKooneMacroEvents(events)"
+    },
+    {
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "decodeIdentity",
+      "message": "exactBody: exactBody(view, MCHOSE_IDENTITY_BODY_BYTES, 'GET06 identity')"
+    },
+    {
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "decodeSettings",
+      "message": "exactBody: exactBody(view, MCHOSE_SETTINGS_BODY_BYTES, 'GET67 settings')"
+    },
+    {
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "patchMchoseButton",
+      "message": "decodeSettings: decodeSettings(new DataView(raw.buffer))"
+    },
+    {
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "patchMchoseButton",
+      "message": "encodeMchoseButton: encodeMchoseButton(button, type, value)"
+    },
+    {
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "patchMchoseSettings",
+      "message": "decodeSettings: decodeSettings(new DataView(raw.buffer))"
+    },
+    {
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "decodeNapeEncoder",
+      "message": "index: index(direction, 1, 'encoder direction')"
+    },
+    {
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "decodeNapeEncoder",
+      "message": "layer: layer(targetLayer)"
+    },
+    {
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "decodeNapeKeys",
+      "message": "layer: layer(targetLayer)"
+    },
+    {
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "layer",
+      "message": "index: index(value, 7, 'layer')"
+    },
+    {
+      "file": "lib/protocols/nape-codec.ts",
+      "function": "decodeNapePolling",
+      "message": "pollingChannel: pollingChannel(reply[10], reply[11])"
+    },
+    {
+      "file": "lib/protocols/nape-codec.ts",
+      "function": "decodeNapePolling",
+      "message": "pollingChannel: pollingChannel(reply[5], reply[6])"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2Configuration",
+      "message": "readNinjutsoV2Configuration: readNinjutsoV2Configuration(view, format)"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2ControlReply",
+      "message": "batteryPercent: batteryPercent(raw[9])"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2ControlReply",
+      "message": "charging: charging(raw[10])"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2ControlReply",
+      "message": "profileIndex: profileIndex(raw[9])"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "inspectNinjutsoV2ControlReply",
+      "message": "specification: specification(query)"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "readNinjutsoV2Configuration",
+      "message": "batteryPercent: batteryPercent(raw[16])"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "readNinjutsoV2Configuration",
+      "message": "charging: charging(raw[17])"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "readNinjutsoV2Configuration",
+      "message": "payloadSize: payloadSize(format)"
+    },
+    {
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "specification",
+      "message": "payloadSize: payloadSize(query.format)"
+    },
+    {
+      "file": "lib/protocols/pulsar-cmouse-codec.ts",
+      "function": "decodePulsarCDpi",
+      "message": "rejectPulsarCAxis: rejectPulsarCAxis(reading.issues[0].code)"
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVReply",
+      "message": "specification: specification(query)"
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "current",
+      "message": "caught pwnageKeyboardValue: pwnageKeyboardValue(keyboard)"
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "pwnageButtonState",
+      "message": "current: current(row)"
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "pwnageButtonState",
+      "message": "pwnageButtonActionValue: pwnageButtonActionValue(id)"
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "pwnageButtonState",
+      "message": "pwnageKeepsLeft: pwnageKeepsLeft(buttons, row.id, { kind: 4, data: [0, 4] })"
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "pwnageButtonState",
+      "message": "pwnageKeepsLeft: pwnageKeepsLeft(buttons, row.id, pwnageButtonActionValue(id))"
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "pwnageKeepsLeft",
+      "message": "current: current(row)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "encodePwnageDpiActive",
+      "message": "frame: frame(2, 1, 2, profile)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "encodePwnageDpiColors",
+      "message": "frame: frame(1 + 3 * colors.length, 2, 1, profile)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "encodePwnageDpiTable",
+      "message": "frame: frame(2 + 4 * stages.length, 1, 1, profile)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "planPwnageDpi",
+      "message": "encodePwnageDpiActive: encodePwnageDpiActive(profile, expected.active, expected.stages.length)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "planPwnageDpi",
+      "message": "encodePwnageDpiActive: encodePwnageDpiActive(profile, expected.active, expected.stages.length)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "planPwnageDpi",
+      "message": "encodePwnageDpiColors: encodePwnageDpiColors(profile, expected.colors)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "planPwnageDpi",
+      "message": "encodePwnageDpiColors: encodePwnageDpiColors(profile, expected.colors)"
+    },
+    {
+      "file": "lib/protocols/pwnage-dpi-codec.ts",
+      "function": "planPwnageDpi",
+      "message": "encodePwnageDpiTable: encodePwnageDpiTable(profile, expected.stages, before.maximum)"
+    },
+    {
+      "file": "lib/protocols/pwnage-power-codec.ts",
+      "function": "planPwnagePower",
+      "message": "encodePwnagePowerRead: encodePwnagePowerRead(field, profile)"
+    },
+    {
+      "file": "lib/protocols/pwnage-power-codec.ts",
+      "function": "planPwnagePower",
+      "message": "validatePwnagePowerDraft: validatePwnagePowerDraft(draft)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "applyRapooPatch",
+      "message": "encodeRapooWrite: encodeRapooWrite(patch.address, patch.data)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "applyRapooPatch",
+      "message": "rapooProfileBase: rapooProfileBase(snapshot.profile)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooRead",
+      "message": "decodeRapooAck: decodeRapooAck(reply)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooRead",
+      "message": "integer: integer(length, 1, 24, 'read length')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings",
+      "message": "integer: integer(activeStage, 0, stageCount - 1, 'active DPI stage')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings",
+      "message": "integer: integer(stageCount, 1, 7, 'enabled DPI stage count')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings",
+      "message": "readRapooSettings: readRapooSettings(snapshot, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings",
+      "message": "validateRapooDpi: validateRapooDpi(stage.x, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings",
+      "message": "validateRapooDpi: validateRapooDpi(stage.y, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "encodeRapooDpi",
+      "message": "validateRapooDpi: validateRapooDpi(value, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "encodeRapooWrite",
+      "message": "integer: integer(address, 0, 0xffff, 'write address')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "decodeRapooSettings: decodeRapooSettings(snapshot, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "encodeRapooDpi: encodeRapooDpi(change.value, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "encodeRapooDpi: encodeRapooDpi(change.value, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "encodeRapooDpi: encodeRapooDpi(stage[axis], candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "encodeRapooPolling: encodeRapooPolling(change.value)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "integer: integer(change.value, 1, config.stageCount, 'DPI stage')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "integer: integer(stage, 1, config.stageCount, 'DPI stage')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "rapooProfileBase: rapooProfileBase(snapshot.profile)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "validateRapooDpi: validateRapooDpi(change.value, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "validateRapooDpi: validateRapooDpi(stage.x, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange",
+      "message": "validateRapooDpi: validateRapooDpi(stage.y, candidate)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "rapooProfileBase",
+      "message": "integer: integer(profile, 0, 7, 'profile')"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "readRapooSettings",
+      "message": "rapooProfileBase: rapooProfileBase(snapshot.profile)"
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "validateRapooDpi",
+      "message": "integer: integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')"
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "decodeRazerDpiStages",
+      "message": "readRazerDpiStages: readRazerDpiStages(payload, profile)"
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "decodeRazerReply",
+      "message": "razerChecksum: razerChecksum(frame)"
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "decodeRazerReply",
+      "message": "specification: specification(query, profile)"
+    },
+    {
+      "file": "lib/protocols/roccat-codec.ts",
+      "function": "patchRoccatSettings",
+      "message": "decodeRoccatSettings: decodeRoccatSettings(original)"
+    },
+    {
+      "file": "lib/protocols/scyrox-button-codec.ts",
+      "function": "scyroxButtonCurrent",
+      "message": "scyroxShortcut: scyroxShortcut(shortcuts, button)"
+    },
+    {
+      "file": "lib/protocols/scyrox-button-codec.ts",
+      "function": "scyroxShortcut",
+      "message": "encodeScyroxMedia: encodeScyroxMedia(action.usage)"
+    },
+    {
+      "file": "lib/protocols/scyrox-codec.ts",
+      "function": "scyroxStageCountOptions",
+      "message": "caught decodeScyroxDpi: decodeScyroxDpi(snapshot.dpi.slice(index * size, (index + 1) * size), model)"
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpi",
+      "message": "decodeValkyrieDpi: decodeValkyrieDpi(raw)"
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "decodeValkyrieDpi: decodeValkyrieDpi(dpi.raw)"
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "decodeValkyrieDpi: decodeValkyrieDpi(raw)"
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "valkyrieDpiPacket",
+      "message": "valkyriePacket: valkyriePacket(0x10, [profile, dpi.active, 6])"
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "valkyrieRatePacket",
+      "message": "valkyriePacket: valkyriePacket(8, [RATE_CODES[index]])"
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigConfig",
+      "message": "decodeZaunkoenigWord: decodeZaunkoenigWord(view.getUint16(1, true), candidate)"
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig",
+      "message": "decodeZaunkoenigWord: decodeZaunkoenigWord((current.word & ~mask) | value, candidate)"
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig",
+      "message": "decodeZaunkoenigWord: decodeZaunkoenigWord(config.word, candidate)"
+    }
+  ],
   "caught": [
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "A macro needs 1–2045 events."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro delay."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro key event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro mouse event."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Invalid macro wheel direction."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Macro exceeds the reviewed 4090-byte limit."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
+      "message": "Unknown macro event."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
+      "message": "A Darmoshark macro leaves keys pressed."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
+      "message": "Invalid Darmoshark macro event count."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
+      "message": "Invalid Darmoshark macro timing."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
+      "message": "This Darmoshark macro event is not supported for binding."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
+      "message": "Unbalanced Darmoshark macro key events."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile → readGWolvesProfile(bytes)",
+      "message": "G-Wolves DPI is outside the reviewed range."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile → readGWolvesProfile(bytes)",
+      "message": "Invalid G-Wolves DPI stage checksum."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile → readGWolvesProfile(bytes)",
+      "message": "Unknown G-Wolves polling rate."
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile → readGWolvesProfile(bytes)",
+      "message": "Unreviewed G-Wolves DPI stage mode."
+    },
     {
       "file": "lib/protocols/gwolves-codec.ts",
       "function": "readGWolvesProfile",
@@ -65,19 +881,348 @@
       "file": "lib/protocols/gwolves-codec.ts",
       "function": "readGWolvesProfile",
       "message": "Unreviewed G-Wolves DPI stage mode."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "A KO-ONE macro needs 1–512 events."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Invalid KO-ONE macro delay."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Invalid KO-ONE macro event."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Invalid KO-ONE macro key."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Invalid KO-ONE macro modifier."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Invalid KO-ONE macro mouse button."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Invalid KO-ONE macro wheel direction."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "KO-ONE macro exceeds the 1024-byte editor limit."
+    },
+    {
+      "file": "lib/protocols/koone-macro-codec.ts",
+      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
+      "message": "Unknown KO-ONE macro event."
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "current → pwnageKeyboardValue(keyboard)",
+      "message": "Invalid Pwnage keyboard binding."
+    },
+    {
+      "file": "lib/protocols/scyrox-codec.ts",
+      "function": "scyroxStageCountOptions → decodeScyroxDpi(snapshot.dpi.slice(index * size, (index + 1) * size), model)",
+      "message": "Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
     }
   ],
   "counts": {
-    "caught": 4,
-    "deviceReply": 285,
-    "encoderViaDecoder": 74,
-    "files": 41,
-    "requestShape": 35,
-    "value": 394
+    "callSites": 146,
+    "caught": 32,
+    "deviceReply": 344,
+    "encoderViaDecoder": 54,
+    "files": 40,
+    "opaque": 45,
+    "requestShape": 36,
+    "value": 434
   },
+  "opaque": [
+    {
+      "contextHash": "b7c5614251e9f225ff12cb87eb184d1d1e47b8307d03f2094b4227c25695a0ea",
+      "file": "lib/protocols/aula-codec.ts",
+      "function": "decodeAulaSetting",
+      "message": "Unrecognized AULA ${setting} value."
+    },
+    {
+      "contextHash": "5d7154a2463e172d7eccc91c22b81d89b05fb7fedbc081dd25a9bd44726cb40d",
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxReply",
+      "message": "Unverified CompX response 0x${data[0].toString(16)}."
+    },
+    {
+      "contextHash": "6413613072824155d90ee414d4c731a246831e1ed2772bba44ac2390d05b8e6b",
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeCompxWriteReply",
+      "message": "Unverified CompX write status 0x${bytes[0].toString(16)}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(battery, 0, 100, 'battery percentage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(charge, 0, 3, 'charge state')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(profile, 0, 4, 'profile')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkPower → integer(rateCount, 1, 6, 'polling capability')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(activeStage, 0, stageCount - 1, 'active DPI stage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(angle, -30, 30, 'angle tuning')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(lod, 0, 2, 'lift-off level')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(s[offset], 0, 1, 'sensor boolean')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(stageCount, 1, 5, 'DPI stage mask')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(system[10], 0, 1, 'quick response')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(system[14], 0, 1, 'wheel direction')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.color[key], 0, 255, 'DPI color')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.stage, 1, config.stageCount, 'DPI color stage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.stages.length, 1, 5, 'DPI stage count')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.value, -30, 30, 'angle tuning')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.value, 0, 2, 'lift-off level')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.value, 0, 255, 'debounce')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.value, 1, config.stageCount, 'DPI stage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.values[key], 0, key === 'performanceMode' ? 2 : 1, key)",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(stage, 1, 5, 'DPI stage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(stage, 1, config.stageCount, 'DPI stage')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "206dc73dd3495d654e3b2c5a418a575c8c78e38587aab9f306e4fa436007e959",
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "validateDarmosharkDpi → integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')",
+      "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "contextHash": "3f4861a311f69f64b68bfac1e5e62c7d2f72e8ec6075d34da85a3f320829acb8",
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "decodeEndgameFeature",
+      "message": "Endgame device rejected the operation (status ${data[0]})."
+    },
+    {
+      "contextHash": "63f73c0aa66d03bd763ba2dcdf2d14457ac74254b0ff21f6d3b95a11ad052607",
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile",
+      "message": "reading.issues[0].reason"
+    },
+    {
+      "contextHash": "4495883d88dc4cbe009cbd8d95072ec39a4ef3fc061d44b02525fbc84db1b1f3",
+      "file": "lib/protocols/hidpp-extended-codec.ts",
+      "function": "decodeExtendedCapabilities",
+      "message": "Invalid extended DPI capabilities: ${reason}. Reply bytes: ${hex(data)}"
+    },
+    {
+      "contextHash": "0b463be6d442694159a82180062443599bb5dec1f82fed8990ad0526b774b691",
+      "file": "lib/protocols/hidpp-extended-codec.ts",
+      "function": "decodeExtendedLodOptions",
+      "message": "Invalid extended LOD list: sensor echo is ${data[0]}, expected ${sensor}."
+    },
+    {
+      "contextHash": "b4de131bf2e4a377c0272e9eaa01a394d9d75c2cdd71006bb5ce6265506a9b2b",
+      "file": "lib/protocols/hidpp-extended-codec.ts",
+      "function": "decodeExtendedLodOptions",
+      "message": "Unsupported extended LOD option count ${count}: this build reads at most 4."
+    },
+    {
+      "contextHash": "a51865d2d5bf5482953eb9dc427b547465db8538a68a2f0f92a4b27a90a98313",
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "decodeIdentity → exactBody(view, MCHOSE_IDENTITY_BODY_BYTES, 'GET06 identity')",
+      "message": "Expected an explicit ${expectedBytes}-byte MCHOSE ${label} body."
+    },
+    {
+      "contextHash": "a51865d2d5bf5482953eb9dc427b547465db8538a68a2f0f92a4b27a90a98313",
+      "file": "lib/protocols/mchose-codec.ts",
+      "function": "decodeSettings → exactBody(view, MCHOSE_SETTINGS_BODY_BYTES, 'GET67 settings')",
+      "message": "Expected an explicit ${expectedBytes}-byte MCHOSE ${label} body."
+    },
+    {
+      "contextHash": "1db5aa1f30e4a90a61e8a4114d66a17fe4cbe03c30d26e72c48ccff31503da9e",
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "decodeNapeEncoder → index(direction, 1, 'encoder direction')",
+      "message": "Invalid Nape ${label}."
+    },
+    {
+      "contextHash": "1db5aa1f30e4a90a61e8a4114d66a17fe4cbe03c30d26e72c48ccff31503da9e",
+      "file": "lib/protocols/nape-bindings-codec.ts",
+      "function": "layer → index(value, 7, 'layer')",
+      "message": "Invalid Nape ${label}."
+    },
+    {
+      "contextHash": "3b9ae63705a8989c196c8179329d39e8a03bde2ddbaa9b7fcc86f513d608ed16",
+      "file": "lib/protocols/ninjutso-codec.ts",
+      "function": "rawReport",
+      "message": "Ninjutso offline report must contain exactly ${length} bytes including its report ID."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooRead → integer(length, 1, 24, 'read length')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings → integer(activeStage, 0, stageCount - 1, 'active DPI stage')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings → integer(stageCount, 1, 7, 'enabled DPI stage count')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "encodeRapooWrite → integer(address, 0, 0xffff, 'write address')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange → integer(change.value, 1, config.stageCount, 'DPI stage')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange → integer(stage, 1, config.stageCount, 'DPI stage')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "rapooProfileBase → integer(profile, 0, 7, 'profile')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "bc37fa296286baa68a1fcf39410e246ce45c7b877b81616dbd30e692c22c610e",
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "validateRapooDpi → integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')",
+      "message": "Invalid Rapoo ${label}."
+    },
+    {
+      "contextHash": "989c1c84b5e31347ebec333c0cf5fb59fb52aec9c6fda41d22478eca1fe80c6a",
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "featureView",
+      "message": "Zaunkoenig Feature report ${reportId} reply ID mismatch."
+    },
+    {
+      "contextHash": "e3df9f05072377c5e2ae325664084f83cea71127a8d624e7d3826f29d926031f",
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig",
+      "message": "Zaunkoenig DPI must be ${candidate.dpiStep}–${candidate.dpiMax} in steps of ${candidate.dpiStep}."
+    }
+  ],
   "registry": "lib/protocols/registry.ts",
-  "scanVersion": "decode-throw-scan-v1",
-  "schemaVersion": 3,
+  "scanVersion": "decode-throw-scan-v2",
+  "schemaVersion": 4,
   "value": [
     {
       "file": "lib/protocols/asus-codec.ts",
@@ -401,48 +1546,13 @@
     },
     {
       "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "A macro needs 1–2045 events."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Invalid macro delay."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Invalid macro event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Invalid macro key event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Invalid macro mouse event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Invalid macro wheel direction."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Macro exceeds the reviewed 4090-byte limit."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
-      "function": "decodeGwolvesMacroEvents → encodeGwolvesMacroEvents(events)",
-      "message": "Unknown macro event."
-    },
-    {
-      "file": "lib/protocols/compx-codec.ts",
       "function": "decodeGwolvesMacroReply",
       "message": "G-Wolves macro command failed; reconnect and inspect the device."
+    },
+    {
+      "file": "lib/protocols/compx-codec.ts",
+      "function": "decodeGwolvesMacroReply → encodeGwolvesMacroOperation(operation)",
+      "message": "Invalid G-Wolves macro slot."
     },
     {
       "file": "lib/protocols/compx-codec.ts",
@@ -516,22 +1626,22 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkPower → integer(battery,0,100,'battery percentage')",
+      "function": "decodeDarmosharkPower → integer(battery, 0, 100, 'battery percentage')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkPower → integer(charge,0,3,'charge state')",
+      "function": "decodeDarmosharkPower → integer(charge, 0, 3, 'charge state')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkPower → integer(profile,0,4,'profile')",
+      "function": "decodeDarmosharkPower → integer(profile, 0, 4, 'profile')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkPower → integer(rateCount,1,6,'polling capability')",
+      "function": "decodeDarmosharkPower → integer(rateCount, 1, 6, 'polling capability')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
@@ -541,38 +1651,53 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(activeStage,0,stageCount-1,'active DPI stage')",
+      "function": "decodeDarmosharkSettings → decodeDarmosharkPower(snapshot.power, candidate)",
+      "message": "Invalid Darmoshark power record."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → integer(activeStage, 0, stageCount - 1, 'active DPI stage')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(angle,-30,30,'angle tuning')",
+      "function": "decodeDarmosharkSettings → integer(angle, -30, 30, 'angle tuning')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(lod,0,2,'lift-off level')",
+      "function": "decodeDarmosharkSettings → integer(lod, 0, 2, 'lift-off level')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(s[offset],0,1,'sensor boolean')",
+      "function": "decodeDarmosharkSettings → integer(s[offset], 0, 1, 'sensor boolean')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(stageCount,1,5,'DPI stage mask')",
+      "function": "decodeDarmosharkSettings → integer(stageCount, 1, 5, 'DPI stage mask')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(system[10],0,1,'quick response')",
+      "function": "decodeDarmosharkSettings → integer(system[10], 0, 1, 'quick response')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "decodeDarmosharkSettings → integer(system[14],0,1,'wheel direction')",
+      "function": "decodeDarmosharkSettings → integer(system[14], 0, 1, 'wheel direction')",
       "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → validateDarmosharkDpi(stage.x, candidate)",
+      "message": "Darmoshark DPI must use a 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "decodeDarmosharkSettings → validateDarmosharkDpi(stage.y, candidate)",
+      "message": "Darmoshark DPI must use a 50-DPI step."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
@@ -626,53 +1751,93 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.color[key],0,255,'DPI color')",
+      "function": "planDarmosharkChange → decodeDarmosharkSettings(before, candidate)",
+      "message": "Unsupported Darmoshark polling code or capability."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → decodeDarmosharkSettings(next, candidate)",
+      "message": "Unsupported Darmoshark polling code or capability."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → integer(change.color[key], 0, 255, 'DPI color')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.stage,1,config.stageCount,'DPI color stage')",
+      "function": "planDarmosharkChange → integer(change.stage, 1, config.stageCount, 'DPI color stage')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.stages.length,1,5,'DPI stage count')",
+      "function": "planDarmosharkChange → integer(change.stages.length, 1, 5, 'DPI stage count')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.value,-30,30,'angle tuning')",
+      "function": "planDarmosharkChange → integer(change.value, -30, 30, 'angle tuning')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.value,0,2,'lift-off level')",
+      "function": "planDarmosharkChange → integer(change.value, 0, 2, 'lift-off level')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.value,0,255,'debounce')",
+      "function": "planDarmosharkChange → integer(change.value, 0, 255, 'debounce')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.value,1,config.stageCount,'DPI stage')",
+      "function": "planDarmosharkChange → integer(change.value, 1, config.stageCount, 'DPI stage')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(change.values[key],0,key==='performanceMode'?2:1,key)",
+      "function": "planDarmosharkChange → integer(change.values[key], 0, key === 'performanceMode' ? 2 : 1, key)",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(stage,1,5,'DPI stage')",
+      "function": "planDarmosharkChange → integer(stage, 1, 5, 'DPI stage')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "planDarmosharkChange → integer(stage,1,config.stageCount,'DPI stage')",
+      "function": "planDarmosharkChange → integer(stage, 1, config.stageCount, 'DPI stage')",
       "message": "Invalid Darmoshark ${label}."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → validateDarmosharkDpi(change.value, candidate)",
+      "message": "Darmoshark DPI must use a 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → validateDarmosharkDpi(value.x, candidate)",
+      "message": "Darmoshark DPI must use a 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "planDarmosharkChange → validateDarmosharkDpi(value.y, candidate)",
+      "message": "Darmoshark DPI must use a 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings → decodeDarmosharkPower(snapshot.power, candidate)",
+      "message": "Invalid Darmoshark power record."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings → decodeDarmosharkSettings(snapshot, candidate)",
+      "message": "Unsupported Darmoshark polling code or capability."
+    },
+    {
+      "file": "lib/protocols/darmoshark-codec.ts",
+      "function": "readDarmosharkSettings → decodeDarmosharkSettings(snapshot, candidate)",
+      "message": "Unsupported Darmoshark polling code or capability."
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
@@ -681,12 +1846,22 @@
     },
     {
       "file": "lib/protocols/darmoshark-codec.ts",
-      "function": "validateDarmosharkDpi → integer(value,candidate.dpiMin,candidate.dpiMax,'DPI')",
+      "function": "validateDarmosharkDpi → integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')",
       "message": "Invalid Darmoshark ${label}."
     },
     {
       "file": "lib/protocols/darmoshark-light-codec.ts",
+      "function": "darmosharkLightColor → decodeDarmosharkLightMode(pages)",
+      "message": "Invalid Darmoshark light pages or mode."
+    },
+    {
+      "file": "lib/protocols/darmoshark-light-codec.ts",
       "function": "decodeDarmosharkLightMode",
+      "message": "Invalid Darmoshark light pages or mode."
+    },
+    {
+      "file": "lib/protocols/darmoshark-light-codec.ts",
+      "function": "expectedDarmosharkLightMode → decodeDarmosharkLightMode(pages)",
       "message": "Invalid Darmoshark light pages or mode."
     },
     {
@@ -716,6 +1891,16 @@
     },
     {
       "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "DarmosharkMacroReader.finish → decodeDarmosharkMacroTable(this.buffer!)",
+      "message": "Invalid Darmoshark macro record boundary or duplicate index."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
+      "function": "DarmosharkMacroReader.finish → decodeDarmosharkMacroTable(this.buffer!)",
+      "message": "Unexpected data after an empty Darmoshark macro store."
+    },
+    {
+      "file": "lib/protocols/darmoshark-macro-codec.ts",
       "function": "DarmosharkMacroReader.push",
       "message": "Darmoshark macro store exceeds its page address range."
     },
@@ -733,31 +1918,6 @@
       "file": "lib/protocols/darmoshark-macro-codec.ts",
       "function": "decodeDarmosharkMacroTable",
       "message": "Unexpected data after an empty Darmoshark macro store."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
-      "message": "A Darmoshark macro leaves keys pressed."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
-      "message": "Invalid Darmoshark macro event count."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
-      "message": "Invalid Darmoshark macro timing."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
-      "message": "This Darmoshark macro event is not supported for binding."
-    },
-    {
-      "file": "lib/protocols/darmoshark-macro-codec.ts",
-      "function": "decodeEvents → encodeDarmosharkMacroEvents(events)",
-      "message": "Unbalanced Darmoshark macro key events."
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
@@ -901,12 +2061,12 @@
     },
     {
       "file": "lib/protocols/endgame-profile-codec.ts",
-      "function": "decodeEndgameProfilePages",
+      "function": "decodeEndgameProfilePages → copyEndgameProfilePages(pages)",
       "message": "Endgame profile pages disagree on their target."
     },
     {
       "file": "lib/protocols/endgame-profile-codec.ts",
-      "function": "decodeEndgameProfilePages",
+      "function": "decodeEndgameProfilePages → copyEndgameProfilePages(pages)",
       "message": "Invalid or inactive Endgame profile target."
     },
     {
@@ -937,6 +2097,11 @@
     {
       "file": "lib/protocols/finalmouse-codec.ts",
       "function": "finalmouseCommand",
+      "message": "Unsupported Finalmouse read command."
+    },
+    {
+      "file": "lib/protocols/finalmouse-codec.ts",
+      "function": "responseBytes → finalmouseCommand(family, operation)",
       "message": "Unsupported Finalmouse read command."
     },
     {
@@ -990,9 +2155,34 @@
       "message": "Unsupported Eternal research change."
     },
     {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "patchGloriousEternalResearchBlock → decodeGloriousEternalResearchBlock(block)",
+      "message": "Invalid Eternal stage metadata."
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "patchGloriousEternalResearchBlock → decodeGloriousEternalResearchBlock(block)",
+      "message": "Unsupported Eternal DPI."
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "patchGloriousEternalResearchBlock → decodeGloriousEternalResearchBlock(block)",
+      "message": "Unsupported Eternal polling code."
+    },
+    {
+      "file": "lib/protocols/glorious-codec.ts",
+      "function": "patchGloriousEternalResearchBlock → gloriousEternalDpiCode(change.dpi)",
+      "message": "Unsupported Eternal DPI."
+    },
+    {
       "file": "lib/protocols/gwolves-codec.ts",
       "function": "decodeGWolvesProfile",
       "message": "reading.issues[0].reason"
+    },
+    {
+      "file": "lib/protocols/gwolves-codec.ts",
+      "function": "decodeGWolvesProfile → readGWolvesProfile(bytes)",
+      "message": "Invalid G-Wolves DPI stage selection."
     },
     {
       "file": "lib/protocols/gwolves-codec.ts",
@@ -1101,6 +2291,11 @@
     },
     {
       "file": "lib/protocols/incott-codec.ts",
+      "function": "decodeIncottDpiReply → incottRawToDpi(rawCpi, sensor)",
+      "message": "Incott raw CPI is outside the confirmed sensor table."
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
       "function": "decodeIncottOnline",
       "message": "Invalid Incott online flag."
     },
@@ -1136,6 +2331,16 @@
     },
     {
       "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiToRaw → incottDpiMaximum(sensor)",
+      "message": "Unconfirmed Incott sensor."
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottDpiWriteRequest → incottDpiToRaw(dpi, sensor)",
+      "message": "Incott DPI is outside the confirmed sensor table."
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
       "function": "incottDpiWriteRequest → stageAndAxis(stage, axis)",
       "message": "Incott stage must be 0..5 and axis must be 0, 1 or 2."
     },
@@ -1143,6 +2348,11 @@
       "file": "lib/protocols/incott-codec.ts",
       "function": "incottRawToDpi",
       "message": "Incott raw CPI is outside the confirmed sensor table."
+    },
+    {
+      "file": "lib/protocols/incott-codec.ts",
+      "function": "incottRawToDpi → incottDpiMaximum(sensor)",
+      "message": "Unconfirmed Incott sensor."
     },
     {
       "file": "lib/protocols/incott-codec.ts",
@@ -1168,51 +2378,6 @@
       "file": "lib/protocols/keychron-codec.ts",
       "function": "decodeKeychronStatus",
       "message": "Invalid Keychron M6 status report."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "A KO-ONE macro needs 1–512 events."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Invalid KO-ONE macro delay."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Invalid KO-ONE macro event."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Invalid KO-ONE macro key."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Invalid KO-ONE macro modifier."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Invalid KO-ONE macro mouse button."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Invalid KO-ONE macro wheel direction."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "KO-ONE macro exceeds the 1024-byte editor limit."
-    },
-    {
-      "file": "lib/protocols/koone-macro-codec.ts",
-      "function": "decodeKooneMacroEvents → encodeKooneMacroEvents(events)",
-      "message": "Unknown KO-ONE macro event."
     },
     {
       "file": "lib/protocols/ksnake-codec.ts",
@@ -1251,7 +2416,7 @@
     },
     {
       "file": "lib/protocols/mchose-codec.ts",
-      "function": "patchMchoseButton → encodeMchoseButton(button,type,value)",
+      "function": "patchMchoseButton → encodeMchoseButton(button, type, value)",
       "message": "Invalid MCHOSE button assignment."
     },
     {
@@ -1421,21 +2586,6 @@
     },
     {
       "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis → rejectPulsarCAxis(reading.issue.code)",
-      "message": "Unsupported Pulsar DPI range."
-    },
-    {
-      "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis → rejectPulsarCAxis(reading.issue.code)",
-      "message": "Unsupported Pulsar DPI step."
-    },
-    {
-      "file": "lib/protocols/pulsar-cmouse-codec.ts",
-      "function": "axis → rejectPulsarCAxis(reading.issue.code)",
-      "message": "Unsupported Pulsar DPI."
-    },
-    {
-      "file": "lib/protocols/pulsar-cmouse-codec.ts",
       "function": "decodePulsarCDpi → rejectPulsarCAxis(reading.issues[0].code)",
       "message": "Unsupported Pulsar DPI range."
     },
@@ -1526,6 +2676,11 @@
     },
     {
       "file": "lib/protocols/pwnage-button-codec.ts",
+      "function": "pwnageButtonState → pwnageButtonActionValue(id)",
+      "message": "Unsupported Pwnage button action."
+    },
+    {
+      "file": "lib/protocols/pwnage-button-codec.ts",
       "function": "pwnageKeyboardValue",
       "message": "Invalid Pwnage keyboard binding."
     },
@@ -1566,17 +2721,17 @@
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "encodePwnageDpiActive → frame(2,1,2,profile)",
+      "function": "encodePwnageDpiActive → frame(2, 1, 2, profile)",
       "message": "Invalid Pwnage DPI profile."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "encodePwnageDpiColors → frame(1+3*colors.length,2,1,profile)",
+      "function": "encodePwnageDpiColors → frame(1 + 3 * colors.length, 2, 1, profile)",
       "message": "Invalid Pwnage DPI profile."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "encodePwnageDpiTable → frame(2+4*stages.length,1,1,profile)",
+      "function": "encodePwnageDpiTable → frame(2 + 4 * stages.length, 1, 1, profile)",
       "message": "Invalid Pwnage DPI profile."
     },
     {
@@ -1611,27 +2766,27 @@
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "planPwnageDpi → encodePwnageDpiActive(profile,expected.active,expected.stages.length)",
+      "function": "planPwnageDpi → encodePwnageDpiActive(profile, expected.active, expected.stages.length)",
       "message": "Invalid Pwnage DPI stage selection."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "planPwnageDpi → encodePwnageDpiActive(profile,expected.active,expected.stages.length)",
+      "function": "planPwnageDpi → encodePwnageDpiActive(profile, expected.active, expected.stages.length)",
       "message": "Invalid Pwnage DPI stage selection."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "planPwnageDpi → encodePwnageDpiColors(profile,expected.colors)",
+      "function": "planPwnageDpi → encodePwnageDpiColors(profile, expected.colors)",
       "message": "Invalid Pwnage DPI colors."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "planPwnageDpi → encodePwnageDpiColors(profile,expected.colors)",
+      "function": "planPwnageDpi → encodePwnageDpiColors(profile, expected.colors)",
       "message": "Invalid Pwnage DPI colors."
     },
     {
       "file": "lib/protocols/pwnage-dpi-codec.ts",
-      "function": "planPwnageDpi → encodePwnageDpiTable(profile,expected.stages,before.maximum)",
+      "function": "planPwnageDpi → encodePwnageDpiTable(profile, expected.stages, before.maximum)",
       "message": "Invalid Pwnage DPI table."
     },
     {
@@ -1641,8 +2796,18 @@
     },
     {
       "file": "lib/protocols/pwnage-power-codec.ts",
-      "function": "planPwnagePower → encodePwnagePowerRead(field,profile)",
+      "function": "planPwnagePower → encodePwnagePowerRead(field, profile)",
       "message": "Unknown Pwnage sleep field."
+    },
+    {
+      "file": "lib/protocols/pwnage-power-codec.ts",
+      "function": "planPwnagePower → validatePwnagePowerDraft(draft)",
+      "message": "Deep sleep must follow light sleep within the native ranges."
+    },
+    {
+      "file": "lib/protocols/pwnage-power-codec.ts",
+      "function": "planPwnagePower → validatePwnagePowerDraft(draft)",
+      "message": "Invalid Pwnage sleep draft."
     },
     {
       "file": "lib/protocols/pwnage-power-codec.ts",
@@ -1661,12 +2826,12 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "applyRapooPatch → encodeRapooWrite(patch.address,patch.data)",
+      "function": "applyRapooPatch → encodeRapooWrite(patch.address, patch.data)",
       "message": "Invalid Rapoo write data."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "applyRapooPatch → encodeRapooWrite(patch.address,patch.data)",
+      "function": "applyRapooPatch → encodeRapooWrite(patch.address, patch.data)",
       "message": "Rapoo write is outside the implemented DPI table/polling fields."
     },
     {
@@ -1676,7 +2841,12 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "decodeRapooRead → integer(length,1,24,'read length')",
+      "function": "decodeRapooRead → decodeRapooAck(reply)",
+      "message": "Rapoo rejected the EEPROM request."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooRead → integer(length, 1, 24, 'read length')",
       "message": "Invalid Rapoo ${label}."
     },
     {
@@ -1686,17 +2856,32 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "decodeRapooSettings → integer(activeStage,0,stageCount-1,'active DPI stage')",
+      "function": "decodeRapooSettings → integer(activeStage, 0, stageCount - 1, 'active DPI stage')",
       "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "decodeRapooSettings → integer(stageCount,1,7,'enabled DPI stage count')",
+      "function": "decodeRapooSettings → integer(stageCount, 1, 7, 'enabled DPI stage count')",
       "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "encodeRapooWrite → integer(address,0,0xffff,'write address')",
+      "function": "decodeRapooSettings → validateRapooDpi(stage.x, candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "decodeRapooSettings → validateRapooDpi(stage.y, candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "encodeRapooDpi → validateRapooDpi(value, candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "encodeRapooWrite → integer(address, 0, 0xffff, 'write address')",
       "message": "Invalid Rapoo ${label}."
     },
     {
@@ -1716,22 +2901,42 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange → decodeRapooSettings(snapshot, candidate)",
+      "message": "Unknown Rapoo polling code."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
       "function": "planRapooChange → encodeRapooPolling(change.value)",
       "message": "Unsupported Rapoo polling rate."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "planRapooChange → integer(change.value,1,config.stageCount,'DPI stage')",
+      "function": "planRapooChange → integer(change.value, 1, config.stageCount, 'DPI stage')",
       "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "planRapooChange → integer(stage,1,config.stageCount,'DPI stage')",
+      "function": "planRapooChange → integer(stage, 1, config.stageCount, 'DPI stage')",
       "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "rapooProfileBase → integer(profile,0,7,'profile')",
+      "function": "planRapooChange → validateRapooDpi(change.value, candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange → validateRapooDpi(stage.x, candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "planRapooChange → validateRapooDpi(stage.y, candidate)",
+      "message": "Rapoo DPI must use the declared 50-DPI step."
+    },
+    {
+      "file": "lib/protocols/rapoo-codec.ts",
+      "function": "rapooProfileBase → integer(profile, 0, 7, 'profile')",
       "message": "Invalid Rapoo ${label}."
     },
     {
@@ -1741,13 +2946,23 @@
     },
     {
       "file": "lib/protocols/rapoo-codec.ts",
-      "function": "validateRapooDpi → integer(value,candidate.dpiMin,candidate.dpiMax,'DPI')",
+      "function": "validateRapooDpi → integer(value, candidate.dpiMin, candidate.dpiMax, 'DPI')",
       "message": "Invalid Rapoo ${label}."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
       "function": "decodeRazerDpiStages",
       "message": "Invalid Razer DPI stage entry."
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "decodeRazerDpiStages → readRazerDpiStages(payload, profile)",
+      "message": "Invalid Razer active DPI stage."
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "decodeRazerDpiStages → readRazerDpiStages(payload, profile)",
+      "message": "Unexpected Razer DPI table padding."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
@@ -1763,6 +2978,11 @@
       "file": "lib/protocols/razer-codec.ts",
       "function": "decodeRazerReply",
       "message": "The Razer device does not support this read."
+    },
+    {
+      "file": "lib/protocols/razer-codec.ts",
+      "function": "decodeRazerReply → razerChecksum(frame)",
+      "message": "Razer reports must contain 90 bytes."
     },
     {
       "file": "lib/protocols/razer-codec.ts",
@@ -1882,7 +3102,22 @@
     {
       "file": "lib/protocols/roccat-codec.ts",
       "function": "patchRoccatSettings",
+      "message": "Unknown ROCCAT setting change."
+    },
+    {
+      "file": "lib/protocols/roccat-codec.ts",
+      "function": "patchRoccatSettings",
       "message": "Unsupported ROCCAT polling rate."
+    },
+    {
+      "file": "lib/protocols/roccat-codec.ts",
+      "function": "patchRoccatSettings → decodeRoccatSettings(original)",
+      "message": "ROCCAT DPI selection or polling rate is invalid."
+    },
+    {
+      "file": "lib/protocols/roccat-codec.ts",
+      "function": "patchRoccatSettings → decodeRoccatSettings(original)",
+      "message": "ROCCAT enabled DPI stage is outside the Kone EMP range."
     },
     {
       "file": "lib/protocols/roccat-codec.ts",
@@ -1908,6 +3143,11 @@
       "file": "lib/protocols/scyrox-codec.ts",
       "function": "decodeScyroxDpi",
       "message": "Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
+    },
+    {
+      "file": "lib/protocols/scyrox-codec.ts",
+      "function": "decodeScyroxSnapshot",
+      "message": "Invalid EEPROM active DPI stage or stage count. | Unknown EEPROM polling rate code. | Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
     },
     {
       "file": "lib/protocols/steelseries-aerox-codec.ts",
@@ -1961,6 +3201,11 @@
     },
     {
       "file": "lib/protocols/steelseries-codec.ts",
+      "function": "steelSeriesCommand",
+      "message": "Invalid SteelSeries command bytes."
+    },
+    {
+      "file": "lib/protocols/steelseries-codec.ts",
       "function": "steelSeriesDpi",
       "message": "Unknown SteelSeries DPI code."
     },
@@ -1991,8 +3236,73 @@
     },
     {
       "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpi → decodeValkyrieDpi(raw)",
+      "message": "Invalid Valkyrie DPI reply."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpi → decodeValkyrieDpi(raw)",
+      "message": "Valkyrie did not return any enabled DPI stage."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "Invalid Valkyrie RGB bytes."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "Invalid Valkyrie stage group fields."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "Unsupported Valkyrie stage group or model."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "Valkyrie DPI colors cannot all be zero."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "Valkyrie independent axes are unavailable or invalid."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup",
+      "message": "Valkyrie stage group is outside the enabled six-stage write scope."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup → decodeValkyrieDpi(dpi.raw)",
+      "message": "Invalid Valkyrie DPI reply."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup → decodeValkyrieDpi(dpi.raw)",
+      "message": "Valkyrie did not return any enabled DPI stage."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup → decodeValkyrieDpi(raw)",
+      "message": "Invalid Valkyrie DPI reply."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "patchValkyrieDpiGroup → decodeValkyrieDpi(raw)",
+      "message": "Valkyrie did not return any enabled DPI stage."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
       "function": "valkyrieDpiPacket",
       "message": "Valkyrie DPI table is outside the confirmed six-stage write scope."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "valkyrieDpiPacket → valkyriePacket(0x10, [profile, dpi.active, 6])",
+      "message": "Invalid Valkyrie command."
     },
     {
       "file": "lib/protocols/valkyrie-codec.ts",
@@ -2003,6 +3313,21 @@
       "file": "lib/protocols/valkyrie-codec.ts",
       "function": "valkyrieRatePacket",
       "message": "Unsupported Valkyrie USB polling rate."
+    },
+    {
+      "file": "lib/protocols/valkyrie-codec.ts",
+      "function": "valkyrieRatePacket → valkyriePacket(8, [RATE_CODES[index]])",
+      "message": "Invalid Valkyrie command."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigConfig → decodeZaunkoenigWord(view.getUint16(1, true), candidate)",
+      "message": "Unknown Zaunkoenig lift-off distance for this model."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigConfig → decodeZaunkoenigWord(view.getUint16(1, true), candidate)",
+      "message": "Zaunkoenig DPI exceeds the connected model range."
     },
     {
       "file": "lib/protocols/zaunkoenig-codec.ts",
@@ -2048,6 +3373,26 @@
       "file": "lib/protocols/zaunkoenig-codec.ts",
       "function": "patchZaunkoenigConfig",
       "message": "Zaunkoenig USB mode must be a boolean."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig → decodeZaunkoenigWord((current.word & ~mask) | value, candidate)",
+      "message": "Unknown Zaunkoenig lift-off distance for this model."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig → decodeZaunkoenigWord((current.word & ~mask) | value, candidate)",
+      "message": "Zaunkoenig DPI exceeds the connected model range."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig → decodeZaunkoenigWord(config.word, candidate)",
+      "message": "Unknown Zaunkoenig lift-off distance for this model."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "patchZaunkoenigConfig → decodeZaunkoenigWord(config.word, candidate)",
+      "message": "Zaunkoenig DPI exceeds the connected model range."
     }
   ]
 }

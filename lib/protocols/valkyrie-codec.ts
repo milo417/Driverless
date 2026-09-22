@@ -6,7 +6,7 @@ const RATE_CODES=[8,4,2,1,132,130,129];
 export interface ValkyrieIdentity {id:number;firmware:number}
 export interface ValkyrieDpi {raw:Uint8Array<ArrayBuffer>;active:number;stages:{x:number;y:number;rgb:number}[]}
 export function valkyriePacket(command:number,args:readonly number[]=[]):Uint8Array<ArrayBuffer> {
-  if(!Number.isInteger(command)||command<0||command>255||args.length>6||args.some(value=>!Number.isInteger(value)||value<0||value>255))throw new Error('Invalid Valkyrie command.');
+  if(!Number.isInteger(command)||command<0||command>255||args.length>6||Array.from(args).some(value=>!Number.isInteger(value)||value<0||value>255))throw new Error('Invalid Valkyrie command.');
   const packet=new Uint8Array(64);packet.set([command,...args]);packet[7]=255-(packet.slice(0,7).reduce((sum,value)=>sum+value,0)&255);return packet;
 }
 /** Report zero has no prefix. Respect the DataView bounds, not its backing buffer. */
@@ -66,6 +66,32 @@ export function patchValkyrieDpi(dpi:ValkyrieDpi,stage:number,value:number,candi
   const raw=Uint8Array.from(dpi.raw),view=new DataView(raw.buffer);view.setUint16(8+stage*2,value,true);
   if(dpi.stages[stage].x===dpi.stages[stage].y)view.setUint16(24+stage*2,value,true);
   return decodeValkyrieDpi(raw);
+}
+// Pinned app model -> sensor -> supportIndependentXyDpi. Lite is excluded.
+export function valkyrieIndependentAxes(identity:ValkyrieIdentity,candidate:ValkyrieCandidate):boolean {
+  return candidate.vendorId===0x374a&&candidate.modelIds.includes(identity.id)
+    &&(candidate.productId===0xa321&&identity.id===2914||candidate.productId===0xa328&&[3395,3572].includes(identity.id));
+}
+/** Zero-based enabled slot; untouched words and RGB stay byte-identical. */
+export function patchValkyrieDpiGroup(dpi:ValkyrieDpi,stage:number,kind:'axes'|'color',values:Readonly<Record<string,number>>,candidate:ValkyrieCandidate,identity:ValkyrieIdentity):ValkyrieDpi {
+  const known=valkyrieIndependentAxes(identity,candidate)
+    ||candidate.vendorId===0x374a&&candidate.productId===0xa318&&identity.id===3090&&candidate.modelIds.includes(identity.id);
+  if(!known||!['axes','color'].includes(kind))throw new Error('Unsupported Valkyrie stage group or model.');
+  const keys=kind==='axes'?['x','y']:['r','g','b'];
+  if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==keys.length||!keys.every(key=>Object.hasOwn(values,key)))throw new Error('Invalid Valkyrie stage group fields.');
+  const current=decodeValkyrieDpi(dpi.raw);
+  if(!valkyrieDpiWritable(current,candidate)||!Number.isInteger(stage)||stage<0||stage>5||!validValkyrieDpi(current.stages[stage].x,candidate))throw new Error('Valkyrie stage group is outside the enabled six-stage write scope.');
+  const raw=Uint8Array.from(current.raw),view=new DataView(raw.buffer);
+  if(kind==='axes'){
+    if(!valkyrieIndependentAxes(identity,candidate)||!validValkyrieDpi(current.stages[stage].y,candidate)||!keys.every(key=>validValkyrieDpi(values[key],candidate)))throw new Error('Valkyrie independent axes are unavailable or invalid.');
+    view.setUint16(8+stage*2,values.x,true);view.setUint16(24+stage*2,values.y,true);
+  }else{
+    if(!keys.every(key=>Number.isInteger(values[key])&&values[key]>=0&&values[key]<=255))throw new Error('Invalid Valkyrie RGB bytes.');
+    raw.set([values.r,values.g,values.b],40+stage*3);
+  }
+  const next=decodeValkyrieDpi(raw);
+  if(!valkyrieDpiWritable(next,candidate))throw new Error('Valkyrie DPI colors cannot all be zero.');
+  return next;
 }
 export function decodeValkyrieRate(code:number):number|undefined {const index=RATE_CODES.indexOf(code);return index<0?undefined:VALKYRIE_RATES[index];}
 export function valkyrieRatePacket(rate:number,candidate:ValkyrieCandidate):Uint8Array<ArrayBuffer>{

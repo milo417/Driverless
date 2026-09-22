@@ -1,6 +1,6 @@
 # Device support research API
 
-All routes use `/api/v1`. POST and PATCH requests require JSON and an exact `Origin` matching `PUBLIC_ORIGIN`. Bodies are limited to 64 KiB. Admin routes require `Authorization: Bearer <ADMIN_TOKEN>` with a configured token of at least 32 characters. No endpoint authorizes hardware operations.
+All routes use `/api/v1`. POST and PATCH requests require JSON and an exact `Origin` matching `PUBLIC_ORIGIN`. Bodies are limited to 64 KiB, except `/protocol-captures`, which accepts up to 768 KiB at the Worker, VPS ingress and API parser. Admin routes require `Authorization: Bearer <ADMIN_TOKEN>` with a configured token of at least 32 characters. No endpoint authorizes hardware operations.
 
 ## Consent and descriptor identity
 
@@ -94,9 +94,21 @@ Outcomes: `pass`, `fail`, `inconclusive`. Evidence kinds: `source-only`, `offlin
 
 These records are admin-entered assertions, not cryptographic proof or automated hardware verification. Recording an `offline-fixture` pass cannot promote a device to hardware-validated support. Existing device review and optimistic versioning remain separate. Admin device detail now includes `featureEvidence`.
 
+## Catalog source pagination
+
+Both `GET /api/v1/compatibility` and `/api/compatibility` retain the legacy default: `sources` contains all source metadata and `stats.sources` is the global count. Legacy response size still grows with the source count. No default truncation is applied.
+
+Use `sources=page` to opt in to independent metadata pagination. `sourceLimit` is an integer from 1 to 200 (default 50); `sourceOffset` is an integer from 0 to 1000000 (default 0). The added `sourcePagination` reports `{offset, limit, total, hasMore}`. Sources are ordered by ID, including sources with zero device records. Device filters and device offsets do not filter or advance the source page. `stats.sources` and `sourcePagination.total` remain global counts.
+
+Paged responses also include `catalogRevision`, a SHA-256 digest of sorted source IDs, content hashes and import timestamps. Pass that token as `catalogRevision` on later pages. Changed revisions return 409, including changes during page construction. Source imports update metadata and records atomically; direct SQL edits which bypass import hashes are outside this revision contract. The revision queries still scan lightweight source identities, so this is not constant-cost database access. Full metadata reads, JSON parsing and transport are limited to the requested source page; individual metadata sizes are not newly capped by this change.
+
+The support SSR page and browser loader opt in with `sourceLimit=1`, since rendering uses per-record attribution. `loadCompleteCatalog(fetchPage, {sources:'page'})` collects all devices, compares global statistics and revisions, and retains the first explicit partial source page. Device completeness does not assert metadata completeness. Consumers needing all metadata must page `sourceOffset` independently using one pinned revision. The old one-argument loader preserves its request contract. An older server which ignores opt-in parameters falls back to the legacy full-source identity comparison and retains legacy costs; mixed response modes are rejected during loading.
+
 ## Storage and verification
 
 SQLite/D1 migrations are in `drizzle/`. PostgreSQL migrations are in `server/migrations/postgres/`. Startup migration tracking preserves existing reports and catalog rows. The SQLite catalog migration retains the original `0002_compatibility.sql` name so existing VPS databases do not recreate those tables.
+
+`0004_device_id_ranges.sql` adds named devices VID/PID range checks matching PostgreSQL's 0..65535 predicate. Apply the entire file atomically through the SQLite runner or a D1 migration batch, never statement-by-statement with autocommit. Checked copy precedes replacement; an invalid legacy ID aborts and preserves the original table and rows. No values are deleted or clamped. Resolve legacy data through a separately authorized process before retrying. Foreign keys stay enabled: the replacement temporarily defers them, checks all references, then resets deferral. This migration preserves the declared columns, defaults and indexes. It rejects additional/generated device columns, device triggers and nonstandard indexes before replacement. The named last-seen index must be nonunique, nonpartial, ascending, BINARY-collated and keyed only by last_seen; a matching name alone is insufficient. Only the repository-declared legacy schema is supported; other manual schema changes or custom child foreign-key actions require separate review. Historical migration SQL and snapshots remain unchanged.
 
 Run focused checks with:
 

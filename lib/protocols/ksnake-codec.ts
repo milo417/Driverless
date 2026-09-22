@@ -60,7 +60,7 @@ export function validKsnakeDpi(value:number):boolean {
 export function encodeKsnakeConfig(config:KsnakeConfig):Uint8Array<ArrayBuffer> {
   if(!config || !KSNAKE_RATES.includes(config.rate) || !Number.isInteger(config.stageCount) || config.stageCount<1 || config.stageCount>6
     || !Number.isInteger(config.activeStage) || config.activeStage<1 || config.activeStage>config.stageCount
-    || !Array.isArray(config.stages) || config.stages.length!==6 || config.stages.some(value=>!Number.isInteger(value)||value<0||value>65535)
+    || !Array.isArray(config.stages) || config.stages.length!==6 || Array.from(config.stages).some(value=>!Number.isInteger(value)||value<0||value>65535)
     || config.stages.slice(0,config.stageCount).some(value=>value<KSNAKE_DPI.min||value>KSNAKE_DPI.max))throw new Error('Invalid K-snake configuration.');
   for(const value of [config.lightMode,config.scroll,config.lod,config.sensor,config.debounce,config.sleep,config.highspeed])if(!Number.isInteger(value)||value<0||value>255)throw new Error('Invalid K-snake setting byte.');
   if(![config.wake,config.moveLight].every(value=>Number.isInteger(value)&&value>=0&&value<=15))throw new Error('Invalid K-snake lighting flags.');
@@ -96,6 +96,7 @@ export function ksnakeButtonEditKeepsLeftClick(map:KsnakeButtons,button:number,b
 export function encodeKsnakeButtons(map:KsnakeButtons,button:number,binding:KsnakeButton):Uint8Array<ArrayBuffer> {
   if(!map || !Array.isArray(map.bindings) || map.bindings.length!==7 || !ksnakeScrollIsFixed(map)
     || !Number.isInteger(button) || button<2 || button>6)throw new Error('K-snake button is not editable.');
+  if(Array.from(map.bindings).some(slot=>!Array.isArray(slot)||slot.length!==4||Array.from(slot).some(value=>!Number.isInteger(value)||value<0||value>255)))throw new Error('Invalid K-snake button bytes.');
   const bindings=map.bindings.slice(0,6).map(value=>[...value]);bindings[button-1]=[...binding];
   if(bindings.some(slot=>slot.length!==4||slot.some(value=>!Number.isInteger(value)||value<0||value>255)))throw new Error('Invalid K-snake button bytes.');
   if(!ksnakeButtonEditKeepsLeftClick(map,button,binding))throw new Error('Keep at least one K-snake left-click binding.');

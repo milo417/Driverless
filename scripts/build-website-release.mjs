@@ -38,7 +38,7 @@ await writeFile(resolve(projectRoot, 'outputs/latest-website-release.json'), `${
 console.log(archive);
 
 function run(command, args, cwd) {
-  const result = spawnSync(command, args, { cwd, env: { ...process.env, NODE_ENV: 'production' }, stdio: 'inherit' });
+  const result = spawnSync(command, args, { cwd, env: { ...process.env, NODE_ENV: 'production' }, stdio: 'inherit', timeout: 300_000, killSignal: 'SIGKILL' });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }

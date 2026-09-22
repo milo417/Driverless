@@ -337,6 +337,7 @@ class EepromSession extends EventTarget implements MouseSession {
     const shown=this.lastSnapshot?structuredClone(this.lastSnapshot):undefined;
     const capability=kind==='rippleControl'||kind==='sensorMode'?this.state?.settingGroups?.find(group=>group.id===kind):this.state?.[kind];
     if(!shown || !capability)return Promise.reject(new Error('This control is not supported by the displayed mouse settings.'));
+    if(this.state?.writeMode==='read-only')return Promise.reject(new Error('This mouse record is read-only: a stored field was not decoded, so writes are refused.'));
     const profile=eepromControlProfile(this.match.family,this.sensor,this.identityKey!);
     const valid=kind==='motionSync'||kind==='angleSnapping'||kind==='rippleControl' ? typeof value==='boolean' : typeof value==='number' && Number.isFinite(value) && (kind==='liftOffDistance'?profile.lod.some(([mm])=>mm===value):kind==='debounce'?profile.debounce.includes(value):kind==='sensorMode'?profile.sensorModes.includes(value):profile.sleepSeconds.some(seconds=>seconds/60===value));
     if(!valid)return Promise.reject(new Error('Value is outside this control’s displayed supported values.'));

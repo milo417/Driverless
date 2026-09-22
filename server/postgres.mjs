@@ -41,8 +41,10 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
     idleTimeoutMillis: 30000, statement_timeout: 15000, types,
     ...(schema ? { options: `-c search_path=${schema}` } : {}) });
   pool.on('error', error => console.error('PostgreSQL idle connection error', error.code));
-  const client = await pool.connect();
-  let migrationError;
+  let client;
+  try { client = await pool.connect(); }
+  catch (error) { await pool.end().catch(() => {}); throw error; }
+  let migrationError, releaseError;
   try {
     await client.query('BEGIN');
     await client.query("SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))");
@@ -56,10 +58,11 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
     }
     await client.query('COMMIT');
   } catch (error) {
-    await client.query('ROLLBACK');
     migrationError = error;
-  } finally { client.release(); }
-  if (migrationError) { await pool.end(); throw migrationError; }
+    try { await client.query('ROLLBACK'); }
+    catch (rollbackError) { releaseError = rollbackError; }
+  } finally { client.release(releaseError); }
+  if (migrationError) { await pool.end().catch(() => {}); throw migrationError; }
 
   const prepare = (sql, values = []) => ({
     bind(...parameters) { return prepare(sql, parameters); },
@@ -78,6 +81,7 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
       // concurrent reports cannot leave reports_count behind the actual count.
       for (let attempt = 0; attempt < 4; attempt++) {
         const transaction = await pool.connect();
+        let releaseError;
         try {
           await transaction.query('BEGIN ISOLATION LEVEL SERIALIZABLE');
           const results = [];
@@ -85,9 +89,14 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
           await transaction.query('COMMIT');
           return results;
         } catch (error) {
-          await transaction.query('ROLLBACK');
+          try { await transaction.query('ROLLBACK'); }
+          catch (rollbackError) {
+            // Do not reuse or retry a connection whose transaction state is unknown.
+            releaseError = rollbackError;
+            throw error;
+          }
           if (!['40001', '40P01'].includes(error.code) || attempt === 3) throw error;
-        } finally { transaction.release(); }
+        } finally { transaction.release(releaseError); }
       }
     },
     async close() { await pool.end(); },

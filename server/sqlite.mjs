@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export function openDatabase(filename=':memory:') {
   const sqlite=new DatabaseSync(filename);
+  try {
   sqlite.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
   sqlite.exec('CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)');
   const dir=fileURLToPath(new URL('../drizzle/',import.meta.url));
@@ -11,7 +12,7 @@ export function openDatabase(filename=':memory:') {
     if(sqlite.prepare('SELECT name FROM _mouselab_migrations WHERE name=?').get(file))continue;
     sqlite.exec('BEGIN IMMEDIATE');
     try {sqlite.exec(readFileSync(`${dir}/${file}`,'utf8'));sqlite.prepare('INSERT INTO _mouselab_migrations (name,applied_at) VALUES (?,?)').run(file,new Date().toISOString());sqlite.exec('COMMIT');}
-    catch(e){sqlite.exec('ROLLBACK');throw e;}
+    catch(e){try{sqlite.exec('ROLLBACK');}catch{}throw new Error(`SQLite migration ${file} failed: ${e.message}`,{cause:e});}
   }
   // Catalog records are sourced public metadata, separate from user reports.
   // The schema is portable SQL and shared with the PostgreSQL migration.
@@ -22,9 +23,10 @@ export function openDatabase(filename=':memory:') {
       sqlite.exec(readFileSync(new URL('./migrations/postgres/0002_compatibility.sql',import.meta.url),'utf8'));
       sqlite.prepare('INSERT INTO _mouselab_migrations (name,applied_at) VALUES (?,?)').run(catalogMigration,new Date().toISOString());
       sqlite.exec('COMMIT');
-    } catch(error) { sqlite.exec('ROLLBACK'); throw error; }
+    } catch(error) { try{sqlite.exec('ROLLBACK');}catch{} throw error; }
   }
   sqlite.exec('PRAGMA optimize');
+  } catch(error) {try{sqlite.close();}catch{}throw error;}
   const prepare=(sql,args=[])=>({
     bind(...values){return prepare(sql,values);},
     async first(){return sqlite.prepare(sql).get(...args)||null;},

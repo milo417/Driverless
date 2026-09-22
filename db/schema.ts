@@ -7,7 +7,11 @@ export const devices=sqliteTable("devices",{
   reportsCount:integer("reports_count").notNull().default(0), firstSeen:text("first_seen").notNull(), lastSeen:text("last_seen").notNull(),
   protocol:text("protocol").notNull().default(""), testedFirmware:text("tested_firmware").notNull().default(""), testedConnection:text("tested_connection").notNull().default("unknown"),
   evidence:text("evidence").notNull().default(""), version:integer("version").notNull().default(0),
-},t=>[index("idx_devices_last_seen").on(t.lastSeen)]);
+},t=>[
+  index("idx_devices_last_seen").on(t.lastSeen),
+  check("devices_vendor_id_range",sql`${t.vendorId} BETWEEN 0 AND 65535`),
+  check("devices_product_id_range",sql`${t.productId} BETWEEN 0 AND 65535`),
+]);
 export const reports=sqliteTable("reports",{
   id:text("id").primaryKey(), fingerprint:text("fingerprint").notNull().references(()=>devices.fingerprint),
   productName:text("product_name").notNull(), model:text("model").notNull(), connection:text("connection").notNull(),
