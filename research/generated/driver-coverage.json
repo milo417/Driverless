@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "a9d9186d9c5f9c04d39e6ab9c24607b5113c8fcd4ad9cf82ed4ac1cec25eb99e",
+  "inputDigest": "dfdb0d221840dbde0a32fe13f4d60d773ac2edf8b180ffbd9b6037d5dcce526f",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1602,7 +1602,7 @@
     },
     {
       "path": "lib/protocols/incott-codec.ts",
-      "sha256": "5ad5647a5416157d0bdb34078629b72bcd55e73d524965da37f3314646cd4f94"
+      "sha256": "e4d90292e7dc4b0447974adeeddd1a0bca752665e412f4e11effd29c1cae97ff"
     },
     {
       "path": "lib/protocols/keychron-candidates.ts",

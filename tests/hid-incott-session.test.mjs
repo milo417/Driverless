@@ -16,12 +16,13 @@ const channel=()=>({usagePage:0xff05,usage:1,children:[],inputReports:[],outputR
 class Device extends EventTarget {
   vendorId=0x093a;productId=0x622c;productName='Synthetic Incott';collections=[channel()];opened=false;closes=0;sends=[];prefix=false;
   identity=Uint8Array.of(0x8f,1,2,2,0xf0,0xf0,0,0);profile=0;rate=0;count=6;active=0;online=true;stageOpaque=[0xa1,0xa2,0xa3,0xa4,0xa5];
-  data=Array.from({length:6},(_,i)=>({x:Uint8Array.of(0x82,0x55,7*(i+1),0,17+i,31+i,47+i,0xaa),y:Uint8Array.of(0x82,0x55,7*(i+1)+1,0,17+i,31+i,47+i,0xaa)}));
+  data=Array.from({length:6},(_,i)=>({x:Uint8Array.of(0x82,i,7*(i+1),0,17+i,31+i,47+i,1),y:Uint8Array.of(0x82,i,7*(i+1)+1,0,17+i,31+i,47+i,2)}));
+  latched=new Uint8Array(8);awaiting=false;receives=0;pollReplies=[];events=[];
   async open(){this.opened=true;await this.onOpen?.();}
   async close(){this.closes++;this.opened=false;}
   writes(){return this.sends.filter(b=>b[0]<0x80);}
   async sendFeatureReport(id,bytes){
-    assert.equal(id,9);assert.equal(bytes.length,8);const b=Uint8Array.from(bytes);this.sends.push(b);this.pending=b;
+    assert.equal(id,9);assert.equal(bytes.length,8);const b=Uint8Array.from(bytes);this.events.push(`send:${b[0].toString(16)}`);this.sends.push(b);this.pending=b;this.awaiting=b[0]>=0x80;
     if(await this.onSend?.(b)===false)return;
     if(b[0]>=0x80)return;
     if(this.ignoreWrite)return;
@@ -34,7 +35,12 @@ class Device extends EventTarget {
     this.afterWrite?.(b);
   }
   async receiveFeatureReport(id){
-    assert.equal(id,9);const b=this.pending;const overridden=await this.onReceive?.(b);if(overridden)return overridden;
+    assert.equal(id,9);this.receives++;this.events.push(this.awaiting?'receive:reply':'receive:drain');
+    if(!this.awaiting){
+      if(this.pollReplies.length)this.latched=Uint8Array.from(this.pollReplies.shift());
+      return this.view(this.latched);
+    }
+    this.awaiting=false;const b=this.pending;const overridden=await this.onReceive?.(b);if(overridden)return overridden;
     let bytes;
     if(b[0]===0x8f)bytes=this.identity.slice();
     else if(b[0]===0x8e){assert.equal(b[1],1);bytes=Uint8Array.of(0x8e,1,0,0,0,0,Number(this.online),0);}
@@ -43,7 +49,10 @@ class Device extends EventTarget {
     else if(b[0]===0x83)bytes=Uint8Array.of(0x83,this.count,this.active,...this.stageOpaque);
     else if(b[0]===0x82){assert.ok([1,2].includes(b[2]));assert.ok(b[1]<6);bytes=this.data[b[1]][b[2]===1?'x':'y'].slice();}
     else assert.fail(`Unverified GET ${hex(b)}`);
-    bytes=this.transform?.(bytes,b)??bytes;
+    bytes=this.transform?.(bytes,b)??bytes;this.latched=Uint8Array.from(bytes);
+    return this.view(bytes);
+  }
+  view(bytes){
     const backing=new Uint8Array(bytes.length+Number(this.prefix)+6);backing.fill(0x73);if(this.prefix)backing[3]=9;backing.set(bytes,3+Number(this.prefix));
     return new DataView(backing.buffer,3,bytes.length+Number(this.prefix));
   }
@@ -74,6 +83,37 @@ for(const pid of [0x622c,0x522c])for(const tag of [0xf0,0xf1])test(`native six-s
     assert.equal(d.sends.filter(b=>b[0]===0x8e).length,pid===0x522c?4:0);
   }finally{await s.disconnect();}
 });
+test('every Incott query drains the latched feature frame before its only send',async()=>{
+  const d=new Device();d.latched=Uint8Array.of(0x8f,1,3,0,0xf0,0,0,0);
+  const {s,state}=await connected(d);try{
+    assert.equal(state.model,'Incott G23');
+    assert.deepEqual(d.events.slice(0,3),['receive:drain','send:8f','receive:reply']);
+    assert.equal(d.events.filter(event=>event==='receive:drain').length,d.sends.length);
+  }finally{await s.disconnect();}
+});
+for(const fault of ['stage','axis'])test(`GET82 ignores a stale ${fault} reply and polls without retransmitting`,async()=>{
+  const d=new Device();let injected=false;
+  d.onReceive=b=>{
+    if(injected||b[0]!==0x82)return;
+    injected=true;const correct=d.data[b[1]][b[2]===1?'x':'y'].slice(),stale=correct.slice();
+    if(fault==='stage')stale[1]=(b[1]+1)%6;else stale[7]=b[2]===1?2:1;
+    d.pollReplies.push(correct);return d.view(stale);
+  };
+  const {s,state}=await connected(d);try{
+    assert.equal(state.telemetry.dpiX,400);assert.equal(state.telemetry.dpiY,450);
+    assert.equal(d.sends.filter(b=>b[0]===0x82&&b[1]===0&&b[2]===1).length,2,'stable read sends once per snapshot, never once per poll');
+  }finally{await s.disconnect();}
+});
+for(const fault of ['stage','axis'])test(`GET82 rejects bounded repeated ${fault} mismatches without retrying the write side`,async()=>{
+  const d=new Device();
+  d.transform=(reply,b)=>{if(b[0]===0x82){if(fault==='stage')reply[1]=(b[1]+1)%6;else reply[7]=b[2]===1?2:1;}return reply;};
+  const {s,state}=await connected(d);try{
+    assert.equal(state.dpi,undefined);assert.ok(state.featureIssues.some(issue=>issue.feature==='dpi'));
+    assert.equal(d.sends.filter(b=>b[0]===0x82).length,1);
+    const sent=d.events.indexOf('send:82'),next=d.events.findIndex((event,index)=>index>sent&&event.startsWith('send:'));
+    assert.equal(d.events.slice(sent+1,next).filter(event=>event.startsWith('receive')).length,4,'three bounded reply reads, then the next query drain, follow the single send');
+  }finally{await s.disconnect();}
+});
 for(const [model,name] of [[1,'Ghero'],[2,'G23'],[3,'G24'],[6,'G29'],[8,'G23V2'],[14,'G23V2'],[9,'FM23']])test(`GET8F resolves shared endpoint model ${model}`,async()=>{
   const d=new Device();d.identity[2]=model;const {s,state}=await connected(d);assert.equal(state.model,`Incott ${name}`);await s.disconnect();
 });
@@ -87,6 +127,7 @@ test('unknown sensor hides DPI only; unknown model retains a read-only endpoint'
 });
 for(const [index,vector] of oracle.vectors.filter(row=>row.method!=='setResolution').entries())test(`Incott active/rate SET matches original vendor oracle ${index+1}`,async()=>{
   const d=new Device();if(vector.method==='setDif')d.count=vector.args[1];
+  if(vector.method==='setRte'&&vector.args[0]>1000)d.productId=0x522c;
   const {s}=await connected(d);try{
     const current=vector.method==='setRte'?1000:0,target=vector.args[0];
     if(vector.method==='setRte')await s.setPollingRate(target,yes);else await s.setActiveDpiStage(target+1,yes);
@@ -104,7 +145,7 @@ test('native X-only then Y-only writes preserve RGB, opaque bytes and the other 
   const {device:d,s,state}=await connected();try{
     const before=structuredClone(d.data),values=structuredClone(state.telemetry.dpiStages);values[3].x=1200;
     await s.setDpiTable(values,yes);assert.deepEqual([...d.writes()[0]],[2,3,23,0,20,34,50,1]);
-    assert.deepEqual(d.data[3].y,before[3].y);assert.equal(d.data[3].x[1],0x55);assert.equal(d.data[3].x[7],0xaa);
+    assert.deepEqual(d.data[3].y,before[3].y);assert.equal(d.data[3].x[1],3);assert.equal(d.data[3].x[7],1);
     for(let i=0;i<6;i++)if(i!==3)assert.deepEqual(d.data[i],before[i]);
     values[3].y=1600;await s.setDpiTable(values,yes);assert.deepEqual([...d.writes()[1]],[2,3,31,0,20,34,50,2]);
     assert.equal(d.sends.some(b=>b[0]===6||b[0]===7),false);
@@ -138,6 +179,13 @@ test('displayed stage/profile and queued target changes reject before any SET',a
   const {device:d,s}=await connected();const pending=s.setDpi(800,yes),stale=s.setDpi(1200,yes);
   await pending;await assert.rejects(()=>stale,/since this edit/);assert.equal(d.writes().length,1);await s.disconnect();
 });
+test('a failed SET is surfaced once and no readback or retransmission follows',async()=>{
+  const {device:d,s}=await connected();let attemptedAt=0;
+  d.onSend=b=>{if(b[0]<0x80){attemptedAt=d.sends.length;throw new Error('SET transport failed');}};
+  await assert.rejects(()=>s.setDpi(800,yes),/SET transport failed/);
+  assert.equal(d.sends.length,attemptedAt);assert.equal(d.writes().length,1);assert.equal(d.opened,false);
+  await s.disconnect();assert.equal(d.closes,1);
+});
 for(const fault of ['ignored','neighbor','profile','missing-target','second-write'])test(`Incott ${fault} after SET is uncertain and never retried`,async()=>{
   const {device:d,s,state}=await connected();let publications=0;s.addEventListener('statechange',()=>publications++);
   if(fault==='ignored')d.ignoreWrite=true;
@@ -166,8 +214,11 @@ for(const fault of ['send-reject','receive-hang','unplug','descriptor'])test(`In
   const results=await Promise.allSettled([s.read(),s.setDpi(800,yes)]);assert.deepEqual(results.map(row=>row.status),['rejected','rejected']);assert.equal(d.writes().length,0);
   const stopped=d.sends.length;await assert.rejects(()=>s.read());assert.equal(d.sends.length,stopped);assert.ok(stopped<=sends+1);await s.disconnect();assert.equal(d.closes,1);
 });
-test('receiver rate limits and real registered session route remain explicit',async()=>{
-  const d=new Device();d.productId=0x522c;d.identity[3]=1;const s=createMouseSession(d,{confirmRead:true,timeoutMs:25});
-  const state=await s.connect();assert.equal(state.adapterId,'incott-gseries-config');assert.deepEqual(state.pollingRate.options,[1000,500,250,125]);
-  const before=d.sends.length;await assert.rejects(()=>s.setPollingRate(8000,yes));assert.equal(d.sends.length,before);await s.disconnect();
+test('wired and non-8K receiver paths reject rates above their admitted 1K ceiling',async()=>{
+  for(const link of ['wired','receiver']){
+    const d=new Device();if(link==='receiver'){d.productId=0x522c;d.identity[3]=1;}
+    const s=createMouseSession(d,{confirmRead:true,timeoutMs:25}),state=await s.connect();
+    assert.equal(state.adapterId,'incott-gseries-config');assert.deepEqual(state.pollingRate.options,[1000,500,250,125]);
+    const before=d.sends.length;await assert.rejects(()=>s.setPollingRate(8000,yes),/unsupported on this connection/);assert.equal(d.sends.length,before);await s.disconnect();
+  }
 });

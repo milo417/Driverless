@@ -85,13 +85,18 @@ export function incottWindowsFeatureBuffer(body: Uint8Array): Uint8Array<ArrayBu
 /**
  * WebHID receiveFeatureReport exposes OS data and may retain the report ID.
  * Accept an exact body or exact ID-9-prefixed frame, never arbitrary padding.
- * A command match is not proof of stage/axis/request identity.
+ * A command match is not proof of stage/axis/request identity. GET82 hardware
+ * replies echo the requested stage in body byte 1 and axis in body byte 7.
+ * The two selector-bearing state queries echo their selector in body byte 1.
  */
-export function incottFeatureReply(view: DataView, command: number): Uint8Array<ArrayBuffer> | null {
-  if (!(view instanceof DataView) || !Number.isInteger(command) || command < 0 || command > 255) return null;
+export function incottFeatureReply(view: DataView, request: Uint8Array): Uint8Array<ArrayBuffer> | null {
+  if (!(view instanceof DataView) || !(request instanceof Uint8Array) || request.byteLength !== INCOTT_PAYLOAD_BYTES) return null;
   const offset = view.byteLength === 9 && view.getUint8(0) === INCOTT_FEATURE_REPORT_ID ? 1 : 0;
-  if (view.byteLength !== INCOTT_PAYLOAD_BYTES + offset || view.getUint8(offset) !== command) return null;
-  return Uint8Array.from(new Uint8Array(view.buffer, view.byteOffset + offset, INCOTT_PAYLOAD_BYTES));
+  if (view.byteLength !== INCOTT_PAYLOAD_BYTES + offset || view.getUint8(offset) !== request[0]) return null;
+  const body = new Uint8Array(view.buffer, view.byteOffset + offset, INCOTT_PAYLOAD_BYTES);
+  if (request[0] === 0x82 && (body[1] !== request[1] || body[7] !== request[2])) return null;
+  if ((request[0] === 0x8e || request[0] === 0x86) && body[1] !== request[1]) return null;
+  return Uint8Array.from(body);
 }
 
 export interface IncottDpiReading {
@@ -101,14 +106,14 @@ export interface IncottDpiReading {
   rgb: readonly [number, number, number];
 }
 
-/** Reply bytes 1 and 7 are retained without pretending they echo stage or axis. */
+/** Reply bytes 1 and 7 retain the stage and axis echoes checked at correlation time. */
 export function decodeIncottDpiReply(body: Uint8Array, sensor: IncottSensor): IncottDpiReading {
   const raw = payload(body, 0x82);
   const rawCpi = raw[2] | raw[3] << 8;
   return {raw, rawCpi, dpi: incottRawToDpi(rawCpi, sensor), rgb: [raw[4], raw[5], raw[6]]};
 }
 
-/** Caller must bind the source GET to the selected stage/axis in its own session. */
+/** Caller must use a source GET already correlated to the selected stage/axis. */
 export function incottDpiWriteRequest(
   stage: number,
   axis: IncottAxis,

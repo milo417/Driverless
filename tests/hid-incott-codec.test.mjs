@@ -15,9 +15,9 @@ const codec = await vite.ssrLoadModule('/lib/protocols/incott-codec.ts');
 const GET_STAGE0_BOTH = Uint8Array.of(0x09, 0x82, 0x00, 0x00, 0, 0, 0, 0, 0);
 const GET_STAGE2_X = Uint8Array.of(0x09, 0x82, 0x02, 0x01, 0, 0, 0, 0, 0);
 const GET_STAGE5_Y = Uint8Array.of(0x09, 0x82, 0x05, 0x02, 0, 0, 0, 0, 0);
-// Replies deliberately use nonzero unknown fields, not invented stage/axis echoes.
-const REPLY_800 = Uint8Array.of(0x09, 0x82, 0xa5, 0x0f, 0x00, 0x12, 0x34, 0x56, 0xe7);
-const REPLY_20000 = Uint8Array.of(0x09, 0x82, 0xc6, 0x8f, 0x01, 0xab, 0xcd, 0xef, 0xd8);
+// Hardware-confirmed reply correlation: stage at native byte 2, axis at byte 8.
+const REPLY_800 = Uint8Array.of(0x09, 0x82, 0x02, 0x0f, 0x00, 0x12, 0x34, 0x56, 0x01);
+const REPLY_20000 = Uint8Array.of(0x09, 0x82, 0x05, 0x8f, 0x01, 0xab, 0xcd, 0xef, 0x02);
 const SET_STAGE2_X_20000 = Uint8Array.of(0x09, 0x02, 0x02, 0x8f, 0x01, 0x12, 0x34, 0x56, 0x01);
 const SET_STAGE5_Y_45000 = Uint8Array.of(0x09, 0x02, 0x05, 0x83, 0x03, 0xab, 0xcd, 0xef, 0x02);
 const SET_STAGE0_BOTH_50 = Uint8Array.of(0x09, 0x02, 0x00, 0x00, 0x00, 0x12, 0x34, 0x56, 0x00);
@@ -41,27 +41,43 @@ test('Incott frozen GET82 vectors keep native report ID separate from WebHID sen
 
 test('Incott feature normalization respects DataView bounds and exact native framing', () => {
   const framed = viewOf(REPLY_800);
-  const normalized = codec.incottFeatureReply(framed, 0x82);
+  const request = bodyOf(GET_STAGE2_X);
+  const normalized = codec.incottFeatureReply(framed, request);
   assert.deepEqual(normalized, bodyOf(REPLY_800));
-  assert.deepEqual(codec.incottFeatureReply(viewOf(bodyOf(REPLY_800)), 0x82), normalized);
+  assert.deepEqual(codec.incottFeatureReply(viewOf(bodyOf(REPLY_800)), request), normalized);
   new Uint8Array(framed.buffer).fill(0);
   assert.deepEqual(normalized, bodyOf(REPLY_800), 'normalization owns its bytes');
   for (const bad of [[], [9], [...REPLY_800, 0], [8, ...bodyOf(REPLY_800)], [0, ...bodyOf(REPLY_800)], [9, ...REPLY_800]]) {
-    assert.equal(codec.incottFeatureReply(viewOf(Uint8Array.from(bad)), 0x82), null);
+    assert.equal(codec.incottFeatureReply(viewOf(Uint8Array.from(bad)), request), null);
   }
-  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), 0x83), null);
-  assert.equal(codec.incottFeatureReply(REPLY_800, 0x82), null);
-  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), NaN), null);
+  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), bodyOf(GET_STAGE5_Y)), null, 'wrong stage and axis');
+  const wrongAxis = bodyOf(GET_STAGE2_X); wrongAxis[2] = 2;
+  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), wrongAxis), null, 'wrong axis on the same stage');
+  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), codec.incottStateReadRequest('stages')), null);
+  assert.equal(codec.incottFeatureReply(REPLY_800, request), null);
+  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), Uint8Array.of(0x82)), null);
   assert.throws(() => codec.incottWindowsFeatureBuffer(REPLY_800), /eight-byte/);
 });
 
-test('Incott native DPI replies use LE16 at payload2, preserve RGB and do not invent echoes', () => {
+test('Incott selector-bearing state replies must echo their query selector', () => {
+  for (const [kind, reply] of [
+    ['online', Uint8Array.of(0x8e, 1, 0, 0, 0, 0, 1, 0)],
+    ['profile', Uint8Array.of(0x86, 9, 2, 0, 0, 0, 0, 0)],
+  ]) {
+    const request = codec.incottStateReadRequest(kind);
+    assert.deepEqual(codec.incottFeatureReply(viewOf(reply), request), reply);
+    reply[1] ^= 1;
+    assert.equal(codec.incottFeatureReply(viewOf(reply), request), null);
+  }
+});
+
+test('Incott native DPI replies use LE16 at payload2 and preserve correlated stage, RGB and axis', () => {
   const first = codec.decodeIncottDpiReply(bodyOf(REPLY_800), 0x3395);
   assert.equal(first.dpi, 800);
   assert.equal(first.rawCpi, 15);
   assert.deepEqual(first.rgb, [0x12, 0x34, 0x56]);
-  assert.equal(first.raw[1], 0xa5);
-  assert.equal(first.raw[7], 0xe7);
+  assert.equal(first.raw[1], 2);
+  assert.equal(first.raw[7], 1);
   assert.equal('stage' in first, false);
   assert.equal('axis' in first, false);
   assert.equal(codec.decodeIncottDpiReply(bodyOf(REPLY_20000), 0x3950).dpi, 20000);
