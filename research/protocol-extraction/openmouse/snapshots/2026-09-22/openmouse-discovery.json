@@ -1,0 +1,2826 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "openmouse-mouse-protocol",
+  "repository": "https://github.com/OpenMouse-Project/mouse-protocol",
+  "commit": "001ade5b7ea4ebe615bac44cc21c3ab455ba40f7",
+  "fetchedAt": "2026-09-22T08:43:02.384Z",
+  "note": "Discovery rules only. Broad filters, shared receiver PIDs and registry entries are not an exact supported-model list; never automatically authorize writes.",
+  "scope": {
+    "claim": "bounded-static-mouse-catalog",
+    "note": "Records are only the explicitly covered static declarations below. Registry totals separately classify mouse, keyboard, and excluded controller entries; filter totals distinguish controller filters from all other shared discovery rules.",
+    "excludedRegistryEntries": [
+      {
+        "order": 60,
+        "brand": "Sony",
+        "matcherExpression": "(device) => DualSenseHidClient.isSupported(device)",
+        "reason": "controller, not mouse or keyboard"
+      }
+    ],
+    "excludedDiscoveryFilters": [
+      {
+        "vendorId": 1356,
+        "productId": 3302,
+        "usagePage": 1,
+        "usage": 5,
+        "scope": "excluded-controller"
+      },
+      {
+        "vendorId": 1356,
+        "productId": 3570,
+        "usagePage": 1,
+        "usage": 5,
+        "scope": "excluded-controller"
+      }
+    ]
+  },
+  "filters": [
+    {
+      "vendorId": 2821,
+      "productId": 6213,
+      "usagePage": 65281,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9741,
+      "productId": 4375,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9741,
+      "productId": 4372,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1241,
+      "productId": 64634,
+      "usagePage": 65440,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1155,
+      "productId": 42082,
+      "usagePage": 65280,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1155,
+      "productId": 41935,
+      "usagePage": 65280,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6940,
+      "productId": 7004,
+      "usagePage": 65474,
+      "usage": 4,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13853,
+      "productId": 256,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14096,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14096,
+      "productId": 13321,
+      "usagePage": 65535,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14096,
+      "productId": 13328,
+      "usagePage": 65535,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14096,
+      "productId": 21506,
+      "usagePage": 65535,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14096,
+      "productId": 21507,
+      "usagePage": 65535,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13159,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13991,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14142,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14256,
+      "productId": 9,
+      "usagePage": 65535,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14256,
+      "productId": 15,
+      "usagePage": 65535,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14256,
+      "productId": 16,
+      "usagePage": 65535,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "usagePage": 65290,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9000,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9001,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9002,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9003,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9004,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9005,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9006,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9007,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9008,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9009,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9010,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9011,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9012,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9013,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9014,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9015,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9016,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 9017,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8227,
+      "productId": 61465,
+      "usagePage": 65535,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8227,
+      "productId": 61459,
+      "usagePage": 65535,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8227,
+      "productId": 61461,
+      "usagePage": 65535,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14391,
+      "usagePage": 65281,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14391,
+      "productId": 4114,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62752,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62755,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62907,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62754,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62752,
+      "usagePage": 65288,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62755,
+      "usagePage": 65288,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62907,
+      "usagePage": 65288,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62754,
+      "usagePage": 65288,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 164,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 165,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 166,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 192,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 193,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 120,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 120,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 122,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 122,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 124,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 124,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 125,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 125,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 158,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 158,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 159,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 159,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 184,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 184,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 194,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 194,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 195,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 195,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 182,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 182,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 183,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 183,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 196,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 196,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 197,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 197,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 170,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 170,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 171,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 171,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 204,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 204,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 205,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 205,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 214,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 214,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 215,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 215,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 190,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 190,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 191,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 191,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 239,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 239,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 240,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 240,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 138,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 120,
+      "usagePage": 1,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 64342,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 64343,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14139,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4436,
+      "usagePage": 65285,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14139,
+      "productId": 4437,
+      "usagePage": 65285,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62858,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62860,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62862,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13652,
+      "productId": 62863,
+      "usagePage": 65282,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9639,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 7511,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 229,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 229,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 230,
+      "usagePage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 230,
+      "usagePage": 12,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 110,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 113,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 152,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 163,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13364,
+      "productId": 1088,
+      "usagePage": 65376,
+      "usage": 97,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53286,
+      "usagePage": 65376,
+      "usage": 97,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53289,
+      "usagePage": 65376,
+      "usage": 97,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53344,
+      "usagePage": 65473,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13364,
+      "productId": 53289,
+      "usagePage": 65473,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 21,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 31,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 32,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 36,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 37,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 46,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 47,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 50,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 52,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 54,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 55,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 56,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 57,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 62,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 63,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 64,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 65,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 66,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 67,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 68,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 69,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 70,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 72,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 76,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 79,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 80,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 83,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 84,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 89,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 90,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 91,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 92,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 94,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 96,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 100,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 101,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 103,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 106,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 107,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 108,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 133,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 140,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 141,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 145,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 161,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 178,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 179,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 150,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 153,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 203,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 98,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 148,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 222,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 223,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 111,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 112,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 114,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 115,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 119,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 128,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 131,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 134,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 136,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 143,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 144,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 154,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 156,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 167,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 168,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 175,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 176,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 180,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 185,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 199,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 200,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 208,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 209,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 211,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 212,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 5426,
+      "productId": 132,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13159,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13159,
+      "usagePage": 65281,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13159,
+      "usagePage": 65284,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13159,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12259,
+      "usagePage": 255,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12259,
+      "usagePage": 255,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12771,
+      "productId": 4898,
+      "usagePage": 65365,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1356,
+      "productId": 3302,
+      "usagePage": 1,
+      "usage": 5,
+      "scope": "excluded-controller"
+    },
+    {
+      "vendorId": 1356,
+      "productId": 3570,
+      "usagePage": 1,
+      "usage": 5,
+      "scope": "excluded-controller"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44561,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44562,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44563,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44564,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44565,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44566,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44572,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44684,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 6421,
+      "productId": 44682,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 57376,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 57360,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 59905,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 60161,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 60162,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1133,
+      "usagePage": 65280,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1133,
+      "usagePage": 65280,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1133,
+      "usagePage": 65347,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12625,
+      "productId": 16429,
+      "usagePage": 65535,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12625,
+      "productId": 16422,
+      "usagePage": 65535,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12625,
+      "usagePage": 65535,
+      "usage": 2,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14457,
+      "productId": 4368,
+      "usagePage": 65308,
+      "usage": 146,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14457,
+      "productId": 2055,
+      "usagePage": 65308,
+      "usage": 146,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14457,
+      "productId": 2054,
+      "usagePage": 65440,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 7338,
+      "productId": 2054,
+      "usagePage": 65440,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22040,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14420,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14344,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14359,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 26632,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 26647,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22024,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22039,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 13832,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 13847,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14600,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14615,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30980,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30995,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14088,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 14103,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 21256,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 21271,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30468,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30483,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 13576,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 13591,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30984,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30999,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22536,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22551,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 9992,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 10007,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 21512,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 21527,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22280,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22295,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22792,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22807,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30472,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 30487,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22532,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22531,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 21508,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 21507,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22276,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22275,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22788,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 13284,
+      "productId": 22787,
+      "usagePage": 65282,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6180,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6220,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6198,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6192,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6224,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6228,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6238,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6242,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6226,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6236,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6240,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 5931,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 5926,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6234,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6262,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6232,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6260,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6188,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 5920,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 5918,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 5942,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6218,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6216,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6194,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 4152,
+      "productId": 6196,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8209,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8209,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8209,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8209,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8226,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8226,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8226,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8226,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8210,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8210,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8210,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8210,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8227,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8227,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8227,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8227,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8211,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8211,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8211,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8211,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8228,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8228,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8228,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8228,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8212,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8212,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8212,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8212,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8229,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8229,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8229,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8229,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8243,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8243,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8243,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8243,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 33338,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 33338,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 33338,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 33338,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8213,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8213,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8213,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8213,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8231,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8231,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8231,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8231,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8216,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8216,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8216,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8216,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8241,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8241,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8241,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8241,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8218,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8218,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8218,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8218,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8244,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8244,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8244,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8244,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 5379,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 5379,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 5379,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 5379,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 33306,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 33306,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 33306,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 33306,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 33562,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 33562,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 33562,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 33562,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 41746,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 41746,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 41746,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 41746,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 41728,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 41728,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 41728,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 41728,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8219,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8219,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8219,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8219,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8245,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8245,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8245,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8245,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8220,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8220,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8220,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8220,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 9610,
+      "productId": 8246,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 8916,
+      "productId": 8246,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 12815,
+      "productId": 8246,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 14228,
+      "productId": 8246,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 43172,
+      "productId": 8789,
+      "usagePage": 65281,
+      "usage": 16,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 43173,
+      "productId": 8789,
+      "usagePage": 65281,
+      "usage": 16,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1118,
+      "productId": 2083,
+      "usagePage": 12,
+      "usage": 1,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1118,
+      "productId": 2090,
+      "usagePage": 65287,
+      "usage": 530,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 21036,
+      "usagePage": 65285,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2362,
+      "productId": 25132,
+      "usagePage": 65285,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 2385,
+      "productId": 5927,
+      "usagePage": 65280,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1008,
+      "productId": 3983,
+      "usagePage": 65280,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1008,
+      "productId": 1166,
+      "usagePage": 65280,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1008,
+      "productId": 654,
+      "usagePage": 65280,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1267,
+      "productId": 622,
+      "usagePage": 10,
+      "usage": 199,
+      "scope": "non-controller-discovery"
+    },
+    {
+      "vendorId": 1267,
+      "productId": 623,
+      "usagePage": 10,
+      "usage": 199,
+      "scope": "non-controller-discovery"
+    }
+  ],
+  "driverRegistry": [
+    {
+      "order": 0,
+      "brand": "ASUS",
+      "scope": "mouse",
+      "matcherExpression": "(device) => AsusGladiusIIHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L74"
+    },
+    {
+      "order": 1,
+      "brand": "Dareu",
+      "scope": "mouse",
+      "matcherExpression": "(device) => DareuHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L75"
+    },
+    {
+      "order": 2,
+      "brand": "Redragon",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RedragonHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L76"
+    },
+    {
+      "order": 3,
+      "brand": "Zaunkoenig",
+      "scope": "mouse",
+      "matcherExpression": "(device) => ZaunkoenigHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L77"
+    },
+    {
+      "order": 4,
+      "brand": "Corsair",
+      "scope": "mouse",
+      "matcherExpression": "(device) => CorsairHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L78"
+    },
+    {
+      "order": 5,
+      "brand": "Finalmouse",
+      "scope": "mouse",
+      "matcherExpression": "(device) => FinalmouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L79"
+    },
+    {
+      "order": 6,
+      "brand": "Endgame Gear",
+      "scope": "mouse",
+      "matcherExpression": "(device) => EggOp1HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L80"
+    },
+    {
+      "order": 7,
+      "brand": "Endgame Gear",
+      "scope": "mouse",
+      "matcherExpression": "eggWeIsSupported",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L81"
+    },
+    {
+      "order": 8,
+      "brand": "Pulsar",
+      "scope": "mouse",
+      "matcherExpression": "(device) => PulsarXs1HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L82"
+    },
+    {
+      "order": 9,
+      "brand": "Pulsar",
+      "scope": "mouse",
+      "matcherExpression": "(device) => PulsarProHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L83"
+    },
+    {
+      "order": 10,
+      "brand": "Pulsar",
+      "scope": "mouse",
+      "matcherExpression": "(device) => PulsarHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L84"
+    },
+    {
+      "order": 11,
+      "brand": "Teevolution",
+      "scope": "mouse",
+      "matcherExpression": "(device) => TeevolutionHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L85"
+    },
+    {
+      "order": 12,
+      "brand": "VGN",
+      "scope": "mouse",
+      "matcherExpression": "(device) => VgnF2HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L86"
+    },
+    {
+      "order": 13,
+      "brand": "Logitech",
+      "scope": "mouse",
+      "matcherExpression": "(device) => LogitechHidppClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L87"
+    },
+    {
+      "order": 14,
+      "brand": "WLMouse",
+      "scope": "mouse",
+      "matcherExpression": "(device) => WLMouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L88"
+    },
+    {
+      "order": 15,
+      "brand": "Lamzu",
+      "scope": "mouse",
+      "matcherExpression": "(device) => LamzuHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L89"
+    },
+    {
+      "order": 16,
+      "brand": "Lamzu",
+      "scope": "mouse",
+      "matcherExpression": "(device) => LamzuAtlantisHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L90"
+    },
+    {
+      "order": 17,
+      "brand": "moddoMOUSE",
+      "scope": "mouse",
+      "matcherExpression": "(device) => ModdoHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L91"
+    },
+    {
+      "order": 18,
+      "brand": "Ninjutso",
+      "scope": "mouse",
+      "matcherExpression": "(device) => NinjutsoHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L92"
+    },
+    {
+      "order": 19,
+      "brand": "Orbital",
+      "scope": "mouse",
+      "matcherExpression": "(device) => OrbitalHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L93"
+    },
+    {
+      "order": 20,
+      "brand": "RAWM",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RawmHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L94"
+    },
+    {
+      "order": 21,
+      "brand": "Razer",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RazerHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L95"
+    },
+    {
+      "order": 22,
+      "brand": "Razer",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RazerCobraHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L96"
+    },
+    {
+      "order": 23,
+      "brand": "Razer",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RazerViperMiniHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L97"
+    },
+    {
+      "order": 24,
+      "brand": "Razer",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RazerViperHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L98"
+    },
+    {
+      "order": 25,
+      "brand": "ATK",
+      "scope": "mouse",
+      "matcherExpression": "(device) => AtkBitmouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L99"
+    },
+    {
+      "order": 26,
+      "brand": "ATK",
+      "scope": "mouse",
+      "matcherExpression": "(device) => AtkHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L100"
+    },
+    {
+      "order": 27,
+      "brand": "Delux",
+      "scope": "mouse",
+      "matcherExpression": "(device) => DeluxHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L101"
+    },
+    {
+      "order": 28,
+      "brand": "Attack Shark",
+      "scope": "mouse",
+      "matcherExpression": "(device) => AttackSharkHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L102"
+    },
+    {
+      "order": 29,
+      "brand": "Razer",
+      "scope": "mouse",
+      "matcherExpression": "(device) => RazerViperV4ProHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L103"
+    },
+    {
+      "order": 30,
+      "brand": "Keychron",
+      "scope": "mouse",
+      "matcherExpression": "(device) => KeychronM6HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L104"
+    },
+    {
+      "order": 31,
+      "brand": "Keychron",
+      "scope": "mouse",
+      "matcherExpression": "(device) => KeychronNapeHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L105"
+    },
+    {
+      "order": 32,
+      "brand": "Lingbao",
+      "scope": "mouse",
+      "matcherExpression": "(device) => GearHubHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L113"
+    },
+    {
+      "order": 33,
+      "brand": "Fantech",
+      "scope": "mouse",
+      "matcherExpression": "(device) => FantechHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L114"
+    },
+    {
+      "order": 34,
+      "brand": "Wooting",
+      "scope": "keyboard",
+      "matcherExpression": "(device) => WootingHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L115"
+    },
+    {
+      "order": 35,
+      "brand": "WALLHACK",
+      "scope": "mouse",
+      "matcherExpression": "(device) => WallhackMouseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L116"
+    },
+    {
+      "order": 36,
+      "brand": "WALLHACK",
+      "scope": "keyboard",
+      "matcherExpression": "(device) => WallhackKeyboardHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L117"
+    },
+    {
+      "order": 37,
+      "brand": "G-Wolves",
+      "scope": "mouse",
+      "matcherExpression": "(device) => GWolvesHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L118"
+    },
+    {
+      "order": 38,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesRival3HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L119"
+    },
+    {
+      "order": 39,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesAerox3HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L120"
+    },
+    {
+      "order": 40,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesRival3WirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L121"
+    },
+    {
+      "order": 41,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesAerox5HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L122"
+    },
+    {
+      "order": 42,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesAerox5WirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L123"
+    },
+    {
+      "order": 43,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesRival650HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L124"
+    },
+    {
+      "order": 44,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesAerox9WirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L125"
+    },
+    {
+      "order": 45,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesRival310HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L126"
+    },
+    {
+      "order": 46,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesPrimePlusHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L127"
+    },
+    {
+      "order": 47,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesPrimeMiniWirelessHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L128"
+    },
+    {
+      "order": 48,
+      "brand": "SteelSeries",
+      "scope": "mouse",
+      "matcherExpression": "(device) => SteelSeriesSenseiTenHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L129"
+    },
+    {
+      "order": 49,
+      "brand": "Glorious",
+      "scope": "mouse",
+      "matcherExpression": "(device) => GloriousHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L130"
+    },
+    {
+      "order": 50,
+      "brand": "Glorious",
+      "scope": "mouse",
+      "matcherExpression": "(device) => GloriousClassicHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L131"
+    },
+    {
+      "order": 51,
+      "brand": "MCHOSE",
+      "scope": "mouse",
+      "matcherExpression": "(device) => MchoseA5ProMaxHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L132"
+    },
+    {
+      "order": 52,
+      "brand": "MCHOSE",
+      "scope": "mouse",
+      "matcherExpression": "(device) => MchoseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L133"
+    },
+    {
+      "order": 53,
+      "brand": "MCHOSE",
+      "scope": "mouse",
+      "matcherExpression": "(device) => MchoseDockHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L134"
+    },
+    {
+      "order": 54,
+      "brand": "MCHOSE",
+      "scope": "mouse",
+      "matcherExpression": "(device) => MchoseV3HidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L137"
+    },
+    {
+      "order": 55,
+      "brand": "K-snake",
+      "scope": "mouse",
+      "matcherExpression": "(device) => KsnakeHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L138"
+    },
+    {
+      "order": 56,
+      "brand": "Microsoft",
+      "scope": "mouse",
+      "matcherExpression": "(device) => MicrosoftHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L139"
+    },
+    {
+      "order": 57,
+      "brand": "Incott",
+      "scope": "mouse",
+      "matcherExpression": "(device) => IncottHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L142"
+    },
+    {
+      "order": 58,
+      "brand": "HyperX",
+      "scope": "mouse",
+      "matcherExpression": "(device) => HyperXHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L143"
+    },
+    {
+      "order": 59,
+      "brand": "Ryunix",
+      "scope": "mouse",
+      "matcherExpression": "(device) => KyuProMx1Client.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L144"
+    },
+    {
+      "order": 60,
+      "brand": "Sony",
+      "scope": "excluded-controller",
+      "matcherExpression": "(device) => DualSenseHidClient.isSupported(device)",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts#L145"
+    }
+  ]
+}

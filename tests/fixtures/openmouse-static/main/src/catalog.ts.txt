@@ -1,0 +1,7 @@
+import { EXTERNAL_PRODUCT_ID, EXTERNAL_VENDOR_ID } from "@fixture/dependency/ids";
+import { LOCAL_PRODUCTS } from "./local.ts";
+
+export const PRODUCTS = new Map([
+  ...LOCAL_PRODUCTS,
+  [EXTERNAL_PRODUCT_ID, { name: "External mouse", vendorId: EXTERNAL_VENDOR_ID }],
+]);

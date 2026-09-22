@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/OpenMouse-Project/mouse-protocol",
+  "commit": "001ade5b7ea4ebe615bac44cc21c3ab455ba40f7",
+  "commitDate": null,
+  "fetchedAt": "2026-09-22T08:43:02.384Z",
+  "archiveSha256": "f4746fcc8ac5acecb988bda11c814d15d10c39563841a7dceb0b428178a638ae",
+  "identityVerification": "exact-commit-archive",
+  "extraction": "TypeScript AST literal parser with an allowlist of literal forms and expression-only array mapping across explicitly pinned package roots; no upstream JavaScript execution, install, or build",
+  "scope": {
+    "claim": "bounded-static-mouse-catalog",
+    "note": "Records are only the explicitly covered static declarations below. Registry totals separately classify mouse, keyboard, and excluded controller entries; filter totals distinguish controller filters from all other shared discovery rules.",
+    "excludedRegistryEntries": [
+      {
+        "order": 60,
+        "brand": "Sony",
+        "matcherExpression": "(device) => DualSenseHidClient.isSupported(device)",
+        "reason": "controller, not mouse or keyboard"
+      }
+    ],
+    "excludedDiscoveryFilters": [
+      {
+        "vendorId": 1356,
+        "productId": 3302,
+        "usagePage": 1,
+        "usage": 5,
+        "scope": "excluded-controller"
+      },
+      {
+        "vendorId": 1356,
+        "productId": 3570,
+        "usagePage": 1,
+        "usage": 5,
+        "scope": "excluded-controller"
+      }
+    ]
+  },
+  "coverage": {
+    "claim": "bounded-static-mouse-catalog",
+    "coveredDeclarations": [
+      "src/asus/index.ts:ROG_GLADIUS_II_PRODUCT_ID",
+      "src/bitmouse/index.ts:BITMOUSE_PRODUCTS",
+      "src/corsair/index.ts:CORSAIR_PRODUCTS",
+      "src/dareu/index.ts:DAREU_PRODUCTS",
+      "src/delux/index.ts:DELUX_PRODUCT_NAMES",
+      "src/drivers/atk/products.ts:ATK_PRODUCTS",
+      "src/drivers/attackshark/hid.ts:X11_FAMILY_NAMES",
+      "src/drivers/endgame/egg-we-hid.ts:OP1WE_CABLE_PIDS",
+      "src/drivers/endgame/egg-we-hid.ts:OP1WE_RECEIVER_PIDS",
+      "src/drivers/endgame/egg-we-hid.ts:XM2WE_RECEIVER_PIDS",
+      "src/drivers/finalmouse/hid.ts:FINALMOUSE_ULX_DONGLE_PRODUCT_ID",
+      "src/drivers/gwolves/products.ts:GWOLVES_PRODUCTS",
+      "src/drivers/pulsar/pulsar-xs1-hid.ts:XS1_PRODUCT_NAMES",
+      "src/drivers/razer/cobra-hid.ts:COBRA_PRODUCT_ID",
+      "src/drivers/razer/viper-hid.ts:VIPER_PRODUCT_ID",
+      "src/drivers/razer/viper-mini-hid.ts:VIPER_MINI_PRODUCT_ID",
+      "src/drivers/vendors.ts:GLORIOUS_CLASSIC_PRODUCTS",
+      "src/drivers/vendors.ts:GLORIOUS_PRODUCTS",
+      "src/drivers/vendors.ts:LOGITECH_RECEIVER_PRODUCT_IDS",
+      "src/drivers/vendors.ts:MODDO_HID_FILTERS",
+      "src/drivers/vendors.ts:WLMOUSE_PRODUCTS",
+      "src/drivers/vgn/hid.ts:VGN_RECEIVER_PID",
+      "src/drivers/vgn/hid.ts:VGN_WIRED_PID",
+      "src/endgame-gear/op1.ts:EGG_DEVICE_PROFILES",
+      "src/fantech/index.ts:FANTECH_PRODUCTS",
+      "src/gearhub/index.ts:GEARHUB_DEVICE_PROFILES",
+      "src/gearhub/index.ts:GEARHUB_PRODUCTS",
+      "src/hyperx/index.ts:HYPERX_PULSEFIRE_HASTE_HP_PIDS",
+      "src/hyperx/index.ts:HYPERX_PULSEFIRE_HASTE_KINGSTON_PIDS",
+      "src/incott/index.ts:INCOTT_PRODUCT_ID",
+      "src/incott/index.ts:INCOTT_PRODUCT_ID_WIRED",
+      "src/keychron/index.ts:KEYCHRON_M6_PRODUCT_ID",
+      "src/keychron/index.ts:KEYCHRON_M6_RECEIVER_PRODUCT_ID",
+      "src/keychron/index.ts:KEYCHRON_NAPE_PRODUCTS",
+      "src/ksnake/index.ts:KSNAKE_PRODUCTS",
+      "src/lamzu/atlantis.ts:LAMZU_ATLANTIS_PRODUCTS",
+      "src/lamzu/index.ts:LAMZU_INCA_PRODUCTS",
+      "src/lamzu/index.ts:LAMZU_PRODUCTS",
+      "src/logitech/index.ts:LOGITECH_BOLT_PRODUCT_IDS",
+      "src/logitech/index.ts:LOGITECH_DIRECT_PRODUCT_IDS",
+      "src/mchose/a5-gen1.ts:MCHOSE_A5_GEN1_PRODUCTS",
+      "src/mchose/dock.ts:MCHOSE_DOCK_PRODUCT_ID",
+      "src/mchose/index.ts:MCHOSE_LINK_PRODUCT_IDS",
+      "src/mchose/index.ts:MCHOSE_PRODUCTS",
+      "src/mchose/v3.ts:MCHOSE_V3_LINK_PRODUCT_IDS",
+      "src/mchose/v3.ts:MCHOSE_V3_PRODUCTS",
+      "src/microsoft/index.ts:MICROSOFT_PRODUCTS",
+      "src/ninjutso/index.ts:NINJUTSO_DEVICES",
+      "src/orbital/index.ts:ORBITAL_DEVICES",
+      "src/pulsar/index.ts:PULSAR_PRO_PRODUCT_ID",
+      "src/rawm/index.ts:RAWM_DEVICES",
+      "src/razer/devices.ts:PRODUCT_DEFINITIONS",
+      "src/razer/v4.ts:RAZER_V4_PRODUCTS",
+      "src/redragon/index.ts:REDRAGON_PRODUCTS",
+      "src/ryunix/kyu-pro-mx1.ts:RYUNIX_WIRED_PRODUCT_ID",
+      "src/ryunix/kyu-pro-mx1.ts:RYUNIX_WIRELESS_PRODUCT_ID",
+      "src/steelseries/devices.ts:STEELSERIES_PRODUCTS",
+      "src/teevolution/index.ts:TEEVOLUTION_DEVICE_PROFILES",
+      "src/wallhack/index.ts:WALLHACK_KEYBOARD_PRODUCT_IDS",
+      "src/wallhack/index.ts:WALLHACK_MOUSE_PRODUCT_IDS",
+      "src/wooting/index.ts:WOOTING_PRODUCTS",
+      "src/zaunkoenig/index.ts:ZAUNKOENIG_DEVICES"
+    ],
+    "discoveryOnlyDeclarations": [
+      "src/drivers/endgame/egg-we-control.ts:EGG_WE_HID_FILTERS",
+      "src/drivers/vendors.ts:ASUS_GLADIUS_II_HID_FILTERS",
+      "src/drivers/vendors.ts:CORSAIR_HID_FILTERS",
+      "src/drivers/vendors.ts:DAREU_HID_FILTERS",
+      "src/drivers/vendors.ts:GEARHUB_HID_FILTERS",
+      "src/drivers/vendors.ts:GLORIOUS_CLASSIC_HID_FILTERS",
+      "src/drivers/vendors.ts:HYPERX_HID_FILTERS",
+      "src/drivers/vendors.ts:HYPERX_HP_HID_FILTERS",
+      "src/drivers/vendors.ts:HYPERX_KINGSTON_HID_FILTERS",
+      "src/drivers/vendors.ts:INCOTT_HID_FILTERS",
+      "src/drivers/vendors.ts:KEYCHRON_M6_HID_FILTERS",
+      "src/drivers/vendors.ts:KEYCHRON_NAPE_HID_FILTERS",
+      "src/drivers/vendors.ts:LAMZU_INCA_HID_FILTERS",
+      "src/drivers/vendors.ts:LOGITECH_BLUETOOTH_FILTERS",
+      "src/drivers/vendors.ts:LOGITECH_RECEIVER_FILTER",
+      "src/drivers/vendors.ts:LOGITECH_RECEIVER_FILTERS",
+      "src/drivers/vendors.ts:MCHOSE_A5_HID_FILTERS",
+      "src/drivers/vendors.ts:MICROSOFT_HID_FILTERS",
+      "src/drivers/vendors.ts:MODDO_HID_FILTERS",
+      "src/drivers/vendors.ts:PULSAR_XS1_HID_FILTERS",
+      "src/drivers/vendors.ts:RAZER_COBRA_FILTERS",
+      "src/drivers/vendors.ts:RAZER_DEATHADDER_ESSENTIAL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_DEATHADDER_V2_FILTERS",
+      "src/drivers/vendors.ts:RAZER_HYPERSPEED_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_MOUSE_DOCK_PRO_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_REGISTRY_FILTERS",
+      "src/drivers/vendors.ts:RAZER_VIPER_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_VIPER_MINI_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_VIPER_V2_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_VIPER_V3_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:RAZER_VIPER_V4_CONTROL_FILTERS",
+      "src/drivers/vendors.ts:REDRAGON_HID_FILTERS",
+      "src/drivers/vendors.ts:RYUNIX_HID_FILTERS",
+      "src/drivers/vendors.ts:SONY_HID_FILTERS",
+      "src/drivers/vendors.ts:STEELSERIES_RIVAL3_FILTERS",
+      "src/drivers/vendors.ts:SUPPORTED_HID_FILTERS",
+      "src/drivers/vendors.ts:WALLHACK_HID_FILTERS",
+      "src/drivers/vendors.ts:WOOTING_HID_FILTERS"
+    ],
+    "excludedNonMouseDeclarations": [
+      "src/drivers/vendors.ts:SONY_HID_FILTERS",
+      "src/drivers/vendors.ts:VENDOR_ID.sony",
+      "@openmouse/controller-protocol/sony:DUALSENSE_*"
+    ],
+    "uncoveredDeclarations": [
+      "src/bitmouse/index.ts:BITMOUSE_DEVICE_TYPES",
+      "src/bitmouse/index.ts:BITMOUSE_PRODUCT_IDS",
+      "src/corsair/index.ts:CORSAIR_NIGHTSWORD_PRODUCT_ID",
+      "src/corsair/index.ts:CORSAIR_PRODUCT_IDS",
+      "src/dareu/index.ts:DAREU_DIRECT_PRODUCT_ID",
+      "src/dareu/index.ts:DAREU_PRODUCT_IDS",
+      "src/dareu/index.ts:DAREU_RECEIVER_PRODUCT_ID",
+      "src/delux/index.ts:DELUX_M800_MINI_WIRED_PID",
+      "src/delux/index.ts:DELUX_M800_MINI_WIRELESS_PID",
+      "src/delux/index.ts:DELUX_PRODUCT_IDS",
+      "src/drivers/atk/products.ts:ATK_COMPX_PRODUCT_IDS",
+      "src/drivers/vendors.ts:KEYCHRON_NAPE_PRODUCT_IDS",
+      "src/drivers/vendors.ts:LOGITECH_PRODUCT_IDS",
+      "src/drivers/vendors.ts:TEEVOLUTION_PRODUCT_IDS",
+      "src/hyperx/index.ts:HYPERX_PIDS",
+      "src/hyperx/index.ts:HYPERX_PULSEFIRE_HASTE_PIDS",
+      "src/incott/index.ts:INCOTT_PRODUCT_IDS",
+      "src/keychron/index.ts:KEYCHRON_PRODUCTS",
+      "src/ksnake/index.ts:KSNAKE_PRODUCT_ID",
+      "src/lamzu/index.ts:ATTACKSHARK_PRODUCT_IDS",
+      "src/lamzu/index.ts:CRDRAKO_PRODUCT_IDS",
+      "src/mchose/v3.ts:MCHOSE_V3_PRODUCT_IDS",
+      "src/microsoft/index.ts:MICROSOFT_PRODUCT_CLASSIC",
+      "src/microsoft/index.ts:MICROSOFT_PRODUCT_PRO",
+      "src/ninjutso/index.ts:NINJUTSO_LEGACY_MOUSE_PRODUCT_IDS",
+      "src/ninjutso/index.ts:NINJUTSO_LEGACY_RECEIVER_PRODUCT_IDS",
+      "src/ninjutso/index.ts:NINJUTSO_MOUSE_PRODUCT_IDS",
+      "src/ninjutso/index.ts:NINJUTSO_RECEIVER_PRODUCT_IDS",
+      "src/pulsar/index.ts:PULSAR_XS1_PRODUCT_IDS",
+      "src/pulsar/index.ts:PULSAR_XS1_WIRELESS_PRODUCT_IDS",
+      "src/rawm/index.ts:RAWM_PRODUCT_IDS",
+      "src/razer/devices.ts:RAZER_PRODUCT_IDS",
+      "src/razer/devices.ts:RAZER_PRODUCTS",
+      "src/redragon/index.ts:REDRAGON_PRODUCT_IDS",
+      "src/ryunix/kyu-pro-mx1.ts:RYUNIX_PRODUCT_IDS",
+      "src/teevolution/index.ts:TEEVOLUTION_PRODUCT_IDS",
+      "src/wooting/index.ts:WOOTING_DEVICE_CONFIG_LAYOUT_OFFSET",
+      "src/wooting/index.ts:WOOTING_PRODUCT_IDS",
+      "src/zaunkoenig/index.ts:ZAUNKOENIG_M2K_PRODUCT_ID",
+      "src/zaunkoenig/index.ts:ZAUNKOENIG_M3K_PRODUCT_ID",
+      "src/zaunkoenig/index.ts:ZAUNKOENIG_PRODUCT_IDS"
+    ]
+  },
+  "catalogs": [
+    {
+      "path": "src/razer/devices.ts",
+      "symbol": "PRODUCT_DEFINITIONS",
+      "entries": 111
+    },
+    {
+      "path": "src/steelseries/devices.ts",
+      "symbol": "STEELSERIES_PRODUCTS",
+      "entries": 25
+    },
+    {
+      "path": "src/lamzu/index.ts",
+      "symbol": "LAMZU_PRODUCTS",
+      "entries": 7
+    },
+    {
+      "path": "src/lamzu/index.ts",
+      "symbol": "LAMZU_INCA_PRODUCTS",
+      "entries": 3
+    },
+    {
+      "path": "src/ninjutso/index.ts",
+      "symbol": "NINJUTSO_DEVICES",
+      "entries": 14
+    },
+    {
+      "path": "src/orbital/index.ts",
+      "symbol": "ORBITAL_DEVICES",
+      "entries": 4
+    },
+    {
+      "path": "src/zaunkoenig/index.ts",
+      "symbol": "ZAUNKOENIG_DEVICES",
+      "entries": 2
+    },
+    {
+      "path": "src/bitmouse/index.ts",
+      "symbol": "BITMOUSE_PRODUCTS",
+      "entries": 2
+    },
+    {
+      "path": "src/drivers/atk/products.ts",
+      "symbol": "ATK_PRODUCTS",
+      "entries": 7
+    },
+    {
+      "path": "src/drivers/gwolves/products.ts",
+      "symbol": "GWOLVES_PRODUCTS",
+      "entries": 44
+    },
+    {
+      "path": "src/gearhub/index.ts",
+      "symbol": "GEARHUB_DEVICE_PROFILES",
+      "entries": 7
+    },
+    {
+      "path": "src/corsair/index.ts",
+      "symbol": "CORSAIR_PRODUCTS",
+      "entries": 1
+    },
+    {
+      "path": "src/fantech/index.ts",
+      "symbol": "FANTECH_PRODUCTS",
+      "entries": 1
+    },
+    {
+      "path": "src/keychron/index.ts",
+      "symbol": "KEYCHRON_NAPE_PRODUCTS",
+      "entries": 3
+    },
+    {
+      "path": "src/ksnake/index.ts",
+      "symbol": "KSNAKE_PRODUCTS",
+      "entries": 1
+    },
+    {
+      "path": "src/mchose/index.ts",
+      "symbol": "MCHOSE_PRODUCTS",
+      "entries": 4
+    },
+    {
+      "path": "src/wooting/index.ts",
+      "symbol": "WOOTING_PRODUCTS",
+      "entries": 1
+    },
+    {
+      "path": "src/endgame-gear/op1.ts",
+      "symbol": "EGG_DEVICE_PROFILES",
+      "entries": 7
+    },
+    {
+      "path": "src/teevolution/index.ts",
+      "symbol": "TEEVOLUTION_DEVICE_PROFILES",
+      "entries": 1
+    },
+    {
+      "path": "src/drivers/vendors.ts",
+      "symbol": "GLORIOUS_PRODUCTS",
+      "entries": 6
+    },
+    {
+      "path": "src/drivers/vendors.ts",
+      "symbol": "GLORIOUS_CLASSIC_PRODUCTS",
+      "entries": 25
+    },
+    {
+      "path": "src/drivers/vendors.ts",
+      "symbol": "WLMOUSE_PRODUCTS",
+      "entries": 23
+    },
+    {
+      "path": "src/drivers/attackshark/hid.ts",
+      "symbol": "X11_FAMILY_NAMES",
+      "entries": 3
+    },
+    {
+      "path": "src/drivers/pulsar/pulsar-xs1-hid.ts",
+      "symbol": "XS1_PRODUCT_NAMES",
+      "entries": 1
+    },
+    {
+      "path": "src/rawm/index.ts",
+      "symbol": "RAWM_DEVICES",
+      "entries": 18
+    },
+    {
+      "path": "src/lamzu/atlantis.ts",
+      "symbol": "LAMZU_ATLANTIS_PRODUCTS",
+      "entries": 4
+    },
+    {
+      "path": "src/mchose/a5-gen1.ts",
+      "symbol": "MCHOSE_A5_GEN1_PRODUCTS",
+      "entries": 3
+    },
+    {
+      "path": "src/mchose/v3.ts",
+      "symbol": "MCHOSE_V3_PRODUCTS",
+      "entries": 14
+    },
+    {
+      "path": "src/dareu/index.ts",
+      "symbol": "DAREU_PRODUCTS",
+      "entries": 2
+    },
+    {
+      "path": "src/redragon/index.ts",
+      "symbol": "REDRAGON_PRODUCTS",
+      "entries": 1
+    },
+    {
+      "path": "src/delux/index.ts",
+      "symbol": "DELUX_PRODUCT_NAMES",
+      "entries": 2
+    },
+    {
+      "path": "src/razer/v4.ts",
+      "symbol": "RAZER_V4_PRODUCTS",
+      "entries": 2
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "517a5a442bf378355af20fc79b4d01612994a256d5d1d6c2504287b05e566d83",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/CONTRIBUTING.md"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b00cbbee775a439aaf6b29de6671924bf2a77af035c497803c44716ff1988e21",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/README.md"
+    },
+    {
+      "path": "docs/atk-testing.md",
+      "sha256": "c151f711302daf285c551fcc25f6b67123141321f831a8185252466921742c76",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/atk-testing.md"
+    },
+    {
+      "path": "docs/finalmouse-testing.md",
+      "sha256": "7bcf1b18b83e590b19d81a7e1778cbe862a048cd9e1bfdd536bd0857d8b944ad",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/finalmouse-testing.md"
+    },
+    {
+      "path": "docs/lamzu-inca-testing.md",
+      "sha256": "c2e4279ffef9795a22a2d6929f0109b25e35ceccb45a92cae39f2eef5a965d7a",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/lamzu-inca-testing.md"
+    },
+    {
+      "path": "docs/logitech-testing.md",
+      "sha256": "9bdb0f27afcf77d4aedd987a1e04c54a54fee6115fa8a854f29ac8ce732f29dd",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/logitech-testing.md"
+    },
+    {
+      "path": "docs/moddo-testing.md",
+      "sha256": "18db5556dccac7be93dfef585dd288ab6083d3f7fa56791ac464ff363a823744",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/moddo-testing.md"
+    },
+    {
+      "path": "docs/orbital-testing.md",
+      "sha256": "481b893b6272d36dcbc13e2441a985c791316de7092ba4f22c30aedce61fdd0c",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/orbital-testing.md"
+    },
+    {
+      "path": "docs/razer-testing.md",
+      "sha256": "1e9ad502694b2c5444dd4ab4cb00aa17d18531bb72765d4a166b7992c3c8b4f8",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/razer-testing.md"
+    },
+    {
+      "path": "docs/steelseries-testing.md",
+      "sha256": "6edf5ae7bdc5bb34d9a3a49e9e0c7deecb0356977681852f152ed32872d5f7e3",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/docs/steelseries-testing.md"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "6dfed1ef57826cf5a58cedb5fd8822755a4f8bb0be7757ee4b45a51c3ac9ae2d",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/package-lock.json"
+    },
+    {
+      "path": "package.json",
+      "sha256": "025162eeac65bf17b5f618ffa431fbf73906cd8a9e8b49f9a1b9f855e2e36d32",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/package.json"
+    },
+    {
+      "path": "src/asus/index.ts",
+      "sha256": "670ca9e59518189efef31cb72b2c6dd8e035bf20a242031e204a5d694c39d2d7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/asus/index.ts"
+    },
+    {
+      "path": "src/bitmouse/index.ts",
+      "sha256": "cce736a5114a473e201b1817f1f80fd516218ec22ffedc826b973afaaad93af6",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/bitmouse/index.ts"
+    },
+    {
+      "path": "src/corsair/index.ts",
+      "sha256": "06344c032e428d99bad8773ea4fea3c31415dfd6243fac0d17b2de2fe69ed068",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/corsair/index.ts"
+    },
+    {
+      "path": "src/dareu/index.ts",
+      "sha256": "01f0daab5ae951ae6abe0e7f955d8d0d046f316c6e0977d31b4ff2d50c1cf21c",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/dareu/index.ts"
+    },
+    {
+      "path": "src/delux/index.ts",
+      "sha256": "da806b8012feedbf16585e45d93fecc9774c89c1c02d40640f65de87ae9aeb52",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/delux/index.ts"
+    },
+    {
+      "path": "src/drivers/atk/products.ts",
+      "sha256": "c93b4bfea25a0f2515b940a600dad041504352ba21c0f1f41d8dca2e64a5d44e",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/atk/products.ts"
+    },
+    {
+      "path": "src/drivers/attackshark/hid.ts",
+      "sha256": "2f3554753999883567e1193360315f292047479e5ae81250c5bbb11b5f233a9a",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/attackshark/hid.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-we-control.ts",
+      "sha256": "29d74965ef83db2120f4accaff4aeeea783a1dac1329f5225c391c31f791a467",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/endgame/egg-we-control.ts"
+    },
+    {
+      "path": "src/drivers/endgame/egg-we-hid.ts",
+      "sha256": "0a8dc39e3abe145c79ae4977d161c80061d3c3ca686b22a2126982470e125452",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/endgame/egg-we-hid.ts"
+    },
+    {
+      "path": "src/drivers/finalmouse/hid.ts",
+      "sha256": "0d75362e0deb62acec433f9783a4a14a45bd050879871b1b5e2f997b826fcf43",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/finalmouse/hid.ts"
+    },
+    {
+      "path": "src/drivers/gwolves/products.ts",
+      "sha256": "ba905449e77c4ba33fa0565fd151499539c4697cde8587a2c346fcfd1d3e0fb7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/gwolves/products.ts"
+    },
+    {
+      "path": "src/drivers/pulsar/pulsar-xs1-hid.ts",
+      "sha256": "de11de1204f355984f6cc19f0885999fd3bd9b095eab777ff59588e56d4d2d63",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/pulsar/pulsar-xs1-hid.ts"
+    },
+    {
+      "path": "src/drivers/razer/cobra-hid.ts",
+      "sha256": "68c6c32c2408ca5d9410fbffd40b4b3df6a99bc1213be827dcc78936a4568467",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/razer/cobra-hid.ts"
+    },
+    {
+      "path": "src/drivers/razer/viper-hid.ts",
+      "sha256": "7d3c071cb35b8513560266ac4d9c77cb83b80d4a368636a5c244a1f5fc2e87bf",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/razer/viper-hid.ts"
+    },
+    {
+      "path": "src/drivers/razer/viper-mini-hid.ts",
+      "sha256": "c0d1a42f92296025c18fcc4956d9334e7d4dded2c51e57248700279624e56a41",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/razer/viper-mini-hid.ts"
+    },
+    {
+      "path": "src/drivers/registry.ts",
+      "sha256": "80881a639bdde094004a7e64f3c0c2df7da1474c0be98a4190aedddeeb97ac25",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/registry.ts"
+    },
+    {
+      "path": "src/drivers/vendors.ts",
+      "sha256": "2b006f83d6143e1046ac6f73db167c01f27be7cad1ed3c057a4c8e5465451f56",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/vendors.ts"
+    },
+    {
+      "path": "src/drivers/vgn/hid.ts",
+      "sha256": "55833d6f9d767675d8958567ac6b2b421138b8c657d5abbc9e45755a2aaa41bf",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/vgn/hid.ts"
+    },
+    {
+      "path": "src/endgame-gear/op1.ts",
+      "sha256": "ab507476d381e85bc5fefbfc46ae38caf9a60cff5998c21bc70e95eaa8257794",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/endgame-gear/op1.ts"
+    },
+    {
+      "path": "src/fantech/index.ts",
+      "sha256": "ee36689e28a9de6f43aa62db8534365474cf9c88c778a2ff53a4079355626c0c",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/fantech/index.ts"
+    },
+    {
+      "path": "src/gearhub/index.ts",
+      "sha256": "e6603c359430a613041d5a76e5f56d89800a097d8ae085e6d60adfcc9f11e246",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/gearhub/index.ts"
+    },
+    {
+      "path": "src/hyperx/index.ts",
+      "sha256": "74b921348c15b3e6ce31e75414fc9d342de8c66c2ac6846249896a6caf6407db",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/hyperx/index.ts"
+    },
+    {
+      "path": "src/incott/index.ts",
+      "sha256": "9ea90211e4a9a41c5c0fd3a62b4ff58739f05c6ae2ebad7d0e56cbbd12480406",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/incott/index.ts"
+    },
+    {
+      "path": "src/keychron/index.ts",
+      "sha256": "e2bc3126c35a6595f40a6bdc721914436f2a85eb21832d2cc0ea87c38f048a82",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/keychron/index.ts"
+    },
+    {
+      "path": "src/ksnake/index.ts",
+      "sha256": "40fe75025e00c8b5d549ae869abcb1b06afe0e6e79a38e8cfd804d7e766a9f72",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/ksnake/index.ts"
+    },
+    {
+      "path": "src/lamzu/atlantis.ts",
+      "sha256": "f1b0038d80e3de0b385d86e1029b2ce452d5ab8629c6d1e664084e20287eed06",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/lamzu/atlantis.ts"
+    },
+    {
+      "path": "src/lamzu/index.ts",
+      "sha256": "8594809a70e276d98c3b591b4513cd035a76d51d24c4f043eb7851e793c89ba1",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/lamzu/index.ts"
+    },
+    {
+      "path": "src/logitech/index.ts",
+      "sha256": "fe7ce976d2330df146056d666b903fe17cf67f399396a2f7004cef31bc798442",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/logitech/index.ts"
+    },
+    {
+      "path": "src/mchose/a5-gen1.ts",
+      "sha256": "88ea01518cb848ead9347f4efefd6ca6e74cde2abfaedac0c0299aa49d15c9d6",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/a5-gen1.ts"
+    },
+    {
+      "path": "src/mchose/buttons.ts",
+      "sha256": "1446b5d499ac5db95baa3ade4c3d285b984268a48da8246383681fed28d254e9",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/buttons.ts"
+    },
+    {
+      "path": "src/mchose/dock.ts",
+      "sha256": "db7b83ce14a0398ec7c90f5bfa1fc980ded13298636706c16585efb9e66b93c7",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/dock.ts"
+    },
+    {
+      "path": "src/mchose/index.ts",
+      "sha256": "929ade23a9cadbda2be3122bf62f9b374d3d2367a8ea5add0238f2458773a6bc",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/index.ts"
+    },
+    {
+      "path": "src/mchose/v3.ts",
+      "sha256": "5835d6fc1ff63ebc6b12fbe9212fbe97b21af46ad925690d2d647620d9e64f9d",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts"
+    },
+    {
+      "path": "src/microsoft/index.ts",
+      "sha256": "d29c7adad484859b602c123b9b51741dcd95a86a86a455e1e4e75b01975279e4",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/microsoft/index.ts"
+    },
+    {
+      "path": "src/ninjutso/index.ts",
+      "sha256": "c40b9dc0fbfb78b76977ddd053240ba009ecfca8723fea40202c63c7155607b2",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/ninjutso/index.ts"
+    },
+    {
+      "path": "src/orbital/index.ts",
+      "sha256": "52bb2a55b3843f00def163704bfd40bc08e825b5b68475688a307c622eff1c80",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/orbital/index.ts"
+    },
+    {
+      "path": "src/pulsar/index.ts",
+      "sha256": "65901ebcfac71a8759e97f9c0c2b8796a4cf0a797a931853f69a8496ac1b5dea",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/pulsar/index.ts"
+    },
+    {
+      "path": "src/rawm/index.ts",
+      "sha256": "de8df198c8f12c261d3fa15320bb222e396c6a9ad780c6f8774cad5c2ca5c4cc",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts"
+    },
+    {
+      "path": "src/razer/codec.ts",
+      "sha256": "2c076be543f03460bb9c7d9b5999d4957564ebb01c0ab7ebe24ba57cba6c0490",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/razer/codec.ts"
+    },
+    {
+      "path": "src/razer/devices.ts",
+      "sha256": "cddc84b1e5429744399e78b607f2f08b6a9a9eec97889e5851f1bf1a91e21133",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/razer/devices.ts"
+    },
+    {
+      "path": "src/razer/v4.ts",
+      "sha256": "49b04ed6c34f1942b9ae32a2b02f26eb7d5cd7d6c11ad3bc15ece4c7232fc264",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/razer/v4.ts"
+    },
+    {
+      "path": "src/redragon/index.ts",
+      "sha256": "e55a3df0b2d7554e6b3da3ded230f9c1846dffe4f219e4aaf24c398a10ba4445",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/redragon/index.ts"
+    },
+    {
+      "path": "src/ryunix/index.ts",
+      "sha256": "e5d97d6b2a13f3201782ea44d3ab8fd4698d8b0f1359fe170768ee435d6d8114",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/ryunix/index.ts"
+    },
+    {
+      "path": "src/ryunix/kyu-pro-mx1.ts",
+      "sha256": "0f0f6f7c5c831a2e832bb8ba3be2d85b96e6d96d9049132abb5ce1837d6031d9",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/ryunix/kyu-pro-mx1.ts"
+    },
+    {
+      "path": "src/steelseries/aerox3.ts",
+      "sha256": "bc474178a7bbf0dcbd7ba20857efc44b135f8d41c9724d0103fbf9d0fa003bd9",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/aerox3.ts"
+    },
+    {
+      "path": "src/steelseries/aerox5-wireless.ts",
+      "sha256": "d4ff31368cad065b667021966f74157b52acfc1ad6ed712ec1e1064719a9cfeb",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/aerox5-wireless.ts"
+    },
+    {
+      "path": "src/steelseries/aerox5.ts",
+      "sha256": "2d0885d36858d510745831566e0b9749322352fba323f964d6c8dfe07e4677ae",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/aerox5.ts"
+    },
+    {
+      "path": "src/steelseries/aerox9-wireless.ts",
+      "sha256": "db767b2b11b75072538bfbbb05a5c4c5187094eaaeee2b92a7d1f3ab55b27a3e",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/aerox9-wireless.ts"
+    },
+    {
+      "path": "src/steelseries/devices.ts",
+      "sha256": "6ead4201727bcd1e769f0b5a13cf255d864e3636e857a2d334355e95f5c72cad",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/devices.ts"
+    },
+    {
+      "path": "src/steelseries/index.ts",
+      "sha256": "42dcbd6a2613c0b0a1e687c7464cbe4d6ae80f872133f5b8066814d0299163db",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/index.ts"
+    },
+    {
+      "path": "src/steelseries/prime-mini-wireless.ts",
+      "sha256": "7e2c564cbd73a4f4a2190eccdd3db6d452b32225d593cc2f2346539d1a06d3aa",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/prime-mini-wireless.ts"
+    },
+    {
+      "path": "src/steelseries/prime-plus.ts",
+      "sha256": "1ff2a4e5d400edc391a5e2b9ee8860424ee0b38f0fb7ae7975f462126db2f848",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/prime-plus.ts"
+    },
+    {
+      "path": "src/steelseries/rival3-wireless.ts",
+      "sha256": "3945bcef7a9f3b99350ba5130ef13232e5c7d965850a81584f936c08f99a76ce",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/rival3-wireless.ts"
+    },
+    {
+      "path": "src/steelseries/rival3.ts",
+      "sha256": "3c73a482ca9f4513245728a60ebee13efe13df8870d408c8b44b67e0ee3c5d84",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/rival3.ts"
+    },
+    {
+      "path": "src/steelseries/rival310.ts",
+      "sha256": "676f34544a20e4d7178120b6e2c717a3d41824f8257460ea2cb42c85b026f71b",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/rival310.ts"
+    },
+    {
+      "path": "src/steelseries/rival650.ts",
+      "sha256": "a65118d5b9acfa64ceb0b5f1efb657fb2e6f776e80f24de5338b04617b63e393",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/rival650.ts"
+    },
+    {
+      "path": "src/steelseries/sensei-ten.ts",
+      "sha256": "c1dca8cd304e648ff9ccb092a236ecfa823b7fc602b6e8db89e4e787e69afb7a",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/steelseries/sensei-ten.ts"
+    },
+    {
+      "path": "src/teevolution/index.ts",
+      "sha256": "7a07581b4355a307eec3316782aea42b7468aae7c970beb2effb1bf09bc5b5ab",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/teevolution/index.ts"
+    },
+    {
+      "path": "src/wallhack/index.ts",
+      "sha256": "9b5bfe5c0539d564a5a8911ca9addb81c7b4bf415bc743ce7a94b93bb8614548",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/wallhack/index.ts"
+    },
+    {
+      "path": "src/wooting/index.ts",
+      "sha256": "b3c9cc503061ce2b22e8cc7da4cb916d54d566706eb324363131f1ded2d332c2",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/wooting/index.ts"
+    },
+    {
+      "path": "src/zaunkoenig/index.ts",
+      "sha256": "dd4134ec5429601a059f71a03f196c42360bf24b90ec6b35b94fd01985d86957",
+      "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/zaunkoenig/index.ts"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "@openmouse/controller-protocol",
+      "repository": "https://github.com/OpenMouse-Project/controller-protocol",
+      "commit": "52c7a36e133aa1c5b621fed6b388205f91eeeb26",
+      "identityVerification": "exact-commit-archive",
+      "archiveSha256": "e4db0ffba71b02aa5df9bab4e9fdcd6fb984b882b891620b0fa5e951cdd94fae",
+      "sourceFiles": [
+        {
+          "path": "package.json",
+          "sha256": "70331ffb4481b0b66325032873d4bd4ff8f22b4de4c5c14ec564eb677222b8e5",
+          "url": "https://github.com/OpenMouse-Project/controller-protocol/blob/52c7a36e133aa1c5b621fed6b388205f91eeeb26/package.json"
+        },
+        {
+          "path": "src/sony/dualsense.ts",
+          "sha256": "44a0a4240424c1913981b35656180aad8edb98bbd0982aaea26e330668ec15be",
+          "url": "https://github.com/OpenMouse-Project/controller-protocol/blob/52c7a36e133aa1c5b621fed6b388205f91eeeb26/src/sony/dualsense.ts"
+        },
+        {
+          "path": "src/sony/index.ts",
+          "sha256": "e367d45bdedafb7a9c4793735f01ffe5d60df4e0074befc128b4b6b85e3ad965",
+          "url": "https://github.com/OpenMouse-Project/controller-protocol/blob/52c7a36e133aa1c5b621fed6b388205f91eeeb26/src/sony/index.ts"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "records": 410,
+    "distinctBrandNames": 38,
+    "distinctModelLabels": 332,
+    "usbIdentifierOccurrences": 467,
+    "protocolIdentityRecords": 19,
+    "keyboardRecords": 2,
+    "upstreamVerified": 43,
+    "upstreamUnverified": 195,
+    "upstreamVerificationNotStated": 172,
+    "driverRegistryEntries": 61,
+    "mouseDriverRegistryEntries": 58,
+    "keyboardDriverRegistryEntries": 2,
+    "excludedControllerRegistryEntries": 1,
+    "discoveryFilters": 424,
+    "excludedControllerDiscoveryFilters": 2
+  },
+  "limitations": [
+    "Contains named declarative catalogs, documented per-PID constants, and a separate discovery-rule export; dynamic device names and paired mouse identities may only be known after local hardware communication.",
+    "When identityVerification is provided-commit-file-hashes, the commit is caller-provided rather than proven by Git metadata; the complete consumed-file hashes remain recorded for reproducibility.",
+    "The coverage.uncoveredDeclarations list is deliberate: this importer does not claim every catalog-like declaration has been converted into a mouse record.",
+    "Each row is a catalog identity, not one unique commercial mouse model. Wired/receiver/firmware variants stay separate.",
+    "Upstream verified flags are claims by upstream, not Driverless validation. Missing verified is null, never true.",
+    "Glorious classic vendor/PID candidate combinations are intentionally tagged, not claimed as observed.",
+    "ATK/Teevolution CID identities and MCHOSE model IDs from protocol replies are not host USB PIDs.",
+    "Sony DualSense declarations remain visible as excluded non-mouse discovery/registry metadata and are never counted as mouse records.",
+    "Razer transactionIdFor runtime logic is not executed or copied. No driver command implementation is included.",
+    "No private database, Supabase admin endpoint, user report, or personal data was requested."
+  ]
+}

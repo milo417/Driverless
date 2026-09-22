@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import ts from 'typescript';
+import { StaticTypeScriptData } from './lib/static-typescript-data.mjs';
 
 const REPO = 'OpenMouse-Project/mouse-protocol';
 const REPOSITORY = `https://github.com/${REPO}`;
@@ -15,7 +15,7 @@ const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const options = {};
 for (let i = 2; i < process.argv.length; i += 2) {
   const key = process.argv[i];
-  if (!['--commit', '--source', '--out', '--fetched-at'].includes(key) || !process.argv[i + 1]) throw new Error(`Unknown/missing argument: ${key}`);
+  if (!['--commit', '--source', '--out', '--fetched-at', '--controller-source', '--controller-commit'].includes(key) || !process.argv[i + 1]) throw new Error(`Unknown/missing argument: ${key}`);
   options[key.slice(2)] = process.argv[i + 1];
 }
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -35,6 +35,9 @@ if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('--commit must be a full low
 let temporary = null;
 let sourceDir = options.source ? path.resolve(options.source) : null;
 let archiveSha256 = null;
+let controllerTemporary = null;
+let controllerArchiveSha256 = null;
+let sourceIdentityVerification = 'provided-commit-file-hashes';
 try {
   if (!sourceDir) {
     temporary = await mkdtemp(path.join(tmpdir(), 'mouselab-public-catalog-'));
@@ -49,113 +52,55 @@ try {
     sourceDir = path.join(temporary, `mouse-protocol-${commit}`);
   }
 
-  const parsed = new Map();
-  const usedFiles = new Set();
+  if (existsSync(path.join(sourceDir, '.git'))) {
+    const actual = execFileSync('git', ['-C', sourceDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    if (actual !== commit) throw new Error(`Source HEAD ${actual} does not match --commit ${commit}`);
+    const dirty = execFileSync('git', ['-C', sourceDir, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
+    if (dirty) throw new Error('Source has modifications or untracked files and cannot be attributed to the requested commit');
+    sourceIdentityVerification = 'git-head-clean';
+  } else if (!options.source) sourceIdentityVerification = 'exact-commit-archive';
   const packageJson = JSON.parse(await readFile(path.join(sourceDir, 'package.json'), 'utf8'));
-  function load(file) {
-    file = path.posix.normalize(file);
-    if (!file.startsWith('src/') || file.includes('..')) throw new Error(`Unexpected source ${file}`);
-    if (parsed.has(file)) return parsed.get(file);
-    const text = readFileSync(path.join(sourceDir, file), 'utf8');
-    const ast = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-    const declarations = new Map();
-    const imports = new Map();
-    const parsedFile = { file, text, ast, declarations, imports, exports: [], cache: new Map() };
-    parsed.set(file, parsedFile);
-    usedFiles.add(file);
-    for (const statement of ast.statements) {
-      if (ts.isExportDeclaration(statement) && statement.moduleSpecifier?.text?.startsWith('.')) parsedFile.exports.push(path.posix.normalize(path.posix.join(path.posix.dirname(file), statement.moduleSpecifier.text)).replace(/\.js$/, '.ts'));
-      if (ts.isVariableStatement(statement)) for (const node of statement.declarationList.declarations) {
-        if (ts.isIdentifier(node.name) && node.initializer) declarations.set(node.name.text, node);
-      }
-      if (ts.isImportDeclaration(statement) && statement.importClause?.namedBindings && ts.isNamedImports(statement.importClause.namedBindings)) {
-        const specifier = statement.moduleSpecifier.text;
-        let target;
-        if (specifier.startsWith('.')) target = path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier)).replace(/\.js$/, '.ts');
-        else if (specifier.startsWith('@openmouse/protocol/')) {
-          const exported = packageJson.exports[`./${specifier.slice('@openmouse/protocol/'.length)}`];
-          const types = typeof exported === 'object' ? exported.types : exported;
-          if (typeof types === 'string') target = types.replace(/^\.\/dist\//, 'src/').replace(/\.d\.ts$/, '.ts').replace(/\.js$/, '.ts');
-        }
-        if (target) for (const item of statement.importClause.namedBindings.elements) imports.set(item.name.text, { file: target, name: item.propertyName?.text ?? item.name.text });
-      }
+  const roots = [{ package: packageJson.name, dir: sourceDir, repository: REPOSITORY, commit }];
+  let controller = null;
+  if (packageJson.dependencies?.['@openmouse/controller-protocol']) {
+    const lock = JSON.parse(await readFile(path.join(sourceDir, 'package-lock.json'), 'utf8'));
+    const resolved = lock.packages?.['node_modules/@openmouse/controller-protocol']?.resolved ?? '';
+    const expectedCommit = resolved.match(/#([0-9a-f]{40})$/)?.[1];
+    if (!expectedCommit) throw new Error('Cannot resolve @openmouse/controller-protocol to a full Git SHA from package-lock.json');
+    if (options['controller-commit'] && options['controller-commit'] !== expectedCommit) throw new Error(`--controller-commit must match package-lock SHA ${expectedCommit}`);
+    let controllerDir = options['controller-source'] ? path.resolve(options['controller-source']) : null;
+    if (sourceDir && options.source && !controllerDir) throw new Error(`--controller-source and --controller-commit ${expectedCommit} are required for this local source tree`);
+    if (controllerDir && !options['controller-commit']) throw new Error(`--controller-commit ${expectedCommit} is required with --controller-source`);
+    if (!controllerDir) {
+      controllerTemporary = await mkdtemp(path.join(tmpdir(), 'mouselab-controller-protocol-'));
+      const archive = await fetchPublic(`https://codeload.github.com/OpenMouse-Project/controller-protocol/tar.gz/${expectedCommit}`, true);
+      controllerArchiveSha256 = sha256(archive);
+      const archivePath = path.join(controllerTemporary, 'source.tar.gz');
+      await writeFile(archivePath, archive);
+      const prefix = `controller-protocol-${expectedCommit}/`;
+      const names = execFileSync('tar', ['-tzf', archivePath], { encoding: 'utf8' }).trim().split('\n');
+      if (names.some((name) => !name.startsWith(prefix) || name.split('/').includes('..'))) throw new Error('Unexpected controller archive paths');
+      execFileSync('tar', ['-xzf', archivePath, '-C', controllerTemporary]);
+      controllerDir = path.join(controllerTemporary, `controller-protocol-${expectedCommit}`);
     }
-    return parsedFile;
+    if (!existsSync(path.join(controllerDir, 'package.json'))) throw new Error(`Invalid --controller-source ${controllerDir}`);
+    const controllerPackageJson = JSON.parse(await readFile(path.join(controllerDir, 'package.json'), 'utf8'));
+    if (controllerPackageJson.name !== '@openmouse/controller-protocol') throw new Error(`Unexpected controller package name ${controllerPackageJson.name}`);
+    let identityVerification = 'provided-commit-file-hashes';
+    if (existsSync(path.join(controllerDir, '.git'))) {
+      const actual = execFileSync('git', ['-C', controllerDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+      if (actual !== expectedCommit) throw new Error(`Controller source HEAD ${actual} does not match locked ${expectedCommit}`);
+      const dirty = execFileSync('git', ['-C', controllerDir, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
+      if (dirty) throw new Error('Controller source has modifications or untracked files and cannot be attributed to the locked commit');
+      identityVerification = 'git-head-clean';
+    }
+    if (controllerTemporary) identityVerification = 'exact-commit-archive';
+    controller = { package: '@openmouse/controller-protocol', dir: controllerDir, repository: 'https://github.com/OpenMouse-Project/controller-protocol', commit: expectedCommit, identityVerification };
+    roots.push(controller);
   }
-  function declaration(file, name) {
-    const mod = load(file);
-    if (mod.cache.has(name)) return mod.cache.get(name);
-    if (mod.imports.has(name)) {
-      const imported = mod.imports.get(name);
-      return declaration(imported.file, imported.name);
-    }
-    const node = mod.declarations.get(name);
-    if (!node) {
-      for (const target of mod.exports) {
-        const other = load(target);
-        if (other.declarations.has(name) || other.imports.has(name)) return declaration(target, name);
-      }
-      throw new Error(`Missing declaration ${file}:${name}`);
-    }
-    const value = literal(node.initializer, mod, {});
-    mod.cache.set(name, value);
-    return value;
-  }
-  function bind(binding, value, scope) {
-    if (ts.isIdentifier(binding)) scope[binding.text] = value;
-    else if (ts.isArrayBindingPattern(binding)) binding.elements.forEach((part, i) => bind(part.name, value[i], scope));
-    else throw new Error('Only literal map parameter bindings are accepted');
-  }
-  function literal(node, mod, scope) {
-    if (ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node) || ts.isNonNullExpression(node)) return literal(node.expression, mod, scope);
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-    if (ts.isNumericLiteral(node)) return Number(node.text.replaceAll('_', ''));
-    if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
-    if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
-    if (node.kind === ts.SyntaxKind.NullKeyword) return null;
-    if (ts.isIdentifier(node)) return Object.hasOwn(scope, node.text) ? scope[node.text] : declaration(mod.file, node.text);
-    if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) return -literal(node.operand, mod, scope);
-    if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.ExclamationToken) return !literal(node.operand, mod, scope);
-    if (ts.isTemplateExpression(node)) return node.head.text + node.templateSpans.map((s) => String(literal(s.expression, mod, scope)) + s.literal.text).join('');
-    if (ts.isArrayLiteralExpression(node)) return node.elements.flatMap((element) => ts.isSpreadElement(element) ? [...literal(element.expression, mod, scope)] : [literal(element, mod, scope)]);
-    if (ts.isObjectLiteralExpression(node)) {
-      const value = Object.create(null);
-      for (const member of node.properties) {
-        if (ts.isSpreadAssignment(member)) Object.assign(value, literal(member.expression, mod, scope));
-        else if (ts.isPropertyAssignment(member)) value[ts.isComputedPropertyName(member.name) ? literal(member.name.expression, mod, scope) : member.name.text] = literal(member.initializer, mod, scope);
-        else if (ts.isShorthandPropertyAssignment(member)) value[member.name.text] = literal(member.name, mod, scope);
-        else throw new Error(`Non-data object member: ${mod.file}`);
-      }
-      return value;
-    }
-    if (ts.isPropertyAccessExpression(node)) {
-      const obj = literal(node.expression, mod, scope);
-      if (obj === null || obj === undefined) { if (node.questionDotToken) return undefined; throw new Error('Unexpected null literal receiver'); }
-      return Object.hasOwn(obj, node.name.text) ? obj[node.name.text] : undefined;
-    }
-    if (ts.isElementAccessExpression(node)) return literal(node.expression, mod, scope)[literal(node.argumentExpression, mod, scope)];
-    if (ts.isNewExpression(node) && ['Map', 'Set'].includes(node.expression.getText(mod.ast))) {
-      const items = literal(node.arguments[0], mod, scope);
-      return node.expression.getText(mod.ast) === 'Map' ? new Map(items) : new Set(items);
-    }
-    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
-      const receiver = literal(node.expression.expression, mod, scope);
-      const method = node.expression.name.text;
-      if (['keys', 'values', 'entries'].includes(method) && (receiver instanceof Map || receiver instanceof Set) && node.arguments.length === 0) return [...receiver[method]()];
-      if (['has', 'get'].includes(method) && (receiver instanceof Map || (receiver instanceof Set && method === 'has')) && node.arguments.length === 1) return receiver[method](literal(node.arguments[0], mod, scope));
-      if (['map', 'flatMap', 'filter'].includes(method) && Array.isArray(receiver) && node.arguments.length === 1 && ts.isArrowFunction(node.arguments[0])) {
-        const fn = node.arguments[0];
-        if (ts.isBlock(fn.body)) throw new Error('Statement callbacks are not accepted');
-        const results = receiver.map((value, index) => {
-          const local = { ...scope };
-          fn.parameters.forEach((param, i) => bind(param.name, i === 0 ? value : index, local));
-          return literal(fn.body, mod, local);
-        });
-        return method === 'flatMap' ? results.flat() : method === 'filter' ? receiver.filter((_, index) => results[index]) : results;
-      }
-    }
-    throw new Error(`Unsupported non-data syntax in ${mod.file}: ${node.getText(mod.ast).slice(0, 120)}`);
-  }
+  const staticData = new StaticTypeScriptData(roots);
+  const load = (file) => staticData.load(packageJson.name, file);
+  const declaration = (file, name) => staticData.declaration(packageJson.name, file, name);
 
   const records = [];
   const catalogs = [];
@@ -267,6 +212,52 @@ try {
   catalog('src/drivers/attackshark/hid.ts', 'X11_FAMILY_NAMES', 'Attack Shark', 'attackshark', [0x1d57]);
   catalog('src/drivers/pulsar/pulsar-xs1-hid.ts', 'XS1_PRODUCT_NAMES', 'Pulsar', 'pulsar/xs1', [0x3710]);
 
+  // Newer packages moved additional mouse families into public data modules.
+  // Keep each one conditional so the historical 340/345 snapshots remain reproducible.
+  if (existsSync(path.join(sourceDir, 'src/rawm/index.ts'))) catalog('src/rawm/index.ts', 'RAWM_DEVICES', 'RAWM', 'rawm', [declaration('src/rawm/index.ts', 'RAWM_VENDOR_ID')]);
+  if (existsSync(path.join(sourceDir, 'src/lamzu/atlantis.ts'))) catalog('src/lamzu/atlantis.ts', 'LAMZU_ATLANTIS_PRODUCTS', 'Lamzu', 'lamzu-atlantis', [declaration('src/lamzu/atlantis.ts', 'LAMZU_ATLANTIS_VENDOR_ID')]);
+  if (existsSync(path.join(sourceDir, 'src/mchose/a5-gen1.ts'))) catalog('src/mchose/a5-gen1.ts', 'MCHOSE_A5_GEN1_PRODUCTS', 'MCHOSE', 'mchose/a5-gen1', [declaration('src/mchose/a5-gen1.ts', 'MCHOSE_A5_GEN1_VENDOR_ID')]);
+  if (existsSync(path.join(sourceDir, 'src/mchose/v3.ts'))) {
+    const file = 'src/mchose/v3.ts';
+    const vendorId = declaration('src/mchose/index.ts', 'MCHOSE_VENDOR_ID');
+    catalog(file, 'MCHOSE_V3_PRODUCTS', 'MCHOSE', 'mchose/v3', [vendorId]);
+    for (const [link, pid] of Object.entries(declaration(file, 'MCHOSE_V3_LINK_PRODUCT_IDS'))) {
+      push(file, 'MCHOSE_V3_LINK_PRODUCT_IDS', pid, { model: `V3 shared ${link}` }, 'MCHOSE', 'mchose/v3', [vendorId], { kind: 'receiver-or-accessory', note: 'Shared host-facing V3 receiver; query the protocol identity before assigning a paired mouse model.' });
+    }
+  }
+  if (existsSync(path.join(sourceDir, 'src/dareu/index.ts'))) catalog('src/dareu/index.ts', 'DAREU_PRODUCTS', 'Dareu', 'dareu', [declaration('src/dareu/index.ts', 'DAREU_VENDOR_ID')]);
+  if (existsSync(path.join(sourceDir, 'src/redragon/index.ts'))) catalog('src/redragon/index.ts', 'REDRAGON_PRODUCTS', 'Redragon', 'redragon', [declaration('src/redragon/index.ts', 'REDRAGON_VENDOR_ID')]);
+  if (existsSync(path.join(sourceDir, 'src/delux/index.ts'))) catalog('src/delux/index.ts', 'DELUX_PRODUCT_NAMES', 'Delux', 'delux', [declaration('src/delux/index.ts', 'DELUX_OEM_VENDOR_ID')], { note: 'OEM VID/PID pairs may overlap other brands; collection shape and product string remain necessary.' });
+  if (existsSync(path.join(sourceDir, 'src/asus/index.ts'))) {
+    const file = 'src/asus/index.ts';
+    const pid = declaration(file, 'ROG_GLADIUS_II_PRODUCT_ID');
+    push(file, 'ROG_GLADIUS_II_PRODUCT_ID', pid, { model: 'ROG Gladius II' }, 'ASUS', 'asus/gladius-ii', [declaration(file, 'ASUS_VENDOR_ID')]);
+  }
+  if (existsSync(path.join(sourceDir, 'src/incott/index.ts'))) {
+    const file = 'src/incott/index.ts';
+    for (const [symbol, model] of [['INCOTT_PRODUCT_ID', '8K Wireless receiver'], ['INCOTT_PRODUCT_ID_WIRED', '8K Wireless wired']]) {
+      const pid = declaration(file, symbol);
+      push(file, symbol, pid, { model }, 'Incott', 'incott', [declaration(file, 'INCOTT_VENDOR_ID')]);
+    }
+  }
+  if (existsSync(path.join(sourceDir, 'src/hyperx/index.ts'))) {
+    const file = 'src/hyperx/index.ts';
+    for (const [symbol, vendorSymbol, suffix] of [
+      ['HYPERX_PULSEFIRE_HASTE_KINGSTON_PIDS', 'HYPERX_VENDOR_ID_KINGSTON', 'Kingston'],
+      ['HYPERX_PULSEFIRE_HASTE_HP_PIDS', 'HYPERX_VENDOR_ID_HP', 'HP'],
+    ]) for (const pid of declaration(file, symbol)) {
+      const transport = pid === 0x028e ? 'wireless receiver' : 'wired';
+      push(file, symbol, pid, { model: `Pulsefire Haste ${transport} (${suffix})` }, 'HyperX', 'hyperx/pulsefire-haste', [declaration(file, vendorSymbol)], { kind: pid === 0x028e ? 'receiver-or-accessory' : 'usb-product' });
+    }
+  }
+  if (existsSync(path.join(sourceDir, 'src/ryunix/kyu-pro-mx1.ts'))) {
+    const file = 'src/ryunix/kyu-pro-mx1.ts';
+    for (const [symbol, model] of [['RYUNIX_WIRED_PRODUCT_ID', 'Kyu Pro MX1'], ['RYUNIX_WIRELESS_PRODUCT_ID', 'Kyu Pro MX1 receiver']]) {
+      const pid = declaration(file, symbol);
+      push(file, symbol, pid, { model }, 'Ryunix', 'ryunix/kyu-pro-mx1', [declaration(file, 'RYUNIX_VENDOR_ID')], { kind: /receiver/.test(model) ? 'receiver-or-accessory' : 'usb-product' });
+    }
+  }
+
   // Small drivers keep identities outside a formal named catalog. Values are parsed from their constants.
   for (const [file, symbol, brand, protocol, vendorId, model] of [
     ['src/drivers/razer/cobra-hid.ts', 'COBRA_PRODUCT_ID', 'Razer', 'razer/cobra', 0x1532, 'Cobra'],
@@ -306,13 +297,27 @@ try {
 
   // Preserve public discovery rules separately: a broad VID filter is never promoted into a tested model.
   load('src/razer/devices.ts').cache.set('RAZER_PRODUCTS', new Map(declaration('src/razer/devices.ts', 'PRODUCT_DEFINITIONS')));
-  const filters = declaration('src/drivers/vendors.ts', 'SUPPORTED_HID_FILTERS');
+  const rawFilters = declaration('src/drivers/vendors.ts', 'SUPPORTED_HID_FILTERS');
+  const sonyIds = controller ? {
+    vendorId: staticData.declaration(controller, 'src/sony/index.ts', 'DUALSENSE_VENDOR_ID'),
+    productIds: new Set([
+      staticData.declaration(controller, 'src/sony/index.ts', 'DUALSENSE_PRODUCT_ID'),
+      staticData.declaration(controller, 'src/sony/index.ts', 'DUALSENSE_EDGE_PRODUCT_ID'),
+    ]),
+  } : null;
+  const filters = rawFilters.map((filter) => ({
+    ...filter,
+    scope: sonyIds && filter.vendorId === sonyIds.vendorId && sonyIds.productIds.has(filter.productId) ? 'excluded-controller' : 'non-controller-discovery',
+  }));
   const registry = load('src/drivers/registry.ts');
   const registryDecl = registry.declarations.get('DEVICE_DRIVERS');
   const driverRegistry = registryDecl.initializer.elements.map((node, index) => {
     const brandNode = node.properties.find((p) => p.name?.getText(registry.ast) === 'brand');
     const supportNode = node.properties.find((p) => p.name?.getText(registry.ast) === 'supports');
-    return { order: index, brand: brandNode.initializer.text, matcherExpression: supportNode.initializer.getText(registry.ast), sourceUrl: sourceUrl(registry.file, registry.ast.getLineAndCharacterOfPosition(node.getStart(registry.ast)).line + 1) };
+    const brand = brandNode.initializer.text;
+    const matcherExpression = supportNode.initializer.getText(registry.ast);
+    const scope = brand === 'Sony' ? 'excluded-controller' : brand === 'Wooting' || /Keyboard/.test(matcherExpression) ? 'keyboard' : 'mouse';
+    return { order: index, brand, scope, matcherExpression, sourceUrl: sourceUrl(registry.file, registry.ast.getLineAndCharacterOfPosition(node.getStart(registry.ast)).line + 1) };
   });
   records.sort((a, b) => a.brand.localeCompare(b.brand, 'en') || a.model.localeCompare(b.model, 'en') || a.id.localeCompare(b.id, 'en'));
   if (new Set(records.map((r) => r.id)).size !== records.length) throw new Error('Duplicate record identity');
@@ -320,18 +325,48 @@ try {
   const topLevel = await readdir(sourceDir);
   const licenseFiles = topLevel.filter((name) => /^(licen[cs]e|copying|notice)(\.|$)/i.test(name));
   const license = { status: licenseFiles.length || packageJson.license ? 'declaration-found-review-required' : 'not-declared', packageLicense: packageJson.license ?? null, files: licenseFiles, reviewedCommit: commit, note: 'Independent protocol repository license was not inherited from the OpenMouse application. This catalog stores public identifiers and provenance for local/private research; upstream driver implementation is not bundled.' };
-  const counts = { records: records.length, distinctBrandNames: new Set(records.map((r) => r.brand)).size, distinctModelLabels: new Set(records.map((r) => `${r.brand}:${r.model}`)).size, usbIdentifierOccurrences: records.reduce((n, r) => n + r.identifiers.length, 0), protocolIdentityRecords: records.filter((r) => r.identityKind === 'protocol-identity').length, keyboardRecords: records.filter((r) => r.identityKind === 'keyboard').length, upstreamVerified: records.filter((r) => r.upstreamVerified === true).length, upstreamUnverified: records.filter((r) => r.upstreamVerified === false).length, upstreamVerificationNotStated: records.filter((r) => r.upstreamVerified === null).length, driverRegistryEntries: driverRegistry.length, discoveryFilters: filters.length };
+  const counts = { records: records.length, distinctBrandNames: new Set(records.map((r) => r.brand)).size, distinctModelLabels: new Set(records.map((r) => `${r.brand}:${r.model}`)).size, usbIdentifierOccurrences: records.reduce((n, r) => n + r.identifiers.length, 0), protocolIdentityRecords: records.filter((r) => r.identityKind === 'protocol-identity').length, keyboardRecords: records.filter((r) => r.identityKind === 'keyboard').length, upstreamVerified: records.filter((r) => r.upstreamVerified === true).length, upstreamUnverified: records.filter((r) => r.upstreamVerified === false).length, upstreamVerificationNotStated: records.filter((r) => r.upstreamVerified === null).length, driverRegistryEntries: driverRegistry.length, mouseDriverRegistryEntries: driverRegistry.filter((entry) => entry.scope === 'mouse').length, keyboardDriverRegistryEntries: driverRegistry.filter((entry) => entry.scope === 'keyboard').length, excludedControllerRegistryEntries: driverRegistry.filter((entry) => entry.scope === 'excluded-controller').length, discoveryFilters: filters.length, excludedControllerDiscoveryFilters: filters.filter((filter) => filter.scope === 'excluded-controller').length };
   const outDir = path.resolve(options.out ?? path.join(PROJECT, 'data/upstream'));
   await mkdir(outDir, { recursive: true });
   const fetchedAt = options['fetched-at'] ?? new Date().toISOString();
   const result = { schemaVersion: 1, id: 'openmouse-mouse-protocol', repository: REPOSITORY, commit, commitDate, fetchedAt, license, counts, records };
-  const discovery = { schemaVersion: 1, sourceId: result.id, repository: REPOSITORY, commit, fetchedAt, note: 'Discovery rules only. Broad filters, shared receiver PIDs and registry entries are not an exact supported-model list; never automatically authorize writes.', filters, driverRegistry };
-  const sourceFiles = [...new Set([...usedFiles, ...docs, 'package.json', ...licenseFiles])].sort().filter((file) => existsSync(path.join(sourceDir, file))).map((file) => ({ path: file, sha256: sha256(readFileSync(path.join(sourceDir, file))), url: sourceUrl(file) }));
-  const provenance = { schemaVersion: 1, repository: REPOSITORY, commit, commitDate, fetchedAt, archiveSha256, extraction: 'TypeScript AST literal parser with an allowlist of literal forms and expression-only array mapping; no upstream JavaScript execution, install, or build', catalogs, sourceFiles, counts, limitations: ['Contains named declarative catalogs, documented per-PID constants, and a separate discovery-rule export; dynamic device names and paired mouse identities may only be known after local hardware communication.', 'Each row is a catalog identity, not one unique commercial mouse model. Wired/receiver/firmware variants stay separate.', 'Upstream verified flags are claims by upstream, not Driverless validation. Missing verified is null, never true.', 'Glorious classic vendor/PID candidate combinations are intentionally tagged, not claimed as observed.', 'ATK/Teevolution CID identities and MCHOSE model IDs from protocol replies are not host USB PIDs.', 'Razer transactionIdFor runtime logic is not executed or copied. No driver command implementation is included.', 'No private database, Supabase admin endpoint, user report, or personal data was requested.'] };
+  const scope = {
+    claim: 'bounded-static-mouse-catalog',
+    note: 'Records are only the explicitly covered static declarations below. Registry totals separately classify mouse, keyboard, and excluded controller entries; filter totals distinguish controller filters from all other shared discovery rules.',
+    excludedRegistryEntries: driverRegistry.filter((entry) => entry.scope === 'excluded-controller').map(({ order, brand, matcherExpression }) => ({ order, brand, matcherExpression, reason: 'controller, not mouse or keyboard' })),
+    excludedDiscoveryFilters: filters.filter((filter) => filter.scope === 'excluded-controller'),
+  };
+  const discovery = { schemaVersion: 1, sourceId: result.id, repository: REPOSITORY, commit, fetchedAt, note: 'Discovery rules only. Broad filters, shared receiver PIDs and registry entries are not an exact supported-model list; never automatically authorize writes.', scope, filters, driverRegistry };
+  const usedFiles = staticData.usedFiles.get(packageJson.name);
+  const sourceFiles = [...new Set([...usedFiles, ...docs, 'package.json', 'package-lock.json', ...licenseFiles])].sort().filter((file) => existsSync(path.join(sourceDir, file))).map((file) => ({ path: file, sha256: sha256(readFileSync(path.join(sourceDir, file))), url: sourceUrl(file) }));
+  const dependencySources = controller ? [{
+    package: controller.package,
+    repository: controller.repository,
+    commit: controller.commit,
+    identityVerification: controller.identityVerification,
+    archiveSha256: controllerArchiveSha256,
+    sourceFiles: ['package.json', ...staticData.usedFiles.get(controller.package)].sort().map((file) => ({ path: file, sha256: sha256(readFileSync(path.join(controller.dir, file))), url: `${controller.repository}/blob/${controller.commit}/${file}` })),
+  }] : [];
+  const candidateFiles = (await readdir(path.join(sourceDir, 'src'), { recursive: true })).filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'));
+  const candidateDeclarations = candidateFiles.flatMap((relative) => {
+    const file = `src/${relative}`;
+    const text = readFileSync(path.join(sourceDir, file), 'utf8');
+    return [...text.matchAll(/export\s+const\s+([A-Z][A-Z0-9_]*(?:PRODUCT|DEVICE|PID|FILTER)[A-Z0-9_]*)\b/g)].map((match) => ({ path: file, symbol: match[1] }));
+  }).sort((a, b) => a.path.localeCompare(b.path) || a.symbol.localeCompare(b.symbol));
+  const coveredKeys = new Set([...catalogs, ...records.map((record) => record.source)].map(({ path: file, symbol }) => `${file}:${symbol}`));
+  const coverage = {
+    claim: scope.claim,
+    coveredDeclarations: [...coveredKeys].sort(),
+    discoveryOnlyDeclarations: candidateDeclarations.filter(({ symbol }) => symbol.includes('FILTER')).map(({ path: file, symbol }) => `${file}:${symbol}`),
+    excludedNonMouseDeclarations: controller ? ['src/drivers/vendors.ts:SONY_HID_FILTERS', 'src/drivers/vendors.ts:VENDOR_ID.sony', '@openmouse/controller-protocol/sony:DUALSENSE_*'] : [],
+    uncoveredDeclarations: candidateDeclarations.filter(({ path: file, symbol }) => !coveredKeys.has(`${file}:${symbol}`) && !symbol.includes('FILTER') && !/^VENDOR_ID$/.test(symbol)).map(({ path: file, symbol }) => `${file}:${symbol}`),
+  };
+  const provenance = { schemaVersion: 1, repository: REPOSITORY, commit, commitDate, fetchedAt, archiveSha256, identityVerification: sourceIdentityVerification, extraction: 'TypeScript AST literal parser with an allowlist of literal forms and expression-only array mapping across explicitly pinned package roots; no upstream JavaScript execution, install, or build', scope, coverage, catalogs, sourceFiles, dependencies: dependencySources, counts, limitations: ['Contains named declarative catalogs, documented per-PID constants, and a separate discovery-rule export; dynamic device names and paired mouse identities may only be known after local hardware communication.', 'When identityVerification is provided-commit-file-hashes, the commit is caller-provided rather than proven by Git metadata; the complete consumed-file hashes remain recorded for reproducibility.', 'The coverage.uncoveredDeclarations list is deliberate: this importer does not claim every catalog-like declaration has been converted into a mouse record.', 'Each row is a catalog identity, not one unique commercial mouse model. Wired/receiver/firmware variants stay separate.', 'Upstream verified flags are claims by upstream, not Driverless validation. Missing verified is null, never true.', 'Glorious classic vendor/PID candidate combinations are intentionally tagged, not claimed as observed.', 'ATK/Teevolution CID identities and MCHOSE model IDs from protocol replies are not host USB PIDs.', 'Sony DualSense declarations remain visible as excluded non-mouse discovery/registry metadata and are never counted as mouse records.', 'Razer transactionIdFor runtime logic is not executed or copied. No driver command implementation is included.', 'No private database, Supabase admin endpoint, user report, or personal data was requested.'] };
   await writeFile(path.join(outDir, 'openmouse-catalog.json'), JSON.stringify(result, null, 2) + '\n');
   await writeFile(path.join(outDir, 'openmouse-discovery.json'), JSON.stringify(discovery, null, 2) + '\n');
   await writeFile(path.join(outDir, 'openmouse-provenance.json'), JSON.stringify(provenance, null, 2) + '\n');
   console.log(JSON.stringify({ commit, counts, output: outDir }, null, 2));
 } finally {
   if (temporary) await rm(temporary, { recursive: true, force: true });
+  if (controllerTemporary) await rm(controllerTemporary, { recursive: true, force: true });
 }

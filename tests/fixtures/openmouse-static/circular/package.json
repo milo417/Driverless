@@ -1,0 +1,4 @@
+{
+  "name": "@fixture/circular",
+  "exports": { ".": { "types": "./dist/index.d.ts" } }
+}

@@ -1,11 +1,45 @@
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,readdir,rename,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {StaticTypeScriptData} from '../scripts/lib/static-typescript-data.mjs';
 const read=async p=>JSON.parse(await readFile(new URL(`../${p}`,import.meta.url),'utf8'));
 const catalog=await read('data/upstream/openmouse-catalog.json');
 const discovery=await read('data/upstream/openmouse-discovery.json');
 const comparison=await read('research/protocol-extraction/openmouse/comparison.json');
+const staticFixtureRoot=await mkdtemp(path.join(tmpdir(),'driverless-openmouse-static-'));
+await cp(fileURLToPath(new URL('fixtures/openmouse-static',import.meta.url)),staticFixtureRoot,{recursive:true});
+for(const relative of await readdir(staticFixtureRoot,{recursive:true})) {
+  if(relative.endsWith('.ts.txt')) await rename(path.join(staticFixtureRoot,relative),path.join(staticFixtureRoot,relative.slice(0,-4)));
+}
+after(()=>rm(staticFixtureRoot,{recursive:true,force:true}));
+const staticFixture=(name)=>path.join(staticFixtureRoot,name);
+
+test('static catalog evaluator resolves pinned package roots without executing them',()=>{
+  const data=new StaticTypeScriptData([
+    {package:'@fixture/main',dir:staticFixture('main')},
+    {package:'@fixture/dependency',dir:staticFixture('dependency')},
+  ]);
+  const products=data.declaration('@fixture/main','src/catalog.ts','PRODUCTS');
+  assert.deepEqual(JSON.parse(JSON.stringify([...products])),[
+    [0x1001,{name:'Local mouse',receiver:false}],
+    [0x3333,{name:'External mouse',vendorId:0x2222}],
+  ]);
+  assert.deepEqual([...data.usedFiles.get('@fixture/dependency')].sort(),['src/ids/index.ts','src/ids/values.ts']);
+});
+
+test('static catalog evaluator fails clearly on circular declarations',()=>{
+  const data=new StaticTypeScriptData([{package:'@fixture/circular',dir:staticFixture('circular')}]);
+  assert.throws(()=>data.declaration('@fixture/circular','src/index.ts','FIRST'),/Circular static declaration/);
+});
+
+test('static catalog evaluator rejects executable initializers without running them',()=>{
+  const data=new StaticTypeScriptData([{package:'@fixture/main',dir:staticFixture('main')}]);
+  assert.throws(()=>data.declaration('@fixture/main','src/danger.ts','BAD'),/Unsupported non-data syntax/);
+});
 
 test('GearHub separates shared USB transports from mouse reply identities',()=>{
   const rows=catalog.records.filter(x=>x.protocol==='gearhub-v5');

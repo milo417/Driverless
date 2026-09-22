@@ -1,5 +1,7 @@
 # OpenMouse 源码与 Driverless 对照（2026-09-08）
 
+当前统一入口：[openmouse-current.md](openmouse-current.md)。本文保留 2026-09-08 的历史快照与当时的 340/345 等计数；不要将其当作当前上游源码、网页依赖或原生通道状态。
+
 此文记录当天较早的目录对照阶段。后续已完成九品牌配置适配，当前运行时范围与验证结果见 [后续接入记录](2026-09-08-driver-expansion.md)；下文的 Driverless 能力描述保留为接入前的状态。
 
 本次实际修复了目录导入器的上游布局漂移，并更新公开目录。没有新增运行时适配器、接触物理设备或执行上游代码。
@@ -32,7 +34,7 @@
 - Endgame `3367:1970` / `3367:1984` 从 OP1w 4K v2 改为 OP1w/XM2w 4K v2 中性名称，同 ID 保留，避免按共享接收器 PID 猜错型号。
 - 未改变任何条目的本地验证等级。新条目全部 `catalog-only`，未继承上游注释为本地实测。
 
-原 importer 在新版本因 `src/drivers/lingbao/hid.ts` 删除而 ENOENT。现已按源码存在性兼容历史 Lingbao 与新 GearHub 布局，增加静态 Corsair/Microsoft 声明解析。重新导入历史归档，340 条 records 和 counts 与原 JSON 逐值一致。解析仍限 TypeScript AST 允许的字面量表达式，不安装、不 import、不运行上游包。
+2026-09-08 的 importer 在当时快照因 `src/drivers/lingbao/hid.ts` 删除而 ENOENT；随后按源码存在性兼容历史 Lingbao 与新 GearHub 布局，增加静态 Corsair/Microsoft 声明解析。那次重新导入历史归档，340 条 records 和 counts 与原 JSON 逐值一致。2026-09-22 对 `001ade5b` 的新 probe 另因 `src/drivers/vendors.ts:DUALSENSE_VENDOR_ID` 缺失声明失败，详见当前入口。解析仍限 TypeScript AST 允许的字面量表达式，不安装、不 import、不运行上游包。
 
 ## 能力矩阵的证据等级
 

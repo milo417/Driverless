@@ -1,0 +1,1847 @@
+{
+  "schemaVersion": 1,
+  "kind": "openmouse-pinned-catalog-diff",
+  "repository": "https://github.com/OpenMouse-Project/mouse-protocol",
+  "beforeCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+  "afterCommit": "001ade5b7ea4ebe615bac44cc21c3ab455ba40f7",
+  "scope": "Catalog identities and upstream claims only; not commercial model totals or working-device coverage. No review evidence is migrated.",
+  "beforeCounts": {
+    "records": 345,
+    "distinctBrandNames": 30,
+    "distinctModelLabels": 279,
+    "usbIdentifierOccurrences": 411,
+    "protocolIdentityRecords": 10,
+    "keyboardRecords": 2,
+    "upstreamVerified": 16,
+    "upstreamUnverified": 190,
+    "upstreamVerificationNotStated": 139,
+    "driverRegistryEntries": 49,
+    "discoveryFilters": 363
+  },
+  "afterCounts": {
+    "records": 410,
+    "distinctBrandNames": 38,
+    "distinctModelLabels": 332,
+    "usbIdentifierOccurrences": 467,
+    "protocolIdentityRecords": 19,
+    "keyboardRecords": 2,
+    "upstreamVerified": 43,
+    "upstreamUnverified": 195,
+    "upstreamVerificationNotStated": 172,
+    "driverRegistryEntries": 61,
+    "mouseDriverRegistryEntries": 58,
+    "keyboardDriverRegistryEntries": 2,
+    "excludedControllerRegistryEntries": 1,
+    "discoveryFilters": 424,
+    "excludedControllerDiscoveryFilters": 2
+  },
+  "counts": {
+    "added": 65,
+    "removed": 0,
+    "changed": 2,
+    "unchanged": 343
+  },
+  "added": [
+    {
+      "id": "openmouse-01639535d7aab6216e41",
+      "brand": "Redragon",
+      "model": "M724",
+      "protocol": "redragon",
+      "identifiers": [
+        {
+          "vendorId": 1241,
+          "productId": 64634,
+          "vendorIdHex": "0x04d9",
+          "productIdHex": "0xfc7a"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "transport": "wired",
+        "stages": 5,
+        "maxDpi": 12400
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/redragon/index.ts#L35"
+    },
+    {
+      "id": "openmouse-01b160dbe79218c77ebf",
+      "brand": "MCHOSE",
+      "model": "V3 shared receiver1k",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 4118,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x1016"
+        }
+      ],
+      "identityKind": "receiver-or-accessory",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L494"
+    },
+    {
+      "id": "openmouse-06c0a7ba05a2026819b3",
+      "brand": "MCHOSE",
+      "model": "K7 V2 Pro+",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16423,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4027"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16423,
+        "dpiMax": 42000,
+        "liftOffDistances": [
+          0.7,
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-0711093191494012caa0",
+      "brand": "Attack Shark",
+      "model": "R3",
+      "protocol": "gearhub-v5",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "deviceId": 3310
+      },
+      "capabilities": {
+        "deviceId": 3309,
+        "sensor": "PixArt PAW3950",
+        "maxPollingHz": 8000,
+        "minDpi": 50,
+        "maxDpi": 42000,
+        "dpiStep": 50
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/gearhub/index.ts#L321"
+    },
+    {
+      "id": "openmouse-0dbf8b803318effd158d",
+      "brand": "Attack Shark",
+      "model": "R3",
+      "protocol": "gearhub-v5",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "deviceId": 3485
+      },
+      "capabilities": {
+        "deviceId": 1643,
+        "sensor": "PixArt PAW3395",
+        "maxPollingHz": 8000,
+        "minDpi": 50,
+        "maxDpi": 26000,
+        "dpiStep": 50
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/gearhub/index.ts#L321"
+    },
+    {
+      "id": "openmouse-188c5a92c1b8ca816558",
+      "brand": "RAWM",
+      "model": "RAWM 8K receiver",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9003,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x232b"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": true
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-18a144d9ad85e89af585",
+      "brand": "RAWM",
+      "model": "SH01",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9007,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x232f"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-196df2a3544d1eecec96",
+      "brand": "RAWM",
+      "model": "MH01",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9004,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x232c"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-19d25f4c935f035b1ebc",
+      "brand": "Delux",
+      "model": "Delux M800 Mini (Wireless)",
+      "protocol": "delux",
+      "identifiers": [
+        {
+          "vendorId": 7511,
+          "productId": 64096,
+          "vendorIdHex": "0x1d57",
+          "productIdHex": "0xfa60"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/delux/index.ts#L19"
+    },
+    {
+      "id": "openmouse-1c6b7941480b5cf113ef",
+      "brand": "MCHOSE",
+      "model": "A5 V3 Ultra+ (3955)",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16436,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4034"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16436,
+        "dpiMax": 50000,
+        "liftOffDistances": [
+          0.7,
+          0.9,
+          1.2,
+          1.4,
+          1.7
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": true
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-1e0fe16c4165d2f4dcf6",
+      "brand": "Lamzu",
+      "model": "Atlantis",
+      "protocol": "lamzu-atlantis",
+      "identifiers": [
+        {
+          "vendorId": 13652,
+          "productId": 62743,
+          "vendorIdHex": "0x3554",
+          "productIdHex": "0xf517"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "wireless": true,
+        "pollingRates": [
+          500,
+          1000,
+          2000,
+          4000
+        ],
+        "rateFamily": "receiver"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/lamzu/atlantis.ts#L141"
+    },
+    {
+      "id": "openmouse-2b803e64528cf47718b8",
+      "brand": "MCHOSE",
+      "model": "K5 Ultra",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16440,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4038"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16440,
+        "dpiMax": 50000,
+        "liftOffDistances": [
+          0.7,
+          0.9,
+          1.2,
+          1.4,
+          1.7
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": true
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-2bd5ca58f56369983878",
+      "brand": "Delux",
+      "model": "Delux M800 Mini (Wired)",
+      "protocol": "delux",
+      "identifiers": [
+        {
+          "vendorId": 7511,
+          "productId": 64085,
+          "vendorIdHex": "0x1d57",
+          "productIdHex": "0xfa55"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/delux/index.ts#L19"
+    },
+    {
+      "id": "openmouse-36eb9386b9ade7124bcd",
+      "brand": "RAWM",
+      "model": "ML01",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9001,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2329"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-3912d9f94c850d93a237",
+      "brand": "Dareu",
+      "model": "TM271F",
+      "protocol": "dareu",
+      "identifiers": [
+        {
+          "vendorId": 9741,
+          "productId": 4375,
+          "vendorIdHex": "0x260d",
+          "productIdHex": "0x1117"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "transport": "wired"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/dareu/index.ts#L30"
+    },
+    {
+      "id": "openmouse-3d335c765c9e05fe51af",
+      "brand": "RAWM",
+      "model": "ES21",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9011,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2333"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-439ff5316536bb2ffc33",
+      "brand": "ATK",
+      "model": "F1 Ultimate 2.0",
+      "protocol": "atk",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "cidMid": "1,8"
+      },
+      "capabilities": {
+        "sensor": "PAW3950Ultra"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/atk/products.ts#L12"
+    },
+    {
+      "id": "openmouse-49f45fba8da2ef708458",
+      "brand": "RAWM",
+      "model": "SH01 Pro",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9008,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2330"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-4bcf478ad9670ae3fb1e",
+      "brand": "Ryunix",
+      "model": "Kyu Pro MX1",
+      "protocol": "ryunix/kyu-pro-mx1",
+      "identifiers": [
+        {
+          "vendorId": 1267,
+          "productId": 622,
+          "vendorIdHex": "0x04f3",
+          "productIdHex": "0x026e"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/ryunix/kyu-pro-mx1.ts#L2"
+    },
+    {
+      "id": "openmouse-4f3d4850ab5e2bd23ec2",
+      "brand": "RAWM",
+      "model": "SL01",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9005,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x232d"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-4f4840d0b25a11394e9b",
+      "brand": "RAWM",
+      "model": "SH01",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9006,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x232e"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-4f97b8eb2ccf2f9363dd",
+      "brand": "HyperX",
+      "model": "Pulsefire Haste wireless receiver (HP)",
+      "protocol": "hyperx/pulsefire-haste",
+      "identifiers": [
+        {
+          "vendorId": 1008,
+          "productId": 654,
+          "vendorIdHex": "0x03f0",
+          "productIdHex": "0x028e"
+        }
+      ],
+      "identityKind": "receiver-or-accessory",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/hyperx/index.ts#L45"
+    },
+    {
+      "id": "openmouse-50fe300d03d1878135ed",
+      "brand": "MCHOSE",
+      "model": "V7",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16426,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x402a"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16426,
+        "dpiMax": 26000,
+        "liftOffDistances": [
+          1,
+          2
+        ],
+        "maxPollingRate": 1000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-582863b5d5e9dbc862b7",
+      "brand": "MCHOSE",
+      "model": "A7 V3",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16432,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4030"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16432,
+        "dpiMax": 26000,
+        "liftOffDistances": [
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-5bcc505da628b0f453d5",
+      "brand": "MCHOSE",
+      "model": "MCHOSE A5 Pro Max (1K receiver)",
+      "protocol": "mchose/a5-gen1",
+      "identifiers": [
+        {
+          "vendorId": 8227,
+          "productId": 61459,
+          "vendorIdHex": "0x2023",
+          "productIdHex": "0xf013"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "connection": "Wireless"
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/a5-gen1.ts#L13"
+    },
+    {
+      "id": "openmouse-5f8d74195700c5c7b9dc",
+      "brand": "RAWM",
+      "model": "SH01 Pro",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9010,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2332"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-636372fa438dd88fcd18",
+      "brand": "RAWM",
+      "model": "MH01 Pro",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9009,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2331"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-64d5c07df0cc7d55fe75",
+      "brand": "Attack Shark",
+      "model": "R2",
+      "protocol": "gearhub-v5",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "deviceId": 3009
+      },
+      "capabilities": {
+        "deviceId": 1893,
+        "sensor": "PixArt PAW3950",
+        "maxPollingHz": 8000,
+        "minDpi": 50,
+        "maxDpi": 42000,
+        "dpiStep": 50
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/gearhub/index.ts#L321"
+    },
+    {
+      "id": "openmouse-6833c6b323eadc9e0f7a",
+      "brand": "MCHOSE",
+      "model": "V3 shared receiver8k",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 4120,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x1018"
+        }
+      ],
+      "identityKind": "receiver-or-accessory",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L494"
+    },
+    {
+      "id": "openmouse-6f46fe0ed60aee5f49b4",
+      "brand": "RAWM",
+      "model": "DH8 receiver",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9014,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2336"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": true
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-7ccc11e34e48c22fd850",
+      "brand": "Incott",
+      "model": "8K Wireless receiver",
+      "protocol": "incott",
+      "identifiers": [
+        {
+          "vendorId": 2362,
+          "productId": 21036,
+          "vendorIdHex": "0x093a",
+          "productIdHex": "0x522c"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/incott/index.ts#L98"
+    },
+    {
+      "id": "openmouse-807777ced3a808b3d86e",
+      "brand": "Attack Shark",
+      "model": "R3",
+      "protocol": "gearhub-v5",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "deviceId": 1643
+      },
+      "capabilities": {
+        "deviceId": 1643,
+        "sensor": "PixArt PAW3395",
+        "maxPollingHz": 8000,
+        "minDpi": 50,
+        "maxDpi": 26000,
+        "dpiStep": 50
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/gearhub/index.ts#L321"
+    },
+    {
+      "id": "openmouse-83052a618d76091cb47e",
+      "brand": "RAWM",
+      "model": "ES21M",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9015,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2337"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-83273debcd6821f1c07f",
+      "brand": "Incott",
+      "model": "8K Wireless wired",
+      "protocol": "incott",
+      "identifiers": [
+        {
+          "vendorId": 2362,
+          "productId": 25132,
+          "vendorIdHex": "0x093a",
+          "productIdHex": "0x622c"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/incott/index.ts#L111"
+    },
+    {
+      "id": "openmouse-86ff08cb0a56f0a83bb0",
+      "brand": "MCHOSE",
+      "model": "R7 Ultra",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16438,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4036"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16438,
+        "dpiMax": 50000,
+        "liftOffDistances": [
+          0.7,
+          0.9,
+          1.2,
+          1.4,
+          1.7
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": true
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-90a96637fefe0483d9be",
+      "brand": "MCHOSE",
+      "model": "A7 V3 Ultra+",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16435,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4033"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16435,
+        "dpiMax": 50000,
+        "liftOffDistances": [
+          0.7,
+          0.9,
+          1.2,
+          1.4,
+          1.7
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": true
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-989401f0ce5797ea933a",
+      "brand": "MCHOSE",
+      "model": "A5 V3 Pro",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16437,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4035"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16437,
+        "dpiMax": 26000,
+        "liftOffDistances": [
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-9df0b0270e0e3a0b927d",
+      "brand": "RAWM",
+      "model": "ER21M",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9017,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2339"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-a5562db67bb951bc83f9",
+      "brand": "Ryunix",
+      "model": "Kyu Pro MX1 receiver",
+      "protocol": "ryunix/kyu-pro-mx1",
+      "identifiers": [
+        {
+          "vendorId": 1267,
+          "productId": 623,
+          "vendorIdHex": "0x04f3",
+          "productIdHex": "0x026f"
+        }
+      ],
+      "identityKind": "receiver-or-accessory",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/ryunix/kyu-pro-mx1.ts#L3"
+    },
+    {
+      "id": "openmouse-a8a54372d36eb9ec8917",
+      "brand": "ASUS",
+      "model": "ROG Gladius II",
+      "protocol": "asus/gladius-ii",
+      "identifiers": [
+        {
+          "vendorId": 2821,
+          "productId": 6213,
+          "vendorIdHex": "0x0b05",
+          "productIdHex": "0x1845"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/asus/index.ts#L3"
+    },
+    {
+      "id": "openmouse-ac92567e54845b286e12",
+      "brand": "VXE",
+      "model": "R1 Pro Max",
+      "protocol": "atk/r1",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "cidMid": "2,27"
+      },
+      "capabilities": {
+        "sensor": "PAW3395",
+        "family": "r1"
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/atk/products.ts#L12"
+    },
+    {
+      "id": "openmouse-aecebae7ec916d1c50fe",
+      "brand": "Lamzu",
+      "model": "Atlantis",
+      "protocol": "lamzu-atlantis",
+      "identifiers": [
+        {
+          "vendorId": 13652,
+          "productId": 62733,
+          "vendorIdHex": "0x3554",
+          "productIdHex": "0xf50d"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "wireless": true,
+        "pollingRates": [
+          125,
+          250,
+          500,
+          1000
+        ],
+        "rateFamily": "wired"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/lamzu/atlantis.ts#L141"
+    },
+    {
+      "id": "openmouse-aefdba0a3cc3809ab40c",
+      "brand": "RAWM",
+      "model": "Blade 1",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9000,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2328"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-b05e3f29fe479063037d",
+      "brand": "Attack Shark",
+      "model": "R3",
+      "protocol": "gearhub-v5",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "deviceId": 3309
+      },
+      "capabilities": {
+        "deviceId": 3309,
+        "sensor": "PixArt PAW3950",
+        "maxPollingHz": 8000,
+        "minDpi": 50,
+        "maxDpi": 42000,
+        "dpiStep": 50
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/gearhub/index.ts#L321"
+    },
+    {
+      "id": "openmouse-b219bb810c145d0d97f2",
+      "brand": "MCHOSE",
+      "model": "K5 Pro",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16439,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4037"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16439,
+        "dpiMax": 26000,
+        "liftOffDistances": [
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-b2da39f05333f6cf776c",
+      "brand": "MCHOSE",
+      "model": "K7 V2 Ultra+",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16424,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4028"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16424,
+        "dpiMax": 50000,
+        "liftOffDistances": [
+          0.7,
+          0.9,
+          1.2,
+          1.4,
+          1.7
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": true
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-b60c73380be3c7c4d006",
+      "brand": "MCHOSE",
+      "model": "MCHOSE A5 Pro Max",
+      "protocol": "mchose/a5-gen1",
+      "identifiers": [
+        {
+          "vendorId": 8227,
+          "productId": 61465,
+          "vendorIdHex": "0x2023",
+          "productIdHex": "0xf019"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "connection": "Wired"
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/a5-gen1.ts#L13"
+    },
+    {
+      "id": "openmouse-b76c3c72931836ca47af",
+      "brand": "MCHOSE",
+      "model": "V3 shared receiver",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 4116,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x1014"
+        }
+      ],
+      "identityKind": "receiver-or-accessory",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L494"
+    },
+    {
+      "id": "openmouse-b7949723af70a3a95de5",
+      "brand": "RAWM",
+      "model": "ER21 Pro",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9016,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2338"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-c304801c33d856e8121c",
+      "brand": "HyperX",
+      "model": "Pulsefire Haste wired (HP)",
+      "protocol": "hyperx/pulsefire-haste",
+      "identifiers": [
+        {
+          "vendorId": 1008,
+          "productId": 1166,
+          "vendorIdHex": "0x03f0",
+          "productIdHex": "0x048e"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/hyperx/index.ts#L45"
+    },
+    {
+      "id": "openmouse-c36baeeec5c35118c47e",
+      "brand": "MCHOSE",
+      "model": "A5 V3 Ultra+",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16422,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4026"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16422,
+        "dpiMax": 42000,
+        "liftOffDistances": [
+          0.7,
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-c9851e30747316cb1e51",
+      "brand": "HyperX",
+      "model": "Pulsefire Haste wired (Kingston)",
+      "protocol": "hyperx/pulsefire-haste",
+      "identifiers": [
+        {
+          "vendorId": 2385,
+          "productId": 5927,
+          "vendorIdHex": "0x0951",
+          "productIdHex": "0x1727"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/hyperx/index.ts#L41"
+    },
+    {
+      "id": "openmouse-ca9e44b551661a683bc7",
+      "brand": "Dareu",
+      "model": "TM265Dongle",
+      "protocol": "dareu",
+      "identifiers": [
+        {
+          "vendorId": 9741,
+          "productId": 4372,
+          "vendorIdHex": "0x260d",
+          "productIdHex": "0x1114"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "transport": "receiver"
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/dareu/index.ts#L30"
+    },
+    {
+      "id": "openmouse-cc8feb55d9db6f4069b2",
+      "brand": "MCHOSE",
+      "model": "A7 V3 Pro+",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16434,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4032"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16434,
+        "dpiMax": 42000,
+        "liftOffDistances": [
+          0.7,
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-ce38d06cfe217eb70c9d",
+      "brand": "RAWM",
+      "model": "RAWM 8K receiver",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9013,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2335"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": true
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-ce4719291dbc086a30c5",
+      "brand": "Lamzu",
+      "model": "Atlantis",
+      "protocol": "lamzu-atlantis",
+      "identifiers": [
+        {
+          "vendorId": 13652,
+          "productId": 62736,
+          "vendorIdHex": "0x3554",
+          "productIdHex": "0xf510"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "wireless": true,
+        "pollingRates": [
+          500,
+          1000,
+          2000,
+          4000
+        ],
+        "rateFamily": "receiver"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/lamzu/atlantis.ts#L141"
+    },
+    {
+      "id": "openmouse-d8d2f489f01f22b4082c",
+      "brand": "MCHOSE",
+      "model": "MCHOSE A5 Pro Max (4K receiver)",
+      "protocol": "mchose/a5-gen1",
+      "identifiers": [
+        {
+          "vendorId": 8227,
+          "productId": 61461,
+          "vendorIdHex": "0x2023",
+          "productIdHex": "0xf015"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "connection": "Wireless"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/a5-gen1.ts#L13"
+    },
+    {
+      "id": "openmouse-d992317b8ec559b17585",
+      "brand": "RAWM",
+      "model": "ES21 Pro",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9012,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x2334"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": false
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    },
+    {
+      "id": "openmouse-db8bebe939af68b76c8c",
+      "brand": "HyperX",
+      "model": "Pulsefire Haste wired (HP)",
+      "protocol": "hyperx/pulsefire-haste",
+      "identifiers": [
+        {
+          "vendorId": 1008,
+          "productId": 3983,
+          "vendorIdHex": "0x03f0",
+          "productIdHex": "0x0f8f"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {},
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/hyperx/index.ts#L45"
+    },
+    {
+      "id": "openmouse-e25790dded869ed05d91",
+      "brand": "MCHOSE",
+      "model": "G3 V3",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16425,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4029"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16425,
+        "dpiMax": 12000,
+        "liftOffDistances": [
+          1,
+          2
+        ],
+        "maxPollingRate": 1000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-e43e9830754be5daf9b3",
+      "brand": "ATK",
+      "model": "A9 Mini +",
+      "protocol": "atk",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "cidMid": "1,52"
+      },
+      "capabilities": {
+        "sensor": "PAW3955Master"
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/atk/products.ts#L12"
+    },
+    {
+      "id": "openmouse-e50820f6efcf3f90618d",
+      "brand": "MCHOSE",
+      "model": "A7 V3 Pro",
+      "protocol": "mchose/v3",
+      "identifiers": [
+        {
+          "vendorId": 14391,
+          "productId": 16433,
+          "vendorIdHex": "0x3837",
+          "productIdHex": "0x4031"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "productId": 16433,
+        "dpiMax": 42000,
+        "liftOffDistances": [
+          0.7,
+          1,
+          2
+        ],
+        "maxPollingRate": 8000,
+        "liftOffCommand": false
+      },
+      "upstreamStatus": "not-stated",
+      "upstreamVerified": null,
+      "upstreamVerifiedField": null,
+      "verificationBasis": "not-stated",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/mchose/v3.ts#L472"
+    },
+    {
+      "id": "openmouse-e54fa7474e1f05880032",
+      "brand": "ATK",
+      "model": "A9 Mini +",
+      "protocol": "atk",
+      "identifiers": [],
+      "identityKind": "protocol-identity",
+      "protocolIdentity": {
+        "cidMid": "1,31"
+      },
+      "capabilities": {
+        "sensor": "PAW3955Master"
+      },
+      "upstreamStatus": "unverified",
+      "upstreamVerified": false,
+      "upstreamVerifiedField": false,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/drivers/atk/products.ts#L12"
+    },
+    {
+      "id": "openmouse-fdd0ac84ff13139c740e",
+      "brand": "Lamzu",
+      "model": "Atlantis",
+      "protocol": "lamzu-atlantis",
+      "identifiers": [
+        {
+          "vendorId": 13652,
+          "productId": 62735,
+          "vendorIdHex": "0x3554",
+          "productIdHex": "0xf50f"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "wireless": false,
+        "pollingRates": [
+          125,
+          250,
+          500,
+          1000
+        ],
+        "rateFamily": "wired"
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/lamzu/atlantis.ts#L141"
+    },
+    {
+      "id": "openmouse-fdf29fa6379f1225a980",
+      "brand": "RAWM",
+      "model": "RAWM receiver",
+      "protocol": "rawm",
+      "identifiers": [
+        {
+          "vendorId": 6421,
+          "productId": 9002,
+          "vendorIdHex": "0x1915",
+          "productIdHex": "0x232a"
+        }
+      ],
+      "identityKind": "usb-product",
+      "capabilities": {
+        "receiver": true
+      },
+      "upstreamStatus": "verified",
+      "upstreamVerified": true,
+      "upstreamVerifiedField": true,
+      "verificationBasis": "catalog-field",
+      "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/rawm/index.ts#L14"
+    }
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "id": "openmouse-1f605481faea07eb27bc",
+      "fields": [
+        "upstreamStatus",
+        "upstreamVerified",
+        "upstreamVerifiedField"
+      ],
+      "before": {
+        "id": "openmouse-1f605481faea07eb27bc",
+        "brand": "Razer",
+        "model": "DeathAdder V3 Pro",
+        "protocol": "razer",
+        "identifiers": [
+          {
+            "vendorId": 5426,
+            "productId": 183,
+            "vendorIdHex": "0x1532",
+            "productIdHex": "0x00b7"
+          }
+        ],
+        "identityKind": "usb-product",
+        "capabilities": {
+          "transport": "new-receiver",
+          "wireless": true,
+          "pollingRates": [
+            125,
+            500,
+            1000
+          ],
+          "maxDpi": 30000,
+          "hasBattery": true,
+          "highRatePolling": false,
+          "liftOff": false,
+          "asymmetricLiftOff": false
+        },
+        "upstreamStatus": "unverified",
+        "upstreamVerified": false,
+        "upstreamVerifiedField": false,
+        "verificationBasis": "catalog-field",
+        "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/devices.ts#L408"
+      },
+      "after": {
+        "id": "openmouse-1f605481faea07eb27bc",
+        "brand": "Razer",
+        "model": "DeathAdder V3 Pro",
+        "protocol": "razer",
+        "identifiers": [
+          {
+            "vendorId": 5426,
+            "productId": 183,
+            "vendorIdHex": "0x1532",
+            "productIdHex": "0x00b7"
+          }
+        ],
+        "identityKind": "usb-product",
+        "capabilities": {
+          "transport": "new-receiver",
+          "wireless": true,
+          "pollingRates": [
+            125,
+            500,
+            1000
+          ],
+          "maxDpi": 30000,
+          "hasBattery": true,
+          "highRatePolling": false,
+          "liftOff": false,
+          "asymmetricLiftOff": false
+        },
+        "upstreamStatus": "verified",
+        "upstreamVerified": true,
+        "upstreamVerifiedField": true,
+        "verificationBasis": "catalog-field",
+        "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/razer/devices.ts#L408"
+      }
+    },
+    {
+      "id": "openmouse-daa8f45600bd0e47388a",
+      "fields": [
+        "upstreamStatus",
+        "upstreamVerified",
+        "upstreamVerifiedField"
+      ],
+      "before": {
+        "id": "openmouse-daa8f45600bd0e47388a",
+        "brand": "Razer",
+        "model": "DeathAdder V3 Pro (Wired)",
+        "protocol": "razer",
+        "identifiers": [
+          {
+            "vendorId": 5426,
+            "productId": 182,
+            "vendorIdHex": "0x1532",
+            "productIdHex": "0x00b6"
+          }
+        ],
+        "identityKind": "usb-product",
+        "capabilities": {
+          "transport": "new-receiver",
+          "wireless": false,
+          "pollingRates": [
+            125,
+            500,
+            1000
+          ],
+          "maxDpi": 30000,
+          "hasBattery": true,
+          "highRatePolling": false,
+          "liftOff": false,
+          "asymmetricLiftOff": false
+        },
+        "upstreamStatus": "unverified",
+        "upstreamVerified": false,
+        "upstreamVerifiedField": false,
+        "verificationBasis": "catalog-field",
+        "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4/src/razer/devices.ts#L408"
+      },
+      "after": {
+        "id": "openmouse-daa8f45600bd0e47388a",
+        "brand": "Razer",
+        "model": "DeathAdder V3 Pro (Wired)",
+        "protocol": "razer",
+        "identifiers": [
+          {
+            "vendorId": 5426,
+            "productId": 182,
+            "vendorIdHex": "0x1532",
+            "productIdHex": "0x00b6"
+          }
+        ],
+        "identityKind": "usb-product",
+        "capabilities": {
+          "transport": "new-receiver",
+          "wireless": false,
+          "pollingRates": [
+            125,
+            500,
+            1000
+          ],
+          "maxDpi": 30000,
+          "hasBattery": true,
+          "highRatePolling": false,
+          "liftOff": false,
+          "asymmetricLiftOff": false
+        },
+        "upstreamStatus": "verified",
+        "upstreamVerified": true,
+        "upstreamVerifiedField": true,
+        "verificationBasis": "catalog-field",
+        "sourceUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/001ade5b7ea4ebe615bac44cc21c3ab455ba40f7/src/razer/devices.ts#L408"
+      }
+    }
+  ],
+  "safety": {
+    "hardwarePromotion": false,
+    "runtimePromotion": false,
+    "reviewMigration": false,
+    "productionCatalogModified": false
+  },
+  "inputFiles": {
+    "before": [
+      {
+        "name": "openmouse-catalog.json",
+        "sha256": "ca8c624bb6237dcb7b1f0c4cb2f690ab06f38db5e2d8f8d5176e7c4e128d3833",
+        "bytes": 513182
+      },
+      {
+        "name": "openmouse-discovery.json",
+        "sha256": "421616473d9a5546ba04c886ba1d1ce40a6e6d193861f03b34072cc7c345c590",
+        "bytes": 39786
+      },
+      {
+        "name": "openmouse-provenance.json",
+        "sha256": "3f78d671257b8cc50ffe6a3e2350541d0df3aeb7d67ab4c49c981fd51557aaf0",
+        "bytes": 21125
+      }
+    ],
+    "after": [
+      {
+        "name": "openmouse-catalog.json",
+        "sha256": "85da0cf9e6d4ba53bf9a05d817a69b6131556716fde6e26135f790eed3cc1628",
+        "bytes": 592101
+      },
+      {
+        "name": "openmouse-discovery.json",
+        "sha256": "2a417d221850e33c39d2a437b386ed1d6c592c5def132e9c2a88680281fc8680",
+        "bytes": 70010
+      },
+      {
+        "name": "openmouse-provenance.json",
+        "sha256": "f32bcdcd074a3d41849fcc0992ce44f4fb5c17e619d6c0631810e06303f47335",
+        "bytes": 36398
+      }
+    ]
+  }
+}

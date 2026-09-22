@@ -1,0 +1,1 @@
+export { EXTERNAL_PRODUCT_ID, EXTERNAL_VENDOR_ID } from "./values.ts";

@@ -1,0 +1,6 @@
+{
+  "name": "@fixture/main",
+  "exports": {
+    "./catalog": { "types": "./dist/catalog.d.ts" }
+  }
+}

@@ -1,0 +1,2 @@
+export const FIRST = SECOND;
+export const SECOND = FIRST;

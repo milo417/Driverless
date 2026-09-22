@@ -1,5 +1,7 @@
 # OpenMouse model differences — 2026-09-09
 
+Historical classification from the 2026-09-09 snapshot. Current source versions and counts are maintained in [openmouse-current.md](openmouse-current.md); the labels below are not current device/model support totals.
+
 The follow-up comparison accounts for every one of our **170 named model/family labels**: **115 share basic configuration implementations**, **33 have only partial or revision-dependent overlap**, and **22 have additional configuration paths here**. The shared group is **67.6%** of the 170 labels. The earlier 50-shared and 20-additional figures were conservative bounds before the full label set was classified.
 
 These are source-level classifications under compatible HID descriptors and firmware, not real-device validation or a count of distinct retail SKUs. Generic receiver, ATK shared-identity, and unnamed Pulsar cMouse labels are excluded. The separate 371 USB identifiers must not be interpreted as 371 mice. The 170-label denominator also does not include extra mouse families discovered dynamically behind Logitech receivers.

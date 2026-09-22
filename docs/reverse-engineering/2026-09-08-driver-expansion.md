@@ -1,5 +1,7 @@
 # 2026-09-08 多品牌配置适配
 
+本文是 2026-09-08 的历史接入记录。当前统一 OpenMouse 版本、计数和原生通道边界见 [openmouse-current.md](openmouse-current.md)；下文的 170/118 等数字不替代当前 449 个 USB 候选、36 个 adapter ID、31 个 driver component。
+
 本轮把下列协议接入 Driverless 的实际 WebHID 会话、配置控件和设备目录。协议依据来自官方网页驱动的静态分析，以及 Endgame Gear Windows 配置工具的反汇编；实现包含配置读取、有限设置写入及独立回读。
 
 | 品牌 | 已接入的具体范围 | 可修改设置 |

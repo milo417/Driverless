@@ -1,5 +1,7 @@
 # OpenMouse 全量覆盖账本
 
+当前统一入口见 [openmouse-current.md](openmouse-current.md)。本文件的 345/1,239 是本地保存快照 `3e044d06` 的账本维度，不是当前上游源码完整导入；当前上游 `001ade5b`、网页固定协议 `0.4.1` (`de3f94eb`) 与 Driverless 交付计数请以该入口为准。
+
 账本逐行保留当前项目保存的全部 OpenMouse 记录，并把目录核对、下载检查、协议检查与实机验证分开计数。它用于发现遗漏和安排后续驱动研究，不参与浏览器运行时的适配器授权。
 
 输入范围：
@@ -8,7 +10,7 @@
 | --- | ---: | --- |
 | OpenMouse 公开支持页面快照 | 668 | 页面 URL、观察时间、原始行序号 |
 | OpenMouse 静态支持列表 | 226 | commit、源文件 URL、原始代码行号 |
-| mouse-protocol 当前目录 | 345 | commit、源文件 URL、record ID、原始行序号 |
+| mouse-protocol 保存目录（`3e044d06`） | 345 | commit、源文件 URL、record ID、原始行序号 |
 | 合计 | 1,239 | 每个来源行独立保留 |
 
 1,239 行有来源重叠，不能解释为 1,239 个独立型号。按大小写、Unicode 和空白规范化后有 832 个品牌加型号标签、166 个品牌字段。原始拼写完全保留，`+`、版本号和连接方式不会删除。2 个上游键盘记录保留为独立例外，不计入鼠标待验证行。
@@ -22,7 +24,7 @@
 
 `localAdapterCandidates` 只在该来源行明确提供完整 VID/PID，且恰好命中经过代码审查的本地清单时产生。它还会列出适配器要求的 collection、report ID、长度、连接方式和回包检查。描述符、固件和实机回复依然待验证。
 
-当前清单包括 19 个 USB 身份：3 个 Logitech、2 个 KO-ONE、5 个 CompX、2 个 Razer Viper V4 Pro、2 个 Pulsar eS Xlite、5 个 Finalmouse ULX/SLX。KO-ONE 的有线/接收器分别使用 `koone-wired-config` / `koone-receiver-config`；候选元数据不会证明设备固件符合写入条件，实际会话另查 firmware bytes `1,7,1,14,0,106` 与 profile 1。这些是代码中的候选范围。接收器 PID 可对应多个商业型号，记录数量不能转换为支持型号数量。测试通过与实机可用分别报告。
+当前清单包括 **449 个 USB 候选身份、36 个 adapter ID、31 个 driver component**，由 `research/generated/driver-coverage.json` 的 `localAdapterManifest` 与代码注册表核对。它们是不同计数维度，不代表 449 个已验证型号。KO-ONE 的有线/接收器分别使用 `koone-wired-config` / `koone-receiver-config`；会话仍需另查固件与 profile。候选元数据不会证明设备固件符合写入条件。接收器 PID 可对应多个商业型号，测试通过与实机可用分别报告。
 
 只提供 PID 的静态列表不会被补上猜测的 VID。同名来源行、同品牌页面及共享 VID/PID 都作为研究关联保留，不会自动取得另一个来源行的驱动授权。固件、内部型号 ID、有线、接收器和蓝牙需要分别确认。`wireless: true` 只表示能力声明。
 
@@ -74,16 +76,16 @@ node scripts/driver-coverage.mjs --reviews research/artifacts/model-reviews.json
 
 协议研究文件只保留独立整理的事实、必要的小段证据与哈希。不要把许可尚未确认的整个厂商实现打包分发。审核记录没有 `writeEnabled`、`hardwareVerified` 或运行时注册字段，也无法开启写入或对码。
 
-## 明确的版本缺口
+## 明确的版本缺口（历史记录）
 
-最新 `mouse-protocol` 源码已在工作环境取得，commit 为 `3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4`。使用现有 AST 纯数据导入器检查这个版本时，运行在缺失的 `src/drivers/lingbao/hid.ts` 处报 `ENOENT`。上游重组了文件，旧导入器尚未适配。
+旧快照 `3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4` 使用当时的 AST 导入器时曾在缺失的 `src/drivers/lingbao/hid.ts` 处报 `ENOENT`；该段是历史事实，不描述当前工具状态。
 
-因此账本里的 340 行仍来自 `eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf`。当前源码新增或移动的目录声明尚未完整加入账本，不能把本账本称为最新提交全部声明的完整导入。668 行网页观察和 226 行静态列表的各自日期、commit 也保持独立。
+后续导入已解决该缺口：`data/upstream` 目前固定为 `3e044d06` 的 345 条记录。更早 `eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf` 的 340 条目录仍保存在 `locked-catalog`，用于历史断言；它与当前账本不可互换。668 行网页观察和 226 行静态列表也分别保留自己的日期与 commit。
 
-下一步应先更新 AST 的声明定位，继续只解析允许的数据表达式；重新生成新版本目录、逐条比较新增与移除记录，并将其作为独立来源加入账本。原有行和出处继续保留。
+2026-09-22 对 `001ade5b` 的首次 importer probe 另因外部 `controller-protocol` 的 `DUALSENSE_VENDOR_ID` 声明无法定位而失败，未写入生产目录。本轮导入器修复、独立新版快照及逐条差异见[当前入口](openmouse-current.md)。新版研究快照不替换本账本输入，也不自动迁移人工审核或扩大运行时授权。
 
 ## 验收边界
 
-未逐型号下载核验。目前 1,232 个鼠标来源行都缺独立实机验证。完整目录覆盖意味着没有跳过困难品牌；它不意味着所有鼠标已经可用。原生无线对码的支持证据和实现需要另外检查。
+未逐型号下载核验。目前 1,237 个鼠标来源行都缺独立实机验证。完整目录覆盖意味着没有跳过困难品牌；它不意味着所有鼠标已经可用。原生无线对码的支持证据和实现需要另外检查。
 
 回归测试覆盖全部来源行计数、重复/版本/连接保留、PID 不自动补 VID、共享 USB 歧义、表单噪音、来源政策、审核字段白名单、精确行身份、文件哈希、禁止权限升级及生成结果一致性。

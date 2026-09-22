@@ -1,0 +1,5 @@
+const LOCAL_PRODUCT_ID = 0x1001;
+
+export const LOCAL_PRODUCTS = [
+  [LOCAL_PRODUCT_ID, { name: "Local mouse", receiver: false }],
+] as const;

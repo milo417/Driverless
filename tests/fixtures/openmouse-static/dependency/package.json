@@ -1,0 +1,6 @@
+{
+  "name": "@fixture/dependency",
+  "exports": {
+    "./ids": { "types": "./dist/ids/index.d.ts" }
+  }
+}

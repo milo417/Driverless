@@ -1,0 +1,3 @@
+export const BAD = (() => {
+  throw new Error("this fixture must never execute");
+})();
