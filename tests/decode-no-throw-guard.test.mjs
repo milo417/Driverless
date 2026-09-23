@@ -295,7 +295,7 @@ test('scanner: only value imports make a module reachable', () => {
 test('scan scope: codecs the registry reaches, through session and runtime modules, and nothing else', async () => {
   const files = await reachableCodecFiles(root);
   for (const file of ['gwolves-codec', 'eeprom16-codec', 'hidpp-codec', 'hidpp-extended-codec', 'compx-codec', 'razer-codec', 'pulsar-cmouse-codec', 'glorious-codec', 'mchose-codec']) assert.ok(files.includes(`lib/protocols/${file}.ts`), file);
-  assert.ok(!files.includes('lib/protocols/abko-r01-codec.ts'), 'a codec no registered driver imports is out of scope');
+  assert.ok(!files.includes('research/protocols/abko-r01-codec.ts'), 'a codec no registered driver imports is out of scope');
   // razer-current-dpi.ts is a read-path module that is not named -codec (critic finding 4).
   assert.ok(files.includes('lib/protocols/razer-current-dpi.ts'), 'queue #3 must be in scope');
   assert.ok(files.every(file => /^lib\/protocols\/[a-z0-9-]+(-codec|-current-dpi)\.ts$/.test(file)));

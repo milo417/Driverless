@@ -10,7 +10,7 @@ The concrete reusable result is two mouse protocol families. AJAZZ AJ159 PRO use
 * [sources.json](../../research/protocol-extraction/native/sources.json): 1,790 original/derived source records and 48 archive inspection attempts.
 * [review-spec.json](../../research/protocol-extraction/native/review-spec.json): reviewed semantic descriptions and deterministic source anchors.
 * [native-protocol-extract.py](../../scripts/research/native-protocol-extract.py): offline extraction, generation, verification and optional native disassembly verification.
-* [native-protocol-extract.test.py](../../tests/native-protocol-extract.test.py): six portable regression tests.
+* [native-protocol-extract.test.py](../../research/tests/native-protocol-extract.test.py): six portable regression tests.
 
 There are 1,699 new extraction records: 1,685 Attack Shark JavaScript chunks, one AJAZZ bundle, one Cooler Master inner installer, four HyperX files, and eight SteelSeries files including two ASAR children. These are extraction records, **not 1,699 protocols**. Most chunks are per-model declarations, UI or assets. Six chunks contain substantial macro/option methods; several are keyboard classes and are excluded from the mouse findings.
 

@@ -30,7 +30,8 @@ async function capture(t, command, args, options = {}) {
 
 test('delivery: deterministic shards cover every discovered test exactly once', () => {
   const all = discoverTestFiles();
-  assert.ok(all.length > 200);
+  assert.ok(all.length > 100);
+  assert.ok(all.includes('server/api.test.mjs') && all.includes('tests/hid-koone.test.mjs'));
   const shards = [1, 2, 3, 4].map(index => selectShard(all, `${index}/4`));
   assert.deepEqual(shards.flat().sort(), all);
   assert.equal(new Set(shards.flat()).size, all.length);

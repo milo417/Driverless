@@ -12,7 +12,7 @@ const vite = await createServer({
 });
 after(() => vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/mchose-codec.ts');
-const macro=await vite.ssrLoadModule('/lib/protocols/mchose-macro-codec.ts');
+const macro=await vite.ssrLoadModule('/research/protocols/mchose-macro-codec.ts');
 const runtime=await vite.ssrLoadModule('/lib/protocols/mchose-session.ts');
 const actions=await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const commands=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
