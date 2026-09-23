@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {existsSync} from 'node:fs';
 import {mkdtemp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {buildHarnessInventory, HARNESS_INVENTORY_INPUT_PATHS, loadHarnessInventory} from '../../scripts/research/harness-inventory.mjs';
-import {FAMILIES, familyForAdapter} from '../../scripts/research/harness-families.mjs';
+import {EXCLUDED_COMPONENTS, FAMILIES, familyForAdapter} from '../../scripts/research/harness-families.mjs';
+import {CASES} from '../../scripts/research/harness-cases.mjs';
 import {buildAllResearchReport} from '../../scripts/research/harness-report.mjs';
 import {digest, runCodecChecks} from '../../scripts/research/harness-components.mjs';
 
@@ -108,6 +110,20 @@ test('every actual runtime candidate reaches a harness component and a full repo
   assert.equal(report.counts.plannedRows,inventory.rows.length);
   assert.equal(report.counts.runtimePromotions,0);
   for (const item of report.workItems.filter(item=>item.hasRuntimeCandidate)) assert.ok(item.components.length);
+});
+
+// Families and cases name files by path. Moving a family between research/ and
+// the product must update these lists, or the harness fingerprints a missing file.
+function harnessPaths() {
+  const components = [...FAMILIES, ...EXCLUDED_COMPONENTS];
+  const componentPaths = components.flatMap(component => [...component.files, ...component.tests]);
+  const casePaths = CASES.flatMap(researchCase => [...researchCase.codec.files, ...researchCase.codec.tests]);
+  return [...componentPaths, ...casePaths];
+}
+
+test('every file and test the harness names exists', () => {
+  const missing = harnessPaths().filter(relative => !existsSync(path.join(projectRoot, relative)));
+  assert.deepEqual(missing, []);
 });
 
 test('HID++ extended DPI and KOONE button codecs remain fingerprinted family inputs', async t => {
