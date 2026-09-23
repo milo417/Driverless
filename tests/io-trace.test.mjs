@@ -94,6 +94,18 @@ test('--family compares only the tests in which that family recorded an event', 
   assert.equal(diffTraces({ base, head, family: 'razer', families: ['incott', 'razer'], allow: [] }).differences.length, 1);
 });
 
+test('with --family, a base test from a file the head did not record is skipped; a test gone from a recorded file is missing', () => {
+  const other = entry(BASE, 'every model uses its registered driver factory', 'tests/catalog-support.test.mjs');
+  const base = traces([entry(BASE), entry(BASE, 'gone'), other]);
+  const head = traces([entry(BASE)]);
+  const family = diffTraces({ base, head, family: 'incott', families: ['incott'], allow: [] });
+  assert.equal(family.notRecorded, 1);
+  assert.deepEqual(family.differences.map(difference => [difference.kind, difference.test]), [['missing-in-head', 'gone']]);
+  const full = diffTraces({ base, head, families: ['incott'], allow: [] });
+  assert.equal(full.notRecorded, 0);
+  assert.deepEqual(full.differences.map(difference => difference.test), ['gone', 'every model uses its registered driver factory']);
+});
+
 test('the allow list needs a reason for every entry and a known kind', () => {
   assert.ok(Array.isArray(readAllowList(readFileSync(new URL('../scripts/io-trace-allow.json', import.meta.url), 'utf8'))));
   assert.throws(() => readAllowList('{"allow":[{"file":"a","test":"b"}]}'), /reason/);

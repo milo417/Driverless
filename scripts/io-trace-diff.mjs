@@ -23,7 +23,10 @@
 // "kind" is optional and is one of: calls, timers, missing-in-head.
 //
 // --family limits the comparison to tests in which that family recorded an
-// event, and the coverage check to that family.
+// event, and the coverage check to that family. A head recorded with
+// `io-trace-record.mjs --family` holds only that family's test files, so a
+// base test from a file the head did not record is counted and skipped, not
+// reported as missing. The full run still compares every file.
 //
 // Exit code: 0 when every difference is allowed, 1 otherwise.
 
@@ -218,12 +221,17 @@ function callsPerFamily(tests) {
 
 export function diffTraces({ base, head, family, families, allow }) {
   const selected = entry => !family || familiesIn(entry).has(family);
-  const report = { compared: 0, withCalls: 0, newInHead: 0, baseEvents: 0, headEvents: 0, differences: [], coverage: [] };
+  const headFiles = new Set([...head.values()].map(entry => entry.file));
+  const report = { compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0, baseEvents: 0, headEvents: 0, differences: [], coverage: [] };
 
   for (const [key, baseEntry] of base) {
     if (!selected(baseEntry)) continue;
     const { file, test } = baseEntry;
     const headEntry = head.get(key);
+    if (!headEntry && family && !headFiles.has(file)) {
+      report.notRecorded++;
+      continue;
+    }
     if (!headEntry) {
       report.differences.push({ file, test, kind: 'missing-in-head', detail: 'the test did not run on the head' });
       continue;
@@ -255,6 +263,7 @@ function printReport(report, options) {
   console.log(`io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`);
   console.log(`families: ${report.coverage.length} checked, ${covered} with device calls on both sides`);
   console.log(`tests compared: ${report.compared} (${report.withCalls} with device calls), new on head only: ${report.newInHead}`);
+  if (report.notRecorded) console.log(`skipped: ${report.notRecorded} base tests from files the head did not record`);
   console.log(`events compared: base ${report.baseEvents}, head ${report.headEvents}`);
   const allowed = report.differences.filter(difference => difference.allowedBy);
   const failing = report.differences.filter(difference => !difference.allowedBy);
