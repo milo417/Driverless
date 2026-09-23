@@ -124,21 +124,22 @@ npm ci
 npm run dev:local
 ```
 
-默认地址为 `http://127.0.0.1:4173`，页面和 API 同源，只监听本机；可用 `MOUSELAB_DEV_PORT` 固定端口。启动器会清除继承的生产数据库和服务认证配置，并幂等导入 `data/upstream/` 的公开目录，不生成虚构的用户报告；本地数据不与线上同步。管理员密钥每次启动轮换，写入 `.mouselab-local/admin-token.txt`（仅当前用户可读写），在管理界面填入即可查看研究队列。不要提交 `.mouselab-local/`，也不要用本地密钥部署生产环境。
+默认地址为 `http://127.0.0.1:4173`，页面和 API 同源，只监听本机；可用 `MOUSELAB_DEV_PORT` 固定端口。启动器在 `.mouselab-local/postgres` 运行一个本机 PostgreSQL 18（开发依赖 `embedded-postgres`，不需要 Docker 或系统安装，首次启动时创建），执行与发布相同的迁移，清除继承的生产数据库和服务认证配置，并幂等导入 `data/upstream/` 的公开目录，不生成虚构的用户报告；本地数据不与线上同步。管理员密钥每次启动轮换，写入 `.mouselab-local/admin-token.txt`（仅当前用户可读写），在管理界面填入即可查看研究队列。不要提交 `.mouselab-local/`，也不要用本地密钥部署生产环境。
 
 连接真实设备前请关闭原厂配置工具和其它已连接该设备的网页。
 
 ## 检查
 
 ```sh
-npm run verify                              # 类型检查、构建、全部测试和派生快照
+npm run verify                              # 类型检查、构建和全部产品测试
+npm run test:research                       # research/ 下的研究代码与账本测试
 node scripts/product-facts.mjs              # 代码改变支持数量后更新上面的表格
 node scripts/check-doc-links.mjs            # 检查 README、ARCHITECTURE、docs/ 中的相对链接
 ```
 
-`npm run verify` 与 CI 使用同一个 [`scripts/verify.mjs`](scripts/verify.mjs)。PostgreSQL 集成测试需要专用的 `TEST_DATABASE_URL`，未设置时会明确跳过。
+`npm run verify` 与 CI 使用同一个 [`scripts/verify.mjs`](scripts/verify.mjs)。数据库测试都在真实 PostgreSQL 上运行：本地由 `embedded-postgres` 为每个测试进程启动临时服务器，CI 使用临时 PostgreSQL 18 服务。
 
-修改协议源码或适配器元数据后，运行 `npm run driver:coverage` 重新生成 [`research/generated/DRIVER-COVERAGE.md`](research/generated/DRIVER-COVERAGE.md) 与 `driver-coverage.json` 并一起提交；该账本记录适配器元数据及其依赖源码的 SHA-256，CI 只检查不生成。
+修改协议源码或适配器元数据后，运行 `npm run driver:coverage` 重新生成 [`research/generated/DRIVER-COVERAGE.md`](research/generated/DRIVER-COVERAGE.md) 与 `driver-coverage.json` 并一起提交；该账本记录适配器元数据及其依赖源码的 SHA-256，由独立的 Protocol research 工作流检查。
 
 ## 文档
 

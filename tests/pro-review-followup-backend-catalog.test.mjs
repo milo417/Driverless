@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
-import {openDatabase} from '../server/sqlite.mjs';
+import {openTestDatabase} from './helpers/test-database.mjs';
 import {importCompatibility,listCompatibility} from '../server/compatibility.mjs';
 import {handleApi} from '../server/api.mjs';
 
@@ -15,7 +15,7 @@ const fixture=(id,count=1)=>({schemaVersion:1,id,repository:'https://example.tes
 const page=(values={})=>new URLSearchParams({limit:'1',sources:'page',sourceLimit:'2',...values});
 
 test('B04-010: optional source pages bound metadata while legacy stays complete',async()=>{
- const DB=openDatabase();try {
+ const DB=await openTestDatabase();try {
   for(let i=0;i<12;i++)await importCompatibility(DB,fixture(`source-${String(i).padStart(2,'0')}`,i===11?0:1));
   const legacy=await listCompatibility(DB,new URLSearchParams('limit=1'));
   const first=await listCompatibility(DB,page());
@@ -35,22 +35,22 @@ test('B04-010: optional source pages bound metadata while legacy stays complete'
   assert.ok(Buffer.byteLength(JSON.stringify(larger))<size+200);
   console.log(JSON.stringify({smallSources:12,largeSources:36,smallResponseBytes:size,largeResponseBytes:Buffer.byteLength(JSON.stringify(larger))}));
   assert.equal(first.hardwareControlAvailable,false);
- }finally{DB.close();}
+ }finally{await DB.close();}
 });
 
 test('B04-010: new mode rejects invalid paging and preserves both API aliases',async()=>{
- const DB=openDatabase();try {
+ const DB=await openTestDatabase();try {
   await importCompatibility(DB,fixture('fixture'));
   for(const query of ['sources=bad','sources=page&sourceLimit=0','sources=page&sourceLimit=201','sources=page&sourceOffset=-1','sources=page&catalogRevision=bad'])await assert.rejects(listCompatibility(DB,new URLSearchParams(query)),{status:400});
   for(const route of ['/api/v1/compatibility','/api/compatibility']){
    const response=await handleApi(new Request(`https://example.test${route}?${page()}`),{DB});
    assert.equal(response.status,200);assert.equal((await response.json()).sourcePagination.total,1);
   }
- }finally{DB.close();}
+ }finally{await DB.close();}
 });
 
 test('B04-010: filtered pages retain global source count and unseen-source changes invalidate the revision',async()=>{
- const DB=openDatabase();try {
+ const DB=await openTestDatabase();try {
   await importCompatibility(DB,fixture('a'));await importCompatibility(DB,fixture('z-empty',0));
   const first=await listCompatibility(DB,page({query:'absent',sourceLimit:'1'}));
   assert.equal(first.devices.length,0);assert.equal(first.stats.sources,2);
@@ -58,19 +58,19 @@ test('B04-010: filtered pages retain global source count and unseen-source chang
   const second=await listCompatibility(DB,page({query:'absent',sourceLimit:'1'}));
   assert.deepEqual(first.sources,second.sources);assert.notEqual(first.catalogRevision,second.catalogRevision);
   await assert.rejects(listCompatibility(DB,page({catalogRevision:first.catalogRevision})),{status:409});
- }finally{DB.close();}
+ }finally{await DB.close();}
 });
 
 test('B04-010: revision fencing rejects an import during page construction',async()=>{
- const DB=openDatabase();try {
+ const DB=await openTestDatabase();try {
   await importCompatibility(DB,fixture('a'));let changed=false;
   const wrapped={prepare(sql){const prepare=(args=[])=>({bind(...values){return prepare(values);},async all(){const result=await DB.prepare(sql).bind(...args).all();if(sql.includes('SELECT d.source_id,d.record_json')&&!changed){changed=true;await importCompatibility(DB,{...fixture('a'),commit:'b'.repeat(40)});}return result;},first(){return DB.prepare(sql).bind(...args).first();}});return prepare();}};
   await assert.rejects(listCompatibility(wrapped,page()),{status:409});
- }finally{DB.close();}
+ }finally{await DB.close();}
 });
 
 test('B04-010: opted-in loader pages devices with bounded metadata and rejects revision changes',async()=>{
- const DB=openDatabase();try {
+ const DB=await openTestDatabase();try {
   await importCompatibility(DB,fixture('many',205));await importCompatibility(DB,fixture('z-empty',0));
   const calls=[];const complete=await loadCompleteCatalog(params=>{calls.push(params);return listCompatibility(DB,params);},{sources:'page'});
   assert.equal(complete.devices.length,205);assert.equal(complete.stats.sources,2);assert.equal(complete.sources.length,1);
@@ -79,7 +79,7 @@ test('B04-010: opted-in loader pages devices with bounded metadata and rejects r
   assert.equal(calls[1].get('catalogRevision'),complete.catalogRevision);
   let calls2=0;
   await assert.rejects(loadCompleteCatalog(async params=>{if(calls2++)await importCompatibility(DB,{...fixture('z-empty',0),commit:'c'.repeat(40)});return listCompatibility(DB,params);},{sources:'page'}),/changed|变更|变化|改变|更新/i);
- }finally{DB.close();}
+ }finally{await DB.close();}
 });
 
 test('B04-010: legacy loader keeps its request contract and rejects incomplete or changed snapshots',async()=>{
@@ -105,7 +105,7 @@ test('B04-010: partial sources require a valid revision and matching global coun
 });
 
 test('B04-010: the actual support SSR caller requests bounded metadata',async t=>{
- const DB=openDatabase();try {
+ const DB=await openTestDatabase();try {
   for(const id of ['a','b','c'])await importCompatibility(DB,fixture(id));
   const calls=[];
   t.mock.method(globalThis,'fetch',async(target,options)=>{calls.push({target:new URL(target),options});return handleApi(new Request(target,options),{DB});});
@@ -119,5 +119,5 @@ test('B04-010: the actual support SSR caller requests bounded metadata',async t=
   assert.equal(params.get('vendorId'),'0x0001');assert.equal(params.get('productId'),'0x0000');
   assert.equal(result.props.initialCatalog.sources.length,1);assert.equal(result.props.initialCatalog.stats.sources,3);
   assert.equal(result.props.initialCatalog.sourcePagination.hasMore,true);assert.equal(result.props.initialCatalog.hardwareControlAvailable,false);
- }finally{DB.close();}
+ }finally{await DB.close();}
 });

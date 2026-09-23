@@ -170,6 +170,7 @@ async function main(args) {
       await step('VPS SSR runtime', 'scripts/build-website-release.mjs');
     }
     console.log(`[verify] ${files.length}/${all.length} files; shard ${shard}; at most ${TEST_CONCURRENCY} file processes.`);
+    console.log(`[verify] Database tests use ${process.env.TEST_DATABASE_URL ? 'TEST_DATABASE_URL' : 'a throwaway local PostgreSQL (embedded-postgres)'}.`);
     const result = await runTests(files, {env, signal: controller.signal});
     if (result.exitCode) { process.exitCode = result.exitCode; return; }
     if (!testsOnly) await step('Cloudflare gateway upload', 'node_modules/wrangler/bin/wrangler.js', 'deploy', '--config', 'wrangler.jsonc', '--dry-run', '--experimental-provision=false');
@@ -177,7 +178,6 @@ async function main(args) {
   } finally {
     process.off('SIGINT', interrupt);
     process.off('SIGTERM', interrupt);
-    if (!process.env.TEST_DATABASE_URL) console.log('[verify] Real PostgreSQL integration was skipped: TEST_DATABASE_URL is not set.');
   }
 }
 

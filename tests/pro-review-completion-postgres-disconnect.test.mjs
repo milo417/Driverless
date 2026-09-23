@@ -3,9 +3,11 @@ import test from 'node:test';
 import {EventEmitter} from 'node:events';
 import {spawnSync} from 'node:child_process';
 import pg from 'pg';
-import {openPostgres} from '../server/postgres.mjs';
+import {listMigrations, migratePostgres, openPostgres} from '../server/postgres.mjs';
 
 const error = (code, message = code) => Object.assign(new Error(message), {code});
+// Startup checks this ledger; the fixture reports every migration as applied.
+const ledger = (await listMigrations()).map(name => ({name}));
 function fixture(t, fail) {
   const clients = [], releases = [], queries = [];
   let ended = 0;
@@ -14,6 +16,7 @@ function fixture(t, fail) {
       const text = typeof input === 'string' ? input : input.text;
       queries.push(text);
       await fail?.(this, text, clients.length);
+      if (text === 'SELECT name FROM _mouselab_migrations') return {rowCount: ledger.length, rows: ledger};
       return {rowCount: 1, rows: []};
     }
     release(reason) {releases.push({client: this, reason});}
@@ -32,7 +35,7 @@ test('PG acquired migration handles socket errors and retains the primary query 
   const f = fixture(t, (client, text) => {
     if (text.includes('advisory')) {client.emit('error', socket); throw primary;}
   });
-  await assert.rejects(openPostgres('unused-fixture'), cause => cause === primary);
+  await assert.rejects(migratePostgres('unused-fixture'), cause => cause === primary);
   assert.equal(f.ended(), 1); assert.equal(f.releases.length, 1);
   assert.equal(f.releases[0].reason, socket);
   assert.equal(f.clients[0].listenerCount('error'), 0);
@@ -98,7 +101,8 @@ for (const phase of ['migration', 'batch']) test(`PG asynchronous ${phase} disco
     import assert from 'node:assert/strict';
     import {EventEmitter} from 'node:events';
     import pg from 'pg';
-    import {openPostgres} from './server/postgres.mjs';
+    import {listMigrations,migratePostgres,openPostgres} from './server/postgres.mjs';
+    const ledger=(await listMigrations()).map(name=>({name}));
     const primary=Object.assign(new Error('server terminated query'),{code:'57P01'});
     const socket=Object.assign(new Error('connection terminated unexpectedly'),{code:'ECONNRESET'});
     const released=[];let index=0,ended=0;
@@ -109,6 +113,7 @@ for (const phase of ['migration', 'batch']) test(`PG asynchronous ${phase} disco
         if((${JSON.stringify(phase)}==='migration'&&text.includes('advisory'))||text==='SELECT crash'){
           return new Promise((_resolve,reject)=>setImmediate(()=>{reject(primary);this.emit('error',socket);}));
         }
+        if(text==='SELECT name FROM _mouselab_migrations')return {rowCount:ledger.length,rows:ledger};
         return {rowCount:1,rows:[]};
       }
       release(reason){released.push(reason);}
@@ -116,7 +121,7 @@ for (const phase of ['migration', 'batch']) test(`PG asynchronous ${phase} disco
     class Pool extends EventEmitter {async connect(){return new Client();}async end(){ended++;}}
     pg.Pool=Pool;
     if(${JSON.stringify(phase)}==='migration'){
-      await assert.rejects(openPostgres('unused-fixture'),e=>e===primary);
+      await assert.rejects(migratePostgres('unused-fixture'),e=>e===primary);
     }else{
       const db=await openPostgres('unused-fixture');
       try{await assert.rejects(db.batch([db.prepare('SELECT crash')]),e=>e===primary);}finally{await db.close();}

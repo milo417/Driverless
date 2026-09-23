@@ -31,7 +31,7 @@ The same recorder can be started within Driverless's technical panel. Use the se
 
 `POST /api/v1/protocol-captures` accepts `{consent:true, consentVersion:'protocol-capture-v1', capture}`. It enforces the exact schema, same-origin policy, a streaming 768 KiB request cap, 10 submissions/hour per rotating client digest, and capture UUID/content-hash idempotency. A reused UUID with different content returns 409. Empty or active recordings are rejected.
 
-Captures live in a separate `protocol_captures` table and never create a compatibility record, verified capability or write permission. Payload retrieval requires the existing admin token at `GET /api/v1/admin/protocol-captures/:id`; the admin list returns metadata only. Public device/catalog responses contain no raw captures. SQLite migration `0003_protocol_captures.sql` and PostgreSQL migration `0004_protocol_captures.sql` add the table. Deploying this code and applying migrations are still required on a production server.
+Captures live in a separate `protocol_captures` table and never create a compatibility record, verified capability or write permission. Payload retrieval requires the existing admin token at `GET /api/v1/admin/protocol-captures/:id`; the admin list returns metadata only. Public device/catalog responses contain no raw captures. PostgreSQL migration `0004_protocol_captures.sql` adds the table. Deploying this code and applying migrations are still required on a production server.
 
 ## Maintenance and checks
 

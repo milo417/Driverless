@@ -106,14 +106,12 @@ The support SSR page and browser loader opt in with `sourceLimit=1`, since rende
 
 ## Storage and verification
 
-SQLite/D1 migrations are in `drizzle/`. PostgreSQL migrations are in `server/migrations/postgres/`. Startup migration tracking preserves existing reports and catalog rows. The SQLite catalog migration retains the original `0002_compatibility.sql` name so existing VPS databases do not recreate those tables.
-
-`0004_device_id_ranges.sql` adds named devices VID/PID range checks matching PostgreSQL's 0..65535 predicate. Apply the entire file atomically through the SQLite runner or a D1 migration batch, never statement-by-statement with autocommit. Checked copy precedes replacement; an invalid legacy ID aborts and preserves the original table and rows. No values are deleted or clamped. Resolve legacy data through a separately authorized process before retrying. Foreign keys stay enabled: the replacement temporarily defers them, checks all references, then resets deferral. This migration preserves the declared columns, defaults and indexes. It rejects additional/generated device columns, device triggers and nonstandard indexes before replacement. The named last-seen index must be nonunique, nonpartial, ascending, BINARY-collated and keyed only by last_seen; a matching name alone is insufficient. Only the repository-declared legacy schema is supported; other manual schema changes or custom child foreign-key actions require separate review. Historical migration SQL and snapshots remain unchanged.
+PostgreSQL is the only store. Migrations are in `server/migrations/postgres/` and are applied by the explicit step `node server/migrate.mjs` (`npm run db:migrate`), which the deploy runs before switching releases. All pending files run in one transaction under an advisory lock and are recorded in `_mouselab_migrations`; a failure rolls every one of them back. `server/vps.mjs` never changes the schema at startup: it refuses to start when a migration file of its release is missing from the ledger, and accepts a ledger that is ahead of it (an application rollback). The `devices` table checks that vendor and product IDs are within 0..65535, and reports, review events and feature evidence reference their device by foreign key.
 
 Run focused checks with:
 
 ```sh
-node --test server/api.test.mjs server/compatibility.test.mjs server/support.test.mjs server/postgres.test.mjs
+node --test server/api.test.mjs server/compatibility.test.mjs server/support.test.mjs server/postgres.test.mjs tests/postgres-schema.test.mjs
 ```
 
-Set `TEST_DATABASE_URL` to an isolated PostgreSQL test database to run the real PostgreSQL integration test. It creates and removes its own uniquely named schema. Without that environment variable the integration test is explicitly skipped, while SQL binding and SQLite-backed API tests run.
+Every database test runs on PostgreSQL. Without `TEST_DATABASE_URL`, each test process starts a throwaway local PostgreSQL server (the `embedded-postgres` dev dependency, no Docker). With `TEST_DATABASE_URL` set to an isolated test server (CI), that server is used instead. Either way each test database is its own uniquely named schema, removed afterwards.

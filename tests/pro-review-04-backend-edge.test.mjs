@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { EventEmitter } from 'node:events';
 import ts from 'typescript';
-import { openDatabase } from '../server/sqlite.mjs';
+import { openTestDatabase } from './helpers/test-database.mjs';
 import { handleApi } from '../server/api.mjs';
 import { proxyWebsitePage } from '../server/website-proxy.mjs';
 import { CAPTURE_MAX_BODY, captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
@@ -67,7 +67,7 @@ function largeCapture() {
 
 test('review04: a valid capture larger than 64 KiB reaches the API through the Worker', async () => {
   const { env } = fixture();
-  const DB = openDatabase();
+  const DB = await openTestDatabase();
   const payload = JSON.stringify(captureSubmissionSchema.parse(largeCapture()));
   assert.ok(Buffer.byteLength(payload) > 65536 && Buffer.byteLength(payload) < CAPTURE_MAX_BODY);
   env.BACKEND.fetch = async (target, options) => handleApi(new Request(origin + new URL(target).pathname, options), { DB, PUBLIC_ORIGIN: origin });
@@ -77,7 +77,7 @@ test('review04: a valid capture larger than 64 KiB reaches the API through the W
     assert.equal((await call('/api/v1/protocol-captures/')).status, 200);
     assert.equal((await call('/api/v1/reports')).status, 413);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM protocol_captures').first()).count, 1);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('review04: capture-specific body cap still rejects overflow before contacting the backend', async () => {

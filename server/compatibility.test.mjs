@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { openDatabase } from './sqlite.mjs';
+import { openTestDatabase } from '../tests/helpers/test-database.mjs';
 import { importCompatibility, listCompatibility } from './compatibility.mjs';
 import { handleApi } from './api.mjs';
 
@@ -14,7 +14,7 @@ export const catalogFixture = () => ({
 });
 
 test('catalog import is idempotent, separately attributed, and never creates reports', async () => {
-  const DB = openDatabase();
+  const DB = await openTestDatabase();
   try {
     const fixture = catalogFixture();
     assert.equal((await importCompatibility(DB,fixture)).unchanged,false);
@@ -30,11 +30,11 @@ test('catalog import is idempotent, separately attributed, and never creates rep
     const publicResponse = await handleApi(new Request('https://example.test/api/v1/compatibility'),{DB});
     assert.equal(publicResponse.status,200);
     assert.equal((await publicResponse.json()).hardwareControlAvailable,false);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('catalog updates replace only that source; invalid snapshots leave prior data intact', async () => {
-  const DB = openDatabase();
+  const DB = await openTestDatabase();
   try {
     const first = catalogFixture();
     const second = { ...catalogFixture(), id: 'second-source' };
@@ -45,11 +45,11 @@ test('catalog updates replace only that source; invalid snapshots leave prior da
     await assert.rejects(importCompatibility(DB,{ ...first, records: [first.records[0],first.records[0]] }),/Duplicate/);
     await assert.rejects(importCompatibility(DB,{ ...first, records: [{...first.records[0],mouseLabStatus:'validated'}] }));
     assert.equal((await listCompatibility(DB)).stats.devices,3);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('catalog search, USB ambiguity, pagination and literal wildcard handling', async () => {
-  const DB = openDatabase();
+  const DB = await openTestDatabase();
   try {
     await importCompatibility(DB,catalogFixture());
     const search = query => listCompatibility(DB,new URLSearchParams(query));
@@ -62,11 +62,11 @@ test('catalog search, USB ambiguity, pagination and literal wildcard handling', 
     assert.equal((await search('limit=1')).pagination.hasMore,true);
     assert.equal((await search('limit=1&offset=1')).pagination.hasMore,false);
     for (const query of ['limit=0','offset=-1','verified=yes','vendorId=65536','limit=999999','brand='+('a'.repeat(241))]) await assert.rejects(search(query),{status:400});
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('vendor snapshots carry a content revision without fabricating a Git repository or commit', async () => {
-  const DB=openDatabase();
+  const DB = await openTestDatabase();
   try {
     const fixture={...catalogFixture(),id:'vendor-source',sourceKind:'vendor-public-snapshot',repository:null,commit:null,revision:`sha256:${'b'.repeat(64)}`,sourceUrls:['https://vendor.example/driver']};
     assert.equal((await importCompatibility(DB,fixture)).commit,null);
@@ -79,5 +79,5 @@ test('vendor snapshots carry a content revision without fabricating a Git reposi
     await assert.rejects(importCompatibility(DB,{...fixture,commit:'c'.repeat(40)}));
     await assert.rejects(importCompatibility(DB,{...fixture,sourceKind:'git-repository'}));
     assert.equal((await listCompatibility(DB)).stats.devices,2);
-  } finally {DB.close();}
+  } finally { await DB.close(); }
 });

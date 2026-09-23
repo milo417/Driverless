@@ -1,17 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import pg from 'pg';
-import {openPostgres} from '../server/postgres.mjs';
+import {createTestDatabase} from './helpers/test-database.mjs';
 import {importCompatibility,listCompatibility} from '../server/compatibility.mjs';
 
 const fixture=(id,count=1)=>({schemaVersion:1,id,repository:'https://example.test/catalog',commit:'a'.repeat(40),fetchedAt:'2026-09-01T00:00:00.000Z',license:{notice:'fixture'},records:Array.from({length:count},(_,index)=>({id:`record-${index}`,brand:'Example',model:`Mouse ${index}`,protocol:'fixture',identifiers:[{vendorId:1,productId:index}],sourceUrl:'https://example.test/source',upstreamStatus:'not-stated',upstreamVerified:null,mouseLabStatus:'catalog-only'}))});
 
-test('B04-010 PostgreSQL: bounded metadata, global counts, independent source pages and revision fencing',{
-  skip:!process.env.TEST_DATABASE_URL,
-  timeout:45000,
-},async()=>{
-  const schema=`backend_review_${crypto.randomUUID().replaceAll('-','')}`;
-  const DB=await openPostgres(process.env.TEST_DATABASE_URL,{schema,max:2});
+test('B04-010 PostgreSQL: bounded metadata, global counts, independent source pages and revision fencing',{timeout:45000},async()=>{
+  const database=await createTestDatabase();
+  await database.migrate();
+  const DB=await database.open({max:2});
   try {
     await importCompatibility(DB,fixture('a',2));
     await importCompatibility(DB,fixture('b',1));
@@ -42,9 +39,6 @@ test('B04-010 PostgreSQL: bounded metadata, global counts, independent source pa
     assert.equal(latest.hardwareControlAvailable,false);
   } finally {
     await DB.close();
-    const client=new pg.Client({connectionString:process.env.TEST_DATABASE_URL});
-    await client.connect();
-    try {await client.query(`DROP SCHEMA "${schema}" CASCADE`);}
-    finally {await client.end();}
+    await database.drop();
   }
 });
