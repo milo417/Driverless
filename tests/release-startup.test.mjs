@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { fork, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { createTestDatabase } from './helpers/test-database.mjs';
+import { checkRelease } from '../server/release-check.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const token = 'test-only-driverless-release-token-000000000000';
@@ -85,4 +87,55 @@ test('a database prepared by the deploy steps serves the catalogs and keeps supp
     await api?.stop();
     await database.drop();
   }
+});
+
+// Stands in for the SSR service: it requires the shared secret like the real one.
+async function startWebsite(page) {
+  const server = createServer((req, res) => {
+    if (req.headers['x-mouselab-origin-token'] !== originSecret) { res.writeHead(401).end(); return; }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(page);
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  return { origin: `http://127.0.0.1:${server.address().port}`, close: () => new Promise(done => { server.closeAllConnections(); server.close(done); }) };
+}
+
+test('the release check passes only when website, API and the rendered catalog all answer', { timeout: 30000 }, async () => {
+  const database = await createTestDatabase();
+  await database.migrate();
+  const healthy = await startWebsite('<title>Driverless</title><details class="compatibility-brand-group"></details>');
+  const noCatalog = await startWebsite('<title>Driverless</title><p>Catalog unavailable</p>');
+  let api;
+  const quick = { attempts: 2, delayMs: 20 };
+  try {
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, API_ONLY: '1', WEBSITE_ORIGIN: healthy.origin });
+    const lines = [];
+    assert.equal(await checkRelease({ secret: originSecret, apiOrigin: api.base, websiteOrigin: healthy.origin, ...quick, log: line => lines.push(line) }), true);
+    assert.deepEqual(lines, ['[release-check] ok: website renders', '[release-check] ok: API is healthy', '[release-check] ok: support catalog is served through the API ingress']);
+
+    const wrongSecret = [];
+    const guess = 'wrong-secret-that-must-not-be-logged-000000000';
+    assert.equal(await checkRelease({ secret: guess, apiOrigin: api.base, websiteOrigin: healthy.origin, ...quick, log: line => wrongSecret.push(line) }), false);
+    assert.deepEqual(wrongSecret, ['[release-check] FAILED: website renders (2 attempts)']);
+    assert.ok(!wrongSecret.join('\n').includes(guess));
+    await api.stop();
+
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, API_ONLY: '1', WEBSITE_ORIGIN: noCatalog.origin });
+    const missingCatalog = [];
+    assert.equal(await checkRelease({ secret: originSecret, apiOrigin: api.base, websiteOrigin: noCatalog.origin, ...quick, log: line => missingCatalog.push(line) }), false);
+    assert.equal(missingCatalog.at(-1), '[release-check] FAILED: support catalog is served through the API ingress (2 attempts)');
+  } finally {
+    await api?.stop();
+    await Promise.all([healthy.close(), noCatalog.close()]);
+    await database.drop();
+  }
+});
+
+test('both services run from the one release directory the deploy switches', async () => {
+  const api = await readFile(join(root, 'deployment/mouselab-api.service'), 'utf8');
+  const website = await readFile(join(root, 'deployment/mouselab-website.service'), 'utf8');
+  for (const unit of [api, website]) assert.match(unit, /^WorkingDirectory=\/opt\/mouselab\/current$/m);
+  assert.match(api, /^ExecStart=\/usr\/bin\/node server\/vps\.mjs$/m);
+  assert.match(api, /^Environment=WEBSITE_ORIGIN=http:\/\/127\.0\.0\.1:3001$/m);
+  assert.match(website, /^ExecStart=\/usr\/bin\/node server\/website\.mjs$/m);
 });

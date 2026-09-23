@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {closeSync, openSync} from 'node:fs';
-import {cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, rm, symlink, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {dirname, join} from 'node:path';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import test from 'node:test';
 import {assertCoverageOutput} from '../scripts/driver-coverage.mjs';
-import {checkedProcess} from '../scripts/build-api-release.mjs';
+import {API_RUNTIME_FILES, checkedProcess, copyApiRuntime} from '../scripts/build-website-release.mjs';
 import {discoverTestFiles, FILE_TIMEOUT_MS, runBounded, runTests, selectShard, TEST_CONCURRENCY} from '../scripts/verify.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -149,30 +149,21 @@ test('delivery: CI retains the required aggregate gate and no shard skips checks
   for (const command of ['research-run.mjs', 'driver-coverage.mjs', 'vite.vps.config.ts', 'build-website-release.mjs', '--dry-run']) assert.ok(verify.includes(command));
 });
 
-test('delivery: Docker runtime includes the API relative-import closure, with omission as negative control', {timeout: 10_000}, async t => {
+test('delivery: the release includes the API relative-import closure, with omission as negative control', {timeout: 10_000}, async t => {
   const directory = await temporary(t);
-  const docker = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
-  const runtime = docker.split(' AS runtime\n')[1];
-  assert.ok(runtime);
-  const imports = [...runtime.matchAll(/^COPY --from=build \/app\/(\S+) \.\/(\S+)$/gm)];
-  const selected = imports.filter(([, source]) => ['server', 'shared', 'drizzle', 'package.json', 'lib/protocol-capture.mjs'].includes(source));
-  for (const [, source, target] of selected.filter(([, source]) => source !== 'lib/protocol-capture.mjs')) {
-    await cp(join(root, source), join(directory, target), {recursive: true});
-  }
+  await copyApiRuntime(directory);
   // External dependency versions are the existing locked install. Relative
   // imports still resolve only inside this temporary runtime, not the repo.
   await symlink(join(root, 'node_modules'), join(directory, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   const args = ['--input-type=module', '-e', "await import('./server/api.mjs'); await import('./server/postgres.mjs');"];
+  const complete = spawnSync(process.execPath, args, {cwd: directory, env: isolatedEnv, encoding: 'utf8', timeout: 3000});
+  assert.equal(complete.status, 0, complete.stderr);
+  assert.ok(API_RUNTIME_FILES.includes('lib/protocol-capture.mjs'), 'The release must copy the API relative dependency');
+  await rm(join(directory, 'lib/protocol-capture.mjs'));
   const omitted = spawnSync(process.execPath, args, {cwd: directory, env: isolatedEnv, encoding: 'utf8', timeout: 3000});
   assert.notEqual(omitted.status, 0);
   assert.match(omitted.stderr, /ERR_MODULE_NOT_FOUND/);
   assert.match(omitted.stderr, /lib\/protocol-capture\.mjs/);
-  const captureCopy = selected.find(([, source]) => source === 'lib/protocol-capture.mjs');
-  assert.ok(captureCopy, 'Docker runtime must copy the same relative dependency as the API archive');
-  await mkdir(dirname(join(directory, captureCopy[2])), {recursive: true});
-  await cp(join(root, captureCopy[1]), join(directory, captureCopy[2]));
-  const complete = spawnSync(process.execPath, args, {cwd: directory, env: isolatedEnv, encoding: 'utf8', timeout: 3000});
-  assert.equal(complete.status, 0, complete.stderr);
 });
 
 test('delivery: early smoke failure clears the readiness timer instead of waiting 15 seconds', {timeout: 6000}, async t => {

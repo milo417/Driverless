@@ -9,6 +9,8 @@ User=mouselab
 Group=mouselab
 WorkingDirectory=/opt/mouselab/current
 EnvironmentFile=/etc/mouselab/api.env
+# Page requests that reach the API ingress go to the SSR service from the same release.
+Environment=WEBSITE_ORIGIN=http://127.0.0.1:3001
 ExecStart=/usr/bin/node server/vps.mjs
 Restart=on-failure
 RestartSec=5

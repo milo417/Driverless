@@ -1,91 +1,148 @@
-import {readFile} from 'node:fs/promises';
-import {spawnSync} from 'node:child_process';
-import {resolve} from 'node:path';
+// Deploys the release from `npm run build:website` to the VPS: the API and the
+// website come from one archive built from one commit, and switch together.
+//   node scripts/deploy-website.mjs      (MOUSELAB_SSH_HOST defaults to CX23)
+// On the server, in order: unpack, migrate the database (logged; a failure stops
+// the deploy before anything is switched), import the public catalogs, install
+// the units from the release, switch /opt/mouselab/current, restart both
+// services, run the release check, and roll back the switch if the check fails.
+import { spawnSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { sourceRevision } from './build-website-release.mjs';
 
-const {file,release}=JSON.parse(await readFile('outputs/latest-website-release.json','utf8'));
-if (!/^website-[0-9TZ]+$/.test(release)) throw new Error('Invalid website release name');
-if (resolve(file)!==resolve('outputs',`${release}.tgz`)) throw new Error('Website archive must be in outputs');
-const host=process.env.MOUSELAB_SSH_HOST||'CX23';
-function run(command,args,input) {
-  const result=spawnSync(command,args,{stdio:input?['pipe','inherit','inherit']:'inherit',...(input?{input}: {})});
-  if(result.status!==0) throw new Error(`${command} failed (${result.status})`);
+const projectRoot = resolve(import.meta.dirname, '..');
+const RELEASE_NAME = /^release-\d{8}T\d{9}Z$/;
+const COMMIT = /^[0-9a-f]{40}$/;
+
+export const PRODUCTION_PATHS = {
+  root: '/opt/mouselab',
+  systemd: '/etc/systemd/system',
+  config: '/etc/mouselab',
+  logs: '/var/log/mouselab',
+  archives: '/tmp',
+};
+
+const shortCommit = commit => commit?.slice(0, 12) ?? 'unknown';
+
+/** Refuses anything but a clean build of the commit that is checked out now. */
+export function assertDeployable(manifest, current, root = projectRoot) {
+  if (!RELEASE_NAME.test(manifest.release)) throw new Error(`Invalid release name: ${manifest.release}`);
+  if (resolve(manifest.file) !== resolve(root, 'outputs', `${manifest.release}.tgz`)) throw new Error('The release archive must be in outputs/.');
+  if (manifest.dirty || !COMMIT.test(manifest.commit ?? '')) {
+    throw new Error(`${manifest.release} was built from uncommitted changes. Commit them, rebuild and deploy again.`);
+  }
+  if (manifest.commit !== current.commit) {
+    throw new Error(`${manifest.release} was built from ${shortCommit(manifest.commit)} but HEAD is ${shortCommit(current.commit)}. Rebuild before deploying.`);
+  }
 }
-// Only the website runtime archive and two small ingress modules cross SSH.
-run('scp',['-o','BatchMode=yes','-q',file,`${host}:/tmp/${release}.tgz`]);
-for (const name of ['vps.mjs','website-proxy.mjs']) run('scp',['-o','BatchMode=yes','-q',`server/${name}`,`${host}:/tmp/${release}-${name}`]);
-run('scp',['-o','BatchMode=yes','-q','deployment/mouselab-website.service',`${host}:/tmp/${release}.service`]);
-run('ssh',['-o','BatchMode=yes',host,'bash -s'],String.raw`set -eu
+
+/** The bash script the VPS runs as root. Every path comes from `paths`. */
+export function remoteDeployScript({ release, commit }, paths = PRODUCTION_PATHS) {
+  if (!RELEASE_NAME.test(release) || !COMMIT.test(commit)) throw new Error('Invalid release manifest.');
+  return String.raw`set -euo pipefail
 release='${release}'
-previous_api=$(readlink /opt/mouselab/current)
-previous_web=$(readlink /opt/mouselab/website-current || true)
-backup=/tmp/$release-rollback
-install -d -m 700 "$backup"
-if [ -f /etc/systemd/system/mouselab-api.service.d/website.conf ]; then cp /etc/systemd/system/mouselab-api.service.d/website.conf "$backup/website.conf"; fi
-if [ -f /etc/systemd/system/mouselab-website.service ]; then cp /etc/systemd/system/mouselab-website.service "$backup/website.service"; fi
-if [ -f /etc/mouselab/website.env ]; then cp /etc/mouselab/website.env "$backup/website.env"; fi
+commit='${commit}'
+root='${paths.root}'
+systemd='${paths.systemd}'
+config='${paths.config}'
+logs='${paths.logs}'
+archive='${paths.archives}/${release}.tgz'
+target="$root/releases/$release"
+# Files this deploy replaces; a rollback restores them (or removes new ones).
+# None of these paths contains a space.
+replaced_files="$systemd/mouselab-api.service $systemd/mouselab-website.service $systemd/mouselab-api.service.d/website.conf $config/website.env"
+
+install -d -m 750 "$logs"
+log() { printf '[deploy %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$logs/deploys.log"; }
+as_service_user() { runuser -u mouselab --preserve-environment -- "$@"; }
+
+log "release $release, commit $commit"
+install -d "$target"
+tar --no-same-owner -xzf "$archive" -C "$target"
+chown -R root:mouselab "$target"
+chmod -R o-rwx "$target"
+cd "$target"
+set -a
+. "$config/api.env"
+set +a
+
+# Database first. The running release keeps serving; a failed migration rolls
+# back its own transaction and stops the deploy with nothing switched.
+log "migrating the database"
+if ! as_service_user node server/migrate.mjs 2>&1 | tee -a "$logs/migrations.log"; then
+  log "FAILED: database migration. The previous release is still running; nothing was switched."
+  exit 1
+fi
+for catalog in openmouse-catalog.json vendor-catalog.json; do
+  log "importing data/upstream/$catalog"
+  if ! as_service_user node server/import-compatibility.mjs "data/upstream/$catalog" 2>&1 | tee -a "$logs/migrations.log"; then
+    log "FAILED: catalog import. The previous release is still running; nothing was switched."
+    exit 1
+  fi
+done
+
+previous=$(readlink "$root/current" || true)
+saved=$(mktemp -d "${paths.archives}/$release-rollback.XXXXXX")
+for file in $replaced_files; do
+  if [ -f "$file" ]; then mkdir -p "$saved$(dirname "$file")"; cp -p "$file" "$saved$file"; fi
+done
 rollback() {
   set +e
-  ln -sfn "$previous_api" /opt/mouselab/current
-  if [ -n "$previous_web" ]; then ln -sfn "$previous_web" /opt/mouselab/website-current; else rm -f /opt/mouselab/website-current; fi
-  if [ -f "$backup/website.conf" ]; then cp "$backup/website.conf" /etc/systemd/system/mouselab-api.service.d/website.conf; else rm -f /etc/systemd/system/mouselab-api.service.d/website.conf; fi
-  if [ -f "$backup/website.env" ]; then cp "$backup/website.env" /etc/mouselab/website.env; else rm -f /etc/mouselab/website.env; fi
-  if [ -f "$backup/website.service" ]; then cp "$backup/website.service" /etc/systemd/system/mouselab-website.service; fi
+  log "FAILED: $1. Restoring the previous release: $previous"
+  if [ -n "$previous" ]; then ln -sfn "$previous" "$root/current"; else rm -f "$root/current"; fi
+  for file in $replaced_files; do
+    if [ -f "$saved$file" ]; then mkdir -p "$(dirname "$file")"; cp -p "$saved$file" "$file"; else rm -f "$file"; fi
+  done
   systemctl daemon-reload
-  systemctl restart mouselab-api
-  if [ -n "$previous_web" ]; then systemctl restart mouselab-website; else systemctl disable --now mouselab-website; rm -f /etc/systemd/system/mouselab-website.service; systemctl daemon-reload; fi
+  systemctl restart mouselab-api mouselab-website
 }
-trap 'rollback; exit 1' ERR
-install -d /opt/mouselab/website-releases/$release
-tar --no-same-owner -xzf /tmp/$release.tgz -C /opt/mouselab/website-releases/$release
-chown -R root:mouselab /opt/mouselab/website-releases/$release
-chmod -R o-rwx /opt/mouselab/website-releases/$release
-set -a
-. /etc/mouselab/api.env
-set +a
-node --input-type=module <<'NODE'
+# Any failure from here on, including the release check, restores the previous release.
+trap 'rollback "$BASH_COMMAND"; exit 1' ERR
+
+# The website gets only what it needs, never database or admin credentials.
+WEBSITE_ENV_FILE="$config/website.env" node --input-type=module <<'NODE'
 import {writeFileSync,chmodSync} from 'node:fs';
 const values={PUBLIC_ORIGIN:process.env.PUBLIC_ORIGIN,ORIGIN_SHARED_SECRET:process.env.ORIGIN_SHARED_SECRET,BACKEND_ORIGIN:'http://127.0.0.1:3000',HOST:'127.0.0.1',PORT:'3001'};
 if(!values.ORIGIN_SHARED_SECRET||values.ORIGIN_SHARED_SECRET.length<32) throw new Error('Origin credential is missing');
-writeFileSync('/etc/mouselab/website.env',Object.entries(values).map(([key,value])=>key+'='+JSON.stringify(value)).join('\n')+'\n',{mode:0o640});
-chmodSync('/etc/mouselab/website.env',0o640);
+writeFileSync(process.env.WEBSITE_ENV_FILE,Object.entries(values).map(([key,value])=>key+'='+JSON.stringify(value)).join('\n')+'\n',{mode:0o640});
+chmodSync(process.env.WEBSITE_ENV_FILE,0o640);
 NODE
-chown root:mouselab /etc/mouselab/website.env
-install -m 644 /tmp/$release.service /etc/systemd/system/mouselab-website.service
-ln -sfn /opt/mouselab/website-releases/$release /opt/mouselab/website-current
+chown root:mouselab "$config/website.env"
+install -m 644 deployment/mouselab-api.service "$systemd/mouselab-api.service"
+install -m 644 deployment/mouselab-website.service "$systemd/mouselab-website.service"
+# WEBSITE_ORIGIN now lives in the API unit itself.
+rm -f "$systemd/mouselab-api.service.d/website.conf"
+
+log "switching $root/current to $release"
+ln -sfn "$target" "$root/current"
 systemctl daemon-reload
-systemctl enable --now mouselab-website
-systemctl restart mouselab-website
-node --input-type=module <<'NODE'
-for(let attempt=0;attempt<20;attempt++) {
-  try {const r=await fetch('http://127.0.0.1:3001/',{headers:{'x-mouselab-origin-token':process.env.ORIGIN_SHARED_SECRET}});if(r.ok&&(await r.text()).includes('Driverless')){console.log('VPS website renders HTML');process.exit(0);}} catch {}
-  await new Promise(resolve=>setTimeout(resolve,500));
-}
-throw new Error('Website startup failed');
-NODE
-# Preserve the installed API dependencies and data. Only add the page ingress;
-# no database migration, catalog import or credential changes are performed.
-gateway=/opt/mouselab/releases/gateway-$release
-cp -a "$previous_api" "$gateway"
-install -o root -g mouselab -m 640 /tmp/$release-vps.mjs "$gateway/server/vps.mjs"
-install -o root -g mouselab -m 640 /tmp/$release-website-proxy.mjs "$gateway/server/website-proxy.mjs"
-install -d /etc/systemd/system/mouselab-api.service.d
-printf '%s\n' '[Service]' 'Environment=WEBSITE_ORIGIN=http://127.0.0.1:3001' > /etc/systemd/system/mouselab-api.service.d/website.conf
-ln -sfn "$gateway" /opt/mouselab/current
-systemctl daemon-reload
-systemctl restart mouselab-api
-node --input-type=module <<'NODE'
-for(let attempt=0;attempt<20;attempt++) {
-  try {
-    const headers={'x-mouselab-origin-token':process.env.ORIGIN_SHARED_SECRET};
-    const health=await fetch('http://127.0.0.1:3000/api/v1/health',{headers});
-    const page=await fetch('http://127.0.0.1:3000/support',{headers});
-    if(health.ok&&page.ok&&(await page.text()).includes('compatibility-record')){console.log('API and server-rendered catalog healthy');process.exit(0);}
-  } catch {}
-  await new Promise(resolve=>setTimeout(resolve,500));
-}
-throw new Error('Private website ingress failed');
-NODE
+systemctl enable mouselab-api mouselab-website
+systemctl restart mouselab-api mouselab-website
+node server/release-check.mjs
 trap - ERR
+rm -f "$archive"
+log "release $release is live"
 printf '%s\n' "$release"
-`);
-console.log('VPS website ready. Publish the gateway with the matching client assets.');
+`;
+}
+
+function run(command, args, input) {
+  const result = spawnSync(command, args, { stdio: input ? ['pipe', 'inherit', 'inherit'] : 'inherit', ...(input ? { input } : {}) });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`${command} failed (${result.signal ?? `exit ${result.status}`})`);
+}
+
+async function main() {
+  const manifest = JSON.parse(await readFile(resolve(projectRoot, 'outputs/latest-release.json'), 'utf8'));
+  assertDeployable(manifest, sourceRevision());
+  const host = process.env.MOUSELAB_SSH_HOST || 'CX23';
+  console.log(`Deploying ${manifest.release} (commit ${manifest.commit}) to ${host}`);
+  run('scp', ['-o', 'BatchMode=yes', '-q', manifest.file, `${host}:${PRODUCTION_PATHS.archives}/${manifest.release}.tgz`]);
+  run('ssh', ['-o', 'BatchMode=yes', host, 'bash -s'], remoteDeployScript(manifest));
+  console.log('VPS release is live. Publish the gateway with the matching client assets next.');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+}
