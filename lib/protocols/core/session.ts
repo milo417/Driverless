@@ -78,6 +78,12 @@ export interface SessionConfig {
   text?: Partial<SessionText>;
   /** Attach one inputreport listener: at construction, or when open() starts (SteelSeries, Aerox). */
   input?: 'construct' | 'open';
+  /**
+   * Pulsar cMouse and HID++: call device.open() first and arm the open
+   * deadline after it, as their own race did. Everyone else opens inside the
+   * deadline, in a microtask after a check.
+   */
+  openBeforeDeadline?: true;
   /** An input report with no request waiting: ignore it (default), or end the session (SteelSeries, Aerox). */
   unsolicitedInput?: 'ignore' | 'end';
   /** HID++ reads without a separate read confirmation. */
@@ -207,17 +213,24 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 
   // ----- lifecycle -----
 
-  /** Claims the device and opens it within the timeout. Razer and Incott pass their own open. */
+  /** Claims the device and opens it within the timeout. Razer passes its own open, to map access errors. */
   protected async open(openDevice?: () => Promise<void>): Promise<void> {
     if (OWNERS.has(this.device)) throw this.fail('busy-elsewhere', this.text.busyOpening);
     if (this.device.opened) throw this.fail('busy-elsewhere', this.text.busy);
     OWNERS.set(this.device, this.token);
     this.ownsDevice = true;
     if (this.config.input === 'open') this.device.addEventListener?.('inputreport', this.onInput);
-    await this.io(() => {
+    const startOpen = () => {
       this.opening = openDevice ? openDevice() : this.device.open();
       return this.opening;
-    }, { timeoutText: this.text.openTimeout });
+    };
+    const bounds = { timeoutText: this.text.openTimeout };
+    if (this.config.openBeforeDeadline) {
+      const opening = startOpen();
+      await this.io(() => opening, bounds);
+    } else {
+      await this.io(startOpen, bounds);
+    }
   }
 
   /** Ends the session once: later calls do nothing. The device is closed in the background. */

@@ -370,6 +370,36 @@ test('open uses the family open when given one, and times out with the open text
   await assert.rejects(new Probe(slow, {}, { text: { openTimeout: 'Probe open timed out.' } }).connect(), { code: 'timeout', message: 'Probe open timed out.' });
 });
 
+test('openBeforeDeadline calls device.open() before arming the open deadline (Pulsar cMouse, HID++)', async () => {
+  const real = globalThis.setTimeout;
+  for (const [config, expected] of [[{}, ['timer 30', 'open']], [{ openBeforeDeadline: true }, ['open', 'timer 30']]]) {
+    const device = new Device();
+    const order = [];
+    const open = device.open.bind(device);
+    device.open = () => { order.push('open'); return open(); };
+    globalThis.setTimeout = (callback, ms, ...args) => { order.push(`timer ${ms}`); return real(callback, ms, ...args); };
+    try {
+      await new Probe(device, {}, config).connect();
+    } finally {
+      globalThis.setTimeout = real;
+    }
+    assert.deepEqual(order, expected);
+  }
+
+  const late = new Device();
+  let release;
+  late.openGate = new Promise(resolve => { release = resolve; });
+  const session = new Probe(late, {}, { timeoutMs: 1000, openBeforeDeadline: true });
+  const connecting = session.connect();
+  await tick();
+  session.cancel();
+  await assert.rejects(connecting, { code: 'cancelled' });
+  release();
+  await tick();
+  assert.equal(late.opened, false);
+  assert.equal(late.count('close'), 1);
+});
+
 test('an open that finishes after cancel is closed exactly once and releases the device', async () => {
   const device = new Device();
   let release;
