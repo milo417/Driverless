@@ -163,4 +163,4 @@ npm run verify
 | `deployment/`, `scripts/deploy-vps.mjs`, `scripts/deploy-website.mjs` | VPS API 与网站服务发布入口 |
 | `.github/workflows/` | CI 与手动前端部署 |
 
-旧 Sites/D1、`worker/index.ts` 和默认 Vite 配置目前保留为历史预览/构建测试入口，不参与当前生产数据链路。旧 Docker Compose + SQLite 方案见 [历史替代部署](docs/legacy-vps-sqlite.md)。
+旧 Sites/D1 预览、SQLite 存储和 Docker Compose + Caddy 方案已删除，见 [部署说明](DEPLOY.md) 与 Git 历史。
