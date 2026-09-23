@@ -68,6 +68,8 @@ h1,h2,h3 {font-weight:600;letter-spacing:normal}
 .device-text-action:hover {color:#252a27}
 .device-text-action:disabled {opacity:.45}
 .device-demo {display:flex;margin-top:12px}
+.device-welcome__chooser {display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;max-width:360px;margin-top:14px;color:var(--muted-foreground);font-size:13px;line-height:1.7}
+.device-welcome__chooser>.device-text-action {min-height:28px;color:var(--foreground);text-decoration:underline;text-underline-offset:3px}
 .device-welcome__help {grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);color:#6d756c;font-size:13px}
 .device-welcome__help button {display:inline-flex;align-items:center;gap:6px;min-height:32px}
 .device-session {min-width:0}

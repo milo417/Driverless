@@ -183,7 +183,14 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
     return <SettingGroupControl key={group.id} state={actual!} group={group} settingDraftCache={settingDraftCache} sessionId={dpiSessionId} enabled={enabled && !blockedByDraft} onApply={onApplyCommand} disabledReason={blockedByDraft ? l('DPI 修改尚未保存，请先应用或取消修改。', 'Apply or discard the unsaved DPI changes first.') : undefined}/>;
   })}</div>;
 
-  if (!actual) return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-navigation={navigation} data-empty="true"><p className="hc-controls-empty">{connected ? l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.') : l('连接鼠标以查看设置。', 'Connect a mouse to view settings.')}</p><MacroDraftDownloads cache={drafts}/>{deviceTools && <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>}</div>;
+  // Without a live session the parent's status line says why nothing is shown
+  // (unplugged, closed or a failed read); a device is still selected, so never
+  // ask the user to connect one here.
+  if (!actual) return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-navigation={navigation} data-empty="true">
+    {connected && <p className="hc-controls-empty">{l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.')}</p>}
+    <MacroDraftDownloads cache={drafts}/>
+    {deviceTools && <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>}
+  </div>;
 
   return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-navigation={navigation} data-readback-stale={readbackStale || undefined} aria-label={readbackStale ? l('上次读取的设置', 'Last read settings') : undefined}>
     <div className="mc-tabs" role="tablist" aria-orientation={navigation === 'sidebar' ? 'vertical' : 'horizontal'} aria-label={l('设置分类', 'Settings categories')}>{tabs.map((item, index) => <button key={item.id} ref={element => { tabButtons.current[item.id] = element; }} type="button" id={`${prefix}-tab-${item.id}`} role="tab" aria-controls={`${prefix}-panel-${item.id}`} aria-selected={selected === item.id} tabIndex={selected === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => {

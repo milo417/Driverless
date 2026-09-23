@@ -98,27 +98,6 @@ test('a write the device does not keep is reported and not shown as current', { 
   assert.deepEqual(page.exceptions(), []);
 });
 
-test('an unknown USB device shows the unsupported result and gets no traffic', { timeout: 15000 }, async t => {
-  // pid.codes test IDs, which no adapter claims.
-  const deviceScript = virtualScyroxScript({ vendorId: 0x1209, productId: 0x0001 }, { productName: 'Unknown virtual mouse' });
-  const page = await openMousePage(t, { ...setup, deviceScript });
-  await page.recordStatus();
-  await page.click(button('Connect mouse'));
-  await page.waitFor(`${status} === 'Interface not adapted'`, 'the unsupported result');
-
-  // What the user sees. "USB selected" may flash first; nothing is ever read.
-  assert.equal(await page.evaluate(`document.querySelector('.device-session-header h2').textContent`), 'Unknown virtual mouse');
-  assert.equal((await page.statusHistory()).at(-1), 'Interface not adapted');
-  assert.ok(!(await page.statusHistory()).includes('Reading settings'));
-  assert.equal(await page.evaluate(`document.querySelector('.hs-unsupported h4').textContent`), 'No settings adapter is available for this interface');
-  assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'no settings controls');
-  assert.equal(await page.evaluate(`${button('Connect another device')}.disabled`), false);
-
-  // What the device received: nothing. It was never opened.
-  assert.deepEqual(await page.evaluate(`${device}.trace`), []);
-  assert.deepEqual(page.exceptions(), []);
-});
-
 test('unplugging the mouse during a session shows it as disconnected', { timeout: 15000 }, async t => {
   const page = await connectScyrox(t, setup);
   const traceBeforeUnplug = await page.evaluate(`${device}.trace.length`);
@@ -128,10 +107,11 @@ test('unplugging the mouse during a session shows it as disconnected', { timeout
 
   // What the user sees.
   assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Disconnected']);
-  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar').textContent`), 'The USB device disconnected. Settings operations stopped.');
+  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar [role=status]').textContent`), 'The USB device disconnected. Settings operations stopped.');
+  assert.equal(await page.evaluate(`!!document.querySelector('.hs-statusbar [role=alert]')`), false, 'no write was interrupted, so no warning');
   assert.match(await page.evaluate(`document.querySelector('.device-notice').textContent`), /^Device disconnected\. Reconnect to continue adjusting settings\./);
   assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'the settings are no longer shown');
-  assert.equal(await page.evaluate(`${button('Connect another device')}.disabled`), false);
+  assert.equal(await page.evaluate(`${button('Reconnect')}.disabled`), false);
 
   // What the device received: reads only, and nothing after the unplug but
   // the close the unplug itself caused.
@@ -140,7 +120,7 @@ test('unplugging the mouse during a session shows it as disconnected', { timeout
   assert.deepEqual(page.exceptions(), []);
 });
 
-test('unplugging the mouse while a write is in flight shows it as disconnected', { timeout: 15000 }, async t => {
+test('unplugging the mouse while a write is in flight says the write may have reached it', { timeout: 15000 }, async t => {
   const page = await connectScyrox(t, setup);
   // The device stores the next SET frame and disconnects before it answers,
   // as pulling the cable in the middle of a write does.
@@ -157,24 +137,30 @@ test('unplugging the mouse while a write is in flight shows it as disconnected',
   const set = trace.findIndex(row => row.kind === 'send' && row.bytes[0] === 7);
   assert.deepEqual(trace.slice(set).map(row => row.kind), ['send', 'fault', 'close']);
 
-  // What the user sees: the write phase, then the same disconnected state as
-  // an unplug between writes.
+  // What the user sees: the write phase, the disconnected state, and a warning
+  // that the write may have reached the mouse, with what to do about it. The
+  // session is not remounted by the unplug, so this notice survives it.
   assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Disconnected']);
-  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar').textContent`), 'The USB device disconnected. Settings operations stopped.');
+  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar [role=alert]').textContent`),
+    'The mouse disconnected while a change was being written. The change may have reached the mouse. Reconnect it and read the settings again to check.');
   assert.match(await page.evaluate(`document.querySelector('.device-notice').textContent`), /^Device disconnected\. Reconnect to continue adjusting settings\./);
-  assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'the settings are no longer shown');
-  assert.equal(await page.evaluate(`${button('Connect another device')}.disabled`), false);
-
-  // What the page says about the write today: nothing. The 1200 edit is only
-  // kept as a draft under "Other settings", which reads as not saved although
-  // the mouse kept it. HardwareSession does set "The settings operation did
-  // not finish. The device may have changed..." when a disconnect interrupts
-  // a write, but components/device-panel.tsx keys HardwareSession on
-  // `disconnected`, so the disconnect remounts it and the notice is lost.
-  // That gap is tracked separately; when it is fixed, expect the notice here.
+  assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'the last read settings are no longer shown as the device’s');
+  assert.equal(await page.evaluate(`${button('Reconnect')}.disabled`), false);
+  // The 1200 edit is kept as a draft for the next connection.
   assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.hc-dpi-retained > summary, .hc-dpi-retained > div > span')].map(el => el.textContent)`),
     ['DPI drafts from other connections, profiles or hidden stages (1)', 'DPI 2: 1200']);
-  assert.doesNotMatch(await page.evaluate('document.body.innerText'), /may have changed|did not finish|may have taken effect/);
+  assert.deepEqual(page.exceptions(), []);
+});
+
+test('the warning about an interrupted write is shown in Chinese too', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t, { ...setup, locale: 'zh' });
+  await page.evaluate(`window.DriverlessVirtualHid.inject({ kind: 'disconnect-after-write', opcode: 7 })`);
+  await page.fill(input('档位 2 DPI', section('DPI')), '1200');
+  await page.click(button('保存', section('DPI')));
+  await page.waitFor(`${status} === '已断开'`, 'the disconnected state');
+  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar [role=alert]').textContent`),
+    '写入设置时鼠标断开了，这次修改可能已经写入鼠标。请重新连接，再读取设置确认当前值。');
+  assert.equal(await page.evaluate(`${button('重新连接')}.disabled`), false);
   assert.deepEqual(page.exceptions(), []);
 });
 

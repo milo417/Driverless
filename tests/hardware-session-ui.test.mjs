@@ -103,7 +103,8 @@ test('unknown and descriptor-mismatched interfaces explain the failure without f
     assert.match(main, /role="status"/);
     assert.match(main, /当前接口没有可用的设置适配器/);
     assert.match(main, /USB 设备已选择，但 Driverless 无法读取此接口的设置/);
-    assert.ok(main.indexOf('当前接口没有可用的设置适配器') < main.indexOf('data-hardware-controls="true"'));
+    // No settings area at all, so nothing asks to connect a mouse that is connected.
+    assert.doesNotMatch(html, /data-hardware-controls|连接鼠标以查看设置/);
     assert.doesNotMatch(main, /实验性|连接并读取设置|待实机验证/);
     assert.match(html, /查询本身不会创建上报/);
     assert.match(html, /disabled=""[^>]*>[\s\S]*?查询候选型号/);
@@ -350,7 +351,7 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.match(source, /session.current\?\.cancel\(\)/);
   assert.match(source, /token !== generation.current/);
   assert.match(source, /const result = await api<SupportMatch>\('\/support\/match'/);
-  assert.match(source, /设置操作未完成，请重新连接并读取设备确认当前值/);
+  assert.match(source, /写入设置时鼠标断开了，这次修改可能已经写入鼠标。请重新连接，再读取设置确认当前值。/);
   assert.match(source, /onStatusChange\(adapter \? 'usb-selected' : 'unsupported'\)/);
   assert.match(source, /onStatusChange\(kind === 'write' \? 'applying' : 'reading'\)/);
   assert.match(source, /onStatusChange\('ready'\)/);
@@ -361,7 +362,8 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   const parent = await readFile(new URL('../components/device-panel.tsx', import.meta.url), 'utf8');
   assert.match(parent, /\+\+sessionEpochRef\.current/);
   assert.match(parent, /demo \? <MouseControls/);
-  assert.match(parent, /device && active \? <HardwareSession/);
+  assert.match(parent, /const readsSettings = !catalogSelectionUnresolved && !identificationOnly && !!device && active;/);
+  assert.match(parent, /readsSettings \? <HardwareSession key=\{`hardware-\$\{submissionId\}-\$\{sessionEpoch\}-\$\{selected\}`\}/);
   const research = await readFile(new URL('../components/panel/device-research.tsx', import.meta.url), 'utf8');
   assert.match(parent, /<DeviceResearch/);
   assert.ok(research.indexOf('<div className="device-technical__body">') < research.indexOf('id="hid-interface"'));

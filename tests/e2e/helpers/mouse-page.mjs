@@ -81,9 +81,40 @@ export function startAppAndBrowser() {
 // model as window.DriverlessVirtualHid.
 const seed = JSON.parse(await readFile(join(root, 'research/artifacts/scyrox-virtual-seed-20260909.json'), 'utf8'));
 const deviceSource = await readFile(join(root, 'scripts/research/virtual-hid/scyrox-buttons-device.mjs'), 'utf8');
-export function virtualScyroxScript(seedChanges = {}, { productName } = {}) {
+// `extraInterfaces` adds that many plain mouse-input interfaces of the same
+// device to every chooser result, after the virtual one, as a receiver's
+// keyboard and mouse interfaces come with its configuration interface. They
+// have no configuration channel, and opening one only counts the attempt.
+export function virtualScyroxScript(seedChanges = {}, { productName, extraInterfaces = 0 } = {}) {
   const script = renderScyroxVirtualHook(deviceSource, { ...seed, ...seedChanges });
-  return productName ? `${script}\nwindow.DriverlessVirtualHid.device.productName = ${JSON.stringify(productName)};\n` : script;
+  const name = productName ? `window.DriverlessVirtualHid.device.productName = ${JSON.stringify(productName)};\n` : '';
+  return `${script}\n${name}${chooserRecorder(extraInterfaces)}`;
+}
+
+// Wraps navigator.hid.requestDevice so a test can read every options object
+// the page passed, in order: window.DriverlessVirtualHid.requests.
+function chooserRecorder(extraInterfaces) {
+  return `(() => {
+  const virtual = window.DriverlessVirtualHid;
+  const choose = virtual.hid.requestDevice;
+  virtual.requests = [];
+  virtual.extraInterfaces = Array.from({ length: ${Number(extraInterfaces)} }, (_, index) => ({
+    get vendorId() { return virtual.device.vendorId; },
+    get productId() { return virtual.device.productId; },
+    get productName() { return virtual.device.productName; },
+    collections: [{ usagePage: 1, usage: 2, children: [], inputReports: [{ reportId: index + 1, items: [{ reportSize: 8, reportCount: 4 }] }], outputReports: [], featureReports: [] }],
+    opened: false, opens: 0,
+    async open() { this.opens++; throw new Error('This virtual interface has no configuration channel.'); },
+    async close() {},
+    addEventListener() {}, removeEventListener() {},
+  }));
+  virtual.hid.requestDevice = async options => {
+    virtual.requests.push(JSON.parse(JSON.stringify(options ?? {})));
+    const devices = await choose(options);
+    return devices.length ? [...devices, ...virtual.extraInterfaces] : devices;
+  };
+})();
+`;
 }
 
 // Page expressions. Each one is a string of JavaScript source, not a value:
@@ -119,10 +150,11 @@ export function section(heading) {
 }
 
 // Opens /mouse in a fresh browser context (its own storage and permissions),
-// in English, with `deviceScript` installed before the app starts. The page
-// closes after the test; a failed test leaves a screenshot and the page text
-// in outputs/e2e/.
-export async function openMousePage(t, { browser, app, deviceScript }) {
+// in English unless `locale` is 'zh', with `deviceScript` installed before the
+// app starts, and waits for Connect mouse (disabled instead with
+// `connectDisabled`, as in a browser without WebHID). The page closes after
+// the test; a failed test leaves a screenshot and the page text in outputs/e2e/.
+export async function openMousePage(t, { browser, app, deviceScript, locale = 'en', connectDisabled = false }) {
   const { cdp } = browser;
   const { browserContextId } = await cdp.call('Target.createBrowserContext');
   const { targetId } = await cdp.call('Target.createTarget', { url: 'about:blank', browserContextId });
@@ -134,23 +166,24 @@ export async function openMousePage(t, { browser, app, deviceScript }) {
   });
   await page.send('Runtime.enable');
   await page.send('Page.enable');
-  // English app text, and en-US number formatting ("1,000 Hz") whatever the machine's locale.
-  await page.send('Emulation.setLocaleOverride', { locale: 'en-US' });
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('driverless-language', 'en');` });
+  // The app language, and en-US number formatting ("1,000 Hz") whatever the machine's locale.
+  await page.send('Emulation.setLocaleOverride', { locale: locale === 'zh' ? 'zh-CN' : 'en-US' });
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('driverless-language', ${JSON.stringify(locale)});` });
   if (deviceScript) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: deviceScript });
   await page.send('Page.navigate', { url: `${app.url}/mouse` });
-  await page.waitFor(`${button('Connect mouse')}?.disabled === false`, 'the /mouse page to offer "Connect mouse"');
+  const connectLabel = locale === 'zh' ? '连接鼠标' : 'Connect mouse';
+  await page.waitFor(`${button(connectLabel)}?.disabled === ${connectDisabled}`, `the /mouse page to show "${connectLabel}"`);
   return page;
 }
 
 // Opens /mouse with the virtual Scyrox device, clicks Connect mouse and waits
 // until the page has read the settings. The status badge is recorded from
 // before the click, so statusHistory() has every phase of the connection.
-export async function connectScyrox(t, { browser, app, deviceScript = virtualScyroxScript() }) {
-  const page = await openMousePage(t, { browser, app, deviceScript });
+export async function connectScyrox(t, { browser, app, deviceScript = virtualScyroxScript(), locale = 'en' }) {
+  const page = await openMousePage(t, { browser, app, deviceScript, locale });
   await page.recordStatus();
-  await page.click(button('Connect mouse'));
-  await page.waitFor(`${status} === 'Settings ready'`, 'the settings to be read');
+  await page.click(button(locale === 'zh' ? '连接鼠标' : 'Connect mouse'));
+  await page.waitFor(`${status} === ${JSON.stringify(locale === 'zh' ? '设置读取成功' : 'Settings ready')}`, 'the settings to be read');
   return page;
 }
 

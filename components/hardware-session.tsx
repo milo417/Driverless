@@ -128,13 +128,15 @@ export function ReadOnlyTelemetry({ telemetry, readOnly = true }: {
   </>;
 }
 
-export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, deviceTools }: {
+export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, deviceTools, unsupported }: {
   device: HidDevice;
   snapshot: DeviceSnapshot;
   connected: boolean;
   reportedSupport: SupportMatch | null;
   onStatusChange: (phase: HardwareSessionPhase) => void;
   deviceTools?: ReactNode;
+  /** Shown instead of the default notice when no driver matches this interface. */
+  unsupported?: ReactNode;
 }) {
   const { locale, t } = useI18n();
   const l = useCallback((zh: string, en: string) => locale === 'en' ? en : zh, [locale]);
@@ -216,7 +218,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     setSessionClosed(true);
     const cause = detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
     showError(hardwareSessionErrorMessage(cause, locale), cause);
-    setNotice(interruptedWrite ? l('设置操作未完成，请重新连接并读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Reconnect and read it to check its current values.') : '');
+    setNotice(interruptedWrite ? l('写入设置时鼠标断开了，这次修改可能已经写入鼠标。请重新连接，再读取设置确认当前值。', 'The mouse disconnected while a change was being written. The change may have reached the mouse. Reconnect it and read the settings again to check.') : '');
     onStatusChange('failed');
   }, [l, locale, closingSessions, onStatusChange, showError]);
 
@@ -386,20 +388,24 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     }
   }
 
-  return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
-    {(busy || !connected || sessionClosed || error || notice) && <div className="hs-statusbar" aria-live="polite">
-      <p className={error ? 'hs-error hs-error-visible' : undefined} role={error ? 'alert' : 'status'}>{busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</> : error ? <>{t(error)}{notice && <> {notice}</>}</> : !connected ? l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.') : notice || l('配置连接已停止。', 'Configuration connection stopped.')}</p>
-      {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
-    </div>}
-    {connected && !adapter && <div className="hs-unsupported" role="status"><Info size={18}/><div><h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4><p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p></div></div>}
-    {available && state && !readbackStale && <div className="hs-devicebar">
-      <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter?.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter?.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
-      <button type="button" className="device-text-action" disabled={busy} onClick={() => void run('read', current => current.read())}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
-    </div>}
-    {readbackStale && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
-    <HardwareControls state={state} connected={available} readbackStale={readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} navigation="tabs" macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>
-<details className="hs-technical">
-      <summary>{l('会话、回读与导出', 'Session, readback and export')}</summary>
+  // Unplugged, the status line says what the unplug means for the mouse; the
+  // driver's own error text stays in the technical details.
+  const statusAlert = !busy && (connected ? !!error : !!notice);
+  const statusText = busy
+    ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</>
+    : !connected ? notice || l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.')
+    : error ? <>{t(error)}{notice && <> {notice}</>}</>
+    : notice || l('配置连接已停止。', 'Configuration connection stopped.');
+  const statusBar = <div className="hs-statusbar" aria-live="polite">
+    <p className={statusAlert ? 'hs-error hs-error-visible' : undefined} role={statusAlert ? 'alert' : 'status'}>{statusText}</p>
+    {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
+  </div>;
+  const noAdapterNotice = unsupported ?? <div className="hs-unsupported" role="status"><Info size={18}/><div>
+    <h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4>
+    <p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p>
+  </div></div>;
+  const technical = <details className="hs-technical">
+      <summary>{adapter ? l('会话、回读与导出', 'Session, readback and export') : l('连接帮助与型号查询', 'Connection help and model lookup')}</summary>
       <div className="hs-technical-body">
         {adapter && <>
           <dl className="hs-identity"><div><dt>{l('适配器', 'Adapter')}</dt><dd><code>{adapter.adapterId}</code></dd></div><div><dt>{l('连接方式', 'Connection')}</dt><dd>{(state?.connection ?? adapter.connection) === 'receiver' ? l('接收器', 'Receiver') : (state?.connection ?? adapter.connection) === 'wired' ? l('有线', 'Wired') : l('未知', 'Unknown')}</dd></div><div><dt>{l('读写范围', 'Control scope')}</dt><dd>{(state?.writeMode ?? adapter.writeMode) === 'read-only' ? l('只读', 'Read only') : (state?.writeMode ?? adapter.writeMode) === 'experimental-device' ? l('设备当前配置', 'Current device configuration') : l('当前活动会话', 'Active session')}</dd></div></dl>
@@ -421,9 +427,19 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     </section>
 
       </div>
-    </details>
-{deviceTools}</>}/>
+    </details>;
 
-
+  return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
+    {(busy || !connected || sessionClosed || error || notice) && statusBar}
+    {connected && !adapter && noAdapterNotice}
+    {available && state && !readbackStale && <div className="hs-devicebar">
+      <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter?.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter?.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
+      <button type="button" className="device-text-action" disabled={busy} onClick={() => void run('read', current => current.read())}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
+    </div>}
+    {/* Unplugged, the last read settings are no longer the device's: hide them. */}
+    {connected && readbackStale && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
+    {adapter
+      ? <HardwareControls state={connected ? state : null} connected={available} readbackStale={connected && readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} navigation="tabs" macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>{technical}{deviceTools}</>}/>
+      : <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{technical}{deviceTools}</details>}
   </section>;
 }

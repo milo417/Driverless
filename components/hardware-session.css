@@ -80,6 +80,7 @@
 .hs-stage-table th, .hs-stage-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
 .hs-statusbar {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;margin:0;padding:8px 24px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground)}
 .hs-statusbar>p {display:flex;align-items:center;gap:8px}
+.hs-statusbar>.hs-error-visible {margin:0}
 .hs-technical {border-top:1px solid var(--border);margin-top:32px;font-size:14px}
 .hs-technical>summary {padding:20px 0;color:var(--muted-foreground);cursor:pointer}
 .hs-technical-body {padding:0 0 20px}
@@ -100,7 +101,7 @@
 .hc-config-values dt {color:var(--muted-foreground)}
 .hc-config-values dd {font-variant-numeric:tabular-nums}
 @media (max-width:600px) {
-  .hs-statusbar {align-items:flex-start}
+  .hs-statusbar {align-items:flex-start;padding-inline:0}
   .hc-macro-placeholder {grid-template-columns:1fr}
   .hc-config-values {grid-template-columns:1fr}
   .hc-polling-control>.mc-button {flex:0 0 auto}
