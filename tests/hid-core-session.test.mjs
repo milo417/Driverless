@@ -9,6 +9,7 @@ after(() => vite.close());
 const { HidSession, sessionText } = await vite.ssrLoadModule('/lib/protocols/core/session.ts');
 const { DeviceError, isTransportRejection } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
 const { groupSelectedFeatureInterfaces } = await vite.ssrLoadModule('/lib/protocols/hid-feature-group.ts');
+const registry = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const yes = { confirm: true };
@@ -568,7 +569,7 @@ test('an error after a frame was sent says the device may have changed; an error
   assert.equal(late.session.failure, undefined);
 });
 
-// ----- text -----
+// ----- text and composition root -----
 
 test('default texts come from the label, and the derived slots follow the texts a family passes', () => {
   const text = sessionText('Probe', { timeout: 'Probe timed out.', cancelled: 'Probe stopped.', busy: 'Probe is busy.' });
@@ -578,4 +579,31 @@ test('default texts come from the label, and the derived slots follow the texts 
   assert.equal(text.busyOpening, 'Probe is busy.');
   assert.equal(sessionText('Probe', { openTimeout: 'Probe open timed out.' }).openTimeout, 'Probe open timed out.');
   assert.equal(sessionText('Probe').consentRead, 'Explicit confirmation is required for Probe reads.');
+});
+
+test('the registry gives a session navigator.hid, unless the caller brings its own hidApi', () => {
+  const channel = () => ({ usagePage: 0xff05, usage: 1, children: [], inputReports: [], outputReports: [], featureReports: [{ reportId: 9, items: [{ reportSize: 8, reportCount: 8 }] }] });
+  class Incott extends Device { vendorId = 0x093a; productId = 0x622c; collections = [channel()]; }
+  const browserHid = new EventTarget();
+  Object.defineProperty(globalThis.navigator, 'hid', { value: browserHid, configurable: true });
+  try {
+    const device = new Incott();
+    const session = registry.createMouseSession(device, { confirmRead: true });
+    const ended = [];
+    session.addEventListener('disconnect', event => ended.push(event.detail));
+    browserHid.dispatchEvent(unplug(device));
+    assert.equal(ended.length, 1);
+
+    const own = new EventTarget();
+    const other = new Incott();
+    const mine = registry.createMouseSession(other, { confirmRead: true, hidApi: own });
+    const mineEnded = [];
+    mine.addEventListener('disconnect', event => mineEnded.push(event.detail));
+    browserHid.dispatchEvent(unplug(other));
+    assert.equal(mineEnded.length, 0);
+    own.dispatchEvent(unplug(other));
+    assert.equal(mineEnded.length, 1);
+  } finally {
+    delete globalThis.navigator.hid;
+  }
 });
