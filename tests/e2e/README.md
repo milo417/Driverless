@@ -1,0 +1,108 @@
+# Browser tests
+
+These tests open the real `/mouse` page in headless Chrome and drive it
+against a virtual HID mouse. Every scenario checks two things: what the user
+sees on the page, and what the virtual device received.
+
+## Run
+
+```sh
+npm run test:e2e
+```
+
+- Needs Chrome or Chromium. The usual install paths and `PATH` are searched;
+  set `CHROME_BIN` to use another one.
+- The whole run takes about 10 seconds. Each test has a 15 second limit.
+- A failed test saves a screenshot and the page text to
+  `outputs/e2e/<test name>.png` and `.txt`. In CI they are kept as a build
+  artifact.
+- CI runs the same command in the `e2e` job of `.github/workflows/ci.yml`, on
+  ubuntu-24.04 with the runner's Chrome.
+
+## What happens in a run
+
+1. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
+   `npm run dev:local` and the VPS use, into a temporary folder, and serves it
+   with `vite preview` on a random `127.0.0.1` port. The single-page fallback
+   turns `/mouse` into the app. There is no API server and no database,
+   because nothing these scenarios do calls `/api`. A scenario that needs the
+   support lookup or reports would need `npm run dev:local` instead.
+2. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
+   the small DevTools Protocol helper `tests/hid-nape-ui.test.mjs` also uses.
+3. `openMousePage()` opens `/mouse` in a new browser context for each test, so
+   no storage or permission carries over. It sets the app to English and
+   numbers to en-US ("1,000 Hz") whatever the machine's locale, and installs
+   the virtual device before the page loads.
+
+The helpers live in `helpers/mouse-page.mjs`.
+
+## How the virtual device is injected
+
+`openMousePage()` hands the device script to
+`Page.addScriptToEvaluateOnNewDocument`, so it runs before any page script. It
+replaces `navigator.hid` with a virtual WebHID API holding one device. When
+the page clicks Connect mouse, `requestDevice()` returns that device, and every
+report the page sends is answered by the device model.
+
+The script is rendered by `renderScyroxVirtualHook()` from
+`scripts/research/build-virtual-hid-hook.mjs`, the same function
+`npm run virtual:build` uses. It is built from
+`scripts/research/virtual-hid/scyrox-buttons-device.mjs` with the seed in
+`research/artifacts/scyrox-virtual-seed-20260909.json`. That model imports no
+Driverless code.
+
+Why not `public/research/scyrox-virtual-hid.js`: it is built from the older
+`scyrox-device.mjs`, which rejects the button, shortcut and macro reads the
+current Scyrox session makes, so connecting stops with "Virtual read range is
+not modeled for this sensor." `public/research/scyrox-buttons-virtual-hid.js`
+is a copy of the module, not a script that can be injected.
+
+Inside the page, `window.DriverlessVirtualHid` gives the test the device:
+
+| Expression | What it gives |
+| --- | --- |
+| `device.writes` | every SET frame (opcode 7) received, 16 bytes each |
+| `device.trace` | every open, close, frame sent, reply and injected fault, in order |
+| `snapshot()` | the device identity and the first 256 bytes of its configuration memory |
+| `inject({ kind, opcode, address, afterWrite })` | makes the next matching request misbehave |
+| `close()` | unplugs the device: fires the WebHID `disconnect` event |
+
+Fault kinds for `inject()`: `echo-without-store` (acknowledge a SET but keep
+the old value), `drop-response`, `bad-checksum`, `truncate-response`,
+`wrong-report-id`, `transport-error`, `disconnect-after-write`,
+`identity-after-write`, `unrelated-byte-after-write`, and `delay-response`
+with `delayMs`.
+
+`virtualScyroxScript(seedChanges, { productName })` changes the seed, for
+example `{ vendorId: 0x1209, productId: 0x0001 }` for a device no adapter
+knows.
+
+## Add a scenario
+
+Add a test to `mouse-page.test.mjs`. For example, choosing a polling rate:
+
+```js
+test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t);
+  await page.click(button('500 Hz'));
+  await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the write to finish');
+
+  // What the device received.
+  assert.deepEqual(await page.evaluate(`${device}.writes`), [[7, 0, 0, 0, 2, 2, 83, 0, 0, 0, 0, 0, 0, 0, 0, 239]]);
+  // What the user sees.
+  assert.deepEqual(await page.evaluate(pressedPollingRate), ['500 Hz']);
+  assert.deepEqual(page.exceptions(), []);
+});
+```
+
+- Wait with `page.waitFor(condition, description)`. Never sleep for a fixed
+  time.
+- Find things the way a user does: `button(label)`, `input(label)` and
+  `section(heading)` match visible text or `aria-label`. `page.click()` is a
+  real mouse click and fails if the element is disabled or covered.
+- Assert both sides: what the page shows, and what `device.writes`,
+  `device.trace` or `snapshot()` say.
+- End with `assert.deepEqual(page.exceptions(), [])`, so an uncaught error in
+  the page fails the test.
+- A new file in `tests/e2e/` runs too. Give it its own `before` and `after`,
+  as `mouse-page.test.mjs` has.
