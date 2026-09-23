@@ -1,0 +1,153 @@
+// The /mouse page in a real browser, driven against a virtual Scyrox mouse.
+// Every test checks both what the user sees and what the device received.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { after, before, test } from 'node:test';
+import { button, input, openMousePage, section, startApp, startBrowser, virtualScyroxScript } from './helpers/mouse-page.mjs';
+
+// The official Scyrox web app was run against this same virtual device. It
+// read 800 x 1000 DPI and 1000 Hz from it, and sent this one frame to set
+// 1200 DPI: SET (7) at address 16 (stage 2), 4 bytes: 23 23 0 39.
+const official = JSON.parse(await readFile(new URL('../../research/artifacts/vendor-virtual-hid-scyrox-20260909.json', import.meta.url), 'utf8'));
+const officialSetDpi1200 = official.actions.find(action => action.name === 'Set DPI 1200').writes;
+
+// In-page expressions used by several tests.
+const status = `document.querySelector('.connection-status')?.textContent`;
+const device = 'window.DriverlessVirtualHid.device';
+const activeStage = `[...document.querySelectorAll('.mc-stage-tile')].find(tile => tile.textContent.includes('Active'))`;
+const pressedPollingRate = `[...document.querySelectorAll('[aria-label="Polling rate"] button[aria-pressed=true]')].map(el => el.textContent)`;
+
+let app, browser;
+before(async () => {
+  app = await startApp();
+  browser = await startBrowser();
+}, { timeout: 30000 });
+after(async () => {
+  await browser?.close();
+  await app?.close();
+});
+
+// Opens /mouse with the virtual Scyrox device, clicks Connect mouse and waits
+// until the page has read the settings.
+async function connectScyrox(t) {
+  const page = await openMousePage(t, { browser, app, deviceScript: virtualScyroxScript() });
+  await page.recordStatus();
+  await page.click(button('Connect mouse'));
+  await page.waitFor(`${status} === 'Settings ready'`, 'the settings to be read');
+  return page;
+}
+
+test('connecting shows the device and the DPI and polling rate it holds', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t);
+
+  // The device model holds exactly the memory the official app read, so the
+  // page must show what the official app showed: 800 x 1000 DPI and 1000 Hz.
+  const config = await page.evaluate(`${device}.snapshot().config`);
+  assert.equal(Buffer.from(config).toString('hex'), official.initial.configHex);
+  const { dpiX, dpiY, pollingHz } = official.initial;
+
+  // What the user sees.
+  assert.equal(await page.evaluate(`document.querySelector('.device-session-header h2').textContent`), 'Scyrox virtual protocol device');
+  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready']);
+  assert.equal(await page.evaluate(`${activeStage}.getAttribute('aria-label')`), `Stage 2, ${dpiX} DPI`);
+  assert.equal(await page.evaluate(`${input('Stage 2 DPI')}.value`), String(dpiX));
+  assert.match(await page.evaluate(`${section('DPI')}.innerText`), new RegExp(`Y ${dpiY.toLocaleString('en-US')}`));
+  assert.deepEqual(await page.evaluate(pressedPollingRate), [`${pollingHz.toLocaleString('en-US')} Hz`]);
+
+  // What the device received: it was opened once and only read.
+  assert.equal(await page.evaluate(`${device}.opens`), 1);
+  assert.deepEqual(await page.evaluate(`${device}.writes`), []);
+  assert.ok(await page.evaluate(`${device}.trace.some(row => row.kind === 'send' && row.bytes[0] === 8)`), 'the page read the configuration memory');
+  assert.deepEqual(page.exceptions(), []);
+});
+
+test('saving a new DPI sends one SET frame and shows the value read back', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t);
+  await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
+  await page.click(button('Save', section('DPI')));
+  await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the write and its readback to finish');
+
+  // What the device received: the same single frame the official app sends,
+  // then reads of the stage 2 bytes to confirm it.
+  assert.deepEqual(await page.evaluate(`${device}.writes`), officialSetDpi1200);
+  assert.deepEqual(await page.evaluate(`${device}.snapshot().config.slice(16, 20)`), [23, 23, 0, 39]);
+  // A GET frame is opcode 8, address in bytes 2-3, length in byte 4.
+  const trace = await page.evaluate(`${device}.trace`);
+  const set = trace.findIndex(row => row.kind === 'send' && row.bytes[0] === 7);
+  const readsStage2 = ({ kind, bytes }) => kind === 'send' && bytes[0] === 8 && bytes[2] * 256 + bytes[3] <= 16 && bytes[2] * 256 + bytes[3] + bytes[4] >= 20;
+  assert.ok(trace.slice(set + 1).some(readsStage2), 'the page read stage 2 back after the SET');
+
+  // What the user sees: the write phase, then the value read back.
+  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Settings ready']);
+  assert.equal(await page.evaluate(`${activeStage}.getAttribute('aria-label')`), 'Stage 2, 1200 DPI');
+  assert.doesNotMatch(await page.evaluate(`${activeStage}.textContent`), /Unsaved/);
+  assert.equal(await page.evaluate(`${input('Stage 2 DPI')}.value`), '1200');
+  assert.equal(await page.evaluate(`${button('Save', section('DPI'))}.disabled`), true, 'nothing left to save');
+  assert.deepEqual(page.exceptions(), []);
+});
+
+test('a write the device does not keep is reported and not shown as current', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t);
+  // The device acknowledges the next SET frame but does not store it.
+  await page.evaluate(`window.DriverlessVirtualHid.inject({ kind: 'echo-without-store', opcode: 7 })`);
+  await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
+  await page.click(button('Save', section('DPI')));
+  await page.waitFor(`${status} === 'Settings operation failed'`, 'the failed write to be reported');
+
+  // What the device received: one SET frame, no retry, memory unchanged.
+  assert.deepEqual(await page.evaluate(`${device}.writes`), officialSetDpi1200);
+  assert.deepEqual(await page.evaluate(`${device}.snapshot().config.slice(16, 20)`), [15, 19, 0, 51]);
+
+  // What the user sees: an error, the last read marked unconfirmed, and 1200
+  // only as an unsaved edit, never as the stage's value.
+  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Settings operation failed']);
+  assert.match(await page.evaluate(`document.querySelector('.hs-statusbar [role=alert]').textContent`), /^Scyrox did not retain the requested setting\./);
+  assert.match(await page.evaluate(`document.querySelector('.hs-stale-readback').textContent`), /Current device values are unconfirmed/);
+  assert.equal(await page.evaluate(`${activeStage}.getAttribute('aria-label')`), 'Stage 2, 800 DPI');
+  assert.match(await page.evaluate(`${activeStage}.textContent`), /Active · Unsaved/);
+  assert.doesNotMatch(await page.evaluate(`document.querySelector('.mc-stage-picker').innerText`), /1,200/);
+  assert.equal(await page.evaluate(`${input('Stage 2 DPI')}.disabled`), true, 'no further edits until the device is read again');
+  assert.deepEqual(page.exceptions(), []);
+});
+
+test('an unknown USB device shows the unsupported result and gets no traffic', { timeout: 15000 }, async t => {
+  // pid.codes test IDs, which no adapter claims.
+  const deviceScript = virtualScyroxScript({ vendorId: 0x1209, productId: 0x0001 }, { productName: 'Unknown virtual mouse' });
+  const page = await openMousePage(t, { browser, app, deviceScript });
+  await page.recordStatus();
+  await page.click(button('Connect mouse'));
+  await page.waitFor(`${status} === 'Interface not adapted'`, 'the unsupported result');
+
+  // What the user sees. "USB selected" may flash first; nothing is ever read.
+  assert.equal(await page.evaluate(`document.querySelector('.device-session-header h2').textContent`), 'Unknown virtual mouse');
+  assert.equal((await page.statusHistory()).at(-1), 'Interface not adapted');
+  assert.ok(!(await page.statusHistory()).includes('Reading settings'));
+  assert.equal(await page.evaluate(`document.querySelector('.hs-unsupported h4').textContent`), 'No settings adapter is available for this interface');
+  assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'no settings controls');
+  assert.equal(await page.evaluate(`${button('Connect another device')}.disabled`), false);
+
+  // What the device received: nothing. It was never opened.
+  assert.deepEqual(await page.evaluate(`${device}.trace`), []);
+  assert.deepEqual(page.exceptions(), []);
+});
+
+test('unplugging the mouse during a session shows it as disconnected', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t);
+  const traceBeforeUnplug = await page.evaluate(`${device}.trace.length`);
+  // Closes the device and fires the WebHID disconnect event, as pulling the cable does.
+  await page.evaluate('window.DriverlessVirtualHid.close()');
+  await page.waitFor(`${status} === 'Disconnected'`, 'the disconnected state');
+
+  // What the user sees.
+  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Disconnected']);
+  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar').textContent`), 'The USB device disconnected. Settings operations stopped.');
+  assert.match(await page.evaluate(`document.querySelector('.device-notice').textContent`), /^Device disconnected\. Reconnect to continue adjusting settings\./);
+  assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'the settings are no longer shown');
+  assert.equal(await page.evaluate(`${button('Connect another device')}.disabled`), false);
+
+  // What the device received: reads only, and nothing after the unplug but
+  // the close the unplug itself caused.
+  assert.deepEqual(await page.evaluate(`${device}.writes`), []);
+  assert.deepEqual(await page.evaluate(`${device}.trace.slice(${traceBeforeUnplug}).map(row => row.kind)`), ['close']);
+  assert.deepEqual(page.exceptions(), []);
+});
