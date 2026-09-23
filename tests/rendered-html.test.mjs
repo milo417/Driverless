@@ -88,6 +88,32 @@ test("renders standalone application metadata without development branding", asy
   assert.match(html, /<title>Driverless/);
 });
 
+test("page metadata points at the serving origin unless it is the production server", async () => {
+  const head = async path => (await (await render(path)).text()).split('</head>')[0];
+  const saved = { NODE_ENV: process.env.NODE_ENV, PUBLIC_ORIGIN: process.env.PUBLIC_ORIGIN };
+  const restore = () => { for (const [key, value] of Object.entries(saved)) if (value === undefined) delete process.env[key]; else process.env[key] = value; };
+  try {
+    // A page served locally, whether by a production build or not, asks
+    // nothing of https://driverless.click: icons and canonical links stay relative.
+    for (const [nodeEnv, origin] of [[undefined, undefined], ['production', undefined], ['production', 'http://127.0.0.1'], ['development', 'https://driverless.click']]) {
+      if (nodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = nodeEnv;
+      if (origin === undefined) delete process.env.PUBLIC_ORIGIN; else process.env.PUBLIC_ORIGIN = origin;
+      for (const path of ['/mouse', '/docs']) {
+        const html = await head(path);
+        assert.doesNotMatch(html, /driverless\.click|https?:\/\/(?:localhost|127\.0\.0\.1)/, `${nodeEnv} ${origin} ${path}`);
+        assert.match(html, /<link rel="icon" href="\/favicon\.svg\?v=20260907-brand2"/);
+      }
+      assert.match(await head('/docs'), /<link rel="canonical" href="\/docs"/);
+    }
+    // The production server keeps absolute URLs on its public origin.
+    process.env.NODE_ENV = 'production';
+    process.env.PUBLIC_ORIGIN = 'https://driverless.click';
+    const production = await head('/docs');
+    assert.match(production, /<link rel="icon" href="https:\/\/driverless\.click\/favicon\.svg\?v=20260907-brand2"/);
+    assert.match(production, /<link rel="canonical" href="https:\/\/driverless\.click\/docs"/);
+  } finally { restore(); }
+});
+
 test("server-renders device rows through the configured VPS backend", async () => {
   const requests = [];
   let backendData;
