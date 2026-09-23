@@ -163,6 +163,13 @@ function sourcePopulation(live, supported, catalog) {
   return {perSource, total: perSource.reduce((sum, count) => sum + count, 0)};
 }
 
+// Review counts come from the review document. Each model entry names one source
+// row, and a row named by two reviews is still one reviewed row.
+function reviewPopulation(reviewDocument) {
+  const sourceRowIds = reviewDocument.reviews.flatMap(review => review.models.map(model => model.sourceRowId));
+  return {entries: reviewDocument.reviews.length, sourceRows: new Set(sourceRowIds).size};
+}
+
 test('committed snapshots preserve the full source population', async () => {
   const historicalPaths=INPUT_PATHS.map(file=>file==='data/upstream/openmouse-catalog.json'?'research/protocol-extraction/openmouse/locked-catalog/openmouse-catalog.json':file);
   const bytes = await Promise.all(historicalPaths.map(file => readFile(new URL(`../../${file}`, import.meta.url))));
@@ -174,11 +181,12 @@ test('committed snapshots preserve the full source population', async () => {
   inputs.push({path:historicalReviewPath, sha256:sha256(reviewBytes)});
   const report = buildCoverage({live, supported, catalog, vendor, inputs, reviewDocument});
   const population = sourcePopulation(live, supported, catalog);
+  const reviewed = reviewPopulation(reviewDocument);
   assert.equal(report.counts.sourceRows, population.total);
   assert.deepEqual(Object.values(report.counts.sources), population.perSource);
   assert.equal(report.counts.sourceRows, report.counts.mappedSourceRows);
-  assert.equal(report.counts.reviewEntries, 8);
-  assert.equal(report.counts.reviewedSourceRows, 22);
+  assert.equal(report.counts.reviewEntries, reviewed.entries);
+  assert.equal(report.counts.reviewedSourceRows, reviewed.sourceRows);
   assert.equal(report.counts.inspectedArtifactSourceRows, 0);
   assert.equal(report.counts.hardwareVerifiedSourceRows, 0);
   assert.ok(report.reviews.every(review => review.stage === 'source-located' && review.source.localPath === null && review.source.sha256 === null));
@@ -190,15 +198,17 @@ test('current derived ledger accounts for every protocol record and preserves re
   const [live,supported,catalog,vendor]=bytes.map(value=>JSON.parse(value));
   const reviewBytes=await readFile(new URL(`../../${DEFAULT_REVIEW_PATH}`,import.meta.url));
   const inputs=[...INPUT_PATHS.map((path,i)=>({path,sha256:sha256(bytes[i])})),...ADAPTER_INPUTS,{path:DEFAULT_REVIEW_PATH,sha256:sha256(reviewBytes)}];
-  const report=buildCoverage({live,supported,catalog,vendor,inputs,reviewDocument:JSON.parse(reviewBytes)});
+  const reviewDocument=JSON.parse(reviewBytes);
+  const report=buildCoverage({live,supported,catalog,vendor,inputs,reviewDocument});
   const population=sourcePopulation(live,supported,catalog);
+  const reviewed=reviewPopulation(reviewDocument);
   assert.equal(report.rows.filter(row=>row.source.kind==='protocol-catalog').length,catalog.records.length);
   assert.deepEqual(Object.values(report.counts.sources),population.perSource);
   assert.equal(report.counts.sourceRows,population.total);
   assert.equal(report.counts.mappedSourceRows,population.total);
   assert.equal(report.counts.omittedSourceRows,0);
-  assert.equal(report.counts.reviewEntries,8);
-  assert.equal(report.counts.reviewedSourceRows,22);
+  assert.equal(report.counts.reviewEntries,reviewed.entries);
+  assert.equal(report.counts.reviewedSourceRows,reviewed.sourceRows);
   assert.equal(report.counts.hardwareVerifiedSourceRows,0);
   assert.equal(report.counts.unresolvedMouseSourceRows+report.counts.nonMouseSourceRows,population.total);
   assert.ok(report.rows.filter(row=>row.source.kind==='protocol-catalog').every(row=>row.source.commit===catalog.commit));
