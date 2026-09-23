@@ -1,2 +1,3 @@
 tests/fixtures/*.json text eol=lf
+research/tests/fixtures/*.json text eol=lf
 scripts/*.mjs text eol=lf
