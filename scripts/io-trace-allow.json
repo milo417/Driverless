@@ -1,0 +1,4 @@
+{
+  "description": "Expected differences for scripts/io-trace-diff.mjs. Each entry: file, test, optional kind (calls, timers, missing-in-head) and a reason. A lost-io or no-coverage failure can never be allowed.",
+  "allow": []
+}
