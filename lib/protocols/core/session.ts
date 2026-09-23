@@ -3,9 +3,11 @@ import { createHidCloser } from '../hid-close';
 import { hidDeviceIncludes } from '../hid-feature-group';
 import type { DeviceRuntimeState, MouseSessionOptions } from '../runtime';
 import { emitWritePhase } from '../write-progress';
-import { DeviceError, tagTransportRejection, toDeviceError, type DeviceErrorCode, type DeviceErrorInit } from './device-error';
+import {
+  DeviceError, tagTransportRejection, toDeviceError, type DeviceErrorCode, type DeviceErrorInit,
+} from './device-error';
 import type { HidHost, HidTransport, InputReport } from './transport';
-import { writeRefusal, type WriteTarget } from './write-gate';
+import { writeRefusal, type WriteRefusal, type WriteTarget } from './write-gate';
 
 /**
  * The shared lifecycle of a family session: ownership, bounded I/O, the serial
@@ -105,7 +107,10 @@ export interface RequestSpec<R> {
 export interface IoOptions {
   /** Timeout text for this call, when it differs from text.timeout. */
   timeoutText?: string;
-  /** Evaluated at the deadline: true rejects with a kept 'timeout' error instead of ending the session (AULA, Darmoshark). */
+  /**
+   * Evaluated at the deadline: true rejects with a kept 'timeout' error instead
+   * of ending the session (AULA, Darmoshark).
+   */
   optional?: () => boolean;
   /** The message of that kept error. */
   optionalText?: string;
@@ -127,7 +132,8 @@ interface Writing { target: WriteTarget; sent: boolean }
 /** One owner per device object, across every family: a second session cannot open a device another one holds. */
 const OWNERS = new WeakMap<object, symbol>();
 
-export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeState, Shown = unknown> extends EventTarget {
+export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeState, Shown = unknown>
+  extends EventTarget {
   protected readonly device: HidTransport;
   protected readonly timeout: number;
   /** The last state shown to the UI; cleared when the session ends. */
@@ -178,13 +184,17 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   /** Throws when the session ended, reads are unconfirmed, the identity changed or another session took the device. */
   protected check(): void {
     if (this.ended) throw this.ended;
-    if (this.config.readConsent !== false && this.options.confirmRead !== true) throw this.fail('consent-required', this.text.consentRead);
+    if (this.config.readConsent !== false && this.options.confirmRead !== true) {
+      throw this.fail('consent-required', this.text.consentRead);
+    }
     if (!this.identityHolds()) {
       const error = this.fail('identity-changed', this.text.identityChanged);
       if (this.config.endOnIdentityChange) this.end(error);
       throw error;
     }
-    if (this.ownsDevice && OWNERS.get(this.device) !== this.token) throw this.fail('busy-elsewhere', this.text.ownershipChanged);
+    if (this.ownsDevice && OWNERS.get(this.device) !== this.token) {
+      throw this.fail('busy-elsewhere', this.text.ownershipChanged);
+    }
   }
 
   protected requireOpen(): void {
@@ -251,13 +261,19 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     }
   }
 
+  /** navigator.hid 'disconnect': ends the session when the unplugged device is this one, or one of its group. */
   private readonly onUnplug = (event: Event): void => {
-    if (hidDeviceIncludes(this.device, (event as Event & { device: HidDevice }).device)) this.end(this.fail('disconnected', this.text.disconnected));
+    const unplugged = (event as Event & { device: HidDevice }).device;
+    if (!hidDeviceIncludes(this.device, unplugged)) return;
+    this.end(this.fail('disconnected', this.text.disconnected));
   };
 
   // ----- queue -----
 
-  /** Runs work after everything queued before it. An error ends the session unless it is kept (keepSession) or the config keeps queue errors. */
+  /**
+   * Runs work after everything queued before it. An error ends the session
+   * unless it is kept (keepSession) or the config keeps queue errors.
+   */
   protected enqueue<T>(work: () => Promise<T>): Promise<T> {
     const task = this.tail.then(async () => {
       try {
@@ -294,12 +310,17 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     let abort = () => {};
     const call = Promise.resolve().then(() => {
       this.check();
-      return deviceCall(op());
+      return tagDeviceRejection(op());
     });
     const deadline = new Promise<never>((_, reject) => {
       abort = () => reject(this.ended);
       this.aborter.signal.addEventListener('abort', abort, { once: true });
-      timer = globalThis.setTimeout(() => reject(this.ioTimeout(options)), this.timeout);
+      timer = globalThis.setTimeout(() => {
+        const error = this.ioTimeoutError(options);
+        // End before rejecting: a family that catches the timeout and calls check() must see the failure.
+        if (!error.keepSession) this.end(error);
+        reject(error);
+      }, this.timeout);
     });
     let result: T;
     try {
@@ -312,14 +333,18 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     return result;
   }
 
-  private ioTimeout(options: IoOptions): DeviceError {
-    if (options.optional?.()) return this.fail('timeout', options.optionalText ?? this.text.timeout, { keepSession: true });
-    const error = this.fail('timeout', options.timeoutText ?? this.text.timeout);
-    this.end(error);
-    return error;
+  /** The error at an io() deadline: kept when the call is optional right now, otherwise one that ends the session. */
+  private ioTimeoutError(options: IoOptions): DeviceError {
+    if (options.optional?.()) {
+      return this.fail('timeout', options.optionalText ?? this.text.timeout, { keepSession: true });
+    }
+    return this.fail('timeout', options.timeoutText ?? this.text.timeout);
   }
 
-  /** A vendor delay: exactly one setTimeout(ms), even for 0 ms, read from globalThis at call time. end() interrupts it. */
+  /**
+   * A vendor delay: exactly one setTimeout(ms), even for 0 ms, read from
+   * globalThis at call time. end() interrupts it.
+   */
   protected async sleep(ms: number): Promise<void> {
     this.check();
     await new Promise<void>((resolve, reject) => {
@@ -371,7 +396,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
       Promise.resolve()
         .then(() => {
           this.check();
-          return deviceCall(spec.send());
+          return tagDeviceRejection(spec.send());
         })
         .then(() => {
           sent = true;
@@ -381,7 +406,9 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     });
   }
 
-  private requestTimedOut<R>(spec: RequestSpec<R>, sent: boolean, resolve: (value: R) => void, reject: (error: DeviceError) => void): void {
+  private requestTimedOut<R>(
+    spec: RequestSpec<R>, sent: boolean, resolve: (value: R) => void, reject: (error: DeviceError) => void,
+  ): void {
     const outcome = spec.onTimeout?.(sent) ?? 'end';
     if (outcome === 'end') {
       this.end(this.fail('timeout', this.text.replyTimeout));
@@ -436,8 +463,9 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
    */
   protected writeSetting<R>(target: WriteTarget, consent: { confirm: true } | undefined,
     prepare: () => () => Promise<R>, options: { consentText?: string } = {}): Promise<R> {
+    const refused = { keepSession: true, setting: target.setting };
     if (consent?.confirm !== true) {
-      return Promise.reject(this.fail('consent-required', options.consentText ?? this.text.consentWrite, { keepSession: true, setting: target.setting }));
+      return Promise.reject(this.fail('consent-required', options.consentText ?? this.text.consentWrite, refused));
     }
     let body: () => Promise<R>;
     try {
@@ -447,7 +475,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     }
     // No full check() here: HID++ setters queue behind a connect() that has not finished yet.
     if (!this.ended && this.state?.writeMode === 'read-only') {
-      return Promise.reject(this.fail('read-only', this.text.readOnly, { keepSession: true, setting: target.setting }));
+      return Promise.reject(this.fail('read-only', this.text.readOnly, refused));
     }
     return this.enqueue(async () => {
       emitWritePhase(this, 'checking');
@@ -470,13 +498,15 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     const writing = this.writing;
     if (!writing) throw this.fail('internal', `${this.config.label} tried to send a write outside writeSetting().`);
     const refusal = writeRefusal(this.state, writing.target);
-    if (refusal) throw this.fail(refusal, this.refusalText(refusal), { keepSession: true, setting: writing.target.setting });
+    if (refusal) {
+      throw this.fail(refusal, this.refusalText(refusal), { keepSession: true, setting: writing.target.setting });
+    }
     writing.sent = true;
     emitWritePhase(this, 'sending');
     return send();
   }
 
-  private refusalText(refusal: 'not-connected' | 'read-only' | 'unavailable'): string {
+  private refusalText(refusal: WriteRefusal): string {
     if (refusal === 'not-connected') return this.text.notConnected;
     if (refusal === 'read-only') return this.text.readOnly;
     return this.text.unavailable;
@@ -489,11 +519,12 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 }
 
 /**
- * Tags a rejection from the device, and returns the call's own result so the
- * caller waits exactly as long as it did before the core existed. Some test
- * devices return a plain value instead of a promise.
+ * Tags the device call's rejection, if it rejects, so the queue reports it as
+ * 'transport'. Returns the call itself, so the caller waits exactly as long as
+ * it did before the core existed. Some test devices return a plain value
+ * instead of a promise.
  */
-function deviceCall<T>(call: Promise<T>): Promise<T> {
+function tagDeviceRejection<T>(call: Promise<T>): Promise<T> {
   if (typeof call?.then === 'function') call.then(undefined, tagTransportRejection);
   return call;
 }

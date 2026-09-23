@@ -2,7 +2,8 @@ import type { HardwareWriteKind } from '../control-actions';
 
 /** One vocabulary for the write gate, the errors and the UI: the scalar controls plus the structured commands. */
 export type SettingKey = HardwareWriteKind
-  | 'dpiTable' | 'dpiColor' | 'buttonAction' | 'keyboardBinding' | 'buttonParameters' | 'macro' | 'macroBinding' | 'settingGroup';
+  | 'dpiTable' | 'dpiColor' | 'buttonAction' | 'keyboardBinding' | 'buttonParameters'
+  | 'macro' | 'macroBinding' | 'settingGroup';
 
 export const SETTING_KEYS: readonly SettingKey[] = [
   'dpi', 'pollingRate', 'liftOffDistance', 'debounce', 'activeDpiStage', 'dpiStage', 'motionSync', 'angleSnapping',
@@ -47,7 +48,9 @@ export const ERROR_CATEGORY = {
 export type DeviceErrorCode = keyof typeof ERROR_CATEGORY;
 
 /** Codes that errors from before the shared core still carry. */
-export const LEGACY_CODES = { FINALMOUSE_READBACK_MISMATCH: 'readback-mismatch' } as const satisfies Record<string, DeviceErrorCode>;
+export const LEGACY_CODES = {
+  FINALMOUSE_READBACK_MISMATCH: 'readback-mismatch',
+} as const satisfies Record<string, DeviceErrorCode>;
 export type LegacyCode = keyof typeof LEGACY_CODES;
 
 /** Older errors name settings in kebab case, e.g. Finalmouse's 'polling-rate'. */
@@ -80,7 +83,10 @@ export interface DeviceErrorInit {
   params?: ErrorParams;
   expected?: number | string;
   observed?: number | string;
-  /** The session stays open after this error. Default false: the session ends, as it does today for every error in the queue. */
+  /**
+   * The session stays open after this error. Default false: the session ends,
+   * as it does today for every error in the queue.
+   */
   keepSession?: boolean;
   /** The next write must be preceded by a read. */
   refresh?: boolean;

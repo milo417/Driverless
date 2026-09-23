@@ -26,7 +26,10 @@ export const SETTING_LABELS: Record<SettingKey, Text> = {
   settingGroup: { zh: '设置组', en: 'Setting group' },
 };
 
-/** The setting's label, or undefined when the error names no setting. A setting group uses its own label from params.label. */
+/**
+ * The setting's label, or undefined when the error names no setting. A setting
+ * group uses its own label from params.label.
+ */
 function settingLabel(data: DeviceErrorData, locale: Locale): string | undefined {
   if (!data.setting) return undefined;
   if (data.setting === 'settingGroup' && typeof data.params?.label === 'string') return data.params.label;
@@ -45,7 +48,10 @@ function readbackNumbers(data: DeviceErrorData, locale: Locale): string | undefi
   const unit = data.setting === 'pollingRate' ? ' Hz' : '';
   const expected = `${data.expected}${unit}`;
   const observed = `${data.observed}${unit}`;
-  if (locale === 'zh') return `${label} 回读未确认：目标 ${expected}，设备返回 ${observed}。请重新读取确认当前值。`;
+  if (locale === 'zh') {
+    return `${label} 回读未确认：目标 ${expected}，设备返回 ${observed}。`
+      + '请重新读取确认当前值。';
+  }
   return `${label} readback is unconfirmed: requested ${expected}, device returned ${observed}. `
     + 'Read again to check the current value.';
 }
@@ -71,12 +77,14 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
     zh: data => {
       const setting = settingLabel(data, 'zh') ?? '这个设置';
       const range = valueRange(data);
-      return range ? `${setting}的值不在设备报告的范围内（${range}）。` : `${setting}的值不在设备报告的范围内。`;
+      if (range) return `${setting}的值不在设备报告的范围内（${range}）。`;
+      return `${setting}的值不在设备报告的范围内。`;
     },
     en: data => {
       const setting = settingLabel(data, 'en') ?? 'setting';
       const range = valueRange(data);
-      return range ? `The ${setting} value is outside the range the device reports (${range}).` : `The ${setting} value is outside the range the device reports.`;
+      if (range) return `The ${setting} value is outside the range the device reports (${range}).`;
+      return `The ${setting} value is outside the range the device reports.`;
     },
   },
   'unavailable': {
@@ -84,8 +92,14 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
     en: data => `${settingLabel(data, 'en') ?? 'This setting'} cannot be changed in the current settings.`,
   },
   'read-only': {
-    zh: data => `${settingLabel(data, 'zh') ?? '这个设置'}这次没有读取成功，不能修改。请重新读取设置。`,
-    en: data => `${settingLabel(data, 'en') ?? 'This setting'} was not read successfully, so it cannot be changed. Read the settings again.`,
+    zh: data => {
+      const setting = settingLabel(data, 'zh') ?? '这个设置';
+      return `${setting}这次没有读取成功，不能修改。请重新读取设置。`;
+    },
+    en: data => {
+      const setting = settingLabel(data, 'en') ?? 'This setting';
+      return `${setting} was not read successfully, so it cannot be changed. Read the settings again.`;
+    },
   },
   'stale': {
     zh: () => '设备设置在显示后已改变，本次没有写入。请重新读取后再修改。',
@@ -149,7 +163,8 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
   },
   'write-unconfirmed': {
     zh: () => '修改已发送但设备没有确认，设备可能已改变。请重新读取确认。',
-    en: () => 'The change was sent but the device did not confirm it; the device may have changed. Read again to check.',
+    en: () => 'The change was sent but the device did not confirm it; the device may have changed. '
+      + 'Read again to check.',
   },
   'readback-mismatch': {
     zh: data => readbackNumbers(data, 'zh') ?? '设备返回的设置值与目标不一致，请重新读取确认。',
@@ -161,7 +176,8 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
   },
   'unclassified': {
     zh: () => '操作未完成，会话已关闭。请重新连接后再试，技术信息见下方。',
-    en: () => 'The operation did not finish and the session closed. Reconnect and try again; technical details are below.',
+    en: () => 'The operation did not finish and the session closed. Reconnect and try again; '
+      + 'technical details are below.',
   },
 };
 
@@ -169,7 +185,14 @@ export function formatDeviceError(data: DeviceErrorData, locale: Locale): string
   return ERROR_TEXT[data.code][locale](data);
 }
 
-/** The user-facing sentence, the English diagnostic for the technical details, and whether the device may have changed. */
-export function describeDeviceError(data: DeviceErrorData, locale: Locale): { summary: string; detail: string; mayHaveChanged: boolean } {
+export interface DeviceErrorDescription {
+  /** The user-facing sentence. */
+  summary: string;
+  /** The English diagnostic, for the technical details. */
+  detail: string;
+  mayHaveChanged: boolean;
+}
+
+export function describeDeviceError(data: DeviceErrorData, locale: Locale): DeviceErrorDescription {
   return { summary: formatDeviceError(data, locale), detail: data.message, mayHaveChanged: data.mayHaveChanged };
 }
