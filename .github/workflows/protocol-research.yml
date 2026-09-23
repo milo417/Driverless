@@ -18,6 +18,10 @@ on:
       - 'docs/reverse-engineering/**'
       # Research code imports product code, so product changes can break it.
       - 'lib/**'
+      - 'shared/**'
+      # The research harness names these product tests by path.
+      - 'tests/hid-*.test.mjs'
+      - 'tests/htm-*.test.mjs'
       - 'scripts/research-*.mjs'
       - 'scripts/research/**'
       - 'scripts/driver-*.mjs'
