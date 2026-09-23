@@ -8,6 +8,7 @@ import { createServer } from "vite";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const vite = await createServer({
+  optimizeDeps: { noDiscovery: true, include: [] },
   appType: "custom",
   configFile: false,
   root,

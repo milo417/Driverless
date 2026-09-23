@@ -4,7 +4,7 @@ import test, { after } from 'node:test';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const { canApplyHardwareCommand, canDispatchHardwareCommand, hasHardwareCommandChange, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const state = {

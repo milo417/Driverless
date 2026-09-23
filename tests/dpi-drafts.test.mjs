@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ root, configFile: false, appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, root, configFile: false, appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const { createDpiDraftStore, projectDpiDraft, captureDpiSubmission, retainedDpiDraftsFor, dpiScalarSource, dpiTableSource, dpiDraftKey, activeDpiDraftKeys } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
 const source = (extra = {}) => ({ scope: 'device-a/session-1/profile-1/bank-1', field: 'stage:1', label: 'DPI 1', value: 400, binding: 'x:50..26000', ...extra });
