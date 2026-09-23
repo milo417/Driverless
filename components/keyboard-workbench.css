@@ -3,7 +3,6 @@
 .kw-recovery strong {color:var(--foreground);font-weight:500}
 .kw-recovery button {min-height:32px;padding:0 8px;border:0;background:transparent;color:var(--muted-foreground);font-size:12px}
 .kw-recovery button:hover {color:var(--foreground);text-decoration:underline;text-underline-offset:3px}
-.kw-app .panel-shell__content {min-height:calc(100dvh - 56px)}
 .kw-workspace {width:min(1280px,100%);margin:0 auto;padding:24px}
 .kw-connect {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;padding:20px 24px;background:var(--background);border:1px solid var(--border);border-radius:8px}
 .kw-connect>p {font-size:13px;color:var(--muted-foreground)}
