@@ -10,6 +10,8 @@
 | `Deploy frontend manually` | 仅 `workflow_dispatch` | 对所选版本先执行完整 CI，再迁移数据库、发布并验证 VPS 上的 API 与网站，最后经 `deploy-gateway.mjs` 核对后部署同一提交的 Cloudflare 静态资源与网关 Worker |
 | `Protocol research` | 相关 PR、手动运行或每周调度；没有 push 触发 | 先核对已提交派生快照，再对 `research/protocols` 做类型检查并运行全部 `research/tests`（`npm run test:research`）；公开来源刷新保持独立 |
 
+`CI` 另有独立的 `Browser tests` job：不需要 PostgreSQL，用 runner 自带的 Google Chrome 运行 `npm run test:e2e`（构建网站、启动 `server/website.mjs`，在真实 `/mouse` 页面上驱动虚拟 Scyrox 鼠标，见 [tests/e2e/README.md](../tests/e2e/README.md)）；失败时上传 `outputs/e2e/` 截图。手动部署工作流调用整个 `CI`，所以这个 job 失败同样会阻止部署。它不改变下面的 verify 分片和 `Types, builds and database tests` 检查。
+
 `CI` 调用与本地相同的 `node scripts/verify.mjs --shard=N/4`。排序后的全部 `server/*.test.mjs` 和 `tests/*.test.mjs` 以索引取模分片，每个文件恰好进入一片，`research/tests` 不在其中；4 片最多并行 2 片，每片最多并行 2 个文件。每片都保留类型检查、VPS 客户端、SSR 运行包和 Wrangler dry-run，25 分钟上限不变。`fail-fast: false` 保留其他片的独立诊断；最终 `Types, builds and database tests` 只有全部片成功才成功，取消、跳过和失败均不得放行手动部署。同一 PR 的新推送会取消旧运行；`main` 推送和部署调用的运行不会被取消。
 
 文件期限包含加载、执行和清理，默认 300 秒。已实测较慢的 `tests/hid-koone.test.mjs`、`tests/hid-razer.test.mjs`、`tests/hid-gwolves-new.test.mjs` 和 `tests/hid-compx.test.mjs` 使用 900 秒；采用完整相对路径匹配，不扩大到其他 HID 测试。`runTests` 显式传入的 `timeoutMs` 优先于专属值和默认值，未传入时才自动选择；零、负数或非法值被拒绝。TAP 和逐文件 JSON 状态在 `outputs/verify-tests/`，每行 `files[].timeoutMs` 记录实际预算；顶层 `timeoutMs` 为显式覆盖值，自动选择时为 `null`，`defaultTimeoutMs` 为 300000。启动与结束日志也输出实际预算。CI 使用 `always()` 保留已产生的结果 7 天。Nape 浏览器与 DOM 测试的默认诊断目录也在此上传范围内，可分别通过 `NAPE_UI_OUTPUT_DIR`、`NAPE_DOM_OUTPUT_DIR` 覆盖；浏览器可用 `CHROME_BIN` 指定，缺失时测试明确失败。

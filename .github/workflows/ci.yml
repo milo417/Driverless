@@ -66,6 +66,38 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # The real /mouse page in the runner's Chrome, driven against a virtual mouse.
+  e2e:
+    name: Browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Show the runner's Chrome
+        run: google-chrome --version
+      - name: Run browser tests
+        run: npm run test:e2e
+      - name: Keep screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e2e-failures-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/e2e/
+          if-no-files-found: ignore
+          retention-days: 7
+
   # Keep the existing required check name; every shard must finish successfully.
   verify:
     name: Types, builds and database tests
