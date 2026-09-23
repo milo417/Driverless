@@ -19,10 +19,10 @@ The current OpenMouse application HEAD was checked as `6bd6be3d9e5641a2278eef15d
 
 ## Concrete protocol sources
 
-- [Corsair codec](../../lib/protocols/corsair-codec.ts) cites OpenMouse's NIGHTSWORD capture documentation. Its packet construction, response correlation and function organization are implemented locally.
-- [MCHOSE codec](../../lib/protocols/mchose-codec.ts) uses official M HUB field information together with corrections documented in upstream A7 V2 hardware traces. Local sessions add their own identity checks and snapshot preservation.
-- [Logitech routing](../reverse-engineering/logitech-receiver-runtime-20260909.md) explicitly follows the upstream observation that paired-slot edits may require software mode. This behavior is implemented within the local session framework and checked with additional readback. The source chain also includes Logitech documentation and Solaar.
-- [Pulsar cMouse candidates](../../lib/protocols/pulsar-cmouse-candidates.ts) record independent official Bibimbap script/configuration sources and hashes.
+- [Corsair codec](../../../lib/protocols/corsair-codec.ts) cites OpenMouse's NIGHTSWORD capture documentation. Its packet construction, response correlation and function organization are implemented locally.
+- [MCHOSE codec](../../../lib/protocols/mchose-codec.ts) uses official M HUB field information together with corrections documented in upstream A7 V2 hardware traces. Local sessions add their own identity checks and snapshot preservation.
+- [Logitech routing](../../../docs/reverse-engineering/logitech-receiver-runtime-20260909.md) explicitly follows the upstream observation that paired-slot edits may require software mode. This behavior is implemented within the local session framework and checked with additional readback. The source chain also includes Logitech documentation and Solaar.
+- [Pulsar cMouse candidates](../../../lib/protocols/pulsar-cmouse-candidates.ts) record independent official Bibimbap script/configuration sources and hashes.
 - Public device records imported from OpenMouse retain their provenance. These records and upstream testing observations are external contributions, not Driverless discoveries or Driverless hardware tests.
 
 ## Current limited similarity check

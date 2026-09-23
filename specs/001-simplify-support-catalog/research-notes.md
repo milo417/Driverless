@@ -67,7 +67,7 @@ Keychron 当前 5 条记录可围绕 M6、Nape Pro 两个已知产品整理，�
 | 研究已有具体进展 | MCHOSE A7 V2 Pro 完整配置字段；Glorious Eternal 的配置读取与研究 codec；Attack Shark 多协议分支 | 仍缺下表列出的身份、完整响应或读回证据 |
 | 保持已有范围 | G-Wolves、ATK、VGN 的既有适配 | 旧驱动型号、新资源版本或相似命令不自动继承适配 |
 
-上一轮完整验证为 **633 项中 632 通过、0 失败、1 项因未配置真实 PostgreSQL 环境跳过**。最后一处 Endgame 提示变更另完成定向界面、类型、Lint 和构建验证，完整套件没有在该提示变更后重新运行。外部实现审计与修复复查均已结束；这些结果不等于硬件验证。[验证记录](../../docs/audit/brand-round2-verification.md)
+上一轮完整验证为 **633 项中 632 通过、0 失败、1 项因未配置真实 PostgreSQL 环境跳过**。最后一处 Endgame 提示变更另完成定向界面、类型、Lint 和构建验证，完整套件没有在该提示变更后重新运行。外部实现审计与修复复查均已结束；这些结果不等于硬件验证。[验证记录](../../research/notes/audit/brand-round2-verification.md)
 
 ## EloShapes 核对与下一轮顺序
 

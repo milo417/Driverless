@@ -1,6 +1,6 @@
 # 第二轮官方驱动验证记录 · 2026-09-08
 
-[本轮范围与各品牌证据](../reverse-engineering/brand-round2-2026-09-08.md)。新增实验性运行时为 Rival 3 有线与 Nape Pro，修复 ATK/VGN 的排队状态比较；Glorious、旧 G-Wolves 原生驱动、MCHOSE 与 Attack Shark 的新发现保留各自适配边界。本轮没有实机操作、厂商程序执行或部署。
+[本轮范围与各品牌证据](../../../docs/reverse-engineering/brand-round2-2026-09-08.md)。新增实验性运行时为 Rival 3 有线与 Nape Pro，修复 ATK/VGN 的排队状态比较；Glorious、旧 G-Wolves 原生驱动、MCHOSE 与 Attack Shark 的新发现保留各自适配边界。本轮没有实机操作、厂商程序执行或部署。
 
 ## 本地检查
 

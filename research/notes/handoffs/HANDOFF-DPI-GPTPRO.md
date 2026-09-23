@@ -94,4 +94,4 @@ Finalmouse现有严格预检、一次SET、有界目标GET与保护字段确认�
 
 ## 可粘贴给新对话的请求
 
-> 接续 `/Users/milo/Projects/Repos/Driverless/HANDOFF-DPI-GPTPRO.md`。首轮实现及GPT6Pro第一性原理复核后的删减修复均已完成，先阅读 `/Users/milo/Projects/Repos/Driverless/output/reviews/dpi-simplification-20260910/report.md` 和当前验证记录，不要重复实现或恢复已删除包装。需要后续架构评审时，用Ego Lite阅读同一个GPT Pro会话 `https://chatgpt.com/c/6aa2184e-b114-83ea-a72f-0c0f8c800c98`。继续工作的候选方向是实际Glorious存储档迁移，再推广KO-ONE / G-Wolves，Logitech板载功能后置；按用户后续任务决定范围。保留严格读回、目标隔离和隐藏草稿，若请Pro复核新改动要提供当前版本，旧WebCodex快照没有自动更新。
+> 接续 `/Users/milo/Projects/Repos/Driverless/research/notes/handoffs/HANDOFF-DPI-GPTPRO.md`。首轮实现及GPT6Pro第一性原理复核后的删减修复均已完成，先阅读 `/Users/milo/Projects/Repos/Driverless/output/reviews/dpi-simplification-20260910/report.md` 和当前验证记录，不要重复实现或恢复已删除包装。需要后续架构评审时，用Ego Lite阅读同一个GPT Pro会话 `https://chatgpt.com/c/6aa2184e-b114-83ea-a72f-0c0f8c800c98`。继续工作的候选方向是实际Glorious存储档迁移，再推广KO-ONE / G-Wolves，Logitech板载功能后置；按用户后续任务决定范围。保留严格读回、目标隔离和隐藏草稿，若请Pro复核新改动要提供当前版本，旧WebCodex快照没有自动更新。

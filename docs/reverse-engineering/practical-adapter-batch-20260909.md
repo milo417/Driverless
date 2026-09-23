@@ -17,7 +17,7 @@ The Glorious connection wrapper reuses its identity for the same original interf
 
 [EloShapes intake](../../research/artifacts/eloshapes-batch-20260909.md) collects 21 model labels and 12 MCU labels from five public comparison pages. The reproducible collector connects each to available driver source leads. Thirteen remain source-to-runtime follow-ups; this batch does not count those as implemented adapters.
 
-Browser results and screenshots are in [the six-scenario run](../../output/browser/practical-batch-20260909/README.md). It uses the actual application in Chromium with synthetic HID responses. No physical HID device or vendor executable was opened during this batch. Hardware acceptance remains limited to the previously recorded devices and actions.
+Browser results and screenshots are in the six-scenario run (`output/browser/practical-batch-20260909/README.md`, local only). It uses the actual application in Chromium with synthetic HID responses. No physical HID device or vendor executable was opened during this batch. Hardware acceptance remains limited to the previously recorded devices and actions.
 
 ## 本批最终验证
 

@@ -23,19 +23,19 @@
 
 | 原始证据 | 检查数 | 实测转换 |
 | --- | ---: | --- |
-| [DPI 与回报率](../../research/artifacts/koone-wired-write-verified-20260908.json) | 6 | DPI 1600→1700→1600；1000→500→1000 Hz |
-| [LOD、去抖与切档](../../research/artifacts/koone-wired-performance-verified-20260908.json) | 9 | LOD 1→2→1 mm；去抖 5→7→5 ms；档位 3→4→3 |
-| [非当前档 DPI](../../research/artifacts/koone-wired-inactive-dpi-verified-20260908.json) | 8 | 第一档 400→450→400，活动档仍为 3 |
-| [扩展性能](../../research/artifacts/koone-wired-extended-verified-20260908.json) | 109 | Motion Sync / 直线修正关闭→开启→关闭；角度 0→5→0；休眠 300→360→300 秒 |
-| [基础侧键映射](../../research/artifacts/koone-wired-buttons-verified-20260908.json) | 52 | 五键读回，侧键4 后退→前进→后退 |
+| [DPI 与回报率](../../artifacts/koone-wired-write-verified-20260908.json) | 6 | DPI 1600→1700→1600；1000→500→1000 Hz |
+| [LOD、去抖与切档](../../artifacts/koone-wired-performance-verified-20260908.json) | 9 | LOD 1→2→1 mm；去抖 5→7→5 ms；档位 3→4→3 |
+| [非当前档 DPI](../../artifacts/koone-wired-inactive-dpi-verified-20260908.json) | 8 | 第一档 400→450→400，活动档仍为 3 |
+| [扩展性能](../../artifacts/koone-wired-extended-verified-20260908.json) | 109 | Motion Sync / 直线修正关闭→开启→关闭；角度 0→5→0；休眠 300→360→300 秒 |
+| [基础侧键映射](../../artifacts/koone-wired-buttons-verified-20260908.json) | 52 | 五键读回，侧键4 后退→前进→后退 |
 
 这些检查数是具体断言数量，不是型号或功能覆盖率。没有声称逐值、逐键或断电持久化验证。接收器 DPI/回报率证据单独保留，有线新能力未顺延到接收器。
 
 Chrome 的三份录制均已导出并离线核验：
 
-- [184 帧](../../research/artifacts/koone-wired-browser-capture-review-20260908.json)：非当前档 DPI、LOD 1→0.7→1；92 对请求/响应。
-- [124 帧](../../research/artifacts/koone-wired-browser-draft-capture-review-20260908.json)：Motion Sync 开启/恢复后直接刷新，草稿恢复为停止状态，同意未勾选、提交禁用；62 对。
-- [164 帧](../../research/artifacts/koone-wired-browser-buttons-capture-review-20260908.json)：页面侧键映射、回读与恢复；82 对。没有监听物理点击事件。
+- [184 帧](../../artifacts/koone-wired-browser-capture-review-20260908.json)：非当前档 DPI、LOD 1→0.7→1；92 对请求/响应。
+- [124 帧](../../artifacts/koone-wired-browser-draft-capture-review-20260908.json)：Motion Sync 开启/恢复后直接刷新，草稿恢复为停止状态，同意未勾选、提交禁用；62 对。
+- [164 帧](../../artifacts/koone-wired-browser-buttons-capture-review-20260908.json)：页面侧键映射、回读与恢复；82 对。没有监听物理点击事件。
 
 最终活动档为 3 / 1600 DPI；各档 400、800、1600、3200、6400；1000 Hz；LOD 1 mm；去抖 5 ms；Motion Sync 与直线修正关闭；角度 0；休眠 5 分钟；五键基础映射恢复 1、2、3、4、5。浏览器录制没有包含标准鼠标移动或键盘输入。
 
@@ -43,7 +43,7 @@ Chrome 的三份录制均已导出并离线核验：
 
 OpenMouse 导入与当前 research / coverage / protocol summary / generated capture hook 检查通过。原生来源 1790 项、两条 native HID 导入链、KO 官方来源 4 份及 77 个引用完成离线复核。
 
-原冻结 pipeline 的运行时代码保护仍拒绝当前 `lib/catalog-view.ts`，这是后续应用修改与旧源码基线的区别，未通过改写基线掩盖。[独立历史快照报告](../../research/protocol-extraction/frozen-pipeline-verification.json) 验证 8 个输入和 693 个资产文件、重建 3 个 JSON 输出；另列 21 个当前代码差异，不认可替代哈希。`REPORT.md` 仅做已有哈希锚定，不声称重建了正文。
+原冻结 pipeline 的运行时代码保护仍拒绝当前 `lib/catalog-view.ts`，这是后续应用修改与旧源码基线的区别，未通过改写基线掩盖。[独立历史快照报告](../../protocol-extraction/frozen-pipeline-verification.json) 验证 8 个输入和 693 个资产文件、重建 3 个 JSON 输出；另列 21 个当前代码差异，不认可替代哈希。`REPORT.md` 仅做已有哈希锚定，不声称重建了正文。
 
 第一轮 Fable 5.1 仓库审计已完成并修复问题。第二轮完整仓库读取被自动审批拒绝；已完成的 [Fable 通用优化方案](public-hid-design-fable-5.1.md) 没有读取代码或实机录制，不等同仓库审计。另已备好 [30 文件的明确复查范围](fable-review-scope.md)，等待批准后才能发送。
 

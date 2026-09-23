@@ -22,22 +22,22 @@
 
 用户提出用虚拟硬件接受官方驱动写入。本批在隔离 Chromium 页面实现了 WebHID 虚拟设备。真正的 LAMZU 官方网页驱动识别为 Maya X 8K，通过自己的 UI 完成六次设置操作，发出十帧 SET。十帧与 Driverless 编码完全一致；重新进入官方设置页后可读回修改值。最终模拟器从空白页面启动，也能以零 SET、零接收错误读出三组独立 X/Y DPI。
 
-这项试验的价值是获得官方客户端实际产生的报文。GET 回复来自模拟器，不能由此推导真实固件或断电持久化已验证；它也不是内核 USB 设备。完整步骤、报文和截图见 [官方驱动试验](../../../output/browser/vendor-virtual-hid-20260909/README.md)。
+这项试验的价值是获得官方客户端实际产生的报文。GET 回复来自模拟器，不能由此推导真实固件或断电持久化已验证；它也不是内核 USB 设备。完整步骤、报文和截图见 [官方驱动试验](../../../../output/browser/vendor-virtual-hid-20260909/README.md)。
 
 ## 验证记录
 
-最终结果与文件 SHA-256 记入 [本批验证清单](../../../research/artifacts/direct-batch-final-verification-20260909.json)。协议 829、应用 319、服务端 38 项通过，合计 **1186 通过、0 失败、1 项 PostgreSQL 环境测试跳过**。原先 1070 通过的记录保留为上一批历史，不覆盖或累加为本批独立用例。
+最终结果与文件 SHA-256 记入 [本批验证清单](../../../artifacts/direct-batch-final-verification-20260909.json)。协议 829、应用 319、服务端 38 项通过，合计 **1186 通过、0 失败、1 项 PostgreSQL 环境测试跳过**。原先 1070 通过的记录保留为上一批历史，不覆盖或累加为本批独立用例。
 
 - 浏览器操作记录共 48 项，覆盖 LAMZU、KO-ONE、Razer、Pulsar、Ninjutso、ATK、Nape、M6、Endgame 九类页面。包含成功写入、非法参数、未知字段保留和忽略写入后的错误路径；不是 48 项实机测试。
-- [来源复核](../../../research/artifacts/direct-batch-root-source-verification-20260909.json)重新计算了 11 份事实清单涉及的 25 个完整来源、138 处引用片段的哈希，并记录关键语义核对。重复引用不算成独立来源。
-- [XM2 原生复核](../../../research/artifacts/xm2-force-fps-root-native-verification-20260909.json)独立确认控件、消息表、严格布尔值和配置偏移。厂商 EXE 未运行。
+- [来源复核](../../../artifacts/direct-batch-root-source-verification-20260909.json)重新计算了 11 份事实清单涉及的 25 个完整来源、138 处引用片段的哈希，并记录关键语义核对。重复引用不算成独立来源。
+- [XM2 原生复核](../../../artifacts/xm2-force-fps-root-native-verification-20260909.json)独立确认控件、消息表、严格布尔值和配置偏移。厂商 EXE 未运行。
 
 ## 批量型号测试
 
 用户要求尽量覆盖更多鼠标后，继续将官网试验扩为 21 个 LAMZU/WLMOUSE 型号、49 个有线/接收器端点的矩阵。每项都重新加载官方网页，只提供当前测试身份，由官方代码识别。49 项全部与对应官方目录行匹配，设置写入为零，接收错误为零。这批检查只证明模拟身份的官方识别和初始读取；逐功能写入覆盖来自协议测试及两家详细官方 UI 试验。
 
-WLMOUSE 的详细试验新增四次操作、五帧 SET，独立编码全部匹配；返回设备列表后重新进入也读回 DPI Lock 850。与 LAMZU 合计十次官方 UI 操作、十五帧 SET。完整证据见 [官方批测说明](../../../output/browser/vendor-virtual-hid-20260909/README.md)。
+WLMOUSE 的详细试验新增四次操作、五帧 SET，独立编码全部匹配；返回设备列表后重新进入也读回 DPI Lock 850。与 LAMZU 合计十次官方 UI 操作、十五帧 SET。完整证据见 [官方批测说明](../../../../output/browser/vendor-virtual-hid-20260909/README.md)。
 
-现有 [适配器批测矩阵](../../../research/artifacts/current-adapter-batch-matrix-20260909.json)列出 202 个 USB 候选身份，按 15 个适配器 ID 分组，属于 13 个运行时家族。候选身份仍需描述符、内部 CID/MID、固件及实际字段检查；202 不代表 202 款鼠标已经实机验收。后续按协议家族扩展，优先解决能覆盖多个明确型号的共同读写链路；范围与待办见 [当前功能差距](../../reverse-engineering/remaining-device-functions-20260909.md)。
+现有 [适配器批测矩阵](../../../artifacts/current-adapter-batch-matrix-20260909.json)列出 202 个 USB 候选身份，按 15 个适配器 ID 分组，属于 13 个运行时家族。候选身份仍需描述符、内部 CID/MID、固件及实际字段检查；202 不代表 202 款鼠标已经实机验收。后续按协议家族扩展，优先解决能覆盖多个明确型号的共同读写链路；范围与待办见 [当前功能差距](../../../../docs/reverse-engineering/remaining-device-functions-20260909.md)。
 
-全部新功能仍属来源审阅和模拟传输验证。真实设备、无线环境和断电持久化待实机验收。Ninjutso System Mode、Razer 非对称抬起/落下等未解冲突保持未开放。完整后续范围见 [当前功能差距](../../reverse-engineering/remaining-device-functions-20260909.md)。
+全部新功能仍属来源审阅和模拟传输验证。真实设备、无线环境和断电持久化待实机验收。Ninjutso System Mode、Razer 非对称抬起/落下等未解冲突保持未开放。完整后续范围见 [当前功能差距](../../../../docs/reverse-engineering/remaining-device-functions-20260909.md)。

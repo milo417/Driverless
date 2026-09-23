@@ -4,8 +4,8 @@
 
 - [对比与核验结论](comparison.md)
 - [Fable 最终原文](fable.md)：逐字保存最终 `result.result`，只追加一个换行，没有编辑其判断。
-- [本体在对比前封存的结论](../../../research/artifacts/codex-direct-buttons-precomparison-20260909.json)：14:22:40 UTC 保存，未在对比后改写。
-- [运行、模型与原件检查清单](../../../research/artifacts/direct-fable-comparison-20260909.json)
+- [本体在对比前封存的结论](../../../artifacts/codex-direct-buttons-precomparison-20260909.json)：14:22:40 UTC 保存，未在对比后改写。
+- [运行、模型与原件检查清单](../../../artifacts/direct-fable-comparison-20260909.json)
 
 成功运行于 14:25:08–14:29:09 UTC，实际 assistant model 只有 `claude-fable-5-1`，22 轮、21 次 `Read`/`Glob` 调用，退出码 0，最终结果成功，没有委派或切换模型。提供给它的是 30 份带机器码的反汇编文本、23 个原件字符串及 4 份官方 JSON，没有本体结论、此前报告、skill 内容或最终生产代码。30 份文本及对应原件字节、23 个字符串和 4 份 JSON 均重新校验通过。
 
