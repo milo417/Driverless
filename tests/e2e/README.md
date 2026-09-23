@@ -83,7 +83,7 @@ Add a test to `mouse-page.test.mjs`. For example, choosing a polling rate:
 
 ```js
 test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeout: 15000 }, async t => {
-  const page = await connectScyrox(t);
+  const page = await connectScyrox(t, { browser, app });
   await page.click(button('500 Hz'));
   await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the write to finish');
 
@@ -105,4 +105,6 @@ test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeo
 - End with `assert.deepEqual(page.exceptions(), [])`, so an uncaught error in
   the page fails the test.
 - A new file in `tests/e2e/` runs too. Give it its own `before` and `after`,
-  as `mouse-page.test.mjs` has.
+  as `mouse-page.test.mjs` has, and import what it needs from
+  `helpers/mouse-page.mjs`: `connectScyrox()`, the page expressions `status`,
+  `device`, `activeStage` and `pressedPollingRate`, and the finders.

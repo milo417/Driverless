@@ -1,5 +1,6 @@
 // Setup shared by the browser tests: build and serve the real /mouse page,
-// start headless Chrome, and open the page with a virtual HID device injected.
+// start headless Chrome, open the page with a virtual HID device injected,
+// and the page expressions and connect step every test file needs.
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -59,8 +60,21 @@ export function virtualScyroxScript(seedChanges = {}, { productName } = {}) {
   return productName ? `${script}\nwindow.DriverlessVirtualHid.device.productName = ${JSON.stringify(productName)};\n` : script;
 }
 
-// Expressions that find what a user would look for on the page. Each one is a
-// string of JavaScript evaluated inside the page and returns an element or undefined.
+// Page expressions. Each one is a string of JavaScript source, not a value:
+// a test puts it inside a larger expression and hands that to
+// page.evaluate(), page.waitFor() or page.click(), which run it in the page.
+
+// The text of the connection status badge, such as "Settings ready".
+export const status = `document.querySelector('.connection-status')?.textContent`;
+// The virtual device model. See the README for what it records.
+export const device = 'window.DriverlessVirtualHid.device';
+// The DPI stage tile marked Active.
+export const activeStage = `[...document.querySelectorAll('.mc-stage-tile')].find(tile => tile.textContent.includes('Active'))`;
+// The labels of the pressed polling rate buttons, such as ['1,000 Hz'].
+export const pressedPollingRate = `[...document.querySelectorAll('[aria-label="Polling rate"] button[aria-pressed=true]')].map(el => el.textContent)`;
+
+// These find what a user would look for, by visible text or aria-label, and
+// return the element or undefined.
 export function button(label, scope = 'document') {
   return `[...${scope}.querySelectorAll('button')].find(el => el.checkVisibility() && (el.textContent.trim() === ${JSON.stringify(label)} || el.getAttribute('aria-label') === ${JSON.stringify(label)}))`;
 }
@@ -94,6 +108,17 @@ export async function openMousePage(t, { browser, app, deviceScript }) {
   if (deviceScript) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: deviceScript });
   await page.send('Page.navigate', { url: `${app.url}/mouse` });
   await page.waitFor(`${button('Connect mouse')}?.disabled === false`, 'the /mouse page to offer "Connect mouse"');
+  return page;
+}
+
+// Opens /mouse with the virtual Scyrox device, clicks Connect mouse and waits
+// until the page has read the settings. The status badge is recorded from
+// before the click, so statusHistory() has every phase of the connection.
+export async function connectScyrox(t, { browser, app, deviceScript = virtualScyroxScript() }) {
+  const page = await openMousePage(t, { browser, app, deviceScript });
+  await page.recordStatus();
+  await page.click(button('Connect mouse'));
+  await page.waitFor(`${status} === 'Settings ready'`, 'the settings to be read');
   return page;
 }
 

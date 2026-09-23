@@ -3,19 +3,15 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
-import { button, input, openMousePage, section, startApp, startBrowser, virtualScyroxScript } from './helpers/mouse-page.mjs';
+import {
+  activeStage, button, connectScyrox, device, input, openMousePage, pressedPollingRate, section, startApp, startBrowser, status, virtualScyroxScript,
+} from './helpers/mouse-page.mjs';
 
 // The official Scyrox web app was run against this same virtual device. It
 // read 800 x 1000 DPI and 1000 Hz from it, and sent this one frame to set
 // 1200 DPI: SET (7) at address 16 (stage 2), 4 bytes: 23 23 0 39.
 const official = JSON.parse(await readFile(new URL('../../research/artifacts/vendor-virtual-hid-scyrox-20260909.json', import.meta.url), 'utf8'));
 const officialSetDpi1200 = official.actions.find(action => action.name === 'Set DPI 1200').writes;
-
-// In-page expressions used by several tests.
-const status = `document.querySelector('.connection-status')?.textContent`;
-const device = 'window.DriverlessVirtualHid.device';
-const activeStage = `[...document.querySelectorAll('.mc-stage-tile')].find(tile => tile.textContent.includes('Active'))`;
-const pressedPollingRate = `[...document.querySelectorAll('[aria-label="Polling rate"] button[aria-pressed=true]')].map(el => el.textContent)`;
 
 let app, browser;
 before(async () => {
@@ -27,18 +23,8 @@ after(async () => {
   await app?.close();
 });
 
-// Opens /mouse with the virtual Scyrox device, clicks Connect mouse and waits
-// until the page has read the settings.
-async function connectScyrox(t) {
-  const page = await openMousePage(t, { browser, app, deviceScript: virtualScyroxScript() });
-  await page.recordStatus();
-  await page.click(button('Connect mouse'));
-  await page.waitFor(`${status} === 'Settings ready'`, 'the settings to be read');
-  return page;
-}
-
 test('connecting shows the device and the DPI and polling rate it holds', { timeout: 15000 }, async t => {
-  const page = await connectScyrox(t);
+  const page = await connectScyrox(t, { browser, app });
 
   // The device model holds exactly the memory the official app read, so the
   // page must show what the official app showed: 800 x 1000 DPI and 1000 Hz.
@@ -62,7 +48,7 @@ test('connecting shows the device and the DPI and polling rate it holds', { time
 });
 
 test('saving a new DPI sends one SET frame and shows the value read back', { timeout: 15000 }, async t => {
-  const page = await connectScyrox(t);
+  const page = await connectScyrox(t, { browser, app });
   await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
   await page.click(button('Save', section('DPI')));
   await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the write and its readback to finish');
@@ -87,7 +73,7 @@ test('saving a new DPI sends one SET frame and shows the value read back', { tim
 });
 
 test('a write the device does not keep is reported and not shown as current', { timeout: 15000 }, async t => {
-  const page = await connectScyrox(t);
+  const page = await connectScyrox(t, { browser, app });
   // The device acknowledges the next SET frame but does not store it.
   await page.evaluate(`window.DriverlessVirtualHid.inject({ kind: 'echo-without-store', opcode: 7 })`);
   await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
@@ -132,7 +118,7 @@ test('an unknown USB device shows the unsupported result and gets no traffic', {
 });
 
 test('unplugging the mouse during a session shows it as disconnected', { timeout: 15000 }, async t => {
-  const page = await connectScyrox(t);
+  const page = await connectScyrox(t, { browser, app });
   const traceBeforeUnplug = await page.evaluate(`${device}.trace.length`);
   // Closes the device and fires the WebHID disconnect event, as pulling the cable does.
   await page.evaluate('window.DriverlessVirtualHid.close()');
