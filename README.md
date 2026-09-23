@@ -132,6 +132,7 @@ npm run dev:local
 
 ```sh
 npm run verify                              # 类型检查、构建和全部产品测试
+npm run test:e2e                            # 在本机 Chrome 中用虚拟鼠标测试真实 /mouse 页面，见 tests/e2e/README.md
 npm run test:research                       # research/ 下的研究代码与账本测试
 npm run check:types:research                # research/protocols 的类型检查
 npm run research:check                      # research/generated 是否为最新
