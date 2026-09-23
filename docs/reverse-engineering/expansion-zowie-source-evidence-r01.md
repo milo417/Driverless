@@ -18,9 +18,9 @@ The ER-2 tool is a separate original with SHA-256 `a94673665fa11a03a837012da53bf
 
 ## Historical API identity
 
-`tests/fixtures/zowie-support-r01.json` retains 43 successful model API bodies acquired on 2026-09-11 and one real failed refresh. The EC2-DW request on 2026-09-12 returned HTTP 401 and an HTML body. Local hash verification on September 12 does not change a historical acquisition timestamp.
+`research/tests/fixtures/zowie-support-r01.json` retains 43 successful model API bodies acquired on 2026-09-11 and one real failed refresh. The EC2-DW request on 2026-09-12 returned HTTP 401 and an HTML body. Local hash verification on September 12 does not change a historical acquisition timestamp.
 
-`lib/protocols/zowie-source-evidence.ts` decodes model identifiers without conflating a literal plus sign, a space or a suffix. It preserves the raw unknown metadata, separates firmware documents, firmware update packages and user manuals, and leaves `hostConfiguration` unproven. An empty successful API result stays an empty snapshot, with no claim about all possible support sources.
+`research/protocols/zowie-source-evidence.ts` decodes model identifiers without conflating a literal plus sign, a space or a suffix. It preserves the raw unknown metadata, separates firmware documents, firmware update packages and user manuals, and leaves `hostConfiguration` unproven. An empty successful API result stays an empty snapshot, with no claim about all possible support sources.
 
 `acceptZowieMetadataRefresh` is a synchronous metadata update helper. It rejects the 401 body, malformed responses, wrong identities and older acquisitions while retaining the previous snapshot. It has no HID transport or device-write behavior. The caller must verify actual source bytes against the acquisition manifest; the TypeScript reader checks the shape of the provenance fields and does not itself calculate a cryptographic hash.
 

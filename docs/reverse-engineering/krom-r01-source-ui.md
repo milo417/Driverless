@@ -8,7 +8,7 @@ Session: `wc_sess_31d0d9d96aa04683924a173960b83ea6`.
 
 ## Source-bound implementation
 
-`lib/protocols/krom-r01-korps-source.ts` exports `inspectKorpsSourceIni(text)` and `KORPS_SOURCE_LIMITS`. The function consumes losslessly decoded INI source text and extracts:
+`research/protocols/krom-r01-korps-source.ts` exports `inspectKorpsSourceIni(text)` and `KORPS_SOURCE_LIMITS`. The function consumes losslessly decoded INI source text and extracts:
 
 | Frozen source location | Interpretation | Literal |
 | --- | --- | --- |

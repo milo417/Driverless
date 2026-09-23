@@ -43,7 +43,7 @@
 ```sh
 node scripts/driver-coverage.mjs
 node scripts/driver-coverage.mjs --check
-node --test tests/driver-coverage.test.mjs
+node --test research/tests/driver-coverage.test.mjs
 ```
 
 脚本不访问网络，不执行第三方包或下载的驱动，不修改已有 `research-run.mjs` 的生成结果。它检查全部输入来源行和默认审核 sidecar，输出可重复的 JSON 和 Markdown。sidecar 本身的 SHA 纳入输入摘要；`--check` 与测试都使用同一个默认文件，发现未更新的输出即失败。

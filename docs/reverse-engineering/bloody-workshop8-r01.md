@@ -40,6 +40,6 @@ The state-control helper 0x5a0f2c and the model-dependent selector remain unimpl
 
 ## New code
 
-`lib/protocols/bloody-workshop8-image.ts` is an independent, source-pinned offline parser. It copies all 256 input bytes, preserves unknown data and out-of-range words, freezes metadata, returns copied raw bytes and provides an all-byte diff of two supplied complete images. `hardwareQualified` and `persistenceVerified` always remain false.
+`research/protocols/bloody-workshop8-image.ts` is an independent, source-pinned offline parser. It copies all 256 input bytes, preserves unknown data and out-of-range words, freezes metadata, returns copied raw bytes and provides an all-byte diff of two supplied complete images. `hardwareQualified` and `persistenceVerified` always remain false.
 
 Before adding a transport session, establish actual device/firmware/connection identity, descriptor report length, the selector for the two wire formats, a complete fresh image GET and response association. Isolated ordinary key-map semantics and its unknown-action preservation need separate evidence. No macros, rapidfire, complex actions or activation work was performed.

@@ -37,6 +37,6 @@ P713 desktop Gear 1.0.3.2 declares 100..36000 DPI while web 1.00.06 declares a 4
 
 ## Verification and integration
 
-The single-process test entry `tests/hid-asusrog-gearlink-r01.test.mjs` passed 47 synthetic tests. The explicit two-entry TypeScript check passed afterwards. Fixed vectors are independently hand-derived from the two sources. Validation covers logical headers, lengths, byte views, units, unknown fields, immutable observations, source identity rejection and lack of false freshness/persistence claims. It does not cover live HID, physical report descriptors, asynchronous sessions or write persistence.
+The single-process test entry `research/tests/hid-asusrog-gearlink-r01.test.mjs` passed 47 synthetic tests. The explicit two-entry TypeScript check passed afterwards. Fixed vectors are independently hand-derived from the two sources. Validation covers logical headers, lengths, byte views, units, unknown fields, immutable observations, source identity rejection and lack of false freshness/persistence claims. It does not cover live HID, physical report descriptors, asynchronous sessions or write persistence.
 
 See the local handoff directory for validation logs, hashes, channel matrices and missing native material. Its `BLOCKED_ACTIONS.json` records an explicit final-coordination diagnostic block. That diagnostic and all inherited stopped operations remain closed. This document does not authorize integration, new acquisition, another family or another run window.

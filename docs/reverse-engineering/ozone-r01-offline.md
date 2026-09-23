@@ -2,7 +2,7 @@
 
 Session: `wc_sess_70d5a2218a284390b4a3292403f6a3ab`.
 
-This delivery covers Neon X40 1.0.3, its two frozen configuration variants, and Exon X90 1.0.4. The code is `lib/protocols/ozone-r01-offline.ts`. It has no transport, device access, experiment session, production registration, or persistence claim. Every decoded record remains `writeBaselineEligible=false`, with freshness and cache exclusion unproven.
+This delivery covers Neon X40 1.0.3, its two frozen configuration variants, and Exon X90 1.0.4. The code is `research/protocols/ozone-r01-offline.ts`. It has no transport, device access, experiment session, production registration, or persistence claim. Every decoded record remains `writeBaselineEligible=false`, with freshness and cache exclusion unproven.
 
 ## Evidence and provenance
 
@@ -109,13 +109,13 @@ The directed suite executed once: 35 tests passed, 0 failed, 0 skipped, 0 cancel
 The code and tests were unchanged after the successful run. The exact process command was:
 
 ```
-node --experimental-strip-types tests/helpers/ozone-r01-validate.mjs test
+node --experimental-strip-types research/tests/helpers/ozone-r01-validate.mjs test
 ```
 
 Directed TypeScript validation also exited 0:
 
 ```
-node tests/helpers/ozone-r01-validate.mjs types
+node research/tests/helpers/ozone-r01-validate.mjs types
 ```
 
 The helper invokes the installed TypeScript 5.9.3 CLI in the same process with `--project output/reviews/brand-parallel-20260912/pro/ozone-r01/tsconfig.directed.json`. This config extends the shared project settings and selects only the brand module. It preserves ES2017, esnext modules and bundler resolution, disables incremental output and adds no allowImportingTsExtensions flag. Node v22.19.0 executes the tests in one process. `validation/test.json` and `validation/types.json` contain actual commands, exit codes, input hashes and stdout/stderr hashes; the corresponding logs are retained.

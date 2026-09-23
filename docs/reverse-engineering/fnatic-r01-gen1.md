@@ -127,7 +127,7 @@ Pointer speed, scrolling and double-click controls include host-global settings.
 ## API example
 
 ```ts
-import { fnaticClutchGen1Offline } from '../../lib/protocols/fnatic-r01-clutch.ts';
+import { fnaticClutchGen1Offline } from '../../research/protocols/fnatic-r01-clutch.ts';
 
 const profile = fnaticClutchGen1Offline.parseProfile(existing128Bytes);
 const edited = fnaticClutchGen1Offline.patchCpi(profile.raw, [

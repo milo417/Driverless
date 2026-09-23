@@ -9,7 +9,7 @@ const output = path.join(root, 'output/reviews/brand-parallel-20260912/pro/bequi
 const attempt = process.argv[2];
 const mode = process.argv[3] ?? 'both';
 if (!/^\d{3}$/.test(attempt ?? '') || !['both', 'tests', 'types', 'profile'].includes(mode)) {
-  throw new Error('Usage: node tests/helpers/bequiet-r01-validate.mjs NNN [both|tests|types|profile]');
+  throw new Error('Usage: node research/tests/helpers/bequiet-r01-validate.mjs NNN [both|tests|types|profile]');
 }
 const dest = path.join(output, 'validation', `attempt-${attempt}`);
 if (existsSync(dest)) throw new Error('Validation attempt already exists');

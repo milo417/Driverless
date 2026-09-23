@@ -104,7 +104,7 @@ Run from the repository root with Python 3, installed 7z and the original acquis
     python3 scripts/research/native-protocol-extract.py --extract
     python3 scripts/research/native-protocol-extract.py
     python3 scripts/research/native-protocol-extract.py --verify
-    python3 tests/native-protocol-extract.test.py
+    python3 research/tests/native-protocol-extract.test.py
 
 The first command reuses verified cached children and extracts missing selected members. The second regenerates JSON from hashed local sources. Neither downloads or runs vendor programs. The verifier checks all source hashes, parent hashes, carved/ASAR byte ranges and reviewed evidence spans.
 

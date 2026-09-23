@@ -9,7 +9,7 @@ The [component harness](reverse-engineering/component-harness.md) adds an offlin
 ## Run and verify
 
 ```sh
-node --test tests/research-*.test.mjs
+node --test research/tests/research-*.test.mjs
 node scripts/research-run.mjs
 node scripts/research-run.mjs --check
 ```

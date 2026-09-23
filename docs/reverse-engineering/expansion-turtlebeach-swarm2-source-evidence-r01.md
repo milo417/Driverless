@@ -47,7 +47,7 @@ Burst II Pro text extraction exited 0 but produced only a form feed. Its connect
 
 ## Reader implementation and testing
 
-`lib/protocols/turtlebeach-swarm2-source-evidence.ts` parses retained JSON, INI and installer-listing text. It has no network, native process, HID or runtime registration path. Source unknown fields and complete component histories are preserved. The reader takes the first declared version entry as source ordering, without claiming to independently determine the newest release.
+`research/protocols/turtlebeach-swarm2-source-evidence.ts` parses retained JSON, INI and installer-listing text. It has no network, native process, HID or runtime registration path. Source unknown fields and complete component histories are preserved. The reader takes the first declared version entry as source ordering, without claiming to independently determine the newest release.
 
 The focused suite covers all model fixture hashes, separate application/component identities, legacy separation, missing and malformed data, blank versions, opaque compatibility values, saved package classification and untrusted source text. The combined lane result is 38 passing tests and a passing explicit two-module TypeScript check; all 12 frozen test/toolchain inputs match before and after.
 

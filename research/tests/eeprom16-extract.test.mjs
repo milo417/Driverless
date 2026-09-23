@@ -1,4 +1,4 @@
-// node --test tests/eeprom16-extract.test.mjs
+// node --test research/tests/eeprom16-extract.test.mjs
 // The ATK identity table is generated from a vendor bundle that is re-minified
 // on every build. These cases pin the extractor to what the bundle declares
 // about itself rather than to any minified identifier, and make an empty

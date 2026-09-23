@@ -46,7 +46,7 @@ npm run research:harness -- --case mchose-a7-v2-pro
 npm run research:harness -- --case attackshark-x3-pro-ch585
 npm run research:harness -- --case attackshark-x3-pro-pan1080
 npm run research:harness -- --case all
-node --test tests/research-harness*.test.mjs
+node --test research/tests/research-harness*.test.mjs
 ```
 
 默认运行全量清单与全部 17 个鼠标组件。`--family` 保留全量清单，只执行选中协议组件；`--case` 聚焦一个详细证据分支。`--list` 列出两个层次的入口。

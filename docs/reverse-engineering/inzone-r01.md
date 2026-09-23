@@ -83,9 +83,9 @@ Scoped TypeScript initially exited 2 on `NameImage | undefined` inference. Addin
 Reproduce only the affected checks:
 
 ```text
-python3 tests/helpers/inzone-r01-validate.py tests
-python3 tests/helpers/inzone-r01-validate.py native-tests
-python3 tests/helpers/inzone-r01-validate.py types
+python3 research/tests/helpers/inzone-r01-validate.py tests
+python3 research/tests/helpers/inzone-r01-validate.py native-tests
+python3 research/tests/helpers/inzone-r01-validate.py types
 ```
 
 Real HID, browser UI, actual-device GET/readback and reboot persistence remain untested. Acquisition requests and integration constraints are in the lane handoff directory.

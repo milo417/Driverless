@@ -19,15 +19,15 @@
 
 ## 模块入口
 
-`lib/protocols/lenovo-lac-profile-image.ts` 处理 M300、M300s 和 M500 的单 profile。它完整保留 30 字节名称、十个五字节按键记录、五组 X/Y DPI、回报率原码、活动及默认档位、计数、锁定和未知区、灯光原始数据。M500 独立处理灯光等级及三个灯光通道。
+`research/protocols/lenovo-lac-profile-image.ts` 处理 M300、M300s 和 M500 的单 profile。它完整保留 30 字节名称、十个五字节按键记录、五组 X/Y DPI、回报率原码、活动及默认档位、计数、锁定和未知区、灯光原始数据。M500 独立处理灯光等级及三个灯光通道。
 
-`lib/protocols/lenovo-lac-sync-image.ts` 处理上述三款的完整离线同步类图像。M300/M300s 保留三字节头和一个 profile；M500 保留六字节头及四个 profile。它不截取原生 261 字节分配区来伪造 M300 的 132 字节图像。
+`research/protocols/lenovo-lac-sync-image.ts` 处理上述三款的完整离线同步类图像。M300/M300s 保留三字节头和一个 profile；M500 保留六字节头及四个 profile。它不截取原生 261 字节分配区来伪造 M300 的 132 字节图像。
 
-`lib/protocols/lenovo-lac-profile-review-session.ts` 接受调用者提供的离线图像读取回调。每次 reload 重新调用回调；图像比较检查全部字节；旧基线和其他 session 的基线不能混用。同一回调对象在多个实例间串行化，超时后仍等待底层晚到调用结束才释放顺序。关闭、排队超时和迟到结果不会发布新快照。该所有权仅覆盖回调对象，不能据此声称锁定了真实设备或接口。
+`research/protocols/lenovo-lac-profile-review-session.ts` 接受调用者提供的离线图像读取回调。每次 reload 重新调用回调；图像比较检查全部字节；旧基线和其他 session 的基线不能混用。同一回调对象在多个实例间串行化，超时后仍等待底层晚到调用结束才释放顺序。关闭、排队超时和迟到结果不会发布新快照。该所有权仅覆盖回调对象，不能据此声称锁定了真实设备或接口。
 
-`lib/protocols/lenovo-lac-m600-image.ts` 为 M600、M600s 和 Qi 分别固定 UI/DLL 哈希与 DPI 解释。它完整保留 11 个五字节按键、四组 DPI 和两个灯光通道。M600 的 160 项表由 `M600_DPI_TABLE.json` 中的字面量证据固定，反向表已核对一致。S/Qi 活动 getter 没有使用该离散表。源码同步类对 Stealth 的强制填值没有复制到图像解析器，原始头部字节保留不变。
+`research/protocols/lenovo-lac-m600-image.ts` 为 M600、M600s 和 Qi 分别固定 UI/DLL 哈希与 DPI 解释。它完整保留 11 个五字节按键、四组 DPI 和两个灯光通道。M600 的 160 项表由 `M600_DPI_TABLE.json` 中的字面量证据固定，反向表已核对一致。S/Qi 活动 getter 没有使用该离散表。源码同步类对 Stealth 的强制填值没有复制到图像解析器，原始头部字节保留不变。
 
-`lib/protocols/lenovo-lac-button-image.ts` 独立绑定六张普通按键表，共 97 项来源字面量条目。M500 使用独立 DPI 加减和 profile 切换代码；M600 的 Stealth 代码不扩展到其他型号。厂商普通动作查找只检查首字节。新解码同时提供 UI 首字节解释和规范记录判断：尾部非零时不宣称规范动作，全部五字节继续保留。未知值和 F2 宏记录不改写、不分配宏、不猜测尾部语义。
+`research/protocols/lenovo-lac-button-image.ts` 独立绑定六张普通按键表，共 97 项来源字面量条目。M500 使用独立 DPI 加减和 profile 切换代码；M600 的 Stealth 代码不扩展到其他型号。厂商普通动作查找只检查首字节。新解码同时提供 UI 首字节解释和规范记录判断：尾部非零时不宣称规范动作，全部五字节继续保留。未知值和 F2 宏记录不改写、不分配宏、不猜测尾部语义。
 
 ## 活动调用链
 

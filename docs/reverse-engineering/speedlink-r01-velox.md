@@ -4,7 +4,7 @@
 
 This document applies only to the acquired VELOX SL-680102-BK Windows 1.2.5 package. `DeviceDriver.exe` is identified by SHA256 `0196e57abb0faa12dadd8387334de1a363d7b15d8e7ecbed90a272d94408e67e`; its generic filename grants no compatibility with another application. `YJXUI.dll` has SHA256 `51b5e718654bfec10ba8c6418ba17bc2e312da8232e27f67096411da35c0b9c4`.
 
-`lib/protocols/speedlink-r01-velox-offline.ts` implements an offline configuration-declaration reader and a source-level ordinary output-frame parser. The only named ordinary operation is the observed `report_rate` request. It also exposes conservative inspection of the caller's reply marker and the separate Feature API wrapper's return value. It creates no outbound command, transport or experimental session, opens no HID device and registers no production support.
+`research/protocols/speedlink-r01-velox-offline.ts` implements an offline configuration-declaration reader and a source-level ordinary output-frame parser. The only named ordinary operation is the observed `report_rate` request. It also exposes conservative inspection of the caller's reply marker and the separate Feature API wrapper's return value. It creates no outbound command, transport or experimental session, opens no HID device and registers no production support.
 
 The module's gates remain `writeBaselineEligible=false`, `productionRegistered=false`, `hardwareVerified=false`. Independent GET, request correlation, freshness, cache exclusion, persistence and per-connection report binding are unproven.
 
@@ -76,7 +76,7 @@ The remaining xref artifacts preserve the discovery chain. The YJXUI DPI imports
 
 ## Verification
 
-Command: `node tests/helpers/speedlink-r01-validate.mjs velox 01`.
+Command: `node research/tests/helpers/speedlink-r01-validate.mjs velox 01`.
 
 Actual result: exit 0, 25 tests passed, 0 failures/cancellations/skips and 0 directed TypeScript diagnostics. Source/test/helper/config SHA256 values, exact argv, stdout/stderr, TAP and checker settings are saved in `velox-validation-01.json` and sibling logs. The checker uses the project's ES2017/ESNext/bundler options without `allowImportingTsExtensions` and without shared configuration edits. The tests run in one process with isolation `none`, concurrency 1.
 

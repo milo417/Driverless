@@ -86,4 +86,4 @@ Linux 文件名中的旧版本提示不覆盖内部 0.6.2。Mac package 包含�
 
 ## 验证入口
 
-`tests/hid-orbital-dms.test.mjs` 使用独立状态模型 `tests/helpers/orbital-dms-memory.mjs`。手工请求向量位于 `tests/fixtures/orbital-dms-vectors.json`，明确标记非抓包。最终 `orbital-02/RESULT.json` 记录 35 项合成测试通过、两个显式 TypeScript 入口检查成功、命令、退出码、日志 SHA 及输入前后哈希。未运行全库测试、构建或浏览器。
+`research/tests/hid-orbital-dms.test.mjs` 使用独立状态模型 `research/tests/helpers/orbital-dms-memory.mjs`。手工请求向量位于 `research/tests/fixtures/orbital-dms-vectors.json`，明确标记非抓包。最终 `orbital-02/RESULT.json` 记录 35 项合成测试通过、两个显式 TypeScript 入口检查成功、命令、退出码、日志 SHA 及输入前后哈希。未运行全库测试、构建或浏览器。
