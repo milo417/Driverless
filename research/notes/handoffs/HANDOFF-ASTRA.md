@@ -2,21 +2,21 @@
 
 ## 最新专项入口：DPI 与 GPT Pro 评审（2026-09-09 晚）
 
-本次 DPI 后续工作先读 [HANDOFF-DPI-GPTPRO.md](/Users/milo/Projects/Repos/Driverless/HANDOFF-DPI-GPTPRO.md)。用户要求新对话必须查看其中链接的同一个 GPT Pro 会话；交接包括完整报告、现有修复、尚未实施的四项改造和验收边界。下文继续保留较早的项目背景，DPI 当前范围以该专项交接与主仓现有代码为准。
+本次 DPI 后续工作先读 [HANDOFF-DPI-GPTPRO.md](HANDOFF-DPI-GPTPRO.md)。用户要求新对话必须查看其中链接的同一个 GPT Pro 会话；交接包括完整报告、现有修复、尚未实施的四项改造和验收边界。下文继续保留较早的项目背景，DPI 当前范围以该专项交接与主仓现有代码为准。
 
 ## 当前继续入口（2026-09-09）
 
 后续以主仓工作区为准。9 月 7 日发布信息及下文旧范围是历史记录；9 月 8–9 日新增协议、统一控件与驱动面板仍为本地未提交改动，尚未部署。不要以旧的只读/端点表覆盖当前实现。
 
-当前入口是 [统一设备控件](docs/shared-device-controls.md)、[逐家功能差距](docs/reverse-engineering/remaining-device-functions-20260909.md)与[验证记录](docs/verification.md)。注册表有 13 个鼠标驱动、202 个目录 USB 端点；准确能力仍取决于身份和实际回读。本轮继续加入 GW 固件限定宏、键盘/媒体绑定、HID++ 2202、Finalmouse 灯与 SLX TMR、Razer Smart Tracking 高度、M6 休眠和 XM2 LOD。
+当前入口是 [统一设备控件](../../../docs/shared-device-controls.md)、[逐家功能差距](../../../docs/reverse-engineering/remaining-device-functions-20260909.md)与[验证记录](../../../docs/verification.md)。注册表有 13 个鼠标驱动、202 个目录 USB 端点；准确能力仍取决于身份和实际回读。本轮继续加入 GW 固件限定宏、键盘/媒体绑定、HID++ 2202、Finalmouse 灯与 SLX TMR、Razer Smart Tracking 高度、M6 休眠和 XM2 LOD。
 
-[新的 Fable 5.1 来源复核](docs/audit/fable-continuation-20260909/README.md)已完成，四组旧来源报告及补充 Razer/G HUB 材料各有明确冻结范围；不覆盖本轮后来新增的 GW 固件或全部最终生产代码。旧 429 记录保留，不当作此次成功运行。
+[新的 Fable 5.1 来源复核](../audit/fable-continuation-20260909/README.md)已完成，四组旧来源报告及补充 Razer/G HUB 材料各有明确冻结范围；不覆盖本轮后来新增的 GW 固件或全部最终生产代码。旧 429 记录保留，不当作此次成功运行。
 
 主仓本地开发预览使用 `http://127.0.0.1:4173/app`；原 4185 审阅副本的状态不可替代主仓。没有新增实机验收或线上发布。
 
-两小时续作最终验证：协议 721/721、应用 311/311、服务端 38 通过及 1 项 PostgreSQL 环境跳过，合计 **1070 通过、0 失败、1 跳过**；类型、构建、Lint 与两份生成清单检查通过。第二轮完整 harness 的 62 个协议/测试文件哈希与当前文件一致。[机器清单](research/artifacts/controls-continuation-final-verification-20260909.json)、[浏览器记录](output/browser/controls-continuation-20260909/README.md)和[本地材料入口](.mouselab-local/README-controls-continuation-20260909.md)均已整理。宏草稿恢复与手机 DPI 布局问题已修复；测试空间与临时服务已清理。
+两小时续作最终验证：协议 721/721、应用 311/311、服务端 38 通过及 1 项 PostgreSQL 环境跳过，合计 **1070 通过、0 失败、1 跳过**；类型、构建、Lint 与两份生成清单检查通过。第二轮完整 harness 的 62 个协议/测试文件哈希与当前文件一致。[机器清单](../../artifacts/controls-continuation-final-verification-20260909.json)、[浏览器记录](../../../output/browser/controls-continuation-20260909/README.md)和[本地材料入口](../../../.mouselab-local/README-controls-continuation-20260909.md)均已整理。宏草稿恢复与手机 DPI 布局问题已修复；测试空间与临时服务已清理。
 
-新增 SUPERLIGHT 2 按键资料已连到五键双层配置、网页 RPC 和原生 0x8110 入口。按用户追加要求，本体直接解码内置鼠标动作 ID，并完成与实际 Fable 5.1 的[独立解释对比](docs/audit/direct-fable-comparison-20260909/README.md)：设备映射表与主机宏请求并存，按住期间保留旧映射、松开后补发；断电保存仍未知。仍缺 RPC→活动设备配置闭环与实际 feature 发现。下一步入口在 [G HUB 后续](docs/reverse-engineering/ghub-followup-20260909.md)，不得据此宣称按键驱动已完成。
+新增 SUPERLIGHT 2 按键资料已连到五键双层配置、网页 RPC 和原生 0x8110 入口。按用户追加要求，本体直接解码内置鼠标动作 ID，并完成与实际 Fable 5.1 的[独立解释对比](../audit/direct-fable-comparison-20260909/README.md)：设备映射表与主机宏请求并存，按住期间保留旧映射、松开后补发；断电保存仍未知。仍缺 RPC→活动设备配置闭环与实际 feature 发现。下一步入口在 [G HUB 后续](../../../docs/reverse-engineering/ghub-followup-20260909.md)，不得据此宣称按键驱动已完成。
 
 ## 以下为 9 月 7 日交接记录
 

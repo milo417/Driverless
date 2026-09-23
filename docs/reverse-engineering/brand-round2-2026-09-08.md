@@ -33,4 +33,4 @@ ATK/VGN 原有的排队修改会在执行时才取得授权快照，可能使用
 
 兼容目录保留 345 条 OpenMouse 来源记录和 249 条厂商来源记录。594 是来源记录数，不是独立型号数。EloShapes 用于型号线索和少量产品图，尚未导入其完整规格库；详见[数据来源](../upstream-data.md)。
 
-本轮具体检查结果见[验证记录](../audit/brand-round2-verification.md)。四代理 [Fable Workflow 实现审计](../audit/fable-brand-round2-workflow-2026-09-08.md)和三代理修复复查均已完成。确认的问题已修复，包括 M6 接收器的 B5/03 唯一活动型号检查、其他家族的排队快照、参数校验和 X/Y 联动提示。全量测试 632 通过、0 失败、1 环境跳过；复查后的最后一处 Endgame 提示补丁另经过定向渲染和构建检查。外部代码审计、本地复审、合成测试和之前的公开 OpenMouse 源码审计分别记录，不能互相替代。
+本轮具体检查结果见[验证记录](../../research/notes/audit/brand-round2-verification.md)。四代理 [Fable Workflow 实现审计](../../research/notes/audit/fable-brand-round2-workflow-2026-09-08.md)和三代理修复复查均已完成。确认的问题已修复，包括 M6 接收器的 B5/03 唯一活动型号检查、其他家族的排队快照、参数校验和 X/Y 联动提示。全量测试 632 通过、0 失败、1 环境跳过；复查后的最后一处 Endgame 提示补丁另经过定向渲染和构建检查。外部代码审计、本地复审、合成测试和之前的公开 OpenMouse 源码审计分别记录，不能互相替代。

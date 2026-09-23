@@ -24,4 +24,4 @@ Workflow 快照缺少部分依赖，包括 Logitech Bolt/板载配置模块、�
 
 Workflow 之外，本地研究另外读取了 M6 的 [PR 33 作者实测记录](https://github.com/OpenMouse-Project/mouse-protocol/pull/33)、M6 测试源码、G-Wolves [PR 31 原始附件](https://github.com/user-attachments/files/31278573/PROTOCOL-NOTES.md)和[当前官方模型目录](https://www.mouse.fit/Config/env-models.json)。这些补充事实不应冒充 Workflow 已看过的内容。G-Wolves 单次抓包的完整 ACK echo 也没有被推广成所有 SET 必须完整 echo；成功以独立配置回读为准。
 
-后续结果见 [M6 独立实现](../reverse-engineering/keychron-m6-write-support.md)、[HTX Ultra 独立实现](../reverse-engineering/gwolves-write-support.md)、[四组协议可用性](../reverse-engineering/openmouse-usable-protocols-2026-09-08.md)和[截图九行报告核对](../reverse-engineering/openmouse-report-audit-2026-09-08.md)。本轮没有新品牌本地实机验收、上游消息/PR 提交或部署。
+后续结果见 [M6 独立实现](../../../docs/reverse-engineering/keychron-m6-write-support.md)、[HTX Ultra 独立实现](../../../docs/reverse-engineering/gwolves-write-support.md)、[四组协议可用性](../../../docs/reverse-engineering/openmouse-usable-protocols-2026-09-08.md)和[截图九行报告核对](../../../docs/reverse-engineering/openmouse-report-audit-2026-09-08.md)。本轮没有新品牌本地实机验收、上游消息/PR 提交或部署。

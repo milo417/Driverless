@@ -49,7 +49,7 @@ This is a direct-dependency notice inventory, not a complete transitive dependen
 
 ## Protocol research and external comparisons
 
-OpenMouse's application at commit `02cfaebae97f42f09c201aa881e74a0965230279` declares `AGPL-3.0-or-later` and includes the GNU AGPL version 3 license. It was downloaded into a separate research workspace for static comparison. Its application source, logo, mascot and UI assets have not been added to Driverless by this work. The [code-origin audit](docs/audit/code-origin.md) documents the comparison and its limits; it is not a claim that an automated scan can prove originality.
+OpenMouse's application at commit `02cfaebae97f42f09c201aa881e74a0965230279` declares `AGPL-3.0-or-later` and includes the GNU AGPL version 3 license. It was downloaded into a separate research workspace for static comparison. Its application source, logo, mascot and UI assets have not been added to Driverless by this work. The [code-origin audit](research/notes/audit/code-origin.md) documents the comparison and its limits; it is not a claim that an automated scan can prove originality.
 
 The separate `OpenMouse-Project/mouse-protocol` repository at commit `3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4` did not contain a LICENSE, COPYING or NOTICE file and did not declare a package license. Driverless does not depend on `@openmouse/protocol`. Public visibility is not a blanket permission to copy its implementation. Earlier OpenMouse catalog extractions remain explicitly attributed in `data/upstream/openmouse-provenance.json`; their source and status declarations are external research inputs.
 
@@ -59,6 +59,6 @@ Vial support uses independently written host protocol code and synthetic fixture
 
 ## Images and owner-controlled code
 
-Historical product imagery and mouse render provenance are discussed in [the source audit](docs/audit/code-origin.md). Trademark ownership and image publication rights are separate from software licenses. Review the current [image source record](docs/product-image-sources.md) before reintroducing any historical image.
+Historical product imagery and mouse render provenance are discussed in [the source audit](research/notes/audit/code-origin.md). Trademark ownership and image publication rights are separate from software licenses. Review the current [image source record](docs/product-image-sources.md) before reintroducing any historical image.
 
 Driverless's owner still needs to choose and publish the terms for the project's own code if it is to be licensed for reuse. These third-party notices do not make that choice and do not replace the original third-party licenses.

@@ -32,7 +32,7 @@ A missing or malformed first firmware query hides Bhop and preserves existing DP
 
 Unknown mode values or time-window bytes hide only the corresponding group; each raw scalar remains in the snapshot and must survive unrelated writes. Missing first Bhop responses are not reprobed until a new session. The existing 8 kHz policy is unchanged: Bhop's mouse-firmware query does not establish receiver/radio polling compatibility.
 
-Fable supplied the initial Bhop instruction packet in [model-specific source research](../audit/fable-source-instructions-20260909/model-specific.md). Codex independently traced the firmware getter, decoder, store and UI gate, recorded [four pinned sources and byte spans](../../research/protocol-extraction/finalmouse/bhop-firmware-source-review.json), and implemented/tested the extension. The Fable recommendation to substitute command probing for the firmware requirement was not adopted. No real hardware was used.
+Fable supplied the initial Bhop instruction packet in [model-specific source research](../../research/notes/audit/fable-source-instructions-20260909/model-specific.md). Codex independently traced the firmware getter, decoder, store and UI gate, recorded [four pinned sources and byte spans](../../research/protocol-extraction/finalmouse/bhop-firmware-source-review.json), and implemented/tested the extension. The Fable recommendation to substitute command probing for the firmware requirement was not adopted. No real hardware was used.
 
 ## Receiver indicator controls — 2026-09-09
 

@@ -48,7 +48,7 @@ OpenMouse 应用的 `package.json` 明确声明 `AGPL-3.0-or-later`，仓库包�
 
 在指定版本的 `mouse-protocol` 仓库中，未找到 LICENSE、COPYING 或 NOTICE 文件，package.json 也没有 license 字段。Driverless 没有把 `@openmouse/protocol` 加为依赖。仓库可公开查看不等于获得任意复制、再分发或改写实现的许可；需要实现其兼容能力时，应继续使用清楚标注来源的协议事实和自写代码，或先取得明确许可。[GitHub 的仓库许可说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
-Driverless 根目录目前没有 LICENSE，package.json 也没有选择项目自身的代码许可。应由 Milo 明确项目发布条款，本轮没有代替所有者选择。已经新增 [第三方通知](../../THIRD_PARTY_NOTICES.md)，按实际安装包记录 29 个直接相关依赖，并完整保留其中 26 份可获得的原始许可证。
+Driverless 根目录目前没有 LICENSE，package.json 也没有选择项目自身的代码许可。应由 Milo 明确项目发布条款，本轮没有代替所有者选择。已经新增 [第三方通知](../../../THIRD_PARTY_NOTICES.md)，按实际安装包记录 29 个直接相关依赖，并完整保留其中 26 份可获得的原始许可证。
 
 仍有三项具体缺口：`drizzle-orm`、`embla-carousel-react`、`input-otp` 的安装包中未找到许可证正文，官方版本标签页面在本环境也未能取得。现有记录包含实际 package.json 的 license 声明，不能把这个声明当成已经取得全部通知文件。发布包含这些依赖的编译产物前，应取得对应版本的原始许可证，并检查实际打包的传递依赖。当前清单没有完成整个传递依赖树的授权审计。
 

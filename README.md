@@ -127,7 +127,7 @@ npm run driver:inspect -- /absolute/path/to/vendor-driver.exe
 
 已实际下载、计算哈希并静态研究 LAMZU、WLMOUSE、Razer、Pulsar、Finalmouse、ATK、VGN、Ninjutso、Endgame、Glorious 的官方网页或离线材料。另整理 19 品牌的官方来源路线。详见 [全量来源矩阵](research/generated/DRIVER-COVERAGE.md)、[分品牌研究](docs/reverse-engineering/brand-sources.md) 与 `research/artifacts/` 证据账本。原始安装器、固件、厂商 bundle 和抓包不随本项目分发。
 
-验收重点见 [最终审计](docs/audit/FINAL-AUDIT.md)、[代码来源审计](docs/audit/code-origin.md) 与 [第三方通知](THIRD_PARTY_NOTICES.md)。没有发现指定上游版本整文件复制或达到主扫描门槛的业务片段重合，但该结果无法证明所有代码原创或保证不存在权利问题。项目自身发布许可仍由所有者确定。
+验收重点见 [最终审计](research/notes/audit/FINAL-AUDIT.md)、[代码来源审计](research/notes/audit/code-origin.md) 与 [第三方通知](THIRD_PARTY_NOTICES.md)。没有发现指定上游版本整文件复制或达到主扫描门槛的业务片段重合，但该结果无法证明所有代码原创或保证不存在权利问题。项目自身发布许可仍由所有者确定。
 
 ## 构建、验证和发布
 

@@ -11,7 +11,7 @@
 3. **同名产品可能属于不同协议。** HTXU 的 `33e4:5608 / 5617` 使用 64 字节 Feature report 0；`5618` 是另一协议分支。Finalmouse ULX 有线 `361d:0102` 与设置接收器 `0100` 的职责也不同。不能靠产品名、品牌或目录中的相似 PID 复制适配。
 4. **页面职责混在一起。** 介绍、兼容性研究、上报表单、原始协议和设备设置共享同一大页，还摆出未实现的灰色编辑器。真正的驱动需要持续可见的设备状态、明确的设置分类和直接可用的操作区。
 
-以上内容保留为立项背景，不代表当前功能缺口。详细归因见[审计入口](audit/driver-fable-audit-20260909.md)；后续由 Codex 独立完成的来源复核与实现不写成 Fable 已审核，当前覆盖以第 5 节、[统一控件说明](shared-device-controls.md)和各专项事实文档为准。
+以上内容保留为立项背景，不代表当前功能缺口。详细归因见[审计入口](../research/notes/audit/driver-fable-audit-20260909.md)；后续由 Codex 独立完成的来源复核与实现不写成 Fable 已审核，当前覆盖以第 5 节、[统一控件说明](shared-device-controls.md)和各专项事实文档为准。
 
 ## 2. 页面职责
 
@@ -55,7 +55,7 @@ Fable 使用固定版本的来源、提取材料、当前契约和测试，输�
 - 要改的文件、共用接口和最小必要验证。
 - 尚缺的证据及不能由当前材料得出的结论。
 
-执行方先核对来源，再实现、运行验证，最后做独立审查。[前一批执行记录](audit/fable-source-instructions-20260909/README.md)保留早期 13 驱动冻结代码审计、四组官网原稿，以及第五组和原生补充在 429 后未完成的状态。随后[新的 Fable 5.1 继续复核](audit/fable-continuation-20260909/README.md)已完成两路研究与第三路综合，使用冻结的旧来源和原生补充材料；它没有覆盖后来新增的 GW 固件及全部最终生产实现。Codex 独立核对与实现单独署名，不写成 Fable 已审核。Fable 的建议不能直接当作硬件事实；测试 fixture 也不能反过来充当协议来源。新一轮代码或来源变化必须在交付记录中标明，不能混入旧的冻结审计版本。
+执行方先核对来源，再实现、运行验证，最后做独立审查。[前一批执行记录](../research/notes/audit/fable-source-instructions-20260909/README.md)保留早期 13 驱动冻结代码审计、四组官网原稿，以及第五组和原生补充在 429 后未完成的状态。随后[新的 Fable 5.1 继续复核](../research/notes/audit/fable-continuation-20260909/README.md)已完成两路研究与第三路综合，使用冻结的旧来源和原生补充材料；它没有覆盖后来新增的 GW 固件及全部最终生产实现。Codex 独立核对与实现单独署名，不写成 Fable 已审核。Fable 的建议不能直接当作硬件事实；测试 fixture 也不能反过来充当协议来源。新一轮代码或来源变化必须在交付记录中标明，不能混入旧的冻结审计版本。
 
 ### 功能状态
 
@@ -124,7 +124,7 @@ UI 不接受任意原始报告、寄存器号或 opcode。会话仍持有每家�
 | LAMZU/WLMOUSE：原有 21 型号行、49 个精确端点 | 六档 RGB、波纹修正、独立 X/Y 开关及完整 DPI 表 | 按各型号允许五/六档；只有已知独立轴 flag=1 提供表编辑。关闭前须显式同步 X/Y 并应用，不暗中改写 Y；不能删掉当前活动档。见 [基础控件](reverse-engineering/compx-write-support.md)、[独立轴与来源](reverse-engineering/compx-dpi-axes.md) |
 | SteelSeries Rival 3：`1038:1824`、固件 0.81 | 活动 DPI 档切换 | 保留五个存储槽、档数、DCPI 和回报率；先验证完整当前配置，再保存并再次完整回读。未开放档数调整或 Aerox 3。见 [Rival 3 实现](reverse-engineering/steelseries-round2.md) |
 
-[逐家剩余功能与下一份证据](reverse-engineering/remaining-device-functions-20260909.md)是当前 25 个运行时家族的完整交接清单；[统一控件说明](shared-device-controls.md)给出代码入口。旧 [全驱动审计](audit/fable-full-drivers-20260909.md)只代表其冻结版本，后续新增不自动继承审计结论。GW_056 复用 CompX；`33e4:5618` 仍是另一条仅支持活动档 DPI/回报率的有线 Output8 路径。
+[逐家剩余功能与下一份证据](reverse-engineering/remaining-device-functions-20260909.md)是当前 25 个运行时家族的完整交接清单；[统一控件说明](shared-device-controls.md)给出代码入口。旧 [全驱动审计](../research/notes/audit/fable-full-drivers-20260909.md)只代表其冻结版本，后续新增不自动继承审计结论。GW_056 复用 CompX；`33e4:5618` 仍是另一条仅支持活动档 DPI/回报率的有线 Output8 路径。
 
 ### 原生驱动与后续工作顺序
 

@@ -13,7 +13,7 @@
 
 | # | 候选 | 处理与证据 |
 |---|---|---|
-| 1 | Rival 3 SET/save 窗口收到回包会结束会话 | 官方固件排除所假设的 `0B`/`09` 回包：处理函数分别从文件偏移 `0x1152`、`0x11B2` 跳到直接返回的 `0x0DCC`，不经过 `0x0E8C–0x0EA4` 回复路径。保留异常输入失败关闭。见 [固件说明](../reverse-engineering/steelseries-round2.md)。 |
+| 1 | Rival 3 SET/save 窗口收到回包会结束会话 | 官方固件排除所假设的 `0B`/`09` 回包：处理函数分别从文件偏移 `0x1152`、`0x11B2` 跳到直接返回的 `0x0DCC`，不经过 `0x0E8C–0x0EA4` 回复路径。保留异常输入失败关闭。见 [固件说明](../../../docs/reverse-engineering/steelseries-round2.md)。 |
 | 2 | Nape 验证标记过强 | 修复：`identityVerified:false`，统一为 `source-reviewed-synthetic-tested`，回归明确断言；仍不声称实机验证。 |
 | 3 | EEPROM16 接收器按握手改成有线 | 修复：握手连接类型必须符合候选 USB 连接类型，在 online/RFID 分支前检查。双向矛盾测试均拒绝，零设置写入。 |
 | 4 | 随机握手字段没有验证回显 | 官方 ATK `e5t`/`getMouseInfo()` 也不比较返回 `encryptedData`，没有建立回显规则。保留官方请求字段，代码和文档说明它不是认证证据；不凭测试模拟器发明校验。 |

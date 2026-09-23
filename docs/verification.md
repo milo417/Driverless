@@ -2,7 +2,7 @@
 
 ## 2026-09-09 14:38 起：批量控件与官方虚拟设备验证
 
-本批在原有 13 个鼠标运行时家族内继续补齐 LAMZU/WLMOUSE 模式与按键参数、KO-ONE DPI Lock、Razer DPI/电源/旋转、Pulsar 角度/颜色/传感器模式、Ninjutso 3950 角度、ATK 模式/ripple、M6 LOD、Nape 方向/层切换及 XM2 Force max Sensor FPS。精确型号、固件开关和保留规则见 [本批交付](audit/direct-batch-2h-20260909/README.md)。本批没有增加 USB 准入身份，也没有提高实机验证等级。
+本批在原有 13 个鼠标运行时家族内继续补齐 LAMZU/WLMOUSE 模式与按键参数、KO-ONE DPI Lock、Razer DPI/电源/旋转、Pulsar 角度/颜色/传感器模式、Ninjutso 3950 角度、ATK 模式/ripple、M6 LOD、Nape 方向/层切换及 XM2 Force max Sensor FPS。精确型号、固件开关和保留规则见 [本批交付](../research/notes/audit/direct-batch-2h-20260909/README.md)。本批没有增加 USB 准入身份，也没有提高实机验证等级。
 
 | 验证范围 | 通过 | 失败 | 跳过 |
 |---|---:|---:|---:|
@@ -51,13 +51,13 @@ TypeScript、生产构建、VPS 构建、研究快照检查、驱动覆盖清单
 
 真实 Chromium 的合成 HID 验证覆盖 GW 键盘/宏完整生命周期与失败恢复、HID++ X/Y/LOD、Razer 高度、Finalmouse RGB/TMR 和 KO-ONE 键盘分发。已确认草稿零写入、分类切换及其他操作保留草稿、目标应用后独立 GET、未知内容拒绝，以及手机布局。测试记录和截图见[浏览器验证入口](../output/browser/controls-continuation-20260909/README.md)。本轮自建的三个浏览器任务空间、所有合成设备句柄和 KO-ONE 临时服务均已关闭，原有 4173 开发服务保留。
 
-真实 `claude-fable-5-1` 继续复核已完成，包含两路研究和第三路综合，共 224 次只读工具调用。三个研究节点与协调者最终文本、原始 transcript 和模型字段均独立复核，原文完整保留。其输入为冻结的旧来源及原生补充材料，不包含后来新增的 GW 固件或全部最终生产实现。旧 429 失败记录保留；本次成功运行单独记录在 [Fable 入口](audit/fable-continuation-20260909/README.md)。
+真实 `claude-fable-5-1` 继续复核已完成，包含两路研究和第三路综合，共 224 次只读工具调用。三个研究节点与协调者最终文本、原始 transcript 和模型字段均独立复核，原文完整保留。其输入为冻结的旧来源及原生补充材料，不包含后来新增的 GW 固件或全部最终生产实现。旧 429 失败记录保留；本次成功运行单独记录在 [Fable 入口](../research/notes/audit/fable-continuation-20260909/README.md)。
 
 G HUB 本次解码 52/65 份资源，独立核对明文 SHA 与 JSON 结构；SUPERLIGHT 2 depot 的 17 个文件逐一核验。HID++、GW 固件、Finalmouse、Razer、M6、XM2 与 KO-ONE 的关键来源字节另做根任务独立检查，见[来源检查](../research/artifacts/continuation-root-source-check-20260909.json)、[资源核验](../research/artifacts/ghub-round4-root-resource-verification-20260909.json)、[KO-ONE](../research/artifacts/koone-buttons-root-source-verification-20260909.json)及 [XM2 原生映射](../research/artifacts/xm2-lod-root-native-verification-20260909.json)。原始大文件索引见[本地材料入口](../.mouselab-local/README-controls-continuation-20260909.md)。
 
 另完成 SUPERLIGHT 2 的型号资源→五键双层配置→网页指派 RPC 追踪，以及原生 `InputManagerMouse` / `0x8110` 入口的静态定位；40 项字节哈希与 7 条调用边独立核对通过。随后又核对 41 项原生字节、字符串及调用，确认 16 字节映射表和主机宏请求并存。RPC→原生配置消费、实际 feature 发现和持久化写入仍缺证，未据此开放按钮控制。见 [G HUB 后续](reverse-engineering/ghub-followup-20260909.md)。
 
-用户追加要求后，本体不再按 `reverse-engineering` skill 流程，亲自解出五个内置鼠标动作 ID，并于 14:22:40 UTC 封存判断。实际 Fable 5.1 于 14:29:09 UTC 完成选定材料的独立解释，21 次只读调用，无模型切换；本体等完成后对照并核验跳转表、虚表、事件解码与释放后补发分支。两边核心判断一致，对断电保存仍保留未知。成功运行的 30 份反汇编及对应字节、23 个字符串和 4 份官方 JSON 均重验；首次因服务商切换为 Opus 的尝试已停止，未采用其分析。见[本体与 Fable 对比](audit/direct-fable-comparison-20260909/README.md)。这项只新增研究资料，未改生产代码，测试计数不变。
+用户追加要求后，本体不再按 `reverse-engineering` skill 流程，亲自解出五个内置鼠标动作 ID，并于 14:22:40 UTC 封存判断。实际 Fable 5.1 于 14:29:09 UTC 完成选定材料的独立解释，21 次只读调用，无模型切换；本体等完成后对照并核验跳转表、虚表、事件解码与释放后补发分支。两边核心判断一致，对断电保存仍保留未知。成功运行的 30 份反汇编及对应字节、23 个字符串和 4 份官方 JSON 均重验；首次因服务商切换为 Opus 的尝试已停止，未采用其分析。见[本体与 Fable 对比](../research/notes/audit/direct-fable-comparison-20260909/README.md)。这项只新增研究资料，未改生产代码，测试计数不变。
 
 上述软件和来源验证没有新增实机验收或断电持久性证明，没有安装/执行厂商程序，没有提交或部署。既有实机记录及共享接收器限制保持其明确范围；仍不能称为全部鼠标、全部功能完成。
 
@@ -84,7 +84,7 @@ TypeScript、生产构建、VPS 构建及差异格式检查通过。全仓 ESLin
 
 最后检查中英界面在 390/320 px 的换设备入口、44 px 触控目标与横向溢出；桌面和手机截图、完整浏览器 fixture 及结果统一放在 [Panel 浏览器记录](../output/playwright/panel-redesign-20260909/README.md)。截图标记为模拟验证，不增加实机验收。所有本轮自建浏览器会话已关闭，用户浏览器保留。
 
-来源研究使用实际 `claude-fable-5-1`：早期冻结的全驱动代码审计与交叉核验完成；本轮官网源码四组原稿完成。第五组来源复核与原生补充审查分别因 API 429 未完成，没有把 Codex 独立复核署名为 Fable。执行状态和固定输入见[Fable 来源记录](audit/fable-source-instructions-20260909/README.md)。
+来源研究使用实际 `claude-fable-5-1`：早期冻结的全驱动代码审计与交叉核验完成；本轮官网源码四组原稿完成。第五组来源复核与原生补充审查分别因 API 429 未完成，没有把 Codex 独立复核署名为 Fable。执行状态和固定输入见[Fable 来源记录](../research/notes/audit/fable-source-instructions-20260909/README.md)。
 
 本轮官方下载响应、来源脚本、G HUB/Synapse 安装包和解包资源均保存在 `.mouselab-local/` 的按日期目录；小型事实、来源哈希与研究说明保留在仓库。G HUB 已取得八个后续 depot，865 个解包文件逐个与父归档核对；UI→本地代理 RPC 的 66 个字节片段另做独立验证。见[原生来源](reverse-engineering/native-ghub-razer-20260909.md)及 [G HUB 后续](reverse-engineering/ghub-followup-20260909.md)。没有安装/运行厂商程序，没有扩大未经证实的 WebHID 能力，也没有进行线上部署或新的实机写入验收。
 
@@ -145,7 +145,7 @@ TypeScript、定向 ESLint、最终 Cloudflare 构建及定向 `git diff --check
 
 ## 2026-09-08 OpenMouse 公开审计与 M6 / HTX Ultra 接入
 
-实际完成 Claude Code Fable 5.1 Workflow：三个独立审阅组加一个交叉复核组，均已结束。审计对象是固定提交的 38 个公开 OpenMouse 文件，**不包含 Driverless 私有代码**。项目私有文件外发审计被自动审批在启动前拦截，仍待用户确认；精确运行记录与限度见 [Fable Workflow 审计](audit/openmouse-public-fable-workflow-2026-09-08.md)。另外核对了用户截图中的九行 Logitech 报告、668 行公开观察与四组协议实现，保留原始来源状态，不自动提升为实机支持。
+实际完成 Claude Code Fable 5.1 Workflow：三个独立审阅组加一个交叉复核组，均已结束。审计对象是固定提交的 38 个公开 OpenMouse 文件，**不包含 Driverless 私有代码**。项目私有文件外发审计被自动审批在启动前拦截，仍待用户确认；精确运行记录与限度见 [Fable Workflow 审计](../research/notes/audit/openmouse-public-fable-workflow-2026-09-08.md)。另外核对了用户截图中的九行 Logitech 报告、668 行公开观察与四组协议实现，保留原始来源状态，不自动提升为实机支持。
 
 独立新增 Keychron M6 `3434:d060/d029` 的 FFC1 接口和 G-Wolves HTX Ultra 有线 `33e4:5618`。二者提供真实 DPI/回报率写入及独立配置回读；M6 读取设备回报率表和电量。共享 G-Wolves `3854` 因不同型号/传感器布局共用而排除，Link-KM 其他配对型号未确认。最终目录为 **173 个 USB 候选身份**，不是 173 个已验证型号。
 
@@ -183,7 +183,7 @@ TypeScript、VPS 客户端构建、SSR fixture 构建、定向 ESLint 和 `git d
 
 本轮没有连接真实鼠标/键盘，没有执行无线对码，没有复验真实 PostgreSQL 或重新部署线上。生产托管和备份流程依据当前代码、配置及已有部署记录说明，不把旧备份恢复演练当成本轮重新完成。
 
-交接入口：[`HANDOFF-ASTRA.md`](../HANDOFF-ASTRA.md)。详细界面改动：[`UI-REVISION.md`](UI-REVISION.md)。
+交接入口：[`HANDOFF-ASTRA.md`](../research/notes/handoffs/HANDOFF-ASTRA.md)。详细界面改动：[`UI-REVISION.md`](UI-REVISION.md)。
 
 ## 2026-09-07 扩展驱动、VIA 与审计版本
 
@@ -197,11 +197,11 @@ TypeScript、VPS 客户端构建、SSR fixture 构建、定向 ESLint 和 `git d
 
 全量矩阵 1,234 行，831 个严格型号标签，19 个本地 USB 身份候选；8 条来源审核关联 22 行。研究候选快照 1,218 个。原始厂商 bytes 未加入仓库，全量表逐行原件校验保持 0；实际下载和静态分析由分品牌账本记录。
 
-界面审计实际查看 OpenMouse、VIA、Qwertykeys 和 RAKKA 的公开配置页面，截图收于 docs/audit/screenshots。Driverless 首页和键盘 SSR 能显示，但预览浏览器的开发交互入口动态导入失败，重新加载仍失败。此前工作台模块明确出现 ERR_BLOCKED_BY_CLIENT。本轮不记客户端交互通过，也未尝试改变路径或浏览器规则绕过问题。
+界面审计实际查看 OpenMouse、VIA、Qwertykeys 和 RAKKA 的公开配置页面，截图收于 research/notes/audit/screenshots。Driverless 首页和键盘 SSR 能显示，但预览浏览器的开发交互入口动态导入失败，重新加载仍失败。此前工作台模块明确出现 ERR_BLOCKED_BY_CLIENT。本轮不记客户端交互通过，也未尝试改变路径或浏览器规则绕过问题。
 
 没有完成：实机鼠标/键盘、原生无线对码、全部型号逐个下载安装与逆向、真实 PostgreSQL 集成、Docker 镜像运行、远程 Actions 和生产发布。GitHub 连接器对目标仓库仍返回 404。VPS 单包仍超过 500 kB，SSR 构建存在动态/静态导入重叠提示，不影响已生成产物。
 
-来源与产品结论见 [最终审计](audit/FINAL-AUDIT.md) 和 [代码来源审计](audit/code-origin.md)。
+来源与产品结论见 [最终审计](../research/notes/audit/FINAL-AUDIT.md) 和 [代码来源审计](../research/notes/audit/code-origin.md)。
 
 ## 前一版记录
 
