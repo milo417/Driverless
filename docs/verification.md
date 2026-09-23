@@ -17,7 +17,7 @@ TypeScript、VPS 构建、SSR 构建、Cloudflare 生产构建、研究快照与
 
 真实浏览器中另保存 48 项 Driverless 页面操作记录，包含未知值、非法参数、成功写入和 ACK 后没有实际保存的错误路径。手机 390 px 的标题/连接状态布局已用重新构建的页面复验。这些属于模拟 WebHID，不是实机用例。
 
-官方客户端试验先后运行了 LAMZU Aurora 1.0.32 和 WLMOUSE 1.0.45：实际 UI 共十次操作、十五帧 SET，全部与独立生产编码一致；两家重新进入设置后都读回了模拟保存的值。随后批量模拟 21 个型号、49 个有线/接收器端点，官方目录名称匹配 49/49，初始设置写入与接收错误均为零。详情和原始记录见 [官方客户端批测](../output/browser/vendor-virtual-hid-20260909/README.md)。GET 回复由模拟器提供，不能据此宣称真实固件、无线行为或断电持久化已经通过。
+官方客户端试验先后运行了 LAMZU Aurora 1.0.32 和 WLMOUSE 1.0.45：实际 UI 共十次操作、十五帧 SET，全部与独立生产编码一致；两家重新进入设置后都读回了模拟保存的值。随后批量模拟 21 个型号、49 个有线/接收器端点，官方目录名称匹配 49/49，初始设置写入与接收错误均为零。详情和原始记录见 官方客户端批测（`output/browser/vendor-virtual-hid-20260909/README.md`，仅本地）。GET 回复由模拟器提供，不能据此宣称真实固件、无线行为或断电持久化已经通过。
 
 
 ## 2026-09-09 上一批两小时续作：宏、参数化按键与原生证据落地
@@ -49,11 +49,11 @@ TypeScript、VPS 构建、SSR 构建、Cloudflare 生产构建、研究快照与
 
 TypeScript、生产构建、VPS 构建、研究快照检查、驱动覆盖清单检查与差异格式检查通过。全仓 ESLint 为 0 错误、3 个现有警告，分别是键盘 cleanup ref 和两个研究/发布脚本的未使用变量。
 
-真实 Chromium 的合成 HID 验证覆盖 GW 键盘/宏完整生命周期与失败恢复、HID++ X/Y/LOD、Razer 高度、Finalmouse RGB/TMR 和 KO-ONE 键盘分发。已确认草稿零写入、分类切换及其他操作保留草稿、目标应用后独立 GET、未知内容拒绝，以及手机布局。测试记录和截图见[浏览器验证入口](../output/browser/controls-continuation-20260909/README.md)。本轮自建的三个浏览器任务空间、所有合成设备句柄和 KO-ONE 临时服务均已关闭，原有 4173 开发服务保留。
+真实 Chromium 的合成 HID 验证覆盖 GW 键盘/宏完整生命周期与失败恢复、HID++ X/Y/LOD、Razer 高度、Finalmouse RGB/TMR 和 KO-ONE 键盘分发。已确认草稿零写入、分类切换及其他操作保留草稿、目标应用后独立 GET、未知内容拒绝，以及手机布局。测试记录和截图见浏览器验证入口（`output/browser/controls-continuation-20260909/README.md`，仅本地）。本轮自建的三个浏览器任务空间、所有合成设备句柄和 KO-ONE 临时服务均已关闭，原有 4173 开发服务保留。
 
 真实 `claude-fable-5-1` 继续复核已完成，包含两路研究和第三路综合，共 224 次只读工具调用。三个研究节点与协调者最终文本、原始 transcript 和模型字段均独立复核，原文完整保留。其输入为冻结的旧来源及原生补充材料，不包含后来新增的 GW 固件或全部最终生产实现。旧 429 失败记录保留；本次成功运行单独记录在 [Fable 入口](../research/notes/audit/fable-continuation-20260909/README.md)。
 
-G HUB 本次解码 52/65 份资源，独立核对明文 SHA 与 JSON 结构；SUPERLIGHT 2 depot 的 17 个文件逐一核验。HID++、GW 固件、Finalmouse、Razer、M6、XM2 与 KO-ONE 的关键来源字节另做根任务独立检查，见[来源检查](../research/artifacts/continuation-root-source-check-20260909.json)、[资源核验](../research/artifacts/ghub-round4-root-resource-verification-20260909.json)、[KO-ONE](../research/artifacts/koone-buttons-root-source-verification-20260909.json)及 [XM2 原生映射](../research/artifacts/xm2-lod-root-native-verification-20260909.json)。原始大文件索引见[本地材料入口](../.mouselab-local/README-controls-continuation-20260909.md)。
+G HUB 本次解码 52/65 份资源，独立核对明文 SHA 与 JSON 结构；SUPERLIGHT 2 depot 的 17 个文件逐一核验。HID++、GW 固件、Finalmouse、Razer、M6、XM2 与 KO-ONE 的关键来源字节另做根任务独立检查，见[来源检查](../research/artifacts/continuation-root-source-check-20260909.json)、[资源核验](../research/artifacts/ghub-round4-root-resource-verification-20260909.json)、[KO-ONE](../research/artifacts/koone-buttons-root-source-verification-20260909.json)及 [XM2 原生映射](../research/artifacts/xm2-lod-root-native-verification-20260909.json)。原始大文件索引见本地材料入口（`.mouselab-local/README-controls-continuation-20260909.md`，仅本地）。
 
 另完成 SUPERLIGHT 2 的型号资源→五键双层配置→网页指派 RPC 追踪，以及原生 `InputManagerMouse` / `0x8110` 入口的静态定位；40 项字节哈希与 7 条调用边独立核对通过。随后又核对 41 项原生字节、字符串及调用，确认 16 字节映射表和主机宏请求并存。RPC→原生配置消费、实际 feature 发现和持久化写入仍缺证，未据此开放按钮控制。见 [G HUB 后续](reverse-engineering/ghub-followup-20260909.md)。
 
@@ -82,13 +82,13 @@ TypeScript、生产构建、VPS 构建及差异格式检查通过。全仓 ESLin
 
 真实 Chromium 中使用隔离的合成 HID 验证：GW_056 草稿 10 项、设置/颜色/动作 10 项；LAMZU 逐档/颜色/波纹 15 项、独立 X/Y 与整表依赖 20 项，共 55 项浏览器断言，单独记录、不叠加到 Node 用例数。覆盖未保存草稿不发送 SET、应用一档保留其他草稿、分类切换保留草稿、未知/无效值不能应用、独立模式锁、同步后合法关闭，以及一条会话持续使用。两种设备的断开流程均清除设置控件和旧回读，不增加 SET，底层句柄关闭成功。
 
-最后检查中英界面在 390/320 px 的换设备入口、44 px 触控目标与横向溢出；桌面和手机截图、完整浏览器 fixture 及结果统一放在 [Panel 浏览器记录](../output/playwright/panel-redesign-20260909/README.md)。截图标记为模拟验证，不增加实机验收。所有本轮自建浏览器会话已关闭，用户浏览器保留。
+最后检查中英界面在 390/320 px 的换设备入口、44 px 触控目标与横向溢出；桌面和手机截图、完整浏览器 fixture 及结果统一放在 Panel 浏览器记录（`output/playwright/panel-redesign-20260909/README.md`，仅本地）。截图标记为模拟验证，不增加实机验收。所有本轮自建浏览器会话已关闭，用户浏览器保留。
 
 来源研究使用实际 `claude-fable-5-1`：早期冻结的全驱动代码审计与交叉核验完成；本轮官网源码四组原稿完成。第五组来源复核与原生补充审查分别因 API 429 未完成，没有把 Codex 独立复核署名为 Fable。执行状态和固定输入见[Fable 来源记录](../research/notes/audit/fable-source-instructions-20260909/README.md)。
 
 本轮官方下载响应、来源脚本、G HUB/Synapse 安装包和解包资源均保存在 `.mouselab-local/` 的按日期目录；小型事实、来源哈希与研究说明保留在仓库。G HUB 已取得八个后续 depot，865 个解包文件逐个与父归档核对；UI→本地代理 RPC 的 66 个字节片段另做独立验证。见[原生来源](reverse-engineering/native-ghub-razer-20260909.md)及 [G HUB 后续](reverse-engineering/ghub-followup-20260909.md)。没有安装/运行厂商程序，没有扩大未经证实的 WebHID 能力，也没有进行线上部署或新的实机写入验收。
 
-最终测试与日志 SHA-256 汇总在[机器验证清单](../research/artifacts/panel-final-verification-20260909.json)，本地大型材料的位置见[整理入口](../.mouselab-local/README-panel-20260909.md)。最后的 G HUB 密钥来源追踪另核对原生文件、描述符的准确字节切片及 12 个证据文件；这项校验不表示资源已解码或新增功能已可用。
+最终测试与日志 SHA-256 汇总在[机器验证清单](../research/artifacts/panel-final-verification-20260909.json)，本地大型材料的位置见整理入口（`.mouselab-local/README-panel-20260909.md`，仅本地）。最后的 G HUB 密钥来源追踪另核对原生文件、描述符的准确字节切片及 12 个证据文件；这项校验不表示资源已解码或新增功能已可用。
 
 ## 2026-09-08 LOD 型号语义与下一批共用控制
 
@@ -278,4 +278,4 @@ Razer 浏览器访问与当前 DPI 路径修正，K-snake X11、Zaunkoenig M2K/M
 
 Valkyrie、Scyrox、Darmoshark 三个新增驱动组件已完成定向验收。当前注册表25个运行时、402个唯一USB端点候选。新增协议测试137项（13/18/106），共用目录、控件和研究集成测试129项，合计266项通过；TypeScript、定向ESLint、VPS构建、生成目录检查和git diff --check通过。三份harness的52条代码/测试指纹与当前文件一致。
 
-Ego Lite真实工作台运行五条模拟HID流程，验证读取、逐档/整表DPI、活动档、回报率、独立Y保留、性能模式联动和颜色。额外检查八档按钮在1512px/390px下无横向溢出；所有模拟会话已关闭，专用浏览器空间已清理。未操作物理HID、运行厂商程序或部署。旧批次的测试、重复运行和浏览器步骤未累计到266项中。见[本批交付](reverse-engineering/web-brand-batch-20260909.md)、[验证清单](../research/artifacts/web-brand-batch-20260909-validation.json)与[浏览器记录](../output/browser/web-brand-batch-20260909/README.md)。
+Ego Lite真实工作台运行五条模拟HID流程，验证读取、逐档/整表DPI、活动档、回报率、独立Y保留、性能模式联动和颜色。额外检查八档按钮在1512px/390px下无横向溢出；所有模拟会话已关闭，专用浏览器空间已清理。未操作物理HID、运行厂商程序或部署。旧批次的测试、重复运行和浏览器步骤未累计到266项中。见[本批交付](reverse-engineering/web-brand-batch-20260909.md)、[验证清单](../research/artifacts/web-brand-batch-20260909-validation.json)与浏览器记录（`output/browser/web-brand-batch-20260909/README.md`，仅本地）。

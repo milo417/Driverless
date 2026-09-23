@@ -38,4 +38,4 @@ Valkyrie 的型号声明保留了同一 USB ID 的不同配置版本及鼠标／
 
 首次全并发测试有一个进程以 SIGBUS 退出，随后限制测试并发为 2 的最终完整定向运行全部通过。没有将该进程异常计作通过，也没有加入重试专用产品代码。
 
-[文件指纹和验证记录](../../research/artifacts/eloshapes-other-brands-20260909-validation.json)、[浏览器结果](../../output/browser/eloshapes-other-brands-20260909/README.md)。本轮没有新增实机验收、断电持久化验证或部署。
+[文件指纹和验证记录](../../research/artifacts/eloshapes-other-brands-20260909-validation.json)、浏览器结果（`output/browser/eloshapes-other-brands-20260909/README.md`，仅本地）。本轮没有新增实机验收、断电持久化验证或部署。
