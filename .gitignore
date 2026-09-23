@@ -37,11 +37,13 @@ yarn-error.log*
 next-env.d.ts
 /dist/
 /.wrangler/
+# npm cache directory, set in .npmrc
 /.sites-runtime/
 /outputs/
 /work/
 # Driverless local data, portable build output and deployment secrets
 /dist-vps/
+# Old local SQLite files stay ignored so leftovers never make a build dirty
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

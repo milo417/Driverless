@@ -56,7 +56,7 @@ export async function handleApi(request,env) {
     if(!['GET','HEAD'].includes(request.method)) checkOrigin(request,env);
     if(path==='/api/v1/health' && request.method==='GET') {
       await db.prepare('SELECT COUNT(*) AS count FROM devices').first();
-      return json({ok:true,version:'0.1.0',storage:env.STORAGE_LABEL || 'cloud-preview',mode:'read-only-hid'});
+      return json({ok:true,version:'0.1.0',storage:env.STORAGE_LABEL,mode:'read-only-hid'});
     }
     if(path==='/api/v1/devices' && request.method==='GET') return json(await listDevices(db));
     if(path==='/api/v1/protocol-captures' && request.method==='POST') {

@@ -6,8 +6,13 @@ const MIGRATION_LOCK = "SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-m
 const CREATE_LEDGER = 'CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)';
 const UNDEFINED_TABLE = '42P01';
 
-// The shared API uses bound `?` parameters. Only replace tokens outside SQL
-// strings/comments, never interpolate parameter values into statement text.
+// server/api.mjs writes `?` parameters and, inside db.batch(), `changes()`:
+// the row count of the previous statement in the same transaction, so a
+// follow-up write happens only when the first one changed a row. Both become
+// numbered PostgreSQL parameters here. (One data-modifying CTE would not do:
+// its reports_count subquery cannot see a report inserted by the same query.)
+// Tokens inside SQL strings and comments are left alone, and values are never
+// interpolated into statement text.
 export function postgresStatement(sql, values = [], previousChanges = 0) {
   let output = '', offset = 0, index = 0;
   const parameters = [...values];

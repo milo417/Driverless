@@ -13,8 +13,9 @@ test('PostgreSQL binding preserves SQL literals/comments and binds changes count
   assert.throws(() => postgresStatement('SELECT ?,?', [1]), /parameter count/);
 });
 
-// Runs on in-process PGlite by default and on the real PostgreSQL service in CI
-// (TEST_DATABASE_URL), where the concurrent requests really race.
+// Runs on a throwaway local PostgreSQL server (embedded-postgres, a real server
+// process) or, in CI, on TEST_DATABASE_URL. Either way the concurrent requests
+// really race.
 test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback', {timeout:45000}, async () => {
   const database = await createTestDatabase();
   await database.migrate();
