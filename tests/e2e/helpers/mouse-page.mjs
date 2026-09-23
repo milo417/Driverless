@@ -4,6 +4,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build, preview } from 'vite';
 import { CDP, chromeArgs, delay, findChrome, launchChrome, stopChrome } from '../../helpers/chrome.mjs';
@@ -43,6 +44,31 @@ export async function startBrowser() {
       await rm(profileDir, { recursive: true, force: true, maxRetries: 5 });
     },
   };
+}
+
+// Starts the app and Chrome for the test file that calls this, before its
+// first test, and stops them after its last one. Returns { app, browser },
+// filled in once they have started, to hand on as it is:
+// connectScyrox(t, setup) or openMousePage(t, { ...setup, deviceScript }).
+export function startAppAndBrowser() {
+  const setup = {};
+  let starting;
+  before(() => {
+    starting = (async () => {
+      setup.app = await startApp();
+      setup.browser = await startBrowser();
+    })();
+    return starting;
+  }, { timeout: 30000 });
+  // When a name pattern leaves no test to run in the file, node runs `after`
+  // without waiting for `before` to finish. Wait for it here, or Chrome and
+  // the server outlive the file and the run never ends.
+  after(async () => {
+    await starting?.catch(() => {});
+    await setup.browser?.close();
+    await setup.app?.close();
+  });
+  return setup;
 }
 
 // The injected script is rendered the same way `npm run virtual:build` renders
