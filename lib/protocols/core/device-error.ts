@@ -53,6 +53,13 @@ export type LegacyCode = keyof typeof LEGACY_CODES;
 /** Older errors name settings in kebab case, e.g. Finalmouse's 'polling-rate'. */
 export type LegacySetting = `${string}-${string}`;
 
+/**
+ * The legacy setting names the UI reads. Only polling rate: the other
+ * Finalmouse names (lift-off-distance, motion-sync, ...) stay unmapped, so
+ * their errors get the generic text instead of a number without its unit.
+ */
+const LEGACY_SETTINGS = { 'polling-rate': 'pollingRate' } as const satisfies Record<LegacySetting, SettingKey>;
+
 export type ErrorParams = Record<string, string | number | boolean | null>;
 
 /** The part of an error the UI reads. Structured-clone safe, so it survives a native bridge. */
@@ -127,8 +134,8 @@ function normalizeCode(code: unknown): DeviceErrorCode | undefined {
 
 function normalizeSetting(setting: unknown): SettingKey | undefined {
   if (typeof setting !== 'string') return undefined;
-  const camel = setting.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-  return (SETTING_KEYS as readonly string[]).includes(camel) ? camel as SettingKey : undefined;
+  if (Object.hasOwn(LEGACY_SETTINGS, setting)) return LEGACY_SETTINGS[setting as keyof typeof LEGACY_SETTINGS];
+  return (SETTING_KEYS as readonly string[]).includes(setting) ? setting as SettingKey : undefined;
 }
 
 const isScalar = (value: unknown): value is number | string => typeof value === 'number' || typeof value === 'string';

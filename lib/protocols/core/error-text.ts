@@ -33,13 +33,21 @@ function settingLabel(data: DeviceErrorData, locale: Locale): string | undefined
   return SETTING_LABELS[data.setting][locale];
 }
 
+/**
+ * The numbered readback sentence, for DPI and polling rate only. Other
+ * settings need a unit (mm) or on/off wording first, so they get the generic
+ * readback text.
+ */
 function readbackNumbers(data: DeviceErrorData, locale: Locale): string | undefined {
-  const label = settingLabel(data, locale);
-  if (!label || typeof data.expected !== 'number' || typeof data.observed !== 'number') return undefined;
+  if (data.setting !== 'dpi' && data.setting !== 'pollingRate') return undefined;
+  if (typeof data.expected !== 'number' || typeof data.observed !== 'number') return undefined;
+  const label = SETTING_LABELS[data.setting][locale];
   const unit = data.setting === 'pollingRate' ? ' Hz' : '';
-  return locale === 'zh'
-    ? `${label} 回读未确认：目标 ${data.expected}${unit}，设备返回 ${data.observed}${unit}。请重新读取确认当前值。`
-    : `${label} readback is unconfirmed: requested ${data.expected}${unit}, device returned ${data.observed}${unit}. Read again to check the current value.`;
+  const expected = `${data.expected}${unit}`;
+  const observed = `${data.observed}${unit}`;
+  if (locale === 'zh') return `${label} 回读未确认：目标 ${expected}，设备返回 ${observed}。请重新读取确认当前值。`;
+  return `${label} readback is unconfirmed: requested ${expected}, device returned ${observed}. `
+    + 'Read again to check the current value.';
 }
 
 function valueRange(data: DeviceErrorData): string | undefined {

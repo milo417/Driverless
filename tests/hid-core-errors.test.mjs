@@ -49,15 +49,37 @@ test('a readback mismatch with numbers reproduces the pinned Finalmouse sentence
   assert.equal(formatDeviceError(color, 'en'), 'The device returned a different setting value. Read again to confirm.');
 });
 
-test('LEGACY_CODES maps the Finalmouse code, kebab-case settings map to setting keys, and non-scalar values are dropped', () => {
+test('only DPI and polling rate get the numbered readback sentence; lift-off and motion sync get the generic one', () => {
+  const generic = {
+    zh: '设备返回的设置值与目标不一致，请重新读取确认。',
+    en: 'The device returned a different setting value. Read again to confirm.',
+  };
+  const liftOff = finalmouseMismatch('lift-off-distance', 2, 1);
+  const motionSync = finalmouseMismatch('motion-sync', 1, 0);
+  const coded = new DeviceError('readback-mismatch', 'Probe lift-off readback 1, expected 2.', {
+    setting: 'liftOffDistance', expected: 2, observed: 1,
+  });
+  for (const error of [liftOff, motionSync, coded]) {
+    for (const locale of ['zh', 'en']) {
+      assert.equal(formatDeviceError(deviceErrorData(error), locale), generic[locale], `${error.message} ${locale}`);
+      assert.equal(hardwareSessionErrorMessage(error, locale), generic[locale], `${error.message} ${locale}`);
+    }
+    assert.equal(hardwareSessionErrorDetail(error), error.message);
+  }
+});
+
+test('LEGACY_CODES maps the Finalmouse code, only polling-rate maps to a setting key, and non-scalar values are dropped', () => {
   assert.deepEqual(LEGACY_CODES, { FINALMOUSE_READBACK_MISMATCH: 'readback-mismatch' });
   const data = deviceErrorData(finalmouseMismatch('polling-rate', 2000, 1000));
   assert.deepEqual(data, {
     code: 'readback-mismatch', category: 'write', message: 'Finalmouse setting readback mismatch. Setting: x.',
     mayHaveChanged: true, terminal: false, setting: 'pollingRate', expected: 2000, observed: 1000,
   });
-  assert.equal(deviceErrorData(finalmouseMismatch('lift-off-distance', 2, 1)).setting, 'liftOffDistance');
-  assert.equal(deviceErrorData(finalmouseMismatch('click-mode', 1, 2)).setting, undefined);
+  assert.equal(deviceErrorData(finalmouseMismatch('dpi', 1200, 800)).setting, 'dpi');
+  for (const setting of ['lift-off-distance', 'motion-sync', 'click-mode', 'toString']) {
+    assert.equal(deviceErrorData(finalmouseMismatch(setting, 2, 1)).setting, undefined, setting);
+  }
+  assert.equal(deviceErrorData({ code: 'timeout', message: 'x', setting: 'liftOffDistance' }).setting, 'liftOffDistance');
   const objects = deviceErrorData(finalmouseMismatch('indicator-color', { r: 1 }, [2]));
   assert.equal('expected' in objects, false);
   assert.equal('observed' in objects, false);
