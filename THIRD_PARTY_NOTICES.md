@@ -6,7 +6,7 @@ Reviewed against the installed, locked dependency packages on 2026-09-07. This d
 
 Driverless includes shadcn-style component scaffolding, React, Radix primitives, Lucide icons and Geist fonts. These are shared third-party building blocks and must not be represented as original Driverless inventions. `components.json` records the `new-york` shadcn style. The existing copied stylesheet has its original [shadcn MIT notice](vendor/shadcn-tailwind-4.13.0.LICENSE.md).
 
-The table lists all 15 declared direct runtime dependencies plus two declared development dependencies relevant to the server runtime. A declaration does not establish that every package is included in every generated bundle. Original available license files have been retained unchanged in `vendor/licenses/`; exact versions, hashes and source package information are also recorded in `research/artifacts/code-origin-audit.json`.
+The table lists all 15 declared direct runtime dependencies plus two declared development dependencies relevant to the server runtime. A declaration does not establish that every package is included in every generated bundle. Original available license files have been retained unchanged in `vendor/licenses/`. Exact versions, hashes and source package information from the 2026-09-07 review are also recorded in `research/artifacts/code-origin-audit.json`; that snapshot predates `xz-decompress` (documented below) and still lists 13 packages that have since been removed.
 
 | Package | Installed version | Declared license | Retained original notice |
 | --- | --- | --- | --- |
