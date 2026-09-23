@@ -10,29 +10,56 @@ sees on the page, and what the virtual device received.
 npm run test:e2e
 ```
 
+To run only some tests, give part of their name. It is read as a regular
+expression and matched against the test names:
+
+```sh
+npm run test:e2e -- unplugging
+npm run test:e2e -- "while a write is in flight"
+```
+
+- `npm run test:e2e` runs `run.mjs`. It empties `outputs/e2e/`, then runs
+  `node --test --test-concurrency=1` on every `tests/e2e/*.test.mjs` file, one
+  file at a time. Each argument becomes `--test-name-pattern=<argument>`, and
+  with several a test runs if it matches any of them. An argument that starts
+  with `--` goes to `node --test` unchanged, for example
+  `--test-reporter=spec`.
+- A pattern that matches nothing is not an error. The run passes and lists
+  only the file names, so check the test count.
+- Without the runner: `node --test --test-name-pattern=unplugging
+  tests/e2e/mouse-page.test.mjs`. The options must come before the file
+  names, and `outputs/e2e/` is not emptied.
 - Needs Chrome or Chromium. The usual install paths and `PATH` are searched;
   set `CHROME_BIN` to use another one.
-- The whole run takes about 10 seconds. Each test has a 15 second limit.
+- The whole run takes about 15 seconds. Each test has a 15 second limit.
 - A failed test saves a screenshot and the page text to
-  `outputs/e2e/<test name>.png` and `.txt`. In CI they are kept as a build
-  artifact.
+  `outputs/e2e/<test name>.png` and `.txt`. Every run starts by emptying that
+  folder, so what is in it comes from the last run. In CI the files are kept
+  as a build artifact.
 - CI runs the same command in the `e2e` job of `.github/workflows/ci.yml`, on
   ubuntu-24.04 with the runner's Chrome.
 
 ## What happens in a run
 
-1. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
+1. `startAppAndBrowser()`, called once at the top of a test file, adds a
+   `before` hook that does steps 2 and 3 and an `after` hook that stops both.
+   The `after` hook waits for the `before` hook to finish: when a name pattern
+   leaves no test to run in a file, node runs `after` straight away, and a
+   Chrome started later would keep the run from ever ending.
+2. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
    `npm run dev:local` and the VPS use, into a temporary folder, and serves it
    with `vite preview` on a random `127.0.0.1` port. The single-page fallback
    turns `/mouse` into the app. There is no API server and no database,
    because nothing these scenarios do calls `/api`. A scenario that needs the
    support lookup or reports would need `npm run dev:local` instead.
-2. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
+3. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
    the small DevTools Protocol helper `tests/hid-nape-ui.test.mjs` also uses.
-3. `openMousePage()` opens `/mouse` in a new browser context for each test, so
+4. `openMousePage()` opens `/mouse` in a new browser context for each test, so
    no storage or permission carries over. It sets the app to English and
    numbers to en-US ("1,000 Hz") whatever the machine's locale, and installs
-   the virtual device before the page loads.
+   the virtual device before the page loads. `connectScyrox()` does that with
+   the virtual Scyrox mouse, clicks Connect mouse and waits until the page
+   shows "Settings ready".
 
 The helpers live in `helpers/mouse-page.mjs`.
 
@@ -83,7 +110,7 @@ Add a test to `mouse-page.test.mjs`. For example, choosing a polling rate:
 
 ```js
 test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeout: 15000 }, async t => {
-  const page = await connectScyrox(t, { browser, app });
+  const page = await connectScyrox(t, setup);
   await page.click(button('500 Hz'));
   await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the write to finish');
 
@@ -108,7 +135,8 @@ test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeo
   `device.trace` or `snapshot()` say.
 - End with `assert.deepEqual(page.exceptions(), [])`, so an uncaught error in
   the page fails the test.
-- A new file in `tests/e2e/` runs too. Give it its own `before` and `after`,
-  as `mouse-page.test.mjs` has, and import what it needs from
-  `helpers/mouse-page.mjs`: `connectScyrox()`, the page expressions `status`,
-  `device`, `activeStage` and `pressedPollingRate`, and the finders.
+- A new file in `tests/e2e/` runs too. Start it with
+  `const setup = startAppAndBrowser();`, as `mouse-page.test.mjs` does, and
+  import what it needs from `helpers/mouse-page.mjs`: `connectScyrox()`, the
+  page expressions `status`, `device`, `activeStage` and
+  `pressedPollingRate`, and the finders.
