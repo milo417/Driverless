@@ -9,19 +9,19 @@ on:
         default: false
   schedule:
     - cron: '31 4 * * 1'
+  # No push trigger: research checks run on pull requests that can affect them,
+  # weekly, and on demand, never on pushes to arbitrary branches.
   pull_request:
     paths:
       - 'research/**'
       - 'data/upstream/**'
       - 'docs/reverse-engineering/**'
-      - 'lib/protocols/**'
+      # Research code imports product code, so product changes can break it.
+      - 'lib/**'
       - 'scripts/research-*.mjs'
       - 'scripts/research/**'
       - 'scripts/driver-*.mjs'
       - 'scripts/verify.mjs'
-      - 'tests/research-*.test.mjs'
-      - 'tests/driver-*.test.mjs'
-      - 'tests/pro-review-05-delivery-*.test.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/protocol-research.yml'
@@ -50,8 +50,10 @@ jobs:
         run: node scripts/research-run.mjs --check
       - name: Check committed driver coverage
         run: node scripts/driver-coverage.mjs --check
-      - name: Test research and driver evidence
-        run: node scripts/verify.mjs --tests-only tests/research-*.test.mjs tests/driver-*.test.mjs
+      - name: Type-check research protocols
+        run: npm run check:types:research
+      - name: Run research tests
+        run: npm run test:research
       - name: Refresh public static source
         if: github.event_name == 'schedule' || inputs.refresh_supported_list
         run: node scripts/research-collect.mjs --out research/collected/openmouse-supported.json

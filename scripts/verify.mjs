@@ -162,9 +162,7 @@ async function main(args) {
   };
   try {
     if (!testsOnly) {
-      // Fail on stale committed inputs before spending time on builds or tests.
-      await step('Research snapshot', 'scripts/research-run.mjs', '--check');
-      await step('Driver coverage snapshot', 'scripts/driver-coverage.mjs', '--check');
+      // Research snapshots and research/tests run in the Protocol research workflow.
       await step('TypeScript', 'node_modules/typescript/bin/tsc', '--noEmit', '--incremental', 'false');
       await step('VPS client', 'node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vps.config.ts');
       await step('VPS SSR runtime', 'scripts/build-website-release.mjs');
