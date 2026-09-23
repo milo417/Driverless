@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { openDatabase } from '../server/sqlite.mjs';
+import { openTestDatabase } from './helpers/test-database.mjs';
 import { handleApi } from '../server/api.mjs';
 import { DEMO_DEVICE } from '../shared/device-schema.mjs';
 
@@ -10,15 +10,15 @@ function report() {
     device: { ...structuredClone(DEMO_DEVICE), vendorId: 1234, productId: 5678, productName: 'Synthetic device' },
     context: { model: '', connection: 'wired', firmware: '', notes: 'Synthetic report' } };
 }
-function setup() {
-  const DB = openDatabase();
+async function setup() {
+  const DB = await openTestDatabase();
   const env = { DB, PUBLIC_ORIGIN: origin };
   const call = (body) => handleApi(new Request(origin + '/api/v1/reports', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env);
   return { DB, call };
 }
 
 // Both requests must observe an absent report before either transaction starts.
-// This makes the actual SQLite-backed race reproducible without sleep/timing luck.
+// This makes the actual database race reproducible without sleep/timing luck.
 function gateInitialLookups(DB) {
   const prepare = DB.prepare;
   let arrivals = 0, release;
@@ -41,7 +41,7 @@ function gateInitialLookups(DB) {
 }
 
 test('review04: concurrent identical report retries return one creation and one duplicate', { timeout: 3000 }, async () => {
-  const { DB, call } = setup();
+  const { DB, call } = await setup();
   gateInitialLookups(DB);
   try {
     const body = report();
@@ -51,18 +51,21 @@ test('review04: concurrent identical report retries return one creation and one 
     assert.deepEqual(data.map(r => r.duplicate).sort(), [false, true]);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count, 1);
     assert.equal((await DB.prepare('SELECT reports_count FROM devices').first()).reports_count, 1);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('review04: rejected concurrent context changes do not touch device last_seen', { timeout: 3000 }, async () => {
-  const { DB, call } = setup();
+  const { DB, call } = await setup();
   gateInitialLookups(DB);
   const batch = DB.batch;
   const sentinel = '2001-01-01T00:00:00.000Z';
-  let batches = 0;
-  DB.batch = (statements) => {
-    // A known timestamp immediately before the losing transaction isolates its side effect.
-    if (++batches === 2) DB.raw.prepare('UPDATE devices SET last_seen=?').run(sentinel);
+  let batches = 0, winner;
+  DB.batch = async (statements) => {
+    if (++batches === 1) return winner = batch(statements);
+    // Let the first transaction commit, then stamp a known time immediately
+    // before the losing transaction, so only the loser's side effect is visible.
+    await winner.catch(() => {});
+    await DB.prepare('UPDATE devices SET last_seen=?').bind(sentinel).run();
     return batch(statements);
   };
   try {
@@ -72,5 +75,5 @@ test('review04: rejected concurrent context changes do not touch device last_see
     const device = await DB.prepare('SELECT reports_count,last_seen FROM devices').first();
     assert.equal(device.reports_count, 1);
     assert.equal(device.last_seen, sentinel);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });

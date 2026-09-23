@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import pg from 'pg';
-import { openPostgres, postgresStatement } from './postgres.mjs';
+import { postgresStatement } from './postgres.mjs';
+import { createTestDatabase } from '../tests/helpers/test-database.mjs';
 import { handleApi } from './api.mjs';
 import { importCompatibility, listCompatibility } from './compatibility.mjs';
 import { DEMO_DEVICE } from '../shared/device-schema.mjs';
@@ -13,9 +13,12 @@ test('PostgreSQL binding preserves SQL literals/comments and binds changes count
   assert.throws(() => postgresStatement('SELECT ?,?', [1]), /parameter count/);
 });
 
-test('PostgreSQL real database: migrations, report races, atomic reviews and catalog rollback', {skip:!process.env.TEST_DATABASE_URL,timeout:45000}, async () => {
-  const schema = `mouselab_test_${crypto.randomUUID().replaceAll('-','')}`;
-  const DB = await openPostgres(process.env.TEST_DATABASE_URL,{schema,max:8});
+// Runs on in-process PGlite by default and on the real PostgreSQL service in CI
+// (TEST_DATABASE_URL), where the concurrent requests really race.
+test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback', {timeout:45000}, async () => {
+  const database = await createTestDatabase();
+  await database.migrate();
+  const DB = await database.open({max:8});
   const token = 'test-only-admin-token-000000000000000000000000';
   const origin = 'https://mouselab.test';
   const env = {DB,ADMIN_TOKEN:token,RATE_LIMIT_SALT:'test-only-salt',PUBLIC_ORIGIN:origin};
@@ -73,14 +76,11 @@ test('PostgreSQL real database: migrations, report races, atomic reviews and cat
     assert.equal(queue.privacy.privateContextIncluded,false);assert.ok(!JSON.stringify(queue).includes('Private'));
     const privateQueue=await(await call('/admin/research-queue?includePrivate=true','GET',undefined,true)).json();
     assert.equal(privateQueue.devices[0].privateContext.featureEvidence[0].notes,'Private evidence note');
-    const reopened = await openPostgres(process.env.TEST_DATABASE_URL,{schema});
+    const reopened = await database.open();
     try { assert.equal((await reopened.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,4); }
     finally { await reopened.close(); }
   } finally {
     await DB.close();
-    const cleanup = new pg.Client({connectionString:process.env.TEST_DATABASE_URL});
-    await cleanup.connect();
-    try { await cleanup.query(`DROP SCHEMA "${schema}" CASCADE`); }
-    finally { await cleanup.end(); }
+    await database.drop();
   }
 });

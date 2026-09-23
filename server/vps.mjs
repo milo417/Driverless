@@ -4,8 +4,7 @@ import { resolve, extname } from 'node:path';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { handleApi } from './api.mjs';
-import { openConfiguredDatabase } from './database.mjs';
-import { importCompatibility } from './compatibility.mjs';
+import { openPostgres } from './postgres.mjs';
 import { proxyWebsitePage, validateWebsiteOrigin } from './website-proxy.mjs';
 import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
 
@@ -19,15 +18,8 @@ if(origin.protocol!=='https:' && !['localhost','127.0.0.1'].includes(origin.host
 const originSecret=process.env.ORIGIN_SHARED_SECRET;
 const websiteOrigin=validateWebsiteOrigin(process.env.WEBSITE_ORIGIN);
 if(originSecret && (originSecret.length<32 || originSecret.startsWith('REPLACE_'))) throw new Error('ORIGIN_SHARED_SECRET must be a random secret of at least 32 characters.');
-const {DB,storage}=await openConfiguredDatabase();
-if(process.env.SEED_PUBLIC_CATALOG==='1') {
-  try {
-    for(const filename of ['openmouse-catalog.json','vendor-catalog.json']) {
-      const source=new URL(`../data/upstream/${filename}`,import.meta.url);
-      await importCompatibility(DB,JSON.parse(await readFile(source,'utf8')));
-    }
-  } catch(error) { await DB.close(); throw error; }
-}
+const DB=await openPostgres(process.env.DATABASE_URL);
+const storage='vps-postgres';
 const env={DB,ADMIN_TOKEN:process.env.ADMIN_TOKEN,RATE_LIMIT_SALT:process.env.RATE_LIMIT_SALT||process.env.ADMIN_TOKEN,PUBLIC_ORIGIN:origin.origin,STORAGE_LABEL:storage};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json; charset=utf-8'};
 const securityHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'hid=(self), camera=(), microphone=(), geolocation=()','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
@@ -75,3 +67,4 @@ server.listen(Number(process.env.PORT||3000),process.env.HOST||'0.0.0.0',()=>{
   process.send?.({type:'ready',port:address.port});
 });
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(async()=>{await DB.close();process.exit(0);}));
+

@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import { openPostgres } from '../server/postgres.mjs';
+import { listMigrations, migratePostgres, openPostgres } from '../server/postgres.mjs';
+
+// Startup checks this ledger; the fixture reports every migration as applied.
+const ledger = (await listMigrations()).map(name => ({ name }));
 
 // Fault-inject the installed pg Pool interface. This is not a live PostgreSQL test.
 function poolFixture(t, { connectError, migrationError, rollbackError, transactionError } = {}) {
@@ -20,6 +23,7 @@ function poolFixture(t, { connectError, migrationError, rollbackError, transacti
           if (index === 0 && text.startsWith('CREATE TABLE') && migrationError) throw migrationError;
           if (text === 'ROLLBACK' && rollbackError) throw rollbackError;
           if (index > 0 && text === 'SELECT broken' && transactionError) throw transactionError;
+          if (text === 'SELECT name FROM _mouselab_migrations') return { rowCount: ledger.length, rows: ledger };
           return { rowCount: 1, rows: [] };
         },
         release(error) { events.push(['release', index, error]); },
@@ -42,11 +46,18 @@ test('review04: PostgreSQL initial connect failure closes the newly-created pool
   assert.equal(events.filter(([event]) => event === 'end').length, 1);
 });
 
+test('review04: migration connect failure closes the migration pool', async (t) => {
+  const original = Object.assign(new Error('injected connect error'), { code: 'ECONNREFUSED' });
+  const events = poolFixture(t, { connectError: original });
+  await assert.rejects(migratePostgres('postgresql://unused.invalid/fixture'), error => error === original);
+  assert.equal(events.filter(([event]) => event === 'end').length, 1);
+});
+
 test('review04: migration rollback failure preserves the original error, discards the client and ends the pool', async (t) => {
   const original = Object.assign(new Error('injected migration error'), { code: 'XX001' });
   const rollbackError = new Error('injected rollback connection loss');
   const events = poolFixture(t, { migrationError: original, rollbackError });
-  await assert.rejects(openPostgres('postgresql://unused.invalid/fixture'), error => error === original);
+  await assert.rejects(migratePostgres('postgresql://unused.invalid/fixture'), error => error === original);
   assert.equal(events.filter(([event]) => event === 'end').length, 1);
   assert.ok(events.find(([event, , error]) => event === 'release' && error));
 });

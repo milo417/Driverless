@@ -1,6 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import pg from 'pg';
 
+export const MIGRATIONS_DIRECTORY = new URL('./migrations/postgres/', import.meta.url);
+const MIGRATION_LOCK = "SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))";
+const CREATE_LEDGER = 'CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)';
+const UNDEFINED_TABLE = '42P01';
+
 // The shared API uses bound `?` parameters. Only replace tokens outside SQL
 // strings/comments, never interpolate parameter values into statement text.
 export function postgresStatement(sql, values = [], previousChanges = 0) {
@@ -47,7 +52,7 @@ function acquiredClient(client) {
   };
 }
 
-export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
+function createPool(connectionString, { schema, max = 8 } = {}) {
   if (!connectionString) throw new Error('DATABASE_URL is required for PostgreSQL.');
   if (schema && !/^[a-z][a-z0-9_]{0,62}$/.test(schema)) throw new Error('Invalid PostgreSQL schema.');
   const types = { getTypeParser(oid, format) {
@@ -63,30 +68,84 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
     idleTimeoutMillis: 30000, statement_timeout: 15000, types,
     ...(schema ? { options: `-c search_path=${schema}` } : {}) });
   pool.on('error', error => console.error('PostgreSQL idle connection error', error.code));
-  let client;
-  try { client = await pool.connect(); }
-  catch (error) { await pool.end().catch(() => {}); throw error; }
+  return pool;
+}
+
+export async function listMigrations(directory = MIGRATIONS_DIRECTORY) {
+  return (await readdir(directory)).filter(name => name.endsWith('.sql')).sort();
+}
+
+async function appliedMigrationNames(client) {
+  try {
+    return (await client.query('SELECT name FROM _mouselab_migrations')).rows.map(row => row.name);
+  } catch (error) {
+    // A database that never ran the migration step has no ledger yet.
+    if (error.code === UNDEFINED_TABLE) return [];
+    throw error;
+  }
+}
+
+/**
+ * Applies every pending migration in one transaction. The advisory lock
+ * serializes concurrent migrators; any failure rolls back all of them.
+ */
+export async function migratePostgres(connectionString, { schema, directory = MIGRATIONS_DIRECTORY, log = () => {} } = {}) {
+  const pool = createPool(connectionString, { schema, max: 1 });
+  try { return await applyMigrations(pool, { schema, directory, log }); }
+  finally { await pool.end().catch(() => {}); }
+}
+
+async function applyMigrations(pool, { schema, directory, log }) {
+  const names = await listMigrations(directory);
+  const client = await pool.connect();
   const acquired = acquiredClient(client);
-  let migrationError, releaseError;
+  let releaseError;
   try {
     await acquired.query('BEGIN');
-    await acquired.query("SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))");
+    await acquired.query(MIGRATION_LOCK);
     if (schema) await acquired.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
-    await acquired.query('CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)');
-    const directory = new URL('./migrations/postgres/', import.meta.url);
-    for (const name of (await readdir(directory)).filter(name => name.endsWith('.sql')).sort()) {
-      if ((await acquired.query('SELECT name FROM _mouselab_migrations WHERE name=$1', [name])).rowCount) continue;
+    await acquired.query(CREATE_LEDGER);
+    const applied = new Set(await appliedMigrationNames(acquired));
+    const pending = names.filter(name => !applied.has(name));
+    log(`${names.length - pending.length} of ${names.length} migrations already applied; ${pending.length} pending.`);
+    for (const name of pending) {
+      log(`Applying ${name}`);
       await acquired.query(await readFile(new URL(name, directory), 'utf8'));
       await acquired.query('INSERT INTO _mouselab_migrations (name,applied_at) VALUES ($1,$2)', [name, new Date().toISOString()]);
     }
     await acquired.query('COMMIT');
+    return { applied: pending, total: names.length };
   } catch (error) {
-    migrationError = error;
     try { await client.query('ROLLBACK'); }
     catch (rollbackError) { releaseError = rollbackError; }
+    throw error;
   } finally { acquired.release(releaseError); }
-  if (migrationError) { await pool.end().catch(() => {}); throw migrationError; }
+}
 
+// Startup never changes the schema. It refuses to serve with code that expects
+// migrations the database does not have; extra newer migrations are allowed so
+// an application rollback can still start.
+async function requireMigratedSchema(pool, directory) {
+  const names = await listMigrations(directory);
+  const client = await pool.connect();
+  const acquired = acquiredClient(client);
+  try {
+    const applied = new Set(await appliedMigrationNames(acquired));
+    const pending = names.filter(name => !applied.has(name));
+    if (pending.length) {
+      throw new Error(`PostgreSQL schema is missing migrations: ${pending.join(', ')}. Run "node server/migrate.mjs" before starting this release.`);
+    }
+  } finally { acquired.release(); }
+}
+
+export async function openPostgres(connectionString, { schema, max = 8, directory = MIGRATIONS_DIRECTORY } = {}) {
+  const pool = createPool(connectionString, { schema, max });
+  try { await requireMigratedSchema(pool, directory); }
+  catch (error) { await pool.end().catch(() => {}); throw error; }
+  return databaseApi(pool);
+}
+
+function databaseApi(pool) {
   const prepare = (sql, values = []) => ({
     bind(...parameters) { return prepare(sql, parameters); },
     async first() { return (await pool.query(postgresStatement(sql, values))).rows[0] ?? null; },
@@ -99,8 +158,8 @@ export async function openPostgres(connectionString, { schema, max = 8 } = {}) {
   return {
     prepare,
     async batch(statements) {
-      // Serializable batches preserve SQLite's existing single-writer semantics:
-      // two submissions with the same id cannot create an orphan device, and
+      // Serializable batches give each write a single-writer view: two
+      // submissions with the same id cannot create an orphan device, and
       // concurrent reports cannot leave reports_count behind the actual count.
       for (let attempt = 0; attempt < 4; attempt++) {
         const transaction = await pool.connect();

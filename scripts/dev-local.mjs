@@ -6,8 +6,9 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'vite';
-import { openDatabase } from '../server/sqlite.mjs';
 import { importCompatibility } from '../server/compatibility.mjs';
+import { migratePostgres, openPostgres } from '../server/postgres.mjs';
+import { startLocalPostgres } from './lib/local-postgres.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const host = '127.0.0.1';
@@ -40,27 +41,39 @@ const tokenPath = resolve(localDirectory, 'admin-token.txt');
 const adminToken = randomBytes(32).toString('hex');
 await writeFile(tokenPath, adminToken + '\n', { mode: 0o600 });
 await chmod(tokenPath, 0o600);
-const localDb = openDatabase(resolve(localDirectory, 'mouselab.sqlite'));
+const databaseDirectory = resolve(localDirectory, 'postgres');
+
+// The same steps a deploy runs: migrate, then import the public catalogs.
+async function prepareDatabase(url) {
+  await migratePostgres(url, { log: message => console.log(`[migrate] ${message}`) });
+  const localDb = await openPostgres(url);
+  try {
+    for (const filename of ['openmouse-catalog.json', 'vendor-catalog.json']) {
+      await importCompatibility(localDb, JSON.parse(await readFile(resolve(root, 'data/upstream', filename), 'utf8')));
+    }
+  } finally { await localDb.close(); }
+}
+
+const database = await startLocalPostgres({ dataDir: databaseDirectory });
 try {
-  for (const filename of ['openmouse-catalog.json', 'vendor-catalog.json']) {
-    await importCompatibility(localDb, JSON.parse(await readFile(resolve(root, 'data/upstream', filename), 'utf8')));
-  }
-} finally { await localDb.close(); }
+  await prepareDatabase(database.url);
+} catch (error) {
+  await database.stop();
+  throw error;
+}
 const api = spawn(process.execPath, ['server/vps.mjs'], {
   cwd: root,
   env: {
     ...process.env,
     // Local development must never inherit production database/origin access.
-    DATABASE_URL: '',
+    DATABASE_URL: database.url,
     API_ONLY: '0',
     ORIGIN_SHARED_SECRET: '',
     HOST: host,
     PORT: '0',
     PUBLIC_ORIGIN: origin,
-    DB_PATH: resolve(root, '.mouselab-local/mouselab.sqlite'),
     ADMIN_TOKEN: adminToken,
     RATE_LIMIT_SALT: randomBytes(32).toString('hex'),
-    TRUST_PROXY: '0',
   },
   stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
 });
@@ -79,6 +92,7 @@ async function stop(code = 0) {
     await exited;
     clearTimeout(timeout);
   }
+  await database.stop();
   process.exit(code);
 }
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => void stop());
@@ -106,7 +120,7 @@ try {
   });
   await vite.listen();
   console.log(`Driverless local: ${origin}`);
-  console.log('Storage: .mouselab-local/mouselab.sqlite. Local admin credentials are ephemeral.');
+  console.log(`Storage: local PostgreSQL in ${databaseDirectory}. Local admin credentials are ephemeral.`);
   console.log(`Local admin token file: ${tokenPath} (rotates on restart; never use in production).`);
 } catch (error) {
   console.error(error.message);
