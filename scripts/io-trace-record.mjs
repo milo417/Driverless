@@ -11,13 +11,16 @@
 //
 // The out directory must not exist yet, or be empty: stale trace files from an
 // earlier run would otherwise be compared as if they were part of this one.
+// Besides the traces, it gets io-trace-manifest.json: the family and the test
+// files this run selected. The diff reads it to tell a file the run never
+// selected from a selected file that left no trace (a crash, or lost calls).
 // Compare two recordings with scripts/io-trace-diff.mjs.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { familyOfModule, registeredFamilies, registeredSessionModules } from './io-trace-diff.mjs';
+import { MANIFEST_NAME, familyOfModule, registeredFamilies, registeredSessionModules } from './io-trace-diff.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const preload = join(repoRoot, 'tests/helpers/io-trace.mjs');
@@ -58,18 +61,30 @@ export function selectTests(root, family) {
     });
 }
 
+/** Records what this run selected, so the diff knows which files the head was meant to cover. */
+export function writeManifest(out, family, files) {
+  mkdirSync(out, { recursive: true });
+  const manifest = { family: family ?? null, files };
+  writeFileSync(join(out, MANIFEST_NAME), `${JSON.stringify(manifest, null, 2)}\n`);
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.family) {
     const families = registeredFamilies(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
-    if (!families.includes(options.family)) usage(`unknown family ${options.family}; registered: ${families.join(', ')}`);
+    if (!families.includes(options.family)) {
+      usage(`unknown family ${options.family}; registered: ${families.join(', ')}`);
+    }
   }
   const files = selectTests(options.root, options.family);
   if (options.list) {
     console.log(files.join('\n'));
     return;
   }
-  if (existsSync(options.out) && readdirSync(options.out).length) usage(`${options.out} is not empty; record into a new directory`);
+  if (existsSync(options.out) && readdirSync(options.out).length) {
+    usage(`${options.out} is not empty; record into a new directory`);
+  }
+  writeManifest(options.out, options.family, files);
   console.log(`io-trace-record: ${files.length} test files from ${options.root} into ${options.out}`);
   const run = spawnSync(process.execPath, ['--import', preload, '--test', ...files], {
     cwd: options.root,

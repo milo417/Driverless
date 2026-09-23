@@ -5,7 +5,10 @@ import { familyOfModule } from '../../scripts/io-trace-diff.mjs';
 
 const CREATE_SESSION = /export function create\w*Session\s*\(\s*device\b/g;
 
-/** The family a protocol file belongs to, named as the trace names it: incott-session.ts is 'incott', runtime.ts is 'hidpp'. */
+/**
+ * The family a protocol file belongs to, named as the trace names it:
+ * incott-session.ts is 'incott', runtime.ts is 'hidpp'.
+ */
 export function familyOfFile(file) {
   return familyOfModule(file.slice(file.lastIndexOf('/') + 1, -'.ts'.length));
 }
@@ -33,7 +36,9 @@ export function injectTraceCalls(code, file) {
     const paramsEnd = closingParen(code, code.indexOf('(', match.index));
     const bodyStart = code.indexOf('{', paramsEnd);
     const returnType = code.slice(paramsEnd, bodyStart);
-    if (!/^\s*(:\s*[\w.<>, |]+)?\s*$/.test(returnType)) throw new Error(`io-trace: cannot find the body of ${match[0]} in ${file}`);
+    if (!/^\s*(:\s*[\w.<>, |]+)?\s*$/.test(returnType)) {
+      throw new Error(`io-trace: cannot find the body of ${match[0]} in ${file}`);
+    }
     output += code.slice(copied, bodyStart + 1) + `globalThis.__ioTrace?.(device,${JSON.stringify(family)});`;
     copied = bodyStart + 1;
   }

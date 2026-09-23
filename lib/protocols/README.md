@@ -110,7 +110,11 @@ A family move must not change what reaches the device. The I/O trace proves it: 
 ```
 node scripts/io-trace-record.mjs /tmp/trace/base --root <checkout of the base commit>
 node scripts/io-trace-record.mjs /tmp/trace/head
-node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head [--family incott]
+node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head
+
+# while moving one family, record and compare only its test files
+node scripts/io-trace-record.mjs /tmp/trace/head-incott --family incott
+node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head-incott --family incott
 ```
 
-The diff must be empty, or every difference must be listed with a reason in [`scripts/io-trace-allow.json`](../../scripts/io-trace-allow.json). A test that loses all of its device calls, or a registered family with no recorded calls, fails the diff and cannot be allowed. The trace only covers paths some test runs; the UI tests that bundle a session with `vite build` (Nape UI and DOM) are not traced.
+The diff must be empty, or every difference must be listed with a reason in [`scripts/io-trace-allow.json`](../../scripts/io-trace-allow.json). These fail the diff and cannot be allowed: a test that loses all of its device calls, a test file that leaves no trace on the head while the base recorded calls in it (a crash at import, for example), and a registered family with no recorded calls. The recorder writes `io-trace-manifest.json` next to the traces; with `--family`, the diff skips only base tests from files outside that manifest, so record the head with the recorder, not with the preload alone. The trace only covers paths some test runs; the UI tests that bundle a session with `vite build` (Nape UI and DOM) are not traced.

@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
-import { compareTest, diffTraces, readAllowList, registeredFamilies, splitEvents } from '../scripts/io-trace-diff.mjs';
+import { fileURLToPath } from 'node:url';
+import {
+  compareTest, diffTraces, readAllowList, readManifest, readTrace, registeredFamilies, splitEvents,
+} from '../scripts/io-trace-diff.mjs';
+import { writeManifest } from '../scripts/io-trace-record.mjs';
 import { familyOfFile, injectTraceCalls } from './helpers/io-trace-transform.mjs';
 
 const call = (m, extra = {}) => ({ k: 'call', f: 'incott', d: 0, m, ...extra });
@@ -94,16 +101,91 @@ test('--family compares only the tests in which that family recorded an event', 
   assert.equal(diffTraces({ base, head, family: 'razer', families: ['incott', 'razer'], allow: [] }).differences.length, 1);
 });
 
-test('with --family, a base test from a file the head did not record is skipped; a test gone from a recorded file is missing', () => {
+const INCOTT_FILE = 'tests/hid-incott-session.test.mjs';
+const kindsAndTests = report => report.differences.map(difference => [difference.kind, difference.test]);
+
+test('with --family, only a base test from a file outside the head selection is skipped', () => {
   const other = entry(BASE, 'every model uses its registered driver factory', 'tests/catalog-support.test.mjs');
   const base = traces([entry(BASE), entry(BASE, 'gone'), other]);
   const head = traces([entry(BASE)]);
-  const family = diffTraces({ base, head, family: 'incott', families: ['incott'], allow: [] });
+  const headManifest = { family: 'incott', files: [INCOTT_FILE] };
+  const family = diffTraces({ base, head, headManifest, family: 'incott', families: ['incott'], allow: [] });
   assert.equal(family.notRecorded, 1);
-  assert.deepEqual(family.differences.map(difference => [difference.kind, difference.test]), [['missing-in-head', 'gone']]);
-  const full = diffTraces({ base, head, families: ['incott'], allow: [] });
-  assert.equal(full.notRecorded, 0);
-  assert.deepEqual(full.differences.map(difference => difference.test), ['gone', 'every model uses its registered driver factory']);
+  assert.deepEqual(kindsAndTests(family), [['missing-in-head', 'gone']]);
+
+  // A head without a manifest skips nothing: the other file counts as lost.
+  const unlisted = diffTraces({ base, head, family: 'incott', families: ['incott'], allow: [] });
+  assert.equal(unlisted.notRecorded, 0);
+  assert.deepEqual(kindsAndTests(unlisted), [
+    ['missing-in-head', 'gone'], ['lost-io', 'every model uses its registered driver factory'],
+  ]);
+});
+
+test('a selected test file that left no trace on the head is a harness failure, not a skip', () => {
+  // The reviewer's case: a --family head recording with two of its selected files missing.
+  const macro = entry(BASE, 'macro writes are idempotent', 'tests/hid-incott-macro.test.mjs');
+  const quiet = entry([create], 'creates without I/O', 'tests/hid-incott-macro.test.mjs');
+  const base = traces([entry(BASE), macro, quiet]);
+  const head = traces([entry(BASE)]);
+  const headManifest = { family: 'incott', files: [INCOTT_FILE, 'tests/hid-incott-macro.test.mjs'] };
+  const allow = [{ file: 'tests/hid-incott-macro.test.mjs', test: 'macro writes are idempotent', reason: 'try to hide it' }];
+  const report = diffTraces({ base, head, headManifest, family: 'incott', families: ['incott'], allow });
+  assert.equal(report.notRecorded, 0);
+  assert.deepEqual(kindsAndTests(report), [['lost-io', 'macro writes are idempotent'], ['missing-in-head', 'creates without I/O']]);
+  const [lost] = report.differences;
+  assert.equal(lost.fatal, true);
+  assert.equal(lost.allowedBy, undefined);
+  assert.match(lost.detail, /3 device calls on the base; the head recorded nothing for this test file/);
+});
+
+test('a head recorded for one family cannot be compared as another family or as a full run', () => {
+  const base = traces([entry(BASE)]);
+  const headManifest = { family: 'incott', files: [INCOTT_FILE] };
+  for (const family of ['razer', undefined]) {
+    assert.throws(() => diffTraces({ base, head: base, headManifest, family, families: ['incott', 'razer'], allow: [] }),
+      /recorded with --family incott; diff it with --family incott/);
+  }
+  const full = diffTraces({ base, head: base, headManifest: { family: null, files: [] }, families: ['incott'], allow: [] });
+  assert.deepEqual(full.differences, []);
+});
+
+test('the recorder writes a manifest the diff reads back; a trace without one has none', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'io-trace-manifest-'));
+  try {
+    assert.equal(readManifest(dir), undefined);
+    writeManifest(join(dir, 'head'), 'incott', [INCOTT_FILE]);
+    assert.deepEqual(readManifest(join(dir, 'head')), { family: 'incott', files: [INCOTT_FILE] });
+    writeManifest(join(dir, 'full'), undefined, [INCOTT_FILE]);
+    assert.equal(readManifest(join(dir, 'full')).family, null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the preload writes a line for every test that ran, including one that recorded nothing', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'io-trace-preload-'));
+  try {
+    mkdirSync(join(dir, 'tests'));
+    writeFileSync(join(dir, 'tests/quiet.test.mjs'), [
+      "import test from 'node:test';",
+      "test('first quiet test', () => {});",
+      "test('second quiet test', async () => {});",
+    ].join('\n'));
+    const preload = fileURLToPath(new URL('./helpers/io-trace.mjs', import.meta.url));
+    const env = { ...process.env, IO_TRACE_DIR: join(dir, 'trace') };
+    // This runner sets NODE_TEST_CONTEXT; without it the child is its own test run.
+    delete env.NODE_TEST_CONTEXT;
+    const run = spawnSync(process.execPath, ['--import', preload, '--test', 'tests/quiet.test.mjs'], {
+      cwd: dir, env, encoding: 'utf8',
+    });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    const recorded = [...readTrace(join(dir, 'trace')).values()];
+    assert.deepEqual(recorded.map(line => [line.file, line.test, line.events.length]), [
+      ['tests/quiet.test.mjs', 'first quiet test', 0], ['tests/quiet.test.mjs', 'second quiet test', 0],
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('the allow list needs a reason for every entry and a known kind', () => {

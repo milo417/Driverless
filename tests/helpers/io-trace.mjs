@@ -39,7 +39,9 @@
 // - crypto.getRandomValues and crypto.randomUUID are seeded per test and
 //   device, so a random handshake challenge is the same bytes on every run.
 //
-// Output: one JSONL file per test file under $IO_TRACE_DIR, one line per test:
+// Output: one JSONL file per test file under $IO_TRACE_DIR, one line per test
+// that ran, even a test that recorded nothing, so the diff can tell a test that
+// lost its device calls from a test that did not run:
 //   {"file":"tests/x.test.mjs","test":"name","events":[...]}
 // Events:
 //   {"k":"create","f":"incott","d":0}
@@ -152,6 +154,7 @@ const RUNNERS = new Set(['test', 'it', 'describe', 'suite', 'skip', 'only', 'tod
 function scoped(body) {
   const run = function (context, ...rest) {
     const key = context?.fullName ?? context?.name ?? FILE_SCOPE;
+    traceFor(key); // the test ran: it gets a line even if it records nothing
     return currentTest.run(key, () => currentDevice.run(undefined, () => body.call(this, context, ...rest)));
   };
   // node:test picks the callback style from the body's declared arity.
@@ -339,9 +342,8 @@ function outputName(file) {
 }
 
 process.on('exit', () => {
-  const recorded = [...traces].filter(([, trace]) => trace.events.length);
-  if (!testFile || !recorded.length) return;
-  const lines = recorded.map(([test, trace]) => JSON.stringify({ file: testFile, test, events: trace.events }));
+  if (!testFile || !traces.size) return;
+  const lines = [...traces].map(([test, trace]) => JSON.stringify({ file: testFile, test, events: trace.events }));
   mkdirSync(outputDir, { recursive: true });
   writeFileSync(resolve(outputDir, outputName(testFile)), `${lines.join('\n')}\n`);
 });

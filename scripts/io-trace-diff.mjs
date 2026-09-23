@@ -13,24 +13,30 @@
 // Devices are compared one by one because a test that drives several devices
 // at once interleaves them differently from run to run.
 //
-// It also fails, and no allow entry can excuse it, when:
+// It also fails, and no allow entry can excuse it (lost-io, no-coverage), when:
 // - a test recorded device calls on the base and none on the head
 //   (the trace hook stopped attaching, so the comparison proves nothing);
+// - a base test with device calls comes from a test file that left no trace
+//   at all on the head (the file crashed, or every call in it was lost);
 // - a registered family recorded no device calls on either side.
 //
 // Any other difference must match an entry in scripts/io-trace-allow.json:
 //   {"file": "tests/x.test.mjs", "test": "test name", "kind": "timers", "reason": "why this is expected"}
 // "kind" is optional and is one of: calls, timers, missing-in-head.
+// missing-in-head is a test that did not run on the head while the rest of its
+// file did, for example a renamed test.
 //
 // --family limits the comparison to tests in which that family recorded an
 // event, and the coverage check to that family. A head recorded with
-// `io-trace-record.mjs --family` holds only that family's test files, so a
-// base test from a file the head did not record is counted and skipped, not
-// reported as missing. The full run still compares every file.
+// `io-trace-record.mjs --family` runs only the test files that load that
+// family's module, and its io-trace-manifest.json lists them. A base test from
+// a file outside that list is counted and skipped. A base test from a listed
+// file is compared, and a listed file with no trace is fatal as above. A head
+// without a manifest skips nothing.
 //
 // Exit code: 0 when every difference is allowed, 1 otherwise.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,6 +44,8 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const ALLOW_FILE = join(repoRoot, 'scripts/io-trace-allow.json');
 const ALLOW_KINDS = new Set(['calls', 'timers', 'missing-in-head']);
 const SHOWN_GAPS_PER_TEST = 3;
+/** Written next to the traces by io-trace-record.mjs: {family, files}. */
+export const MANIFEST_NAME = 'io-trace-manifest.json';
 
 function usage(message) {
   console.error(message);
@@ -70,7 +78,9 @@ export function registeredSessionModules(registrySource) {
     if (/\bcreate\w*Session\b/.test(match[1])) modules.push(match[2]);
   }
   const drivers = registrySource.match(/^\s*driver\('/gm)?.length ?? 0;
-  if (modules.length !== drivers) throw new Error(`registry.ts lists ${drivers} drivers but ${modules.length} session imports were found`);
+  if (modules.length !== drivers) {
+    throw new Error(`registry.ts lists ${drivers} drivers but ${modules.length} session imports were found`);
+  }
   return modules;
 }
 
@@ -92,6 +102,13 @@ export function readTrace(dir) {
   }
   if (!tests.size) throw new Error(`no trace files in ${dir}`);
   return tests;
+}
+
+/** The recorder's manifest, or undefined for a trace recorded without io-trace-record.mjs. */
+export function readManifest(dir) {
+  const file = join(dir, MANIFEST_NAME);
+  if (!existsSync(file)) return undefined;
+  return JSON.parse(readFileSync(file, 'utf8'));
 }
 
 const isDeviceEvent = event => event.k !== 'timer';
@@ -166,7 +183,9 @@ function compareDevice(label, baseEvents, headEvents) {
   for (let gap = 0; gap < before.gaps.length; gap++) {
     const a = before.gaps[gap].join(',');
     const b = after.gaps[gap].join(',');
-    if (a !== b) differences.push({ kind: 'timers', detail: `${label}: timer ms ${gapLabel(gap, before.device)}: base [${a}], head [${b}]` });
+    if (a === b) continue;
+    const detail = `${label}: timer ms ${gapLabel(gap, before.device)}: base [${a}], head [${b}]`;
+    differences.push({ kind: 'timers', detail });
   }
   return differences;
 }
@@ -200,9 +219,11 @@ export function readAllowList(source) {
   return parsed.allow;
 }
 
-function allowedBy(allow, file, test, difference) {
+function allowedBy(allow, difference) {
   if (difference.fatal) return undefined;
-  return allow.find(entry => entry.file === file && entry.test === test && (entry.kind === undefined || entry.kind === difference.kind));
+  return allow.find(entry => entry.file === difference.file
+    && entry.test === difference.test
+    && (entry.kind === undefined || entry.kind === difference.kind));
 }
 
 // ----- whole run -----
@@ -219,21 +240,54 @@ function callsPerFamily(tests) {
   return counts;
 }
 
-export function diffTraces({ base, head, family, families, allow }) {
+/**
+ * A --family recording ran only the files that load that family's module, so
+ * a base test from any other file was never recorded.
+ */
+function outsideHeadSelection(file, headManifest) {
+  return Boolean(headManifest?.family) && !headManifest.files.includes(file);
+}
+
+/** A base test the head did not record. When its whole file left no trace, the file crashed or lost every call. */
+function missingInHead(baseEntry, headFiles) {
+  const calls = baseEntry.events.filter(isCall).length;
+  if (calls > 0 && !headFiles.has(baseEntry.file)) {
+    const detail = `${calls} device calls on the base; the head recorded nothing for this test file`;
+    return { kind: 'lost-io', fatal: true, detail };
+  }
+  return { kind: 'missing-in-head', detail: 'the test did not run on the head' };
+}
+
+function emptyReport() {
+  return {
+    compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0,
+    baseEvents: 0, headEvents: 0, differences: [], coverage: [],
+  };
+}
+
+/**
+ * Compares two recordings. headManifest is the head's io-trace-manifest.json,
+ * or undefined when the head was recorded without io-trace-record.mjs.
+ */
+export function diffTraces({ base, head, headManifest, family, families, allow }) {
+  const recordedFamily = headManifest?.family;
+  if (recordedFamily && recordedFamily !== family) {
+    throw new Error(`the head was recorded with --family ${recordedFamily}; diff it with --family ${recordedFamily}`);
+  }
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
-  const report = { compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0, baseEvents: 0, headEvents: 0, differences: [], coverage: [] };
+  const report = emptyReport();
 
   for (const [key, baseEntry] of base) {
     if (!selected(baseEntry)) continue;
     const { file, test } = baseEntry;
     const headEntry = head.get(key);
-    if (!headEntry && family && !headFiles.has(file)) {
+    if (!headEntry && outsideHeadSelection(file, headManifest)) {
       report.notRecorded++;
       continue;
     }
     if (!headEntry) {
-      report.differences.push({ file, test, kind: 'missing-in-head', detail: 'the test did not run on the head' });
+      report.differences.push({ file, test, ...missingInHead(baseEntry, headFiles) });
       continue;
     }
     report.compared++;
@@ -250,20 +304,28 @@ export function diffTraces({ base, head, family, families, allow }) {
     const counts = { family: name, base: baseCalls.get(name) ?? 0, head: headCalls.get(name) ?? 0 };
     report.coverage.push(counts);
     if (!counts.base || !counts.head) {
-      report.differences.push({ file: '(all)', test: `family ${name}`, kind: 'no-coverage', fatal: true,
-        detail: `recorded ${counts.base} device calls on the base and ${counts.head} on the head` });
+      const detail = `recorded ${counts.base} device calls on the base and ${counts.head} on the head`;
+      report.differences.push({ file: '(all)', test: `family ${name}`, kind: 'no-coverage', fatal: true, detail });
     }
   }
-  for (const difference of report.differences) difference.allowedBy = allowedBy(allow, difference.file, difference.test, difference);
+  for (const difference of report.differences) difference.allowedBy = allowedBy(allow, difference);
   return report;
+}
+
+function statusOf(difference) {
+  if (difference.allowedBy) return `ALLOWED (${difference.allowedBy.reason})`;
+  return difference.fatal ? 'HARNESS FAILURE' : 'NOT ALLOWED';
 }
 
 function printReport(report, options) {
   const covered = report.coverage.filter(counts => counts.base && counts.head).length;
   console.log(`io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`);
   console.log(`families: ${report.coverage.length} checked, ${covered} with device calls on both sides`);
-  console.log(`tests compared: ${report.compared} (${report.withCalls} with device calls), new on head only: ${report.newInHead}`);
-  if (report.notRecorded) console.log(`skipped: ${report.notRecorded} base tests from files the head did not record`);
+  console.log(`tests compared: ${report.compared} (${report.withCalls} with device calls)`);
+  console.log(`new on head only: ${report.newInHead}`);
+  if (report.notRecorded) {
+    console.log(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
+  }
   console.log(`events compared: base ${report.baseEvents}, head ${report.headEvents}`);
   const allowed = report.differences.filter(difference => difference.allowedBy);
   const failing = report.differences.filter(difference => !difference.allowedBy);
@@ -274,8 +336,9 @@ function printReport(report, options) {
     const count = (shown.get(key) ?? 0) + 1;
     shown.set(key, count);
     if (difference.kind === 'timers' && count > SHOWN_GAPS_PER_TEST) continue;
-    const status = difference.allowedBy ? `ALLOWED (${difference.allowedBy.reason})` : difference.fatal ? 'HARNESS FAILURE' : 'NOT ALLOWED';
-    console.log(`\n[${difference.kind}] ${status}\n  ${difference.file} :: ${difference.test}\n  ${difference.detail.replaceAll('\n', '\n  ')}`);
+    console.log(`\n[${difference.kind}] ${statusOf(difference)}`);
+    console.log(`  ${difference.file} :: ${difference.test}`);
+    console.log(`  ${difference.detail.replaceAll('\n', '\n  ')}`);
   }
   return failing.length === 0;
 }
@@ -283,10 +346,13 @@ function printReport(report, options) {
 function main() {
   const options = parseArgs(process.argv.slice(2));
   const families = registeredFamilies(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
-  if (options.family && !families.includes(options.family)) usage(`unknown family ${options.family}; registered: ${families.join(', ')}`);
+  if (options.family && !families.includes(options.family)) {
+    usage(`unknown family ${options.family}; registered: ${families.join(', ')}`);
+  }
   const report = diffTraces({
     base: readTrace(options.base),
     head: readTrace(options.head),
+    headManifest: readManifest(options.head),
     family: options.family,
     families,
     allow: readAllowList(readFileSync(ALLOW_FILE, 'utf8')),
