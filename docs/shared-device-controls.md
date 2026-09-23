@@ -15,7 +15,7 @@ flowchart LR
 
 ## 共用入口
 
-- [`registry.ts`](../lib/protocols/registry.ts) 的 `MOUSE_DRIVERS` 注册全部 25 个驱动组件。型号识别与会话创建使用同一张表，保留 KO-ONE 专用驱动优先级。
+- [`registry.ts`](../lib/protocols/registry.ts) 的 `MOUSE_DRIVERS` 注册全部鼠标驱动组件，数量见 [README 的支持范围](../README.md#支持范围)。型号识别与会话创建使用同一张表，保留 KO-ONE 专用驱动优先级。
 - [`control-actions.ts`](../lib/protocols/control-actions.ts) 统一 11 种操作的当前值、参数校验、方法选择及分发：DPI、回报率、单档 DPI、当前档位、LOD、消抖、Motion Sync、直线修正、角度、休眠时间、基础按键映射。
 - [`hardware-commands.ts`](../lib/protocols/hardware-commands.ts) 统一完整 X/Y DPI 表、设置组、每档颜色、命名按钮动作、参数化键盘绑定及设备宏生命周期；[`settings-types.ts`](../lib/protocols/settings-types.ts) 定义其范围、选项、单位和当前值。设置组按明确字段白名单完整提交，不承载任意原始命令。
 - [`runtime.ts`](../lib/protocols/runtime.ts) 中的 `DeviceRuntimeState` 提供实际读取的能力和范围。`dpi.editableStages` 开启逐档编辑，`activeDpiStage` 开启档位切换；`axes` 决定当前 DPI 修改 X 或同时修改 X/Y，`stageAxes` 可按从 1 开始编号的档位分别覆盖轴向行为。消抖和休眠的离散 `values` 列表决定可选值，休眠列表可以包含秒级间隔及协议明确支持的关闭选项。
@@ -28,13 +28,13 @@ LOD 下拉框保存待应用草稿，旁边的“设备当前设定”单独显�
 
 每次用户应用设置，统一分发层检查当前能力和对应会话方法；驱动检查设备身份、参数与设置快照，再发送命令并独立回读。断开、取消和读取失败由同一会话流程处理。新增同协议型号主要补充型号参数表；需要新的协议行为时扩展驱动，已有控件仍然复用。
 
-全部 25 个鼠标驱动使用 [`hid-close.ts`](../lib/protocols/hid-close.ts) 统一处理可重试关闭。关闭失败的会话按浏览器设备对象保留，组件重新挂载后仍可重试；重新读取先完成旧会话清理，再创建新会话。关闭等待超时会返回失败并保留尚未完成的底层尝试，后续明确重试等待同一次尝试；底层关闭已失败且句柄仍打开时，可以重新发起关闭。尚未完成的打开操作也保留占用，直到其结束并确认句柄实际关闭后才释放，不能因等待超时就允许另一个会话接管。
+全部鼠标驱动使用 [`hid-close.ts`](../lib/protocols/hid-close.ts) 统一处理可重试关闭。关闭失败的会话按浏览器设备对象保留，组件重新挂载后仍可重试；重新读取先完成旧会话清理，再创建新会话。关闭等待超时会返回失败并保留尚未完成的底层尝试，后续明确重试等待同一次尝试；底层关闭已失败且句柄仍打开时，可以重新发起关闭。尚未完成的打开操作也保留占用，直到其结束并确认句柄实际关闭后才释放，不能因等待超时就允许另一个会话接管。
 
 ## 各家已接入能力
 
-### CompX：49 个端点共用 DPI、传感器与颜色设置
+### CompX：LAMZU 与 WLMOUSE 端点共用 DPI、传感器与颜色设置
 
-11 个 LAMZU 型号的 29 个有线/接收器端点，以及 10 个 WLMOUSE 型号的 20 个端点，共用：
+[`compx-candidates.ts`](../lib/protocols/compx-candidates.ts) 中的 LAMZU 与 WLMOUSE 有线/接收器端点共用：
 
 | 控件 | 共用方法 | 行为 |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ LOD 下拉框保存待应用草稿，旁边的“设备当前设定”单独显�
 | 波纹修正 | `setSettingGroup('rippleControl', {enabled})` | 仅已确认的 0/1 值开放；未知原值保留 |
 | DPI 指示颜色 | `setDpiColor(stage, color)` | 保存全部六个 RGB 槽，仅改变目标槽，不改变 DPI 档数 |
 
-这次增加 24 个型号端点，并把逐档编辑和档位切换一次接入全部 49 个端点。接收器使用参数表中的准确鼠标 VID/PID 核验身份，不按显示名称或相同 PID 推断。新的控件能力无需在 UI 中为各型号分别增加分支。
+逐档编辑和档位切换接入全部 LAMZU 与 WLMOUSE 端点。接收器使用参数表中的准确鼠标 VID/PID 核验身份，不按显示名称或相同 PID 推断。新的控件能力无需在 UI 中为各型号分别增加分支。
 
 六种基础设置也复用这一组驱动。未知 LOD 模式或超出已知选项的休眠时间只禁用相应控件；其他写入保留这些原始字节。LAMZU 已关闭休眠的设置目前仅显示关闭，因为其已审阅源码没有确认重新启用或关闭的操作；WLMOUSE 则有明确的关闭命令。
 
@@ -151,7 +151,7 @@ K-snake X11 的 USB/接收器、Zaunkoenig M2K/M3K 与 Glorious Model O Eternal 
 
 ## 全部现有驱动一起使用共用控件
 
-注册表目前覆盖 402 个目录 USB 端点，分属 KO-ONE、HID++、CompX、Finalmouse、Razer、Pulsar、Ninjutso、EEPROM16（ATK/VGN）、Endgame、Keychron M6、G-Wolves、SteelSeries、Nape、K-snake、Zaunkoenig、Glorious、Pulsar cMouse、MCHOSE、Corsair、ASUS、ROCCAT、Rapoo、Valkyrie、Scyrox 和 Darmoshark。端点数量不等于独立鼠标型号数量，也不表示每个固件都经过实机验证。连接后的能力决定具体可操作项。
+注册表覆盖的驱动和 USB 端点按驱动列在 [README 的支持范围](../README.md#支持范围)，该表由代码生成。端点数量不等于独立鼠标型号数量，也不表示每个固件都经过实机验证。连接后的能力决定具体可操作项。
 
 HID++ 仍可通过已实现的功能查询发现设备能力；共享接收器仍由所属驱动核验内部身份。不同设备不会因为同名、同品牌或报告中出现相同数字而共用错误的命令。
 
@@ -167,15 +167,15 @@ Ego 浏览器使用合成 HID 完成新款 AE8A/AE14 的 0.7→1→0.7 mm 与旧
 
 ## 2026-09-09 主流品牌补充
 
-已增加 Pulsar cMouse、MCHOSE M HUB 和 Corsair NXP 三个会话组件，并扩展 Logitech HID++ 的接收器及新型号有线地址路由。该批完成时为 19 个运行时组件、371 个 USB 端点候选；该批新增 102 个端点。连接后通过实际身份和配置回复生成能力，不将接收器或 USB 端点数当作鼠标型号数。Corsair held Sniper 状态的存储档位也使用独立 `stageAxes`，轴向说明与实际写入保持一致。详见 [本批实现与验证](reverse-engineering/mainstream-recheck-20260909.md)。
+已增加 Pulsar cMouse、MCHOSE M HUB 和 Corsair NXP 三个会话组件，并扩展 Logitech HID++ 的接收器及新型号有线地址路由。连接后通过实际身份和配置回复生成能力，不将接收器或 USB 端点数当作鼠标型号数。Corsair held Sniper 状态的存储档位也使用独立 `stageAxes`，轴向说明与实际写入保持一致。详见 [本批实现与验证](reverse-engineering/mainstream-recheck-20260909.md)。
 
 ## 2026-09-09 EloShapes 其他品牌补充
 
-新增 ASUS ROG 有线、ROCCAT Kone EMP、Rapoo VT_nrf54L 三个运行时组件与 7 个精确 USB 端点。该批完成时共 22 个组件、378 个端点候选。复用逐档 DPI、当前档位和回报率控件；Keris 不开放来源未确认的档位切换，ROCCAT 和 Rapoo 保留独立 Y。来源、下一批品牌入口与本轮验证见 [其他品牌补充](reverse-engineering/eloshapes-other-brands-20260909.md)。
+新增 ASUS ROG 有线、ROCCAT Kone EMP、Rapoo VT_nrf54L 三个运行时组件及其精确 USB 端点。复用逐档 DPI、当前档位和回报率控件；Keris 不开放来源未确认的档位切换，ROCCAT 和 Rapoo 保留独立 Y。来源、下一批品牌入口与本轮验证见 [其他品牌补充](reverse-engineering/eloshapes-other-brands-20260909.md)。
 
 ## 官网协议批量接入 — 2026-09-09
 
-新增 Valkyrie M5 家族、Scyrox、Darmoshark 三个驱动组件，共 24 个精确 USB 端点候选，当前总计 25 个组件、402 个候选。Valkyrie 复用逐档 DPI、档位、回报率及可读传感器控件；Scyrox 按实际 CID/MID 区分 3950/3955 布局；Darmoshark 按握手区分 dms/dms_v2，并提供完整独立 X/Y DPI 表。详细边界与验证见 [本批记录](reverse-engineering/web-brand-batch-20260909.md)。
+新增 Valkyrie M5 家族、Scyrox、Darmoshark 三个驱动组件及其精确 USB 端点候选。Valkyrie 复用逐档 DPI、档位、回报率及可读传感器控件；Scyrox 按实际 CID/MID 区分 3950/3955 布局；Darmoshark 按握手区分 dms/dms_v2，并提供完整独立 X/Y DPI 表。详细边界与验证见 [本批记录](reverse-engineering/web-brand-batch-20260909.md)。
 
 ### 多档位 DPI 编辑补齐（2026-09-09）
 

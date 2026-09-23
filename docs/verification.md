@@ -1,5 +1,7 @@
 # Driverless 验证记录
 
+每节是当时一次验证的记录。节中的驱动、运行时和 USB 端点数量是那次验证时的快照；当前数量以 [README 的支持范围](../README.md#支持范围) 为准，该表由代码生成。
+
 ## 2026-09-09 14:38 起：批量控件与官方虚拟设备验证
 
 本批在原有 13 个鼠标运行时家族内继续补齐 LAMZU/WLMOUSE 模式与按键参数、KO-ONE DPI Lock、Razer DPI/电源/旋转、Pulsar 角度/颜色/传感器模式、Ninjutso 3950 角度、ATK 模式/ripple、M6 LOD、Nape 方向/层切换及 XM2 Force max Sensor FPS。精确型号、固件开关和保留规则见 [本批交付](../research/notes/audit/direct-batch-2h-20260909/README.md)。本批没有增加 USB 准入身份，也没有提高实机验证等级。
