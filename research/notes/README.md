@@ -8,7 +8,7 @@ Working notes from earlier research rounds. Nothing in the product reads or impo
 | [audit/](audit/) | Review scopes, workflow records, audit reports and the code-origin audit. |
 | [scripts/](scripts/) | One-off Python helpers that re-sort a local driver-download catalog. |
 
-Many links in these notes point at `output/` or `.mouselab-local/`. Those folders are ignored by Git and exist only on the machine that produced the evidence, so the links do not resolve in a fresh clone.
+Many links in these notes point at `output/`, `.mouselab-local/` or absolute paths on the machine that produced the evidence. Those files are not in Git, so the links do not resolve in a fresh clone; `node scripts/check-doc-links.mjs research/notes` lists them.
 
 The scripts in `scripts/` read and write `.mouselab-local/driver-downloads-20260910/` relative to the working directory, so run them from the repository root:
 
