@@ -4,6 +4,12 @@ These tests open the real `/mouse` page in headless Chrome and drive it
 against a virtual HID mouse. Every scenario checks two things: what the user
 sees on the page, and what the virtual device received.
 
+- `mouse-page.test.mjs`: a supported mouse. Reading, saving, a write the
+  device does not keep, and unplugging, also in the middle of a write.
+- `connect-flow.test.mjs`: getting there. The filters Connect mouse passes to
+  the browser chooser, Show all HID devices, and the result card of a device
+  no driver supports.
+
 ## Run
 
 ```sh
@@ -31,7 +37,8 @@ npm run test:e2e -- "while a write is in flight"
   names, and `outputs/e2e/` is not emptied.
 - Needs Chrome or Chromium. The usual install paths and `PATH` are searched;
   set `CHROME_BIN` to use another one.
-- The whole run takes about 15 seconds. Each test has a 15 second limit.
+- The whole run takes about 30 seconds, most of it building the page once per
+  file. Each test has a 15 second limit.
 - A failed test saves a screenshot and the page text to
   `outputs/e2e/<test name>.png` and `.txt`. Every run starts by emptying that
   folder, so what is in it comes from the last run. In CI the files are kept
@@ -56,10 +63,12 @@ npm run test:e2e -- "while a write is in flight"
    the small DevTools Protocol helper `tests/hid-nape-ui.test.mjs` also uses.
 4. `openMousePage()` opens `/mouse` in a new browser context for each test, so
    no storage or permission carries over. It sets the app to English and
-   numbers to en-US ("1,000 Hz") whatever the machine's locale, and installs
-   the virtual device before the page loads. `connectScyrox()` does that with
-   the virtual Scyrox mouse, clicks Connect mouse and waits until the page
-   shows "Settings ready".
+   numbers to en-US ("1,000 Hz") whatever the machine's locale, or to Chinese
+   with `locale: 'zh'`, and installs the virtual device before the page loads.
+   It then waits for Connect mouse to be enabled (or disabled, with
+   `connectDisabled: true`, for a page without WebHID). `connectScyrox()` does
+   that with the virtual Scyrox mouse, clicks Connect mouse and waits until the
+   page shows "Settings ready".
 
 The helpers live in `helpers/mouse-page.mjs`.
 
@@ -87,8 +96,10 @@ is too long". Read what you need from the element instead, such as `.value`,
 `openMousePage()` hands the device script to
 `Page.addScriptToEvaluateOnNewDocument`, so it runs before any page script. It
 replaces `navigator.hid` with a virtual WebHID API holding one device. When
-the page clicks Connect mouse, `requestDevice()` returns that device, and every
-report the page sends is answered by the device model.
+the page clicks Connect mouse, `requestDevice()` returns that device if one of
+the filters the page passed matches it (by USB IDs, or usage page `ff02` and
+usage 2), and an empty list otherwise, as a chooser the user closes with
+nothing to pick. Every report the page sends is answered by the device model.
 
 The script is rendered by `renderScyroxVirtualHook()` from
 `scripts/research/build-virtual-hid-hook.mjs`, the same function
@@ -112,6 +123,8 @@ Inside the page, `window.DriverlessVirtualHid` gives the test the device:
 | `snapshot()` | the device identity and the first 256 bytes of its configuration memory |
 | `inject({ kind, opcode, address, afterWrite })` | makes the next matching request misbehave |
 | `close()` | unplugs the device: fires the WebHID `disconnect` event |
+| `requests` | every options object the page passed to `requestDevice()`, in order, such as `{ filters: [] }` |
+| `extraInterfaces` | the extra interfaces asked for with `extraInterfaces` (below); `opens` counts attempts to open one |
 
 Fault kinds for `inject()`: `echo-without-store` (acknowledge a SET but keep
 the old value), `drop-response`, `bad-checksum`, `truncate-response`,
@@ -119,9 +132,26 @@ the old value), `drop-response`, `bad-checksum`, `truncate-response`,
 `identity-after-write`, `unrelated-byte-after-write`, and `delay-response`
 with `delayMs`.
 
-`virtualScyroxScript(seedChanges, { productName })` changes the seed, for
-example `{ vendorId: 0x1209, productId: 0x0001 }` for a device no adapter
-knows.
+`virtualScyroxScript(seedChanges, { productName, extraInterfaces })` changes
+the seed, for example `{ vendorId: 0x1209, productId: 0x0001 }` for a device no
+adapter knows. Its USB IDs match none of the Connect mouse filters, so the page
+reaches it through Show all HID devices. `extraInterfaces: 1` adds a plain
+mouse-input interface of the same device to every chooser result, after the
+virtual one, as a receiver lists its keyboard and mouse interfaces next to its
+configuration interface.
+
+## Screenshots
+
+```sh
+node tests/e2e/screenshots.mjs [output folder]
+```
+
+Captures the connect flow in Chinese and English at 1280x800: the page before
+connecting, a supported mouse after connecting, the unsupported-device card,
+and the warning after an unplug in the middle of a write. Each state is also
+captured at 390x844, plus the notice a phone browser without WebHID shows, and
+the script fails if anything on those pages is wider than the screen. The
+default folder is `outputs/e2e-screenshots/`.
 
 ## Add a scenario
 
