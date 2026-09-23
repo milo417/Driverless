@@ -88,6 +88,18 @@ test('a public origin never runs without the Worker shared secret',{timeout:1500
   } finally { await database.drop(); }
 });
 
+test('only a loopback origin served on a loopback host may skip the Worker secret',{timeout:15000},async()=>{
+  const database=await createTestDatabase();await database.migrate();
+  const local={DATABASE_URL:database.url,PUBLIC_ORIGIN:'http://127.0.0.1:4173',ORIGIN_SHARED_SECRET:''};
+  try {
+    const exposed=await refusedStartup({...local,HOST:'0.0.0.0'});
+    assert.notEqual(exposed.code,0);
+    assert.match(exposed.diagnostics,/Set ORIGIN_SHARED_SECRET/);
+    // The same configuration on 127.0.0.1 starts, then stops on SIGTERM.
+    assert.equal((await refusedStartup({...local,HOST:'127.0.0.1'})).code,0);
+  } finally { await database.drop(); }
+});
+
 test('the API refuses to start without PostgreSQL or on an unmigrated schema',{timeout:15000},async()=>{
   const origin={PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:'integration-test-only-origin-token-000000000000'};
   const noDatabase=await refusedStartup({...origin,DATABASE_URL:''});
