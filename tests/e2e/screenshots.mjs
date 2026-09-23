@@ -22,8 +22,8 @@ const text = {
   zh: { connect: '连接鼠标', showAll: '显示全部 HID 设备', save: '保存', stage2: '档位 2 DPI', ready: '设置读取成功', unsupported: '当前接口未适配', disconnected: '已断开' },
 };
 // pid.codes test IDs, which no driver claims, listed in the fixture catalog.
-export const unknownMouse = { vendorId: 0x1209, productId: 0x0001 };
-export const unknownMouseRecord = {
+const unknownMouse = { vendorId: 0x1209, productId: 0x0001 };
+const unknownMouseRecord = {
   id: 'fixture-1209-0001', sourceId: 'fixture', brand: 'pid.codes', model: 'pid.codes Test mouse', protocol: 'not-declared',
   identifiers: [{ vendorId: 0x1209, productId: 0x0001 }], identityKind: 'usb-product', sourceUrl: 'https://pid.codes/1209/0001/',
   upstreamStatus: 'not-stated', upstreamVerified: null, mouseLabStatus: 'catalog-only',
