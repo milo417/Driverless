@@ -39,7 +39,8 @@
     "test:virtual-hid": "node --test --test-concurrency=2 tests/virtual-hid-*.test.mjs tests/vendor-virtual-hid*.test.mjs",
     "test:capture": "node --test tests/protocol-capture.test.mjs server/protocol-capture.test.mjs",
     "build:website": "node scripts/build-website-release.mjs",
-    "deploy:website": "npm run build:website && node scripts/deploy-website.mjs && wrangler deploy --config wrangler.jsonc --experimental-provision=false"
+    "deploy:website": "npm run build:website && node scripts/deploy-website.mjs && node scripts/deploy-gateway.mjs",
+    "deploy:gateway": "node scripts/deploy-gateway.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

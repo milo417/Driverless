@@ -71,4 +71,4 @@ jobs:
         # before changing the public gateway or its matching client assets.
         run: |
           node scripts/deploy-website.mjs
-          npx --no-install wrangler deploy --config wrangler.jsonc --experimental-provision=false
+          node scripts/deploy-gateway.mjs
