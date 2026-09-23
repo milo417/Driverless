@@ -116,7 +116,11 @@ export interface IoOptions {
   optionalText?: string;
 }
 
-/** What the core reads from the session options. hidApi only needs the disconnect events. */
+/**
+ * What the core reads from the session options. hidApi only needs the
+ * disconnect events. MouseSessionOptions.hidApi stays HidApi until no family
+ * keeps its own HidApi field (see lib/protocols/README.md).
+ */
 export type SessionOptions = Omit<MouseSessionOptions, 'hidApi'> & { hidApi?: HidHost };
 
 type Verdict<R> = { value: R } | { error: DeviceError };
