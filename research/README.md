@@ -1,6 +1,6 @@
 # Research
 
-Protocol work that the product does not ship. Nothing here is built, deployed or run by `node scripts/verify.mjs` or the CI workflow.
+Protocol work that the product does not ship. Nothing here is built or deployed, and `node scripts/verify.mjs` and the CI workflow do not type-check it or run `research/tests`. One product test, `tests/hid-mchose-advanced.test.mjs`, still loads the research MCHOSE macro codec next to the shipped MCHOSE code.
 
 ## What lives here
 
