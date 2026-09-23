@@ -15,6 +15,7 @@ const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/c
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
 const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
 const { closeRetainedMouseSessions, retainedMouseSessionsFor } = await vite.ssrLoadModule('/lib/protocols/session-cleanup.ts');
+const { retainedMacroDraftsFor } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
 const reports = [{ reportId: 0x11, items: [{ reportSize: 8, reportCount: 19 }] }];
 const knownDevice = { vendorId: 0x046d, productId: 0xc084, productName: 'G203', collections: [{ usagePage: 0xff00, usage: 0x02, children: [], inputReports: reports, outputReports: reports, featureReports: [] }] };
 const unknownDevice = { ...knownDevice, vendorId: 0x1234, productId: 0x4321 };
@@ -235,6 +236,12 @@ test('disconnected and busy controls are disabled, and disconnection removes cur
     if (extra.connected === false) assert.doesNotMatch(html, /value="(?:400|800|1600|1000)"/);
   }
   assert.match(render(knownDevice, { connected: false }), /设备已断开，设置操作已停止/);
+  // Unplugged, the stale controls go, but unsaved macro drafts stay downloadable.
+  const unplugged = { ...knownDevice };
+  assert.doesNotMatch(render(unplugged, { connected: false }), /data-hardware-controls|下载宏草稿/);
+  retainedMacroDraftsFor(unplugged).set(1, { baseline: [], events: [{ type: 'down', key: 4, delayMs: 10 }] });
+  assert.match(render(unplugged, { connected: false }), /下载宏草稿 JSON/);
+  assert.match(render(unplugged, { connected: false, onReconnect() {} }), /重新连接/);
 });
 
 test('a failed readback retains explicitly stale settings without enabling another write', () => {

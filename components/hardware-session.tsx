@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { useI18n } from '@/lib/i18n';
 import { api, createMouseSession, downloadJson, matchRuntimeAdapter, type DeviceRuntimeState, type DeviceSnapshot, type HidDevice, type MouseSession } from '@/lib/hid';
 import { HardwareControls } from '@/components/mouse-controls/hardware-controls';
+import { MacroDraftDownloads } from '@/components/mouse-controls/hardware-macros';
 import { canDispatchDpiOperation, canDispatchHardwareWrite, performDpiOperation, performHardwareWrite, type HardwareWriteKind } from '@/lib/protocols/control-actions';
 import { DpiOperationConflict, type DpiOperationRequest } from '@/lib/protocols/dpi-operations';
 import { retainedDpiDraftsFor } from '@/lib/protocols/dpi-drafts';
@@ -397,6 +398,8 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
       {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
       {unplugged && onReconnect && <button type="button" className="mc-button mc-button-primary" onClick={onReconnect}><Usb size={15}/>{l('重新连接', 'Reconnect')}</button>}
     </div>}
+    {/* A new connection is a new HID device with no drafts: offer unsaved macros for download now. */}
+    {unplugged && <MacroDraftDownloads cache={macroDraftCache}/>}
     {connected && !adapter && <div className="hs-unsupported" role="status"><Info size={18}/><div><h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4><p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p></div></div>}
     {available && state && !readbackStale && <div className="hs-devicebar">
       <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter?.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter?.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
