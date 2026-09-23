@@ -47,7 +47,8 @@ test('saving a new DPI sends one SET frame and shows the value read back', { tim
 
   // Editing alone sends nothing. The page shows the edit as unsaved, so it has
   // handled it, and nothing has reached the device since the settings were
-  // read. A delayed autosave would show up below as a second SET frame.
+  // read. An autosave that fires before the Save readback finishes would show
+  // up below as a second SET frame.
   assert.deepEqual(await page.evaluate(`${device}.trace.slice(${traceBeforeEdit})`), []);
   assert.deepEqual(await page.evaluate(`${device}.writes`), []);
 
