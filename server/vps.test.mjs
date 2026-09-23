@@ -76,6 +76,18 @@ async function refusedStartup(overrides) {
   return {code,diagnostics};
 }
 
+test('a public origin never runs without the Worker shared secret',{timeout:15000},async()=>{
+  const database=await createTestDatabase();await database.migrate();
+  try {
+    const missing=await refusedStartup({DATABASE_URL:database.url,PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:''});
+    assert.notEqual(missing.code,0);
+    assert.match(missing.diagnostics,/Set ORIGIN_SHARED_SECRET/);
+    const short=await refusedStartup({DATABASE_URL:database.url,PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:'too-short'});
+    assert.notEqual(short.code,0);
+    assert.match(short.diagnostics,/at least 32 characters/);
+  } finally { await database.drop(); }
+});
+
 test('the API refuses to start without PostgreSQL or on an unmigrated schema',{timeout:15000},async()=>{
   const origin={PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:'integration-test-only-origin-token-000000000000'};
   const noDatabase=await refusedStartup({...origin,DATABASE_URL:''});

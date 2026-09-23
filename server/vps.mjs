@@ -14,10 +14,10 @@ if(process.env.ADMIN_TOKEN.startsWith('REPLACE_') || process.env.RATE_LIMIT_SALT
 if(!process.env.PUBLIC_ORIGIN) throw new Error('Set PUBLIC_ORIGIN to your exact HTTPS site origin (no trailing slash).');
 const origin=new URL(process.env.PUBLIC_ORIGIN);
 if(origin.origin!==process.env.PUBLIC_ORIGIN) throw new Error('PUBLIC_ORIGIN must be an origin without a trailing slash or path.');
-if(origin.protocol!=='https:' && !['localhost','127.0.0.1'].includes(origin.hostname)) throw new Error('Production PUBLIC_ORIGIN must use HTTPS.');
-const originSecret=process.env.ORIGIN_SHARED_SECRET;
+const localDevelopment=['localhost','127.0.0.1'].includes(origin.hostname);
+if(origin.protocol!=='https:' && !localDevelopment) throw new Error('Production PUBLIC_ORIGIN must use HTTPS.');
+const originSecret=readOriginSecret(process.env.ORIGIN_SHARED_SECRET,localDevelopment);
 const websiteOrigin=validateWebsiteOrigin(process.env.WEBSITE_ORIGIN);
-if(originSecret && (originSecret.length<32 || originSecret.startsWith('REPLACE_'))) throw new Error('ORIGIN_SHARED_SECRET must be a random secret of at least 32 characters.');
 const DB=await openPostgres(process.env.DATABASE_URL);
 const storage='vps-postgres';
 const env={DB,ADMIN_TOKEN:process.env.ADMIN_TOKEN,RATE_LIMIT_SALT:process.env.RATE_LIMIT_SALT||process.env.ADMIN_TOKEN,PUBLIC_ORIGIN:origin.origin,STORAGE_LABEL:storage};
@@ -68,3 +68,14 @@ server.listen(Number(process.env.PORT||3000),process.env.HOST||'0.0.0.0',()=>{
 });
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(async()=>{await DB.close();process.exit(0);}));
 
+// Deny by default: every public deployment must prove that API and page requests
+// came through the Worker. Only a loopback PUBLIC_ORIGIN (local development)
+// may run without the shared secret.
+function readOriginSecret(value,allowMissing) {
+  if(!value) {
+    if(allowMissing) return null;
+    throw new Error('Set ORIGIN_SHARED_SECRET. A public PUBLIC_ORIGIN requires the secret shared with the Cloudflare Worker.');
+  }
+  if(value.length<32 || value.startsWith('REPLACE_')) throw new Error('ORIGIN_SHARED_SECRET must be a random secret of at least 32 characters.');
+  return value;
+}
