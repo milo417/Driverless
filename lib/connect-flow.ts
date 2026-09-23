@@ -1,0 +1,105 @@
+import { CatalogDeviceMismatchError } from './catalog-connection';
+
+/**
+ * The connect panel walks a first-time user through three steps:
+ * choose a device, let Driverless recognise it, then either its settings or,
+ * when no driver accepts it, a result card saying what is known about it.
+ */
+export type ConnectStepId = 'choose' | 'recognise' | 'settings' | 'result';
+export type ConnectStepState = 'upcoming' | 'active' | 'done' | 'attention' | 'problem';
+export type ConnectStep = { id: ConnectStepId; state: ConnectStepState };
+
+export interface ConnectFlowInput {
+  /** The browser's device chooser is open. */
+  choosing: boolean;
+  /** A real device interface is on the page (not the demo). */
+  chosen: boolean;
+  /** A catalog choice is pending, so the details on screen are the previous device's. */
+  retained: boolean;
+  /** A registered driver accepts the chosen interface. */
+  recognised: boolean;
+  /** The catalog entry had no USB IDs: identify the device, do not read its settings. */
+  identificationOnly: boolean;
+  disconnected: boolean;
+  /** How reading or writing settings is going, once a driver took the device. */
+  settings: 'working' | 'ready' | 'failed';
+}
+
+export function connectSteps(input: ConnectFlowInput): [ConnectStep, ConnectStep, ConnectStep] {
+  const chosen = input.chosen && !input.retained && !input.choosing;
+  const choose: ConnectStep = { id: 'choose', state: chosen ? 'done' : 'active' };
+  const recognise: ConnectStep = { id: 'recognise', state: !chosen ? 'upcoming' : input.recognised ? 'done' : 'attention' };
+  if (chosen && (!input.recognised || input.identificationOnly)) {
+    return [choose, recognise, { id: 'result', state: input.disconnected ? 'problem' : 'active' }];
+  }
+  const settings: ConnectStepState = !chosen ? 'upcoming'
+    : input.disconnected || input.settings === 'failed' ? 'problem'
+      : input.settings === 'ready' ? 'done' : 'active';
+  return [choose, recognise, { id: 'settings', state: settings }];
+}
+
+/** The step that carries the live status line: the furthest one reached. */
+export function liveStep(steps: readonly ConnectStep[]): ConnectStep {
+  return [...steps].reverse().find(step => step.state !== 'upcoming') ?? steps[0];
+}
+
+/** Which chooser a click opens. */
+export type ChooserMode = 'supported' | 'all' | 'restore' | 'catalog';
+
+/** A panel notice in both languages, with the one action that helps next. */
+export type PanelNotice = { zh: string; en: string; action?: 'show-all' | 'catalog' | 'guide' };
+
+/** The supported-devices chooser closed without a choice: the mouse may simply not be listed. */
+function notListed(hasDevice: boolean): PanelNotice {
+  return hasDevice ? {
+    zh: '已取消选择，当前设备没有改变。如果列表里没有你要的鼠标，可以显示全部 HID 设备。',
+    en: 'Selection cancelled. The current device is unchanged. If the mouse you wanted was not in the list, show all HID devices.',
+    action: 'show-all',
+  } : {
+    zh: '未选择设备。如果列表里没有你的鼠标，说明 Driverless 暂时无法设置它；可以显示全部 HID 设备来识别它并贡献资料。',
+    en: 'No device chosen. If your mouse was not in the list, Driverless cannot configure it yet. Show all HID devices to identify it and share its details.',
+    action: 'show-all',
+  };
+}
+
+export const NO_WEBHID_NOTICE: PanelNotice = {
+  zh: '请在桌面 Chrome 或 Edge 中打开页面，再连接 USB 接收器或数据线。',
+  en: 'Open this page in desktop Chrome or Edge, then connect a USB receiver or cable.',
+  action: 'guide',
+};
+
+/** What to say when the chooser returned no device. `hasDevice`: a device is already on the page. */
+export function emptyChoiceNotice(mode: ChooserMode, hasDevice: boolean): PanelNotice {
+  if (mode === 'supported') return notListed(hasDevice);
+  if (mode === 'restore') return { zh: '没有已授权的设备。点击「连接鼠标」选择设备。', en: 'No authorized devices found. Choose Connect mouse to select one.', action: 'guide' };
+  if (mode === 'catalog') return { zh: '未选择设备，当前设备资料和目录筛选已保留。', en: 'No device was selected. Your device details and catalog filters are unchanged.', action: 'catalog' };
+  return { zh: '未选择设备。可以重新连接，或查看使用指南。', en: 'No device selected. Try again or check the guide.', action: 'guide' };
+}
+
+/** What to say when opening the chooser or reading its choice failed. */
+export function chooserErrorNotice(error: unknown, mode: ChooserMode, hasDevice: boolean): PanelNotice {
+  const name = error instanceof Error ? error.name : '';
+  if (error instanceof CatalogDeviceMismatchError) {
+    return { zh: '所选设备与该产品的 USB 编号不匹配。当前设备资料未改变，请返回目录重新选择。', en: 'The selected device does not match this product’s USB IDs. Your current device details are unchanged; return to the catalog to try again.', action: 'catalog' };
+  }
+  // The browser reports a closed chooser as NotFoundError.
+  if (name === 'NotFoundError') {
+    if (mode === 'supported') return notListed(hasDevice);
+    if (mode === 'catalog') return { zh: '已取消选择，当前设备资料和目录筛选已保留。', en: 'Selection cancelled. Your device details and catalog filters are unchanged.', action: 'catalog' };
+    return { zh: '已取消选择，设备信息没有改变。', en: 'Selection cancelled. Your device details are unchanged.', action: 'guide' };
+  }
+  if (name === 'NotAllowedError' || name === 'SecurityError') {
+    return { zh: '浏览器未允许访问设备。请检查本站的 HID 设备权限后重试。', en: 'The browser did not allow device access. Check this site’s HID device permissions, then try again.', action: 'guide' };
+  }
+  return { zh: '连接未完成，请检查设备连接后重试。', en: 'Connection did not finish. Check the device connection and try again.', action: 'guide' };
+}
+
+/**
+ * Said after a catalog entry's chooser returned a device a driver takes. When
+ * no driver takes it, the result card explains instead.
+ */
+export const CATALOG_MATCH_NOTICE: PanelNotice = {
+  zh: '已按所选 USB 编号连接。设备名称和可用设置以实际识别为准，共享接收器可能配对其他型号。',
+  en: 'Connected using the selected USB IDs. The device name and available settings come from actual device identification; a shared receiver may be paired with a different model.',
+  action: 'catalog',
+};

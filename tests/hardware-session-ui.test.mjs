@@ -350,7 +350,7 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.match(source, /session.current\?\.cancel\(\)/);
   assert.match(source, /token !== generation.current/);
   assert.match(source, /const result = await api<SupportMatch>\('\/support\/match'/);
-  assert.match(source, /设置操作未完成，请重新连接并读取设备确认当前值/);
+  assert.match(source, /断开时正在保存修改，这项修改可能已经写入鼠标/);
   assert.match(source, /onStatusChange\(adapter \? 'usb-selected' : 'unsupported'\)/);
   assert.match(source, /onStatusChange\(kind === 'write' \? 'applying' : 'reading'\)/);
   assert.match(source, /onStatusChange\('ready'\)/);
@@ -360,7 +360,7 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.doesNotMatch(source + actions, /writeConsent|<Dialog|requestDevice\(|getDevices\(/);
   const parent = await readFile(new URL('../components/device-panel.tsx', import.meta.url), 'utf8');
   assert.match(parent, /\+\+sessionEpochRef\.current/);
-  assert.match(parent, /demo \? <MouseControls/);
+  assert.match(parent, /if \(demo\) body = <MouseControls/);
   assert.match(parent, /device && active \? <HardwareSession/);
   const research = await readFile(new URL('../components/panel/device-research.tsx', import.meta.url), 'utf8');
   assert.match(parent, /<DeviceResearch/);
