@@ -49,7 +49,16 @@ test('connecting shows the device and the DPI and polling rate it holds', { time
 
 test('saving a new DPI sends one SET frame and shows the value read back', { timeout: 15000 }, async t => {
   const page = await connectScyrox(t, { browser, app });
+  const traceBeforeEdit = await page.evaluate(`${device}.trace.length`);
   await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
+  await page.waitFor(`${button('Save', section('DPI'))}?.disabled === false && ${activeStage}?.textContent.includes('Unsaved')`, 'the edit to show as unsaved');
+
+  // Editing alone sends nothing. The page shows the edit as unsaved, so it has
+  // handled it, and nothing has reached the device since the settings were
+  // read. A delayed autosave would show up below as a second SET frame.
+  assert.deepEqual(await page.evaluate(`${device}.trace.slice(${traceBeforeEdit})`), []);
+  assert.deepEqual(await page.evaluate(`${device}.writes`), []);
+
   await page.click(button('Save', section('DPI')));
   await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the write and its readback to finish');
 
