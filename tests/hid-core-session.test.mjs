@@ -509,8 +509,12 @@ test('writeSetting checks consent, then prepare, then read-only; a refusal sends
 
   await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw new Error('Probe DPI must be a multiple of 100.'); }),
     { code: 'unclassified', keepSession: true, message: 'Probe DPI must be a multiple of 100.' });
-  const invalid = session.fail('invalid-value', 'Probe DPI is out of range.', { setting: 'dpi', params: { min: 100, max: 1600 } });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw invalid; }), error => error === invalid);
+  // A family's own validation error from prepare() is kept too, with its code, message and details.
+  const range = { min: 100, max: 1600 };
+  const invalid = session.fail('invalid-value', 'Probe DPI is out of range.', { setting: 'dpi', params: range });
+  assert.equal(invalid.keepSession, false);
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw invalid; }),
+    { code: 'invalid-value', message: 'Probe DPI is out of range.', setting: 'dpi', params: range, keepSession: true });
 
   session.showState({ ...STATE, writeMode: 'read-only' });
   await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, prepare), { code: 'read-only', keepSession: true, setting: 'dpi' });
@@ -518,6 +522,19 @@ test('writeSetting checks consent, then prepare, then read-only; a refusal sends
   assert.deepEqual(seen, []);
   assert.deepEqual(device.writes(), []);
   assert.equal(session.failure, undefined);
+});
+
+test('a prepare() that finds the session already ended rejects with that terminal failure, not a kept one', async () => {
+  const { session } = await connected();
+  session.cancel();
+  const rejected = await session.writeSetting({ setting: 'dpi' }, yes, () => {
+    session.check();
+    return async () => {};
+  }).catch(error => error);
+  assert.equal(rejected, session.failure);
+  assert.equal(rejected.code, 'cancelled');
+  assert.equal(rejected.terminal, true);
+  assert.equal(rejected.keepSession, false);
 });
 
 test('a write emits checking, then every sending and verifying call in order, without merging repeats', async () => {

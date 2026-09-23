@@ -93,7 +93,11 @@ export class DeviceError extends Error {
   /** New errors carry numbers or strings. A legacy subclass may carry other values, which deviceErrorData() drops. */
   readonly expected?: unknown;
   readonly observed?: unknown;
-  readonly keepSession: boolean;
+  /**
+   * The session stays open. Set at the throw site, and by the session core for
+   * an error thrown by a write's prepare(), which runs outside the queue.
+   */
+  keepSession: boolean;
   readonly refresh: boolean;
   /** Set by the session core: a write frame had left the session before this error. */
   mayHaveChanged = false;
@@ -183,9 +187,9 @@ export function isTransportRejection(error: unknown): boolean {
 }
 
 /** Every error leaves the queue as a DeviceError; the message and the original error (as cause) are kept. */
-export function toDeviceError(thrown: unknown, init: Pick<DeviceErrorInit, 'keepSession'> = {}): DeviceError {
+export function toDeviceError(thrown: unknown): DeviceError {
   if (thrown instanceof DeviceError) return thrown;
   const message = thrown instanceof Error ? thrown.message : String(thrown);
   const code = isTransportRejection(thrown) ? 'transport' : 'unclassified';
-  return new DeviceError(code, message, { ...init, cause: thrown });
+  return new DeviceError(code, message, { cause: thrown });
 }

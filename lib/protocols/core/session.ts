@@ -443,7 +443,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     try {
       body = prepare();
     } catch (thrown) {
-      return Promise.reject(toDeviceError(thrown, { keepSession: true }));
+      return Promise.reject(prepareFailure(thrown));
     }
     // No full check() here: HID++ setters queue behind a connect() that has not finished yet.
     if (!this.ended && this.state?.writeMode === 'read-only') {
@@ -496,6 +496,18 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 function deviceCall<T>(call: Promise<T>): Promise<T> {
   if (typeof call?.then === 'function') call.then(undefined, tagTransportRejection);
   return call;
+}
+
+/**
+ * An error thrown by a write's prepare(). prepare() runs before the queue, so
+ * the session stays open and the error says so, with its code, message and
+ * details unchanged. The exception is the failure of a session that already
+ * ended (a check() inside prepare()): that one stays terminal.
+ */
+function prepareFailure(thrown: unknown): DeviceError {
+  const error = toDeviceError(thrown);
+  if (!error.terminal) error.keepSession = true;
+  return error;
 }
 
 /** Keeps the first value and the first error reply; an error wins over a value unless the first reply wins. */

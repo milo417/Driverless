@@ -112,7 +112,7 @@ test('toDeviceError passes a DeviceError through, and wraps a tagged device reje
   assert.equal(wrapped.message, 'Lost.');
   assert.equal(wrapped.cause, rejection);
   assert.equal(toDeviceError(new Error('bug')).code, 'unclassified');
-  assert.equal(toDeviceError(new Error('bug'), { keepSession: true }).keepSession, true);
+  assert.equal(toDeviceError(new Error('bug')).keepSession, false);
 });
 
 test('the catalog texts named in the design, and the rule and setting-group details', () => {
