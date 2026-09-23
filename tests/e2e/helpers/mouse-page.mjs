@@ -135,11 +135,16 @@ class MousePage {
 
   // Polls until `expression` is truthy and returns its value (true for an
   // element). The only waiting in these tests: always on a condition, never a
-  // fixed sleep.
+  // fixed sleep. "Not there yet" must be a falsy value, so use `?.` on an
+  // element that may not exist yet. An expression that throws, such as a typo
+  // raising a ReferenceError, fails at once with the page's error message
+  // instead of waiting for the timeout.
   async waitFor(expression, description, timeoutMs = 8000) {
     const deadline = Date.now() + timeoutMs;
     for (;;) {
-      const value = await this.evaluate(`(() => { try { const value = ${expression}; return value instanceof Node || value; } catch { return undefined; } })()`);
+      let value;
+      try { value = await this.evaluate(`(() => { const value = ${expression}; return value instanceof Node || value; })()`); }
+      catch (error) { throw new Error(`Failed while waiting for ${description}: ${error.message}`, { cause: error }); }
       if (value) return value;
       if (Date.now() > deadline) throw new Error(`Timed out after ${timeoutMs} ms waiting for ${description}`);
       await delay(20);

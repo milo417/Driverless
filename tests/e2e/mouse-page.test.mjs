@@ -137,3 +137,26 @@ test('unplugging the mouse during a session shows it as disconnected', { timeout
   assert.deepEqual(await page.evaluate(`${device}.trace.slice(${traceBeforeUnplug}).map(row => row.kind)`), ['close']);
   assert.deepEqual(page.exceptions(), []);
 });
+
+test('waitFor fails at once on a script error and keeps waiting while the condition is false', { timeout: 15000 }, async t => {
+  const page = await openMousePage(t, { browser, app, deviceScript: virtualScyroxScript() });
+
+  // A typo fails with the page's own error, long before the 5 second timeout.
+  const typos = [
+    [`statuss === 'Settings ready'`, /^Error: Failed while waiting for a typo: Page error: ReferenceError: statuss is not defined/],
+    [`${device}.writs.length === 1`, /^Error: Failed while waiting for a typo: Page error: TypeError: Cannot read properties of undefined \(reading 'length'\)/],
+    [`${status} === 'Settings ready`, /^Error: Failed while waiting for a typo: Page error: SyntaxError: /],
+  ];
+  for (const [expression, error] of typos) {
+    const started = Date.now();
+    await assert.rejects(page.waitFor(expression, 'a typo', 5000), error);
+    assert.ok(Date.now() - started < 1000, `${expression} failed at once`);
+  }
+
+  // Not there yet: the finder returns undefined until the button is added.
+  await page.evaluate(`setTimeout(() => document.body.append(Object.assign(document.createElement('button'), { textContent: 'Late button' })), 300)`);
+  assert.equal(await page.waitFor(button('Late button'), 'the late button'), true);
+  // A condition that never comes true still times out.
+  await assert.rejects(page.waitFor('false', 'something that never happens', 200), /^Error: Timed out after 200 ms waiting for something that never happens$/);
+  assert.deepEqual(page.exceptions(), []);
+});

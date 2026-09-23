@@ -96,7 +96,11 @@ test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeo
 ```
 
 - Wait with `page.waitFor(condition, description)`. Never sleep for a fixed
-  time.
+  time. While the page is not there yet the condition must return a falsy
+  value, so use `?.` on an element that may not exist yet, as in
+  `${input('Stage 2 DPI')}?.value === '1200'`. A condition that throws fails
+  the wait at once with the page's error, so a typo is not reported as a
+  timeout.
 - Find things the way a user does: `button(label)`, `input(label)` and
   `section(heading)` match visible text or `aria-label`. `page.click()` is a
   real mouse click and fails if the element is disabled or covered.
