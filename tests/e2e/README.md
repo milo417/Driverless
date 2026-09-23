@@ -63,6 +63,25 @@ npm run test:e2e -- "while a write is in flight"
 
 The helpers live in `helpers/mouse-page.mjs`.
 
+## Page helpers are JavaScript source
+
+`button()`, `input()` and `section()`, and the constants `status`, `device`,
+`activeStage` and `pressedPollingRate`, do not return elements or values. They
+return JavaScript source as a string. A test puts that source into a larger
+expression with a template literal and hands it to `page.evaluate()`,
+`page.waitFor()` or `page.click()`, which evaluate it inside the page:
+
+```js
+input('Stage 2 DPI');                                  // "[...document.querySelectorAll('input')].find(...)"
+await page.evaluate(`${input('Stage 2 DPI')}.value`);  // '800', read in the page
+await page.evaluate(`${device}.writes.length`);        // 0
+```
+
+`page.evaluate()` sends the result back as JSON, which an element does not
+survive: for this page's elements the call fails with "Object reference chain
+is too long". Read what you need from the element instead, such as `.value`,
+`.textContent` or `.disabled`. `page.waitFor()` turns an element into `true`.
+
 ## How the virtual device is injected
 
 `openMousePage()` hands the device script to
