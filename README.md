@@ -133,6 +133,9 @@ npm run dev:local
 ```sh
 npm run verify                              # 类型检查、构建和全部产品测试
 npm run test:research                       # research/ 下的研究代码与账本测试
+npm run check:types:research                # research/protocols 的类型检查
+npm run research:check                      # research/generated 是否为最新
+npm run driver:coverage:check               # 覆盖账本是否为最新
 node scripts/product-facts.mjs              # 代码改变支持数量后更新上面的表格
 node scripts/check-doc-links.mjs            # 检查 README、ARCHITECTURE、docs/ 中的相对链接
 ```
@@ -151,6 +154,7 @@ node scripts/check-doc-links.mjs            # 检查 README、ARCHITECTURE、doc
 - [docs/upstream-data.md](docs/upstream-data.md)、[docs/vendor-sources.md](docs/vendor-sources.md)：公开目录来源
 - [server/SUPPORT_API.md](server/SUPPORT_API.md)：描述符匹配、上报和研究队列 API
 - [docs/spec-kit.md](docs/spec-kit.md)：Spec Kit 工作流；项目原则见 [constitution](.specify/memory/constitution.md)
+- [research/README.md](research/README.md)：研究代码的范围、运行方式，以及如何把一个协议家族升级进产品
 - [research/notes/](research/notes/)：历史交接、审计与评审记录
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [代码来源审计](research/notes/audit/code-origin.md)
 

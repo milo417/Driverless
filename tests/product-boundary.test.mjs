@@ -8,7 +8,7 @@ import ts from 'typescript';
 // code: research/ holds protocol work that is not registered, reviewed or shipped.
 const root = resolve(import.meta.dirname, '..');
 const RESEARCH = join(root, 'research');
-const PRODUCT_DIRECTORIES = ['app', 'components', 'hooks', 'server', 'worker', 'vps', 'shared', 'db', 'types', 'lib'];
+const PRODUCT_DIRECTORIES = ['app', 'components', 'server', 'worker', 'vps', 'shared', 'types', 'lib'];
 const SOURCE_FILE = /\.(?:ts|tsx|mts|mjs|js|jsx)$/;
 const TEST_FILE = /\.test\.[a-z]+$/;
 
