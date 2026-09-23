@@ -1,8 +1,10 @@
 // Runs a packaged release the way the VPS does, against a throwaway local
 // PostgreSQL: the deploy's database steps (migrate, catalog import), then the
 // API and the website from the same release directory, then the release check
-// the deploy uses. Only the release's own files and packages are loaded.
-//   node scripts/smoke-release.mjs outputs/release-<stamp>
+// the deploy uses. The build runs it on the unpacked archive in a temporary
+// directory outside the repository, so only the release's own files and
+// packages can be loaded.
+//   node scripts/smoke-release.mjs <unpacked release directory>
 import { fork, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
