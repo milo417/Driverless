@@ -101,3 +101,23 @@ ASUS ROG Keris / Gladius II Origin wired endpoints, ROCCAT Kone EMP and Rapoo VT
 ## Web-driver brands
 
 Valkyrie M5/M5 Lite/M5 Pro wired endpoints, Scyrox wired and receiver transports, and Darmoshark wired endpoints with dms/dms_v2 configuration layouts. All use the common controls and independent readback; actual identities and configurations determine the write scope. See [implementation and validation](../../docs/reverse-engineering/web-brand-batch-20260909.md).
+
+## Shared session core and the I/O trace
+
+[`core/`](core/) holds the lifecycle every family session repeats today: ownership and bounded open ([`session.ts`](core/session.ts)), the serial queue, bounded I/O, cancellable vendor delays, request/reply correlation, state publication and the write entry point with its phase events and write gate ([`write-gate.ts`](core/write-gate.ts)). Errors carry a code ([`device-error.ts`](core/device-error.ts)); the UI turns the code into zh/en text ([`error-text.ts`](core/error-text.ts)) and shows the English message under the technical details. No family runs on the core yet; each one moves in its own commit, keeping every protocol byte, retry count and delay value in the family file.
+
+`MouseSessionOptions.hidApi` is still typed `HidApi`, not the narrower `HidHost` the core needs (only the `disconnect` listener). Widening it now breaks the `HidApi` fields that 23 family files assign from it (32 type errors), and those files are out of scope until each family moves. Until then the core reads its own `SessionOptions`, which accepts a `HidHost`; widen `MouseSessionOptions.hidApi` once no family keeps its own `hidApi` field.
+
+A family move must not change what reaches the device. The I/O trace proves it: it records, per test, every device call (method, report id, bytes) and the delays scheduled by `lib/protocols/` code, then compares two recordings.
+
+```
+node scripts/io-trace-record.mjs /tmp/trace/base --root <checkout of the base commit>
+node scripts/io-trace-record.mjs /tmp/trace/head
+node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head
+
+# while moving one family, record and compare only its test files
+node scripts/io-trace-record.mjs /tmp/trace/head-incott --family incott
+node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head-incott --family incott
+```
+
+The diff must be empty, or every difference must be listed with a reason in [`scripts/io-trace-allow.json`](../../scripts/io-trace-allow.json). These fail the diff and cannot be allowed: a test that loses all of its device calls, a test file that leaves no trace on the head while the base recorded calls in it (a crash at import, for example), and a registered family with no recorded calls. The recorder writes `io-trace-manifest.json` next to the traces; with `--family`, the diff skips only base tests from files outside that manifest, so record the head with the recorder, not with the preload alone. The trace only covers paths some test runs; the UI tests that bundle a session with `vite build` (Nape UI and DOM) are not traced.
