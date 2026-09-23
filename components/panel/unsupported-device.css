@@ -1,0 +1,22 @@
+.unsupported-device {display:grid;gap:18px;margin:20px 0 16px;padding:20px 24px;border:1px solid var(--border);border-radius:8px;background:var(--card);min-width:0}
+.unsupported-device__head {display:flex;gap:14px;align-items:flex-start}
+.unsupported-device__head>svg {margin-top:3px;color:#b9822c}
+.unsupported-device h3 {font-size:16px;line-height:1.5;font-weight:600}
+.unsupported-device__lead {margin-top:4px;max-width:760px;color:var(--muted-foreground);font-size:13px;line-height:1.8}
+.unsupported-device__facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;margin:0;padding:14px 0;border-block:1px solid var(--border);font-size:13px}
+.unsupported-device__facts>div {min-width:0}
+.unsupported-device__facts dt {margin-bottom:4px;color:var(--muted-foreground);font-size:12px}
+.unsupported-device__facts dd {display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;overflow-wrap:anywhere}
+.unsupported-device__interface,.unsupported-device__status-note {color:var(--muted-foreground);font-size:12px}
+.unsupported-device__status {display:inline-flex;align-items:center;gap:4px;color:#6f746d}
+.unsupported-device__status[data-status=supported] {color:#357447}
+.unsupported-device__status[data-status=experimental-support] {color:#a66519}
+.unsupported-device__status[data-status=read-only] {color:#346f9d}
+.unsupported-device__note {display:flex;align-items:flex-start;gap:7px;color:var(--muted-foreground);font-size:12px;line-height:1.8}
+.unsupported-device__note>svg {margin-top:4px;color:#5e7e3b}
+.unsupported-device__actions {display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.unsupported-device__actions [data-slot=button] {min-height:38px;border-radius:7px;font-size:13px;box-shadow:none}
+@media (max-width:700px) {
+  .unsupported-device {padding:16px}
+  .unsupported-device__facts {grid-template-columns:minmax(0,1fr)}
+}

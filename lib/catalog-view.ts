@@ -42,6 +42,11 @@ function supportStatus(matches:readonly AdapterCandidate[]):SupportStatus {
   if (!writable.length) return 'read-only';
   return matches.some(adapter => adapter.knownIssues?.length) ? 'experimental-support' : 'supported';
 }
+/** The catalog's support status for one USB ID, and the adapters it lists for that ID. */
+export function usbSupportStatus(vendorId:number, productId:number):{status:SupportStatus; matches:readonly AdapterCandidate[]} {
+  const {matches}=catalogSupport({identityKind:'usb-product',identifiers:[{vendorId,productId}]});
+  return {status:supportStatus(matches),matches};
+}
 function declaredConnection(record:CompatibilityRecord):CatalogConnection {
   if (record.declaredConnection === 'wired' || record.declaredConnection === 'receiver') return record.declaredConnection;
   if (record.declaredConnection === 'bluetooth') return 'bluetooth';

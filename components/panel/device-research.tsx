@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Check, CheckCircle2, ChevronRight, Copy, Download, FileJson, FlaskConical, Mouse, ShieldCheck, Unplug, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -14,21 +14,10 @@ import { api, downloadJson, type DeviceSnapshot, type HidDevice } from '@/lib/hi
 import { useI18n } from '@/lib/i18n';
 import { CONNECTIONS, canonicalDevice, hex, sha256 } from '@/shared/device-schema.mjs';
 
-export function DeviceResearch({
-  active,
-  demo,
-  snapshot,
-  device,
-  devices,
-  selected,
-  disconnected,
-  submissionId,
-  sessionEpoch,
-  onSelectDevice,
-  onClear,
-  onSubmitted,
-  onSupportMatch,
-}: {
+/** Lets the device panel open the share dialog from its own actions. */
+export type DeviceResearchHandle = { openReport: () => void };
+
+type DeviceResearchProps = {
   active: boolean;
   demo: boolean;
   snapshot: DeviceSnapshot;
@@ -42,7 +31,23 @@ export function DeviceResearch({
   onClear: () => void;
   onSubmitted: () => void;
   onSupportMatch: (support: SupportMatch | null) => void;
-}) {
+};
+
+export const DeviceResearch = forwardRef<DeviceResearchHandle, DeviceResearchProps>(function DeviceResearch({
+  active,
+  demo,
+  snapshot,
+  device,
+  devices,
+  selected,
+  disconnected,
+  submissionId,
+  sessionEpoch,
+  onSelectDevice,
+  onClear,
+  onSubmitted,
+  onSupportMatch,
+}, ref) {
   const { t } = useI18n();
   const [modal, setModal] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -58,6 +63,8 @@ export function DeviceResearch({
   const [notice, setNotice] = useState('');
   const alive = useRef(true);
   const submitLock = useRef(false);
+  const openReport = () => { setSubmitError(''); setModal(true); };
+  useImperativeHandle(ref, () => ({ openReport }));
 
   useEffect(() => {
     alive.current = true;
@@ -115,7 +122,7 @@ export function DeviceResearch({
         <div className="device-descriptors"><h3>{t('HID 结构')}</h3><p>{t('以下为报告格式，不含按键内容或移动数据。')}</p>{snapshot.collections.map(collection => <div className="device-collection" key={collection.path}><div><strong>Collection {collection.path}</strong><code>0x{hex(collection.usagePage)} / 0x{hex(collection.usage)}</code></div>{(['input', 'output', 'feature'] as const).map(kind => <p key={kind}><span>{kind}</span><code>{collection[kind].length ? collection[kind].map(report => `#${report.id}: ${report.items.reduce((total, item) => total + item.size * item.count, 0)} bits`).join(', ') : '—'}</code></p>)}</div>)}</div>
         <div className="device-technical__actions">
           <button className="device-text-action" onClick={() => downloadJson({ schemaVersion: 1, device: snapshot, context, demo }, 'driverless-device.json')}><Download size={14}/>{t('导出资料')}</button>
-          <button className="device-text-action" onClick={() => { setSubmitError(''); setModal(true); }} disabled={disconnected || submitted}>{submitted ? <CheckCircle2 size={14}/> : <Upload size={14}/>} {submitted ? t('资料已提交') : demo ? t('预览上报') : t('贡献设备资料')}</button>
+          <button className="device-text-action" onClick={openReport} disabled={disconnected || submitted}>{submitted ? <CheckCircle2 size={14}/> : <Upload size={14}/>} {submitted ? t('资料已提交') : demo ? t('预览上报') : t('贡献设备资料')}</button>
           {!demo && <button className="device-text-action" onClick={onClear}><Unplug size={14}/>{t('清除本页设备')}</button>}
         </div>
         {!demo && <ProtocolCapturePanel key={`capture-${submissionId}-${sessionEpoch}-${selected}`} device={!disconnected ? device : undefined}/>}
@@ -125,4 +132,4 @@ export function DeviceResearch({
 
     <Dialog open={modal && active} onOpenChange={open => { if (!sending) setModal(open); }}><DialogContent className="report-dialog"><DialogHeader><span className="dialog-icon"><Upload size={22}/></span><DialogTitle>{demo ? t('预览设备上报') : t('贡献设备资料')}</DialogTitle><DialogDescription>{demo ? t('这是演示流程，虚构资料不会提交到数据库。') : t('核对设备信息后提交，帮助我们研究这款鼠标。')}</DialogDescription></DialogHeader><div className="report-device"><Mouse size={22}/><div><strong>{demo ? t(snapshot.productName) : snapshot.productName}</strong><code>{`${hex(snapshot.vendorId)}:${hex(snapshot.productId)}`}</code></div><span>{demo ? t('演示') : t('只读资料')}</span></div><div className="form-grid"><div className="field"><Label htmlFor="model">{t('鼠标型号')}<span>{t('选填')}</span></Label><Input id="model" placeholder={t('填写鼠标的实际型号')} maxLength={100} value={model} onChange={event => setModel(event.target.value)}/></div><div className="field"><Label htmlFor="connection">{t('连接方式')}</Label><Select value={connection} onValueChange={setConnection}><SelectTrigger id="connection"><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key, label]) => <SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div><div className="field"><Label htmlFor="firmware">{t('固件版本')}<span>{t('选填')}</span></Label><Input id="firmware" placeholder={t('不知道可以留空')} maxLength={50} value={firmware} onChange={event => setFirmware(event.target.value)}/></div><div className="field"><Label htmlFor="notes">{t('补充信息')}<span>{t('选填')}</span></Label><Input id="notes" placeholder={t('请勿填写个人信息')} maxLength={500} value={notes} onChange={event => setNotes(event.target.value)}/></div></div><details className="payload-details"><summary><FileJson size={15}/>{t('查看完整上报内容')}<ChevronRight size={14}/></summary><pre>{JSON.stringify(payload, null, 2)}</pre></details><div className="privacy-notice"><ShieldCheck size={16}/><span>{t('包含 USB 标识、设备名、报告格式及你填写的信息。公开列表默认显示 USB 编号。')}</span></div><div className="consent-row"><Checkbox id="consent" checked={consent} onCheckedChange={value => setConsent(value === true)}/><Label htmlFor="consent">{t('我已核对以上内容，同意用于鼠标兼容性研究。')}</Label></div>{submitError && <p className="form-error" role="alert">{t(submitError)}</p>}{disconnected && <p className="form-error" role="alert">{t('设备已断开，请关闭弹窗并重新连接。')}</p>}<DialogFooter><Button variant="outline" onClick={() => setModal(false)} disabled={sending}>{demo ? t('结束预览') : t('取消')}</Button><Button onClick={submit} disabled={!consent || sending || demo || disconnected || submitted}>{sending ? null : demo ? <FlaskConical/> : <Upload/>}{sending ? t('正在提交') : demo ? t('演示，不会上报') : t('确认上报')}</Button></DialogFooter></DialogContent></Dialog>
   </>;
-}
+});

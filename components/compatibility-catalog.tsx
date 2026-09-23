@@ -39,7 +39,8 @@ const connectionNames: Record<string, [string, string]> = {
   wireless: ['无线', 'Wireless'], bluetooth: ['蓝牙', 'Bluetooth'],
   unknown: ['连接未注明', 'Connection unspecified'],
 };
-const statuses: Array<{ value: SupportStatus; zh: string; en: string }> = [
+/** Catalog support status names, shared with the unsupported-device result. */
+export const SUPPORT_STATUSES: Array<{ value: SupportStatus; zh: string; en: string }> = [
   { value: 'supported', zh: '支持', en: 'Supported' },
   { value: 'experimental-support', zh: '实验性支持', en: 'Experimental support' },
   { value: 'read-only', zh: '只读', en: 'Read-only' },
@@ -165,7 +166,7 @@ export function CompatibilityCatalog({
   }, [ready, searchActive, searchFocusRequest]);
   const connectionName = (connection: string) => connectionNames[connection]?.[en ? 1 : 0] || l('连接未注明', 'Connection unspecified');
   const statusName = (status: SupportStatus) => {
-    const item = statuses.find(candidate => candidate.value === status)!;
+    const item = SUPPORT_STATUSES.find(candidate => candidate.value === status)!;
     return en ? item.en : item.zh;
   };
 
@@ -184,7 +185,7 @@ export function CompatibilityCatalog({
 
   return <section className="compatibility" aria-label={l('设备支持目录', 'Device support catalog')}>
     <div className="compatibility-status-groups" aria-label={l('按支持状态筛选', 'Filter by support status')} aria-busy={!ready}>
-      {statuses.map(status => <button type="button" key={status.value} data-status={status.value} aria-pressed={filters.status === status.value} disabled={!ready} onClick={() => changeFilter('status', filters.status === status.value ? 'all' : status.value)}><strong>{ready ? status.value === 'supported' ? supportCounts.adjustable : status.value === 'experimental-support' ? supportCounts.experimental : status.value === 'read-only' ? supportCounts.readonly : supportCounts.unadapted : '—'}</strong><span>{en ? status.en : status.zh}</span></button>)}
+      {SUPPORT_STATUSES.map(status => <button type="button" key={status.value} data-status={status.value} aria-pressed={filters.status === status.value} disabled={!ready} onClick={() => changeFilter('status', filters.status === status.value ? 'all' : status.value)}><strong>{ready ? status.value === 'supported' ? supportCounts.adjustable : status.value === 'experimental-support' ? supportCounts.experimental : status.value === 'read-only' ? supportCounts.readonly : supportCounts.unadapted : '—'}</strong><span>{en ? status.en : status.zh}</span></button>)}
     </div>
     <p className="compatibility-scope">{ready ? l(`${adaptedIds} 个 USB 编号已加入当前适配目录。`, `${adaptedIds} USB IDs are represented by current adapters.`) : l('正在读取当前适配目录。', 'Loading the current adapter catalog.')} <a href="/docs/compatibility">{l('状态说明', 'About these statuses')}</a></p>
     <div className="compatibility-toolbar">
@@ -194,7 +195,7 @@ export function CompatibilityCatalog({
     </div>
     <div className="compatibility-filter-panel" id={`${catalogId}-filters`} hidden={!showFilters}>
       <div className="compatibility-filters">
-        <label><span>{l('适配状态', 'Support status')}</span><select value={filters.status} disabled={!ready} onChange={event => changeFilter('status', event.target.value as CatalogFilters['status'])}><option value="all">{l('全部状态', 'All statuses')}</option><option value="available">{l('全部支持', 'All supported')}</option>{statuses.map(status => <option key={status.value} value={status.value}>{en ? status.en : status.zh}</option>)}</select></label>
+        <label><span>{l('适配状态', 'Support status')}</span><select value={filters.status} disabled={!ready} onChange={event => changeFilter('status', event.target.value as CatalogFilters['status'])}><option value="all">{l('全部状态', 'All statuses')}</option><option value="available">{l('全部支持', 'All supported')}</option>{SUPPORT_STATUSES.map(status => <option key={status.value} value={status.value}>{en ? status.en : status.zh}</option>)}</select></label>
         <label><span>{l('连接方式', 'Connection')}</span><select value={filters.connection} disabled={!ready} onChange={event => changeFilter('connection', event.target.value as CatalogFilters['connection'])}><option value="all">{l('全部连接', 'All connections')}</option>{Object.entries(connectionNames).map(([value, labels]) => <option key={value} value={value}>{labels[en ? 1 : 0]}</option>)}</select></label>
         <label><span>{l('支持功能', 'Function')}</span><select value={filters.feature} disabled={!ready} onChange={event => changeFilter('feature', event.target.value as CatalogFilters['feature'])}><option value="all">{l('全部功能', 'All functions')}</option>{catalogFeatures.map(feature=><option key={feature.id} value={feature.id}>{en ? feature.en : feature.zh}</option>)}</select></label>
         <label><span>{l('资料来源状态', 'Source evidence')}</span><select value={filters.source} disabled={!ready} onChange={event => changeFilter('source', event.target.value as CatalogFilters['source'])}><option value="all">{l('全部资料', 'All records')}</option><option value="verified">{l('来源标记已验证', 'Verified by source')}</option><option value="unverified">{l('来源标记未验证', 'Unverified by source')}</option><option value="unmarked">{l('来源未标注', 'Unmarked by source')}</option><option value="local">{l('本地补充适配记录', 'Additional local adapters')}</option></select></label>
