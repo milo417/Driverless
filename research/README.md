@@ -10,7 +10,7 @@ Protocol work that the product does not ship. Nothing here is built or deployed.
 
 Research code may import product code. Product code (`app/`, `components/`, `hooks/`, `server/`, `worker/`, `vps/`, `shared/`, `db/`, `types/`, `lib/`) must never import anything under `research/`; `tests/product-boundary.test.mjs` fails if it does.
 
-Hashed historical records keep the old `lib/protocols/` and `tests/` paths on purpose and are not rewritten: the JSON in `research/artifacts/`, `research/sources/` and `docs/audit/`, the reports in `docs/audit/`, `specs/002-organize-driver-deliveries/delivery-baseline.json`, and what the one-off helpers in `research/tests/helpers/` wrote to `output/reviews/`.
+Hashed historical records keep the old `lib/protocols/` and `tests/` paths on purpose and are not rewritten: the JSON in `research/artifacts/`, `research/sources/` and `docs/audit/`, the reports in `docs/audit/`, `specs/002-organize-driver-deliveries/delivery-baseline.json`, and what the one-off helpers in `research/tests/helpers/` wrote to `output/reviews/`. Docs name the current paths, including in commands recorded before the move; those records keep the original commands.
 
 ## Running it
 
@@ -28,5 +28,5 @@ The root `tsconfig.json` excludes `research/`. `.github/workflows/protocol-resea
 1. `git mv research/protocols/<family>-*.ts lib/protocols/` and fix their imports: `../../lib/protocols/x.ts` becomes `./x.ts` and `../../lib/x.ts` becomes `../x.ts`. A promoted file cannot import one left in `research/protocols/`, so promote that too. Research files that import a promoted file change `./x.ts` to `../../lib/protocols/x.ts`.
 2. Register the driver in `lib/protocols/registry.ts` (and its candidates in `lib/protocols/adapter-metadata.ts`) so the product reaches the files. Then run `npm run driver:coverage` and commit the regenerated `research/generated/driver-coverage.json` and `research/generated/DRIVER-COVERAGE.md`.
 3. `git mv` the family's tests from `research/tests/` to `tests/`, with the files in `research/tests/fixtures/` and `research/tests/helpers/` that only they use. Fix every path they build: relative imports, repository roots such as `new URL('../..', import.meta.url)` or `parents[3]`, and module ids such as `/research/protocols/x.ts`.
-4. Replace the family's old `research/` paths in `scripts/research/harness-families.mjs`, `scripts/research/harness-cases.mjs` and the docs. `git grep -n '<family>' -- scripts/research docs` finds them.
+4. Replace the family's old `research/` paths in `scripts/research/harness-families.mjs`, `scripts/research/harness-cases.mjs` and the docs. `git grep -nE 'research/(protocols|tests)/[^ ]*<family>' -- scripts docs ':!docs/audit'` finds them.
 5. Run `node scripts/verify.mjs`, `npm run test:research` and `npm run driver:coverage:check`. The product-boundary test must pass, and `research/tests/research-harness-inventory.test.mjs` fails while the harness still names a missing file.
