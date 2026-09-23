@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ root, configFile: false, appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({ root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const {
   DeviceError, ERROR_CATEGORY, LEGACY_CODES, SETTING_KEYS, deviceErrorData, isTransportRejection, tagTransportRejection, toDeviceError,
 } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
 const { ERROR_TEXT, SETTING_LABELS, describeDeviceError, formatDeviceError } = await vite.ssrLoadModule('/lib/protocols/core/error-text.ts');
+const { hardwareSessionErrorDetail, hardwareSessionErrorMessage, hardwareSessionMayHaveChanged } = await vite.ssrLoadModule('/components/hardware-session.tsx');
 
 const CODES = Object.keys(ERROR_CATEGORY);
 const finalmouseMismatch = (setting, expected, observed) => Object.assign(new Error('Finalmouse setting readback mismatch. Setting: x.'), { code: 'FINALMOUSE_READBACK_MISMATCH', setting, expected, observed });
@@ -146,4 +147,27 @@ test('describeDeviceError gives the sentence, the English diagnostic and whether
     detail: 'Probe ACK missing after SET 0x0a.',
     mayHaveChanged: true,
   });
+});
+
+test('the UI shows the catalog sentence for a device error and keeps the old paths for every other error', () => {
+  const timeout = new DeviceError('timeout', 'Incott transport timed out. Reconnect to inspect the result.');
+  assert.equal(hardwareSessionErrorMessage(timeout, 'zh'), '设备没有及时响应，会话已关闭。请退出其他鼠标驱动后重新连接。');
+  assert.equal(hardwareSessionErrorDetail(timeout), 'Incott transport timed out. Reconnect to inspect the result.');
+  assert.equal(hardwareSessionErrorMessage(finalmouseMismatch('dpi', 1200, 800), 'en'), 'DPI readback is unconfirmed: requested 1200, device returned 800. Read again to check the current value.');
+  assert.equal(hardwareSessionErrorMessage(new Error('Transport closed'), 'zh'), 'Transport closed');
+  assert.equal(hardwareSessionErrorDetail(new Error('Transport closed')), '');
+  assert.equal(hardwareSessionErrorMessage(new Error('Finalmouse setting readback mismatch.'), 'en'), 'The device returned a different setting value. Read again to confirm.');
+  assert.equal(hardwareSessionErrorMessage(new DOMException('Lost.', 'NetworkError'), 'en'), 'Lost.');
+  assert.equal(hardwareSessionErrorMessage(undefined, 'en'), 'The operation did not finish. Please retry.');
+});
+
+test('the write notice follows mayHaveChanged for a device error and the operation kind for any other error', () => {
+  const unsent = new DeviceError('unavailable', 'Probe has no polling rate.', { keepSession: true });
+  const sent = new DeviceError('unclassified', 'Probe codec failed after SET.');
+  sent.mayHaveChanged = true;
+  assert.equal(hardwareSessionMayHaveChanged(unsent, 'write'), false);
+  assert.equal(hardwareSessionMayHaveChanged(sent, 'write'), true);
+  assert.equal(hardwareSessionMayHaveChanged(new Error('plain'), 'write'), true);
+  assert.equal(hardwareSessionMayHaveChanged(new Error('plain'), 'read'), false);
+  assert.equal(hardwareSessionMayHaveChanged(finalmouseMismatch('dpi', 1200, 800), 'write'), true);
 });
