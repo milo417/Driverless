@@ -120,6 +120,21 @@ test('an unsupported device ends in one result card with its identity, catalog s
   assert.deepEqual(page.exceptions(), []);
 });
 
+test('the demo still opens without a device and hands back to Connect mouse', { timeout: 15000 }, async t => {
+  const page = await openMousePage(t, { ...setup, deviceScript: virtualScyroxScript() });
+  await page.click(button('Try demo'));
+  await page.waitFor(`document.querySelector('.device-session-header h2')?.textContent === 'Configuration demo'`, 'the demo');
+  assert.equal(await page.evaluate(status), 'Demo · browser only');
+  assert.equal(await page.evaluate(`!!${section('DPI')}`), true);
+  await page.click(button('Exit demo'));
+  await page.click(button('Connect mouse'));
+  await page.waitFor(`${status} === 'Settings ready'`, 'the real mouse after the demo');
+  // The demo never touched the device; connecting it only read it.
+  assert.deepEqual(await page.evaluate(`${device}.writes`), []);
+  assert.equal(await page.evaluate(`${requests}.length`), 1);
+  assert.deepEqual(page.exceptions(), []);
+});
+
 test('the result card is in Chinese when the page is', { timeout: 15000 }, async t => {
   const page = await openMousePage(t, { ...setup, deviceScript: unknownMouse({ extraInterfaces: 1 }), locale: 'zh' });
   await page.click(button('显示所有 HID 设备'));

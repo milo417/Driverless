@@ -307,7 +307,15 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   const sessionBody = !snapshot ? null
     : demo ? <MouseControls key={`controls-${submissionId}`} demo={true} connected={!disconnected} deviceName={snapshot.productName} deviceTools={deviceTools}/>
     // Not keyed on `disconnected`: an unplug must not remount the session and lose its notice.
-    : readsSettings ? <HardwareSession key={`hardware-${submissionId}-${sessionEpoch}-${selected}`} device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch} onStatusChange={handleHardwareStatus} deviceTools={deviceTools} unsupported={unsupportedResult}/>
+    : readsSettings ? <HardwareSession key={`hardware-${submissionId}-${sessionEpoch}-${selected}`}
+        device={device}
+        snapshot={snapshot}
+        connected={!disconnected}
+        reportedSupport={supportMatch}
+        onStatusChange={handleHardwareStatus}
+        deviceTools={deviceTools}
+        unsupported={unsupportedResult}
+      />
     : <details className="device-tools-only"><summary>{say(LABELS.otherSettings)}</summary>{deviceTools}</details>;
 
   const welcome = <section className="device-welcome" aria-labelledby="connect-title">
