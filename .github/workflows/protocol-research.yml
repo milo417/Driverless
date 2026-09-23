@@ -22,6 +22,7 @@ on:
       - 'scripts/research/**'
       - 'scripts/driver-*.mjs'
       - 'scripts/verify.mjs'
+      - 'tsconfig.json'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/protocol-research.yml'
