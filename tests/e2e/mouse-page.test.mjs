@@ -147,6 +147,44 @@ test('unplugging the mouse during a session shows it as disconnected', { timeout
   assert.deepEqual(page.exceptions(), []);
 });
 
+test('unplugging the mouse while a write is in flight shows it as disconnected', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t, { browser, app });
+  // The device stores the next SET frame and disconnects before it answers,
+  // as pulling the cable in the middle of a write does.
+  await page.evaluate(`window.DriverlessVirtualHid.inject({ kind: 'disconnect-after-write', opcode: 7 })`);
+  await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
+  await page.click(button('Save', section('DPI')));
+  await page.waitFor(`${status} === 'Disconnected'`, 'the disconnected state');
+
+  // What the device received: the SET frame, which it kept, and after it only
+  // the close the unplug caused. The new DPI is on the mouse.
+  assert.deepEqual(await page.evaluate(`${device}.writes`), officialSetDpi1200);
+  assert.deepEqual(await page.evaluate(`${device}.snapshot().config.slice(16, 20)`), [23, 23, 0, 39]);
+  const trace = await page.evaluate(`${device}.trace`);
+  const set = trace.findIndex(row => row.kind === 'send' && row.bytes[0] === 7);
+  assert.deepEqual(trace.slice(set).map(row => row.kind), ['send', 'fault', 'close']);
+
+  // What the user sees: the write phase, then the same disconnected state as
+  // an unplug between writes.
+  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Disconnected']);
+  assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar').textContent`), 'The USB device disconnected. Settings operations stopped.');
+  assert.match(await page.evaluate(`document.querySelector('.device-notice').textContent`), /^Device disconnected\. Reconnect to continue adjusting settings\./);
+  assert.equal(await page.evaluate(`!!${section('DPI')}`), false, 'the settings are no longer shown');
+  assert.equal(await page.evaluate(`${button('Connect another device')}.disabled`), false);
+
+  // What the page says about the write today: nothing. The 1200 edit is only
+  // kept as a draft under "Other settings", which reads as not saved although
+  // the mouse kept it. HardwareSession does set "The settings operation did
+  // not finish. The device may have changed..." when a disconnect interrupts
+  // a write, but components/device-panel.tsx keys HardwareSession on
+  // `disconnected`, so the disconnect remounts it and the notice is lost.
+  // That gap is tracked separately; when it is fixed, expect the notice here.
+  assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.hc-dpi-retained > summary, .hc-dpi-retained > div > span')].map(el => el.textContent)`),
+    ['DPI drafts from other connections, profiles or hidden stages (1)', 'DPI 2: 1200']);
+  assert.doesNotMatch(await page.evaluate('document.body.innerText'), /may have changed|did not finish|may have taken effect/);
+  assert.deepEqual(page.exceptions(), []);
+});
+
 test('waitFor fails at once on a script error and keeps waiting while the condition is false', { timeout: 15000 }, async t => {
   const page = await openMousePage(t, { browser, app, deviceScript: virtualScyroxScript() });
 
