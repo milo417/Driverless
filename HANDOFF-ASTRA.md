@@ -123,13 +123,13 @@ npm run research:check
 npm run verify
 ```
 
-主仓保留本机依赖；审阅副本通过 `node_modules` 链接复用。ZIP 不包含依赖或运行数据；解包后按 lockfile 使用 `npm ci`。本地启动器固定使用独立 SQLite，并清空继承的生产数据库/服务配置，不与线上同步。`dev:edge` 的远程 `BACKEND` binding 可能访问真实后端，不能当作离线测试入口。
+主仓保留本机依赖；审阅副本通过 `node_modules` 链接复用。ZIP 不包含依赖或运行数据；解包后按 lockfile 使用 `npm ci`。本地启动器使用独立的本机 PostgreSQL（`.mouselab-local/postgres`，`embedded-postgres`），并替换继承的生产数据库/服务配置，不与线上同步。`dev:edge` 的远程 `BACKEND` binding 可能访问真实后端，不能当作离线测试入口。
 
 最近完整验证：273 项测试，272 通过，0 失败，1 项真实 PostgreSQL 集成因未配置 `TEST_DATABASE_URL` 跳过；类型、VPS、SSR、研究快照、覆盖账本和生产构建通过。其后的目录/UI 调整又通过 18 项 catalog/SSR 检查及生产构建。发布前又在独立临时 PostgreSQL 数据库补跑真实集成，2/2 通过、无跳过，并已删除临时数据库。最新验证见 `docs/verification.md` 和发布记录。
 
 浏览器已验证目录组合筛选、默认折叠品牌、独立分页、KO-ONE 来源、九章文档、中英文和窄屏图解。硬件、真实 PostgreSQL、生产发布没有在本轮复验。
 
-既有生产架构由 `DEPLOY.md`、`worker/edge.ts`、`wrangler.jsonc`、`server/vps.mjs`、`server/postgres.mjs`、`docs/backups.md` 描述：Cloudflare → 私有 VPC/Tunnel → VPS Node API → PostgreSQL；R2 是私有备份通道。D1、旧 SQLite 部署和 `worker/index.ts` 是保留的历史入口。`DEPLOY.md` 区分本次发布与旧部署/恢复记录，当前上线版本以最新发布记录为准。
+既有生产架构由 `DEPLOY.md`、`worker/edge.ts`、`wrangler.jsonc`、`server/vps.mjs`、`server/postgres.mjs`、`docs/backups.md` 描述：Cloudflare → 私有 VPC/Tunnel → VPS Node API → PostgreSQL；R2 是私有备份通道。D1、SQLite 和 `worker/index.ts` 已从仓库删除，只保留在 Git 历史中。`DEPLOY.md` 区分本次发布与旧部署/恢复记录，当前上线版本以最新发布记录为准。
 
 不要把本地管理员 token、环境文件、设备序列号、个人输入或完整私有抓包加入源码包、公开文档或研究输出。保持来源与许可说明；免费公益定位不等于第三方固件、商标与图片可以任意再分发。
 

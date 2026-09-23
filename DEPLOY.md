@@ -68,7 +68,7 @@ PORT=3000
 
 以上是字段说明，不能原样用示例值启动。管理员与服务密钥至少 32 字符；数据库连接只在后端使用。`WEBSITE_ORIGIN=http://127.0.0.1:3001` 写在 `deployment/mouselab-api.service` 里，不放进环境文件。
 
-**服务密钥默认必须存在。** `PUBLIC_ORIGIN` 不是 `localhost` / `127.0.0.1` 时，`server/vps.mjs` 在缺少 `ORIGIN_SHARED_SECRET`、密钥短于 32 字符或仍是 `REPLACE_` 示例值时拒绝启动。只有本机开发（回环 `PUBLIC_ORIGIN`）可以不设。启动时还会检查数据库：缺少 `DATABASE_URL`，或数据库少了本版本需要的迁移，API 都拒绝启动并提示先运行迁移。
+**服务密钥默认必须存在。** `server/vps.mjs` 在缺少 `ORIGIN_SHARED_SECRET`、密钥短于 32 字符或仍是 `REPLACE_` 示例值时拒绝启动。只有本机开发可以不设：`PUBLIC_ORIGIN` 是 `localhost` / `127.0.0.1`，并且监听地址 `HOST` 也是回环地址。`HOST` 未设置时默认 `127.0.0.1`，不再默认监听所有网卡。启动时还会检查数据库：缺少 `DATABASE_URL`，或数据库少了本版本需要的迁移，API 都拒绝启动并提示先运行迁移。
 
 Worker 覆盖客户端伪造的服务认证头，再向 VPS 添加 `x-mouselab-origin-token`；VPS 校验后才信任 Worker 转发的客户端地址，页面请求同样需要该密钥。管理员 API 仍检查独立的 Bearer 管理密钥；写入 API 继续检查精确 Origin。R2 通过 Worker binding 访问，不向浏览器分发存储密钥。细节见 [PostgreSQL 与 API](docs/postgres.md)。
 
@@ -84,7 +84,7 @@ PORT=3001
 
 ## 4. 发布：一个包，一个提交
 
-在项目根目录使用 Node.js 22、已有 Cloudflare 登录和 `ssh CX23`：
+在项目根目录使用 Node.js 22、已有 Cloudflare 登录和 `ssh CX23`。工作区必须干净：没有未提交的改动，也没有未被忽略的未跟踪文件。
 
 ```sh
 npm ci
@@ -94,17 +94,24 @@ npm run deploy:website
 
 `deploy:website` 依次执行三步，任何一步失败都会停止，后面的步骤不会运行：
 
-1. **构建**（`npm run build:website`，即 `scripts/build-website-release.mjs`）。在同一个目录 `outputs/release-<时间>/` 里放入 SSR 网站（`dist-website`、`server/website.mjs`）、API（`server/`、`shared/`、`lib/protocol-capture.mjs`、迁移、两份公开目录快照）、两个 systemd 单元，以及它们实际用到的 npm 包（网站的 vinext 外部依赖加上 API 的 `pg`、`zod`）。测试、说明文件、以点开头的文件、source map 和研究资料不会进包。`release.json` 记录构建时的 Git 提交，以及工作区是否有未提交的改动或未跟踪的文件（`git status --porcelain` 非空即算）。打包前会运行两个冒烟检查：原有的网站 SSR 检查，以及 `scripts/smoke-release.mjs`：在一个临时的本机 PostgreSQL 上按发布顺序执行迁移和目录导入，再从这个发布目录启动 API 与网站，运行与生产相同的发布检查。
-2. **VPS 发布**（`scripts/deploy-website.mjs`）。只接受干净构建：`release.json` 显示有未提交改动或未跟踪文件，或构建提交与当前 `HEAD` 不一致时直接拒绝，需要提交（或移走未跟踪文件）后重新构建。之后只把这一个 `.tgz` 传到 VPS，并以 root 执行第 5 节的步骤。
-3. **Cloudflare 网关**：`wrangler deploy --config wrangler.jsonc --experimental-provision=false`，发布同一次构建产生的客户端资源。
+1. **构建**（`npm run build:website`，即 `scripts/build-website-release.mjs`）。在同一个目录 `outputs/release-<时间>/` 里放入 SSR 网站（`dist-website`、`server/website.mjs`）、API（`server/`、`shared/`、`lib/protocol-capture.mjs`、迁移、两份公开目录快照）、两个 systemd 单元，以及它们实际用到的 npm 包（网站的 vinext 外部依赖加上 API 的 `pg`、`zod`）。测试、说明文件、以点开头的文件、source map 和研究资料不会进包。`release.json` 记录构建时的 Git 提交、工作区是否有未提交的改动或未跟踪的文件（构建开始和结束时各读一次 `git status --porcelain`，任一次非空或提交发生变化即算），以及 `dist-website/client` 全部客户端资源的 SHA-256（`clientAssets`）。打成 `.tgz` 后，构建把这个包解到仓库外的临时目录再检查：在仓库里 Node 会退回仓库的 `node_modules`，包里缺少的 npm 包就查不出来。检查依次是：所有入口模块能加载；网站 SSR 冒烟检查；`scripts/smoke-release.mjs` 在一个临时的本机 PostgreSQL 上按发布顺序执行迁移和目录导入，再从解开的包启动 API 与网站，运行与生产相同的发布检查。
+2. **VPS 发布**（`scripts/deploy-website.mjs`）。只接受干净构建：`release.json` 显示有未提交改动或未跟踪文件、构建提交与当前 `HEAD` 不一致，或当前工作区不干净时直接拒绝，需要提交（或移走未跟踪文件）后重新构建。之后只把这一个 `.tgz` 传到 VPS，并以 root 执行第 5 节的步骤。
+3. **Cloudflare 网关**（`scripts/deploy-gateway.mjs`）。Worker 从工作区的 `worker/edge.ts` 打包，客户端资源从工作区的 `dist-website/client` 上传，所以上传前再核对三件事，任何一项不符都不上传：当前检出仍是这个包的提交且工作区干净；`dist-website/client` 的 SHA-256 等于 `release.json` 的 `clientAssets`；通过 SSH 读取 VPS 上 `/opt/mouselab/current/release.json`，正在运行的是同一个提交。之后运行 `wrangler deploy --config wrangler.jsonc --experimental-provision=false --tag <提交前 12 位> --message "<发布名> <完整提交>"`；`npx wrangler versions list` 可以看到每个 Worker 版本属于哪次发布。
 
 以前的发布会复制上一版 API 目录，再用工作区的 `vps.mjs`、`website-proxy.mjs` 覆盖，API 可能同时运行两个版本的代码。现在 API 和网站永远来自同一个发布目录，两个 systemd 单元的 `WorkingDirectory` 都是 `/opt/mouselab/current`，一次切换同时生效。
 
-需要单独修复网关时，Wrangler 命令必须显式指定源配置，确保只打包网关 Worker 和允许公开的客户端静态资源：
+单独发布网关（修复网关，或第 3 步失败后重试）时使用同一个脚本，它做同样的三项检查，因此只能发布 VPS 正在运行的那个提交。脚本显式指定 `wrangler.jsonc`，只打包网关 Worker 和允许公开的客户端静态资源：
 
 ```sh
-npx --no-install wrangler deploy --config wrangler.jsonc --experimental-provision=false
+npm run deploy:gateway
 ```
+
+### 网关发布失败时
+
+第 2 步成功而第 3 步失败时，VPS 已经运行新版本，Cloudflare 上仍是上一版 Worker 和它的客户端资源。新版 SSR 页面引用的 `/assets/…` 文件名由内容哈希决定，旧 Worker 上没有这些文件，页面会缺少脚本和样式；API 不受影响。即使第 3 步成功，两步之间也有几十秒这样的窗口。恢复方法二选一：
+
+1. 修复失败原因（Cloudflare 登录或 token、网络）后，在同一个检出和同一次构建上运行 `npm run deploy:gateway`。重新构建同一个提交也能通过检查。
+2. 回到上一版：检出上一次发布的提交，`npm ci` 后运行 `npm run deploy:website`。上一版需要的迁移都已应用，迁移步骤不会改动数据库；VPS 与 Worker 一起回到上一版。
 
 完成 VPS 与 Worker 两侧发布后，再检查公开健康入口与目录：
 
@@ -117,26 +124,38 @@ curl --fail https://driverless.click/api/v1/compatibility
 
 ## 5. VPS 上的发布步骤与数据库迁移
 
-`scripts/deploy-website.mjs` 通过 SSH 执行的脚本（`remoteDeployScript`）按以下顺序运行。每一步都写入 `/var/log/mouselab/deploys.log`，带 UTC 时间和发布名：
+`scripts/deploy-website.mjs` 通过 SSH 执行的脚本（`remoteDeployScript`）按以下顺序运行。每一步都写入 `/var/log/mouselab/deploys.log`，每行以 `[deploy <UTC 时间> <发布名>]` 开头：
 
-1. 解包到 `/opt/mouselab/releases/release-<时间>`，属主 `root:mouselab`，其他用户无权限。此时正在运行的服务不受影响。
-2. **数据库迁移（显式步骤）**：读取 `/etc/mouselab/api.env`，以 `mouselab` 账号运行 `node server/migrate.mjs`。输出同时追加到 `/var/log/mouselab/migrations.log`：目标数据库（只含主机、端口、库名，不含密码）、已应用与待应用数量、每个迁移文件名和最终结果。所有待应用迁移在**同一个事务**里执行，事务级 advisory lock 防止并发；任何一个失败都会整体回滚，账本 `_mouselab_migrations` 不变。**迁移失败时发布立即以非零状态结束：还没有切换链接、没有改 systemd 单元、没有重启服务，旧版本继续运行。**
-3. 导入两份公开目录快照（`node server/import-compatibility.mjs data/upstream/…`），输出同样写入 `migrations.log`。相同快照重复导入返回 `unchanged: true`。失败同样在切换前停止发布。
-4. 备份将被替换的文件（两个 systemd 单元、旧的 `mouselab-api.service.d/website.conf`、`website.env`），生成新的 `website.env`，从发布包安装 `mouselab-api.service` 与 `mouselab-website.service`，删除旧的 `website.conf`（`WEBSITE_ORIGIN` 已在 API 单元里）。
-5. 把 `/opt/mouselab/current` 指向新目录，`systemctl daemon-reload`，启用并重启 `mouselab-api` 与 `mouselab-website`。
-6. 运行发布包里的 `node server/release-check.mjs`：网站根页面返回 `Driverless`，API 健康检查返回 `ok: true`，经 API 入口取得的 `/support` 服务端页面包含目录分组（`compatibility-brand-group`，只有目录数据真正从 API 取回并渲染时才出现）。每项最多重试 20 次、间隔 0.5 秒，输出不包含密钥。
-7. 第 4 步之后的任何失败（包括发布检查）都会触发回退：恢复原来的链接和第 4 步备份的文件、`daemon-reload`、重启两个服务，并以非零状态结束。成功时删除上传的包，日志记录 `release … is live`。
+1. **一次只允许一个发布**：先对 `/var/lock/mouselab-deploy` 取 `flock`。另一个发布（本机或 GitHub Actions）正在运行时立即失败，什么都不改；否则一个发布的回退可能悄悄撤销另一个发布的切换。脚本结束时内核自动释放锁。
+2. 解包到 `/opt/mouselab/releases/release-<时间>`，属主 `root:mouselab`，其他用户无权限。此时正在运行的服务不受影响。
+3. **数据库迁移（显式步骤）**：读取 `/etc/mouselab/api.env`，以 `mouselab` 账号运行 `node server/migrate.mjs`。输出同时追加到 `/var/log/mouselab/migrations.log`，每行以 `[<发布名> <提交前 12 位>]` 开头，内容是目标数据库（只含主机、端口、库名，不含密码）、已应用与待应用数量、每个迁移文件名和最终结果。所有待应用迁移在**同一个事务**里执行，事务级 advisory lock 防止并发；任何一个失败都会整体回滚，账本 `_mouselab_migrations` 不变。**迁移失败时发布立即以非零状态结束：还没有切换链接、没有改 systemd 单元、没有重启服务，旧版本继续运行。**
+4. 导入两份公开目录快照（`node server/import-compatibility.mjs data/upstream/…`），输出同样写入 `migrations.log`。相同快照重复导入返回 `unchanged: true`。失败同样在切换前停止发布，但此时迁移已经提交（见下文“应用回退不等于数据库回退”）。
+5. 把将被替换的文件（两个 systemd 单元、旧的 `mouselab-api.service.d/website.conf`、`website.env`）备份到 `/tmp/<发布名>-rollback.*`，生成新的 `website.env`，从发布包安装 `mouselab-api.service` 与 `mouselab-website.service`，删除旧的 `website.conf`（`WEBSITE_ORIGIN` 已在 API 单元里）。
+6. 把 `/opt/mouselab/current` 指向新目录，`systemctl daemon-reload`，启用并重启 `mouselab-api` 与 `mouselab-website`。
+7. 运行发布包里的 `node server/release-check.mjs`：网站根页面返回 `Driverless`，API 健康检查返回 `ok: true`，经 API 入口取得的 `/support` 服务端页面包含目录分组（`compatibility-brand-group`，只有目录数据真正从 API 取回并渲染时才出现）。每项最多重试 20 次、间隔 0.5 秒，输出不包含密钥。
+8. 第 5 步之后的任何失败（包括发布检查）都会触发回退：恢复原来的链接和第 5 步备份的文件；服务器原来没有的单元（例如第一次发布前没有 `mouselab-website.service`）先 `systemctl disable --now` 再删除；`daemon-reload` 后只重启仍然存在的单元，并以非零状态结束。成功时删除上传的包，日志记录 `release … is live`。备份目录里有 `website.env` 的服务密钥，成功或回退结束时都会删除。
 
 **应用回退不等于数据库回退。** 迁移已提交、目录已导入、用户数据都不会随链接恢复。因此迁移必须对上一版本兼容（只增加表、列、约束，删除与改名分两次发布进行）。API 启动时只检查“本版本需要的迁移是否都已应用”，数据库比代码新（回退后的旧版本）时仍可启动。发布前应准备有效数据库备份；不兼容的数据迁移需要单独的恢复方案。
 
-需要单独查看或执行迁移时（例如在维护窗口先迁移）：
+查看最近的发布和迁移日志：
 
 ```sh
 ssh CX23 'tail -n 50 /var/log/mouselab/migrations.log /var/log/mouselab/deploys.log'
-# 在 VPS 的当前发布目录内，以服务账号执行：
-#   set -a; . /etc/mouselab/api.env; set +a; cd /opt/mouselab/current
+```
+
+在维护窗口先迁移时，必须运行**新包**里的迁移：`/opt/mouselab/current` 是正在运行的旧版本，只有旧版本的迁移文件。把 `npm run build:website` 生成的包传到 VPS，解到它自己的发布目录（不切换链接），再以服务账号执行：
+
+```sh
+scp outputs/release-<时间>.tgz CX23:/tmp/
+# 之后在 VPS 上以 root 执行：
+#   release=release-<时间>; target=/opt/mouselab/releases/$release
+#   install -d "$target"; tar --no-same-owner -xzf "/tmp/$release.tgz" -C "$target"
+#   chown -R root:mouselab "$target"; chmod -R o-rwx "$target"
+#   set -a; . /etc/mouselab/api.env; set +a; cd "$target"
 #   runuser -u mouselab --preserve-environment -- node server/migrate.mjs
 ```
+
+之后照常运行 `npm run deploy:website`；它的迁移步骤会报告没有待应用的迁移。
 
 本地对任意数据库执行同一步骤：`DATABASE_URL=… npm run db:migrate`。
 
@@ -155,7 +174,7 @@ ssh CX23 'systemctl is-active mouselab-api mouselab-website mouselab-tunnel; rea
 [私有仓库](https://github.com/milo417/Driverless) 中已提供：
 
 - `CI`：push/PR 验证类型、网站与发布包构建（含上面的发布冒烟检查）、HTML、API/UI/Worker 边界测试；数据库测试使用工作流里的临时 PostgreSQL 18 服务（`TEST_DATABASE_URL`）。
-- `Deploy frontend manually`：仅手动触发，对所选版本通过 CI 后运行同样的 `build:website` 与 `deploy-website.mjs`（因此也执行数据库迁移），再部署匹配的 Cloudflare Worker 与静态资源。
+- `Deploy frontend manually`：仅手动触发，对所选版本通过 CI 后运行同样的 `build:website`、`deploy-website.mjs`（因此也执行数据库迁移）和 `deploy-gateway.mjs`（同样的三项检查）。它与本机发布共用 VPS 上的发布锁，两者的 VPS 步骤不会交错；网关步骤各自核对 VPS 上正在运行的提交。
 
 GitHub 专用 Cloudflare 与 SSH secrets 尚未完成实跑验权，因此不能宣称 GitHub 发布链路已经运行成功。本次发布仍从本机进行；工作流已支持受限部署账号、专用密钥和固定 host key，配置后需单独验证。权限与启用步骤见 [GitHub Actions](docs/github-actions.md)。
 
@@ -169,7 +188,7 @@ GitHub 专用 Cloudflare 与 SSH secrets 尚未完成实跑验权，因此不能
 
 `npm run dev:local`（`npm run dev` 是同一命令）启动页面与 API，默认地址 `http://127.0.0.1:4173`。启动器在 `.mouselab-local/postgres` 运行一个本机 PostgreSQL 18（首次启动时创建，之后保留数据），执行与发布相同的迁移和目录导入，然后启动 `server/vps.mjs`。它显式替换继承的 `DATABASE_URL`，清空 `ORIGIN_SHARED_SECRET`，设置 `API_ONLY=0`；本地数据库只监听 `127.0.0.1`，与生产 PostgreSQL 不同步。旧的 `.mouselab-local/mouselab.sqlite` 不再读取，数据不会自动迁移，需要时自行删除。
 
-测试不需要任何准备：`npm test`、`node --test server/*.test.mjs` 或 `node scripts/verify.mjs` 里的数据库测试，每个测试进程按需启动一个临时 PostgreSQL，每个测试数据库是一个随机 schema，结束后删除服务器和数据目录。设置 `TEST_DATABASE_URL` 时改用该服务器（CI 的临时 PostgreSQL 18 服务），同样按 schema 隔离；不要把它指向生产库。
+测试不需要准备数据库：`npm test`、`npm run test:api`（先构建 `dist-vps`，`server/vps.test.mjs` 需要它）或 `node scripts/verify.mjs` 里的数据库测试，每个测试进程按需启动一个临时 PostgreSQL，每个测试数据库是一个随机 schema，结束后删除服务器和数据目录。设置 `TEST_DATABASE_URL` 时改用该服务器（CI 的临时 PostgreSQL 18 服务），同样按 schema 隔离；不要把它指向生产库。
 
 **为什么用 embedded-postgres。** 本地与测试的 PostgreSQL 来自 npm 开发依赖 [`embedded-postgres`](https://github.com/leinelissen/embedded-postgres)：它附带各平台的真实 PostgreSQL 18 二进制（macOS arm64 约 140 MB，Linux x64 约 60 MB，只安装当前平台的一份），作为子进程运行，创建并启动一个临时库约 1 秒（机器首次运行、磁盘缓存为空时实测约 5 秒），不需要 Docker 或系统安装。生产代码仍只有一条路径：`server/postgres.mjs` 通过 `pg` 驱动连接普通的 `DATABASE_URL`，本地、测试和生产走同一段代码。评估过的另外两种方式：
 

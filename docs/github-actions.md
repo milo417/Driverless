@@ -66,7 +66,7 @@ node scripts/deploy-website.mjs  # 迁移数据库，再切换并验证
 node scripts/deploy-gateway.mjs  # 核对提交、客户端资源和 VPS 上的版本，再发布 Worker
 ```
 
-`npm run deploy:website` 把三步串起来。`deploy-website.mjs` 只接受干净构建、构建提交等于当前 `HEAD` 且工作区干净，然后通过 SSH 只上传这一个包：在 VPS 上先取得发布锁 `/var/lock/mouselab-deploy`（本机与工作流的发布不会交错），再以服务账号运行数据库迁移（日志 `/var/log/mouselab/migrations.log`，失败即停止，旧版本继续运行），再导入公开目录，安装发布包里的两个 systemd 单元，切换 `/opt/mouselab/current`，重启 API 与网站，运行发布检查，失败时恢复之前的链接和单元。每一步写入 `/var/log/mouselab/deploys.log`。`deploy-gateway.mjs` 只在当前检出仍是该提交、`dist-website/client` 与构建记录一致、且 VPS 的 `/opt/mouselab/current/release.json` 是同一提交时上传 Worker。网站环境只保存 `PUBLIC_ORIGIN`、`ORIGIN_SHARED_SECRET`、`BACKEND_ORIGIN`、`PORT` 和 `HOST`；数据库、管理员与备份凭据只属于 API 环境。需要更换已授权的主机时，可设置 `MOUSELAB_SSH_HOST`。完整步骤见 [部署说明](../DEPLOY.md) 第 4、5 节。
+`npm run deploy:website` 把三步串起来。`deploy-website.mjs` 只接受干净构建、构建提交等于当前 `HEAD` 且工作区干净，然后通过 SSH 只上传这一个包：在 VPS 上先取得发布锁 `/var/lock/mouselab-deploy`（本机与工作流的 VPS 发布不会交错），再以服务账号运行数据库迁移（日志 `/var/log/mouselab/migrations.log`，失败即停止，旧版本继续运行），再导入公开目录，安装发布包里的两个 systemd 单元，切换 `/opt/mouselab/current`，重启 API 与网站，运行发布检查，失败时恢复之前的链接和单元。每一步写入 `/var/log/mouselab/deploys.log`。`deploy-gateway.mjs` 只在当前检出仍是该提交、`dist-website/client` 与构建记录一致、且 VPS 的 `/opt/mouselab/current/release.json` 是同一提交时上传 Worker。网站环境只保存 `PUBLIC_ORIGIN`、`ORIGIN_SHARED_SECRET`、`BACKEND_ORIGIN`、`PORT` 和 `HOST`；数据库、管理员与备份凭据只属于 API 环境。需要更换已授权的主机时，可设置 `MOUSELAB_SSH_HOST`。完整步骤见 [部署说明](../DEPLOY.md) 第 4、5 节。
 
 因为手动部署工作流也会执行数据库迁移，运行前应确认已有有效的数据库备份，并且待发布的迁移对上一版本兼容。
 

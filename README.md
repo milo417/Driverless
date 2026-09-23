@@ -101,7 +101,7 @@ npm ci
 npm run dev:local
 ```
 
-默认地址 `http://127.0.0.1:4173`；页面与 API 同源，两个服务仅监听本机。启动器固定使用 SQLite：`.mouselab-local/mouselab.sqlite`，并显式清除继承的 `DATABASE_URL`、服务认证配置，关闭 API-only 模式。本地数据库不会自动与线上同步。
+默认地址 `http://127.0.0.1:4173`；页面与 API 同源，两个服务仅监听本机。启动器在 `.mouselab-local/postgres` 运行一个本机 PostgreSQL 18（npm 开发依赖 `embedded-postgres`，不需要 Docker 或系统安装；首次启动时创建，之后保留数据），执行与发布相同的迁移，并显式替换继承的 `DATABASE_URL`、清空服务认证配置、关闭 API-only 模式。本地数据库不会自动与线上同步。
 
 启动时从 `data/upstream/openmouse-catalog.json`（345 条）和 `vendor-catalog.json`（249 条）幂等导入 594 条公开目录记录，不生成虚构用户报告。管理员密钥位于 `.mouselab-local/admin-token.txt`，仅当前用户可读写，每次启动轮换；在管理界面填入该值即可查看研究队列。不要提交该目录或使用本地密钥部署生产环境。可通过 `MOUSELAB_DEV_PORT` 固定本地端口。
 
@@ -139,9 +139,9 @@ npm run verify
 
 `driver-coverage` 记录适配器元数据及其传递源码依赖的 SHA256。协议源码即使只改解码而不改支持计数，也会使已提交 ledger 失效。所有共享源文件修改汇总后运行 `npm run driver:coverage`，审阅并一起提交 `research/generated/driver-coverage.json` 与 `research/generated/DRIVER-COVERAGE.md`，再运行 `npm run driver:coverage:check` 和 `npm run test:drivers`。CI 只检查，不替作者生成；多人审查时只在汇总结束后最终生成。引用的浏览器/厂商原始资料缺失时仍应报告失败并恢复可核验资料，不能用合成数据替代独立证据。
 
-统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。2026-09-14 完整回归仍发现主分支既有失败：部分测试依赖未入库的厂商归档或本地浏览器环境，另有 MCHOSE 独立 Y、Pulsar 灯光和 Valkyrie 设置组测试与当前接口不一致；不得把本次发布检查描述为全量测试通过。最新记录见 [验证记录](docs/verification.md)。
+统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。数据库测试全部在真实 PostgreSQL 上运行，不会跳过：未设置 `TEST_DATABASE_URL` 时，每个测试进程用 `embedded-postgres` 启动一个临时服务器；GitHub CI 使用临时 PostgreSQL 18 服务。自动化协议测试使用合成设备，不替代物理鼠标验收。2026-09-14 完整回归仍发现主分支既有失败：部分测试依赖未入库的厂商归档或本地浏览器环境，另有 MCHOSE 独立 Y、Pulsar 灯光和 Valkyrie 设置组测试与当前接口不一致；不得把本次发布检查描述为全量测试通过。最新记录见 [验证记录](docs/verification.md)。
 
-`npm run build:website` 生成 VPS SSR 运行包和浏览器静态资源；`npm run deploy:website` 构建网站、通过 `scripts/deploy-website.mjs` 发布并验证 CX23，再用显式 `wrangler.jsonc` 发布匹配的 Cloudflare 网关与静态资源。网站包只包含运行时依赖和客户端资源，不包含 `.git`、研究资料、测试、环境文件、source map 或构建 manifest。VPS 发布使用版本目录和原子 symlink 切换，健康检查失败时恢复上一版。Cloudflare Worker 只包含静态资源入口与网关代理；`npm run build:edge` 是网站构建的兼容别名。API 继续使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，并保留 PostgreSQL 迁移与目录导入流程。发布前应验证数据库备份；独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
+`npm run build:website` 生成一个发布包：API 与 SSR 网站来自同一个提交、放在同一个目录，另有浏览器静态资源。`npm run deploy:website` 依次构建；通过 `scripts/deploy-website.mjs` 在 CX23 上先运行数据库迁移（单独记录日志的步骤，失败即停止，什么都不切换）和目录导入，再切换 API 与网站并验证；最后由 `scripts/deploy-gateway.mjs` 核对提交、客户端资源和 VPS 上运行的版本后，发布匹配的 Cloudflare 网关与静态资源。发布包只包含运行时依赖和客户端资源，不包含 `.git`、研究资料、测试、环境文件或 source map。VPS 发布使用版本目录和原子 symlink 切换，发布检查失败时恢复上一版。Cloudflare Worker 只包含静态资源入口与网关代理；`npm run build:edge` 是网站构建的兼容别名。发布前应验证数据库备份。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。
 
 ## 主要文件
 
@@ -155,12 +155,12 @@ npm run verify
 | `components/hardware-session.tsx`, `lib/protocols/` | 真实协议会话、精确适配器注册器与回读 |
 | `worker/edge.ts`, `wrangler.jsonc` | Cloudflare 静态入口、私有网关、VPC 与 R2 bindings |
 | `server/api.mjs`, `server/vps.mjs`, `server/website-proxy.mjs` | 业务 API、VPS HTTP 入口与网站 SSR 代理 |
-| `server/postgres.mjs`, `server/migrations/postgres/` | 生产数据库适配与迁移 |
-| `server/sqlite.mjs` | 本地开发和历史单机方案 |
+| `server/postgres.mjs`, `server/migrate.mjs`, `server/migrations/postgres/` | 数据库适配、发布时的迁移步骤与迁移文件 |
+| `scripts/dev-local.mjs`, `scripts/lib/local-postgres.mjs` | 本地开发与测试用的本机 PostgreSQL |
 | `server/compatibility.mjs`, `data/upstream/` | 可追溯的公开来源目录 |
 | `server/support.mjs`, `server/SUPPORT_API.md` | 描述符匹配、研究队列和功能证据 |
 | `research/`, `scripts/research-*.mjs` | 公开研究快照、来源收集和候选生成 |
-| `deployment/`, `scripts/deploy-vps.mjs`, `scripts/deploy-website.mjs` | VPS API 与网站服务发布入口 |
+| `deployment/`, `scripts/build-website-release.mjs`, `scripts/deploy-website.mjs`, `scripts/deploy-gateway.mjs` | 发布包构建、VPS 发布（API 与网站同一个包）与网关发布 |
 | `.github/workflows/` | CI 与手动前端部署 |
 
 旧 Sites/D1 预览、SQLite 存储和 Docker Compose + Caddy 方案已删除，见 [部署说明](DEPLOY.md) 与 Git 历史。
