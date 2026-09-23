@@ -227,38 +227,59 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
         onSupportMatch={setSupportMatch}
       /> : null;
 
-  const noticeView = notice && <div className="device-notice" role="status"><Info size={17}/><span>{l(notice.zh, notice.en)}</span>
-    {notice.action === 'show-all' ? <button onClick={() => connect('all')} disabled={busy}>{l('显示全部 HID 设备', 'Show all HID devices')}<ChevronRight size={14}/></button>
-      : notice.action === 'catalog' ? <button onClick={() => onNavigate('catalog')}>{l('返回设备目录', 'Back to catalog')}<ArrowRight size={14}/></button>
+  const noticeView = notice && <div className="device-notice" role="status">
+    <Info size={17}/>
+    <span>{l(notice.zh, notice.en)}</span>
+    {notice.action === 'show-all'
+      ? <button onClick={() => connect('all')} disabled={busy}>{l('显示全部 HID 设备', 'Show all HID devices')}<ChevronRight size={14}/></button>
+      : notice.action === 'catalog'
+        ? <button onClick={() => onNavigate('catalog')}>{l('返回设备目录', 'Back to catalog')}<ArrowRight size={14}/></button>
         : <button onClick={() => onNavigate('guide')}>{t("连接帮助")}<ChevronRight size={14}/></button>}
   </div>;
 
+  // Step 1, before any device: what is about to happen, and the two ways to choose.
   if (!snapshot) return <div className="device-workspace device-workspace--quiet">
     <section className="device-welcome" aria-labelledby="connect-title">
       <div className="device-welcome__copy">
         <h2 id="connect-title">{t("连接你的鼠标")}</h2>
         <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>
         <ConnectSteps layout="intro" busy={busy} steps={steps} details={{
-          choose: busy ? l('请在浏览器窗口中选择你的鼠标', 'Pick your mouse in the browser window') : l('浏览器只列出 Driverless 能设置的设备', 'The browser lists only devices Driverless can configure'),
+          choose: busy
+            ? l('请在浏览器窗口中选择你的鼠标', 'Pick your mouse in the browser window')
+            : l('浏览器只列出 Driverless 能设置的设备', 'The browser lists only devices Driverless can configure'),
           recognise: l('只读取设备资料，不写入任何内容', 'Driverless reads its details and writes nothing'),
           settings: l('调整设置；暂不支持的设备会显示已知信息', 'Adjust its settings, or see what is known about it'),
         }}/>
-        <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/></Button>
-        {supported === false ? <div className="device-notice" role="status"><Info size={17}/><span>{t("连接设备需要桌面 Chrome / Edge。当前浏览器可以查看设备库或体验演示。")}</span></div>
-          : notice?.action !== 'show-all' && <p className="device-welcome__all">{l('列表里没有你的鼠标？', 'Mouse not in the list?')}<button type="button" onClick={() => connect('all')} disabled={busy}>{l('显示全部 HID 设备', 'Show all HID devices')}</button></p>}
+        <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>
+          {busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/>
+        </Button>
+        {supported === false
+          ? <div className="device-notice" role="status"><Info size={17}/><span>{t("连接设备需要桌面 Chrome / Edge。当前浏览器可以查看设备库或体验演示。")}</span></div>
+          : notice?.action !== 'show-all' && <p className="device-welcome__all">
+            {l('列表里没有你的鼠标？', 'Mouse not in the list?')}
+            <button type="button" onClick={() => connect('all')} disabled={busy}>{l('显示全部 HID 设备', 'Show all HID devices')}</button>
+          </p>}
         {noticeView}
         <button className="device-text-action device-demo" onClick={explore}>{t("体验演示")}<ArrowRight size={13}/></button>
       </div>
       <MouseShowcase/>
-      <div className="device-welcome__help"><button onClick={() => onNavigate('guide')}>{t("连接遇到问题？")}</button>{knownDevices > 0 && <button onClick={() => connect('restore')} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}</div>
+      <div className="device-welcome__help">
+        <button onClick={() => onNavigate('guide')}>{t("连接遇到问题？")}</button>
+        {knownDevices > 0 && <button onClick={() => connect('restore')} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}
+      </div>
     </section>
   </div>;
 
   const title = demo ? l('配置演示', 'Configuration demo') : snapshot.productName || t('未命名设备');
   const headerAction = demo
     ? <button className="device-text-action" onClick={clear}><Unplug size={14}/>{t('退出演示')}</button>
-    : <button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false} aria-label={busy ? t('正在连接') : t('连接其他设备')}>{busy ? <LoaderCircle className="animate-spin" size={14}/> : <Usb size={14}/>}<span className="device-action-full">{busy ? t('正在连接') : t('连接其他设备')}</span><span className="device-action-short" aria-hidden="true">{busy ? l('连接中', 'Connecting') : l('换设备', 'Switch')}</span></button>;
+    : <button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false} aria-label={busy ? t('正在连接') : t('连接其他设备')}>
+      {busy ? <LoaderCircle className="animate-spin" size={14}/> : <Usb size={14}/>}
+      <span className="device-action-full">{busy ? t('正在连接') : t('连接其他设备')}</span>
+      <span className="device-action-short" aria-hidden="true">{busy ? l('连接中', 'Connecting') : l('换设备', 'Switch')}</span>
+    </button>;
 
+  // Step 3: the settings when a driver took the device, otherwise the result card.
   let body: ReactNode;
   if (demo) body = <MouseControls key={`controls-${submissionId}`} demo={true} connected={true} deviceName={snapshot.productName} deviceTools={deviceTools}/>;
   else if (catalogSelectionUnresolved) body = <>
@@ -274,14 +295,23 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     onBrowseCatalog={() => onNavigate('catalog')}
     onReconnect={() => connect()}
   >{deviceTools}</DeviceResult>;
-  else body = device && active ? <HardwareSession key={`hardware-${submissionId}-${sessionEpoch}-${selected}`} device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch} onStatusChange={handleHardwareStatus} onReconnect={() => connect()} deviceTools={deviceTools}/>
-    : <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>;
+  // Not keyed on `disconnected`: after an unplug the session stays mounted and says whether a write was cut off.
+  else body = device && active ? <HardwareSession
+    key={`hardware-${submissionId}-${sessionEpoch}-${selected}`}
+    device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch}
+    onStatusChange={handleHardwareStatus} onReconnect={() => connect()} deviceTools={deviceTools}
+  /> : <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>;
 
+  const usbLabel = device && `USB ${hex(device.vendorId)}:${hex(device.productId)}`;
+  const interfaceLabel = devices.length > 1 ? l(` · 接口 ${selected + 1}/${devices.length}`, ` · interface ${selected + 1} of ${devices.length}`) : '';
   return <div className={`device-workspace device-workspace--configured${demo ? ' device-workspace--demo' : ''}`}>
     <section className="device-session" data-stage={demo ? 'demo' : stage}>
-      <header className="device-session-header"><h2>{title}</h2><div className="device-session__status">{demo && <span className="connection-status" role="status">{l('演示 · 仅当前页面', 'Demo · browser only')}</span>}{headerAction}</div></header>
+      <header className="device-session-header">
+        <h2>{title}</h2>
+        <div className="device-session__status">{demo && <span className="connection-status" role="status">{l('演示 · 仅当前页面', 'Demo · browser only')}</span>}{headerAction}</div>
+      </header>
       {!demo && <ConnectSteps layout="row" steps={steps} busy={working} live={{ text: statusText, tone: statusTone }} details={{
-        choose: device ? `USB ${hex(device.vendorId)}:${hex(device.productId)}${devices.length > 1 ? l(` · 接口 ${selected + 1}/${devices.length}`, ` · interface ${selected + 1} of ${devices.length}`) : ''}` : undefined,
+        choose: usbLabel ? usbLabel + interfaceLabel : undefined,
         recognise: adapter ? adapter.model : l('没有对应的驱动', 'No driver for this interface'),
       }}/>}
       {body}
