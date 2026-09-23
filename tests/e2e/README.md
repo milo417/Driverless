@@ -4,6 +4,12 @@ These tests open the real `/mouse` page in headless Chrome and drive it
 against a virtual HID mouse. Every scenario checks two things: what the user
 sees on the page, and what the virtual device received.
 
+- `mouse-page.test.mjs`: reading, saving, failed writes and unplugging.
+- `connect-flow.test.mjs`: what a first-time user sees between Connect mouse
+  and the settings or the result card: the chooser filters, Show all HID
+  devices, the result card and its actions, Chinese text, the no-WebHID
+  notice, and horizontal overflow at 1280 and 390 pixels wide.
+
 ## Run
 
 ```sh
@@ -31,7 +37,8 @@ npm run test:e2e -- "while a write is in flight"
   names, and `outputs/e2e/` is not emptied.
 - Needs Chrome or Chromium. The usual install paths and `PATH` are searched;
   set `CHROME_BIN` to use another one.
-- The whole run takes about 15 seconds. Each test has a 15 second limit.
+- The whole run takes about 30 seconds. Each test has a 15 second limit,
+  the overflow sweep 30.
 - A failed test saves a screenshot and the page text to
   `outputs/e2e/<test name>.png` and `.txt`. Every run starts by emptying that
   folder, so what is in it comes from the last run. In CI the files are kept
@@ -49,9 +56,11 @@ npm run test:e2e -- "while a write is in flight"
 2. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
    `npm run dev:local` and the VPS use, into a temporary folder, and serves it
    with `vite preview` on a random `127.0.0.1` port. The single-page fallback
-   turns `/mouse` into the app. There is no API server and no database,
-   because nothing these scenarios do calls `/api`. A scenario that needs the
-   support lookup or reports would need `npm run dev:local` instead.
+   turns `/mouse` into the app. There is no API server and no database. The
+   one API call these scenarios make, the result card loading the public
+   catalog from `/api/v1/compatibility`, is answered by the test (see
+   `catalog` below). A scenario that needs the support lookup or to submit a
+   report would need `npm run dev:local` instead.
 3. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
    the small DevTools Protocol helper `tests/hid-nape-ui.test.mjs` also uses.
 4. `openMousePage()` opens `/mouse` in a new browser context for each test, so
@@ -61,12 +70,36 @@ npm run test:e2e -- "while a write is in flight"
    the virtual Scyrox mouse, clicks Connect mouse and waits until the page
    shows "Settings ready".
 
+`openMousePage(t, { ...setup, ... })` also takes:
+
+| Option | What it does |
+| --- | --- |
+| `deviceScript` | the virtual device, usually `virtualScyroxScript()` |
+| `scripts` | more scripts to install after it, such as `extraInterfaceScript` |
+| `locale` | `'zh'` for the Chinese page and zh-CN numbers; `'en'` by default |
+| `catalog` | answers every `/api/v1/compatibility` request with this response; build one with `catalogFixture(records)` |
+| `viewport` | `{ width, height }`, for example `{ width: 390, height: 844 }` |
+| `ready` | a page expression to wait for instead of an enabled Connect mouse button |
+
+`connectScyrox()` passes the same options on. Every page also records the
+options of each `navigator.hid.requestDevice()` call (`requestDeviceCalls`)
+and every network request (`page.requests()`).
+
+Scripts for `scripts`:
+
+- `extraInterfaceScript` adds a second, input-only interface of the same
+  device, listed first, as receivers do. No driver accepts it. It is
+  `window.DriverlessExtraInterface` in the page.
+- `noWebHidScript` takes `navigator.hid` away, as on a phone. Pass
+  `deviceScript: null` with it.
+
 The helpers live in `helpers/mouse-page.mjs`.
 
 ## Page helpers are JavaScript source
 
 `button()`, `input()` and `section()`, and the constants `status`, `device`,
-`activeStage` and `pressedPollingRate`, do not return elements or values. They
+`activeStage`, `pressedPollingRate`, `requestDeviceCalls` and `mainText`, do
+not return elements or values. They
 return JavaScript source as a string. A test puts that source into a larger
 expression with a template literal and hands it to `page.evaluate()`,
 `page.waitFor()` or `page.click()`, which evaluate it inside the page:
@@ -161,3 +194,20 @@ test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeo
   import what it needs from `helpers/mouse-page.mjs`: `connectScyrox()`, the
   page expressions `status`, `device`, `activeStage` and
   `pressedPollingRate`, and the finders.
+- Besides `page.evaluate()`, `page.waitFor()`, `page.click()` and
+  `page.fill()`, a page has `setViewport({ width, height })`, `overflow()`
+  (how many pixels the page is wider than the window, 0 when nothing
+  overflows), `screenshot(path)`, `requests()` and `statusHistory()`.
+
+## Screenshots for review
+
+```sh
+node tests/e2e/screenshots.mjs /tmp/connect-flow
+```
+
+Saves every connect-flow state (first visit, settings, not in the list,
+result card, unplugged during a write, no WebHID) in Chinese and English, at
+1280x800 and 390x844, as `<locale>-<size>-<state>.png`. It uses this harness
+and the same fixture catalog, prints each file with its horizontal overflow,
+and exits with an error when anything overflows. Without a folder it writes
+to `outputs/screenshots/`.
