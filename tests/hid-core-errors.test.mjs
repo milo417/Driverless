@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const {
   DeviceError, ERROR_CATEGORY, LEGACY_CODES, SETTING_KEYS, deviceErrorData, isTransportRejection, tagTransportRejection, toDeviceError,
