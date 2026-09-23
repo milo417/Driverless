@@ -6,42 +6,29 @@ Reviewed against the installed, locked dependency packages on 2026-09-07. This d
 
 Driverless includes shadcn-style component scaffolding, React, Radix primitives, Lucide icons and Geist fonts. These are shared third-party building blocks and must not be represented as original Driverless inventions. `components.json` records the `new-york` shadcn style. The existing copied stylesheet has its original [shadcn MIT notice](vendor/shadcn-tailwind-4.13.0.LICENSE.md).
 
-The table lists all 28 declared direct runtime dependencies plus two declared development dependencies relevant to the server runtime. A declaration does not establish that every package is included in every generated bundle. Original available license files have been retained unchanged in `vendor/licenses/`; exact versions, hashes and source package information are also recorded in `research/artifacts/code-origin-audit.json`.
+The table lists all 15 declared direct runtime dependencies plus two declared development dependencies relevant to the server runtime. A declaration does not establish that every package is included in every generated bundle. Original available license files have been retained unchanged in `vendor/licenses/`. Exact versions, hashes and source package information from the 2026-09-07 review are also recorded in `research/artifacts/code-origin-audit.json`; that snapshot predates `xz-decompress` (documented below) and still lists 13 packages that have since been removed.
 
 | Package | Installed version | Declared license | Retained original notice |
 | --- | --- | --- | --- |
-| `@base-ui/react` | 1.7.0 | MIT | [LICENSE](vendor/licenses/base-ui-react-LICENSE) |
 | `@fontsource-variable/geist` | 5.3.0 | OFL-1.1 | [LICENSE](vendor/licenses/fontsource-variable-geist-LICENSE) |
 | `@fontsource-variable/geist-mono` | 5.3.0 | OFL-1.1 | [LICENSE](vendor/licenses/fontsource-variable-geist-mono-LICENSE) |
-| `@hookform/resolvers` | 5.7.1 | MIT | [LICENSE](vendor/licenses/hookform-resolvers-LICENSE) |
-| `@shadcn/react` | 0.3.0 | MIT | [LICENSE](vendor/licenses/shadcn-react-LICENSE.md) |
 | `class-variance-authority` | 0.7.1 | Apache-2.0 | [LICENSE](vendor/licenses/class-variance-authority-LICENSE) |
 | `clsx` | 2.1.1 | MIT | [License](vendor/licenses/clsx-license) |
-| `cmdk` | 1.1.1 | MIT | [LICENSE](vendor/licenses/cmdk-LICENSE.md) |
-| `date-fns` | 4.4.0 | MIT | [LICENSE](vendor/licenses/date-fns-LICENSE.md) |
 | `drizzle-orm` | 0.45.2 | Apache-2.0 | Package declaration only; see gap below |
 | `embla-carousel-react` | 8.6.0 | MIT | Package declaration only; see gap below |
-| `input-otp` | 1.4.2 | MIT | Package declaration only; see gap below |
 | `lucide-react` | 1.31.0 | ISC; bundled notice also covers Feather-derived icons under MIT | [Combined notice](vendor/licenses/lucide-react-LICENSE) |
 | `next` | 16.2.6 | MIT | [License](vendor/licenses/next-license.md) |
-| `next-themes` | 0.4.6 | MIT | [License](vendor/licenses/next-themes-license.md) |
 | `pg` | 8.23.0 | MIT | [LICENSE](vendor/licenses/pg-LICENSE) |
 | `radix-ui` | 1.6.7 | MIT | [LICENSE](vendor/licenses/radix-ui-LICENSE) |
 | `react` | 19.2.6 | MIT | [LICENSE](vendor/licenses/react-LICENSE) |
-| `react-day-picker` | 10.0.1 | MIT | [LICENSE](vendor/licenses/react-day-picker-LICENSE) |
 | `react-dom` | 19.2.6 | MIT | [LICENSE](vendor/licenses/react-dom-LICENSE) |
-| `react-hook-form` | 7.85.0 | MIT | [LICENSE](vendor/licenses/react-hook-form-LICENSE) |
-| `react-resizable-panels` | 4.12.2 | MIT | [LICENSE](vendor/licenses/react-resizable-panels-LICENSE.md) |
-| `recharts` | 3.8.0 | MIT | [LICENSE](vendor/licenses/recharts-LICENSE) |
-| `sonner` | 2.0.8 | MIT | [LICENSE](vendor/licenses/sonner-LICENSE.md) |
 | `tailwind-merge` | 3.6.0 | MIT | [LICENSE](vendor/licenses/tailwind-merge-LICENSE.md) |
-| `vaul` | 1.1.2 | MIT | [LICENSE](vendor/licenses/vaul-LICENSE.md) |
 | `xz-decompress` | 0.2.3 | MIT; bundled xz-embedded declares public domain | [Bundled attribution](vendor/licenses/xz-decompress-NOTICE) |
 | `zod` | 3.25.76 | MIT | [LICENSE](vendor/licenses/zod-LICENSE) |
 | `vinext` | 0.0.50 | MIT | [LICENSE](vendor/licenses/vinext-LICENSE) |
 | `react-server-dom-webpack` | 19.2.6 | MIT | [LICENSE](vendor/licenses/react-server-dom-webpack-LICENSE) |
 
-The installed `drizzle-orm`, `embla-carousel-react` and `input-otp` packages did not contain a matching license, copying or notice file in the inspected package tree. Their package manifests declare the licenses listed above. The corresponding official version-tag license pages were unavailable during review, so the exact source notices have not been obtained. Do not replace this gap with an invented copyright notice. Obtain the relevant version's original notice before distributing a bundle that includes it.
+The installed `drizzle-orm` and `embla-carousel-react` packages did not contain a matching license, copying or notice file in the inspected package tree. Their package manifests declare the licenses listed above. The corresponding official version-tag license pages were unavailable during review, so the exact source notices have not been obtained. Do not replace this gap with an invented copyright notice. Obtain the relevant version's original notice before distributing a bundle that includes it.
 
 `xz-decompress` 0.2.3 was added on 2026-09-10 for Vial device definitions. Its npm manifest declares MIT; the distributed JavaScript includes attribution for Steve Sanderson’s xzwasm (MIT), Lasse Collin and Igor Pavlov’s xz-embedded (public domain), and Igalia’s walloc (MIT). The exact bundled banner is retained above. Neither the npm tarball nor the inspected upstream v0.2.3 tree contained a full license file; no substitute copyright or license text has been invented. Source tag object: `9a77171638b2a9f6bf46d299ba88c4387a74c5b0`, package integrity: `sha512-O8v6HG8T0PrKBcpyWA13GkSYWFvncwzuzcLx5A7++l3HsE3atmoetXjIxrZ/JV/nbvSZ7WS4+3XvREZuVn+rEA==`.
 
