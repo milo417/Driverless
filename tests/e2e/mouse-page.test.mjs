@@ -195,6 +195,19 @@ test('waitFor fails at once on a script error and keeps waiting while the condit
   // Not there yet: the finder returns undefined until the button is added.
   await page.evaluate(`setTimeout(() => document.body.append(Object.assign(document.createElement('button'), { textContent: 'Late button' })), 300)`);
   assert.equal(await page.waitFor(button('Late button'), 'the late button'), true);
+
+  // Not there yet, one level up: a finder scoped to a section that is not on
+  // the page returns undefined instead of throwing, so waitFor keeps waiting
+  // until the section appears.
+  const lateSection = section('Late section');
+  assert.deepEqual(await page.evaluate(`[${input('Late value', lateSection)} === undefined, ${button('Late save', lateSection)} === undefined]`), [true, true]);
+  await page.evaluate(`setTimeout(() => {
+    const late = document.createElement('section');
+    late.innerHTML = '<div><h3>Late section</h3></div><input aria-label="Late value" value="5"><button>Late save</button>';
+    document.body.append(late);
+  }, 300)`);
+  assert.equal(await page.waitFor(`${input('Late value', lateSection)}?.value === '5' && ${button('Late save', lateSection)}?.disabled === false`, 'the late section'), true);
+
   // A condition that never comes true still times out.
   await assert.rejects(page.waitFor('false', 'something that never happens', 200), /^Error: Timed out after 200 ms waiting for something that never happens$/);
   assert.deepEqual(page.exceptions(), []);

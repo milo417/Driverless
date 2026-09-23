@@ -72,7 +72,7 @@ expression with a template literal and hands it to `page.evaluate()`,
 `page.waitFor()` or `page.click()`, which evaluate it inside the page:
 
 ```js
-input('Stage 2 DPI');                                  // "[...document.querySelectorAll('input')].find(...)"
+input('Stage 2 DPI');                                  // "[...(document?.querySelectorAll('input') ?? [])].find(...)"
 await page.evaluate(`${input('Stage 2 DPI')}.value`);  // '800', read in the page
 await page.evaluate(`${device}.writes.length`);        // 0
 ```
@@ -144,7 +144,9 @@ test('choosing 500 Hz sends one SET frame and shows the rate read back', { timeo
 - Wait with `page.waitFor(condition, description)`. Never sleep for a fixed
   time. While the page is not there yet the condition must return a falsy
   value, so use `?.` on an element that may not exist yet, as in
-  `${input('Stage 2 DPI')}?.value === '1200'`. A condition that throws fails
+  `${input('Stage 2 DPI')}?.value === '1200'`. A finder scoped to a section,
+  such as `button('Save', section('DPI'))`, returns undefined while that
+  section is missing, so it waits the same way. A condition that throws fails
   the wait at once with the page's error, so a typo is not reported as a
   timeout.
 - Find things the way a user does: `button(label)`, `input(label)` and

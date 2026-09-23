@@ -100,12 +100,18 @@ export const activeStage = `[...document.querySelectorAll('.mc-stage-tile')].fin
 export const pressedPollingRate = `[...document.querySelectorAll('[aria-label="Polling rate"] button[aria-pressed=true]')].map(el => el.textContent)`;
 
 // These find what a user would look for, by visible text or aria-label, and
-// return the element or undefined.
+// return the element or undefined. `scope` is another page expression, such
+// as section('DPI'). While the scope is not on the page they return undefined
+// too, not an error, so page.waitFor() keeps waiting for the section.
 export function button(label, scope = 'document') {
-  return `[...${scope}.querySelectorAll('button')].find(el => el.checkVisibility() && (el.textContent.trim() === ${JSON.stringify(label)} || el.getAttribute('aria-label') === ${JSON.stringify(label)}))`;
+  return `${elementsIn(scope, 'button')}.find(el => el.checkVisibility() && (el.textContent.trim() === ${JSON.stringify(label)} || el.getAttribute('aria-label') === ${JSON.stringify(label)}))`;
 }
 export function input(label, scope = 'document') {
-  return `[...${scope}.querySelectorAll('input')].find(el => el.checkVisibility() && el.getAttribute('aria-label') === ${JSON.stringify(label)})`;
+  return `${elementsIn(scope, 'input')}.find(el => el.checkVisibility() && el.getAttribute('aria-label') === ${JSON.stringify(label)})`;
+}
+// Every `tag` element inside `scope`, or an empty list while `scope` is missing.
+function elementsIn(scope, tag) {
+  return `[...(${scope}?.querySelectorAll('${tag}') ?? [])]`;
 }
 // A settings section by its own heading, such as "DPI".
 export function section(heading) {
