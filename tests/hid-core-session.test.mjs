@@ -571,6 +571,37 @@ test('sending() is refused outside writeSetting, and when the shown state does n
   await session.writeSetting({ setting: 'dpiStage', item: 2 }, yes, () => () => session.sending(async () => {}));
 });
 
+test('sending() checks the state a read queued ahead of the write left behind', async () => {
+  const { device, session } = await connected();
+  const seen = phases(session);
+  const write = () => session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+  });
+
+  // Each write passes the pre-check when it is called; the read queued ahead of it then changes the state.
+  const readOnlyRead = session.run(async () => { session.showState({ ...STATE, writeMode: 'read-only' }); });
+  const readOnly = await write().catch(error => error);
+  await readOnlyRead;
+  assert.equal(readOnly.code, 'read-only');
+  assert.equal(readOnly.message, 'Probe settings are read-only. Read settings again before applying.');
+  assert.equal(readOnly.setting, 'dpi');
+  assert.equal(readOnly.keepSession, true);
+  assert.equal(readOnly.mayHaveChanged, false);
+
+  session.showState(STATE);
+  const clearingRead = session.run(async () => { session.state = undefined; });
+  const notConnected = await write().catch(error => error);
+  await clearingRead;
+  assert.equal(notConnected.code, 'not-connected');
+  assert.equal(notConnected.message, 'Connect the Probe device first.');
+  assert.equal(notConnected.keepSession, true);
+  assert.equal(notConnected.mayHaveChanged, false);
+
+  assert.deepEqual(seen, ['checking', 'checking']);
+  assert.deepEqual(device.writes(), []);
+  assert.equal(session.failure, undefined);
+});
+
 test('an error after a frame was sent says the device may have changed; an error before it does not', async () => {
   const early = await connected();
   const before = await early.session.writeSetting({ setting: 'dpi' }, yes, () => async () => { throw new Error('Probe encoder failed.'); }).catch(error => error);
