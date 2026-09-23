@@ -100,3 +100,17 @@ That batch reached 22 runtime families and 378 unique USB candidates. This batch
 ## Web-driver batch — 2026-09-09
 
 The registry now has 25 runtime families and 402 unique USB candidates. Valkyrie M5/M5 Lite/M5 Pro adds three wired endpoints, Scyrox adds two wired and three receiver transports, and Darmoshark adds sixteen wired endpoints with dms/dms_v2 configuration layouts. All use the common controls and independent readback; actual identities and configurations determine the write scope. See [implementation and validation](../../docs/reverse-engineering/web-brand-batch-20260909.md).
+
+## Shared session core and the I/O trace
+
+[`core/`](core/) holds the lifecycle every family session repeats today: ownership and bounded open ([`session.ts`](core/session.ts)), the serial queue, bounded I/O, cancellable vendor delays, request/reply correlation, state publication and the write entry point with its phase events and write gate ([`write-gate.ts`](core/write-gate.ts)). Errors carry a code ([`device-error.ts`](core/device-error.ts)); the UI turns the code into zh/en text ([`error-text.ts`](core/error-text.ts)) and shows the English message under the technical details. No family runs on the core yet; each one moves in its own commit, keeping every protocol byte, retry count and delay value in the family file.
+
+A family move must not change what reaches the device. The I/O trace proves it: it records, per test, every device call (method, report id, bytes) and the delays scheduled by `lib/protocols/` code, then compares two recordings.
+
+```
+node scripts/io-trace-record.mjs /tmp/trace/base --root <checkout of the base commit>
+node scripts/io-trace-record.mjs /tmp/trace/head
+node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head [--family incott]
+```
+
+The diff must be empty, or every difference must be listed with a reason in [`scripts/io-trace-allow.json`](../../scripts/io-trace-allow.json). A test that loses all of its device calls, or a registered family with no recorded calls, fails the diff and cannot be allowed. The trace only covers paths some test runs; the UI tests that bundle a session with `vite build` (Nape UI and DOM) are not traced.
