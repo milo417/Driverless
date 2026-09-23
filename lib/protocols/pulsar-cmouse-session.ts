@@ -1,6 +1,8 @@
-import type { HidApi, HidDevice } from '../hid';
+import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { createHidCloser } from './hid-close';
+import { HidSession } from './core/session';
+import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import type { WriteTarget } from './core/write-gate';
 import { getPulsarCCandidate, hasPulsarCChannel, PULSAR_C_CONFIG_SOURCE, PULSAR_C_SENSOR_SOURCE, PULSAR_C_SOURCE } from './pulsar-cmouse-candidates';
 import {
   decodePulsarCColor, decodePulsarCDpi, decodePulsarCIdentity, decodePulsarCReply, decodePulsarCScalar,
@@ -16,74 +18,46 @@ export function matchPulsarCAdapter(device:HidDevice):RuntimeAdapterMatch|null {
     connection:candidate.connection,discovery:'protocol-handshake',hardwareVerified:false,writeMode:'experimental-device',
     evidence:[PULSAR_C_SOURCE,PULSAR_C_CONFIG_SOURCE,PULSAR_C_SENSOR_SOURCE]};
 }
-interface Transport extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 export interface PulsarCState extends DeviceRuntimeState {
   adapterId:'pulsar-cmouse-config';hardwareVerified:false;evidenceLevel:'source-reviewed-synthetic-tested';identityVerified:false;
   telemetry:NonNullable<DeviceRuntimeState['telemetry']>&{cid:number;mid:number;sensor:string;connectionType:number;receiverAddress:number[];storedPollingRateHz?:number};
 }
 interface Snapshot {identity:PulsarCDeviceIdentity;profile:number|null;address:number[];core:number[];extended:number[];controls:number[]}
-const owners=new WeakMap<object,symbol>();
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
-const errorOf=(error:unknown)=>error instanceof Error?error:new Error(String(error));
-class Session extends EventTarget implements MouseSession {
-  private readonly token=Symbol('pulsar-cmouse');
-  private readonly timeout:number;
-  private readonly hidApi?:HidApi;
-  private terminal?:Error;
-  private tail:Promise<unknown>=Promise.resolve();
-  private owned=false;
-  private opening?:Promise<void>;
-  private rejectOpen?:(error:Error)=>void;
-  private closer?:()=>Promise<void>;
-  private pending?:{request:Uint8Array;optional:boolean;resolve:(data:Uint8Array|null)=>void;reject:(error:Error)=>void;timer:ReturnType<typeof setTimeout>};
-  private snapshot?:Snapshot;
-  private state?:PulsarCState;
-  constructor(private readonly device:Transport,private readonly match:RuntimeAdapterMatch,private readonly options:MouseSessionOptions){
-    super();this.timeout=options.timeoutMs??1800;
-    if(!Number.isInteger(this.timeout)||this.timeout<10||this.timeout>10000)throw new Error('Invalid Pulsar timeout.');
-    this.hidApi=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    device.addEventListener('inputreport',this.input);this.hidApi?.addEventListener('disconnect',this.unplugged);
+class Session extends HidSession<PulsarCState,Snapshot> implements MouseSession {
+  constructor(device:HidTransport,private readonly match:RuntimeAdapterMatch,options:MouseSessionOptions){
+    const timeoutMs=options.timeoutMs??1800;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<10||timeoutMs>10000)throw new Error('Invalid Pulsar timeout.');
+    super(device,options,{label:'Pulsar cMouse',timeoutMs,input:'construct',openBeforeDeadline:true,text:{
+      timeout:'Pulsar communication timed out. Reconnect to retry.',
+      cancelled:'Pulsar session cancelled. Reconnect to retry.',
+      busy:'Pulsar device is already open or opening in another session.',
+      disconnected:'Pulsar device disconnected.',
+      consentRead:'Explicit confirmation is required for Pulsar experimental reads.',
+      identityChanged:'Pulsar HID identity or descriptor changed.',
+      notConnected:'Connect the Pulsar device first.',
+      concurrent:'Concurrent Pulsar command blocked.',
+      openTimeout:'Pulsar open timed out.',
+      consentWrite:'Every Pulsar write requires explicit confirmation.',
+    }});
   }
-  private input=(event:Event)=>{
-    const input=event as Event&{device:HidDevice;reportId:number;data:DataView};const pending=this.pending;
-    if(!pending||input.device!==this.device||input.reportId!==8||!(input.data instanceof DataView))return;
-    if(input.data.byteLength&&input.data.getUint8(0)!==pending.request[0])return;
-    try{pending.resolve(decodePulsarCReply(input.data,pending.request,pending.optional));}catch(error){this.stop(errorOf(error));}
-  };
-  private unplugged=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.stop(new Error('Pulsar device disconnected.'));};
-  private check():void {
-    if(this.terminal)throw this.terminal;
-    if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for Pulsar experimental reads.');
-    if(this.device.vendorId!==this.match.vendorId||this.device.productId!==this.match.productId||!matchPulsarCAdapter(this.device))throw new Error('Pulsar HID identity or descriptor changed.');
-  }
-  private stop(error:Error):void {
-    if(this.terminal)return;this.terminal=error;this.state=undefined;this.snapshot=undefined;
-    this.rejectOpen?.(error);
-    if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(error);this.pending=undefined;}
-    this.device.removeEventListener('inputreport',this.input);this.hidApi?.removeEventListener('disconnect',this.unplugged);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private close():Promise<void>{
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&owners.get(this.device)===this.token,opening:()=>this.opening,
-      release:()=>{if(owners.get(this.device)===this.token)owners.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'Pulsar cMouse'});
-    return this.closer();
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T>{
-    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){this.stop(errorOf(error));throw error;}});
-    this.tail=task.catch(()=>undefined);return task;
+  protected identityHolds():boolean{
+    return this.device.vendorId===this.match.vendorId&&this.device.productId===this.match.productId&&!!matchPulsarCAdapter(this.device);
   }
   private exchange(request:Uint8Array,optional=false):Promise<Uint8Array|null>{
-    this.check();if(!this.device.opened||!this.owned||owners.get(this.device)!==this.token)throw new Error('Connect the Pulsar device first.');
-    if(this.pending)throw new Error('Concurrent Pulsar command blocked.');
-    return new Promise((resolve,reject)=>{
-      let sent=false,received=false,response:Uint8Array|null=null;
-      const timer=setTimeout(()=>this.stop(new Error('Pulsar communication timed out. Reconnect to retry.')),this.timeout);
-      const finish=()=>{if(!sent||!received||this.terminal||this.pending?.timer!==timer)return;clearTimeout(timer);this.pending=undefined;resolve(response);};
-      this.pending={request,optional,timer,reject,resolve:data=>{if(!received){response=data;received=true;}finish();}};
-      // Input may arrive before sendReport settles. Do not authorize another
-      // command or a success publication until both operations have completed.
-      Promise.resolve().then(()=>{this.check();return this.device.sendReport(8,Uint8Array.from(request));}).then(()=>{sent=true;finish();}).catch(error=>this.stop(errorOf(error)));
+    this.check();this.requireOpen();
+    // Input may arrive before sendReport settles. The request settles only
+    // once both have completed, so no other command or publication can start.
+    return this.request({
+      send:()=>this.device.sendReport!(8,Uint8Array.from(request)),
+      accept:input=>this.reply(input,request,optional),
     });
+  }
+  /** The reply to `request`, or undefined when the input report belongs to another command. */
+  private reply(input:InputReport,request:Uint8Array,optional:boolean):{value:Uint8Array|null}|undefined{
+    if(input.reportId!==8||!(input.data instanceof DataView))return undefined;
+    if(input.data.byteLength&&input.data.getUint8(0)!==request[0])return undefined;
+    return {value:decodePulsarCReply(input.data,request,optional)};
   }
   private async identity():Promise<PulsarCDeviceIdentity>{
     return decodePulsarCIdentity((await this.exchange(encodePulsarCHandshake(crypto.getRandomValues(new Uint8Array(4)))))!);
@@ -99,7 +73,7 @@ class Session extends EventTarget implements MouseSession {
   private async controlled<T>(operation:(address:number[])=>Promise<T>):Promise<T>{
     const address=await this.online(true);
     try{return await operation(address);}finally{
-      if(!this.terminal&&!same(address,await this.online(false)))throw new Error('Pulsar receiver changed while releasing device control. Reconnect to inspect.');
+      if(!this.failure&&!same(address,await this.online(false)))throw new Error('Pulsar receiver changed while releasing device control. Reconnect to inspect.');
     }
   }
   private async profile():Promise<number|null>{
@@ -170,50 +144,43 @@ class Session extends EventTarget implements MouseSession {
     };
   }
   private publish(snapshot:Snapshot):PulsarCState {
-    this.check();this.snapshot=structuredClone(snapshot);this.state=this.toState(snapshot);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(this.state)}));return structuredClone(this.state);
+    this.check();return this.showState(this.toState(snapshot),snapshot);
   }
   connect():Promise<PulsarCState>{
     return this.enqueue(async()=>{
-      if(!this.owned){
-        if(this.device.opened||owners.has(this.device))throw new Error('Pulsar device is already open or opening in another session.');
-        owners.set(this.device,this.token);this.owned=true;this.opening=this.device.open();
-        let timer:ReturnType<typeof setTimeout>|undefined;
-        try{await Promise.race([this.opening,new Promise<never>((_,reject)=>{this.rejectOpen=reject;timer=setTimeout(()=>reject(new Error('Pulsar open timed out.')),this.timeout);})]);}
-        finally{clearTimeout(timer);this.rejectOpen=undefined;}
-      }
+      if(!this.owned)await this.open();
       const snapshot=await this.controlled(address=>this.stable(address));return this.publish(snapshot);
     });
   }
   read():Promise<PulsarCState>{return this.enqueue(async()=>this.publish(await this.controlled(address=>this.stable(address))));}
-  private edit(consent:{confirm:true}|undefined,prepare:(snapshot:Snapshot,state:PulsarCState)=>{address:number;data:Uint8Array}):Promise<PulsarCState>{
-    if(consent?.confirm!==true)return Promise.reject(new Error('Every Pulsar write requires explicit confirmation.'));
-    if(!this.snapshot||!this.state)return Promise.reject(new Error('Read the Pulsar device before writing.'));
-    // Every write is confirmed by a byte-exact readback of the whole snapshot, which means
-    // it must restate fields this build could not read. dpiPatch additionally decides axis
-    // coupling from the previous record's two values, so an unread Y cannot be re-encoded.
-    if(this.state.writeMode==='read-only')return Promise.reject(new Error(`This Pulsar device is read-only: ${this.state.featureIssues?.map(issue=>issue.message).join('; ')}`));
-    const displayed=structuredClone(this.snapshot),state=structuredClone(this.state);
-    let patch:{address:number;data:Uint8Array};
-    try{patch=prepare(displayed,state);encodePulsarCWrite(patch.address,patch.data);}catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!same(displayed,this.snapshot))throw new Error('Pulsar displayed settings are stale. Refresh before writing.');
-      const after=await this.controlled(async address=>{
-        const before=await this.stable(address);
-        if(!same(before,displayed))throw new Error('Pulsar settings, identity or profile changed since display. Refresh before writing.');
-        const expected=structuredClone(before);
-        const target=patch.address>=6912?expected.extended:patch.address>=169?expected.controls:expected.core;
-        const offset=patch.address-(patch.address>=6912?6912:patch.address>=169?169:0);
-        if(same(target.slice(offset,offset+patch.data.length),[...patch.data]))return before;
-        target.splice(offset,patch.data.length,...patch.data);
-        await this.exchange(encodePulsarCWrite(patch.address,patch.data));
-        const observed=await this.stable(address);
-        if(!same(observed,expected))throw new Error('Pulsar write readback did not match the requested setting and preserved bytes. Reconnect to inspect.');
-        return observed;
-      });return this.publish(after);
+  private edit(edited:WriteTarget,consent:{confirm:true}|undefined,prepare:(snapshot:Snapshot,state:PulsarCState)=>{address:number;data:Uint8Array}):Promise<PulsarCState>{
+    return this.writeSetting(edited,consent,()=>{
+      if(!this.shown||!this.state)throw new Error('Read the Pulsar device before writing.');
+      // Every write is confirmed by a byte-exact readback of the whole snapshot, which means
+      // it must restate fields this build could not read. dpiPatch additionally decides axis
+      // coupling from the previous record's two values, so an unread Y cannot be re-encoded.
+      if(this.state.writeMode==='read-only')throw this.fail('read-only',`This Pulsar device is read-only: ${this.state.featureIssues?.map(issue=>issue.message).join('; ')}`,{keepSession:true});
+      const displayed=structuredClone(this.shown),state=structuredClone(this.state);
+      const patch=prepare(displayed,state);encodePulsarCWrite(patch.address,patch.data);
+      return async()=>{
+        if(!same(displayed,this.shown))throw new Error('Pulsar displayed settings are stale. Refresh before writing.');
+        const after=await this.controlled(async address=>{
+          const before=await this.stable(address);
+          if(!same(before,displayed))throw new Error('Pulsar settings, identity or profile changed since display. Refresh before writing.');
+          const expected=structuredClone(before);
+          const target=patch.address>=6912?expected.extended:patch.address>=169?expected.controls:expected.core;
+          const offset=patch.address-(patch.address>=6912?6912:patch.address>=169?169:0);
+          if(same(target.slice(offset,offset+patch.data.length),[...patch.data]))return before;
+          target.splice(offset,patch.data.length,...patch.data);
+          await this.sending(()=>this.exchange(encodePulsarCWrite(patch.address,patch.data)));
+          const observed=await this.verifying(()=>this.stable(address));
+          if(!same(observed,expected))throw new Error('Pulsar write readback did not match the requested setting and preserved bytes. Reconnect to inspect.');
+          return observed;
+        });return this.publish(after);
+      };
     });
   }
-  setDpi(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(snapshot,state)=>this.dpiPatch(snapshot,state.activeDpiStage!.current,value));}
+  setDpi(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'dpi'},consent,(snapshot,state)=>this.dpiPatch(snapshot,state.activeDpiStage!.current,value));}
   private dpiPatch(snapshot:Snapshot,stage:number,value:number):{address:number;data:Uint8Array}{
     const count=decodePulsarCScalar(Uint8Array.from(snapshot.core.slice(2,4)));
     if(!Number.isInteger(stage)||stage<1||stage>count)throw new Error('DPI stage is not enabled in the displayed settings.');
@@ -226,32 +193,30 @@ class Session extends EventTarget implements MouseSession {
     // Equal axes stay coupled; the source supports both scalar and split-axis writes.
     return {address:(extended?6912:12)+offset,data:encodePulsarCDpi(value,previous.x===previous.y?value:previous.y,snapshot.identity)};
   }
-  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,snapshot=>this.dpiPatch(snapshot,stage,value));}
-  setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'dpiStage',item:stage},consent,snapshot=>this.dpiPatch(snapshot,stage,value));}
+  setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'activeDpiStage',item:stage},consent,(_snapshot,state)=>{
     if(!state.activeDpiStage!.options.includes(stage))throw new Error('DPI stage is not enabled in the displayed settings.');return {address:4,data:encodePulsarCScalar(stage-1)};
   });}
-  setPollingRate(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+  setPollingRate(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'pollingRate'},consent,(_snapshot,state)=>{
     if(!state.pollingRate!.options.includes(value))throw new Error('Polling rate is not supported by the displayed connection.');return {address:0,data:encodePulsarCRate(value)};
   });}
   setDpiColor(stage:number,color:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<PulsarCState>{
-    const draft={...color};return this.edit(consent,(_snapshot,state)=>{
+    const draft={...color};return this.edit({setting:'dpiColor',item:stage},consent,(_snapshot,state)=>{
       if(!state.dpiColors||!Number.isInteger(stage)||stage<1||stage>state.dpiColors.colors.length)throw new Error('DPI color is unavailable in the displayed settings.');return {address:44+(stage-1)*4,data:encodePulsarCColor(draft)};
     });
   }
-  setDebounce(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+  setDebounce(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'debounce'},consent,(_snapshot,state)=>{
     if(!state.debounce||!Number.isInteger(value)||value<0||value>state.debounce.max)throw new Error('Debounce is unavailable or outside the displayed range.');return {address:169,data:encodePulsarCScalar(value)};
   });}
-  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'motionSync'},consent,(_snapshot,state)=>{
     if(!state.motionSync||typeof value!=='boolean')throw new Error('Motion Sync is unavailable in the displayed settings.');return {address:171,data:encodePulsarCScalar(value?1:0)};
   });}
-  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit({setting:'angleSnapping'},consent,(_snapshot,state)=>{
     if(!state.angleSnapping||typeof value!=='boolean')throw new Error('Angle snapping is unavailable in the displayed settings.');return {address:175,data:encodePulsarCScalar(value?1:0)};
   });}
-  cancel():void{this.stop(new Error('Pulsar session cancelled. Reconnect to retry.'));}
-  async disconnect():Promise<void>{this.cancel();await this.close();}
 }
 export function createPulsarCSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
-  const match=matchPulsarCAdapter(device),transport=device as Transport;
-  if(!match||typeof transport.open!=='function'||typeof transport.close!=='function'||typeof transport.sendReport!=='function'||typeof transport.addEventListener!=='function'||typeof transport.removeEventListener!=='function')throw new Error('No reviewed Pulsar cMouse output/input adapter matches this device.');
+  const match=matchPulsarCAdapter(device),transport=requireTransport(device,['output','input']);
+  if(!match||!transport)throw new Error('No reviewed Pulsar cMouse output/input adapter matches this device.');
   return new Session(transport,match,{...options});
 }
