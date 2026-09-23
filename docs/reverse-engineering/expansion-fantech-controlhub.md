@@ -17,7 +17,7 @@ Exact evidence: `fantech-aria2-pro-Config.ini.txt:3-10,28-40` and `fantech-helio
 
 ## Included work and exclusions
 
-`lib/protocols/fantech-controlhub-experimental.ts` delegates to the owned Teevolution core, preserving the separate model and sensor ceilings. It exposes the same experimental full-snapshot, per-field edit, independent readback, identity and failure-recovery behavior described in `expansion-teevolution-controlhub.md`. DPI, raw timing/sensor/effect fields and known binding, shortcut and macro record codecs are available only through the injected port. Three-key shortcut writes are enforced at the session boundary. Source storage slots and raw field codes do not imply all controls are enabled on both products.
+`research/protocols/fantech-controlhub-experimental.ts` delegates to the owned Teevolution core, preserving the separate model and sensor ceilings. It exposes the same experimental full-snapshot, per-field edit, independent readback, identity and failure-recovery behavior described in `expansion-teevolution-controlhub.md`. DPI, raw timing/sensor/effect fields and known binding, shortcut and macro record codecs are available only through the injected port. Three-key shortcut writes are enforced at the session boundary. Source storage slots and raw field codes do not imply all controls are enabled on both products.
 
 No real wired or receiver connection is claimed. A 1 kHz wired source connection cannot request 8 kHz merely because another family member uses the same DLL. The connection-code limits still need a model/firmware-specific admission review. Bluetooth configuration is not implemented. The INI's `DPIMaxGrade=4`, hidden lighting controls and other model-facing options remain explicit integration gaps.
 

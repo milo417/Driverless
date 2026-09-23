@@ -87,8 +87,8 @@ request token、sequence、origin 和 profile 关联只存在于合成 transport
 实际定向测试命令在仓库根运行：
 
 ```sh
-/usr/local/bin/node --experimental-strip-types --test --test-concurrency=1 --test-reporter=tap tests/hid-havit-gamingmouse-v323.test.mjs
-/usr/local/bin/node --experimental-strip-types --test --test-concurrency=1 --test-reporter=tap tests/hid-havit-gamingmouse-v323-bindings.test.mjs
+/usr/local/bin/node --experimental-strip-types --test --test-concurrency=1 --test-reporter=tap research/tests/hid-havit-gamingmouse-v323.test.mjs
+/usr/local/bin/node --experimental-strip-types --test --test-concurrency=1 --test-reporter=tap research/tests/hid-havit-gamingmouse-v323-bindings.test.mjs
 ```
 
 TypeScript 命令、完整日志、时间、退出码和输入前后 SHA 均见对应 RESULT.json。没有全库构建、测试、浏览器验证或真实 HID 操作。本轮实机验证数量为 0。

@@ -6,7 +6,7 @@
 
 ## 已实现模块
 
-`lib/protocols/abko-r01-codec.ts` 提供请求包、基础配置区分页、标量/颜色/DPI/基本按钮记录、原始配置解析和保留未知字节的离线编辑。`lib/protocols/abko-r01-profile.ts` 提供 rawData/data JSON envelope 解析，保留未知元数据，并拒绝冲突双图像、非法字节和带过期摘要的图像重写。
+`research/protocols/abko-r01-codec.ts` 提供请求包、基础配置区分页、标量/颜色/DPI/基本按钮记录、原始配置解析和保留未知字节的离线编辑。`research/protocols/abko-r01-profile.ts` 提供 rawData/data JSON envelope 解析，保留未知元数据，并拒绝冲突双图像、非法字节和带过期摘要的图像重写。
 
 `abkoR01DecodeDpiRecord` 对 `C8 C8 22 A3` 仍会抛错；包含该记录的完整配置解析和 profile-to-config 解析也受影响。此缺陷有真实失败日志。该修复动作保持停止，详见 `DENIED_ACTION_02.json`。
 

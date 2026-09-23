@@ -30,7 +30,8 @@ async function capture(t, command, args, options = {}) {
 
 test('delivery: deterministic shards cover every discovered test exactly once', () => {
   const all = discoverTestFiles();
-  assert.ok(all.length > 200);
+  assert.ok(all.length > 100);
+  assert.ok(all.includes('server/api.test.mjs') && all.includes('tests/hid-koone.test.mjs'));
   const shards = [1, 2, 3, 4].map(index => selectShard(all, `${index}/4`));
   assert.deepEqual(shards.flat().sort(), all);
   assert.equal(new Set(shards.flat()).size, all.length);
@@ -145,8 +146,9 @@ test('delivery: CI retains the required aggregate gate and no shard skips checks
   assert.match(ci, /run: test "\$CHECKS_RESULT" = success/);
   assert.doesNotMatch(ci, /continue-on-error/);
   const verify = await readFile(new URL('../scripts/verify.mjs', import.meta.url), 'utf8');
-  assert.ok(verify.indexOf("await step('Driver coverage snapshot'") < verify.indexOf("await step('TypeScript'"));
-  for (const command of ['research-run.mjs', 'driver-coverage.mjs', 'vite.vps.config.ts', 'build-website-release.mjs', '--dry-run']) assert.ok(verify.includes(command));
+  for (const command of ['vite.vps.config.ts', 'build-website-release.mjs', '--dry-run']) assert.ok(verify.includes(command));
+  // Research snapshots belong to the Protocol research workflow, not product verification.
+  for (const command of ['research-run.mjs', 'driver-coverage.mjs']) assert.ok(!verify.includes(command), command);
 });
 
 test('delivery: the release includes the API relative-import closure, with omission as negative control', {timeout: 10_000}, async t => {

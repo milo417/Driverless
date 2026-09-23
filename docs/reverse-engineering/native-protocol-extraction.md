@@ -10,7 +10,7 @@ The concrete reusable result is two mouse protocol families. AJAZZ AJ159 PRO use
 * [sources.json](../../research/protocol-extraction/native/sources.json): 1,790 original/derived source records and 48 archive inspection attempts.
 * [review-spec.json](../../research/protocol-extraction/native/review-spec.json): reviewed semantic descriptions and deterministic source anchors.
 * [native-protocol-extract.py](../../scripts/research/native-protocol-extract.py): offline extraction, generation, verification and optional native disassembly verification.
-* [native-protocol-extract.test.py](../../tests/native-protocol-extract.test.py): six portable regression tests.
+* [native-protocol-extract.test.py](../../research/tests/native-protocol-extract.test.py): six portable regression tests.
 
 There are 1,699 new extraction records: 1,685 Attack Shark JavaScript chunks, one AJAZZ bundle, one Cooler Master inner installer, four HyperX files, and eight SteelSeries files including two ASAR children. These are extraction records, **not 1,699 protocols**. Most chunks are per-model declarations, UI or assets. Six chunks contain substantial macro/option methods; several are keyboard classes and are excluded from the mouse findings.
 
@@ -104,7 +104,7 @@ Run from the repository root with Python 3, installed 7z and the original acquis
     python3 scripts/research/native-protocol-extract.py --extract
     python3 scripts/research/native-protocol-extract.py
     python3 scripts/research/native-protocol-extract.py --verify
-    python3 tests/native-protocol-extract.test.py
+    python3 research/tests/native-protocol-extract.test.py
 
 The first command reuses verified cached children and extracts missing selected members. The second regenerates JSON from hashed local sources. Neither downloads or runs vendor programs. The verifier checks all source hashes, parent hashes, carved/ASAR byte ranges and reviewed evidence spans.
 

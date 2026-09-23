@@ -36,9 +36,9 @@ The misspelling `FunctonData` is preserved at the logical API boundary. `MouseBa
 
 ## Common implementation
 
-`lib/protocols/dareu-common-codec.ts` validates and copies dense five-byte logical records. It recognizes canonical ordinary mouse assignments and disabled records, preserves opaque records byte-for-byte, freezes returned state, and allows a pure-memory preview that changes only an already canonical mouse-button code. It creates no HID report.
+`research/protocols/dareu-common-codec.ts` validates and copies dense five-byte logical records. It recognizes canonical ordinary mouse assignments and disabled records, preserves opaque records byte-for-byte, freezes returned state, and allows a pure-memory preview that changes only an already canonical mouse-button code. It creates no HID report.
 
-`lib/protocols/dareu-common-session.ts` accepts only a transport explicitly marked `synthetic-only`. Its identity tuple, object-tag request correlation, local revision, connection epoch, host timeout, and host freshness limit belong to the synthetic contract. None is presented as an observed wire field or firmware compatibility test.
+`research/protocols/dareu-common-session.ts` accepts only a transport explicitly marked `synthetic-only`. Its identity tuple, object-tag request correlation, local revision, connection epoch, host timeout, and host freshness limit belong to the synthetic contract. None is presented as an observed wire field or firmware compatibility test.
 
 A capture reads the complete explicitly selected logical button table twice. Each round brackets all selected keys and both layers with identity and active-profile reads. Both images must match. Snapshot identity is private to the owning session; copied, cross-instance, expired, and superseded snapshots are rejected. A remap preview first repeats the complete read and baseline comparison. The returned snapshot retains the stored old value, while the separate preview contains the proposed memory value. `write()` always fails locally.
 
@@ -84,7 +84,7 @@ The authoritative static derivations are `TRANSPORT_SURFACE.json`, `ORDINARY_WIN
 
 ## A918 outgoing request codec
 
-`lib/protocols/dareu-a918x-read-codec.ts` builds and parses only source-backed outgoing read command 8, report 8, with a native length of 17. The report-ID-excluded payload is provided as a detached immutable 16-byte view. The address uses high byte first, requested length is 1 through 10, and the final byte satisfies a native-frame sum of `0x55` modulo 256. Address wrap is rejected as a host safeguard.
+`research/protocols/dareu-a918x-read-codec.ts` builds and parses only source-backed outgoing read command 8, report 8, with a native length of 17. The report-ID-excluded payload is provided as a detached immutable 16-byte view. The address uses high byte first, requested length is 1 through 10, and the final byte satisfies a native-frame sum of `0x55` modulo 256. Address wrap is rejected as a host safeguard.
 
 The parser rejects other reports, command 7 and every other unsupported command, malformed bytes/length, checksum mismatch, and unexplained nonzero reserved request data. It never normalizes an unexplained variant into a supported one. There is no write constructor, incoming response decoder, EEPROM image assembler, or hardware session. The admission function always throws `NOT_ADMITTED`.
 

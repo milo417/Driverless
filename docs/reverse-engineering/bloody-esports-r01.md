@@ -46,7 +46,7 @@ The observed write routines return success on checksum agreement or after succes
 
 ## Implementation and next gates
 
-`lib/protocols/bloody-esports-image.ts` preserves the complete input, rejects incomplete images and foreign source scopes, exposes copied raw bytes, freezes decoded metadata and compares every byte when asked to diff two supplied images. It neither changes an image nor sends a request.
+`research/protocols/bloody-esports-image.ts` preserves the complete input, rejects incomplete images and foreign source scopes, exposes copied raw bytes, freezes decoded metadata and compares every byte when asked to diff two supplied images. It neither changes an image nor sends a request.
 
 Transport/session work remains blocked on source evidence for the exact model, firmware and connection identity; descriptor report length; the selector for the two request layouts; a complete fresh sensitivity GET; and trustworthy response association. Further work must establish these before baseline rereads or post-write persistence checks can be implemented. No default memory address or sensor conversion is inferred.
 

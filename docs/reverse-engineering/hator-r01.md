@@ -30,7 +30,7 @@ The first three packages contain the same 145,408-byte x64 `HIDUsb.dll`, SHA256 
 
 ## MouseHUB/shared x64 logical image
 
-`lib/protocols/hator-r01-hub-codec.ts` consumes an already assembled offline image. The minimum inspected span is `0xbb` bytes. The 65,536-byte upper limit is a defensive parser allocation limit. Neither number asserts a HID report length or a complete GET size.
+`research/protocols/hator-r01-hub-codec.ts` consumes an already assembled offline image. The minimum inspected span is `0xbb` bytes. The 65,536-byte upper limit is a defensive parser allocation limit. Neither number asserts a HID report length or a complete GET size.
 
 The evidence is the exact shared DLL above:
 
@@ -64,7 +64,7 @@ The caller must establish the sensor/range mode from evidence. This helper perfo
 
 ## Package resource parser
 
-`lib/protocols/hator-r01-hub-catalog.ts` parses the supplied INI resources, retaining the full lossless document and all repeated sections. Source hashes in its package constants are provenance labels. The function does not hash caller input or authenticate a device; the caller must verify input provenance.
+`research/protocols/hator-r01-hub-catalog.ts` parses the supplied INI resources, retaining the full lossless document and all repeated sections. Source hashes in its package constants are provenance labels. The function does not hash caller input or authenticate a device; the caller must verify input provenance.
 
 VID and each connection-labelled PID list stay independent. The parser does not create an unproven VID/PID cross-product. `MID`, `CID`, interface and device-number configuration strings remain resource evidence. Wireless PID overlap with USB PID values is retained.
 
@@ -79,7 +79,7 @@ Unknown entries and suffixes such as the `Ctrl+A` label are preserved. These str
 
 ## Pulsar 3 wired logical arrays
 
-`lib/protocols/hator-r01-wired-codec.ts` parses the arguments constructed by the current embedded QML before native transport wrapping. It deliberately has no API for treating these arrays as complete HID frames.
+`research/protocols/hator-r01-wired-codec.ts` parses the arguments constructed by the current embedded QML before native transport wrapping. It deliberately has no API for treating these arrays as complete HID frames.
 
 `E/WIRED_QRC_INDEX.json` maps every inspected resource to its executable offset, packed hash, compression flags, and extracted hash. QRC registration instructions are recorded in `E/WIRED_QRC_ENTRY.json`. Only static decompression and text analysis were used.
 
@@ -105,7 +105,7 @@ Native transport evidence contains 9-byte feature I/O as well as longer data ope
 
 ## Wired local profile files
 
-`lib/protocols/hator-r01-wired-profile.ts` handles the supplied `.bin` files as text INI. File `mouse/reportRate` is an index: 0→125, 1→250, 2→500, 3→1000 Hz. The corresponding logical wire values are 8,4,2,1. These spaces are not interchangeable.
+`research/protocols/hator-r01-wired-profile.ts` handles the supplied `.bin` files as text INI. File `mouse/reportRate` is an index: 0→125, 1→250, 2→500, 3→1000 Hz. The corresponding logical wire values are 8,4,2,1. These spaces are not interchangeable.
 
 `mouse/dpiCount` is the available stage limit. `mouse/currentDpiCount` is the number of enabled stages, as shown by `DpiSetting.qml` lines 20–38 and 363–364. It is not an active-stage index. Eight DPI storage values remain intact when the enabled count changes.
 

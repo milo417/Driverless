@@ -83,7 +83,7 @@ this component's stricter fail-closed policy.
 
 ## API and limits
 
-[`attackshark-codec.ts`](../../lib/protocols/attackshark-codec.ts) exports:
+[`attackshark-codec.ts`](../../research/protocols/attackshark-codec.ts) exports:
 
 - `decodeAttackSharkCh585IdentityBody`
 - `decodeAttackSharkCh585DpiBody`

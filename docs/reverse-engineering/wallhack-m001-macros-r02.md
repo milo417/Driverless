@@ -78,6 +78,6 @@ Accordingly, `writeMacro` is not implemented and `wallhackFrame(0xad, ...)` stil
 
 ## Validation and artifacts
 
-Validation is scoped to `tests/hid-wallhack-r01.test.mjs` and `tests/hid-wallhack-macros-r02.test.mjs`, followed serially by three explicit TypeScript roots. No old cross-brand wrapper or full build is run. The latest results, input hashes, failed versions, synthetic request trace and full before/after preview examples are stored under `output/reviews/brand-parallel-20260912/pro/wallhack/` and identified by DELIVERY.json.
+Validation is scoped to `research/tests/hid-wallhack-r01.test.mjs` and `research/tests/hid-wallhack-macros-r02.test.mjs`, followed serially by three explicit TypeScript roots. No old cross-brand wrapper or full build is run. The latest results, input hashes, failed versions, synthetic request trace and full before/after preview examples are stored under `output/reviews/brand-parallel-20260912/pro/wallhack/` and identified by DELIVERY.json.
 
 These tests cover four full slots, exact aliases, multiple key references, unknown headers/actions/keys, truncated index/body/tail, index-referential pointers, overlap, capacity, chunk boundaries, stale data, concurrency, expiry, wall-clock shifts, cancellation, late results, cross-instance tokens, and inherited ordinary settings/readback failures. They are synthetic tests, not hardware or UI acceptance.

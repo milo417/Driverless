@@ -1,6 +1,6 @@
 # CHERRY R01 offline mouse configuration analysis
 
-The implementation consists of `lib/protocols/cherry-r01-mw5500-codec.ts` and `lib/protocols/cherry-r01-mw5500-images.ts`. Both are standalone and unregistered. They do not access HID or establish a hardware session.
+The implementation consists of `research/protocols/cherry-r01-mw5500-codec.ts` and `research/protocols/cherry-r01-mw5500-images.ts`. Both are standalone and unregistered. They do not access HID or establish a hardware session.
 
 The evidence root is `output/reviews/brand-parallel-20260912/pro/cherry-r01/`. Read `HANDOFF.md`, `SOURCE_EVIDENCE.json`, `MW5500_PROTOCOL_EVIDENCE.md`, `MODEL_FEATURE_MATRIX.json`, `BLOCKED_ACTIONS.json` and the two validation records before considering integration.
 
@@ -16,6 +16,6 @@ There is no device selector, ACK decoder, retry, timeout, disconnect handler, co
 
 ## Verification status
 
-The directed test file is `tests/hid-cherry-r01-mw5500.test.mjs`. Its 31 passing cases include 18 source-derived expectations and 13 synthetic boundary cases. All inputs are synthetic; there are zero hardware tests. The fixture records independently calculated bytes and source ranges. A strict TypeScript check was run only for the two new modules.
+The directed test file is `research/tests/hid-cherry-r01-mw5500.test.mjs`. Its 31 passing cases include 18 source-derived expectations and 13 synthetic boundary cases. All inputs are synthetic; there are zero hardware tests. The fixture records independently calculated bytes and source ranges. A strict TypeScript check was run only for the two new modules.
 
 Utility 3.11.2 and Legacy Utility 1.1.2 remain separate incomplete implementation families. Current release-note associations do not qualify hardware. The Legacy family remains limited to MC 9620 FPS. CHERRY and CHERRY Xtrfy share one analysis lane for the identical current Utility original.

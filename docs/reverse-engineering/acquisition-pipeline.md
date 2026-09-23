@@ -27,7 +27,7 @@
 ```sh
 npm run driver:pipeline -- --run .mouselab-local/pipelines/eloshapes-20260907
 npm run driver:pipeline:check -- --run .mouselab-local/pipelines/eloshapes-20260907
-node --test tests/driver-*.test.mjs
+node --test research/tests/driver-*.test.mjs
 npm run research:check
 npm run driver:coverage:check
 ```

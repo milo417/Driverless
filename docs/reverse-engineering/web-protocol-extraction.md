@@ -8,7 +8,7 @@ There are 49 separately reviewed static facts. None establishes hardware support
 
 ```sh
 node scripts/research/web-protocol-extract.mjs
-node --test tests/web-protocol-extract.test.mjs
+node --test research/tests/web-protocol-extract.test.mjs
 ```
 
 The scanner uses Acorn from the project's installed development toolchain. It runs locally without network, source evaluation or device access. It verifies every original asset's SHA-256 and length before generating output. `--web`, `--out` and `--recipes` select alternative directories. Output is deterministic for the same acquired manifest, source bytes and reviewed recipes.

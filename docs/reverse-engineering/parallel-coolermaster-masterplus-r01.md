@@ -112,7 +112,7 @@ MM710 按键映射、宏、表面学习、角度/LOD 编辑不在本轮功能范
 实际测试命令：
 
 ```sh
-node --experimental-strip-types tests/hid-coolermaster-mm710.test.mjs
+node --experimental-strip-types research/tests/hid-coolermaster-mm710.test.mjs
 ```
 
 这条命令直接运行单个 node:test 脚本，未启用测试 worker，未执行全库测试入口。最终结果为 86 项通过，0 失败、0 跳过、0 取消。组合循环额外覆盖全部 5,040 个排列、127 个非空启用集合和 478 个轴格点案例；这些循环计数不重复充当独立 TAP 测试数量。
@@ -120,7 +120,7 @@ node --experimental-strip-types tests/hid-coolermaster-mm710.test.mjs
 类型检查仅以新增的两个 TS 文件为入口：
 
 ```sh
-node node_modules/typescript/bin/tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --allowImportingTsExtensions --skipLibCheck --types node --incremental false lib/protocols/coolermaster-mm710-codec.ts lib/protocols/coolermaster-mm710-session.ts
+node node_modules/typescript/bin/tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --allowImportingTsExtensions --skipLibCheck --types node --incremental false research/protocols/coolermaster-mm710-codec.ts research/protocols/coolermaster-mm710-session.ts
 ```
 
 退出码为 0，输出无诊断。没有声称全仓类型检查通过。
