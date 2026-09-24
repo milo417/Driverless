@@ -1,5 +1,6 @@
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -41,7 +42,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     const version=decodeZaunkoenigVersion(await this.io(()=>this.device.receiveFeatureReport!(2)));
     const first=readZaunkoenigConfig(await this.io(()=>this.device.receiveFeatureReport!(3)),this.candidate);
     const config=readZaunkoenigConfig(await this.io(()=>this.device.receiveFeatureReport!(3)),this.candidate);
-    if (first.word!==config.word) throw new Error('Zaunkoenig configuration changed during the read. Refresh before editing.');
+    if (first.word!==config.word) throw this.fail('changed-during-read','Zaunkoenig configuration changed during the read. Refresh before editing.');
     return {version,config};
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState {
@@ -76,7 +77,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private change(target:WriteTarget,change:ZaunkoenigChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if (!this.shown) throw this.failure??new Error('Read Zaunkoenig settings before editing.');
+      if (!this.shown) throw this.failure??this.fail('stale','Read Zaunkoenig settings before editing.',{keepSession:true});
       if (this.shown.config.issues.length) throw this.fail('read-only',`Zaunkoenig is read-only because a value could not be decoded: ${this.shown.config.issues.map(issue=>issue.reason).join('; ')}`);
       const shown=structuredClone(this.shown);
       const requested={...change};
@@ -85,13 +86,13 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
         if (!this.shown||!sameSnapshot(shown,this.shown)) throw this.fail('stale','Zaunkoenig settings changed since this edit was requested. Refresh before editing.',{keepSession:true});
         const before=await this.snapshot();
         // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
-        if (before.config.issues.length) throw new Error(`Zaunkoenig is read-only because a value could not be decoded: ${before.config.issues.map(issue=>issue.reason).join('; ')}`);
+        if (before.config.issues.length) throw this.fail('read-only',`Zaunkoenig is read-only because a value could not be decoded: ${before.config.issues.map(issue=>issue.reason).join('; ')}`);
         if (!sameSnapshot(shown,before)) throw this.fail('stale','Zaunkoenig settings changed since they were displayed. Refresh before editing.',{keepSession:true});
         const config=patchZaunkoenigConfig(before.config,this.candidate,requested);
         if (config.word===before.config.word) return this.publish(before);
         await this.sending(()=>this.io(()=>this.device.sendFeatureReport!(3,encodeZaunkoenigConfig(config.word,this.candidate))));
         const after=await this.verifying(()=>this.snapshot());
-        if (!sameSnapshot({version:before.version,config},after)) throw new Error('Zaunkoenig readback mismatch. The write may have applied; reconnect to inspect the current settings.');
+        if (!sameSnapshot({version:before.version,config},after)) throw this.fail('readback-mismatch','Zaunkoenig readback mismatch. The write may have applied; reconnect to inspect the current settings.');
         return this.publish(after);
       };
     });
@@ -102,17 +103,17 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'angleSnapping'},{kind:'angle-snapping',value},consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if (id==='usb-speed') {
-      if (!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'mode')||![0,1].includes(values.mode)) return Promise.reject(new Error('Invalid Zaunkoenig USB mode.'));
+      if (!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'mode')||![0,1].includes(values.mode)) return Promise.reject(this.fail('invalid-value','Invalid Zaunkoenig USB mode.',{keepSession:true,setting:'settingGroup'}));
       return this.change({setting:'settingGroup',item:id},{kind:'usb-speed',value:values.mode===1},consent);
     }
     if (id!=='buttons'||!values||Array.isArray(values)||Object.getPrototypeOf(values)!==Object.prototype
-      ||Object.keys(values).length!==1||!Object.hasOwn(values,'swapButtons')||![0,1].includes(values.swapButtons)) return Promise.reject(new Error('Invalid Zaunkoenig button setting.'));
+      ||Object.keys(values).length!==1||!Object.hasOwn(values,'swapButtons')||![0,1].includes(values.swapButtons)) return Promise.reject(this.fail('invalid-value','Invalid Zaunkoenig button setting.',{keepSession:true,setting:'settingGroup'}));
     return this.change({setting:'settingGroup',item:id},{kind:'swap-buttons',value:values.swapButtons===1},consent);
   }
 }
 export function createZaunkoenigSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const candidate=device&&getZaunkoenigCandidate(device.vendorId,device.productId);
   const feature=requireTransport(device,['feature']);
-  if (!candidate||!getZaunkoenigTransport(device)||!feature) throw new Error('No Zaunkoenig M2K/M3K configuration interface matches this device.');
+  if (!candidate||!getZaunkoenigTransport(device)||!feature) throw new DeviceError('unsupported','No Zaunkoenig M2K/M3K configuration interface matches this device.');
   return new Session(feature,candidate,{...options});
 }
