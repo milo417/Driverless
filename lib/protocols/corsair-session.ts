@@ -1,5 +1,6 @@
 import type {HidCollection,HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
 import type {HidTransport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
@@ -62,13 +63,13 @@ class CorsairSession extends HidSession<DeviceRuntimeState,Snapshot> implements 
   }
   private async once():Promise<Snapshot> {
     const identity=corsairIdentity(await this.query(1));
-    if(identity.vendorId!==this.device.vendorId||identity.productId!==this.device.productId||![1,2,4,8].includes(identity.interval))throw new Error('Corsair identity or polling reply is invalid.');
+    if(identity.vendorId!==this.device.vendorId||identity.productId!==this.device.productId||![1,2,4,8].includes(identity.interval))throw this.fail('protocol','Corsair identity or polling reply is invalid.');
     const mask=(await this.query(0x13,5))[4],rawCurrent=await this.query(0x13,2),currentStage=corsairStage(rawCurrent),active=rawCurrent[4];
-    if(mask<1||mask>63||active>5||!(mask&(1<<active))||!validCorsairDpi(currentStage.x)||!validCorsairDpi(currentStage.y))throw new Error('Corsair current DPI is invalid.');
+    if(mask<1||mask>63||active>5||!(mask&(1<<active))||!validCorsairDpi(currentStage.x)||!validCorsairDpi(currentStage.y))throw this.fail('protocol','Corsair current DPI is invalid.');
     const stages:CorsairStage[]=[];
     for(let slot=0;slot<6;slot++){
       const stage=corsairStage(await this.query(0x13,0xd0|slot));
-      if(mask&(1<<slot)&&(!validCorsairDpi(stage.x)||!validCorsairDpi(stage.y)))throw new Error('Corsair enabled DPI stage is invalid.');stages.push(stage);
+      if(mask&(1<<slot)&&(!validCorsairDpi(stage.x)||!validCorsairDpi(stage.y)))throw this.fail('protocol','Corsair enabled DPI stage is invalid.');stages.push(stage);
     }
     if(stages[active].x!==currentStage.x||stages[active].y!==currentStage.y)throw this.fail('changed-during-read','Corsair current DPI and stored stage changed during reading.',{keepSession:true,refresh:true});
     return {identity,mask,active,current:{x:currentStage.x,y:currentStage.y},stages,lift:await this.optional(3),snap:await this.optional(4)};
@@ -113,12 +114,12 @@ class CorsairSession extends HidSession<DeviceRuntimeState,Snapshot> implements 
           await this.io(()=>this.device.sendFeatureReport!(0,packet));
           await this.sleep(this.settle);
         });
-        const after=await this.verifying(()=>this.snapshot());if(key(after)!==key(expected))throw new Error('Corsair settings readback mismatch. Reconnect to inspect the device.');return this.publish(after);
+        const after=await this.verifying(()=>this.snapshot());if(key(after)!==key(expected))throw this.fail('readback-mismatch','Corsair settings readback mismatch. Reconnect to inspect the device.');return this.publish(after);
       };
     });
   }
   private dpi(value:number,slot:number|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    if(!validCorsairDpi(value)||slot!==undefined&&(!Number.isInteger(slot)||slot<1||slot>5))return Promise.reject(new Error('Unsupported Corsair DPI value or stage.'));
+    if(!validCorsairDpi(value)||slot!==undefined&&(!Number.isInteger(slot)||slot<1||slot>5))return Promise.reject(this.fail('invalid-value','Unsupported Corsair DPI value or stage.',{keepSession:true,setting:'dpi'}));
     const edited:WriteTarget=slot===undefined?{setting:'dpi'}:{setting:'dpiStage',item:slot};
     return this.mutate(edited,expected=>{
       const target=slot??expected.active;if(target===0||!(expected.mask&(1<<target)))throw this.fail('unavailable','Choose an enabled numbered Corsair stage; the held Sniper stage is unchanged.',{keepSession:true,refresh:true,setting:edited.setting});
@@ -129,38 +130,38 @@ class CorsairSession extends HidSession<DeviceRuntimeState,Snapshot> implements 
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,undefined,consent);}
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,stage,consent);}
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!Number.isInteger(stage)||stage<1||stage>5)return Promise.reject(new Error('Invalid Corsair numbered stage.'));
+    if(!Number.isInteger(stage)||stage<1||stage>5)return Promise.reject(this.fail('invalid-value','Invalid Corsair numbered stage.',{keepSession:true,setting:'activeDpiStage'}));
     return this.mutate({setting:'activeDpiStage',item:stage},expected=>{if(!(expected.mask&(1<<stage)))throw this.fail('unavailable','The Corsair DPI stage is disabled.',{keepSession:true,refresh:true,setting:'activeDpiStage'});expected.active=stage;expected.current={x:expected.stages[stage].x,y:expected.stages[stage].y};return corsairPacket(true,0x13,2,[stage]);},consent);
   }
   setAngleSnapping(enabled:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(typeof enabled!=='boolean')return Promise.reject(new Error('Invalid Corsair angle snapping value.'));
+    if(typeof enabled!=='boolean')return Promise.reject(this.fail('invalid-value','Invalid Corsair angle snapping value.',{keepSession:true,setting:'angleSnapping'}));
     return this.mutate({setting:'angleSnapping'},expected=>{if(expected.snap!==0&&expected.snap!==1)throw this.fail('unavailable','Corsair angle snapping is unavailable.',{keepSession:true,refresh:true,setting:'angleSnapping'});expected.snap=Number(enabled);return corsairPacket(true,0x13,4,[Number(enabled),5]);},consent);
   }
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     try{
       const edit=parseCorsairDpiEdit(id,values);
       if(edit){
-        if(!this.shown)throw new Error('Read Corsair settings before editing DPI.');
+        if(!this.shown)throw this.fail('stale','Read Corsair settings before editing DPI.',{keepSession:true,setting:'settingGroup'});
         applyCorsairDpiEdit(structuredClone(this.shown),edit);
         return this.mutate({setting:'settingGroup',item:id},expected=>applyCorsairDpiEdit(expected,edit),consent);
       }
     }catch(error){return Promise.reject(error);}
     const colorStage=/^corsair-dpi-([1-5])-color$/.exec(id);
     if(colorStage){
-      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==3||!['r','g','b'].every(key=>Object.hasOwn(values,key)&&Number.isInteger(values[key])&&values[key]>=0&&values[key]<=255))return Promise.reject(new Error('Invalid Corsair stage color.'));
+      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==3||!['r','g','b'].every(key=>Object.hasOwn(values,key)&&Number.isInteger(values[key])&&values[key]>=0&&values[key]<=255))return Promise.reject(this.fail('invalid-value','Invalid Corsair stage color.',{keepSession:true,setting:'settingGroup'}));
       const slot=Number(colorStage[1]),rgb:[number,number,number]=[values.r,values.g,values.b];
-      if(!this.shown||!(this.shown.mask&(1<<slot)))return Promise.reject(new Error('Read an enabled numbered Corsair stage before editing its color.'));
+      if(!this.shown||!(this.shown.mask&(1<<slot)))return Promise.reject(this.fail('unavailable','Read an enabled numbered Corsair stage before editing its color.',{keepSession:true,setting:'settingGroup'}));
       return this.mutate({setting:'settingGroup',item:id},expected=>{
         if(!(expected.mask&(1<<slot)))throw this.fail('unavailable','The Corsair color stage is disabled.',{keepSession:true,refresh:true,setting:'settingGroup'});
         expected.stages[slot]={...expected.stages[slot],rgb:[...rgb]};
         return corsairStageWrite(slot,expected.stages[slot]);
       },consent);
     }
-    if(id!=='corsairLiftHeight'||!values||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'level')||!Number.isInteger(values.level)||values.level<1||values.level>5)return Promise.reject(new Error('Invalid Corsair lift-off level.'));
+    if(id!=='corsairLiftHeight'||!values||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'level')||!Number.isInteger(values.level)||values.level<1||values.level>5)return Promise.reject(this.fail('invalid-value','Invalid Corsair lift-off level.',{keepSession:true,setting:'settingGroup'}));
     const level=values.level;return this.mutate({setting:'settingGroup',item:id},expected=>{if(expected.lift===undefined||expected.lift<1||expected.lift>5)throw this.fail('unavailable','Corsair lift-off level is unavailable.',{keepSession:true,refresh:true,setting:'settingGroup'});expected.lift=level;return corsairPacket(true,0x13,3,[level]);},consent);
   }
-  setPollingRate():Promise<never>{return Promise.reject(new Error('Corsair polling writes re-enumerate the device. The current polling rate is available as telemetry.'));}
+  setPollingRate():Promise<never>{return Promise.reject(this.fail('unsupported','Corsair polling writes re-enumerate the device. The current polling rate is available as telemetry.',{keepSession:true,setting:'pollingRate'}));}
 }
 export function createCorsairSession(device:HidDevice,options:CorsairSessionOptions={}):MouseSession {
-  if(!matchCorsairAdapter(device))throw new Error('Unsupported Corsair configuration interface.');return new CorsairSession(device as HidTransport,options);
+  if(!matchCorsairAdapter(device))throw new DeviceError('unsupported','Unsupported Corsair configuration interface.');return new CorsairSession(device as HidTransport,options);
 }
