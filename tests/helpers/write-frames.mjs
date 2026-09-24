@@ -14,7 +14,7 @@
 //
 // Every registered family has a rule. HID++ is the one that also reads the
 // replies, because its feature indices are assigned by the device; gwolves-htm
-// has no write encoder, so none of its frames is a write.
+// has no write encoder, so every send but its profile selector is a write.
 //
 // A frame is {method, reportId, bytes}: one sendReport or sendFeatureReport
 // call, with its payload as a Uint8Array. Reads through receiveFeatureReport
@@ -259,9 +259,11 @@ export const WRITE_FRAMES = {
     ],
   },
   'gwolves-htm': {
-    // Read-only adapter: its only sends are the report-5 profile selectors, and its codec has no write encoder.
-    isWrite: () => false,
+    // Read-only adapter: its only sends are the report-5 profile selectors and its codec has no write
+    // encoder, so any other send would be a write.
+    isWrite: frame => !(feature(frame) && frame.reportId === 5),
     evidence: [
+      ['lib/protocols/gwolves-htm-codec.ts', 'export const HTM_COMMAND_REPORT = 5;'],
       ['lib/protocols/gwolves-htm-session.ts', 'await this.io(()=>this.device.sendFeatureReport!(HTM_COMMAND_REPORT,command));'],
     ],
   },
