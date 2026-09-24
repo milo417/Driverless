@@ -214,6 +214,30 @@ test('unplugging the mouse while a write is in flight says the change may be on 
   assert.deepEqual(page.exceptions(), []);
 });
 
+test('a write cut off while the mouse stays plugged in says to read again, not that it disconnected', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t, setup);
+  // The next SET frame fails in transport and the connection stops; the device
+  // stays plugged in, so no WebHID disconnect event fires.
+  await page.evaluate(`window.DriverlessVirtualHid.inject({ kind: 'transport-error', opcode: 7 })`);
+  await page.fill(input('Stage 2 DPI', section('DPI')), '1200');
+  await page.click(button('Save', section('DPI')));
+  await page.waitFor(`${status} === 'Settings operation failed'`, 'the failed write');
+
+  // What the user sees: the change may be on the mouse, and the way to check
+  // is to read again here. Nothing says the mouse was unplugged.
+  const bar = await page.evaluate(`document.querySelector('.hs-statusbar > p').textContent`);
+  assert.match(bar, /A change was being saved when the connection stopped, so it may already be on the mouse\. Read the settings again to see what it holds\.$/);
+  assert.doesNotMatch(await page.evaluate(mainText), /disconnected|Reconnect/i);
+  assert.equal(await page.evaluate(`${button('Read again')}?.disabled`), false);
+
+  // Reading again clears the notice and shows what the mouse holds.
+  await page.click(button('Read again'));
+  await page.waitFor(`${status} === 'Settings ready'`, 'the settings read again');
+  assert.equal(await page.evaluate(`!!document.querySelector('.hs-statusbar')`), false, 'no notice left over');
+  assert.equal(await page.evaluate(`${activeStage}.getAttribute('aria-label')`), 'Stage 2, 800 DPI', 'the failed write did not reach the mouse');
+  assert.deepEqual(page.exceptions(), []);
+});
+
 test('waitFor fails at once on a script error and keeps waiting while the condition is false', { timeout: 15000 }, async t => {
   const page = await openMousePage(t, { ...setup, deviceScript: virtualScyroxScript() });
 

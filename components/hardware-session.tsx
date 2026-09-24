@@ -129,6 +129,13 @@ export function ReadOnlyTelemetry({ telemetry, readOnly = true }: {
   </>;
 }
 
+/**
+ * The notice for a write the session lost when it stopped. Its words are
+ * chosen when it is shown, since the mouse may be unplugged only afterwards:
+ * reconnect when it was, read again when it is still plugged in.
+ */
+const WRITE_CUT_OFF: unique symbol = Symbol('write cut off');
+
 export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, onReconnect, deviceTools }: {
   device: HidDevice;
   snapshot: DeviceSnapshot;
@@ -162,7 +169,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const [writePhase, setWritePhase] = useState<DeviceWritePhase | null>(null);
   const [state, setState] = useState<DeviceRuntimeState | null>(null);
   const [sessionClosed, setSessionClosed] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<string | typeof WRITE_CUT_OFF>('');
   const [error, setError] = useState('');
   const [errorDetail, setErrorDetail] = useState('');
   const [lookupConsent, setLookupConsent] = useState(false);
@@ -220,7 +227,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     setSessionClosed(true);
     const cause = detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
     showError(hardwareSessionErrorMessage(cause, locale), cause);
-    setNotice(interruptedWrite ? l('断开时正在保存修改，这项修改可能已经写入鼠标。请重新连接并再次读取设置，确认鼠标当前的值。', 'A change was being saved when the mouse disconnected, so it may already be on the mouse. Reconnect it and read the settings again to see what it holds.') : '');
+    setNotice(interruptedWrite ? WRITE_CUT_OFF : '');
     onStatusChange('failed');
   }, [l, locale, closingSessions, onStatusChange, showError]);
 
@@ -392,9 +399,16 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
 
   // Once unplugged, the disconnect says it all; a write it interrupted adds its notice.
   const unplugged = !connected;
+  const shownNotice = notice !== WRITE_CUT_OFF ? notice : unplugged
+    ? l('断开时正在保存修改，这项修改可能已经写入鼠标。请重新连接并再次读取设置，确认鼠标当前的值。', 'A change was being saved when the mouse disconnected, so it may already be on the mouse. Reconnect it and read the settings again to see what it holds.')
+    : l('连接停止时正在保存修改，这项修改可能已经写入鼠标。请重新读取设置，确认鼠标当前的值。', 'A change was being saved when the connection stopped, so it may already be on the mouse. Read the settings again to see what it holds.');
+  const statusText = unplugged ? <>{l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.')}{shownNotice && <> <strong className="hs-disconnect-notice">{shownNotice}</strong></>}</>
+    : busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</>
+      : error ? <>{t(error)}{shownNotice && <> {shownNotice}</>}</>
+        : shownNotice || l('配置连接已停止。', 'Configuration connection stopped.');
   return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
-    {(busy || unplugged || sessionClosed || error || notice) && <div className="hs-statusbar" aria-live="polite" data-disconnected={unplugged || undefined}>
-      <p className={error && !unplugged ? 'hs-error hs-error-visible' : undefined} role={error && !unplugged || unplugged && notice ? 'alert' : 'status'}>{unplugged ? <>{l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.')}{notice && <> <strong className="hs-disconnect-notice">{notice}</strong></>}</> : busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</> : error ? <>{t(error)}{notice && <> {notice}</>}</> : notice || l('配置连接已停止。', 'Configuration connection stopped.')}</p>
+    {(busy || unplugged || sessionClosed || error || shownNotice) && <div className="hs-statusbar" aria-live="polite" data-disconnected={unplugged || undefined}>
+      <p className={error && !unplugged ? 'hs-error hs-error-visible' : undefined} role={error && !unplugged || unplugged && shownNotice ? 'alert' : 'status'}>{statusText}</p>
       {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
       {unplugged && onReconnect && <button type="button" className="mc-button mc-button-primary" onClick={onReconnect}><Usb size={15}/>{l('重新连接', 'Reconnect')}</button>}
     </div>}

@@ -358,6 +358,7 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.match(source, /token !== generation.current/);
   assert.match(source, /const result = await api<SupportMatch>\('\/support\/match'/);
   assert.match(source, /断开时正在保存修改，这项修改可能已经写入鼠标/);
+  assert.match(source, /连接停止时正在保存修改，这项修改可能已经写入鼠标/);
   assert.match(source, /onStatusChange\(adapter \? 'usb-selected' : 'unsupported'\)/);
   assert.match(source, /onStatusChange\(kind === 'write' \? 'applying' : 'reading'\)/);
   assert.match(source, /onStatusChange\('ready'\)/);
