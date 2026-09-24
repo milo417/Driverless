@@ -212,7 +212,13 @@ test('sleep schedules exactly one timer through the setTimeout installed at call
   const { session } = await connected();
   const real = globalThis.setTimeout;
   const scheduled = [];
-  globalThis.setTimeout = (callback, ms, ...args) => { scheduled.push(ms); return real(callback, 0, ...args); };
+  // Record only timers the session core sets: module loading and the test runner
+  // can schedule their own timers in the same window.
+  const fromCore = () => /lib\/protocols\/core\/session\.ts/.test(new Error().stack ?? '');
+  globalThis.setTimeout = (callback, ms, ...args) => {
+    if (fromCore()) scheduled.push(ms);
+    return real(callback, 0, ...args);
+  };
   try {
     await session.run(async () => { await session.sleep(200); await session.sleep(0); });
   } finally {
