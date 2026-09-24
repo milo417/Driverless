@@ -1,5 +1,6 @@
 import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
 import {requireTransport,type HidTransport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
@@ -50,30 +51,30 @@ export function matchIncottAdapter(device:HidDevice):RuntimeAdapterMatch|null {
     connection:device.productId===0x522c?'receiver':'wired',discovery:'protocol-handshake',hardwareVerified:false,writeMode:'read-only',evidence:[SOURCE,WEB]};
 }
 function plan(before:Snapshot,change:Change):Write[] {
-  if(before.profile===undefined||!before.identity.model)throw new Error('Read a supported Incott identity and active profile before editing.');
+  if(before.profile===undefined||!before.identity.model)throw new DeviceError('read-only','Read a supported Incott identity and active profile before editing.');
   const next=structuredClone(before),writes:Write[]=[];
   const add=(packet:Uint8Array<ArrayBuffer>)=>writes.push({packet,expected:structuredClone(next)});
   if(change.kind==='rate'){
     const index=RATES.indexOf(change.value);
     const highRate=before.identity.link==='receiver'&&before.identity.is8kReceiver;
-    if(!next.rate||index<0||(!highRate&&change.value>1000))throw new Error('Incott polling rate is unavailable or unsupported on this connection.');
+    if(!next.rate||index<0||(!highRate&&change.value>1000))throw new DeviceError('unavailable','Incott polling rate is unavailable or unsupported on this connection.',{setting:'pollingRate'});
     if(next.rate[1]!==index){next.rate[1]=index;add(Uint8Array.of(1,index,0,0,0,0,0,0));}
     return writes;
   }
-  if(!next.stages||!next.dpi||!next.identity.sensor)throw new Error('Incott DPI readback is unavailable.');
+  if(!next.stages||!next.dpi||!next.identity.sensor)throw new DeviceError('unavailable','Incott DPI readback is unavailable.');
   if(change.kind==='active'){
-    if(!Number.isInteger(change.value)||change.value<1||change.value>next.stages.count)throw new Error('Select an enabled Incott stage.');
+    if(!Number.isInteger(change.value)||change.value<1||change.value>next.stages.count)throw new DeviceError('invalid-value','Select an enabled Incott stage.',{setting:'activeDpiStage'});
     if(next.stages.active!==change.value-1){next.stages.active=change.value-1;next.stages.raw[2]=change.value-1;add(Uint8Array.of(3,next.stages.count,change.value-1,0,0,0,0,0));}
     return writes;
   }
   const values=next.dpi.slice(0,next.stages.count).map(row=>({x:row.x.dpi,y:row.y.dpi}));
   if(change.kind==='dpi'){
-    if(!Number.isInteger(change.stage)||change.stage<1||change.stage>next.stages.count)throw new Error('Select an enabled Incott stage.');
+    if(!Number.isInteger(change.stage)||change.stage<1||change.stage>next.stages.count)throw new DeviceError('invalid-value','Select an enabled Incott stage.',{setting:'dpiStage'});
     incottDpiToRaw(change.value,next.identity.sensor);values[change.stage-1]={x:change.value,y:change.value};
   }else{
-    if(!Array.isArray(change.values)||change.values.length!==values.length)throw new Error('Keep the currently enabled Incott stage count.');
+    if(!Array.isArray(change.values)||change.values.length!==values.length)throw new DeviceError('invalid-value','Keep the currently enabled Incott stage count.',{setting:'dpiTable'});
     for(const [index,value] of change.values.entries()){
-      if(!value||Object.keys(value).length!==2||!Object.hasOwn(value,'x')||!Object.hasOwn(value,'y'))throw new Error('Invalid Incott DPI axes.');
+      if(!value||Object.keys(value).length!==2||!Object.hasOwn(value,'x')||!Object.hasOwn(value,'y'))throw new DeviceError('invalid-value','Invalid Incott DPI axes.',{setting:'dpiTable'});
       incottDpiToRaw(value.x,next.identity.sensor);incottDpiToRaw(value.y,next.identity.sensor);values[index]={...value};
     }
   }
@@ -132,12 +133,12 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     }
   }
   private decoded<T>(raw:Uint8Array|null,decode:(raw:Uint8Array)=>T,optional=false):T{
-    try{if(!raw)throw new Error('Incott query returned an unavailable or malformed reply.');return decode(raw);}
+    try{if(!raw)throw this.fail('protocol','Incott query returned an unavailable or malformed reply.');return decode(raw);}
     catch(error){if(optional)throw new FeatureReadFailure(String(error));throw error;}
   }
   private async snapshot():Promise<Snapshot>{
     const identity=this.decoded(await this.query(incottStateReadRequest('identity')),raw=>decodeIncottIdentity(raw,this.match.connection==='receiver'?'receiver':'wired'));
-    if(identity.link==='receiver'&&!this.decoded(await this.query(incottStateReadRequest('online')),decodeIncottOnline))throw new Error('The Incott receiver has no online mouse.');
+    if(identity.link==='receiver'&&!this.decoded(await this.query(incottStateReadRequest('online')),decodeIncottOnline))throw this.fail('device-not-ready','The Incott receiver has no online mouse.');
     const profile=await this.optional('profile',async()=>this.decoded(await this.query(incottStateReadRequest('profile')),decodeIncottProfile,true));
     const rate=await this.optional('polling-rate',async()=>this.decoded(await this.query(incottStateReadRequest('rate')),raw=>{decodeIncottRate(raw);return raw;},true));
     const stages=await this.optional('dpi',async()=>this.decoded(await this.query(incottStateReadRequest('stages')),decodeIncottStageState,true));
@@ -150,7 +151,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     });
     const endProfile=await this.optional('profile',async()=>this.decoded(await this.query(incottStateReadRequest('profile')),decodeIncottProfile,true));
     const endIdentity=this.decoded(await this.query(incottStateReadRequest('identity')),raw=>decodeIncottIdentity(raw,identity.link));
-    if(identity.link==='receiver'&&!this.decoded(await this.query(incottStateReadRequest('online')),decodeIncottOnline))throw new Error('The Incott receiver lost its online mouse.');
+    if(identity.link==='receiver'&&!this.decoded(await this.query(incottStateReadRequest('online')),decodeIncottOnline))throw this.fail('device-not-ready','The Incott receiver lost its online mouse.');
     if(!sameBytes(identity.raw,endIdentity.raw)||(profile!==undefined&&endProfile!==undefined&&profile!==endProfile))throw this.fail('changed-during-read','Incott identity or active profile changed during reading. Refresh to inspect the current target.',{keepSession:true,refresh:true});
     return {identity,profile:endProfile,rate,stages,dpi};
   }
@@ -183,7 +184,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
-    if(this.owned)throw new Error('Incott session is already connected.');
+    if(this.owned)throw this.fail('internal','Incott session is already connected.');
     await this.open();
     return this.publish(await this.stable());
   });}
@@ -217,9 +218,12 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({setting:'pollingRate'},{kind:'rate',value},consent);}
   setActiveDpiStage(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({setting:'activeDpiStage',item:value},{kind:'active',value},consent);}
 }
-class FeatureReadFailure extends Error {}
+/** An optional feature that could not be read. optional() records its message as an issue and the read goes on. */
+class FeatureReadFailure extends DeviceError {
+  constructor(message:string){super('unavailable',message);}
+}
 export function createIncottSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{
   const match=matchIncottAdapter(device),feature=requireTransport(device,['feature']);
-  if(!match||!feature)throw new Error('Unsupported Incott configuration interface.');
+  if(!match||!feature)throw new DeviceError('unsupported','Unsupported Incott configuration interface.');
   return new Session(feature,match,options);
 }
