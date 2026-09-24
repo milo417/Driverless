@@ -190,7 +190,7 @@ class HidppSession extends HidSession implements MouseSession {
     const normal = data[1] === request.feature && data[2] === request.address;
     const protocolError = (data[1] === 0xff || data[1] === 0x8f) && data[2] === request.feature && data[3] === request.address;
     if (!normal && !protocolError) return undefined;
-    if (data.length !== (input.reportId === 0x11 ? 19 : 6)) throw new Error('HID 回复长度不符合已确认的报告描述。');
+    if (data.length !== (input.reportId === 0x11 ? 19 : 6)) throw this.fail('protocol','HID 回复长度不符合已确认的报告描述。');
     if (protocolError) {
       const error = new HidppProbeFailure('device-rejected', `设备拒绝 HID++ 请求 (0x${data[4].toString(16).padStart(2, '0')})。`);
       if (!request.recoverable) throw error;
@@ -201,7 +201,7 @@ class HidppSession extends HidSession implements MouseSession {
 
   private async command(feature:number, command:number, parameters:readonly number[] = [], options:{target?:number;recoverable?:boolean;optionalReply?:boolean}={}):Promise<Uint8Array> {
     this.check();
-    if (!this.device.opened) throw new Error('设备未打开。');
+    if (!this.device.opened) throw this.fail('not-connected','设备未打开。');
     this.softwareId = this.softwareId % 15 + 1;
     if (this.softwareId === 1 || this.softwareId === 8) this.softwareId++;
     const packet = encodeHidpp(feature, command, this.softwareId, parameters);
@@ -236,8 +236,8 @@ class HidppSession extends HidSession implements MouseSession {
       let protocol:Uint8Array;
       try{protocol=await this.command(0,0x10,[0,0,mark],{target,recoverable:this.routed});}
       catch(error){this.check();if(this.routed&&error instanceof HidppProbeFailure)continue;throw error;}
-      if(protocol[2]!==mark)throw new Error('HID++ 协议握手回应不匹配。');
-      if(protocol[0]<2||protocol[0]>4){if(this.routed)continue;throw new Error('此固件未报告可支持的 HID++ 2.x 至 4.x 协议。');}
+      if(protocol[2]!==mark)throw this.fail('protocol','HID++ 协议握手回应不匹配。');
+      if(protocol[0]<2||protocol[0]>4){if(this.routed)continue;throw this.fail('unsupported','此固件未报告可支持的 HID++ 2.x 至 4.x 协议。');}
       const extended=await this.featureAt(0x2202,target),dpi=await this.featureAt(0x2201,target),rate=await this.featureAt(0x8060,target);
       // G HUB checks the 2202 capability contract without a version whitelist.
       this.extendedDpiFeature=extended[0]&&extended[0]<0xfe?extended[0]:0;
@@ -246,8 +246,8 @@ class HidppSession extends HidSession implements MouseSession {
       // A merged receiver's keyboard/admin endpoint is not the selected mouse.
       if(!this.dpiFeature&&!this.extendedDpiFeature){
         if(this.routed)continue;
-        if(this.match.discovery)throw new Error('此 HID++ 端点未提供已实现版本的 DPI 功能，不能据回报率功能认定为鼠标。');
-        if(!this.rateFeature)throw new Error('此固件未提供已实现版本的 DPI 或回报率功能。');
+        if(this.match.discovery)throw this.fail('unsupported','此 HID++ 端点未提供已实现版本的 DPI 功能，不能据回报率功能认定为鼠标。');
+        if(!this.rateFeature)throw this.fail('unsupported','此固件未提供已实现版本的 DPI 或回报率功能。');
       }
       this.target=target;
       if(this.routed){
@@ -257,16 +257,16 @@ class HidppSession extends HidSession implements MouseSession {
         this.identityFeature=index(identity);this.nameFeature=index(name);this.profileFeature=index(profile);
       }
       const indexes=[this.dpiFeature,this.extendedDpiFeature,this.rateFeature,this.extendedRateFeature,this.identityFeature,this.nameFeature,this.profileFeature].filter(Boolean);
-      if(new Set(indexes).size!==indexes.length)throw new Error('设备返回了冲突的功能索引。');
+      if(new Set(indexes).size!==indexes.length)throw this.fail('protocol','设备返回了冲突的功能索引。');
       return protocol;
     }
-    throw new Error('没有配对槽位返回可用的 DPI 传感器。请唤醒鼠标后重连。');
+    throw this.fail('device-not-ready','没有配对槽位返回可用的 DPI 传感器。请唤醒鼠标后重连。');
   }
 
   private async verifyIdentity():Promise<void> {
     if(!this.routed||!this.identityFeature)return;
     const identity=decodeHidppIdentity(await this.command(this.identityFeature,0));
-    if(this.identity&&identity.key!==this.identity.key)throw new Error('接收器配对设备已改变，请重新连接后检查设置。');
+    if(this.identity&&identity.key!==this.identity.key)throw this.fail('identity-changed','接收器配对设备已改变，请重新连接后检查设置。');
     this.identity=identity;
   }
 
@@ -277,7 +277,7 @@ class HidppSession extends HidSession implements MouseSession {
     const bytes=new Uint8Array(length);
     for(let offset=0;offset<length;){
       const chunk=await this.command(this.nameFeature,0x10,[offset]),count=Math.min(chunk.length,length-offset);
-      if(!count)throw new Error('HID++ device name was incomplete.');bytes.set(chunk.slice(0,count),offset);offset+=count;
+      if(!count)throw this.fail('protocol','HID++ device name was incomplete.');bytes.set(chunk.slice(0,count),offset);offset+=count;
     }
     return new TextDecoder().decode(bytes).replace(/[\u0000-\u001f\u007f]/g,'').trim()||undefined;
   }
@@ -305,12 +305,12 @@ class HidppSession extends HidSession implements MouseSession {
       const limits = decoder.add(await this.command(this.extendedDpiFeature, 0x20, [0, axis, page]), page);
       if (limits) return limits;
     }
-    throw new Error('Unterminated extended DPI ranges.');
+    throw this.fail('protocol','Unterminated extended DPI ranges.');
   }
 
   private async readExtendedDpi():Promise<ExtendedDpiSnapshot> {
     const count = (await this.command(this.extendedDpiFeature, 0))[0];
-    if (!count) throw new Error('设备未报告可读取的 DPI 传感器。');
+    if (!count) throw this.fail('unsupported','设备未报告可读取的 DPI 传感器。');
     const capabilities = decodeExtendedCapabilities(await this.command(this.extendedDpiFeature, 0x10, [0]));
     const x = await this.readExtendedRanges(0);
     const y = capabilities.independentY ? await this.readExtendedRanges(1) : undefined;
@@ -335,7 +335,7 @@ class HidppSession extends HidSession implements MouseSession {
   private async readProfileTarget():Promise<{mode:number;activeProfile?:number} | undefined> {
     if (!this.profileFeature) return undefined;
     const mode=(await this.command(this.profileFeature,0x20))[0];
-    if (mode!==1 && mode!==2) throw new Error('设备返回了未知的板载配置模式。');
+    if (mode!==1 && mode!==2) throw this.fail('protocol','设备返回了未知的板载配置模式。');
     if (mode===2) return {mode};
     const active=await this.command(this.profileFeature,0x40);
     return {mode,activeProfile:(active[0]<<8)|active[1]};
@@ -343,7 +343,7 @@ class HidppSession extends HidSession implements MouseSession {
 
   private async readState(publish = true):Promise<DeviceRuntimeState> {
     this.check();
-    if (!this.state) throw new Error('请先连接设备。');
+    if (!this.state) throw this.fail('not-connected','请先连接设备。');
     try {
       await this.verifyIdentity();
       const next:DeviceRuntimeState = {...this.state};
@@ -370,7 +370,7 @@ class HidppSession extends HidSession implements MouseSession {
         }
       } else if (this.dpiFeature) {
         const count = await this.command(this.dpiFeature, 0);
-        if (count[0] !== 1) throw new Error('当前适配器只允许已确认的单传感器设备。');
+        if (count[0] !== 1) throw this.fail('unsupported','当前适配器只允许已确认的单传感器设备。');
         const limits = decodeDpiLimits(await this.command(this.dpiFeature, 0x10, [0]));
         next.dpi = decodeDpi(await this.command(this.dpiFeature, 0x20, [0]), limits);
       }
@@ -400,7 +400,7 @@ class HidppSession extends HidSession implements MouseSession {
         next.telemetry={...next.telemetry,activeProfile};
       }
       const profileAfter=await this.readProfileTarget();
-      if (profileAfter?.mode!==profile?.mode || profileAfter?.activeProfile!==profile?.activeProfile) throw new Error('设备配置来源或板载配置在读取期间改变，请重新连接后检查设置。');
+      if (profileAfter?.mode!==profile?.mode || profileAfter?.activeProfile!==profile?.activeProfile) throw this.fail('changed-during-read','设备配置来源或板载配置在读取期间改变，请重新连接后检查设置。');
       await this.verifyIdentity();
       return publish ? this.publish(next) : next;
     } catch (error) { this.end(error); throw error; }
@@ -413,7 +413,7 @@ class HidppSession extends HidSession implements MouseSession {
     if(this.target===0xff||!this.profileFeature||this.profileMode===2)return false;
     await this.sending(() => this.command(this.profileFeature,0x10,[2]));
     const mode = await this.verifying(() => this.command(this.profileFeature,0x20));
-    if(mode[0]!==2)throw new Error('鼠标未切换到软件控制，设置未继续写入。');
+    if(mode[0]!==2)throw this.fail('readback-mismatch','鼠标未切换到软件控制，设置未继续写入。');
     this.profileMode=2;return true;
   }
 
@@ -421,19 +421,19 @@ class HidppSession extends HidSession implements MouseSession {
     return this.writeSetting({setting:'dpi'}, consent, () => async () => {
       const baseline = await this.readState();
       if (this.extendedDpiFeature) return this.writeExtendedDpi({x:value}, baseline);
-      if (!baseline.dpi || !this.dpiFeature || !validDpi(value, baseline.dpi)) throw new Error('DPI 超出设备实际报告的范围或步进。');
+      if (!baseline.dpi || !this.dpiFeature || !validDpi(value, baseline.dpi)) throw this.fail('invalid-value','DPI 超出设备实际报告的范围或步进。',{keepSession:true, setting:'dpi'});
       if (baseline.dpi.current === value) return baseline;
       try {
         if(await this.ensureHostControl()){
           const live=await this.readState(false);
-          if(!live.dpi||!validDpi(value,live.dpi))throw new Error('软件模式的 DPI 范围不接受此值。');
+          if(!live.dpi||!validDpi(value,live.dpi))throw this.fail('invalid-value','软件模式的 DPI 范围不接受此值。',{setting:'dpi'});
           if(live.dpi.current===value)return this.publish(live);
         }
         const response = await this.sending(() => this.command(this.dpiFeature, 0x30, [0, value >> 8, value & 0xff]));
         const echoed = (response[1] << 8) | response[2];
-        if (response[0] !== 0 || (echoed !== 0 && echoed !== value)) throw new Error('DPI 写入确认值不匹配。');
+        if (response[0] !== 0 || (echoed !== 0 && echoed !== value)) throw this.fail('write-unconfirmed','DPI 写入确认值不匹配。',{setting:'dpi'});
         const after = await this.verifying(() => this.readState(false));
-        if (after.dpi?.current !== value) throw new Error('DPI 回读与目标值不一致。写入可能已部分生效，请重连检查。');
+        if (after.dpi?.current !== value) throw this.fail('readback-mismatch','DPI 回读与目标值不一致。写入可能已部分生效，请重连检查。',{setting:'dpi', expected:value, observed:after.dpi?.current});
         return this.publish(after);
       } catch (error) { this.end(error); throw error; }
     });
@@ -441,16 +441,16 @@ class HidppSession extends HidSession implements MouseSession {
 
   private async writeExtendedDpi(values:Partial<Pick<ExtendedDpiParameters, 'x' | 'y' | 'lod'>>, baseline:DeviceRuntimeState):Promise<DeviceRuntimeState> {
     const before = this.extendedDpi;
-    if (!before || !extendedDpiWritable(before)) throw new Error('当前原始 DPI 或 LOD 为零，整组写入语义尚未确认，请先在厂商驱动中设置非零值。');
+    if (!before || !extendedDpiWritable(before)) throw this.fail('unsupported','当前原始 DPI 或 LOD 为零，整组写入语义尚未确认，请先在厂商驱动中设置非零值。',{setting:'dpi'});
     const target = {...before.parameters, ...values};
-    if (!validDpi(target.x, before.x) || (before.capabilities.independentY && (!before.y || !validDpi(target.y, before.y))) || (values.y !== undefined && !before.capabilities.independentY)) throw new Error('DPI 超出对应轴实际报告的范围或步进。');
-    if (values.lod !== undefined && (!before.capabilities.lod || values.lod < 1 || !before.lodOptions.includes(values.lod))) throw new Error('LOD 不在设备实际报告的选项中。');
+    if (!validDpi(target.x, before.x) || (before.capabilities.independentY && (!before.y || !validDpi(target.y, before.y))) || (values.y !== undefined && !before.capabilities.independentY)) throw this.fail('invalid-value','DPI 超出对应轴实际报告的范围或步进。',{setting:'dpi'});
+    if (values.lod !== undefined && (!before.capabilities.lod || values.lod < 1 || !before.lodOptions.includes(values.lod))) throw this.fail('invalid-value','LOD 不在设备实际报告的选项中。',{setting:'liftOffDistance'});
     if (target.x === before.parameters.x && target.y === before.parameters.y && target.lod === before.parameters.lod) return baseline;
     try {
       if(await this.ensureHostControl())return this.writeExtendedDpi(values,await this.readState(false));
       const parameters = encodeExtendedParameters(target, before.capabilities);
       const response = await this.sending(() => this.command(this.extendedDpiFeature, 0x60, parameters));
-      if (response.length < 1 || response[0] !== 0) throw new Error('扩展 DPI 写入确认的传感器不匹配。');
+      if (response.length < 1 || response[0] !== 0) throw this.fail('write-unconfirmed','扩展 DPI 写入确认的传感器不匹配。');
       // A separate Fn5 read is part of this readState; the ACK is not readback.
       const after = await this.verifying(() => this.readState(false));
       const observed = this.extendedDpi!;
@@ -459,7 +459,7 @@ class HidppSession extends HidSession implements MouseSession {
       // Native forces unsupported fields to zero but does not establish whether
       // their GET bytes retain old data or become zero. Only supported current
       // fields have value semantics; defaults and advertised limits stay checked.
-      if (observed.count !== before.count || observed.capabilities.flags !== before.capabilities.flags || observed.capabilities.lodCount !== before.capabilities.lodCount || observed.lodOptions.join(',') !== before.lodOptions.join(',') || !sameLimits(observed.x, before.x) || !sameLimits(observed.y, before.y) || p.x !== target.x || (before.capabilities.independentY && p.y !== target.y) || (before.capabilities.lod && p.lod !== target.lod) || p.defaultX !== before.parameters.defaultX || p.defaultY !== before.parameters.defaultY) throw new Error('扩展 DPI 整组回读与目标值或保留参数不一致。写入可能已部分生效，请重连检查。');
+      if (observed.count !== before.count || observed.capabilities.flags !== before.capabilities.flags || observed.capabilities.lodCount !== before.capabilities.lodCount || observed.lodOptions.join(',') !== before.lodOptions.join(',') || !sameLimits(observed.x, before.x) || !sameLimits(observed.y, before.y) || p.x !== target.x || (before.capabilities.independentY && p.y !== target.y) || (before.capabilities.lod && p.lod !== target.lod) || p.defaultX !== before.parameters.defaultX || p.defaultY !== before.parameters.defaultY) throw this.fail('readback-mismatch','扩展 DPI 整组回读与目标值或保留参数不一致。写入可能已部分生效，请重连检查。');
       return this.publish(after);
     } catch (error) { this.end(error); throw error; }
   }
@@ -469,17 +469,17 @@ class HidppSession extends HidSession implements MouseSession {
       const draft = {...values};
       return async () => {
         if(id==='hidpp-profile-mode'){
-          if(!this.profileFeature||Object.keys(draft).length!==1||!Object.hasOwn(draft,'mode')||![1,2].includes(draft.mode))throw new Error('无效的 Logitech 配置模式。');
+          if(!this.profileFeature||Object.keys(draft).length!==1||!Object.hasOwn(draft,'mode')||![1,2].includes(draft.mode))throw this.fail('invalid-value','无效的 Logitech 配置模式。',{keepSession:true, setting:'settingGroup'});
           const baseline=await this.readState();if(this.profileMode===draft.mode)return baseline;
           try{
             await this.verifyIdentity();
             await this.sending(() => this.command(this.profileFeature,0x10,[draft.mode]));
             const after=await this.verifying(() => this.readState(false));
-            if(this.profileMode!==draft.mode)throw new Error('Logitech 配置模式回读不匹配。');
+            if(this.profileMode!==draft.mode)throw this.fail('readback-mismatch','Logitech 配置模式回读不匹配。',{setting:'settingGroup'});
             return this.publish(after);
           }catch(error){this.end(error);throw error;}
         }
-        if (id !== 'hidpp-2202-dpi' || !this.extendedDpiFeature || Object.keys(draft).length !== 2 || !Object.hasOwn(draft, 'x') || !Object.hasOwn(draft, 'y')) throw new Error('未知或不完整的 DPI 设置组。');
+        if (id !== 'hidpp-2202-dpi' || !this.extendedDpiFeature || Object.keys(draft).length !== 2 || !Object.hasOwn(draft, 'x') || !Object.hasOwn(draft, 'y')) throw this.fail('invalid-value','未知或不完整的 DPI 设置组。',{keepSession:true, setting:'settingGroup'});
         const baseline = await this.readState();
         return this.writeExtendedDpi(draft, baseline);
       };
@@ -488,7 +488,7 @@ class HidppSession extends HidSession implements MouseSession {
 
   setLiftOffDistance(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'liftOffDistance'}, consent, () => async () => {
-      if (!this.extendedDpiFeature) throw new Error('此设备未提供可写的扩展 LOD 功能。');
+      if (!this.extendedDpiFeature) throw this.fail('unavailable','此设备未提供可写的扩展 LOD 功能。',{keepSession:true, setting:'liftOffDistance'});
       const baseline = await this.readState();
       return this.writeExtendedDpi({lod:value}, baseline);
     });
@@ -497,18 +497,18 @@ class HidppSession extends HidSession implements MouseSession {
   setPollingRate(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'pollingRate'}, consent, () => async () => {
       const baseline = await this.readState();
-      if (!baseline.pollingRate || (!this.rateFeature&&!this.extendedRateFeature) || !Number.isInteger(value) || !baseline.pollingRate.options.includes(value)) throw new Error('回报率不在设备实际报告的选项中。');
+      if (!baseline.pollingRate || (!this.rateFeature&&!this.extendedRateFeature) || !Number.isInteger(value) || !baseline.pollingRate.options.includes(value)) throw this.fail('invalid-value','回报率不在设备实际报告的选项中。',{keepSession:true, setting:'pollingRate'});
       if (baseline.pollingRate.current === value) return baseline;
       try {
         if(await this.ensureHostControl()){
           const live=await this.readState(false);
-          if(!live.pollingRate?.options.includes(value))throw new Error('软件模式的回报率选项不接受此值。');
+          if(!live.pollingRate?.options.includes(value))throw this.fail('invalid-value','软件模式的回报率选项不接受此值。',{setting:'pollingRate'});
           if(live.pollingRate.current===value)return this.publish(live);
         }
         if(this.extendedRateFeature)await this.sending(() => this.command(this.extendedRateFeature,0x30,[HIDPP_EXTENDED_RATES.indexOf(value)]));
         else await this.sending(() => this.command(this.rateFeature, 0x20, [1000 / value]));
         const after = await this.verifying(() => this.readState(false));
-        if (after.pollingRate?.current !== value) throw new Error('回报率回读与目标值不一致。写入可能已部分生效，请重连检查。');
+        if (after.pollingRate?.current !== value) throw this.fail('readback-mismatch','回报率回读与目标值不一致。写入可能已部分生效，请重连检查。',{setting:'pollingRate', expected:value, observed:after.pollingRate?.current});
         return this.publish(after);
       } catch (error) { this.end(error); throw error; }
     });
@@ -517,8 +517,8 @@ class HidppSession extends HidSession implements MouseSession {
 
 export function createMouseSession(device:HidDevice, options:MouseSessionOptions = {}):MouseSession {
   const match = matchRuntimeAdapter(device);
-  if (!match) throw new Error('设备未匹配经过范围限制的适配器，仅允许提交描述信息。');
+  if (!match) throw new DeviceError('unsupported','设备未匹配经过范围限制的适配器，仅允许提交描述信息。');
   const transport = requireTransport(device, ['output', 'input']);
-  if (!transport) throw new Error('浏览器未提供完整的 WebHID 传输接口。');
+  if (!transport) throw new DeviceError('unsupported','浏览器未提供完整的 WebHID 传输接口。');
   return new HidppSession(transport, match, options);
 }
