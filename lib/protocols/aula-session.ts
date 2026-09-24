@@ -106,7 +106,9 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     if(JSON.stringify(identity)!==JSON.stringify(after)||firstProfile!==profile)throw this.fail('changed-during-read','AULA identity or profile changed during reading. Refresh settings.',CONFLICT);
     const values:Snapshot['values']={};
     for(const setting of settings){const address=AULA_ADDRESSES[setting];
-      try{if(!known[address]||!known[address+1])throw this.fail('unavailable',`AULA ${setting} page is unavailable.`);values[setting]=decodeAulaSetting(bytes,setting);}
+      // The issue keeps the 'Error: ' prefix it had when this was a thrown plain Error.
+      if(!known[address]||!known[address+1]){this.fieldIssues.set(setting,`Error: AULA ${setting} page is unavailable.`);continue;}
+      try{values[setting]=decodeAulaSetting(bytes,setting);}
       catch(error){this.fieldIssues.set(setting,String(error));}
     }
     if(values['polling-rate']!==undefined&&!aulaPollingOptions(this.match.productId,identity).includes(values['polling-rate'])){
