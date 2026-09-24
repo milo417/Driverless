@@ -13,7 +13,9 @@
 //   - hid-core-gate-registry.test.mjs, which drives every offered setter of
 //     every registered driver through sending();
 //   - FAMILY_FILES: for each family, its test file that reaches the most of
-//     its write paths (for CompX, one per dialect: classic and GW_056);
+//     its write paths (for CompX, one per dialect: classic and GW_056), plus
+//     the files that reach the sending() calls it misses (Darmoshark profile
+//     and lighting, Pwnage power);
 //   - of those, the files verify gives a longer deadline replay only the
 //     tests in SLOW_TESTS: the phase sequences the design pins, and the
 //     fewest tests (by CI time) that reach every write path the file reaches.
@@ -36,13 +38,13 @@ const families = registeredFamilies(readFileSync(join(root, 'lib/protocols/regis
 
 const GATE_TEST = 'tests/hid-core-gate-registry.test.mjs';
 
-/** Each family's test files with the most write paths. */
+/** Each family's test files that, with the gate test, reach every sending() call of its session. */
 const FAMILY_FILES = {
   asus: ['tests/hid-asus.test.mjs'],
   aula: ['tests/hid-aula-session.test.mjs'],
   compx: ['tests/hid-compx.test.mjs', 'tests/hid-gwolves-new.test.mjs'],
   corsair: ['tests/hid-corsair.test.mjs'],
-  darmoshark: ['tests/hid-darmoshark.test.mjs'],
+  darmoshark: ['tests/hid-darmoshark.test.mjs', 'tests/hid-darmoshark-light-batch.test.mjs'],
   eeprom16: ['tests/hid-eeprom16.test.mjs'],
   endgame: ['tests/hid-endgame.test.mjs'],
   'endgame-profile': ['tests/hid-endgame-profile.test.mjs'],
@@ -60,7 +62,7 @@ const FAMILY_FILES = {
   ninjutso: ['tests/hid-ninjutso.test.mjs'],
   'pulsar-cmouse': ['tests/hid-pulsar-cmouse.test.mjs'],
   'pulsar-vmouse': ['tests/hid-pulsar.test.mjs'],
-  pwnage: ['tests/hid-pwnage-family.test.mjs'],
+  pwnage: ['tests/hid-pwnage-family.test.mjs', 'tests/hid-pwnage-power.test.mjs'],
   rapoo: ['tests/hid-rapoo.test.mjs'],
   razer: ['tests/hid-razer.test.mjs'],
   roccat: ['tests/hid-roccat.test.mjs'],
