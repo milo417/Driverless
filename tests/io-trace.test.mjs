@@ -53,6 +53,19 @@ test('devices are compared one by one, so a different interleaving of two device
   assert.match(compareTest(entry(run1), entry(timerOutsideDevices))[0].detail, /^outside any device: /);
 });
 
+test('devices a test creates in another order match when every device stream has an identical match', () => {
+  const device = (d, byte) => [{ ...create, d }, call('open', { d }), timer(10, d), call('sendFeatureReport', { d, id: 0, x: byte })];
+  const run1 = [...device(0, '01'), ...device(1, '02')];
+  const run2 = [...device(0, '02'), ...device(1, '01')];
+  assert.deepEqual(compareTest(entry(run1), entry(run2)), []);
+  const changed = [...device(0, '02'), ...device(1, '03')];
+  assert.deepEqual(compareTest(entry(run1), entry(changed)).map(difference => difference.kind), ['calls', 'calls']);
+  const slower = run2.map(event => event.k === 'timer' && event.d === 1 ? timer(11, 1) : event);
+  assert.notDeepEqual(compareTest(entry(run1), entry(slower)), []);
+  const timerOutsideDevices = [...run2, { k: 'timer', ms: 5, src: 'hid-close.ts' }];
+  assert.match(compareTest(entry(run1), entry(timerOutsideDevices)).map(difference => difference.detail).join('\n'), /outside any device: /);
+});
+
 test('a missing or extra device call is reported at its position', () => {
   const extra = [...BASE, call('close')];
   const [difference] = compareTest(entry(BASE), entry(extra));
