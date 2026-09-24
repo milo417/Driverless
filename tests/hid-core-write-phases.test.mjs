@@ -48,7 +48,11 @@ test('every registered family has a write-frame rule, and each quoted codec line
   }
 });
 
-/** Runs the files under the recorder; returns one report per test file process. */
+/**
+ * Runs the files under the recorder. Returns one report per test file process,
+ * and the run's exit status and output: a write frame outside sending() is
+ * reported first, even when it also made a replayed test fail.
+ */
 function replay(files) {
   const out = mkdtempSync(join(tmpdir(), 'write-phases-'));
   try {
@@ -58,8 +62,8 @@ function replay(files) {
     const env = { ...process.env };
     delete env.NODE_TEST_CONTEXT;
     const run = spawnSync(process.execPath, ['--import', preload, '--test', '--test-reporter=dot', ...files], { cwd: root, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    assert.equal(run.status, 0, `the replayed tests must pass under the recorder:\n${run.stdout.slice(-4000)}\n${run.stderr.slice(-4000)}`);
-    return readdirSync(out).map(name => JSON.parse(readFileSync(join(out, name), 'utf8')));
+    const reports = readdirSync(out).map(name => JSON.parse(readFileSync(join(out, name), 'utf8')));
+    return { reports, status: run.status, output: `${run.stdout.slice(-4000)}\n${run.stderr.slice(-4000)}` };
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
@@ -77,21 +81,27 @@ function familyTotals(reports, family) {
 const describe = violation => `${violation.file}: ${violation.method}(${violation.reportId}) ${violation.bytes} `
   + `${violation.inWindow ? 'inside' : 'outside'} sending(), last phase ${violation.phase}\n    ${violation.stack.join('\n    ')}`;
 
-test('every write frame of every registered family is sent inside sending()', () => {
-  const reports = replay(fastFiles);
+function assertInsideSending(reports) {
   for (const family of families) {
-    const { writes, violations } = familyTotals(reports, family);
-    assert.deepEqual(violations.map(describe), [], `${family}: write frames outside sending()`);
+    assert.deepEqual(familyTotals(reports, family).violations.map(describe), [], `${family}: write frames outside sending()`);
+  }
+}
+
+test('every write frame of every registered family is sent inside sending()', () => {
+  const { reports, status, output } = replay(fastFiles);
+  assertInsideSending(reports);
+  for (const family of families) {
+    const { writes } = familyTotals(reports, family);
     if (NO_WRITES[family]) assert.equal(writes, 0, `${family}: ${NO_WRITES[family]}, yet ${writes} write frames were recorded`);
     else assert.ok(writes > 0, `${family}: the replay sent no write frame, so it proves nothing for this family`);
   }
+  assert.equal(status, 0, `the replayed tests must pass under the recorder:\n${output}`);
 });
 
 const slowSkip = !process.env.WRITE_PHASES_SLOW && `set WRITE_PHASES_SLOW=1 to replay ${slowFiles.join(', ')}`;
 
 test('the slow family tests send every write frame inside sending() too', { skip: slowSkip }, () => {
-  const reports = replay(slowFiles);
-  for (const family of families) {
-    assert.deepEqual(familyTotals(reports, family).violations.map(describe), [], `${family}: write frames outside sending()`);
-  }
+  const { reports, status, output } = replay(slowFiles);
+  assertInsideSending(reports);
+  assert.equal(status, 0, `the replayed tests must pass under the recorder:\n${output}`);
 });
