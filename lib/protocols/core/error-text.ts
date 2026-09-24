@@ -117,6 +117,15 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
     zh: () => '设备正被另一个会话或程序占用。请关闭其他标签页或厂商驱动后重试。',
     en: () => 'The device is in use by another session or program. Close other tabs or the vendor driver, then retry.',
   },
+  // Raised when the browser refuses to open the device on macOS (Razer), where
+  // the fix is the Input Monitoring permission.
+  'access-denied': {
+    zh: () => '浏览器没有获得打开设备的权限。在 macOS 上，请在“系统设置 → 隐私与安全性 → 输入监控”中允许这个浏览器，'
+      + '然后完全退出并重新打开浏览器。关闭其他鼠标配置软件，重新连接鼠标后再试。',
+    en: () => 'The browser was not allowed to open the device. On macOS, allow this browser under System Settings → '
+      + 'Privacy & Security → Input Monitoring, then fully quit and reopen the browser. '
+      + 'Close other mouse configuration apps and reconnect the mouse before trying again.',
+  },
   'identity-changed': {
     zh: () => '设备身份或接口已改变，会话已关闭。请重新连接。',
     en: () => 'The device identity or interface changed, so the session closed. Reconnect.',

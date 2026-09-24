@@ -4,14 +4,30 @@
 //   node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>]
 //
 // For every test recorded on both sides, device by device:
-// - the device events (session created, open, close, every report sent or
-//   received, with its report id and bytes) must be identical and in order;
+// - the device events (session created, with the device's vendorId:productId,
+//   then open, close, every report sent or received, with its report id and
+//   bytes) must be identical and in order;
 // - the ms of the timers scheduled by lib/protocols/ code for that device are
 //   compared as a multiset between its consecutive device events, so moving a
 //   delay from a family file into the shared core is fine, changing its value
 //   or moving it past a device call is not.
 // Devices are compared one by one because a test that drives several devices
-// at once interleaves them differently from run to run.
+// at once interleaves them differently from run to run. Such a test can also
+// create its devices in another order, which numbers them differently; when
+// every device stream of the test still has an identical match, only the
+// numbers changed and that is not a difference.
+//
+// Devices are numbered in the order the test creates their first session, so
+// a test that creates sessions from two loops running at once can give the
+// same streams other numbers from run to run. When a test differs device by
+// device, it still passes if every base device pairs with a head device whose
+// stream is identical (ids, events, bytes, order and timers); the report
+// prints the pairing. A changed byte, call or timer on any device leaves no
+// such pairing, and neither does a stream that moved to a device with other ids.
+//
+// Both sides must come from the same recorder: a base recorded before the
+// create event carried the device's ids cannot be compared with a head that
+// has them (record the base again).
 //
 // It also fails, and no allow entry can excuse it (lost-io, no-coverage), when:
 // - a test recorded device calls on the base and none on the head
@@ -116,7 +132,10 @@ const isCall = event => event.k === 'call';
 
 function describeEvent(event) {
   if (!event) return '(nothing)';
-  if (event.k === 'create') return `create ${event.f} device ${event.d}`;
+  if (event.k === 'create') {
+    const ids = event.hid === undefined ? '' : ` (${event.hid})`;
+    return `create ${event.f} device ${event.d}${ids}`;
+  }
   const report = event.id === undefined ? '' : ` report ${event.id}`;
   const bytes = event.x === undefined ? '' : ` ${event.x}`;
   return `${event.f} device ${event.d} ${event.m}${report}${bytes}`;
@@ -138,6 +157,27 @@ export function splitEvents(events) {
   }
   for (const gap of gaps) gap.sort((a, b) => (a ?? -1) - (b ?? -1));
   return { device, gaps };
+}
+
+/**
+ * Whether the recorder that wrote this trace put the device's ids in its create
+ * events: true or false, or undefined when the trace created no device.
+ */
+function recordsDeviceIds(tests) {
+  for (const entry of tests.values()) {
+    const create = entry.events.find(event => event.k === 'create');
+    if (create) return create.hid !== undefined;
+  }
+  return undefined;
+}
+
+/** Every create event would differ, so the diff refuses to compare such traces at all. */
+function requireSameRecorder(base, head) {
+  const baseIds = recordsDeviceIds(base);
+  const headIds = recordsDeviceIds(head);
+  if (baseIds === undefined || headIds === undefined || baseIds === headIds) return;
+  const older = baseIds ? 'head' : 'base';
+  throw new Error(`the ${older} trace has no device ids in its create events; record it again with this checkout's recorder`);
 }
 
 // ----- comparing one test -----
@@ -206,6 +246,56 @@ export function compareTest(base, head) {
   return differences;
 }
 
+// ----- device numbering -----
+
+/** One device's events, in the form compareDevice() compares, with the device number left out. */
+function streamWithoutNumber(events) {
+  const { device, gaps } = splitEvents(events);
+  const unnumbered = device.map(event => describeEvent({ ...event, d: '#' }));
+  return JSON.stringify({ unnumbered, gaps });
+}
+
+/** Head device numbers by stream, in the order the head numbered them. */
+function headDevicesByStream(after) {
+  const byStream = new Map();
+  for (const [device, events] of after) {
+    if (device === NO_DEVICE) continue;
+    const stream = streamWithoutNumber(events);
+    if (!byStream.has(stream)) byStream.set(stream, []);
+    byStream.get(stream).push(device);
+  }
+  return byStream;
+}
+
+/**
+ * Pairs every base device with a head device whose stream is identical, ids
+ * included, and returns the pairs whose numbers differ: [{base, head}].
+ * Returns undefined when no pairing makes every stream identical, or when the
+ * timers outside any device differ. Devices with identical streams pair in
+ * number order, so they keep their numbers.
+ */
+export function renumberedDevices(base, head) {
+  const before = eventsByDevice(base.events);
+  const after = eventsByDevice(head.events);
+  if (compareDevice('outside any device', before.get(NO_DEVICE) ?? [], after.get(NO_DEVICE) ?? []).length) {
+    return undefined;
+  }
+  const unpaired = headDevicesByStream(after);
+  const moved = [];
+  for (const [device, events] of before) {
+    if (device === NO_DEVICE) continue;
+    const match = unpaired.get(streamWithoutNumber(events))?.shift();
+    if (match === undefined) return undefined;
+    if (match !== device) moved.push({ base: device, head: match });
+  }
+  const headLeftOver = [...unpaired.values()].some(devices => devices.length > 0);
+  return headLeftOver ? undefined : moved;
+}
+
+function describeRenumbering(moved) {
+  return moved.map(pair => `base device ${pair.base} is head device ${pair.head}`).join(', ');
+}
+
 // ----- allow list -----
 
 export function readAllowList(source) {
@@ -261,7 +351,7 @@ function missingInHead(baseEntry, headFiles) {
 function emptyReport() {
   return {
     compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0,
-    baseEvents: 0, headEvents: 0, differences: [], coverage: [],
+    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [],
   };
 }
 
@@ -274,6 +364,7 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
   if (recordedFamily && recordedFamily !== family) {
     throw new Error(`the head was recorded with --family ${recordedFamily}; diff it with --family ${recordedFamily}`);
   }
+  requireSameRecorder(base, head);
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
   const report = emptyReport();
@@ -294,7 +385,10 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
     report.baseEvents += baseEntry.events.length;
     report.headEvents += headEntry.events.length;
     if (baseEntry.events.some(isCall)) report.withCalls++;
-    for (const difference of compareTest(baseEntry, headEntry)) report.differences.push({ file, test, ...difference });
+    const differences = compareTest(baseEntry, headEntry);
+    const moved = differences.length ? renumberedDevices(baseEntry, headEntry) : undefined;
+    if (moved) report.renumbered.push({ file, test, moved });
+    else for (const difference of differences) report.differences.push({ file, test, ...difference });
   }
   for (const [key, headEntry] of head) if (!base.has(key) && selected(headEntry)) report.newInHead++;
 
@@ -327,6 +421,11 @@ function printReport(report, options) {
     console.log(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
   }
   console.log(`events compared: base ${report.baseEvents}, head ${report.headEvents}`);
+  console.log(`renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`);
+  for (const { file, test, moved } of report.renumbered) {
+    console.log(`  ${file} :: ${test}`);
+    console.log(`    ${describeRenumbering(moved)}`);
+  }
   const allowed = report.differences.filter(difference => difference.allowedBy);
   const failing = report.differences.filter(difference => !difference.allowedBy);
   console.log(`differences: ${report.differences.length} (${allowed.length} allowed, ${failing.length} not allowed)`);

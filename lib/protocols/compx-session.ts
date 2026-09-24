@@ -1,9 +1,10 @@
-import { emitWritePhase } from './write-progress';
 import { CLASSIC_MACRO_MAX_BYTES, classicMacroSlots, classicMacroReferencesKnown, classicMacroBinding, validClassicMacroBinding, encodeClassicMacroBinding, encodeClassicMacroOperation, decodeClassicMacroReply, encodeClassicMacroEvents, classicMacroCapabilities, type ClassicMacroDialect, type ClassicMacroOperation, type ClassicMacroSnapshot } from './compx-classic-macros';
 import { COMPX_CLASSIC_BUTTON_ACTIONS, compxClassicKeyboardUsages, compxClassicActionId, compxClassicKeyboard, compxClassicParameters, validCompxClassicKeyboard, validCompxClassicParameters, compxClassicParameterRow } from './compx-classic-buttons';
 import type { DeviceDpiTable, DeviceSettingGroup, DeviceKeyboardBinding, DeviceMacroEvent, DeviceMacroBinding, DeviceMacroStore } from './settings-types';
 import { GWOLVES_MACRO_MAX_BYTES, GWOLVES_MACRO_MAX_EVENTS, GWOLVES_MACRO_BUTTON_IDS, GWOLVES_MACRO_MODIFIERS, encodeGwolvesMacroEvents, decodeGwolvesMacroEvents, validGwolvesMacroBinding, gwolvesMacroBinding, gwolvesMacroBindingRow, encodeGwolvesMacroOperation, decodeGwolvesMacroReply, type GwolvesMacroOperation, type GwolvesStoredBinding } from './compx-codec';
-import { createHidCloser } from './hid-close';
+import { HidSession } from './core/session';
+import { requireTransport, type HidTransport } from './core/transport';
+import type { WriteTarget } from './core/write-gate';
 import { COMPX_DEVICES } from './adapter-metadata';
 import { COMPX_CONFIG_CANDIDATES, type CompxConfigCandidate } from './compx-candidates';
 import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
@@ -76,15 +77,7 @@ export interface CompxReadSession extends EventTarget {
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<CompxDeviceState>;
   cancel():void; disconnect():Promise<void>;
 }
-interface FeatureDevice extends HidDevice, EventTarget {
-  opened:boolean; open():Promise<void>; close():Promise<void>;
-  sendFeatureReport(id:number, data:BufferSource):Promise<void>;
-  receiveFeatureReport(id:number):Promise<DataView>;
-}
-
 const SOURCE = 'https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/';
-
-const OWNERS = new WeakMap<object, symbol>();
 
 function bytes(report:HidReport):number {
   if (!Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
@@ -135,96 +128,51 @@ function sameConfiguration(a:CompxDeviceState, b:CompxDeviceState):boolean {
   return JSON.stringify(settings(a)) === JSON.stringify(settings(b));
 }
 
-class Session extends EventTarget implements CompxReadSession {
-  private closer?:()=>Promise<void>;
-  private readonly device:FeatureDevice;
-  private readonly match:CompxAdapterMatch;
-  private readonly options:CompxSessionOptions;
-  private readonly timeout:number;
-  private readonly hidApi?:HidApi;
-  private readonly aborter = new AbortController();
-  private readonly token = Symbol('compx-session');
-  private tail:Promise<unknown> = Promise.resolve();
-  private state?:CompxDeviceState;
+type Change = 'dpi' | 'rate' | 'stage' | 'liftOffDistance' | 'debounce' | 'motionSync' | 'angleSnapping' | 'angleTuning' | 'sleepTimeout';
+
+/** The setting, and the stage it names, that a scalar change writes. */
+function changeTarget(kind:Change, value:number, stage?:number):WriteTarget {
+  if (kind === 'dpi') return stage === undefined ? {setting:'dpi'} : {setting:'dpiStage', item:stage};
+  if (kind === 'rate') return {setting:'pollingRate'};
+  if (kind === 'stage') return {setting:'activeDpiStage', item:value};
+  return {setting:kind};
+}
+
+class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   private firmwareSignature?:string;
-  private opening?:Promise<void>;
-  private owned = false;
-  private failure?:Error;
 
-
-
-  constructor(device:FeatureDevice, match:CompxAdapterMatch, options:CompxSessionOptions) {
-    super(); this.device = device; this.match = match; this.options = {...options}; this.timeout = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) throw new Error('Invalid CompX timeout.');
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {hid?:HidApi}).hid);
-    this.hidApi?.addEventListener('disconnect', this.unplugged);
+  constructor(device:HidTransport, private readonly match:CompxAdapterMatch, options:CompxSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid CompX timeout.');
+    super(device, {...options}, {label:'CompX', timeoutMs, text:{
+      consentRead:'Explicit confirmation is required for experimental CompX reads.',
+      consentWrite:'Confirm this experimental CompX write.',
+      identityChanged:'CompX device identity changed.',
+    }});
   }
 
-  private unplugged = (event:Event):void => {
-    if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('CompX device disconnected.'));
-  };
-
-  private check():void {
-    if (this.failure) throw this.failure;
-    if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for experimental CompX reads.');
+  protected identityHolds():boolean {
     const now = matchCompxAdapter(this.device);
-    if (!now || now.vendorId !== this.match.vendorId || now.productId !== this.match.productId || now.target !== this.match.target || now.adapterId !== this.match.adapterId || now.dialect !== this.match.dialect) throw new Error('CompX device identity changed.');
-  }
-
-  private end(error:Error):void {
-    if (this.failure) return;
-    this.failure = error; this.state = undefined; this.aborter.abort();
-    this.hidApi?.removeEventListener('disconnect', this.unplugged);
-    this.dispatchEvent(new CustomEvent('disconnect', {detail:error}));
-    void this.close().catch(() => undefined);
-  }
-
-  private close():Promise<void> {
-    this.closer ??= createHidCloser({
-      device:this.device, ownsDevice:() => this.owned && OWNERS.get(this.device) === this.token,
-      opening:() => this.opening,
-      release:() => { if (OWNERS.get(this.device) === this.token) OWNERS.delete(this.device); this.owned = false; },
-      timeoutMs:this.timeout, label:'CompX',
-    });
-    return this.closer();
-  }
-
-  private async bounded<T>(operation:()=>Promise<T>):Promise<T> {
-    this.check();
-    let timer:ReturnType<typeof setTimeout> | undefined;
-    let abort:()=>void = () => undefined;
-    try {
-      return await Promise.race([Promise.resolve().then(() => { this.check(); return operation(); }), new Promise<never>((_, reject) => {
-        abort = () => reject(this.failure ?? new Error('CompX session cancelled.'));
-        this.aborter.signal.addEventListener('abort', abort, {once:true});
-        timer = setTimeout(() => { const error = new Error('CompX communication timed out. Reconnect before trying again.'); this.end(error); reject(error); }, this.timeout);
-      })]);
-    } finally { clearTimeout(timer); this.aborter.signal.removeEventListener('abort', abort); }
+    return !!now && now.vendorId === this.match.vendorId && now.productId === this.match.productId && now.target === this.match.target && now.adapterId === this.match.adapterId && now.dialect === this.match.dialect;
   }
 
   // Vendor settle delays are separate from bounded HID I/O; cancellation
   // interrupts them immediately, even when timeoutMs is shorter than a delay.
+  // The classic macro tests stub pause() on the session to skip the waits.
   private pause(ms:number):Promise<void> {
-    this.check();
-    return new Promise((resolve, reject) => {
-      const abort = () => { clearTimeout(timer); reject(this.failure ?? new Error('CompX session cancelled.')); };
-      const timer = setTimeout(() => { this.aborter.signal.removeEventListener('abort', abort); resolve(); }, ms);
-      this.aborter.signal.addEventListener('abort', abort, {once:true});
-    });
+    return this.sleep(ms);
   }
 
   private async query(operation:CompxQuery['operation'], profile?:number, button?:number):Promise<Uint8Array> {
     const query:CompxQuery = {target:operation === 'mouse-identity' ? 1 : this.match.target, dialect:this.match.dialect, operation, ...(profile === undefined ? {} : {profile}),...(button===undefined?{}:{button}),...(operation==='light-brightness'?{lightingSelector:this.match.connection==='wired'?1 as const:0 as const}:{})};
-    await this.bounded(() => this.device.sendFeatureReport(0, encodeCompxRead(query)));
+    await this.io(() => this.device.sendFeatureReport!(0, encodeCompxRead(query)));
     const common = ['koone-r11','gwolves'].includes(this.match.dialect) ? 20 : this.match.dialect === 'wlmouse' ? 30 : 15;
     const settle = operation === 'firmware' && ['wlmouse','gwolves'].includes(this.match.dialect) ? 200 : ['firmware','battery','dpi-stages'].includes(operation) ? 100 : operation==='dpi-colors'?(this.match.dialect==='wlmouse'?100:this.match.dialect==='gwolves'?50:30):common;
     await this.pause(settle);
     for (let attempt = 0; attempt < 8; attempt++) {
-      const response = decodeCompxReply(await this.bounded(() => this.device.receiveFeatureReport(0)), query);
-      this.check();
+      const response = decodeCompxReply(await this.io(() => this.device.receiveFeatureReport!(0)), query);
       if (response.status === 'ready') {
         if (['dpi-stages','dpi-stage'].includes(operation)) await this.pause(common);
-        this.check();
         return response.payload;
       }
       if (attempt < 7) await this.pause(common);
@@ -232,28 +180,16 @@ class Session extends EventTarget implements CompxReadSession {
     throw new Error('CompX device did not return a ready response.');
   }
 
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const pending = this.tail.then(async () => {
-      try { this.check(); return await operation(); }
-      catch (error) { const failure = error instanceof Error ? error : new Error(String(error)); this.end(failure); throw failure; }
-    });
-    this.tail = pending.catch(() => undefined);
-    return pending;
-  }
-
   connect():Promise<CompxDeviceState> {
     return this.enqueue(async () => {
       if (this.state) return this.readState();
-      if (this.device.opened || OWNERS.has(this.device)) throw new Error('CompX device is already open or opening in another session.');
-      OWNERS.set(this.device, this.token);
-      this.owned = true;
-      await this.bounded(() => { this.opening = this.device.open(); return this.opening; });
+      await this.open();
       return this.readState();
     });
   }
 
   private async readState(publish = true):Promise<CompxDeviceState> {
-    if (!this.owned || OWNERS.get(this.device) !== this.token || !this.device.opened) throw new Error('Connect the CompX device first.');
+    this.requireOpen();
     const dialect = this.match.dialect;
     const gwolves=dialect==='gwolves';
     const config = this.match.configuration;
@@ -370,18 +306,17 @@ class Session extends EventTarget implements CompxReadSession {
     if(degraded)state.featureIssues=[...(state.featureIssues??[]),...valueIssues];
     if(macroStore&&writable)this.macroCapabilities(state,macroStore);
     if(classicStore)this.publishClassicMacros(state,classicStore);
-    if(publish)this.state = structuredClone(state);
     this.firmwareSignature = [...firmwareBytes].join(',');
-    if (publish) this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    if (publish) return this.showState(state);
     return structuredClone(state);
   }
 
   private async classicMacroOperation(op:ClassicMacroOperation):Promise<number[]> {
     const dialect=this.match.dialect as ClassicMacroDialect;
-    await this.bounded(()=>this.device.sendFeatureReport(0,encodeClassicMacroOperation(op,dialect)));
+    await this.io(()=>this.device.sendFeatureReport!(0,encodeClassicMacroOperation(op,dialect)));
     await this.pause(30);
     for(let n=0;n<8;n++) {
-      const reply=decodeClassicMacroReply(await this.bounded(()=>this.device.receiveFeatureReport(0)),op,dialect);
+      const reply=decodeClassicMacroReply(await this.io(()=>this.device.receiveFeatureReport!(0)),op,dialect);
       if(!reply.pending)return reply.payload;
       if(n<7)await this.pause(30);
     }
@@ -438,92 +373,93 @@ class Session extends EventTarget implements CompxReadSession {
     if(bindings&&i>=0)bindings[i]={profile:state.telemetry.activeProfile!,id:row.id,type:row.type,data:[...row.data]};
   }
   private classicMacroChange(slot:number,events:DeviceMacroEvent[]|undefined,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    const shownSlot=this.state?.macros?.slots.find(s=>s.id===slot);
-    if(consent?.confirm!==true||this.state?.writeMode!=='experimental-device'||!shownSlot?.editable)return Promise.reject(Error('Read the complete macro contents and profile references before editing.'));
-    if(events===undefined&&!shownSlot.deletable)return Promise.reject(Error('Unbind this macro before deleting it.'));
-    let data:number[]|undefined;
-    try{if(events)data=encodeClassicMacroEvents(events,this.match.dialect as ClassicMacroDialect);}catch(error){return Promise.reject(error);}
-    const shown=structuredClone(this.state),signature=this.firmwareSignature;
-    return this.enqueue(async()=>{
-      emitWritePhase(this,'checking');
-      if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw Error('Classic macro settings changed since this request.');
-      await this.verifyReceiverMouse();const before=await this.readState(false);
-      requireDecodedSnapshot(before);
-      const beforeSlot=before.macros?.slots.find(s=>s.id===slot);
-      if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!beforeSlot?.editable||events===undefined&&!beforeSlot.deletable)throw Error('Classic macro contents or references changed since the displayed read.');
-      const old=before.telemetry.classicMacroStore!.slots.find(s=>s.id===slot)!;
-      if(data?JSON.stringify(data)===JSON.stringify(old.data):old.size===0) {this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;}
-      const expected=structuredClone(before);
-      await this.verifyReceiverMouse();
-      if(data) {
-        emitWritePhase(this,'sending');
-        await this.classicMacroOperation({operation:'allocate',slot,size:data.length});
-        emitWritePhase(this,'verifying');
-        const size=(await this.classicMacroOperation({operation:'size',slot})).slice(2).reduce((a,b)=>a*256+b,0);
-        if(size!==data.length)throw Error('Classic macro allocation readback mismatch. The allocation may have applied.');
-        for(let offset=0;offset<data.length;offset+=51) {
-          await this.verifyReceiverMouse();const chunk=data.slice(offset,offset+51);
-          emitWritePhase(this,'sending');
-          await this.classicMacroOperation({operation:'write',slot,offset,data:chunk});
-          emitWritePhase(this,'verifying');
-          const read:number[]=[];
-          for(let i=0;i<chunk.length;i+=50)read.push(...(await this.classicMacroOperation({operation:'read',slot,offset:offset+i,count:Math.min(50,chunk.length-i)})).slice(7));
-          if(JSON.stringify(read)!==JSON.stringify(chunk))throw Error('Classic macro chunk readback mismatch. The upload may be partial.');
+    const unavailable='Read the complete macro contents and profile references before editing.';
+    return this.writeSetting({setting:'macro',item:slot},consent,()=>{
+      const shownSlot=this.state?.macros?.slots.find(s=>s.id===slot);
+      if(this.state?.writeMode!=='experimental-device'||!shownSlot?.editable)throw Error(unavailable);
+      if(events===undefined&&!shownSlot.deletable)throw Error('Unbind this macro before deleting it.');
+      const data=events?encodeClassicMacroEvents(events,this.match.dialect as ClassicMacroDialect):undefined;
+      const shown=structuredClone(this.state),signature=this.firmwareSignature;
+      return async()=>{
+        if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw Error('Classic macro settings changed since this request.');
+        await this.verifyReceiverMouse();const before=await this.readState(false);
+        requireDecodedSnapshot(before);
+        const beforeSlot=before.macros?.slots.find(s=>s.id===slot);
+        if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!beforeSlot?.editable||events===undefined&&!beforeSlot.deletable)throw Error('Classic macro contents or references changed since the displayed read.');
+        const old=before.telemetry.classicMacroStore!.slots.find(s=>s.id===slot)!;
+        if(data?JSON.stringify(data)===JSON.stringify(old.data):old.size===0) return this.showState(before);
+        const expected=structuredClone(before);
+        await this.verifyReceiverMouse();
+        if(data) {
+          await this.sending(()=>this.classicMacroOperation({operation:'allocate',slot,size:data.length}));
+          const size=(await this.verifying(()=>this.classicMacroOperation({operation:'size',slot}))).slice(2).reduce((a,b)=>a*256+b,0);
+          if(size!==data.length)throw Error('Classic macro allocation readback mismatch. The allocation may have applied.');
+          for(let offset=0;offset<data.length;offset+=51) {
+            await this.verifyReceiverMouse();const chunk=data.slice(offset,offset+51);
+            await this.sending(()=>this.classicMacroOperation({operation:'write',slot,offset,data:chunk}));
+            const read:number[]=[];
+            await this.verifying(async()=>{
+              for(let i=0;i<chunk.length;i+=50)read.push(...(await this.classicMacroOperation({operation:'read',slot,offset:offset+i,count:Math.min(50,chunk.length-i)})).slice(7));
+            });
+            if(JSON.stringify(read)!==JSON.stringify(chunk))throw Error('Classic macro chunk readback mismatch. The upload may be partial.');
+          }
+        } else {
+          await this.sending(()=>this.classicMacroOperation({operation:'delete',slot}));
         }
-      } else {
-        emitWritePhase(this,'sending');
-        await this.classicMacroOperation({operation:'delete',slot});
-      }
-      const slots=expected.telemetry.classicMacroStore!.slots;
-      slots[slots.findIndex(s=>s.id===slot)]={id:slot,size:data?.length??0,data:data??[]};
-      emitWritePhase(this,'verifying');
-      const after=await this.readState(false);await this.verifyReceiverMouse();
-      requireDecodedSnapshot(after);
-      if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro full readback mismatch. Reconnect and inspect the device.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
-    });
+        const slots=expected.telemetry.classicMacroStore!.slots;
+        slots[slots.findIndex(s=>s.id===slot)]={id:slot,size:data?.length??0,data:data??[]};
+        const after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
+        requireDecodedSnapshot(after);
+        if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro full readback mismatch. Reconnect and inspect the device.');
+        return this.showState(after);
+      };
+    },{consentText:unavailable});
   }
   private classicMacroBind(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
     const dialect=this.match.dialect as ClassicMacroDialect;
     const available=(state:CompxDeviceState,target:DeviceMacroBinding=binding)=>state.writeMode==='experimental-device'&&state.buttonActions?.buttons.find(b=>b.id===button)?.options.includes('macro.binding')&&state.macros?.slots.some(s=>s.id===target.slot&&s.byteLength>0&&s.events?.length);
-    if(consent?.confirm!==true||!validClassicMacroBinding(binding,dialect)||!this.state||!available(this.state))return Promise.reject(Error('Classic macro binding is unavailable. Keep a left-click binding.'));
-    const captured={...binding},shown=structuredClone(this.state),signature=this.firmwareSignature;
-    return this.enqueue(async()=>{
-      emitWritePhase(this,'checking');
-      if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw Error('Classic macro settings changed since this request.');
-      await this.verifyReceiverMouse();const before=await this.readState(false);
-      requireDecodedSnapshot(before);
-      if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!available(before,captured))throw Error('Classic macro settings changed since the displayed read.');
-      const q=encodeClassicMacroBinding(before.telemetry.activeProfile!,button,captured,dialect),expected=structuredClone(before);
-      const row={id:button,type:q[9],data:[...q.slice(11,11+q[10])]};
-      const rows=expected.telemetry.compxSettings!.buttonAssignments!;rows[rows.findIndex(r=>r.id===button)]=row;this.replaceClassicBinding(expected,row);
-      if(!sameConfiguration(before,expected)) {
-        if(!rows.some(row=>compxClassicActionId(row,dialect)==='mouse.left'))throw Error('Keep at least one classic left-click binding.');
-        await this.verifyReceiverMouse();emitWritePhase(this,'sending');await this.bounded(()=>this.device.sendFeatureReport(0,q));await this.pause(30);
-        let acknowledged=false;
-        for(let n=0;n<8;n++) {
-          const view=await this.bounded(()=>this.device.receiveFeatureReport(0));
-          if(view.byteLength!==64)throw Error('Invalid classic macro binding ACK length.');
-          if(view.getUint8(0)===0xa1){acknowledged=true;break;}
-          if(view.getUint8(0)!==0xa0)throw Error('Classic macro binding was not acknowledged.');
-          if(n<7)await this.pause(30);
+    const unavailable='Classic macro binding is unavailable. Keep a left-click binding.';
+    return this.writeSetting({setting:'macroBinding',item:button},consent,()=>{
+      if(!validClassicMacroBinding(binding,dialect)||!this.state||!available(this.state))throw Error(unavailable);
+      const captured={...binding},shown=structuredClone(this.state),signature=this.firmwareSignature;
+      return async()=>{
+        if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw Error('Classic macro settings changed since this request.');
+        await this.verifyReceiverMouse();const before=await this.readState(false);
+        requireDecodedSnapshot(before);
+        if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!available(before,captured))throw Error('Classic macro settings changed since the displayed read.');
+        const q=encodeClassicMacroBinding(before.telemetry.activeProfile!,button,captured,dialect),expected=structuredClone(before);
+        const row={id:button,type:q[9],data:[...q.slice(11,11+q[10])]};
+        const rows=expected.telemetry.compxSettings!.buttonAssignments!;rows[rows.findIndex(r=>r.id===button)]=row;this.replaceClassicBinding(expected,row);
+        if(!sameConfiguration(before,expected)) {
+          if(!rows.some(row=>compxClassicActionId(row,dialect)==='mouse.left'))throw Error('Keep at least one classic left-click binding.');
+          await this.verifyReceiverMouse();
+          await this.sending(async()=>{
+            await this.io(()=>this.device.sendFeatureReport!(0,q));await this.pause(30);
+            let acknowledged=false;
+            for(let n=0;n<8;n++) {
+              const view=await this.io(()=>this.device.receiveFeatureReport!(0));
+              if(view.byteLength!==64)throw Error('Invalid classic macro binding ACK length.');
+              if(view.getUint8(0)===0xa1){acknowledged=true;break;}
+              if(view.getUint8(0)!==0xa0)throw Error('Classic macro binding was not acknowledged.');
+              if(n<7)await this.pause(30);
+            }
+            if(!acknowledged)throw Error('Classic macro binding did not complete.');
+          });
         }
-        if(!acknowledged)throw Error('Classic macro binding did not complete.');
-      }
-      emitWritePhase(this,'verifying');
-      const after=await this.readState(false);await this.verifyReceiverMouse();
-      requireDecodedSnapshot(after);
-      if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro binding readback mismatch. The binding may have applied.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
-    });
+        const after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
+        requireDecodedSnapshot(after);
+        if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro binding readback mismatch. The binding may have applied.');
+        return this.showState(after);
+      };
+    },{consentText:unavailable});
   }
 
   private async macroOperation(operation:GwolvesMacroOperation):Promise<number[]> {
-    await this.bounded(()=>this.device.sendFeatureReport(0,encodeGwolvesMacroOperation(operation)));
+    await this.io(()=>this.device.sendFeatureReport!(0,encodeGwolvesMacroOperation(operation)));
     await this.pause(operation.operation==='chunk-read'?50:20);
     for(let attempt=0;attempt<8;attempt++) {
-      const response=decodeGwolvesMacroReply(await this.bounded(()=>this.device.receiveFeatureReport(0)),operation);
-      this.check();if(!response.pending)return response.payload;
+      const response=decodeGwolvesMacroReply(await this.io(()=>this.device.receiveFeatureReport!(0)),operation);
+      if(!response.pending)return response.payload;
       if(attempt<7)await this.pause(20);
     }
     throw new Error('G-Wolves macro command did not complete. Reconnect and inspect the device.');
@@ -592,10 +528,8 @@ class Session extends EventTarget implements CompxReadSession {
   }
   private async writeMacroBinding(row:GwolvesStoredBinding):Promise<void> {
     await this.verifyReceiverMouse();
-    emitWritePhase(this,'sending');
-    await this.macroOperation({operation:'binding-write',binding:row});
-    emitWritePhase(this,'verifying');
-    const read=await this.readMacroBinding(row.id,row.mode);
+    await this.sending(()=>this.macroOperation({operation:'binding-write',binding:row}));
+    const read=await this.verifying(()=>this.readMacroBinding(row.id,row.mode));
     await this.verifyReceiverMouse();
     if(JSON.stringify(read)!==JSON.stringify(row))throw new Error('G-Wolves macro binding readback mismatch. The write may have applied.');
   }
@@ -607,19 +541,17 @@ class Session extends EventTarget implements CompxReadSession {
       rows[rows.findIndex(binding=>binding.id===row.id)]={id:row.id,type:row.type,data:[...row.data]};
     }
   }
-  private macroChange(slot:number,data:number[]|undefined):Promise<CompxDeviceState> {
+  /** Captures the displayed state and returns the queued G-Wolves macro write. */
+  private macroWriteBody(slot:number,data:number[]|undefined):()=>Promise<CompxDeviceState> {
     const shown=structuredClone(this.state!),signature=this.firmwareSignature;
-    return this.enqueue(async()=>{
-      emitWritePhase(this,'checking');
+    return async()=>{
       if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw new Error('G-Wolves macro settings changed since this edit was requested.');
       await this.verifyReceiverMouse();
       const before=await this.readState(false);
       requireDecodedSnapshot(before);
       if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(row=>row.id===slot)?.editable)throw new Error('G-Wolves macro store changed since the displayed read.');
       const store=before.telemetry.gwolvesMacroStore!,old=store.slots.find(row=>row.id===slot);
-      if((!data&&!old)||(data&&JSON.stringify(data)===JSON.stringify(old?.data))) {
-        this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;
-      }
+      if((!data&&!old)||(data&&JSON.stringify(data)===JSON.stringify(old?.data)))return this.showState(before);
       const expected=structuredClone(before),references=store.bindings.filter(row=>gwolvesMacroBinding(row)?.slot===slot);
       // Detach every source-proven reference before the slot can disappear or
       // contain partial data. Any failure stops here and requires a fresh read.
@@ -630,72 +562,66 @@ class Session extends EventTarget implements CompxReadSession {
       const expectedStore=expected.telemetry.gwolvesMacroStore!;
       await this.verifyReceiverMouse();
       if(data) {
-        emitWritePhase(this,'sending');
-        await this.macroOperation({operation:'allocate',slot,size:data.length});
-        emitWritePhase(this,'verifying');
-        const size=await this.macroOperation({operation:'size',slot});
+        await this.sending(()=>this.macroOperation({operation:'allocate',slot,size:data.length}));
+        const size=await this.verifying(()=>this.macroOperation({operation:'size',slot}));
         if(size.slice(2).reduce((a,b)=>a*256+b,0)!==data.length)throw new Error('G-Wolves macro allocation readback mismatch.');
         for(let offset=0;offset<data.length;offset+=51) {
           await this.verifyReceiverMouse();
-          emitWritePhase(this,'sending');
-          await this.macroOperation({operation:'chunk-write',slot,offset,data:data.slice(offset,offset+51)});
+          await this.sending(()=>this.macroOperation({operation:'chunk-write',slot,offset,data:data.slice(offset,offset+51)}));
         }
         expectedStore.slots=expectedStore.slots.filter(row=>row.id!==slot).concat({id:slot,size:data.length,data:[...data]}).sort((a,b)=>a.id-b.id);
         if(!old)expectedStore.freeBytes-=4096;
       } else {
-        emitWritePhase(this,'sending');
-        await this.macroOperation({operation:'delete',slot});
+        await this.sending(()=>this.macroOperation({operation:'delete',slot}));
         expectedStore.slots=expectedStore.slots.filter(row=>row.id!==slot);expectedStore.freeBytes+=4096;
       }
-      emitWritePhase(this,'verifying');
-      let after=await this.readState(false);await this.verifyReceiverMouse();
+      let after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
       requireDecodedSnapshot(after);
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro readback mismatch. The operation may have partially applied; reconnect and inspect the device.');
       if(data&&references.length) {
         for(const reference of references){await this.writeMacroBinding(reference);this.replaceExpectedBinding(expected,reference);}
-        emitWritePhase(this,'verifying');
-        after=await this.readState(false);await this.verifyReceiverMouse();
+        after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
         requireDecodedSnapshot(after);
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro reference restoration readback mismatch. Reconnect and inspect the device.');
       }
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
-    });
+      return this.showState(after);
+    };
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}):Promise<CompxDeviceState> {
     if(this.match.dialect==='lamzu'||this.match.dialect==='wlmouse') {
       if(!Array.isArray(events))return Promise.reject(Error('Macro events must be an array.'));
       return this.classicMacroChange(slot,events,consent);
     }
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental G-Wolves macro write.'));
-    if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'G-Wolves macro editing is not available.'));
-    let captured:number[];try{captured=encodeGwolvesMacroEvents(events);}catch(error){return Promise.reject(error);}
-    return this.macroChange(slot,captured);
+    return this.writeSetting({setting:'macro',item:slot},consent,()=>{
+      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw new Error(this.readOnlyOr('G-Wolves macro editing is not available.'));
+      return this.macroWriteBody(slot,encodeGwolvesMacroEvents(events));
+    },{consentText:'Confirm this experimental G-Wolves macro write.'});
   }
   deleteMacro(slot:number,consent?:{confirm:true}):Promise<CompxDeviceState> {
     if(this.match.dialect==='lamzu'||this.match.dialect==='wlmouse')return this.classicMacroChange(slot,undefined,consent);
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental G-Wolves macro deletion.'));
-    if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'G-Wolves macro deletion is not available.'));
-    return this.macroChange(slot,undefined);
+    return this.writeSetting({setting:'macro',item:slot},consent,()=>{
+      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw new Error(this.readOnlyOr('G-Wolves macro deletion is not available.'));
+      return this.macroWriteBody(slot,undefined);
+    },{consentText:'Confirm this experimental G-Wolves macro deletion.'});
   }
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
     if(this.match.dialect==='lamzu'||this.match.dialect==='wlmouse')return this.classicMacroBind(button,binding,consent);
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental G-Wolves macro binding.'));
-    if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!validGwolvesMacroBinding(binding)||!this.state.macros?.slots.find(slot=>slot.id===binding.slot&&slot.byteLength>0)?.editable||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'G-Wolves macro binding is unavailable. Keep at least one left-click binding.'));
-    const captured={slot:binding.slot,mode:binding.mode,repeat:binding.repeat},shown=structuredClone(this.state),signature=this.firmwareSignature;
-    return this.enqueue(async()=>{
-      emitWritePhase(this,'checking');
-      if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw new Error('G-Wolves macro settings changed since this edit was requested.');
-      await this.verifyReceiverMouse();const before=await this.readState(false);
-      requireDecodedSnapshot(before);
-      if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(slot=>slot.id===captured.slot&&slot.byteLength>0)?.editable||!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw new Error('G-Wolves macro settings changed since the displayed read.');
-      const expected=structuredClone(before),row=gwolvesMacroBindingRow(button,0,captured);this.replaceExpectedBinding(expected,row);
-      if(!sameConfiguration(expected,before))await this.writeMacroBinding(row);
-      emitWritePhase(this,'verifying');
-      const after=await this.readState(false);await this.verifyReceiverMouse();
-      requireDecodedSnapshot(after);
-      if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro binding readback mismatch. The write may have applied.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
-    });
+    return this.writeSetting({setting:'macroBinding',item:button},consent,()=>{
+      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!validGwolvesMacroBinding(binding)||!this.state.macros?.slots.find(slot=>slot.id===binding.slot&&slot.byteLength>0)?.editable||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw new Error(this.readOnlyOr('G-Wolves macro binding is unavailable. Keep at least one left-click binding.'));
+      const captured={slot:binding.slot,mode:binding.mode,repeat:binding.repeat},shown=structuredClone(this.state),signature=this.firmwareSignature;
+      return async()=>{
+        if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw new Error('G-Wolves macro settings changed since this edit was requested.');
+        await this.verifyReceiverMouse();const before=await this.readState(false);
+        requireDecodedSnapshot(before);
+        if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(slot=>slot.id===captured.slot&&slot.byteLength>0)?.editable||!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw new Error('G-Wolves macro settings changed since the displayed read.');
+        const expected=structuredClone(before),row=gwolvesMacroBindingRow(button,0,captured);this.replaceExpectedBinding(expected,row);
+        if(!sameConfiguration(expected,before))await this.writeMacroBinding(row);
+        const after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
+        requireDecodedSnapshot(after);
+        if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro binding readback mismatch. The write may have applied.');
+        return this.showState(after);
+      };
+    },{consentText:'Confirm this experimental G-Wolves macro binding.'});
   }
   private async readAdvanced(profile:number, config:CompxConfigCandidate, firmware:string):Promise<CompxAdvancedSettings> {
     const read = async (operation:CompxAdvancedRead) => decodeCompxSetting(await this.query(operation,operation === 'sensor-model' ? undefined : profile),profile,operation,config.dialect);
@@ -805,264 +731,281 @@ class Session extends EventTarget implements CompxReadSession {
     if (identity.vendorId !== expected.vendorId || identity.productId !== expected.productId) throw new Error('CompX receiver mouse identity does not match the source-declared model. Reconnect the intended mouse.');
   }
 
-  private async write(write:CompxWrite):Promise<void> {
+  private write(write:CompxWrite):Promise<void> {
     const frame = encodeCompxWrite(write);
-    emitWritePhase(this,'sending');
-    await this.bounded(() => this.device.sendFeatureReport(0,frame));
-    const common = this.match.dialect === 'gwolves'?20:this.match.dialect === 'wlmouse' ? 30 : 15;
-    await this.pause(common);
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const response = decodeCompxWriteReply(await this.bounded(() => this.device.receiveFeatureReport(0)),write);
-      this.check();
-      if (response.status === 'ready') { await this.pause(common); return; }
-      if (attempt < 7) await this.pause(common);
-    }
-    throw new Error('CompX write did not return a ready response. Reconnect and read the actual settings.');
+    return this.sending(async () => {
+      await this.io(() => this.device.sendFeatureReport!(0,frame));
+      const common = this.match.dialect === 'gwolves'?20:this.match.dialect === 'wlmouse' ? 30 : 15;
+      await this.pause(common);
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const response = decodeCompxWriteReply(await this.io(() => this.device.receiveFeatureReport!(0)),write);
+        if (response.status === 'ready') { await this.pause(common); return; }
+        if (attempt < 7) await this.pause(common);
+      }
+      throw new Error('CompX write did not return a ready response. Reconnect and read the actual settings.');
+    });
   }
 
-  private change(kind:'dpi' | 'rate' | 'stage' | 'liftOffDistance' | 'debounce' | 'motionSync' | 'angleSnapping' | 'angleTuning' | 'sleepTimeout', value:number, consent?:{confirm:true}, requestedStage?:number):Promise<CompxDeviceState> {
+  private change(kind:Change, value:number, consent?:{confirm:true}, requestedStage?:number):Promise<CompxDeviceState> {
     // Bad input/absent consent cannot trigger even the pre-write refresh.
-    if (consent?.confirm !== true) return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    const config = this.match.configuration;
-    if (!config || !this.state || this.state.writeMode !== 'experimental-device') return Promise.reject(new Error('CompX configuration is read-only. Read a supported configuration before writing.'));
-    const validValue = kind === 'dpi' ? !!this.state.dpi&&validCompxDpi(value,this.state.dpi.max)
-      : kind === 'rate' ? !!this.state.pollingRate&&Number.isInteger(value) && config.pollingRates.includes(value)
-      : kind === 'stage' ? Number.isInteger(value) && this.state.activeDpiStage?.options.includes(value)
-      : kind === 'liftOffDistance' ? this.state.liftOffDistance?.options.includes(value)
-      : kind === 'debounce' ? !!this.state.debounce && Number.isInteger(value) && value >= 0 && value <= 15
-      : kind === 'angleTuning' ? !!this.state.angleTuning && Number.isInteger(value) && value >= -30 && value <= 30
-      : kind === 'sleepTimeout' ? this.state.sleepTimeout?.values.includes(value)
-      : !!this.state[kind] && (value === 0 || value === 1);
-    if (!validValue) return Promise.reject(new Error('Invalid CompX setting for this model and transport.'));
-    if (requestedStage !== undefined && (!Number.isInteger(requestedStage) || !this.state.dpi?.editableStages.includes(requestedStage))) return Promise.reject(new Error('CompX DPI stage is not enabled.'));
-    const shown = structuredClone(this.state), shownSignature = this.firmwareSignature;
-    return this.enqueue(async () => {
-      emitWritePhase(this,'checking');
-      if(!this.state||!sameConfiguration(shown,this.state)||shownSignature!==this.firmwareSignature)throw new Error('CompX settings changed since this edit was requested. Read again before writing.');
-      await this.verifyReceiverMouse();
-      const before = await this.readState(false), beforeSignature = this.firmwareSignature;
-      if (before.writeMode !== 'experimental-device' || shownSignature !== beforeSignature || !sameConfiguration(shown,before)) throw new Error('CompX settings changed since the displayed read. Reconnect and read again before writing.');
-      requireDecodedSnapshot(before);
-      const expected = structuredClone(before);
-      const settingsIndex=before.telemetry.settingsIndex??before.telemetry.activeProfile!;
-      let write:CompxWrite;
-      if (kind === 'dpi') {
-        const stage = requestedStage ?? before.telemetry.activeStage;
-        if (!before.dpi?.editableStages.includes(stage)) throw new Error('CompX DPI stage is not enabled.');
-        // Preserve the full returned table, including every other X/Y pair and
-        // the count. Editing an inactive stage never selects it implicitly.
-        expected.telemetry.dpiStages[stage-1] = {x:value,y:value};
-        if (stage === before.telemetry.activeStage) {
-          expected.telemetry.dpiX = value; expected.telemetry.dpiY = value;
-          expected.dpi!.current = value;
+    return this.writeSetting(changeTarget(kind,value,requestedStage), consent, () => {
+      const config = this.match.configuration;
+      if (!config || !this.state || this.state.writeMode !== 'experimental-device') throw new Error('CompX configuration is read-only. Read a supported configuration before writing.');
+      const validValue = kind === 'dpi' ? !!this.state.dpi&&validCompxDpi(value,this.state.dpi.max)
+        : kind === 'rate' ? !!this.state.pollingRate&&Number.isInteger(value) && config.pollingRates.includes(value)
+        : kind === 'stage' ? Number.isInteger(value) && this.state.activeDpiStage?.options.includes(value)
+        : kind === 'liftOffDistance' ? this.state.liftOffDistance?.options.includes(value)
+        : kind === 'debounce' ? !!this.state.debounce && Number.isInteger(value) && value >= 0 && value <= 15
+        : kind === 'angleTuning' ? !!this.state.angleTuning && Number.isInteger(value) && value >= -30 && value <= 30
+        : kind === 'sleepTimeout' ? this.state.sleepTimeout?.values.includes(value)
+        : !!this.state[kind] && (value === 0 || value === 1);
+      if (!validValue) throw new Error('Invalid CompX setting for this model and transport.');
+      if (requestedStage !== undefined && (!Number.isInteger(requestedStage) || !this.state.dpi?.editableStages.includes(requestedStage))) throw new Error('CompX DPI stage is not enabled.');
+      const shown = structuredClone(this.state), shownSignature = this.firmwareSignature;
+      return async () => {
+        if(!this.state||!sameConfiguration(shown,this.state)||shownSignature!==this.firmwareSignature)throw new Error('CompX settings changed since this edit was requested. Read again before writing.');
+        await this.verifyReceiverMouse();
+        const before = await this.readState(false), beforeSignature = this.firmwareSignature;
+        if (before.writeMode !== 'experimental-device' || shownSignature !== beforeSignature || !sameConfiguration(shown,before)) throw new Error('CompX settings changed since the displayed read. Reconnect and read again before writing.');
+        requireDecodedSnapshot(before);
+        const expected = structuredClone(before);
+        const settingsIndex=before.telemetry.settingsIndex??before.telemetry.activeProfile!;
+        let write:CompxWrite;
+        if (kind === 'dpi') {
+          const stage = requestedStage ?? before.telemetry.activeStage;
+          if (!before.dpi?.editableStages.includes(stage)) throw new Error('CompX DPI stage is not enabled.');
+          // Preserve the full returned table, including every other X/Y pair and
+          // the count. Editing an inactive stage never selects it implicitly.
+          expected.telemetry.dpiStages[stage-1] = {x:value,y:value};
+          if (stage === before.telemetry.activeStage) {
+            expected.telemetry.dpiX = value; expected.telemetry.dpiY = value;
+            expected.dpi!.current = value;
+          }
+          write = {target:2,dialect:config.dialect,profile:settingsIndex,operation:'dpi-stages',stages:expected.telemetry.dpiStages};
+        } else if (kind === 'stage') {
+          if (!before.activeDpiStage?.options.includes(value)) throw new Error('CompX DPI stage is not enabled.');
+          expected.telemetry.activeStage = value;
+          expected.activeDpiStage!.current = value;
+          const selected = expected.telemetry.dpiStages[value-1];
+          expected.telemetry.dpiX = selected.x; expected.telemetry.dpiY = selected.y;
+          if(expected.dpi)expected.dpi.current = selected.x;
+          write = {target:2,dialect:config.dialect,profile:settingsIndex,operation:'active-stage',stage:value};
+        } else if (kind === 'rate') {
+          expected.telemetry.pollingRateHz = value;
+          expected.pollingRate!.current = value;
+          write = {target:2,dialect:config.dialect,profile:settingsIndex,operation:'polling-rate',value};
+          if(config.dialect==='gwolves'&&before.telemetry.pollingRateHz!==value)expected.telemetry.pollingRateCode=encodeCompxWrite(write)[7];
         }
-        write = {target:2,dialect:config.dialect,profile:settingsIndex,operation:'dpi-stages',stages:expected.telemetry.dpiStages};
-      } else if (kind === 'stage') {
-        if (!before.activeDpiStage?.options.includes(value)) throw new Error('CompX DPI stage is not enabled.');
-        expected.telemetry.activeStage = value;
-        expected.activeDpiStage!.current = value;
-        const selected = expected.telemetry.dpiStages[value-1];
-        expected.telemetry.dpiX = selected.x; expected.telemetry.dpiY = selected.y;
-        if(expected.dpi)expected.dpi.current = selected.x;
-        write = {target:2,dialect:config.dialect,profile:settingsIndex,operation:'active-stage',stage:value};
-      } else if (kind === 'rate') {
-        expected.telemetry.pollingRateHz = value;
-        expected.pollingRate!.current = value;
-        write = {target:2,dialect:config.dialect,profile:settingsIndex,operation:'polling-rate',value};
-        if(config.dialect==='gwolves'&&before.telemetry.pollingRateHz!==value)expected.telemetry.pollingRateCode=encodeCompxWrite(write)[7];
-      }
-      else {
-        const settings=expected.telemetry.compxSettings;
-        if (!settings || !before[kind]) throw new Error('CompX setting is not available in the current configuration.');
-        if (kind === 'liftOffDistance') {
-          if (!before.liftOffDistance?.options.includes(value)) throw new Error('CompX LOD is not available.');
-          settings.lodCode=encodeCompxLod(value);
-          write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'lod',value,...(config.dialect === 'wlmouse' ? {mode:settings.lodMode} : {})};
-        } else if (kind === 'debounce') {
-          settings.debounce=value;write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'debounce',value};
-        } else if (kind === 'angleTuning') {
-          settings.angleTuning=value;write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'angle-tuning',value};
-        } else if (kind === 'sleepTimeout') {
-          if (!before.sleepTimeout?.values.includes(value)) throw new Error('CompX sleep timeout is not available.');
-          settings.sleepSeconds=value === 0 ? ([0,0xff00,0xffff].includes(settings.sleepSeconds) ? settings.sleepSeconds : 0xffff) : Math.round(value*60);
-          write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'sleep-timeout',value:settings.sleepSeconds};
-        } else {
-          settings[kind]=value === 1;
-          write={target:2,dialect:config.dialect,profile:settingsIndex,operation:kind === 'motionSync' ? 'motion-sync' : 'angle-snapping',value:value === 1};
+        else {
+          const settings=expected.telemetry.compxSettings;
+          if (!settings || !before[kind]) throw new Error('CompX setting is not available in the current configuration.');
+          if (kind === 'liftOffDistance') {
+            if (!before.liftOffDistance?.options.includes(value)) throw new Error('CompX LOD is not available.');
+            settings.lodCode=encodeCompxLod(value);
+            write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'lod',value,...(config.dialect === 'wlmouse' ? {mode:settings.lodMode} : {})};
+          } else if (kind === 'debounce') {
+            settings.debounce=value;write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'debounce',value};
+          } else if (kind === 'angleTuning') {
+            settings.angleTuning=value;write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'angle-tuning',value};
+          } else if (kind === 'sleepTimeout') {
+            if (!before.sleepTimeout?.values.includes(value)) throw new Error('CompX sleep timeout is not available.');
+            settings.sleepSeconds=value === 0 ? ([0,0xff00,0xffff].includes(settings.sleepSeconds) ? settings.sleepSeconds : 0xffff) : Math.round(value*60);
+            write={target:2,dialect:config.dialect,profile:settingsIndex,operation:'sleep-timeout',value:settings.sleepSeconds};
+          } else {
+            settings[kind]=value === 1;
+            write={target:2,dialect:config.dialect,profile:settingsIndex,operation:kind === 'motionSync' ? 'motion-sync' : 'angle-snapping',value:value === 1};
+          }
         }
-      }
-      if (sameConfiguration(before,expected)) {
-        this.state=structuredClone(before);
-        this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));
-        return before;
-      }
-      await this.verifyReceiverMouse();
-      await this.write(write);
-      emitWritePhase(this,'verifying');
-      const after = await this.readState(false);
-      await this.verifyReceiverMouse();
-      if (after.writeMode !== 'experimental-device' || this.firmwareSignature !== beforeSignature || !sameConfiguration(expected,after)) throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
-      this.state=structuredClone(after);
-      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));
-      return after;
+        if (sameConfiguration(before,expected)) return this.showState(before);
+        await this.verifyReceiverMouse();
+        await this.write(write);
+        const after = await this.verifying(() => this.readState(false));
+        await this.verifyReceiverMouse();
+        if (after.writeMode !== 'experimental-device' || this.firmwareSignature !== beforeSignature || !sameConfiguration(expected,after)) throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
+        return this.showState(after);
+      };
     });
+  }
+  /**
+   * Why an edit is refused before the queue: the read-only reasons when the last
+   * read left the device read-only, otherwise the edit's own reason.
+   */
+  private readOnlyOr(reason:string):string {
+    if (!this.state || this.state.writeMode==='experimental-device') return reason;
+    const issues=(this.state.featureIssues??[]).map(issue=>issue.message).join('; ');
+    return `This CompX device is read-only: ${issues || 'a stored field was not read'}`;
   }
   // Structured operations use the same invocation snapshot, full preflight and
   // independent post-ACK readback as scalar changes. Caller input is copied
   // before queuing, so later edits cannot change a pending hardware operation.
-  /** `before` is narrowed because structuredChange asserts it below before calling in. */
-  private structuredChange(prepare:(before:CompxDeviceState&{telemetry:CompxDecodedTelemetry},expected:CompxDeviceState)=>CompxWrite|{write:CompxWrite;expected:CompxDeviceState}[]):Promise<CompxDeviceState> {
+  /**
+   * Captures the displayed state and returns the queued structured write. In the
+   * queue it reads the device again and calls plan(before, expected): plan edits
+   * `expected` and returns one write, or the writes in order, each with the state
+   * it must read back. `before` is fully decoded by then.
+   *
+   * So each structured setter below runs in two steps. At call time, the
+   * callback it passes to writeSetting() checks the input against the displayed
+   * state, copies it and calls this function. In the queue, the body returned
+   * here reads the device and runs the setter's plan callback on that read.
+   */
+  private structuredWriteBody(plan:(before:CompxDeviceState&{telemetry:CompxDecodedTelemetry},expected:CompxDeviceState)=>CompxWrite|{write:CompxWrite;expected:CompxDeviceState}[]):()=>Promise<CompxDeviceState> {
     const shown=structuredClone(this.state!),shownSignature=this.firmwareSignature;
-    return this.enqueue(async()=>{
-      emitWritePhase(this,'checking');
+    return async()=>{
       if(!this.state||!sameConfiguration(shown,this.state)||shownSignature!==this.firmwareSignature)throw new Error('CompX settings changed since this edit was requested. Read again before writing.');
       await this.verifyReceiverMouse();
       const before=await this.readState(false),beforeSignature=this.firmwareSignature;
       if(before.writeMode!=='experimental-device'||shownSignature!==beforeSignature||!sameConfiguration(shown,before))throw new Error('CompX settings changed since the displayed read. Reconnect and read again before writing.');
       requireDecodedSnapshot(before);
-      const expected=structuredClone(before),prepared=prepare(before,expected);
+      const expected=structuredClone(before),planned=plan(before,expected);
       if(this.match.dialect!=='gwolves'&&JSON.stringify(before.telemetry.compxSettings?.buttonAssignments)!==JSON.stringify(expected.telemetry.compxSettings?.buttonAssignments)&&!expected.telemetry.compxSettings?.buttonAssignments?.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1))throw new Error('Keep at least one CompX left-click binding.');
       if(expected.telemetry.gwolvesMacroStore)for(const row of expected.telemetry.compxSettings!.buttonAssignments!)this.replaceExpectedBinding(expected,{...row,mode:0});
       if(expected.telemetry.classicMacroStore)for(const row of expected.telemetry.compxSettings!.buttonAssignments!)this.replaceClassicBinding(expected,row);
-      const steps=Array.isArray(prepared)?prepared:[{write:prepared,expected}];
+      const steps=Array.isArray(planned)?planned:[{write:planned,expected}];
       if(!sameConfiguration(before,expected)) {
         let after=before;
         for(const step of steps) {
           await this.verifyReceiverMouse();await this.write(step.write);
-          emitWritePhase(this,'verifying');
-          const readback=await this.readState(false);await this.verifyReceiverMouse();
+          const readback=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
           if(readback.writeMode!=='experimental-device'||this.firmwareSignature!==beforeSignature||!sameConfiguration(step.expected,readback))throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
           // A readback that cannot be fully decoded is not a confirmed write.
           requireDecodedSnapshot(readback);
           after=readback;
         }
-        this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+        return this.showState(after);
       }
-      this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;
-    });
+      return this.showState(before);
+    };
   }
   setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    const table=this.state?.dpiTable;
-    if(!this.match.configuration||!table||this.state?.writeMode!=='experimental-device')return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX DPI table is not available.'));
-    const current=this.state;
-    try{requireDecodedSnapshot(current);}catch(error){return Promise.reject(error);}
-    if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<current.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))return Promise.reject(new Error('Invalid CompX DPI table. Keep the active stage in the table.'));
-    const captured=stages.map(({x,y})=>({x,y}));
-    return this.structuredChange((before,expected)=>{
-      if(!before.dpiTable||captured.length<before.telemetry.activeStage)throw new Error('CompX active stage is outside the requested table.');
-      expected.telemetry.dpiStages=captured;
-      const active=captured[before.telemetry.activeStage-1];expected.telemetry.dpiX=active.x;expected.telemetry.dpiY=active.y;
-      return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'dpi-stages',stages:captured};
+    return this.writeSetting({setting:'dpiTable'},consent,()=>{
+      const table=this.state?.dpiTable;
+      if(!this.match.configuration||!table||this.state?.writeMode!=='experimental-device')throw new Error(this.readOnlyOr('CompX DPI table is not available.'));
+      const current=this.state;
+      requireDecodedSnapshot(current);
+      if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<current.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))throw new Error('Invalid CompX DPI table. Keep the active stage in the table.');
+      const captured=stages.map(({x,y})=>({x,y}));
+      return this.structuredWriteBody((before,expected)=>{
+        if(!before.dpiTable||captured.length<before.telemetry.activeStage)throw new Error('CompX active stage is outside the requested table.');
+        expected.telemetry.dpiStages=captured;
+        const active=captured[before.telemetry.activeStage-1];expected.telemetry.dpiX=active.x;expected.telemetry.dpiY=active.y;
+        return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'dpi-stages',stages:captured};
+      });
     });
   }
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    const group=this.state?.settingGroups?.find(group=>group.id===id);
-    const supportedGroup=this.match.dialect==='gwolves'?['clickDebounce','switchMode','competitiveMode','liftOffDebounce','wheelSettings','dpiLighting'].includes(id):!!this.match.configuration&&['rippleControl','dpiAxes','performanceMode'].includes(id);
-    if(!supportedGroup||!group||this.state?.writeMode!=='experimental-device')return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX setting group is not available.'));
-    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.options!==undefined&&!field.options.includes(values[field.key]))||(field.kind==='boolean'?![0,1].includes(values[field.key]):values[field.key]<field.min!||values[field.key]>field.max!||(field.options!==undefined&&!field.options.includes(values[field.key])))))return Promise.reject(new Error('Invalid CompX setting group. Supply exactly its complete fields.'));
-    const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
-    return this.structuredChange((before,expected)=>{
-      if(!before.settingGroups?.some(group=>group.id===id))throw new Error('CompX setting group is no longer available.');
-      if(id==='performanceMode') {
-        const settings=expected.telemetry.compxSettings!,hyper=captured.mode===0?0:1,tracking=captured.mode===2?1:0;
-        if(!before.settingGroups?.find(group=>group.id===id)?.fields[0].options?.includes(captured.mode))throw new Error('CompX performance mode is no longer available.');
-        const steps:{write:CompxWrite;expected:CompxDeviceState}[]=[];
-        // Both classic UIs set Hyper first, then disable Tracking when leaving it.
-        // Entering 20K FPS likewise enables its prerequisite before Tracking.
-        for(const [key,operation,value] of [['hyperMode','hyper-mode',hyper],['trackingMode','tracking-mode',tracking]] as const) {
-          if(settings[key]!==undefined&&settings[key]!==value) {
-            settings[key]=value;
-            steps.push({write:{target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation,value:value===1},expected:structuredClone(expected)});
+    return this.writeSetting({setting:'settingGroup',item:id},consent,()=>{
+      const group=this.state?.settingGroups?.find(group=>group.id===id);
+      const supportedGroup=this.match.dialect==='gwolves'?['clickDebounce','switchMode','competitiveMode','liftOffDebounce','wheelSettings','dpiLighting'].includes(id):!!this.match.configuration&&['rippleControl','dpiAxes','performanceMode'].includes(id);
+      if(!supportedGroup||!group||this.state?.writeMode!=='experimental-device')throw new Error(this.readOnlyOr('CompX setting group is not available.'));
+      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.options!==undefined&&!field.options.includes(values[field.key]))||(field.kind==='boolean'?![0,1].includes(values[field.key]):values[field.key]<field.min!||values[field.key]>field.max!||(field.options!==undefined&&!field.options.includes(values[field.key])))))throw new Error('Invalid CompX setting group. Supply exactly its complete fields.');
+      const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
+      return this.structuredWriteBody((before,expected)=>{
+        if(!before.settingGroups?.some(group=>group.id===id))throw new Error('CompX setting group is no longer available.');
+        if(id==='performanceMode') {
+          const settings=expected.telemetry.compxSettings!,hyper=captured.mode===0?0:1,tracking=captured.mode===2?1:0;
+          if(!before.settingGroups?.find(group=>group.id===id)?.fields[0].options?.includes(captured.mode))throw new Error('CompX performance mode is no longer available.');
+          const steps:{write:CompxWrite;expected:CompxDeviceState}[]=[];
+          // Both classic UIs set Hyper first, then disable Tracking when leaving it.
+          // Entering 20K FPS likewise enables its prerequisite before Tracking.
+          for(const [key,operation,value] of [['hyperMode','hyper-mode',hyper],['trackingMode','tracking-mode',tracking]] as const) {
+            if(settings[key]!==undefined&&settings[key]!==value) {
+              settings[key]=value;
+              steps.push({write:{target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation,value:value===1},expected:structuredClone(expected)});
+            }
           }
+          return steps;
         }
-        return steps;
-      }
-      if(id==='dpiAxes') {
-        if(captured.independent===0&&before.telemetry.compxSettings!.dpiXy===1&&before.telemetry.dpiStages.some(stage=>stage.x!==stage.y))throw new Error('Synchronize X and Y before disabling independent axes.');
-        expected.telemetry.compxSettings!.dpiXy=captured.independent;
-        return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation:'dpi-xy',value:captured.independent===1};
-      }
-      if(id==='rippleControl') {
-        expected.telemetry.compxSettings!.rippleControl=captured.enabled;
-        return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation:'ripple-control',value:captured.enabled===1};
-      }
-      const settings=expected.telemetry.compxSettings!,base={target:2 as const,dialect:'gwolves' as const,profile:before.telemetry.settingsIndex!};
-      if(id==='dpiLighting') {
-        const lighting=settings.lighting!;lighting.effect=captured.effect;
-        return [{write:{...base,operation:'light-brightness',value:lighting.brightness,selector:before.connection==='wired'?1:0},expected:structuredClone(before)},
-          {write:{...base,operation:'dpi-lighting',effect:captured.effect,speed:lighting.speed,color:lighting.colors[0]},expected}];
-      }
-      if(id==='clickDebounce') {
-        const bytes=[captured.pressBefore,captured.releaseBefore,captured.pressAfter,captured.releaseAfter];settings.debounce=bytes[0];settings.debounceTrailing=bytes.slice(1);
-        return {...base,operation:'click-debounce',values:bytes};
-      }
-      if(id==='switchMode') {settings.switchMode=[captured.left,captured.right];return {...base,operation:'switch-mode',left:captured.left,right:captured.right};}
-      if(id==='liftOffDebounce') {settings.liftOffDebounce=captured.milliseconds;return {...base,operation:'lift-off-debounce',value:captured.milliseconds};}
-      if(id==='wheelSettings') {settings.wheelSettings=[captured.scanLevel,captured.debounce];return {...base,operation:'wheel-settings',scanLevel:captured.scanLevel,debounce:captured.debounce};}
-      settings.competitiveMode=captured.enabled;return {...base,operation:'competitive-mode',value:captured.enabled===1};
+        if(id==='dpiAxes') {
+          if(captured.independent===0&&before.telemetry.compxSettings!.dpiXy===1&&before.telemetry.dpiStages.some(stage=>stage.x!==stage.y))throw new Error('Synchronize X and Y before disabling independent axes.');
+          expected.telemetry.compxSettings!.dpiXy=captured.independent;
+          return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation:'dpi-xy',value:captured.independent===1};
+        }
+        if(id==='rippleControl') {
+          expected.telemetry.compxSettings!.rippleControl=captured.enabled;
+          return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation:'ripple-control',value:captured.enabled===1};
+        }
+        const settings=expected.telemetry.compxSettings!,base={target:2 as const,dialect:'gwolves' as const,profile:before.telemetry.settingsIndex!};
+        if(id==='dpiLighting') {
+          const lighting=settings.lighting!;lighting.effect=captured.effect;
+          return [{write:{...base,operation:'light-brightness',value:lighting.brightness,selector:before.connection==='wired'?1:0},expected:structuredClone(before)},
+            {write:{...base,operation:'dpi-lighting',effect:captured.effect,speed:lighting.speed,color:lighting.colors[0]},expected}];
+        }
+        if(id==='clickDebounce') {
+          const bytes=[captured.pressBefore,captured.releaseBefore,captured.pressAfter,captured.releaseAfter];settings.debounce=bytes[0];settings.debounceTrailing=bytes.slice(1);
+          return {...base,operation:'click-debounce',values:bytes};
+        }
+        if(id==='switchMode') {settings.switchMode=[captured.left,captured.right];return {...base,operation:'switch-mode',left:captured.left,right:captured.right};}
+        if(id==='liftOffDebounce') {settings.liftOffDebounce=captured.milliseconds;return {...base,operation:'lift-off-debounce',value:captured.milliseconds};}
+        if(id==='wheelSettings') {settings.wheelSettings=[captured.scanLevel,captured.debounce];return {...base,operation:'wheel-settings',scanLevel:captured.scanLevel,debounce:captured.debounce};}
+        settings.competitiveMode=captured.enabled;return {...base,operation:'competitive-mode',value:captured.enabled===1};
+      });
     });
   }
   setDpiColor(stage:number,color:CompxRgb,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    const config=this.match.configuration;
-    if(!config||this.state?.writeMode!=='experimental-device'||!this.state.dpiColors)return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX DPI colors are not available.'));
-    if(!Number.isInteger(stage)||stage<1||stage>this.state.dpiColors.colors.length||!validCompxRgb(color))return Promise.reject(new Error('Invalid CompX DPI color.'));
-    const captured={r:color.r,g:color.g,b:color.b};
-    return this.structuredChange((before,expected)=>{
-      const colors=expected.telemetry.compxSettings!.dpiColors!;
-      if(!colors||stage>colors.length)throw new Error('CompX DPI color is no longer available.');
-      colors[stage-1]=captured;
-      return {target:2,dialect:config.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'dpi-colors',colors};
+    return this.writeSetting({setting:'dpiColor',item:stage},consent,()=>{
+      const config=this.match.configuration;
+      if(!config||this.state?.writeMode!=='experimental-device'||!this.state.dpiColors)throw new Error(this.readOnlyOr('CompX DPI colors are not available.'));
+      if(!Number.isInteger(stage)||stage<1||stage>this.state.dpiColors.colors.length||!validCompxRgb(color))throw new Error('Invalid CompX DPI color.');
+      const captured={r:color.r,g:color.g,b:color.b};
+      return this.structuredWriteBody((before,expected)=>{
+        const colors=expected.telemetry.compxSettings!.dpiColors!;
+        if(!colors||stage>colors.length)throw new Error('CompX DPI color is no longer available.');
+        colors[stage-1]=captured;
+        return {target:2,dialect:config.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'dpi-colors',colors};
+      });
     });
   }
   setButtonMapping(button:number,action:number,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!Number.isInteger(action)||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX button mapping is not available. Keep at least one left-click binding.'));
-    return this.structuredChange((before,expected)=>{
-      if(!before.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw new Error('CompX button mapping is no longer available.');
-      const assignments=expected.telemetry.compxSettings!.buttonAssignments!,row=assignments.find(row=>row.id===button)!;row.type=1;row.data=[action];
-      return {target:2,dialect:'gwolves',profile:before.telemetry.settingsIndex!,operation:'button-mapping',button,action};
+    return this.writeSetting({setting:'buttonMapping',item:button},consent,()=>{
+      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!Number.isInteger(action)||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw new Error(this.readOnlyOr('CompX button mapping is not available. Keep at least one left-click binding.'));
+      return this.structuredWriteBody((before,expected)=>{
+        if(!before.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw new Error('CompX button mapping is no longer available.');
+        const assignments=expected.telemetry.compxSettings!.buttonAssignments!,row=assignments.find(row=>row.id===button)!;row.type=1;row.data=[action];
+        return {target:2,dialect:'gwolves',profile:before.telemetry.settingsIndex!,operation:'button-mapping',button,action};
+      });
     });
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    if(!this.match.configuration||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!(this.match.dialect==='gwolves'?validGwolvesKeyboardBinding(binding):validCompxClassicKeyboard(binding,this.match.dialect))||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('keyboard.combo'))return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX keyboard binding is not available. Keep at least one left-click binding.'));
-    const captured={usage:binding.usage,modifiers:binding.modifiers};
-    if(this.match.dialect!=='gwolves') {
-      const rows=this.state.telemetry.compxSettings!.buttonAssignments!,row=rows.find(row=>row.id===button)!;
-      if(!rows.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1)&&(row.type!==4||JSON.stringify(row.data)!==JSON.stringify([captured.modifiers,captured.usage])))return Promise.reject(new Error('Keep at least one CompX left-click binding.'));
-    }
-    return this.structuredChange((before,expected)=>{
-      if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('keyboard.combo'))throw new Error('CompX keyboard binding is no longer available.');
-      const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;row.type=4;row.data=[captured.modifiers,captured.usage];
-      return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'keyboard-binding',button,binding:captured};
+    return this.writeSetting({setting:'keyboardBinding',item:button},consent,()=>{
+      if(!this.match.configuration||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!(this.match.dialect==='gwolves'?validGwolvesKeyboardBinding(binding):validCompxClassicKeyboard(binding,this.match.dialect))||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('keyboard.combo'))throw new Error(this.readOnlyOr('CompX keyboard binding is not available. Keep at least one left-click binding.'));
+      const captured={usage:binding.usage,modifiers:binding.modifiers};
+      if(this.match.dialect!=='gwolves') {
+        const rows=this.state.telemetry.compxSettings!.buttonAssignments!,row=rows.find(row=>row.id===button)!;
+        if(!rows.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1)&&(row.type!==4||JSON.stringify(row.data)!==JSON.stringify([captured.modifiers,captured.usage])))throw new Error('Keep at least one CompX left-click binding.');
+      }
+      return this.structuredWriteBody((before,expected)=>{
+        if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('keyboard.combo'))throw new Error('CompX keyboard binding is no longer available.');
+        const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;row.type=4;row.data=[captured.modifiers,captured.usage];
+        return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'keyboard-binding',button,binding:captured};
+      });
     });
   }
   setButtonParameters(button:number,actionId:string,values:Record<string,number>,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    const cap=this.state?.buttonActions?.parameters?.find(cap=>cap.actionId===actionId),max=cap?.fields.find(field=>field.key==='dpi')?.max??30000;
-    if(!cap||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId)||!validCompxClassicParameters(this.match.dialect,actionId,values,max))return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX button parameters are not available or invalid. Keep at least one left-click binding.'));
-    const captured={...values};
-    const rows=this.state.telemetry.compxSettings!.buttonAssignments!,row=rows.find(row=>row.id===button)!,desired=compxClassicParameterRow(button,actionId,captured);
-    if(!rows.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1)&&(row.type!==desired.type||JSON.stringify(row.data)!==JSON.stringify(desired.data)))return Promise.reject(new Error('Keep at least one CompX left-click binding.'));
-    return this.structuredChange((before,expected)=>{
-      const capability=before.buttonActions?.parameters?.find(cap=>cap.actionId===actionId),dpiMax=capability?.fields.find(field=>field.key==='dpi')?.max??30000;
-      if(!capability||!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId)||!validCompxClassicParameters(this.match.dialect,actionId,captured,dpiMax))throw new Error('CompX button parameters are no longer available.');
-      const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;
-      Object.assign(row,compxClassicParameterRow(button,actionId,captured));
-      return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation:'button-parameters',button,actionId,values:captured,dpiMax};
+    return this.writeSetting({setting:'buttonParameters',item:button},consent,()=>{
+      const cap=this.state?.buttonActions?.parameters?.find(cap=>cap.actionId===actionId),max=cap?.fields.find(field=>field.key==='dpi')?.max??30000;
+      if(!cap||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId)||!validCompxClassicParameters(this.match.dialect,actionId,values,max))throw new Error(this.readOnlyOr('CompX button parameters are not available or invalid. Keep at least one left-click binding.'));
+      const captured={...values};
+      const rows=this.state.telemetry.compxSettings!.buttonAssignments!,row=rows.find(row=>row.id===button)!,desired=compxClassicParameterRow(button,actionId,captured);
+      if(!rows.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1)&&(row.type!==desired.type||JSON.stringify(row.data)!==JSON.stringify(desired.data)))throw new Error('Keep at least one CompX left-click binding.');
+      return this.structuredWriteBody((before,expected)=>{
+        const capability=before.buttonActions?.parameters?.find(cap=>cap.actionId===actionId),dpiMax=capability?.fields.find(field=>field.key==='dpi')?.max??30000;
+        if(!capability||!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId)||!validCompxClassicParameters(this.match.dialect,actionId,captured,dpiMax))throw new Error('CompX button parameters are no longer available.');
+        const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;
+        Object.assign(row,compxClassicParameterRow(button,actionId,captured));
+        return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.activeProfile!,operation:'button-parameters',button,actionId,values:captured,dpiMax};
+      });
     });
   }
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<CompxDeviceState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
-    const action=(this.match.dialect==='gwolves'?GWOLVES_BUTTON_ACTIONS:COMPX_CLASSIC_BUTTON_ACTIONS).find(action=>action.id===actionId);
-    if(!this.match.configuration||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!action||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))return Promise.reject(new Error(this.state&&this.state.writeMode!=='experimental-device'?`This CompX device is read-only: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')||'a stored field was not read'}`:'CompX button action is not available. Keep at least one left-click binding.'));
-    return this.structuredChange((before,expected)=>{
-      if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw new Error('CompX button action is no longer available.');
-      const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;row.type=action.type;row.data=[...action.data];
-      return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'button-action',button,actionId};
+    return this.writeSetting({setting:'buttonAction',item:button},consent,()=>{
+      const action=(this.match.dialect==='gwolves'?GWOLVES_BUTTON_ACTIONS:COMPX_CLASSIC_BUTTON_ACTIONS).find(action=>action.id===actionId);
+      if(!this.match.configuration||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!action||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw new Error(this.readOnlyOr('CompX button action is not available. Keep at least one left-click binding.'));
+      return this.structuredWriteBody((before,expected)=>{
+        if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw new Error('CompX button action is no longer available.');
+        const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;row.type=action.type;row.data=[...action.data];
+        return {target:2,dialect:this.match.configuration!.dialect,profile:before.telemetry.settingsIndex??before.telemetry.activeProfile!,operation:'button-action',button,actionId};
+      });
     });
   }
   setDpi(value:number, consent?:{confirm:true}):Promise<CompxDeviceState> { return this.change('dpi',value,consent); }
@@ -1084,13 +1027,11 @@ class Session extends EventTarget implements CompxReadSession {
     if (typeof value !== 'boolean') return Promise.reject(new Error('Invalid CompX boolean setting.'));
     return this.change('angleSnapping',Number(value),consent);
   }
-  cancel():void { this.end(new Error('CompX session cancelled.')); }
-  async disconnect():Promise<void> { this.cancel(); await this.close(); }
 }
 
 export function createCompxSession(device:HidDevice, options:CompxSessionOptions = {}):CompxReadSession {
   const match = matchCompxAdapter(device);
-  const feature = device as FeatureDevice;
-  if (!match || typeof feature.open !== 'function' || typeof feature.close !== 'function' || typeof feature.sendFeatureReport !== 'function' || typeof feature.receiveFeatureReport !== 'function') throw new Error('No reviewed CompX adapter matches this HID device.');
+  const feature = requireTransport(device, ['feature']);
+  if (!match || !feature) throw new Error('No reviewed CompX adapter matches this HID device.');
   return new Session(feature, match, options);
 }

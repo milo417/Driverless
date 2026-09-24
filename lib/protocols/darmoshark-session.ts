@@ -1,6 +1,9 @@
-import type { HidApi, HidDevice } from '../hid';
-import { createHidCloser } from './hid-close';
+import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import { DeviceError } from './core/device-error';
+import { HidSession } from './core/session';
+import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import type { WriteTarget } from './core/write-gate';
 import { DARMOSHARK_DPI_SOURCE, DARMOSHARK_SENSOR_SOURCE, DARMOSHARK_SOURCE, getDarmosharkCandidate, getDarmosharkTransport, type DarmosharkCandidate } from './darmoshark-candidates';
 import {DARMOSHARK_BUTTON_ACTIONS,DARMOSHARK_KEYBOARD_USAGES,darmosharkActionRecord,darmosharkButtonCurrent,darmosharkButtonLayout,darmosharkKeepsLeft} from './darmoshark-button-codec';
 import type {DeviceKeyboardBinding,DeviceMacroBinding} from './settings-types';
@@ -12,14 +15,45 @@ import {
   type DarmosharkChange, type DarmosharkSnapshot,
 } from './darmoshark-codec';
 
-interface DarmosharkDevice extends HidDevice, EventTarget {
-  opened:boolean;open():Promise<void>;close():Promise<void>;
-  sendReport(reportId:number,data:BufferSource):Promise<void>;
+/** An optional macro or lighting read that failed. The family records the gap and keeps reading. */
+class OptionalDarmosharkRead extends DeviceError {
+  constructor(message:string){super('unavailable',message);}
 }
-interface InputReport extends Event {device:HidDevice;reportId:number;data:DataView}
-const OWNERS=new WeakMap<object,symbol>();
-class StaleDarmosharkSettings extends Error {}
-class OptionalDarmosharkRead extends Error {}
+/** What a reply to a packet must echo: its command and subcommand, and the index, sequence or macro page it names. */
+interface ReplyKey {command:number;subcommand:number;index?:number;sequence?:number;macroIndex?:number}
+function replyKey(packet:Uint8Array):ReplyKey {
+  return {command:packet[0],subcommand:packet[3],
+    ...(packet[0]===3&&packet[3]===3?{index:packet[4]}:{}),...([5,7].includes(packet[0])&&packet[3]===1?{sequence:packet[1]}:{}),
+    ...(packet[0]===3&&packet[3]===4&&packet[2]===0x88?{macroIndex:packet[7]}:{})};
+}
+function answers(input:InputReport,key:ReplyKey):boolean {
+  if(input.reportId!==0||!(input.data instanceof DataView)||input.data.byteLength<4)return false;
+  if(input.data.getUint8(0)!==key.command||input.data.getUint8(3)!==key.subcommand)return false;
+  if(key.index!==undefined&&(input.data.byteLength<5||input.data.getUint8(4)!==key.index))return false;
+  if(key.sequence!==undefined&&input.data.getUint8(1)!==key.sequence)return false;
+  if(key.macroIndex!==undefined&&(input.data.byteLength<8||input.data.getUint8(7)!==key.macroIndex))return false;
+  return true;
+}
+/** What a record edit changes, as the write gate names it. */
+function changeTarget(change:DarmosharkChange):WriteTarget {
+  switch(change.kind){
+    case 'dpi':return change.stage===undefined?{setting:'dpi'}:{setting:'dpiStage',item:change.stage};
+    case 'table':return {setting:'dpiTable'};
+    case 'stage':return {setting:'activeDpiStage',item:change.value};
+    case 'polling':return {setting:'pollingRate'};
+    case 'lod':return {setting:'liftOffDistance'};
+    case 'angle':return {setting:'angleTuning'};
+    case 'motion':return {setting:'motionSync'};
+    case 'line':return {setting:'angleSnapping'};
+    case 'debounce':return {setting:'debounce'};
+    case 'sleep':return {setting:'sleepTimeout'};
+    case 'color':return {setting:'dpiColor',item:change.stage};
+    case 'group':return {setting:'settingGroup',item:change.id};
+    case 'button':return {setting:'buttonAction',item:change.button};
+    case 'keyboard':return {setting:'keyboardBinding',item:change.button};
+    case 'macro-binding':return {setting:'macroBinding',item:change.button};
+  }
+}
 export function matchDarmosharkAdapter(device:HidDevice):RuntimeAdapterMatch|null {
   const candidate=device&&getDarmosharkCandidate(device.vendorId,device.productId);
   return candidate&&getDarmosharkTransport(device)?{
@@ -28,97 +62,54 @@ export function matchDarmosharkAdapter(device:HidDevice):RuntimeAdapterMatch|nul
     evidence:[DARMOSHARK_SOURCE,DARMOSHARK_DPI_SOURCE,DARMOSHARK_SENSOR_SOURCE,candidate.productSource,candidate.definitionSource],
   }:null;
 }
-class Session extends EventTarget implements MouseSession {
-  private readonly token=Symbol('darmoshark-session');
-  private readonly aborter=new AbortController();
-  private readonly timeout:number;
+class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implements MouseSession {
   private readonly descriptor:string;
-  private readonly hidApi?:HidApi;
-  private tail:Promise<unknown>=Promise.resolve();
-  private opening?:Promise<void>;
-  private closer?:()=>Promise<void>;
-  private owned=false;
-  private failure?:Error;
-  private displayed?:DarmosharkSnapshot;
   private firmware?:string;
   private macroReadIssue?:string;
   private lightReadIssue?:string;
-  private pending?:{command:number;subcommand:number;index?:number;sequence?:number;macroIndex?:number;optional:boolean;resolve:(value:Uint8Array)=>void;reject:(error:Error)=>void};
-  constructor(private readonly device:DarmosharkDevice,private readonly candidate:DarmosharkCandidate,private readonly options:MouseSessionOptions) {
-    super();this.timeout=options.timeoutMs??1800;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid Darmoshark timeout.');
+  constructor(device:HidTransport,private readonly candidate:DarmosharkCandidate,options:MouseSessionOptions) {
+    const timeoutMs=options.timeoutMs??1800;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Darmoshark timeout.');
+    super(device,options,{label:'Darmoshark',timeoutMs,input:'construct',text:{
+      consentRead:'Explicit confirmation is required for experimental Darmoshark reads.',
+      identityChanged:'Darmoshark identity or descriptor changed.',
+      concurrent:'Overlapping Darmoshark commands are not allowed.',
+    }});
     this.descriptor=JSON.stringify(getDarmosharkTransport(device));
-    this.hidApi=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    device.addEventListener('inputreport',this.onInput);this.hidApi?.addEventListener('disconnect',this.onUnplug);
   }
-  private onInput=(event:Event):void=>{
-    const input=event as InputReport,pending=this.pending;
-    if(!pending||input.device!==this.device||input.reportId!==0||!(input.data instanceof DataView)||input.data.byteLength<4)return;
-    if(input.data.getUint8(0)!==pending.command||input.data.getUint8(3)!==pending.subcommand)return;
-    if(pending.index!==undefined&&(input.data.byteLength<5||input.data.getUint8(4)!==pending.index))return;
-    if(pending.sequence!==undefined&&input.data.getUint8(1)!==pending.sequence)return;
-    if(pending.macroIndex!==undefined&&(input.data.byteLength<8||input.data.getUint8(7)!==pending.macroIndex))return;
-    try{const bytes=decodeDarmosharkReply(input.data,pending.command,pending.subcommand);this.pending=undefined;pending.resolve(bytes);}
+  protected identityHolds():boolean {
+    return this.device.vendorId===this.candidate.vendorId&&this.device.productId===this.candidate.productId
+      &&!!getDarmosharkTransport(this.device)&&JSON.stringify(getDarmosharkTransport(this.device))===this.descriptor;
+  }
+  private connected():void {this.check();this.requireOpen();}
+  /** Decodes a reply. An optional read that cannot be decoded is a gap; any other one ends the session. */
+  private decode(input:InputReport,key:ReplyKey,optional:boolean):{value:Uint8Array}|{error:DeviceError} {
+    try{return {value:decodeDarmosharkReply(input.data,key.command,key.subcommand)};}
     catch(error){
+      if(!optional)throw error;
       const failure=error instanceof Error?error:new Error(String(error));
-      if(pending.optional){this.pending=undefined;pending.reject(new OptionalDarmosharkRead(failure.message));}else this.end(failure);
+      return {error:new OptionalDarmosharkRead(failure.message)};
     }
-  };
-  private onUnplug=(event:Event):void=>{
-    if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('Darmoshark device disconnected.'));
-  };
-  private check():void {
-    if(this.failure)throw this.failure;
-    if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for experimental Darmoshark reads.');
-    if(this.device.vendorId!==this.candidate.vendorId||this.device.productId!==this.candidate.productId
-      ||!getDarmosharkTransport(this.device)||JSON.stringify(getDarmosharkTransport(this.device))!==this.descriptor)throw new Error('Darmoshark identity or descriptor changed.');
-    if(this.owned&&OWNERS.get(this.device)!==this.token)throw new Error('Darmoshark session ownership changed.');
-  }
-  private connected():void {this.check();if(!this.owned||!this.device.opened)throw new Error('Connect the Darmoshark device first.');}
-  private end(error:Error):void {
-    if(this.failure)return;
-    this.failure=error;this.displayed=undefined;this.aborter.abort();
-    const pending=this.pending;this.pending=undefined;pending?.reject(error);
-    this.device.removeEventListener('inputreport',this.onInput);this.hidApi?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private close():Promise<void> {
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&OWNERS.get(this.device)===this.token,
-      opening:()=>this.opening,release:()=>{if(OWNERS.get(this.device)===this.token)OWNERS.delete(this.device);this.owned=false;},
-      timeoutMs:this.timeout,label:'Darmoshark'});
-    return this.closer();
-  }
-  private async io<T>(operation:()=>Promise<T>,optionalTimeout?:()=>boolean):Promise<T> {
-    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{
-      const result=await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
-        abort=()=>reject(this.failure??new Error('Darmoshark session cancelled.'));
-        this.aborter.signal.addEventListener('abort',abort,{once:true});
-        timer=setTimeout(()=>{
-          if(optionalTimeout?.()){reject(new OptionalDarmosharkRead('Darmoshark macro read timed out. Refresh to retry this feature.'));return;}
-          const error=new Error('Darmoshark communication timed out. Reconnect before trying again.');this.end(error);reject(error);
-        },this.timeout);
-      })]);this.check();return result;
-    }finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const task=this.tail.then(async()=>{
-      try{this.check();return await operation();}
-      catch(error){const failure=error instanceof Error?error:new Error(String(error));if(!(failure instanceof StaleDarmosharkSettings))this.end(failure);throw failure;}
-    });this.tail=task.catch(()=>undefined);return task;
   }
   private async command(packet:Uint8Array,optional=false):Promise<Uint8Array> {
-    this.connected();if(this.pending)throw new Error('Overlapping Darmoshark commands are not allowed.');
-    let sent=false;
-    const response=new Promise<Uint8Array>((resolve,reject)=>{this.pending={command:packet[0],subcommand:packet[3],optional,
-      ...(packet[0]===3&&packet[3]===3?{index:packet[4]}:{}),...([5,7].includes(packet[0])&&packet[3]===1?{sequence:packet[1]}:{}),
-      ...(packet[0]===3&&packet[3]===4&&packet[2]===0x88?{macroIndex:packet[7]}:{}),resolve,reject};});
-    const pending=this.pending;
+    this.connected();
+    const key=replyKey(packet);
+    let replied=false;
     // A send can fail or remain pending after an input report has arrived.
     // Both transport completion and the correlated response are required.
-    void response.catch(()=>undefined);
-    try{return await this.io(async()=>{await this.device.sendReport(0,packet as Uint8Array<ArrayBuffer>);sent=true;return response;},optional?()=>sent:undefined);}
-    finally{if(this.pending===pending)this.pending=undefined;}
+    const reply=await this.request({
+      send:()=>this.device.sendReport!(0,packet as Uint8Array<ArrayBuffer>),
+      accept:input=>{
+        // The first correlated reply settles the command; later ones are not read.
+        if(replied||!answers(input,key))return undefined;
+        replied=true;
+        return this.decode(input,key,optional);
+      },
+      onTimeout:sent=>optional&&sent?{error:new OptionalDarmosharkRead('Darmoshark macro read timed out. Refresh to retry this feature.')}:'end',
+    });
+    // Every command ends with a check, as its bounded exchange did before the shared core.
+    this.check();
+    return reply;
   }
   private async readMacros():Promise<DarmosharkMacroTable|undefined> {
     if(this.macroReadIssue)return;
@@ -185,9 +176,7 @@ class Session extends EventTarget implements MouseSession {
           message:`Darmoshark ${issue.field}${issue.offset===undefined?'':` at byte ${issue.offset}`}: ${issue.reason}`})),
         telemetry:{batteryPercent:power.battery,charging:power.charge===1},
       };
-      this.displayed=structuredClone(snapshot);
-      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(degraded)}));
-      return structuredClone(degraded);
+      return this.showState(degraded,snapshot);
     }
     const config=reading.settings;
     const stages=config.stages.slice(0,config.stageCount),numbers=stages.map((_,index)=>index+1),current=stages[config.activeStage],v2=snapshot.variant==='dms_v2';
@@ -255,13 +244,10 @@ class Session extends EventTarget implements MouseSession {
       if(unavailable)state.featureIssues=[...(state.featureIssues??[]),{feature:'lighting',kind:'limitation',message:'Some effect records have unverified fixed fields; their color editors are unavailable.',
         label:{zh:'部分灯效记录尚未确认，暂不提供对应颜色编辑。模式切换仍可用。',en:'Some effect records are unverified. Their color editors are unavailable; mode selection remains available.'}}];
     }
-    this.displayed=structuredClone(snapshot);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{
-    if(!this.owned){
-      if(this.device.opened||OWNERS.has(this.device))throw new Error('Darmoshark device is already open or opening in another session.');
-      OWNERS.set(this.device,this.token);this.owned=true;await this.io(()=>{this.opening=this.device.open();return this.opening;});
-    }
+    if(!this.owned)await this.open();
     const snapshot=await this.snapshot();const version=await this.command(encodeDarmosharkRead('version'));
     const finalIdentity=decodeDarmosharkPower(await this.command(encodeDarmosharkRead('power')),this.candidate);
     if(finalIdentity.variant!==snapshot.variant||finalIdentity.profile!==snapshot.profile||finalIdentity.rateCount!==snapshot.rateCount)throw new Error('Darmoshark identity or profile changed while reading firmware.');
@@ -269,72 +255,73 @@ class Session extends EventTarget implements MouseSession {
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.macroReadIssue=undefined;this.lightReadIssue=undefined;return this.publish(await this.snapshot());});}
   private switchProfile(profile:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
-    if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
-    if(!this.displayed)return Promise.reject(this.failure??new Error('Read Darmoshark settings before selecting a profile.'));
-    const shown=structuredClone(this.displayed);
-    let packet:Uint8Array;
-    try{packet=encodeDarmosharkProfile(shown.variant,profile);}catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed||!sameDarmosharkSnapshot(shown,this.displayed))throw new StaleDarmosharkSettings('Darmoshark settings changed since this profile was selected. Refresh before switching.');
-      const before=await this.snapshot();
-      if(!sameDarmosharkSnapshot(shown,before))throw new StaleDarmosharkSettings('Darmoshark settings changed since they were displayed. Refresh before switching.');
-      if(before.profile===profile)return this.publish(before);
-      await this.command(packet);await this.command(encodeDarmosharkSave());
-      this.macroReadIssue=undefined;this.lightReadIssue=undefined;
-      const after=await this.snapshot();
-      if(after.profile!==profile||after.variant!==before.variant||after.rateCount!==before.rateCount)throw new Error('Darmoshark profile readback mismatch. Reconnect to inspect the selected profile.');
-      // A profile switch is a write, so its destination is re-decoded strictly at the
-      // write boundary: a destination this build cannot read whole is not a confirmed
-      // switch, and must not publish success. Reads elsewhere stay tolerant.
-      decodeDarmosharkSettings(after,this.candidate);
-      return this.publish(after);
+    return this.writeSetting({setting:'settingGroup',item:'darmoshark-profile'},consent,()=>{
+      if(this.readIssues.length)throw new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`);
+      if(!this.shown)throw this.failure??new Error('Read Darmoshark settings before selecting a profile.');
+      const shown=structuredClone(this.shown);
+      const packet=encodeDarmosharkProfile(shown.variant,profile);
+      return async()=>{
+        if(!this.shown||!sameDarmosharkSnapshot(shown,this.shown))throw this.fail('stale','Darmoshark settings changed since this profile was selected. Refresh before switching.',{keepSession:true});
+        const before=await this.snapshot();
+        if(!sameDarmosharkSnapshot(shown,before))throw this.fail('stale','Darmoshark settings changed since they were displayed. Refresh before switching.',{keepSession:true});
+        if(before.profile===profile)return this.publish(before);
+        await this.sending(async()=>{await this.command(packet);await this.command(encodeDarmosharkSave());});
+        this.macroReadIssue=undefined;this.lightReadIssue=undefined;
+        const after=await this.verifying(()=>this.snapshot());
+        if(after.profile!==profile||after.variant!==before.variant||after.rateCount!==before.rateCount)throw new Error('Darmoshark profile readback mismatch. Reconnect to inspect the selected profile.');
+        // A profile switch is a write, so its destination is re-decoded strictly at the
+        // write boundary: a destination this build cannot read whole is not a confirmed
+        // switch, and must not publish success. Reads elsewhere stay tolerant.
+        decodeDarmosharkSettings(after,this.candidate);
+        return this.publish(after);
+      };
     });
   }
-  private changeLight(mode:number,consent?:{confirm:true},color?:{r:number;g:number;b:number}):Promise<DeviceRuntimeState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
-    if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
-    if(!this.displayed?.lightPages||this.displayed.variant!=='dms_v2'||!DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId))return Promise.reject(new Error('Read the supported Darmoshark lighting mode before editing.'));
-    const shown=structuredClone(this.displayed);
-    let packet:Uint8Array,expected:DarmosharkLightPages;
-    try{
+  private changeLight(target:WriteTarget,mode:number,consent?:{confirm:true},color?:{r:number;g:number;b:number}):Promise<DeviceRuntimeState> {
+    return this.writeSetting(target,consent,()=>{
+      if(this.readIssues.length)throw new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`);
+      if(!this.shown?.lightPages||this.shown.variant!=='dms_v2'||!DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId))throw new Error('Read the supported Darmoshark lighting mode before editing.');
+      const shown=structuredClone(this.shown);
+      let packet:Uint8Array,expected:DarmosharkLightPages;
       if(color)({packet,expected}=planDarmosharkLightColor(shown.lightPages!,mode,color));
       else {packet=encodeDarmosharkLightMode(mode);expected=expectedDarmosharkLightMode(shown.lightPages!,mode);}
-    }catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed||!sameDarmosharkSnapshot(shown,this.displayed)||!sameDarmosharkLights(shown.lightPages,this.displayed.lightPages))throw new StaleDarmosharkSettings('Darmoshark lighting changed since this edit was requested. Refresh before editing.');
-      const before=await this.snapshot();
-      if(!sameDarmosharkSnapshot(shown,before)||!sameDarmosharkLights(shown.lightPages,before.lightPages))throw new StaleDarmosharkSettings('Darmoshark lighting changed since it was displayed. Refresh before editing.');
-      if(sameDarmosharkLights(before.lightPages,expected))return this.publish(before);
-      await this.command(packet);await this.command(encodeDarmosharkSave());
-      const after=await this.snapshot();
-      if(!sameDarmosharkSnapshot(before,after))throw new Error('Darmoshark configuration changed during lighting readback.');
-      if(!sameDarmosharkLights(expected,after.lightPages))throw new StaleDarmosharkSettings('Darmoshark lighting was sent but not independently confirmed. Refresh to inspect it; the write was not repeated.');
-      return this.publish(after);
+      return async()=>{
+        if(!this.shown||!sameDarmosharkSnapshot(shown,this.shown)||!sameDarmosharkLights(shown.lightPages,this.shown.lightPages))throw this.fail('stale','Darmoshark lighting changed since this edit was requested. Refresh before editing.',{keepSession:true});
+        const before=await this.snapshot();
+        if(!sameDarmosharkSnapshot(shown,before)||!sameDarmosharkLights(shown.lightPages,before.lightPages))throw this.fail('stale','Darmoshark lighting changed since it was displayed. Refresh before editing.',{keepSession:true});
+        if(sameDarmosharkLights(before.lightPages,expected))return this.publish(before);
+        await this.sending(async()=>{await this.command(packet);await this.command(encodeDarmosharkSave());});
+        const after=await this.verifying(()=>this.snapshot());
+        if(!sameDarmosharkSnapshot(before,after))throw new Error('Darmoshark configuration changed during lighting readback.');
+        if(!sameDarmosharkLights(expected,after.lightPages))throw this.fail('readback-mismatch','Darmoshark lighting was sent but not independently confirmed. Refresh to inspect it; the write was not repeated.',{keepSession:true});
+        return this.publish(after);
+      };
     });
   }
   private change(change:DarmosharkChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     // Record edits share this gate; profile and lighting paths check it separately.
+    // It runs before consent, as before the shared core.
     if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
-    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
-    if(!this.displayed)return Promise.reject(this.failure??new Error('Read Darmoshark settings before editing.'));
-    let requested:DarmosharkChange;const shown=structuredClone(this.displayed);
-    try{requested=structuredClone(change);planDarmosharkChange(shown,this.candidate,requested);}catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed||!sameDarmosharkSnapshot(shown,this.displayed))throw new StaleDarmosharkSettings('Darmoshark settings changed since this edit was requested. Refresh before editing.');
-      if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(shown.macros,this.displayed.macros))throw new StaleDarmosharkSettings('Darmoshark macros changed since this edit was requested. Refresh before editing.');
-      const before=await this.snapshot();
-      if(!sameDarmosharkSnapshot(shown,before))throw new StaleDarmosharkSettings('Darmoshark settings changed since they were displayed. Refresh before editing.');
-      if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(shown.macros,before.macros))throw new StaleDarmosharkSettings('Darmoshark macro readback is unavailable or changed. Refresh before assigning a macro.');
-      let latest=before;
-      for(const write of planDarmosharkChange(before,this.candidate,requested)){
-        await this.command(write.packet);await this.command(encodeDarmosharkSave());
-        const after=await this.snapshot();
-        if(!sameDarmosharkSnapshot(write.expected,after))throw new Error('Darmoshark readback mismatch. A partial change may have applied; reconnect to inspect settings.');
-        if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(before.macros,after.macros))throw new StaleDarmosharkSettings('The Darmoshark binding was sent, but its macro contents could not be confirmed unchanged. Refresh to inspect it; the write was not repeated.');
-        latest=after;
-      }
-      return this.publish(latest);
+    return this.writeSetting(changeTarget(change),consent,()=>{
+      if(!this.shown)throw this.failure??new Error('Read Darmoshark settings before editing.');
+      const shown=structuredClone(this.shown),requested=structuredClone(change);
+      planDarmosharkChange(shown,this.candidate,requested);
+      return async()=>{
+        if(!this.shown||!sameDarmosharkSnapshot(shown,this.shown))throw this.fail('stale','Darmoshark settings changed since this edit was requested. Refresh before editing.',{keepSession:true});
+        if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(shown.macros,this.shown.macros))throw this.fail('stale','Darmoshark macros changed since this edit was requested. Refresh before editing.',{keepSession:true});
+        const before=await this.snapshot();
+        if(!sameDarmosharkSnapshot(shown,before))throw this.fail('stale','Darmoshark settings changed since they were displayed. Refresh before editing.',{keepSession:true});
+        if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(shown.macros,before.macros))throw this.fail('stale','Darmoshark macro readback is unavailable or changed. Refresh before assigning a macro.',{keepSession:true});
+        let latest=before;
+        for(const write of planDarmosharkChange(before,this.candidate,requested)){
+          await this.sending(async()=>{await this.command(write.packet);await this.command(encodeDarmosharkSave());});
+          const after=await this.verifying(()=>this.snapshot());
+          if(!sameDarmosharkSnapshot(write.expected,after))throw new Error('Darmoshark readback mismatch. A partial change may have applied; reconnect to inspect settings.');
+          if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(before.macros,after.macros))throw this.fail('readback-mismatch','The Darmoshark binding was sent, but its macro contents could not be confirmed unchanged. Refresh to inspect it; the write was not repeated.',{keepSession:true});
+          latest=after;
+        }
+        return this.publish(latest);
+      };
     });
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'dpi',value},consent);}
@@ -352,12 +339,12 @@ class Session extends EventTarget implements MouseSession {
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(id==='darmoshark-light-mode'){
       if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'mode'))return Promise.reject(new Error('Invalid Darmoshark lighting selection.'));
-      return this.changeLight(values.mode,consent);
+      return this.changeLight({setting:'settingGroup',item:id},values.mode,consent);
     }
     const effect=DARMOSHARK_COLOR_EFFECTS.find(row=>row.id===id);
     if(effect){
       if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==3||!['r','g','b'].every(key=>Object.hasOwn(values,key)))return Promise.reject(new Error('Invalid Darmoshark effect color selection.'));
-      return this.changeLight(effect.mode,consent,{r:values.r,g:values.g,b:values.b});
+      return this.changeLight({setting:'settingGroup',item:effect.id},effect.mode,consent,{r:values.r,g:values.g,b:values.b});
     }
     if(id==='darmoshark-profile'){
       if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'profile')||!Number.isInteger(values.profile)||values.profile<1||values.profile>5)return Promise.reject(new Error('Invalid Darmoshark profile selection.'));
@@ -368,11 +355,9 @@ class Session extends EventTarget implements MouseSession {
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'button',button,actionId},consent);}
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'keyboard',button,binding},consent);}
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'macro-binding',button,binding},consent);}
-  cancel():void{this.end(new Error('Darmoshark session cancelled.'));}
-  async disconnect():Promise<void>{this.cancel();await this.close();}
 }
 export function createDarmosharkSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
-  const candidate=device&&getDarmosharkCandidate(device.vendorId,device.productId),endpoint=device as DarmosharkDevice;
-  if(!candidate||!getDarmosharkTransport(device)||!['open','close','sendReport','addEventListener','removeEventListener'].every(key=>typeof endpoint[key as keyof DarmosharkDevice]==='function'))throw new Error('No supported Darmoshark wired configuration interface matches this device.');
+  const candidate=device&&getDarmosharkCandidate(device.vendorId,device.productId),endpoint=requireTransport(device,['output','input']);
+  if(!candidate||!getDarmosharkTransport(device)||!endpoint)throw new Error('No supported Darmoshark wired configuration interface matches this device.');
   return new Session(endpoint,candidate,{...options});
 }

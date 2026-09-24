@@ -18,6 +18,20 @@ const officialSetDpi1200 = official.actions.find(action => action.name === 'Set 
 
 const setup = startAppAndBrowser();
 
+// A write shows the session core's phases after "Applying settings". React can
+// merge a phase that lasts less than one render into the next status (an
+// unplug during the SET does that), so a phase may be missing, but what is
+// shown must start with the check and keep the core's order. The frames the
+// device received prove the write itself.
+const WRITE_PHASES = ['Checking current settings', 'Sending changes', 'Verifying readback'];
+function assertWriteHistory(history, last) {
+  assert.deepEqual(history.slice(0, 4), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings']);
+  assert.equal(history.at(-1), last);
+  const phases = history.slice(4, -1);
+  assert.equal(phases[0], WRITE_PHASES[0], `write phases shown: ${phases.join(' > ')}`);
+  assert.deepEqual(phases, WRITE_PHASES.filter(phase => phases.includes(phase)), `write phases out of order: ${phases.join(' > ')}`);
+}
+
 test('connecting shows the device and the DPI and polling rate it holds', { timeout: 15000 }, async t => {
   const page = await connectScyrox(t, setup);
 
@@ -69,7 +83,7 @@ test('saving a new DPI sends one SET frame and shows the value read back', { tim
   assert.ok(trace.slice(set + 1).some(readsStage2), 'the page read stage 2 back after the SET');
 
   // What the user sees: the write phase, then the value read back.
-  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Settings ready']);
+  assertWriteHistory(await page.statusHistory(), 'Settings ready');
   assert.equal(await page.evaluate(`${activeStage}.getAttribute('aria-label')`), 'Stage 2, 1200 DPI');
   assert.doesNotMatch(await page.evaluate(`${activeStage}.textContent`), /Unsaved/);
   assert.equal(await page.evaluate(`${input('Stage 2 DPI')}.value`), '1200');
@@ -144,8 +158,10 @@ test('a write the device does not keep is reported and not shown as current', { 
 
   // What the user sees: an error, the last read marked unconfirmed, and 1200
   // only as an unsaved edit, never as the stage's value.
-  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Settings operation failed']);
-  assert.match(await page.evaluate(`document.querySelector('.hs-statusbar [role=alert]').textContent`), /^Scyrox did not retain the requested setting\./);
+  assertWriteHistory(await page.statusHistory(), 'Settings operation failed');
+  // The headline comes from the error catalog; the device's own message stays in the technical details.
+  assert.ok(await page.evaluate(`!!document.querySelector('.hs-statusbar [role=alert]')?.textContent.trim()`), 'an error is shown');
+  assert.match(await page.evaluate(`document.querySelector('.hs-error-detail code')?.textContent ?? ''`), /Scyrox did not retain the requested setting\./);
   assert.match(await page.evaluate(`document.querySelector('.hs-stale-readback').textContent`), /Current device values are unconfirmed/);
   assert.equal(await page.evaluate(`${activeStage}.getAttribute('aria-label')`), 'Stage 2, 800 DPI');
   assert.match(await page.evaluate(`${activeStage}.textContent`), /Active · Unsaved/);
@@ -198,7 +214,7 @@ test('unplugging the mouse while a write is in flight says the change may be on 
   // What the user sees: the write phase, the unplug, and a notice that the
   // write may have reached the mouse, with the next step. The session is not
   // remounted by the unplug, so the notice it sets survives.
-  assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Applying settings', 'Disconnected']);
+  assertWriteHistory(await page.statusHistory(), 'Disconnected');
   assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar > p').textContent`),
     'The USB device disconnected. Settings operations stopped. A change was being saved when the mouse disconnected, so it may already be on the mouse. Reconnect it and read the settings again to see what it holds.');
   assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar > p').getAttribute('role')`), 'alert');

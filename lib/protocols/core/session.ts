@@ -78,10 +78,22 @@ export interface SessionConfig {
   text?: Partial<SessionText>;
   /** Attach one inputreport listener: at construction, or when open() starts (SteelSeries, Aerox). */
   input?: 'construct' | 'open';
+  /**
+   * Pulsar cMouse and HID++: call device.open() first and arm the open
+   * deadline after it, as their own race did. Everyone else opens inside the
+   * deadline, in a microtask after a check.
+   */
+  openBeforeDeadline?: true;
   /** An input report with no request waiting: ignore it (default), or end the session (SteelSeries, Aerox). */
   unsolicitedInput?: 'ignore' | 'end';
   /** HID++ reads without a separate read confirmation. */
   readConsent?: false;
+  /**
+   * Scyrox: writeSetting() does not refuse a read-only state before the queue.
+   * The family refuses it inside the queue, after its fresh read, as it did
+   * before the core. sending() still refuses a read-only state.
+   */
+  readOnlyBeforeQueue?: false;
   /** Skip the identity check after each io() (Ninjutso and Pulsar V, if their trace needs it). */
   checkAfterIo?: false;
   /** HID++: a queue error never ends the session; the family's own try/catch calls end(). */
@@ -207,17 +219,24 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 
   // ----- lifecycle -----
 
-  /** Claims the device and opens it within the timeout. Razer and Incott pass their own open. */
+  /** Claims the device and opens it within the timeout. Razer passes its own open, to map access errors. */
   protected async open(openDevice?: () => Promise<void>): Promise<void> {
     if (OWNERS.has(this.device)) throw this.fail('busy-elsewhere', this.text.busyOpening);
     if (this.device.opened) throw this.fail('busy-elsewhere', this.text.busy);
     OWNERS.set(this.device, this.token);
     this.ownsDevice = true;
     if (this.config.input === 'open') this.device.addEventListener?.('inputreport', this.onInput);
-    await this.io(() => {
+    const startOpen = () => {
       this.opening = openDevice ? openDevice() : this.device.open();
       return this.opening;
-    }, { timeoutText: this.text.openTimeout });
+    };
+    const bounds = { timeoutText: this.text.openTimeout };
+    if (this.config.openBeforeDeadline) {
+      const opening = startOpen();
+      await this.io(() => opening, bounds);
+    } else {
+      await this.io(startOpen, bounds);
+    }
   }
 
   /** Ends the session once: later calls do nothing. The device is closed in the background. */
@@ -460,10 +479,11 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 
   /**
    * The one entry point for a write. In order: consent, then prepare() (the
-   * family's synchronous validation, which returns the body), then read-only;
-   * a rejection there sends nothing and emits no event. The body runs in the
-   * queue after a 'checking' event. If it fails after sending() let a frame
-   * out, the error says the device may have changed.
+   * family's synchronous validation, which returns the body), then read-only
+   * (unless readOnlyBeforeQueue is false); a rejection there sends nothing and
+   * emits no event. The body runs in the queue after a 'checking' event. If it
+   * fails after sending() let a frame out, the error says the device may have
+   * changed.
    */
   protected writeSetting<R>(target: WriteTarget, consent: { confirm: true } | undefined,
     prepare: () => () => Promise<R>, options: { consentText?: string } = {}): Promise<R> {
@@ -478,7 +498,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
       return Promise.reject(prepareFailure(thrown));
     }
     // No full check() here: HID++ setters queue behind a connect() that has not finished yet.
-    if (!this.ended && this.state?.writeMode === 'read-only') {
+    if (!this.ended && this.config.readOnlyBeforeQueue !== false && this.state?.writeMode === 'read-only') {
       return Promise.reject(this.fail('read-only', this.text.readOnly, refused));
     }
     return this.enqueue(async () => {
