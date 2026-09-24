@@ -59,7 +59,7 @@ export function startAppAndBrowser() {
       setup.browser = await startBrowser();
     })();
     return starting;
-  }, { timeout: 30000 });
+  }, { timeout: 120000 }); // site build plus a cold Chrome start on a CI runner
   // When a name pattern leaves no test to run in the file, node runs `after`
   // without waiting for `before` to finish. Wait for it here, or Chrome and
   // the server outlive the file and the run never ends.

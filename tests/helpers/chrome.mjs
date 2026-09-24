@@ -35,7 +35,8 @@ export function chromeArgs(profileDir, extraArgs = []) {
 
 // Starts Chrome and resolves once it prints its DevTools WebSocket endpoint.
 // `logs` collects stdout and stderr so a failed start can say why.
-export async function launchChrome({ chrome, args, cwd, env = process.env, startupTimeoutMs = 15000 }) {
+// A cold CI runner has taken more than 15 s to start Chrome; 60 s only bounds a real failure.
+export async function launchChrome({ chrome, args, cwd, env = process.env, startupTimeoutMs = 60000 }) {
   const logs = [];
   let spawnError;
   const child = spawn(chrome, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
