@@ -94,13 +94,18 @@ export interface SessionConfig {
    * before the core. sending() still refuses a read-only state.
    */
   readOnlyBeforeQueue?: false;
-  /** Skip the identity check after each io() (Ninjutso and Pulsar V, if their trace needs it). */
+  /**
+   * Pwnage: skip the check after each io(). It checked before each device
+   * call only, and its write catches keep the session on an error from a live
+   * session, so a check after the call would keep an identity change instead
+   * of ending the session.
+   */
   checkAfterIo?: false;
   /** HID++: a queue error never ends the session; the family's own try/catch calls end(). */
   queueErrors?: 'keep';
   /** HID++: an identity change ends the session wherever it is found, not only inside the queue. */
   endOnIdentityChange?: true;
-  /** HID++ dispatches {reason, error}; everyone else dispatches the error itself. */
+  /** HID++ and Endgame profile dispatch {reason, error}; everyone else dispatches the error itself. */
   disconnectDetail?(error: DeviceError): unknown;
 }
 
