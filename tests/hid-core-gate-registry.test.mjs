@@ -3,7 +3,7 @@
 // For every entry in MOUSE_DRIVERS: connect a session to the driver's stub
 // device (tests/helpers/driver-stubs.mjs), show it a state through
 // HidSession.prototype.showState, and call every setter it exposes, with
-// consent, in each case:
+// consent, and its DPI operation port if it has one, in each case:
 //   read-only                 the state's writeMode is 'read-only';
 //   without capability        the state lacks the setter's SettingKey capability;
 //   read-only after checking  the state turns read-only when the 'checking'
@@ -40,8 +40,9 @@ const { MOUSE_DRIVERS, resolveMouseDriver } = await load('/lib/protocols/registr
 const { HidSession } = await load('/lib/protocols/core/session.ts');
 const { SETTING_CAPABILITY } = await load('/lib/protocols/core/write-gate.ts');
 const { deviceErrorData } = await load('/lib/protocols/core/device-error.ts');
-const { canDispatchHardwareWrite } = await load('/lib/protocols/control-actions.ts');
+const { canDispatchDpiOperation, canDispatchHardwareWrite } = await load('/lib/protocols/control-actions.ts');
 const { canDispatchHardwareCommand } = await load('/lib/protocols/hardware-commands.ts');
+const { dpiSlotOffer, makeDpiSlotRequest } = await load('/lib/protocols/dpi-operations.ts');
 
 // Session deadlines stay real; vendor pacing below them runs at once, so ~1200
 // connects finish in seconds. Every session gets this timeout.
@@ -72,10 +73,38 @@ const COMMAND_SETTERS = {
 };
 const SETTERS = [...Object.keys(VALUE_SETTERS), ...Object.keys(COMMAND_SETTERS)];
 
+/**
+ * The DPI operation port of the MouseSession contract (dpiOperations), which
+ * the controls call without a setter (control-actions.ts performDpiOperation).
+ * It is tested like setDpiStage, with (stage, value), and edits the same
+ * setting; a result other than 'confirmed' is its refusal.
+ */
+const DPI_OPERATION = 'dpiOperations.execute';
+
 /** The SettingKey each setter writes: the gate and the controls share one vocabulary (design section 2). */
 function settingOf(setter) {
   if (setter === 'deleteMacro') return 'macro';
+  if (setter === DPI_OPERATION) return 'dpiStage';
   return VALUE_SETTERS[setter] ?? COMMAND_SETTERS[setter];
+}
+
+function exposes(session, setter) {
+  return typeof (setter === DPI_OPERATION ? session.dpiOperations?.execute : session[setter]) === 'function';
+}
+
+/** The request the controls would send the DPI operation port to set `stage` to `value`. */
+function dpiRequest(session, stage, value) {
+  const offer = dpiSlotOffer(session.dpiOperations.describe(), stage);
+  assert.ok(offer, `the DPI operation port offers no edit of stage ${stage}; offer one in the stub`);
+  return makeDpiSlotRequest(offer, value);
+}
+
+/** Calls a setter with consent; the DPI operation's request carries its own. */
+async function invoke(session, setter, args) {
+  if (setter !== DPI_OPERATION) return session[setter](...args, yes);
+  const result = await session.dpiOperations.execute(dpiRequest(session, ...args));
+  if (result.kind !== 'confirmed') throw new Error(`${result.kind}: ${result.reason}`);
+  return result.state;
 }
 
 /** Arguments for a setter the connected state does not offer (UNOFFERED below); the call must still be refused. */
@@ -86,6 +115,7 @@ const UNOFFERED_ARGS = {
   setSettingGroup: ['group', { value: 1 }], setButtonAction: [1, 'mouse.left'], setKeyboardBinding: [1, { usage: 4, modifiers: 0 }],
   setButtonParameters: [1, 'action', { value: 1 }], deleteMacro: [1], setMacroBinding: [1, { slot: 1, mode: 'repeat', repeat: 1 }],
   setMacro: [1, [{ type: 'key', usage: 4, pressed: true }, { type: 'key', usage: 4, pressed: false }]],
+  [DPI_OPERATION]: [1, 800],
 };
 
 // ----- arguments the controls would send -----
@@ -200,6 +230,12 @@ function commandArgs(command) {
  * the state offers nothing for it.
  */
 function offeredArgs(setter, state, session) {
+  if (setter === DPI_OPERATION) {
+    return valueCandidates(state, 'dpiStage').find(([stage, value]) => {
+      const offer = dpiSlotOffer(session.dpiOperations.describe(), stage);
+      return offer && canDispatchDpiOperation(state, session, makeDpiSlotRequest(offer, value));
+    });
+  }
   const kind = VALUE_SETTERS[setter];
   if (kind) {
     const found = valueCandidates(state, kind).find(([target, value]) => canDispatchHardwareWrite(state, session, kind, value, target));
@@ -315,6 +351,7 @@ const CRASHES = {
  */
 const OTHER_TARGET = {
   'mchose setDpiStage': { setting: 'dpi', reason: 'writes through dpiOperations with target {setting:"dpi"} (mchose-session.ts), so removing dpiStage leaves the write open' },
+  'mchose dpiOperations.execute': { setting: 'dpi', reason: 'writeDpiOperation writes with target {setting:"dpi"} (mchose-session.ts), so removing dpiStage leaves the write open' },
   'ninjutso setButtonMapping': { setting: 'buttonAction', reason: 'calls setButtonAction, whose write names buttonAction (ninjutso-session.ts), so removing buttonMappings leaves the write open' },
 };
 
@@ -356,7 +393,7 @@ async function call(connection, setter, args) {
   phases.length = 0;
   let error;
   try {
-    await session[setter](...args, yes);
+    await invoke(session, setter, args);
   } catch (thrown) {
     error = thrown;
   }
@@ -392,11 +429,12 @@ for (const [, names, module] of registrySource.matchAll(/import\s*\{([^}]*)\}\s*
   for (const name of names.match(/\bcreate\w*Session\b/g) ?? []) familyOfCreate.set(name, familyOfModule(module));
 }
 
-test('every setter of the MouseSession contract has a case here', async () => {
+test('every setter and the DPI operation port of the MouseSession contract have a case here', async () => {
   const runtime = await readFile(new URL('../lib/protocols/runtime.ts', import.meta.url), 'utf8');
   const contract = runtime.match(/export interface MouseSession extends EventTarget \{([\s\S]*?)\n\}/)[1];
   const setters = [...contract.matchAll(/^\s*(set\w+|deleteMacro)\??\(/gm)].map(match => match[1]);
   assert.deepEqual([...new Set(setters)].sort(), [...SETTERS].sort());
+  assert.match(contract, /^\s*dpiOperations\?:\s*DpiOperationPort;/m, `the contract has no dpiOperations port; update ${DPI_OPERATION} here`);
 });
 
 test('every registered driver has a family with write-frame rules', () => {
@@ -498,7 +536,7 @@ async function checkSetter(t, driver, family, setter, args, offered) {
 async function checkDriver(t, driver) {
   const family = familyOfCreate.get(driver.create.name);
   const probe = await connect(driver, family);
-  const setters = SETTERS.filter(setter => typeof probe.session[setter] === 'function');
+  const setters = [...SETTERS, DPI_OPERATION].filter(setter => exposes(probe.session, setter));
   const offered = Object.fromEntries(setters.map(setter => [setter, offeredArgs(setter, probe.state, probe.session)]));
   await probe.session.disconnect();
   assert.ok(setters.length, `${driver.id} exposes no setter`);
