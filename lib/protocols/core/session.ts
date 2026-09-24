@@ -126,7 +126,8 @@ export interface IoOptions {
   timeoutText?: string;
   /**
    * Evaluated at the deadline: true rejects with a kept 'timeout' error instead
-   * of ending the session (AULA, Darmoshark).
+   * of ending the session. No family passes it today: their optional reads
+   * are request() exchanges and decide in onTimeout().
    */
   optional?: () => boolean;
   /** The message of that kept error. */
