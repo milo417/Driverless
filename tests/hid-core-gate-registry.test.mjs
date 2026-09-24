@@ -403,14 +403,16 @@ async function call(connection, setter, args) {
 }
 
 /**
- * How a call was refused: 'request' for a DeviceError that says nothing was
- * sent (the gate's read-only and unavailable, or the family's stale,
- * invalid-value, ...); 'uncoded' for a family's plain Error that has no code
- * yet; 'crash' for anything else.
+ * How a call was refused: 'request' for a coded DeviceError, a decision the
+ * gate or the family made on purpose (read-only, unavailable, stale,
+ * invalid-value, unsupported, ...); 'uncoded' for a family's plain Error that
+ * has no code yet; 'crash' for anything else, such as a TypeError. That no
+ * frame was written is asserted separately.
  */
+const NOT_A_DECISION = new Set(['unclassified', 'internal']);
 function refusalKind(error) {
   const data = deviceErrorData(error);
-  if (data?.category === 'request') return 'request';
+  if (data && !NOT_A_DECISION.has(data.code)) return 'request';
   const original = data?.code === 'unclassified' ? error.cause : error;
   return original?.constructor === Error ? 'uncoded' : 'crash';
 }
