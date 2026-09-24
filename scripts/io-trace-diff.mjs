@@ -4,8 +4,9 @@
 //   node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>]
 //
 // For every test recorded on both sides, device by device:
-// - the device events (session created, open, close, every report sent or
-//   received, with its report id and bytes) must be identical and in order;
+// - the device events (session created, with the device's vendorId:productId,
+//   then open, close, every report sent or received, with its report id and
+//   bytes) must be identical and in order;
 // - the ms of the timers scheduled by lib/protocols/ code for that device are
 //   compared as a multiset between its consecutive device events, so moving a
 //   delay from a family file into the shared core is fine, changing its value
@@ -17,8 +18,13 @@
 // a test that creates sessions from two loops running at once can give the
 // same streams other numbers from run to run. When a test differs device by
 // device, it still passes if every base device pairs with a head device whose
-// stream is identical (events, bytes, order and timers); the report prints the
-// pairing. A changed byte, call or timer on any device leaves no such pairing.
+// stream is identical (ids, events, bytes, order and timers); the report
+// prints the pairing. A changed byte, call or timer on any device leaves no
+// such pairing, and neither does a stream that moved to a device with other ids.
+//
+// Both sides must come from the same recorder: a base recorded before the
+// create event carried the device's ids cannot be compared with a head that
+// has them (record the base again).
 //
 // It also fails, and no allow entry can excuse it (lost-io, no-coverage), when:
 // - a test recorded device calls on the base and none on the head
@@ -123,7 +129,10 @@ const isCall = event => event.k === 'call';
 
 function describeEvent(event) {
   if (!event) return '(nothing)';
-  if (event.k === 'create') return `create ${event.f} device ${event.d}`;
+  if (event.k === 'create') {
+    const ids = event.hid === undefined ? '' : ` (${event.hid})`;
+    return `create ${event.f} device ${event.d}${ids}`;
+  }
   const report = event.id === undefined ? '' : ` report ${event.id}`;
   const bytes = event.x === undefined ? '' : ` ${event.x}`;
   return `${event.f} device ${event.d} ${event.m}${report}${bytes}`;
@@ -145,6 +154,27 @@ export function splitEvents(events) {
   }
   for (const gap of gaps) gap.sort((a, b) => (a ?? -1) - (b ?? -1));
   return { device, gaps };
+}
+
+/**
+ * Whether the recorder that wrote this trace put the device's ids in its create
+ * events: true or false, or undefined when the trace created no device.
+ */
+function recordsDeviceIds(tests) {
+  for (const entry of tests.values()) {
+    const create = entry.events.find(event => event.k === 'create');
+    if (create) return create.hid !== undefined;
+  }
+  return undefined;
+}
+
+/** Every create event would differ, so the diff refuses to compare such traces at all. */
+function requireSameRecorder(base, head) {
+  const baseIds = recordsDeviceIds(base);
+  const headIds = recordsDeviceIds(head);
+  if (baseIds === undefined || headIds === undefined || baseIds === headIds) return;
+  const older = baseIds ? 'head' : 'base';
+  throw new Error(`the ${older} trace has no device ids in its create events; record it again with this checkout's recorder`);
 }
 
 // ----- comparing one test -----
@@ -235,11 +265,11 @@ function headDevicesByStream(after) {
 }
 
 /**
- * Pairs every base device with a head device whose stream is identical, and
- * returns the pairs whose numbers differ: [{base, head}]. Returns undefined
- * when no pairing makes every stream identical, or when the timers outside any
- * device differ. Devices with identical streams pair in number order, so they
- * keep their numbers.
+ * Pairs every base device with a head device whose stream is identical, ids
+ * included, and returns the pairs whose numbers differ: [{base, head}].
+ * Returns undefined when no pairing makes every stream identical, or when the
+ * timers outside any device differ. Devices with identical streams pair in
+ * number order, so they keep their numbers.
  */
 export function renumberedDevices(base, head) {
   const before = eventsByDevice(base.events);
@@ -331,6 +361,7 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
   if (recordedFamily && recordedFamily !== family) {
     throw new Error(`the head was recorded with --family ${recordedFamily}; diff it with --family ${recordedFamily}`);
   }
+  requireSameRecorder(base, head);
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
   const report = emptyReport();
