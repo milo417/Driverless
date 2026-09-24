@@ -18,6 +18,8 @@
 // 3. Make its connected state offer every setter the family supports, or list the setter in
 //    UNOFFERED (tests/hid-core-gate-registry.test.mjs) with the reason it cannot be offered.
 // 4. Add the family's write-frame rule to tests/helpers/write-frames.mjs.
+// 5. For a new family, list its test files in FAMILY_FILES (tests/hid-core-write-phases.test.mjs):
+//    with the gate test, they must send a write frame through every this.sending( call of its session.
 
 import { readFile } from 'node:fs/promises';
 import { AulaMemoryDevice } from './aula-memory-device.mjs';

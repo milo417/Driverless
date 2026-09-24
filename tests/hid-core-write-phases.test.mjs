@@ -157,6 +157,7 @@ test('every registered family has a write-frame rule, and each quoted codec line
 });
 
 test('every registered family has replay files, and the slow ones are replayed by test', () => {
+  for (const family of families) assert.ok(FAMILY_FILES[family], `${family}: list its test files in FAMILY_FILES`);
   assert.deepEqual(Object.keys(FAMILY_FILES).sort(), [...families].sort());
   for (const file of [GATE_TEST, ...Object.values(FAMILY_FILES).flat()]) {
     assert.ok(existsSync(join(root, file)), `${file} does not exist`);
