@@ -6,6 +6,12 @@
       "test": "Rival 3 table cancel does not publish success or repeat a setting write",
       "kind": "timers",
       "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The test cancels inside sendReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-compx.test.mjs",
+      "test": "classic performance mode applies every pair in official order with independently verified intermediate states",
+      "kind": "calls",
+      "reason": "Device numbering only: devices 13 and 14 swap places. The test runs the lamzu and wlmouse loops at once (Promise.all) with real vendor delays, and the trace numbers devices in the order their sessions are created, so which loop creates its next session first depends on timing. The unmodified CompX session (6fe79fed) swaps the same two devices in 2 of 3 runs of this test. Every device's stream (bytes, order and timers) is identical to one base device's stream; only the numbers differ."
     }
   ]
 }
