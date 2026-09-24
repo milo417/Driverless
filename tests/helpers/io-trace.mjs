@@ -44,11 +44,13 @@
 // lost its device calls from a test that did not run:
 //   {"file":"tests/x.test.mjs","test":"name","events":[...]}
 // Events:
-//   {"k":"create","f":"incott","d":0}
+//   {"k":"create","f":"incott","d":0,"hid":"3554:f58a"}
 //   {"k":"call","f":"incott","d":0,"m":"sendFeatureReport","id":9,"x":"8f00000000000000"}
 //   {"k":"timer","d":0,"ms":10,"src":"incott-session.ts"}
 // d is the device's index within the test, in the order sessions were first
-// created for it. A timer made outside any device scope has no d.
+// created for it. hid is the device's vendorId:productId in hex when the
+// session was created, so the diff never pairs two different devices. A timer
+// made outside any device scope has no d.
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -131,11 +133,17 @@ function wrapDeviceMethods(device, family) {
   }
 }
 
+/** A USB id as four hex digits; anything else a fake device holds, as text. */
+function usbId(value) {
+  return typeof value === 'number' ? value.toString(16).padStart(4, '0') : String(value);
+}
+
 function traceDevice(device, family) {
   if (!device || typeof device !== 'object') return;
   const trace = currentTrace();
   const index = deviceIndex(trace, device);
-  trace.events.push({ k: 'create', f: family, d: index });
+  const hid = `${usbId(device.vendorId)}:${usbId(device.productId)}`;
+  trace.events.push({ k: 'create', f: family, d: index, hid });
   if (!wrappedDevices.has(device)) wrapDeviceMethods(device, family);
   // The rest of this create call, and everything it schedules, belongs to this device.
   currentDevice.enterWith(index);

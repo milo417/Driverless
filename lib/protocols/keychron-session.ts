@@ -1,6 +1,9 @@
 import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
-import {createHidCloser} from './hid-close';
+import {DeviceError} from './core/device-error';
+import {HidSession} from './core/session';
+import {requireTransport,type HidTransport,type InputReport} from './core/transport';
+import type {WriteTarget} from './core/write-gate';
 import {KEYCHRON_CANDIDATES,KEYCHRON_M6_SOURCE} from './keychron-candidates';
 import {decodeKeychronReceiver,decodeKeychronSleep,decodeKeychronStatus,encodeKeychronReceiver,encodeKeychronSleepRead,encodeKeychronStatus,encodeKeychronWrite,keychronConfigurationKey,validKeychronDpi,KEYCHRON_M6_DPI,KEYCHRON_M6_RATES,type KeychronM6Status,type KeychronM6Operation} from './keychron-codec';
 
@@ -23,9 +26,6 @@ export interface KeychronM6Session extends EventTarget {
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   cancel():void;disconnect():Promise<void>;
-}
-interface OutputDevice extends HidDevice,EventTarget {
-  opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>;
 }
 function byteLength(report:HidReport):number {
   if(!report || !Array.isArray(report.items) || !report.items.length || report.items.length>64)return -1;
@@ -64,80 +64,69 @@ export function matchKeychronAdapter(device:HidDevice):KeychronM6Match|null {
   if(!match || controlCollections!==1 || [0xb3,0xb4,0xb5,0xb6].some(id=>counts.get(id)!==1))return null;
   return {...model,adapterId:'keychron-m6-config',writeMode:'experimental-device',hardwareVerified:false,evidence:[KEYCHRON_M6_SOURCE,KEYCHRON_LAUNCHER_SOURCE],settingsOutputBytes:match.out,settingsInputBytes:match.input};
 }
-const OWNERS=new WeakMap<object,symbol>();
-class StaleSettings extends Error {}
-class OptionalSleepRead extends Error {}
-interface Pending {report:number;length:number;commands:number[];matcher?:(value:DataView)=>boolean;resolve(value:DataView):void;reject(error:Error):void;rejectOptional?:(error:Error)=>void;timer:ReturnType<typeof setTimeout>}
-class Session extends EventTarget implements KeychronM6Session {
-  private readonly owner=Symbol('keychron');private readonly aborter=new AbortController();
-  private readonly timeout:number;private readonly hidApi?:HidApi;private readonly consent:boolean;
-  private tail:Promise<unknown>=Promise.resolve();private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;
-  private failure?:Error;private pending?:Pending;private snapshot?:KeychronM6Status;private refreshRequired=false;
+/** A sleep read that failed. The family records the gap and keeps reading. */
+class OptionalSleepRead extends DeviceError {
+  constructor(message:string){super('unavailable',message);}
+}
+/** Reads that saw the device change keep the session and need a new read before the next edit. */
+const CHANGED={keepSession:true,refresh:true};
+/** The reply an exchange waits for. */
+interface ExpectedReply {report:number;length:number;commands:number[];matcher?:(value:DataView)=>boolean;optionalSleep:boolean}
+/** What an edit changes, as the write gate names it. */
+function operationTarget(operation:KeychronM6Operation,value:number,stage?:number):WriteTarget {
+  switch(operation){
+    case 'dpi':return {setting:'dpi'};
+    case 'dpi-stage':return {setting:'dpiStage',item:stage};
+    case 'active-stage':return {setting:'activeDpiStage',item:value};
+    case 'polling-rate':return {setting:'pollingRate'};
+    case 'sleep-timeout':return {setting:'sleepTimeout'};
+    case 'lift-off-distance':return {setting:'liftOffDistance'};
+    case 'motion-sync':return {setting:'motionSync'};
+    case 'angle-snapping':return {setting:'angleSnapping'};
+    case 'ripple-control':return {setting:'settingGroup',item:'keychron-ripple'};
+  }
+}
+class Session extends HidSession<DeviceRuntimeState,KeychronM6Status> implements KeychronM6Session {
   private sleepReadIssue?:string;
-  constructor(private readonly device:OutputDevice,private readonly match:KeychronM6Match,options:KeychronM6Options) {
-    super();this.timeout=options.timeoutMs??1500;this.consent=options.confirmRead===true;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid Keychron timeout.');
-    this.hidApi=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    this.device.addEventListener('inputreport',this.onInput);this.hidApi?.addEventListener('disconnect',this.onUnplug);
+  constructor(device:HidTransport,private readonly match:KeychronM6Match,options:KeychronM6Options) {
+    const timeoutMs=options.timeoutMs??1500;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Keychron timeout.');
+    super(device,options,{label:'Keychron',timeoutMs,input:'construct',text:{
+      consentRead:'Explicit confirmation is required for Keychron M6 reads.',
+      identityChanged:'Keychron M6 descriptor or identity changed.',
+      ownershipChanged:'Keychron ownership changed.',
+      busy:'Keychron device is already open or opening.',
+      notConnected:'Connect Keychron M6 first.',
+      timeout:'Keychron communication timed out.',
+      openTimeout:'Keychron open timed out.',
+      concurrent:'Connect Keychron M6 first.',
+      disconnected:'Keychron M6 disconnected.',
+    }});
   }
-  private check():void {
-    if(this.failure)throw this.failure;
-    if(!this.consent)throw new Error('Explicit confirmation is required for Keychron M6 reads.');
+  protected identityHolds():boolean {
     const current=matchKeychronAdapter(this.device);
-    if(!current || current.productId!==this.match.productId || current.settingsInputBytes!==this.match.settingsInputBytes || current.settingsOutputBytes!==this.match.settingsOutputBytes)throw new Error('Keychron M6 descriptor or identity changed.');
-    if(this.owned && OWNERS.get(this.device)!==this.owner)throw new Error('Keychron ownership changed.');
+    return !!current && current.productId===this.match.productId && current.settingsInputBytes===this.match.settingsInputBytes && current.settingsOutputBytes===this.match.settingsOutputBytes;
   }
-  private onUnplug=(event:Event):void=>{if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('Keychron M6 disconnected.'));};
-  private onInput=(event:Event):void=>{
-    const input=event as Event&{device:HidDevice;reportId:number;data:DataView};const p=this.pending;
-    if(!p || input.device!==this.device || input.reportId!==p.report)return;
-    if(!(input.data instanceof DataView) || input.data.byteLength!==p.length){
-      const error=new Error('Keychron reply length mismatch.');if(p.rejectOptional)p.rejectOptional(error);else this.end(error);return;
+  /** The copied reply, a reply of the wrong length, or undefined when the report answers another command. */
+  private reply(input:InputReport,expected:ExpectedReply):{value:DataView}|{error:DeviceError}|undefined {
+    if(input.reportId!==expected.report)return undefined;
+    if(!(input.data instanceof DataView) || input.data.byteLength!==expected.length){
+      if(expected.optionalSleep)return {error:new OptionalSleepRead('Keychron reply length mismatch.')};
+      throw new Error('Keychron reply length mismatch.');
     }
-    if(p.matcher ? !p.matcher(input.data) : !p.commands.includes(input.data.getUint8(0)))return;
+    if(expected.matcher ? !expected.matcher(input.data) : !expected.commands.includes(input.data.getUint8(0)))return undefined;
     const bytes=Uint8Array.from(new Uint8Array(input.data.buffer,input.data.byteOffset,input.data.byteLength));
-    p.resolve(new DataView(bytes.buffer));
-  };
-  private end(error:Error):void {
-    if(this.failure)return;this.failure=error;this.snapshot=undefined;this.aborter.abort();
-    const p=this.pending;this.pending=undefined;if(p){clearTimeout(p.timer);p.reject(error);}
-    this.device.removeEventListener('inputreport',this.onInput);this.hidApi?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private close():Promise<void> {
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&OWNERS.get(this.device)===this.owner,opening:()=>this.opening,
-      release:()=>{if(OWNERS.get(this.device)===this.owner)OWNERS.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'Keychron'});
-    return this.closer();
-  }
-  private async open():Promise<void> {
-    if(this.device.opened || OWNERS.has(this.device))throw new Error('Keychron device is already open or opening.');
-    OWNERS.set(this.device,this.owner);this.owned=true;
-    let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{await Promise.race([Promise.resolve().then(()=>{this.check();this.opening=this.device.open();return this.opening;}),new Promise<never>((_,reject)=>{
-      abort=()=>reject(this.failure??new Error('Keychron cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});
-      timer=setTimeout(()=>{const error=new Error('Keychron open timed out.');this.end(error);reject(error);},this.timeout);
-    })]);}finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}this.check();
+    return {value:new DataView(bytes.buffer)};
   }
   private exchange(report:number,response:number,length:number,commands:number[],packet:Uint8Array<ArrayBuffer>,matcher?:(value:DataView)=>boolean,optionalSleep=false):Promise<DataView> {
-    this.check();if(!this.device.opened || !this.owned || this.pending)throw new Error('Connect Keychron M6 first.');
-    return new Promise((resolve,reject)=>{
-      let sent=false;let reply:DataView|undefined;let optionalFailure:OptionalSleepRead|undefined;
-      const finish=()=>{
-        if(!sent||(!reply&&!optionalFailure)||this.failure)return;
-        clearTimeout(timer);this.pending=undefined;if(optionalFailure)reject(optionalFailure);else resolve(reply!);
-      };
-      const rejectOptional=(error:Error)=>{optionalFailure=new OptionalSleepRead(error.message);finish();};
-      const timer=setTimeout(()=>{
-        const error=new Error('Keychron communication timed out.');
-        if(optionalSleep&&sent)rejectOptional(error);else this.end(error);
-      },this.timeout);
-      this.pending={report:response,length,commands,matcher,timer,reject,resolve:value=>{reply??=value;finish();},...(optionalSleep?{rejectOptional}:{})};
-      Promise.resolve().then(()=>{this.check();return this.device.sendReport(report,packet);}).then(()=>{sent=true;finish();},error=>this.end(error instanceof Error?error:new Error(String(error))));
+    this.check();this.requireOpen();
+    const expected:ExpectedReply={report:response,length,commands,matcher,optionalSleep};
+    // A failed sleep read wins over a reply that also arrived; both wait for the send to finish.
+    return this.request({
+      send:()=>this.device.sendReport!(report,packet),
+      accept:input=>this.reply(input,expected),
+      onTimeout:sent=>optionalSleep&&sent?{error:new OptionalSleepRead('Keychron communication timed out.')}:'end',
     });
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const result=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){const failure=error instanceof Error?error:new Error(String(error));if(failure instanceof StaleSettings)this.refreshRequired=true;else this.end(failure);throw failure;}});
-    this.tail=result.catch(()=>undefined);return result;
   }
   private async receiverIdentity() {
     return decodeKeychronReceiver(await this.exchange(0xb5,0xb6,this.match.settingsInputBytes,[3],encodeKeychronReceiver()));
@@ -155,18 +144,18 @@ class Session extends EventTarget implements KeychronM6Session {
     if(this.sleepReadIssue)delete status.sleepMinutes;
     if(receiver) {
       const after=await this.receiverIdentity();
-      if(receiver.raw.length!==after.raw.length || receiver.raw.some((byte,index)=>byte!==after.raw[index]))throw new StaleSettings('Keychron paired identity changed during reading. Refresh settings.');
+      if(receiver.raw.length!==after.raw.length || receiver.raw.some((byte,index)=>byte!==after.raw[index]))throw this.fail('changed-during-read','Keychron paired identity changed during reading. Refresh settings.',CHANGED);
       status.receiver=after;
     }
     return status;
   }
   private async consistentStatus():Promise<KeychronM6Status> {
     const first=await this.status(),second=await this.status();
-    if(keychronConfigurationKey(first)!==keychronConfigurationKey(second))throw new StaleSettings('Keychron settings changed during reading. Refresh settings.');
+    if(keychronConfigurationKey(first)!==keychronConfigurationKey(second))throw this.fail('changed-during-read','Keychron settings changed during reading. Refresh settings.',CHANGED);
     return second;
   }
   private publish(status:KeychronM6Status):DeviceRuntimeState {
-    this.check();this.snapshot=structuredClone(status);this.refreshRequired=false;
+    this.check();
     const dpi=status.stages[status.activeStage];
     const state:DeviceRuntimeState & {identityVerified:false;evidenceLevel:string}={adapterId:'keychron-m6-config',model:this.match.model,protocolVersion:'Keychron M6 B3/B5',hardwareVerified:false,identityVerified:false,
       writeMode:'experimental-device',connection:this.match.connection,evidenceLevel:'source-reviewed-synthetic-tested',
@@ -183,41 +172,42 @@ class Session extends EventTarget implements KeychronM6Session {
       telemetry:{...(dpi===undefined?{}:{dpiX:dpi,dpiY:dpi,dpiStages:status.stages.map(x=>({x,y:x})),activeStage:status.activeStage+1}),pollingRateHz:status.rate,
         ...(status.batteryPercent===undefined?{}:{batteryPercent:status.batteryPercent}),charging:status.charging}};
     if(!state.featureIssues?.length)delete state.featureIssues;
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    return this.showState(state,status);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{if(!this.owned)await this.open();return this.publish(await this.consistentStatus());});}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.sleepReadIssue=undefined;return this.publish(await this.consistentStatus());});}
   private set(operation:KeychronM6Operation,value:number,consent?:{confirm:true},stage?:number):Promise<DeviceRuntimeState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Keychron writes.'));
-    const invalid=operation==='active-stage'?!Number.isInteger(value)||value<1||value>5
-      : operation==='polling-rate'?!KEYCHRON_M6_RATES.some(rate=>rate===value)
-      : operation==='sleep-timeout'?!Number.isInteger(value)||value<1||value>240
-      : operation==='lift-off-distance'?![1,2].includes(value)
-      : ['motion-sync','angle-snapping','ripple-control'].includes(operation)?![0,1].includes(value)
-      : !validKeychronDpi(value);
-    if(invalid)return Promise.reject(new Error('Unsupported Keychron setting value.'));
-    if(operation==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>5))return Promise.reject(new Error('Unsupported Keychron DPI stage.'));
-    const shown=this.snapshot?keychronConfigurationKey(this.snapshot):undefined;
-    const encodedValue=operation==='active-stage'?value-1:value,encodedStage=stage===undefined?undefined:stage-1;
-    if(this.snapshot)try{encodeKeychronWrite(this.snapshot,operation,encodedValue,encodedStage);}catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.snapshot || !shown)throw new Error('Connect Keychron M6 first.');
-      const stale=()=>{this.refreshRequired=true;return new StaleSettings('Keychron settings changed since display. Explicitly refresh before applying.');};
-      if(this.refreshRequired || keychronConfigurationKey(this.snapshot)!==shown)throw stale();
-      let before:KeychronM6Status;
-      try{before=await this.consistentStatus();}catch(error){if(error instanceof StaleSettings)throw stale();throw error;}
-      if(keychronConfigurationKey(before)!==shown)throw stale();
-      if(operation==='sleep-timeout'&&before.sleepMinutes===undefined)throw new StaleSettings('Keychron sleep readback is unavailable. Refresh before editing sleep.');
-      const {packet,expected}=encodeKeychronWrite(before,operation,encodedValue,encodedStage);
-      if(keychronConfigurationKey(expected)===keychronConfigurationKey(before))return this.publish(before);
-      // B6 is only an opaque notification; it cannot satisfy a B4 status query.
-      const ackMatcher=operation==='sleep-timeout'?(view:DataView)=>view.getUint8(0)===0x0a || view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x0a
-        :packet[0]===0x42?(view:DataView)=>view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x42:undefined;
-      await this.exchange(packet[0]===0x42?0xb3:0xb5,packet[0]===0x42?0xb4:0xb6,packet[0]===0x42?63:this.match.settingsInputBytes,[packet[0],0xe4],packet,ackMatcher);
-      const after=await this.consistentStatus().catch(error=>{throw new Error(`Keychron post-write status failed: ${error instanceof Error?error.message:String(error)}`);});
-      if(keychronConfigurationKey(after)!==keychronConfigurationKey(expected))throw new Error('Keychron setting readback mismatch or another setting changed.');
-      if(operation==='sleep-timeout'&&after.sleepMinutes===undefined)throw new StaleSettings('Keychron sleep write was sent but independent sleep readback failed. Refresh to inspect the result; the write was not repeated.');
-      return this.publish(after);
+    return this.writeSetting(operationTarget(operation,value,stage),consent,()=>{
+      const invalid=operation==='active-stage'?!Number.isInteger(value)||value<1||value>5
+        : operation==='polling-rate'?!KEYCHRON_M6_RATES.some(rate=>rate===value)
+        : operation==='sleep-timeout'?!Number.isInteger(value)||value<1||value>240
+        : operation==='lift-off-distance'?![1,2].includes(value)
+        : ['motion-sync','angle-snapping','ripple-control'].includes(operation)?![0,1].includes(value)
+        : !validKeychronDpi(value);
+      if(invalid)throw new Error('Unsupported Keychron setting value.');
+      if(operation==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>5))throw new Error('Unsupported Keychron DPI stage.');
+      const shown=this.shown?keychronConfigurationKey(this.shown):undefined;
+      const encodedValue=operation==='active-stage'?value-1:value,encodedStage=stage===undefined?undefined:stage-1;
+      if(this.shown)encodeKeychronWrite(this.shown,operation,encodedValue,encodedStage);
+      return async()=>{
+        if(!this.shown || !shown)throw new Error('Connect Keychron M6 first.');
+        const stale=()=>{this.refreshRequired=true;return this.fail('stale','Keychron settings changed since display. Explicitly refresh before applying.',CHANGED);};
+        if(this.refreshRequired || keychronConfigurationKey(this.shown)!==shown)throw stale();
+        let before:KeychronM6Status;
+        try{before=await this.consistentStatus();}catch(error){if(error instanceof DeviceError&&error.code==='changed-during-read')throw stale();throw error;}
+        if(keychronConfigurationKey(before)!==shown)throw stale();
+        if(operation==='sleep-timeout'&&before.sleepMinutes===undefined)throw this.fail('stale','Keychron sleep readback is unavailable. Refresh before editing sleep.',CHANGED);
+        const {packet,expected}=encodeKeychronWrite(before,operation,encodedValue,encodedStage);
+        if(keychronConfigurationKey(expected)===keychronConfigurationKey(before))return this.publish(before);
+        // B6 is only an opaque notification; it cannot satisfy a B4 status query.
+        const ackMatcher=operation==='sleep-timeout'?(view:DataView)=>view.getUint8(0)===0x0a || view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x0a
+          :packet[0]===0x42?(view:DataView)=>view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x42:undefined;
+        await this.sending(()=>this.exchange(packet[0]===0x42?0xb3:0xb5,packet[0]===0x42?0xb4:0xb6,packet[0]===0x42?63:this.match.settingsInputBytes,[packet[0],0xe4],packet,ackMatcher));
+        const after=await this.verifying(()=>this.consistentStatus()).catch(error=>{throw new Error(`Keychron post-write status failed: ${error instanceof Error?error.message:String(error)}`);});
+        if(keychronConfigurationKey(after)!==keychronConfigurationKey(expected))throw new Error('Keychron setting readback mismatch or another setting changed.');
+        if(operation==='sleep-timeout'&&after.sleepMinutes===undefined)throw this.fail('write-unconfirmed','Keychron sleep write was sent but independent sleep readback failed. Refresh to inspect the result; the write was not repeated.',CHANGED);
+        return this.publish(after);
+      };
     });
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('dpi',value,consent);}
@@ -232,11 +222,9 @@ class Session extends EventTarget implements KeychronM6Session {
     if(id!=='keychron-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid Keychron ripple setting.'));
     return this.set('ripple-control',values.enabled,consent);
   }
-  cancel():void{this.end(new Error('Keychron session cancelled.'));}
-  async disconnect():Promise<void>{this.cancel();await this.close();}
 }
 export function createKeychronSession(device:HidDevice,options:KeychronM6Options={}):KeychronM6Session {
-  const match=matchKeychronAdapter(device),output=device as OutputDevice;
-  if(!match || ['open','close','sendReport','addEventListener','removeEventListener'].some(name=>typeof (output as unknown as Record<string,unknown>)[name]!=='function'))throw new Error('No reviewed Keychron M6 control interface.');
+  const match=matchKeychronAdapter(device),output=requireTransport(device,['output','input']);
+  if(!match || !output)throw new Error('No reviewed Keychron M6 control interface.');
   return new Session(output,match,options);
 }

@@ -376,6 +376,59 @@ test('open uses the family open when given one, and times out with the open text
   await assert.rejects(new Probe(slow, {}, { text: { openTimeout: 'Probe open timed out.' } }).connect(), { code: 'timeout', message: 'Probe open timed out.' });
 });
 
+test('a family open that refuses with access-denied keeps that code through the queue and ends the session (Razer on macOS)', async () => {
+  class Guarded extends Probe {
+    connect() {
+      return this.enqueue(() => this.open(() => this.device.open().catch(error => {
+        throw this.fail('access-denied', `Probe could not open: ${error.message}`, { cause: error });
+      })));
+    }
+  }
+  const refused = new Device();
+  const denial = new DOMException('Failed to open the device.', 'NotAllowedError');
+  refused.open = async () => { refused.calls.push('open'); throw denial; };
+  const session = new Guarded(refused);
+  const failure = await session.connect().catch(error => error);
+  assert.ok(failure instanceof DeviceError);
+  assert.equal(failure.code, 'access-denied');
+  assert.equal(failure.category, 'link');
+  assert.equal(failure.message, 'Probe could not open: Failed to open the device.');
+  assert.equal(failure.cause, denial);
+  assert.equal(failure.terminal, true);
+  assert.equal(session.failure, failure);
+  assert.equal(refused.opened, false);
+});
+
+test('openBeforeDeadline calls device.open() before arming the open deadline (Pulsar cMouse, HID++)', async () => {
+  const real = globalThis.setTimeout;
+  for (const [config, expected] of [[{}, ['timer 30', 'open']], [{ openBeforeDeadline: true }, ['open', 'timer 30']]]) {
+    const device = new Device();
+    const order = [];
+    const open = device.open.bind(device);
+    device.open = () => { order.push('open'); return open(); };
+    globalThis.setTimeout = (callback, ms, ...args) => { order.push(`timer ${ms}`); return real(callback, ms, ...args); };
+    try {
+      await new Probe(device, {}, config).connect();
+    } finally {
+      globalThis.setTimeout = real;
+    }
+    assert.deepEqual(order, expected);
+  }
+
+  const late = new Device();
+  let release;
+  late.openGate = new Promise(resolve => { release = resolve; });
+  const session = new Probe(late, {}, { timeoutMs: 1000, openBeforeDeadline: true });
+  const connecting = session.connect();
+  await tick();
+  session.cancel();
+  await assert.rejects(connecting, { code: 'cancelled' });
+  release();
+  await tick();
+  assert.equal(late.opened, false);
+  assert.equal(late.count('close'), 1);
+});
+
 test('an open that finishes after cancel is closed exactly once and releases the device', async () => {
   const device = new Device();
   let release;
@@ -528,6 +581,36 @@ test('writeSetting checks consent, then prepare, then read-only; a refusal sends
   assert.deepEqual(seen, []);
   assert.deepEqual(device.writes(), []);
   assert.equal(session.failure, undefined);
+});
+
+test('readOnlyBeforeQueue false lets a read-only write run its fresh read in the queue; sending() still refuses it (Scyrox)', async () => {
+  const { device, session } = await connected({}, { readOnlyBeforeQueue: false });
+  session.showState({ ...STATE, writeMode: 'read-only' });
+  const seen = phases(session);
+  const write = () => session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.io(() => device.receiveFeatureReport(1));
+    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+  });
+
+  const refused = await write().catch(error => error);
+  assert.equal(refused.code, 'read-only');
+  assert.equal(refused.keepSession, true);
+  assert.equal(refused.setting, 'dpi');
+  assert.equal(refused.mayHaveChanged, false);
+  assert.deepEqual(seen, ['checking']);
+  assert.equal(device.count('get 1'), 1);
+  assert.deepEqual(device.writes(), []);
+  assert.equal(session.failure, undefined);
+
+  // The family's own refusal after its read is what the caller sees.
+  const stale = session.fail('read-only', 'Probe is read-only because a field could not be decoded.', { keepSession: true, refresh: true });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.io(() => device.receiveFeatureReport(1));
+    throw stale;
+  }), error => error === stale);
+  assert.equal(device.count('get 1'), 2);
+  assert.equal(session.refreshRequired, true);
+  assert.deepEqual(device.writes(), []);
 });
 
 test('a prepare() that finds the session already ended rejects with that terminal failure, not a kept one', async () => {

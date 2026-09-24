@@ -6,7 +6,9 @@
 // --root   runs the tests of another checkout (for example an extracted copy of
 //          the base commit) with this checkout's preload, so both sides of a
 //          comparison are recorded by the same harness.
-// --family only the test files that load that family's session module.
+// --family only the test files that load that family's session module. HID++
+//          has none of its own: its tests create it through lib/hid.ts, so for
+//          hidpp these are the files that load lib/hid.ts or the registry.
 // --list   print the selected test files and exit.
 //
 // The out directory must not exist yet, or be empty: stale trace files from an
@@ -45,12 +47,25 @@ function parseArgs(argv) {
   return options;
 }
 
+/** The files through which a test creates any registered session. */
+const ENTRY_POINTS = ['/lib/protocols/registry.ts', '/lib/hid.ts'];
+
+/**
+ * The paths a test names to reach one family's session. The HID++ session
+ * lives in runtime.ts, which the HID++ tests never name: they create it
+ * through createMouseSession in lib/hid.ts.
+ */
+function familyNeedles(module) {
+  if (familyOfModule(module) === 'hidpp') return [`/lib/protocols/${module}.ts`, ...ENTRY_POINTS];
+  return [`/lib/protocols/${module}.ts`];
+}
+
 /** A test is selected when it loads a registered session module, the registry or lib/hid.ts. */
 export function selectTests(root, family) {
   const modules = registeredSessionModules(readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8'))
     .filter(module => !family || familyOfModule(module) === family);
-  const needles = modules.map(module => `/lib/protocols/${module}.ts`);
-  if (!family) needles.push('/lib/protocols/registry.ts', '/lib/hid.ts');
+  const needles = modules.flatMap(familyNeedles);
+  if (!family) needles.push(...ENTRY_POINTS);
   return readdirSync(join(root, 'tests'))
     .filter(name => name.endsWith('.test.mjs'))
     .sort()

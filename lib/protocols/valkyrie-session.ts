@@ -1,59 +1,51 @@
-import type {HidApi,HidDevice} from '../hid';
+import type {HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
-import {createHidCloser} from './hid-close';
+import {HidSession} from './core/session';
+import {requireTransport,type HidTransport} from './core/transport';
+import type {WriteTarget} from './core/write-gate';
 import {VALKYRIE_DPI_UI_SOURCE,VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,valkyrieCandidate,type ValkyrieCandidate} from './valkyrie-candidates';
 import {VALKYRIE_RATES,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,patchValkyrieDpiGroup,valkyrieIndependentAxes,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity, readValkyrieDpi, type ValkyrieReadIssue} from './valkyrie-codec';
 
-interface FeatureDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>}
 export interface ValkyrieSessionOptions extends MouseSessionOptions {commandDelayMs?:number;settleAfterWriteMs?:number}
 export function matchValkyrieAdapter(device:HidDevice):RuntimeAdapterMatch|null {
   const candidate=valkyrieCandidate(device);return candidate?{adapterId:'valkyrie-m5-config',model:candidate.model,vendorId:candidate.vendorId,productId:candidate.productId,connection:'wired',hardwareVerified:false,writeMode:'read-only',discovery:'protocol-handshake',evidence:[VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,VALKYRIE_DPI_UI_SOURCE]}:null;
 }
 interface Snapshot {identity:ValkyrieIdentity;profile:number;dpi:ValkyrieDpi;rate:number;lod?:number;angle?:boolean;motion?:boolean;ripple?:boolean}
 class ValkyrieReadError extends Error {}
-class ValkyrieStaleState extends Error {}
-const OWNERS=new WeakMap<object,symbol>();
-const errorOf=(value:unknown):Error=>value instanceof Error?value:new Error(String(value));
 const identityKey=(identity:ValkyrieIdentity)=>`${identity.id}:${identity.firmware}`;
 const snapshotKey=(value:Snapshot)=>JSON.stringify([identityKey(value.identity),value.profile,valkyrieDpiKey(value.dpi),value.rate,value.lod,value.angle,value.motion,value.ripple]);
 
-class ValkyrieSession extends EventTarget implements MouseSession {
-  private readonly owner=Symbol('valkyrie');private readonly aborter=new AbortController();private readonly timeout:number;private readonly commandDelay:number;private readonly settle:number;private readonly api?:HidApi;
-  private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;private terminal?:Error;private tail:Promise<unknown>=Promise.resolve();private identity?:ValkyrieIdentity;private displayed?:Snapshot;private refreshRequired=false;
-  constructor(private readonly device:FeatureDevice,private readonly candidate:ValkyrieCandidate,private readonly options:ValkyrieSessionOptions){
-    super();this.timeout=options.timeoutMs??1500;this.commandDelay=options.commandDelayMs??10;this.settle=options.settleAfterWriteMs??100;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000||[this.commandDelay,this.settle].some(value=>!Number.isInteger(value)||value<0||value>3000))throw new Error('Invalid Valkyrie timing options.');
-    this.api=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);this.api?.addEventListener('disconnect',this.onDisconnect);
+class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession {
+  private readonly commandDelay:number;private readonly settle:number;private identity?:ValkyrieIdentity;
+  constructor(device:HidTransport,private readonly candidate:ValkyrieCandidate,options:ValkyrieSessionOptions){
+    const timeoutMs=options.timeoutMs??1500,commandDelay=options.commandDelayMs??10,settle=options.settleAfterWriteMs??100;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||[commandDelay,settle].some(value=>!Number.isInteger(value)||value<0||value>3000))throw new Error('Invalid Valkyrie timing options.');
+    super(device,options,{label:'Valkyrie',timeoutMs,text:{
+      timeout:'Valkyrie operation timed out.',
+      busy:'Valkyrie device is already open or opening.',
+      consentRead:'Confirm Valkyrie configuration reads first.',
+      consentWrite:'Confirm Valkyrie settings writes first.',
+      identityChanged:'Valkyrie USB identity or configuration interface changed.',
+      notConnected:'Connect the Valkyrie mouse first.',
+      disconnected:'Valkyrie disconnected.',
+      closed:'Valkyrie session closed.',
+    }});
+    this.commandDelay=commandDelay;this.settle=settle;
   }
-  private onDisconnect=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.stop(new Error('Valkyrie disconnected.'));};
-  private check():void {
-    if(this.terminal)throw this.terminal;if(this.options.confirmRead!==true)throw new Error('Confirm Valkyrie configuration reads first.');
-    if(valkyrieCandidate(this.device)!==this.candidate)throw new Error('Valkyrie USB identity or configuration interface changed.');
-    if(this.owned&&OWNERS.get(this.device)!==this.owner)throw new Error('Valkyrie session ownership changed.');
-  }
-  private connected():void {this.check();if(!this.owned||!this.device.opened)throw new Error('Connect the Valkyrie mouse first.');}
-  private close():Promise<void>{this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&OWNERS.get(this.device)===this.owner,opening:()=>this.opening,release:()=>{if(OWNERS.get(this.device)===this.owner)OWNERS.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'Valkyrie'});return this.closer();}
-  private stop(error:Error):void {if(this.terminal)return;this.terminal=error;this.displayed=undefined;this.aborter.abort();this.api?.removeEventListener('disconnect',this.onDisconnect);this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);}
-  private async bounded<T>(operation:()=>Promise<T>):Promise<T>{
-    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{const result=await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
-      abort=()=>reject(this.terminal??new Error('Valkyrie cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>{const error=new Error('Valkyrie operation timed out.');this.stop(error);reject(error);},this.timeout);
-    })]);this.check();return result;}finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
-  }
+  protected identityHolds():boolean {return valkyrieCandidate(this.device)===this.candidate;}
+  private connected():void {this.check();this.requireOpen();}
+  /** A 0 ms delay schedules no timer, as before the shared core. */
   private async delay(milliseconds:number):Promise<void>{
-    this.check();if(milliseconds===0)return;
-    await new Promise<void>((resolve,reject)=>{const abort=()=>{clearTimeout(timer);reject(this.terminal??new Error('Valkyrie cancelled.'));};const timer=setTimeout(()=>{this.aborter.signal.removeEventListener('abort',abort);resolve();},milliseconds);this.aborter.signal.addEventListener('abort',abort,{once:true});});this.check();
+    if(milliseconds===0){this.check();return;}
+    await this.sleep(milliseconds);
   }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T>{
-    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){const failure=errorOf(error);if(failure instanceof ValkyrieStaleState)this.refreshRequired=true;else this.stop(failure);throw failure;}});this.tail=task.catch(()=>undefined);return task;
-  }
-  private async send(packet:Uint8Array<ArrayBuffer>):Promise<void>{this.connected();await this.delay(this.commandDelay);await this.bounded(()=>this.device.sendFeatureReport(0,packet));}
+  private async send(packet:Uint8Array<ArrayBuffer>):Promise<void>{this.connected();await this.delay(this.commandDelay);await this.io(()=>this.device.sendFeatureReport!(0,packet));}
   /** Only GET is repeatable. No response checksum/profile echo is invented. */
   private async query<T>(command:number,args:readonly number[],decode:(raw:Uint8Array<ArrayBuffer>)=>T,key:(value:T)=>string):Promise<T>{
     let previous:string|undefined;
     for(let attempt=0;attempt<4;attempt++){
       await this.send(valkyriePacket(command,args));await this.delay(this.commandDelay);
-      const raw=valkyrieReply(await this.bounded(()=>this.device.receiveFeatureReport(0)),command);
+      const raw=valkyrieReply(await this.io(()=>this.device.receiveFeatureReport!(0)),command);
       if(!raw){previous=undefined;continue;}
       let value:T;try{value=decode(raw);}catch{previous=undefined;continue;}
       const current=key(value);if(current===previous)return value;previous=current;
@@ -87,19 +79,19 @@ class ValkyrieSession extends EventTarget implements MouseSession {
       const a=await this.optional(0x92,value=>value<=1),m=await this.optional(0x94,value=>value<=1);if(a!==undefined)angle=!!a;if(m!==undefined)motion=!!m;
     }
     const rippleCode=await this.optional(0x93,value=>value<=1),ripple=rippleCode===undefined?undefined:rippleCode===1;
-    if(await this.profile()!==profile)throw new ValkyrieStaleState('Valkyrie profile changed while reading. Refresh the configuration.');
+    if(await this.profile()!==profile)throw this.fail('changed-during-read','Valkyrie profile changed while reading. Refresh the configuration.',{keepSession:true,refresh:true});
     await this.readIdentity();return {identity,profile,dpi,rate,lod,angle,motion,ripple};
   }
   private async snapshot():Promise<Snapshot>{
     const first=await this.snapshotOnce(),second=await this.snapshotOnce();
     // A missing optional reading removes that control, not primary settings.
     for(const key of ['lod','angle','motion','ripple'] as const)if(first[key]===undefined||second[key]===undefined){first[key]=undefined;second[key]=undefined;}
-    if(snapshotKey(first)!==snapshotKey(second))throw new ValkyrieStaleState('Valkyrie configuration changed during the full read. Refresh before editing.');
+    if(snapshotKey(first)!==snapshotKey(second))throw this.fail('changed-during-read','Valkyrie configuration changed during the full read. Refresh before editing.',{keepSession:true,refresh:true});
     return second;
   }
   private readIssues:ValkyrieReadIssue[]=[];
   private publish(snapshot:Snapshot):DeviceRuntimeState {
-    this.connected();this.displayed=structuredClone(snapshot);this.refreshRequired=false;
+    this.connected();
     const {dpi}=snapshot,stages=dpi.stages,active=stages[dpi.active],rates=VALKYRIE_RATES.filter(rate=>rate<=this.candidate.pollingMax);
     // A field this build could not read is a field it cannot preserve across a write.
     const usable=this.readIssues.length===0,writable=usable&&valkyrieDpiWritable(dpi,this.candidate);
@@ -128,80 +120,84 @@ class ValkyrieSession extends EventTarget implements MouseSession {
     if(snapshot.ripple!==undefined)(state.settingGroups??=[]).push({id:'valkyrie-ripple',section:'performance',label:{zh:'波纹修正',en:'Ripple correction'},
       description:{zh:'只修改已独立读取的波纹修正开关，并回读确认；保留当前配置的其他设置。',en:'Change the independently read ripple setting and verify it, preserving the rest of the current configuration.'},
       fields:[{key:'enabled',label:{zh:'启用波纹修正',en:'Enable ripple correction'},kind:'boolean',current:Number(snapshot.ripple)}]});
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
-    if(!this.owned){if(this.device.opened||OWNERS.has(this.device))throw new Error('Valkyrie device is already open or opening.');OWNERS.set(this.device,this.owner);this.owned=true;await this.bounded(()=>{this.opening=this.device.open();return this.opening;});}
+    if(!this.owned)await this.open();
     return this.publish(await this.snapshot());
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>this.publish(await this.snapshot()));}
-  private mutate(change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm Valkyrie settings writes first.'));
-    // Every setter funnels through here. A field this build could not read is a field it
-    // cannot preserve across a write, so nothing is sent while any issue stands.
-    if(this.readIssues.length)return Promise.reject(new Error(`This Valkyrie mouse is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
-    const displayed=this.displayed?snapshotKey(this.displayed):undefined;
-    return this.enqueue(async()=>{
-      this.connected();if(!displayed||!this.displayed||this.refreshRequired||snapshotKey(this.displayed)!==displayed)throw new ValkyrieStaleState('Refresh Valkyrie settings before applying this edit.');
-      const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw new ValkyrieStaleState('Valkyrie settings changed since they were displayed. Refresh before editing.');
-      const expected=structuredClone(before),packet=change(expected);if(snapshotKey(before)===snapshotKey(expected))return this.publish(before);
-      // SET is sent once. A successful HID promise is not a verified change.
-      await this.send(packet);await this.delay(this.settle);
-      let after:Snapshot;try{after=await this.snapshot();}catch{throw new Error('Valkyrie write could not be verified. Reconnect to inspect the mouse.');}
-      if(snapshotKey(after)!==snapshotKey(expected))throw new Error('Valkyrie configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
+  private mutate(target:WriteTarget,change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    return this.writeSetting(target,consent,()=>{
+      // Every setter funnels through here. A field this build could not read is a field it
+      // cannot preserve across a write, so nothing is sent while any issue stands.
+      if(this.readIssues.length)throw this.fail('read-only',`This Valkyrie mouse is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`);
+      const displayed=this.shown?snapshotKey(this.shown):undefined;
+      return async()=>{
+        this.connected();if(!displayed||!this.shown||this.refreshRequired||snapshotKey(this.shown)!==displayed)throw this.fail('stale','Refresh Valkyrie settings before applying this edit.',{keepSession:true,refresh:true});
+        const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw this.fail('stale','Valkyrie settings changed since they were displayed. Refresh before editing.',{keepSession:true,refresh:true});
+        const expected=structuredClone(before),packet=change(expected);if(snapshotKey(before)===snapshotKey(expected))return this.publish(before);
+        // SET is sent once. A successful HID promise is not a verified change.
+        await this.sending(async()=>{
+          await this.send(packet);
+          await this.delay(this.settle);
+        });
+        let after:Snapshot;try{after=await this.verifying(()=>this.snapshot());}catch{throw new Error('Valkyrie write could not be verified. Reconnect to inspect the mouse.');}
+        if(snapshotKey(after)!==snapshotKey(expected))throw new Error('Valkyrie configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
+      };
     });
   }
   private setDpiValue(value:number,stage:number|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(!validValkyrieDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>6))return Promise.reject(new Error('Unsupported Valkyrie DPI value or stage.'));
-    if(!this.displayed||!valkyrieDpiWritable(this.displayed.dpi,this.candidate)||stage!==undefined&&!validValkyrieDpi(this.displayed.dpi.stages[stage-1].x,this.candidate))return Promise.reject(new Error('Valkyrie DPI table or disabled stage is outside the confirmed write scope.'));
-    return this.mutate(expected=>{expected.dpi=patchValkyrieDpi(expected.dpi,stage===undefined?expected.dpi.active:stage-1,value,this.candidate);return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
+    if(!this.shown||!valkyrieDpiWritable(this.shown.dpi,this.candidate)||stage!==undefined&&!validValkyrieDpi(this.shown.dpi.stages[stage-1].x,this.candidate))return Promise.reject(new Error('Valkyrie DPI table or disabled stage is outside the confirmed write scope.'));
+    const target:WriteTarget=stage===undefined?{setting:'dpi'}:{setting:'dpiStage',item:stage};
+    return this.mutate(target,expected=>{expected.dpi=patchValkyrieDpi(expected.dpi,stage===undefined?expected.dpi.active:stage-1,value,this.candidate);return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.setDpiValue(value,undefined,consent);}
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.setDpiValue(value,stage,consent);}
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    const dpi=this.displayed?.dpi;
+    const dpi=this.shown?.dpi;
     if(!dpi||!valkyrieDpiWritable(dpi,this.candidate)||!Number.isInteger(stage)||stage<1||stage>6||!validValkyrieDpi(dpi.stages[stage-1].x,this.candidate))return Promise.reject(new Error('Unsupported or disabled Valkyrie DPI stage.'));
-    return this.mutate(expected=>{expected.dpi.active=stage-1;expected.dpi.raw[2]=stage-1;return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
+    return this.mutate({setting:'activeDpiStage',item:stage},expected=>{expected.dpi.active=stage-1;expected.dpi.raw[2]=stage-1;return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
   }
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     let packet:Uint8Array<ArrayBuffer>;try{packet=valkyrieRatePacket(value,this.candidate);}catch(error){return Promise.reject(error);}
-    return this.mutate(expected=>{expected.rate=value;return packet;},consent);
+    return this.mutate({setting:'pollingRate'},expected=>{expected.rate=value;return packet;},consent);
   }
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    const index=this.candidate.lod.indexOf(value);if(index<0||this.displayed?.lod===undefined)return Promise.reject(new Error('Unsupported Valkyrie lift-off setting.'));
-    return this.mutate(expected=>{if(expected.lod===undefined)throw new ValkyrieStaleState('Valkyrie lift-off reading is unavailable.');expected.lod=value;return valkyriePacket(0x11,[index]);},consent);
+    const index=this.candidate.lod.indexOf(value);if(index<0||this.shown?.lod===undefined)return Promise.reject(new Error('Unsupported Valkyrie lift-off setting.'));
+    return this.mutate({setting:'liftOffDistance'},expected=>{if(expected.lod===undefined)throw this.fail('unavailable','Valkyrie lift-off reading is unavailable.',{keepSession:true,refresh:true,setting:'liftOffDistance'});expected.lod=value;return valkyriePacket(0x11,[index]);},consent);
   }
   private booleanSetting(key:'angle'|'motion',value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(typeof value!=='boolean'||this.displayed?.[key]===undefined)return Promise.reject(new Error('Unsupported Valkyrie sensor setting.'));
-    return this.mutate(expected=>{if(expected[key]===undefined)throw new ValkyrieStaleState('Valkyrie sensor reading is unavailable.');expected[key]=value;return valkyriePacket(key==='angle'?0x12:0x14,[Number(value)]);},consent);
+    if(typeof value!=='boolean'||this.shown?.[key]===undefined)return Promise.reject(new Error('Unsupported Valkyrie sensor setting.'));
+    const setting=key==='angle'?'angleSnapping':'motionSync';
+    return this.mutate({setting},expected=>{if(expected[key]===undefined)throw this.fail('unavailable','Valkyrie sensor reading is unavailable.',{keepSession:true,refresh:true,setting});expected[key]=value;return valkyriePacket(key==='angle'?0x12:0x14,[Number(value)]);},consent);
   }
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.booleanSetting('motion',value,consent);}
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.booleanSetting('angle',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const group=/^valkyrie-(axes|color)-([1-6])$/.exec(id);
     if(group){
-      if(!this.displayed)return Promise.reject(new Error('Read Valkyrie settings before editing.'));
+      if(!this.shown)return Promise.reject(new Error('Read Valkyrie settings before editing.'));
       const kind=group[1] as 'axes'|'color',stage=Number(group[2])-1;
       const draft=values&&Object.getPrototypeOf(values)===Object.prototype?{...values}:values;
-      try{patchValkyrieDpiGroup(this.displayed.dpi,stage,kind,draft,this.candidate,this.displayed.identity);}catch(error){return Promise.reject(error);}
-      return this.mutate(expected=>{
+      try{patchValkyrieDpiGroup(this.shown.dpi,stage,kind,draft,this.candidate,this.shown.identity);}catch(error){return Promise.reject(error);}
+      return this.mutate({setting:'settingGroup',item:id},expected=>{
         expected.dpi=patchValkyrieDpiGroup(expected.dpi,stage,kind,draft,this.candidate,expected.identity);
         return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);
       },consent);
     }
     if(id!=='valkyrie-ripple'||!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Unsupported Valkyrie setting group or value.'));
-    if(this.displayed?.ripple===undefined)return Promise.reject(new Error('Valkyrie ripple reading is unavailable.'));
+    if(this.shown?.ripple===undefined)return Promise.reject(new Error('Valkyrie ripple reading is unavailable.'));
     const enabled=values.enabled===1;
-    return this.mutate(expected=>{
-      if(expected.ripple===undefined)throw new ValkyrieStaleState('Valkyrie ripple reading is unavailable.');
+    return this.mutate({setting:'settingGroup',item:id},expected=>{
+      if(expected.ripple===undefined)throw this.fail('unavailable','Valkyrie ripple reading is unavailable.',{keepSession:true,refresh:true,setting:'settingGroup'});
       expected.ripple=enabled;return valkyriePacket(0x13,[Number(enabled)]);
     },consent);
   }
-  cancel():void{this.stop(new Error('Valkyrie session cancelled.'));}
-  async disconnect():Promise<void>{this.stop(new Error('Valkyrie session closed.'));await this.close();}
 }
 export function createValkyrieSession(device:HidDevice,options:ValkyrieSessionOptions={}):MouseSession {
-  const candidate=valkyrieCandidate(device),feature=device as FeatureDevice;
-  if(!candidate||!['open','close','sendFeatureReport','receiveFeatureReport','addEventListener','removeEventListener'].every(key=>typeof feature[key as keyof FeatureDevice]==='function'))throw new Error('Unsupported Valkyrie wired configuration interface.');
+  const candidate=valkyrieCandidate(device),feature=requireTransport(device,['feature','input']);
+  if(!candidate||!feature)throw new Error('Unsupported Valkyrie wired configuration interface.');
   return new ValkyrieSession(feature,candidate,options);
 }

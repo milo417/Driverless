@@ -1,8 +1,10 @@
-import { createHidCloser } from './hid-close';
 import { aeroxButtonCapabilities, decodeAeroxButtons, encodeAeroxButton } from './steelseries-aerox-buttons';
 import { AEROX3_REACTIVE_GROUP, aeroxReactiveGroup, decodeAeroxReactive, encodeAeroxReactive } from './steelseries-aerox-reactive';
-import type { HidApi, HidDevice, HidReport } from '../hid';
+import type { HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import { HidSession } from './core/session';
+import { requireTransport, type HidTransport } from './core/transport';
+import type { WriteTarget } from './core/write-gate';
 import {
   AEROX3, AEROX3_BRIGHTNESS_GROUP, aeroxCommand, aeroxDpi, aeroxInput, aeroxPolling, aeroxReply,
   encodeAeroxActiveStage, encodeAeroxBrightness, encodeAeroxDpi,
@@ -10,14 +12,6 @@ import {
   verifyAeroxFirmware, verifyAeroxSlot, type AeroxConfig, type AeroxEdit,
 } from './steelseries-aerox-codec';
 
-interface OutputDevice extends HidDevice, EventTarget {
-  opened: boolean;
-  open(): Promise<void>;
-  close(): Promise<void>;
-  sendReport(id: number, data: BufferSource): Promise<void>;
-}
-const OWNERS = new WeakMap<object, symbol>();
-class EditNeedsRead extends Error {}
 function exactReport(reports: HidReport[], bytes: number): boolean {
   return Array.isArray(reports) && reports.length === 1 && reports[0]?.reportId === 0 &&
     Array.isArray(reports[0].items) && reports[0].items.length === 1 && reports[0].items[0]?.reportSize === 8 && reports[0].items[0]?.reportCount === bytes;
@@ -31,121 +25,44 @@ export function matchSteelSeriesAerox3Adapter(device: HidDevice): RuntimeAdapter
     connection: 'wired', hardwareVerified: false, writeMode: 'experimental-device', evidence: [AEROX3.source] };
 }
 
-class AeroxSession extends EventTarget implements MouseSession {
-  private readonly token = Symbol('steelseries-aerox3');
-  private readonly aborter = new AbortController();
-  private readonly timeout: number;
-  private readonly hidApi?: HidApi;
-  private tail: Promise<unknown> = Promise.resolve();
-  private opening?: Promise<void>;
-  private closer?: () => Promise<void>;
-  private owned = false;
-  private failure?: Error;
-  private displayed?: AeroxConfig;
-  private pending?: { command: number; resolve: (bytes: Uint8Array) => void; reject: (error: Error) => void };
-
-  constructor(private readonly device: OutputDevice, private readonly options: MouseSessionOptions) {
-    super();
-    this.timeout = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) throw new Error('Invalid Aerox timeout.');
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { hid?: HidApi }).hid);
-    this.hidApi?.addEventListener('disconnect', this.onUnplug);
+class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implements MouseSession {
+  constructor(device: HidTransport, options: MouseSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Aerox timeout.');
+    super(device, options, { label: 'Aerox', timeoutMs, input: 'open', unsolicitedInput: 'end', text: {
+      timeout: 'Aerox communication timed out. Reconnect before retrying.',
+      consentRead: 'Explicit confirmation is required for experimental Aerox reads.',
+      identityChanged: 'Aerox identity or descriptor changed.',
+      ownershipChanged: 'Aerox ownership changed.',
+    } });
   }
-  private onUnplug = (event: Event): void => {
-    if ((event as Event & { device: HidDevice }).device === this.device) this.end(new Error('Aerox device disconnected.'));
-  };
-  private onInput = (event: Event): void => {
-    try {
-      const input = event as Event & { device: OutputDevice; reportId: number; data: DataView };
-      if (input.device !== this.device || input.reportId !== 0 || !this.pending) throw new Error('Unexpected Aerox input report.');
-      const bytes = aeroxInput(input.data);
-      if (bytes[0] !== this.pending.command) throw new Error('Aerox reply does not match the pending command.');
-      const pending = this.pending;
-      this.pending = undefined;
-      pending.resolve(bytes);
-    } catch (error) { this.end(error instanceof Error ? error : new Error(String(error))); }
-  };
-  private check(): void {
-    if (this.failure) throw this.failure;
-    if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for experimental Aerox reads.');
-    if (!matchSteelSeriesAerox3Adapter(this.device)) throw new Error('Aerox identity or descriptor changed.');
-    if (this.owned && OWNERS.get(this.device) !== this.token) throw new Error('Aerox ownership changed.');
-  }
+  protected identityHolds(): boolean { return matchSteelSeriesAerox3Adapter(this.device) !== null; }
+  /** An edit that keeps the session forgets the shown settings, so the next edit asks for a fresh read. */
+  protected kept(): void { this.shown = undefined; }
   private connected(): void {
     this.check();
-    if (!this.owned || !this.device.opened) throw new Error('Connect the Aerox device first.');
-  }
-  private end(error: Error): void {
-    if (this.failure) return;
-    this.failure = error;
-    this.displayed = undefined;
-    this.pending?.reject(error);
-    this.pending = undefined;
-    this.aborter.abort();
-    this.hidApi?.removeEventListener('disconnect', this.onUnplug);
-    this.device.removeEventListener('inputreport', this.onInput);
-    this.dispatchEvent(new CustomEvent('disconnect', { detail: error }));
-    void this.close().catch(() => undefined);
-  }
-  private close(): Promise<void> {
-    this.closer ??= createHidCloser({ device: this.device,
-      ownsDevice: () => this.owned && OWNERS.get(this.device) === this.token,
-      opening: () => this.opening,
-      release: () => { if (OWNERS.get(this.device) === this.token) OWNERS.delete(this.device); this.owned = false; },
-      timeoutMs: this.timeout, label: 'Aerox',
-    });
-    return this.closer();
-  }
-  private async io<T>(operation: () => Promise<T>): Promise<T> {
-    this.check();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let abort = () => {};
-    try {
-      const value = await Promise.race([
-        Promise.resolve().then(() => { this.check(); return operation(); }),
-        new Promise<never>((_, reject) => {
-          abort = () => reject(this.failure ?? new Error('Aerox session cancelled.'));
-          this.aborter.signal.addEventListener('abort', abort, { once: true });
-          timer = setTimeout(() => {
-            const error = new Error('Aerox communication timed out. Reconnect before retrying.');
-            this.end(error); reject(error);
-          }, this.timeout);
-        }),
-      ]);
-      this.check();
-      return value;
-    } finally { clearTimeout(timer); this.aborter.signal.removeEventListener('abort', abort); }
-  }
-  private delay(milliseconds: number): Promise<void> {
-    this.check();
-    return new Promise((resolve, reject) => {
-      const abort = () => { clearTimeout(timer); reject(this.failure ?? new Error('Aerox cancelled.')); };
-      const timer = setTimeout(() => { this.aborter.signal.removeEventListener('abort', abort); resolve(); }, milliseconds);
-      this.aborter.signal.addEventListener('abort', abort, { once: true });
-    });
-  }
-  private enqueue<T>(operation: () => Promise<T>): Promise<T> {
-    const task = this.tail.then(async () => {
-      try { this.check(); return await operation(); }
-      catch (error) {
-        if (error instanceof EditNeedsRead) this.displayed = undefined;
-        else this.end(error instanceof Error ? error : new Error(String(error)));
-        throw error;
-      }
-    });
-    this.tail = task.catch(() => undefined);
-    return task;
+    this.requireOpen();
   }
   private async exchange(frame: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
     this.connected();
-    await this.delay(10);
-    return this.io(async () => {
-      const reply = new Promise<Uint8Array>((resolve, reject) => { this.pending = { command: frame[0], resolve, reject }; });
-      void reply.catch(() => undefined);
-      await this.device.sendReport(0, frame);
-      this.check();
-      return reply;
+    await this.sleep(10);
+    let replied = false;
+    const reply = await this.request({
+      send: async () => {
+        await this.device.sendReport!(0, frame);
+        this.check();
+      },
+      // One reply per command: a second one ends the session, like any unsolicited input.
+      accept: input => {
+        if (replied || input.reportId !== 0) throw this.fail('protocol', 'Unexpected Aerox input report.');
+        const bytes = aeroxInput(input.data);
+        if (bytes[0] !== frame[0]) throw new Error('Aerox reply does not match the pending command.');
+        replied = true;
+        return { value: bytes };
+      },
     });
+    this.check();
+    return reply;
   }
   private query(command: number, ...parameters: number[]): Promise<Uint8Array> {
     return this.exchange(aeroxCommand(command, ...parameters));
@@ -169,7 +86,7 @@ class AeroxSession extends EventTarget implements MouseSession {
   private async stableConfig(): Promise<AeroxConfig> {
     const first = await this.readConfig();
     const second = await this.readConfig();
-    if (!sameAeroxConfig(first, second)) throw new EditNeedsRead('Aerox settings changed during read. Read again before editing.');
+    if (!sameAeroxConfig(first, second)) throw this.fail('changed-during-read', 'Aerox settings changed during read. Read again before editing.', { keepSession: true });
     return second;
   }
   private publish(config: AeroxConfig): DeviceRuntimeState {
@@ -213,86 +130,81 @@ class AeroxSession extends EventTarget implements MouseSession {
     const reactive = aeroxReactiveGroup(config.reactive);
     if (reactive) state.settingGroups!.push(reactive);
     else state.featureIssues!.push({ feature: 'lighting', message: 'Aerox returned invalid reactive-lighting flags. Other independently read settings remain available.' });
-    this.displayed = structuredClone(config);
-    this.dispatchEvent(new CustomEvent('statechange', { detail: structuredClone(state) }));
-    return structuredClone(state);
+    return this.showState(state, config);
   }
   connect(): Promise<DeviceRuntimeState> {
     return this.enqueue(async () => {
       if (!this.owned) {
-        if (this.device.opened || OWNERS.has(this.device)) throw new Error('Aerox device is already open or opening in another session.');
-        OWNERS.set(this.device, this.token);
-        this.owned = true;
-        this.device.addEventListener('inputreport', this.onInput);
-        await this.io(() => { this.opening = this.device.open(); return this.opening; });
-        await this.delay(500);
+        await this.open();
+        await this.sleep(500);
         verifyAeroxFirmware(await this.query(0x90));
       }
       return this.publish(await this.stableConfig());
     });
   }
   read(): Promise<DeviceRuntimeState> { return this.enqueue(async () => this.publish(await this.stableConfig())); }
-  private edit(consent: { confirm: true } | undefined, build: (config: AeroxConfig) => AeroxEdit): Promise<DeviceRuntimeState> {
-    try {
-      if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Aerox writes.');
-      if (!this.displayed) throw this.failure ?? new Error('Read Aerox settings before editing.');
+  private edit(target: WriteTarget, consent: { confirm: true } | undefined, build: (config: AeroxConfig) => AeroxEdit): Promise<DeviceRuntimeState> {
+    return this.writeSetting(target, consent, () => {
+      if (!this.shown) throw this.failure ?? new Error('Read Aerox settings before editing.');
       // Every setter routes through here. write() re-reads and compares the whole config, so
-      // a table this build could not read makes any save unverifiable. Thrown inside this
-      // try, so it rejects before enqueue(), which would otherwise end the session.
-      if (this.displayed.tableIssues.length) throw new Error(`This Aerox device is read-only: ${this.displayed.tableIssues.map(issue => issue.reason).join('; ')}`);
-      const snapshot = structuredClone(this.displayed);
+      // a table this build could not read makes any save unverifiable. Refused before the
+      // queue, so the session stays open.
+      if (this.shown.tableIssues.length) throw this.fail('read-only', `This Aerox device is read-only: ${this.shown.tableIssues.map(issue => issue.reason).join('; ')}`, { keepSession: true });
+      const snapshot = structuredClone(this.shown);
       const edit = build(snapshot);
-      return this.enqueue(() => this.write(snapshot, edit));
-    } catch (error) { return Promise.reject(error); }
+      return () => this.write(snapshot, edit);
+    });
   }
   private async write(snapshot: AeroxConfig, edit: AeroxEdit): Promise<DeviceRuntimeState> {
-    if (!this.displayed) throw new EditNeedsRead('Read Aerox settings before editing.');
+    if (!this.shown) throw this.fail('stale', 'Read Aerox settings before editing.', { keepSession: true });
     const before = await this.stableConfig();
-    if (!sameAeroxConfig(before, snapshot)) throw new EditNeedsRead('Aerox settings changed since display. Read again before editing.');
+    if (!sameAeroxConfig(before, snapshot)) throw this.fail('stale', 'Aerox settings changed since display. Read again before editing.', { keepSession: true });
     if (sameAeroxConfig(before, edit.expected)) return this.publish(before);
-    verifyAeroxAck(await this.exchange(edit.frame), edit.frame[0]);
-    await this.delay(50);
-    if (!sameAeroxConfig(await this.stableConfig(), edit.expected)) throw new EditNeedsRead('Aerox live readback mismatch. No save was sent. Read again before editing.');
+    await this.sending(async () => {
+      verifyAeroxAck(await this.exchange(edit.frame), edit.frame[0]);
+      await this.sleep(50);
+    });
+    if (!sameAeroxConfig(await this.verifying(() => this.stableConfig()), edit.expected)) throw this.fail('readback-mismatch', 'Aerox live readback mismatch. No save was sent. Read again before editing.', { keepSession: true });
     // SAVE ACK does not certify nonvolatile persistence.
-    verifyAeroxAck(await this.query(0x11), 0x11);
-    await this.delay(200);
-    const after = await this.stableConfig();
-    if (!sameAeroxConfig(after, edit.expected)) throw new EditNeedsRead('Aerox post-save readback mismatch. Read again before editing.');
+    await this.sending(async () => {
+      verifyAeroxAck(await this.query(0x11), 0x11);
+      await this.sleep(200);
+    });
+    const after = await this.verifying(() => this.stableConfig());
+    if (!sameAeroxConfig(after, edit.expected)) throw this.fail('readback-mismatch', 'Aerox post-save readback mismatch. Read again before editing.', { keepSession: true });
     return this.publish(after);
   }
   setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
     // edit() has already refused a withheld table; the fallback stage only satisfies the type and encodeAeroxDpi rejects it.
-    return this.edit(consent, config => encodeAeroxDpi(config, (config.table?.active ?? -1) + 1, value));
+    return this.edit({ setting: 'dpi' }, consent, config => encodeAeroxDpi(config, (config.table?.active ?? -1) + 1, value));
   }
   setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => encodeAeroxDpi(config, stage, value));
+    return this.edit({ setting: 'dpiStage', item: stage }, consent, config => encodeAeroxDpi(config, stage, value));
   }
   setDpiTable(stages: {x: number; y: number}[], consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => encodeAeroxTable(config, stages));
+    return this.edit({ setting: 'dpiTable' }, consent, config => encodeAeroxTable(config, stages));
   }
   setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => encodeAeroxActiveStage(config, stage));
+    return this.edit({ setting: 'activeDpiStage', item: stage }, consent, config => encodeAeroxActiveStage(config, stage));
   }
   setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => encodeAeroxPolling(config, value));
+    return this.edit({ setting: 'pollingRate' }, consent, config => encodeAeroxPolling(config, value));
   }
   setButtonAction(button: number, actionId: string, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => encodeAeroxButton(config, button, actionId));
+    return this.edit({ setting: 'buttonAction', item: button }, consent, config => encodeAeroxButton(config, button, actionId));
   }
   setSettingGroup(id: string, values: Record<string, number>, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => {
+    return this.edit({ setting: 'settingGroup', item: id }, consent, config => {
       if (id === AEROX3_REACTIVE_GROUP) return encodeAeroxReactive(config, values);
       if (id !== AEROX3_BRIGHTNESS_GROUP || !values || Object.keys(values).length !== 1 || !Object.hasOwn(values, 'brightness')) throw new Error('Unknown or incomplete Aerox setting group.');
       return encodeAeroxBrightness(config, values.brightness);
     });
   }
-  cancel(): void { this.end(new Error('Aerox session cancelled.')); }
-  async disconnect(): Promise<void> { this.cancel(); await this.close(); }
 }
 
 // Registry uses this exact factory; firmware gating stays inside connect().
 export function createSteelSeriesAerox3Session(device: HidDevice, options: MouseSessionOptions = {}): MouseSession {
-  const output = device as OutputDevice;
-  if (!matchSteelSeriesAerox3Adapter(device) || !['open', 'close', 'sendReport', 'addEventListener', 'removeEventListener'].every(key => typeof output[key as keyof OutputDevice] === 'function')) throw new Error('No reviewed Aerox 3 adapter matches this HID device.');
+  const output = requireTransport(device, ['output', 'input']);
+  if (!matchSteelSeriesAerox3Adapter(device) || !output) throw new Error('No reviewed Aerox 3 adapter matches this HID device.');
   return new AeroxSession(output, { ...options });
 }

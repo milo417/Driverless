@@ -32,6 +32,18 @@ test('every code has a category and non-empty zh and en text, with and without d
   }
 });
 
+test('access-denied shows where macOS lets the browser open the device, with the diagnostic in the details', () => {
+  const error = new DeviceError('access-denied', 'Failed to open the device. On macOS, check System Settings.');
+  assert.equal(hardwareSessionErrorMessage(error, 'en'), 'The browser was not allowed to open the device. '
+    + 'On macOS, allow this browser under System Settings → Privacy & Security → Input Monitoring, '
+    + 'then fully quit and reopen the browser. Close other mouse configuration apps and reconnect the mouse before trying again.');
+  assert.equal(hardwareSessionErrorMessage(error, 'zh'), '浏览器没有获得打开设备的权限。'
+    + '在 macOS 上，请在“系统设置 → 隐私与安全性 → 输入监控”中允许这个浏览器，然后完全退出并重新打开浏览器。'
+    + '关闭其他鼠标配置软件，重新连接鼠标后再试。');
+  assert.equal(hardwareSessionErrorDetail(error), 'Failed to open the device. On macOS, check System Settings.');
+  assert.equal(hardwareSessionMayHaveChanged(error, 'read'), false);
+});
+
 test('every setting key has zh and en labels', () => {
   assert.deepEqual(Object.keys(SETTING_LABELS).sort(), [...SETTING_KEYS].sort());
   for (const key of SETTING_KEYS) assert.ok(SETTING_LABELS[key].zh && SETTING_LABELS[key].en, key);

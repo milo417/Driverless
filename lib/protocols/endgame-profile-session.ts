@@ -1,20 +1,14 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import type {DeviceKeyboardBinding} from './settings-types';
-import {createHidCloser} from './hid-close';
+import {HidSession} from './core/session';
+import {requireTransport,type HidTransport} from './core/transport';
+import type {WriteTarget} from './core/write-gate';
 import {canApplyHardwareCommand} from './hardware-commands';
 import {ENDGAME_PROFILE_SOURCE,endgameProfileCandidate,type EndgameProfileCandidate} from './endgame-profile-candidates';
 import {ENDGAME_PROFILE_PAGE_SIZES,ENDGAME_PROFILE_READ_ORDER,EndgameProfileResponseError,changeEndgameProfile,decodeEndgameProfileFeature,decodeEndgameProfilePages,encodeEndgameProfileCommand,encodeEndgameProfileHandshake,encodeEndgameProfileQuery,encodeEndgameProfileSave,sameEndgameProfilePages,type EndgameProfileChange,type EndgameProfilePage,type EndgameProfilePages,type EndgameProfileSnapshot} from './endgame-profile-codec';
 import {endgameProfileAction,endgameProfileState} from './endgame-profile-state';
 
-interface FeatureDevice extends HidDevice {
-  opened:boolean;
-  open():Promise<void>;
-  close():Promise<void>;
-  sendFeatureReport(id:number,data:BufferSource):Promise<void>;
-  receiveFeatureReport(id:number):Promise<DataView>;
-}
-const owners = new WeakMap<HidDevice,object>();
 const errorOf = (error:unknown) => error instanceof Error ? error : new Error(String(error));
 
 function reportBytes(report:HidReport):number {
@@ -40,78 +34,38 @@ export function matchEndgameProfileAdapter(device:HidDevice):RuntimeAdapterMatch
   return reports === 1 && channels === 1 ? {adapterId:'endgame-profile-config',vendorId:device.vendorId,productId:device.productId,model:candidate.model,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[ENDGAME_PROFILE_SOURCE]} : null;
 }
 
-class Session extends EventTarget implements MouseSession {
-  private readonly token = {};
-  private readonly aborter = new AbortController();
-  private readonly timeout:number;
-  private readonly hidApi?:HidApi;
+class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> implements MouseSession {
   private readonly candidate:EndgameProfileCandidate;
-  private queue:Promise<unknown> = Promise.resolve();
-  private opening?:Promise<void>;
-  private owned = false;
-  private failure?:Error;
-  private closer?:()=>Promise<void>;
-  private snapshot?:EndgameProfileSnapshot;
-  private state?:DeviceRuntimeState;
   private firmware?:string;
   private firmwareIssue?:string;
 
-  constructor(private readonly device:FeatureDevice,private readonly match:RuntimeAdapterMatch,private readonly options:MouseSessionOptions) {
-    super();
-    this.timeout = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) throw new Error('Invalid Endgame profile timeout.');
+  constructor(device:HidTransport,private readonly match:RuntimeAdapterMatch,options:MouseSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Endgame profile timeout.');
+    super(device,options,{label:'Endgame profile',timeoutMs,
+      // The UI reads detail.reason from this family's disconnect event.
+      disconnectDetail:error => ({reason:error.message,error}),
+      text:{
+        timeout:'Endgame communication timed out. Reconnect before retrying.',
+        cancelled:'Endgame session cancelled.',
+        busy:'Endgame device is already open or opening in another session.',
+        disconnected:'Endgame device disconnected.',
+        identityChanged:'Endgame identity or descriptor changed.',
+        ownershipChanged:'Endgame session ownership changed.',
+        notConnected:'Connect the Endgame device first.',
+        consentWrite:'Explicit confirmation is required for Endgame writes.',
+      }});
     this.candidate = endgameProfileCandidate(match.productId)!;
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {hid?:HidApi}).hid);
-    this.hidApi?.addEventListener('disconnect',this.onUnplug);
   }
-  private onUnplug = (event:Event):void => {
-    if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('Endgame device disconnected.'));
-  };
-  private check():void {
-    if (this.failure) throw this.failure;
-    if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for Endgame profile reads.');
-    if (this.device.productId !== this.match.productId || !matchEndgameProfileAdapter(this.device)) throw new Error('Endgame identity or descriptor changed.');
-    if (this.owned && owners.get(this.device) !== this.token) throw new Error('Endgame session ownership changed.');
-  }
-  private end(error:Error):void {
-    if (this.failure) return;
-    this.failure = error; this.snapshot = undefined; this.state = undefined;
-    this.aborter.abort(); this.hidApi?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:{reason:error.message,error}}));
-    void this.close().catch(() => undefined);
-  }
-  private close():Promise<void> {
-    this.closer ??= createHidCloser({device:this.device,ownsDevice:() => this.owned && owners.get(this.device) === this.token,opening:() => this.opening,
-      release:() => {if (owners.get(this.device) === this.token) owners.delete(this.device); this.owned = false;},timeoutMs:this.timeout,label:'Endgame profile'});
-    return this.closer();
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const result = this.queue.then(async () => {
-      try {this.check(); return await operation();}
-      catch (error) {this.end(errorOf(error)); throw error;}
-    });
-    this.queue = result.catch(() => undefined);
-    return result;
-  }
-  private async io<T>(operation:()=>Promise<T>):Promise<T> {
-    this.check();
-    let timer:ReturnType<typeof setTimeout> | undefined;
-    let abort:()=>void = () => undefined;
-    try {
-      const value = await Promise.race([Promise.resolve().then(() => {this.check(); return operation();}),new Promise<never>((_,reject) => {
-        abort = () => reject(this.failure ?? new Error('Endgame session cancelled.'));
-        this.aborter.signal.addEventListener('abort',abort,{once:true});
-        timer = setTimeout(() => {const error = new Error('Endgame communication timed out. Reconnect before retrying.');this.end(error);reject(error);},this.timeout);
-      })]);
-      this.check(); return value;
-    } finally {clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
+  protected identityHolds():boolean {
+    return this.device.productId === this.match.productId && !!matchEndgameProfileAdapter(this.device);
   }
   private async exchange(packet:Uint8Array<ArrayBuffer>,accept:(reply:ReturnType<typeof decodeEndgameProfileFeature>)=>boolean):Promise<Uint8Array> {
     this.check();
-    if (!this.owned || !this.device.opened) throw new Error('Connect the Endgame device first.');
-    await this.io(() => this.device.sendFeatureReport(0,packet));
+    this.requireOpen();
+    await this.io(() => this.device.sendFeatureReport!(0,packet));
     for (let attempt = 0; attempt < 10; attempt++) {
-      const reply = decodeEndgameProfileFeature(await this.io(() => this.device.receiveFeatureReport(0)));
+      const reply = decodeEndgameProfileFeature(await this.io(() => this.device.receiveFeatureReport!(0)));
       if (reply.status !== 0 && accept(reply)) return reply.data;
     }
     throw new EndgameProfileResponseError('Endgame did not return a matching completed response.');
@@ -143,16 +97,12 @@ class Session extends EventTarget implements MouseSession {
     this.check();
     const state = endgameProfileState(snapshot,this.candidate,this.firmware);
     if (this.firmwareIssue) state.featureIssues = [...(state.featureIssues ?? []),{feature:'profile',message:this.firmwareIssue}];
-    this.snapshot = structuredClone(snapshot);this.state = structuredClone(state);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));
-    return structuredClone(state);
+    return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState> {
     return this.enqueue(async () => {
-      if (!this.snapshot) {
-        if (owners.has(this.device) || this.device.opened) throw new Error('Endgame device is already open or opening in another session.');
-        owners.set(this.device,this.token);this.owned = true;
-        await this.io(() => {this.opening = this.device.open();return this.opening;});
+      if (!this.shown) {
+        await this.open();
         await this.exchange(encodeEndgameProfileHandshake(),() => true);
         try {
           const firmware = await this.exchange(encodeEndgameProfileCommand(17),reply => reply.status === 21);
@@ -167,58 +117,60 @@ class Session extends EventTarget implements MouseSession {
   }
   read():Promise<DeviceRuntimeState> {return this.enqueue(async () => this.publish(await this.stableSnapshot()));}
 
-  private change(change:EndgameProfileChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
-    if (!this.snapshot) return Promise.reject(this.failure ?? new Error('Read the Endgame profile before writing.'));
-    const displayed = structuredClone(this.snapshot),request = structuredClone(change);
-    try {changeEndgameProfile(displayed,this.candidate,request);} catch (error) {return Promise.reject(error);}
-    return this.enqueue(async () => {
-      if (!this.snapshot || !sameEndgameProfilePages(displayed.pages,this.snapshot.pages)) throw new Error('Endgame profile changed since this edit was requested. Refresh before editing.');
-      const before = await this.stableSnapshot();
-      if (!sameEndgameProfilePages(before.pages,displayed.pages)) throw new Error('Endgame profile changed since it was displayed. Refresh before editing.');
-      const expected = changeEndgameProfile(before,this.candidate,request);
-      if (sameEndgameProfilePages(before.pages,expected)) return this.publish(before);
-      try {
-        for (const packet of encodeEndgameProfileSave(expected)) await this.exchange(packet,() => true);
-        const after = await this.stableSnapshot();
-        if (!sameEndgameProfilePages(after.pages,expected)) throw new Error('Endgame full-profile readback mismatch.');
-        return this.publish(after);
-      } catch (error) {throw new Error(`Endgame write may have partially applied. Reconnect to read the device. ${errorOf(error).message}`);}
+  private change(target:WriteTarget,change:EndgameProfileChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    return this.writeSetting(target,consent,() => {
+      if (!this.shown) throw this.failure ?? new Error('Read the Endgame profile before writing.');
+      const displayed = structuredClone(this.shown),request = structuredClone(change);
+      changeEndgameProfile(displayed,this.candidate,request);
+      return async () => {
+        if (!this.shown || !sameEndgameProfilePages(displayed.pages,this.shown.pages)) throw new Error('Endgame profile changed since this edit was requested. Refresh before editing.');
+        const before = await this.stableSnapshot();
+        if (!sameEndgameProfilePages(before.pages,displayed.pages)) throw new Error('Endgame profile changed since it was displayed. Refresh before editing.');
+        const expected = changeEndgameProfile(before,this.candidate,request);
+        if (sameEndgameProfilePages(before.pages,expected)) return this.publish(before);
+        return this.sending(async () => {
+          try {
+            for (const packet of encodeEndgameProfileSave(expected)) await this.exchange(packet,() => true);
+            const after = await this.verifying(() => this.stableSnapshot());
+            if (!sameEndgameProfilePages(after.pages,expected)) throw new Error('Endgame full-profile readback mismatch.');
+            return this.publish(after);
+          } catch (error) {throw new Error(`Endgame write may have partially applied. Reconnect to read the device. ${errorOf(error).message}`);}
+        });
+      };
     });
   }
   setDpi(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (!this.state?.dpi || !this.snapshot) return Promise.reject(new Error('The active Endgame DPI is not editable.'));
-    return this.change({kind:'dpi',stage:this.snapshot.activeStage+1,value},consent);
+    if (!this.state?.dpi || !this.shown) return Promise.reject(new Error('The active Endgame DPI is not editable.'));
+    return this.change({setting:'dpi'},{kind:'dpi',stage:this.shown.activeStage+1,value},consent);
   }
-  setDpiStage(stage:number,value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'dpi',stage,value},consent);}
-  setPollingRate(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'rate',value},consent);}
-  setLiftOffDistance(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'lod',value},consent);}
-  setActiveDpiStage(stage:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'stage',stage},consent);}
-  setAngleSnapping(enabled:boolean,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'flag',mask:8,enabled},consent);}
-  setDpiColor(stage:number,color:{r:number;g:number;b:number},consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'color',stage,r:color?.r,g:color?.g,b:color?.b},consent);}
+  setDpiStage(stage:number,value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'dpiStage',item:stage},{kind:'dpi',stage,value},consent);}
+  setPollingRate(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'pollingRate'},{kind:'rate',value},consent);}
+  setLiftOffDistance(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'liftOffDistance'},{kind:'lod',value},consent);}
+  setActiveDpiStage(stage:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'activeDpiStage',item:stage},{kind:'stage',stage},consent);}
+  setAngleSnapping(enabled:boolean,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'angleSnapping'},{kind:'flag',mask:8,enabled},consent);}
+  setDpiColor(stage:number,color:{r:number;g:number;b:number},consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'dpiColor',item:stage},{kind:'color',stage,r:color?.r,g:color?.g,b:color?.b},consent);}
   setButtonAction(button:number,actionId:string,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     const action = endgameProfileAction(actionId);
     if (action === undefined || action === 7) return Promise.reject(new Error('Select a supported Endgame action or an explicit keyboard binding.'));
-    return this.change({kind:'button',button,action},consent);
+    return this.change({setting:'buttonAction',item:button},{kind:'button',button,action},consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    return this.change({kind:'button',button,action:7,usage:binding?.usage,modifiers:binding?.modifiers},consent);
+    return this.change({setting:'keyboardBinding',item:button},{kind:'button',button,action:7,usage:binding?.usage,modifiers:binding?.modifiers},consent);
   }
   setSettingGroup(id:string,values:Record<string,number>,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     if (!canApplyHardwareCommand(this.state ?? null,{kind:'settingGroup',groupId:id,values})) return Promise.reject(new Error('Invalid or unavailable Endgame setting group.'));
     const stage = /^endgame-stage-([1-4])-(axes|mode)$/.exec(id);
-    if (stage) return this.change(stage[2] === 'axes' ? {kind:'axes',stage:Number(stage[1]),x:values.x,y:values.y} : {kind:'stageMode',stage:Number(stage[1]),enabled:values.enabled === 1,independent:values.independent === 1},consent);
+    const target:WriteTarget = {setting:'settingGroup',item:id};
+    if (stage) return this.change(target,stage[2] === 'axes' ? {kind:'axes',stage:Number(stage[1]),x:values.x,y:values.y} : {kind:'stageMode',stage:Number(stage[1]),enabled:values.enabled === 1,independent:values.independent === 1},consent);
     const masks:Record<string,32|64|32768> = {'endgame-motion-smooth':32,'endgame-ripple':64,'endgame-slam':32768};
-    if (Object.hasOwn(masks,id)) return this.change({kind:'flag',mask:masks[id],enabled:values.enabled === 1},consent);
-    if (id === 'endgame-rgb') return this.change({kind:'lighting',enabled:values.enabled === 1,mode:values.mode,r:values.r,g:values.g,b:values.b,brightness:values.brightness,speed:values.speed},consent);
+    if (Object.hasOwn(masks,id)) return this.change(target,{kind:'flag',mask:masks[id],enabled:values.enabled === 1},consent);
+    if (id === 'endgame-rgb') return this.change(target,{kind:'lighting',enabled:values.enabled === 1,mode:values.mode,r:values.r,g:values.g,b:values.b,brightness:values.brightness,speed:values.speed},consent);
     return Promise.reject(new Error('Unknown Endgame setting group.'));
   }
-  cancel():void {this.end(new Error('Endgame session cancelled.'));}
-  async disconnect():Promise<void> {this.cancel();await this.close();}
 }
 
 export function createEndgameProfileSession(device:HidDevice,options:MouseSessionOptions = {}):MouseSession {
-  const match = matchEndgameProfileAdapter(device),feature = device as FeatureDevice;
-  if (!match || !['open','close','sendFeatureReport','receiveFeatureReport'].every(key => typeof feature[key as keyof FeatureDevice] === 'function')) throw new Error('No reviewed Endgame profile adapter matches this device.');
+  const match = matchEndgameProfileAdapter(device),feature = requireTransport(device,['feature']);
+  if (!match || !feature) throw new Error('No reviewed Endgame profile adapter matches this device.');
   return new Session(feature,match,{...options});
 }
