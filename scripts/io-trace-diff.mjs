@@ -12,18 +12,14 @@
 //   delay from a family file into the shared core is fine, changing its value
 //   or moving it past a device call is not.
 // Devices are compared one by one because a test that drives several devices
-// at once interleaves them differently from run to run. Such a test can also
-// create its devices in another order, which numbers them differently; when
-// every device stream of the test still has an identical match, only the
-// numbers changed and that is not a difference.
-//
-// Devices are numbered in the order the test creates their first session, so
-// a test that creates sessions from two loops running at once can give the
-// same streams other numbers from run to run. When a test differs device by
-// device, it still passes if every base device pairs with a head device whose
-// stream is identical (ids, events, bytes, order and timers); the report
-// prints the pairing. A changed byte, call or timer on any device leaves no
-// such pairing, and neither does a stream that moved to a device with other ids.
+// at once interleaves them differently from run to run. They are numbered in
+// the order the test creates their first session, so a test that creates
+// sessions from two loops running at once can also give the same streams other
+// numbers. When a test differs device by device, it still passes if every base
+// device pairs with a head device whose stream is identical (ids, events,
+// bytes, order and timers); the report prints the pairing. A changed byte,
+// call or timer on any device leaves no such pairing, and neither does a
+// stream that moved to a device with other ids.
 //
 // Both sides must come from the same recorder: a base recorded before the
 // create event carried the device's ids cannot be compared with a head that
