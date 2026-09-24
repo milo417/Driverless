@@ -73,7 +73,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     catch(error){return {error:optional?new OptionalRead(String(error)):toDeviceError(error)};}
   }
   private async command(request:Uint8Array<ArrayBuffer>,optional=false):Promise<Uint8Array>{
-    this.check();if(!this.owned||!this.device.opened)throw new Error('Connect AULA before exchanging commands.');
+    this.check();if(!this.owned||!this.device.opened)throw this.fail('not-connected','Connect AULA before exchanging commands.');
     return this.request({
       send:()=>this.device.sendReport!(8,request),
       accept:input=>this.reply(input,request,optional),
@@ -91,7 +91,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     const identity=decodeAulaIdentity(await this.command(encodeAulaIdentityRead()));
     if(identity.connection==='receiver'){
       const online=await this.command(encodeEepromSimple('online'));
-      if(online.length<1||online[0]!==1)throw new Error('AULA receiver has no online mouse.');
+      if(online.length<1||online[0]!==1)throw this.fail('device-not-ready','AULA receiver has no online mouse.');
     }
     return identity;
   }
@@ -106,7 +106,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     if(JSON.stringify(identity)!==JSON.stringify(after)||firstProfile!==profile)throw this.fail('changed-during-read','AULA identity or profile changed during reading. Refresh settings.',CONFLICT);
     const values:Snapshot['values']={};
     for(const setting of settings){const address=AULA_ADDRESSES[setting];
-      try{if(!known[address]||!known[address+1])throw new Error(`AULA ${setting} page is unavailable.`);values[setting]=decodeAulaSetting(bytes,setting);}
+      try{if(!known[address]||!known[address+1])throw this.fail('unavailable',`AULA ${setting} page is unavailable.`);values[setting]=decodeAulaSetting(bytes,setting);}
       catch(error){this.fieldIssues.set(setting,String(error));}
     }
     if(values['polling-rate']!==undefined&&!aulaPollingOptions(this.match.productId,identity).includes(values['polling-rate'])){
@@ -152,8 +152,8 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     // Checked before consent, as before the shared core.
     try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
-      if(changes.some(({setting,value})=>!validAulaSetting(setting,value)))throw new Error('Unsupported AULA setting value.');
-      if(!this.shown||this.shown.profile===undefined||changes.some(({setting})=>this.shown!.values[setting]===undefined)||this.refreshRequired)throw new Error('Refresh the required AULA setting and profile before editing.');
+      if(changes.some(({setting,value})=>!validAulaSetting(setting,value)))throw this.fail('invalid-value','Unsupported AULA setting value.',{keepSession:true,setting:target.setting});
+      if(!this.shown||this.shown.profile===undefined||changes.some(({setting})=>this.shown!.values[setting]===undefined)||this.refreshRequired)throw this.fail('stale','Refresh the required AULA setting and profile before editing.',{keepSession:true,setting:target.setting});
       const shown=structuredClone(this.shown);
       return async()=>{
         if(!this.shown||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','AULA settings changed since the edit was requested. Refresh settings.',CONFLICT);
@@ -172,23 +172,23 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
       };
     });
   }
-  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(new Error('Expected a boolean.'));}
-  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(new Error('Expected a boolean.'));}
+  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a boolean.',{keepSession:true,setting:'motionSync'}));}
+  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a boolean.',{keepSession:true,setting:'angleSnapping'}));}
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('lod',value,consent);}
   setDebounce(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('debounce',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const field=id==='aula-ripple'?'enabled':id==='aula-sleep'?'seconds':undefined;
-    if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(new Error('Invalid AULA setting group.'));
+    if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(this.fail('invalid-value','Invalid AULA setting group.',{keepSession:true,setting:'settingGroup'}));
     return this.set(id==='aula-ripple'?'ripple':'sleep',values[field],consent);
   }
-  setDpi():Promise<DeviceRuntimeState>{return Promise.reject(new Error('AULA DPI editing is not implemented.'));}
+  setDpi():Promise<DeviceRuntimeState>{return Promise.reject(this.fail('unsupported','AULA DPI editing is not implemented.',{keepSession:true,setting:'dpi'}));}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!this.shown||!aulaPollingOptions(this.match.productId,this.shown.identity).includes(value))return Promise.reject(new Error('Unsupported AULA endpoint polling rate.'));
+    if(!this.shown||!aulaPollingOptions(this.match.productId,this.shown.identity).includes(value))return Promise.reject(this.fail('invalid-value','Unsupported AULA endpoint polling rate.',{keepSession:true,setting:'pollingRate'}));
     return this.edit({setting:'pollingRate'},[{setting:'sensor-mode',value:value>=1000?1:0},{setting:'polling-rate',value}],consent);
   }
 }
 export function createAulaSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{
   const match=matchAulaAdapter(device),native=requireTransport(device,['output','input']);
-  if(!match||!native)throw new Error('Unsupported AULA configuration interface.');
+  if(!match||!native)throw new DeviceError('unsupported','Unsupported AULA configuration interface.');
   return new Session(native,match,options);
 }
