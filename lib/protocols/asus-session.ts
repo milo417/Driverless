@@ -127,19 +127,19 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
         // Each command is sent once. ACKs only synchronize; independent GETs below
         // verify the actual fields. A profile change prevents saving another bank.
         await this.sending(()=>this.exchange(packet));
-        if(profileIdentityKey(await this.profile())!==profileIdentityKey(expected.profile))throw new Error('ASUS profile changed during the edit. The save was not sent. Reconnect to inspect the mouse.');
+        if(profileIdentityKey(await this.profile())!==profileIdentityKey(expected.profile))throw this.fail('changed-during-read','ASUS profile changed during the edit. The save was not sent. Reconnect to inspect the mouse.');
         await this.sending(async()=>{
           await this.exchange(asusSavePacket());
           await this.sleep(this.settle);
         });
         let after:Snapshot;
-        try{after=await this.verifying(()=>this.snapshot());}catch{throw new Error('ASUS configuration could not be verified after saving. Reconnect to inspect the mouse.');}
-        if(snapshotKey(after)!==snapshotKey(expected))throw new Error('ASUS saved configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
+        try{after=await this.verifying(()=>this.snapshot());}catch{throw this.fail('write-unconfirmed','ASUS configuration could not be verified after saving. Reconnect to inspect the mouse.');}
+        if(snapshotKey(after)!==snapshotKey(expected))throw this.fail('readback-mismatch','ASUS saved configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
       };
     });
   }
   private dpi(target:WriteTarget,value:number,stage:number|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!validAsusDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>this.candidate.dpiCount))return Promise.reject(new Error('Unsupported ASUS DPI value or stage.'));
+    if(!validAsusDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>this.candidate.dpiCount))return Promise.reject(this.fail('invalid-value','Unsupported ASUS DPI value or stage.',{keepSession:true,setting:target.setting}));
     return this.mutate(target,expected=>{
       const edited=stage??expected.profile.activeStage;if(edited===null)throw this.fail('unavailable','ASUS did not identify the active DPI stage. Edit a stored stage instead.',{keepSession:true,refresh:true,setting:'dpi'});
       // mutate() has already refused an unreadable snapshot, so the table is present here.
@@ -149,7 +149,7 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi({setting:'dpi'},value,undefined,consent);}
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi({setting:'dpiStage',item:stage},value,stage,consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!ASUS_POLLING_RATES.includes(value))return Promise.reject(new Error('Unsupported ASUS polling rate.'));
+    if(!ASUS_POLLING_RATES.includes(value))return Promise.reject(this.fail('invalid-value','Unsupported ASUS polling rate.',{keepSession:true,setting:'pollingRate'}));
     return this.mutate({setting:'pollingRate'},expected=>{const packet=asusRatePacket(value,this.candidate);new DataView(expected.settings.raw.buffer).setUint16(4+this.candidate.dpiCount*2,ASUS_POLLING_RATES.indexOf(value),true);expected.settings.rate=value;return packet;},consent);
   }
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
@@ -158,7 +158,7 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
   }
   setAngleSnapping(enabled:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     let packet:Uint8Array<ArrayBuffer>;try{packet=asusAngleSnappingPacket(enabled,this.candidate);}catch(error){return Promise.reject(error);}
-    if(this.shown?.settings.angleSnapping===undefined)return Promise.reject(new Error('ASUS angle snapping readback is unavailable.'));
+    if(this.shown?.settings.angleSnapping===undefined)return Promise.reject(this.fail('unavailable','ASUS angle snapping readback is unavailable.',{keepSession:true,setting:'angleSnapping'}));
     return this.mutate({setting:'angleSnapping'},expected=>{
       new DataView(expected.settings.raw.buffer).setUint16(8+this.candidate.dpiCount*2,Number(enabled),true);
       expected.settings.angleSnapping=enabled;return packet;
@@ -166,7 +166,7 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
   }
   setDebounce(milliseconds:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     let packet:Uint8Array<ArrayBuffer>;try{packet=asusDebouncePacket(milliseconds,this.candidate);}catch(error){return Promise.reject(error);}
-    if(this.shown?.settings.debounceMs===undefined)return Promise.reject(new Error('ASUS debounce readback is unavailable.'));
+    if(this.shown?.settings.debounceMs===undefined)return Promise.reject(this.fail('unavailable','ASUS debounce readback is unavailable.',{keepSession:true,setting:'debounce'}));
     return this.mutate({setting:'debounce'},expected=>{
       new DataView(expected.settings.raw.buffer).setUint16(6+this.candidate.dpiCount*2,packet[4],true);
       expected.settings.debounceMs=milliseconds;return packet;
@@ -174,5 +174,5 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
   }
 }
 export function createAsusSession(device:HidDevice,options:AsusSessionOptions={}):MouseSession {
-  const candidate=asusWiredCandidate(device);if(!candidate)throw new Error('Unsupported ASUS wired configuration interface.');return new AsusSession(device as HidTransport,candidate,options);
+  const candidate=asusWiredCandidate(device);if(!candidate)throw new DeviceError('unsupported','Unsupported ASUS wired configuration interface.');return new AsusSession(device as HidTransport,candidate,options);
 }
