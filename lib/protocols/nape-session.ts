@@ -99,7 +99,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     if (input.reportId !== 0) return undefined;
     if (!(input.data instanceof DataView) || input.data.byteLength !== NAPE_REPORT_BYTES) {
       if (expected.optional) return {error:this.fail('unavailable', 'Nape reply length mismatch.')};
-      throw new Error('Nape reply length mismatch.');
+      throw this.fail('protocol', 'Nape reply length mismatch.');
     }
     const data = new Uint8Array(input.data.buffer, input.data.byteOffset, input.data.byteLength);
     if (data[0] !== expected.command || (expected.subcommand !== undefined && data[1] !== expected.subcommand)) return undefined;
@@ -110,7 +110,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
 
   private exchange(packet:Uint8Array<ArrayBuffer>, command:number, subcommand?:number, optional=false, matches?:(data:Uint8Array)=>boolean):Promise<DataView> {
     this.check();
-    if (!this.owned || !this.device.opened) throw new Error('Connect the Nape device before protocol I/O.');
+    if (!this.owned || !this.device.opened) throw this.fail('not-connected', 'Connect the Nape device before protocol I/O.');
     const expected:ExpectedReply = {command, subcommand, optional, matches};
     // A failed optional read wins over a reply that also arrived; both wait for the send to finish.
     return this.request({
@@ -144,14 +144,14 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     const firmware = decodeNapeFirmware(await this.query(NAPE_COMMAND.firmware));
     const layerCount = decodeNapeLayerCount(await this.query(NAPE_COMMAND.layerCount));
     const currentLayer = decodeNapeCurrentLayer(await this.query(NAPE_COMMAND.currentLayer));
-    if (currentLayer >= layerCount) throw new Error('Nape current layer exceeds the reported layer count.');
+    if (currentLayer >= layerCount) throw this.fail('protocol', 'Nape current layer exceeds the reported layer count.');
     const currentOrientation = decodeNapeOrientation(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.orientationGet), NAPE_COMMAND.orientationGet);
     const layerOrientations:number[] = [];
     for (let layer = 0; layer < layerCount; layer++) layerOrientations.push(decodeNapeOrientation(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.layerOrientationGet, [layer]), NAPE_COMMAND.layerOrientationGet));
-    if (currentOrientation !== layerOrientations[currentLayer]) throw new Error('Nape current orientation does not match the active layer.');
+    if (currentOrientation !== layerOrientations[currentLayer]) throw this.fail('protocol', 'Nape current orientation does not match the active layer.');
     const dpiGearCount = decodeNapeDpiGearCount(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiGearCountGet));
     const activeDpiStage = decodeNapeActiveDpiStage(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiStageGet));
-    if (activeDpiStage >= dpiGearCount) throw new Error('Nape active DPI stage exceeds the reported gear count.');
+    if (activeDpiStage >= dpiGearCount) throw this.fail('protocol', 'Nape active DPI stage exceeds the reported gear count.');
     const dpiStages:number[] = [];
     for (let stage = 0; stage < dpiGearCount; stage++) dpiStages.push(decodeNapeDpiValue(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiValueGet, [stage])));
     const polling = decodeNapePolling(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.pollingGet));
@@ -233,22 +233,22 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
       if (ack) await this.exchange(packet, ack.command, ack.subcommand, false, ack.matches);
       else await this.io(() => this.device.sendReport!(0, packet), {timeoutText:'Nape write timed out. Reconnect before retrying.'});
     });
-    const after = await this.verifying(() => this.stableSnapshot()).catch(error => {throw new Error(`Nape post-write snapshot failed: ${error instanceof Error ? error.message : String(error)}`);});
+    const after = await this.verifying(() => this.stableSnapshot()).catch(error => {throw this.fail('write-unconfirmed', `Nape post-write snapshot failed: ${error instanceof Error ? error.message : String(error)}`);});
     const missing = (['buttonKeymaps','encoderKeymaps','gestures'] as const).filter(domain => expected[domain] && !after[domain]);
     if (missing.length) {
       this.omitUnavailable(expected);
-      if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw new Error('Nape readback mismatch outside the unavailable mapping.');
+      if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw this.fail('readback-mismatch', 'Nape readback mismatch outside the unavailable mapping.');
       this.publish(after); this.refreshRequired = true;
       throw this.fail('write-unconfirmed', `Nape write was sent, but ${missing.join(', ')} readback is unavailable. Refresh before applying again; the write was not retried.`, CHANGED);
     }
-    if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw new Error('Nape setting readback mismatch or another setting changed.');
+    if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw this.fail('readback-mismatch', 'Nape setting readback mismatch or another setting changed.');
     return this.publish(after);
   }
 
   setDpi(value:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
     return this.writeSetting({setting:'dpi'}, consent, () => {
-      if (!validNapeDpi(value)) throw new Error('Nape DPI must be 400–4000 in steps of 50.');
-      if (!this.shown) throw this.failure ?? new Error('Connect the Nape device first.');
+      if (!validNapeDpi(value)) throw this.fail('invalid-value', 'Nape DPI must be 400–4000 in steps of 50.', {keepSession:true, setting:'dpi'});
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'dpi'});
       const stage = this.shown.activeDpiStage;
       return this.dpiStageWrite(stage, value);
     });
@@ -256,8 +256,8 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
 
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
     return this.writeSetting({setting:'dpiStage', item:stage}, consent, () => {
-      if (!this.shown) throw this.failure ?? new Error('Connect the Nape device first.');
-      if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount || !validNapeDpi(value)) throw new Error('Unsupported Nape DPI stage or value.');
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'dpiStage'});
+      if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount || !validNapeDpi(value)) throw this.fail('invalid-value', 'Unsupported Nape DPI stage or value.', {keepSession:true, setting:'dpiStage'});
       return this.dpiStageWrite(stage - 1, value);
     });
   }
@@ -275,8 +275,8 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
 
   setActiveDpiStage(stage:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
     return this.writeSetting({setting:'activeDpiStage', item:stage}, consent, () => {
-      if (!this.shown) throw this.failure ?? new Error('Connect the Nape device first.');
-      if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount) throw new Error('Unsupported Nape active DPI stage.');
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'activeDpiStage'});
+      if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount) throw this.fail('invalid-value', 'Unsupported Nape active DPI stage.', {keepSession:true, setting:'activeDpiStage'});
       const target = stage - 1, shown = napeSnapshotKey(this.shown);
       encodeNapeActiveDpiStage(target);
       return () => this.write(shown, snapshot => {
@@ -290,14 +290,14 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
   setPollingRate(value:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
     return this.writeSetting({setting:'pollingRate'}, consent, () => {
       const exponent = napePollingExponent(value);
-      if (!this.shown) throw this.failure ?? new Error('Connect the Nape device first.');
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'pollingRate'});
       const displayedMask = this.shown.connection === 'receiver' ? this.shown.polling.receiverMask : this.shown.polling.usbMask;
-      if (!(displayedMask & (1 << exponent))) throw new Error('Polling rate is not present in the Nape transport table.');
+      if (!(displayedMask & (1 << exponent))) throw this.fail('invalid-value', 'Polling rate is not present in the Nape transport table.', {keepSession:true, setting:'pollingRate'});
       const shown = napeSnapshotKey(this.shown);
       return () => this.write(shown, snapshot => {
         const receiver = snapshot.connection === 'receiver';
         const mask = receiver ? snapshot.polling.receiverMask : snapshot.polling.usbMask;
-        if (!(mask & (1 << exponent))) throw new Error('Polling rate is not present in the Nape transport table.');
+        if (!(mask & (1 << exponent))) throw this.fail('invalid-value', 'Polling rate is not present in the Nape transport table.', {setting:'pollingRate'});
         const expected = structuredClone(snapshot);
         if (receiver) {expected.polling.receiverExponent = exponent; expected.polling.receiverRate = value;}
         else {expected.polling.usbExponent = exponent; expected.polling.usbRate = value;}
@@ -310,19 +310,19 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<NapeDeviceState> {
     return this.writeSetting({setting:'settingGroup', item:id}, consent, () => {
       if (typeof id === 'string' && id.startsWith('nape-')) {
-        if (!this.shown) throw this.failure ?? new Error('Connect the Nape device first.');
+        if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'settingGroup'});
         const plan = napeBindingPlan(this.shown,id,values);
         const selected = {...values}, shown = napeSnapshotKey(this.shown);
         return () => this.write(shown,snapshot => napeBindingPlan(snapshot,id,selected),plan.ack);
       }
       const field = id === 'trackballOrientation' ? 'degrees' : id === 'activeLayer' ? 'layer' : undefined;
       if (!field || !values || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.prototype.hasOwnProperty.call(values, field)) {
-        throw new Error('Unsupported Nape setting group.');
+        throw this.fail('invalid-value', 'Unsupported Nape setting group.', {keepSession:true, setting:'settingGroup'});
       }
-      if (!this.shown) throw this.failure ?? new Error('Connect the Nape device first.');
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'settingGroup'});
       if (id === 'activeLayer') {
         const requested = values.layer;
-        if (!Number.isInteger(requested) || requested < 1 || requested > this.shown.layerCount) throw new Error('Unsupported Nape active layer.');
+        if (!Number.isInteger(requested) || requested < 1 || requested > this.shown.layerCount) throw this.fail('invalid-value', 'Unsupported Nape active layer.', {keepSession:true, setting:'settingGroup'});
         const target = requested - 1, shown = napeSnapshotKey(this.shown);
         return () => this.write(shown, snapshot => {
           if (target >= snapshot.layerCount || snapshot.layerOrientations.length !== snapshot.layerCount) throw this.fail('stale', 'Nape layer table changed. Refresh settings.', CHANGED);
@@ -351,7 +351,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
 export function createNapeSession(device:HidDevice, options:NapeSessionOptions = {}):NapeSession {
   const match = matchNapeAdapter(device); const hid = requireTransport(device, ['output','input']);
   if (!match || !hid) {
-    throw new Error('No reviewed Keychron Nape Pro control interface.');
+    throw new DeviceError('unsupported', 'No reviewed Keychron Nape Pro control interface.');
   }
   return new Session(hid, match, options);
 }
