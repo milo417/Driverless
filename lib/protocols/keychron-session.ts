@@ -112,7 +112,7 @@ class Session extends HidSession<DeviceRuntimeState,KeychronM6Status> implements
     if(input.reportId!==expected.report)return undefined;
     if(!(input.data instanceof DataView) || input.data.byteLength!==expected.length){
       if(expected.optionalSleep)return {error:new OptionalSleepRead('Keychron reply length mismatch.')};
-      throw new Error('Keychron reply length mismatch.');
+      throw this.fail('protocol','Keychron reply length mismatch.');
     }
     if(expected.matcher ? !expected.matcher(input.data) : !expected.commands.includes(input.data.getUint8(0)))return undefined;
     const bytes=Uint8Array.from(new Uint8Array(input.data.buffer,input.data.byteOffset,input.data.byteLength));
@@ -184,13 +184,13 @@ class Session extends HidSession<DeviceRuntimeState,KeychronM6Status> implements
         : operation==='lift-off-distance'?![1,2].includes(value)
         : ['motion-sync','angle-snapping','ripple-control'].includes(operation)?![0,1].includes(value)
         : !validKeychronDpi(value);
-      if(invalid)throw new Error('Unsupported Keychron setting value.');
-      if(operation==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>5))throw new Error('Unsupported Keychron DPI stage.');
+      if(invalid)throw this.fail('invalid-value','Unsupported Keychron setting value.',{keepSession:true});
+      if(operation==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>5))throw this.fail('invalid-value','Unsupported Keychron DPI stage.',{keepSession:true,setting:'dpiStage'});
       const shown=this.shown?keychronConfigurationKey(this.shown):undefined;
       const encodedValue=operation==='active-stage'?value-1:value,encodedStage=stage===undefined?undefined:stage-1;
       if(this.shown)encodeKeychronWrite(this.shown,operation,encodedValue,encodedStage);
       return async()=>{
-        if(!this.shown || !shown)throw new Error('Connect Keychron M6 first.');
+        if(!this.shown || !shown)throw this.fail('not-connected','Connect Keychron M6 first.');
         const stale=()=>{this.refreshRequired=true;return this.fail('stale','Keychron settings changed since display. Explicitly refresh before applying.',CHANGED);};
         if(this.refreshRequired || keychronConfigurationKey(this.shown)!==shown)throw stale();
         let before:KeychronM6Status;
@@ -203,8 +203,8 @@ class Session extends HidSession<DeviceRuntimeState,KeychronM6Status> implements
         const ackMatcher=operation==='sleep-timeout'?(view:DataView)=>view.getUint8(0)===0x0a || view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x0a
           :packet[0]===0x42?(view:DataView)=>view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x42:undefined;
         await this.sending(()=>this.exchange(packet[0]===0x42?0xb3:0xb5,packet[0]===0x42?0xb4:0xb6,packet[0]===0x42?63:this.match.settingsInputBytes,[packet[0],0xe4],packet,ackMatcher));
-        const after=await this.verifying(()=>this.consistentStatus()).catch(error=>{throw new Error(`Keychron post-write status failed: ${error instanceof Error?error.message:String(error)}`);});
-        if(keychronConfigurationKey(after)!==keychronConfigurationKey(expected))throw new Error('Keychron setting readback mismatch or another setting changed.');
+        const after=await this.verifying(()=>this.consistentStatus()).catch(error=>{throw this.fail('write-unconfirmed',`Keychron post-write status failed: ${error instanceof Error?error.message:String(error)}`);});
+        if(keychronConfigurationKey(after)!==keychronConfigurationKey(expected))throw this.fail('readback-mismatch','Keychron setting readback mismatch or another setting changed.');
         if(operation==='sleep-timeout'&&after.sleepMinutes===undefined)throw this.fail('write-unconfirmed','Keychron sleep write was sent but independent sleep readback failed. Refresh to inspect the result; the write was not repeated.',CHANGED);
         return this.publish(after);
       };
@@ -216,15 +216,15 @@ class Session extends HidSession<DeviceRuntimeState,KeychronM6Status> implements
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('polling-rate',value,consent);}
   setSleepTimeout(minutes:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('sleep-timeout',minutes,consent);}
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('lift-off-distance',value,consent);}
-  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(new Error('Expected a Keychron boolean setting.'));}
-  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(new Error('Expected a Keychron boolean setting.'));}
+  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a Keychron boolean setting.',{keepSession:true,setting:'motionSync'}));}
+  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a Keychron boolean setting.',{keepSession:true,setting:'angleSnapping'}));}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(id!=='keychron-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid Keychron ripple setting.'));
+    if(id!=='keychron-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(this.fail('invalid-value','Invalid Keychron ripple setting.',{keepSession:true,setting:'settingGroup'}));
     return this.set('ripple-control',values.enabled,consent);
   }
 }
 export function createKeychronSession(device:HidDevice,options:KeychronM6Options={}):KeychronM6Session {
   const match=matchKeychronAdapter(device),output=requireTransport(device,['output','input']);
-  if(!match || !output)throw new Error('No reviewed Keychron M6 control interface.');
+  if(!match || !output)throw new DeviceError('unsupported','No reviewed Keychron M6 control interface.');
   return new Session(output,match,options);
 }
