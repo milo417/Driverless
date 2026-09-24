@@ -20,16 +20,17 @@ interface GwolvesMacroSnapshot {totalBytes:number;freeBytes:number;slots:{id:num
 /** Every write re-emits a whole record, so a write may only start from a snapshot in
  *  which each field it preserves was actually decoded. writeMode already becomes
  *  read-only when anything degraded; this makes that invariant checkable at the boundary
- *  instead of assumed. */
+ *  instead of assumed. The code says when it failed: 'read-only' before a write,
+ *  'write-unconfirmed' on the readback after one. */
 type CompxDecodedTelemetry = CompxDeviceState['telemetry'] & {dpiX:number; dpiY:number; dpiStages:CompxDpiStage[]; activeStage:number};
-function requireDecodedSnapshot(state:CompxDeviceState):asserts state is CompxDeviceState & {telemetry:CompxDecodedTelemetry} {
+function requireDecodedSnapshot(state:CompxDeviceState,code:'read-only'|'write-unconfirmed'):asserts state is CompxDeviceState & {telemetry:CompxDecodedTelemetry} {
   const t = state.telemetry;
   // Pro review PR20-01: this guard checked only the four telemetry DPI fields, so a
   // snapshot that had been published read-only for some other reason — an unknown
   // battery percentage, an unknown polling code — still satisfied it, and the macro
   // paths never looked at writeMode at all. read-only is now part of the same assert.
   if (state.writeMode !== 'experimental-device' || t.dpiX === undefined || t.dpiY === undefined || !t.dpiStages || t.activeStage === undefined) {
-    throw new DeviceError('read-only','CompX writes need a fully decoded writable snapshot; a read-only state cannot confirm a write.');
+    throw new DeviceError(code,'CompX writes need a fully decoded writable snapshot; a read-only state cannot confirm a write.');
   }
 }
 export interface CompxDeviceState {
@@ -384,7 +385,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return async()=>{
         if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw this.fail('stale','Classic macro settings changed since this request.');
         await this.verifyReceiverMouse();const before=await this.readState(false);
-        requireDecodedSnapshot(before);
+        requireDecodedSnapshot(before,'read-only');
         const beforeSlot=before.macros?.slots.find(s=>s.id===slot);
         if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!beforeSlot?.editable||events===undefined&&!beforeSlot.deletable)throw this.fail('stale','Classic macro contents or references changed since the displayed read.');
         const old=before.telemetry.classicMacroStore!.slots.find(s=>s.id===slot)!;
@@ -410,7 +411,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         const slots=expected.telemetry.classicMacroStore!.slots;
         slots[slots.findIndex(s=>s.id===slot)]={id:slot,size:data?.length??0,data:data??[]};
         const after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
-        requireDecodedSnapshot(after);
+        requireDecodedSnapshot(after,'write-unconfirmed');
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','Classic macro full readback mismatch. Reconnect and inspect the device.');
         return this.showState(after);
       };
@@ -426,7 +427,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return async()=>{
         if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw this.fail('stale','Classic macro settings changed since this request.');
         await this.verifyReceiverMouse();const before=await this.readState(false);
-        requireDecodedSnapshot(before);
+        requireDecodedSnapshot(before,'read-only');
         if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!available(before,captured))throw this.fail('stale','Classic macro settings changed since the displayed read.');
         const q=encodeClassicMacroBinding(before.telemetry.activeProfile!,button,captured,dialect),expected=structuredClone(before);
         const row={id:button,type:q[9],data:[...q.slice(11,11+q[10])]};
@@ -448,7 +449,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
           });
         }
         const after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
-        requireDecodedSnapshot(after);
+        requireDecodedSnapshot(after,'write-unconfirmed');
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','Classic macro binding readback mismatch. The binding may have applied.');
         return this.showState(after);
       };
@@ -549,7 +550,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw this.fail('stale','G-Wolves macro settings changed since this edit was requested.');
       await this.verifyReceiverMouse();
       const before=await this.readState(false);
-      requireDecodedSnapshot(before);
+      requireDecodedSnapshot(before,'read-only');
       if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(row=>row.id===slot)?.editable)throw this.fail('stale','G-Wolves macro store changed since the displayed read.');
       const store=before.telemetry.gwolvesMacroStore!,old=store.slots.find(row=>row.id===slot);
       if((!data&&!old)||(data&&JSON.stringify(data)===JSON.stringify(old?.data)))return this.showState(before);
@@ -577,12 +578,12 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         expectedStore.slots=expectedStore.slots.filter(row=>row.id!==slot);expectedStore.freeBytes+=4096;
       }
       let after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
-      requireDecodedSnapshot(after);
+      requireDecodedSnapshot(after,'write-unconfirmed');
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','G-Wolves macro readback mismatch. The operation may have partially applied; reconnect and inspect the device.');
       if(data&&references.length) {
         for(const reference of references){await this.writeMacroBinding(reference);this.replaceExpectedBinding(expected,reference);}
         after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
-        requireDecodedSnapshot(after);
+        requireDecodedSnapshot(after,'write-unconfirmed');
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','G-Wolves macro reference restoration readback mismatch. Reconnect and inspect the device.');
       }
       return this.showState(after);
@@ -613,12 +614,12 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return async()=>{
         if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw this.fail('stale','G-Wolves macro settings changed since this edit was requested.');
         await this.verifyReceiverMouse();const before=await this.readState(false);
-        requireDecodedSnapshot(before);
+        requireDecodedSnapshot(before,'read-only');
         if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(slot=>slot.id===captured.slot&&slot.byteLength>0)?.editable||!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw this.fail('stale','G-Wolves macro settings changed since the displayed read.');
         const expected=structuredClone(before),row=gwolvesMacroBindingRow(button,0,captured);this.replaceExpectedBinding(expected,row);
         if(!sameConfiguration(expected,before))await this.writeMacroBinding(row);
         const after=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
-        requireDecodedSnapshot(after);
+        requireDecodedSnapshot(after,'write-unconfirmed');
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','G-Wolves macro binding readback mismatch. The write may have applied.');
         return this.showState(after);
       };
@@ -768,7 +769,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         await this.verifyReceiverMouse();
         const before = await this.readState(false), beforeSignature = this.firmwareSignature;
         if (before.writeMode !== 'experimental-device' || shownSignature !== beforeSignature || !sameConfiguration(shown,before)) throw this.fail('stale','CompX settings changed since the displayed read. Reconnect and read again before writing.');
-        requireDecodedSnapshot(before);
+        requireDecodedSnapshot(before,'read-only');
         const expected = structuredClone(before);
         const settingsIndex=before.telemetry.settingsIndex??before.telemetry.activeProfile!;
         let write:CompxWrite;
@@ -859,7 +860,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       await this.verifyReceiverMouse();
       const before=await this.readState(false),beforeSignature=this.firmwareSignature;
       if(before.writeMode!=='experimental-device'||shownSignature!==beforeSignature||!sameConfiguration(shown,before))throw this.fail('stale','CompX settings changed since the displayed read. Reconnect and read again before writing.');
-      requireDecodedSnapshot(before);
+      requireDecodedSnapshot(before,'read-only');
       const expected=structuredClone(before),planned=plan(before,expected);
       if(this.match.dialect!=='gwolves'&&JSON.stringify(before.telemetry.compxSettings?.buttonAssignments)!==JSON.stringify(expected.telemetry.compxSettings?.buttonAssignments)&&!expected.telemetry.compxSettings?.buttonAssignments?.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1))throw this.fail('rule-violation','Keep at least one CompX left-click binding.',{params:{rule:'keep-left-click'}});
       if(expected.telemetry.gwolvesMacroStore)for(const row of expected.telemetry.compxSettings!.buttonAssignments!)this.replaceExpectedBinding(expected,{...row,mode:0});
@@ -872,7 +873,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
           const readback=await this.verifying(()=>this.readState(false));await this.verifyReceiverMouse();
           if(readback.writeMode!=='experimental-device'||this.firmwareSignature!==beforeSignature||!sameConfiguration(step.expected,readback))throw this.fail('readback-mismatch','CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
           // A readback that cannot be fully decoded is not a confirmed write.
-          requireDecodedSnapshot(readback);
+          requireDecodedSnapshot(readback,'write-unconfirmed');
           after=readback;
         }
         return this.showState(after);
@@ -885,7 +886,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       const table=this.state?.dpiTable;
       if(!this.match.configuration||!table||this.state?.writeMode!=='experimental-device')throw this.readOnlyOr('CompX DPI table is not available.','dpiTable');
       const current=this.state;
-      requireDecodedSnapshot(current);
+      requireDecodedSnapshot(current,'read-only');
       if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<current.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))throw this.fail('invalid-value','Invalid CompX DPI table. Keep the active stage in the table.',{keepSession:true,setting:'dpiTable'});
       const captured=stages.map(({x,y})=>({x,y}));
       return this.structuredWriteBody((before,expected)=>{

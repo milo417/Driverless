@@ -3,11 +3,12 @@ import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { AulaMemoryDevice } from './helpers/aula-memory-device.mjs';
+import { classicDeviceFixture, makeFrame } from './helpers/compx-classic-device.mjs';
 import { PwnageMemoryDevice } from './helpers/pwnage-memory-device.mjs';
 
-// Throw sites that got a code, where the error is caught and turned into text
-// or a result. The code must not change that text: an issue built with
-// String(error) keeps the 'Error: ' prefix of the plain Error it replaced.
+// Error sites where giving an error a code could change what the caller sees.
+// Text built with String(error) keeps the 'Error: ' prefix of the plain Error
+// it replaced, and a code names what actually happened at that site.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
@@ -19,6 +20,9 @@ const { createAulaSession } = await vite.ssrLoadModule('/lib/protocols/aula-sess
 const { createIncottSession } = await vite.ssrLoadModule('/lib/protocols/incott-session.ts');
 const { createPwnageSession } = await vite.ssrLoadModule('/lib/protocols/pwnage-session.ts');
 const { createMchoseSession } = await vite.ssrLoadModule('/lib/protocols/mchose-session.ts');
+const { createCompxSession } = await vite.ssrLoadModule('/lib/protocols/compx-session.ts');
+const { COMPX_CONFIG_CANDIDATES } = await vite.ssrLoadModule('/lib/protocols/compx-candidates.ts');
+const CompxClassicDevice = classicDeviceFixture(COMPX_CONFIG_CANDIDATES);
 
 const issueTexts = state => (state.featureIssues ?? []).map(issue => `${issue.feature}: ${issue.message}`);
 
@@ -133,6 +137,21 @@ test('MCHOSE: a DPI stage edit rejected before its write keeps the code of the r
     await assert.rejects(session.setDpiStage(1, 1000, { confirm: true }), {
       code: 'device-not-ready',
       message: 'MCHOSE did not return stable settings. Wake the mouse and reconnect.',
+    });
+  } finally { await session.disconnect(); }
+});
+
+test('CompX: a readback that cannot be fully decoded leaves the write unconfirmed', async () => {
+  const device = new CompxClassicDevice();
+  const session = createCompxSession(device, { confirmRead: true, timeoutMs: 100 });
+  try {
+    await session.connect();
+    // After the binding write the battery reads 101 %, so the readback is read-only.
+    device.afterWrite = () => { device.onRead = frame => frame[4] === 0 && frame[5] === 131 ? makeFrame(frame, [0, 101]) : device.response(frame); };
+    await assert.rejects(session.setMacroBinding(4, { slot: 1, mode: 'hold', repeat: 1 }, { confirm: true }), {
+      code: 'write-unconfirmed',
+      message: 'CompX writes need a fully decoded writable snapshot; a read-only state cannot confirm a write.',
+      mayHaveChanged: true,
     });
   } finally { await session.disconnect(); }
 });
