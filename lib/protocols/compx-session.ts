@@ -3,11 +3,11 @@ import { COMPX_CLASSIC_BUTTON_ACTIONS, compxClassicKeyboardUsages, compxClassicA
 import type { DeviceDpiTable, DeviceSettingGroup, DeviceKeyboardBinding, DeviceMacroEvent, DeviceMacroBinding, DeviceMacroStore } from './settings-types';
 import { GWOLVES_MACRO_MAX_BYTES, GWOLVES_MACRO_MAX_EVENTS, GWOLVES_MACRO_BUTTON_IDS, GWOLVES_MACRO_MODIFIERS, encodeGwolvesMacroEvents, decodeGwolvesMacroEvents, validGwolvesMacroBinding, gwolvesMacroBinding, gwolvesMacroBindingRow, encodeGwolvesMacroOperation, decodeGwolvesMacroReply, type GwolvesMacroOperation, type GwolvesStoredBinding } from './compx-codec';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import { COMPX_DEVICES } from './adapter-metadata';
 import { COMPX_CONFIG_CANDIDATES, type CompxConfigCandidate } from './compx-candidates';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice, HidReport } from '../hid';
 import { decodeCompxSetting, encodeCompxLod, compxLodValue, GWOLVES_BUTTON_ACTIONS, GWOLVES_KEYBOARD_USAGES, compxKeyboardBinding, validGwolvesKeyboardBinding, compxButtonActionId, validCompxRgb, decodeCompxButton, type CompxRgb, type CompxLightingEffect, type CompxAdvancedSettings, type CompxAdvancedRead, readCompxActiveStage, readCompxBattery, readCompxDpiStages, decodeCompxFirmware, readCompxPolling, decodeCompxProfile, decodeCompxReply, decodeCompxWriteReply, decodeCompxMouseIdentity, encodeCompxRead, encodeCompxWrite, validCompxDpi, type CompxWrite, type CompxDialect, type CompxDpiStage, type CompxQuery } from './compx-codec';
 
 export interface CompxAdapterMatch {
@@ -52,7 +52,7 @@ export interface CompxDeviceState {
   evidenceLevel:'source-reviewed-synthetic-tested' | 'source-capture-replayed';
   telemetry:{classicMacroStore?:ClassicMacroSnapshot;gwolvesMacroStore?:GwolvesMacroSnapshot;firmware:string; activeProfile?:number; settingsIndex?:number; dpiX?:number; dpiY?:number; dpiStages?:CompxDpiStage[]; activeStage?:number; pollingRateHz?:number; pollingRateCode?:number; batteryPercent?:number; charging?:boolean; compxSettings?:CompxAdvancedSettings; sleepTimeoutSeconds?:number | null};
 }
-export interface CompxSessionOptions { hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean }
+export interface CompxSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
 export interface CompxReadSession extends EventTarget {
   connect():Promise<CompxDeviceState>; read():Promise<CompxDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<CompxDeviceState>;

@@ -1,6 +1,6 @@
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice, HidReport } from '../hid';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import type { DeviceSettingGroup } from './settings-types';
 import { endgameCandidate, endgameDpiValues, validEndgameDpi, type EndgameCandidate } from './endgame-candidates';
@@ -27,7 +27,7 @@ export interface EndgameDeviceState {
   featureIssues?:DeviceRuntimeState['featureIssues'];
   telemetry:{dpiStages?:{x:number; y:number}[]; pollingRateHz?:number};
 }
-export interface EndgameSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
+export interface EndgameSessionOptions {hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean}
 export interface EndgameSession extends EventTarget {
   connect():Promise<EndgameDeviceState>; read():Promise<EndgameDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<never>;

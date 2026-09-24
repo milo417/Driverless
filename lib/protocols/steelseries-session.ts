@@ -1,7 +1,7 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport } from './core/transport';
 import {STEELSERIES_CANDIDATE as C,STEELSERIES_POLLING} from './steelseries-candidates';
 import {readSteelSeriesPolling,readSteelSeriesTable,encodeSteelSeriesDpi,encodeSteelSeriesActiveStage,encodeSteelSeriesDpiTable,encodeSteelSeriesPolling,sameSteelSeriesConfig,steelSeriesCommand,steelSeriesDpi,steelSeriesDpiCode,steelSeriesInput,type SteelSeriesConfig} from './steelseries-codec';
 export interface SteelSeriesAdapterMatch {
@@ -19,7 +19,7 @@ export interface SteelSeriesDeviceState extends DeviceRuntimeState {
   pollingRate?:{current:number;options:number[]};
   telemetry:{firmware:string;activeStage?:number;dpiStages?:{x:number;y:number}[];dpiX?:number;dpiY?:number;pollingRateHz?:number};
 }
-export interface SteelSeriesSessionOptions {hidApi?:HidApi;timeoutMs?:number;confirmRead?:boolean}
+export interface SteelSeriesSessionOptions {hidApi?:HidHost;timeoutMs?:number;confirmRead?:boolean}
 export interface SteelSeriesSession extends EventTarget {
   connect():Promise<SteelSeriesDeviceState>;read():Promise<SteelSeriesDeviceState>;
   setDpi(value:number,consent?:{confirm:true}):Promise<SteelSeriesDeviceState>;

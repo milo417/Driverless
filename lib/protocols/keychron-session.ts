@@ -1,8 +1,8 @@
-import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
+import type {HidCollection,HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
-import {requireTransport,type HidTransport,type InputReport} from './core/transport';
+import {requireTransport,type HidHost, type HidTransport,type InputReport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
 import {KEYCHRON_CANDIDATES,KEYCHRON_M6_SOURCE} from './keychron-candidates';
 import {decodeKeychronReceiver,decodeKeychronSleep,decodeKeychronStatus,encodeKeychronReceiver,encodeKeychronSleepRead,encodeKeychronStatus,encodeKeychronWrite,keychronConfigurationKey,validKeychronDpi,KEYCHRON_M6_DPI,KEYCHRON_M6_RATES,type KeychronM6Status,type KeychronM6Operation} from './keychron-codec';
@@ -13,7 +13,7 @@ export interface KeychronM6Match {
   adapterId:'keychron-m6-config';vendorId:number;productId:number;model:string;connection:'wired'|'receiver';
   writeMode:'experimental-device';hardwareVerified:false;evidence:string[];settingsOutputBytes:number;settingsInputBytes:number;
 }
-export interface KeychronM6Options {confirmRead?:boolean;timeoutMs?:number;hidApi?:HidApi}
+export interface KeychronM6Options {confirmRead?:boolean;timeoutMs?:number;hidApi?:HidHost}
 export interface KeychronM6Session extends EventTarget {
   connect():Promise<DeviceRuntimeState>;read():Promise<DeviceRuntimeState>;
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>;

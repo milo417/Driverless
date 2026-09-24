@@ -128,13 +128,6 @@ export interface IoOptions {
   optionalText?: string;
 }
 
-/**
- * What the core reads from the session options. hidApi only needs the
- * disconnect events. MouseSessionOptions.hidApi stays HidApi until no family
- * keeps its own HidApi field (see lib/protocols/README.md).
- */
-export type SessionOptions = Omit<MouseSessionOptions, 'hidApi'> & { hidApi?: HidHost };
-
 type Verdict<R> = { value: R } | { error: DeviceError };
 
 interface PendingRequest {
@@ -158,7 +151,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   protected shown?: Shown;
   protected refreshRequired = false;
 
-  private readonly options: SessionOptions;
+  private readonly options: MouseSessionOptions;
   private readonly config: SessionConfig;
   private readonly text: SessionText;
   private readonly host?: HidHost;
@@ -172,7 +165,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   private pending?: PendingRequest;
   private writing?: Writing;
 
-  constructor(device: HidTransport, options: SessionOptions, config: SessionConfig) {
+  constructor(device: HidTransport, options: MouseSessionOptions, config: SessionConfig) {
     super();
     this.device = device;
     this.options = options;

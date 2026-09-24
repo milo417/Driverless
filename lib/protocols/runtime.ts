@@ -1,11 +1,11 @@
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { DpiOperationPort, DpiProjection } from './dpi-operations';
 import type { DeviceButtonParameters, DeviceDpiTable, DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceMacroStore, DeviceSettingGroup } from './settings-types';
 import { hasLongChannel, hasShortChannel, HIDPP_DISCOVERY_SOURCE, isHidppDiscoveryIdentity } from './hidpp-discovery';
 import { HIDPP_MODELS } from './adapter-metadata';
-import type { HidApi, HidDevice } from '../hid';
+import type { HidDevice } from '../hid';
 import { decodeDpi, decodeDpiLimits, decodePollingOptions, decodePollingRate, encodeHidpp, validDpi } from './hidpp-codec';
 import { decodeExtendedCapabilities, decodeExtendedLodOptions, decodeExtendedParameters, encodeExtendedParameters, extendedDpiWritable, ExtendedDpiRangeDecoder, HIDPP_EXTENDED_MAX_PAGES, isExtendedDpiDegradable, validateExtendedParameters, type ExtendedDpiParameters, type ExtendedDpiSnapshot } from './hidpp-extended-codec';
 import type { DpiLimits } from './hidpp-codec';
@@ -68,7 +68,7 @@ export interface DeviceRuntimeState {
     sleepTimeoutSeconds?: number | null;
   };
 }
-export interface MouseSessionOptions { hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean }
+export interface MouseSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
 export interface MouseSession extends EventTarget {
   dpiOperations?:DpiOperationPort;
   connect():Promise<DeviceRuntimeState>;

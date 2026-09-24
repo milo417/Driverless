@@ -1,8 +1,8 @@
-import type {HidApi, HidCollection, HidDevice, HidReport} from '../hid';
+import type {HidCollection, HidDevice, HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
-import {requireTransport, type HidTransport, type InputReport} from './core/transport';
+import {requireTransport, type HidHost, type HidTransport, type InputReport} from './core/transport';
 import {NAPE_BINDING_COMMAND, decodeNapeEncoder, decodeNapeGestures, decodeNapeKeys, encodeNapeEncoderRead, encodeNapeGesturesRead, encodeNapeKeysRead} from './nape-bindings-codec';
 import {napeBindingGroups, napeBindingPlan} from './nape-binding-settings';
 import {NAPE_CANDIDATES, NAPE_DEFINITION_SOURCE, NAPE_LAUNCHER_SOURCE, NAPE_PRODUCT_API_SOURCE, NAPE_PRODUCT_SOURCE, NAPE_RECEIVER_API_SOURCE, napeCandidate, type NapeConnection} from './nape-candidates';
@@ -17,7 +17,7 @@ export interface NapeDeviceState extends DeviceRuntimeState {
   orientation:{current:number; options:number[]; layers:{layer:number; degrees:number}[]};
   pollingTransport:'usb' | 'receiver';
 }
-export interface NapeSessionOptions {confirmRead?:boolean; timeoutMs?:number; hidApi?:HidApi}
+export interface NapeSessionOptions {confirmRead?:boolean; timeoutMs?:number; hidApi?:HidHost}
 export interface NapeSession extends EventTarget {
   connect():Promise<NapeDeviceState>; read():Promise<NapeDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<NapeDeviceState>;

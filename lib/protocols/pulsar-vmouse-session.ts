@@ -1,9 +1,9 @@
 import type { DeviceSettingGroup } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
 import { PULSAR_DEVICES } from './adapter-metadata';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice, HidReport } from '../hid';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {
   decodePulsarVMouseLed, decodePulsarVDongleLed, encodePulsarVMouseLedWrite, encodePulsarVDongleLedWrite,
@@ -82,7 +82,7 @@ export interface PulsarVDeviceState {
   };
 }
 export interface PulsarVSessionOptions {
-  hidApi?: HidApi;
+  hidApi?: HidHost;
   timeoutMs?: number;
   confirmRead?: boolean;
   commandIntervalMs?: number;

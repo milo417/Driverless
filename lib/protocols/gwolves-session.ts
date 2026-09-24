@@ -1,6 +1,6 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import type {HidDevice,HidReport} from '../hid';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {GWOLVES_CANDIDATES,GWOLVES_SOURCE} from './gwolves-candidates';
 import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,readGWolvesProfile,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfileReading} from './gwolves-codec';
@@ -23,7 +23,7 @@ export interface GwolvesDeviceState {
   telemetry:{dpiX:number; dpiY:number; dpiStages?:{x:number; y:number}[]; activeStage:number; pollingRateHz?:number};
   featureIssues?:{feature:'dpi' | 'polling-rate'; kind:'limitation'; label:{zh:string; en:string}; message:string}[];
 }
-export interface GwolvesSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
+export interface GwolvesSessionOptions {hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean}
 export interface GwolvesSession extends EventTarget {
   connect():Promise<GwolvesDeviceState>; read():Promise<GwolvesDeviceState>;
   /** Scalar controls edit X only; {x,y} explicitly sets both axes. */

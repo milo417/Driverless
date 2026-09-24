@@ -1,9 +1,9 @@
 import { FINALMOUSE_DEVICES } from './adapter-metadata';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceSettingGroup } from './settings-types';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import { decodeFinalmouseValue, decodeFinalmouseColor, decodeFinalmouseClickModes, decodeFinalmouseActuation, decodeFinalmouseMsp, decodeFinalmouseFirmware, encodeFinalmouseRead, encodeFinalmouseWrite, encodeFinalmouseColorWrite, encodeFinalmouseClickModesWrite, encodeFinalmouseActuationWrite, finalmouseActuationMmToUm, finalmouseActuationUmToMm, FINALMOUSE_DPI_LIMITS, FINALMOUSE_BASE_RATES, FINALMOUSE_BHOP_MODES, FINALMOUSE_BHOP_WINDOWS_MS, FINALMOUSE_ULX_LED_MODES, FINALMOUSE_SLX_LED_MODES, finalmouseCommand, finalmouseFirmwareSupportsBhop, type FinalmouseFamily, type FinalmouseRead, type FinalmouseSetting, type FinalmouseFirmware, type FinalmouseColor, type FinalmouseClickModes, type FinalmouseActuation, type FinalmouseMsp } from './finalmouse-codec';
 
@@ -23,7 +23,7 @@ export interface FinalmouseDeviceState {
   settingGroups?:DeviceSettingGroup[];
   telemetry:{dpiX:number; dpiY:number; pollingRateHz:number; firmware?:string};
 }
-export interface FinalmouseSessionOptions { hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean }
+export interface FinalmouseSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
 export class FinalmouseReadbackError extends DeviceError {
   readonly code = 'FINALMOUSE_READBACK_MISMATCH';
   constructor(readonly setting:FinalmouseRead, readonly expected:unknown, readonly observed:unknown) {

@@ -2,12 +2,12 @@ import type { DeviceDpiTable, DeviceSettingGroup } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
 import type { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import { getRazerCandidate, type RazerCandidate } from './razer-candidates';
 import { encodeRazerCurrentDpiRead, encodeRazerCurrentDpiWrite, decodeRazerCurrentDpiReply } from './razer-current-dpi';
 import { getRazerFeatureAccess, getRazerAccessErrorMessage, isRazerMacAccessError } from './razer-access';
-import type { HidApi, HidDevice } from '../hid';
+import type { HidDevice } from '../hid';
 import { RazerUnsupportedRead, readRazerCharging, readRazerDpiStages, readRazerPolling, RAZER_CHARGING_STATES, decodeRazerMouseFirmware, razerRotationFirmwareSupported, decodeRazerRotation, decodeRazerSleepTimeout, decodeRazerCriticalLevel, decodeRazerReceiverIndicators, isRazerWrite, decodeRazerProximityState, decodeRazerProximityLift, decodeRazerProximityConfiguration, decodeRazerBattery, decodeRazerCharging, decodeRazerDpiStages, decodeRazerPolling, decodeRazerReply, encodeRazerRead, encodeRazerWrite, type RazerDpiStage, type RazerQuery, type RazerRead } from './razer-codec';
 
 export interface RazerAdapterMatch {
@@ -48,7 +48,7 @@ export interface RazerDeviceState {
   /** A null stage, or an absent dpiX/dpiY, was read but not decoded. */
   telemetry:{smartTracking?:SmartTrackingState; v4Settings?:V4Settings; sleepTimeoutSeconds?:number; dpiX?:number; dpiY?:number; dpiStages?:RazerDpiStage[]; activeStage?:number; pollingRateHz?:number; batteryPercent?:number; charging?:boolean; chargingStatus?:number; chargingStatusName?:string};
 }
-export interface RazerSessionOptions { hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean }
+export interface RazerSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
 export interface RazerSession extends EventTarget {
   connect():Promise<RazerDeviceState>; read():Promise<RazerDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<RazerDeviceState>;
