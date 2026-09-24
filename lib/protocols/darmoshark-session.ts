@@ -87,8 +87,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
     try{return {value:decodeDarmosharkReply(input.data,key.command,key.subcommand)};}
     catch(error){
       if(!optional)throw error;
-      const failure=error instanceof Error?error:new Error(String(error));
-      return {error:new OptionalDarmosharkRead(failure.message)};
+      return {error:new OptionalDarmosharkRead(error instanceof Error?error.message:String(error))};
     }
   }
   private async command(packet:Uint8Array,optional=false):Promise<Uint8Array> {
@@ -133,14 +132,14 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
     const macros=identity.variant==='dms_v2'?await this.readMacros():undefined;
     const lightPages=identity.variant==='dms_v2'&&DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId)?await this.readLights():undefined;
     const power=await this.command(encodeDarmosharkRead('power')),last=decodeDarmosharkPower(power,this.candidate);
-    if(identity.variant!==last.variant||identity.profile!==last.profile||identity.rateCount!==last.rateCount)throw new Error('Darmoshark identity or profile changed during the read.');
+    if(identity.variant!==last.variant||identity.profile!==last.profile||identity.rateCount!==last.rateCount)throw this.fail('changed-during-read','Darmoshark identity or profile changed during the read.');
     const snapshot={...last,power,sensor,buttons,...(system?{system}:{}),...(macros?{macros}:{}),...(lightPages?{lightPages}:{})};
     // Tolerant on v2, unchanged on the non-v2 layout the audit could not reach.
     this.readIssues=readDarmosharkSettings(snapshot,this.candidate).issues;return snapshot;
   }
   private async snapshot():Promise<DarmosharkSnapshot> {
     this.connected();const first=await this.readOnce(),second=await this.readOnce();
-    if(!sameDarmosharkSnapshot(first,second))throw new Error('Darmoshark settings changed during the read.');
+    if(!sameDarmosharkSnapshot(first,second))throw this.fail('changed-during-read','Darmoshark settings changed during the read.');
     if(!sameDarmosharkMacros(first.macros,second.macros))this.macroReadIssue??='Darmoshark macro contents changed during reading. Refresh to retry.';
     if(this.macroReadIssue)delete second.macros;
     if(!sameDarmosharkLights(first.lightPages,second.lightPages))this.lightReadIssue??='Darmoshark lighting changed during the read. Refresh to retry.';
@@ -250,14 +249,14 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
     if(!this.owned)await this.open();
     const snapshot=await this.snapshot();const version=await this.command(encodeDarmosharkRead('version'));
     const finalIdentity=decodeDarmosharkPower(await this.command(encodeDarmosharkRead('power')),this.candidate);
-    if(finalIdentity.variant!==snapshot.variant||finalIdentity.profile!==snapshot.profile||finalIdentity.rateCount!==snapshot.rateCount)throw new Error('Darmoshark identity or profile changed while reading firmware.');
+    if(finalIdentity.variant!==snapshot.variant||finalIdentity.profile!==snapshot.profile||finalIdentity.rateCount!==snapshot.rateCount)throw this.fail('changed-during-read','Darmoshark identity or profile changed while reading firmware.');
     this.firmware=`${version[9]}.${version[8]>>>4}.${version[8]&15}`;return this.publish(snapshot);
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.macroReadIssue=undefined;this.lightReadIssue=undefined;return this.publish(await this.snapshot());});}
   private switchProfile(profile:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'settingGroup',item:'darmoshark-profile'},consent,()=>{
-      if(this.readIssues.length)throw new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`);
-      if(!this.shown)throw this.failure??new Error('Read Darmoshark settings before selecting a profile.');
+      if(this.readIssues.length)throw this.fail('read-only',`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true,setting:'settingGroup'});
+      if(!this.shown)throw this.failure??this.fail('stale','Read Darmoshark settings before selecting a profile.',{keepSession:true,setting:'settingGroup'});
       const shown=structuredClone(this.shown);
       const packet=encodeDarmosharkProfile(shown.variant,profile);
       return async()=>{
@@ -268,7 +267,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
         await this.sending(async()=>{await this.command(packet);await this.command(encodeDarmosharkSave());});
         this.macroReadIssue=undefined;this.lightReadIssue=undefined;
         const after=await this.verifying(()=>this.snapshot());
-        if(after.profile!==profile||after.variant!==before.variant||after.rateCount!==before.rateCount)throw new Error('Darmoshark profile readback mismatch. Reconnect to inspect the selected profile.');
+        if(after.profile!==profile||after.variant!==before.variant||after.rateCount!==before.rateCount)throw this.fail('readback-mismatch','Darmoshark profile readback mismatch. Reconnect to inspect the selected profile.');
         // A profile switch is a write, so its destination is re-decoded strictly at the
         // write boundary: a destination this build cannot read whole is not a confirmed
         // switch, and must not publish success. Reads elsewhere stay tolerant.
@@ -279,8 +278,8 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
   }
   private changeLight(target:WriteTarget,mode:number,consent?:{confirm:true},color?:{r:number;g:number;b:number}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if(this.readIssues.length)throw new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`);
-      if(!this.shown?.lightPages||this.shown.variant!=='dms_v2'||!DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId))throw new Error('Read the supported Darmoshark lighting mode before editing.');
+      if(this.readIssues.length)throw this.fail('read-only',`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true,setting:target.setting});
+      if(!this.shown?.lightPages||this.shown.variant!=='dms_v2'||!DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId))throw this.fail('unavailable','Read the supported Darmoshark lighting mode before editing.',{keepSession:true,setting:target.setting});
       const shown=structuredClone(this.shown);
       let packet:Uint8Array,expected:DarmosharkLightPages;
       if(color)({packet,expected}=planDarmosharkLightColor(shown.lightPages!,mode,color));
@@ -292,7 +291,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
         if(sameDarmosharkLights(before.lightPages,expected))return this.publish(before);
         await this.sending(async()=>{await this.command(packet);await this.command(encodeDarmosharkSave());});
         const after=await this.verifying(()=>this.snapshot());
-        if(!sameDarmosharkSnapshot(before,after))throw new Error('Darmoshark configuration changed during lighting readback.');
+        if(!sameDarmosharkSnapshot(before,after))throw this.fail('changed-during-read','Darmoshark configuration changed during lighting readback.');
         if(!sameDarmosharkLights(expected,after.lightPages))throw this.fail('readback-mismatch','Darmoshark lighting was sent but not independently confirmed. Refresh to inspect it; the write was not repeated.',{keepSession:true});
         return this.publish(after);
       };
@@ -301,9 +300,9 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
   private change(change:DarmosharkChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     // Record edits share this gate; profile and lighting paths check it separately.
     // It runs before consent, as before the shared core.
-    if(this.readIssues.length)return Promise.reject(new Error(`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`));
+    if(this.readIssues.length)return Promise.reject(this.fail('read-only',`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true}));
     return this.writeSetting(changeTarget(change),consent,()=>{
-      if(!this.shown)throw this.failure??new Error('Read Darmoshark settings before editing.');
+      if(!this.shown)throw this.failure??this.fail('stale','Read Darmoshark settings before editing.',{keepSession:true});
       const shown=structuredClone(this.shown),requested=structuredClone(change);
       planDarmosharkChange(shown,this.candidate,requested);
       return async()=>{
@@ -316,7 +315,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
         for(const write of planDarmosharkChange(before,this.candidate,requested)){
           await this.sending(async()=>{await this.command(write.packet);await this.command(encodeDarmosharkSave());});
           const after=await this.verifying(()=>this.snapshot());
-          if(!sameDarmosharkSnapshot(write.expected,after))throw new Error('Darmoshark readback mismatch. A partial change may have applied; reconnect to inspect settings.');
+          if(!sameDarmosharkSnapshot(write.expected,after))throw this.fail('readback-mismatch','Darmoshark readback mismatch. A partial change may have applied; reconnect to inspect settings.');
           if(requested.kind==='macro-binding'&&!sameDarmosharkMacros(before.macros,after.macros))throw this.fail('readback-mismatch','The Darmoshark binding was sent, but its macro contents could not be confirmed unchanged. Refresh to inspect it; the write was not repeated.',{keepSession:true});
           latest=after;
         }
@@ -338,16 +337,16 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
   setDpiColor(stage:number,color:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'color',stage,color},consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(id==='darmoshark-light-mode'){
-      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'mode'))return Promise.reject(new Error('Invalid Darmoshark lighting selection.'));
+      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'mode'))return Promise.reject(this.fail('invalid-value','Invalid Darmoshark lighting selection.',{keepSession:true,setting:'settingGroup'}));
       return this.changeLight({setting:'settingGroup',item:id},values.mode,consent);
     }
     const effect=DARMOSHARK_COLOR_EFFECTS.find(row=>row.id===id);
     if(effect){
-      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==3||!['r','g','b'].every(key=>Object.hasOwn(values,key)))return Promise.reject(new Error('Invalid Darmoshark effect color selection.'));
+      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==3||!['r','g','b'].every(key=>Object.hasOwn(values,key)))return Promise.reject(this.fail('invalid-value','Invalid Darmoshark effect color selection.',{keepSession:true,setting:'settingGroup'}));
       return this.changeLight({setting:'settingGroup',item:effect.id},effect.mode,consent,{r:values.r,g:values.g,b:values.b});
     }
     if(id==='darmoshark-profile'){
-      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'profile')||!Number.isInteger(values.profile)||values.profile<1||values.profile>5)return Promise.reject(new Error('Invalid Darmoshark profile selection.'));
+      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'profile')||!Number.isInteger(values.profile)||values.profile<1||values.profile>5)return Promise.reject(this.fail('invalid-value','Invalid Darmoshark profile selection.',{keepSession:true,setting:'settingGroup'}));
       return this.switchProfile(values.profile-1,consent);
     }
     return this.change({kind:'group',id,values},consent);
@@ -358,6 +357,6 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
 }
 export function createDarmosharkSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const candidate=device&&getDarmosharkCandidate(device.vendorId,device.productId),endpoint=requireTransport(device,['output','input']);
-  if(!candidate||!getDarmosharkTransport(device)||!endpoint)throw new Error('No supported Darmoshark wired configuration interface matches this device.');
+  if(!candidate||!getDarmosharkTransport(device)||!endpoint)throw new DeviceError('unsupported','No supported Darmoshark wired configuration interface matches this device.');
   return new Session(endpoint,candidate,{...options});
 }
