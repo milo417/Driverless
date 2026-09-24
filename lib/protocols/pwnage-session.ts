@@ -242,11 +242,14 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
           if(before.profile!==await this.profile())throw this.fail('changed-during-read','Pwnage profile changed during sleep configuration. A partial change may have applied.',{keepSession:true,refresh:true});
           const field=index===0?'light':'deep';
           await this.sending(async()=>{
+            const unconfirmed=(reason:string)=>this.fail('write-unconfirmed',`Pwnage sleep step ${index+1}/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. ${reason}`,{keepSession:true,refresh:true});
+            let value:number;
             try{
               await this.command(packet);
-              const value=decodePwnagePowerValue(field,await this.verifying(()=>this.command(encodePwnagePowerRead(field,before.profile))));
-              if(value!==expected[field])throw this.fail('readback-mismatch','Independent sleep readback differs.');
-            }catch(error){if(this.failure)throw error;throw this.fail('write-unconfirmed',`Pwnage sleep step ${index+1}/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. ${String(error)}`,{keepSession:true,refresh:true});}
+              value=decodePwnagePowerValue(field,await this.verifying(()=>this.command(encodePwnagePowerRead(field,before.profile))));
+            }catch(error){if(this.failure)throw error;throw unconfirmed(String(error));}
+            // The reason keeps the 'Error: ' prefix it had when the mismatch was a thrown plain Error.
+            if(value!==expected[field])throw unconfirmed('Error: Independent sleep readback differs.');
           });
         }
         const after=await this.verifying(()=>this.stable());
