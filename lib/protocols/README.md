@@ -103,26 +103,131 @@ The registry now has 25 runtime families and 402 unique USB candidates. Valkyrie
 
 ## Shared session core and the I/O trace
 
-[`core/`](core/) holds the lifecycle every family session repeats today: ownership and bounded open ([`session.ts`](core/session.ts)), the serial queue, bounded I/O, cancellable vendor delays, request/reply correlation, state publication and the write entry point with its phase events and write gate ([`write-gate.ts`](core/write-gate.ts)). Errors carry a code ([`device-error.ts`](core/device-error.ts)); the UI turns the code into zh/en text ([`error-text.ts`](core/error-text.ts)) and shows the English message under the technical details. Incott, Pulsar cMouse and SteelSeries run on the core; every other family moves in its own commit, keeping every protocol byte, retry count and delay value in the family file.
+[`core/`](core/) holds the lifecycle every family session shares: ownership and bounded open ([`session.ts`](core/session.ts)), the serial queue, bounded I/O, cancellable vendor delays, request/reply correlation, state publication and the write entry point with its phase events and write gate ([`write-gate.ts`](core/write-gate.ts)). Errors carry a code ([`device-error.ts`](core/device-error.ts)); the UI turns the code into zh/en text ([`error-text.ts`](core/error-text.ts)) and shows the English message under the technical details. All 31 registered families run on the core. Each moved in its own commit, and every protocol byte, retry count and delay value stayed in the family file.
 
-`MouseSessionOptions.hidApi` is still typed `HidApi`, not the narrower `HidHost` the core needs (only the `disconnect` listener). Widening it now breaks the `HidApi` fields that 20 family session files and `runtime.ts` still assign from it, and the registry entries that pass them the options (30 type errors in 22 files, measured after Incott, Pulsar cMouse and SteelSeries moved), and those files are out of scope until each family moves. Until then the core reads its own `SessionOptions`, which accepts a `HidHost`; widen `MouseSessionOptions.hidApi` once no family keeps its own `hidApi` field.
+`MouseSessionOptions.hidApi` is still typed `HidApi`, although the core only needs the narrower `HidHost` (the `disconnect` listener). The core reads its own `SessionOptions`, which accepts a `HidHost`. Widening `MouseSessionOptions.hidApi` alone fails the type check in ten places: nine registered families declare their own options type with `hidApi?: HidApi` (CompX, Endgame, Finalmouse, G-Wolves, Keychron M6, Nape, Pulsar vMouse, Razer and SteelSeries), so their registry entries stop matching, and the unregistered Glorious V2 Pro session stores `options.hidApi` in a `HidApi` field. Widen those together with it.
 
-A family move must not change what reaches the device. The I/O trace proves it: it records, per test, every device call (method, report id, bytes) and the delays scheduled by `lib/protocols/` code, then compares two recordings.
+### How a family session is built
+
+A family session extends `HidSession` and keeps only protocol code: its matcher, requests, byte layouts, retry counts, delays and readback comparisons. Incott ([`incott-session.ts`](incott-session.ts)) is the worked example: one Feature report channel, polled reads and writes confirmed by an independent readback. Condensed:
+
+```ts
+class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseSession {
+  constructor(device: HidTransport, private match: RuntimeAdapterMatch, options: MouseSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;  // the family checks its own timing before super()
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Incott timeout.');
+    super(device, options, { label: 'Incott', timeoutMs, text: {
+      timeout: 'Incott transport timed out. Reconnect to inspect the result.', /* and three more */
+    } });
+  }
+  protected identityHolds() { return matchIncottAdapter(this.device)?.productId === this.match.productId; }
+
+  private async query(packet: Uint8Array<ArrayBuffer>) {  // protocol code reaches the device only through io() and sleep()
+    /* one receiveFeatureReport(9) through this.io() to drain a stale reply */
+    await this.io(() => this.device.sendFeatureReport!(9, packet));
+    await this.sleep(packet[0] === 0x8f ? 30 : 10);
+    /* up to three receiveFeatureReport(9) polls through this.io(), sleep(10) between them, sleep(80) after */
+  }
+
+  connect() {
+    return this.enqueue(async () => {
+      if (this.owned) throw new Error('Incott session is already connected.');
+      await this.open();
+      return this.publish(await this.stable());  // publish() builds the state and returns this.showState(state, snapshot)
+    });
+  }
+
+  private change(target: WriteTarget, change: Change, consent?: { confirm: true }) {
+    try { this.check(); } catch (error) { return Promise.reject(error); }  // Incott checked before consent
+    return this.writeSetting(target, consent, () => {
+      if (!this.shown || this.refreshRequired) throw this.fail('stale', 'Refresh Incott settings before editing.', { keepSession: true });
+      const shown = structuredClone(this.shown), request = structuredClone(change);
+      plan(shown, request);  // validation: a throw here sends nothing
+      return async () => {   // the body, run in the queue
+        let before = await this.stable();  /* and two stale checks */
+        for (const [index, write] of plan(before, request).entries()) {
+          await this.sending(async () => {
+            await this.io(() => this.device.sendFeatureReport!(9, write.packet));
+            await this.sleep(200);
+          });
+          const after = await this.verifying(() => this.stable());
+          if (!same(write.expected, after, request.kind)) {
+            throw this.fail('readback-mismatch', `Incott write ${index + 1}/...`, { keepSession: true, refresh: true });
+          }
+          before = after;
+        }
+        return this.publish(before);
+      };
+    });
+  }
+  setPollingRate(value: number, consent?: { confirm: true }) {
+    return this.change({ setting: 'pollingRate' }, { kind: 'rate', value }, consent);
+  }
+}
+
+export function createIncottSession(device: HidDevice, options: MouseSessionOptions = {}): MouseSession {
+  const match = matchIncottAdapter(device), feature = requireTransport(device, ['feature']);
+  if (!match || !feature) throw new Error('Unsupported Incott configuration interface.');
+  return new Session(feature, match, options);
+}
+```
+
+What the base class does for those calls:
+
+- `check()` throws when the session has ended, reads are not confirmed (`confirmRead`), `identityHolds()` is false, or another session took the device.
+- `enqueue(work)` runs `work` after everything queued before it, behind a `check()`. An error ends the session, unless it was thrown with `keepSession: true`; then `refresh: true` sets `refreshRequired`.
+- `open()` claims the device in one owner map shared by every family (`busy-elsewhere` when another session holds it or it is already open) and opens it within the timeout.
+- `io(op)` starts one device call in a microtask after `check()` and races it against the timeout and the end of the session. A timeout ends the session before it rejects, unless the call passes an `optional()` that returns true at the deadline; then the session stays open (no family passes one today). A rejection from the device is rethrown unchanged. `check()` runs again after the call, unless `checkAfterIo` is false.
+- `sleep(ms)` schedules exactly one `setTimeout(ms)`, 0 ms included; ending the session interrupts it.
+- `request(spec)` is for families that read replies from input reports: it arms the timer and registers the request before `send()`, gives each input report to `accept()`, and asks `onTimeout(sent)` at the deadline.
+- `showState(state, shown)` keeps clones, clears `refreshRequired`, dispatches `statechange` and returns a clone.
+- `writeSetting(target, consent, prepare)` checks consent, runs `prepare()` (validation that returns the body) and refuses a read-only state; a refusal sends nothing and emits no event. Then the body runs in the queue after a `checking` event.
+- `sending(fn)` is the write gate: it refuses when there is no shown state, when it is read-only, or when it lacks the setting or item (`writeRefusal()` in [`write-gate.ts`](core/write-gate.ts)). Otherwise it marks the write as sent, so a later error says the device may have changed, and emits `sending`. `verifying(fn)` emits `verifying`.
+- `cancel()` and `disconnect()` end the session. Ending happens once: it clears the state, rejects a pending request, removes the listeners, dispatches `disconnect` and closes the device through [`hid-close.ts`](hid-close.ts).
+
+`SessionConfig` has `label`, `timeoutMs` and `text` for every family. The other fields keep a behavior some families had before the core:
+
+| Field | Effect | Families |
+| --- | --- | --- |
+| `input: 'construct'` | One `inputreport` listener from construction, for `request()` | ASUS, AULA, Darmoshark, EEPROM16, Finalmouse, G-Wolves, HID++, Keychron M6, K-snake, Nape, Pulsar cMouse, Scyrox |
+| `input: 'open'` | The listener is added when `open()` starts | SteelSeries, Aerox |
+| `unsolicitedInput: 'end'` | An input report with no request waiting ends the session (`protocol`); the default ignores it | SteelSeries, Aerox |
+| `openBeforeDeadline: true` | `device.open()` is called first and the open deadline armed after it | Pulsar cMouse, HID++ |
+| `readOnlyBeforeQueue: false` | `writeSetting()` does not refuse a read-only state before the queue; the family refuses it after its fresh read, and `sending()` still refuses it | Scyrox |
+| `checkAfterIo: false` | No `check()` after each `io()`: Pwnage checked only before each device call, and its write catches would keep an identity change found after one | Pwnage |
+| `disconnectDetail` | The `disconnect` event carries `{reason, error}` instead of the error | HID++, Endgame profile |
+| `readConsent: false` | Reads need no `confirmRead` | HID++ |
+| `queueErrors: 'keep'` | A queue error never ends the session; the family's own `try/catch` blocks call `end()` | HID++ |
+| `endOnIdentityChange: true` | An identity change ends the session wherever `check()` finds it, not only in the queue | HID++ |
+
+Errors. A throw site uses `this.fail(code, message, init)` with the message it had before the core, byte for byte, because tests pin it; the user sees the catalog text for the code. In the queue an error ends the session by default; `keepSession: true` keeps it, and `refresh: true` also sets `refreshRequired`. The core only clears that flag, in `showState()`: a family that needs a read before the next write checks it itself, as Incott's `prepare()` does. Any other error leaves the queue as `transport` when the device rejected the call, or as `unclassified`. `access-denied` is Razer's: when the browser refuses `open()` on macOS (`isRazerMacAccessError()` in [`razer-access.ts`](razer-access.ts)), the headline gives the Input Monitoring steps in zh or en and the browser's message stays in the details. Any other open failure is `transport` ([`hid-razer-open-access.test.mjs`](../../tests/hid-razer-open-access.test.mjs)).
+
+`session-coverage.mjs` and the trace scripts know only the families `registry.ts` imports a `create*Session` from (`session-text.mjs` takes a file path and works on any session). A family is named after its module without `-session` (`incott-session.ts` is `incott`; HID++ in `runtime.ts` is `hidpp`), and the recorder runs only the test files that load such a module, `registry.ts` or `lib/hid.ts`. So an unregistered session, such as Glorious V2 Pro, is registered in a commit of its own first, and the base is recorded from that commit. Registered and moved in one commit, it has no calls in the base recorded as below, and the diff fails with `no-coverage`. A brand-new family has no base to diff against: its tests and the `session-coverage.mjs` list are its only proof, and later diffs need a base that already registers it.
+
+Checklist for moving a family onto the core, or changing one that runs on it:
+
+1. `node scripts/session-coverage.mjs <family>` lists the code in the family file that no test runs, mapped back to the `.ts` lines. The trace cannot vouch for those paths; name the write paths among them in the PR. (`node --test --experimental-test-coverage` reports nothing for these files, because vite evaluates them from strings.)
+2. `node scripts/session-text.mjs lib/protocols/<family>-session.ts` prints the `SessionConfig.text` that keeps the family's infrastructure messages byte for byte. Messages it cannot place stay in the family file.
+3. Delete what the core does: ownership fields, the unplug listener, end and close, bounded I/O, delays, the queue, the open race, `cancel()`/`disconnect()`, and the report-method checks (now `requireTransport()`). The identity check becomes `identityHolds()`, publishing becomes `showState()`, consent becomes `writeSetting()`, each `emitWritePhase()` becomes `sending()` or `verifying()` at the same place, and the family's error classes become `this.fail(code, same text, {keepSession, refresh})` as its old catch handled them.
+4. Change nothing else: no protocol byte, retry count, delay value or test expectation.
+5. Run the family's tests with `node --test $(node scripts/io-trace-record.mjs --list --family <family>)`, then `node --test tests/hid-core-*.test.mjs` and `npx tsc --noEmit --incremental false`, then record and diff the trace with `--family <family>` as below.
+
+### Proving the device I/O did not change
+
+A change to a family must not change what reaches the device. The I/O trace proves it: it records, per test, every device call (method, report id, bytes) and the delays scheduled by `lib/protocols/` code, then compares two recordings.
 
 ```
-node scripts/io-trace-record.mjs /tmp/trace/base --root <checkout of the base commit>
+node scripts/io-trace-record.mjs /tmp/trace/base --root <checkout of the base commit, with node_modules>
 node scripts/io-trace-record.mjs /tmp/trace/head
 node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head
 
-# while moving one family, record and compare only its test files
+# for one family, record and compare only its test files
 node scripts/io-trace-record.mjs /tmp/trace/head-incott --family incott
 node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head-incott --family incott
 ```
 
-The diff must be empty, or every difference must be listed with a reason in [`scripts/io-trace-allow.json`](../../scripts/io-trace-allow.json). These fail the diff and cannot be allowed: a test that loses all of its device calls, a test file that leaves no trace on the head while the base recorded calls in it (a crash at import, for example), and a registered family with no recorded calls. The recorder writes `io-trace-manifest.json` next to the traces; with `--family`, the diff skips only base tests from files outside that manifest, so record the head with the recorder, not with the preload alone. The trace only covers paths some test runs; the UI tests that bundle a session with `vite build` (Nape UI and DOM) are not traced.
+`--root` runs the other checkout's tests with this checkout's recorder, so both sides come from one recorder. The diff must be empty, or every difference must have its own entry in [`scripts/io-trace-allow.json`](../../scripts/io-trace-allow.json): the file, the test, the kind, the detail the diff prints for it (without the two spaces in front of each line; the report prints every difference, allowed or not), and a reason. A `timers` difference is the timer ms in one gap on one device (before its first device event, between two, or after its last), and every other gap that changed is a difference of its own. A `calls` difference is one device whose device events differ; since the events after the first difference no longer line up, its detail names that event and ends with a digest of the device's whole base and head stream (events, bytes and timers), so its entry allows those two streams and nothing else on that device. Either way, a second change in the same test still fails. An entry that allows nothing is stale and fails the run; remove it once its difference is gone. With `--family`, only entries for the tests that run compared are checked for staleness. The entries today all name one case: a test calls `disconnect()` after its session already ended (during a write, or during `connect()` for AULA), and on the head the close that ending started has already finished, so `disconnect()` schedules one more close deadline ([`hid-close.ts`](hid-close.ts)) and makes no device call.
+
+These fail the diff and cannot be allowed: a test that loses all of its device calls, a test file that leaves no trace on the head while the base recorded calls in it (a crash at import, for example), and a registered family with no recorded calls. The recorder writes `io-trace-manifest.json` next to the traces; with `--family`, the diff skips only base tests from files outside that manifest, so record the head with the recorder, not with the preload alone. The trace only covers paths some test runs; the UI tests that bundle a session with `vite build` (Nape UI and DOM) are not traced.
 
 Devices are numbered in the order a test creates their first session. A test that creates sessions from two loops running at once can therefore number the same devices differently from run to run (hid-compx's classic performance test swaps two of them on some runs). When a test differs device by device, the diff pairs every base device with a head device whose stream is identical (vendor and product ids, calls, bytes, order and timers) and prints the pairing instead of a difference. A changed byte, call or timer leaves no such pairing and fails as usual, and so does a stream that moved to a device with other ids, so do not allow-list a renumbering. The recorder writes the ids into each create event. The diff refuses to compare a base recorded before it did with a newer head, so record such a base again.
-
-Before a family moves, `node scripts/session-text.mjs lib/protocols/<family>-session.ts` prints the `SessionConfig.text` that keeps its infrastructure messages byte for byte: it sorts every `new Error(...)` message into a `SessionText` slot by its wording and prints only the slots that differ from the defaults built from the label. Messages it cannot place stay in the family file.
-
-`node scripts/session-coverage.mjs <family>` lists the code in the family session file that none of its tests run, mapped back to the `.ts` lines. Run it before the move: the trace cannot vouch for a write path in that list. (`node --test --experimental-test-coverage` reports nothing for these files, because vite evaluates them from strings; the report reads V8 coverage through the inspector instead.)
