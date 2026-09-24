@@ -1,6 +1,7 @@
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceSettingGroup } from './settings-types';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -101,7 +102,7 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
     return {value:decodeEepromResponse(input.data,request)};
   }
   private query(request:Uint8Array<ArrayBuffer>):Promise<Uint8Array> {
-    this.check();if(!this.owned || !this.device.opened)throw new Error('Mouse connection is not ready.');
+    this.check();if(!this.owned || !this.device.opened)throw this.fail('not-connected','Mouse connection is not ready.');
     // A fast device replies before sendReport settles; the core waits for both.
     return this.request({
       send:()=>this.device.sendReport!(8,request),
@@ -111,36 +112,36 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
   private async identify(initial:boolean):Promise<void> {
     if (this.match.family==='atk') {
       const raw=await this.query(encodeEepromSimple('identity'));
-      if(raw.length<2)throw new Error('ATK mouse did not return its internal model identity.');
+      if(raw.length<2)throw this.fail('protocol','ATK mouse did not return its internal model identity.');
       const key=`${raw[0]},${raw[1]}`;const candidate=this.match.candidate as AtkEepromCandidate;
       const identity=ATK_EEPROM_IDENTITIES.find(row=>row.cid===raw[0] && row.mid===raw[1]) ?? ATK_NATIVE_IDENTITIES.find(row=>row.cid===raw[0] && row.mid===raw[1]);
-      if(!identity || !candidate.identityKeys.includes(key))throw new Error(`ATK internal model ${key} is not implemented for this endpoint.`);
-      if(!initial && (key!==this.identityKey || !this.identityBytes || !equal(raw,this.identityBytes)))throw new Error('The mouse attached to this endpoint changed.');
+      if(!identity || !candidate.identityKeys.includes(key))throw this.fail('unsupported',`ATK internal model ${key} is not implemented for this endpoint.`);
+      if(!initial && (key!==this.identityKey || !this.identityBytes || !equal(raw,this.identityBytes)))throw this.fail('identity-changed','The mouse attached to this endpoint changed.');
       this.identityKey=key;this.identityBytes=raw.slice();this.sensor=identity.sensor;this.model=identity.model;
     }
     // Preserve the vendor's randomized request field. Its response handler does
     // not compare these bytes; no echoed nonce or authenticated identity is claimed.
     const challenge=new Uint8Array(4);crypto.getRandomValues(challenge);
     const hello=await this.query(encodeEepromHandshake(challenge));
-    if(hello.length<7)throw new Error('Mouse transport identity is incomplete.');
+    if(hello.length<7)throw this.fail('protocol','Mouse transport identity is incomplete.');
     const key=`${hello[4]},${hello[5]}`;
-    if(this.match.family==='atk' && key!==this.identityKey)throw new Error('ATK identity queries disagree.');
+    if(this.match.family==='atk' && key!==this.identityKey)throw this.fail('protocol','ATK identity queries disagree.');
     const transport:Record<number,{connection:'wired'|'receiver';maxRate:number}>={0:{connection:'receiver',maxRate:1000},1:{connection:'receiver',maxRate:4000},2:{connection:'wired',maxRate:1000},3:{connection:'wired',maxRate:8000},4:{connection:'receiver',maxRate:2000},5:{connection:'receiver',maxRate:8000}};
     if(this.match.family==='atk') {transport[6]={connection:'wired',maxRate:2000};transport[7]={connection:'wired',maxRate:4000};}
-    const mode=transport[hello[6]];if(!mode)throw new Error('Unknown mouse transport mode.');
-    if(mode.connection!==this.match.candidate.connection)throw new Error('Mouse transport does not match this USB endpoint.');
-    if(!initial && (this.connection!==mode.connection || this.maxRate!==mode.maxRate || (this.match.family==='vgn' && this.identityKey!==key)))throw new Error('Mouse transport or internal identity changed.');
+    const mode=transport[hello[6]];if(!mode)throw this.fail('unsupported','Unknown mouse transport mode.');
+    if(mode.connection!==this.match.candidate.connection)throw this.fail('unsupported','Mouse transport does not match this USB endpoint.');
+    if(!initial && (this.connection!==mode.connection || this.maxRate!==mode.maxRate || (this.match.family==='vgn' && this.identityKey!==key)))throw this.fail('identity-changed','Mouse transport or internal identity changed.');
     if(this.match.family==='vgn')this.identityKey=key;
     this.connection=mode.connection;this.maxRate=mode.maxRate;
     if(this.connection==='receiver') {
       const online=await this.query(encodeEepromSimple('online'));
-      if(online.length<4 || online[0]!==1)throw new Error('The receiver has no online mouse.');
+      if(online.length<4 || online[0]!==1)throw this.fail('device-not-ready','The receiver has no online mouse.');
       const identity=online.slice(1,4);
-      if(!initial && (!this.receiverIdentity || !equal(identity,this.receiverIdentity)))throw new Error('The mouse paired with this receiver changed.');
+      if(!initial && (!this.receiverIdentity || !equal(identity,this.receiverIdentity)))throw this.fail('identity-changed','The mouse paired with this receiver changed.');
       this.receiverIdentity=identity;
     }
   }
-  private async profile():Promise<number|null> {const body=await this.query(encodeEepromSimple('profile'));if(this.match.family==='vgn' && body.length===0)return null;if(body.length<1)throw new Error('Mouse did not return its active profile.');return body[0];}
+  private async profile():Promise<number|null> {const body=await this.query(encodeEepromSimple('profile'));if(this.match.family==='vgn' && body.length===0)return null;if(body.length<1)throw this.fail('protocol','Mouse did not return its active profile.');return body[0];}
   private async readRange(address:number,length:number):Promise<Uint8Array> {
     const bytes=new Uint8Array(length);
     for(let offset=0;offset<length;offset+=10)bytes.set(await this.query(encodeEepromRead(address+offset,Math.min(10,length-offset))),offset);
@@ -176,13 +177,13 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
     const performance=this.match.family==='atk'&&!nativeCoreOnly?await this.query(encodeEepromRead(181,6)):new Uint8Array();
     for(const row of [lod,controls,performance])for(let i=0;i<row.length;i+=2)decodeEepromScalar(row,i);
     for(const [address,row] of [[10,lod],[169,controls],[181,performance]] as const) {
-      if(row.length && !equal(row,await this.query(encodeEepromRead(address,row.length))))throw new Error('Mouse controls changed while being read.');
+      if(row.length && !equal(row,await this.query(encodeEepromRead(address,row.length))))throw this.fail('changed-during-read','Mouse controls changed while being read.');
     }
     const extra=await this.buttonMacroSnapshot(includeMacros),again=await this.buttonMacroSnapshot(includeMacros);
-    if(!equal(extra.buttons,again.buttons)||!sameRows(extra.shortcuts,again.shortcuts)||!sameRows(extra.macros,again.macros))throw new Error('Mouse buttons or macros changed while being read.');
+    if(!equal(extra.buttons,again.buttons)||!sameRows(extra.shortcuts,again.shortcuts)||!sameRows(extra.macros,again.macros))throw this.fail('changed-during-read','Mouse buttons or macros changed while being read.');
     const after=await this.query(encodeEepromRead(0,10));
-    if(!equal(system,after) || await this.profile()!==profile)throw new Error('Mouse settings changed while being read. Reconnect and try again.');
-    if(parsed.rate!==null&&parsed.rate>this.maxRate)throw new Error('Polling rate exceeds the reported transport capability.');
+    if(!equal(system,after) || await this.profile()!==profile)throw this.fail('changed-during-read','Mouse settings changed while being read. Reconnect and try again.');
+    if(parsed.rate!==null&&parsed.rate>this.maxRate)throw this.fail('unsupported','Polling rate exceeds the reported transport capability.');
     return {profile,system,rawStages,controls,performance,lod,stages,...extra,...parsed,issues};
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState {
@@ -233,40 +234,40 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
     return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state){await this.open();await this.identify(true);}return this.publish(await this.snapshot());});}
-  read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state)throw new Error('Connect the mouse first.');await this.identify(false);return this.publish(await this.snapshot());});}
+  read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state)throw this.fail('not-connected','Connect the mouse first.');await this.identify(false);return this.publish(await this.snapshot());});}
   private change(target:WriteTarget,kind:'dpi'|'rate'|'stage',value:number,consent:{confirm:true},requestedStage?:number):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
       if(this.failure)throw this.failure;
-      if(!Number.isInteger(value) || (requestedStage!==undefined && (!Number.isInteger(requestedStage) || requestedStage<1 || requestedStage>8)))throw new Error('Invalid mouse setting value.');
+      if(!Number.isInteger(value) || (requestedStage!==undefined && (!Number.isInteger(requestedStage) || requestedStage<1 || requestedStage>8)))throw this.fail('invalid-value','Invalid mouse setting value.',{keepSession:true,setting:target.setting});
       const shownState=this.state?structuredClone(this.state):undefined;
       const shown=this.shown?structuredClone(this.shown):undefined;
-      if(!shownState || !shown)throw new Error('Connect the mouse first.');
+      if(!shownState || !shown)throw this.fail('not-connected','Connect the mouse first.',{keepSession:true,setting:target.setting});
       // Refused before any I/O. A write re-emits a whole record, so a field this build
       // never decoded would be replaced by a guess.
-      if(shownState.writeMode==='read-only')throw new Error('This mouse record is read-only: a stored field was not decoded, so writes are refused.');
+      if(shownState.writeMode==='read-only')throw this.fail('read-only','This mouse record is read-only: a stored field was not decoded, so writes are refused.',{keepSession:true,setting:target.setting});
       if(kind==='dpi') {
         const dpi=shownState.dpi;
         const valid=!!dpi && (dpi.values ? dpi.values.includes(value) : value>=dpi.min && value<=dpi.max && (value-dpi.min)%dpi.step===0);
-        if(!valid)throw new Error('DPI is outside the displayed supported values.');
-        if(requestedStage!==undefined && !dpi?.editableStages?.includes(requestedStage))throw new Error('DPI stage is not enabled.');
+        if(!valid)throw this.fail('invalid-value','DPI is outside the displayed supported values.',{keepSession:true,setting:target.setting});
+        if(requestedStage!==undefined && !dpi?.editableStages?.includes(requestedStage))throw this.fail('unavailable','DPI stage is not enabled.',{keepSession:true,setting:'dpiStage'});
       } else if(kind==='rate') {
-        if(!shownState.pollingRate?.options.includes(value))throw new Error('Polling rate is outside the displayed supported values.');
-      } else if(!shownState.activeDpiStage?.options.includes(value))throw new Error('DPI stage is not enabled.');
+        if(!shownState.pollingRate?.options.includes(value))throw this.fail('invalid-value','Polling rate is outside the displayed supported values.',{keepSession:true,setting:'pollingRate'});
+      } else if(!shownState.activeDpiStage?.options.includes(value))throw this.fail('unavailable','DPI stage is not enabled.',{keepSession:true,setting:'activeDpiStage'});
       return async()=>{
-        if(!this.state || !shown)throw new Error('Connect the mouse first.');
-        if(!this.shown || !sameSnapshot(shown,this.shown))throw new Error('Mouse settings changed since this edit was requested. Read the displayed settings again before applying a change.');
+        if(!this.state || !shown)throw this.fail('not-connected','Connect the mouse first.');
+        if(!this.shown || !sameSnapshot(shown,this.shown))throw this.fail('stale','Mouse settings changed since this edit was requested. Read the displayed settings again before applying a change.');
         await this.identify(false);const before=await this.snapshot();let system=before.system;let rawStages=before.rawStages;let address=0;let data:Uint8Array;
-        if(!sameSnapshot(before,shown))throw new Error('Mouse settings changed since they were displayed. Reconnect and read them again before applying a change.');
+        if(!sameSnapshot(before,shown))throw this.fail('stale','Mouse settings changed since they were displayed. Reconnect and read them again before applying a change.');
         if(kind==='dpi') {
           const stage=requestedStage===undefined?before.active:requestedStage-1;
-          if(stage<0 || stage>=before.count)throw new Error('DPI stage is not enabled.');
+          if(stage<0 || stage>=before.count)throw this.fail('unavailable','DPI stage is not enabled.',{setting:target.setting});
           const encoded=encodeEepromDpi(value,value,this.sensor);rawStages=rawStages.slice();rawStages.set(encoded,stage*4);
           const pair=Math.floor(stage/2);address=12+pair*8;data=rawStages.slice(pair*8,pair*8+8);
         } else if(kind==='rate') {
-          if(value>this.maxRate)throw new Error('Polling rate exceeds this connection’s supported range.');
+          if(value>this.maxRate)throw this.fail('invalid-value','Polling rate exceeds this connection’s supported range.',{setting:'pollingRate'});
           system=updateEepromScalar(system,0,encodeEepromRate(value));data=system;
         } else {
-          if(value<1 || value>before.count)throw new Error('DPI stage is not enabled.');
+          if(value<1 || value>before.count)throw this.fail('unavailable','DPI stage is not enabled.',{setting:'activeDpiStage'});
           system=updateEepromScalar(system,4,value-1);data=system;
         }
         if(equal(before.system,system) && equal(before.rawStages,rawStages))return this.publish(before);
@@ -278,9 +279,9 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
           await this.sleep(20);
         });
         const written=await this.verifying(()=>this.query(encodeEepromRead(address,data.length)));
-        if(!equal(written,data))throw new Error('Mouse did not retain the requested setting.');
+        if(!equal(written,data))throw this.fail('readback-mismatch','Mouse did not retain the requested setting.');
         await this.identify(false);const after=await this.snapshot();
-        if(!sameSnapshot(after,{...before,system,rawStages}))throw new Error('Mouse readback differs from the requested change or altered another setting.');
+        if(!sameSnapshot(after,{...before,system,rawStages}))throw this.fail('readback-mismatch','Mouse readback differs from the requested change or altered another setting.');
         return this.publish(after);
       };
     });
@@ -291,15 +292,15 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
       if(this.failure)throw this.failure;
       const shown=this.shown?structuredClone(this.shown):undefined;
       const capability=kind==='rippleControl'||kind==='sensorMode'?this.state?.settingGroups?.find(group=>group.id===kind):this.state?.[kind];
-      if(!shown || !capability)throw new Error('This control is not supported by the displayed mouse settings.');
-      if(this.state?.writeMode==='read-only')throw new Error('This mouse record is read-only: a stored field was not decoded, so writes are refused.');
+      if(!shown || !capability)throw this.fail('unavailable','This control is not supported by the displayed mouse settings.',{keepSession:true,setting:target.setting});
+      if(this.state?.writeMode==='read-only')throw this.fail('read-only','This mouse record is read-only: a stored field was not decoded, so writes are refused.',{keepSession:true,setting:target.setting});
       const profile=eepromControlProfile(this.match.family,this.sensor,this.identityKey!);
       const valid=kind==='motionSync'||kind==='angleSnapping'||kind==='rippleControl' ? typeof value==='boolean' : typeof value==='number' && Number.isFinite(value) && (kind==='liftOffDistance'?profile.lod.some(([mm])=>mm===value):kind==='debounce'?profile.debounce.includes(value):kind==='sensorMode'?profile.sensorModes.includes(value):profile.sleepSeconds.some(seconds=>seconds/60===value));
-      if(!valid)throw new Error('Value is outside this control’s displayed supported values.');
+      if(!valid)throw this.fail('invalid-value','Value is outside this control’s displayed supported values.',{keepSession:true,setting:target.setting});
       return async()=>{
-        if(!this.shown || !sameSnapshot(shown,this.shown))throw new Error('Mouse settings changed since this edit was requested.');
+        if(!this.shown || !sameSnapshot(shown,this.shown))throw this.fail('stale','Mouse settings changed since this edit was requested.');
         await this.identify(false);const before=await this.snapshot();
-        if(!sameSnapshot(before,shown))throw new Error('Mouse settings changed since they were displayed.');
+        if(!sameSnapshot(before,shown))throw this.fail('stale','Mouse settings changed since they were displayed.');
         const expected=structuredClone(before);const writes:{address:number;data:Uint8Array}[]=[];
         if(kind==='liftOffDistance') {
           expected.lod=updateEepromScalar(before.lod,0,profile.lod.find(([mm])=>mm===value)![1]);
@@ -324,54 +325,54 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
             // The first sleep row is already applied; reject identity or any
             // unrelated drift before sending the second, preserving old bytes.
             const intermediate=await this.snapshot();
-            if(!sameSnapshot(intermediate,{...before,controls:expected.controls}))throw new Error('Mouse changed during coupled sleep write. Reconnect and inspect settings.');
+            if(!sameSnapshot(intermediate,{...before,controls:expected.controls}))throw this.fail('changed-during-read','Mouse changed during coupled sleep write. Reconnect and inspect settings.');
           }
           await this.sending(async()=>{
             await this.io(()=>this.device.sendReport!(8,encodeEepromConfigWrite(address,data)));
             await this.sleep(20);
           });
-          if(!equal(data,await this.verifying(()=>this.query(encodeEepromRead(address,data.length)))))throw new Error('Mouse did not retain the requested control. A coupled change may be partial; reconnect and inspect settings.');
+          if(!equal(data,await this.verifying(()=>this.query(encodeEepromRead(address,data.length)))))throw this.fail('readback-mismatch','Mouse did not retain the requested control. A coupled change may be partial; reconnect and inspect settings.');
         }
         await this.identify(false);const after=await this.snapshot();
-        if(!sameSnapshot(after,expected))throw new Error('Mouse readback differs from the requested control or altered another setting.');
+        if(!sameSnapshot(after,expected))throw this.fail('readback-mismatch','Mouse readback differs from the requested control or altered another setting.');
         return this.publish(after);
       };
     });
   }
   setSettingGroup(id:string,values:Record<string,number>,consent:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1)return Promise.reject(new Error('Invalid EEPROM setting group.'));
+    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1)return Promise.reject(this.fail('invalid-value','Invalid EEPROM setting group.',{keepSession:true,setting:'settingGroup'}));
     if(id==='sensorMode'&&Object.hasOwn(values,'mode'))return this.controlChange('sensorMode',values.mode,consent);
     if(id==='rippleControl'&&Object.hasOwn(values,'enabled')&&[0,1].includes(values.enabled))return this.controlChange('rippleControl',values.enabled===1,consent);
-    return Promise.reject(new Error('Invalid EEPROM setting group.'));
+    return Promise.reject(this.fail('invalid-value','Invalid EEPROM setting group.',{keepSession:true,setting:'settingGroup'}));
   }
   private buttonMacroChange(target:WriteTarget,command:HardwareCommand,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
       if(this.failure)throw this.failure;
       const shown=this.shown?structuredClone(this.shown):undefined;
-      if(!shown||!this.state||!canApplyHardwareCommand(this.state,command))throw new Error('This button or macro edit is outside the displayed supported values.');
+      if(!shown||!this.state||!canApplyHardwareCommand(this.state,command))throw this.fail('invalid-value','This button or macro edit is outside the displayed supported values.',{keepSession:true,setting:target.setting});
       const request=structuredClone(command);
       return ()=>this.applyButtonMacro(shown,request);
     });
   }
   private async applyButtonMacro(shown:Snapshot,command:HardwareCommand):Promise<DeviceRuntimeState> {
-    if(!this.shown||!sameSnapshot(shown,this.shown))throw Error('Mouse settings changed since this edit was requested.');
+    if(!this.shown||!sameSnapshot(shown,this.shown))throw this.fail('stale','Mouse settings changed since this edit was requested.');
     await this.identify(false);const before=await this.snapshot();
-    if(!sameSnapshot(before,shown))throw Error('Mouse settings changed since they were displayed.');
+    if(!sameSnapshot(before,shown))throw this.fail('stale','Mouse settings changed since they were displayed.');
     const expected=structuredClone(before);
     let verifyMacroTarget:(()=>Promise<Uint8Array>)|undefined;
     const editingMacro=command.kind==='macro'||command.kind==='deleteMacro';
     // Between chunks protect identity, profile, references and all non-macro
     // settings. Other macro payloads are compared at transaction boundaries.
-    const guard=async()=>{await this.identify(false);if(!sameSnapshot(await this.snapshot(!editingMacro),expected,!editingMacro))throw Error('Mouse changed during this edit. Reconnect and inspect the settings.');};
+    const guard=async()=>{await this.identify(false);if(!sameSnapshot(await this.snapshot(!editingMacro),expected,!editingMacro))throw this.fail('changed-during-read','Mouse changed during this edit. Reconnect and inspect the settings.');};
     const write=async(address:number,data:Uint8Array,previous:Uint8Array,frame:Uint8Array<ArrayBuffer>,accept:()=>void)=>{
       if(equal(data,previous))return;
       await guard();
-      if(!equal(await this.readRange(address,previous.length),previous))throw Error('The target record changed before this write.');
+      if(!equal(await this.readRange(address,previous.length),previous))throw this.fail('changed-during-read','The target record changed before this write.');
       await this.sending(async()=>{
         await this.io(()=>this.device.sendReport!(8,frame));
         await this.sleep(20);
       });
-      if(!equal(await this.verifying(()=>this.readRange(address,data.length)),data))throw Error('Mouse did not retain the edit. It may be partial; reconnect and inspect the settings.');
+      if(!equal(await this.verifying(()=>this.readRange(address,data.length)),data))throw this.fail('readback-mismatch','Mouse did not retain the edit. It may be partial; reconnect and inspect the settings.');
       accept();
       if(editingMacro)await guard();
     };
@@ -381,7 +382,7 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
     };
     if(command.kind==='buttonAction'){
       const action=EEPROM_BUTTON_ACTIONS.find(action=>action.id===command.actionId);
-      if(!action)throw Error('Unsupported EEPROM button action.');
+      if(!action)throw this.fail('invalid-value','Unsupported EEPROM button action.',{setting:'buttonAction'});
       await button(command.button,eepromButtonRecord(action.type,action.value));
     } else if(command.kind==='keyboardBinding'){
       const id=command.button,data=encodeEepromShortcut(command.binding);
@@ -397,11 +398,11 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
     } else if(command.kind==='macro'||command.kind==='deleteMacro'){
       const slot=command.slot,index=slot-1,address=768+index*384;
       const live=await this.readRange(address,384);
-      if(!equal(macroSnapshot(live),expected.macros[index]))throw Error('The stored macro changed before this edit.');
+      if(!equal(macroSnapshot(live),expected.macros[index]))throw this.fail('stale','The stored macro changed before this edit.');
       const target=live.slice(),savedBindings:{id:number;raw:Uint8Array}[]=[];
       verifyMacroTarget=async()=>{
         const actual=await this.readRange(address,384);
-        if(!equal(actual,target))throw Error('The complete macro slot differs from the planned result. Reconnect and inspect the settings.');
+        if(!equal(actual,target))throw this.fail('readback-mismatch','The complete macro slot differs from the planned result. Reconnect and inspect the settings.');
         return actual;
       };
       for(let id=1;id<=6;id++){
@@ -411,7 +412,7 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
       for(const binding of savedBindings)await button(binding.id,eepromButtonRecord(0,0));
       if(command.kind==='macro'){
         const encoded=encodeEepromMacroEvents(command.events,this.match.family);
-        if(!encoded[0])throw Error('Save at least one macro action.');
+        if(!encoded[0])throw this.fail('invalid-value','Save at least one macro action.',{setting:'macro'});
         if(target[0]<1||target[0]>30){const name=new TextEncoder().encode(`Macro ${slot}`);target.fill(255,0,31);target[0]=name.length;target.set(name,1);}
         target.set(encoded,31);
       } else if(this.match.family==='vgn')target.fill(0);
@@ -426,13 +427,13 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
         await write(address+offset,data,live.slice(offset,offset+data.length),encodeEepromMacroWrite(slot,offset,data,this.match.family),()=>{live.set(data,offset);expected.macros[index]=macroSnapshot(live);});
       }
       if(command.kind==='macro'){
-        if(JSON.stringify(decodeEepromMacro(expected.macros[index],this.match.family))!==JSON.stringify(command.events))throw Error('Macro readback has different actions or timing.');
-        if(savedBindings.length){await this.identify(false);if(!sameSnapshot(await this.snapshot(),expected))throw Error('Mouse changed before restoring macro references.');}
+        if(JSON.stringify(decodeEepromMacro(expected.macros[index],this.match.family))!==JSON.stringify(command.events))throw this.fail('readback-mismatch','Macro readback has different actions or timing.');
+        if(savedBindings.length){await this.identify(false);if(!sameSnapshot(await this.snapshot(),expected))throw this.fail('changed-during-read','Mouse changed before restoring macro references.');}
         for(const binding of savedBindings){await verifyMacroTarget();await button(binding.id,binding.raw);}
       }
-    } else throw Error('Unsupported EEPROM edit.');
+    } else throw this.fail('internal','Unsupported EEPROM edit.');
     await this.identify(false);const after=await this.snapshot();
-    if(!sameSnapshot(after,expected))throw Error('Mouse readback differs from the edit or altered another setting.');
+    if(!sameSnapshot(after,expected))throw this.fail('readback-mismatch','Mouse readback differs from the edit or altered another setting.');
     if(verifyMacroTarget){await verifyMacroTarget();await guard();}
     return this.publish(after);
   }
@@ -453,6 +454,6 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
 }
 export function createEeprom16Session(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const match=matchEeprom16Adapter(device);const output=requireTransport(device,['output','input']);
-  if(!match || !output)throw new Error('No ATK/VGN configuration adapter matches this HID endpoint.');
+  if(!match || !output)throw new DeviceError('unsupported','No ATK/VGN configuration adapter matches this HID endpoint.');
   return new EepromSession(output,match,options);
 }

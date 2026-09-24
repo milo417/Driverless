@@ -1,5 +1,6 @@
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -66,12 +67,12 @@ export function matchKooneAdapter(device:HidDevice):KooneAdapterMatch | null {
 }
 
 export function encodeKooneDpiTable(stages:{x:number; y:number}[]):Uint8Array<ArrayBuffer> {
-  if (stages.length < 1 || stages.length > 6) throw new Error('Invalid KO-ONE DPI table.');
+  if (stages.length < 1 || stages.length > 6) throw new DeviceError('invalid-value','Invalid KO-ONE DPI table.',{setting:'dpi'});
   const frame = new Uint8Array(64);
   frame.set([0, 0, 2, 26, 1, 1, 1, stages.length]);
   const view = new DataView(frame.buffer);
   stages.forEach((stage, i) => {
-    for (const value of [stage.x, stage.y]) if (!Number.isInteger(value) || value < 1 || value > 65535) throw new Error('Invalid KO-ONE DPI value.');
+    for (const value of [stage.x, stage.y]) if (!Number.isInteger(value) || value < 1 || value > 65535) throw new DeviceError('invalid-value','Invalid KO-ONE DPI value.',{setting:'dpi'});
     view.setUint16(8+i*4, stage.x); view.setUint16(10+i*4, stage.y);
   });
   return frame;
@@ -151,7 +152,7 @@ class KooneSession extends HidSession implements MouseSession {
       if (response.status === 'ready') { if (['dpi-stage','dpi-stages'].includes(operation)) await this.pause(20); return response.payload; }
       if (attempt < 7) await this.pause(20);
     }
-    throw new Error('KO-ONE did not return a ready response.');
+    throw this.fail('device-not-ready','KO-ONE did not return a ready response.');
   }
   private async readSetting(kind:Setting):Promise<KooneOptionalRead> {
     // Closed operation list from the selected official sv driver. Each layout
@@ -162,16 +163,16 @@ class KooneSession extends HidSession implements MouseSession {
     await this.pause(20);
     for(let attempt=0;attempt<8;attempt++) {
       const view = await this.io(() => this.device.receiveFeatureReport!(0));
-      if(view.byteLength!==64) throw new Error('Invalid KO-ONE performance response size.');
+      if(view.byteLength!==64) throw this.fail('protocol','Invalid KO-ONE performance response size.');
       const bytes = new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
-      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[3]!==length||bytes[4]!==page||bytes[5]!==command||bytes[6]!==1) throw new Error('KO-ONE performance response did not match the request.');
+      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[3]!==length||bytes[4]!==page||bytes[5]!==command||bytes[6]!==1) throw this.fail('protocol','KO-ONE performance response did not match the request.');
       // Keep transport validation strict; interpret unfamiliar values in the
       // same non-throwing path used by the receiver below.
       if(bytes[0]===0xa1)return {status:bytes[0],declaredLength:length,payload:[...bytes.slice(6,6+length)]};
-      if(bytes[0]!==0xa0) throw new Error('KO-ONE performance response status is unsupported.');
+      if(bytes[0]!==0xa0) throw this.fail('protocol','KO-ONE performance response status is unsupported.');
       if(attempt<7) await this.pause(20);
     }
-    throw new Error('KO-ONE performance read timed out.');
+    throw this.fail('device-not-ready','KO-ONE performance read timed out.');
   }
   private async readOptional(page:0|1|2,command:number,length:number,settleMs:number):Promise<KooneOptionalRead> {
     const frame=new Uint8Array(64);frame.set([0,0,this.match.target,length,page,command,1]);
@@ -179,12 +180,12 @@ class KooneSession extends HidSession implements MouseSession {
     let latest:KooneOptionalRead={status:0,declaredLength:length,payload:[]};
     for(let attempt=0;attempt<8;attempt++) {
       const view=await this.io(()=>this.device.receiveFeatureReport!(0));
-      if(view.byteLength!==64)throw new Error('Invalid KO-ONE optional-setting response size.');
+      if(view.byteLength!==64)throw this.fail('protocol','Invalid KO-ONE optional-setting response size.');
       const bytes=new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
-      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[4]!==page||bytes[5]!==command)throw new Error('KO-ONE optional-setting response did not match the request.');
+      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[4]!==page||bytes[5]!==command)throw this.fail('protocol','KO-ONE optional-setting response did not match the request.');
       latest={status:bytes[0],declaredLength:bytes[3],payload:[...bytes.slice(6,6+Math.min(bytes[3],58))]};
       if(bytes[0]===0xa1) {
-        if(bytes[3]!==length||bytes[6]!==1)throw new Error('KO-ONE optional-setting response has an invalid length or profile.');
+        if(bytes[3]!==length||bytes[6]!==1)throw this.fail('protocol','KO-ONE optional-setting response has an invalid length or profile.');
         return latest;
       }
       // A2/A3 are the vendor's unsupported/unserviced replies. Keep the raw
@@ -201,24 +202,24 @@ class KooneSession extends HidSession implements MouseSession {
     let raw:KooneOptionalRead={status:0,declaredLength:15,payload:[]};
     for(let attempt=0;attempt<8;attempt++) {
       const view=await this.io(()=>this.device.receiveFeatureReport!(0));
-      if(view.byteLength!==64)throw new Error('Invalid KO-ONE button response size.');
+      if(view.byteLength!==64)throw this.fail('protocol','Invalid KO-ONE button response size.');
       const bytes=new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
-      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[4]!==3||bytes[5]!==0x80)throw new Error('KO-ONE button response did not match the request.');
+      if(bytes[1]!==0||bytes[2]!==this.match.target||bytes[4]!==3||bytes[5]!==0x80)throw this.fail('protocol','KO-ONE button response did not match the request.');
       raw={status:bytes[0],declaredLength:bytes[3],payload:[...bytes.slice(6,6+Math.min(bytes[3],58))]};
       if(bytes[0]===0xa1) {
-        if(bytes[3]!==15||bytes[6]!==profile||bytes[7]!==id||bytes[8]!==0){if(optional){records?.push(raw);return undefined;}throw new Error('KO-ONE button response did not match the request.');}
+        if(bytes[3]!==15||bytes[6]!==profile||bytes[7]!==id||bytes[8]!==0){if(optional){records?.push(raw);return undefined;}throw this.fail('protocol','KO-ONE button response did not match the request.');}
         const length=bytes[10];
-        if(length>10||!bytes.slice(11+length).every(value=>value===0))throw new Error('Invalid KO-ONE button action layout.');
+        if(length>10||!bytes.slice(11+length).every(value=>value===0))throw this.fail('protocol','Invalid KO-ONE button action layout.');
         records?.push(raw);return {id,type:bytes[9],data:[...bytes.slice(11,11+length)]};
       }
       if(bytes[0]!==0xa0) {
         if(optional){records?.push(raw);return undefined;}
-        throw new Error('Unsupported KO-ONE button response status.');
+        throw this.fail('protocol','Unsupported KO-ONE button response status.');
       }
       if(attempt<7)await this.pause(20);
     }
     if(optional){records?.push(raw);return undefined;}
-    throw new Error('KO-ONE button read timed out.');
+    throw this.fail('device-not-ready','KO-ONE button read timed out.');
   }
   private async readMacroOperation(operation:{operation:'size';slot:number}|{operation:'read';slot:number;offset:number;count:number}):Promise<KooneOptionalRead> {
     const frame=encodeKooneMacroOperation(operation);
@@ -226,7 +227,7 @@ class KooneSession extends HidSession implements MouseSession {
     let raw:KooneOptionalRead={status:0,declaredLength:frame[3],payload:[]};
     for(let attempt=0;attempt<8;attempt++) {
       const view=await this.io(()=>this.device.receiveFeatureReport!(0));
-      if(view.byteLength!==64)throw new Error('Invalid KO-ONE macro response size.');
+      if(view.byteLength!==64)throw this.fail('protocol','Invalid KO-ONE macro response size.');
       const bytes=new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
       // A reply whose header does not match the request is not our answer: it is a
       // frame left in the stream by an earlier operation. Drain it and keep waiting
@@ -241,12 +242,12 @@ class KooneSession extends HidSession implements MouseSession {
         // or the device is answering something else entirely, and that must stay
         // loud. Only the stale-frame case is downgraded here.
         if(attempt<7){await this.pause(30);continue;}
-        throw new Error('KO-ONE macro response identity mismatch.');
+        throw this.fail('protocol','KO-ONE macro response identity mismatch.');
       }
       raw={status:bytes[0],declaredLength:bytes[3],payload:[...bytes.slice(6,6+bytes[3])]};
       if(bytes[0]===0xa1) {
         const echoEnd=operation.operation==='size'?8:13;
-        if(bytes[3]!==frame[3]||bytes.slice(6,echoEnd).some((value,index)=>value!==frame[6+index])||bytes.slice(6+bytes[3]).some(Boolean))throw new Error('KO-ONE macro response length or request echo mismatch.');
+        if(bytes[3]!==frame[3]||bytes.slice(6,echoEnd).some((value,index)=>value!==frame[6+index])||bytes.slice(6+bytes[3]).some(Boolean))throw this.fail('protocol','KO-ONE macro response length or request echo mismatch.');
         return raw;
       }
       if(bytes[0]!==0xa0)return raw;
@@ -268,14 +269,14 @@ class KooneSession extends HidSession implements MouseSession {
         slot.data.push(...chunk.payload.slice(7));
       }
       const again=await this.readMacroOperation({operation:'size',slot:id});
-      if(JSON.stringify(again)!==JSON.stringify(read))throw new Error('KO-ONE macro size changed while reading.');
+      if(JSON.stringify(again)!==JSON.stringify(read))throw this.fail('changed-during-read','KO-ONE macro size changed while reading.');
     }
     // Macros have no profile field. Read all three official profiles before
     // exposing storage edits, so a hidden profile cannot keep a dangling binding.
     if(store.slots.every(slot=>slot.data!==undefined))for(let profile=1;profile<=3;profile++)for(let id=1;id<=5;id++) {
       const records:KooneOptionalRead[]=[],assignment=await this.readButton(id,profile,true,records);
       store.bindings.push({profile,id,read:records[0],...(assignment?{assignment}:{})});
-      if(profile===1&&JSON.stringify(assignment)!==JSON.stringify(assignments.find(row=>row.id===id)))throw new Error('KO-ONE macro references changed during reading.');
+      if(profile===1&&JSON.stringify(assignment)!==JSON.stringify(assignments.find(row=>row.id===id)))throw this.fail('changed-during-read','KO-ONE macro references changed during reading.');
     }
     return store;
   }
@@ -304,7 +305,7 @@ class KooneSession extends HidSession implements MouseSession {
     const version = await this.query('firmware');
     const firmware = decodeCompxFirmware(version, 'koone-r11');
     const profile = decodeCompxProfile(await this.query('profile'), 'koone-r11');
-    if (profile !== 0 && profile !== 1) throw new Error(`KO-ONE profile ${profile} is outside the validated scope (0 / 1).`);
+    if (profile !== 0 && profile !== 1) throw this.fail('unsupported',`KO-ONE profile ${profile} is outside the validated scope (0 / 1).`);
     const stages = decodeCompxDpiStages(await this.query('dpi-stages', 1), 1);
     // Current hardware and official UI agree: raw 3 selects the third, 1600-DPI stage.
     const activeStage = decodeCompxActiveStage(await this.query('dpi-stage', 1), 1, stages.length, profile === 0 ? 'koone-r11' : 'lamzu');
@@ -313,7 +314,7 @@ class KooneSession extends HidSession implements MouseSession {
     // Official getSensorModel: 0a01ddd146dc.js, search "getSensorModel".
     // Current no-report-ID replies use hidIndex=1, so o[7-hidIndex] is payload[0].
     const sensorReply=await this.query('sensor-model');
-    if(sensorReply.length!==1)throw new Error('Invalid KO-ONE sensor response length.');
+    if(sensorReply.length!==1)throw this.fail('protocol','Invalid KO-ONE sensor response length.');
     const sensorModel=sensorReply[0];
     // f635560f42de.js: "T==0||(T==1?". Codes identify capability branches;
     // chip names are not established. Zero/unknown codes keep the model defaults.
@@ -406,7 +407,7 @@ class KooneSession extends HidSession implements MouseSession {
       });
       if(groups.length)result.settingGroups=groups;
       const macroStore=await this.readMacroStore(assignments);
-      if(macroStore.slots.every(slot=>slot.data!==undefined)&&JSON.stringify(await this.readMacroStore(assignments))!==JSON.stringify(macroStore))throw new Error('KO-ONE macro contents or references changed during reading.');
+      if(macroStore.slots.every(slot=>slot.data!==undefined)&&JSON.stringify(await this.readMacroStore(assignments))!==JSON.stringify(macroStore))throw this.fail('changed-during-read','KO-ONE macro contents or references changed during reading.');
       (result as KooneState).telemetry!.kooneMacroStore=macroStore;
       this.macroCapabilities(result,macroStore);
       const issues:NonNullable<DeviceRuntimeState['featureIssues']>=[];
@@ -421,9 +422,9 @@ class KooneSession extends HidSession implements MouseSession {
       if(sleepRead&&(sleepRead.status!==0xa1||(!result.sleepTimeout&&result.telemetry!.sleepTimeoutSeconds!==null)))issues.push({feature:'power',message:`KO-ONE sleepTimeout (page 0, command 0x87) could not be read as an editable minute value: status ${sleepRead.status}, raw [${sleepRead.payload.join(',')}]. Its raw reply is preserved.`});
       if(issues.length)result.featureIssues=issues;
     }
-    if(writable && JSON.stringify(decodeCompxDpiStages(await this.query('dpi-stages',1),1))!==JSON.stringify(stages)) throw new Error('KO-ONE DPI table changed during reading.');
-    if (decodeCompxActiveStage(await this.query('dpi-stage',1),1,stages.length,profile===0?'koone-r11':'lamzu') !== activeStage) throw new Error('KO-ONE active stage changed during reading.');
-    if (decodeCompxProfile(await this.query('profile'), 'koone-r11') !== profile) throw new Error('KO-ONE profile changed during reading.');
+    if(writable && JSON.stringify(decodeCompxDpiStages(await this.query('dpi-stages',1),1))!==JSON.stringify(stages)) throw this.fail('changed-during-read','KO-ONE DPI table changed during reading.');
+    if (decodeCompxActiveStage(await this.query('dpi-stage',1),1,stages.length,profile===0?'koone-r11':'lamzu') !== activeStage) throw this.fail('changed-during-read','KO-ONE active stage changed during reading.');
+    if (decodeCompxProfile(await this.query('profile'), 'koone-r11') !== profile) throw this.fail('changed-during-read','KO-ONE profile changed during reading.');
     this.check();
     // Set directly, not with showState(): KO-ONE has never dispatched
     // 'statechange', and moving onto the core kept it that way. The core's
@@ -441,25 +442,25 @@ class KooneSession extends HidSession implements MouseSession {
       await this.io(() => this.device.sendFeatureReport!(0, frame));
       await this.pause(100);
       const view = await this.io(() => this.device.receiveFeatureReport!(0));
-      if (view.byteLength !== 64) throw new Error('Invalid KO-ONE write response size.');
+      if (view.byteLength !== 64) throw this.fail('protocol','Invalid KO-ONE write response size.');
       const reply = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
       // Observed polling reconfiguration notification is not proof of success.
       // The snapshot below must independently confirm the requested rate.
       const notification = polling && this.match.connection === 'receiver' && reply.slice(0,8).join(',') === '161,0,2,2,0,127,1,1' && reply.slice(8).every(x => x === 0);
       const ack = reply[0] === 0xa1 && (opaqueAck || reply.slice(1).every((x,i) => x === frame[i+1]));
-      if (!ack && !notification) throw new Error('Unverified KO-ONE write response. Reconnect to check the actual settings.');
+      if (!ack && !notification) throw this.fail('write-unconfirmed','Unverified KO-ONE write response. Reconnect to check the actual settings.');
     });
   }
   private change(kind:Change, value:number, consent?:{confirm:true}, stage?:number):Promise<DeviceRuntimeState> {
     return this.writeSetting(changeTarget(kind,value,stage), consent, () => {
       const valid = validChangeValue(kind,value,this.state?.dpi?.max??30000);
-      if (!valid || (kind==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>6))) throw new Error('Invalid KO-ONE setting value.');
-      if (!this.state || this.state.writeMode !== 'experimental-device') throw new Error('Read a supported KO-ONE configuration before writing.');
-      if (kind==='dpi-stage'&&!this.state.dpi?.editableStages?.includes(stage!)) throw new Error('This KO-ONE DPI stage cannot be edited.');
-      if (kind==='stage'&&!this.state.activeDpiStage?.options.includes(value)) throw new Error('KO-ONE stage selection is unavailable.');
-      if (kind==='lod'&&!this.state.liftOffDistance?.options.includes(value)) throw new Error('KO-ONE lift-off adjustment is unavailable.');
-      if (kind==='debounce'&&!this.state.debounce) throw new Error('KO-ONE debounce adjustment is unavailable.');
-      if (['motionSync','angleSnapping','angleTuning','sleepTimeout'].includes(kind)&&!this.state[kind as 'motionSync'|'angleSnapping'|'angleTuning'|'sleepTimeout']) throw new Error('This KO-ONE performance adjustment is unavailable.');
+      if (!valid || (kind==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>6))) throw this.fail('invalid-value','Invalid KO-ONE setting value.',{keepSession:true});
+      if (!this.state || this.state.writeMode !== 'experimental-device') throw this.fail('read-only','Read a supported KO-ONE configuration before writing.',{keepSession:true});
+      if (kind==='dpi-stage'&&!this.state.dpi?.editableStages?.includes(stage!)) throw this.fail('unavailable','This KO-ONE DPI stage cannot be edited.',{keepSession:true, setting:'dpiStage'});
+      if (kind==='stage'&&!this.state.activeDpiStage?.options.includes(value)) throw this.fail('unavailable','KO-ONE stage selection is unavailable.',{keepSession:true, setting:'activeDpiStage'});
+      if (kind==='lod'&&!this.state.liftOffDistance?.options.includes(value)) throw this.fail('unavailable','KO-ONE lift-off adjustment is unavailable.',{keepSession:true, setting:'liftOffDistance'});
+      if (kind==='debounce'&&!this.state.debounce) throw this.fail('unavailable','KO-ONE debounce adjustment is unavailable.',{keepSession:true, setting:'debounce'});
+      if (['motionSync','angleSnapping','angleTuning','sleepTimeout'].includes(kind)&&!this.state[kind as 'motionSync'|'angleSnapping'|'angleTuning'|'sleepTimeout']) throw this.fail('unavailable','This KO-ONE performance adjustment is unavailable.',{keepSession:true});
       return this.settingWriteBody(kind,value,stage);
     });
   }
@@ -467,32 +468,32 @@ class KooneSession extends HidSession implements MouseSession {
   private settingWriteBody(kind:Change, value:number, stage:number|undefined):()=>Promise<DeviceRuntimeState> {
     const shown=structuredClone(this.state!);
     return async () => {
-      if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
+      if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
       const before = await this.snapshot();
-      if (before.writeMode !== 'experimental-device' || !sameSettings(shown,before)) throw new Error('KO-ONE settings changed. Read again before applying the change.');
+      if (before.writeMode !== 'experimental-device' || !sameSettings(shown,before)) throw this.fail('stale','KO-ONE settings changed. Read again before applying the change.');
       const expected = structuredClone(before);
       const telemetry = expected.telemetry!;
       let frame:Uint8Array<ArrayBuffer>;
       if (kind === 'dpi' || kind==='dpi-stage') {
         const index=kind==='dpi-stage'?stage!:telemetry.activeStage!;
-        if(kind==='dpi-stage'&&!before.dpi?.editableStages?.includes(index)) throw new Error('This KO-ONE DPI stage cannot be edited.');
+        if(kind==='dpi-stage'&&!before.dpi?.editableStages?.includes(index)) throw this.fail('unavailable','This KO-ONE DPI stage cannot be edited.',{setting:'dpiStage'});
         telemetry.dpiStages![index-1] = {x:value,y:value};
         frame = encodeKooneDpiTable(telemetry.dpiStages!);
       } else if(kind==='rate') { telemetry.pollingRateHz = value; frame = new Uint8Array(64); frame.set([0,0,2,2,1,0,1,RATES[value]]); }
       else if(kind==='stage') {
-        if(!before.activeDpiStage?.options.includes(value)) throw new Error('KO-ONE stage selection is unavailable.');
+        if(!before.activeDpiStage?.options.includes(value)) throw this.fail('unavailable','KO-ONE stage selection is unavailable.',{setting:'activeDpiStage'});
         telemetry.activeStage=value;expected.activeDpiStage!.current=value;
         frame=new Uint8Array(64);frame.set([0,0,2,2,1,2,1,value]);
       } else if(kind==='lod') {
-        if(!before.liftOffDistance?.options.includes(value)) throw new Error('KO-ONE lift-off adjustment is unavailable.');
+        if(!before.liftOffDistance?.options.includes(value)) throw this.fail('unavailable','KO-ONE lift-off adjustment is unavailable.',{setting:'liftOffDistance'});
         expected.liftOffDistance!.current=value;
         frame=new Uint8Array(64);frame.set([0,0,2,2,1,8,1,value===0.7?0x87:value]);
       } else if(kind==='debounce') {
-        if(!before.debounce) throw new Error('KO-ONE debounce adjustment is unavailable.');
+        if(!before.debounce) throw this.fail('unavailable','KO-ONE debounce adjustment is unavailable.',{setting:'debounce'});
         expected.debounce!.current=value;
         frame=new Uint8Array(64);frame.set([0,0,2,2,0,8,1,value]);
       } else {
-        if(!before[kind])throw new Error('This KO-ONE performance adjustment is unavailable.');
+        if(!before[kind])throw this.fail('unavailable','This KO-ONE performance adjustment is unavailable.');
         const {page,command,length}=SETTING_READS[kind];
         frame=new Uint8Array(64);frame.set([0,0,2,length,page,command-0x80,1]);
         if(kind==='motionSync'||kind==='angleSnapping'){expected[kind]!.current=value===1;frame[7]=value;}
@@ -503,7 +504,7 @@ class KooneSession extends HidSession implements MouseSession {
       this.updateExpectedRaw(expected,frame);
       await this.write(frame, kind === 'rate');
       const after = await this.verifying(() => this.snapshot());
-      if (after.writeMode !== 'experimental-device' || !sameSettings(expected,after)) throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
+      if (after.writeMode !== 'experimental-device' || !sameSettings(expected,after)) throw this.fail('readback-mismatch','KO-ONE write readback did not match. Reconnect to inspect the device.');
       return after;
     };
   }
@@ -525,10 +526,10 @@ class KooneSession extends HidSession implements MouseSession {
   private macroWriteBody(slot:number,data:number[]|undefined):()=>Promise<DeviceRuntimeState> {
     const shown=structuredClone(this.state!);
     return async()=>{
-      if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this macro edit was requested.');
+      if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this macro edit was requested.');
       const before=await this.snapshot();
       const beforeSlot=before.macros?.slots.find(row=>row.id===slot);
-      if(before.writeMode!=='experimental-device'||!sameSettings(shown,before)||!beforeSlot?.editable||data===undefined&&!beforeSlot.deletable)throw new Error('KO-ONE macro storage changed. Read again before applying the edit.');
+      if(before.writeMode!=='experimental-device'||!sameSettings(shown,before)||!beforeSlot?.editable||data===undefined&&!beforeSlot.deletable)throw this.fail('stale','KO-ONE macro storage changed. Read again before applying the edit.');
       const old=(before as KooneState).telemetry!.kooneMacroStore!.slots.find(row=>row.id===slot)!;
       if(JSON.stringify(old.data)===JSON.stringify(data??[]))return before;
       const expected=structuredClone(before),expectedSlot=(expected as KooneState).telemetry!.kooneMacroStore!.slots.find(row=>row.id===slot)!;
@@ -538,51 +539,51 @@ class KooneSession extends HidSession implements MouseSession {
       if(data) {
         await this.write(encodeKooneMacroOperation({operation:'allocate',slot,size}),false);
         const allocated=await this.verifying(()=>this.readMacroOperation({operation:'size',slot}));
-        if(JSON.stringify(allocated)!==JSON.stringify(expectedSlot.read))throw new Error('KO-ONE macro allocation readback mismatch. The operation may have partially applied.');
+        if(JSON.stringify(allocated)!==JSON.stringify(expectedSlot.read))throw this.fail('readback-mismatch','KO-ONE macro allocation readback mismatch. The operation may have partially applied.');
         for(let offset=0;offset<size;offset+=51) {
           const chunk=data.slice(offset,offset+51);
           await this.write(encodeKooneMacroOperation({operation:'write',slot,offset,data:chunk}),false);
           await this.verifying(async()=>{
             for(let start=0;start<chunk.length;start+=50) {
               const count=Math.min(50,chunk.length-start),read=await this.readMacroOperation({operation:'read',slot,offset:offset+start,count});
-              if(read.status!==0xa1||JSON.stringify(read.payload.slice(7))!==JSON.stringify(chunk.slice(start,start+count)))throw new Error('KO-ONE macro chunk readback mismatch. The operation may have partially applied.');
+              if(read.status!==0xa1||JSON.stringify(read.payload.slice(7))!==JSON.stringify(chunk.slice(start,start+count)))throw this.fail('readback-mismatch','KO-ONE macro chunk readback mismatch. The operation may have partially applied.');
             }
           });
         }
       } else await this.write(encodeKooneMacroOperation({operation:'delete',slot}),false);
       const after=await this.verifying(()=>this.snapshot());
-      if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE macro readback did not match. Reconnect to inspect the device.');
+      if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw this.fail('readback-mismatch','KO-ONE macro readback did not match. Reconnect to inspect the device.');
       return after;
     };
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw new Error('Read this KO-ONE macro completely with every profile reference before editing.');
+      if(this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.fail('read-only','Read this KO-ONE macro completely with every profile reference before editing.',{keepSession:true,setting:'macro'});
       return this.macroWriteBody(slot,encodeKooneMacroEvents(events));
     },{consentText:'Confirm this KO-ONE macro write.'});
   }
   deleteMacro(slot:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.deletable)throw new Error('Read this KO-ONE macro completely and remove its button bindings before deleting.');
+      if(this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.deletable)throw this.fail('rule-violation','Read this KO-ONE macro completely and remove its button bindings before deleting.',{keepSession:true,setting:'macro',params:{rule:'unbind-before-delete'}});
       return this.macroWriteBody(slot,undefined);
     },{consentText:'Confirm this KO-ONE macro deletion.'});
   }
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    if(!validKooneMacroBinding(binding)||!this.state?.macros?.slots.some(slot=>slot.id===binding.slot&&slot.byteLength>0&&slot.events!==undefined))return Promise.reject(new Error('Read a nonempty KO-ONE macro before binding it.'));
+    if(!validKooneMacroBinding(binding)||!this.state?.macros?.slots.some(slot=>slot.id===binding.slot&&slot.byteLength>0&&slot.events!==undefined))return Promise.reject(this.fail('unavailable','Read a nonempty KO-ONE macro before binding it.',{keepSession:true,setting:'macroBinding'}));
     let frame:Uint8Array<ArrayBuffer>;try{frame=encodeKooneMacroBinding(button,binding);}catch(error){return Promise.reject(error);}
     return this.changeButton('macroBinding',button,'macro.binding',frame,consent);
   }
   setButtonMapping(button:number,action:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'buttonMapping',item:button},consent,()=>{
-      if(!Number.isInteger(button)||button<1||button>5||!Number.isInteger(action)||action<1||action>5)throw new Error('Invalid KO-ONE button mapping.');
-      if(this.state?.writeMode!=='experimental-device'||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw new Error('This KO-ONE button mapping is unavailable.');
+      if(!Number.isInteger(button)||button<1||button>5||!Number.isInteger(action)||action<1||action>5)throw this.fail('invalid-value','Invalid KO-ONE button mapping.',{keepSession:true,setting:'buttonMapping'});
+      if(this.state?.writeMode!=='experimental-device'||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw this.fail('unavailable','This KO-ONE button mapping is unavailable.',{keepSession:true,setting:'buttonMapping'});
       const shown=structuredClone(this.state);
       return async()=>{
-        if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
+        if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
         const before=await this.snapshot();
-        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
+        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw this.fail('stale','KO-ONE settings changed. Read again before applying the change.');
         const row=before.buttonMappings?.buttons.find(row=>row.id===button);
-        if(!row?.options.includes(action))throw new Error('This KO-ONE button mapping is unavailable.');
+        if(!row?.options.includes(action))throw this.fail('unavailable','This KO-ONE button mapping is unavailable.',{setting:'buttonMapping'});
         if(row.current===action)return before;
         const expected=structuredClone(before);
         expected.telemetry!.buttonAssignments!.find(row=>row.id===button)!.data=[action];
@@ -590,30 +591,30 @@ class KooneSession extends HidSession implements MouseSession {
         this.updateExpectedRaw(expected,frame);
         await this.write(frame,false);
         const after=await this.verifying(()=>this.snapshot());
-        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
+        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw this.fail('readback-mismatch','KO-ONE write readback did not match. Reconnect to inspect the device.');
         return after;
       };
     });
   }
   private changeButton(setting:'buttonAction'|'buttonParameters'|'keyboardBinding'|'macroBinding',button:number,actionId:string,frame:Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting,item:button},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw new Error('This KO-ONE button action is unavailable. Keep at least one left-click binding.');
+      if(this.state?.writeMode!=='experimental-device'||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.fail('unavailable','This KO-ONE button action is unavailable. Keep at least one left-click binding.',{keepSession:true,setting});
       const shown=structuredClone(this.state);
       return async()=>{
-        if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
+        if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
         const before=await this.snapshot();
-        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
-        if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw new Error('This KO-ONE button action is no longer available.');
+        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw this.fail('stale','KO-ONE settings changed. Read again before applying the change.');
+        if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.fail('stale','This KO-ONE button action is no longer available.',{setting});
         const expected=structuredClone(before),assignment=expected.telemetry!.buttonAssignments!.find(row=>row.id===button)!;
         assignment.type=frame[9];assignment.data=[...frame.slice(11,11+frame[10])];
         if(sameSettings(before,expected))return before;
         // A parameterized action's unchanged ID is not necessarily a no-op.
         // With no known left click, permit only an exact no-op or its repair.
-        if(!expected.telemetry!.buttonAssignments!.some(row=>kooneButtonActionId(row)==='mouse.left'))throw new Error('Keep at least one KO-ONE left-click binding.');
+        if(!expected.telemetry!.buttonAssignments!.some(row=>kooneButtonActionId(row)==='mouse.left'))throw this.fail('rule-violation','Keep at least one KO-ONE left-click binding.',{setting,params:{rule:'keep-left-click'}});
         this.updateExpectedRaw(expected,frame);
         await this.write(frame,false);
         const after=await this.verifying(()=>this.snapshot());
-        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
+        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw this.fail('readback-mismatch','KO-ONE write readback did not match. Reconnect to inspect the device.');
         return after;
       };
     });
@@ -624,10 +625,10 @@ class KooneSession extends HidSession implements MouseSession {
     return this.changeButton('buttonAction',button,actionId,frame,consent);
   }
   setButtonParameters(button:number,actionId:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    if(actionId!=='dpi.lock')return Promise.reject(new Error('Invalid KO-ONE parameterized action.'));
+    if(actionId!=='dpi.lock')return Promise.reject(this.fail('invalid-value','Invalid KO-ONE parameterized action.',{keepSession:true,setting:'buttonParameters'}));
     let frame:Uint8Array<ArrayBuffer>;
     try{frame=encodeKooneDpiLock(button,values);}catch(error){return Promise.reject(error);}
-    if(values.dpi>(this.state?.dpi?.max??30000))return Promise.reject(new Error('KO-ONE DPI Lock exceeds the current sensor limit.'));
+    if(values.dpi>(this.state?.dpi?.max??30000))return Promise.reject(this.fail('invalid-value','KO-ONE DPI Lock exceeds the current sensor limit.',{keepSession:true,setting:'buttonParameters'}));
     return this.changeButton('buttonParameters',button,actionId,frame,consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
@@ -637,15 +638,15 @@ class KooneSession extends HidSession implements MouseSession {
   }
   setDpiColor(stage:number,color:KooneRgb,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'dpiColor',item:stage},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!this.state.dpiColors||!Number.isInteger(stage)||stage<1||stage>6||!validRgb(color))throw new Error('This KO-ONE DPI color is unavailable.');
+      if(this.state?.writeMode!=='experimental-device'||!this.state.dpiColors||!Number.isInteger(stage)||stage<1||stage>6||!validRgb(color))throw this.fail('unavailable','This KO-ONE DPI color is unavailable.',{keepSession:true,setting:'dpiColor'});
       const captured={r:color.r,g:color.g,b:color.b};
       const shown=structuredClone(this.state);
       return async()=>{
-        if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
+        if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
         const before=await this.snapshot();
-        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
+        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw this.fail('stale','KO-ONE settings changed. Read again before applying the change.');
         const settings=kooneSettings(before),raw=settings?.dpiColors;
-        if(!before.dpiColors||!raw||raw.status!==0xa1||raw.payload.length!==19)throw new Error('This KO-ONE DPI color is no longer available.');
+        if(!before.dpiColors||!raw||raw.status!==0xa1||raw.payload.length!==19)throw this.fail('stale','This KO-ONE DPI color is no longer available.',{setting:'dpiColor'});
         if(before.dpiColors.colors[stage-1].r===captured.r&&before.dpiColors.colors[stage-1].g===captured.g&&before.dpiColors.colors[stage-1].b===captured.b)return before;
         const expected=structuredClone(before),expectedRaw=kooneSettings(expected)!.dpiColors.payload;
         expectedRaw.splice(1+(stage-1)*3,3,captured.r,captured.g,captured.b);
@@ -653,7 +654,7 @@ class KooneSession extends HidSession implements MouseSession {
         const frame=new Uint8Array(64);frame.set([0,0,this.match.target,19,2,0x01,...expectedRaw]);
         await this.write(frame,false,true);
         const after=await this.verifying(()=>this.snapshot());
-        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
+        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw this.fail('readback-mismatch','KO-ONE write readback did not match. Reconnect to inspect the device.');
         return after;
       };
     });
@@ -661,16 +662,16 @@ class KooneSession extends HidSession implements MouseSession {
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'settingGroup',item:id},consent,()=>{
       const group=this.state?.settingGroups?.find(candidate=>candidate.id===id);
-      if(this.state?.writeMode!=='experimental-device'||!group||!['rippleControl','competitiveMode','wheelScroll'].includes(id))throw new Error('This KO-ONE setting group is unavailable.');
-      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.kind==='boolean'?![0,1].includes(values[field.key]):!field.options?.includes(values[field.key]))))throw new Error('Invalid KO-ONE setting group. Supply exactly its complete fields.');
+      if(this.state?.writeMode!=='experimental-device'||!group||!['rippleControl','competitiveMode','wheelScroll'].includes(id))throw this.fail('unavailable','This KO-ONE setting group is unavailable.',{keepSession:true,setting:'settingGroup'});
+      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.kind==='boolean'?![0,1].includes(values[field.key]):!field.options?.includes(values[field.key]))))throw this.fail('invalid-value','Invalid KO-ONE setting group. Supply exactly its complete fields.',{keepSession:true,setting:'settingGroup'});
       const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
       const shown=structuredClone(this.state);
       return async()=>{
-        if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
+        if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
         const before=await this.snapshot();
-        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
+        if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw this.fail('stale','KO-ONE settings changed. Read again before applying the change.');
         const current=before.settingGroups?.find(candidate=>candidate.id===id);
-        if(!current)throw new Error('This KO-ONE setting group is no longer available.');
+        if(!current)throw this.fail('stale','This KO-ONE setting group is no longer available.',{setting:'settingGroup'});
         if(current.fields.every(field=>field.current===captured[field.key]))return before;
         const expected=structuredClone(before),raw=kooneSettings(expected)!;
         const frame=new Uint8Array(64);
@@ -688,7 +689,7 @@ class KooneSession extends HidSession implements MouseSession {
         for(const field of expectedGroup.fields)field.current=captured[field.key];
         await this.write(frame,false,true);
         const after=await this.verifying(()=>this.snapshot());
-        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
+        if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw this.fail('readback-mismatch','KO-ONE write readback did not match. Reconnect to inspect the device.');
         return after;
       };
     });
@@ -699,8 +700,8 @@ class KooneSession extends HidSession implements MouseSession {
   setActiveDpiStage(stage:number,consent?:{confirm:true}) { return this.change('stage',stage,consent); }
   setLiftOffDistance(value:number,consent?:{confirm:true}) { return this.change('lod',value,consent); }
   setDebounce(value:number,consent?:{confirm:true}) { return this.change('debounce',value,consent); }
-  setMotionSync(value:boolean,consent?:{confirm:true}) { return typeof value==='boolean'?this.change('motionSync',value?1:0,consent):Promise.reject(new Error('Invalid KO-ONE boolean.')); }
-  setAngleSnapping(value:boolean,consent?:{confirm:true}) { return typeof value==='boolean'?this.change('angleSnapping',value?1:0,consent):Promise.reject(new Error('Invalid KO-ONE boolean.')); }
+  setMotionSync(value:boolean,consent?:{confirm:true}) { return typeof value==='boolean'?this.change('motionSync',value?1:0,consent):Promise.reject(this.fail('invalid-value','Invalid KO-ONE boolean.',{keepSession:true,setting:'motionSync'})); }
+  setAngleSnapping(value:boolean,consent?:{confirm:true}) { return typeof value==='boolean'?this.change('angleSnapping',value?1:0,consent):Promise.reject(this.fail('invalid-value','Invalid KO-ONE boolean.',{keepSession:true,setting:'angleSnapping'})); }
   setAngleTuning(value:number,consent?:{confirm:true}) { return this.change('angleTuning',value,consent); }
   setSleepTimeout(value:number,consent?:{confirm:true}) { return this.change('sleepTimeout',value,consent); }
 }
@@ -708,6 +709,6 @@ class KooneSession extends HidSession implements MouseSession {
 export function createKooneSession(device:HidDevice, options:MouseSessionOptions = {}):MouseSession {
   const feature = requireTransport(device, ['feature']);
   const match = matchKooneAdapter(device);
-  if (!match || !feature) throw new Error('No KO-ONE configuration channel.');
+  if (!match || !feature) throw new DeviceError('unsupported','No KO-ONE configuration channel.');
   return new KooneSession(feature, match, {...options});
 }

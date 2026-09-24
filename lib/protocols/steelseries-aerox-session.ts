@@ -2,6 +2,7 @@ import { aeroxButtonCapabilities, decodeAeroxButtons, encodeAeroxButton } from '
 import { AEROX3_REACTIVE_GROUP, aeroxReactiveGroup, decodeAeroxReactive, encodeAeroxReactive } from './steelseries-aerox-reactive';
 import type { HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -56,7 +57,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
       accept: input => {
         if (replied || input.reportId !== 0) throw this.fail('protocol', 'Unexpected Aerox input report.');
         const bytes = aeroxInput(input.data);
-        if (bytes[0] !== frame[0]) throw new Error('Aerox reply does not match the pending command.');
+        if (bytes[0] !== frame[0]) throw this.fail('protocol', 'Aerox reply does not match the pending command.');
         replied = true;
         return { value: bytes };
       },
@@ -75,7 +76,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
     // bytes already key stability; they are skipped, never compared against a null.
     if (table) {
       for (let slot = 0; slot < 5; slot++) verifyAeroxSlot(await this.query(0xac, slot), table, slot);
-      if (aeroxReply(await this.query(0xae), 0xae, 1)[0] !== table.active) throw new Error('Aerox active-stage read disagrees with the DPI table.');
+      if (aeroxReply(await this.query(0xae), 0xae, 1)[0] !== table.active) throw this.fail('changed-during-read', 'Aerox active-stage read disagrees with the DPI table.');
     }
     const pollingCode = aeroxReply(await this.query(0xab), 0xab, 1)[0];
     const brightness = aeroxReply(await this.query(0xa3), 0xa3, 1)[0];
@@ -145,7 +146,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
   read(): Promise<DeviceRuntimeState> { return this.enqueue(async () => this.publish(await this.stableConfig())); }
   private edit(target: WriteTarget, consent: { confirm: true } | undefined, build: (config: AeroxConfig) => AeroxEdit): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown) throw this.failure ?? new Error('Read Aerox settings before editing.');
+      if (!this.shown) throw this.failure ?? this.fail('stale', 'Read Aerox settings before editing.', { keepSession: true });
       // Every setter routes through here. write() re-reads and compares the whole config, so
       // a table this build could not read makes any save unverifiable. Refused before the
       // queue, so the session stays open.
@@ -196,7 +197,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
   setSettingGroup(id: string, values: Record<string, number>, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'settingGroup', item: id }, consent, config => {
       if (id === AEROX3_REACTIVE_GROUP) return encodeAeroxReactive(config, values);
-      if (id !== AEROX3_BRIGHTNESS_GROUP || !values || Object.keys(values).length !== 1 || !Object.hasOwn(values, 'brightness')) throw new Error('Unknown or incomplete Aerox setting group.');
+      if (id !== AEROX3_BRIGHTNESS_GROUP || !values || Object.keys(values).length !== 1 || !Object.hasOwn(values, 'brightness')) throw this.fail('invalid-value', 'Unknown or incomplete Aerox setting group.', { keepSession: true, setting: 'settingGroup' });
       return encodeAeroxBrightness(config, values.brightness);
     });
   }
@@ -205,6 +206,6 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
 // Registry uses this exact factory; firmware gating stays inside connect().
 export function createSteelSeriesAerox3Session(device: HidDevice, options: MouseSessionOptions = {}): MouseSession {
   const output = requireTransport(device, ['output', 'input']);
-  if (!matchSteelSeriesAerox3Adapter(device) || !output) throw new Error('No reviewed Aerox 3 adapter matches this HID device.');
+  if (!matchSteelSeriesAerox3Adapter(device) || !output) throw new DeviceError('unsupported', 'No reviewed Aerox 3 adapter matches this HID device.');
   return new AeroxSession(output, { ...options });
 }

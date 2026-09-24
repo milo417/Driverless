@@ -1,5 +1,6 @@
 import type {HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
 import {requireTransport,type HidTransport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
@@ -182,9 +183,9 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.issues.clear();this.dpiIssue=undefined;this.dpiRangeIssue=undefined;this.buttonIssue=undefined;this.powerUnavailable=false;this.powerIssue=undefined;return this.publish(await this.stable());});}
   private set(kind:PwnageSetting,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     return this.writeSetting(SETTING_TARGETS[kind],consent,()=>{
-      if(!validPwnageValue(kind,value))throw new Error('Invalid Pwnage setting.');
+      if(!validPwnageValue(kind,value))throw this.fail('invalid-value','Invalid Pwnage setting.',{keepSession:true,setting:SETTING_TARGETS[kind].setting});
       const shown=this.shown?{...this.shown}:undefined;
-      if(!shown||shown[kind]===undefined||this.refreshRequired)throw new Error('Read this Pwnage setting before editing.');
+      if(!shown||shown[kind]===undefined||this.refreshRequired)throw this.fail('stale','Read this Pwnage setting before editing.',{keepSession:true,setting:SETTING_TARGETS[kind].setting});
       return async()=>{
         if(!this.shown||this.refreshRequired||!same(shown,this.shown,kind))throw this.fail('stale','Pwnage settings changed since this edit was requested.',{keepSession:true,refresh:true});
         const before=await this.stable();
@@ -201,15 +202,15 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     });
   }
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(new Error('Expected a Pwnage boolean.'));
+    return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a Pwnage boolean.',{keepSession:true,setting:'motionSync'}));
   }
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(id==='pwnage-power')return this.setPower(values,consent);
     const field=id==='pwnage-sleep'?'seconds':id==='pwnage-ripple'?'enabled':undefined;
-    if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(new Error('Invalid Pwnage setting group.'));
+    if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(this.fail('invalid-value','Invalid Pwnage setting group.',{keepSession:true,setting:'settingGroup'}));
     return this.set(id==='pwnage-sleep'?'sleep':'ripple-control',values[field],consent);
   }
-  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(new Error('Expected a Pwnage boolean.'));}
+  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a Pwnage boolean.',{keepSession:true,setting:'angleSnapping'}));}
   private async readPower(profile:number):Promise<PwnagePower|undefined>{
     if(this.powerUnavailable)return;
     let light:number;
@@ -226,7 +227,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting({setting:'settingGroup',item:'pwnage-power'},consent,()=>{
       const draft=validatePwnagePowerDraft(values);
-      if(this.shown?.power?.deep===undefined||this.refreshRequired||this.powerIssue)throw new Error('Read both Pwnage sleep settings before applying.');
+      if(this.shown?.power?.deep===undefined||this.refreshRequired||this.powerIssue)throw this.fail('stale','Read both Pwnage sleep settings before applying.',{keepSession:true,setting:'settingGroup'});
       const shown=structuredClone(this.shown);
       return async()=>{
         if(!this.shown||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','Pwnage settings changed since the sleep edit was requested.',{keepSession:true,refresh:true});
@@ -241,11 +242,14 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
           if(before.profile!==await this.profile())throw this.fail('changed-during-read','Pwnage profile changed during sleep configuration. A partial change may have applied.',{keepSession:true,refresh:true});
           const field=index===0?'light':'deep';
           await this.sending(async()=>{
+            const unconfirmed=(reason:string)=>this.fail('write-unconfirmed',`Pwnage sleep step ${index+1}/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. ${reason}`,{keepSession:true,refresh:true});
+            let value:number;
             try{
               await this.command(packet);
-              const value=decodePwnagePowerValue(field,await this.verifying(()=>this.command(encodePwnagePowerRead(field,before.profile))));
-              if(value!==expected[field])throw new Error('Independent sleep readback differs.');
-            }catch(error){if(this.failure)throw error;throw this.fail('write-unconfirmed',`Pwnage sleep step ${index+1}/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. ${String(error)}`,{keepSession:true,refresh:true});}
+              value=decodePwnagePowerValue(field,await this.verifying(()=>this.command(encodePwnagePowerRead(field,before.profile))));
+            }catch(error){if(this.failure)throw error;throw unconfirmed(String(error));}
+            // The reason keeps the 'Error: ' prefix it had when the mismatch was a thrown plain Error.
+            if(value!==expected[field])throw unconfirmed('Error: Independent sleep readback differs.');
           });
         }
         const after=await this.verifying(()=>this.stable());
@@ -259,7 +263,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     // Checked before consent, as before the shared core.
     try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
-      if(!this.shown?.buttons||this.refreshRequired)throw new Error('Read Pwnage button assignments before editing.');
+      if(!this.shown?.buttons||this.refreshRequired)throw this.fail('stale','Read Pwnage button assignments before editing.',{keepSession:true,setting:target.setting});
       const shown=structuredClone(this.shown),packet=encodePwnageButtonWrite(shown.profile,button,value);
       if(!pwnageKeepsLeft(shown.buttons!,button,value))throw this.fail('rule-violation','Keep at least one Pwnage left-click assignment.',{params:{rule:'keep-left-click'}});
       return async()=>{
@@ -288,7 +292,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     // Checked before consent, as before the shared core.
     try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
-      if(!this.shown?.dpi||this.refreshRequired)throw new Error('Read Pwnage DPI before editing.');
+      if(!this.shown?.dpi||this.refreshRequired)throw this.fail('stale','Read Pwnage DPI before editing.',{keepSession:true,setting:target.setting});
       const shown=structuredClone(this.shown),request=structuredClone(change);planPwnageDpi(shown.profile,shown.dpi!,request);
       return async()=>{
         if(!this.shown?.dpi||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','Pwnage settings changed since the DPI edit was requested.',{keepSession:true,refresh:true});
@@ -320,6 +324,6 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
 }
 export function createPwnageSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{
   const match=matchPwnageAdapter(device),feature=requireTransport(device,['feature']);
-  if(!match||!feature)throw new Error('Unsupported Pwnage configuration interface.');
+  if(!match||!feature)throw new DeviceError('unsupported','Unsupported Pwnage configuration interface.');
   return new Session(feature,match,options);
 }

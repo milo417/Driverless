@@ -106,7 +106,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     return inspectNinjutsoV2ControlReply(await this.exchange(encodeNinjutsoV2Read(query)),query);
   }
   private async profile():Promise<number> {
-    const reply=await this.control({operation:'profile'});if(reply.operation!=='profile')throw new Error('Invalid Ninjutso profile response.');return reply.profile;
+    const reply=await this.control({operation:'profile'});if(reply.operation!=='profile')throw this.fail('protocol','Invalid Ninjutso profile response.');return reply.profile;
   }
   /**
    * Ported from the official readPaired: the 0x28 query is issued once more when the PID
@@ -121,23 +121,23 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     let pid=await read();
     if(pid===0)pid=await read();
     if(pid===undefined)pid=await read();
-    if(pid===undefined)throw new Error('Unexpected Ninjutso paired-mouse reply command.');
+    if(pid===undefined)throw this.fail('protocol','Unexpected Ninjutso paired-mouse reply command.');
     return pid;
   }
   private async identity() {
     let mousePid=this.match.productId;
     const endpoint=await this.control({operation:'firmware',target:'device'});
-    if(endpoint.operation!=='firmware')throw new Error('Invalid Ninjutso firmware response.');
+    if(endpoint.operation!=='firmware')throw this.fail('protocol','Invalid Ninjutso firmware response.');
     let firmware=endpoint.firmwareHex;
     if(this.match.connection==='receiver') {
       mousePid=await this.pairedMousePid();
-      if(!MICE.includes(mousePid))throw new Error('Ninjutso receiver has no supported attached mouse.');
+      if(!MICE.includes(mousePid))throw this.fail('unsupported','Ninjutso receiver has no supported attached mouse.');
       // Each 8K receiver uses a different sensor branch in the official UI.
-      if((this.match.productId===0xae8a)!==(mousePid>=0xae14))throw new Error('Ninjutso receiver and mouse variant do not match.');
+      if((this.match.productId===0xae8a)!==(mousePid>=0xae14))throw this.fail('unsupported','Ninjutso receiver and mouse variant do not match.');
       const mouse=await this.control({operation:'firmware',target:'paired-mouse'});
-      if(mouse.operation!=='firmware')throw new Error('Invalid Ninjutso mouse firmware response.');firmware=mouse.firmwareHex;
+      if(mouse.operation!=='firmware')throw this.fail('protocol','Invalid Ninjutso mouse firmware response.');firmware=mouse.firmwareHex;
       const status=await this.control({operation:'status'});
-      if(status.operation!=='status'||!status.online)throw new Error('Ninjutso receiver is offline.');
+      if(status.operation!=='status'||!status.online)throw this.fail('device-not-ready','Ninjutso receiver is offline.');
     }
     return {mousePid,firmware,endpointFirmware:endpoint.firmwareHex};
   }
@@ -164,7 +164,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
       if(chunk.slice(9+length).some(Boolean))return {...slot,opaque:reads};
       data.push(...chunk.slice(9,9+length));
     }
-    if(data[0]!==count)throw new Error('Ninjutso macro size changed during reading.');
+    if(data[0]!==count)throw this.fail('changed-during-read','Ninjutso macro size changed during reading.');
     slot.data=data;return slot;
   }
   private async readMacroSlots(profile:number):Promise<NinjutsoMacroSlot[]> {
@@ -213,7 +213,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     if(outOfRange.length)issues.push({field:'dpi-stages',offset:21,raw:[...raw.slice(21,29)],
       strictMessage:'Ninjutso returned an out-of-range DPI stage.',
       reason:`stage values ${outOfRange.join(', ')} are outside this model's 50-${maximum} range; the raw table is preserved and withheld whole`});
-    if(this.match.connection==='receiver'&&!values.online)throw new Error('Ninjutso configuration reports an offline receiver.');
+    if(this.match.connection==='receiver'&&!values.online)throw this.fail('device-not-ready','Ninjutso configuration reports an offline receiver.');
     const options=[0xae8c,0xae8a].includes(this.match.productId)?[1000,2000,4000,8000]:[1000];
     // Non-8K paths are fixed 1K in the official client; never invent support
     // from a stored rate code belonging to another connection mode.
@@ -226,11 +226,11 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     // same tolerant reader rather than re-imposing the value conditions.
     readNinjutsoV2Configuration(repeatedFrame,this.match.format);
     const repeatedRaw=new Uint8Array(repeatedFrame.buffer,repeatedFrame.byteOffset,repeatedFrame.byteLength);
-    if(JSON.stringify(configurationSettings(raw))!==JSON.stringify(configurationSettings(repeatedRaw)))throw new Error('Ninjutso settings changed during reading.');
+    if(JSON.stringify(configurationSettings(raw))!==JSON.stringify(configurationSettings(repeatedRaw)))throw this.fail('changed-during-read','Ninjutso settings changed during reading.');
     const repeatedMacros=await this.readMacroSlots(profile);
-    if(JSON.stringify(macros)!==JSON.stringify(repeatedMacros))throw new Error('Ninjutso macros changed during reading.');
+    if(JSON.stringify(macros)!==JSON.stringify(repeatedMacros))throw this.fail('changed-during-read','Ninjutso macros changed during reading.');
     const finalProfile=await this.profile(),finalIdentity=await this.identity();
-    if(profile!==finalProfile||JSON.stringify(identity)!==JSON.stringify(finalIdentity))throw new Error('Ninjutso profile or attached identity changed during reading.');
+    if(profile!==finalProfile||JSON.stringify(identity)!==JSON.stringify(finalIdentity))throw this.fail('changed-during-read','Ninjutso profile or attached identity changed during reading.');
     // 8K nominal millimeters combine the manufacturer's 0.7/1/2 mm spec with
     // NinjaForce's ordered Ultra low/Low/Medium codes. USB itself returns a code.
     const lod=maximum===30000
@@ -285,36 +285,36 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>(await this.readSnapshot(true)).state);}
   private change(target:WriteTarget,kind:'dpi'|'dpi-stage'|'active-stage'|'rate'|'motion-sync'|'lod'|'button-delay'|'angle-tune',value:number,consent?:{confirm:true},requestedStage?:number):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if(kind==='lod'?!Number.isFinite(value):!Number.isInteger(value))throw new Error('Invalid Ninjutso setting value.');
+      if(kind==='lod'?!Number.isFinite(value):!Number.isInteger(value))throw this.fail('invalid-value','Invalid Ninjutso setting value.',{keepSession:true,setting:target.setting});
       const shown=this.shown;
       // A field this build could not read is a field it cannot preserve across a write.
       const blocked=readOnlyError(shown);if(blocked)throw blocked;
-      if(!shown)throw new Error('Read the Ninjutso configuration before writing.');
+      if(!shown)throw this.fail('stale','Read the Ninjutso configuration before writing.',{keepSession:true,setting:target.setting});
       const targetStage=kind==='dpi'?shown.state.activeDpiStage?.current:kind==='dpi-stage'?requestedStage:undefined;
       if(kind==='dpi'||kind==='dpi-stage'){
-        if(!shown.state.dpi||value<100||value>shown.maximum||value%50!==0)throw new Error('Ninjutso setting is outside the supported range.');
-        if(!Number.isInteger(targetStage)||!shown.state.dpi.editableStages?.includes(targetStage!))throw new Error('Ninjutso DPI stage is not enabled.');
+        if(!shown.state.dpi||value<100||value>shown.maximum||value%50!==0)throw this.fail('invalid-value','Ninjutso setting is outside the supported range.',{keepSession:true,setting:target.setting});
+        if(!Number.isInteger(targetStage)||!shown.state.dpi.editableStages?.includes(targetStage!))throw this.fail('unavailable','Ninjutso DPI stage is not enabled.',{keepSession:true,setting:target.setting});
       }else if(kind==='angle-tune'){
-        if(!shown.state.angleTuning||value < -30||value > 30)throw new Error('Ninjutso angle tuning is unavailable or outside the supported range.');
+        if(!shown.state.angleTuning||value < -30||value > 30)throw this.fail('unavailable','Ninjutso angle tuning is unavailable or outside the supported range.',{keepSession:true,setting:'angleTuning'});
       }else if(kind==='button-delay'){
-        if(!shown.state.settingGroups?.some(group=>group.id==='slamClick')||![0,1,2].includes(value))throw new Error('Ninjutso Slam-Click is unavailable in the displayed configuration.');
+        if(!shown.state.settingGroups?.some(group=>group.id==='slamClick')||![0,1,2].includes(value))throw this.fail('unavailable','Ninjutso Slam-Click is unavailable in the displayed configuration.',{keepSession:true,setting:'settingGroup'});
       }else if(kind==='lod'){
-        if(!shown.state.liftOffDistance?.options.includes(value))throw new Error('Ninjutso LOD setting is unavailable in the displayed configuration.');
+        if(!shown.state.liftOffDistance?.options.includes(value))throw this.fail('unavailable','Ninjutso LOD setting is unavailable in the displayed configuration.',{keepSession:true,setting:'liftOffDistance'});
       }else if(kind==='motion-sync'){
-        if(!shown.state.motionSync || ![0,1].includes(value))throw new Error('Ninjutso MotionSync is unavailable in the displayed configuration.');
+        if(!shown.state.motionSync || ![0,1].includes(value))throw this.fail('unavailable','Ninjutso MotionSync is unavailable in the displayed configuration.',{keepSession:true,setting:'motionSync'});
       }else if(kind==='active-stage'){
-        if(!shown.state.activeDpiStage?.options.includes(value))throw new Error('Ninjutso DPI stage is not enabled.');
-      }else if(!shown.state.pollingRate?.options.includes(value))throw new Error('Ninjutso setting is outside the supported range.');
+        if(!shown.state.activeDpiStage?.options.includes(value))throw this.fail('unavailable','Ninjutso DPI stage is not enabled.',{keepSession:true,setting:'activeDpiStage'});
+      }else if(!shown.state.pollingRate?.options.includes(value))throw this.fail('invalid-value','Ninjutso setting is outside the supported range.',{keepSession:true,setting:'pollingRate'});
       // Silent preflight/readback snapshots must not replace the displayed baseline.
       const displayed=structuredClone(shown);
       return async()=>{
-        if(!this.shown||!sameSnapshot(displayed,this.shown))throw new Error('Ninjutso settings changed since this edit was requested. Reconnect and read again before applying the change.');
+        if(!this.shown||!sameSnapshot(displayed,this.shown))throw this.fail('stale','Ninjutso settings changed since this edit was requested. Reconnect and read again before applying the change.');
         const before=await this.readSnapshot(false);
         // Telemetry is excluded from sameSnapshot, but can revoke write capability.
         const freshBlocked=readOnlyError(before);if(freshBlocked)throw freshBlocked;
-        if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
-        if((kind==='dpi'||kind==='dpi-stage')&&(!before.state.dpi||!before.state.dpi.editableStages?.includes(targetStage!)))throw new Error('Ninjutso DPI table cannot be edited.');
-        if(kind==='active-stage'&&!before.state.activeDpiStage?.options.includes(value))throw new Error('Ninjutso DPI stage is not enabled.');
+        if(!sameSnapshot(displayed,before))throw this.fail('stale','Ninjutso settings changed. Read again before applying the change.');
+        if((kind==='dpi'||kind==='dpi-stage')&&(!before.state.dpi||!before.state.dpi.editableStages?.includes(targetStage!)))throw this.fail('unavailable','Ninjutso DPI table cannot be edited.',{setting:target.setting});
+        if(kind==='active-stage'&&!before.state.activeDpiStage?.options.includes(value))throw this.fail('unavailable','Ninjutso DPI stage is not enabled.',{setting:'activeDpiStage'});
         const current=kind==='angle-tune'?before.state.angleTuning!.current:kind==='button-delay'?before.raw[34]:kind==='lod'?before.state.liftOffDistance!.current:kind==='motion-sync'?Number(before.state.motionSync!.current):kind==='rate'?before.state.pollingRate!.current:kind==='active-stage'?before.state.activeDpiStage!.current
           :before.state.telemetry!.dpiStages![targetStage!-1].x;
         if(current===value)return this.show(before);
@@ -342,7 +342,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
         });
         // Official setters provide no response ACK. Success requires separate GETs.
         const after=await this.verifying(()=>this.readSnapshot(false));
-        if(!sameSnapshot(expected,after))throw new Error('Ninjutso write readback did not match. Reconnect to inspect the device.');
+        if(!sameSnapshot(expected,after))throw this.fail('readback-mismatch','Ninjutso write readback did not match. Reconnect to inspect the device.');
         return this.show(after);
       };
     });
@@ -353,27 +353,27 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   setPollingRate(value:number,consent?:{confirm:true}){return this.change({setting:'pollingRate'},'rate',value,consent);}
   setLiftOffDistance(value:number,consent?:{confirm:true}){return this.change({setting:'liftOffDistance'},'lod',value,consent);}
   setMotionSync(value:boolean,consent?:{confirm:true}){
-    if(typeof value!=='boolean')return Promise.reject(new Error('Ninjutso MotionSync requires a boolean.'));
+    if(typeof value!=='boolean')return Promise.reject(this.fail('invalid-value','Ninjutso MotionSync requires a boolean.',{keepSession:true,setting:'motionSync'}));
     return this.change({setting:'motionSync'},'motion-sync',Number(value),consent);
   }
   setAngleTuning(value:number,consent?:{confirm:true}){return this.change({setting:'angleTuning'},'angle-tune',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}){
-    if(id!=='slamClick'||!values||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'level'))return Promise.reject(new Error('Invalid Ninjutso setting group.'));
+    if(id!=='slamClick'||!values||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'level'))return Promise.reject(this.fail('invalid-value','Invalid Ninjutso setting group.',{keepSession:true,setting:'settingGroup'}));
     return this.change({setting:'settingGroup',item:id},'button-delay',values.level,consent);
   }
   private changeButton(setting:SettingKey,button:number,actionId:string,record:Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting,item:button},consent,()=>{
       const shown=this.shown,row=shown?.state.buttonActions?.buttons.find(row=>row.id===button);
       const blocked=readOnlyError(shown);if(blocked)throw blocked;
-      if(!shown||!Number.isInteger(button)||!row?.options.includes(actionId)||actionId.startsWith('custom-'))throw new Error('This Ninjutso button action is unavailable.');
+      if(!shown||!Number.isInteger(button)||!row?.options.includes(actionId)||actionId.startsWith('custom-'))throw this.fail('unavailable','This Ninjutso button action is unavailable.',{keepSession:true,setting});
       const displayed=structuredClone(shown),desired=record.slice();
       return async()=>{
-        if(!this.shown||!sameSnapshot(displayed,this.shown))throw new Error('Ninjutso settings changed since this edit was requested. Read again before writing.');
+        if(!this.shown||!sameSnapshot(displayed,this.shown))throw this.fail('stale','Ninjutso settings changed since this edit was requested. Read again before writing.');
         const before=await this.readSnapshot(false);
         const freshBlocked=readOnlyError(before);if(freshBlocked)throw freshBlocked;
-        if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
+        if(!sameSnapshot(displayed,before))throw this.fail('stale','Ninjutso settings changed. Read again before applying the change.');
         const current=before.state.buttonActions?.buttons.find(row=>row.id===button);
-        if(!current?.options.includes(actionId))throw new Error('This Ninjutso button action is no longer available.');
+        if(!current?.options.includes(actionId))throw this.fail('stale','This Ninjutso button action is no longer available.',{setting});
         const existing=ninjutsoButtonRecord(before.raw,before.mousePid,button);
         // Reset records and explicit mouse records have the same meaning. Keep the
         // stored representation when the user reselects the current fixed action.
@@ -382,10 +382,10 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
         const expected=structuredClone(before),offset=ninjutsoButtonOffset(before.mousePid);
         expected.raw.set(desired,offset+(button-1)*4);
         if(existing[0]===5||desired[0]===5){
-          if(!this.macroDirectoryKnown(before.raw,before.mousePid))throw new Error('Ninjutso macro reference directory is not established.');
+          if(!this.macroDirectoryKnown(before.raw,before.mousePid))throw this.fail('unsupported','Ninjutso macro reference directory is not established.',{setting});
           updateNinjutsoMacroDirectory(expected.raw,before.mousePid);
         }
-        if(!Array.from({length:7},(_,i)=>ninjutsoButtonCurrent(ninjutsoButtonRecord(expected.raw,expected.mousePid,i+1),i+1)).some(row=>row.current==='mouse.left'))throw new Error('Keep at least one Ninjutso left-click binding.');
+        if(!Array.from({length:7},(_,i)=>ninjutsoButtonCurrent(ninjutsoButtonRecord(expected.raw,expected.mousePid,i+1),i+1)).some(row=>row.current==='mouse.left'))throw this.fail('rule-violation','Keep at least one Ninjutso left-click binding.',{setting,params:{rule:'keep-left-click'}});
         const profile=before.state.telemetry!.activeProfile!;
         const packets=encodeNinjutsoButtonWrites(profile,expected.raw.slice(offset,offset+28));
         // NinjaForce setBtn sends the complete table, then restores the same active
@@ -395,18 +395,18 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
           for(const packet of packets){await this.io(()=>this.device.sendFeatureReport!(packet.reportId,packet.data));await this.pause();}
         });
         const after=await this.verifying(()=>this.readSnapshot(false));
-        if(!sameSnapshot(expected,after))throw new Error('Ninjutso button readback did not match. Reconnect to inspect the device.');
+        if(!sameSnapshot(expected,after))throw this.fail('readback-mismatch','Ninjutso button readback did not match. Reconnect to inspect the device.');
         return this.show(after);
       };
     },{consentText:'Confirm this Ninjutso button write.'});
   }
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}){
     const action=NINJUTSO_BUTTON_ACTIONS.find(row=>row.id===actionId);
-    if(!action)return Promise.reject(new Error('Unsupported Ninjutso button action.'));
+    if(!action)return Promise.reject(this.fail('invalid-value','Unsupported Ninjutso button action.',{keepSession:true,setting:'buttonAction'}));
     return this.changeButton('buttonAction',button,actionId,Uint8Array.from(action.record),consent);
   }
   setButtonMapping(button:number,action:number,consent?:{confirm:true}){
-    if(!Number.isInteger(action)||action<1||action>7)return Promise.reject(new Error('Unsupported Ninjutso mouse button action.'));
+    if(!Number.isInteger(action)||action<1||action>7)return Promise.reject(this.fail('invalid-value','Unsupported Ninjutso mouse button action.',{keepSession:true,setting:'buttonMapping'}));
     return this.setButtonAction(button,NINJUTSO_BUTTON_ACTIONS[action-1].id,consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}){
@@ -415,32 +415,32 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   }
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}){
     let record:Uint8Array<ArrayBuffer>;try{record=encodeNinjutsoMacroBinding(binding);}catch(error){return Promise.reject(error);}
-    if(!this.shown?.state.macros?.slots.some(slot=>slot.id===binding.slot&&slot.events?.length))return Promise.reject(new Error('Read a non-empty Ninjutso macro before binding it.'));
+    if(!this.shown?.state.macros?.slots.some(slot=>slot.id===binding.slot&&slot.events?.length))return Promise.reject(this.fail('unavailable','Read a non-empty Ninjutso macro before binding it.',{keepSession:true,setting:'macroBinding'}));
     return this.changeButton('macroBinding',button,'macro.binding',record,consent);
   }
   private changeMacro(slot:number,events:DeviceMacroEvent[]|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
       const shown=this.shown,current=shown?.state.macros?.slots.find(row=>row.id===slot),deleting=events===undefined;
       const blocked=readOnlyError(shown);if(blocked)throw blocked;
-      if(!shown||!Number.isInteger(slot)||!current?.editable||(deleting&&current.deletable===false))throw new Error('This Ninjutso macro operation is unavailable.');
-      if(!deleting&&(!Array.isArray(events)||!events.length))throw new Error('Use Delete to remove a Ninjutso macro.');
+      if(!shown||!Number.isInteger(slot)||!current?.editable||(deleting&&current.deletable===false))throw this.fail('unavailable','This Ninjutso macro operation is unavailable.',{keepSession:true,setting:'macro'});
+      if(!deleting&&(!Array.isArray(events)||!events.length))throw this.fail('invalid-value','Use Delete to remove a Ninjutso macro.',{keepSession:true,setting:'macro'});
       const data=encodeNinjutsoMacroEvents(deleting?[]:events!);
       const displayed=structuredClone(shown),desired=data.slice();
       return async()=>{
-        if(!this.shown||!sameSnapshot(displayed,this.shown))throw new Error('Ninjutso settings changed since this macro edit was requested. Read again before writing.');
+        if(!this.shown||!sameSnapshot(displayed,this.shown))throw this.fail('stale','Ninjutso settings changed since this macro edit was requested. Read again before writing.');
         const before=await this.readSnapshot(false);
         const freshBlocked=readOnlyError(before);if(freshBlocked)throw freshBlocked;
-        if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings or macros changed. Read again before applying the change.');
+        if(!sameSnapshot(displayed,before))throw this.fail('stale','Ninjutso settings or macros changed. Read again before applying the change.');
         const existing=before.macros.find(row=>row.id===slot)!;
         const references=ninjutsoMacroReferences(before.raw,before.mousePid).bindings.filter(row=>row.binding.slot===slot);
         if(existing.data?.length===desired.length&&existing.data.every((value,i)=>value===desired[i])&&(!deleting||references.length===0))return this.show(before);
         const expected=structuredClone(before),profile=before.state.telemetry!.activeProfile!;
         expected.macros[slot-1]={id:slot,count:desired[0],data:[...desired]};
         if(deleting&&references.length){
-          if(!this.macroDirectoryKnown(before.raw,before.mousePid))throw new Error('Ninjutso macro reference directory is not established.');
+          if(!this.macroDirectoryKnown(before.raw,before.mousePid))throw this.fail('unsupported','Ninjutso macro reference directory is not established.',{setting:'macro'});
           for(const row of references)expected.raw.fill(0,ninjutsoButtonOffset(before.mousePid)+(row.button-1)*4,ninjutsoButtonOffset(before.mousePid)+row.button*4);
           updateNinjutsoMacroDirectory(expected.raw,before.mousePid);
-          if(!Array.from({length:7},(_,i)=>ninjutsoButtonCurrent(ninjutsoButtonRecord(expected.raw,expected.mousePid,i+1),i+1)).some(row=>row.current==='mouse.left'))throw new Error('Keep at least one Ninjutso left-click binding.');
+          if(!Array.from({length:7},(_,i)=>ninjutsoButtonCurrent(ninjutsoButtonRecord(expected.raw,expected.mousePid,i+1),i+1)).some(row=>row.current==='mouse.left'))throw this.fail('rule-violation','Keep at least one Ninjutso left-click binding.',{setting:'macro',params:{rule:'keep-left-click'}});
         }
         const macroPackets=encodeNinjutsoMacroWrites(this.match.format,profile,slot,desired);
         await this.sending(async()=>{
@@ -456,19 +456,19 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
           });
         }
         const after=await this.verifying(()=>this.readSnapshot(false));
-        if(!sameSnapshot(expected,after))throw new Error('Ninjutso macro readback did not match. Reconnect to inspect the device.');
+        if(!sameSnapshot(expected,after))throw this.fail('readback-mismatch','Ninjutso macro readback did not match. Reconnect to inspect the device.');
         return this.show(after);
       };
     },{consentText:'Confirm this Ninjutso macro write.'});
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}){
-    if(!Array.isArray(events))return Promise.reject(new Error('Ninjutso macro events must be an array.'));
+    if(!Array.isArray(events))return Promise.reject(this.fail('invalid-value','Ninjutso macro events must be an array.',{keepSession:true,setting:'macro'}));
     return this.changeMacro(slot,events,consent);
   }
   deleteMacro(slot:number,consent?:{confirm:true}){return this.changeMacro(slot,undefined,consent);}
 }
 export function createNinjutsoSession(device:HidDevice,options:NinjutsoSessionOptions={}):MouseSession {
   const match=matchNinjutsoAdapter(device),feature=requireTransport(device,['feature']);
-  if(!match||!feature)throw new Error('No matching Ninjutso Sora V2 configuration channel.');
+  if(!match||!feature)throw new DeviceError('unsupported','No matching Ninjutso Sora V2 configuration channel.');
   return new NinjutsoSession(feature,match,{...options});
 }
