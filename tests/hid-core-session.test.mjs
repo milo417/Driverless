@@ -370,6 +370,29 @@ test('open uses the family open when given one, and times out with the open text
   await assert.rejects(new Probe(slow, {}, { text: { openTimeout: 'Probe open timed out.' } }).connect(), { code: 'timeout', message: 'Probe open timed out.' });
 });
 
+test('a family open that refuses with access-denied keeps that code through the queue and ends the session (Razer on macOS)', async () => {
+  class Guarded extends Probe {
+    connect() {
+      return this.enqueue(() => this.open(() => this.device.open().catch(error => {
+        throw this.fail('access-denied', `Probe could not open: ${error.message}`, { cause: error });
+      })));
+    }
+  }
+  const refused = new Device();
+  const denial = new DOMException('Failed to open the device.', 'NotAllowedError');
+  refused.open = async () => { refused.calls.push('open'); throw denial; };
+  const session = new Guarded(refused);
+  const failure = await session.connect().catch(error => error);
+  assert.ok(failure instanceof DeviceError);
+  assert.equal(failure.code, 'access-denied');
+  assert.equal(failure.category, 'link');
+  assert.equal(failure.message, 'Probe could not open: Failed to open the device.');
+  assert.equal(failure.cause, denial);
+  assert.equal(failure.terminal, true);
+  assert.equal(session.failure, failure);
+  assert.equal(refused.opened, false);
+});
+
 test('openBeforeDeadline calls device.open() before arming the open deadline (Pulsar cMouse, HID++)', async () => {
   const real = globalThis.setTimeout;
   for (const [config, expected] of [[{}, ['timer 30', 'open']], [{ openBeforeDeadline: true }, ['open', 'timer 30']]]) {

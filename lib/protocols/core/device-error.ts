@@ -25,6 +25,7 @@ export const ERROR_CATEGORY = {
   'rule-violation': 'request',
   // link
   'busy-elsewhere': 'link',
+  'access-denied': 'link',
   'identity-changed': 'link',
   'disconnected': 'link',
   'cancelled': 'link',
