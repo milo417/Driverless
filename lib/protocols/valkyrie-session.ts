@@ -1,5 +1,6 @@
 import type {HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
 import {requireTransport,type HidTransport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
@@ -11,7 +12,10 @@ export function matchValkyrieAdapter(device:HidDevice):RuntimeAdapterMatch|null 
   const candidate=valkyrieCandidate(device);return candidate?{adapterId:'valkyrie-m5-config',model:candidate.model,vendorId:candidate.vendorId,productId:candidate.productId,connection:'wired',hardwareVerified:false,writeMode:'read-only',discovery:'protocol-handshake',evidence:[VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,VALKYRIE_DPI_UI_SOURCE]}:null;
 }
 interface Snapshot {identity:ValkyrieIdentity;profile:number;dpi:ValkyrieDpi;rate:number;lod?:number;angle?:boolean;motion?:boolean;ripple?:boolean}
-class ValkyrieReadError extends Error {}
+/** A GET that never returned a stable readable reply. optional() turns it into a missing control. */
+class ValkyrieReadError extends DeviceError {
+  constructor(message:string){super('device-not-ready',message);}
+}
 const identityKey=(identity:ValkyrieIdentity)=>`${identity.id}:${identity.firmware}`;
 const snapshotKey=(value:Snapshot)=>JSON.stringify([identityKey(value.identity),value.profile,valkyrieDpiKey(value.dpi),value.rate,value.lod,value.angle,value.motion,value.ripple]);
 
@@ -54,13 +58,13 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   }
   private async readIdentity():Promise<ValkyrieIdentity>{
     const current=await this.query(0x8f,[],raw=>decodeValkyrieIdentity(raw,this.candidate),identityKey);
-    if(this.identity&&identityKey(current)!==identityKey(this.identity))throw new Error('Valkyrie runtime model or firmware changed. Reconnect before editing.');this.identity=current;return current;
+    if(this.identity&&identityKey(current)!==identityKey(this.identity))throw this.fail('identity-changed','Valkyrie runtime model or firmware changed. Reconnect before editing.');this.identity=current;return current;
   }
   /** The vendor's getProfile is `if(t!==void 0)return t[1]` — raw, no bound. Ours is a
    *  value check, so it degrades rather than losing the device. */
   private profile():Promise<number>{return this.query(0x82,[],raw=>raw[1],String);}
   private async optional(command:number,valid:(value:number)=>boolean):Promise<number|undefined>{
-    try{return await this.query(command,[],raw=>{if(!valid(raw[1]))throw new Error('Unsupported Valkyrie sensor value.');return raw[1];},String);}catch(error){if(error instanceof ValkyrieReadError)return undefined;throw error;}
+    try{return await this.query(command,[],raw=>{if(!valid(raw[1]))throw this.fail('protocol','Unsupported Valkyrie sensor value.');return raw[1];},String);}catch(error){if(error instanceof ValkyrieReadError)return undefined;throw error;}
   }
   private async snapshotOnce():Promise<Snapshot>{
     this.connected();const identity=await this.readIdentity(),profile=await this.profile();
@@ -72,7 +76,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     this.readIssues=[...reading.issues,
       ...(profile>7?[{field:'profile' as const,offset:1,raw:[profile],
         reason:`active profile ${profile} is outside the eight this build reads; the raw byte is preserved and no profile is assumed`}]:[])];
-    const rate=await this.query(0x88,[],raw=>{const value=decodeValkyrieRate(raw[1]);if(value===undefined)throw new Error('Unknown Valkyrie rate.');return value;},String);
+    const rate=await this.query(0x88,[],raw=>{const value=decodeValkyrieRate(raw[1]);if(value===undefined)throw this.fail('protocol','Unknown Valkyrie rate.');return value;},String);
     let lod:number|undefined,angle:boolean|undefined,motion:boolean|undefined;
     if(this.candidate.lod.length){
       const code=await this.optional(0x91,value=>value<this.candidate.lod.length);if(code!==undefined)lod=this.candidate.lod[code];
@@ -142,14 +146,14 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
           await this.send(packet);
           await this.delay(this.settle);
         });
-        let after:Snapshot;try{after=await this.verifying(()=>this.snapshot());}catch{throw new Error('Valkyrie write could not be verified. Reconnect to inspect the mouse.');}
-        if(snapshotKey(after)!==snapshotKey(expected))throw new Error('Valkyrie configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
+        let after:Snapshot;try{after=await this.verifying(()=>this.snapshot());}catch{throw this.fail('write-unconfirmed','Valkyrie write could not be verified. Reconnect to inspect the mouse.');}
+        if(snapshotKey(after)!==snapshotKey(expected))throw this.fail('readback-mismatch','Valkyrie configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
       };
     });
   }
   private setDpiValue(value:number,stage:number|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!validValkyrieDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>6))return Promise.reject(new Error('Unsupported Valkyrie DPI value or stage.'));
-    if(!this.shown||!valkyrieDpiWritable(this.shown.dpi,this.candidate)||stage!==undefined&&!validValkyrieDpi(this.shown.dpi.stages[stage-1].x,this.candidate))return Promise.reject(new Error('Valkyrie DPI table or disabled stage is outside the confirmed write scope.'));
+    if(!validValkyrieDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>6))return Promise.reject(this.fail('invalid-value','Unsupported Valkyrie DPI value or stage.',{keepSession:true,setting:'dpi'}));
+    if(!this.shown||!valkyrieDpiWritable(this.shown.dpi,this.candidate)||stage!==undefined&&!validValkyrieDpi(this.shown.dpi.stages[stage-1].x,this.candidate))return Promise.reject(this.fail('unsupported','Valkyrie DPI table or disabled stage is outside the confirmed write scope.',{keepSession:true,setting:'dpi'}));
     const target:WriteTarget=stage===undefined?{setting:'dpi'}:{setting:'dpiStage',item:stage};
     return this.mutate(target,expected=>{expected.dpi=patchValkyrieDpi(expected.dpi,stage===undefined?expected.dpi.active:stage-1,value,this.candidate);return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
   }
@@ -157,7 +161,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.setDpiValue(value,stage,consent);}
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const dpi=this.shown?.dpi;
-    if(!dpi||!valkyrieDpiWritable(dpi,this.candidate)||!Number.isInteger(stage)||stage<1||stage>6||!validValkyrieDpi(dpi.stages[stage-1].x,this.candidate))return Promise.reject(new Error('Unsupported or disabled Valkyrie DPI stage.'));
+    if(!dpi||!valkyrieDpiWritable(dpi,this.candidate)||!Number.isInteger(stage)||stage<1||stage>6||!validValkyrieDpi(dpi.stages[stage-1].x,this.candidate))return Promise.reject(this.fail('invalid-value','Unsupported or disabled Valkyrie DPI stage.',{keepSession:true,setting:'activeDpiStage'}));
     return this.mutate({setting:'activeDpiStage',item:stage},expected=>{expected.dpi.active=stage-1;expected.dpi.raw[2]=stage-1;return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
   }
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
@@ -165,11 +169,11 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     return this.mutate({setting:'pollingRate'},expected=>{expected.rate=value;return packet;},consent);
   }
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    const index=this.candidate.lod.indexOf(value);if(index<0||this.shown?.lod===undefined)return Promise.reject(new Error('Unsupported Valkyrie lift-off setting.'));
+    const index=this.candidate.lod.indexOf(value);if(index<0||this.shown?.lod===undefined)return Promise.reject(this.fail('invalid-value','Unsupported Valkyrie lift-off setting.',{keepSession:true,setting:'liftOffDistance'}));
     return this.mutate({setting:'liftOffDistance'},expected=>{if(expected.lod===undefined)throw this.fail('unavailable','Valkyrie lift-off reading is unavailable.',{keepSession:true,refresh:true,setting:'liftOffDistance'});expected.lod=value;return valkyriePacket(0x11,[index]);},consent);
   }
   private booleanSetting(key:'angle'|'motion',value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(typeof value!=='boolean'||this.shown?.[key]===undefined)return Promise.reject(new Error('Unsupported Valkyrie sensor setting.'));
+    if(typeof value!=='boolean'||this.shown?.[key]===undefined)return Promise.reject(this.fail('invalid-value','Unsupported Valkyrie sensor setting.',{keepSession:true,setting:key==='angle'?'angleSnapping':'motionSync'}));
     const setting=key==='angle'?'angleSnapping':'motionSync';
     return this.mutate({setting},expected=>{if(expected[key]===undefined)throw this.fail('unavailable','Valkyrie sensor reading is unavailable.',{keepSession:true,refresh:true,setting});expected[key]=value;return valkyriePacket(key==='angle'?0x12:0x14,[Number(value)]);},consent);
   }
@@ -178,7 +182,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const group=/^valkyrie-(axes|color)-([1-6])$/.exec(id);
     if(group){
-      if(!this.shown)return Promise.reject(new Error('Read Valkyrie settings before editing.'));
+      if(!this.shown)return Promise.reject(this.fail('stale','Read Valkyrie settings before editing.',{keepSession:true,setting:'settingGroup'}));
       const kind=group[1] as 'axes'|'color',stage=Number(group[2])-1;
       const draft=values&&Object.getPrototypeOf(values)===Object.prototype?{...values}:values;
       try{patchValkyrieDpiGroup(this.shown.dpi,stage,kind,draft,this.candidate,this.shown.identity);}catch(error){return Promise.reject(error);}
@@ -187,8 +191,8 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
         return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);
       },consent);
     }
-    if(id!=='valkyrie-ripple'||!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Unsupported Valkyrie setting group or value.'));
-    if(this.shown?.ripple===undefined)return Promise.reject(new Error('Valkyrie ripple reading is unavailable.'));
+    if(id!=='valkyrie-ripple'||!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(this.fail('invalid-value','Unsupported Valkyrie setting group or value.',{keepSession:true,setting:'settingGroup'}));
+    if(this.shown?.ripple===undefined)return Promise.reject(this.fail('unavailable','Valkyrie ripple reading is unavailable.',{keepSession:true,setting:'settingGroup'}));
     const enabled=values.enabled===1;
     return this.mutate({setting:'settingGroup',item:id},expected=>{
       if(expected.ripple===undefined)throw this.fail('unavailable','Valkyrie ripple reading is unavailable.',{keepSession:true,refresh:true,setting:'settingGroup'});
@@ -198,6 +202,6 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements
 }
 export function createValkyrieSession(device:HidDevice,options:ValkyrieSessionOptions={}):MouseSession {
   const candidate=valkyrieCandidate(device),feature=requireTransport(device,['feature','input']);
-  if(!candidate||!feature)throw new Error('Unsupported Valkyrie wired configuration interface.');
+  if(!candidate||!feature)throw new DeviceError('unsupported','Unsupported Valkyrie wired configuration interface.');
   return new ValkyrieSession(feature,candidate,options);
 }
