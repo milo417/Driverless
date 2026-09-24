@@ -39,11 +39,19 @@
 //    "reason": "why this is expected"}
 // "kind" is one of: calls, timers, missing-in-head. "detail" is the
 // difference's text as the report prints it under the test name, without the
-// two spaces in front of each line (a calls detail has three lines, joined
-// with \n). A second change in the same test therefore still fails. The report
-// prints every difference, allowed or not, so each detail can be copied from
-// it. missing-in-head is a test that did not run on the head while the rest of
-// its file did, for example a renamed test.
+// two spaces in front of each line (a calls detail has four lines, joined
+// with \n). The report prints every difference, allowed or not, so each
+// detail can be copied from it.
+// - timers: the ms in one gap on one device; every other gap that changed is a
+//   difference of its own.
+// - calls: one device whose device events differ. The events after the first
+//   difference no longer line up, so the detail names that first event and
+//   ends with a digest of the device's whole base and head stream (events,
+//   bytes and timers). The entry allows those two streams only: any other
+//   change on that device changes the digest.
+// - missing-in-head: a test that did not run on the head while the rest of
+//   its file did, for example a renamed test.
+// A second change in the same test therefore still fails.
 // An entry that allows nothing is stale and fails the run: remove it once its
 // difference is gone. With --family, only entries for the tests that run
 // compared can be stale.
@@ -58,6 +66,7 @@
 //
 // Exit code: 0 when every difference is allowed and no entry is stale, 1 otherwise.
 
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -217,15 +226,29 @@ function gapLabel(index, device) {
   return `after device event ${index - 1} (${describeEvent(device[index - 1])})`;
 }
 
+/** One device's events, in the form compareDevice() compares, with the device number left out. */
+function streamWithoutNumber(events) {
+  const { device, gaps } = splitEvents(events);
+  const unnumbered = device.map(event => describeEvent({ ...event, d: '#' }));
+  return JSON.stringify({ unnumbered, gaps });
+}
+
+/** A short hash of everything compareDevice() compares on one device; the label carries its number. */
+function streamDigest(events) {
+  return createHash('sha256').update(streamWithoutNumber(events)).digest('hex').slice(0, 12);
+}
+
 function compareDevice(label, baseEvents, headEvents) {
   const before = splitEvents(baseEvents);
   const after = splitEvents(headEvents);
   const index = firstDeviceDifference(before.device, after.device);
   if (index >= 0) {
+    // Past this index the events no longer line up, so the digests cover every event and timer on the device.
     return [{ kind: 'calls', detail: [
       `${label}: device event ${index} differs (base ${before.device.length} events, head ${after.device.length})`,
       `  base: ${describeEvent(before.device[index])}`,
       `  head: ${describeEvent(after.device[index])}`,
+      `  whole stream digest: base ${streamDigest(baseEvents)}, head ${streamDigest(headEvents)}`,
     ].join('\n') }];
   }
   const differences = [];
@@ -256,13 +279,6 @@ export function compareTest(base, head) {
 }
 
 // ----- device numbering -----
-
-/** One device's events, in the form compareDevice() compares, with the device number left out. */
-function streamWithoutNumber(events) {
-  const { device, gaps } = splitEvents(events);
-  const unnumbered = device.map(event => describeEvent({ ...event, d: '#' }));
-  return JSON.stringify({ unnumbered, gaps });
-}
 
 /** Head device numbers by stream, in the order the head numbered them. */
 function headDevicesByStream(after) {

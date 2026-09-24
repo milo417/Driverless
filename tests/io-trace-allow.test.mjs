@@ -1,7 +1,8 @@
 // scripts/io-trace-diff.mjs: an allow entry names one difference exactly, by
 // test, kind and the detail the report prints, and a run fails when an entry
 // allows nothing. The report prints every difference, so each detail can be
-// copied from it.
+// copied from it. A calls detail ends with a digest of the device's whole
+// stream, so a calls entry does not allow a second change on that device.
 //
 // The case every entry in scripts/io-trace-allow.json covers today: a test
 // calls disconnect() after the session already ended mid-write, and the head
@@ -99,7 +100,33 @@ test('a calls detail copied from the report allows that difference', () => {
   const head = BASE.map(event => event.x === '0e02' ? call('sendReport', { id: 0, x: '0e03' }) : event);
   const text = formatReport(diff(BASE, head, []), { base: 'base', head: 'head' });
   const detail = printedDetail(text, '[calls] NOT ALLOWED');
-  assert.equal(detail.split('\n').length, 3);
+  assert.equal(detail.split('\n').length, 4);
+  assert.match(detail, /^ {2}whole stream digest: base [0-9a-f]{12}, head [0-9a-f]{12}$/m);
   const allow = [{ ...entry(detail), kind: 'calls' }];
   assert.equal(passes(diff(BASE, head, allow)), true);
+});
+
+test('a calls entry does not allow another byte or delay change on the same device', () => {
+  const setByte = (events, from, to) => events.map(event => event.x === from ? { ...event, x: to } : event);
+  const setDelay = (events, from, to) => events.map(event => event.ms === from ? { ...event, ms: to } : event);
+  // The first write (device event 2) changes, and an entry allows that difference.
+  const base = fiveWrites(10);
+  const head = setByte(base, '00', '10');
+  const [allowed] = diff(base, head, []).differences;
+  const allow = [{ ...entry(allowed.detail), kind: 'calls' }];
+  assert.equal(passes(diff(base, head, allow)), true);
+
+  const secondChange = {
+    'a later byte': setByte(head, '03', '13'),
+    'a later delay': setDelay(head, 10, 5),
+    'a delay before the first difference': [create, timer(100, 'session.ts'), ...head.slice(1)],
+  };
+  for (const [name, changed] of Object.entries(secondChange)) {
+    const report = diff(base, changed, allow);
+    assert.equal(report.differences.length, 1, name);
+    assert.equal(report.differences[0].kind, 'calls', name);
+    assert.equal(report.differences[0].allowedBy, undefined, name);
+    assert.deepEqual(report.stale, allow, name);
+    assert.equal(passes(report), false, name);
+  }
 });
