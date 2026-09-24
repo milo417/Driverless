@@ -36,6 +36,36 @@
       "test": "independent axes cancel never reports success",
       "kind": "timers",
       "reason": "One extra 80 ms close deadline (hid-close.ts, the test's timeoutMs) after the close, no device call. The test cancels inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-glorious.test.mjs",
+      "test": "failed or hanging transport and cancellation stop before publication and do not retry writes",
+      "kind": "timers",
+      "reason": "One extra 50 ms close deadline (hid-close.ts) after the close, no device call, in the 'hang' and 'cancel' rounds. There the session ends first (the io() timeout, or cancel() inside sendFeatureReport) and the write rejection reaches the test afterwards; it now also passes through writeSetting() and sending(), so the test's disconnect() arrives after the close started by end() has finished instead of joining it. That second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-ninjutso.test.mjs",
+      "test": "Ninjutso unplug interrupts the post-SET settling interval before any readback request",
+      "kind": "timers",
+      "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The unplug event ends the session inside sendFeatureReport and the test calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by end() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-ninjutso.test.mjs",
+      "test": "Ninjutso 3950 angle cancel rejects unverified state",
+      "kind": "timers",
+      "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The test cancels inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-ninjutso.test.mjs",
+      "test": "Ninjutso button cancel-first fails closed without retry or false publication",
+      "kind": "timers",
+      "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The test cancels inside the first sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-ninjutso.test.mjs",
+      "test": "Ninjutso macro cancel-first rejects stale or unverified storage without retry",
+      "kind": "timers",
+      "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The test cancels inside the first sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     }
   ]
 }
