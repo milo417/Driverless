@@ -39,9 +39,11 @@ export function matchMchoseAdapter(device:HidDevice):MchoseAdapterMatch|null {
   return {adapterId:'mchose-mhub-config',model:known?.model??'MCHOSE M HUB endpoint',vendorId:device.vendorId,productId:device.productId,connection:known?'wired':'unknown',hardwareVerified:false,writeMode:'read-only',discovery:'protocol-handshake',shortBytes,longBytes:64,evidence:[MCHOSE_MODEL_SOURCE,MCHOSE_PROTOCOL_SOURCE,MCHOSE_ADVANCED_SOURCE]};
 }
 
-const errorOf=(error:unknown):Error=>error instanceof Error?error:new Error(String(error));
+const messageOf=(error:unknown):string=>error instanceof Error?error.message:String(error);
 /** A refusal that keeps the session and asks for a fresh read. A DPI operation reports it as a conflict. */
 const isStale=(error:unknown):boolean=>error instanceof DeviceError&&error.code==='stale';
+/** The code of a DPI operation that did not confirm. A rejection's own code is not kept in the result. */
+const UNCONFIRMED_DPI_CODES={conflict:'stale',rejected:'unclassified',uncertain:'write-unconfirmed'} as const;
 interface DpiTransactionProgress { revalidate:()=>DpiEditSlotOffer; phase:'preflight'|'write'|'readback' }
 
 class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implements MouseSession {
@@ -94,7 +96,7 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
       if(previous&&key(raw)===key(previous))return raw;
       previous=raw;
     }
-    throw new Error('MCHOSE did not return stable settings. Wake the mouse and reconnect.');
+    throw this.fail('device-not-ready','MCHOSE did not return stable settings. Wake the mouse and reconnect.');
   }
   private async readIdentity():Promise<MchoseIdentityBody>{
     const raw=await this.command(MCHOSE_COMMAND.identity,11,bytes=>{const data=decodeIdentity(new DataView(bytes.buffer));// Identity only. The link mode and status moved out: the audit graded both as values
@@ -113,7 +115,7 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
   }
   private async refreshIdentity():Promise<void>{
     const next=await this.readIdentity();
-    if(this.identity&&(next.vid!==this.identity.vid||next.pid!==this.identity.pid||next.connectionMode!==this.identity.connectionMode))throw new Error('MCHOSE mouse or connection changed. Reconnect to select it.');
+    if(this.identity&&(next.vid!==this.identity.vid||next.pid!==this.identity.pid||next.connectionMode!==this.identity.connectionMode))throw this.fail('identity-changed','MCHOSE mouse or connection changed. Reconnect to select it.');
     this.identity=next;this.model=findMchoseModel(next.pid);
   }
   private issues:MchoseReadIssue[]=[];
@@ -230,17 +232,17 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
   }
   private set(target:WriteTarget,operation:'dpi'|'dpi-y'|'stage'|'rate'|'debounce'|'lod'|'motion'|'angle'|'sleep'|'ripple'|'rotation',value:number,consent?:{confirm:true},requestedStage?:number,progress?:DpiTransactionProgress):Promise<DeviceRuntimeState>{
     return this.writeSetting(target,consent,()=>{
-      if(!this.model)throw new Error('The MCHOSE model has no confirmed setting ranges.');
+      if(!this.model)throw this.fail('unsupported','The MCHOSE model has no confirmed setting ranges.',{keepSession:true,setting:target.setting});
       if(this.issues.length)throw this.fail('read-only',`This MCHOSE device is read-only: ${this.issues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
       const valid=operation==='dpi'?this.validDpi(value):operation==='dpi-y'?this.validY(value):operation==='rate'?this.rates().includes(value):operation==='lod'?this.model.lod.includes(value):operation==='rotation'?Number.isInteger(value)&&value>=-30&&value<=30:operation==='motion'||operation==='angle'||operation==='ripple'?[0,1].includes(value):Number.isInteger(value)&&value>=0&&value<=(operation==='debounce'?20:operation==='sleep'?255:6);
-      if(!valid||requestedStage!==undefined&&(!Number.isInteger(requestedStage)||requestedStage<1||requestedStage>6)||operation==='stage'&&value<1)throw new Error('Unsupported MCHOSE setting value.');
-      if(operation==='dpi-y'&&(!this.shown||!this.yStageEditable(this.shown,requestedStage!)))throw new Error('The MCHOSE stored Y stage is unavailable.');
-      if(operation==='rotation'&&(!this.shown||decodeMchoseAngle(this.shown.rotationValue)===undefined))throw new Error('The current MCHOSE angle cannot be decoded.');
+      if(!valid||requestedStage!==undefined&&(!Number.isInteger(requestedStage)||requestedStage<1||requestedStage>6)||operation==='stage'&&value<1)throw this.fail('invalid-value','Unsupported MCHOSE setting value.',{keepSession:true,setting:target.setting});
+      if(operation==='dpi-y'&&(!this.shown||!this.yStageEditable(this.shown,requestedStage!)))throw this.fail('unavailable','The MCHOSE stored Y stage is unavailable.',{keepSession:true,setting:'settingGroup'});
+      if(operation==='rotation'&&(!this.shown||decodeMchoseAngle(this.shown.rotationValue)===undefined))throw this.fail('unavailable','The current MCHOSE angle cannot be decoded.',{keepSession:true,setting:'angleTuning'});
       const displayed=this.shown?mchoseSettingsKey(this.shown):undefined;
       return async()=>{
         // Recheck the offer after queue acquisition, before the existing fresh
         // identity/settings preflight. No second lock and no duplicate SET path.
-        if(progress){try{progress.revalidate();}catch(error){throw this.stale(errorOf(error).message);}}
+        if(progress){try{progress.revalidate();}catch(error){throw this.stale(messageOf(error));}}
         const current=await this.preflight(displayed);let expected=current,command:number=MCHOSE_COMMAND.writeSettings,args:Uint8Array<ArrayBuffer>;
         if(operation==='dpi-y'){
           if(!this.yStageEditable(current,requestedStage!))throw this.stale('The MCHOSE stored Y stage is unavailable.');
@@ -277,7 +279,7 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
         if(progress)progress.phase='write';
         await this.write(command,args,operation==='sleep');
         if(progress)progress.phase='readback';
-        const after=await this.verifying(()=>this.readSnapshot());if(mchoseSettingsKey(after)!==mchoseSettingsKey(expected))throw new Error('MCHOSE settings readback mismatch. Reconnect to read the actual configuration.');return this.publish(after);
+        const after=await this.verifying(()=>this.readSnapshot());if(mchoseSettingsKey(after)!==mchoseSettingsKey(expected))throw this.fail('readback-mismatch','MCHOSE settings readback mismatch. Reconnect to read the actual configuration.');return this.publish(after);
       };
     });
   }
@@ -289,7 +291,7 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
       const state=await this.set({setting:'dpi'},'dpi',dpiRequestValue(request),{confirm:true},slot.stage,progress);
       return {kind:'confirmed',state,mutation:progress.phase==='preflight'?'noop':'issued'};
     }catch(error){
-      const reason=errorOf(error).message;
+      const reason=messageOf(error);
       return progress.phase==='preflight'?{kind:isStale(error)?'conflict':'rejected',reason}
         :{kind:'uncertain',reason,phase:progress.phase};
     }
@@ -297,34 +299,34 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'dpi'},'dpi',value,consent);}
   async setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const offer=dpiSlotOffer(this.dpiOperations.describe(),stage);
-    if(!offer||consent?.confirm!==true)throw new Error('The MCHOSE stage edit is unavailable or unconfirmed.');
+    if(!offer||consent?.confirm!==true)throw this.fail('unavailable','The MCHOSE stage edit is unavailable or unconfirmed.',{keepSession:true,setting:'dpiStage'});
     const result=await this.dpiOperations.execute(makeDpiSlotRequest(offer,value));
-    if(result.kind!=='confirmed')throw new Error(result.reason);return result.state;
+    if(result.kind!=='confirmed')throw this.fail(UNCONFIRMED_DPI_CODES[result.kind],result.reason);return result.state;
   }
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'activeDpiStage',item:stage},'stage',stage,consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'pollingRate'},'rate',value,consent);}
   setDebounce(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'debounce'},'debounce',value,consent);}
   setSleepTimeout(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'sleepTimeout'},'sleep',value,consent);}
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'liftOffDistance'},'lod',value,consent);}
-  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set({setting:'motionSync'},'motion',Number(value),consent):Promise.reject(new Error('Expected a MCHOSE boolean setting.'));}
-  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set({setting:'angleSnapping'},'angle',Number(value),consent):Promise.reject(new Error('Expected a MCHOSE boolean setting.'));}
+  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set({setting:'motionSync'},'motion',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a MCHOSE boolean setting.',{keepSession:true,setting:'motionSync'}));}
+  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set({setting:'angleSnapping'},'angle',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a MCHOSE boolean setting.',{keepSession:true,setting:'angleSnapping'}));}
   setAngleTuning(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'angleTuning'},'rotation',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const yStage=/^mchose-dpi-([1-6])-y$/.exec(id);
     if(yStage){
-      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'y'))return Promise.reject(new Error('Invalid MCHOSE Y setting.'));
+      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'y'))return Promise.reject(this.fail('invalid-value','Invalid MCHOSE Y setting.',{keepSession:true,setting:'settingGroup'}));
       return this.set({setting:'settingGroup',item:id},'dpi-y',values.y,consent,Number(yStage[1]));
     }
-    if(id!=='mchose-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid MCHOSE ripple setting.'));
+    if(id!=='mchose-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(this.fail('invalid-value','Invalid MCHOSE ripple setting.',{keepSession:true,setting:'settingGroup'}));
     return this.set({setting:'settingGroup',item:id},'ripple',values.enabled,consent);
   }
   private setButton(target:WriteTarget,button:number,type:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     return this.writeSetting(target,consent,()=>{
-      if(!this.model)throw new Error('The MCHOSE model has no confirmed button mapping.');
+      if(!this.model)throw this.fail('unsupported','The MCHOSE model has no confirmed button mapping.',{keepSession:true,setting:target.setting});
       if(this.issues.length)throw this.fail('read-only',`This MCHOSE device is read-only: ${this.issues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
-      if(!Number.isInteger(button)||button<1||button>6)throw new Error('Invalid MCHOSE button.');
-      if(!this.shown||!mchoseButtonsHaveKnownLayout(this.shown))throw new Error('Refresh the MCHOSE button map before editing.');
-      if(!mchoseButtonEditKeepsLeftClick(this.shown,button,type,value))throw new Error('Keep at least one MCHOSE left-click binding.');
+      if(!Number.isInteger(button)||button<1||button>6)throw this.fail('invalid-value','Invalid MCHOSE button.',{keepSession:true,setting:target.setting});
+      if(!this.shown||!mchoseButtonsHaveKnownLayout(this.shown))throw this.fail('stale','Refresh the MCHOSE button map before editing.',{keepSession:true,setting:target.setting});
+      if(!mchoseButtonEditKeepsLeftClick(this.shown,button,type,value))throw this.fail('rule-violation','Keep at least one MCHOSE left-click binding.',{keepSession:true,setting:target.setting,params:{rule:'keep-left-click'}});
       const displayed=mchoseSettingsKey(this.shown);
       return async()=>{
         const current=await this.preflight(displayed);
@@ -333,24 +335,24 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
         if(mchoseSettingsKey(expected)===mchoseSettingsKey(current))return this.publish(current);
         await this.write(MCHOSE_COMMAND.button,encodeMchoseButton(button,type,value));
         const after=await this.verifying(()=>this.readSnapshot());
-        if(mchoseSettingsKey(after)!==mchoseSettingsKey(expected))throw new Error('MCHOSE button readback mismatch. Reconnect to read the actual configuration.');
+        if(mchoseSettingsKey(after)!==mchoseSettingsKey(expected))throw this.fail('readback-mismatch','MCHOSE button readback mismatch. Reconnect to read the actual configuration.');
         return this.publish(after);
       };
     });
   }
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const action=MCHOSE_BUTTON_ACTIONS.find(row=>row.id===actionId);
-    if(!action)return Promise.reject(new Error('Unsupported MCHOSE button action.'));
+    if(!action)return Promise.reject(this.fail('invalid-value','Unsupported MCHOSE button action.',{keepSession:true,setting:'buttonAction'}));
     return this.setButton({setting:'buttonAction',item:button},button,action.type,action.value,consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!validMchoseKeyboardBinding(binding))return Promise.reject(new Error('Unsupported MCHOSE keyboard binding.'));
+    if(!validMchoseKeyboardBinding(binding))return Promise.reject(this.fail('invalid-value','Unsupported MCHOSE keyboard binding.',{keepSession:true,setting:'keyboardBinding'}));
     return this.setButton({setting:'keyboardBinding',item:button},button,2,binding.modifiers*65536+binding.usage*256,consent);
   }
 }
 export function createMchoseSession(device:HidDevice,options:MchoseSessionOptions={}):MouseSession {
   const match=matchMchoseAdapter(device),feature=requireTransport(device,['feature','input']);
-  if(!match||!feature)throw new Error('No MCHOSE M HUB feature configuration interface matches this device.');
+  if(!match||!feature)throw new DeviceError('unsupported','No MCHOSE M HUB feature configuration interface matches this device.');
   // A copy: the session reads confirmRead as it was when the session was created.
   return new Session(feature,match,{...options});
 }
