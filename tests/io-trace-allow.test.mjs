@@ -5,7 +5,8 @@
 // stream, so a calls entry does not allow a second change on that device.
 //
 // The case every entry in scripts/io-trace-allow.json covers today: a test
-// calls disconnect() after the session already ended mid-write, and the head
+// calls disconnect() after the session already ended (mid-write, or in
+// connect() for AULA), and the head
 // schedules one extra close deadline after the close. An entry for that gap
 // must not also excuse another timer change in the same test.
 import assert from 'node:assert/strict';
