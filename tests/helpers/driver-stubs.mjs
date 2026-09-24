@@ -11,6 +11,13 @@
 //
 // STUBS[driverId](load) returns {device, options}. `load` is the test's
 // vite.ssrLoadModule, for the one fixture that needs a candidate table.
+//
+// Adding a driver:
+// 1. Add STUBS[driver.id], keyed by the id in MOUSE_DRIVERS (registry.ts).
+// 2. The device must resolve to that driver: its ids and descriptor are what the registry matches.
+// 3. Make its connected state offer every setter the family supports, or list the setter in
+//    UNOFFERED (tests/hid-core-gate-registry.test.mjs) with the reason it cannot be offered.
+// 4. Add the family's write-frame rule to tests/helpers/write-frames.mjs.
 
 import { readFile } from 'node:fs/promises';
 import { AulaMemoryDevice } from './aula-memory-device.mjs';
@@ -186,26 +193,38 @@ async function kooneCaptures() {
   return { ...defaults, ...extended.baseline, ...live.baseline, buttons: buttons.baseline.buttons };
 }
 
-/** tests/hid-runtime.test.mjs, class MouseMock: G203 with feature 0x2201 at index 10 and 0x8060 at index 13. */
+const be16 = value => [value >> 8, value & 255];
+
+/**
+ * tests/hid-runtime.test.mjs, class ExtendedMouseMock: extended DPI (0x2202)
+ * at index 21 with independent Y and lift-off levels 1-3, report rate (0x8060)
+ * at index 13. X 800 (100-44000 by 50), Y 1200 (300-3000 by 150), LOD 2.
+ */
 class HidppStub extends StubDevice {
-  vendorId = 0x046d; productId = 0xc092; productName = 'Stub G203';
+  vendorId = 0x046d; productId = 0xc09b; productName = 'Stub extended DPI mouse';
   collections = [collection({ usagePage: 0xff00, usage: 2, input: [report(0x11, 19)], output: [report(0x11, 19)] })];
   async sendReport(id, data) {
     const p = Array.from(data), feature = p[1], command = p[2] & 0xf0;
     const reply = parameters => this.emit(0x11, Uint8Array.from([...p.slice(0, 3), ...parameters, ...Array(16 - parameters.length).fill(0)]));
     if (feature === 0 && command === 0x10) return reply([4, 2, p[5]]);
     if (feature === 0 && command === 0) {
-      if (p[3] === 0x22 && p[4] === 1) return reply([10, 0, 1]);
+      if (p[3] === 0x22 && p[4] === 2) return reply([21, 0, 0]);
       if (p[3] === 0x80 && p[4] === 0x60) return reply([13, 0, 0]);
       return reply([0, 0, 0]);
     }
-    if (feature === 10 && command === 0) return reply([1]);
-    if (feature === 10 && command === 0x10) return reply([0, 0, 50, 0xe0, 50, 0x1f, 0x40]);
-    if (feature === 10 && command === 0x20) return reply([0, 3, 0x20, 3, 0x20]);
-    if (feature === 10 && command === 0x30) return reply([0, p[4], p[5]]);
+    if (feature === 21) return reply(HidppStub.extendedDpi(command, p));
     if (feature === 13 && command === 0) return reply([0x8b]);
     if (feature === 13 && command === 0x10) return reply([1]);
     if (feature === 13 && command === 0x20) return reply([p[3]]);
+  }
+  static extendedDpi(command, p) {
+    const ranges = [[100, 0xe032, 44000, 0], [300, 0xe096, 3000, 0]];
+    if (command === 0) return [1];
+    if (command === 0x10) return [0, 3, 3];
+    if (command === 0x20) return [0, p[4], p[5], ...ranges[p[4]].flatMap(be16).slice(p[5] * 13, p[5] * 13 + 13)];
+    if (command === 0x40) return [0, 1, 2, 3];
+    if (command === 0x50) return [0, ...be16(800), ...be16(400), ...be16(1200), ...be16(600), 2];
+    return [0];
   }
 }
 
@@ -285,7 +304,11 @@ class PulsarCStub extends StubDevice {
   }
 }
 
-/** tests/hid-mchose.test.mjs, class Device: receiver 3837:100b with mouse 4021 online. Frames are inverted on the wire. */
+/**
+ * tests/hid-mchose.test.mjs, class Device: receiver 3837:100b with mouse 4021
+ * online, the button records of buttonDevice() and the 1 degree angle of
+ * hid-mchose-advanced.test.mjs. Frames are inverted on the wire.
+ */
 class MchoseStub extends StubDevice {
   vendorId = 0x3837; productId = 0x100b; productName = 'Stub MCHOSE receiver';
   collections = [collection({ usagePage: 0xff01, usage: 1, feature: [report(0x11, 64), report(0x12, 64)] })];
@@ -293,9 +316,11 @@ class MchoseStub extends StubDevice {
   raw = MchoseStub.settings();
   static settings() {
     const bytes = Uint8Array.from({ length: 63 }, (_, index) => (index * 13 + 31) & 255), view = new DataView(bytes.buffer);
-    bytes[0] = 2; bytes[1] = 0x31; bytes[2] = 0x22; bytes[16] = 4; bytes[17] = 0xd4; bytes[18] = 9; bytes[19] = 17;
+    bytes[0] = 2; bytes[1] = 0x31; bytes[2] = 0x22; bytes[16] = 4; bytes[17] = 0xd4; bytes[18] = 9; bytes[19] = 17; bytes[49] = 1;
     [400, 800, 1600, 3200, 6400, 42000].forEach((value, index) => view.setUint16(4 + index * 2, value, true));
     [450, 850, 1650, 3250, 6450, 41950].forEach((value, index) => view.setUint16(51 + index * 2, value, true));
+    // Default left/middle/right/DPI, keyboard F9/F10 on forward/back.
+    bytes.set([0, 0, 0, 0, 0x10, 0, 0, 0, 0x20, 0, 0, 0, 0x32, 0, 0x42, 0, 0x42, 0, 0x43, 0, 0x50, 0, 0, 0], 20);
     return bytes;
   }
   async sendFeatureReport(id, frame) { this.command = frame[0] ^ 255; }
@@ -425,7 +450,7 @@ class NinjutsoStub extends StubDevice {
   }
 }
 
-/** tests/hid-eeprom16.test.mjs, class Mouse: VGN F2 Master 3554:fb57 with three stages and putMacro() in slot 1. */
+/** tests/hid-eeprom16.test.mjs, class Mouse: VGN F2 Master 3554:fb57 with three stages and putMacro() in slots 1 and 2. */
 class Eeprom16Stub extends StubDevice {
   vendorId = 0x3554; productId = 0xfb57; productName = 'Stub VGN F2 Master';
   collections = [collection({ usagePage: 0xff02, usage: 2, input: [report(8, 16)], output: [report(8, 16)] })];
@@ -441,10 +466,14 @@ class Eeprom16Stub extends StubDevice {
       this.memory.set([type, value, 0, (85 - type - value) & 255], 96 + i * 4);
     }
     this.memory.set([7, 7, 0, 0x47, 15, 15, 0, 0x37, 31, 31, 0, 0x17, 3, 3, 0, 0x4f, 1, 1, 0, 0x53, 2, 2, 0, 0x51, 4, 4, 0, 0x4d, 5, 5, 0, 0x4b], 12);
-    // putMacro(): key 4 down, 100 ms, key 4 up, 1 ms in macro slot 1.
-    this.memory.fill(255, 768, 799);
-    this.memory.set([2, 77, 49], 768);
-    this.memory.set([2, 129, 4, 0, 0, 100, 65, 4, 0, 0, 1, 36], 799);
+    // putMacro(): key 4 down, 100 ms, key 4 up, 1 ms. VGN binds button n to slot n only.
+    for (const slot of [1, 2]) this.putMacro(slot);
+  }
+  putMacro(slot) {
+    const at = 768 + (slot - 1) * 384;
+    this.memory.fill(255, at, at + 31);
+    this.memory.set([2, 77, 49], at);
+    this.memory.set([2, 129, 4, 0, 0, 100, 65, 4, 0, 0, 1, 36], at + 31);
   }
   /** Writes (opcode 7) get no reply, as in the test fixture. */
   async sendReport(id, data) {
@@ -613,7 +642,9 @@ export const STUBS = {
   compx: async load => {
     const { COMPX_CONFIG_CANDIDATES } = await load('/lib/protocols/compx-candidates.ts');
     const Device = classicDeviceFixture(COMPX_CONFIG_CANDIDATES);
-    return { device: new Device() };
+    const device = new Device();
+    device.settings.dpiXy = 1; // independent X/Y, so the DPI table is offered
+    return { device };
   },
   finalmouse: () => ({ device: new FinalmouseSnapshotDevice() }),
   razer: () => ({ device: new RazerStub() }),
