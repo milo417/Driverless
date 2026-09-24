@@ -500,10 +500,12 @@ class KeychronStub extends StubDevice {
     if (id === 0xb3 && b[0] === 6) return this.emit(0xb4, this.status.slice());
     if (id === 0xb3) return this.emit(0xb4, Uint8Array.of(0xe4, 0, 0x42, ...Array(60).fill(0)));
     if (b[0] === 3) return this.emit(0xb6, Uint8Array.of(3, 1, 0x34, 0x34, 0x60, 0xd0, 1, ...Array(13).fill(0)));
-    const reply = new Uint8Array(20);
-    reply[0] = b[0] === 0x0a ? (b[1] === 2 ? 0x0a : 0xe4) : b[0];
-    reply[2] = b[0] === 0x0a ? (b[1] === 2 ? this.status[18] : 0x0a) : 0x77;
-    this.emit(0xb6, reply);
+    if (b[0] === 0x0a && b[1] === 2) return this.emit(0xb6, Uint8Array.of(0x0a, 0, this.status[18], ...Array(17).fill(0)));
+    // Every SET is acknowledged: its command (0xe4 for the sleep SET) and filler.
+    const ack = new Uint8Array(20).fill(0x77);
+    ack[0] = b[0] === 0x0a ? 0xe4 : b[0];
+    if (b[0] === 0x0a) ack[2] = 0x0a;
+    this.emit(0xb6, ack);
   }
 }
 
