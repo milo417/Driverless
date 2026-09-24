@@ -1,5 +1,6 @@
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -53,7 +54,7 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
       if (status===2) {if(attempt<4)await this.sleep(100);continue;}
       decodeRapooAck(reply);return reply;
     }
-    throw new Error('Rapoo remained busy after five feature replies.');
+    throw this.fail('device-not-ready','Rapoo remained busy after five feature replies.');
   }
   private async readBytes(address:number,length:number):Promise<Uint8Array> {
     return decodeRapooRead(await this.command(encodeRapooRead(address,length)),length);
@@ -65,14 +66,14 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
     settings.set(await this.readBytes(base+664,1),24);
     const y=await this.readBytes(base+712,14);
     const lastProfile=await this.readBytes(RAPOO_PROFILE_ADDRESS,4);
-    if (!profileBytes.every((value,index)=>value===lastProfile[index])) throw new Error('Rapoo profile changed during the read.');
+    if (!profileBytes.every((value,index)=>value===lastProfile[index])) throw this.fail('changed-during-read','Rapoo profile changed during the read.');
     const snapshot={profile,profileBytes,settings,y};
     // Reads the whole snapshot without throwing on a value; framing and the profile echo still do.
     readRapooSettings(snapshot,this.candidate);return snapshot;
   }
   private async snapshot():Promise<RapooSnapshot> {
     this.connected();const first=await this.readOnce(),second=await this.readOnce();
-    if (!sameRapooSnapshot(first,second)) throw new Error('Rapoo configuration changed during the read.');
+    if (!sameRapooSnapshot(first,second)) throw this.fail('changed-during-read','Rapoo configuration changed during the read.');
     return second;
   }
   private publish(snapshot:RapooSnapshot):DeviceRuntimeState {
@@ -110,7 +111,7 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private change(target:WriteTarget,change:RapooChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if (!this.shown) throw this.failure??new Error('Read Rapoo settings before editing.');
+      if (!this.shown) throw this.failure??this.fail('stale','Read Rapoo settings before editing.',{keepSession:true});
       // Every setter funnels through here, so one gate covers all of them.
       const displayedIssues=readRapooSettings(this.shown,this.candidate).issues;
       if (displayedIssues.length) throw this.fail('read-only',`Rapoo is read-only because a value could not be decoded: ${displayedIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
@@ -121,7 +122,7 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
         const before=await this.snapshot();
         // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
         const issues=readRapooSettings(before,this.candidate).issues;
-        if (issues.length) throw new Error(`Rapoo is read-only because a value could not be decoded: ${issues.map(issue=>issue.reason).join('; ')}`);
+        if (issues.length) throw this.fail('read-only',`Rapoo is read-only because a value could not be decoded: ${issues.map(issue=>issue.reason).join('; ')}`);
         if (!sameRapooSnapshot(shown,before)) throw this.fail('stale','Rapoo settings changed since they were displayed. Refresh before editing.',{keepSession:true});
         const patches=planRapooChange(before,this.candidate,requested);
         let expected=before;
@@ -131,7 +132,7 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
           await this.sending(()=>this.command(encodeRapooWrite(patch.address,patch.data)));
           expected=applyRapooPatch(expected,patch);
           const after=await this.verifying(()=>this.snapshot());
-          if (!sameRapooSnapshot(expected,after)) throw new Error('Rapoo readback mismatch. A partial change may have applied; reconnect to inspect settings.');
+          if (!sameRapooSnapshot(expected,after)) throw this.fail('readback-mismatch','Rapoo readback mismatch. A partial change may have applied; reconnect to inspect settings.');
           expected=after;
         }
         return this.publish(expected);
@@ -148,6 +149,6 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
 export function createRapooSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   // Rapoo writes with output reports and reads feature replies; it never sends a feature report.
   const candidate=device&&getRapooCandidate(device.vendorId,device.productId),endpoint=requireTransport(device,['output']);
-  if (!candidate||!getRapooTransport(device)||!endpoint||typeof endpoint.receiveFeatureReport!=='function') throw new Error('No supported Rapoo VT wired configuration interface matches this device.');
+  if (!candidate||!getRapooTransport(device)||!endpoint||typeof endpoint.receiveFeatureReport!=='function') throw new DeviceError('unsupported','No supported Rapoo VT wired configuration interface matches this device.');
   return new Session(endpoint,candidate,{...options});
 }
