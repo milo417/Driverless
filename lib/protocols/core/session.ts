@@ -94,13 +94,18 @@ export interface SessionConfig {
    * before the core. sending() still refuses a read-only state.
    */
   readOnlyBeforeQueue?: false;
-  /** Skip the identity check after each io() (Ninjutso and Pulsar V, if their trace needs it). */
+  /**
+   * Pwnage: skip the check after each io(). It checked before each device
+   * call only, and its write catches keep the session on an error from a live
+   * session, so a check after the call would keep an identity change instead
+   * of ending the session.
+   */
   checkAfterIo?: false;
   /** HID++: a queue error never ends the session; the family's own try/catch calls end(). */
   queueErrors?: 'keep';
   /** HID++: an identity change ends the session wherever it is found, not only inside the queue. */
   endOnIdentityChange?: true;
-  /** HID++ dispatches {reason, error}; everyone else dispatches the error itself. */
+  /** HID++ and Endgame profile dispatch {reason, error}; everyone else dispatches the error itself. */
   disconnectDetail?(error: DeviceError): unknown;
 }
 
@@ -121,19 +126,13 @@ export interface IoOptions {
   timeoutText?: string;
   /**
    * Evaluated at the deadline: true rejects with a kept 'timeout' error instead
-   * of ending the session (AULA, Darmoshark).
+   * of ending the session. No family passes it today: their optional reads
+   * are request() exchanges and decide in onTimeout().
    */
   optional?: () => boolean;
   /** The message of that kept error. */
   optionalText?: string;
 }
-
-/**
- * What the core reads from the session options. hidApi only needs the
- * disconnect events. MouseSessionOptions.hidApi stays HidApi until no family
- * keeps its own HidApi field (see lib/protocols/README.md).
- */
-export type SessionOptions = Omit<MouseSessionOptions, 'hidApi'> & { hidApi?: HidHost };
 
 type Verdict<R> = { value: R } | { error: DeviceError };
 
@@ -158,7 +157,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   protected shown?: Shown;
   protected refreshRequired = false;
 
-  private readonly options: SessionOptions;
+  private readonly options: MouseSessionOptions;
   private readonly config: SessionConfig;
   private readonly text: SessionText;
   private readonly host?: HidHost;
@@ -172,7 +171,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   private pending?: PendingRequest;
   private writing?: Writing;
 
-  constructor(device: HidTransport, options: SessionOptions, config: SessionConfig) {
+  constructor(device: HidTransport, options: MouseSessionOptions, config: SessionConfig) {
     super();
     this.device = device;
     this.options = options;

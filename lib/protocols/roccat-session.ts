@@ -1,5 +1,6 @@
 import type {HidCollection, HidDevice, HidReport} from '../hid';
 import type {DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch} from './runtime';
+import { DeviceError } from './core/device-error';
 import {HidSession} from './core/session';
 import type {HidTransport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
@@ -89,10 +90,10 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
     for (let attempt = 0; attempt < 10; attempt++) {
       const status = roccatStatus(await this.feature(4));
       if (status === 1) return;
-      if (status === 2) throw new Error('ROCCAT rejected the configuration request.');
+      if (status === 2) throw this.fail('device-rejected', 'ROCCAT rejected the configuration request.');
       await this.sleep(status === 3 ? this.busyDelay : this.interval);
     }
-    throw new Error('ROCCAT remained busy after ten status reads.');
+    throw this.fail('device-not-ready', 'ROCCAT remained busy after ten status reads.');
   }
   private async once(): Promise<Uint8Array<ArrayBuffer>> {
     const profile = roccatProfile(await this.feature(5));
@@ -101,12 +102,12 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
     await this.ready();
     const settings = await this.feature(6);
     decodeRoccatSettings(settings, profile);
-    if (roccatProfile(await this.feature(5)) !== profile) throw new Error('ROCCAT active profile changed during the read.');
+    if (roccatProfile(await this.feature(5)) !== profile) throw this.fail('changed-during-read', 'ROCCAT active profile changed during the read.');
     return settings;
   }
   private async snapshot(): Promise<Uint8Array<ArrayBuffer>> {
     const first = await this.once(), second = await this.once();
-    if (!same(first, second)) throw new Error('ROCCAT settings changed during the read.');
+    if (!same(first, second)) throw this.fail('changed-during-read', 'ROCCAT settings changed during the read.');
     return second;
   }
   private toState(bytes: Uint8Array): DeviceRuntimeState {
@@ -138,7 +139,7 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
     // Checked before consent, as before the shared core.
     try {this.connected();} catch (error) {return Promise.reject(error);}
     return this.writeSetting(target, consent, () => {
-      if (!this.shown || this.refreshRequired) throw new Error('Refresh ROCCAT settings before editing.');
+      if (!this.shown || this.refreshRequired) throw this.fail('stale', 'Refresh ROCCAT settings before editing.', {keepSession: true});
       const before = this.shown.slice(), expected = patchRoccatSettings(before, change);
       return async () => {
         if (this.refreshRequired || !this.shown || !same(this.shown, before)) throw this.fail('stale', 'ROCCAT displayed settings changed; refresh before editing.', {keepSession: true, refresh: true});
@@ -151,13 +152,13 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
           await this.ready();
         });
         const after = await this.verifying(() => this.snapshot());
-        if (!same(after, expected)) throw new Error('ROCCAT did not confirm the exact settings change. Reconnect and inspect the current profile.');
+        if (!same(after, expected)) throw this.fail('readback-mismatch', 'ROCCAT did not confirm the exact settings change. Reconnect and inspect the current profile.');
         return this.publish(after);
       };
     });
   }
   setDpi(value: number, consent?: {confirm: true}): Promise<DeviceRuntimeState> {
-    if (!this.shown) return Promise.reject(new Error('Connect the ROCCAT mouse first.'));
+    if (!this.shown) return Promise.reject(this.fail('not-connected', 'Connect the ROCCAT mouse first.', {keepSession: true, setting: 'dpi'}));
     return this.mutate({setting: 'dpi'}, {field: 'dpi', stage: this.shown[17] + 1, value}, consent);
   }
   setDpiStage(stage: number, value: number, consent?: {confirm: true}): Promise<DeviceRuntimeState> {
@@ -172,6 +173,6 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
 }
 
 export function createRoccatSession(device: HidDevice, options: RoccatSessionOptions = {}): MouseSession {
-  if (!matchRoccatAdapter(device)) throw new Error('Unsupported ROCCAT configuration interface.');
+  if (!matchRoccatAdapter(device)) throw new DeviceError('unsupported', 'Unsupported ROCCAT configuration interface.');
   return new RoccatSession(device as HidTransport, options);
 }

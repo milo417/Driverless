@@ -1,5 +1,6 @@
 import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
 import {requireTransport,type HidTransport} from './core/transport';
 import {groupSelectedFeatureInterfaces} from './hid-feature-group';
@@ -72,12 +73,12 @@ class Session extends HidSession implements MouseSession {
     const reading=readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT));
     // Without a profile number there is no stored profile to ask for, so none is requested.
     const record=reading.profile===null?undefined:decodeHtmProfile(await this.query(encodeHtmProfileRead(reading.profile),HTM_DATA_REPORT));
-    if(readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT)).profile!==reading.profile)throw new Error('HTM active profile changed during the read. Reconnect to refresh.');
+    if(readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT)).profile!==reading.profile)throw this.fail('changed-during-read','HTM active profile changed during the read. Reconnect to refresh.');
     return {activeProfile:reading.profile,...(record?{record}:{}),...(reading.issue?{issue:reading.issue}:{})};
   }
   private async readState():Promise<DeviceRuntimeState> {
     const first=await this.sample(),last=await this.sample();
-    if(first.activeProfile!==last.activeProfile||(first.record?!last.record||!sameHtmProfile(first.record,last.record):!!last.record))throw new Error('HTM configuration changed during the read. Reconnect to refresh.');
+    if(first.activeProfile!==last.activeProfile||(first.record?!last.record||!sameHtmProfile(first.record,last.record):!!last.record))throw this.fail('changed-during-read','HTM configuration changed during the read. Reconnect to refresh.');
     this.check();const {activeProfile,record}=last;
     const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.match.model,connection:'wired',protocolVersion:'HTM MsFw4 / readback only',
       settingsTarget:activeProfile===null?'htm:active-profile:unreadable':`htm:active-profile:${activeProfile}`,
@@ -97,11 +98,11 @@ class Session extends HidSession implements MouseSession {
     return this.readState();
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(()=>this.readState());}
-  setDpi():Promise<never>{return Promise.reject(new Error('HTM DPI writes are not implemented; this adapter is read-only.'));}
-  setPollingRate():Promise<never>{return Promise.reject(new Error('HTM polling writes are not implemented; this adapter is read-only.'));}
+  setDpi():Promise<never>{return Promise.reject(this.fail('unsupported','HTM DPI writes are not implemented; this adapter is read-only.',{keepSession:true,setting:'dpi'}));}
+  setPollingRate():Promise<never>{return Promise.reject(this.fail('unsupported','HTM polling writes are not implemented; this adapter is read-only.',{keepSession:true,setting:'pollingRate'}));}
 }
 export function createHtmSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const match=matchHtmAdapter(device),feature=requireTransport(device,['feature']);
-  if(!match||!feature)throw new Error('No reviewed HTM readback interface matches this device.');
+  if(!match||!feature)throw new DeviceError('unsupported','No reviewed HTM readback interface matches this device.');
   return new Session(feature,match,{...options});
 }

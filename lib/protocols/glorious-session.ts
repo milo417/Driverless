@@ -1,6 +1,7 @@
 import type { HidDevice } from '../hid';
 import { groupSelectedFeatureInterfaces } from './hid-feature-group';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -44,7 +45,7 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
   }
   private async stableProfile(profile:number):Promise<GloriousEternalSnapshot> {
     const first=await this.readProfile(profile),second=await this.readProfile(profile);
-    if (!sameGloriousEternalSnapshot(first,second)) throw new Error('Glorious stored profile changed during the read.');
+    if (!sameGloriousEternalSnapshot(first,second)) throw this.fail('changed-during-read','Glorious stored profile changed during the read.');
     return second;
   }
   private readIssues:GloriousReadIssue[]=[];
@@ -74,17 +75,17 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
     return this.publish(await this.stableProfile(this.profile));
   });}
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>this.publish(await this.stableProfile(this.profile)));}
-  setDpi():Promise<never> {return Promise.reject(new Error('The active Glorious hardware profile is not queried. Select a stored DPI stage to edit.'));}
+  setDpi():Promise<never> {return Promise.reject(this.fail('unavailable','The active Glorious hardware profile is not queried. Select a stored DPI stage to edit.',{keepSession:true,setting:'dpi'}));}
   private change(target:WriteTarget,change:GloriousEternalResearchChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if(!this.shown)throw this.failure??new Error('Read a Glorious stored profile before editing.');
+      if(!this.shown)throw this.failure??this.fail('stale','Read a Glorious stored profile before editing.',{keepSession:true});
       if(this.readIssues.length)throw this.fail('read-only',`This Glorious stored profile is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
       const shown=structuredClone(this.shown);
       encodeGloriousEternalWrite(shown,change);
       return async()=>{
-        if(!this.shown||!sameGloriousEternalSnapshot(shown,this.shown))throw new Error('Glorious stored profile changed since this edit was requested.');
+        if(!this.shown||!sameGloriousEternalSnapshot(shown,this.shown))throw this.fail('stale','Glorious stored profile changed since this edit was requested.');
         const before=await this.stableProfile(shown.profile);
-        if(!sameGloriousEternalSnapshot(shown,before))throw new Error('Glorious stored profile changed since it was displayed.');
+        if(!sameGloriousEternalSnapshot(shown,before))throw this.fail('stale','Glorious stored profile changed since it was displayed.');
         const {frame,expected}=encodeGloriousEternalWrite(before,change);
         if(sameGloriousEternalSnapshot(before,expected))return this.publish(before);
         await this.sending(async()=>{
@@ -92,7 +93,7 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
           await this.sleep(100);
         });
         const after=await this.verifying(()=>this.stableProfile(shown.profile));
-        if(!sameGloriousEternalSnapshot(after,expected))throw new Error('Glorious profile readback mismatch. The write may have applied; reconnect and inspect the stored profile.');
+        if(!sameGloriousEternalSnapshot(after,expected))throw this.fail('readback-mismatch','Glorious profile readback mismatch. The write may have applied; reconnect and inspect the stored profile.');
         return this.publish(after);
       };
     });
@@ -100,9 +101,9 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
   setDpiStage(stage:number,dpi:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'dpiStage',item:stage},{kind:'dpi-stage',stage,dpi},consent);}
   setPollingRate(hz:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'pollingRate'},{kind:'polling',hz},consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required to select a stored Glorious profile.'));
-    if(!this.shown)return Promise.reject(this.failure??new Error('Connect the Glorious device first.'));
-    if(id!=='gloriousStoredProfile'||!values||Array.isArray(values)||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'profile'))return Promise.reject(new Error('Invalid Glorious stored profile selection.'));
+    if(consent?.confirm!==true)return Promise.reject(this.fail('consent-required','Explicit confirmation is required to select a stored Glorious profile.',{keepSession:true,setting:'settingGroup'}));
+    if(!this.shown)return Promise.reject(this.failure??this.fail('not-connected','Connect the Glorious device first.',{keepSession:true,setting:'settingGroup'}));
+    if(id!=='gloriousStoredProfile'||!values||Array.isArray(values)||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'profile'))return Promise.reject(this.fail('invalid-value','Invalid Glorious stored profile selection.',{keepSession:true,setting:'settingGroup'}));
     const profile=values.profile;try{encodeGloriousEternalQuery(profile);}catch(error){return Promise.reject(error);}
     return this.enqueue(async()=>this.publish(await this.stableProfile(profile)));
   }
@@ -110,6 +111,6 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
 
 export function createGloriousSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const feature=requireTransport(device,['feature']);
-  if(!matchGloriousAdapter(device)||!feature)throw new Error('No reviewed Glorious configuration adapter matches this HID device.');
+  if(!matchGloriousAdapter(device)||!feature)throw new DeviceError('unsupported','No reviewed Glorious configuration adapter matches this HID device.');
   return new Session(feature,{...options});
 }
