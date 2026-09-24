@@ -18,6 +18,7 @@ after(async () => { globalThis.setTimeout = realTimeout; await vite.close(); });
 const { createAulaSession } = await vite.ssrLoadModule('/lib/protocols/aula-session.ts');
 const { createIncottSession } = await vite.ssrLoadModule('/lib/protocols/incott-session.ts');
 const { createPwnageSession } = await vite.ssrLoadModule('/lib/protocols/pwnage-session.ts');
+const { createMchoseSession } = await vite.ssrLoadModule('/lib/protocols/mchose-session.ts');
 
 const issueTexts = state => (state.featureIssues ?? []).map(issue => `${issue.feature}: ${issue.message}`);
 
@@ -36,6 +37,46 @@ class IncottIdentityOnly extends EventTarget {
     if (request[0] === 0x8f) return new DataView(Uint8Array.of(0x8f, 1, 2, 2, 0xf0, 0xf0, 0, 0).buffer);
     throw new DOMException('Feature reads are not supported.', 'NotSupportedError');
   }
+}
+
+/** An MCHOSE receiver with an A7 V2 Ultra+ that answers the identity and settings GETs; every frame and reply byte is inverted. */
+class MchoseReceiver extends EventTarget {
+  vendorId = 0x3837; productId = 0x100b; productName = 'Synthetic MCHOSE'; opened = false;
+  collections = [{ usagePage: 0xff01, usage: 1, children: [], inputReports: [], outputReports: [], featureReports: [0x11, 0x12].map(reportId => ({ reportId, items: [{ reportSize: 8, reportCount: 64 }] })) }];
+  settings = mchoseSettings();
+  /** Changes a settings byte after every settings read, so no two reads agree. */
+  unstable = false;
+  async open() { this.opened = true; }
+  async close() { this.opened = false; }
+  async sendFeatureReport(id, frame) { this.command = frame[0] ^ 255; }
+  async receiveFeatureReport(id) {
+    const body = this.command === 0x06 ? mchoseIdentity() : this.settings.slice();
+    if (this.command === 0x67 && this.unstable) this.settings[44] ^= 1;
+    const reply = new Uint8Array(65).fill(0xad);
+    reply[0] = id;
+    reply[1] = this.command ^ 255;
+    body.forEach((value, index) => { reply[2 + index] = value ^ 255; });
+    return new DataView(reply.buffer);
+  }
+}
+function mchoseIdentity() {
+  const body = new DataView(new ArrayBuffer(11));
+  body.setUint16(0, 0x3837, true);
+  body.setUint16(2, 0x4021, true);
+  body.setUint32(4, 0xdeadc0de, true);
+  body.setUint8(8, (1 << 5) | (1 << 4));
+  body.setUint8(9, 83);
+  body.setUint8(10, 1);
+  return new Uint8Array(body.buffer);
+}
+function mchoseSettings() {
+  const bytes = Uint8Array.from({ length: 63 }, (_, index) => (index * 13 + 31) & 255);
+  const view = new DataView(bytes.buffer);
+  bytes.set([2, 0x31, 0x22], 0);
+  bytes.set([4, 0xd4, 9, 17], 16);
+  [400, 800, 1600, 3200, 6400, 42000].forEach((value, index) => view.setUint16(4 + index * 2, value, true));
+  [450, 850, 1650, 3250, 6450, 41950].forEach((value, index) => view.setUint16(51 + index * 2, value, true));
+  return bytes;
 }
 
 test('AULA: an unreadable page keeps its issue text', async () => {
@@ -78,6 +119,20 @@ test('Pwnage: a sleep step the mouse ignored keeps its error text', async () => 
     await assert.rejects(session.setSettingGroup('pwnage-power', { lightSeconds: 600, deepEnabled: 1, deepSeconds: 3600 }, { confirm: true }), {
       code: 'write-unconfirmed',
       message: 'Pwnage sleep step 1/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. Error: Independent sleep readback differs.',
+    });
+  } finally { await session.disconnect(); }
+});
+
+test('MCHOSE: a DPI stage edit rejected before its write keeps the code of the rejection', async () => {
+  const device = new MchoseReceiver();
+  const session = createMchoseSession(device, { confirmRead: true, pollDelayMs: 0, settleAfterWriteMs: 0, sleepSettleMs: 0, timeoutMs: 120 });
+  try {
+    await session.connect();
+    // The fresh read before the write never settles.
+    device.unstable = true;
+    await assert.rejects(session.setDpiStage(1, 1000, { confirm: true }), {
+      code: 'device-not-ready',
+      message: 'MCHOSE did not return stable settings. Wake the mouse and reconnect.',
     });
   } finally { await session.disconnect(); }
 });

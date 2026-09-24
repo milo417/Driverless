@@ -42,13 +42,13 @@ export function matchMchoseAdapter(device:HidDevice):MchoseAdapterMatch|null {
 const messageOf=(error:unknown):string=>error instanceof Error?error.message:String(error);
 /** A refusal that keeps the session and asks for a fresh read. A DPI operation reports it as a conflict. */
 const isStale=(error:unknown):boolean=>error instanceof DeviceError&&error.code==='stale';
-/** The code of a DPI operation that did not confirm. A rejection's own code is not kept in the result. */
-const UNCONFIRMED_DPI_CODES={conflict:'stale',rejected:'unclassified',uncertain:'write-unconfirmed'} as const;
 interface DpiTransactionProgress { revalidate:()=>DpiEditSlotOffer; phase:'preflight'|'write'|'readback' }
 
 class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implements MouseSession {
   private readonly pollDelay:number;private readonly settle:number;private readonly sleepSettle:number;
   private identity?:MchoseIdentityBody;private model?:MchoseModel;
+  /** The error behind each DPI edit rejected before a write. setDpiStage rethrows it, so its code reaches the caller. */
+  private readonly dpiRejections=new WeakMap<DpiOperationResult,unknown>();
   private readonly dpiSessionId=crypto.randomUUID();private dpiConfigRevision=0;
   readonly dpiOperations=createDpiOperationRegistry({
     snapshot:()=>{
@@ -292,8 +292,11 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
       return {kind:'confirmed',state,mutation:progress.phase==='preflight'?'noop':'issued'};
     }catch(error){
       const reason=messageOf(error);
-      return progress.phase==='preflight'?{kind:isStale(error)?'conflict':'rejected',reason}
-        :{kind:'uncertain',reason,phase:progress.phase};
+      if(progress.phase!=='preflight')return {kind:'uncertain',reason,phase:progress.phase};
+      if(isStale(error))return {kind:'conflict',reason};
+      const rejected:DpiOperationResult={kind:'rejected',reason};
+      this.dpiRejections.set(rejected,error);
+      return rejected;
     }
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'dpi'},'dpi',value,consent);}
@@ -301,7 +304,10 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
     const offer=dpiSlotOffer(this.dpiOperations.describe(),stage);
     if(!offer||consent?.confirm!==true)throw this.fail('unavailable','The MCHOSE stage edit is unavailable or unconfirmed.',{keepSession:true,setting:'dpiStage'});
     const result=await this.dpiOperations.execute(makeDpiSlotRequest(offer,value));
-    if(result.kind!=='confirmed')throw this.fail(UNCONFIRMED_DPI_CODES[result.kind],result.reason);return result.state;
+    if(result.kind==='confirmed')return result.state;
+    // Only writeDpiOperation returns 'rejected', and it records why.
+    if(result.kind==='rejected')throw this.dpiRejections.get(result);
+    throw this.fail(result.kind==='conflict'?'stale':'write-unconfirmed',result.reason);
   }
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'activeDpiStage',item:stage},'stage',stage,consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set({setting:'pollingRate'},'rate',value,consent);}
