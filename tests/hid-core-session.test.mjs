@@ -554,6 +554,36 @@ test('writeSetting checks consent, then prepare, then read-only; a refusal sends
   assert.equal(session.failure, undefined);
 });
 
+test('readOnlyBeforeQueue false lets a read-only write run its fresh read in the queue; sending() still refuses it (Scyrox)', async () => {
+  const { device, session } = await connected({}, { readOnlyBeforeQueue: false });
+  session.showState({ ...STATE, writeMode: 'read-only' });
+  const seen = phases(session);
+  const write = () => session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.io(() => device.receiveFeatureReport(1));
+    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+  });
+
+  const refused = await write().catch(error => error);
+  assert.equal(refused.code, 'read-only');
+  assert.equal(refused.keepSession, true);
+  assert.equal(refused.setting, 'dpi');
+  assert.equal(refused.mayHaveChanged, false);
+  assert.deepEqual(seen, ['checking']);
+  assert.equal(device.count('get 1'), 1);
+  assert.deepEqual(device.writes(), []);
+  assert.equal(session.failure, undefined);
+
+  // The family's own refusal after its read is what the caller sees.
+  const stale = session.fail('read-only', 'Probe is read-only because a field could not be decoded.', { keepSession: true, refresh: true });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.io(() => device.receiveFeatureReport(1));
+    throw stale;
+  }), error => error === stale);
+  assert.equal(device.count('get 1'), 2);
+  assert.equal(session.refreshRequired, true);
+  assert.deepEqual(device.writes(), []);
+});
+
 test('a prepare() that finds the session already ended rejects with that terminal failure, not a kept one', async () => {
   const { session } = await connected();
   session.cancel();
