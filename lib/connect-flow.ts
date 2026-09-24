@@ -2,10 +2,10 @@ import { CatalogDeviceMismatchError } from './catalog-connection';
 
 /**
  * The connect panel walks a first-time user through three steps:
- * choose a device, let Driverless recognise it, then either its settings or,
+ * choose a device, let Driverless recognize it, then either its settings or,
  * when no driver accepts it, a result card saying what is known about it.
  */
-export type ConnectStepId = 'choose' | 'recognise' | 'settings' | 'result';
+export type ConnectStepId = 'choose' | 'recognize' | 'settings' | 'result';
 export type ConnectStepState = 'upcoming' | 'active' | 'done' | 'attention' | 'problem';
 export type ConnectStep = { id: ConnectStepId; state: ConnectStepState };
 
@@ -17,7 +17,7 @@ export interface ConnectFlowInput {
   /** A catalog choice is pending, so the details on screen are the previous device's. */
   retained: boolean;
   /** A registered driver accepts the chosen interface. */
-  recognised: boolean;
+  recognized: boolean;
   /** The catalog entry had no USB IDs: identify the device, do not read its settings. */
   identificationOnly: boolean;
   disconnected: boolean;
@@ -28,14 +28,14 @@ export interface ConnectFlowInput {
 export function connectSteps(input: ConnectFlowInput): [ConnectStep, ConnectStep, ConnectStep] {
   const chosen = input.chosen && !input.retained && !input.choosing;
   const choose: ConnectStep = { id: 'choose', state: chosen ? 'done' : 'active' };
-  const recognise: ConnectStep = { id: 'recognise', state: !chosen ? 'upcoming' : input.recognised ? 'done' : 'attention' };
-  if (chosen && (!input.recognised || input.identificationOnly)) {
-    return [choose, recognise, { id: 'result', state: input.disconnected ? 'problem' : 'active' }];
+  const recognize: ConnectStep = { id: 'recognize', state: !chosen ? 'upcoming' : input.recognized ? 'done' : 'attention' };
+  if (chosen && (!input.recognized || input.identificationOnly)) {
+    return [choose, recognize, { id: 'result', state: input.disconnected ? 'problem' : 'active' }];
   }
   const settings: ConnectStepState = !chosen ? 'upcoming'
     : input.disconnected || input.settings === 'failed' ? 'problem'
       : input.settings === 'ready' ? 'done' : 'active';
-  return [choose, recognise, { id: 'settings', state: settings }];
+  return [choose, recognize, { id: 'settings', state: settings }];
 }
 
 /** The step that carries the live status line: the furthest one reached. */

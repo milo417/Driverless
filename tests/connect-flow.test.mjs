@@ -16,31 +16,31 @@ const { catalogListingsFor } = await vite.ssrLoadModule('/lib/catalog-lookup.ts'
 const { english } = await vite.ssrLoadModule('/lib/messages.ts');
 
 const han = /\p{Script=Han}/u;
-const base = { choosing: false, chosen: true, retained: false, recognised: true, identificationOnly: false, disconnected: false, settings: 'working' };
+const base = { choosing: false, chosen: true, retained: false, recognized: true, identificationOnly: false, disconnected: false, settings: 'working' };
 const states = input => flow.connectSteps({ ...base, ...input }).map(step => `${step.id}:${step.state}`);
 
 test('the steps say where a first-time user is', () => {
   // Nothing chosen yet, or the chooser is open.
-  assert.deepEqual(states({ chosen: false }), ['choose:active', 'recognise:upcoming', 'settings:upcoming']);
-  assert.deepEqual(states({ choosing: true }), ['choose:active', 'recognise:upcoming', 'settings:upcoming']);
+  assert.deepEqual(states({ chosen: false }), ['choose:active', 'recognize:upcoming', 'settings:upcoming']);
+  assert.deepEqual(states({ choosing: true }), ['choose:active', 'recognize:upcoming', 'settings:upcoming']);
   // A catalog choice is pending: the previous device's details do not count as chosen.
-  assert.deepEqual(states({ retained: true }), ['choose:active', 'recognise:upcoming', 'settings:upcoming']);
+  assert.deepEqual(states({ retained: true }), ['choose:active', 'recognize:upcoming', 'settings:upcoming']);
   // A driver took the device: reading, ready, failed, unplugged.
-  assert.deepEqual(states({}), ['choose:done', 'recognise:done', 'settings:active']);
-  assert.deepEqual(states({ settings: 'ready' }), ['choose:done', 'recognise:done', 'settings:done']);
-  assert.deepEqual(states({ settings: 'failed' }), ['choose:done', 'recognise:done', 'settings:problem']);
-  assert.deepEqual(states({ settings: 'ready', disconnected: true }), ['choose:done', 'recognise:done', 'settings:problem']);
+  assert.deepEqual(states({}), ['choose:done', 'recognize:done', 'settings:active']);
+  assert.deepEqual(states({ settings: 'ready' }), ['choose:done', 'recognize:done', 'settings:done']);
+  assert.deepEqual(states({ settings: 'failed' }), ['choose:done', 'recognize:done', 'settings:problem']);
+  assert.deepEqual(states({ settings: 'ready', disconnected: true }), ['choose:done', 'recognize:done', 'settings:problem']);
   // No driver: the flow ends in the result card, never in settings.
-  assert.deepEqual(states({ recognised: false }), ['choose:done', 'recognise:attention', 'result:active']);
-  assert.deepEqual(states({ recognised: false, disconnected: true }), ['choose:done', 'recognise:attention', 'result:problem']);
+  assert.deepEqual(states({ recognized: false }), ['choose:done', 'recognize:attention', 'result:active']);
+  assert.deepEqual(states({ recognized: false, disconnected: true }), ['choose:done', 'recognize:attention', 'result:problem']);
   // Identify-only catalog entries end in the result card too, even with a driver.
-  assert.deepEqual(states({ identificationOnly: true }), ['choose:done', 'recognise:done', 'result:active']);
+  assert.deepEqual(states({ identificationOnly: true }), ['choose:done', 'recognize:done', 'result:active']);
 });
 
 test('the live status sits on the furthest step reached', () => {
-  const steps = [{ id: 'choose', state: 'done' }, { id: 'recognise', state: 'attention' }, { id: 'result', state: 'active' }];
+  const steps = [{ id: 'choose', state: 'done' }, { id: 'recognize', state: 'attention' }, { id: 'result', state: 'active' }];
   assert.equal(flow.liveStep(steps).id, 'result');
-  assert.equal(flow.liveStep([{ id: 'choose', state: 'active' }, { id: 'recognise', state: 'upcoming' }, { id: 'settings', state: 'upcoming' }]).id, 'choose');
+  assert.equal(flow.liveStep([{ id: 'choose', state: 'active' }, { id: 'recognize', state: 'upcoming' }, { id: 'settings', state: 'upcoming' }]).id, 'choose');
 });
 
 test('a closed or empty supported-devices chooser offers every HID device next', () => {

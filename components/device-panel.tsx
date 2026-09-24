@@ -99,7 +99,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     setHardwarePhase(phase);
   }, []);
 
-  /** Shows interface `index` of a chooser result and starts recognising it. */
+  /** Shows interface `index` of a chooser result and starts recognizing it. */
   const choose = useCallback((list: HidDevice[], index: number, identifyOnly = false) => {
     const chosen = list[index];
     const info = snapshotDevice(chosen);
@@ -141,7 +141,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     setKnownDevices(list.length);
     if (!showInterface(list, preferred < 0 ? 0 : preferred, identifyOnly)) return;
     setCatalogSelectionUnresolved(false);
-    // An unrecognised or identify-only device ends in the result card, which explains itself.
+    // An unrecognized or identify-only device ends in the result card, which explains itself.
     if (mode === 'catalog' && preferred >= 0 && !identifyOnly) setNotice(CATALOG_MATCH_NOTICE);
   }
 
@@ -198,7 +198,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
 
   const steps = connectSteps({
     choosing: busy && catalogSelectionUnresolved, chosen: !!device && !demo, retained: catalogSelectionUnresolved,
-    recognised: !!adapter, identificationOnly, disconnected,
+    recognized: !!adapter, identificationOnly, disconnected,
     settings: hardwarePhase === 'ready' ? 'ready' : hardwarePhase === 'failed' ? 'failed' : 'working',
   });
   const stage: ConnectStepId = steps[2].id;
@@ -247,7 +247,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
           choose: busy
             ? l('请在浏览器窗口中选择你的鼠标', 'Pick your mouse in the browser window')
             : l('浏览器只列出 Driverless 能设置的设备', 'The browser lists only devices Driverless can configure'),
-          recognise: l('只读取设备资料，不写入任何内容', 'Driverless reads its details and writes nothing'),
+          recognize: l('只读取设备资料，不写入任何内容', 'Driverless reads its details and writes nothing'),
           settings: l('调整设置；暂不支持的设备会显示已知信息', 'Adjust its settings, or see what is known about it'),
         }}/>
         <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>
@@ -287,7 +287,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>
   </>;
   else if (stage === 'result') body = <DeviceResult
-    snapshot={snapshot} devices={devices} selected={selected} recognised={adapter} identificationOnly={identificationOnly}
+    snapshot={snapshot} devices={devices} selected={selected} recognized={adapter} identificationOnly={identificationOnly}
     disconnected={disconnected} shared={sharedSubmission === submissionId}
     onSelectInterface={selectInterface}
     onShare={() => research.current?.openReport()}
@@ -312,7 +312,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
       </header>
       {!demo && <ConnectSteps layout="row" steps={steps} busy={working} live={{ text: statusText, tone: statusTone }} details={{
         choose: usbLabel ? usbLabel + interfaceLabel : undefined,
-        recognise: adapter ? adapter.model : l('没有对应的驱动', 'No driver for this interface'),
+        recognize: adapter ? adapter.model : l('没有对应的驱动', 'No driver for this interface'),
       }}/>}
       {body}
     </section>

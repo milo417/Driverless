@@ -110,7 +110,7 @@ test('unplugging the mouse during a session shows it as disconnected', { timeout
 
   // What the user sees: the settings step stopped, one message, and the way back.
   assert.deepEqual(await page.statusHistory(), ['USB selected', 'Reading settings', 'Settings ready', 'Disconnected']);
-  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognise:done', 'settings:problem']);
+  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognize:done', 'settings:problem']);
   assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar > p').textContent`), 'The USB device disconnected. Settings operations stopped.');
   assert.equal(await page.evaluate(`document.querySelector('.hs-statusbar > p').getAttribute('role')`), 'status', 'nothing was interrupted, so no alert');
   assert.equal(await page.evaluate(`${button('Reconnect')}?.disabled`), false);

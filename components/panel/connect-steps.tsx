@@ -8,7 +8,7 @@ import './connect-flow.css';
 
 const NAMES: Record<ConnectStepId, readonly [string, string]> = {
   choose: ['选择设备', 'Choose device'],
-  recognise: ['识别设备', 'Recognise'],
+  recognize: ['识别设备', 'Recognize'],
   settings: ['读取设置', 'Settings'],
   result: ['查看结果', 'Result'],
 };
@@ -21,7 +21,7 @@ const STATES: Record<ConnectStepState, readonly [string, string]> = {
 };
 
 /**
- * Where the user is in the connection: choose a device, recognise it, then its
+ * Where the user is in the connection: choose a device, recognize it, then its
  * settings or a result. `row` sits under the device name during a session;
  * `intro` explains the same three steps before anything is connected.
  */

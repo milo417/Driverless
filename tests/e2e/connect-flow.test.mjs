@@ -61,7 +61,7 @@ test('Connect mouse asks the browser only for devices Driverless can configure',
   assert.ok(filters.every(filter => Object.keys(filter).length > 0), 'no filter lists every device');
 
   // What the user sees: all three steps done, and nothing contradicting them.
-  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognise:done', 'settings:done']);
+  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognize:done', 'settings:done']);
   assert.equal(await page.evaluate(stepDetail('choose')), 'USB 3554:F5F6');
   assert.equal(await page.evaluate(stepDetail('settings')), 'Settings ready');
   assert.equal(await page.evaluate(`document.querySelector('.device-session-header .device-text-action').innerText.trim()`), 'Connect another device');
@@ -97,16 +97,16 @@ test('a mouse missing from the list can be identified through Show all HID devic
   assert.ok(calls[0].filters.length > 0);
   assert.deepEqual(calls[1], { filters: [] });
   assert.ok(!(await page.statusHistory()).includes('Reading settings'));
-  assert.deepEqual(await page.evaluate(`${device}.trace`), [], 'an unrecognised device is never opened');
+  assert.deepEqual(await page.evaluate(`${device}.trace`), [], 'an unrecognized device is never opened');
   assert.deepEqual(page.exceptions(), []);
 });
 
 test('an unsupported device ends in one result card with what is known and what to do', { timeout: 15000 }, async t => {
   const page = await showUnknownDevice(t);
 
-  // Where the user is: chosen, not recognised, at the result.
-  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognise:attention', 'result:active']);
-  assert.equal(await page.evaluate(stepDetail('recognise')), 'No driver for this interface');
+  // Where the user is: chosen, not recognized, at the result.
+  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognize:attention', 'result:active']);
+  assert.equal(await page.evaluate(stepDetail('recognize')), 'No driver for this interface');
   assert.equal(await page.evaluate(`document.querySelectorAll('.device-result').length`), 1);
 
   // The card: name, USB ID, the catalog's status, and the actions.
@@ -170,7 +170,7 @@ test('a device with several interfaces lets the user try each one from the resul
 
 test('a receiver\'s input interface is passed over for its configuration interface', { timeout: 15000 }, async t => {
   const page = await connectScyrox(t, { ...setup, scripts: [extraInterfaceScript] });
-  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognise:done', 'settings:done']);
+  assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognize:done', 'settings:done']);
   assert.equal(await page.evaluate(stepDetail('choose')), 'USB 3554:F5F6 · interface 2 of 2');
   assert.equal(await page.evaluate('window.DriverlessExtraInterface.opened'), false);
   assert.equal(await page.evaluate(`${device}.opens`), 1);
@@ -196,7 +196,7 @@ test('the connect flow reads in Chinese', { timeout: 15000 }, async t => {
   assert.ok(await page.evaluate(`!!${button('浏览支持的鼠标', card)}`));
   // No English UI text left behind; device, catalog and unit names stay as they are.
   const text = await page.evaluate(mainText);
-  assert.doesNotMatch(text, /Share device details|Browse supported mice|Not supported|Choose device|Recognise|Result|Catalog|interface|No driver|Device research/);
+  assert.doesNotMatch(text, /Share device details|Browse supported mice|Not supported|Choose device|Recognize|Result|Catalog|interface|No driver|Device research/);
   assert.deepEqual(page.exceptions(), []);
 });
 

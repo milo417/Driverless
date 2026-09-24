@@ -58,7 +58,7 @@ test('no driver accepts a USB ID that the filters leave out', () => {
   assert.deepEqual(MOUSE_DRIVERS.filter(driver => !accepted.get(driver.id)).map(driver => driver.id), []);
 });
 
-test('descriptor rules admit the unlisted devices their drivers recognise, and nothing else', () => {
+test('descriptor rules admit the unlisted devices their drivers recognize, and nothing else', () => {
   // A Logitech product ID no table names, with the HID++ long channel.
   const long = report(0x11, 19);
   const hidpp = { vendorId: 0x046d, productId: 0xc0ff, productName: 'Logitech mouse', collections: [collection(0xff00, 0x0002, { inputReports: [long], outputReports: [long] })] };

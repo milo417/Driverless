@@ -1,4 +1,4 @@
-/* Connection steps: choose a device, recognise it, then settings or a result. */
+/* Connection steps: choose a device, recognize it, then settings or a result. */
 .connect-steps {list-style:none;margin:0;padding:0}
 .connect-step {display:flex;align-items:flex-start;gap:10px;min-width:0}
 .connect-step__marker {display:inline-grid;place-items:center;flex-shrink:0;width:20px;height:20px;border:1px solid #d5d8d3;border-radius:50%;background:var(--background);color:#8a9087;font-size:11px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}

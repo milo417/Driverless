@@ -29,14 +29,14 @@ function interfaceUsage(device: HidDevice): string {
  * research details (children) stay below it for anyone who wants them.
  */
 export function DeviceResult({
-  snapshot, devices, selected, recognised, identificationOnly, disconnected, shared,
+  snapshot, devices, selected, recognized, identificationOnly, disconnected, shared,
   onSelectInterface, onShare, onReadSettings, onBrowseCatalog, onReconnect, children,
 }: {
   snapshot: DeviceSnapshot;
   devices: readonly HidDevice[];
   selected: number;
   /** The driver that accepts this interface, when the catalog entry only asked to identify it. */
-  recognised: RuntimeAdapterMatch | null;
+  recognized: RuntimeAdapterMatch | null;
   identificationOnly: boolean;
   disconnected: boolean;
   /** This device's details were shared from this page. */
@@ -55,13 +55,13 @@ export function DeviceResult({
   const listings = useMemo(() => catalogListingsFor(catalog.records ?? [], snapshot.vendorId, snapshot.productId), [catalog.records, snapshot.vendorId, snapshot.productId]);
   const drivers = useMemo(() => catalogSupport({ identityKind: 'usb-product', identifiers: [snapshot] }).matches, [snapshot]);
   const driverModels = [...new Set(drivers.map(driver => driver.model))].join(' / ');
-  const canReadSettings = identificationOnly && !!recognised;
+  const canReadSettings = identificationOnly && !!recognized;
 
   const summary = canReadSettings ? {
     tone: 'ready', eyebrow: l('已识别', 'Identified'),
     title: l('Driverless 可以读取这个设备的设置', 'Driverless can read this device’s settings'),
-    text: l(`该目录条目没有 USB 编号，所以本次只识别了设备、没有读取设置。当前接口有对应的驱动（${recognised.model}），读取设置后即可调整。`,
-      `This catalog entry has no USB IDs, so the device was only identified and its settings were not read. A driver accepts this interface (${recognised.model}); read its settings to adjust them.`),
+    text: l(`该目录条目没有 USB 编号，所以本次只识别了设备、没有读取设置。当前接口有对应的驱动（${recognized.model}），读取设置后即可调整。`,
+      `This catalog entry has no USB IDs, so the device was only identified and its settings were not read. A driver accepts this interface (${recognized.model}); read its settings to adjust them.`),
   } : drivers.length ? {
     tone: 'attention', eyebrow: l('当前接口无法设置', 'This interface has no settings'),
     title: l('换一个接口或连接方式试试', 'Try another interface or connection'),
