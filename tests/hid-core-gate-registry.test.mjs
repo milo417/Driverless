@@ -1,0 +1,393 @@
+// The write gate, enforced for every registered mouse driver.
+//
+// For every entry in MOUSE_DRIVERS: connect a session to the driver's stub
+// device (tests/helpers/driver-stubs.mjs), show it a state through
+// HidSession.prototype.showState, and call every setter it exposes, with
+// consent, twice:
+//   read-only           the state's writeMode is 'read-only';
+//   without capability  the state lacks the setter's SettingKey capability.
+// Each call must reject, emit no 'sending' write phase and send no write frame
+// (tests/helpers/write-frames.mjs). A read-only refusal must also make no
+// device call at all. The capability refusal happens in sending(), after the
+// reads a family makes to prepare its write, so reads are allowed there.
+//
+// When the connected state offers the setter, a third call with that state
+// shows the refusals are the gate's doing: the same arguments reach 'sending'
+// and put a write frame on the wire.
+//
+// The test walks MOUSE_DRIVERS itself, so a newly registered driver is covered,
+// and fails until that driver has a stub.
+
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test, { after } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+import { familyOfModule } from '../scripts/io-trace-diff.mjs';
+import { STUBS } from './helpers/driver-stubs.mjs';
+import { frameBytes, writeFrameClassifier } from './helpers/write-frames.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
+const load = id => vite.ssrLoadModule(id);
+const { MOUSE_DRIVERS, resolveMouseDriver } = await load('/lib/protocols/registry.ts');
+const { HidSession } = await load('/lib/protocols/core/session.ts');
+const { SETTING_CAPABILITY } = await load('/lib/protocols/core/write-gate.ts');
+const { canDispatchHardwareWrite } = await load('/lib/protocols/control-actions.ts');
+const { canDispatchHardwareCommand } = await load('/lib/protocols/hardware-commands.ts');
+
+// Session deadlines stay real; vendor pacing below them runs at once, so ~900
+// connects finish in seconds. Every session gets this timeout.
+const SESSION_TIMEOUT = 1000;
+const realSetTimeout = globalThis.setTimeout;
+globalThis.setTimeout = (callback, ms, ...args) => realSetTimeout(callback, ms >= SESSION_TIMEOUT ? ms : 0, ...args);
+after(async () => {
+  globalThis.setTimeout = realSetTimeout;
+  await vite.close();
+});
+
+const yes = { confirm: true };
+const settle = () => new Promise(resolve => setImmediate(resolve));
+
+// ----- the setters -----
+
+/** Setters the controls call with one number (control-actions.ts), by the HardwareWriteKind they write. */
+const VALUE_SETTERS = {
+  setDpi: 'dpi', setPollingRate: 'pollingRate', setLiftOffDistance: 'liftOffDistance', setDebounce: 'debounce',
+  setActiveDpiStage: 'activeDpiStage', setDpiStage: 'dpiStage', setMotionSync: 'motionSync', setAngleSnapping: 'angleSnapping',
+  setAngleTuning: 'angleTuning', setSleepTimeout: 'sleepTimeout', setButtonMapping: 'buttonMapping',
+};
+/** Setters the hardware commands call (hardware-commands.ts), by command kind. */
+const COMMAND_SETTERS = {
+  setDpiTable: 'dpiTable', setDpiColor: 'dpiColor', setSettingGroup: 'settingGroup', setButtonAction: 'buttonAction',
+  setKeyboardBinding: 'keyboardBinding', setButtonParameters: 'buttonParameters', setMacro: 'macro', deleteMacro: 'deleteMacro',
+  setMacroBinding: 'macroBinding',
+};
+const SETTERS = [...Object.keys(VALUE_SETTERS), ...Object.keys(COMMAND_SETTERS)];
+
+/** The SettingKey each setter writes: the gate and the controls share one vocabulary (design section 2). */
+function settingOf(setter) {
+  if (setter === 'deleteMacro') return 'macro';
+  return VALUE_SETTERS[setter] ?? COMMAND_SETTERS[setter];
+}
+
+/** Arguments for a setter the connected state does not offer; the call must still be refused. */
+const UNOFFERED_ARGS = {
+  setDpi: [800], setPollingRate: [1000], setLiftOffDistance: [1], setDebounce: [4], setActiveDpiStage: [1],
+  setDpiStage: [1, 800], setMotionSync: [true], setAngleSnapping: [true], setAngleTuning: [1], setSleepTimeout: [5],
+  setButtonMapping: [1, 1], setDpiTable: [[{ x: 800, y: 800 }]], setDpiColor: [1, { r: 1, g: 2, b: 3 }],
+  setSettingGroup: ['group', { value: 1 }], setButtonAction: [1, 'mouse.left'], setKeyboardBinding: [1, { usage: 4, modifiers: 0 }],
+  setButtonParameters: [1, 'action', { value: 1 }], deleteMacro: [1], setMacroBinding: [1, { slot: 1, mode: 'repeat', repeat: 1 }],
+  setMacro: [1, [{ type: 'key', usage: 4, pressed: true }, { type: 'key', usage: 4, pressed: false }]],
+};
+
+// ----- arguments the controls would send -----
+
+const other = (options, current) => options.filter(value => value !== current);
+const rangeValues = range => range.values?.length ? range.values : [range.current + range.step, range.current - range.step, range.min, range.max];
+
+function stageValue(state, stage) {
+  return state.dpiStageControls?.stages.find(row => row.stage === stage)?.value ?? state.telemetry?.dpiStages?.[stage - 1]?.x ?? state.dpi?.current;
+}
+
+/** [target, value] pairs for a HardwareWriteKind, from what the state offers. */
+function valueCandidates(state, kind) {
+  const single = values => values.map(value => [undefined, value]);
+  switch (kind) {
+    case 'dpi': return state.dpi ? single(rangeValues(state.dpi)) : [];
+    case 'pollingRate': case 'liftOffDistance': case 'activeDpiStage': return state[kind] ? single(other(state[kind].options, state[kind].current)) : [];
+    case 'debounce': case 'angleTuning': case 'sleepTimeout': return state[kind] ? single(rangeValues(state[kind])) : [];
+    case 'motionSync': case 'angleSnapping': return single([0, 1]);
+    case 'dpiStage': {
+      const range = state.dpiStageControls ?? state.dpi;
+      const stages = state.dpiStageControls?.stages.map(row => row.stage) ?? state.dpi?.editableStages ?? [];
+      return range ? stages.flatMap(stage => rangeValues({ ...range, current: stageValue(state, stage) }).map(value => [stage, value])) : [];
+    }
+    case 'buttonMapping': return (state.buttonMappings?.buttons ?? []).flatMap(button => other(button.options, button.current).map(value => [button.id, value]));
+  }
+}
+
+function valueArgs(kind, target, value) {
+  if (kind === 'motionSync' || kind === 'angleSnapping') return [value === 1];
+  return target === undefined ? [value] : [target, value];
+}
+
+function fieldValues(field) {
+  if (field.kind === 'boolean') return other(field.options ?? [0, 1], field.current);
+  if (field.options) return other(field.options, field.current);
+  return rangeValues(field);
+}
+
+function* groupCommands(state) {
+  for (const group of state.settingGroups ?? []) for (const field of group.fields) for (const value of fieldValues(field)) {
+    const values = Object.fromEntries(group.fields.map(row => [row.key, row.current]));
+    yield { kind: 'settingGroup', groupId: group.id, values: { ...values, [field.key]: value } };
+  }
+}
+
+function* tableCommands(state) {
+  const rows = state.telemetry?.dpiStages, range = state.dpiTable;
+  if (!rows?.length || !range) return;
+  for (const x of rangeValues({ ...range, current: rows[0].x })) {
+    const y = range.axes === 'linked' ? x : rows[0].y;
+    yield { kind: 'dpiTable', stages: [{ x, y }, ...rows.slice(1)] };
+  }
+}
+
+function* buttonCommands(state) {
+  const actions = state.buttonActions;
+  for (const button of actions?.buttons ?? []) {
+    for (const actionId of other(button.options, button.current)) yield { kind: 'buttonAction', button: button.id, actionId };
+    for (const { usage } of actions.keyboard?.usages ?? []) {
+      for (const modifiers of actions.keyboard.modifierOptions ?? [0]) yield { kind: 'keyboardBinding', button: button.id, binding: { usage, modifiers } };
+    }
+    for (const definition of actions.parameters ?? []) {
+      const values = Object.fromEntries(definition.fields.map(field => [field.key, field.options?.[0] ?? field.min]));
+      yield { kind: 'buttonParameters', button: button.id, actionId: definition.actionId, values };
+    }
+    for (const slot of state.macros?.slots ?? []) for (const mode of actions.macro?.modes ?? []) {
+      yield { kind: 'macroBinding', button: button.id, binding: { slot: slot.id, mode, repeat: 1 } };
+    }
+  }
+}
+
+function* macroCommands(state) {
+  const usage = state.macros?.keyboardUsages[0]?.usage;
+  const key = pressed => ({ type: 'key', usage, pressed });
+  const pause = { type: 'delay', milliseconds: 20 };
+  for (const slot of state.macros?.slots ?? []) {
+    for (const events of [[key(true), pause, key(false)], [key(true), pause, key(false), pause]]) yield { kind: 'macro', slot: slot.id, events };
+    yield { kind: 'deleteMacro', slot: slot.id };
+  }
+}
+
+function* commandCandidates(state) {
+  yield* groupCommands(state);
+  yield* tableCommands(state);
+  for (const [stage, color] of (state.dpiColors?.colors ?? []).entries()) {
+    yield { kind: 'dpiColor', stage: stage + 1, color: { r: 255 - color.r, g: 255 - color.g, b: 255 - color.b } };
+  }
+  yield* buttonCommands(state);
+  yield* macroCommands(state);
+}
+
+function commandArgs(command) {
+  switch (command.kind) {
+    case 'dpiTable': return [command.stages];
+    case 'dpiColor': return [command.stage, command.color];
+    case 'settingGroup': return [command.groupId, command.values];
+    case 'buttonAction': return [command.button, command.actionId];
+    case 'keyboardBinding': return [command.button, command.binding];
+    case 'buttonParameters': return [command.button, command.actionId, command.values];
+    case 'macro': return [command.slot, command.events];
+    case 'deleteMacro': return [command.slot];
+    case 'macroBinding': return [command.button, command.binding];
+  }
+}
+
+/**
+ * The first arguments the controls would send this setter for the connected
+ * state (checked with the UI's own canDispatch* functions), or undefined when
+ * the state offers nothing for it.
+ */
+function offeredArgs(setter, state, session) {
+  const kind = VALUE_SETTERS[setter];
+  if (kind) {
+    const found = valueCandidates(state, kind).find(([target, value]) => canDispatchHardwareWrite(state, session, kind, value, target));
+    return found && valueArgs(kind, ...found);
+  }
+  for (const command of commandCandidates(state)) {
+    if (command.kind === COMMAND_SETTERS[setter] && canDispatchHardwareCommand(state, session, command)) return commandArgs(command);
+  }
+  return undefined;
+}
+
+// ----- the states under test -----
+
+/** State fields that carry a SettingKey's capability (write-gate.ts SETTING_CAPABILITY); removing them removes it. */
+const CAPABILITY_FIELDS = {
+  dpi: s => { delete s.dpi; delete s.dpiControl; },
+  dpiStage: s => { delete s.dpiStageControls; delete s.dpiControl; if (s.dpi) delete s.dpi.editableStages; },
+  dpiColor: s => { delete s.dpiColors; },
+  settingGroup: s => { delete s.settingGroups; },
+  buttonMapping: s => { delete s.buttonMappings; },
+  buttonAction: s => { delete s.buttonActions; },
+  keyboardBinding: s => { if (s.buttonActions) delete s.buttonActions.keyboard; },
+  buttonParameters: s => { if (s.buttonActions) delete s.buttonActions.parameters; },
+  macroBinding: s => { if (s.buttonActions) delete s.buttonActions.macro; },
+  macro: s => { delete s.macros; },
+};
+
+function withoutCapability(state, setting) {
+  const copy = structuredClone(state);
+  const remove = CAPABILITY_FIELDS[setting] ?? (s => { delete s[setting]; });
+  remove(copy);
+  assert.equal(SETTING_CAPABILITY[setting](copy), false, `removing ${setting} from the state must remove its capability`);
+  return copy;
+}
+
+const CASES = {
+  'read-only': state => ({ ...structuredClone(state), writeMode: 'read-only' }),
+  'without capability': (state, setting) => withoutCapability(state, setting),
+};
+
+/**
+ * Shows `state` and keeps it: KO-ONE and HID++ read the device again inside a
+ * write and publish what they read before sending(); without the pin the gate
+ * would check that fresh read instead of the state under test.
+ */
+function showPinned(session, state) {
+  HidSession.prototype.showState.call(session, state, session.shown);
+  Object.defineProperty(session, 'state', { configurable: true, get: () => state, set() {} });
+}
+
+// ----- known exceptions, each with its reason -----
+
+/** Setters that are not writes: the gate does not apply, but they must still send no write frame. */
+const NOT_WRITES = {
+  'glorious setSettingGroup': 'selects which stored profile to read: glorious-session.ts enqueues stableProfile(profile) and publishes it, sending only the report-5 read selector',
+};
+
+/** Drivers that read the device before refusing a read-only state. */
+const READS_BEFORE_READ_ONLY = {
+  scyrox: 'readOnlyBeforeQueue: false (core/session.ts): Scyrox refuses read-only inside the queue, after its fresh read, as it did before the core',
+};
+
+/**
+ * Setters whose write names another SettingKey than the controls use for them.
+ * The capability case removes the one the write names, so the gate is still
+ * tested; the mismatch itself is recorded here.
+ */
+const OTHER_TARGET = {
+  'mchose setDpiStage': { setting: 'dpi', reason: 'writes through dpiOperations with target {setting:"dpi"} (mchose-session.ts), so removing dpiStage leaves the write open' },
+  'ninjutso setButtonMapping': { setting: 'buttonAction', reason: 'calls setButtonAction, whose write names buttonAction (ninjutso-session.ts), so removing buttonMappings leaves the write open' },
+};
+
+// ----- one call, observed -----
+
+/** Records every device call and classifies each outgoing frame; reset() starts a new call. */
+function observe(device, classifier) {
+  const io = { calls: [], writes: [], reset() { this.calls = []; this.writes = []; } };
+  for (const method of ['open', 'close', 'sendReport', 'sendFeatureReport', 'receiveFeatureReport']) {
+    const original = device[method];
+    if (typeof original !== 'function') continue;
+    device[method] = function (...args) {
+      const call = { method, reportId: args[0], bytes: method.startsWith('send') ? frameBytes(args[1]) : undefined };
+      io.calls.push(call);
+      if (call.bytes && classifier.isWrite(call)) io.writes.push(call);
+      return original.apply(this, args);
+    };
+  }
+  device.addEventListener?.('inputreport', event => classifier.see({ reportId: event.reportId, bytes: frameBytes(event.data) }));
+  return io;
+}
+
+async function connect(driver, family) {
+  const stub = STUBS[driver.id];
+  assert.ok(stub, `${driver.id} has no stub device: add one to tests/helpers/driver-stubs.mjs`);
+  const { device, options } = await stub(load);
+  assert.equal(resolveMouseDriver(device)?.driver, driver, `the ${driver.id} stub must be routed to ${driver.id}`);
+  const io = observe(device, writeFrameClassifier(family));
+  const session = driver.create(device, { confirmRead: true, timeoutMs: SESSION_TIMEOUT, hidApi: new EventTarget(), ...options });
+  const state = await session.connect();
+  const phases = [];
+  session.addEventListener('writephasechange', event => phases.push(event.detail));
+  return { session, state, io, phases };
+}
+
+async function call(connection, setter, args) {
+  const { session, io, phases } = connection;
+  io.reset();
+  phases.length = 0;
+  let error;
+  try {
+    await session[setter](...args, yes);
+  } catch (thrown) {
+    error = thrown;
+  }
+  // A refusal that ends the session closes the device in the background; count that close too.
+  await settle();
+  return { error, calls: io.calls.length, writes: io.writes.length, sending: phases.includes('sending') };
+}
+
+const summarize = result => `${result.error ? `rejected (${result.error.code ?? result.error.name}: ${result.error.message})` : 'resolved'}, `
+  + `${result.calls} device calls, ${result.writes} write frames, sending ${result.sending ? 'emitted' : 'not emitted'}`;
+
+// ----- the driver table -----
+
+const registrySource = await readFile(new URL('../lib/protocols/registry.ts', import.meta.url), 'utf8');
+
+/** The trace family of each create*Session function the registry imports (write-frames.mjs is keyed by it). */
+const familyOfCreate = new Map();
+for (const [, names, module] of registrySource.matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/([\w-]+)'/g)) {
+  for (const name of names.match(/\bcreate\w*Session\b/g) ?? []) familyOfCreate.set(name, familyOfModule(module));
+}
+
+test('every setter of the MouseSession contract has a case here', async () => {
+  const runtime = await readFile(new URL('../lib/protocols/runtime.ts', import.meta.url), 'utf8');
+  const contract = runtime.match(/export interface MouseSession extends EventTarget \{([\s\S]*?)\n\}/)[1];
+  const setters = [...contract.matchAll(/^\s*(set\w+|deleteMacro)\??\(/gm)].map(match => match[1]);
+  assert.deepEqual([...new Set(setters)].sort(), [...SETTERS].sort());
+});
+
+test('every registered driver has a family with write-frame rules', () => {
+  for (const driver of MOUSE_DRIVERS) {
+    const family = familyOfCreate.get(driver.create.name);
+    assert.ok(family, `${driver.id}: registry.ts imports no module for ${driver.create.name}`);
+    assert.ok(writeFrameClassifier(family), `${driver.id}: no write-frame rule for family ${family} in tests/helpers/write-frames.mjs`);
+  }
+});
+
+/** A fresh session whose shown state is `state`, called once. */
+async function callWithState(driver, family, setter, args, state) {
+  const connection = await connect(driver, family);
+  try {
+    if (state) showPinned(connection.session, state(connection.state));
+    return await call(connection, setter, args);
+  } finally {
+    await connection.session.disconnect().catch(() => {});
+  }
+}
+
+async function checkRefusals(driver, family, setter, args) {
+  const name = `${driver.id} ${setter}`;
+  const setting = OTHER_TARGET[name]?.setting ?? settingOf(setter);
+  for (const [label, stateFor] of Object.entries(CASES)) {
+    const result = await callWithState(driver, family, setter, args, state => stateFor(state, setting));
+    const context = `${name}(${JSON.stringify(args)}) ${label}: ${summarize(result)}`;
+    assert.equal(result.writes, 0, `${context}; a write frame left the session`);
+    assert.equal(result.sending, false, `${context}; 'sending' was emitted`);
+    if (NOT_WRITES[name]) continue;
+    assert.ok(result.error, `${context}; the call was not refused`);
+    if (label === 'read-only' && !READS_BEFORE_READ_ONLY[driver.id]) assert.equal(result.calls, 0, `${context}; a read-only refusal made device calls`);
+  }
+}
+
+async function checkReachesSending(driver, family, setter, args) {
+  const result = await callWithState(driver, family, setter, args);
+  const context = `${driver.id} ${setter}(${JSON.stringify(args)}) as connected: ${summarize(result)}`;
+  assert.ok(result.sending, `${context}; the controls would send this call, so it must reach sending()`);
+  assert.ok(result.writes > 0, `${context}; no frame was recognised as a write (tests/helpers/write-frames.mjs, family ${family})`);
+}
+
+async function checkDriver(t, driver) {
+  const family = familyOfCreate.get(driver.create.name);
+  const probe = await connect(driver, family);
+  const setters = SETTERS.filter(setter => typeof probe.session[setter] === 'function');
+  const offered = Object.fromEntries(setters.map(setter => [setter, offeredArgs(setter, probe.state, probe.session)]));
+  await probe.session.disconnect();
+  assert.ok(setters.length, `${driver.id} exposes no setter`);
+  for (const setter of setters) {
+    await t.test(setter, async t => {
+      const args = offered[setter] ?? UNOFFERED_ARGS[setter];
+      t.diagnostic(offered[setter] ? `offered ${JSON.stringify(args)}` : 'not offered by the stub state: refusal cases only');
+      await checkRefusals(driver, family, setter, args);
+      if (offered[setter] && !NOT_WRITES[`${driver.id} ${setter}`]) await checkReachesSending(driver, family, setter, args);
+    });
+  }
+}
+
+// The drivers are independent (one stub device each), so they run side by side.
+test('every registered driver refuses each setter when read-only or without its capability', { concurrency: true }, async t => {
+  await Promise.all(MOUSE_DRIVERS.map(driver => t.test(driver.id, t => checkDriver(t, driver))));
+});
