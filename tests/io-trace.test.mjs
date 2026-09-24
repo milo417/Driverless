@@ -79,7 +79,7 @@ test('a test that lost all of its device calls is a harness failure that no entr
   const [lost] = compareTest(entry(BASE), entry([create, timer(25)]));
   assert.equal(lost.kind, 'lost-io');
   assert.equal(lost.fatal, true);
-  const allow = [{ file: 'tests/hid-incott-session.test.mjs', test: 'reads', reason: 'test' }];
+  const allow = [{ file: 'tests/hid-incott-session.test.mjs', test: 'reads', kind: 'lost-io', detail: lost.detail, reason: 'test' }];
   const report = diffTraces({ base: traces([entry(BASE)]), head: traces([entry([create])]), families: ['incott'], allow });
   assert.equal(report.differences.find(difference => difference.kind === 'lost-io').allowedBy, undefined);
 });
@@ -92,19 +92,21 @@ test('a registered family without device calls on either side fails the run', ()
   assert.equal(failure.fatal, true);
 });
 
-test('allow entries match by file, test and optional kind; a test only on the head is counted, not compared', () => {
+test('allow entries match by file, test, kind and detail; a test only on the head is counted, not compared', () => {
   const delay = BASE.map(event => event.ms === 80 ? timer(81) : event);
   const base = traces([entry(BASE), entry(BASE, 'gone')]);
   const head = traces([entry(delay), entry(BASE, 'new')]);
-  const wrongKind = [{ file: 'tests/hid-incott-session.test.mjs', test: 'reads', kind: 'calls', reason: 'unrelated' }];
+  const gap = 'device 0: timer ms after device event 3 (incott device 0 receiveFeatureReport report 9): base [80], head [81]';
+  const wrongKind = [{ file: 'tests/hid-incott-session.test.mjs', test: 'reads', kind: 'calls', detail: gap, reason: 'unrelated' }];
   const report = diffTraces({ base, head, families: ['incott'], allow: wrongKind });
   assert.deepEqual(report.differences.map(difference => [difference.kind, difference.test, !!difference.allowedBy]), [['timers', 'reads', false], ['missing-in-head', 'gone', false]]);
   assert.equal(report.newInHead, 1);
   const allowed = diffTraces({ base, head, families: ['incott'], allow: [
-    { file: 'tests/hid-incott-session.test.mjs', test: 'reads', kind: 'timers', reason: 'Pwnage 10 ms wait becomes sleep(10)' },
-    { file: 'tests/hid-incott-session.test.mjs', test: 'gone', reason: 'test removed on purpose' },
+    { file: 'tests/hid-incott-session.test.mjs', test: 'reads', kind: 'timers', detail: gap, reason: 'Pwnage 10 ms wait becomes sleep(10)' },
+    { file: 'tests/hid-incott-session.test.mjs', test: 'gone', kind: 'missing-in-head', detail: 'the test did not run on the head', reason: 'test removed on purpose' },
   ] });
   assert.ok(allowed.differences.every(difference => difference.allowedBy));
+  assert.deepEqual(allowed.stale, []);
 });
 
 test('--family compares only the tests in which that family recorded an event', () => {
@@ -143,7 +145,10 @@ test('a selected test file that left no trace on the head is a harness failure, 
   const base = traces([entry(BASE), macro, quiet]);
   const head = traces([entry(BASE)]);
   const headManifest = { family: 'incott', files: [INCOTT_FILE, 'tests/hid-incott-macro.test.mjs'] };
-  const allow = [{ file: 'tests/hid-incott-macro.test.mjs', test: 'macro writes are idempotent', reason: 'try to hide it' }];
+  const allow = [{
+    file: 'tests/hid-incott-macro.test.mjs', test: 'macro writes are idempotent', kind: 'lost-io',
+    detail: '3 device calls on the base; the head recorded nothing for this test file', reason: 'try to hide it',
+  }];
   const report = diffTraces({ base, head, headManifest, family: 'incott', families: ['incott'], allow });
   assert.equal(report.notRecorded, 0);
   assert.deepEqual(kindsAndTests(report), [['lost-io', 'macro writes are idempotent'], ['missing-in-head', 'creates without I/O']]);
@@ -203,11 +208,16 @@ test('the preload writes a line for every test that ran, including one that reco
   }
 });
 
-test('the allow list needs a reason for every entry and a known kind', () => {
+test('the allow list needs a known kind, a detail and a reason for every entry', () => {
   assert.ok(Array.isArray(readAllowList(readFileSync(new URL('../scripts/io-trace-allow.json', import.meta.url), 'utf8'))));
-  assert.throws(() => readAllowList('{"allow":[{"file":"a","test":"b"}]}'), /reason/);
-  assert.throws(() => readAllowList('{"allow":[{"file":"a","test":"b","reason":" "}]}'), /reason/);
-  assert.throws(() => readAllowList('{"allow":[{"file":"a","test":"b","reason":"r","kind":"lost-io"}]}'), /unknown allow kind/);
+  const complete = { file: 'a', test: 'b', kind: 'timers', detail: 'd', reason: 'r' };
+  const source = item => JSON.stringify({ allow: [item] });
+  assert.equal(readAllowList(source(complete)).length, 1);
+  for (const key of ['file', 'test', 'kind', 'detail', 'reason']) {
+    assert.throws(() => readAllowList(source({ ...complete, [key]: undefined })), /allow entry needs file, test, kind, detail, reason/, key);
+    assert.throws(() => readAllowList(source({ ...complete, [key]: ' ' })), /allow entry needs/, key);
+  }
+  assert.throws(() => readAllowList(source({ ...complete, kind: 'lost-io' })), /unknown allow kind/);
   assert.throws(() => readAllowList('[]'), /"allow" array/);
 });
 

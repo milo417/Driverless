@@ -32,11 +32,19 @@
 //   at all on the head (the file crashed, or every call in it was lost);
 // - a registered family recorded no device calls on either side.
 //
-// Any other difference must match an entry in scripts/io-trace-allow.json:
-//   {"file": "tests/x.test.mjs", "test": "test name", "kind": "timers", "reason": "why this is expected"}
-// "kind" is optional and is one of: calls, timers, missing-in-head.
-// missing-in-head is a test that did not run on the head while the rest of its
-// file did, for example a renamed test.
+// Any other difference must match an entry in scripts/io-trace-allow.json,
+// and an entry allows that one difference only:
+//   {"file": "tests/x.test.mjs", "test": "test name", "kind": "timers",
+//    "detail": "device 0: timer ms after device event 4 (incott device 0 close): base [], head [100]",
+//    "reason": "why this is expected"}
+// "kind" is one of: calls, timers, missing-in-head. "detail" is the
+// difference's text as the report prints it under the test name, so a second
+// change in the same test is still reported. missing-in-head is a test that
+// did not run on the head while the rest of its file did, for example a
+// renamed test.
+// An entry that allows nothing is stale and fails the run: remove it once its
+// difference is gone. With --family, only entries for the tests that run
+// compared can be stale.
 //
 // --family limits the comparison to tests in which that family recorded an
 // event, and the coverage check to that family. A head recorded with
@@ -46,7 +54,7 @@
 // file is compared, and a listed file with no trace is fatal as above. A head
 // without a manifest skips nothing.
 //
-// Exit code: 0 when every difference is allowed, 1 otherwise.
+// Exit code: 0 when every difference is allowed and no entry is stale, 1 otherwise.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -54,6 +62,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const ALLOW_FILE = join(repoRoot, 'scripts/io-trace-allow.json');
+const ALLOW_FIELDS = ['file', 'test', 'kind', 'detail', 'reason'];
 const ALLOW_KINDS = new Set(['calls', 'timers', 'missing-in-head']);
 const SHOWN_GAPS_PER_TEST = 3;
 /** Written next to the traces by io-trace-record.mjs: {family, files}. */
@@ -103,13 +112,16 @@ export function registeredFamilies(registrySource) {
 
 // ----- reading a trace -----
 
+/** Tests are keyed by file and name, in a trace and in the allow list. */
+const testKey = ({ file, test }) => `${file}\u0000${test}`;
+
 export function readTrace(dir) {
   const tests = new Map();
   for (const name of readdirSync(dir).filter(name => name.endsWith('.jsonl')).sort()) {
     for (const line of readFileSync(join(dir, name), 'utf8').split('\n')) {
       if (!line) continue;
       const entry = JSON.parse(line);
-      tests.set(`${entry.file}\u0000${entry.test}`, entry);
+      tests.set(testKey(entry), entry);
     }
   }
   if (!tests.size) throw new Error(`no trace files in ${dir}`);
@@ -298,18 +310,28 @@ export function readAllowList(source) {
   const parsed = JSON.parse(source);
   if (!Array.isArray(parsed.allow)) throw new Error('io-trace-allow.json needs an "allow" array');
   for (const entry of parsed.allow) {
-    const complete = ['file', 'test', 'reason'].every(key => typeof entry[key] === 'string' && entry[key].trim());
-    if (!complete) throw new Error(`allow entry needs file, test and reason: ${JSON.stringify(entry)}`);
-    if (entry.kind !== undefined && !ALLOW_KINDS.has(entry.kind)) throw new Error(`unknown allow kind: ${entry.kind}`);
+    const complete = ALLOW_FIELDS.every(key => typeof entry[key] === 'string' && entry[key].trim());
+    if (!complete) throw new Error(`allow entry needs ${ALLOW_FIELDS.join(', ')}: ${JSON.stringify(entry)}`);
+    if (!ALLOW_KINDS.has(entry.kind)) throw new Error(`unknown allow kind: ${entry.kind}`);
   }
   return parsed.allow;
 }
 
+/** The entry that names exactly this difference: same test, kind and detail. */
 function allowedBy(allow, difference) {
   if (difference.fatal) return undefined;
-  return allow.find(entry => entry.file === difference.file
-    && entry.test === difference.test
-    && (entry.kind === undefined || entry.kind === difference.kind));
+  return allow.find(entry => testKey(entry) === testKey(difference)
+    && entry.kind === difference.kind
+    && entry.detail === difference.detail);
+}
+
+/**
+ * Entries that allowed no difference. With --family, only an entry for a test
+ * the run examined can be stale; the other entries belong to other families.
+ */
+function staleEntries(allow, differences, examined, family) {
+  const used = new Set(differences.map(difference => difference.allowedBy));
+  return allow.filter(entry => !used.has(entry) && (!family || examined.has(testKey(entry))));
 }
 
 // ----- whole run -----
@@ -347,7 +369,7 @@ function missingInHead(baseEntry, headFiles) {
 function emptyReport() {
   return {
     compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0,
-    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [],
+    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [], stale: [],
   };
 }
 
@@ -364,6 +386,8 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
   const report = emptyReport();
+  /** Base tests compared with the head, or reported missing from it. */
+  const examined = new Set();
 
   for (const [key, baseEntry] of base) {
     if (!selected(baseEntry)) continue;
@@ -373,6 +397,7 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
       report.notRecorded++;
       continue;
     }
+    examined.add(key);
     if (!headEntry) {
       report.differences.push({ file, test, ...missingInHead(baseEntry, headFiles) });
       continue;
@@ -399,7 +424,13 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
     }
   }
   for (const difference of report.differences) difference.allowedBy = allowedBy(allow, difference);
+  report.stale = staleEntries(allow, report.differences, examined, family);
   return report;
+}
+
+/** A run passes when every difference is allowed and every allow entry was used. */
+export function passes(report) {
+  return report.differences.every(difference => difference.allowedBy) && report.stale.length === 0;
 }
 
 function statusOf(difference) {
@@ -425,9 +456,10 @@ function printReport(report, options) {
   const allowed = report.differences.filter(difference => difference.allowedBy);
   const failing = report.differences.filter(difference => !difference.allowedBy);
   console.log(`differences: ${report.differences.length} (${allowed.length} allowed, ${failing.length} not allowed)`);
+  console.log(`stale allow entries: ${report.stale.length}`);
   const shown = new Map();
   for (const difference of report.differences) {
-    const key = `${difference.file}\u0000${difference.test}\u0000${difference.kind}`;
+    const key = `${testKey(difference)}\u0000${difference.kind}`;
     const count = (shown.get(key) ?? 0) + 1;
     shown.set(key, count);
     if (difference.kind === 'timers' && count > SHOWN_GAPS_PER_TEST) continue;
@@ -435,7 +467,12 @@ function printReport(report, options) {
     console.log(`  ${difference.file} :: ${difference.test}`);
     console.log(`  ${difference.detail.replaceAll('\n', '\n  ')}`);
   }
-  return failing.length === 0;
+  for (const entry of report.stale) {
+    console.log(`\n[${entry.kind}] STALE: this allow entry matches no difference`);
+    console.log(`  ${entry.file} :: ${entry.test}`);
+    console.log(`  ${entry.detail.replaceAll('\n', '\n  ')}`);
+  }
+  return passes(report);
 }
 
 function main() {
