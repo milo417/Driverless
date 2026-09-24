@@ -6,6 +6,12 @@
       "test": "Rival 3 table cancel does not publish success or repeat a setting write",
       "kind": "timers",
       "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The test cancels inside sendReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-zaunkoenig-usb-mode.test.mjs",
+      "test": "Zaunkoenig USB mode disconnect leaves no false confirmation or automatic retry",
+      "kind": "timers",
+      "reason": "One extra 40 ms close deadline (hid-close.ts, the test's timeoutMs) after the close, no device call. The test unplugs the device inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by the unplug has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     }
   ]
 }
