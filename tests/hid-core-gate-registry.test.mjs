@@ -514,7 +514,11 @@ async function checkDriver(t, driver) {
   }
 }
 
-// The drivers are independent (one stub device each), so they run side by side.
-test('every registered driver refuses each setter when read-only or without its capability', { concurrency: true }, async t => {
-  await Promise.all(MOUSE_DRIVERS.map(driver => t.test(driver.id, t => checkDriver(t, driver))));
-});
+// One top-level test per driver; node runs a file's top-level tests one after
+// another. The I/O trace numbers a test's devices in the order they are
+// created, so they must be created in the same order on every run. Drivers run
+// side by side under one test interleave their devices, and every trace diff
+// that records this file turns into noise (tests/helpers/io-trace.mjs).
+for (const driver of MOUSE_DRIVERS) {
+  test(`${driver.id} refuses each setter when read-only or without its capability`, t => checkDriver(t, driver));
+}
