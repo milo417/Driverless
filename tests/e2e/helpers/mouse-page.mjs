@@ -202,6 +202,9 @@ export async function openMousePage(t, { browser, app, deviceScript, scripts = [
     const label = locale === 'zh' ? '连接鼠标' : 'Connect mouse';
     await page.waitFor(`${button(label)}?.disabled === false`, `the /mouse page to offer "${label}"`);
   } else await page.waitFor(ready, 'the /mouse page to be ready');
+  // The Geist font swaps in when it loads (font-display: swap) and can rewrap
+  // text above a button between finding it and clicking it.
+  await page.evaluate('document.fonts.ready.then(() => true)');
   return page;
 }
 
@@ -294,8 +297,11 @@ class MousePage {
     return this.evaluate('Math.max(0, document.documentElement.scrollWidth - window.innerWidth)');
   }
 
-  // Saves a PNG of the whole page.
+  // Saves a PNG of the whole page. From the top: a full-page capture of a
+  // scrolled page draws fixed elements at their scrolled position, so the
+  // skip link, parked just above the window, would show up in the picture.
   async screenshot(path) {
+    await this.evaluate('window.scrollTo(0, 0)');
     const { data } = await this.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
     await writeFile(path, Buffer.from(data, 'base64'));
   }

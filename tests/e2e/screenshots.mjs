@@ -18,8 +18,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const out = resolve(process.argv[2] ?? join(root, 'outputs/screenshots'));
 const sizes = { desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
 const text = {
-  en: { connect: 'Connect mouse', showAll: 'Show all HID devices', save: 'Save', stage2: 'Stage 2 DPI', ready: 'Settings ready', unsupported: 'Interface not adapted', disconnected: 'Disconnected' },
-  zh: { connect: '连接鼠标', showAll: '显示全部 HID 设备', save: '保存', stage2: '档位 2 DPI', ready: '设置读取成功', unsupported: '当前接口未适配', disconnected: '已断开' },
+  en: { connect: 'Connect mouse', showAll: 'Show all HID devices', save: 'Save', stage2: 'Stage 2 DPI', ready: 'Settings ready', unsupported: 'Interface not adapted', disconnected: 'Disconnected', writesQuestion: 'When are changes written to my mouse?' },
+  zh: { connect: '连接鼠标', showAll: '显示全部 HID 设备', save: '保存', stage2: '档位 2 DPI', ready: '设置读取成功', unsupported: '当前接口未适配', disconnected: '已断开', writesQuestion: '修改什么时候写入鼠标？' },
 };
 // pid.codes test IDs, which no driver claims, listed in the fixture catalog.
 const unknownMouse = { vendorId: 0x1209, productId: 0x0001 };
@@ -70,7 +70,13 @@ const states = {
     await page.fill(input(s.stage2, section('DPI')), '1200');
     await page.click(button(s.save, section('DPI')));
     await page.waitFor(`${status} === ${JSON.stringify(s.disconnected)}`, 'the disconnect');
-    await page.evaluate('window.scrollTo(0, 0)');
+  },
+  // The guide, with the answer about when changes are written opened.
+  guide: async (page, s) => {
+    await page.evaluate(`location.hash = '#guide'`);
+    await page.waitFor(`document.getElementById('guide-title')?.checkVisibility()`, 'the guide');
+    await page.click(button(s.writesQuestion));
+    await page.waitFor(`document.querySelector('[data-state=open] [role=region]') && document.getAnimations().every(animation => animation.playState !== 'running')`, 'the answer to open');
   },
 };
 
