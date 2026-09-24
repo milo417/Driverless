@@ -230,28 +230,6 @@ function compareDevice(label, baseEvents, headEvents) {
   return differences;
 }
 
-/** One device's events as compared: device events in order, timers as a multiset per gap, without the device number. */
-function streamOf(events) {
-  return JSON.stringify(splitEvents(events), (key, value) => key === 'd' ? undefined : value);
-}
-
-/**
- * True when the head recorded the same device streams as the base, only under
- * other device numbers. A device is numbered by the order in which the test
- * first created a session for it, and a test that drives several devices at
- * once can create them in another order from run to run (hid-compx.test.mjs
- * runs its two dialects in parallel).
- */
-function renumberedOnly(before, after) {
-  const deviceStreams = devices => [...devices]
-    .filter(([device]) => device !== NO_DEVICE)
-    .map(([, events]) => streamOf(events))
-    .sort();
-  const outside = devices => streamOf(devices.get(NO_DEVICE) ?? []);
-  return outside(before) === outside(after)
-    && JSON.stringify(deviceStreams(before)) === JSON.stringify(deviceStreams(after));
-}
-
 export function compareTest(base, head) {
   const baseCalls = base.events.filter(isCall).length;
   const headCalls = head.events.filter(isCall).length;
@@ -265,7 +243,6 @@ export function compareTest(base, head) {
     const label = device === NO_DEVICE ? 'outside any device' : `device ${device}`;
     differences.push(...compareDevice(label, before.get(device) ?? [], after.get(device) ?? []));
   }
-  if (differences.length && renumberedOnly(before, after)) return [];
   return differences;
 }
 

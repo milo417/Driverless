@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  compareTest, diffTraces, readAllowList, readManifest, readTrace, registeredFamilies, splitEvents,
+  compareTest, diffTraces, readAllowList, readManifest, readTrace, registeredFamilies, renumberedDevices, splitEvents,
 } from '../scripts/io-trace-diff.mjs';
 import { selectTests, writeManifest } from '../scripts/io-trace-record.mjs';
 import { familyOfFile, injectTraceCalls } from './helpers/io-trace-transform.mjs';
@@ -53,17 +53,19 @@ test('devices are compared one by one, so a different interleaving of two device
   assert.match(compareTest(entry(run1), entry(timerOutsideDevices))[0].detail, /^outside any device: /);
 });
 
-test('devices a test creates in another order match when every device stream has an identical match', () => {
+test('devices a test creates in another order pair up only when every device stream has an identical match', () => {
   const device = (d, byte) => [{ ...create, d }, call('open', { d }), timer(10, d), call('sendFeatureReport', { d, id: 0, x: byte })];
   const run1 = [...device(0, '01'), ...device(1, '02')];
   const run2 = [...device(0, '02'), ...device(1, '01')];
-  assert.deepEqual(compareTest(entry(run1), entry(run2)), []);
+  // compareTest reports the swap; renumberedDevices is what lets diffTraces accept it and print the pairing.
+  assert.notDeepEqual(compareTest(entry(run1), entry(run2)), []);
+  assert.deepEqual(renumberedDevices(entry(run1), entry(run2)), [{ base: 0, head: 1 }, { base: 1, head: 0 }]);
   const changed = [...device(0, '02'), ...device(1, '03')];
-  assert.deepEqual(compareTest(entry(run1), entry(changed)).map(difference => difference.kind), ['calls', 'calls']);
+  assert.equal(renumberedDevices(entry(run1), entry(changed)), undefined);
   const slower = run2.map(event => event.k === 'timer' && event.d === 1 ? timer(11, 1) : event);
-  assert.notDeepEqual(compareTest(entry(run1), entry(slower)), []);
+  assert.equal(renumberedDevices(entry(run1), entry(slower)), undefined);
   const timerOutsideDevices = [...run2, { k: 'timer', ms: 5, src: 'hid-close.ts' }];
-  assert.match(compareTest(entry(run1), entry(timerOutsideDevices)).map(difference => difference.detail).join('\n'), /outside any device: /);
+  assert.equal(renumberedDevices(entry(run1), entry(timerOutsideDevices)), undefined);
 });
 
 test('a missing or extra device call is reported at its position', () => {
