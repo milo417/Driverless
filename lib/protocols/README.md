@@ -105,7 +105,7 @@ The registry now has 25 runtime families and 402 unique USB candidates. Valkyrie
 
 [`core/`](core/) holds the lifecycle every family session shares: ownership and bounded open ([`session.ts`](core/session.ts)), the serial queue, bounded I/O, cancellable vendor delays, request/reply correlation, state publication and the write entry point with its phase events and write gate ([`write-gate.ts`](core/write-gate.ts)). Errors carry a code ([`device-error.ts`](core/device-error.ts)); the UI turns the code into zh/en text ([`error-text.ts`](core/error-text.ts)) and shows the English message under the technical details. All 31 registered families run on the core. Each moved in its own commit, and every protocol byte, retry count and delay value stayed in the family file.
 
-`MouseSessionOptions.hidApi` is still typed `HidApi`, although the core only needs the narrower `HidHost` (the `disconnect` listener). The core reads its own `SessionOptions`, which accepts a `HidHost`. Widening `MouseSessionOptions.hidApi` alone fails the type check in ten places: nine registered families declare their own options type with `hidApi?: HidApi` (CompX, Endgame, Finalmouse, G-Wolves, Keychron M6, Nape, Pulsar vMouse, Razer and SteelSeries), so their registry entries stop matching, and the unregistered Glorious V2 Pro session stores `options.hidApi` in a `HidApi` field. Widen those together with it.
+`MouseSessionOptions.hidApi` is typed `HidHost`: the core only needs its `disconnect` listener, so a native transport can supply it later without implementing the rest of WebHID.
 
 ### How a family session is built
 
