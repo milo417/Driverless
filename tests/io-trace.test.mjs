@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   compareTest, diffTraces, readAllowList, readManifest, readTrace, registeredFamilies, splitEvents,
 } from '../scripts/io-trace-diff.mjs';
-import { writeManifest } from '../scripts/io-trace-record.mjs';
+import { selectTests, writeManifest } from '../scripts/io-trace-record.mjs';
 import { familyOfFile, injectTraceCalls } from './helpers/io-trace-transform.mjs';
 
 const call = (m, extra = {}) => ({ k: 'call', f: 'incott', d: 0, m, ...extra });
@@ -226,5 +226,24 @@ test('every registered session module has a create function the transform can in
     const file = `/repo/lib/protocols/${module}.ts`;
     const traced = injectTraceCalls(readFileSync(new URL(`../lib/protocols/${module}.ts`, import.meta.url), 'utf8'), file);
     assert.ok(traced?.includes(`globalThis.__ioTrace?.(device,${JSON.stringify(familyOfFile(file))});`), module);
+  }
+});
+
+test('a family selects the tests that load its module; HID++ selects the ones that load lib/hid.ts or the registry', () => {
+  const root = mkdtempSync(join(tmpdir(), 'io-trace-select-'));
+  try {
+    mkdirSync(join(root, 'lib/protocols'), { recursive: true });
+    mkdirSync(join(root, 'tests'));
+    writeFileSync(join(root, 'lib/protocols/registry.ts'), readFileSync(new URL('../lib/protocols/registry.ts', import.meta.url)));
+    const load = path => `await vite.ssrLoadModule('${path}');\n`;
+    writeFileSync(join(root, 'tests/a-hid.test.mjs'), load('/lib/hid.ts'));
+    writeFileSync(join(root, 'tests/b-registry.test.mjs'), load('/lib/protocols/registry.ts'));
+    writeFileSync(join(root, 'tests/c-incott.test.mjs'), load('/lib/protocols/incott-session.ts'));
+    writeFileSync(join(root, 'tests/d-codec.test.mjs'), load('/lib/protocols/hidpp-codec.ts'));
+    assert.deepEqual(selectTests(root, 'hidpp'), ['tests/a-hid.test.mjs', 'tests/b-registry.test.mjs']);
+    assert.deepEqual(selectTests(root, 'incott'), ['tests/c-incott.test.mjs']);
+    assert.deepEqual(selectTests(root), ['tests/a-hid.test.mjs', 'tests/b-registry.test.mjs', 'tests/c-incott.test.mjs']);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
