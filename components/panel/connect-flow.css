@@ -76,3 +76,6 @@
   .device-action-short {display:inline}
 }
 @media (prefers-reduced-motion:reduce) {.connect-step .animate-spin {animation:none}}
+
+/* Focus lands on these headings after a device is chosen (device-panel.tsx), to keep the reading position; they are not controls. */
+.device-session-header h2[tabindex="-1"]:focus, .device-result h3[tabindex="-1"]:focus {outline:none}

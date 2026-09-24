@@ -68,6 +68,8 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   const selectedDeviceRef = useRef<HidDevice | null>(null);
   const disconnectedRef = useRef(false);
   const research = useRef<DeviceResearchHandle>(null);
+  const sessionTitle = useRef<HTMLHeadingElement>(null);
+  const focusNewDevice = useRef(false);
   useEffect(() => {
     current.current = true;
     return () => { current.current = false; requestVersion.current += 1; };
@@ -91,6 +93,15 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     hid.addEventListener('disconnect', markDisconnected);
     return () => hid.removeEventListener('disconnect', markDisconnected);
   }, []);
+  // The button that led here (Connect mouse, Show all HID devices, Read
+  // settings) is usually gone once a device is on screen, and focus would fall
+  // back to the page. Keyboard and screen-reader users continue from the result
+  // card's heading, or from the device name above its settings.
+  useEffect(() => {
+    if (!focusNewDevice.current) return;
+    focusNewDevice.current = false;
+    (document.getElementById('device-result-title') ?? sessionTitle.current)?.focus();
+  });
 
   /** A new epoch makes every status report from the previous session stale. */
   const startEpoch = useCallback((phase: HardwareSessionPhase | null) => {
@@ -141,6 +152,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     setKnownDevices(list.length);
     if (!showInterface(list, preferred < 0 ? 0 : preferred, identifyOnly)) return;
     setCatalogSelectionUnresolved(false);
+    focusNewDevice.current = true;
     // An unrecognized or identify-only device ends in the result card, which explains itself.
     if (mode === 'catalog' && preferred >= 0 && !identifyOnly) setNotice(CATALOG_MATCH_NOTICE);
   }
@@ -187,6 +199,10 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   /** Switches to another interface the chooser returned for the same device. */
   function selectInterface(index: number) {
     showInterface(devices, index, identificationOnly);
+  }
+  /** An identify-only catalog choice has a driver: read its settings now. */
+  function readSettings() {
+    focusNewDevice.current = showInterface(devices, selected, false);
   }
 
   const device = devices[selected];
@@ -243,13 +259,14 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
       <div className="device-welcome__copy">
         <h2 id="connect-title">{t("连接你的鼠标")}</h2>
         <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>
-        <ConnectSteps layout="intro" busy={busy} steps={steps} details={{
+        {/* Without WebHID there is no chooser to describe; the notice below says what to use instead. */}
+        {supported !== false && <ConnectSteps layout="intro" busy={busy} steps={steps} details={{
           choose: busy
             ? l('请在浏览器窗口中选择你的鼠标', 'Pick your mouse in the browser window')
             : l('浏览器只列出 Driverless 能设置的设备', 'The browser lists only devices Driverless can configure'),
           recognize: l('只读取设备资料，不写入任何内容', 'Driverless reads its details and writes nothing'),
-          settings: l('调整设置；暂不支持的设备会显示已知信息', 'Adjust its settings, or see what is known about it'),
-        }}/>
+          settings: l('暂不支持的设备会显示已知信息', 'Unsupported devices show what is known about them'),
+        }}/>}
         <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>
           {busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}<ArrowRight/>
         </Button>
@@ -276,7 +293,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     : <button className="device-text-action" onClick={() => connect()} disabled={busy || supported === false} aria-label={busy ? t('正在连接') : t('连接其他设备')}>
       {busy ? <LoaderCircle className="animate-spin" size={14}/> : <Usb size={14}/>}
       <span className="device-action-full">{busy ? t('正在连接') : t('连接其他设备')}</span>
-      <span className="device-action-short" aria-hidden="true">{busy ? l('连接中', 'Connecting') : l('换设备', 'Switch')}</span>
+      <span className="device-action-short" aria-hidden="true">{busy ? l('连接中', 'Connecting') : l('换设备', 'Change device')}</span>
     </button>;
 
   // Step 3: the settings when a driver took the device, otherwise the result card.
@@ -291,7 +308,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     disconnected={disconnected} shared={sharedSubmission === submissionId}
     onSelectInterface={selectInterface}
     onShare={() => research.current?.openReport()}
-    onReadSettings={() => choose(devices, selected, false)}
+    onReadSettings={readSettings}
     onBrowseCatalog={() => onNavigate('catalog')}
     onReconnect={() => connect()}
   >{deviceTools}</DeviceResult>;
@@ -307,7 +324,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   return <div className={`device-workspace device-workspace--configured${demo ? ' device-workspace--demo' : ''}`}>
     <section className="device-session" data-stage={demo ? 'demo' : stage}>
       <header className="device-session-header">
-        <h2>{title}</h2>
+        <h2 ref={sessionTitle} tabIndex={-1}>{title}</h2>
         <div className="device-session__status">{demo && <span className="connection-status" role="status">{l('演示 · 仅当前页面', 'Demo · browser only')}</span>}{headerAction}</div>
       </header>
       {!demo && <ConnectSteps layout="row" steps={steps} busy={working} live={{ text: statusText, tone: statusTone }} details={{

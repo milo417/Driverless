@@ -4,11 +4,14 @@ These tests open the real `/mouse` page in headless Chrome and drive it
 against a virtual HID mouse. Every scenario checks two things: what the user
 sees on the page, and what the virtual device received.
 
-- `mouse-page.test.mjs`: reading, saving, failed writes and unplugging.
+- `mouse-page.test.mjs`: reading, saving, which controls write on click and
+  which wait for their Save button (the rule the guide states), failed
+  writes, and unplugging or losing the connection during a write.
 - `connect-flow.test.mjs`: what a first-time user sees between Connect mouse
   and the settings or the result card: the chooser filters, Show all HID
-  devices, the result card and its actions, Chinese text, the no-WebHID
-  notice, and horizontal overflow at 1280 and 390 pixels wide.
+  devices, the result card and its actions, where keyboard focus lands,
+  Chinese text, the no-WebHID notice, and horizontal overflow at 1280 and 390
+  pixels wide.
 
 ## Run
 
@@ -146,6 +149,14 @@ Inside the page, `window.DriverlessVirtualHid` gives the test the device:
 | `inject({ kind, opcode, address, afterWrite })` | makes the next matching request misbehave |
 | `close()` | unplugs the device: fires the WebHID `disconnect` event |
 
+The model accepts SET frames only at the addresses it models (the scalar
+settings in `scalarAddresses`, the DPI stages, buttons, shortcuts and macros in
+`scyrox-buttons-device.mjs`). Any other SET frame, such as the stage count at
+address 2, throws "Virtual write range is not modeled." before it is recorded,
+so it never shows up in `device.writes` or `device.trace`. To see such a
+frame, wrap `device.sendReport`, as the Enabled DPI stages test in
+`mouse-page.test.mjs` does.
+
 Fault kinds for `inject()`: `echo-without-store` (acknowledge a SET but keep
 the old value), `drop-response`, `bad-checksum`, `truncate-response`,
 `wrong-report-id`, `transport-error`, `disconnect-after-write`,
@@ -206,8 +217,11 @@ node tests/e2e/screenshots.mjs /tmp/connect-flow
 ```
 
 Saves every connect-flow state (first visit, settings, not in the list,
-result card, unplugged during a write, no WebHID) in Chinese and English, at
-1280x800 and 390x844, as `<locale>-<size>-<state>.png`. It uses this harness
+result card, unplugged during a write, the guide's answer on when changes are
+written, no WebHID) in Chinese and English, at 1280x800 and 390x844, as
+`<locale>-<size>-<state>.png`. Each is a full-page capture taken from the
+top of the page: captured while scrolled, fixed elements such as the skip
+link would be drawn at their scrolled position. It uses this harness
 and the same fixture catalog, prints each file with its horizontal overflow,
 and exits with an error when anything overflows. Without a folder it writes
 to `outputs/screenshots/`.

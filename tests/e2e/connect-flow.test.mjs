@@ -31,6 +31,9 @@ const han = /\p{Script=Han}/u;
 const notice = `document.querySelector('.device-notice')`;
 const card = `document.querySelector('.device-result')`;
 const stepStates = `[...document.querySelectorAll('.connect-step')].map(step => step.dataset.step + ':' + step.dataset.state)`;
+const stepNames = `[...document.querySelectorAll('.connect-step__name')].map(el => el.firstChild.textContent)`;
+// What has keyboard focus: its tag and text.
+const focused = `document.activeElement.tagName + ' ' + document.activeElement.textContent`;
 const stepDetail = id => `document.querySelector('.connect-step[data-step=${id}] .connect-step__detail')?.textContent`;
 const visibleButtons = label => `[...document.querySelectorAll('button')].filter(el => el.checkVisibility() && el.textContent.trim() === ${JSON.stringify(label)}).length`;
 
@@ -62,8 +65,11 @@ test('Connect mouse asks the browser only for devices Driverless can configure',
 
   // What the user sees: all three steps done, and nothing contradicting them.
   assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognize:done', 'settings:done']);
+  assert.deepEqual(await page.evaluate(stepNames), ['Choose device', 'Recognize device', 'Adjust settings']);
   assert.equal(await page.evaluate(stepDetail('choose')), 'USB 3554:F5F6');
   assert.equal(await page.evaluate(stepDetail('settings')), 'Settings ready');
+  // The Connect mouse button is gone; focus continues from the device name.
+  assert.equal(await page.evaluate(focused), 'H2 Scyrox virtual protocol device');
   assert.equal(await page.evaluate(`document.querySelector('.device-session-header .device-text-action').innerText.trim()`), 'Connect another device');
   const text = await page.evaluate(mainText);
   assert.doesNotMatch(text, /Connect (a|your) mouse|not supported|disconnected|No device|Details retained/i);
@@ -108,6 +114,8 @@ test('an unsupported device ends in one result card with what is known and what 
   assert.deepEqual(await page.evaluate(stepStates), ['choose:done', 'recognize:attention', 'result:active']);
   assert.equal(await page.evaluate(stepDetail('recognize')), 'No driver for this interface');
   assert.equal(await page.evaluate(`document.querySelectorAll('.device-result').length`), 1);
+  // The Show all HID devices button is gone; focus continues from the result.
+  assert.equal(await page.evaluate(focused), 'H3 Driverless cannot configure this device yet');
 
   // The card: name, USB ID, the catalog's status, and the actions.
   assert.equal(await page.evaluate(`${card}.querySelector('h3').textContent`), 'Driverless cannot configure this device yet');
@@ -204,6 +212,9 @@ test('without WebHID the page says to use desktop Chrome or Edge, at phone width
   const page = await openMousePage(t, { ...setup, scripts: [noWebHidScript], viewport: { width: 390, height: 844 }, ready: `document.querySelector('.device-welcome .device-notice')` });
   assert.equal(await page.evaluate(`document.querySelector('.device-welcome .device-notice').textContent`), 'Use desktop Chrome or Edge to connect. You can browse the library or try the demo here.');
   assert.equal(await page.evaluate(`${button('Connect mouse')}.disabled`), true);
+  // No steps describing a device chooser this browser cannot open.
+  assert.equal(await page.evaluate(`!!document.querySelector('.connect-steps')`), false);
+  assert.doesNotMatch(await page.evaluate(mainText), /The browser lists only devices/);
   // The notice is on the first screen, not below the showcase.
   assert.ok(await page.evaluate(`document.querySelector('.device-welcome .device-notice').getBoundingClientRect().bottom <= window.innerHeight`));
   assert.equal(await page.overflow(), 0);
@@ -217,6 +228,8 @@ test('nothing overflows at desktop or phone width', { timeout: 30000 }, async t 
   for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const supported = await connectScyrox(t, { ...setup, viewport });
     assert.equal(await supported.overflow(), 0, `settings at ${viewport.width}px`);
+    assert.equal(await supported.evaluate(`document.querySelector('.device-session-header .device-text-action').innerText.trim()`),
+      viewport.width < 560 ? 'Change device' : 'Connect another device');
     await supported.evaluate(`window.DriverlessVirtualHid.inject({ kind: 'disconnect-after-write', opcode: 7 })`);
     await supported.fill(input('Stage 2 DPI', section('DPI')), '1200');
     await supported.click(button('Save', section('DPI')));

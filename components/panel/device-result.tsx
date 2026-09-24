@@ -77,7 +77,7 @@ export function DeviceResult({
   return <>
     <section className="device-result" data-tone={summary.tone} aria-labelledby="device-result-title">
       <p className="device-result__eyebrow">{summary.tone === 'ready' ? <CheckCircle2 size={15} aria-hidden="true"/> : <CircleAlert size={15} aria-hidden="true"/>}{summary.eyebrow}</p>
-      <h3 id="device-result-title">{summary.title}</h3>
+      <h3 id="device-result-title" tabIndex={-1}>{summary.title}</h3>
       <p className="device-result__text">{summary.text}</p>
 
       <dl className="device-result__facts">
