@@ -421,7 +421,7 @@ class HidppSession extends HidSession implements MouseSession {
     return this.writeSetting({setting:'dpi'}, consent, () => async () => {
       const baseline = await this.readState();
       if (this.extendedDpiFeature) return this.writeExtendedDpi({x:value}, baseline);
-      if (!baseline.dpi || !this.dpiFeature || !validDpi(value, baseline.dpi)) throw this.fail('invalid-value','DPI 超出设备实际报告的范围或步进。',{keepSession:true, setting:'dpi'});
+      if (!baseline.dpi || !this.dpiFeature || !validDpi(value, baseline.dpi)) throw this.fail('invalid-value','DPI 超出设备实际报告的范围或步进。',{setting:'dpi'});
       if (baseline.dpi.current === value) return baseline;
       try {
         if(await this.ensureHostControl()){
@@ -469,7 +469,7 @@ class HidppSession extends HidSession implements MouseSession {
       const draft = {...values};
       return async () => {
         if(id==='hidpp-profile-mode'){
-          if(!this.profileFeature||Object.keys(draft).length!==1||!Object.hasOwn(draft,'mode')||![1,2].includes(draft.mode))throw this.fail('invalid-value','无效的 Logitech 配置模式。',{keepSession:true, setting:'settingGroup'});
+          if(!this.profileFeature||Object.keys(draft).length!==1||!Object.hasOwn(draft,'mode')||![1,2].includes(draft.mode))throw this.fail('invalid-value','无效的 Logitech 配置模式。',{setting:'settingGroup'});
           const baseline=await this.readState();if(this.profileMode===draft.mode)return baseline;
           try{
             await this.verifyIdentity();
@@ -479,7 +479,7 @@ class HidppSession extends HidSession implements MouseSession {
             return this.publish(after);
           }catch(error){this.end(error);throw error;}
         }
-        if (id !== 'hidpp-2202-dpi' || !this.extendedDpiFeature || Object.keys(draft).length !== 2 || !Object.hasOwn(draft, 'x') || !Object.hasOwn(draft, 'y')) throw this.fail('invalid-value','未知或不完整的 DPI 设置组。',{keepSession:true, setting:'settingGroup'});
+        if (id !== 'hidpp-2202-dpi' || !this.extendedDpiFeature || Object.keys(draft).length !== 2 || !Object.hasOwn(draft, 'x') || !Object.hasOwn(draft, 'y')) throw this.fail('invalid-value','未知或不完整的 DPI 设置组。',{setting:'settingGroup'});
         const baseline = await this.readState();
         return this.writeExtendedDpi(draft, baseline);
       };
@@ -488,7 +488,7 @@ class HidppSession extends HidSession implements MouseSession {
 
   setLiftOffDistance(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'liftOffDistance'}, consent, () => async () => {
-      if (!this.extendedDpiFeature) throw this.fail('unavailable','此设备未提供可写的扩展 LOD 功能。',{keepSession:true, setting:'liftOffDistance'});
+      if (!this.extendedDpiFeature) throw this.fail('unavailable','此设备未提供可写的扩展 LOD 功能。',{setting:'liftOffDistance'});
       const baseline = await this.readState();
       return this.writeExtendedDpi({lod:value}, baseline);
     });
@@ -497,7 +497,7 @@ class HidppSession extends HidSession implements MouseSession {
   setPollingRate(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'pollingRate'}, consent, () => async () => {
       const baseline = await this.readState();
-      if (!baseline.pollingRate || (!this.rateFeature&&!this.extendedRateFeature) || !Number.isInteger(value) || !baseline.pollingRate.options.includes(value)) throw this.fail('invalid-value','回报率不在设备实际报告的选项中。',{keepSession:true, setting:'pollingRate'});
+      if (!baseline.pollingRate || (!this.rateFeature&&!this.extendedRateFeature) || !Number.isInteger(value) || !baseline.pollingRate.options.includes(value)) throw this.fail('invalid-value','回报率不在设备实际报告的选项中。',{setting:'pollingRate'});
       if (baseline.pollingRate.current === value) return baseline;
       try {
         if(await this.ensureHostControl()){
