@@ -1,5 +1,6 @@
 import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidHost, type HidTransport } from './core/transport';
 import {STEELSERIES_CANDIDATE as C,STEELSERIES_POLLING} from './steelseries-candidates';
@@ -80,7 +81,7 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
     // bytes and reject unsupported multipliers rather than display a guessed DPI.
     for(let slot=0;slot<5;slot++) {
       const reply=await this.query(0x13,0,slot);
-      if (reply[0] !== table[4+slot] || reply[1] !== 0 || reply[2] !== table[2]-1 || reply[3] !== table[3]-1 || reply.slice(4).some(Boolean)) throw new Error('SteelSeries preset changed or uses unsupported DCPI.');
+      if (reply[0] !== table[4+slot] || reply[1] !== 0 || reply[2] !== table[2]-1 || reply[3] !== table[3]-1 || reply.slice(4).some(Boolean)) throw this.fail('unsupported','SteelSeries preset changed or uses unsupported DCPI.');
       dcpi.push(reply[1]);
     }
     // GG's descriptor erroneously names 04 as GET. Firmware dispatch proves 14.
@@ -90,7 +91,7 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
   }
   private async stableConfig():Promise<SteelSeriesConfig> {
     const a=await this.readConfig();const b=await this.readConfig();
-    if (!sameSteelSeriesConfig(a,b)) throw new Error('SteelSeries settings changed during read.');return b;
+    if (!sameSteelSeriesConfig(a,b)) throw this.fail('changed-during-read','SteelSeries settings changed during read.');return b;
   }
   private publish(config:SteelSeriesConfig):SteelSeriesDeviceState {
     this.connected();
@@ -115,7 +116,7 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
     if (!this.owned) {
       await this.open();
       const fw=await this.query(0x10,0);
-      if (fw[0] !== C.firmwareMinor || fw[1] !== C.firmwareMajor || fw.slice(2).some(Boolean)) throw new Error('Unreviewed SteelSeries firmware. Only Rival 3 firmware 0.81 is enabled.');
+      if (fw[0] !== C.firmwareMinor || fw[1] !== C.firmwareMajor || fw.slice(2).some(Boolean)) throw this.fail('unsupported','Unreviewed SteelSeries firmware. Only Rival 3 firmware 0.81 is enabled.');
     }
     return this.publish(await this.stableConfig());
   });}
@@ -123,23 +124,23 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
   private async write(snapshot:SteelSeriesConfig,build:(c:SteelSeriesConfig)=>{frame:Uint8Array<ArrayBuffer>;expected:SteelSeriesConfig}):Promise<SteelSeriesDeviceState> {
     const before=await this.stableConfig();
     // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
-    if (before.issues.length) throw new Error(`SteelSeries is read-only because a value could not be decoded: ${before.issues.map(issue=>issue.reason).join('; ')}`);
-    if (!sameSteelSeriesConfig(before,snapshot)) throw new Error('SteelSeries settings changed since they were displayed. Reconnect and read settings before editing.');
+    if (before.issues.length) throw this.fail('read-only',`SteelSeries is read-only because a value could not be decoded: ${before.issues.map(issue=>issue.reason).join('; ')}`);
+    if (!sameSteelSeriesConfig(before,snapshot)) throw this.fail('stale','SteelSeries settings changed since they were displayed. Reconnect and read settings before editing.');
     const {frame,expected}=build(before);if (sameSteelSeriesConfig(before,expected)) return this.publish(before);
     await this.sending(async()=>{
       await this.io(()=>this.device.sendReport!(0,frame));
       await this.sleep(50);
     });
     // Verify live settings before committing flash, then query hardware again.
-    if (!sameSteelSeriesConfig(await this.verifying(()=>this.stableConfig()),expected)) throw new Error('SteelSeries live readback mismatch.');
+    if (!sameSteelSeriesConfig(await this.verifying(()=>this.stableConfig()),expected)) throw this.fail('readback-mismatch','SteelSeries live readback mismatch.');
     await this.sending(async()=>{
       await this.io(()=>this.device.sendReport!(0,steelSeriesCommand(0x09,0)));
       await this.sleep(200);
     });
-    const after=await this.verifying(()=>this.stableConfig());if (!sameSteelSeriesConfig(after,expected)) throw new Error('SteelSeries post-save readback mismatch.');return this.publish(after);
+    const after=await this.verifying(()=>this.stableConfig());if (!sameSteelSeriesConfig(after,expected)) throw this.fail('readback-mismatch','SteelSeries post-save readback mismatch.');return this.publish(after);
   }
   private snapshot():SteelSeriesConfig {
-    if (!this.shown) throw this.failure ?? new Error('Connect the SteelSeries device first.');
+    if (!this.shown) throw this.failure ?? this.fail('not-connected','Connect the SteelSeries device first.',{keepSession:true});
     // Every setter funnels through here, so one gate covers all of them.
     if (this.shown.issues.length) throw this.fail('read-only',`SteelSeries is read-only because a value could not be decoded: ${this.shown.issues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
     return structuredClone(this.shown);
@@ -184,6 +185,6 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
 }
 export function createSteelSeriesSession(device:HidDevice,options:SteelSeriesSessionOptions={}):SteelSeriesSession {
   const output=requireTransport(device,['output','input']);
-  if (!matchSteelSeriesAdapter(device) || !output) throw new Error('No reviewed SteelSeries adapter matches this HID device.');
+  if (!matchSteelSeriesAdapter(device) || !output) throw new DeviceError('unsupported','No reviewed SteelSeries adapter matches this HID device.');
   return new Session(output,{...options});
 }
