@@ -380,21 +380,25 @@ export function frameBytes(data) {
   return Uint8Array.from(data ?? []);
 }
 
-// ----- sending() windows -----
+// ----- sending() windows and write phases -----
 
 /**
  * Wraps HidSession.prototype.sending to keep, per watched device, how many
- * sending() calls are running and the write phase its session last emitted.
- * send() is handed through unchanged; its window closes when the promise it
- * returned settles.
+ * sending() calls are running, and writeSetting() to follow the write phases
+ * its session emits from the first one ('checking'). send() is handed through
+ * unchanged; its window closes when the promise it returned settles.
  */
 function trackSending(HidSession, recordOf) {
-  const original = HidSession.prototype.sending;
-  HidSession.prototype.sending = function sending(send) {
+  const { sending, writeSetting } = HidSession.prototype;
+  HidSession.prototype.writeSetting = function (...args) {
     const record = recordOf(this.device);
-    if (!record) return original.call(this, send);
-    followPhases(this, record);
-    return original.call(this, () => {
+    if (record) followPhases(this, record);
+    return writeSetting.apply(this, args);
+  };
+  HidSession.prototype.sending = function (send) {
+    const record = recordOf(this.device);
+    if (!record) return sending.call(this, send);
+    return sending.call(this, () => {
       record.windows++;
       const close = () => { record.windows--; };
       try {
