@@ -13,6 +13,13 @@
 // Devices are compared one by one because a test that drives several devices
 // at once interleaves them differently from run to run.
 //
+// Devices are numbered in the order the test creates their first session, so
+// a test that creates sessions from two loops running at once can give the
+// same streams other numbers from run to run. When a test differs device by
+// device, it still passes if every base device pairs with a head device whose
+// stream is identical (events, bytes, order and timers); the report prints the
+// pairing. A changed byte, call or timer on any device leaves no such pairing.
+//
 // It also fails, and no allow entry can excuse it (lost-io, no-coverage), when:
 // - a test recorded device calls on the base and none on the head
 //   (the trace hook stopped attaching, so the comparison proves nothing);
@@ -206,6 +213,56 @@ export function compareTest(base, head) {
   return differences;
 }
 
+// ----- device numbering -----
+
+/** One device's events, in the form compareDevice() compares, with the device number left out. */
+function streamWithoutNumber(events) {
+  const { device, gaps } = splitEvents(events);
+  const unnumbered = device.map(event => describeEvent({ ...event, d: '#' }));
+  return JSON.stringify({ unnumbered, gaps });
+}
+
+/** Head device numbers by stream, in the order the head numbered them. */
+function headDevicesByStream(after) {
+  const byStream = new Map();
+  for (const [device, events] of after) {
+    if (device === NO_DEVICE) continue;
+    const stream = streamWithoutNumber(events);
+    if (!byStream.has(stream)) byStream.set(stream, []);
+    byStream.get(stream).push(device);
+  }
+  return byStream;
+}
+
+/**
+ * Pairs every base device with a head device whose stream is identical, and
+ * returns the pairs whose numbers differ: [{base, head}]. Returns undefined
+ * when no pairing makes every stream identical, or when the timers outside any
+ * device differ. Devices with identical streams pair in number order, so they
+ * keep their numbers.
+ */
+export function renumberedDevices(base, head) {
+  const before = eventsByDevice(base.events);
+  const after = eventsByDevice(head.events);
+  if (compareDevice('outside any device', before.get(NO_DEVICE) ?? [], after.get(NO_DEVICE) ?? []).length) {
+    return undefined;
+  }
+  const unpaired = headDevicesByStream(after);
+  const moved = [];
+  for (const [device, events] of before) {
+    if (device === NO_DEVICE) continue;
+    const match = unpaired.get(streamWithoutNumber(events))?.shift();
+    if (match === undefined) return undefined;
+    if (match !== device) moved.push({ base: device, head: match });
+  }
+  const headLeftOver = [...unpaired.values()].some(devices => devices.length > 0);
+  return headLeftOver ? undefined : moved;
+}
+
+function describeRenumbering(moved) {
+  return moved.map(pair => `base device ${pair.base} is head device ${pair.head}`).join(', ');
+}
+
 // ----- allow list -----
 
 export function readAllowList(source) {
@@ -261,7 +318,7 @@ function missingInHead(baseEntry, headFiles) {
 function emptyReport() {
   return {
     compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0,
-    baseEvents: 0, headEvents: 0, differences: [], coverage: [],
+    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [],
   };
 }
 
@@ -294,7 +351,10 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
     report.baseEvents += baseEntry.events.length;
     report.headEvents += headEntry.events.length;
     if (baseEntry.events.some(isCall)) report.withCalls++;
-    for (const difference of compareTest(baseEntry, headEntry)) report.differences.push({ file, test, ...difference });
+    const differences = compareTest(baseEntry, headEntry);
+    const moved = differences.length ? renumberedDevices(baseEntry, headEntry) : undefined;
+    if (moved) report.renumbered.push({ file, test, moved });
+    else for (const difference of differences) report.differences.push({ file, test, ...difference });
   }
   for (const [key, headEntry] of head) if (!base.has(key) && selected(headEntry)) report.newInHead++;
 
@@ -327,6 +387,11 @@ function printReport(report, options) {
     console.log(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
   }
   console.log(`events compared: base ${report.baseEvents}, head ${report.headEvents}`);
+  console.log(`renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`);
+  for (const { file, test, moved } of report.renumbered) {
+    console.log(`  ${file} :: ${test}`);
+    console.log(`    ${describeRenumbering(moved)}`);
+  }
   const allowed = report.differences.filter(difference => difference.allowedBy);
   const failing = report.differences.filter(difference => !difference.allowedBy);
   console.log(`differences: ${report.differences.length} (${allowed.length} allowed, ${failing.length} not allowed)`);
