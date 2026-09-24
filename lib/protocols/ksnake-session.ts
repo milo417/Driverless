@@ -154,8 +154,8 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
   }
   private setConfig(target:WriteTarget,operation:'dpi'|'stage'|'polling'|'lod',value:number,consent?:{confirm:true},stage?:number):Promise<DeviceRuntimeState>{
     return this.writeSetting(target,consent,()=>{
-      if(operation==='dpi'?!validKsnakeDpi(value):operation==='polling'?!this.match.pollingRates.includes(value):operation==='lod'?![1,2].includes(value):!Number.isInteger(value)||value<1||value>6)throw new Error('Unsupported K-snake setting value.');
-      if(stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>6))throw new Error('Invalid K-snake DPI stage.');
+      if(operation==='dpi'?!validKsnakeDpi(value):operation==='polling'?!this.match.pollingRates.includes(value):operation==='lod'?![1,2].includes(value):!Number.isInteger(value)||value<1||value>6)throw this.fail('invalid-value','Unsupported K-snake setting value.',{keepSession:true,setting:target.setting});
+      if(stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>6))throw this.fail('invalid-value','Invalid K-snake DPI stage.',{keepSession:true,setting:'dpiStage'});
       const displayed=this.shown?ksnakeConfigurationKey(this.shown):undefined;
       return async()=>{
         const current=await this.preflight(displayed),expected=structuredClone(current);
@@ -165,7 +165,7 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
         else{if(![1,2].includes(current.lod))throw this.fail('unavailable','The K-snake lift-off setting is unavailable.',{keepSession:true,refresh:true,setting:'liftOffDistance'});expected.lod=value;}
         if(ksnakeConfigurationKey(expected)===ksnakeConfigurationKey(current))return this.publish(current);
         await this.sending(()=>this.sendWrite(encodeKsnakeConfig(expected)));
-        const after=await this.verifying(()=>this.readConfig());if(ksnakeConfigurationKey(after)!==ksnakeConfigurationKey(expected))throw new Error('K-snake settings readback mismatch. Reconnect to read the device.');return this.publish(after);
+        const after=await this.verifying(()=>this.readConfig());if(ksnakeConfigurationKey(after)!==ksnakeConfigurationKey(expected))throw this.fail('readback-mismatch','K-snake settings readback mismatch. Reconnect to read the device.');return this.publish(after);
       };
     });
   }
@@ -177,8 +177,8 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     return this.writeSetting({setting:'buttonAction',item:button},consent,()=>{
       const action=KSNAKE_BUTTON_ACTIONS.find(row=>row.id===actionId);
-      if(!action||!Number.isInteger(button)||button<2||button>6)throw new Error('K-snake button action is not editable.');
-      if(this.buttons&&!ksnakeButtonEditKeepsLeftClick(this.buttons,button,action.bytes))throw new Error('Keep at least one K-snake left-click binding.');
+      if(!action||!Number.isInteger(button)||button<2||button>6)throw this.fail('unavailable','K-snake button action is not editable.',{keepSession:true,setting:'buttonAction'});
+      if(this.buttons&&!ksnakeButtonEditKeepsLeftClick(this.buttons,button,action.bytes))throw this.fail('rule-violation','Keep at least one K-snake left-click binding.',{keepSession:true,setting:'buttonAction',params:{rule:'keep-left-click'}});
       const shown=this.buttons?ksnakeButtonsKey(this.buttons):undefined,displayed=this.shown?ksnakeConfigurationKey(this.shown):undefined;
       return async()=>{
         const config=await this.preflight(displayed);
@@ -189,8 +189,8 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
         if(ksnakeButtonsKey(current)===ksnakeButtonsKey(expected))return this.publish(config);
         await this.sending(()=>this.sendWrite(encodeKsnakeButtons(current,button,action.bytes)));
         const after=await this.verifying(()=>this.consistent('buttons',decodeKsnakeButtons,ksnakeButtonsKey));
-        if(ksnakeButtonsKey(after)!==ksnakeButtonsKey(expected))throw new Error('K-snake button readback mismatch. Reconnect to read the device.');
-        const afterConfig=await this.readConfig();if(ksnakeConfigurationKey(afterConfig)!==ksnakeConfigurationKey(config))throw new Error('K-snake configuration changed during button mapping.');
+        if(ksnakeButtonsKey(after)!==ksnakeButtonsKey(expected))throw this.fail('readback-mismatch','K-snake button readback mismatch. Reconnect to read the device.');
+        const afterConfig=await this.readConfig();if(ksnakeConfigurationKey(afterConfig)!==ksnakeConfigurationKey(config))throw this.fail('changed-during-read','K-snake configuration changed during button mapping.');
         this.buttons=after;return this.publish(afterConfig);
       };
     });
@@ -198,6 +198,6 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
 }
 export function createKsnakeSession(device:HidDevice,options:KsnakeSessionOptions={}):MouseSession {
   const match=matchKsnakeAdapter(device),output=requireTransport(device,['output','input']);
-  if(!match||!output)throw new Error('No K-snake X11 configuration interface matches this device.');
+  if(!match||!output)throw new DeviceError('unsupported','No K-snake X11 configuration interface matches this device.');
   return new Session(output,match,{...options});
 }
