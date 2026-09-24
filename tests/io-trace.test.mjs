@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   compareTest, diffTraces, readAllowList, readManifest, readTrace, registeredFamilies, splitEvents,
 } from '../scripts/io-trace-diff.mjs';
-import { writeManifest } from '../scripts/io-trace-record.mjs';
+import { selectTests, writeManifest } from '../scripts/io-trace-record.mjs';
 import { familyOfFile, injectTraceCalls } from './helpers/io-trace-transform.mjs';
 
 const call = (m, extra = {}) => ({ k: 'call', f: 'incott', d: 0, m, ...extra });
@@ -51,6 +51,19 @@ test('devices are compared one by one, so a different interleaving of two device
   assert.match(difference.detail, /^device 1: timer ms after device event 1 /);
   const timerOutsideDevices = [...run1, { k: 'timer', ms: 5, src: 'hid-close.ts' }];
   assert.match(compareTest(entry(run1), entry(timerOutsideDevices))[0].detail, /^outside any device: /);
+});
+
+test('devices a test creates in another order match when every device stream has an identical match', () => {
+  const device = (d, byte) => [{ ...create, d }, call('open', { d }), timer(10, d), call('sendFeatureReport', { d, id: 0, x: byte })];
+  const run1 = [...device(0, '01'), ...device(1, '02')];
+  const run2 = [...device(0, '02'), ...device(1, '01')];
+  assert.deepEqual(compareTest(entry(run1), entry(run2)), []);
+  const changed = [...device(0, '02'), ...device(1, '03')];
+  assert.deepEqual(compareTest(entry(run1), entry(changed)).map(difference => difference.kind), ['calls', 'calls']);
+  const slower = run2.map(event => event.k === 'timer' && event.d === 1 ? timer(11, 1) : event);
+  assert.notDeepEqual(compareTest(entry(run1), entry(slower)), []);
+  const timerOutsideDevices = [...run2, { k: 'timer', ms: 5, src: 'hid-close.ts' }];
+  assert.match(compareTest(entry(run1), entry(timerOutsideDevices)).map(difference => difference.detail).join('\n'), /outside any device: /);
 });
 
 test('a missing or extra device call is reported at its position', () => {
@@ -226,5 +239,24 @@ test('every registered session module has a create function the transform can in
     const file = `/repo/lib/protocols/${module}.ts`;
     const traced = injectTraceCalls(readFileSync(new URL(`../lib/protocols/${module}.ts`, import.meta.url), 'utf8'), file);
     assert.ok(traced?.includes(`globalThis.__ioTrace?.(device,${JSON.stringify(familyOfFile(file))});`), module);
+  }
+});
+
+test('a family selects the tests that load its module; HID++ selects the ones that load lib/hid.ts or the registry', () => {
+  const root = mkdtempSync(join(tmpdir(), 'io-trace-select-'));
+  try {
+    mkdirSync(join(root, 'lib/protocols'), { recursive: true });
+    mkdirSync(join(root, 'tests'));
+    writeFileSync(join(root, 'lib/protocols/registry.ts'), readFileSync(new URL('../lib/protocols/registry.ts', import.meta.url)));
+    const load = path => `await vite.ssrLoadModule('${path}');\n`;
+    writeFileSync(join(root, 'tests/a-hid.test.mjs'), load('/lib/hid.ts'));
+    writeFileSync(join(root, 'tests/b-registry.test.mjs'), load('/lib/protocols/registry.ts'));
+    writeFileSync(join(root, 'tests/c-incott.test.mjs'), load('/lib/protocols/incott-session.ts'));
+    writeFileSync(join(root, 'tests/d-codec.test.mjs'), load('/lib/protocols/hidpp-codec.ts'));
+    assert.deepEqual(selectTests(root, 'hidpp'), ['tests/a-hid.test.mjs', 'tests/b-registry.test.mjs']);
+    assert.deepEqual(selectTests(root, 'incott'), ['tests/c-incott.test.mjs']);
+    assert.deepEqual(selectTests(root), ['tests/a-hid.test.mjs', 'tests/b-registry.test.mjs', 'tests/c-incott.test.mjs']);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });

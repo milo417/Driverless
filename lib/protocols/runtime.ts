@@ -1,4 +1,6 @@
-import { createHidCloser } from './hid-close';
+import { DeviceError } from './core/device-error';
+import { HidSession } from './core/session';
+import { requireTransport, type HidTransport, type InputReport } from './core/transport';
 import type { DpiOperationPort, DpiProjection } from './dpi-operations';
 import type { DeviceButtonParameters, DeviceDpiTable, DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceMacroStore, DeviceSettingGroup } from './settings-types';
 import { hasLongChannel, hasShortChannel, HIDPP_DISCOVERY_SOURCE, isHidppDiscoveryIdentity } from './hidpp-discovery';
@@ -94,11 +96,6 @@ export interface MouseSession extends EventTarget {
   cancel():void;
   disconnect():Promise<void>;
 }
-interface RuntimeHidDevice extends HidDevice, EventTarget {
-  opened:boolean; open():Promise<void>; close():Promise<void>;
-  sendReport(reportId:number, data:BufferSource):Promise<void>;
-}
-interface InputReportEvent extends Event { device:RuntimeHidDevice; reportId:number; data:DataView }
 const SOURCE = 'https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/';
 
 
@@ -116,21 +113,20 @@ export function matchRuntimeAdapter(device:HidDevice):RuntimeAdapterMatch | null
     evidence:[`${SOURCE}src/hidpp20.c`, known ? `${SOURCE}data/devices/logitech-g102-g203.device` : HIDPP_DISCOVERY_SOURCE]};
 }
 
-function errorOf(error:unknown):Error { return error instanceof Error ? error : new Error(String(error)); }
-const owners = new WeakMap<RuntimeHidDevice, HidppSession>();
-const lastPingMarks = new WeakMap<RuntimeHidDevice, number>();
-class HidppProbeFailure extends Error {}
+const lastPingMarks = new WeakMap<HidTransport, number>();
+/**
+ * A HID++ error reply, or a pairing slot that did not answer. The probes and
+ * optional reads that may fail catch it and go on; anywhere else it ends the session.
+ */
+class HidppProbeFailure extends DeviceError {}
 
-class HidppSession extends EventTarget implements MouseSession {
-  private closer?:()=>Promise<void>;
-  private device:RuntimeHidDevice;
-  private match:RuntimeAdapterMatch;
-  private hidApi?:HidApi;
-  private timeoutMs:number;
-  private queue:Promise<unknown> = Promise.resolve();
-  private terminal?:Error;
-  private pending?:{target:number;feature:number; address:number; recoverable:boolean;resolve:(data:Uint8Array)=>void;protocolError:(error:Error)=>void; reject:(error:Error)=>void; timer:ReturnType<typeof setTimeout>};
-  private state?:DeviceRuntimeState;
+/**
+ * What a reply must echo (device index, feature index, function and software ID),
+ * and whether a HID++ error reply goes back to the caller instead of ending the session.
+ */
+interface HidppRequest { target:number; feature:number; address:number; recoverable:boolean }
+
+class HidppSession extends HidSession implements MouseSession {
   private dpiFeature = 0;
   private extendedDpiFeature = 0;
   private extendedDpi?:ExtendedDpiSnapshot;
@@ -146,109 +142,84 @@ class HidppSession extends EventTarget implements MouseSession {
   private readonly receiver:boolean;
   private softwareId = 0;
 
-  private openPending?:Promise<void>;
-  private ownedOpen = false;
-  private rejectOpen?:(error:Error)=>void;
-  private shortInput:boolean;
-  private shortOutput:boolean;
+  private readonly shortInput:boolean;
+  private readonly shortOutput:boolean;
 
-  constructor(device:RuntimeHidDevice, match:RuntimeAdapterMatch, options:MouseSessionOptions) {
-    super(); this.device = device; this.match = match;
+  constructor(device:HidTransport, private readonly match:RuntimeAdapterMatch, options:MouseSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;
+    if (!Number.isFinite(timeoutMs) || timeoutMs < 10 || timeoutMs > 10000) throw new Error('Invalid HID timeout.');
+    // An error in the queue does not end the session by itself: the try/catch
+    // blocks below end it, so a rejected setting value keeps the session open.
+    super(device, options, {
+      label:'HID++', timeoutMs, input:'construct', openBeforeDeadline:true,
+      readConsent:false, queueErrors:'keep', endOnIdentityChange:true,
+      disconnectDetail:error => ({reason:error.message, error}),
+      text:{
+        consentWrite:'每次写入都需要明确确认。',
+        identityChanged:'设备身份或 HID 描述已改变。',
+        busy:'此设备已由其他会话打开，请先断开旧会话。',
+        busyOpening:'此设备仍有会话正在打开或关闭，请稍后重试。',
+        timeout:'HID 通信超时。会话已关闭，请退出其他鼠标驱动后重连。',
+        openTimeout:'打开 HID 设备超时。',
+        concurrent:'Concurrent HID command blocked.',
+        cancelled:'HID 会话已取消，请重新连接。',
+        closed:'HID 会话已断开。',
+        disconnected:'设备已拔出，请重新连接。',
+      },
+    });
     this.receiver=!!hidppReceiverCandidate(device);this.routed=this.receiver||!!hidppUsbRoutingCandidate(device);
     this.shortInput = hasShortChannel(device, 'inputReports'); this.shortOutput = hasShortChannel(device, 'outputReports');
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {hid?:HidApi}).hid);
-    this.timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isFinite(this.timeoutMs) || this.timeoutMs < 10 || this.timeoutMs > 10000) throw new Error('Invalid HID timeout.');
-    device.addEventListener('inputreport', this.onInput);
-    this.hidApi?.addEventListener('disconnect', this.onDisconnect);
   }
 
-  private onDisconnect = (event:Event) => {
-    if ((event as Event & {device:HidDevice}).device === this.device) this.stop(new Error('设备已拔出，请重新连接。'));
-  };
+  protected identityHolds():boolean {
+    return this.device.vendorId === this.match.vendorId && this.device.productId === this.match.productId
+      && !!matchRuntimeAdapter(this.device)
+      && hasShortChannel(this.device, 'inputReports') === this.shortInput
+      && hasShortChannel(this.device, 'outputReports') === this.shortOutput;
+  }
 
-  private onInput = (event:Event) => {
-    const input = event as InputReportEvent;
-    const pending = this.pending;
-    if (!pending || input.device !== this.device || (input.reportId !== 0x11 && !(input.reportId === 0x10 && this.shortInput)) || !(input.data instanceof DataView)) return;
+  /**
+   * The reply to `request`, a correlated HID++ error reply, or undefined when
+   * the report belongs to something else. A malformed correlated reply, or an
+   * error reply to a request that cannot recover, ends the session.
+   */
+  private reply(input:InputReport, request:HidppRequest):{value:Uint8Array}|{error:DeviceError}|undefined {
+    if ((input.reportId !== 0x11 && !(input.reportId === 0x10 && this.shortInput)) || !(input.data instanceof DataView)) return undefined;
     const data = new Uint8Array(input.data.buffer, input.data.byteOffset, input.data.byteLength);
-    if (data.length < 3 || data[0] !== pending.target) return;
-    const normal = data[1] === pending.feature && data[2] === pending.address;
-    const protocolError = (data[1] === 0xff || data[1] === 0x8f) && data[2] === pending.feature && data[3] === pending.address;
-    if (!normal && !protocolError) return;
-    if (data.length !== (input.reportId === 0x11 ? 19 : 6)) { this.stop(new Error('HID 回复长度不符合已确认的报告描述。')); return; }
+    if (data.length < 3 || data[0] !== request.target) return undefined;
+    const normal = data[1] === request.feature && data[2] === request.address;
+    const protocolError = (data[1] === 0xff || data[1] === 0x8f) && data[2] === request.feature && data[3] === request.address;
+    if (!normal && !protocolError) return undefined;
+    if (data.length !== (input.reportId === 0x11 ? 19 : 6)) throw new Error('HID 回复长度不符合已确认的报告描述。');
     if (protocolError) {
-      const error=new HidppProbeFailure(`设备拒绝 HID++ 请求 (0x${data[4].toString(16).padStart(2, '0')})。`);
-      if(pending.recoverable)pending.protocolError(error);else this.stop(error);return;
+      const error = new HidppProbeFailure('device-rejected', `设备拒绝 HID++ 请求 (0x${data[4].toString(16).padStart(2, '0')})。`);
+      if (!request.recoverable) throw error;
+      return {error};
     }
-    pending.resolve(data.slice(3));
-  };
-
-  private check():void {
-    if (this.terminal) throw this.terminal;
-    if (this.device.vendorId !== this.match.vendorId || this.device.productId !== this.match.productId || !matchRuntimeAdapter(this.device) || hasShortChannel(this.device, 'inputReports') !== this.shortInput || hasShortChannel(this.device, 'outputReports') !== this.shortOutput) {
-      const error = new Error('设备身份或 HID 描述已改变。'); this.stop(error); throw error;
-    }
-  }
-
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const result = this.queue.then(async () => { this.check(); return operation(); });
-    this.queue = result.catch(() => undefined);
-    return result;
-  }
-
-  private stop(error:Error):void {
-    if (this.terminal) return;
-    this.terminal = error; this.state = undefined;
-    this.rejectOpen?.(error);
-    if (this.pending) { clearTimeout(this.pending.timer); this.pending.reject(error); this.pending = undefined; }
-    this.device.removeEventListener('inputreport', this.onInput);
-    this.hidApi?.removeEventListener('disconnect', this.onDisconnect);
-    this.dispatchEvent(new CustomEvent('disconnect', {detail:{reason:error.message, error}}));
-    void this.closeDevice().catch(() => undefined);
-  }
-
-  private closeDevice():Promise<void> {
-    this.closer ??= createHidCloser({
-      device:this.device, ownsDevice:() => this.ownedOpen && owners.get(this.device) === this,
-      opening:() => this.openPending,
-      release:() => { if (owners.get(this.device) === this) owners.delete(this.device); this.ownedOpen = false; },
-      timeoutMs:this.timeoutMs, label:'HID++',
-    });
-    return this.closer();
+    return {value:data.slice(3)};
   }
 
   private async command(feature:number, command:number, parameters:readonly number[] = [], options:{target?:number;recoverable?:boolean;optionalReply?:boolean}={}):Promise<Uint8Array> {
     this.check();
     if (!this.device.opened) throw new Error('设备未打开。');
-    if (this.pending) throw new Error('Concurrent HID command blocked.');
     this.softwareId = this.softwareId % 15 + 1;
     if (this.softwareId === 1 || this.softwareId === 8) this.softwareId++;
     const packet = encodeHidpp(feature, command, this.softwareId, parameters);
     packet[0]=options.target??this.target;
     const short = !this.receiver&&packet[0]===0xff&&this.shortOutput && parameters.length <= 3;
-    return new Promise<Uint8Array>((resolve, reject) => {
-      let response:Uint8Array | undefined;
-      let replyError:Error|undefined;
-      let sent = false;
-      const timer = setTimeout(() => {
-        if(options.recoverable&&sent){if(this.pending?.timer===timer)this.pending=undefined;reject(new HidppProbeFailure('HID++ pairing slot did not answer.'));}
-        else this.stop(new Error('HID 通信超时。会话已关闭，请退出其他鼠标驱动后重连。'));
-      }, this.timeoutMs);
-      const finish = () => {
-        if (!sent || (!response&&!replyError) || this.terminal || this.pending?.timer!==timer) return;
-        this.pending = undefined; clearTimeout(timer);if(replyError)reject(replyError);else resolve(response!);
-      };
-      this.pending = {target:packet[0],feature, address:packet[2],recoverable:options.recoverable===true || options.optionalReply===true,resolve:data => { response ??= data; finish(); },protocolError:error=>{replyError??=error;finish();}, reject, timer};
-      // Register before sending: a fast device can reply before sendReport resolves.
-      Promise.resolve().then(() => { this.check(); return this.device.sendReport(short ? 0x10 : 0x11, short ? packet.slice(0, 6) : packet); }).then(() => { sent = true; finish(); }).catch(error => this.stop(errorOf(error)));
+    const request:HidppRequest = {target:packet[0], feature, address:packet[2], recoverable:options.recoverable===true || options.optionalReply===true};
+    // request() registers the reply before sending: a fast device can reply before sendReport resolves.
+    return this.request({
+      send:() => this.device.sendReport!(short ? 0x10 : 0x11, short ? packet.slice(0, 6) : packet),
+      accept:input => this.reply(input, request),
+      // Only a pairing-slot probe whose send completed may time out without ending the session.
+      onTimeout:sent => options.recoverable && sent ? {error:new HidppProbeFailure('timeout', 'HID++ pairing slot did not answer.')} : 'end',
     });
   }
 
   private publish(state:DeviceRuntimeState):DeviceRuntimeState {
-    this.check(); this.state = structuredClone(state);
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
-    return structuredClone(state);
+    this.check();
+    return this.showState(state);
   }
 
   private async featureAt(id:number,target=this.target):Promise<Uint8Array> {
@@ -315,16 +286,7 @@ class HidppSession extends EventTarget implements MouseSession {
     return this.enqueue(async () => {
       if (this.state) return this.readState();
       try {
-        if (owners.has(this.device) && owners.get(this.device) !== this) throw new Error('此设备仍有会话正在打开或关闭，请稍后重试。');
-        if (this.device.opened) throw new Error('此设备已由其他会话打开，请先断开旧会话。');
-        owners.set(this.device, this);
-        this.ownedOpen = true;
-        this.openPending = this.device.open();
-        let timer:ReturnType<typeof setTimeout> | undefined;
-        try {
-          await Promise.race([this.openPending, new Promise<never>((_, reject) => { this.rejectOpen = reject; timer = setTimeout(() => reject(new Error('打开 HID 设备超时。')), this.timeoutMs); })]);
-        } finally { clearTimeout(timer); this.rejectOpen = undefined; }
-        this.check();
+        await this.open();
         const protocol=await this.selectTarget();
         await this.verifyIdentity();
         const reportedName=await this.deviceName();
@@ -333,7 +295,7 @@ class HidppSession extends EventTarget implements MouseSession {
         const connection=this.identity?.usbId===this.device.productId.toString(16).toUpperCase()?'wired':this.receiver?'receiver':this.match.connection;
         this.state = {adapterId:this.match.adapterId, model, connection, protocolVersion:`${protocol[0]}.${protocol[1]}`, hardwareVerified:false, writeMode:this.routed?'experimental-volatile':this.match.discovery ? 'experimental-device' : 'experimental-volatile'};
         return await this.readState();
-      } catch (error) { this.stop(errorOf(error)); throw error; }
+      } catch (error) { this.end(error); throw error; }
     });
   }
 
@@ -441,7 +403,7 @@ class HidppSession extends EventTarget implements MouseSession {
       if (profileAfter?.mode!==profile?.mode || profileAfter?.activeProfile!==profile?.activeProfile) throw new Error('设备配置来源或板载配置在读取期间改变，请重新连接后检查设置。');
       await this.verifyIdentity();
       return publish ? this.publish(next) : next;
-    } catch (error) { this.stop(errorOf(error)); throw error; }
+    } catch (error) { this.end(error); throw error; }
   }
 
   read():Promise<DeviceRuntimeState> { return this.enqueue(() => this.readState()); }
@@ -449,14 +411,14 @@ class HidppSession extends EventTarget implements MouseSession {
   private async ensureHostControl():Promise<boolean> {
     await this.verifyIdentity();
     if(this.target===0xff||!this.profileFeature||this.profileMode===2)return false;
-    await this.command(this.profileFeature,0x10,[2]);
-    if((await this.command(this.profileFeature,0x20))[0]!==2)throw new Error('鼠标未切换到软件控制，设置未继续写入。');
+    await this.sending(() => this.command(this.profileFeature,0x10,[2]));
+    const mode = await this.verifying(() => this.command(this.profileFeature,0x20));
+    if(mode[0]!==2)throw new Error('鼠标未切换到软件控制，设置未继续写入。');
     this.profileMode=2;return true;
   }
 
   setDpi(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('每次写入都需要明确确认。'));
-    return this.enqueue(async () => {
+    return this.writeSetting({setting:'dpi'}, consent, () => async () => {
       const baseline = await this.readState();
       if (this.extendedDpiFeature) return this.writeExtendedDpi({x:value}, baseline);
       if (!baseline.dpi || !this.dpiFeature || !validDpi(value, baseline.dpi)) throw new Error('DPI 超出设备实际报告的范围或步进。');
@@ -467,13 +429,13 @@ class HidppSession extends EventTarget implements MouseSession {
           if(!live.dpi||!validDpi(value,live.dpi))throw new Error('软件模式的 DPI 范围不接受此值。');
           if(live.dpi.current===value)return this.publish(live);
         }
-        const response = await this.command(this.dpiFeature, 0x30, [0, value >> 8, value & 0xff]);
+        const response = await this.sending(() => this.command(this.dpiFeature, 0x30, [0, value >> 8, value & 0xff]));
         const echoed = (response[1] << 8) | response[2];
         if (response[0] !== 0 || (echoed !== 0 && echoed !== value)) throw new Error('DPI 写入确认值不匹配。');
-        const after = await this.readState(false);
+        const after = await this.verifying(() => this.readState(false));
         if (after.dpi?.current !== value) throw new Error('DPI 回读与目标值不一致。写入可能已部分生效，请重连检查。');
         return this.publish(after);
-      } catch (error) { this.stop(errorOf(error)); throw error; }
+      } catch (error) { this.end(error); throw error; }
     });
   }
 
@@ -486,10 +448,11 @@ class HidppSession extends EventTarget implements MouseSession {
     if (target.x === before.parameters.x && target.y === before.parameters.y && target.lod === before.parameters.lod) return baseline;
     try {
       if(await this.ensureHostControl())return this.writeExtendedDpi(values,await this.readState(false));
-      const response = await this.command(this.extendedDpiFeature, 0x60, encodeExtendedParameters(target, before.capabilities));
+      const parameters = encodeExtendedParameters(target, before.capabilities);
+      const response = await this.sending(() => this.command(this.extendedDpiFeature, 0x60, parameters));
       if (response.length < 1 || response[0] !== 0) throw new Error('扩展 DPI 写入确认的传感器不匹配。');
       // A separate Fn5 read is part of this readState; the ACK is not readback.
-      const after = await this.readState(false);
+      const after = await this.verifying(() => this.readState(false));
       const observed = this.extendedDpi!;
       const p = observed.parameters;
       const sameLimits = (a:DpiLimits | undefined, b:DpiLimits | undefined) => a === undefined || b === undefined ? a === b : a.min === b.min && a.max === b.max && a.step === b.step && a.values?.join(',') === b.values?.join(',');
@@ -498,32 +461,33 @@ class HidppSession extends EventTarget implements MouseSession {
       // fields have value semantics; defaults and advertised limits stay checked.
       if (observed.count !== before.count || observed.capabilities.flags !== before.capabilities.flags || observed.capabilities.lodCount !== before.capabilities.lodCount || observed.lodOptions.join(',') !== before.lodOptions.join(',') || !sameLimits(observed.x, before.x) || !sameLimits(observed.y, before.y) || p.x !== target.x || (before.capabilities.independentY && p.y !== target.y) || (before.capabilities.lod && p.lod !== target.lod) || p.defaultX !== before.parameters.defaultX || p.defaultY !== before.parameters.defaultY) throw new Error('扩展 DPI 整组回读与目标值或保留参数不一致。写入可能已部分生效，请重连检查。');
       return this.publish(after);
-    } catch (error) { this.stop(errorOf(error)); throw error; }
+    } catch (error) { this.end(error); throw error; }
   }
 
   setSettingGroup(id:string, values:Record<string,number>, consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('每次写入都需要明确确认。'));
-    const draft = {...values};
-    return this.enqueue(async () => {
-      if(id==='hidpp-profile-mode'){
-        if(!this.profileFeature||Object.keys(draft).length!==1||!Object.hasOwn(draft,'mode')||![1,2].includes(draft.mode))throw new Error('无效的 Logitech 配置模式。');
-        const baseline=await this.readState();if(this.profileMode===draft.mode)return baseline;
-        try{
-          await this.verifyIdentity();await this.command(this.profileFeature,0x10,[draft.mode]);
-          const after=await this.readState(false);
-          if(this.profileMode!==draft.mode)throw new Error('Logitech 配置模式回读不匹配。');
-          return this.publish(after);
-        }catch(error){this.stop(errorOf(error));throw error;}
-      }
-      if (id !== 'hidpp-2202-dpi' || !this.extendedDpiFeature || Object.keys(draft).length !== 2 || !Object.hasOwn(draft, 'x') || !Object.hasOwn(draft, 'y')) throw new Error('未知或不完整的 DPI 设置组。');
-      const baseline = await this.readState();
-      return this.writeExtendedDpi(draft, baseline);
+    return this.writeSetting({setting:'settingGroup', item:id}, consent, () => {
+      const draft = {...values};
+      return async () => {
+        if(id==='hidpp-profile-mode'){
+          if(!this.profileFeature||Object.keys(draft).length!==1||!Object.hasOwn(draft,'mode')||![1,2].includes(draft.mode))throw new Error('无效的 Logitech 配置模式。');
+          const baseline=await this.readState();if(this.profileMode===draft.mode)return baseline;
+          try{
+            await this.verifyIdentity();
+            await this.sending(() => this.command(this.profileFeature,0x10,[draft.mode]));
+            const after=await this.verifying(() => this.readState(false));
+            if(this.profileMode!==draft.mode)throw new Error('Logitech 配置模式回读不匹配。');
+            return this.publish(after);
+          }catch(error){this.end(error);throw error;}
+        }
+        if (id !== 'hidpp-2202-dpi' || !this.extendedDpiFeature || Object.keys(draft).length !== 2 || !Object.hasOwn(draft, 'x') || !Object.hasOwn(draft, 'y')) throw new Error('未知或不完整的 DPI 设置组。');
+        const baseline = await this.readState();
+        return this.writeExtendedDpi(draft, baseline);
+      };
     });
   }
 
   setLiftOffDistance(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('每次写入都需要明确确认。'));
-    return this.enqueue(async () => {
+    return this.writeSetting({setting:'liftOffDistance'}, consent, () => async () => {
       if (!this.extendedDpiFeature) throw new Error('此设备未提供可写的扩展 LOD 功能。');
       const baseline = await this.readState();
       return this.writeExtendedDpi({lod:value}, baseline);
@@ -531,8 +495,7 @@ class HidppSession extends EventTarget implements MouseSession {
   }
 
   setPollingRate(value:number, consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('每次写入都需要明确确认。'));
-    return this.enqueue(async () => {
+    return this.writeSetting({setting:'pollingRate'}, consent, () => async () => {
       const baseline = await this.readState();
       if (!baseline.pollingRate || (!this.rateFeature&&!this.extendedRateFeature) || !Number.isInteger(value) || !baseline.pollingRate.options.includes(value)) throw new Error('回报率不在设备实际报告的选项中。');
       if (baseline.pollingRate.current === value) return baseline;
@@ -542,23 +505,20 @@ class HidppSession extends EventTarget implements MouseSession {
           if(!live.pollingRate?.options.includes(value))throw new Error('软件模式的回报率选项不接受此值。');
           if(live.pollingRate.current===value)return this.publish(live);
         }
-        if(this.extendedRateFeature)await this.command(this.extendedRateFeature,0x30,[HIDPP_EXTENDED_RATES.indexOf(value)]);
-        else await this.command(this.rateFeature, 0x20, [1000 / value]);
-        const after = await this.readState(false);
+        if(this.extendedRateFeature)await this.sending(() => this.command(this.extendedRateFeature,0x30,[HIDPP_EXTENDED_RATES.indexOf(value)]));
+        else await this.sending(() => this.command(this.rateFeature, 0x20, [1000 / value]));
+        const after = await this.verifying(() => this.readState(false));
         if (after.pollingRate?.current !== value) throw new Error('回报率回读与目标值不一致。写入可能已部分生效，请重连检查。');
         return this.publish(after);
-      } catch (error) { this.stop(errorOf(error)); throw error; }
+      } catch (error) { this.end(error); throw error; }
     });
   }
-
-  cancel():void { this.stop(new Error('HID 会话已取消，请重新连接。')); }
-  async disconnect():Promise<void> { this.stop(new Error('HID 会话已断开。')); await this.closeDevice(); }
 }
 
 export function createMouseSession(device:HidDevice, options:MouseSessionOptions = {}):MouseSession {
   const match = matchRuntimeAdapter(device);
   if (!match) throw new Error('设备未匹配经过范围限制的适配器，仅允许提交描述信息。');
-  const candidate = device as RuntimeHidDevice;
-  if (typeof candidate.open !== 'function' || typeof candidate.close !== 'function' || typeof candidate.sendReport !== 'function' || typeof candidate.addEventListener !== 'function' || typeof candidate.removeEventListener !== 'function') throw new Error('浏览器未提供完整的 WebHID 传输接口。');
-  return new HidppSession(candidate, match, options);
+  const transport = requireTransport(device, ['output', 'input']);
+  if (!transport) throw new Error('浏览器未提供完整的 WebHID 传输接口。');
+  return new HidppSession(transport, match, options);
 }
