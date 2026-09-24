@@ -1,9 +1,9 @@
 import { FINALMOUSE_DEVICES } from './adapter-metadata';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceSettingGroup } from './settings-types';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import { decodeFinalmouseValue, decodeFinalmouseColor, decodeFinalmouseClickModes, decodeFinalmouseActuation, decodeFinalmouseMsp, decodeFinalmouseFirmware, encodeFinalmouseRead, encodeFinalmouseWrite, encodeFinalmouseColorWrite, encodeFinalmouseClickModesWrite, encodeFinalmouseActuationWrite, finalmouseActuationMmToUm, finalmouseActuationUmToMm, FINALMOUSE_DPI_LIMITS, FINALMOUSE_BASE_RATES, FINALMOUSE_BHOP_MODES, FINALMOUSE_BHOP_WINDOWS_MS, FINALMOUSE_ULX_LED_MODES, FINALMOUSE_SLX_LED_MODES, finalmouseCommand, finalmouseFirmwareSupportsBhop, type FinalmouseFamily, type FinalmouseRead, type FinalmouseSetting, type FinalmouseFirmware, type FinalmouseColor, type FinalmouseClickModes, type FinalmouseActuation, type FinalmouseMsp } from './finalmouse-codec';
 
@@ -23,7 +23,7 @@ export interface FinalmouseDeviceState {
   settingGroups?:DeviceSettingGroup[];
   telemetry:{dpiX:number; dpiY:number; pollingRateHz:number; firmware?:string};
 }
-export interface FinalmouseSessionOptions { hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean }
+export interface FinalmouseSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
 export class FinalmouseReadbackError extends DeviceError {
   readonly code = 'FINALMOUSE_READBACK_MISMATCH';
   constructor(readonly setting:FinalmouseRead, readonly expected:unknown, readonly observed:unknown) {
@@ -122,7 +122,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private query(operation:NumericAdvancedRead, optional:true):Promise<number|undefined>;
   private query(operation:FinalmouseRead, optional=false):Promise<Reply|undefined> {
     this.check();
-    if (!this.device.opened) throw new Error('Finalmouse connection is not ready.');
+    if (!this.device.opened) throw this.fail('not-connected','Finalmouse connection is not ready.');
     return this.request<Reply|undefined>({
       send:() => this.device.sendReport!(this.match.outputReportId, encodeFinalmouseRead(this.match.family, operation)),
       accept:input => this.reply(input, operation, optional),
@@ -156,7 +156,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private writeActuation(values:Pick<FinalmouseActuation,'leftUm'|'rightUm'>):Promise<void> { return this.writeFrame(encodeFinalmouseActuationWrite(values)); }
   private async writeFrame(frame:Uint8Array<ArrayBuffer>):Promise<void> {
     this.check();
-    if (!this.device.opened) throw new Error('Finalmouse connection is not ready.');
+    if (!this.device.opened) throw this.fail('not-connected','Finalmouse connection is not ready.');
     await this.io(() => this.device.sendReport!(this.match.outputReportId, frame), {timeoutText:'Finalmouse write timed out.'});
     // No SET acknowledgement contract exists in XPanel. Drain notifications while
     // no query is pending; this guard alone does not establish that radio settings
@@ -180,7 +180,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
 
   private async readSnapshot():Promise<Snapshot> {
     const first = await this.readPass(), second = await this.readPass();
-    if (!sameSnapshot(first, second)) throw new Error('Finalmouse settings changed during the complete snapshot read. Reconnect to refresh.');
+    if (!sameSnapshot(first, second)) throw this.fail('changed-during-read','Finalmouse settings changed during the complete snapshot read. Reconnect to refresh.');
     return second;
   }
 
@@ -286,26 +286,26 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private setValue(target:WriteTarget, operation:FinalmouseSetting, value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
     return this.writeSetting(target, consent, () => {
       encodeFinalmouseWrite(operation, value);
-      if (!this.state || !this.shown) throw this.failure ?? new Error('Connect the Finalmouse device first.');
-      if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) throw new Error('Finalmouse polling rate requires firmware evidence and compatible MotionSync settings.');
-      if (operation === 'lift-off-distance' && !this.state.liftOffDistance) throw new Error('Finalmouse lift-off distance is unavailable in the displayed settings.');
-      if (operation === 'motion-sync' && !this.state.motionSync) throw new Error('Finalmouse MotionSync is unavailable in the displayed settings.');
-      if (operation === 'indicator-mode' && !this.state.settingGroups?.some(group => group.id === 'receiverLedMode')) throw new Error('Finalmouse receiver indicator mode is unavailable in the displayed settings.');
+      if (!this.state || !this.shown) throw this.failure ?? this.fail('not-connected','Connect the Finalmouse device first.',{keepSession:true, setting:target.setting});
+      if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) throw this.fail('unsupported','Finalmouse polling rate requires firmware evidence and compatible MotionSync settings.',{keepSession:true, setting:'pollingRate'});
+      if (operation === 'lift-off-distance' && !this.state.liftOffDistance) throw this.fail('unavailable','Finalmouse lift-off distance is unavailable in the displayed settings.',{keepSession:true, setting:'liftOffDistance'});
+      if (operation === 'motion-sync' && !this.state.motionSync) throw this.fail('unavailable','Finalmouse MotionSync is unavailable in the displayed settings.',{keepSession:true, setting:'motionSync'});
+      if (operation === 'indicator-mode' && !this.state.settingGroups?.some(group => group.id === 'receiverLedMode')) throw this.fail('unavailable','Finalmouse receiver indicator mode is unavailable in the displayed settings.',{keepSession:true, setting:'settingGroup'});
       const groupId = operation === 'bhop-mode' ? 'bhopMode' : operation === 'bhop-passthrough' ? 'bhopPassthrough' : undefined;
-      if (groupId && !this.state.settingGroups?.some(group => group.id === groupId)) throw new Error('Finalmouse Bhop setting is unavailable in the displayed settings.');
+      if (groupId && !this.state.settingGroups?.some(group => group.id === groupId)) throw this.fail('unavailable','Finalmouse Bhop setting is unavailable in the displayed settings.',{keepSession:true, setting:'settingGroup'});
       const displayed = structuredClone(this.shown);
       return async () => {
-        if (!this.state || !this.shown || !sameSnapshot(displayed, this.shown)) throw new Error('Finalmouse settings changed since this edit was requested. Read them again before editing.');
+        if (!this.state || !this.shown || !sameSnapshot(displayed, this.shown)) throw this.fail('stale','Finalmouse settings changed since this edit was requested. Read them again before editing.');
         const before = await this.readSnapshot();
-        if (!sameSnapshot(before, displayed)) throw new Error('Finalmouse settings changed since they were displayed. Read them again before editing.');
+        if (!sameSnapshot(before, displayed)) throw this.fail('stale','Finalmouse settings changed since they were displayed. Read them again before editing.');
         // Keep the separately established 8 kHz policy: Bhop firmware support does
         // not prove the receiver/radio firmware combination supports that rate.
-        if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) throw new Error('Finalmouse polling rate requires firmware evidence.');
+        if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) throw this.fail('unsupported','Finalmouse polling rate requires firmware evidence.',{setting:'pollingRate'});
         if (before[operation] === value) return this.publish(before);
         await this.sending(() => this.write(operation, value));
         await this.verifying(() => this.verifyReadback(operation, value, () => this.query(operation)));
         const after = await this.readSnapshot();
-        if (!sameSnapshot(after, {...before, [operation]:value})) throw new Error('Finalmouse readback differs from the requested setting or changed another setting.');
+        if (!sameSnapshot(after, {...before, [operation]:value})) throw this.fail('readback-mismatch','Finalmouse readback differs from the requested setting or changed another setting.');
         return this.publish(after);
       };
     });
@@ -314,7 +314,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   setPollingRate(value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState> { return this.setValue({setting:'pollingRate'}, 'polling-rate', value, consent); }
   setLiftOffDistance(value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState> { return this.setValue({setting:'liftOffDistance'}, 'lift-off-distance', value, consent); }
   setMotionSync(value:boolean, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
-    if (typeof value !== 'boolean') return Promise.reject(new Error('Invalid Finalmouse MotionSync value.'));
+    if (typeof value !== 'boolean') return Promise.reject(this.fail('invalid-value','Invalid Finalmouse MotionSync value.',{keepSession:true, setting:'motionSync'}));
     return this.setValue({setting:'motionSync'}, 'motion-sync', Number(value), consent);
   }
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
@@ -323,49 +323,49 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     if (id === 'tmrLeftActuation' || id === 'tmrRightActuation') return this.setTmrActuation(id === 'tmrLeftActuation' ? 'left' : 'right', values, consent);
     const operation = id === 'bhopMode' ? 'bhop-mode' : id === 'bhopPassthrough' ? 'bhop-passthrough' : id === 'receiverLedMode' ? 'indicator-mode' : undefined;
     const key = id === 'bhopPassthrough' ? 'passthroughMs' : 'mode';
-    if (!operation || !values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.hasOwn(values,key)) return Promise.reject(new Error('Invalid Finalmouse setting group.'));
+    if (!operation || !values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.hasOwn(values,key)) return Promise.reject(this.fail('invalid-value','Invalid Finalmouse setting group.',{keepSession:true, setting:'settingGroup'}));
     if (id === 'receiverLedMode') {
       const modes = this.match.family === 'slx' ? FINALMOUSE_SLX_LED_MODES : FINALMOUSE_ULX_LED_MODES;
-      if (this.match.connection !== 'receiver' || !(modes as readonly number[]).includes(values[key])) return Promise.reject(new Error('Finalmouse receiver indicator mode is unavailable.'));
+      if (this.match.connection !== 'receiver' || !(modes as readonly number[]).includes(values[key])) return Promise.reject(this.fail('unavailable','Finalmouse receiver indicator mode is unavailable.',{keepSession:true, setting:'settingGroup'}));
     }
     return this.setValue({setting:'settingGroup', item:id}, operation, values[key], consent);
   }
   private setReceiverLedColor(values:Record<string,number>, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
     return this.writeSetting({setting:'settingGroup', item:'receiverLedColor'}, consent, () => {
-      if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 3 || !['r','g','b'].every(key => Object.hasOwn(values,key))) throw new Error('Invalid Finalmouse receiver color group.');
+      if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 3 || !['r','g','b'].every(key => Object.hasOwn(values,key))) throw this.fail('invalid-value','Invalid Finalmouse receiver color group.',{keepSession:true, setting:'settingGroup'});
       const color:FinalmouseColor = {r:values.r, g:values.g, b:values.b};
       encodeFinalmouseColorWrite(color);
-      if (this.match.family !== 'slx' || this.match.connection !== 'receiver' || !this.state?.settingGroups?.some(group => group.id === 'receiverLedColor') || !this.shown) throw new Error('Finalmouse receiver custom color is unavailable in the displayed settings.');
+      if (this.match.family !== 'slx' || this.match.connection !== 'receiver' || !this.state?.settingGroups?.some(group => group.id === 'receiverLedColor') || !this.shown) throw this.fail('unavailable','Finalmouse receiver custom color is unavailable in the displayed settings.',{keepSession:true, setting:'settingGroup'});
       const displayed = structuredClone(this.shown);
       return async () => {
-        if (!this.state || !this.shown || !sameSnapshot(displayed, this.shown)) throw new Error('Finalmouse settings changed since this edit was requested. Read them again before editing.');
+        if (!this.state || !this.shown || !sameSnapshot(displayed, this.shown)) throw this.fail('stale','Finalmouse settings changed since this edit was requested. Read them again before editing.');
         const before = await this.readSnapshot();
-        if (!sameSnapshot(before, displayed)) throw new Error('Finalmouse settings changed since they were displayed. Read them again before editing.');
+        if (!sameSnapshot(before, displayed)) throw this.fail('stale','Finalmouse settings changed since they were displayed. Read them again before editing.');
         if (sameColor(before['indicator-color'], color)) return this.publish(before);
         await this.sending(() => this.writeColor(color));
         await this.verifying(() => this.verifyReadback('indicator-color', color, () => this.query('indicator-color'), sameColor));
         const after = await this.readSnapshot();
-        if (!sameSnapshot(after, {...before, 'indicator-color':color})) throw new Error('Finalmouse readback differs from the requested setting or changed another setting.');
+        if (!sameSnapshot(after, {...before, 'indicator-color':color})) throw this.fail('readback-mismatch','Finalmouse readback differs from the requested setting or changed another setting.');
         return this.publish(after);
       };
     });
   }
   private setTmrClickModes(values:Record<string,number>, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
     return this.writeSetting({setting:'settingGroup', item:'tmrClickMode'}, consent, () => {
-      if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 2 || !['left','right'].every(key => Object.hasOwn(values,key))) throw new Error('Invalid Finalmouse TMR-DS click-mode group.');
+      if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 2 || !['left','right'].every(key => Object.hasOwn(values,key))) throw this.fail('invalid-value','Invalid Finalmouse TMR-DS click-mode group.',{keepSession:true, setting:'settingGroup'});
       const modes:FinalmouseClickModes = {left:values.left, right:values.right};
       encodeFinalmouseClickModesWrite(modes);
-      if (this.match.family !== 'slx' || !this.state?.settingGroups?.some(group => group.id === 'tmrClickMode') || !this.shown) throw new Error('Finalmouse TMR-DS click modes are unavailable in the displayed settings.');
+      if (this.match.family !== 'slx' || !this.state?.settingGroups?.some(group => group.id === 'tmrClickMode') || !this.shown) throw this.fail('unavailable','Finalmouse TMR-DS click modes are unavailable in the displayed settings.',{keepSession:true, setting:'settingGroup'});
       const displayed = structuredClone(this.shown);
       return async () => {
-        if (!this.state || !this.shown || !sameSnapshot(displayed,this.shown)) throw new Error('Finalmouse settings changed since this edit was requested. Read them again before editing.');
+        if (!this.state || !this.shown || !sameSnapshot(displayed,this.shown)) throw this.fail('stale','Finalmouse settings changed since this edit was requested. Read them again before editing.');
         const before = await this.readSnapshot();
-        if (!sameSnapshot(before,displayed)) throw new Error('Finalmouse settings changed since they were displayed. Read them again before editing.');
+        if (!sameSnapshot(before,displayed)) throw this.fail('stale','Finalmouse settings changed since they were displayed. Read them again before editing.');
         if (sameModes(before['click-mode'],modes)) return this.publish(before);
         await this.sending(() => this.writeClickModes(modes));
         await this.verifying(() => this.verifyReadback('click-mode', modes, () => this.query('click-mode'), sameModes));
         const after = await this.readSnapshot();
-        if (!sameSnapshot(after,{...before,'click-mode':modes})) throw new Error('Finalmouse readback differs from the requested setting or changed another setting.');
+        if (!sameSnapshot(after,{...before,'click-mode':modes})) throw this.fail('readback-mismatch','Finalmouse readback differs from the requested setting or changed another setting.');
         return this.publish(after);
       };
     });
@@ -373,23 +373,23 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private setTmrActuation(side:'left'|'right', values:Record<string,number>, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
     const groupId = `tmr${side === 'left' ? 'Left' : 'Right'}Actuation`;
     return this.writeSetting({setting:'settingGroup', item:groupId}, consent, () => {
-      if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.hasOwn(values,'actuationMm')) throw new Error('Invalid Finalmouse TMR-DS actuation group.');
+      if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.hasOwn(values,'actuationMm')) throw this.fail('invalid-value','Invalid Finalmouse TMR-DS actuation group.',{keepSession:true, setting:'settingGroup'});
       const millimeters = values.actuationMm;
-      if (this.match.family !== 'slx' || !this.state?.settingGroups?.some(group => group.id === groupId) || !this.shown) throw new Error('Finalmouse TMR-DS actuation is unavailable in the displayed settings.');
+      if (this.match.family !== 'slx' || !this.state?.settingGroups?.some(group => group.id === groupId) || !this.shown) throw this.fail('unavailable','Finalmouse TMR-DS actuation is unavailable in the displayed settings.',{keepSession:true, setting:'settingGroup'});
       finalmouseActuationMmToUm(millimeters,this.shown['tmr-msp']![`${side}Um`]);
       const displayed = structuredClone(this.shown);
       return async () => {
-        if (!this.state || !this.shown || !sameSnapshot(displayed,this.shown)) throw new Error('Finalmouse settings changed since this edit was requested. Read them again before editing.');
+        if (!this.state || !this.shown || !sameSnapshot(displayed,this.shown)) throw this.fail('stale','Finalmouse settings changed since this edit was requested. Read them again before editing.');
         const before = await this.readSnapshot();
-        if (!sameSnapshot(before,displayed)) throw new Error('Finalmouse settings changed since they were displayed. Read them again before editing.');
+        if (!sameSnapshot(before,displayed)) throw this.fail('stale','Finalmouse settings changed since they were displayed. Read them again before editing.');
         const actuation = before['tmr-actuation'], msp = before['tmr-msp'];
-        if (!actuation || !msp) throw new Error('Finalmouse TMR-DS calibration changed. Read settings again.');
+        if (!actuation || !msp) throw this.fail('stale','Finalmouse TMR-DS calibration changed. Read settings again.');
         const expected:FinalmouseActuation = {...actuation,[`${side}Um`]:finalmouseActuationMmToUm(millimeters,msp[`${side}Um`])};
         if (sameActuation(actuation,expected)) return this.publish(before);
         await this.sending(() => this.writeActuation({leftUm:expected.leftUm,rightUm:expected.rightUm}));
         await this.verifying(() => this.verifyReadback('tmr-actuation', expected, () => this.query('tmr-actuation'), sameActuation));
         const after = await this.readSnapshot();
-        if (!sameSnapshot(after,{...before,'tmr-actuation':expected})) throw new Error('Finalmouse readback differs from the requested setting or changed another setting.');
+        if (!sameSnapshot(after,{...before,'tmr-actuation':expected})) throw this.fail('readback-mismatch','Finalmouse readback differs from the requested setting or changed another setting.');
         return this.publish(after);
       };
     });
@@ -398,6 +398,6 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
 
 export function createFinalmouseSession(device:HidDevice, options:FinalmouseSessionOptions = {}):FinalmouseSession {
   const match = matchFinalmouseAdapter(device); const output = requireTransport(device, ['output','input']);
-  if (!match || !output) throw new Error('No reviewed Finalmouse configuration candidate matches this HID device.');
+  if (!match || !output) throw new DeviceError('unsupported','No reviewed Finalmouse configuration candidate matches this HID device.');
   return new Session(output, match, options);
 }

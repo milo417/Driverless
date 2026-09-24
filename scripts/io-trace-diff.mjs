@@ -12,18 +12,14 @@
 //   delay from a family file into the shared core is fine, changing its value
 //   or moving it past a device call is not.
 // Devices are compared one by one because a test that drives several devices
-// at once interleaves them differently from run to run. Such a test can also
-// create its devices in another order, which numbers them differently; when
-// every device stream of the test still has an identical match, only the
-// numbers changed and that is not a difference.
-//
-// Devices are numbered in the order the test creates their first session, so
-// a test that creates sessions from two loops running at once can give the
-// same streams other numbers from run to run. When a test differs device by
-// device, it still passes if every base device pairs with a head device whose
-// stream is identical (ids, events, bytes, order and timers); the report
-// prints the pairing. A changed byte, call or timer on any device leaves no
-// such pairing, and neither does a stream that moved to a device with other ids.
+// at once interleaves them differently from run to run. They are numbered in
+// the order the test creates their first session, so a test that creates
+// sessions from two loops running at once can also give the same streams other
+// numbers. When a test differs device by device, it still passes if every base
+// device pairs with a head device whose stream is identical (ids, events,
+// bytes, order and timers); the report prints the pairing. A changed byte,
+// call or timer on any device leaves no such pairing, and neither does a
+// stream that moved to a device with other ids.
 //
 // Both sides must come from the same recorder: a base recorded before the
 // create event carried the device's ids cannot be compared with a head that
@@ -36,11 +32,29 @@
 //   at all on the head (the file crashed, or every call in it was lost);
 // - a registered family recorded no device calls on either side.
 //
-// Any other difference must match an entry in scripts/io-trace-allow.json:
-//   {"file": "tests/x.test.mjs", "test": "test name", "kind": "timers", "reason": "why this is expected"}
-// "kind" is optional and is one of: calls, timers, missing-in-head.
-// missing-in-head is a test that did not run on the head while the rest of its
-// file did, for example a renamed test.
+// Any other difference must match an entry in scripts/io-trace-allow.json,
+// and an entry allows that one difference only:
+//   {"file": "tests/x.test.mjs", "test": "test name", "kind": "timers",
+//    "detail": "device 0: timer ms after device event 4 (incott device 0 close): base [], head [100]",
+//    "reason": "why this is expected"}
+// "kind" is one of: calls, timers, missing-in-head. "detail" is the
+// difference's text as the report prints it under the test name, without the
+// two spaces in front of each line (a calls detail has four lines, joined
+// with \n). The report prints every difference, allowed or not, so each
+// detail can be copied from it.
+// - timers: the ms in one gap on one device; every other gap that changed is a
+//   difference of its own.
+// - calls: one device whose device events differ. The events after the first
+//   difference no longer line up, so the detail names that first event and
+//   ends with a digest of the device's whole base and head stream (events,
+//   bytes and timers). The entry allows those two streams only: any other
+//   change on that device changes the digest.
+// - missing-in-head: a test that did not run on the head while the rest of
+//   its file did, for example a renamed test.
+// A second change in the same test therefore still fails.
+// An entry that allows nothing is stale and fails the run: remove it once its
+// difference is gone. With --family, only entries for the tests that run
+// compared can be stale.
 //
 // --family limits the comparison to tests in which that family recorded an
 // event, and the coverage check to that family. A head recorded with
@@ -50,16 +64,17 @@
 // file is compared, and a listed file with no trace is fatal as above. A head
 // without a manifest skips nothing.
 //
-// Exit code: 0 when every difference is allowed, 1 otherwise.
+// Exit code: 0 when every difference is allowed and no entry is stale, 1 otherwise.
 
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const ALLOW_FILE = join(repoRoot, 'scripts/io-trace-allow.json');
+const ALLOW_FIELDS = ['file', 'test', 'kind', 'detail', 'reason'];
 const ALLOW_KINDS = new Set(['calls', 'timers', 'missing-in-head']);
-const SHOWN_GAPS_PER_TEST = 3;
 /** Written next to the traces by io-trace-record.mjs: {family, files}. */
 export const MANIFEST_NAME = 'io-trace-manifest.json';
 
@@ -107,13 +122,16 @@ export function registeredFamilies(registrySource) {
 
 // ----- reading a trace -----
 
+/** Tests are keyed by file and name, in a trace and in the allow list. */
+const testKey = ({ file, test }) => `${file}\u0000${test}`;
+
 export function readTrace(dir) {
   const tests = new Map();
   for (const name of readdirSync(dir).filter(name => name.endsWith('.jsonl')).sort()) {
     for (const line of readFileSync(join(dir, name), 'utf8').split('\n')) {
       if (!line) continue;
       const entry = JSON.parse(line);
-      tests.set(`${entry.file}\u0000${entry.test}`, entry);
+      tests.set(testKey(entry), entry);
     }
   }
   if (!tests.size) throw new Error(`no trace files in ${dir}`);
@@ -208,15 +226,29 @@ function gapLabel(index, device) {
   return `after device event ${index - 1} (${describeEvent(device[index - 1])})`;
 }
 
+/** One device's events, in the form compareDevice() compares, with the device number left out. */
+function streamWithoutNumber(events) {
+  const { device, gaps } = splitEvents(events);
+  const unnumbered = device.map(event => describeEvent({ ...event, d: '#' }));
+  return JSON.stringify({ unnumbered, gaps });
+}
+
+/** A short hash of everything compareDevice() compares on one device; the label carries its number. */
+function streamDigest(events) {
+  return createHash('sha256').update(streamWithoutNumber(events)).digest('hex').slice(0, 12);
+}
+
 function compareDevice(label, baseEvents, headEvents) {
   const before = splitEvents(baseEvents);
   const after = splitEvents(headEvents);
   const index = firstDeviceDifference(before.device, after.device);
   if (index >= 0) {
+    // Past this index the events no longer line up, so the digests cover every event and timer on the device.
     return [{ kind: 'calls', detail: [
       `${label}: device event ${index} differs (base ${before.device.length} events, head ${after.device.length})`,
       `  base: ${describeEvent(before.device[index])}`,
       `  head: ${describeEvent(after.device[index])}`,
+      `  whole stream digest: base ${streamDigest(baseEvents)}, head ${streamDigest(headEvents)}`,
     ].join('\n') }];
   }
   const differences = [];
@@ -247,13 +279,6 @@ export function compareTest(base, head) {
 }
 
 // ----- device numbering -----
-
-/** One device's events, in the form compareDevice() compares, with the device number left out. */
-function streamWithoutNumber(events) {
-  const { device, gaps } = splitEvents(events);
-  const unnumbered = device.map(event => describeEvent({ ...event, d: '#' }));
-  return JSON.stringify({ unnumbered, gaps });
-}
 
 /** Head device numbers by stream, in the order the head numbered them. */
 function headDevicesByStream(after) {
@@ -302,18 +327,28 @@ export function readAllowList(source) {
   const parsed = JSON.parse(source);
   if (!Array.isArray(parsed.allow)) throw new Error('io-trace-allow.json needs an "allow" array');
   for (const entry of parsed.allow) {
-    const complete = ['file', 'test', 'reason'].every(key => typeof entry[key] === 'string' && entry[key].trim());
-    if (!complete) throw new Error(`allow entry needs file, test and reason: ${JSON.stringify(entry)}`);
-    if (entry.kind !== undefined && !ALLOW_KINDS.has(entry.kind)) throw new Error(`unknown allow kind: ${entry.kind}`);
+    const complete = ALLOW_FIELDS.every(key => typeof entry[key] === 'string' && entry[key].trim());
+    if (!complete) throw new Error(`allow entry needs ${ALLOW_FIELDS.join(', ')}: ${JSON.stringify(entry)}`);
+    if (!ALLOW_KINDS.has(entry.kind)) throw new Error(`unknown allow kind: ${entry.kind}`);
   }
   return parsed.allow;
 }
 
+/** The entry that names exactly this difference: same test, kind and detail. */
 function allowedBy(allow, difference) {
   if (difference.fatal) return undefined;
-  return allow.find(entry => entry.file === difference.file
-    && entry.test === difference.test
-    && (entry.kind === undefined || entry.kind === difference.kind));
+  return allow.find(entry => testKey(entry) === testKey(difference)
+    && entry.kind === difference.kind
+    && entry.detail === difference.detail);
+}
+
+/**
+ * Entries that allowed no difference. With --family, only an entry for a test
+ * the run examined can be stale; the other entries belong to other families.
+ */
+function staleEntries(allow, differences, examined, family) {
+  const used = new Set(differences.map(difference => difference.allowedBy));
+  return allow.filter(entry => !used.has(entry) && (!family || examined.has(testKey(entry))));
 }
 
 // ----- whole run -----
@@ -351,7 +386,7 @@ function missingInHead(baseEntry, headFiles) {
 function emptyReport() {
   return {
     compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0,
-    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [],
+    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [], stale: [],
   };
 }
 
@@ -368,6 +403,8 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
   const report = emptyReport();
+  /** Base tests compared with the head, or reported missing from it. */
+  const examined = new Set();
 
   for (const [key, baseEntry] of base) {
     if (!selected(baseEntry)) continue;
@@ -377,6 +414,7 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
       report.notRecorded++;
       continue;
     }
+    examined.add(key);
     if (!headEntry) {
       report.differences.push({ file, test, ...missingInHead(baseEntry, headFiles) });
       continue;
@@ -403,7 +441,13 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
     }
   }
   for (const difference of report.differences) difference.allowedBy = allowedBy(allow, difference);
+  report.stale = staleEntries(allow, report.differences, examined, family);
   return report;
+}
+
+/** A run passes when every difference is allowed and every allow entry was used. */
+export function passes(report) {
+  return report.differences.every(difference => difference.allowedBy) && report.stale.length === 0;
 }
 
 function statusOf(difference) {
@@ -411,35 +455,43 @@ function statusOf(difference) {
   return difference.fatal ? 'HARNESS FAILURE' : 'NOT ALLOWED';
 }
 
-function printReport(report, options) {
+/** The lines that print a difference or a stale entry; each line of its detail gets two spaces in front. */
+function describeItem(heading, { file, test, detail }) {
+  return ['', heading, `  ${file} :: ${test}`, `  ${detail.replaceAll('\n', '\n  ')}`];
+}
+
+/** The text main() prints: the counts, then every difference and every stale entry, none left out. */
+export function formatReport(report, options) {
   const covered = report.coverage.filter(counts => counts.base && counts.head).length;
-  console.log(`io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`);
-  console.log(`families: ${report.coverage.length} checked, ${covered} with device calls on both sides`);
-  console.log(`tests compared: ${report.compared} (${report.withCalls} with device calls)`);
-  console.log(`new on head only: ${report.newInHead}`);
+  const allowed = report.differences.filter(difference => difference.allowedBy).length;
+  const failing = report.differences.length - allowed;
+  const lines = [
+    `io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`,
+    `families: ${report.coverage.length} checked, ${covered} with device calls on both sides`,
+    `tests compared: ${report.compared} (${report.withCalls} with device calls)`,
+    `new on head only: ${report.newInHead}`,
+  ];
   if (report.notRecorded) {
-    console.log(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
+    lines.push(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
   }
-  console.log(`events compared: base ${report.baseEvents}, head ${report.headEvents}`);
-  console.log(`renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`);
+  lines.push(
+    `events compared: base ${report.baseEvents}, head ${report.headEvents}`,
+    `renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`,
+  );
   for (const { file, test, moved } of report.renumbered) {
-    console.log(`  ${file} :: ${test}`);
-    console.log(`    ${describeRenumbering(moved)}`);
+    lines.push(`  ${file} :: ${test}`, `    ${describeRenumbering(moved)}`);
   }
-  const allowed = report.differences.filter(difference => difference.allowedBy);
-  const failing = report.differences.filter(difference => !difference.allowedBy);
-  console.log(`differences: ${report.differences.length} (${allowed.length} allowed, ${failing.length} not allowed)`);
-  const shown = new Map();
+  lines.push(
+    `differences: ${report.differences.length} (${allowed} allowed, ${failing} not allowed)`,
+    `stale allow entries: ${report.stale.length}`,
+  );
   for (const difference of report.differences) {
-    const key = `${difference.file}\u0000${difference.test}\u0000${difference.kind}`;
-    const count = (shown.get(key) ?? 0) + 1;
-    shown.set(key, count);
-    if (difference.kind === 'timers' && count > SHOWN_GAPS_PER_TEST) continue;
-    console.log(`\n[${difference.kind}] ${statusOf(difference)}`);
-    console.log(`  ${difference.file} :: ${difference.test}`);
-    console.log(`  ${difference.detail.replaceAll('\n', '\n  ')}`);
+    lines.push(...describeItem(`[${difference.kind}] ${statusOf(difference)}`, difference));
   }
-  return failing.length === 0;
+  for (const entry of report.stale) {
+    lines.push(...describeItem(`[${entry.kind}] STALE: this allow entry matches no difference`, entry));
+  }
+  return lines.join('\n');
 }
 
 function main() {
@@ -456,7 +508,8 @@ function main() {
     families,
     allow: readAllowList(readFileSync(ALLOW_FILE, 'utf8')),
   });
-  process.exit(printReport(report, options) ? 0 : 1);
+  console.log(formatReport(report, options));
+  process.exit(passes(report) ? 0 : 1);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

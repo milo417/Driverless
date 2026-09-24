@@ -1,6 +1,7 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import type {HidDevice,HidReport} from '../hid';
+import {DeviceError} from './core/device-error';
 import { HidSession } from './core/session';
-import { requireTransport, type HidTransport, type InputReport } from './core/transport';
+import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {GWOLVES_CANDIDATES,GWOLVES_SOURCE} from './gwolves-candidates';
 import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,readGWolvesProfile,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfileReading} from './gwolves-codec';
@@ -23,7 +24,7 @@ export interface GwolvesDeviceState {
   telemetry:{dpiX:number; dpiY:number; dpiStages?:{x:number; y:number}[]; activeStage:number; pollingRateHz?:number};
   featureIssues?:{feature:'dpi' | 'polling-rate'; kind:'limitation'; label:{zh:string; en:string}; message:string}[];
 }
-export interface GwolvesSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
+export interface GwolvesSessionOptions {hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean}
 export interface GwolvesSession extends EventTarget {
   connect():Promise<GwolvesDeviceState>; read():Promise<GwolvesDeviceState>;
   /** Scalar controls edit X only; {x,y} explicitly sets both axes. */
@@ -109,14 +110,14 @@ class Session extends HidSession<GwolvesDeviceState,Uint8Array> implements Gwolv
   }
   private async stableProfile():Promise<GWolvesProfileReading> {
     const before = await this.readProfile(); const after = await this.readProfile();
-    if (!sameGWolvesProfile(before.bytes,after.bytes)) throw new Error('G-Wolves profile changed during the read. Reconnect to refresh.');
+    if (!sameGWolvesProfile(before.bytes,after.bytes)) throw this.fail('changed-during-read','G-Wolves profile changed during the read. Reconnect to refresh.');
     return after;
   }
   private publish(profile:GWolvesProfileReading):GwolvesDeviceState {
     this.connected(); const active = profile.stages[profile.activeStage];
     // The selected stage carries the device's current DPI. Without it there is no
     // state worth showing, so this one field stays fatal in both contracts.
-    if (!active) throw new Error('G-Wolves active DPI stage could not be decoded.');
+    if (!active) throw this.fail('protocol','G-Wolves active DPI stage could not be decoded.');
     const degraded = profile.issues.length > 0;
     const state:GwolvesDeviceState = {adapterId:'gwolves-htx-config',model:this.match.model,protocolVersion:'G-Wolves EEPROM report 8',connection:'wired',hardwareVerified:false,identityVerified:false,writeMode:degraded ? 'read-only' : 'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
       // A partially decoded record is never editable: every write rewrites the whole
@@ -142,19 +143,19 @@ class Session extends HidSession<GwolvesDeviceState,Uint8Array> implements Gwolv
   read():Promise<GwolvesDeviceState> {return this.enqueue(async () => this.publish(await this.stableProfile()));}
   private setValue(target:WriteTarget,operation:'dpi' | 'polling',value:GWolvesDpiValue,consent?:{confirm:true},stage?:number):Promise<GwolvesDeviceState> {
     return this.writeSetting(target,consent,() => {
-      if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value)) throw new Error('Unsupported G-Wolves setting value.');
-      if (!this.state) throw this.failure ?? new Error('Connect the G-Wolves device first.');
+      if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value)) throw this.fail('invalid-value','Unsupported G-Wolves setting value.',{keepSession:true,setting:target.setting});
+      if (!this.state) throw this.failure ?? this.fail('not-connected','Connect the G-Wolves device first.',{keepSession:true});
       // Refused before any I/O: a write re-emits the whole record, so a field this
       // decoder never read would be replaced by a guess.
-      if (this.state.writeMode === 'read-only') throw new Error('This G-Wolves record is read-only: a stored field was not decoded, so writes are refused.');
-      if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage))) throw new Error('G-Wolves DPI stage is not enabled.');
+      if (this.state.writeMode === 'read-only') throw this.fail('read-only','This G-Wolves record is read-only: a stored field was not decoded, so writes are refused.',{keepSession:true});
+      if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage))) throw this.fail('unavailable','G-Wolves DPI stage is not enabled.',{keepSession:true,setting:'dpiStage'});
       // Capture explicit axes before queuing so caller mutation cannot change a SET.
       const captured = typeof value === 'number' ? value : {x:value.x,y:value.y};
       const shown = this.shown ? Uint8Array.from(this.shown) : undefined;
       return async () => {
-        if (!shown || !this.shown || !sameGWolvesProfile(shown,this.shown)) throw new Error('G-Wolves displayed configuration changed while this edit was queued. Refresh before editing again.');
+        if (!shown || !this.shown || !sameGWolvesProfile(shown,this.shown)) throw this.fail('stale','G-Wolves displayed configuration changed while this edit was queued. Refresh before editing again.');
         const reading = await this.stableProfile();
-        if (!sameGWolvesProfile(reading.bytes,shown)) throw new Error('G-Wolves configuration changed since it was displayed. Reconnect to refresh before editing.');
+        if (!sameGWolvesProfile(reading.bytes,shown)) throw this.fail('stale','G-Wolves configuration changed since it was displayed. Reconnect to refresh before editing.');
         // Strict decode at the write boundary, not at display time: the record has to be
         // fully readable right now, or this edit would rewrite bytes nobody decoded.
         const before = decodeGWolvesProfile(reading.bytes);
@@ -162,20 +163,20 @@ class Session extends HidSession<GwolvesDeviceState,Uint8Array> implements Gwolv
         if (sameGWolvesProfile(before.bytes,expected)) return this.publish(reading);
         await this.sending(() => this.exchange(frame));
         const after = await this.verifying(() => this.stableProfile());
-        if (!sameGWolvesProfile(after.bytes,expected)) throw new Error('G-Wolves configuration readback mismatch. Reconnect to read the device.');
+        if (!sameGWolvesProfile(after.bytes,expected)) throw this.fail('readback-mismatch','G-Wolves configuration readback mismatch. Reconnect to read the device.');
         return this.publish(after);
       };
     });
   }
   setDpi(value:GWolvesDpiValue,consent?:{confirm:true}):Promise<GwolvesDeviceState> {return this.setValue({setting:'dpi'},'dpi',value,consent);}
   setDpiStage(stage:number,value:GWolvesDpiValue,consent?:{confirm:true}):Promise<GwolvesDeviceState> {
-    if (!Number.isInteger(stage)) return Promise.reject(new Error('G-Wolves DPI stage is not enabled.'));
+    if (!Number.isInteger(stage)) return Promise.reject(this.fail('unavailable','G-Wolves DPI stage is not enabled.',{keepSession:true,setting:'dpiStage'}));
     return this.setValue({setting:'dpiStage',item:stage},'dpi',value,consent,stage);
   }
   setPollingRate(value:number,consent?:{confirm:true}):Promise<GwolvesDeviceState> {return this.setValue({setting:'pollingRate'},'polling',value,consent);}
 }
 export function createGwolvesSession(device:HidDevice,options:GwolvesSessionOptions = {}):GwolvesSession {
   const match = matchGwolvesAdapter(device); const output = requireTransport(device,['output','input']);
-  if (!match || !output) throw new Error('No reviewed G-Wolves configuration adapter matches this HID device.');
+  if (!match || !output) throw new DeviceError('unsupported','No reviewed G-Wolves configuration adapter matches this HID device.');
   return new Session(output,match,{...options});
 }

@@ -1,6 +1,7 @@
 import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import type {DeviceKeyboardBinding} from './settings-types';
+import {DeviceError} from './core/device-error';
 import {HidSession} from './core/session';
 import {requireTransport,type HidTransport} from './core/transport';
 import type {WriteTarget} from './core/write-gate';
@@ -9,7 +10,7 @@ import {ENDGAME_PROFILE_SOURCE,endgameProfileCandidate,type EndgameProfileCandid
 import {ENDGAME_PROFILE_PAGE_SIZES,ENDGAME_PROFILE_READ_ORDER,EndgameProfileResponseError,changeEndgameProfile,decodeEndgameProfileFeature,decodeEndgameProfilePages,encodeEndgameProfileCommand,encodeEndgameProfileHandshake,encodeEndgameProfileQuery,encodeEndgameProfileSave,sameEndgameProfilePages,type EndgameProfileChange,type EndgameProfilePage,type EndgameProfilePages,type EndgameProfileSnapshot} from './endgame-profile-codec';
 import {endgameProfileAction,endgameProfileState} from './endgame-profile-state';
 
-const errorOf = (error:unknown) => error instanceof Error ? error : new Error(String(error));
+const messageOf = (error:unknown) => error instanceof Error ? error.message : String(error);
 
 function reportBytes(report:HidReport):number {
   if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
@@ -75,7 +76,7 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
       const bytes = reply.data;
       if (bytes[0] !== page || bytes[1] !== profile) return false;
       if (reply.status === 20 && bytes[3] === 0) return false;
-      if (bytes[3] < 1 || bytes[3] > 5 || bytes[1] >= bytes[3] || bytes[2] >= bytes[3]) throw new Error('Invalid Endgame profile response metadata.');
+      if (bytes[3] < 1 || bytes[3] > 5 || bytes[1] >= bytes[3] || bytes[2] >= bytes[3]) throw this.fail('protocol','Invalid Endgame profile response metadata.');
       return true;
     });
     return data.slice(0,ENDGAME_PROFILE_PAGE_SIZES[page]);
@@ -83,14 +84,14 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
   private async readSnapshot():Promise<EndgameProfileSnapshot> {
     let base = await this.page(0,0);
     if (base[2] !== 0) base = await this.page(0,base[2]);
-    if (base[1] !== base[2]) throw new Error('Endgame active profile changed during the read.');
+    if (base[1] !== base[2]) throw this.fail('changed-during-read','Endgame active profile changed during the read.');
     const pages = {0:base} as EndgameProfilePages;
     for (const page of ENDGAME_PROFILE_READ_ORDER) if (page !== 0) pages[page] = await this.page(page,base[1]);
     return decodeEndgameProfilePages(pages,this.candidate);
   }
   private async stableSnapshot():Promise<EndgameProfileSnapshot> {
     const before = await this.readSnapshot(),after = await this.readSnapshot();
-    if (!sameEndgameProfilePages(before.pages,after.pages)) throw new Error('Endgame profile changed during the read. Refresh before editing.');
+    if (!sameEndgameProfilePages(before.pages,after.pages)) throw this.fail('changed-during-read','Endgame profile changed during the read. Refresh before editing.');
     return after;
   }
   private publish(snapshot:EndgameProfileSnapshot):DeviceRuntimeState {
@@ -119,28 +120,28 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
 
   private change(target:WriteTarget,change:EndgameProfileChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,() => {
-      if (!this.shown) throw this.failure ?? new Error('Read the Endgame profile before writing.');
+      if (!this.shown) throw this.failure ?? this.fail('stale','Read the Endgame profile before writing.',{keepSession:true});
       const displayed = structuredClone(this.shown),request = structuredClone(change);
       changeEndgameProfile(displayed,this.candidate,request);
       return async () => {
-        if (!this.shown || !sameEndgameProfilePages(displayed.pages,this.shown.pages)) throw new Error('Endgame profile changed since this edit was requested. Refresh before editing.');
+        if (!this.shown || !sameEndgameProfilePages(displayed.pages,this.shown.pages)) throw this.fail('stale','Endgame profile changed since this edit was requested. Refresh before editing.');
         const before = await this.stableSnapshot();
-        if (!sameEndgameProfilePages(before.pages,displayed.pages)) throw new Error('Endgame profile changed since it was displayed. Refresh before editing.');
+        if (!sameEndgameProfilePages(before.pages,displayed.pages)) throw this.fail('stale','Endgame profile changed since it was displayed. Refresh before editing.');
         const expected = changeEndgameProfile(before,this.candidate,request);
         if (sameEndgameProfilePages(before.pages,expected)) return this.publish(before);
         return this.sending(async () => {
           try {
             for (const packet of encodeEndgameProfileSave(expected)) await this.exchange(packet,() => true);
             const after = await this.verifying(() => this.stableSnapshot());
-            if (!sameEndgameProfilePages(after.pages,expected)) throw new Error('Endgame full-profile readback mismatch.');
+            if (!sameEndgameProfilePages(after.pages,expected)) throw this.fail('readback-mismatch','Endgame full-profile readback mismatch.');
             return this.publish(after);
-          } catch (error) {throw new Error(`Endgame write may have partially applied. Reconnect to read the device. ${errorOf(error).message}`);}
+          } catch (error) {throw this.fail('write-unconfirmed',`Endgame write may have partially applied. Reconnect to read the device. ${messageOf(error)}`);}
         });
       };
     });
   }
   setDpi(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (!this.state?.dpi || !this.shown) return Promise.reject(new Error('The active Endgame DPI is not editable.'));
+    if (!this.state?.dpi || !this.shown) return Promise.reject(this.fail('unavailable','The active Endgame DPI is not editable.',{keepSession:true,setting:'dpi'}));
     return this.change({setting:'dpi'},{kind:'dpi',stage:this.shown.activeStage+1,value},consent);
   }
   setDpiStage(stage:number,value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'dpiStage',item:stage},{kind:'dpi',stage,value},consent);}
@@ -151,26 +152,26 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
   setDpiColor(stage:number,color:{r:number;g:number;b:number},consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({setting:'dpiColor',item:stage},{kind:'color',stage,r:color?.r,g:color?.g,b:color?.b},consent);}
   setButtonAction(button:number,actionId:string,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     const action = endgameProfileAction(actionId);
-    if (action === undefined || action === 7) return Promise.reject(new Error('Select a supported Endgame action or an explicit keyboard binding.'));
+    if (action === undefined || action === 7) return Promise.reject(this.fail('invalid-value','Select a supported Endgame action or an explicit keyboard binding.',{keepSession:true,setting:'buttonAction'}));
     return this.change({setting:'buttonAction',item:button},{kind:'button',button,action},consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.change({setting:'keyboardBinding',item:button},{kind:'button',button,action:7,usage:binding?.usage,modifiers:binding?.modifiers},consent);
   }
   setSettingGroup(id:string,values:Record<string,number>,consent:{confirm:true}):Promise<DeviceRuntimeState> {
-    if (!canApplyHardwareCommand(this.state ?? null,{kind:'settingGroup',groupId:id,values})) return Promise.reject(new Error('Invalid or unavailable Endgame setting group.'));
+    if (!canApplyHardwareCommand(this.state ?? null,{kind:'settingGroup',groupId:id,values})) return Promise.reject(this.fail('invalid-value','Invalid or unavailable Endgame setting group.',{keepSession:true,setting:'settingGroup'}));
     const stage = /^endgame-stage-([1-4])-(axes|mode)$/.exec(id);
     const target:WriteTarget = {setting:'settingGroup',item:id};
     if (stage) return this.change(target,stage[2] === 'axes' ? {kind:'axes',stage:Number(stage[1]),x:values.x,y:values.y} : {kind:'stageMode',stage:Number(stage[1]),enabled:values.enabled === 1,independent:values.independent === 1},consent);
     const masks:Record<string,32|64|32768> = {'endgame-motion-smooth':32,'endgame-ripple':64,'endgame-slam':32768};
     if (Object.hasOwn(masks,id)) return this.change(target,{kind:'flag',mask:masks[id],enabled:values.enabled === 1},consent);
     if (id === 'endgame-rgb') return this.change(target,{kind:'lighting',enabled:values.enabled === 1,mode:values.mode,r:values.r,g:values.g,b:values.b,brightness:values.brightness,speed:values.speed},consent);
-    return Promise.reject(new Error('Unknown Endgame setting group.'));
+    return Promise.reject(this.fail('invalid-value','Unknown Endgame setting group.',{keepSession:true,setting:'settingGroup'}));
   }
 }
 
 export function createEndgameProfileSession(device:HidDevice,options:MouseSessionOptions = {}):MouseSession {
   const match = matchEndgameProfileAdapter(device),feature = requireTransport(device,['feature']);
-  if (!match || !feature) throw new Error('No reviewed Endgame profile adapter matches this device.');
+  if (!match || !feature) throw new DeviceError('unsupported','No reviewed Endgame profile adapter matches this device.');
   return new Session(feature,match,{...options});
 }
