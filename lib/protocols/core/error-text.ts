@@ -143,8 +143,10 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
     en: () => 'The device did not respond in time, so the session closed. Quit other mouse drivers, then reconnect.',
   },
   'transport': {
-    zh: () => '浏览器与设备的通信失败，会话已关闭。请重新连接。',
-    en: () => 'Communication between the browser and the device failed, so the session closed. Reconnect.',
+    // No next step here: the page knows whether the mouse is still plugged in
+    // and offers Read again or Reconnect accordingly.
+    zh: () => '浏览器与设备的通信失败，会话已关闭。',
+    en: () => 'Communication between the browser and the device failed, so the session closed.',
   },
   'close-failed': {
     zh: () => '设备连接未能关闭。请再次断开后再重新连接。',

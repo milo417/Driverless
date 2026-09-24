@@ -72,7 +72,7 @@ test('a refused open on another platform, and a macOS open failure that is not a
     const {error}=await connectOn(platform,mouse);
     assert.equal(error.code,'transport',platform);
     assert.equal(error.message,refusal.message,platform);
-    assert.equal(hardwareSessionErrorMessage(error,'en'),'Communication between the browser and the device failed, so the session closed. Reconnect.');
+    assert.equal(hardwareSessionErrorMessage(error,'en'),'Communication between the browser and the device failed, so the session closed.');
     assert.equal(hardwareSessionErrorDetail(error),refusal.message);
     assert.equal(mouse.reports,0);
   }
