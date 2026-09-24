@@ -382,13 +382,41 @@ export function frameBytes(data) {
   return Uint8Array.from(data ?? []);
 }
 
+// ----- sending() call sites -----
+
+const SENDING_CALL = /this\.sending\(/g;
+
+/** The site of the character at `index` in `source`: '<file>:line:column'. */
+function siteAt(source, index, file) {
+  const lines = source.slice(0, index).split('\n');
+  return `${file}:${lines.length}:${lines.at(-1).length + 1}`;
+}
+
+/** The site of every this.sending( call in a protocol file; `file` is its path from the repository root. */
+export function sendingSites(source, file) {
+  return [...source.matchAll(SENDING_CALL)].map(match => siteAt(source, match.index, file));
+}
+
+/**
+ * Names every this.sending( call for the recorder, on the same line so line
+ * numbers do not move. Each call becomes
+ *   (globalThis.__sendingSite?.('<site>'),this).sending(
+ * which is still a call of this.sending.
+ */
+function markSendingCalls(code, file) {
+  return code.replace(SENDING_CALL, (call, index) => `(globalThis.__sendingSite?.(${JSON.stringify(siteAt(code, index, file))}),this).sending(`);
+}
+
+/** The site named by the marked call that runs next; set just before that call. */
+let nextSite;
+
 // ----- sending() windows and write phases -----
 
 /**
- * Wraps HidSession.prototype.sending to keep, per watched device, how many
- * sending() calls are running, and writeSetting() to follow the write phases
- * its session emits from the first one ('checking'). send() is handed through
- * unchanged; its window closes when the promise it returned settles.
+ * Wraps HidSession.prototype.sending to keep, per watched device, the sending()
+ * calls that are running, by call site, and writeSetting() to follow the write
+ * phases its session emits from the first one ('checking'). send() is handed
+ * through unchanged; its window closes when the promise it returned settles.
  */
 function trackSending(HidSession, recordOf) {
   const { sending, writeSetting } = HidSession.prototype;
@@ -398,11 +426,13 @@ function trackSending(HidSession, recordOf) {
     return writeSetting.apply(this, args);
   };
   HidSession.prototype.sending = function (send) {
+    const site = nextSite;
+    nextSite = undefined;
     const record = recordOf(this.device);
     if (!record) return sending.call(this, send);
     return sending.call(this, () => {
-      record.windows++;
-      const close = () => { record.windows--; };
+      record.open.push(site);
+      const close = () => { record.open.splice(record.open.indexOf(site), 1); };
       try {
         const result = send();
         Promise.resolve(result).then(close, close);
@@ -438,23 +468,25 @@ function protocolStack(skip) {
  * Preload for a replay of the family tests. Every device a create*Session
  * function receives is watched from its first call: each outgoing frame is
  * classified, and a write frame outside a sending() window, or sent while the
- * last phase was not 'sending', is recorded as a violation. At exit the process
- * writes {file, families: {family: {writes, violations}}} to <dir>/<pid>.json.
+ * last phase was not 'sending', is recorded as a violation. A write frame
+ * inside a window is counted for the sending() call site that opened it. At
+ * exit the process writes {file, families: {family: {writes, violations,
+ * sites}}} to <dir>/<pid>.json; sites maps a call site to its write frames.
  *
  * It hooks in the way tests/helpers/io-trace.mjs does: test files get 'vite'
- * through a shim whose createServer adds two plugins, the I/O trace transform
- * (a call to globalThis.__ioTrace at the top of every create*Session) and one
- * line at the end of core/session.ts that hands HidSession to this recorder.
+ * through a shim whose createServer adds two plugins, writePhasePlugin() below
+ * and the I/O trace transform (a call to globalThis.__ioTrace at the top of
+ * every create*Session).
  */
 export function recordWritePhases(dir) {
   const families = {};
   const records = new WeakMap();
-  const familyTotals = family => (families[family] ??= { writes: 0, violations: [] });
+  const familyTotals = family => (families[family] ??= { writes: 0, violations: [], sites: {} });
 
   function watch(device, family) {
     const classifier = writeFrameClassifier(family);
     if (!classifier || !device || records.has(device)) return;
-    const record = { family, windows: 0, phase: undefined };
+    const record = { family, open: [], phase: undefined };
     records.set(device, record);
     for (const method of ['sendReport', 'sendFeatureReport']) {
       const original = device[method];
@@ -473,13 +505,18 @@ export function recordWritePhases(dir) {
   function checkWrite(record, frame, watched) {
     const totals = familyTotals(record.family);
     totals.writes++;
-    const inWindow = record.windows > 0, phase = record.phase ?? 'none';
+    const inWindow = record.open.length > 0, phase = record.phase ?? 'none';
+    if (inWindow) {
+      const site = record.open.at(-1);
+      totals.sites[site] = (totals.sites[site] ?? 0) + 1;
+    }
     if (inWindow && phase === 'sending') return;
     totals.violations.push({ inWindow, phase, method: frame.method, reportId: frame.reportId, bytes: hex(frame.bytes), stack: protocolStack(watched) });
   }
 
   globalThis.__ioTrace = watch;
   globalThis.__writePhaseCore = HidSession => trackSending(HidSession, device => records.get(device));
+  globalThis.__sendingSite = site => { nextSite = site; };
   serveViteWithPlugins();
   process.on('exit', () => {
     mkdirSync(dir, { recursive: true });
@@ -488,14 +525,20 @@ export function recordWritePhases(dir) {
   });
 }
 
-/** A vite plugin that hands the HidSession class of every loaded core/session.ts to the recorder. */
+/**
+ * A vite plugin for the recorder: it hands the HidSession class of every loaded
+ * core/session.ts to the recorder, and names every this.sending( call in the
+ * other protocol files (markSendingCalls).
+ */
 export function writePhasePlugin() {
   return {
     name: 'write-phases',
     enforce: 'pre',
     transform(code, id) {
-      if (!id.split('?')[0].endsWith('/lib/protocols/core/session.ts')) return null;
-      return { code: `${code}\nglobalThis.__writePhaseCore?.(HidSession);\n`, map: null };
+      const file = relative(process.cwd(), id.split('?')[0]);
+      if (file === 'lib/protocols/core/session.ts') return { code: `${code}\nglobalThis.__writePhaseCore?.(HidSession);\n`, map: null };
+      if (!file.startsWith('lib/protocols/') || !code.includes('this.sending(')) return null;
+      return { code: markSendingCalls(code, file), map: null };
     },
   };
 }
@@ -508,8 +551,9 @@ function serveViteWithPlugins() {
     `import { ioTracePlugin } from ${JSON.stringify(transform)};`,
     `import { writePhasePlugin } from ${JSON.stringify(import.meta.url)};`,
     `export * from ${JSON.stringify(realUrl)};`,
+    // writePhasePlugin first, so the sites it names are read from the files as written.
     'export function createServer(config = {}) {',
-    '  return real.createServer({ ...config, plugins: [...(config.plugins ?? []), ioTracePlugin(), writePhasePlugin()] });',
+    '  return real.createServer({ ...config, plugins: [...(config.plugins ?? []), writePhasePlugin(), ioTracePlugin()] });',
     '}',
   ].join('\n');
   registerHooks({

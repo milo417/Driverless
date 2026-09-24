@@ -2,8 +2,10 @@
 //
 // Replays family tests with the recorder from tests/helpers/write-frames.mjs
 // preloaded. Every frame a registered family's rule classifies as a write must
-// be sent inside a sending() window while the last write phase is 'sending'.
-// The rules themselves are checked against the codec lines they quote.
+// be sent inside a sending() window while the last write phase is 'sending',
+// and every this.sending( call in a registered session file must send at
+// least one write frame in the replay, so no write path goes unchecked. The
+// rules themselves are checked against the codec lines they quote.
 //
 // What is replayed. The 77 test files that load a family session take about
 // 11 minutes of the CI runner (2 vCPUs) together, and scripts/verify.mjs gives
@@ -29,12 +31,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { registeredFamilies } from '../scripts/io-trace-diff.mjs';
+import { registeredFamilies, registeredSessionModules } from '../scripts/io-trace-diff.mjs';
 import { FILE_TIMEOUT_MS, testTimeoutMs } from '../scripts/verify.mjs';
-import { WRITE_FRAMES } from './helpers/write-frames.mjs';
+import { sendingSites, WRITE_FRAMES } from './helpers/write-frames.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const families = registeredFamilies(readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8'));
+const registry = readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8');
+const families = registeredFamilies(registry);
+
+/** Every this.sending( call in a registered session file, as 'lib/protocols/<file>:line:column'. */
+const SENDING_SITES = registeredSessionModules(registry).flatMap(module => {
+  const file = `lib/protocols/${module}.ts`;
+  return sendingSites(readFileSync(join(root, file), 'utf8'), file);
+});
 
 const GATE_TEST = 'tests/hid-core-gate-registry.test.mjs';
 
@@ -202,6 +211,11 @@ function familyTotals(reports, family) {
   };
 }
 
+/** The sending() call sites through which the replay sent a write frame. */
+function reachedSites(reports) {
+  return new Set(reports.flatMap(report => Object.values(report.families).flatMap(totals => Object.keys(totals.sites))));
+}
+
 const describe = violation => `${violation.file}: ${violation.method}(${violation.reportId}) ${violation.bytes} `
   + `${violation.inWindow ? 'inside' : 'outside'} sending(), last phase ${violation.phase}\n    ${violation.stack.join('\n    ')}`;
 
@@ -211,7 +225,7 @@ function missingTests({ names, output }) {
   return names.filter(name => !ran.has(name));
 }
 
-test('every write frame of every registered family is sent inside sending()', async t => {
+test('every write frame of every registered family is sent inside sending(), and every sending() call sends one', async t => {
   const { runs, reports } = await replay();
   for (const result of runs) t.diagnostic(`${result.seconds} s: ${result.files.join(', ')}`);
   // A write frame outside sending() is reported first, even when it also made a replayed test fail.
@@ -229,6 +243,10 @@ test('every write frame of every registered family is sent inside sending()', as
       assert.ok(writes > 0, `${family}: ${file} sent no write frame of this family, so its replay proves nothing`);
     }
   }
+  const reached = reachedSites(reports);
+  const unreached = SENDING_SITES.filter(site => !reached.has(site));
+  t.diagnostic(`${SENDING_SITES.length - unreached.length} of ${SENDING_SITES.length} sending() calls sent a write frame`);
+  assert.deepEqual(unreached, [], `these sending() calls sent no write frame in the replay; add a test file that reaches them to FAMILY_FILES:\n  ${unreached.join('\n  ')}`);
   for (const result of runs) {
     const tail = result.output.slice(-8000);
     assert.equal(result.status, 0, `the replayed tests must pass under the recorder (${result.files.join(', ')}):\n${tail}`);
