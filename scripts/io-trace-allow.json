@@ -18,6 +18,12 @@
       "test": "AULA optional read never hides send-error",
       "kind": "timers",
       "reason": "One extra 35 ms close deadline (hid-close.ts) after the close, no device call. The failed send now ends the session inside request(), where the old code ended it from the queue after the rejection had passed through io() and command(). The close therefore starts earlier and has finished when the test's disconnect() arrives, so that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
+    },
+    {
+      "file": "tests/hid-nape.test.mjs",
+      "test": "Nape layer switching rejects unknown layers, drift, wrong ACK and failed readback",
+      "kind": "timers",
+      "reason": "One extra 25 ms close deadline (hid-close.ts) after the close of the wrong-ACK device, no device call. The layer SET gets no matching ACK, so its reply timeout ends the session and starts the close; the test calls disconnect() once the write rejects. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after that close has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     }
   ]
 }
