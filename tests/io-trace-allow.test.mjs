@@ -1,6 +1,7 @@
 // scripts/io-trace-diff.mjs: an allow entry names one difference exactly, by
-// test, kind and the detail line the report prints, and a run fails when an
-// entry allows nothing.
+// test, kind and the detail the report prints, and a run fails when an entry
+// allows nothing. The report prints every difference, so each detail can be
+// copied from it.
 //
 // The case every entry in scripts/io-trace-allow.json covers today: a test
 // calls disconnect() after the session already ended mid-write, and the head
@@ -8,7 +9,7 @@
 // must not also excuse another timer change in the same test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { diffTraces, passes } from '../scripts/io-trace-diff.mjs';
+import { diffTraces, formatReport, passes } from '../scripts/io-trace-diff.mjs';
 
 const FILE = 'tests/hid-steelseries-table.test.mjs';
 const TEST = 'Rival 3 table cancel does not publish success or repeat a setting write';
@@ -67,4 +68,38 @@ test('with --family, only entries for the compared tests can be stale', () => {
   assert.deepEqual(report.stale.map(stale => stale.test), [TEST]);
   // A full run compares every test, so an entry for a test it never saw is stale too.
   assert.deepEqual(diff(BASE, BASE, [otherFamily]).stale, [otherFamily]);
+});
+
+/** Open, five SETs each followed by a vendor wait of `ms`, then close. */
+const fiveWrites = ms => [
+  create, call('open'),
+  ...[0, 1, 2, 3, 4].flatMap(i => [call('sendReport', { id: 0, x: `0${i}` }), timer(ms)]),
+  call('close'),
+];
+
+/** The detail printed under `heading`, without the two spaces in front of each line. */
+function printedDetail(text, heading) {
+  const lines = text.split('\n');
+  const start = lines.indexOf(heading) + 2;
+  const end = lines.indexOf('', start);
+  return lines.slice(start, end < 0 ? undefined : end).map(line => line.slice(2)).join('\n');
+}
+
+test('the report prints every difference that is not allowed, after any number of allowed ones', () => {
+  const details = diff(fiveWrites(10), fiveWrites(11), []).differences.map(difference => difference.detail);
+  assert.equal(details.length, 5);
+  const report = diff(fiveWrites(10), fiveWrites(11), details.slice(0, 3).map(detail => entry(detail)));
+  const text = formatReport(report, { base: 'base', head: 'head' });
+  assert.match(text, /differences: 5 \(3 allowed, 2 not allowed\)/);
+  assert.equal(text.split('\n').filter(line => line === '[timers] NOT ALLOWED').length, 2);
+  for (const detail of details) assert.ok(text.includes(`\n  ${detail}`), detail);
+});
+
+test('a calls detail copied from the report allows that difference', () => {
+  const head = BASE.map(event => event.x === '0e02' ? call('sendReport', { id: 0, x: '0e03' }) : event);
+  const text = formatReport(diff(BASE, head, []), { base: 'base', head: 'head' });
+  const detail = printedDetail(text, '[calls] NOT ALLOWED');
+  assert.equal(detail.split('\n').length, 3);
+  const allow = [{ ...entry(detail), kind: 'calls' }];
+  assert.equal(passes(diff(BASE, head, allow)), true);
 });

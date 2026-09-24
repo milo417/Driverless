@@ -38,10 +38,12 @@
 //    "detail": "device 0: timer ms after device event 4 (incott device 0 close): base [], head [100]",
 //    "reason": "why this is expected"}
 // "kind" is one of: calls, timers, missing-in-head. "detail" is the
-// difference's text as the report prints it under the test name, so a second
-// change in the same test is still reported. missing-in-head is a test that
-// did not run on the head while the rest of its file did, for example a
-// renamed test.
+// difference's text as the report prints it under the test name, without the
+// two spaces in front of each line (a calls detail has three lines, joined
+// with \n). A second change in the same test therefore still fails. The report
+// prints every difference, allowed or not, so each detail can be copied from
+// it. missing-in-head is a test that did not run on the head while the rest of
+// its file did, for example a renamed test.
 // An entry that allows nothing is stale and fails the run: remove it once its
 // difference is gone. With --family, only entries for the tests that run
 // compared can be stale.
@@ -64,7 +66,6 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const ALLOW_FILE = join(repoRoot, 'scripts/io-trace-allow.json');
 const ALLOW_FIELDS = ['file', 'test', 'kind', 'detail', 'reason'];
 const ALLOW_KINDS = new Set(['calls', 'timers', 'missing-in-head']);
-const SHOWN_GAPS_PER_TEST = 3;
 /** Written next to the traces by io-trace-record.mjs: {family, files}. */
 export const MANIFEST_NAME = 'io-trace-manifest.json';
 
@@ -438,41 +439,43 @@ function statusOf(difference) {
   return difference.fatal ? 'HARNESS FAILURE' : 'NOT ALLOWED';
 }
 
-function printReport(report, options) {
+/** The lines that print a difference or a stale entry; each line of its detail gets two spaces in front. */
+function describeItem(heading, { file, test, detail }) {
+  return ['', heading, `  ${file} :: ${test}`, `  ${detail.replaceAll('\n', '\n  ')}`];
+}
+
+/** The text main() prints: the counts, then every difference and every stale entry, none left out. */
+export function formatReport(report, options) {
   const covered = report.coverage.filter(counts => counts.base && counts.head).length;
-  console.log(`io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`);
-  console.log(`families: ${report.coverage.length} checked, ${covered} with device calls on both sides`);
-  console.log(`tests compared: ${report.compared} (${report.withCalls} with device calls)`);
-  console.log(`new on head only: ${report.newInHead}`);
+  const allowed = report.differences.filter(difference => difference.allowedBy).length;
+  const failing = report.differences.length - allowed;
+  const lines = [
+    `io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`,
+    `families: ${report.coverage.length} checked, ${covered} with device calls on both sides`,
+    `tests compared: ${report.compared} (${report.withCalls} with device calls)`,
+    `new on head only: ${report.newInHead}`,
+  ];
   if (report.notRecorded) {
-    console.log(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
+    lines.push(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
   }
-  console.log(`events compared: base ${report.baseEvents}, head ${report.headEvents}`);
-  console.log(`renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`);
+  lines.push(
+    `events compared: base ${report.baseEvents}, head ${report.headEvents}`,
+    `renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`,
+  );
   for (const { file, test, moved } of report.renumbered) {
-    console.log(`  ${file} :: ${test}`);
-    console.log(`    ${describeRenumbering(moved)}`);
+    lines.push(`  ${file} :: ${test}`, `    ${describeRenumbering(moved)}`);
   }
-  const allowed = report.differences.filter(difference => difference.allowedBy);
-  const failing = report.differences.filter(difference => !difference.allowedBy);
-  console.log(`differences: ${report.differences.length} (${allowed.length} allowed, ${failing.length} not allowed)`);
-  console.log(`stale allow entries: ${report.stale.length}`);
-  const shown = new Map();
+  lines.push(
+    `differences: ${report.differences.length} (${allowed} allowed, ${failing} not allowed)`,
+    `stale allow entries: ${report.stale.length}`,
+  );
   for (const difference of report.differences) {
-    const key = `${testKey(difference)}\u0000${difference.kind}`;
-    const count = (shown.get(key) ?? 0) + 1;
-    shown.set(key, count);
-    if (difference.kind === 'timers' && count > SHOWN_GAPS_PER_TEST) continue;
-    console.log(`\n[${difference.kind}] ${statusOf(difference)}`);
-    console.log(`  ${difference.file} :: ${difference.test}`);
-    console.log(`  ${difference.detail.replaceAll('\n', '\n  ')}`);
+    lines.push(...describeItem(`[${difference.kind}] ${statusOf(difference)}`, difference));
   }
   for (const entry of report.stale) {
-    console.log(`\n[${entry.kind}] STALE: this allow entry matches no difference`);
-    console.log(`  ${entry.file} :: ${entry.test}`);
-    console.log(`  ${entry.detail.replaceAll('\n', '\n  ')}`);
+    lines.push(...describeItem(`[${entry.kind}] STALE: this allow entry matches no difference`, entry));
   }
-  return passes(report);
+  return lines.join('\n');
 }
 
 function main() {
@@ -489,7 +492,8 @@ function main() {
     families,
     allow: readAllowList(readFileSync(ALLOW_FILE, 'utf8')),
   });
-  process.exit(printReport(report, options) ? 0 : 1);
+  console.log(formatReport(report, options));
+  process.exit(passes(report) ? 0 : 1);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

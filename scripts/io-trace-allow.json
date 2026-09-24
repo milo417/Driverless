@@ -1,5 +1,5 @@
 {
-  "description": "Expected differences for scripts/io-trace-diff.mjs. Each entry allows exactly one difference: file, test, kind (calls, timers, missing-in-head), detail (the difference's text as the diff prints it) and a reason. An entry that allows nothing is stale and fails the diff. A lost-io or no-coverage failure can never be allowed.",
+  "description": "Expected differences for scripts/io-trace-diff.mjs. Each entry allows exactly one difference: file, test, kind (calls, timers, missing-in-head), detail (the difference's text as the diff prints it, without the two spaces in front of each line) and a reason. An entry that allows nothing is stale and fails the diff. A lost-io or no-coverage failure can never be allowed.",
   "allow": [
     {
       "file": "tests/hid-steelseries-table.test.mjs",
