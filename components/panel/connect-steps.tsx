@@ -8,8 +8,8 @@ import './connect-flow.css';
 
 const NAMES: Record<ConnectStepId, readonly [string, string]> = {
   choose: ['选择设备', 'Choose device'],
-  recognize: ['识别设备', 'Recognize'],
-  settings: ['读取设置', 'Settings'],
+  recognize: ['识别设备', 'Recognize device'],
+  settings: ['调整设置', 'Adjust settings'],
   result: ['查看结果', 'Result'],
 };
 const STATES: Record<ConnectStepState, readonly [string, string]> = {

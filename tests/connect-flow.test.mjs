@@ -120,16 +120,56 @@ test('every string the connect flow and guide show has both languages', async ()
   }
 });
 
-test('the guide says what applies on click and what needs Save', () => {
-  const steps = Object.keys(english).filter(key => key.includes('点击即生效') && key.includes('保存'));
-  assert.ok(steps.length >= 1);
-  for (const key of steps) assert.match(english[key], /apply as soon as you click|apply on click/i);
-  const answer = english['只有你操作设置时才会写入。开关和选项按钮点击即写入；数值和多字段表单点击「保存」或「应用」后才写入。每次写入后都会回读确认，结果不一致时会提示。如果写入时鼠标断开，修改可能已经生效，请重新连接并读取设置确认。'];
-  assert.match(answer, /written as soon as you click/);
-  assert.match(answer, /Save or Apply/);
-  assert.match(answer, /reconnect and read the settings/);
-  // The claims this guide replaced are gone for good.
-  for (const stale of ['授权读取，写入另行确认', '上报会进入研究队列。少数精确匹配的设备可尝试实验性 DPI 与回报率控制，每次写入都需另行确认并回读。目录收录或审核通过不会自动开启控制；未知型号仍需协议适配与实机验证。', '连接后只读取设备结构。提交前可查看完整内容，不会修改鼠标设置。']) {
-    assert.equal(english[stale], undefined, stale);
+test('the guide states the save rule the controls follow', async () => {
+  // SettingGroupControl writes on click only for a group made of one switch, so
+  // an option button inside a section with its own Save (Enabled DPI stages)
+  // waits for that Save. The guide must not say option buttons apply on click
+  // without that exception. tests/e2e/mouse-page.test.mjs checks the controls.
+  const guide = await readFile(new URL('../components/guide.tsx', import.meta.url), 'utf8');
+  const step = guide.match(/title:'调整设置',copy:'([^']+)'/)[1];
+  const answer = guide.match(/value="writes">.*?<AccordionContent>\{t\("([^"]+)"\)\}/)[1];
+  const foot = guide.match(/guide-note-foot"><span aria-hidden="true"\/>\{t\("([^"]+)"\)\}/)[1];
+  for (const zh of [step, answer, foot]) {
+    assert.match(zh, /自带「保存」或「应用」按钮/, zh);
+    assert.match(english[zh], /own Save or Apply button/, english[zh]);
   }
+  // Step 3 names examples on the right side of the rule, in both languages.
+  const [onClick, onSave] = step.split('；');
+  for (const example of ['回报率', 'Motion Sync', '当前 DPI 档位']) assert.ok(onClick.includes(example), example);
+  for (const example of ['启用的 DPI 档数', 'DPI 档位数值', '按键动作']) assert.ok(onSave.includes(example), example);
+  const [onClickEn, onSaveEn] = english[step].split('Anything with its own Save or Apply button');
+  for (const example of ['polling rate', 'Motion Sync', 'the active DPI stage']) assert.ok(onClickEn.includes(example), example);
+  for (const example of ['Enabled DPI stages', 'DPI stage values', 'button actions']) assert.ok(onSaveEn.includes(example), example);
+  assert.match(answer, /重新连接并读取设置/);
+  assert.match(english[answer], /reconnect and read the settings/);
+
+  // Nothing else in the guide says options apply on click without the exception.
+  const texts = [...guide.matchAll(/\bt\("([^"]+)"\)/g), ...guide.matchAll(/copy:'([^']+)'/g)].map(match => match[1]);
+  assert.ok(texts.length > 20);
+  for (const zh of texts) {
+    if (zh.includes('选项') && /点击即|立即写入/.test(zh)) assert.match(zh, /自带「保存」或「应用」按钮/, zh);
+    const en = english[zh];
+    if (/option/i.test(en) && /on click|as soon as you click/i.test(en)) assert.match(en, /own Save or Apply button/, en);
+  }
+  // The claims this guide replaced are gone for good.
+  for (const stale of [
+    '授权读取，写入另行确认',
+    '上报会进入研究队列。少数精确匹配的设备可尝试实验性 DPI 与回报率控制，每次写入都需另行确认并回读。目录收录或审核通过不会自动开启控制；未知型号仍需协议适配与实机验证。',
+    '连接后只读取设备结构。提交前可查看完整内容，不会修改鼠标设置。',
+    '开关点击即生效，表单需要保存',
+    '开关和选项按钮（如回报率、Motion Sync）点击即生效。需要输入数值或包含多个字段的表单（如 DPI 档位、按键动作）不会自动写入，改好后点击「保存」或「应用」。每次写入后都会回读确认。',
+    '只有你操作设置时才会写入。开关和选项按钮点击即写入；数值和多字段表单点击「保存」或「应用」后才写入。每次写入后都会回读确认，结果不一致时会提示。如果写入时鼠标断开，修改可能已经生效，请重新连接并读取设置确认。',
+  ]) assert.equal(english[stale], undefined, stale);
+});
+
+test('the connect steps and the guide use one name for each step', async () => {
+  const guide = await readFile(new URL('../components/guide.tsx', import.meta.url), 'utf8');
+  const steps = await readFile(new URL('../components/panel/connect-steps.tsx', import.meta.url), 'utf8');
+  for (const id of ['recognize', 'settings']) {
+    const [, zh, en] = steps.match(new RegExp(`${id}: \\['([^']+)', '([^']+)'\\]`));
+    assert.ok(guide.includes(`title:'${zh}'`), `the guide has a step named ${zh}`);
+    assert.equal(english[zh], en, `${zh} reads the same in English in both places`);
+  }
+  // American spelling, as in the rest of the interface ("Color").
+  for (const text of [...Object.values(english), steps]) assert.doesNotMatch(text, /\b[Rr]ecognis/, text.slice(0, 80));
 });

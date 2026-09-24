@@ -77,6 +77,59 @@ test('saving a new DPI sends one SET frame and shows the value read back', { tim
   assert.deepEqual(page.exceptions(), []);
 });
 
+// The guide's save rule (components/guide.tsx, step 3): an option button with
+// no Save of its own writes when clicked; one in a section with its own Save
+// writes only on that Save. Enabled DPI stages is the second kind, polling
+// rate the first, and both are on the default Scyrox page.
+//
+// Every report the page hands the device is recorded before the device model
+// checks it. The model does not model the stage count's address (see the
+// README), so it refuses that frame before device.writes could show it.
+const recordSentReports = `(() => {
+  const hid = ${device}, send = hid.sendReport.bind(hid);
+  window.__sentReports = [];
+  hid.sendReport = (reportId, data) => {
+    window.__sentReports.push([...(ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : new Uint8Array(data))]);
+    return send(reportId, data);
+  };
+})()`;
+const sentSetFrames = `window.__sentReports.filter(bytes => bytes[0] === 7)`;
+
+test('Enabled DPI stages waits for its Save while polling rate writes on click', { timeout: 15000 }, async t => {
+  const page = await connectScyrox(t, setup);
+  await page.evaluate(recordSentReports);
+  const stages = section('Enabled DPI stages');
+  const pressedCount = `[...${stages}.querySelectorAll('[aria-label="Stage count"] button[aria-pressed=true]')].map(el => el.textContent)`;
+  assert.deepEqual(await page.evaluate(pressedCount), ['3']);
+  assert.equal(await page.evaluate(`${button('Save', stages)}.disabled`), true);
+
+  // Choosing 4 stages only marks the section as changed.
+  await page.click(button('4', stages));
+  await page.waitFor(`${button('Save', stages)}?.disabled === false`, 'the section to offer Save');
+  assert.deepEqual(await page.evaluate(pressedCount), ['4']);
+  assert.deepEqual(await page.evaluate('window.__sentReports'), [], 'nothing sent on the click');
+
+  // 500 Hz has no Save of its own: one SET frame at address 0, on the click.
+  await page.click(button('500 Hz'));
+  await page.waitFor(`${device}.writes.length === 1 && ${status} === 'Settings ready'`, 'the polling rate write and its readback');
+  const setPolling500 = [7, 0, 0, 0, 2, 2, 83, 0, 0, 0, 0, 0, 0, 0, 0, 239];
+  assert.deepEqual(await page.evaluate(sentSetFrames), [setPolling500]);
+  assert.deepEqual(await page.evaluate(`${device}.writes`), [setPolling500]);
+  assert.deepEqual(await page.evaluate(pressedPollingRate), ['500 Hz']);
+  // The stage count is still waiting for its Save, and still not on the mouse.
+  assert.deepEqual(await page.evaluate(`${device}.snapshot().config.slice(2, 4)`), [3, 82]);
+  assert.deepEqual(await page.evaluate(pressedCount), ['4']);
+  assert.equal(await page.evaluate(`${button('Save', stages)}.disabled`), false);
+
+  // Save is what sends it: one SET frame at address 2 (the stage count), value 4.
+  await page.click(button('Save', stages));
+  await page.waitFor(`${sentSetFrames}.length === 2`, 'the stage count SET frame');
+  assert.deepEqual((await page.evaluate(sentSetFrames))[1].slice(0, 7), [7, 0, 0, 2, 2, 4, 81]);
+  await page.waitFor(`['Settings ready', 'Settings operation failed'].includes(${status})`, 'the write to finish');
+  assert.equal(await page.evaluate(`${sentSetFrames}.length`), 2, 'one frame for each click that writes');
+  assert.deepEqual(page.exceptions(), []);
+});
+
 test('a write the device does not keep is reported and not shown as current', { timeout: 15000 }, async t => {
   const page = await connectScyrox(t, setup);
   // The device acknowledges the next SET frame but does not store it.
