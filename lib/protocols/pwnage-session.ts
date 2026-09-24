@@ -1,6 +1,8 @@
-import type {HidApi,HidDevice} from '../hid';
+import type {HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
-import {createHidCloser} from './hid-close';
+import {HidSession} from './core/session';
+import {requireTransport,type HidTransport} from './core/transport';
+import type {WriteTarget} from './core/write-gate';
 import {pwnageModel} from './pwnage-models';
 import {encodePwnagePowerRead,decodePwnagePowerValue,validatePwnagePowerDraft,planPwnagePower,samePwnagePower,PWNAGE_LIGHT_MAX,PWNAGE_DEEP_MAX,PWNAGE_DEEP_DISABLED,type PwnagePower,type PwnagePowerDraft} from './pwnage-power-codec';
 import {decodePwnageReply,decodePwnageValue,encodePwnageRead,encodePwnageWrite,PwnageReadUnavailable,validPwnageValue,PWNAGE_RATES,PWNAGE_LODS,type PwnageSetting} from './pwnage-codec';
@@ -8,11 +10,8 @@ import {decodePwnageDpiReply,decodePwnageDpiTable,decodePwnageDpiColors,decodePw
 import {decodePwnageButtonReply,decodePwnageButtonRecord,encodePwnageButtonRead,encodePwnageButtonWrite,pwnageButtonActionValue,pwnageKeyboardValue,pwnageKeepsLeft,pwnageButtonState,samePwnageButtons,type PwnageButtonRecord} from './pwnage-button-codec';
 import type {DeviceKeyboardBinding} from './settings-types';
 
-type Device=HidDevice&{opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,bytes:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>};
 type Snapshot={profile:number;dpi?:PwnageDpiSnapshot;buttons?:PwnageButtonRecord[];power?:PwnagePower}&Partial<Record<PwnageSetting,number>>;
 const settings:PwnageSetting[]=['motion-sync','sleep','polling-rate','lod','angle-snapping','ripple-control'];
-const owners=new WeakMap<object,symbol>();
-class PwnageConflict extends Error {}
 
 export function matchPwnageAdapter(device:HidDevice):RuntimeAdapterMatch|null{
   const model=device&&pwnageModel(device.productId);
@@ -33,60 +32,49 @@ function same(a:Snapshot,b:Snapshot,required?:PwnageSetting):boolean{
     &&settings.every(key=>a[key]===undefined||b[key]===undefined||a[key]===b[key])&&(!a.dpi||!b.dpi||samePwnageDpi(a.dpi,b.dpi))
     &&(!a.buttons||!b.buttons||samePwnageButtons(a.buttons,b.buttons))&&(!a.power||!b.power||samePwnagePower(a.power,b.power));
 }
-class Session extends EventTarget implements MouseSession{
-  private token=Symbol('pwnage');private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;
-  private failure?:Error;private aborter=new AbortController();private tail:Promise<unknown>=Promise.resolve();
-  private displayed?:Snapshot;private refreshRequired=false;private issues=new Map<PwnageSetting,string>();
+/** The setting each simple Pwnage write changes, as the write gate names it. */
+const SETTING_TARGETS:Record<PwnageSetting,WriteTarget>={
+  'motion-sync':{setting:'motionSync'},
+  'sleep':{setting:'settingGroup',item:'pwnage-sleep'},
+  'polling-rate':{setting:'pollingRate'},
+  'lod':{setting:'liftOffDistance'},
+  'angle-snapping':{setting:'angleSnapping'},
+  'ripple-control':{setting:'settingGroup',item:'pwnage-ripple'},
+};
+class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession{
+  private issues=new Map<PwnageSetting,string>();
   private dpiIssue?:string;private dpiRangeIssue?:string;
   private buttonIssue?:string;
   private powerDetected=false;private powerUnavailable=false;private powerIssue?:string;
   private powerDraftSeconds=new Map<number,number>();
-  private timeout:number;private hid?:HidApi;
-  constructor(private device:Device,private match:RuntimeAdapterMatch,private options:MouseSessionOptions){
-    super();this.timeout=options.timeoutMs??1800;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid Pwnage timeout.');
-    this.hid=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    this.hid?.addEventListener('disconnect',this.onUnplug);
+  constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
+    const timeoutMs=options.timeoutMs??1800;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Pwnage timeout.');
+    // Pwnage checked the session before each device call, not after it. The
+    // write catches below keep the session on any error from a live session,
+    // so a check after the call would turn an identity change into a kept error
+    // instead of ending the session.
+    super(device,options,{label:'Pwnage',timeoutMs,checkAfterIo:false,text:{
+      timeout:'Pwnage transport timed out. Reconnect to inspect the result.',
+      busy:'Pwnage device is already open.',
+      identityChanged:'Pwnage descriptor or identity changed.',
+      notConnected:'Connect Pwnage first.',
+      disconnected:'Pwnage disconnected.',
+    }});
   }
-  private onUnplug=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('Pwnage disconnected.'));};
-  private check():void{
-    if(this.failure)throw this.failure;
-    if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for Pwnage reads.');
-    const match=matchPwnageAdapter(this.device);
-    if(!match||match.productId!==this.match.productId)throw new Error('Pwnage descriptor or identity changed.');
-    if(this.owned&&owners.get(this.device)!==this.token)throw new Error('Pwnage session ownership changed.');
-  }
-  private close():Promise<void>{
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&owners.get(this.device)===this.token,opening:()=>this.opening,
-      release:()=>{if(owners.get(this.device)===this.token)owners.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'Pwnage'});
-    return this.closer();
-  }
-  private end(error:Error):void{
-    if(this.failure)return;this.failure=error;this.displayed=undefined;this.aborter.abort();this.hid?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private async io<T>(operation:()=>Promise<T>):Promise<T>{
-    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{return await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
-      abort=()=>reject(this.failure??new Error('Pwnage cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});
-      timer=setTimeout(()=>{const error=new Error('Pwnage transport timed out. Reconnect to inspect the result.');this.end(error);reject(error);},this.timeout);
-    })]);}finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
+  protected identityHolds():boolean{
+    return matchPwnageAdapter(this.device)?.productId===this.match.productId;
   }
   private async command(packet:Uint8Array<ArrayBuffer>,decode=decodePwnageReply):Promise<Uint8Array>{
-    this.check();if(!this.owned||!this.device.opened)throw new Error('Connect Pwnage first.');
-    await this.io(()=>this.device.sendFeatureReport(0,packet));
+    this.check();this.requireOpen();
+    await this.io(()=>this.device.sendFeatureReport!(0,packet));
     for(let attempt=0;attempt<3;attempt++){
       await this.io(()=>new Promise(resolve=>setTimeout(resolve,10)));
-      const reply=await this.io(()=>this.device.receiveFeatureReport(0));
+      const reply=await this.io(()=>this.device.receiveFeatureReport!(0));
       if(reply.byteLength===64&&(reply.getUint8(4)!==packet[4]||reply.getUint8(5)!==packet[5]))continue;
       return decode(reply,packet);
     }
     throw new PwnageReadUnavailable('No matching Pwnage reply.');
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T>{
-    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){
-      const failure=error instanceof Error?error:new Error(String(error));if(failure instanceof PwnageConflict)this.refreshRequired=true;else this.end(failure);throw failure;
-    }});this.tail=task.catch(()=>undefined);return task;
   }
   private async profile():Promise<number>{return decodePwnageValue('profile',await this.command(encodePwnageRead('profile')));}
   private async readDpi(profile:number):Promise<PwnageDpiSnapshot|undefined>{
@@ -125,12 +113,12 @@ class Session extends EventTarget implements MouseSession{
     }
     result.dpi=await this.readDpi(profile);
     result.buttons=await this.readButtons(profile);
-    if(profile!==await this.profile())throw new PwnageConflict('Pwnage profile changed during reading. Refresh before editing.');
+    if(profile!==await this.profile())throw this.fail('changed-during-read','Pwnage profile changed during reading. Refresh before editing.',{keepSession:true,refresh:true});
     return result;
   }
   private async stable():Promise<Snapshot>{
     const first=await this.snapshot(),second=await this.snapshot();
-    if(first.profile!==second.profile)throw new PwnageConflict('Pwnage profile changed. Refresh before editing.');
+    if(first.profile!==second.profile)throw this.fail('changed-during-read','Pwnage profile changed. Refresh before editing.',{keepSession:true,refresh:true});
     for(const kind of settings){
       if(first[kind]!==undefined&&second[kind]!==undefined&&first[kind]!==second[kind])this.issues.set(kind,'Pwnage setting changed during reading.');
       if(this.issues.has(kind))delete second[kind];
@@ -147,7 +135,7 @@ class Session extends EventTarget implements MouseSession{
     return second;
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState{
-    this.check();this.displayed=structuredClone(snapshot);this.refreshRequired=false;
+    this.check();
     const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.match.model,connection:this.match.connection,
       settingsTarget:`pwnage-v2:${snapshot.profile}`,protocolVersion:'Pwnage native stormbreaker_1 / Feature 0',hardwareVerified:false,writeMode:'experimental-device',
       telemetry:{activeProfile:snapshot.profile+1,...(snapshot.sleep===undefined?{}:{sleepTimeoutSeconds:snapshot.sleep}),...(snapshot['polling-rate']===undefined?{}:{pollingRateHz:snapshot['polling-rate']})},
@@ -185,32 +173,31 @@ class Session extends EventTarget implements MouseSession{
     if(this.dpiIssue||this.dpiRangeIssue)(state.featureIssues??=[]).push({feature:'dpi',message:this.dpiIssue??this.dpiRangeIssue!});
     if(snapshot.buttons){state.buttonActions=pwnageButtonState(snapshot.buttons);state.telemetry!.buttonAssignments=snapshot.buttons.map(row=>({id:row.id,type:row.kind,data:[...row.data]}));}
     if(this.buttonIssue)(state.featureIssues??=[]).push({feature:'buttons',message:this.buttonIssue});
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return state;
+    return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
-    if(!this.owned){
-      if(this.device.opened||owners.has(this.device))throw new Error('Pwnage device is already open.');
-      owners.set(this.device,this.token);this.owned=true;
-      this.opening=Promise.resolve().then(()=>{this.check();return this.device.open();});await this.io(()=>this.opening!);
-    }
+    if(!this.owned)await this.open();
     return this.publish(await this.stable());
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.issues.clear();this.dpiIssue=undefined;this.dpiRangeIssue=undefined;this.buttonIssue=undefined;this.powerUnavailable=false;this.powerIssue=undefined;return this.publish(await this.stable());});}
   private set(kind:PwnageSetting,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Pwnage writes.'));
-    if(!validPwnageValue(kind,value))return Promise.reject(new Error('Invalid Pwnage setting.'));
-    const shown=this.displayed?{...this.displayed}:undefined;
-    if(!shown||shown[kind]===undefined||this.refreshRequired)return Promise.reject(new Error('Read this Pwnage setting before editing.'));
-    return this.enqueue(async()=>{
-      if(!this.displayed||this.refreshRequired||!same(shown,this.displayed,kind))throw new PwnageConflict('Pwnage settings changed since this edit was requested.');
-      const before=await this.stable();
-      if(!same(shown,before,kind))throw new PwnageConflict('Pwnage target or setting changed. Refresh before editing.');
-      if(before[kind]===value)return this.publish(before);
-      try{await this.command(encodePwnageWrite(kind,before.profile,value));}
-      catch(error){if(this.failure)throw error;throw new PwnageConflict(`Pwnage write was sent; completion is uncertain. Refresh to inspect it. ${String(error)}`);}
-      const after=await this.stable(),expected={...before,[kind]:value};
-      if(!same(expected,after,kind))throw new PwnageConflict('Pwnage independent readback did not confirm the write. No write was repeated; refresh to inspect the result.');
-      return this.publish(after);
+    return this.writeSetting(SETTING_TARGETS[kind],consent,()=>{
+      if(!validPwnageValue(kind,value))throw new Error('Invalid Pwnage setting.');
+      const shown=this.shown?{...this.shown}:undefined;
+      if(!shown||shown[kind]===undefined||this.refreshRequired)throw new Error('Read this Pwnage setting before editing.');
+      return async()=>{
+        if(!this.shown||this.refreshRequired||!same(shown,this.shown,kind))throw this.fail('stale','Pwnage settings changed since this edit was requested.',{keepSession:true,refresh:true});
+        const before=await this.stable();
+        if(!same(shown,before,kind))throw this.fail('stale','Pwnage target or setting changed. Refresh before editing.',{keepSession:true,refresh:true});
+        if(before[kind]===value)return this.publish(before);
+        await this.sending(async()=>{
+          try{await this.command(encodePwnageWrite(kind,before.profile,value));}
+          catch(error){if(this.failure)throw error;throw this.fail('write-unconfirmed',`Pwnage write was sent; completion is uncertain. Refresh to inspect it. ${String(error)}`,{keepSession:true,refresh:true});}
+        });
+        const after=await this.verifying(()=>this.stable()),expected={...before,[kind]:value};
+        if(!same(expected,after,kind))throw this.fail('readback-mismatch','Pwnage independent readback did not confirm the write. No write was repeated; refresh to inspect the result.',{keepSession:true,refresh:true});
+        return this.publish(after);
+      };
     });
   }
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
@@ -235,99 +222,104 @@ class Session extends EventTarget implements MouseSession{
     return power;
   }
   private setPower(values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    let shown:Snapshot,draft:PwnagePowerDraft;
-    try{
-      this.check();if(consent?.confirm!==true)throw new Error('Explicit confirmation is required for Pwnage writes.');
-      draft=validatePwnagePowerDraft(values);
-      if(this.displayed?.power?.deep===undefined||this.refreshRequired||this.powerIssue)throw new Error('Read both Pwnage sleep settings before applying.');
-      shown=structuredClone(this.displayed);
-    }catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed||this.refreshRequired||!same(shown,this.displayed))throw new PwnageConflict('Pwnage settings changed since the sleep edit was requested.');
-      const before=await this.stable();
-      if(before.power?.deep===undefined||!same(shown,before))throw new PwnageConflict('Pwnage sleep preflight changed or could not be read.');
-      const {expected,packets}=planPwnagePower(before.profile,{...draft});
-      if(samePwnagePower(before.power,expected)){
+    // Checked before consent, as before the shared core.
+    try{this.check();}catch(error){return Promise.reject(error);}
+    return this.writeSetting({setting:'settingGroup',item:'pwnage-power'},consent,()=>{
+      const draft=validatePwnagePowerDraft(values);
+      if(this.shown?.power?.deep===undefined||this.refreshRequired||this.powerIssue)throw new Error('Read both Pwnage sleep settings before applying.');
+      const shown=structuredClone(this.shown);
+      return async()=>{
+        if(!this.shown||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','Pwnage settings changed since the sleep edit was requested.',{keepSession:true,refresh:true});
+        const before=await this.stable();
+        if(before.power?.deep===undefined||!same(shown,before))throw this.fail('stale','Pwnage sleep preflight changed or could not be read.',{keepSession:true,refresh:true});
+        const {expected,packets}=planPwnagePower(before.profile,{...draft});
+        if(samePwnagePower(before.power,expected)){
+          if(!draft.deepEnabled)this.powerDraftSeconds.set(before.profile,draft.deepSeconds);
+          return this.publish(before);
+        }
+        for(const [index,packet] of packets.entries()){
+          if(before.profile!==await this.profile())throw this.fail('changed-during-read','Pwnage profile changed during sleep configuration. A partial change may have applied.',{keepSession:true,refresh:true});
+          const field=index===0?'light':'deep';
+          await this.sending(async()=>{
+            try{
+              await this.command(packet);
+              const value=decodePwnagePowerValue(field,await this.verifying(()=>this.command(encodePwnagePowerRead(field,before.profile))));
+              if(value!==expected[field])throw new Error('Independent sleep readback differs.');
+            }catch(error){if(this.failure)throw error;throw this.fail('write-unconfirmed',`Pwnage sleep step ${index+1}/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. ${String(error)}`,{keepSession:true,refresh:true});}
+          });
+        }
+        const after=await this.verifying(()=>this.stable());
+        if(after.power?.deep===undefined||!same({...before,power:expected},after))throw this.fail('readback-mismatch','Pwnage sleep readback did not confirm the complete configuration.',{keepSession:true,refresh:true});
         if(!draft.deepEnabled)this.powerDraftSeconds.set(before.profile,draft.deepSeconds);
-        return this.publish(before);
-      }
-      for(const [index,packet] of packets.entries()){
-        if(before.profile!==await this.profile())throw new PwnageConflict('Pwnage profile changed during sleep configuration. A partial change may have applied.');
-        const field=index===0?'light':'deep';
-        try{
-          await this.command(packet);
-          const value=decodePwnagePowerValue(field,await this.command(encodePwnagePowerRead(field,before.profile)));
-          if(value!==expected[field])throw new Error('Independent sleep readback differs.');
-        }catch(error){if(this.failure)throw error;throw new PwnageConflict(`Pwnage sleep step ${index+1}/2 was not confirmed. No SET was repeated; refresh to inspect the partial result. ${String(error)}`);}
-      }
-      const after=await this.stable();
-      if(after.power?.deep===undefined||!same({...before,power:expected},after))throw new PwnageConflict('Pwnage sleep readback did not confirm the complete configuration.');
-      if(!draft.deepEnabled)this.powerDraftSeconds.set(before.profile,draft.deepSeconds);
-      return this.publish(after);
+        return this.publish(after);
+      };
     });
   }
-  private editButton(button:number,value:{kind:number;data:number[]},consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    let shown:Snapshot,packet:Uint8Array<ArrayBuffer>;
-    try{this.check();if(consent?.confirm!==true)throw new Error('Explicit confirmation is required for Pwnage writes.');
-      if(!this.displayed?.buttons||this.refreshRequired)throw new Error('Read Pwnage button assignments before editing.');
-      shown=structuredClone(this.displayed);packet=encodePwnageButtonWrite(shown.profile,button,value);
-      if(!pwnageKeepsLeft(shown.buttons!,button,value))throw new Error('Keep at least one Pwnage left-click assignment.');
-    }catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed?.buttons||this.refreshRequired||!same(shown,this.displayed))throw new PwnageConflict('Pwnage settings changed since the button edit was requested.');
-      const before=await this.stable();
-      if(!before.buttons||!same(shown,before))throw new PwnageConflict('Pwnage button preflight changed or is unavailable. Refresh settings.');
-      const expected=structuredClone(before),replacement=decodePwnageButtonRecord(packet);
-      expected.buttons=before.buttons.map(row=>row.id===button?replacement:structuredClone(row));
-      if(samePwnageButtons(before.buttons,expected.buttons))return this.publish(before);
-      try{await this.command(packet,decodePwnageButtonReply);}catch(error){if(this.failure)throw error;throw new PwnageConflict('Pwnage button SET was sent but not confirmed. No SET was repeated; refresh to inspect it. '+String(error));}
-      const after=await this.stable();
-      if(!after.buttons||!same(expected,after))throw new PwnageConflict('Pwnage independent button readback did not confirm the edit. No SET was repeated; refresh to inspect the result.');
-      return this.publish(after);
+  private editButton(target:WriteTarget,button:number,value:{kind:number;data:number[]},consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    // Checked before consent, as before the shared core.
+    try{this.check();}catch(error){return Promise.reject(error);}
+    return this.writeSetting(target,consent,()=>{
+      if(!this.shown?.buttons||this.refreshRequired)throw new Error('Read Pwnage button assignments before editing.');
+      const shown=structuredClone(this.shown),packet=encodePwnageButtonWrite(shown.profile,button,value);
+      if(!pwnageKeepsLeft(shown.buttons!,button,value))throw this.fail('rule-violation','Keep at least one Pwnage left-click assignment.',{params:{rule:'keep-left-click'}});
+      return async()=>{
+        if(!this.shown?.buttons||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','Pwnage settings changed since the button edit was requested.',{keepSession:true,refresh:true});
+        const before=await this.stable();
+        if(!before.buttons||!same(shown,before))throw this.fail('stale','Pwnage button preflight changed or is unavailable. Refresh settings.',{keepSession:true,refresh:true});
+        const expected=structuredClone(before),replacement=decodePwnageButtonRecord(packet);
+        expected.buttons=before.buttons.map(row=>row.id===button?replacement:structuredClone(row));
+        if(samePwnageButtons(before.buttons,expected.buttons))return this.publish(before);
+        await this.sending(async()=>{
+          try{await this.command(packet,decodePwnageButtonReply);}catch(error){if(this.failure)throw error;throw this.fail('write-unconfirmed','Pwnage button SET was sent but not confirmed. No SET was repeated; refresh to inspect it. '+String(error),{keepSession:true,refresh:true});}
+        });
+        const after=await this.verifying(()=>this.stable());
+        if(!after.buttons||!same(expected,after))throw this.fail('readback-mismatch','Pwnage independent button readback did not confirm the edit. No SET was repeated; refresh to inspect the result.',{keepSession:true,refresh:true});
+        return this.publish(after);
+      };
     });
   }
   setButtonAction(button:number,id:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    try{return this.editButton(button,pwnageButtonActionValue(id),consent);}catch(error){return Promise.reject(error);}
+    try{return this.editButton({setting:'buttonAction',item:button},button,pwnageButtonActionValue(id),consent);}catch(error){return Promise.reject(error);}
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    try{return this.editButton(button,pwnageKeyboardValue(binding),consent);}catch(error){return Promise.reject(error);}
+    try{return this.editButton({setting:'keyboardBinding',item:button},button,pwnageKeyboardValue(binding),consent);}catch(error){return Promise.reject(error);}
   }
-  private editDpi(change:PwnageDpiChange,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    let shown:Snapshot,request:PwnageDpiChange;
-    try{
-      this.check();if(consent?.confirm!==true)throw new Error('Explicit confirmation is required for Pwnage writes.');
-      if(!this.displayed?.dpi||this.refreshRequired)throw new Error('Read Pwnage DPI before editing.');
-      shown=structuredClone(this.displayed);request=structuredClone(change);planPwnageDpi(shown.profile,shown.dpi!,request);
-    }catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed?.dpi||this.refreshRequired||!same(shown,this.displayed))throw new PwnageConflict('Pwnage settings changed since the DPI edit was requested.');
-      const before=await this.stable();
-      if(!before.dpi||!same(shown,before))throw new PwnageConflict('Pwnage DPI preflight changed or is unavailable. Refresh before editing.');
-      if((request.kind==='value'||request.kind==='table')&&before.dpi.maximum===undefined)throw new PwnageConflict('Pwnage DPI range became unavailable. Refresh before changing DPI values.');
-      const {expected,packets}=planPwnageDpi(before.profile,before.dpi,request);
-      if(!packets.length)return this.publish(before);
-      for(const [index,packet] of packets.entries()){
-        if(before.profile!==await this.profile())throw new PwnageConflict('Pwnage active profile changed during the DPI operation. A partial change may have applied.');
-        try{await this.command(packet,decodePwnageDpiReply);}
-        catch(error){if(this.failure)throw error;throw new PwnageConflict(`Pwnage DPI step ${index+1}/${packets.length} was sent but not confirmed. No SET was repeated; refresh to inspect the partial result. ${String(error)}`);}
-      }
-      const after=await this.stable();
-      if(!after.dpi||!same({...before,dpi:expected},after))throw new PwnageConflict('Pwnage DPI independent readback did not confirm the complete edit. No SET was repeated; refresh to inspect the result.');
-      return this.publish(after);
+  private editDpi(target:WriteTarget,change:PwnageDpiChange,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    // Checked before consent, as before the shared core.
+    try{this.check();}catch(error){return Promise.reject(error);}
+    return this.writeSetting(target,consent,()=>{
+      if(!this.shown?.dpi||this.refreshRequired)throw new Error('Read Pwnage DPI before editing.');
+      const shown=structuredClone(this.shown),request=structuredClone(change);planPwnageDpi(shown.profile,shown.dpi!,request);
+      return async()=>{
+        if(!this.shown?.dpi||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','Pwnage settings changed since the DPI edit was requested.',{keepSession:true,refresh:true});
+        const before=await this.stable();
+        if(!before.dpi||!same(shown,before))throw this.fail('stale','Pwnage DPI preflight changed or is unavailable. Refresh before editing.',{keepSession:true,refresh:true});
+        if((request.kind==='value'||request.kind==='table')&&before.dpi.maximum===undefined)throw this.fail('stale','Pwnage DPI range became unavailable. Refresh before changing DPI values.',{keepSession:true,refresh:true});
+        const {expected,packets}=planPwnageDpi(before.profile,before.dpi,request);
+        if(!packets.length)return this.publish(before);
+        for(const [index,packet] of packets.entries()){
+          if(before.profile!==await this.profile())throw this.fail('changed-during-read','Pwnage active profile changed during the DPI operation. A partial change may have applied.',{keepSession:true,refresh:true});
+          await this.sending(async()=>{
+            try{await this.command(packet,decodePwnageDpiReply);}
+            catch(error){if(this.failure)throw error;throw this.fail('write-unconfirmed',`Pwnage DPI step ${index+1}/${packets.length} was sent but not confirmed. No SET was repeated; refresh to inspect the partial result. ${String(error)}`,{keepSession:true,refresh:true});}
+          });
+        }
+        const after=await this.verifying(()=>this.stable());
+        if(!after.dpi||!same({...before,dpi:expected},after))throw this.fail('readback-mismatch','Pwnage DPI independent readback did not confirm the complete edit. No SET was repeated; refresh to inspect the result.',{keepSession:true,refresh:true});
+        return this.publish(after);
+      };
     });
   }
-  setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({kind:'value',stage:(this.displayed?.dpi?.active??-1)+1,value},consent);}
-  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({kind:'value',stage,value},consent);}
-  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({kind:'table',stages},consent);}
-  setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({kind:'active',stage},consent);}
-  setDpiColor(stage:number,color:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({kind:'color',stage,color},consent);}
+  setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({setting:'dpi'},{kind:'value',stage:(this.shown?.dpi?.active??-1)+1,value},consent);}
+  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({setting:'dpiStage',item:stage},{kind:'value',stage,value},consent);}
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({setting:'dpiTable'},{kind:'table',stages},consent);}
+  setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({setting:'activeDpiStage',item:stage},{kind:'active',stage},consent);}
+  setDpiColor(stage:number,color:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi({setting:'dpiColor',item:stage},{kind:'color',stage,color},consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('polling-rate',value,consent);}
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('lod',value,consent);}
-  cancel():void{this.end(new Error('Pwnage session cancelled.'));}
-  async disconnect():Promise<void>{this.cancel();await this.close();}
 }
 export function createPwnageSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{
-  const match=matchPwnageAdapter(device),feature=device as Device;
-  if(!match||['open','close','sendFeatureReport','receiveFeatureReport'].some(name=>typeof (feature as unknown as Record<string,unknown>)[name]!=='function'))throw new Error('Unsupported Pwnage configuration interface.');
+  const match=matchPwnageAdapter(device),feature=requireTransport(device,['feature']);
+  if(!match||!feature)throw new Error('Unsupported Pwnage configuration interface.');
   return new Session(feature,match,options);
 }
