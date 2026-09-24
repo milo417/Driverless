@@ -133,7 +133,10 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     }
   }
   private decoded<T>(raw:Uint8Array|null,decode:(raw:Uint8Array)=>T,optional=false):T{
-    try{if(!raw)throw this.fail('protocol','Incott query returned an unavailable or malformed reply.');return decode(raw);}
+    const missing='Incott query returned an unavailable or malformed reply.';
+    // An optional read's issue keeps the 'Error: ' prefix it had when this was a thrown plain Error.
+    if(!raw)throw optional?new FeatureReadFailure(`Error: ${missing}`):this.fail('protocol',missing);
+    try{return decode(raw);}
     catch(error){if(optional)throw new FeatureReadFailure(String(error));throw error;}
   }
   private async snapshot():Promise<Snapshot>{

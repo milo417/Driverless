@@ -10,10 +10,31 @@ import { AulaMemoryDevice } from './helpers/aula-memory-device.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
-after(() => vite.close());
+// Only vendor pacing is shortened; transport deadlines stay real.
+const realTimeout = globalThis.setTimeout;
+globalThis.setTimeout = (fn, ms, ...args) => realTimeout(fn, [10, 30, 80].includes(ms) ? 1 : ms, ...args);
+after(async () => { globalThis.setTimeout = realTimeout; await vite.close(); });
 const { createAulaSession } = await vite.ssrLoadModule('/lib/protocols/aula-session.ts');
+const { createIncottSession } = await vite.ssrLoadModule('/lib/protocols/incott-session.ts');
 
 const issueTexts = state => (state.featureIssues ?? []).map(issue => `${issue.feature}: ${issue.message}`);
+
+/** A wired Incott that answers the identity GET and reports no Feature read support for every other GET. */
+class IncottIdentityOnly extends EventTarget {
+  vendorId = 0x093a; productId = 0x622c; productName = 'Synthetic Incott'; opened = false;
+  collections = [{ usagePage: 0xff05, usage: 1, children: [], inputReports: [], outputReports: [], featureReports: [{ reportId: 9, items: [{ reportSize: 8, reportCount: 8 }] }] }];
+  async open() { this.opened = true; }
+  async close() { this.opened = false; }
+  async sendFeatureReport(id, bytes) { this.request = Uint8Array.from(bytes); }
+  async receiveFeatureReport() {
+    const request = this.request;
+    this.request = undefined;
+    // The read before each command drains a stale reply.
+    if (!request) return new DataView(new ArrayBuffer(8));
+    if (request[0] === 0x8f) return new DataView(Uint8Array.of(0x8f, 1, 2, 2, 0xf0, 0xf0, 0, 0).buffer);
+    throw new DOMException('Feature reads are not supported.', 'NotSupportedError');
+  }
+}
 
 test('AULA: an unreadable page keeps its issue text', async () => {
   const device = new AulaMemoryDevice();
@@ -29,5 +50,15 @@ test('AULA: an unreadable page keeps its issue text', async () => {
       'sensor: Error: AULA debounce page is unavailable.',
       'power: Error: AULA sleep page is unavailable.',
     ]);
+  } finally { await session.disconnect(); }
+});
+
+test('Incott: an optional read the device cannot answer keeps its issue text', async () => {
+  const session = createIncottSession(new IncottIdentityOnly(), { confirmRead: true, timeoutMs: 100 });
+  try {
+    const state = await session.connect();
+    assert.equal(state.writeMode, 'read-only');
+    const missing = 'Error: Incott query returned an unavailable or malformed reply.';
+    assert.deepEqual(issueTexts(state), [`profile: ${missing}`, `polling-rate: ${missing}`, `dpi: ${missing}`]);
   } finally { await session.disconnect(); }
 });
