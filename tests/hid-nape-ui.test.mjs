@@ -2,51 +2,23 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {build} from 'vite';
 import {createServer} from 'node:http';
-import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {access,readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
-import {constants} from 'node:fs';
-import {delimiter,join,resolve} from 'node:path';
+import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {CDP,chromeArgs,delay,findChrome,launchChrome,stopChrome} from './helpers/chrome.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=resolve(process.env.NAPE_UI_OUTPUT_DIR||join(root,'outputs/verify-tests/nape-ui'));
-async function findChrome(){
-  const explicit=process.env.CHROME_BIN;
-  const names=explicit?[explicit]:process.platform==='win32'?['chrome.exe','chromium.exe']:['google-chrome','google-chrome-stable','chromium','chromium-browser'];
-  const candidates=explicit&&/[\\/\\\\]/.test(explicit)?[resolve(explicit)]:[
-    ...(!explicit&&process.platform==='darwin'?['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Chromium.app/Contents/MacOS/Chromium']:[]),
-    ...(process.env.PATH||'').split(delimiter).filter(Boolean).flatMap(directory=>names.map(name=>join(directory,name))),
-  ];
-  for(const path of candidates){try{await access(path,constants.X_OK);return path;}catch(error){if(!['ENOENT','ENOTDIR','EACCES'].includes(error.code))throw error;}}
-  throw new Error(explicit?`CHROME_BIN is not executable: ${explicit}`:'Chrome/Chromium is required for this browser test; set CHROME_BIN to an installed executable.');
-}
-const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-
-class CDP {
-  sequence=0;pending=new Map();events=[];
-  constructor(ws){this.ws=ws;ws.addEventListener('message',event=>{
-    const message=JSON.parse(event.data);
-    if(message.id){const task=this.pending.get(message.id);if(!task)return;this.pending.delete(message.id);clearTimeout(task.timer);message.error?task.reject(new Error(JSON.stringify(message.error))):task.resolve(message.result);}
-    else this.events.push(message);
-  });}
-  static async connect(url){const ws=new WebSocket(url);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});return new CDP(ws);}
-  call(method,params={},sessionId){return new Promise((resolve,reject)=>{
-    const id=++this.sequence;const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error(`CDP timeout: ${method}`));},8000);
-    this.pending.set(id,{resolve,reject,timer});this.ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));
-  });}
-  async evaluate(expression,sessionId){const result=await this.call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},sessionId);if(result.exceptionDetails)throw new Error(JSON.stringify(result.exceptionDetails));return result.result.value;}
-  close(){this.ws.close();for(const task of this.pending.values()){clearTimeout(task.timer);task.reject(new Error('CDP closed'));}this.pending.clear();}
-}
 
  test('actual HardwareControls browser interactions confirm only independently read Nape writes',{timeout:120000},async()=>{
   const chrome=await findChrome();
   await mkdir(out,{recursive:true});
   const run=await mkdtemp(join(out,'ui-run-'));const bundle=join(run,'bundle');
-  let server,browser,cdp,target,browserError;
-  const logs=[];
+  let server,browser,cdp,target;
+  let logs=[];
   const evidence={fixture:'tests/helpers/nape-bindings-ui.tsx',simulation:true,realHid:false,assertions:[],inputs:[],browserConsole:[],network:[]};
   const record=(name,data)=>evidence.assertions.push({name,...data});
   try{
@@ -76,16 +48,12 @@ class CDP {
     const address=`http://127.0.0.1:${server.address().port}`;
     const profile=join(run,'browser-profile'),home=join(run,'browser-home'),tmp=join(run,'tmp');
     await Promise.all([profile,home,tmp].map(path=>mkdir(path,{recursive:true})));
-    const args=['--headless','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0',`--user-data-dir=${profile}`,'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-breakpad','--disable-crash-reporter','--enable-logging=stderr','--password-store=basic','--use-mock-keychain','--window-size=1200,1100','about:blank'];
+    const args=chromeArgs(profile,['--window-size=1200,1100']);
     evidence.browserCommand=[chrome,...args];evidence.browserCwd=tmp;
     evidence.browserEnvironment={HOME:home,TMPDIR:'.',XDG_CACHE_HOME:join(run,'cache'),XDG_CONFIG_HOME:join(run,'config')};
-    browser=spawn(chrome,args,{cwd:tmp,env:{...process.env,...evidence.browserEnvironment},stdio:['ignore','pipe','pipe']});
+    const launched=await launchChrome({chrome,args,cwd:tmp,env:{...process.env,...evidence.browserEnvironment}});
+    browser=launched.child;logs=launched.logs;const endpoint=launched.endpoint;
     evidence.browserPid=browser.pid;
-    browser.on('error',error=>{browserError=error;});
-    browser.stdout.on('data',b=>logs.push(b.toString()));browser.stderr.on('data',b=>logs.push(b.toString()));
-    let endpoint;
-    const startupDeadline=Date.now()+15000;
-    while(Date.now()<startupDeadline){if(browserError)throw browserError;endpoint=logs.join('').match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1];if(endpoint)break;if(browser.exitCode!==null)throw new Error(`Browser exited ${browser.exitCode}: ${logs.join('')}`);await delay(50);}
     assert.ok(endpoint,'Chrome provides an isolated debugging endpoint');
     cdp=await CDP.connect(endpoint);evidence.browserVersion=await cdp.call('Browser.getVersion');
     const created=await cdp.call('Target.createTarget',{url:'about:blank'});target=created.targetId;
@@ -141,7 +109,7 @@ class CDP {
   }catch(error){evidence.passed=false;evidence.error=error.stack;throw error;}
   finally{
     if(cdp){try{if(target)await cdp.call('Target.closeTarget',{targetId:target});await cdp.call('Browser.close');}catch{}cdp.close();}
-    if(browser?.pid&&browser.exitCode===null&&browser.signalCode===null){const closed=once(browser,'exit');browser.kill('SIGTERM');await Promise.race([closed,delay(2000)]);if(browser.exitCode===null&&browser.signalCode===null){browser.kill('SIGKILL');await Promise.race([closed,delay(2000)]);}}
+    await stopChrome(browser);
     if(server)await new Promise(resolve=>server.close(resolve));
     await writeFile(join(run,'browser.stdout-stderr.log'),logs.join(''));
     evidence.browserExit=browser?{exitCode:browser.exitCode,signalCode:browser.signalCode}:null;

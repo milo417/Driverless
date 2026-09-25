@@ -78,3 +78,36 @@ jobs:
         env:
           CHECKS_RESULT: ${{ needs.checks.result }}
         run: test "$CHECKS_RESULT" = success
+
+  # The /mouse page in headless Chrome against a virtual HID mouse (tests/e2e).
+  e2e:
+    name: Browser tests with a virtual mouse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      # The runner image ships Google Chrome and sets CHROME_BIN.
+      - name: Show the runner's Chrome
+        run: '"${CHROME_BIN:-google-chrome}" --version'
+      - name: Run browser tests
+        run: npm run test:e2e
+      - name: Keep failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/e2e/
+          if-no-files-found: ignore
+          retention-days: 7

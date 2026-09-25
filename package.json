@@ -31,6 +31,7 @@
     "test:research": "node scripts/research-tests.mjs",
     "test:drivers": "node --test research/tests/driver-*.test.mjs",
     "test:hid": "node --test tests/hid-*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
     "driver:pipeline": "node scripts/driver-pipeline.mjs",
     "driver:pipeline:check": "node scripts/driver-pipeline.mjs --check",
     "research:protocols": "node scripts/research/protocol-research-report.mjs",
