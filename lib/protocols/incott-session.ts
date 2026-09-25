@@ -8,6 +8,7 @@ import {decodeIncottDpiReply,decodeIncottIdentity,decodeIncottOnline,decodeIncot
 const SOURCE='https://incott.net/mouse/update/g23g24/incott-app(1.4.0.3).zip';
 const WEB='https://incott.net/mouse/js/chunk-v1013.js';
 const RATES=[1000,500,250,125,8000,4000,2000];
+const QUERY_ATTEMPTS=3;
 type Issue='dpi'|'polling-rate'|'profile';
 type FeatureDevice=HidDevice&{opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>};
 interface Snapshot {
@@ -55,7 +56,8 @@ function plan(before:Snapshot,change:Change):Write[] {
   const add=(packet:Uint8Array<ArrayBuffer>)=>writes.push({packet,expected:structuredClone(next)});
   if(change.kind==='rate'){
     const index=RATES.indexOf(change.value);
-    if(!next.rate||index<0||(!before.identity.is8kReceiver&&before.identity.link==='receiver'&&change.value>1000))throw new Error('Incott polling rate is unavailable or unsupported.');
+    const highRate=before.identity.link==='receiver'&&before.identity.is8kReceiver;
+    if(!next.rate||index<0||(!highRate&&change.value>1000))throw new Error('Incott polling rate is unavailable or unsupported on this connection.');
     if(next.rate[1]!==index){next.rate[1]=index;add(Uint8Array.of(1,index,0,0,0,0,0,0));}
     return writes;
   }
@@ -139,11 +141,20 @@ class Session extends EventTarget implements MouseSession {
   }
   private async query(packet:Uint8Array<ArrayBuffer>):Promise<Uint8Array|null>{
     this.check();if(!this.owned||!this.device.opened)throw new Error('Connect the Incott device first.');
+    try{await this.io(()=>this.device.receiveFeatureReport(9));}
+    // A drain can report no feature-read support before a command is issued;
+    // let the commanded read below decide availability. Other errors are real.
+    catch(error){if(!(error instanceof Error&&error.name==='NotSupportedError'))throw error;}
     await this.io(()=>this.device.sendFeatureReport(9,packet));await this.delay(packet[0]===0x8f?30:10);
-    let reply:DataView;
-    try{reply=await this.io(()=>this.device.receiveFeatureReport(9));}
-    catch(error){if(error instanceof Error&&error.name==='NotSupportedError'){await this.delay(80);return null;}throw error;}
-    this.check();await this.delay(80);return incottFeatureReply(reply,packet[0]);
+    for(let attempt=0;attempt<QUERY_ATTEMPTS;attempt++){
+      let reply:DataView;
+      try{reply=await this.io(()=>this.device.receiveFeatureReport(9));}
+      catch(error){if(error instanceof Error&&error.name==='NotSupportedError'){await this.delay(80);return null;}throw error;}
+      this.check();const body=incottFeatureReply(reply,packet);
+      if(body){await this.delay(80);return body;}
+      if(attempt+1<QUERY_ATTEMPTS)await this.delay(10);
+    }
+    await this.delay(80);return null;
   }
   private async optional<T>(feature:Issue,read:()=>Promise<T>):Promise<T|undefined>{
     if(this.issues.has(feature))return;
@@ -191,7 +202,7 @@ class Session extends EventTarget implements MouseSession {
       hardwareVerified:false,writeMode:writable?'experimental-device':'read-only',telemetry:{activeProfile:snapshot.profile===undefined?undefined:snapshot.profile+1},
       featureIssues:[...this.issues].map(([feature,message])=>({feature,message}))};
     if(snapshot.rate){const current=decodeIncottRate(snapshot.rate);state.telemetry!.pollingRateHz=current;
-      state.pollingRate={current,options:RATES.filter(value=>snapshot.identity.link==='wired'||snapshot.identity.is8kReceiver||value<=1000)};}
+      state.pollingRate={current,options:RATES.filter(value=>snapshot.identity.link==='receiver'&&snapshot.identity.is8kReceiver||value<=1000)};}
     if(snapshot.stages&&snapshot.dpi&&snapshot.identity.sensor){
       const {count,active}=snapshot.stages,values=snapshot.dpi.slice(0,count),max=incottDpiMaximum(snapshot.identity.sensor);
       state.telemetry!.dpiStages=values.map(row=>({x:row.x.dpi,y:row.y.dpi}));state.telemetry!.dpiX=values[active].x.dpi;state.telemetry!.dpiY=values[active].y.dpi;state.telemetry!.activeStage=active+1;

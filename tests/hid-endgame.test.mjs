@@ -486,11 +486,11 @@ test('an Endgame value this build cannot read costs the settings, not the device
 test('Endgame framing and status stay fatal',async()=>{
   for(const mutate of [payload=>payload[0]=2,payload=>payload[0]=0]){
     const payload=new Uint8Array(1040);payload[0]=1;payload.set(body(),15);mutate(payload);
-    assert.throws(()=>c.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Invalid Endgame configuration response\./);
-    assert.throws(()=>c.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Invalid Endgame configuration response\./);
+    assert.throws(()=>c.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Unexpected Endgame configuration reply length or status byte\./);
+    assert.throws(()=>c.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Unexpected Endgame configuration reply length or status byte\./);
   }
   const short=new Uint8Array(1039);short[0]=1;
-  assert.throws(()=>c.readEndgameConfig(short,ENDGAME_CANDIDATES[0]),/Invalid Endgame configuration response\./);
+  assert.throws(()=>c.readEndgameConfig(short,ENDGAME_CANDIDATES[0]),/Unexpected Endgame configuration reply length or status byte\./);
   // The strict decoder keeps its exact messages so existing callers are unaffected.
   const faulty=new Uint8Array(1040);faulty[0]=1;faulty.set(body(),15);faulty[15+5]=3;
   assert.throws(()=>c.decodeEndgameConfig(faulty,ENDGAME_CANDIDATES[0]),/Invalid Endgame polling divider\./);

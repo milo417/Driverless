@@ -104,9 +104,20 @@ export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
 }
 /** Which of the three value conditions rejected an axis. Never a framing condition. */
 export type PulsarCAxisIssueCode = 'range' | 'gap' | 'step';
-const AXIS_MESSAGES:Readonly<Record<PulsarCAxisIssueCode,string>> = Object.freeze({
-  range:'Unsupported Pulsar DPI.', gap:'Unsupported Pulsar DPI range.', step:'Unsupported Pulsar DPI step.',
-});
+/**
+ * The strict rejection for each of the three codes, one literal per branch rather than a
+ * table indexed by the code: scripts/decode-throw-scan.mjs can only record a computed
+ * message's source text, so a lookup froze all three as one opaque baseline entry and a
+ * fourth code would have moved nothing. Both strict entries call this, so the scan keys each
+ * literal by its call site. `satisfies` closes the chain: widening PulsarCAxisIssueCode
+ * without a branch here stops compiling.
+ */
+function rejectPulsarCAxis(code:PulsarCAxisIssueCode):never {
+  if(code==='range')throw new Error('Unsupported Pulsar DPI.');
+  if(code==='gap')throw new Error('Unsupported Pulsar DPI range.');
+  code satisfies 'step';
+  throw new Error('Unsupported Pulsar DPI step.');
+}
 /**
  * The three value conditions this build applies to one axis, returned rather than thrown.
  *
@@ -140,7 +151,7 @@ function readAxis(value:number,identity:PulsarCIdentity):{raw:number;mode:number
 }
 function axis(value:number,identity:PulsarCIdentity):{raw:number;mode:number} {
   const reading=readAxis(value,identity);
-  if(reading.issue)throw new Error(AXIS_MESSAGES[reading.issue.code]);
+  if(reading.issue)rejectPulsarCAxis(reading.issue.code);
   return {raw:reading.raw,mode:reading.mode};
 }
 export function encodePulsarCDpi(x:number,y:number,identity:PulsarCIdentity):Uint8Array {
@@ -186,7 +197,7 @@ export function readPulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):Pulsar
 }
 export function decodePulsarCDpi(bytes:Uint8Array,identity:PulsarCIdentity):{x:number;y:number} {
   const reading=readPulsarCDpi(bytes,identity);
-  if(reading.issues.length)throw new Error(AXIS_MESSAGES[reading.issues[0].code]);
+  if(reading.issues.length)rejectPulsarCAxis(reading.issues[0].code);
   return {x:reading.x as number,y:reading.y as number};
 }
 export function encodePulsarCColor(color:{r:number;g:number;b:number}):Uint8Array {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import {ScyroxVirtualDevice, installScyroxVirtualHid} from '../scripts/research/virtual-hid/scyrox-buttons-device.mjs';
@@ -49,7 +50,17 @@ test('official UI and Driverless produce identical SET bytes and final state on 
 });
 
 test('the independent device reproduces the recorded official-client read exchange from the explicit modeled seed', async () => {
-  const raw = JSON.parse(await readFile(new URL('../output/browser/native-batch-20260909/scyrox-official-final.json', import.meta.url), 'utf8'));
+  const path = 'output/browser/native-batch-20260909/scyrox-official-final.json';
+  assert.ok(capture.captureFiles.includes(path));
+  const retained = capture.retainedBrowserEvidence?.artifacts.find(row => row.path === path);
+  assert.ok(retained, 'The recorded official-client exchange must be retained');
+  assert.equal(retained.encoding, 'utf8');
+  assert.equal(typeof retained.content, 'string');
+  const bytes = Buffer.from(retained.content, 'utf8');
+  assert.equal(bytes.length, retained.bytes);
+  assert.equal(retained.sha256, '7fd8612d25b2a63de8aefb30e2c6f9b5ce7b4a0f44b0834c26a40bdeff628878');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), retained.sha256);
+  const raw = JSON.parse(bytes);
   const device = new ScyroxVirtualDevice(seed, {delayMs: 0}); await device.open();
   let replies = 0;
   try {

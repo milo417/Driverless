@@ -7,6 +7,9 @@ const releaseRoot = resolve(process.argv[2] ?? '.');
 const secret = 'website-smoke-origin-secret-0000000000000001';
 const model = 'Website SSR Smoke Model';
 const catalogQueries = [];
+let catalogError;
+// The signal also bounds consumption of the response body, not only headers.
+const request = (url, options = {}) => fetch(url, { ...options, signal: AbortSignal.timeout(5_000) });
 
 const catalog = createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://127.0.0.1');
@@ -14,8 +17,14 @@ const catalog = createServer((req, res) => {
     res.writeHead(404).end();
     return;
   }
-  assert.equal(req.headers['x-mouselab-origin-token'], secret);
-  assert.equal(url.searchParams.get('limit'), '40');
+  try {
+    assert.equal(req.headers['x-mouselab-origin-token'], secret);
+    assert.equal(url.searchParams.get('limit'), '40');
+  } catch (error) {
+    catalogError = error;
+    res.writeHead(500).end('Invalid smoke catalog request');
+    return;
+  }
   catalogQueries.push(url.searchParams.get('query'));
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({
@@ -54,28 +63,32 @@ const website = fork(resolve(releaseRoot, 'server/website.mjs'), [], {
   },
   silent: true,
 });
+// fork({silent:true}) pipes both streams. An unread stdout can block startup.
+website.stdout?.resume();
+website.stderr?.on('data', chunk => process.stderr.write(chunk));
 
 try {
   const websitePort = await readyPort(website);
   const origin = `http://127.0.0.1:${websitePort}`;
-  const health = await fetch(`${origin}/__website_health`);
+  const health = await request(`${origin}/__website_health`);
   assert.equal(health.status, 200);
   assert.equal(health.headers.get('x-driverless-renderer'), 'vps');
   assert.deepEqual(await health.json(), { ok: true });
 
-  const unauthorized = await fetch(`${origin}/`, {
+  const unauthorized = await request(`${origin}/`, {
     headers: { 'x-mouselab-origin-token': 'caller-controlled-value' },
   });
   assert.equal(unauthorized.status, 401);
+  await unauthorized.body?.cancel();
 
   const gatewayHeaders = { 'x-mouselab-origin-token': secret };
-  const home = await fetch(`${origin}/`, { headers: gatewayHeaders });
+  const home = await request(`${origin}/`, { headers: gatewayHeaders });
   assert.equal(home.status, 200);
   assert.match(home.headers.get('content-type') ?? '', /^text\/html/);
   assert.equal(home.headers.get('x-driverless-renderer'), 'vps');
   assert.match(await home.text(), /Driverless/);
 
-  const html = await fetch(`${origin}/support?query=Smoke`, {
+  const html = await request(`${origin}/support?query=Smoke`, {
     headers: gatewayHeaders,
   });
   assert.equal(html.status, 200);
@@ -85,7 +98,7 @@ try {
   assert.match(htmlBody, new RegExp(model));
   assert.doesNotMatch(htmlBody, new RegExp(secret));
 
-  const rsc = await fetch(`${origin}/support.rsc?query=Smoke`, {
+  const rsc = await request(`${origin}/support.rsc?query=Smoke`, {
     headers: { RSC: '1', ...gatewayHeaders },
   });
   assert.equal(rsc.status, 200);
@@ -95,15 +108,16 @@ try {
   assert.match(rscBody, new RegExp(model));
   assert.doesNotMatch(rscBody, new RegExp(secret));
   for (const path of ['/.vite/manifest.json', '/.dev.vars', '/wrangler.jsonc', '/source.map', '/diagram.dot', '/research/private.js']) {
-    const blocked = await fetch(`${origin}${path}`, { headers: gatewayHeaders });
+    const blocked = await request(`${origin}${path}`, { headers: gatewayHeaders });
     assert.equal(blocked.status, 404, path);
+    await blocked.body?.cancel();
   }
   assert.ok(catalogQueries.length >= 2);
   assert.ok(catalogQueries.includes('Smoke'));
+  assert.ifError(catalogError);
   console.log('Website release smoke checks passed (health, gateway auth, HTML SSR, catalog SSR, and RSC).');
 } finally {
-  website.kill('SIGTERM');
-  await Promise.all([close(catalog), exited(website)]);
+  await Promise.all([close(catalog), stopChild(website)]);
 }
 
 function listen(server) {
@@ -114,24 +128,43 @@ function listen(server) {
 }
 
 function close(server) {
-  return new Promise((resolvePromise) => server.close(resolvePromise));
+  return new Promise((resolvePromise) => {
+    server.close(resolvePromise);
+    server.closeAllConnections();
+  });
 }
 
 function readyPort(child) {
   return new Promise((resolvePromise, reject) => {
-    const timeout = setTimeout(() => reject(new Error('Website runtime did not become ready.')), 15_000);
-    child.once('error', reject);
-    child.once('exit', (code) => reject(new Error(`Website runtime exited before ready (${code}).`)));
-    child.on('message', (message) => {
-      if (message?.type !== 'ready') return;
+    const cleanup = () => {
       clearTimeout(timeout);
+      child.off('error', onError);
+      child.off('exit', onExit);
+      child.off('message', onMessage);
+    };
+    const onError = error => { cleanup(); reject(error); };
+    const onExit = code => onError(new Error(`Website runtime exited before ready (${code}).`));
+    const onMessage = message => {
+      if (message?.type !== 'ready') return;
+      if (!Number.isInteger(message.port) || message.port < 1 || message.port > 65535) {
+        onError(new Error('Website runtime sent an invalid ready port.'));
+        return;
+      }
+      cleanup();
       resolvePromise(message.port);
-    });
-    child.stderr?.on('data', (chunk) => process.stderr.write(chunk));
+    };
+    const timeout = setTimeout(() => onError(new Error('Website runtime did not become ready.')), 15_000);
+    child.once('error', onError);
+    child.once('exit', onExit);
+    child.on('message', onMessage);
   });
 }
 
-function exited(child) {
+function stopChild(child) {
   if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
-  return new Promise((resolvePromise) => child.once('exit', resolvePromise));
+  return new Promise((resolvePromise) => {
+    const killTimer = setTimeout(() => child.kill('SIGKILL'), 2_000);
+    child.once('exit', () => { clearTimeout(killTimer); resolvePromise(); });
+    child.kill('SIGTERM');
+  });
 }

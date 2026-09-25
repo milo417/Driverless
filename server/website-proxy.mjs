@@ -20,7 +20,10 @@ export async function proxyWebsitePage(req, res, {websiteOrigin, originSecret, p
   if (!trusted) {res.writeHead(401, {'Cache-Control': 'no-store'}); res.end('Unauthorized'); return;}
   if (!['GET', 'HEAD'].includes(req.method)) {res.writeHead(405, {Allow: 'GET, HEAD'}); res.end(); return;}
   const input = new URL(req.url || '/', publicOrigin);
-  const target = new URL(input.pathname + input.search, websiteOrigin);
+  // Assign the path, rather than resolving it: //host is not a new authority.
+  const target = new URL(websiteOrigin);
+  target.pathname = input.pathname;
+  target.search = input.search;
   const headers = new Headers();
   for (const name of ['accept', 'accept-language', 'rsc', 'next-router-state-tree', 'next-router-prefetch', 'next-url', 'x-vinext-rsc']) {
     const value = req.headers[name];

@@ -2,7 +2,7 @@ import type {HidApi,HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import {createHidCloser} from './hid-close';
 import {VALKYRIE_DPI_UI_SOURCE,VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,valkyrieCandidate,type ValkyrieCandidate} from './valkyrie-candidates';
-import {VALKYRIE_RATES,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity, readValkyrieDpi, type ValkyrieReadIssue} from './valkyrie-codec';
+import {VALKYRIE_RATES,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,patchValkyrieDpiGroup,valkyrieIndependentAxes,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity, readValkyrieDpi, type ValkyrieReadIssue} from './valkyrie-codec';
 
 interface FeatureDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>}
 export interface ValkyrieSessionOptions extends MouseSessionOptions {commandDelayMs?:number;settleAfterWriteMs?:number}
@@ -109,6 +109,14 @@ class ValkyrieSession extends EventTarget implements MouseSession {
     if(writable){
       const editable=stages.slice(0,6).flatMap((stage,index)=>validValkyrieDpi(stage.x,this.candidate)?[index+1]:[]),stageAxes=Object.fromEntries(editable.map(stage=>[stage,stages[stage-1].x===stages[stage-1].y?'xy':'x'])) as Record<number,'x'|'xy'>;
       state.dpi={current:active.x,min:50,max:this.candidate.dpiMax,step:50,axes:stageAxes[dpi.active+1],stageAxes,editableStages:editable};state.activeDpiStage={current:dpi.active+1,options:editable};
+      const groups=state.settingGroups??=[];
+      for(const stage of editable){
+        const stored=stages[stage-1];
+        groups.push({id:`valkyrie-color-${stage}`,section:'lighting',label:{zh:`DPI 档位 ${stage} 颜色`,en:`DPI stage ${stage} color`},color:{r:'r',g:'g',b:'b'},
+          fields:([{key:'r',value:stored.rgb>>>16},{key:'g',value:stored.rgb>>>8&255},{key:'b',value:stored.rgb&255}]).map(({key,value})=>({key,label:{zh:key.toUpperCase(),en:key.toUpperCase()},kind:'number',current:value,min:0,max:255,step:1}))});
+        if(valkyrieIndependentAxes(snapshot.identity,this.candidate)&&validValkyrieDpi(stored.y,this.candidate))groups.push({id:`valkyrie-axes-${stage}`,section:'performance',label:{zh:`DPI 档位 ${stage} 独立轴`,en:`DPI stage ${stage} axes`},
+          fields:(['x','y'] as const).map(key=>({key,label:{zh:`${key.toUpperCase()} 轴`,en:`${key.toUpperCase()} axis`},kind:'number',current:stored[key],min:50,max:this.candidate.dpiMax,step:50}))});
+      }
     }
     if(this.readIssues.length)(state.featureIssues??=[]).push(...this.readIssues.map(issue=>({
       feature:issue.field==='profile'?'profile' as const:'dpi' as const,
@@ -117,9 +125,9 @@ class ValkyrieSession extends EventTarget implements MouseSession {
       message:`Valkyrie ${issue.field} at byte ${issue.offset}: ${issue.reason}`})));
     if(snapshot.lod!==undefined)state.liftOffDistance={current:snapshot.lod,options:[...this.candidate.lod]};
     if(snapshot.angle!==undefined)state.angleSnapping={current:snapshot.angle};if(snapshot.motion!==undefined)state.motionSync={current:snapshot.motion};
-    if(snapshot.ripple!==undefined)state.settingGroups=[{id:'valkyrie-ripple',section:'performance',label:{zh:'波纹修正',en:'Ripple correction'},
+    if(snapshot.ripple!==undefined)(state.settingGroups??=[]).push({id:'valkyrie-ripple',section:'performance',label:{zh:'波纹修正',en:'Ripple correction'},
       description:{zh:'只修改已独立读取的波纹修正开关，并回读确认；保留当前配置的其他设置。',en:'Change the independently read ripple setting and verify it, preserving the rest of the current configuration.'},
-      fields:[{key:'enabled',label:{zh:'启用波纹修正',en:'Enable ripple correction'},kind:'boolean',current:Number(snapshot.ripple)}]}];
+      fields:[{key:'enabled',label:{zh:'启用波纹修正',en:'Enable ripple correction'},kind:'boolean',current:Number(snapshot.ripple)}]});
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
@@ -170,6 +178,17 @@ class ValkyrieSession extends EventTarget implements MouseSession {
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.booleanSetting('motion',value,consent);}
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.booleanSetting('angle',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    const group=/^valkyrie-(axes|color)-([1-6])$/.exec(id);
+    if(group){
+      if(!this.displayed)return Promise.reject(new Error('Read Valkyrie settings before editing.'));
+      const kind=group[1] as 'axes'|'color',stage=Number(group[2])-1;
+      const draft=values&&Object.getPrototypeOf(values)===Object.prototype?{...values}:values;
+      try{patchValkyrieDpiGroup(this.displayed.dpi,stage,kind,draft,this.candidate,this.displayed.identity);}catch(error){return Promise.reject(error);}
+      return this.mutate(expected=>{
+        expected.dpi=patchValkyrieDpiGroup(expected.dpi,stage,kind,draft,this.candidate,expected.identity);
+        return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);
+      },consent);
+    }
     if(id!=='valkyrie-ripple'||!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Unsupported Valkyrie setting group or value.'));
     if(this.displayed?.ripple===undefined)return Promise.reject(new Error('Valkyrie ripple reading is unavailable.'));
     const enabled=values.enabled===1;

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "scope": "resume-20260921/codecs CODECS-PENDING-01",
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "networkUsed": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "bytes": 2619272,
+      "sha256": "d55c374d7798686faa23823b75a7236cc386acb0810b67afec90216ae8f2a6ea"
+    },
+    {
+      "path": ".mouselab-local/razer-browser-access-official-20260909/product190-main.js",
+      "bytes": 2620761,
+      "sha256": "68b1c270b52090bfc7ccc4f08789e3b3c11620bd8db0706d1548d495c413a8c1"
+    },
+    {
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.24850cff313f320ff46e.js",
+      "bytes": 169483,
+      "sha256": "f6275eb65c76033cbbe36e50eef73bd8cb390714ebc2f4b5cfcb7cc76cd86b05"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "v4-decoder",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "startByte": 354430,
+      "endByteExclusive": 354728,
+      "sha256": "709bb9eb3863dc608d01ed5afd95ab266bd1ab4d1879cbab3c862f53475f043e",
+      "text": "const l=e=>{const t=[];for(let n=3;n<e.packetSizeReturned;n+=7){const a=e.data[n];t.push(a),t.push(r.Jz(e.data[n+1],e.data[n+2])),t.push(r.Jz(e.data[n+3],e.data[n+4])),t.push(r.Jz(e.data[n+5],e.data[n+6]))}e.jsonData={classId:e.data[0],dpiActiveStage:e.data[1],dpiNumOfStage:e.data[2],dpiStages:t}}"
+    },
+    {
+      "id": "v4-getter",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "startByte": 400636,
+      "endByteExclusive": 401044,
+      "sha256": "41ce79ff8480021194fe77c0dd4d2fc2c947c730afdf058fd85567c610e5e352",
+      "text": "async getDPIStages(e){return async function(e,t){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:-1;if(void 0===t||isNaN(t))throw new i.jl({error:o.ERROR_INVALID_INPUT_VALUE,commandClass:c.NX[1],commandId:c.NX[2],commandDesc:c.nG});const a=new Uint8Array(c.NX[0]);a[0]=t;const r=await e.sendCommand(c.NX,c.nG,a,n);return l(r),r}(this,e,arguments.length>1&&void 0!==arguments[1]?arguments[1]:-1)}"
+    },
+    {
+      "id": "v4-commands",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "startByte": 192150,
+      "endByteExclusive": 192267,
+      "sha256": "96197ca1a9215b99ad93a5e8ee9c56c50e87af929a5916f9e40132af6852186b",
+      "text": "s=new Uint8Array([80,4,134]),c=new Uint8Array([80,4,6]),l=\"Get Profile DPI Class Data\",d=\"Set Profile DPI Class Data\""
+    },
+    {
+      "id": "product190-decoder",
+      "path": ".mouselab-local/razer-browser-access-official-20260909/product190-main.js",
+      "startByte": 354333,
+      "endByteExclusive": 354631,
+      "sha256": "709bb9eb3863dc608d01ed5afd95ab266bd1ab4d1879cbab3c862f53475f043e",
+      "text": "const l=e=>{const t=[];for(let n=3;n<e.packetSizeReturned;n+=7){const a=e.data[n];t.push(a),t.push(r.Jz(e.data[n+1],e.data[n+2])),t.push(r.Jz(e.data[n+3],e.data[n+4])),t.push(r.Jz(e.data[n+5],e.data[n+6]))}e.jsonData={classId:e.data[0],dpiActiveStage:e.data[1],dpiNumOfStage:e.data[2],dpiStages:t}}"
+    },
+    {
+      "id": "product190-getter",
+      "path": ".mouselab-local/razer-browser-access-official-20260909/product190-main.js",
+      "startByte": 400713,
+      "endByteExclusive": 401121,
+      "sha256": "41ce79ff8480021194fe77c0dd4d2fc2c947c730afdf058fd85567c610e5e352",
+      "text": "async getDPIStages(e){return async function(e,t){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:-1;if(void 0===t||isNaN(t))throw new i.jl({error:o.ERROR_INVALID_INPUT_VALUE,commandClass:c.NX[1],commandId:c.NX[2],commandDesc:c.nG});const a=new Uint8Array(c.NX[0]);a[0]=t;const r=await e.sendCommand(c.NX,c.nG,a,n);return l(r),r}(this,e,arguments.length>1&&void 0!==arguments[1]?arguments[1]:-1)}"
+    },
+    {
+      "id": "product190-commands",
+      "path": ".mouselab-local/razer-browser-access-official-20260909/product190-main.js",
+      "startByte": 192028,
+      "endByteExclusive": 192145,
+      "sha256": "96197ca1a9215b99ad93a5e8ee9c56c50e87af929a5916f9e40132af6852186b",
+      "text": "s=new Uint8Array([80,4,134]),c=new Uint8Array([80,4,6]),l=\"Get Profile DPI Class Data\",d=\"Set Profile DPI Class Data\""
+    },
+    {
+      "id": "v4-model-229-230",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "startByte": 230199,
+      "endByteExclusive": 231234,
+      "sha256": "63894fafbcbb6f766f42caf721307866bf5e9d08af8dd67b2932461dc3eb0c07",
+      "text": "5315:(e,t,n)=>{\"use strict\";n.d(t,{P7:()=>i,di:()=>o,lp:()=>a});const a={productId:229,dongleId:230,vendorId:5426,deviceName:\"Razer Viper V4 Pro\",supportPage:\"https://mysupport.razer.com/app/answers/detail/a_id/20517\",minDPI:100,maxDPI:5e4,dpiStep:50,supportXYDPI:!0,category:n(29228).Su.MOUSE,supportBatteryStateEvent:!0,isOBMDevice:!0,OBMSlots:1,OBMSpecs:{hasHardwareProfileSwitch:!0,noFirmwareInputId:[],supportedFeature:{dpi:!0,pollingRate:!1,brightness:!1,analogKeyboardV3:!1,modTap:!1,resetProfile:!0,snapTap:!1,isNKeyRollOver:!1,highSpeedPollingRate:!0,bottomDeadZone:!1,gameModeSelection:!1},supportedMappings:{disableGroup:!0,hyperShiftGroup:!0,keyboardGroup:!0,mouseGroup:!0,multimediaGroup:!0,sensitivityGroup:[\"DPI_Clutch\",\"DPI_CycleUp\",\"DPI_CycleDown\",\"DPI_Up\",\"DPI_Down\"]}},claimInterface:3},o={calibrationInterface:\"orca5PlusCalibrationEngine\",hasBattery:!0,hasIndicatorLEDs:!0},i={obmSupportFeature:a.OBMSpecs.supportedFeature,engineType:\"obmEngineMouse\"}},5371:(e,t,n)=>{\"use strict\";var a=(\"undefined\"!==typeof JSON?J"
+    },
+    {
+      "id": "v4-getter-caller",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "startByte": 1087736,
+      "endByteExclusive": 1088136,
+      "sha256": "443cef0066c2570ac21d18933374c791c2f6190410ec25c68c2bc347d8b26b4f",
+      "text": "39222:(e,t,n)=>{\"use strict\";n.d(t,{h:()=>c,p:()=>l});var a=n(50952),o=n(1429),i=n(44035),r=n(58112),s=n(10479);const c=async e=>{const t=a.q.getDeviceInfo().OBMSpecs.supportedFeature.dpi;if(!(0,o.p_)(\"DPI\",t))return{unsupported:!0};let n;const r=i.A.currentProfile.id,s=await e.getDPIStages(r);return void 0!==s&&(n=s.jsonData),n},l=async(e,t)=>{const n=a.q.getDeviceInfo().OBMSpecs.supportedFeature"
+    },
+    {
+      "id": "v4-ui-filter-and-index",
+      "path": ".mouselab-local/razer-web229-lift-20260909/main.js",
+      "startByte": 1795978,
+      "endByteExclusive": 1796319,
+      "sha256": "d3d20912440665d2f08ef1eb58a1c78200655e20084a32149f3af99795f0b9dd",
+      "text": "eInfo().useCycleSensitivity;let i,r;o?(i=n,r=t):(i=e?n:[n[t-1]],r=e?t:1);const s=i.map((e,t)=>e.visible?{selected:t===r-1,value:e}:null).filter(Boolean);return{numberOfActiveStages:o||e?s.length:1,dpiStagesArray:s.reduce((e,t,n)=>(e.push(n,t.value.x,t.value.y,0),e),[]),activeStage:(null!==(a=s.findIndex(e=>e.selected))&&void 0!==a?a:0)+1}}"
+    },
+    {
+      "id": "native229-protocol-selection",
+      "path": ".mouselab-local/native-drivers-20260909/product-bundles/229/main.24850cff313f320ff46e.js",
+      "startByte": 168539,
+      "endByteExclusive": 169403,
+      "sha256": "c8ffc7337cd0bd7930223c75f68f01b4faa690259fe911e97f6e3e2a008c42e8",
+      "text": "r.e(6259),r.e(1364)]).then(r.bind(r,76259)).then(({default:e})=>{console.warn(A.A),A.A.getConfig().debug=!0,A.A.useFeature(\"calibrationInterfaces\",\"orca5PlusCalibrationEngine\"),A.A.useFeature(\"rzDeviceType\",\"rzDevice25\",{isDualLinkDevice:!1,setDeviceMode:{ignoreCheckMode:!0}}),A.A.useFeature(\"useMWManifest\",\"yes\"),A.A.injectToDependencyList(\"runtimeCache\",S.A),A.A.injectData(\"initMemoryStorageCache\",f),A.A.useFeature(\"highSpeedPollingRate\",\"yes\",{isHyperpollingDevice:!0,isHyperpollingWireless:!0}),A.A.useFeature(\"isObm\",\"yes\"),A.A.useFeature(\"inputMonitoring\",\"yes\"),A.A.useFeature(\"useGetDockEditionAPI\",\"yes\"),A.A.useFeature(\"supportIndicatorLed\",\"config\",{disableInDuallinkSlave:!1}),A.A.useFeature(\"supportDpiMatcher\",\"config\",{}),A.A.useFeature(\"isBattery\",\"yes\",{shouldQueryBatteryStatus:!0,alwaysReadPowerSavingFromDevice:!1}),e().catch(e=>{console.er"
+    }
+  ],
+  "hostContracts": [
+    {
+      "path": "lib/protocols/razer-codec.ts",
+      "sourceSha256": "d546a022b29beec4b751c2f43424510d03a631db6dbd57ce4e0b332d39b7ae74",
+      "startLine": 102,
+      "endLine": 145,
+      "text": "/** A stage read but not decoded. Its stored bytes are preserved and never rewritten. */\nexport interface RazerDpiStagesReading {stages:(RazerDpiStage|null)[]; activeStage:number; issues:string[]}\n/**\n * The razer-read-boundaries-v5 audit split the four conditions that shared one `if`.\n * The record-association check stays fatal: a stage numbered for a different slot is an\n * identity failure, and the audit is explicit that a fixed layout does not make a\n * misplaced echo ignorable. Table framing and the padding check also stay fatal.\n * The three value conditions degrade, each per its own finding.\n */\nexport function readRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):RazerDpiStagesReading {\n  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5) throw new Error('Malformed Razer DPI stage table: length, report id or declared stage count.');\n  // The count stays in the framing check on purpose: it sizes the stage loop and fixes where\n  // the padding window at the end of this function begins, so a wrong count moves a later\n  // byte boundary (the CompX C80 shape). The active stage is different: it is only ever\n  // returned, never used as an offset, so it is a value.\n  // It is kept fatal because the razer audit never graded it, and worded as a value so the\n  // baseline keeps it in sight until that audit is done.\n  if (payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer active DPI stage.');\n  const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);\n  const issues:string[] = [];\n  const stages = Array.from({length:payload[2]}, (_, index):RazerDpiStage|null => {\n    const offset = 3 + index * 7;\n    const x = view.getUint16(offset + 1);\n    const y = view.getUint16(offset + 3);\n    if (payload[offset] !== index + 1) throw new Error('Razer DPI stage record number echo mismatch.');\n    const extra:[number,number] = [payload[offset+5], payload[offset+6]];\n    const unread = (reason:string) => {issues.push(`DPI stage ${index + 1} of ${payload[2]}: ${reason}`); return null;};\n    // STAGE-EXTRA-WORD: the vendor merges these two bytes into a third BE16 quantity and\n    // never tests them for zero. openrazer already preserves them here; captured-v4\n    // rejected instead, which was this build's inconsistency rather than the vendor's.\n    if (profile.format==='captured-v4' && (extra[0] || extra[1])) return unread(`reserved word ${extra[0]},${extra[1]} is non-zero and its meaning is not established`);\n    // STAGE-ZERO and STAGE-CEILING: values only, at fixed BE16 offsets. The read ceiling\n    // is deliberately not the write admission rule; writes keep their own bound.\n    if (!x || !y) return unread(`${!x?'X':''}${!x&&!y?' and ':''}${!y?'Y':''} reported zero, which is not established as a writable value on any model`);\n    if (x > profile.dpiMax || y > profile.dpiMax) return unread(`${x},${y} exceeds this build's ${profile.dpiMax} ceiling for the model; the raw value is preserved and no higher ceiling is inferred`);\n    return {x, y, ...(profile.format==='openrazer' && (extra[0] || extra[1]) ? {reserved:extra} : {})};\n  });\n  if (profile.format==='captured-v4' && payload.subarray(3 + stages.length * 7).some(byte => byte !== 0)) throw new Error('Unexpected Razer DPI table padding.');\n  return {stages, activeStage:payload[1], issues};\n}\nexport function decodeRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):{stages:RazerDpiStage[]; activeStage:number} {\n  const reading = readRazerDpiStages(payload, profile);\n  if (reading.issues.length) throw new Error('Invalid Razer DPI stage entry.');\n  return {stages:reading.stages as RazerDpiStage[], activeStage:reading.activeStage};"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sourceSha256": "a699a48322c8c3a15caa6bc8172b13b60a1a59ed19cc109bed7bcc2efb4a5f25",
+      "startLine": 227,
+      "endLine": 251,
+      "text": "  private async readFamilyTable():Promise<FamilyConfiguration['table']> {\n    if (this.familyTableAvailable===false) return undefined;\n    let bytes:Uint8Array;\n    try { bytes=await this.query('dpi-stages'); }\n    catch (error) {\n      if (!(error instanceof RazerUnsupportedRead) || this.failure || this.familyTableAvailable===true) throw error;\n      // Only a correlated unsupported response disables this optional table.\n      this.familyTableAvailable=false;\n      return undefined;\n    }\n    try {\n      const reading=readRazerDpiStages(bytes,this.match.candidate.profile);\n      this.familyTableAvailable=true;\n      if (reading.issues.length) this.optionalIssues.set('dpi-stages',{feature:'dpi',kind:'limitation',\n        label:{zh:'部分 DPI 档位暂不可读',en:'Some DPI stages unreadable'},\n        message:`Razer DPI table: ${reading.issues.join('; ')}`});\n      else this.optionalIssues.delete('dpi-stages');\n      return {stages:reading.stages,activeStage:reading.activeStage};\n    } catch (error) {\n      // A valid response with no interpretable table does not invalidate the\n      // separate current-DPI register. Once a table was read, losing it is an error.\n      if (this.familyTableAvailable===true) throw error;\n      this.familyTableAvailable=false;\n      return undefined;\n    }"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sourceSha256": "a699a48322c8c3a15caa6bc8172b13b60a1a59ed19cc109bed7bcc2efb4a5f25",
+      "startLine": 278,
+      "endLine": 295,
+      "text": "    const current=await this.readFamilyConfiguration();\n    if (expected && familyKey(current)!==familyKey(expected) && (!alternateTable || familyKey(current)!==familyKey({...expected,table:alternateTable}))) throw new Error('Razer setting readback mismatch.');\n    const table=current.table;\n    const state:RazerDeviceState={\n      adapterId:this.match.adapterId,model:this.match.model,protocolVersion:'Razer 90-byte Feature',connection:this.match.connection,\n      hardwareVerified:false,identityVerified:false,\n      // Every write re-emits a whole record, so one undecoded field stops all of them.\n      writeMode:this.optionalIssues.size&&[...this.optionalIssues.values()].some(issue=>issue.kind==='limitation') ? 'read-only' : 'experimental-device',\n      evidenceLevel:'source-reviewed-synthetic-tested',\n      ...(current.dpi ? {dpi:{axes:'xy',current:current.dpi.x,min:100,max:candidate.profile.dpiMax,step:1,...(table&&table.stages.every(stage=>stage) ? {editableStages:table.stages.map((_,i)=>i+1)} : {})}} : {}),\n      ...(table&&table.stages.every(stage=>stage) ? {activeDpiStage:{current:table.activeStage,options:table.stages.map((_,i)=>i+1)}} : {}),\n      ...(current.rate===undefined ? {} : {pollingRate:{current:current.rate,options:[...candidate.profile.pollingRates]}}),\n      ...(this.optionalIssues.size ? {featureIssues:[...this.optionalIssues.values()]} : {}),\n      telemetry:{...(current.dpi ? {dpiX:current.dpi.x,dpiY:current.dpi.y} : {}),...(current.rate===undefined ? {} : {pollingRateHz:current.rate}),\n        ...(chargingReading&&chargingReading.status!==undefined ? {chargingStatus:chargingReading.status,...(chargingReading.statusName ? {chargingStatusName:chargingReading.statusName} : {})} : {}),\n        // Withheld whole rather than shortened: a partial list would read as if a later\n        // stage's value belonged to an earlier stage number.\n        ...(table&&table.stages.every(stage=>stage) ? {dpiStages:table.stages as RazerDpiStage[],activeStage:table.activeStage} : {}),"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sourceSha256": "a699a48322c8c3a15caa6bc8172b13b60a1a59ed19cc109bed7bcc2efb4a5f25",
+      "startLine": 330,
+      "endLine": 365,
+      "text": "    return current;\n  }\n\n  private editFamilyDpi(value:number, consent?:{confirm:true}):Promise<RazerDeviceState> {\n    if (consent?.confirm!==true) return Promise.reject(new Error('Explicit confirmation is required for Razer writes.'));\n    if (!Number.isInteger(value) || value<100 || value>this.match.candidate.profile.dpiMax) return Promise.reject(new Error('Invalid Razer DPI.'));\n    const displayed=this.familyConfiguration ? familyKey(this.familyConfiguration) : undefined;\n    return this.enqueue(async()=>{\n      const current=await this.familyPreflight(displayed);\n      requireDecodedConfiguration(current);\n      await this.currentDpiExchange(encodeRazerCurrentDpiWrite(this.match.candidate.dpiTransaction!,{x:value,y:value},1));\n      const table=current.table ? structuredClone(current.table) : undefined;\n      if (table) table.stages[table.activeStage-1]={...table.stages[table.activeStage-1],x:value,y:value};\n      // Firmware may update its active stored row or keep presets independent.\n      // Both preserve every other stored stage and require an actual current-DPI GET.\n      return this.readFamilyState({...current,dpi:{...current.dpi,x:value,y:value},...(table ? {table} : {})},current.table);\n    });\n  }\n\n  private editFamilyTable(stage:number|undefined,value:number|undefined,consent?:{confirm:true}):Promise<RazerDeviceState> {\n    if (consent?.confirm!==true) return Promise.reject(new Error('Explicit confirmation is required for Razer writes.'));\n    const table=this.familyConfiguration?.table;\n    if (!table || (stage!==undefined && (!Number.isInteger(stage) || stage<1 || stage>table.stages.length))) return Promise.reject(new Error('Razer DPI stage must exist in the displayed table.'));\n    if (value!==undefined && (!Number.isInteger(value)||value<100||value>this.match.candidate.profile.dpiMax)) return Promise.reject(new Error('Invalid Razer DPI.'));\n    const displayed=familyKey(this.familyConfiguration!);\n    return this.enqueue(async()=>{\n      const current=await this.familyPreflight(displayed);\n      requireDecodedConfiguration(current);\n      if (!current.table) throw new Error('Razer DPI stages are unavailable.');\n      const next=structuredClone(current.table);\n      if (value===undefined) next.activeStage=stage!;\n      else {const index=(stage ?? next.activeStage)-1;next.stages[index]={...next.stages[index],x:value,y:value};}\n      await this.exchange({operation:'set-dpi-stages',transaction:this.transactionFor('set-dpi-stages'),...next});\n      const active=next.stages[next.activeStage-1];\n      return this.readFamilyState({...current,table:next,dpi:{...current.dpi,x:active.x,y:active.y}});\n    });"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sourceSha256": "a699a48322c8c3a15caa6bc8172b13b60a1a59ed19cc109bed7bcc2efb4a5f25",
+      "startLine": 411,
+      "endLine": 456,
+      "text": "    const reading = readRazerDpiStages(dpiBytes, this.match.candidate.profile);\n    const {stages, activeStage} = reading;\n    if (reading.issues.length) this.optionalIssues.set('dpi-stages',{feature:'dpi',kind:'limitation',\n      label:{zh:'部分 DPI 档位暂不可读',en:'Some DPI stages unreadable'},\n      message:`Razer DPI table: ${reading.issues.join('; ')}`});\n    const pollingRateHz = await this.readPolling();\n    const batteryPercent = this.match.candidate.battery ? await this.optionalRead('battery',decodeRazerBattery) : undefined;\n    const chargingReading = this.match.candidate.charging ? await this.optionalRead('charging',readRazerCharging) : undefined;\n    if (chargingReading?.issues.length) this.optionalIssues.set('charging',{feature:'power',kind:'limitation',\n      label:{zh:'充电状态暂不可读',en:'Charging state unreadable'},\n      message:`Razer charging: ${chargingReading.issues.join('; ')}`});\n    const charging = chargingReading?.charging ?? undefined;\n    const smartTracking=await this.readSmartTracking();\n    const smartAfter=await this.readSmartTracking();\n    if (JSON.stringify(smartTracking)!==JSON.stringify(smartAfter)) throw new Error('Razer smart tracking changed during the read. Reconnect to refresh.');\n    const v4Settings=await this.readV4Settings();\n    if (JSON.stringify(v4Settings)!==JSON.stringify(await this.readV4Settings())) throw new Error('Razer power or indicator settings changed during the read. Reconnect to refresh.');\n    const dpiAfter = await this.query('dpi-stages');\n    if (dpiBytes.some((byte, index) => byte !== dpiAfter[index])) throw new Error('Razer DPI settings changed during the read. Reconnect to refresh.');\n    if (pollingRateHz!==await this.readPolling()) throw new Error('Razer polling rate changed during the read. Reconnect to refresh.');\n    this.check();\n    if (expected && (JSON.stringify(v4Settings)!==JSON.stringify(expected.v4Settings) || JSON.stringify(smartTracking)!==JSON.stringify(expected.smartTracking) || pollingRateHz !== expected.rate || activeStage !== expected.activeStage || JSON.stringify(stages) !== JSON.stringify(expected.stages))) throw new Error('Razer setting readback mismatch.');\n    const settingGroups=this.settingGroups(smartTracking,v4Settings,pollingRateHz);\n    const active = stages[activeStage - 1];\n    // Withheld whole, never shortened: a list missing stage 3 reads as if stage 4's\n    // value belonged to stage 3, and the stage numbers key every write address.\n    const readableStages = stages.every(stage=>stage) ? stages as RazerDpiStage[] : undefined;\n    const state:RazerDeviceState = {adapterId:this.match.adapterId, model:this.match.model, protocolVersion:'Razer 90-byte Feature', connection:this.match.connection,\n      hardwareVerified:false, identityVerified:false,\n      writeMode:[...this.optionalIssues.values()].some(issue=>issue.kind==='limitation') ? 'read-only' : 'experimental-device',\n      evidenceLevel:'source-reviewed-synthetic-tested',\n      ...(active ? {dpi:{axes:'xy' as const, current:active.x, min:100, max:this.match.candidate.profile.dpiMax, step:1,\n        ...(readableStages ? {editableStages:readableStages.map((_,index)=>index+1)} : {})}} : {}),\n      ...(readableStages ? {activeDpiStage:{current:activeStage, options:readableStages.map((_,index)=>index+1)}} : {}),\n      ...(pollingRateHz===undefined ? {} : {pollingRate:{current:pollingRateHz,options:[...this.match.candidate.profile.pollingRates]}}),\n      ...(this.optionalIssues.size ? {featureIssues:[...this.optionalIssues.values()]} : {}),\n      ...(settingGroups.length ? {settingGroups} : {}),\n      ...(this.smartTrackingEndpoint() && readableStages?.every(stage=>stage.x>=100 && stage.y>=100) ? {dpiTable:{min:100,max:50000,step:1,minStages:1,maxStages:5,axes:'independent' as const}} : {}),\n      ...(sleepEditable(v4Settings?.sleepSeconds) ? {sleepTimeout:{current:v4Settings.sleepSeconds/60,min:1,max:15,step:1}} : {}),\n      telemetry:{...(smartTracking ? {smartTracking} : {}),...(v4Settings ? {v4Settings} : {}),\n        ...(v4Settings?.sleepSeconds===undefined ? {} : {sleepTimeoutSeconds:v4Settings.sleepSeconds}),\n        ...(active ? {dpiX:active.x, dpiY:active.y} : {}),\n        ...(readableStages ? {dpiStages:readableStages, activeStage} : {}),\n        ...(chargingReading ? {chargingStatus:chargingReading.status,\n          ...(chargingReading.statusName ? {chargingStatusName:chargingReading.statusName} : {})} : {}),\n        ...(pollingRateHz===undefined ? {} : {pollingRateHz}), ...(batteryPercent===undefined ? {} : {batteryPercent}), ...(charging===undefined ? {} : {charging})}};"
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sourceSha256": "a699a48322c8c3a15caa6bc8172b13b60a1a59ed19cc109bed7bcc2efb4a5f25",
+      "startLine": 497,
+      "endLine": 516,
+      "text": "  private async preflight(displayed:string | undefined):Promise<RazerConfiguration> {\n    if (!this.state || !this.device.opened || !displayed) throw new Error('Connect the Razer device first.');\n    this.requireWritableRead();\n    const stale = () => {this.refreshRequired = true; return new StaleRazerSettings('Razer settings changed since they were displayed. Read settings again before applying.');};\n    if (this.refreshRequired || configurationKey(this.state) !== displayed) throw stale();\n    const first = await this.query('dpi-stages');\n    const current = decodeRazerDpiStages(first, this.match.candidate.profile);\n    const rate = await this.readPolling();\n    const smartTracking=await this.readSmartTracking();\n    const smartAfter=await this.readSmartTracking();\n    const v4Settings=await this.readV4Settings();\n    const v4After=await this.readV4Settings();\n    const second = await this.query('dpi-stages');\n    const rateAfter = await this.readPolling();\n    // Re-checked after the fresh reads above, which repopulate optionalIssues.\n    this.requireWritableRead();\n    // The captured storage selector is fixed at 1 and validated by both decoders;\n    // this protocol exposes no independent active-profile field. Battery is excluded.\n    if (first.some((byte,index)=>byte!==second[index]) || rate!==rateAfter || JSON.stringify(smartTracking)!==JSON.stringify(smartAfter)\n      || JSON.stringify(v4Settings)!==JSON.stringify(v4After) || JSON.stringify({activeStage:current.activeStage,stages:current.stages,rate,smartTracking,v4Settings}) !== displayed) throw stale();"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RAZER-ACTIVE-SOURCE",
+      "status": "confirmed_scoped_source",
+      "claim": "The pinned Protocol25 getters return data[1] verbatim; this value does not select a record offset. Only caller classId undefined/NaN is checked. Both product190 and product229 carry the same decoder.",
+      "limits": "This does not establish all 64 endpoints or every firmware version. Zero and out-of-range active bytes have no established stage or sentinel meaning."
+    },
+    {
+      "id": "RAZER-ACTIVE-CONTRACT",
+      "status": "requires_runtime_coordination",
+      "claim": "Family and captured-v4 sessions use stages.every to publish the whole table and active selector; writers index activeStage-1. Removing the scalar guard alone would expose an invalid stage. Family also disables a first unreadable table without an issue.",
+      "proposal": "Coordinate raw-selector preservation, a nullable usable selector, whole-table withholding, full raw stability keys and limitation/read-only propagation in BOTH sessions. Keep strict decoder and writer rejection. Do not change the shared reader alone in this codec-only batch."
+    },
+    {
+      "id": "RAZER-ACTIVE-FIRMWARE",
+      "status": "source_gap",
+      "claim": "Product229/230 and native229 ordinary Protocol25 selection are visible. The active-stage getter and caller supply no firmware floor proving applicability to all devices. Rotation and motion-sync firmware evidence is unrelated."
+    }
+  ],
+  "decision": "Keep the active-stage fatal guard in this batch. Scoped raw-getter evidence is now independently verified. Runtime synchronization and per-endpoint rollout require controller handling."
+}

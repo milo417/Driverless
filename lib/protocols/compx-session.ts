@@ -649,6 +649,7 @@ class Session extends EventTarget implements CompxReadSession {
       }
       emitWritePhase(this,'verifying');
       let after=await this.readState(false);await this.verifyReceiverMouse();
+      requireDecodedSnapshot(after);
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro readback mismatch. The operation may have partially applied; reconnect and inspect the device.');
       if(data&&references.length) {
         for(const reference of references){await this.writeMacroBinding(reference);this.replaceExpectedBinding(expected,reference);}

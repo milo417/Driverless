@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- Shared with the standalone Vite entry. */
 import { useI18n } from "@/lib/i18n";
-import { Fragment, useEffect, useId, useMemo, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Search, SlidersHorizontal, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, LoaderCircle, Check, Minus, Circle, CircleDashed, Eye } from 'lucide-react';
 import { api } from '@/lib/hid';
@@ -76,16 +76,20 @@ function FeatureMatrix({ options, en }: { options: CatalogOption[]; en: boolean 
 }
 
 export function CompatibilityCatalog({
-  initialData = null, initialQuery = '', onConnect,
+  initialData = null, initialQuery = '', onConnect, searchFocusRequest = 0, searchActive = true,
 }: {
   initialData?: CompatibilityData | null;
   initialQuery?: string;
+  searchFocusRequest?: number;
+  searchActive?: boolean;
   onConnect?: (target: CatalogConnectTarget) => void;
 }) {
   const { t, locale } = useI18n();
   const en = locale === 'en';
   const l = (zh: string, english: string) => en ? english : zh;
   const catalogId = useId();
+  const searchInput = useRef<HTMLInputElement>(null);
+  const handledFocusRequest = useRef(0);
   const [data, setData] = useState<CompatibilityData | null>(isCompleteCatalog(initialData) ? initialData : null);
   const [filters, setFilters] = useState<CatalogFilters>({ ...EMPTY_CATALOG_FILTERS, query: initialQuery });
   const [offsets, setOffsets] = useState<Record<string, number>>({});
@@ -100,7 +104,7 @@ export function CompatibilityCatalog({
   useEffect(() => {
     if (isCompleteCatalog(initialData) && retry === 0) return;
     let current = true;
-    loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`))
+    loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`), {sources:'page'})
       .then(result => { if (current) { setData(result); setOffsets({}); setExpandedKey(null); } })
       .catch(() => { if (current) setError(true); })
       .finally(() => { if (current) setBusy(false); });
@@ -147,6 +151,18 @@ export function CompatibilityCatalog({
   const activeFilters = Object.entries(filters).some(([key, value]) => value !== EMPTY_CATALOG_FILTERS[key as keyof CatalogFilters]);
   const extraFilterCount = ['connection', 'feature', 'source'].filter(key => filters[key as keyof CatalogFilters] !== 'all').length;
   const ready = !!data;
+  useEffect(() => {
+    if (!searchActive) {
+      // Leaving the model catalog cancels its pending shortcut.
+      handledFocusRequest.current = searchFocusRequest;
+      return;
+    }
+    if (!ready || searchFocusRequest === 0 || handledFocusRequest.current === searchFocusRequest) return;
+    const input = searchInput.current;
+    if (!input || !input.isConnected || input.disabled) return;
+    input.focus();
+    if (input.ownerDocument.activeElement === input) handledFocusRequest.current = searchFocusRequest;
+  }, [ready, searchActive, searchFocusRequest]);
   const connectionName = (connection: string) => connectionNames[connection]?.[en ? 1 : 0] || l('连接未注明', 'Connection unspecified');
   const statusName = (status: SupportStatus) => {
     const item = statuses.find(candidate => candidate.value === status)!;
@@ -172,7 +188,7 @@ export function CompatibilityCatalog({
     </div>
     <p className="compatibility-scope">{ready ? l(`${adaptedIds} 个 USB 编号已加入当前适配目录。`, `${adaptedIds} USB IDs are represented by current adapters.`) : l('正在读取当前适配目录。', 'Loading the current adapter catalog.')} <a href="/docs/compatibility">{l('状态说明', 'About these statuses')}</a></p>
     <div className="compatibility-toolbar">
-      <label className="compatibility-search"><Search size={16} aria-hidden="true"/><input type="search" maxLength={200} aria-label={t('搜索型号、品牌或 USB 编号')} placeholder={t('搜索型号、品牌或 USB 编号')} value={filters.query} disabled={!ready} onChange={event => changeFilter('query', event.target.value)}/></label>
+      <label className="compatibility-search"><Search size={16} aria-hidden="true"/><input ref={searchInput} type="search" maxLength={200} aria-label={t('搜索型号、品牌或 USB 编号')} placeholder={t('搜索型号、品牌或 USB 编号')} value={filters.query} disabled={!ready} onChange={event => changeFilter('query', event.target.value)}/></label>
       <label className="compatibility-brand-select"><span className="sr-only">{l('品牌', 'Brand')}</span><select value={filters.brand} disabled={!ready} onChange={event => changeFilter('brand', event.target.value)}><option value="all">{l('全部品牌', 'All brands')}</option>{brands.map(brand => <option key={brand.key} value={brand.key}>{brand.name} ({brand.count})</option>)}</select></label>
       <button type="button" className="compatibility-filter-toggle" disabled={!ready} aria-expanded={showFilters} aria-controls={`${catalogId}-filters`} onClick={() => setShowFilters(value => !value)}><SlidersHorizontal size={15} aria-hidden="true"/><span>{l('筛选', 'Filters')}</span>{extraFilterCount > 0 && <span className="compatibility-filter-count">{extraFilterCount}</span>}</button>
     </div>
@@ -198,7 +214,7 @@ export function CompatibilityCatalog({
           const expanded = brandExpansions[brand.key] ?? false;
           return <details className="compatibility-brand-group" key={brand.key} open={expanded} onToggle={event => { const open = event.currentTarget.open; setBrandExpansions(current => current[brand.key] === open ? current : {...current, [brand.key]: open}); }}>
             <summary><span className="compatibility-brand-name">{brand.name}</span><span className="compatibility-brand-count">{l(`${brand.groups.length} 项`, `${brand.groups.length} ${brand.groups.length === 1 ? 'entry' : 'entries'}`)}</span><ChevronDown size={18} aria-hidden="true"/></summary>
-            <div className="compatibility-brand-content">
+            {expanded && <div className="compatibility-brand-content">
               <div className="compatibility-table-scroll">
                 <table className="compatibility-table">
                   <colgroup><col className="compatibility-model-column"/><col className="compatibility-functions-column"/><col className="compatibility-status-column"/><col className="compatibility-action-column"/></colgroup>
@@ -253,7 +269,7 @@ export function CompatibilityCatalog({
                 </table>
               </div>
               {ready && brand.groups.length > PAGE_SIZE && <div className="compatibility-pagination"><span>{`${offset + 1}–${Math.min(offset + PAGE_SIZE, brand.groups.length)} / ${brand.groups.length}`}</span><button type="button" aria-label={l(`${brand.name} 上一页`, `${brand.name}: previous page`)} disabled={!offset} onClick={() => { setExpandedKey(null); setOffsets(current => ({ ...current, [brand.key]: Math.max(0, offset - PAGE_SIZE) })); }}><ChevronLeft size={17}/></button><button type="button" aria-label={l(`${brand.name} 下一页`, `${brand.name}: next page`)} disabled={offset + PAGE_SIZE >= brand.groups.length} onClick={() => { setExpandedKey(null); setOffsets(current => ({ ...current, [brand.key]: offset + PAGE_SIZE })); }}><ChevronRight size={17}/></button></div>}
-            </div>
+            </div>}
           </details>;
         })}
       </div>

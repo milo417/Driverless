@@ -42,6 +42,7 @@ interface FeatureDevice extends HidDevice {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 const OWNERS = new WeakMap<object, symbol>();
+class ReadOnlyWriteError extends Error {}
 
 function reportBytes(report:HidReport):number {
   if (!report || !Array.isArray(report.items) || report.items.length < 1 || report.items.length > 64) return -1;
@@ -162,7 +163,7 @@ class Session extends EventTarget implements EndgameSession {
   private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
     const task = this.tail.then(async () => {
       try {this.check(); return await operation();}
-      catch (error) {const failure = error instanceof Error ? error : new Error(String(error)); this.end(failure); throw failure;}
+      catch (error) {const failure = error instanceof Error ? error : new Error(String(error)); if (!(failure instanceof ReadOnlyWriteError)) this.end(failure); throw failure;}
     });
     this.tail = task.catch(() => undefined); return task;
   }
@@ -250,7 +251,7 @@ class Session extends EventTarget implements EndgameSession {
 
   /** Every setter funnels through write(), so one gate here covers all of them. */
   private requireWritableRead(config:EndgameConfig):void {
-    if (config.issues.length) throw new Error(`This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`);
+    if (config.issues.length) throw new ReadOnlyWriteError(`This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`);
   }
 
   private async write(displayed:EndgameConfig, build:(config:EndgameConfig)=>{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array}):Promise<EndgameDeviceState> {
@@ -273,7 +274,7 @@ class Session extends EventTarget implements EndgameSession {
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
     if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the Endgame device first.'));
-    if (this.publishedConfig?.issues.length) return Promise.reject(new Error(`This Endgame device is read-only because a field could not be decoded: ${this.publishedConfig.issues.map(issue => issue.reason).join('; ')}`));
+    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
     if (!this.state.dpiStageControls?.stages.some(entry => entry.stage === stage) || !validEndgameDpi(this.candidate, value)) return Promise.reject(new Error('Unsupported Endgame DPI stage, value or step.'));
     if (!this.publishedConfig) return Promise.reject(new Error('Read the Endgame configuration before writing.'));
     const displayed = structuredClone(this.publishedConfig);
@@ -282,6 +283,7 @@ class Session extends EventTarget implements EndgameSession {
   setPollingRate(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
     if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the Endgame device first.'));
+    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
     if (!this.candidate.pollingRates.includes(value)) return Promise.reject(new Error('Unsupported Endgame polling rate.'));
     if (!this.publishedConfig) return Promise.reject(new Error('Read the Endgame configuration before writing.'));
     const displayed = structuredClone(this.publishedConfig);
@@ -292,6 +294,7 @@ class Session extends EventTarget implements EndgameSession {
   }
   private controlChange(kind:'liftOffDistance'|'motionSync', value:number|boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
+    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
     if (!this.state?.[kind] || !this.publishedConfig) return Promise.reject(this.failure ?? new Error('This Endgame control is unavailable in the displayed configuration.'));
     const displayed = structuredClone(this.publishedConfig);
     const build = (config:EndgameConfig) => kind === 'liftOffDistance'
@@ -304,6 +307,7 @@ class Session extends EventTarget implements EndgameSession {
   setMotionSync(value:boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {return this.controlChange('motionSync', value, consent);}
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
+    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
     const group = this.state?.settingGroups?.find(entry => entry.id === id);
     if (!group || !this.publishedConfig) return Promise.reject(this.failure ?? new Error('This Endgame setting group is unavailable in the displayed configuration.'));
     const axes = /^endgame-dpi-([1-4])-axes$/.exec(id);

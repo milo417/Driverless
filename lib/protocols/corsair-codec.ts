@@ -5,7 +5,7 @@ export interface CorsairStage {x:number;y:number;rgb:[number,number,number]}
 export interface CorsairIdentity {firmware:number;bootloader:number;vendorId:number;productId:number;interval:number}
 export class CorsairReplyMismatch extends Error {}
 export function corsairPacket(write:boolean,field:number,subcommand=0,payload:readonly number[]=[]):Uint8Array<ArrayBuffer> {
-  if(![field,subcommand,...payload].every(v=>Number.isInteger(v)&&v>=0&&v<=255)||payload.length>60)throw new Error('Invalid Corsair packet.');
+  if(typeof write!=='boolean'||![field,subcommand,...payload].every(v=>Number.isInteger(v)&&v>=0&&v<=255)||payload.length>60)throw new Error('Invalid Corsair packet.');
   const bytes=new Uint8Array(64);bytes.set([write?7:14,field,subcommand,0,...payload]);return bytes;
 }
 export function corsairReply(view:DataView,request:Uint8Array):Uint8Array<ArrayBuffer> {
@@ -16,10 +16,12 @@ export function corsairReply(view:DataView,request:Uint8Array):Uint8Array<ArrayB
   return Uint8Array.from(bytes);
 }
 export function corsairIdentity(bytes:Uint8Array):CorsairIdentity {
+  if(!(bytes instanceof Uint8Array)||bytes.length!==64)throw new CorsairReplyMismatch('Invalid Corsair identity report length.');
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   return {firmware:view.getUint16(8,true),bootloader:view.getUint16(10,true),vendorId:view.getUint16(12,true),productId:view.getUint16(14,true),interval:bytes[16]};
 }
 export function corsairStage(bytes:Uint8Array):CorsairStage {
+  if(!(bytes instanceof Uint8Array)||bytes.length!==64)throw new CorsairReplyMismatch('Invalid Corsair DPI report length.');
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   return {x:view.getUint16(5),y:view.getUint16(7),rgb:[bytes[9],bytes[10],bytes[11]]};
 }

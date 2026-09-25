@@ -23,7 +23,7 @@ test('SGM25W software profiles never imply device data, firmware or writes', () 
 });
 
 test('SGM25W pinned default member is read only as data', () => {
-  const url = new URL('../output/reviews/brand-parallel-20260912/pro/sharkoon/static/package-00/expanded/app/DefaultProfile.bin', import.meta.url);
+  const url = new URL('./fixtures/sharkoon-sgm25w/DefaultProfile.bin', import.meta.url);
   const source = readFileSync(url);
   assert.equal(createHash('sha256').update(source).digest('hex'), SGM25W_PROFILE_SOURCE.memberSha256);
   const p = decode(source);
@@ -40,7 +40,7 @@ test('SGM25W pinned default member is read only as data', () => {
 });
 
 test('SGM25W pinned bundled profile remains an independent software observation', () => {
-  const url = new URL('../output/reviews/brand-parallel-20260912/pro/sharkoon/static/package-00/expanded/userappdata/J Gaming Mouse/SKILLER SGM25W/Configs/Profile/DefaultProfile.prof', import.meta.url);
+  const url = new URL('./fixtures/sharkoon-sgm25w/DefaultProfile.prof', import.meta.url);
   const source = readFileSync(url);
   assert.equal(createHash('sha256').update(source).digest('hex'), '17cfaf4d145abf9fbf7e3482c001cbee709d2c7446d225635f34a2661e617f05');
   const p = decode(source);

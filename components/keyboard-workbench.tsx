@@ -133,12 +133,16 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
     lock.current = true; const token = ++generation.current; setOperation('close'); setError('');
     try {
       if (file.size > 256 * 1024) throw new Error(l('定义文件不能超过 256 KB。', 'Definition files must be 256 KB or smaller.'));
-      const raw:unknown = JSON.parse(await file.text()); const parsed = parseViaDefinition(raw); const geometry = parseKeyboardLayout(raw, parsed.matrix);
+      const text = await file.text();
+      // A disconnect can unlock the UI while the file is still being read.
+      // Never let that obsolete import release a replacement session.
+      if (!alive.current || token !== generation.current) return;
+      const raw:unknown = JSON.parse(text); const parsed = parseViaDefinition(raw); const geometry = parseKeyboardLayout(raw, parsed.matrix);
       await release();
       if (!alive.current || token !== generation.current) return;
       rememberDraft(); clearReadback(); setDemo(false); setDefinition(parsed); setLayout(geometry); setLayer(0); setSelected(geometry.keys[0]);
     } catch (cause) {if (alive.current && token === generation.current) setError(cause instanceof Error ? cause.message : l('无法读取定义文件。', 'Could not read the definition file.'));}
-    finally {if (alive.current && token === generation.current) {lock.current = false; setOperation(null);} if (fileInput.current) fileInput.current.value = '';}
+    finally {if (alive.current && token === generation.current) {lock.current = false; setOperation(null); if (fileInput.current) fileInput.current.value = '';}}
   }
 
   async function startDemo() {

@@ -53,8 +53,8 @@ export function decodeRazerCurrentDpiReply(view:DataView, queryFrame:Uint8Array,
   if (frame[0]===1) return {status:'busy',payload};
   if (frame[0]===5) throw new RazerUnsupportedRead('The Razer device does not support this DPI command.');
   if (frame[0]===4) throw new Error('The Razer mouse did not answer. The receiver may still be connected.');
-  if (frame[0]!==2) throw new Error('Razer DPI command failed or returned an unknown status.');
-  if (frame[5]!==7) throw new Error('Razer current DPI payload must contain seven bytes.');
+  if (frame[0]!==2) throw new Error('The Razer device rejected the command or returned an unknown DPI status.');
+  if (frame[5]!==7) throw new Error('Razer current DPI payload must contain exactly seven bytes.');
   // SET replies may acknowledge without echoing the requested axes. The caller must GET separately.
   if (queryFrame[7]===0x05) return {status:'ready',payload};
   const x=(payload[1]<<8)|payload[2];

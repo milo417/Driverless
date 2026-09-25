@@ -74,15 +74,28 @@ export async function researchQueue(db,params) {
       ORDER BY reports_count DESC,first_seen ASC,fingerprint ASC LIMIT ? OFFSET ?`).bind(...values,limit,offset).all(),
     db.prepare(`SELECT COUNT(*) AS count FROM devices${where}`).bind(...values).first(),
   ]);
-  const devices=await Promise.all(rows.results.map(async row=>{
+  const fingerprints=rows.results.map(row=>row.fingerprint);
+  const connectionRows=fingerprints.length?await db.prepare(`SELECT fingerprint,connection,COUNT(*) AS reports
+    FROM reports WHERE fingerprint IN (${fingerprints.map(()=>'?').join(',')})
+    GROUP BY fingerprint,connection ORDER BY fingerprint,connection`).bind(...fingerprints).all():{results:[]};
+  const connectionsByFingerprint=new Map();
+  for(const row of connectionRows.results) {
+    if(!connectionsByFingerprint.has(row.fingerprint)) connectionsByFingerprint.set(row.fingerprint,[]);
+    connectionsByFingerprint.get(row.fingerprint).push({connection:row.connection,reports:row.reports});
+  }
+  // Cache only public VID/PID candidates within this request. Evidence and
+  // private context remain keyed by the exact descriptor fingerprint.
+  const catalogByUsb=new Map();
+  const enrich=async row=>{
     const descriptor=JSON.parse(row.descriptor_json);
-    const [catalog,evidence,connections]=await Promise.all([
-      protocolCandidates(db,descriptor),evidenceSummary(db,row.fingerprint),
-      db.prepare('SELECT connection,COUNT(*) AS reports FROM reports WHERE fingerprint=? GROUP BY connection ORDER BY connection').bind(row.fingerprint).all(),
+    const usbKey=`${descriptor.vendorId}:${descriptor.productId}`;
+    if(!catalogByUsb.has(usbKey)) catalogByUsb.set(usbKey,protocolCandidates(db,descriptor));
+    const [catalog,evidence]=await Promise.all([
+      catalogByUsb.get(usbKey),evidenceSummary(db,row.fingerprint),
     ]);
     const result={fingerprint:row.fingerprint,vendorId:row.vendor_id,productId:row.product_id,descriptor,
       status:row.status,reportsCount:row.reports_count,firstSeen:row.first_seen,lastSeen:row.last_seen,
-      connections:connections.results,...catalog,evidence,hardwareControlAvailable:false};
+      connections:connectionsByFingerprint.get(row.fingerprint)||[],...catalog,evidence,hardwareControlAvailable:false};
     if(includePrivate) {
       const [reports,tests]=await Promise.all([
         db.prepare('SELECT product_name,model,connection,firmware,notes,created_at FROM reports WHERE fingerprint=? ORDER BY created_at DESC,id DESC LIMIT 20').bind(row.fingerprint).all(),
@@ -91,7 +104,13 @@ export async function researchQueue(db,params) {
       result.privateContext={reports:reports.results,featureEvidence:tests.results,reportLimit:20,evidenceLimit:50};
     }
     return result;
-  }));
+  };
+  const devices=[];
+  // At most four devices enrich concurrently (at most eight pending queries),
+  // rather than queuing every nested query for a 100-device export at once.
+  for(let start=0;start<rows.results.length;start+=4) {
+    devices.push(...await Promise.all(rows.results.slice(start,start+4).map(enrich)));
+  }
   return {schemaVersion:1,exportedAt:new Date().toISOString(),privacy:{privateContextIncluded:includePrivate,
     excludes:['serialNumbers','rawInputReports','pointerMovement','keystrokes','ipAddresses']},
     devices,pagination:{offset,limit,total:total.count,hasMore:offset+devices.length<total.count},hardwareControlAvailable:false};

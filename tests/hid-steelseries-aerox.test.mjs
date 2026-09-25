@@ -290,3 +290,63 @@ test('Aerox shared controls render native limits and lock edits while busy or st
     assert.equal(d.sent.length, sent);
   } finally { await s.disconnect(); }
 });
+
+// Queue item "SteelSeries Aerox", audits/steelseries-aerox/AUDIT.json. GG's own handler for
+// this exact device (decrypted aerox-3.scm, pid 0x1836) parses the 0xAD payload as
+//   (activeLevel (extract-byte payload 3)) (cpi-resolution (extract-byte payload (+ 4 activeLevel)))
+// with no bound on either, never reads the count, and maps the code through an 84-entry
+// case whose else-branch is (* cpi-resolution 50) -- a fallback this build does not copy.
+// The 84 entries are byte-for-byte STEELSERIES_DPI_CODES. So the count/active bounds and
+// "unknown code is fatal" are this build's: an unreadable value costs the table, not the
+// device, and the table is withheld whole, never shortened.
+test('an Aerox table value this build cannot read is reported, not thrown away', () => {
+  const code = codec.readAeroxTable(frame(0xad, 3, 1, 8, 255, 36, 245, 0));
+  assert.equal(code.table, null, 'the table is withheld whole, never shortened');
+  assert.deepEqual(code.raw, [3, 1, 8, 255, 36, 245, 0], 'the payload is preserved verbatim');
+  assert.deepEqual(code.issues.map(issue => [issue.field, issue.offset]), [['dpi-code', 4]]);
+  assert.match(code.issues[0].reason, /0xff/);
+  assert.throws(() => codec.decodeAeroxTable(frame(0xad, 3, 1, 8, 255, 36, 245, 0)), /Unknown SteelSeries DPI code\./);
+
+  const layout = codec.readAeroxTable(frame(0xad, 6, 1, 8, 18, 36, 245, 0));
+  assert.equal(layout.table, null);
+  assert.equal(layout.issues[0].field, 'stage-layout');
+  assert.throws(() => codec.decodeAeroxTable(frame(0xad, 6, 1, 8, 18, 36, 245, 0)), /Invalid Aerox DPI count or active stage\./);
+  assert.equal(codec.readAeroxTable(frame(0xad, 3, 3, 8, 18, 36, 245, 0)).issues[0].field, 'stage-layout', 'active >= count');
+
+  // A disabled slot beyond count is opaque and never judged.
+  assert.deepEqual(codec.readAeroxTable(frame(0xad, 3, 1, 8, 18, 36, 255, 0)).table, { count: 3, active: 1, codes: [8, 18, 36, 255, 0] });
+  // Framing stays fatal.
+  assert.throws(() => codec.readAeroxTable(frame(0x1b, 3, 1, 8, 18, 36)), /reply command, length or padding/);
+  const padding = frame(0xad, 3, 1, 8, 18, 36); padding[63] = 1;
+  assert.throws(() => codec.readAeroxTable(padding), /padding/);
+});
+
+test('an unreadable Aerox table costs the DPI controls and the writes, not the device', async () => {
+  for (const [name, mutate] of [
+    ['dpi-code', device => { device.codes[1] = 255; }],
+    ['stage-layout', device => { device.count = 6; }],
+  ]) {
+    const device = new AeroxDevice(); mutate(device);
+    const s = session(device); let severed = 0; s.addEventListener('disconnect', () => { severed++; });
+    try {
+      const state = await s.connect();
+      assert.equal(severed, 0, `${name}: the device must survive`);
+      assert.equal(state.writeMode, 'read-only', name);
+      const issue = (state.featureIssues ?? []).find(row => row.feature === 'dpi');
+      assert.ok(issue, `${name}: the field is named`);
+      assert.equal(issue.kind, 'limitation');
+      assert.match(issue.message, /preserved/);
+      assert.equal(state.dpi, undefined, `${name}: a shortened table would renumber the stages`);
+      assert.equal(state.activeDpiStage, undefined, name);
+      assert.equal(state.telemetry.dpiStages, undefined, `${name}: the table is withheld whole`);
+      assert.ok(state.pollingRate, `${name}: an unreadable table never costs the polling rate`);
+      assert.equal(device.sent.filter(row => row[0] === 0xac).length, 0, `${name}: slot reads are not compared against a withheld table`);
+      const before = device.sent.length;
+      await assert.rejects(s.setDpi(1600, consent), /read-only/, name);
+      await assert.rejects(s.setPollingRate(500, consent), /read-only/, name);
+      await assert.rejects(s.setDpiTable(pairs(400, 800), consent), /read-only/, name);
+      assert.equal(device.sent.length, before, `${name}: a read-only device receives no write`);
+      assert.equal(severed, 0, `${name}: refusing a write must not disconnect`);
+    } finally { await s.disconnect(); }
+  }
+});

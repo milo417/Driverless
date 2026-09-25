@@ -1,4 +1,4 @@
-export type PulsarVRead = 'mouse-pid' | 'wireless' | 'profile' | 'firmware' | 'dpi-selection' | 'dpi-value' | 'polling-rate' | 'battery' | 'charging' | 'sensor-settings' | 'lod' | 'angle-snap' | 'angle-tune' | 'dpi-color';
+export type PulsarVRead = 'mouse-pid' | 'wireless' | 'profile' | 'firmware' | 'dpi-selection' | 'dpi-value' | 'polling-rate' | 'battery' | 'charging' | 'sensor-settings' | 'lod' | 'angle-snap' | 'angle-tune' | 'dpi-color' | 'mouse-led' | 'dongle-led';
 export interface PulsarVQuery {
   operation: PulsarVRead;
   stage?: number;
@@ -19,6 +19,7 @@ const READS: Record<PulsarVRead, readonly [
 ]> = {
   'mouse-pid': [10, 2], wireless: [15, 1], profile: [20, 1], firmware: [1, 2],
   'dpi-selection': [2, 2], 'dpi-value': [4, 6], 'polling-rate': [7, 1], battery: [11, 1], charging: [16, 1], 'sensor-settings':[8,2], lod:[9,1], 'angle-snap':[28,1], 'angle-tune':[24,2], 'dpi-color':[3,4],
+  'mouse-led':[31,2], 'dongle-led':[30,1],
 };
 function specification(query: PulsarVQuery): readonly [
   number,
@@ -281,4 +282,21 @@ export function encodePulsarVAngleSnapWrite(enabled:boolean):Uint8Array<ArrayBuf
 export function encodePulsarVDpiColorWrite(stage:number,r:number,g:number,b:number):Uint8Array<ArrayBuffer> {
   if(!Number.isInteger(stage)||stage<1||stage>6||[r,g,b].some(value=>!Number.isInteger(value)||value<0||value>255))throw new Error('Invalid Pulsar DPI color.');
   const frame=new Uint8Array(63);frame.set([0xa5,3,2,4,stage,r,g,b]);return frame;
+}
+
+// Frozen source: research/artifacts/pulsar-lighting-source-20260921.json.
+export function decodePulsarVMouseLed(payload:Uint8Array):{enabled:boolean;brightness:number}|undefined {
+  if(payload.length!==2||payload[0]>1||payload[1]<1||payload[1]>10)return undefined;
+  return {enabled:payload[0]===1,brightness:payload[1]};
+}
+export function decodePulsarVDongleLed(payload:Uint8Array):boolean|undefined {
+  return payload.length===1&&payload[0]<=1?payload[0]===1:undefined;
+}
+export function encodePulsarVMouseLedWrite(enabled:boolean,brightness:number):Uint8Array<ArrayBuffer> {
+  if(typeof enabled!=='boolean'||!Number.isInteger(brightness)||brightness<1||brightness>10)throw new Error('Invalid Pulsar mouse LED setting.');
+  const frame=new Uint8Array(63);frame.set([0xa5,31,2,2,Number(enabled),brightness]);return frame;
+}
+export function encodePulsarVDongleLedWrite(enabled:boolean):Uint8Array<ArrayBuffer> {
+  if(typeof enabled!=='boolean')throw new Error('Invalid Pulsar dongle LED setting.');
+  const frame=new Uint8Array(63);frame.set([0xa5,30,2,1,Number(enabled)]);return frame;
 }

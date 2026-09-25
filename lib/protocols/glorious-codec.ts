@@ -34,7 +34,7 @@ export interface GloriousReadIssue {field:'stage-metadata' | 'polling-code' | 'd
  * fixed offsets and moves nothing.
  */
 export function readGloriousEternalResearchBlock(block:Uint8Array) {
-  if (!(block instanceof Uint8Array) || block.length !== GLORIOUS_ETERNAL_PROFILE_BYTES) throw new Error('Expected an explicit 123-byte Eternal profile block.');
+  if (!(block instanceof Uint8Array) || block.length !== GLORIOUS_ETERNAL_PROFILE_BYTES) throw new Error('Eternal profile block must contain exactly 123 bytes.');
   const issues:GloriousReadIssue[] = [];
   const count = block[3] & 15; const selectedStage = block[3] >>> 4;
   const metadataUsable = count >= 1 && count <= 6 && selectedStage >= 1 && selectedStage <= count;
@@ -59,10 +59,22 @@ export function readGloriousEternalResearchBlock(block:Uint8Array) {
   return {bytes:Uint8Array.from(block), stages:usable ? stages : [], selectedStage,
     pollingHz:pollingUsable ? POLLING[block[2] - 1] : undefined, issues, runtimeEligible:false as const};
 }
-/** Strict entry: signature and every message unchanged, built on the tolerant reader. */
+/**
+ * Strict entry: signature and every message unchanged, built on the tolerant reader.
+ *
+ * One literal per branch rather than `throw new Error(issues[0].strictMessage)`:
+ * scripts/decode-throw-scan.mjs can only record a computed message's source text, so the
+ * property read froze all three as one opaque baseline entry. `field` is annotated with the
+ * branches this function covers, so widening GloriousReadIssue['field'] stops compiling
+ * here, and tests/hid-glorious.test.mjs pins each literal to the issue's own strictMessage.
+ */
 export function decodeGloriousEternalResearchBlock(block:Uint8Array) {
   const reading = readGloriousEternalResearchBlock(block);
-  if (reading.issues.length) throw new Error(reading.issues[0].strictMessage);
+  const field:'stage-metadata' | 'polling-code' | 'dpi' | undefined = reading.issues[0]?.field;
+  if (field === 'stage-metadata') throw new Error('Invalid Eternal stage metadata.');
+  if (field === 'polling-code') throw new Error('Unsupported Eternal polling code.');
+  if (field === 'dpi') throw new Error('Unsupported Eternal DPI.');
+  field satisfies undefined; // every branch above is required: deleting one stops compiling here
   return {...reading, pollingHz:reading.pollingHz!};
 }
 

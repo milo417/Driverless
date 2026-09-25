@@ -116,7 +116,7 @@ export function readScyroxSnapshot(config: Uint8Array, extended: Uint8Array, pro
     issues.push(...reading.issues);
     return {x: reading.x ?? 0, y: reading.y ?? 0};
   });
-  if(macros.length!==0&&(macros.length!==6||macros.some(raw=>raw.length<32||raw.length>383)))throw new Error('Invalid Scyrox macro storage.');
+  if(macros.length!==0&&(macros.length!==6||macros.some(raw=>raw.length<32||raw.length>383)))throw new Error('Malformed Scyrox macro storage: record count or record length.');
   const stagesUsable = system.stagesUsable && issues.every(issue => issue.field === 'polling-rate');
   return {profile, config: config.slice(), dpi: dpi.slice(), shortcuts: shortcuts.slice(), macros:macros.map(raw=>raw.slice()),
     count: system.count, active: system.active, rate: system.rate, stages, stagesUsable, issues};

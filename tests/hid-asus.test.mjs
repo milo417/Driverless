@@ -226,3 +226,116 @@ test('ASUS debounce requires independent persistence and rejects failed or cross
       await assert.rejects(s.setDebounce(16,consent));assert.equal(published,1);assert.equal(d.writes.length,fault==='cancel'?1:2);await assert.rejects(s.read());
     }finally{await s.disconnect();}}
 });
+
+// Queue item "ASUS", audits/asus/AUDIT.json. The three read-path value conditions are this
+// build's, not the device's: ASUS's own Gear Link reads the same two replies and its whole
+// validation is a length test. getMouseDeviceInfo takes t[10] and t[11] unbounded;
+// getPerformanceInfo takes four (F(s,n)+1)*base DPI words and the raw rate word unbounded,
+// with function F(e,t){return e[t]|e[t+1]<<8}. Two independent gearlink.asus.com builds
+// (1.00.06-6802 and 1.00.04-6934) agree. So an unreadable value costs the field, not the
+// device -- and the DPI table is withheld whole, never shortened.
+test('an ASUS value this build cannot read is reported, not thrown away',()=>{
+  const candidate=ASUS_WIRED_CANDIDATES[0];
+  const d=new Device(candidate);
+
+  // A DPI word above the model ceiling. (u16+1)*100 is always a whole 100-step, so the
+  // ceiling is the only condition the round trip can still fail.
+  const dpi=Uint8Array.from(d.settings);dpi[4]=0xff;dpi[5]=0xff;
+  const dpiReading=codec.readAsusSettings(dpi,candidate);
+  assert.equal(dpiReading.issues.length,1);
+  assert.equal(dpiReading.issues[0].field,'dpi');
+  assert.equal(dpiReading.stages,null,'the table is withheld whole, never shortened');
+  assert.deepEqual([...dpiReading.raw],[...dpi],'the record is preserved verbatim');
+  assert.equal(dpiReading.rate,1000,'an unreadable DPI never costs the polling rate');
+  assert.throws(()=>codec.decodeAsusSettings(dpi,candidate),/ASUS returned unsupported DPI or polling fields\./);
+
+  // A polling code outside the four this build reads.
+  const rate=Uint8Array.from(d.settings);rate[4+candidate.dpiCount*2]=4;
+  const rateReading=codec.readAsusSettings(rate,candidate);
+  assert.equal(rateReading.issues[0].field,'polling-rate');
+  assert.equal(rateReading.rate,undefined,'no rate is substituted for an unknown code');
+  assert.deepEqual(rateReading.stages,candidate.dpiCount===2?[400,800]:[400,800,1600,3200],'an unreadable rate never costs the DPI table');
+  assert.throws(()=>codec.decodeAsusSettings(rate,candidate),/ASUS returned unsupported DPI or polling fields\./);
+
+  // Profile bank and active stage, both from the 0x12/0x00 reply.
+  d.profile=3;const bank=d.profileReply();d.profile=1;
+  const bankReading=codec.readAsusProfile(bank,candidate);
+  assert.equal(bankReading.issues[0].field,'profile');
+  assert.equal(bankReading.profile,3,'the raw byte is preserved');
+  assert.throws(()=>codec.decodeAsusProfile(bank,candidate),/Unsupported ASUS profile or active DPI stage\./);
+
+  d.active=9;const stage=d.profileReply();d.active=2;
+  const stageReading=codec.readAsusProfile(stage,candidate);
+  assert.equal(stageReading.issues[0].field,'active-stage');
+  assert.equal(stageReading.activeStage,null,'an out-of-range stage is never used as an index');
+  assert.throws(()=>codec.decodeAsusProfile(stage,candidate),/Unsupported ASUS profile or active DPI stage\./);
+
+  // Framing stays fatal on both replies.
+  assert.throws(()=>codec.readAsusSettings(d.settings.slice(0,63),candidate),/Invalid ASUS settings reply\./);
+  const echo=Uint8Array.from(d.settings);echo[1]=5;
+  assert.throws(()=>codec.readAsusSettings(echo,candidate),/Invalid ASUS settings reply\./);
+  assert.throws(()=>codec.readAsusProfile(d.profileReply().slice(0,63),candidate),/Invalid ASUS profile reply\./);
+});
+
+test('an unreadable ASUS value costs the field and the writes, not the device',async()=>{
+  for(const [name,mutate,withheld] of [
+    ['dpi',d=>{d.settings[4]=0xff;d.settings[5]=0xff;},'dpi'],
+    ['polling-rate',d=>{d.settings[4+d.candidate.dpiCount*2]=4;},'polling-rate'],
+    ['active-stage',d=>{d.active=9;},'dpi'],
+  ]){
+    const d=new Device(ASUS_WIRED_CANDIDATES[0]);mutate(d);
+    const s=session(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+    try{
+      const state=await s.connect();
+      assert.equal(severed,0,`${name}: the device must survive`);
+      assert.equal(state.writeMode,'read-only',name);
+      const issue=(state.featureIssues??[]).find(row=>row.feature===withheld);
+      assert.ok(issue,`${name}: the field is named`);
+      assert.equal(issue.kind,'limitation');
+      assert.match(issue.message,/preserved/);
+      if(name==='polling-rate'){
+        assert.equal(state.pollingRate,undefined,'no rate is substituted for an unknown code');
+        assert.equal(state.telemetry.pollingRateHz,undefined,name);
+        assert.ok(state.telemetry.dpiStages,'an unreadable rate never costs the DPI table');
+      }else if(name==='dpi'){
+        assert.equal(state.dpi,undefined,'a shortened table would renumber the stages');
+        assert.equal(state.dpiStageControls,undefined,name);
+        assert.equal(state.telemetry.dpiStages,undefined,'the table is withheld whole');
+      }else{
+        // The active stage is unreadable; the stored table is not. Only state.dpi goes,
+        // because it is the one that indexes stages[active-1]. Withholding the readable
+        // table as well would be over-withholding, and the null-active path already exists.
+        assert.equal(state.dpi,undefined,name);
+        assert.equal(state.activeDpiStage,undefined,name);
+        assert.equal(state.telemetry.activeStage,undefined,'no stage is assumed current');
+        assert.deepEqual(state.dpiStageControls.stages.map(row=>row.value),[400,800,1600,3200],'the readable table is still shown');
+      }
+      const before=d.writes.length;
+      await assert.rejects(s.setDpi(1600,consent),/read-only/,name);
+      await assert.rejects(s.setPollingRate(500,consent),/read-only/,name);
+      assert.equal(d.writes.length,before,`${name}: a read-only device receives no write`);
+      assert.equal(severed,0,`${name}: refusing a write must not disconnect`);
+    }finally{await s.disconnect();}
+  }
+});
+
+// Review finding: a bank byte this build cannot read must not be published as a bank.
+// settingsTarget scopes drafts and activeProfile is rendered as "Profile N"; both would
+// name a fourth bank on a three-bank device.
+test('an unreadable ASUS profile bank is not published as one',async()=>{
+  const d=new Device(ASUS_WIRED_CANDIDATES[0]);d.profile=3;
+  const s=session(d);let severed=0;s.addEventListener('disconnect',()=>{severed++;});
+  try{
+    const state=await s.connect();
+    assert.equal(severed,0);
+    assert.equal(state.writeMode,'read-only');
+    assert.equal(state.settingsTarget,`asus:${d.productId}:unknown`,'drafts are not scoped under a bank that does not exist');
+    assert.equal(state.telemetry.activeProfile,undefined,'no bank is rendered');
+    assert.ok(state.telemetry.dpiStages,'the table itself is readable and stays');
+    const issue=(state.featureIssues??[]).find(row=>row.feature==='profile');
+    assert.ok(issue);assert.match(issue.message,/no bank is assumed/);
+    const before=d.writes.length;
+    await assert.rejects(s.setDpi(1600,consent),/read-only/);
+    assert.equal(d.writes.length,before);
+  }finally{await s.disconnect();}
+});

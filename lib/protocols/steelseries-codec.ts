@@ -20,6 +20,7 @@ export interface SteelSeriesConfig {
   issues:SteelSeriesReadIssue[];
 }
 export function steelSeriesCommand(command:number, ...parameters:number[]):Uint8Array<ArrayBuffer> {
+  if (parameters.length > 31 || [command, ...parameters].some(value => !Number.isInteger(value) || value < 0 || value > 255)) throw new Error('Invalid SteelSeries command bytes.');
   const bytes = new Uint8Array(32); bytes.set([command, ...parameters]); return bytes;
 }
 export function steelSeriesInput(view:DataView):Uint8Array {

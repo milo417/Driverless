@@ -50,7 +50,7 @@ function specification(query:RazerQuery, profile:RazerCodecProfile):readonly [nu
   }
   if (query.operation === 'set-dpi-stages') {
     if (!Array.isArray(query.stages) || query.stages.length < 1 || query.stages.length > 5 || !Number.isInteger(query.activeStage) || query.activeStage < 1 || query.activeStage > query.stages.length || Array.from(query.stages).some(stage => !stage || ![stage.x, stage.y].every(value => Number.isInteger(value) && value >= 1 && value <= profile.dpiMax))) throw new Error('Invalid Razer DPI write table.');
-    if (query.stages.some(stage=>stage.reserved!==undefined && (profile.format!=='openrazer' || !Array.isArray(stage.reserved) || stage.reserved.length!==2 || stage.reserved.some(byte=>!Number.isInteger(byte)||byte<0||byte>255)))) throw new Error('Invalid Razer DPI reserved fields.');
+    if (query.stages.some(stage=>stage.reserved!==undefined && (profile.format!=='openrazer' || !Array.isArray(stage.reserved) || stage.reserved.length!==2 || Array.from(stage.reserved).some(byte=>!Number.isInteger(byte)||byte<0||byte>255)))) throw new Error('Invalid Razer DPI reserved fields.');
     return [4, 6, profile.format==='openrazer' ? 38 : 3 + 7 * query.stages.length, 1];
   }
   if (!Object.hasOwn(READS, query.operation)) throw new Error('Unknown Razer operation.');
@@ -90,7 +90,7 @@ export function decodeRazerReply(view:DataView, query:RazerQuery, profile:RazerC
   const payloadSize=query.operation==='mouse-firmware' ? 80 : extendedRead ? 2 : size;
   if (frame[0] === 4) throw new Error('The Razer mouse did not answer. The receiver may still be connected.');
   if (frame[0] === 5) throw new RazerUnsupportedRead('The Razer device does not support this read.');
-  if (frame[0] !== 1 && frame[0] !== 2) throw new Error('Razer read failed or returned an unknown status.');
+  if (frame[0] !== 1 && frame[0] !== 2) throw new Error('The Razer device rejected the command or returned an unknown status.');
   if (profile.format==='captured-v4' && frame.subarray(8 + payloadSize, 88).some(byte => byte !== 0)) throw new Error('Unexpected Razer reply padding.');
   if (frame[0]===2 && (query.operation.startsWith('proximity-') || query.operation==='set-smart-height')) {
     if (frame[8]!==0 || frame[9]!==4) throw new Error('Razer proximity class or sensor echo mismatch.');
@@ -109,14 +109,21 @@ export interface RazerDpiStagesReading {stages:(RazerDpiStage|null)[]; activeSta
  * The three value conditions degrade, each per its own finding.
  */
 export function readRazerDpiStages(payload:Uint8Array, profile:RazerCodecProfile = RAZER_V4_PROFILE):RazerDpiStagesReading {
-  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5 || payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer DPI stage table.');
+  if (!(payload instanceof Uint8Array) || payload.length !== (profile.format==='openrazer' ? 38 : 80) || payload[0] !== 1 || payload[2] < 1 || payload[2] > 5) throw new Error('Malformed Razer DPI stage table: length, report id or declared stage count.');
+  // The count stays in the framing check on purpose: it sizes the stage loop and fixes where
+  // the padding window at the end of this function begins, so a wrong count moves a later
+  // byte boundary (the CompX C80 shape). The active stage is different: it is only ever
+  // returned, never used as an offset, so it is a value.
+  // Scoped source audit: research/artifacts/pro-review-resume-codecs-razer-active-stage.json.
+  // Keep strict until both session paths can withhold the table and preserve raw stability.
+  if (payload[1] < 1 || payload[1] > payload[2]) throw new Error('Invalid Razer active DPI stage.');
   const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
   const issues:string[] = [];
   const stages = Array.from({length:payload[2]}, (_, index):RazerDpiStage|null => {
     const offset = 3 + index * 7;
     const x = view.getUint16(offset + 1);
     const y = view.getUint16(offset + 3);
-    if (payload[offset] !== index + 1) throw new Error('Invalid Razer DPI stage entry.');
+    if (payload[offset] !== index + 1) throw new Error('Razer DPI stage record number echo mismatch.');
     const extra:[number,number] = [payload[offset+5], payload[offset+6]];
     const unread = (reason:string) => {issues.push(`DPI stage ${index + 1} of ${payload[2]}: ${reason}`); return null;};
     // STAGE-EXTRA-WORD: the vendor merges these two bytes into a third BE16 quantity and
@@ -270,7 +277,7 @@ export function decodeRazerMouseFirmware(payload:Uint8Array):number[] {
   return [...payload];
 }
 export function razerRotationFirmwareSupported(raw:number[] | undefined):boolean {
-  if (!raw || raw.length!==80 || raw.slice(0,4).some(byte=>!Number.isInteger(byte)||byte<0||byte>=255)) return false;
+  if (!raw || raw.length!==80 || Array.from(raw.slice(0,4)).some(byte=>!Number.isInteger(byte)||byte<0||byte>=255)) return false;
   const [major,minor,internal,reserved]=raw;
   // Native product229 UI U5 is strict, including its string fourth-component comparison.
   return major>0 || minor>0 || internal>18 || (internal===18 && String(reserved)>'8');

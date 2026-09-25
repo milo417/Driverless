@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test, { afterEach, beforeEach } from "node:test";
+import {fileURLToPath} from 'node:url';
 const env = {};
 const originalFetch = globalThis.fetch;
 const originalBackend = process.env.BACKEND_ORIGIN;
@@ -19,6 +20,49 @@ afterEach(() => {
 
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
+
+function catalogProps(html) {
+  const chunks = [...html.matchAll(/self\.__VINEXT_RSC_CHUNKS__\.push\(("(?:\\.|[^"\\])*")\)/g)].map(match => JSON.parse(match[1])).join('');
+  const found = [];
+  const visit = value => {
+    if (!value || typeof value !== 'object') return;
+    if (value.initialTab === 'catalog' && Object.hasOwn(value, 'initialCatalog')) found.push(value);
+    for (const child of Object.values(value)) visit(child);
+  };
+  for (const line of chunks.split('\n')) {
+    const match = /^[a-f0-9]+:(\[.*)$/.exec(line);
+    if (match) visit(JSON.parse(match[1]));
+  }
+  assert.equal(found.length, 1, 'one catalog hydration payload');
+  return found[0];
+}
+function collapsedCatalog(html) {
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  assert.match(markup, /<details class="compatibility-brand-group"/);
+  assert.doesNotMatch(markup, /<table\b|<tr class="compatibility-record"/);
+  assert.doesNotMatch(markup, /<details class="compatibility-brand-group"[^>]*\bopen(?:="")?(?=\s|>)/);
+}
+async function expandedCatalog(data) {
+  const {createServer} = await import('vite');
+  const {renderToStaticMarkup} = await import('react-dom/server');
+  const {mount} = await import('./helpers/pro-review-catalog-hook-harness.mjs');
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const vite = await createServer({root, configFile:false, appType:'custom', resolve:{alias:{'@':root}}, optimizeDeps:{noDiscovery:true,include:[]}, server:{middlewareMode:true,hmr:false}});
+  let h;
+  try {
+    h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData:data}, {
+      '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
+      '@/lib/hid': {api(){throw new Error('No network expected');}},
+      '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
+      '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
+      '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
+      'lucide-react': await import('lucide-react'),
+    });
+    collapsedCatalog(renderToStaticMarkup(h.flush()));
+    h.find(node=>node.type==='details'&&node.key==='fixture').props.onToggle({currentTarget:{open:true}});
+    return renderToStaticMarkup(h.flush());
+  } finally {h?.unmount();await vite.close();}
+}
 
 async function render(path = "/") {
   process.env.BACKEND_ORIGIN = env.BACKEND_ORIGIN || 'http://fixture-backend.test';
@@ -46,13 +90,14 @@ test("renders standalone application metadata without development branding", asy
 
 test("server-renders device rows through the configured VPS backend", async () => {
   const requests = [];
+  let backendData;
   const fixtureModel = "SSR catalog fixture 8294";
   env.BACKEND_ORIGIN = "http://mouselab-api.test";
   env.ORIGIN_SHARED_SECRET = "fixture-only-origin-secret-32-characters";
   env.BACKEND = {
     async fetch(input, init) {
       requests.push(new Request(input, init));
-      return Response.json({
+      return Response.json(backendData = {
         devices: [{
           id: "ssr-device", sourceId: "fixture-source", brand: "Fixture", model: fixtureModel,
           protocol: "not-declared", identifiers: [{ vendorId: 4660, productId: 22136 }],
@@ -72,12 +117,17 @@ test("server-renders device rows through the configured VPS backend", async () =
   // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
-    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
+    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40&sources=page&sourceLimit=1");
     assert.equal(request.headers.get("x-mouselab-origin-token"), env.ORIGIN_SHARED_SECRET);
   }
   const html = await response.text();
-  // Assert a real HTML table cell, not only the serialized hydration payload.
-  const renderedRows = [...html.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].map(match=>match[1]).join("");
+  collapsedCatalog(html);
+  const props = catalogProps(html);
+  assert.deepEqual(props.initialCatalog, backendData);
+  assert.equal(props.initialQuery, '');
+  // Preserve row assertions after the actual TSX expansion handler runs.
+  const expanded = await expandedCatalog(props.initialCatalog);
+  const renderedRows = [...expanded.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].map(match=>match[1]).join("");
   const renderedText = renderedRows.replace(/<[^>]*>/g, "");
   assert.ok(renderedText.includes(fixtureModel));
   const fixtureRow = renderedRows.match(/<tr\b[^>]*class="compatibility-record"[^>]*>[\s\S]*?SSR catalog fixture 8294[\s\S]*?<\/tr>/)?.[0] || '';
@@ -103,7 +153,7 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   const homeHtml = await home.text();
   assert.equal(home.status, 200);
   assert.match(homeHtml, /href="\/mouse"/);
-  assert.match(homeHtml, /<img[^>]+src="\/images\/devices\/logitech-pro-x-superlight-2-se-white\.png"/);
+  assert.match(homeHtml, /<img[^>]+src="\/images\/devices\/logitech-pro-x-superlight-2-se-white\.webp"/);
   assert.match(homeHtml, /在网页中使用的鼠标与键盘设置工具/);
   assert.doesNotMatch(homeHtml, /role="tablist" aria-label="设置分类"/);
 
@@ -171,9 +221,24 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   assert.ok(requests.some(request => new URL(request.url).searchParams.get('query') === 'Finalmouse'));
   const html = await response.text();
   assert.match(html, /<input[^>]*value="Finalmouse"/);
-  const rows = html.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/)?.[1] || '';
-  assert.match(rows, /Filtered SSR result/);
-  assert.doesNotMatch(rows, /Unfiltered fixture/);
+  collapsedCatalog(html);
+  const hydrated = catalogProps(html);
+  assert.equal(hydrated.initialQuery, 'Finalmouse');
+  assert.equal(hydrated.initialCatalog.devices.length, 1);
+  assert.equal(hydrated.initialCatalog.devices[0].model, 'Finalmouse Filtered SSR result');
+  assert.deepEqual(hydrated.initialCatalog.devices[0].identifiers, [{vendorId:0x373E,productId:0x006B}]);
+  assert.equal(hydrated.initialCatalog.stats.devices, 589);
+  assert.deepEqual(hydrated.initialCatalog.pagination, {offset:0,limit:40,total:1,hasMore:false});
+  assert.equal(hydrated.initialCatalog.hardwareControlAvailable, false);
+  assert.doesNotMatch(html, /fixture-only-origin-secret/);
+  for (const request of requests) {
+    const url = new URL(request.url);
+    assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
+    assert.equal(url.searchParams.get('limit'), '40');
+    assert.equal(url.searchParams.get('sources'), 'page');
+    assert.equal(url.searchParams.get('sourceLimit'), '1');
+    assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
+  }
 
   requests.length = 0;
   const usb = await render('/support?query=373E%3A006B');
@@ -183,5 +248,15 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const params = new URL(request.url).searchParams;
     return params.get('vendorId') === '0x373E' && params.get('productId') === '0x006B' && !params.has('query');
   }));
-  assert.match(await usb.text(), /value="373E:006B"/);
+  const usbHtml = await usb.text();
+  assert.match(usbHtml, /value="373E:006B"/);
+  assert.equal(catalogProps(usbHtml).initialQuery, '373E:006B');
+  assert.doesNotMatch(usbHtml, /fixture-only-origin-secret/);
+  for (const request of requests) {
+    const url = new URL(request.url);
+    assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
+    assert.equal(url.searchParams.get('sources'), 'page');
+    assert.equal(url.searchParams.get('sourceLimit'), '1');
+    assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
+  }
 });

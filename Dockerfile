@@ -16,6 +16,7 @@ WORKDIR /app
 COPY --from=build /app/dist-vps ./dist-vps
 COPY --from=build /app/server ./server
 COPY --from=build /app/shared ./shared
+COPY --from=build /app/lib/protocol-capture.mjs ./lib/protocol-capture.mjs
 COPY --from=build /app/drizzle ./drizzle
 COPY --from=api-dependencies /api/node_modules ./node_modules
 COPY --from=build /app/data/upstream/openmouse-catalog.json ./data/upstream/openmouse-catalog.json

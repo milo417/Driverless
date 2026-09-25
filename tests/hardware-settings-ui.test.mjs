@@ -100,7 +100,7 @@ test('whole-table controls display both device axes and count operations without
   assert.match(html, /添加档位/);
   assert.match(html, /删除档位 3/);
   assert.doesNotMatch(html, /删除档位 1|删除档位 2/);
-  assert.match(html, />保存<\/button>/);
+  assert.match(html, />保存全部<\/button>/);
   assert.match(html, /开启竞技模式/);
   const lastActive = render({ ...fixture, activeDpiStage: { current: 3, options: [1, 2, 3] }, telemetry: { ...fixture.telemetry, activeStage: 3 } });
   assert.match(lastActive, /<button[^>]*disabled=""[^>]*aria-label="删除档位 3"/);

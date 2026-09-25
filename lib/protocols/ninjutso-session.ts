@@ -58,6 +58,10 @@ export function matchNinjutsoAdapter(device:HidDevice):NinjutsoAdapterMatch|null
     evidence:[SOURCE,'https://www.ninjaforce.co/_nuxt/C1GOt8qE.js','https://www.ninjaforce.co/_nuxt/DnKJfvde.js']};
 }
 interface Snapshot {state:DeviceRuntimeState; raw:Uint8Array; macros:NinjutsoMacroSlot[]; mousePid:number; endpointFirmware:string; maximum:26000|30000}
+function readOnlyError(snapshot:Snapshot|undefined):Error|undefined {
+  if(snapshot?.state.writeMode!=='read-only')return;
+  return new Error(`This Ninjutso device is read-only: ${(snapshot.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`);
+}
 function configurationSettings(raw:Uint8Array):number[] {
   return [...raw.slice(9,raw.length-2)].filter((_,index)=>index<7||index>10);
 }
@@ -323,7 +327,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     if(kind==='lod'?!Number.isFinite(value):!Number.isInteger(value))return Promise.reject(new Error('Invalid Ninjutso setting value.'));
     const shown=this.snapshot;
     // A field this build could not read is a field it cannot preserve across a write.
-    if(shown?.state.writeMode==='read-only')return Promise.reject(new Error(`This Ninjutso device is read-only: ${(shown.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`));
+    const blocked=readOnlyError(shown);if(blocked)return Promise.reject(blocked);
     if(!shown)return Promise.reject(new Error('Read the Ninjutso configuration before writing.'));
     const targetStage=kind==='dpi'?shown.state.activeDpiStage?.current:kind==='dpi-stage'?requestedStage:undefined;
     if(kind==='dpi'||kind==='dpi-stage'){
@@ -345,6 +349,8 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     return this.enqueue(async()=>{
       if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this edit was requested. Reconnect and read again before applying the change.');
       const before=await this.readSnapshot(false);
+      // Telemetry is excluded from sameSnapshot, but can revoke write capability.
+      const freshBlocked=readOnlyError(before);if(freshBlocked)throw freshBlocked;
       if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
       if((kind==='dpi'||kind==='dpi-stage')&&(!before.state.dpi||!before.state.dpi.editableStages?.includes(targetStage!)))throw new Error('Ninjutso DPI table cannot be edited.');
       if(kind==='active-stage'&&!before.state.activeDpiStage?.options.includes(value))throw new Error('Ninjutso DPI stage is not enabled.');
@@ -398,11 +404,13 @@ class NinjutsoSession extends EventTarget implements MouseSession {
   private changeButton(button:number,actionId:string,record:Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Ninjutso button write.'));
     const shown=this.snapshot,row=shown?.state.buttonActions?.buttons.find(row=>row.id===button);
+    const blocked=readOnlyError(shown);if(blocked)return Promise.reject(blocked);
     if(!shown||!Number.isInteger(button)||!row?.options.includes(actionId)||actionId.startsWith('custom-'))return Promise.reject(new Error('This Ninjutso button action is unavailable.'));
     const displayed=structuredClone(shown),desired=record.slice();
     return this.enqueue(async()=>{
       if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this edit was requested. Read again before writing.');
       const before=await this.readSnapshot(false);
+      const freshBlocked=readOnlyError(before);if(freshBlocked)throw freshBlocked;
       if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
       const current=before.state.buttonActions?.buttons.find(row=>row.id===button);
       if(!current?.options.includes(actionId))throw new Error('This Ninjutso button action is no longer available.');
@@ -452,6 +460,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
   private changeMacro(slot:number,events:DeviceMacroEvent[]|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Ninjutso macro write.'));
     const shown=this.snapshot,current=shown?.state.macros?.slots.find(row=>row.id===slot),deleting=events===undefined;
+    const blocked=readOnlyError(shown);if(blocked)return Promise.reject(blocked);
     if(!shown||!Number.isInteger(slot)||!current?.editable||(deleting&&current.deletable===false))return Promise.reject(new Error('This Ninjutso macro operation is unavailable.'));
     let data:Uint8Array<ArrayBuffer>;
     try{if(!deleting&&(!Array.isArray(events)||!events.length))throw new Error('Use Delete to remove a Ninjutso macro.');data=encodeNinjutsoMacroEvents(deleting?[]:events!);}catch(error){return Promise.reject(error);}
@@ -459,6 +468,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     return this.enqueue(async()=>{
       if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this macro edit was requested. Read again before writing.');
       const before=await this.readSnapshot(false);
+      const freshBlocked=readOnlyError(before);if(freshBlocked)throw freshBlocked;
       if(!sameSnapshot(displayed,before))throw new Error('Ninjutso settings or macros changed. Read again before applying the change.');
       const existing=before.macros.find(row=>row.id===slot)!;
       const references=ninjutsoMacroReferences(before.raw,before.mousePid).bindings.filter(row=>row.binding.slot===slot);

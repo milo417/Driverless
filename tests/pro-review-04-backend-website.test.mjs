@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fork } from 'node:child_process';
+import { once } from 'node:events';
+
+const secret = 'review04-website-local-fixture-secret-00000000';
+async function rendererFixture(t) {
+  // Exercise the exact HTTP bridge in a disposable package, with a synthetic
+  // Fetch renderer. No release build or live vinext/Cloudflare service is used.
+  const directory = await mkdtemp(join(tmpdir(), 'driverless-review04-website-'));
+  await mkdir(join(directory, 'server'));
+  await mkdir(join(directory, 'dist-website/server'), { recursive: true });
+  await mkdir(join(directory, 'dist-website/client'), { recursive: true });
+  await writeFile(join(directory, 'package.json'), '{"type":"module"}');
+  await writeFile(join(directory, 'server/website.mjs'), await readFile(new URL('../server/website.mjs', import.meta.url)));
+  await writeFile(join(directory, 'dist-website/client/fixture.txt'), 'local static fixture');
+  await writeFile(join(directory, 'dist-website/server/index.js'), `
+    export default function render(request) {
+      const path = new URL(request.url).pathname;
+      process.send?.({type:'render', path});
+      if (path !== '/stream') return new Response('rendered fixture');
+      let timer;
+      return new Response(new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode('first chunk'));
+          timer = setInterval(() => controller.enqueue(new Uint8Array(1024)), 10);
+        },
+        cancel() { clearInterval(timer); process.send?.({type:'cancelled'}); }
+      }));
+    }
+  `);
+  const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', PUBLIC_ORIGIN: 'https://review04.test', ORIGIN_SHARED_SECRET: secret };
+  for (const key of ['DATABASE_URL', 'TEST_DATABASE_URL', 'NODE_OPTIONS']) delete env[key];
+  const child = fork(join(directory, 'server/website.mjs'), [], { cwd: directory, env, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
+  const messages = [], errors = [];
+  child.on('message', message => messages.push(message));
+  child.stderr.on('data', chunk => errors.push(chunk.toString()));
+  const exited = once(child, 'exit');
+  t.after(async () => {
+    if (child.exitCode === null) child.kill('SIGTERM');
+    const timer = setTimeout(() => child.kill('SIGKILL'), 1500);
+    try { await exited; } finally { clearTimeout(timer); await rm(directory, { recursive: true, force: true }); }
+  });
+  const waitFor = async (type, maximum = 2000) => {
+    const until = Date.now() + maximum;
+    while (Date.now() < until) {
+      const message = messages.find(message => message.type === type);
+      if (message) return message;
+      if (child.exitCode !== null) throw new Error('Renderer exited: ' + errors.join(''));
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    throw new Error('Missing renderer event: ' + type + '; ' + errors.join(''));
+  };
+  const ready = await waitFor('ready');
+  return { origin: `http://127.0.0.1:${ready.port}`, messages, waitFor, headers: { 'x-mouselab-origin-token': secret } };
+}
+
+test('review04: static HEAD finishes without falling through into SSR', { timeout: 8000 }, async (t) => {
+  const { origin, headers, messages } = await rendererFixture(t);
+  const response = await fetch(origin + '/fixture.txt', { method: 'HEAD', headers });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-length'), String(Buffer.byteLength('local static fixture')));
+  assert.equal(await response.text(), '');
+  // A subsequent completed render supplies a deterministic HTTP/IPC barrier.
+  await (await fetch(origin + '/barrier', { headers })).text();
+  assert.equal(messages.filter(message => message.type === 'render' && message.path === '/fixture.txt').length, 0);
+});
+
+test('review04: disconnected HTTP consumers cancel the renderer response stream', { timeout: 8000 }, async (t) => {
+  const { origin, headers, waitFor } = await rendererFixture(t);
+  const response = await fetch(origin + '/stream', { headers });
+  const reader = response.body.getReader();
+  assert.equal((await reader.read()).done, false);
+  await reader.cancel();
+  assert.equal((await waitFor('cancelled')).type, 'cancelled');
+});

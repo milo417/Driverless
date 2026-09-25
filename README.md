@@ -135,6 +135,10 @@ npm run driver:inspect -- /absolute/path/to/vendor-driver.exe
 npm run verify
 ```
 
+本地与 CI 使用同一个 `scripts/verify.mjs`。派生快照检查先于构建；测试按文件独立运行，同时最多 2 个文件，每个文件包含加载和清理在内默认最多 300 秒。仅 `tests/hid-koone.test.mjs`、`tests/hid-razer.test.mjs`、`tests/hid-gwolves-new.test.mjs`、`tests/hid-compx.test.mjs` 使用 900 秒专属期限，显式 `timeoutMs` 优先；超时按失败记录并终止进程组。CI 固定分为 4 片，最多 2 个 job 同时运行，仍保留每片 25 分钟上限和必须全部成功的汇总检查。没有删除测试、把未完成当通过或自动重写证据。文件级 TAP、耗时、实际 `timeoutMs` 和 `queued/running/failed/timed-out` 等状态保存在 `outputs/verify-tests/`；未开始的文件不算已验证。`node scripts/verify.mjs --list-tests` 可核对清单，`--tests-only tests/driver-coverage.test.mjs` 只做定向验证，不代表全量通过。
+
+`driver-coverage` 记录适配器元数据及其传递源码依赖的 SHA256。协议源码即使只改解码而不改支持计数，也会使已提交 ledger 失效。所有共享源文件修改汇总后运行 `npm run driver:coverage`，审阅并一起提交 `research/generated/driver-coverage.json` 与 `research/generated/DRIVER-COVERAGE.md`，再运行 `npm run driver:coverage:check` 和 `npm run test:drivers`。CI 只检查，不替作者生成；多人审查时只在汇总结束后最终生成。引用的浏览器/厂商原始资料缺失时仍应报告失败并恢复可核验资料，不能用合成数据替代独立证据。
+
 统一验证包含类型检查、VPS 客户端、SSR 构建、全部应用测试、研究快照和 Cloudflare 生产构建。PostgreSQL 集成测试需要专用 `TEST_DATABASE_URL`，未提供时会明确跳过；现有 GitHub CI 配置了临时 PostgreSQL 18。自动化协议测试使用合成设备，不替代物理鼠标验收。2026-09-14 完整回归仍发现主分支既有失败：部分测试依赖未入库的厂商归档或本地浏览器环境，另有 MCHOSE 独立 Y、Pulsar 灯光和 Valkyrie 设置组测试与当前接口不一致；不得把本次发布检查描述为全量测试通过。最新记录见 [验证记录](docs/verification.md)。
 
 `npm run build:website` 生成 VPS SSR 运行包和浏览器静态资源；`npm run deploy:website` 构建网站、通过 `scripts/deploy-website.mjs` 发布并验证 CX23，再用显式 `wrangler.jsonc` 发布匹配的 Cloudflare 网关与静态资源。网站包只包含运行时依赖和客户端资源，不包含 `.git`、研究资料、测试、环境文件、source map 或构建 manifest。VPS 发布使用版本目录和原子 symlink 切换，健康检查失败时恢复上一版。Cloudflare Worker 只包含静态资源入口与网关代理；`npm run build:edge` 是网站构建的兼容别名。API 继续使用 `scripts/build-api-release.mjs` 和 `scripts/deploy-vps.mjs`，并保留 PostgreSQL 迁移与目录导入流程。发布前应验证数据库备份；独立 API 可设置 `SEED_PUBLIC_CATALOG=1` 幂等导入目录。详见 [部署说明](DEPLOY.md)、[GitHub Actions](docs/github-actions.md) 和 [备份与恢复](docs/backups.md)。

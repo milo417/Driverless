@@ -5,7 +5,7 @@ export interface PwnageDpiSnapshot {stages:{x:number;y:number}[];active:number;c
 export type PwnageDpiChange={kind:'value';stage:number;value:number}|{kind:'table';stages:{x:number;y:number}[]}|{kind:'active';stage:number}|{kind:'color';stage:number;color:{r:number;g:number;b:number}};
 const spec={table:[26,1,0x81],active:[2,1,0x82],colors:[19,2,0x81],maximum:[2,1,0x8c]} as const;
 function frame(size:number,group:number,command:number,profile?:number):Uint8Array<ArrayBuffer>{
-  if(profile!==undefined&&(!Number.isInteger(profile)||profile<0||profile>254))throw new Error('Invalid Pwnage DPI profile.');
+  if((command&0x80)===0&&profile===undefined||profile!==undefined&&(!Number.isInteger(profile)||profile<0||profile>254))throw new Error('Invalid Pwnage DPI profile.');
   const bytes=new Uint8Array(64);bytes.set([0,0,2,size,group,command]);if(profile!==undefined)bytes[6]=profile+1;return bytes;
 }
 export function encodePwnageDpiRead(kind:PwnageDpiRead,profile?:number):Uint8Array<ArrayBuffer>{
@@ -44,8 +44,9 @@ export function decodePwnageDpiMaximum(bytes:Uint8Array):number{
   if(value<50)throw new PwnageReadUnavailable('Pwnage maximum DPI is unavailable.');return value;
 }
 export function validPwnageDpiSnapshot(state:PwnageDpiSnapshot):boolean{
-  return state.stages.length>=1&&state.stages.length<=6&&Number.isInteger(state.active)&&state.active>=0&&state.active<state.stages.length
-    &&state.colors.length>=state.stages.length&&state.colors.length<=6&&state.stages.every(s=>[s.x,s.y].every(v=>Number.isInteger(v)&&v>=50&&v<=65535));
+  return !!state&&Array.isArray(state.stages)&&Array.isArray(state.colors)&&state.stages.length>=1&&state.stages.length<=6&&Number.isInteger(state.active)&&state.active>=0&&state.active<state.stages.length
+    &&state.colors.length>=state.stages.length&&state.colors.length<=6&&Array.from(state.stages).every(s=>!!s&&[s.x,s.y].every(v=>Number.isInteger(v)&&v>=50&&v<=65535))
+    &&Array.from(state.colors).every(c=>!!c&&[c.r,c.g,c.b].every(v=>Number.isInteger(v)&&v>=0&&v<=255));
 }
 export function samePwnageDpi(a:PwnageDpiSnapshot,b:PwnageDpiSnapshot):boolean{
   return a.active===b.active&&a.stages.length===b.stages.length&&a.stages.every((s,i)=>s.x===b.stages[i].x&&s.y===b.stages[i].y)

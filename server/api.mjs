@@ -90,14 +90,16 @@ export async function handleApi(request,env) {
       }
       const now=new Date().toISOString();
       const name=`USB ${hex(report.device.vendorId)}:${hex(report.device.productId)}`;
-      await db.batch([
+      const results=await db.batch([
         db.prepare("INSERT INTO devices (fingerprint,vendor_id,product_id,display_name,descriptor_json,status,reports_count,first_seen,last_seen,protocol,tested_firmware,tested_connection,evidence,version) SELECT ?,?,?,?,?,'new',0,?,?,'','','unknown','',0 WHERE NOT EXISTS (SELECT 1 FROM reports WHERE id=? AND fingerprint<>?) ON CONFLICT(fingerprint) DO NOTHING").bind(fingerprint,report.device.vendorId,report.device.productId,name,canonicalDevice(report.device),now,now,report.submissionId,fingerprint),
         db.prepare('INSERT INTO reports (id,fingerprint,product_name,model,connection,firmware,notes,consent_version,created_at) SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM devices WHERE fingerprint=?) ON CONFLICT(id) DO NOTHING').bind(report.submissionId,fingerprint,report.device.productName,report.context.model,report.context.connection,report.context.firmware,report.context.notes,report.consentVersion,now,fingerprint),
-        db.prepare('UPDATE devices SET reports_count=(SELECT COUNT(*) FROM reports WHERE fingerprint=?), last_seen=? WHERE fingerprint=?').bind(fingerprint,now,fingerprint),
+        // Only a newly inserted report may update the aggregate or last_seen.
+        db.prepare('UPDATE devices SET reports_count=(SELECT COUNT(*) FROM reports WHERE fingerprint=?), last_seen=? WHERE fingerprint=? AND changes()=1').bind(fingerprint,now,fingerprint),
       ]);
       const saved=await db.prepare('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=?').bind(report.submissionId).first();
-      if(saved.fingerprint!==fingerprint||!reportMatches(saved,report)) throw fail('上报编号冲突，请重新连接后重试。',409);
-      return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate:false,support:await matchSupport(db,report.device)},201);
+      if(saved?.fingerprint!==fingerprint||!reportMatches(saved,report)) throw fail('上报编号冲突，请重新连接后重试。',409);
+      const duplicate=results[1].meta.changes===0;
+      return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate,support:await matchSupport(db,report.device)},duplicate?200:201);
     }
     if(path.startsWith('/api/v1/admin')) {
       await limit(db,request,env,'admin',60,300);

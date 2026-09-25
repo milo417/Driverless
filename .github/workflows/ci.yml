@@ -13,10 +13,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Types, builds and database tests
+  checks:
+    name: Verify shard ${{ matrix.shard }}/4
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2, 3, 4]
     services:
       postgres:
         image: postgres:18-alpine
@@ -48,13 +53,26 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Check TypeScript
-        run: npm run check:types
-      - name: Build VPS browser client
-        run: npm run build:vps
-      - name: Build VPS SSR runtime and release archive
-        run: npm run build:website
-      - name: Run API, PostgreSQL, UI and Worker boundary tests
-        run: node --test server/*.test.mjs tests/*.test.mjs
-      - name: Validate the static gateway upload
-        run: npx --no-install wrangler deploy --config wrangler.jsonc --dry-run --experimental-provision=false
+      - name: Verify snapshots, builds, assigned tests and gateway
+        run: node scripts/verify.mjs --shard=${{ matrix.shard }}/4
+      - name: Retain file-level outcomes, including unfinished tests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verification-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: outputs/verify-tests/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Keep the existing required check name; every shard must finish successfully.
+  verify:
+    name: Types, builds and database tests
+    needs: checks
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Require all verification shards
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        run: test "$CHECKS_RESULT" = success

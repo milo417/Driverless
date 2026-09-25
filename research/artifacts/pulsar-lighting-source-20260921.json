@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "finding": "R01-014",
+  "reviewDate": "2026-09-21",
+  "method": "independent-static-read-only; vendor program not executed; hardware not connected",
+  "source": {
+    "path": ".mouselab-local/pulsar-ninjutso-write-support/pulsar-vmouse.js",
+    "bytes": 253467,
+    "sha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+    "encoding": "UTF-8",
+    "offsetConvention": "zero-based, end-exclusive; code points, UTF-16 code units and UTF-8 bytes named separately"
+  },
+  "excerpts": [
+    {
+      "id": "packet",
+      "line": 1,
+      "codePointRange": [
+        88527,
+        88703
+      ],
+      "utf16Range": [
+        88527,
+        88703
+      ],
+      "byteRange": [
+        88565,
+        88741
+      ],
+      "sha256": "55c766a97db7f1901f4066997a775b04154f2b20bfb857ff8664a40921c18314",
+      "text": "buildPacket(e,t,n=[],i=null){const s=new Uint8Array(63);s[0]=165,s[1]=255&e,s[2]=255&t,s[3]=255&(null!==i?i:n.length);for(let a=0;a<n.length&&a<59;a++)s[4+a]=255&n[a];return s}"
+    },
+    {
+      "id": "send-feature",
+      "line": 1,
+      "codePointRange": [
+        88709,
+        89100
+      ],
+      "utf16Range": [
+        88709,
+        89100
+      ],
+      "byteRange": [
+        88747,
+        89138
+      ],
+      "sha256": "79768000dfc2cace46ca4e06c2613bdfe01e61362e154bf474cf042b5ddbc0bf",
+      "text": "sendFeatureCommand(e,t,n=[],i=null){const s=this.device||this.allDevices&&this.allDevices[0];if(!s)return!1;if(!s.opened)try{await s.open()}catch(Lv){return!1}const a=this.buildPacket(e,t,n,i);try{return await s.sendFeatureReport(14,a),!0}catch(o){try{return await s.sendReport(14,a),!0}catch(r){try{const t=this.build16BytePacket(e,n);return await s.sendReport(8,t),!0}catch(l){return!1}}}}"
+    },
+    {
+      "id": "read-command",
+      "line": 1,
+      "codePointRange": [
+        89100,
+        89755
+      ],
+      "utf16Range": [
+        89100,
+        89755
+      ],
+      "byteRange": [
+        89138,
+        89793
+      ],
+      "sha256": "ec65b67660a92dbf3a83341898204a91557c0ad08eaa619eb3a02da0b42f04a9",
+      "text": "async readCommand(e,t=[],n=null,i=30){return this.enqueueCommandTask(async()=>{if(!(await this.sendFeatureCommand(e,1,t,n)))return null;const s=this.device||this.allDevices&&this.allDevices[0];if(s&&s.opened)try{const t=Math.max(1,i);for(let n=0;n<t;n++){n>0&&await new Promise(e=>setTimeout(e,10));const t=await s.receiveFeatureReport(14);let i=new Uint8Array(t.buffer),a=0;if(14!==i[0]&&14!==i[0]||(a=1),165===i[a]){const t=i[a+1],n=i[a+2];if(255===t){await new Promise(e=>setTimeout(e,10));continue}if(t===e&&3===n)continue;if(t===e)return i.slice(a)}}}catch(Lv){}return null})}async readCommandNonBlocking(e,t=[],n=null,i=5){if(this.isProcessingQueue|"
+    },
+    {
+      "id": "write-command",
+      "line": 1,
+      "codePointRange": [
+        90283,
+        90594
+      ],
+      "utf16Range": [
+        90283,
+        90594
+      ],
+      "byteRange": [
+        90321,
+        90632
+      ],
+      "sha256": "1d9b9df82b92abfb921e661fb1a6f8e00fa7855103950c5f6076bfaee9614df3",
+      "text": "async writeCommand(e,t=[],n=null){return this.lastWriteTimestamp=Date.now(),this.enqueueCommandTask(async()=>{const i=await this.sendFeatureCommand(e,2,t,n);this.lastWriteTimestamp=Date.now();const s={20:400,21:400,4:80,6:80,5:80,7:80,8:80,12:80,23:1500}[e]||80;return await new Promise(e=>setTimeout(e,s)),i})}"
+    },
+    {
+      "id": "led-helpers",
+      "line": 1,
+      "codePointRange": [
+        98169,
+        98723
+      ],
+      "utf16Range": [
+        98169,
+        98723
+      ],
+      "byteRange": [
+        98207,
+        98761
+      ],
+      "sha256": "bb92911372aa1f4a03d8db244169037ccc5e6237ac82e8dceb2551ed60008d65",
+      "text": "static async readDongleLed(){const e=await Xo.readCommand(30,[0],1,5);return!e||e.length<5||165!==e[0]||30!==e[1]?null:{enabled:1===e[4],value:e[4]}}static async writeDongleLed(e){const t=e?1:0;return await Xo.writeCommand(30,[t,0],1)}static async readMouseLedControl(){const e=await Xo.readCommand(31,[0,0],2);return!e||e.length<6||165!==e[0]||31!==e[1]?null:{enabled:1===e[4],brightness:e[5]}}static async writeMouseLedControl(e,t=10){const n=e?1:0,i=255&Math.max(1,Math.min(10,t));return await Xo.writeCommand(31,[n,i,0],2)}},cr=[{vendorId:[\"0x3710\"],"
+    },
+    {
+      "id": "initial-receiver-gate",
+      "line": 1,
+      "codePointRange": [
+        114750,
+        116080
+      ],
+      "utf16Range": [
+        114750,
+        116080
+      ],
+      "byteRange": [
+        114788,
+        116118
+      ],
+      "sha256": "5f7689efab6c7ce5f93ce029d84747d55ea157071af55207358fb1e0c4dd2dcb",
+      "text": "his.isConnected)return;this.isSyncingState=!0,Xo.isSyncing=!0,this._syncingTimeout&&clearTimeout(this._syncingTimeout),this._syncingTimeout=setTimeout(()=>{this.isSyncingState&&(this.isSyncingState=!1,Xo.isSyncing=!1)},5e3);let e=this.currentProfileId;const t={};try{const n=function(e){if(!e)return!1;const t=(e.productName||\"\").toLowerCase();if(t.includes(\"dongle\")||t.includes(\"receiver\"))return!0;const n=e.productId||0;return(Jo.has(n)||zo.includes(n))&&!Go.includes(n)&&!t.includes(\"mouse\")}(Xo.device),i=(Xo.device?.productName||\"\").toLowerCase(),s=i.includes(\"dongle\")||i.includes(\"receiver\");if(n){let e=!1;try{const t=await lr.readDongleFirmwareVersion();t&&(this.dongleFirmware=t,e=!0)}catch(Lv){}let n=!1;try{const e=await lr.readWirelessStatus();e&&\"boolean\"==typeof e.isConnected&&(n=e.isConnected,this.isWirelessMode=e.isConnected)}catch(Lv){}if(e||n||s){this.isDongleConnected=!0;try{const e=await lr.readDongleLed();e&&\"boolean\"==typeof e.enabled&&(t.isDongleLedEnabled=e.enabled)}catch(Lv){}}else this.isDongleConnected=!1,this.isWirelessMode=!1,this.dongleFirmware=\"\"}else this.isDongleConnected=!1,this.isWirelessMode=!1,this.dongleFirmware=\"\";try{const t=await lr.readCurrentProfile();t>=1&&t<=4&&(e=t)}catch(Lv){}try{const e=await lr.readFirmwareVersion();e&&e.versionString&&(this.mouseFirmware=e.versionStr"
+    },
+    {
+      "id": "sync-later-unguarded-dongle-read",
+      "line": 1,
+      "codePointRange": [
+        117750,
+        119090
+      ],
+      "utf16Range": [
+        117750,
+        119090
+      ],
+      "byteRange": [
+        117788,
+        119128
+      ],
+      "sha256": "8e2c6e3b1370378a1d11ecd297028286bff0553210c52a592b5a03f4a29e85d6",
+      "text": ",y:t.yDpi};-1!==i&&(s[i]={...s[i],value:t.xDpi,dpi:a,isLinked:t.isBound,color:n||s[i].color||\"#00ffff\"})}}t.dpiStages=s}}catch(Lv){}try{const e=await lr.readReportRate();e&&e.hz&&e.hz>=500&&(t.pollingRate=e.hz)}catch(Lv){}try{const e=await lr.readSensorSetting();e&&(t.turboMode=\"gaming\"===e.mode,t.motionSync=e.motionSync)}catch(Lv){}try{const e=await lr.readLod();e&&e.mm&&(t.lod=e.mm)}catch(Lv){}try{const e=await lr.readDebounce();if(e&&void 0!==e.debounceByte){const n=e.debounceByte,i=1===n?2:2===n?4:3===n?6:4===n?4:0;t.debounceTime=i}}catch(Lv){}try{const e=await lr.readMouseLedControl();e&&(t.isMouseLedEnabled=e.enabled,t.mouseLedBrightness=e.brightness)}catch(Lv){}try{const e=await lr.readAngleTune();if(e){const n=e.enabled&&e.angleDegree||0;t.rotationAngle=n}}catch(Lv){}try{const e=await lr.readAngleSnap();null!==e&&(t.angleSnap=!!e)}catch(Lv){}try{const e=await lr.readDongleLeftButton();if(null!=e){const n={1:\"profile\",2:\"pollingRate\",3:\"turboMode\"}[e]||\"profile\";t.functionButtonAction=n}}catch(Lv){}try{const e=await lr.readDongleLed();null!=e&&(t.isDongleLedEnabled=e.enabled,t.isFunctionDpiLedEnabled=e.enabled)}catch(Lv){}}finally{if(this._syncingTimeout&&(clearTimeout(this._syncingTimeout),this._syncingTimeout=null),this.currentProfileId=e,Object.keys(t).length>0){const n=this.profiles.findIndex(t=>t.id===e);-1"
+    },
+    {
+      "id": "ui-dispatch",
+      "line": 1,
+      "codePointRange": [
+        125660,
+        126420
+      ],
+      "utf16Range": [
+        125660,
+        126420
+      ],
+      "byteRange": [
+        125698,
+        126458
+      ],
+      "sha256": "eee0073c421808ff3cc6d33246a085d5de977cc5584ca8846ffddd92795a0a53",
+      "text": "]||1);break;case\"isDongleLedEnabled\":case\"isFunctionDpiLedEnabled\":this.setLocalSettingOnly(\"isDongleLedEnabled\",t),this.setLocalSettingOnly(\"isFunctionDpiLedEnabled\",t),await lr.writeDongleLed(t);break;case\"isMouseLedEnabled\":case\"mouseLedBrightness\":{const e=this.isMouseLedEnabled??!0,t=this.mouseLedBrightness??10;await lr.writeMouseLedControl(e,t);break}case\"ledMode\":{const e=\"off\"!==t;this.setLocalSettingOnly(\"isMouseLedEnabled\",e);const n=this.mouseLedBrightness??10;await lr.writeMouseLedControl(e,n);break}case\"ledBrightness\":{const e=\"number\"==typeof t?Math.max(1,Math.min(10,Math.round(t>10?t/10:t))):10;this.setLocalSettingOnly(\"mouseLedBrightness\",e);const n=this.isMouseLedEnabled??!0;await lr.writeMouseLedControl(n,e);break}case\"buttonMapping"
+    },
+    {
+      "id": "dongle-view",
+      "line": 1,
+      "codePointRange": [
+        229000,
+        230080
+      ],
+      "utf16Range": [
+        229000,
+        230080
+      ],
+      "byteRange": [
+        229053,
+        230133
+      ],
+      "sha256": "e509157c1fa77f1d94ffbfd93e458f786ac2e9ff0c9360b6806f391e75e51ebd",
+      "text": "DongleView\",setup(e){const t=Pr(),n=Yo(),i=St(null),s=St({profile:\"\",pollingRate:\"\",turboMode:\"\"}),a=async()=>{try{const e=t.devicePid||\"0x9604\",n=await Er.fetchDeviceData(e);n&&(i.value=n,s.value=Er.parseDongleVideos(n))}catch(e){}},o=sa(()=>Er.parseDeviceMediaAndPositions(i.value,\"/vMouse/\")),r=sa(()=>o.value.dongleImage),l=e=>o.value.donglePositions[e]||{},c=sa({get:()=>t.functionButtonAction,set:e=>t.updateMouseSetting(\"functionButtonAction\",e)}),u=sa(()=>t.isConnected&&Boolean(t.isDongleConnected)&&Boolean(t.isWirelessMode)),d=()=>{t.updateMouseSetting(\"isDongleLedEnabled\",!t.isDongleLedEnabled)};return un(()=>t.devicePid,()=>{a()}),$n(async()=>{if(a(),t.isConnected)try{const e=await lr.readDongleLeftButton();if(null!=e){const n={1:\"profile\",2:\"pollingRate\",3:\"turboMode\"}[e]||\"profile\";t.setLocalSettingOnly(\"functionButtonAction\",n)}const n=await lr.readDongleLed();null!=n&&(t.setLocalSettingOnly(\"isDongleLedEnabled\",n.enabled),t.setLocalSettingOnly(\"isFunctionDpiLedEnabled\",n.enabled))}catch(Lv){}}),(e,i)=>(Cs(),_s(\"div\",gh,[Ps($u),Ds(\"main\",{class:H([\"dongl"
+    }
+  ],
+  "confirmed": {
+    "transport": {
+      "reportId": 14,
+      "payloadBytes": 63,
+      "header": [
+        165,
+        "command",
+        "operation",
+        "declaredLength"
+      ],
+      "getOperation": 1,
+      "setOperation": 2
+    },
+    "dongle": {
+      "command": 30,
+      "getLength": 1,
+      "getArguments": [
+        0
+      ],
+      "getHostPollAttempts": 5,
+      "setLength": 1,
+      "setArguments": [
+        "enabled ? 1 : 0",
+        0
+      ],
+      "reply": "byte 4 raw value; only 0/1 editable here"
+    },
+    "mouse": {
+      "command": 31,
+      "getLength": 2,
+      "getArguments": [
+        0,
+        0
+      ],
+      "setLength": 2,
+      "setArguments": [
+        "enabled ? 1 : 0",
+        "255 & clamp(brightness,1,10)",
+        0
+      ],
+      "reply": "byte 4 enable, byte 5 brightness"
+    },
+    "extraArgument5": "readCommand fourth argument i bounds receiveFeatureReport attempts; it is not passed to sendFeatureCommand or buildPacket",
+    "brightnessBoundary": "source software/UI boundary 1..10; not hardware-verified; reject invalid host input rather than clamp or supply defaults",
+    "receiverScope": "initial sync detects receiver before one readDongleLed call. A later sync read and DongleView mounted read have only broader connection gating. Driverless intentionally restricts command 30 to its existing receiver match; no inference that all OEM calls are receiver-gated."
+  },
+  "implementationConstraints": [
+    "Preserve exact existing VID/PID/descriptor and read-only gates",
+    "No optional native transport rejection may be swallowed as unsupported",
+    "Unknown LED bytes withhold only their own group and stay in snapshot comparison when framed",
+    "No fallback default for enable or brightness; both mouse fields required",
+    "One SET, independent full readback, no SET retransmission",
+    "No scanner baseline or generated coverage edit"
+  ],
+  "hardwareVerified": false
+}

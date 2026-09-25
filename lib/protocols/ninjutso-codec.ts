@@ -219,10 +219,26 @@ export function readNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Fo
     issues,
   };
 }
-/** Strict entry: signature and every message unchanged, built on the tolerant reader. */
+/**
+ * Strict entry: signature and every message unchanged, built on the tolerant reader.
+ *
+ * One literal message per field, never `issues[0].strictMessage`:
+ * scripts/decode-throw-scan.mjs can only record a computed message's source text, so that
+ * property read froze all four as one opaque baseline entry and a fifth would have moved
+ * nothing. The `battery` and `charging` literals repeat what `batteryPercent` and
+ * `charging` throw, and tests/hid-ninjutso.test.mjs asserts each of the four against the
+ * issue's own strictMessage, so the two copies cannot drift apart. The annotation on
+ * `field` is the exhaustiveness check: widen NinjutsoReadIssue['field'] without adding a
+ * branch here and this assignment stops compiling.
+ */
 export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
   const reading = readNinjutsoV2Configuration(view, format);
-  if (reading.issues.length) throw new Error(reading.issues[0].strictMessage);
+  const field:'battery' | 'charging' | 'dpi-stages' | 'polling-rate' | undefined = reading.issues[0]?.field;
+  if (field === 'dpi-stages') throw new Error('Invalid Ninjutso DPI stage count or selected stage.');
+  if (field === 'polling-rate') throw new Error('Unknown Ninjutso polling rate code.');
+  if (field === 'battery') throw new Error('Ninjutso battery byte is outside the percentage range.');
+  if (field === 'charging') throw new Error('Unknown Ninjutso charging byte.');
+  field satisfies undefined; // every branch above is required: deleting one stops compiling here
   return reading;
 }
 
@@ -230,7 +246,7 @@ export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV
 export function encodeNinjutsoV2DpiWrite(profile:number, stages:readonly number[], maximum:26000|30000) {
   if (!Number.isInteger(profile) || profile < 0 || profile > 2 || ![26000,30000].includes(maximum)
     || !Array.isArray(stages) || stages.length < 1 || stages.length > 4
-    || stages.some(value => !Number.isInteger(value) || value < 50 || value > maximum || value % 50 !== 0)) throw new Error('Invalid Ninjutso DPI table.');
+    || Array.from(stages).some(value => !Number.isInteger(value) || value < 50 || value > maximum || value % 50 !== 0)) throw new Error('Invalid Ninjutso DPI table.');
   const data = new Uint8Array(31);
   data.set([5,0,0,1,0,profile,22,0,stages.length]);
   stages.forEach((value,index) => { const word=value/50-1; data[9+index*2]=word&255; data[10+index*2]=word>>8; });

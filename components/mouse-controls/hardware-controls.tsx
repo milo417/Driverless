@@ -68,6 +68,9 @@ function SensorControl({ state, enabled, kind, onApply, settingDraftCache, sessi
   };
   const options = kind === 'liftOffDistance' ? state?.liftOffDistance?.options.map(value => ({ value, label: lodLabel(value) }))
     : discreteValues?.map(value => ({ value, label: kind === 'debounce' ? `${value} ms` : value === 0 ? l('关闭', 'Off') : !Number.isInteger(value) ? `${Math.round(value * 60)} ${l('秒', 'sec')}` : `${value} ${l('分钟', 'min')}` }));
+  const observedSleep = state?.telemetry?.sleepTimeoutSeconds;
+  // Readable raw seconds do not imply a supported minute-based setter.
+  const hasObservedSleep = kind === 'sleepTimeout' && !capability && (observedSleep === null || typeof observedSleep === 'number' && Number.isFinite(observedSleep) && observedSleep >= 0);
   if (options) return <ChoiceButtons label={label} value={current ?? -1} options={options} disabled={!editable} onChange={value => {
     if (canApplyHardwareValue(state, kind, value)) void onApply(kind, value);
   }}/>;
@@ -78,7 +81,7 @@ function SensorControl({ state, enabled, kind, onApply, settingDraftCache, sessi
   }
   return <div><div className="hc-polling-control"><div className="mc-field"><div className="mc-number-wrap"><input id={id} aria-label={label} type="number" min={range?.min} max={range?.max} step={range?.step} value={draft} placeholder="—" disabled={!editable} aria-invalid={editable && draft !== '' && !valid || undefined} onChange={event => setDraft(event.target.value)}/><span>{unit}</span></div></div>
     <button type="button" aria-label={applyLabel} className="mc-button mc-button-primary" disabled={!editable || !valid || pending.conflict || Number(draft) === current} onClick={() => void apply()}>{l('保存', 'Save')}</button>
-    {!capability && <Unavailable/>}{kind === 'sleepTimeout' && !capability && state?.telemetry?.sleepTimeoutSeconds === null && <span className="mc-muted">{l('关闭', 'Off')}</span>}
+    {!capability && <Unavailable>{hasObservedSleep ? l('只读', 'Read-only') : undefined}</Unavailable>}{hasObservedSleep && <span className="mc-muted">{observedSleep === null ? l('关闭', 'Off') : `${observedSleep} ${l('秒', 'sec')}`}</span>}
   </div><SettingDraftReview draft={pending} state={state} enabled={editable}/></div>;
 }
 

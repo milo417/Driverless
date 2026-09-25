@@ -94,8 +94,8 @@ export function readDarmosharkSettings(snapshot:DarmosharkSnapshot,candidate:Dar
   const issues:DarmosharkReadIssue[]=[];
   // Framing and identity first, exactly as the strict decoder orders them.
   const p=decodeDarmosharkPower(snapshot.power,candidate);
-  if (p.variant!==snapshot.variant||p.profile!==snapshot.profile||p.rateCount!==snapshot.rateCount||s.length!==64||s[0]!==4||s[3]!==1) throw new Error('Inconsistent Darmoshark snapshot.');
-  if (!system||system.length!==64||system[0]!==4||system[3]!==3) throw new Error('Missing Darmoshark system record.');
+  if (p.variant!==snapshot.variant||p.profile!==snapshot.profile||p.rateCount!==snapshot.rateCount||s.length!==64||s[0]!==4||s[3]!==1) throw new Error('Darmoshark sensor record length or report identity disagrees with the power record.');
+  if (!system||system.length!==64||system[0]!==4||system[3]!==3) throw new Error('Darmoshark system record is missing or has the wrong length or report identity.');
   const maskIndex=masks.indexOf(s[14]);
   if (maskIndex<0) issues.push({field:'dpi-stage-mask',offset:14,raw:[s[14]],
     reason:`DPI stage mask 0x${s[14].toString(16)} is not one of the five contiguous masks this build reads; the vendor counts set bits instead, so no stage count is assumed and the table is withheld whole`});
@@ -123,9 +123,9 @@ export function readDarmosharkSettings(snapshot:DarmosharkSnapshot,candidate:Dar
 }
 export function decodeDarmosharkSettings(snapshot:DarmosharkSnapshot,candidate:DarmosharkCandidate):DarmosharkSettings {
   const p=decodeDarmosharkPower(snapshot.power,candidate),s=snapshot.sensor,v2=snapshot.variant==='dms_v2';
-  if (p.variant!==snapshot.variant||p.profile!==snapshot.profile||p.rateCount!==snapshot.rateCount||s.length!==64||s[0]!==4||s[3]!==1) throw new Error('Inconsistent Darmoshark snapshot.');
+  if (p.variant!==snapshot.variant||p.profile!==snapshot.profile||p.rateCount!==snapshot.rateCount||s.length!==64||s[0]!==4||s[3]!==1) throw new Error('Darmoshark sensor record length or report identity disagrees with the power record.');
   const system=v2?snapshot.system:s;
-  if (!system||system.length!==64||(v2&&(system[0]!==4||system[3]!==3))) throw new Error('Missing Darmoshark system record.');
+  if (!system||system.length!==64||(v2&&(system[0]!==4||system[3]!==3))) throw new Error('Darmoshark system record is missing or has the wrong length or report identity.');
   const stageCount=masks.indexOf(s[v2?14:6])+1,activeStage=s[v2?13:7];
   integer(stageCount,1,5,'DPI stage mask');integer(activeStage,0,stageCount-1,'active DPI stage');
   const stages=Array.from({length:5},(_,index)=>{const offset=(v2?15:8)+index*4;return {x:u16(s,offset),y:u16(s,offset+2)};});

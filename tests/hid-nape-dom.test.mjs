@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {build} from 'vite';
-import {readFile,writeFile,mkdtemp} from 'node:fs/promises';
-import {join} from 'node:path';
+import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
-const out=join(root,'output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/keychron');
-const require=createRequire(join(out,'dom-deps/package.json'));
+const out=resolve(process.env.NAPE_DOM_OUTPUT_DIR||join(root,'outputs/verify-tests/nape-dom'));
+const require=createRequire(import.meta.url);
 const {JSDOM,VirtualConsole}=require('jsdom');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
- test('actual Nape React setting controls preserve drafts and verify writes in an isolated DOM',async()=>{
+ test('actual Nape React setting controls preserve drafts and verify writes in an isolated DOM',{timeout:120000},async()=>{
+  await mkdir(out,{recursive:true});
   const run=await mkdtemp(join(out,'dom-run-'));
   const evidence={environment:'jsdom 26.1.0',realBrowser:false,realHid:false,layoutVerified:false,
     excludedUiDependency:'Unexercised hardware-macros component replaced with a fail-closed fixture; no registry or macro UI coverage',
@@ -94,7 +95,7 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     assert.equal(snap.memory.keymaps[0][0],211);assert.equal(snap.events.filter(x=>x.type==='confirmed').length,0);
     assert.ok(snap.drafts.includes('group:nape-button-03'));record('ACK without stored change reports failure and retains draft',{error:snap.errors[0]});
     await reset();select('Button 03 action',213);await delay(0);window.napeUI.loseMappingReadback();clickSave('Button 03 action');
-    await until('window.napeUI.snapshot().errors.length===1');snap=snapshot();
+    await until("window.napeUI.snapshot().errors.length===1 && ![...document.querySelectorAll('label')].some(x=>x.textContent==='Button 03 action')");snap=snapshot();
     assert.equal(snap.mutations.length,1);assert.equal(snap.events.filter(x=>x.type==='confirmed').length,0);
     assert.equal([...window.document.querySelectorAll('label')].some(x=>x.textContent==='Button 03 action'),false);
     assert.equal(snap.memory.keymaps[0][0],213);record('uncertain write is never confirmed or automatically replayed',{error:snap.errors[0]});

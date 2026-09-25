@@ -201,6 +201,13 @@ class Session extends EventTarget implements MouseSession {
         const angle=decodeMchoseAngle(settings.rotationValue);
         if(angle!==undefined)state.angleTuning={current:angle,min:-30,max:30,step:1};
       }
+      // Xat/Kat full-config writer; preserve the observed val=255 marker.
+      for(let stage=1;stage<=settings.enabledDpiCount;stage++)if(this.yStageEditable(settings,stage)){
+        (state.settingGroups??=[]).push({id:`mchose-dpi-${stage}-y`,section:'performance',
+          label:{zh:`档位 ${stage} 的 Y DPI`,en:`Stage ${stage} Y DPI`},
+          description:{zh:'仅修改存储档位的 Y 值，保留 X 和当前活动档位。',en:'Edit stored Y only, preserving X and the active stage.'},
+          fields:[{key:'y',kind:'number',label:{zh:'Y DPI',en:'Y DPI'},current:settings.yDpi[stage-1],min:200,max:model.dpiMax,step:50}]});
+      }
       if(mchoseButtonsHaveKnownLayout(settings)){
         state.buttonActions={
           actions:[...MCHOSE_BUTTON_ACTIONS.map(({id,label,category})=>({id,label:{...label},category})),{id:'keyboard.combo',label:{zh:'键盘按键 / 组合键',en:'Keyboard key / shortcut'},category:'keyboard'}],
@@ -222,22 +229,31 @@ class Session extends EventTarget implements MouseSession {
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
   private validDpi(value:number):boolean{return !!this.model&&Number.isInteger(value)&&value>=50&&value<=this.model.dpiMax&&value%50===0;}
+  private validY(value:number):boolean{return this.validDpi(value)&&value>=200;}
+  private yStageEditable(settings:MchoseSettingsBody,stage:number):boolean{
+    return this.issues.length===0&&settings.val===255&&Number.isInteger(stage)&&stage>=1&&stage<=6
+      &&stage<=settings.enabledDpiCount&&this.validY(settings.yDpi[stage-1]);
+  }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{if(!this.owned)await this.open();return this.publish(await this.readSnapshot());});}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.connected();return this.publish(await this.readSnapshot());});}
   private async preflight(displayed:string|undefined):Promise<MchoseSettingsBody>{
     this.connected();if(!this.model||!displayed||!this.snapshot||this.refreshRequired||mchoseSettingsKey(this.snapshot)!==displayed)throw new StaleSettings('Refresh MCHOSE settings before applying this edit.');
-    const current=await this.readSnapshot();if(mchoseSettingsKey(current)!==displayed)throw new StaleSettings('MCHOSE settings changed since they were displayed. Refresh before editing.');return current;
+    const current=await this.readSnapshot();
+    // GET06 can revoke writes without changing the GET67 settings comparison key.
+    if(this.issues.length)throw new StaleSettings(`This MCHOSE device is read-only: ${this.issues.map(issue=>issue.reason).join('; ')}`);
+    if(mchoseSettingsKey(current)!==displayed)throw new StaleSettings('MCHOSE settings changed since they were displayed. Refresh before editing.');return current;
   }
   private async write(command:number,args:Uint8Array<ArrayBuffer>,sleep=false):Promise<void>{
     this.connected();const reportId=command===MCHOSE_COMMAND.writeSettings||command===MCHOSE_COMMAND.button?0x12:0x11,size=reportId===0x12?64:20;
     await this.bounded(()=>this.device.sendFeatureReport(reportId,encodeMchoseFrame(command,args,size)));await this.delay(sleep?this.sleepSettle:this.settle);
   }
-  private set(operation:'dpi'|'stage'|'rate'|'debounce'|'lod'|'motion'|'angle'|'sleep'|'ripple'|'rotation',value:number,consent?:{confirm:true},requestedStage?:number,progress?:DpiTransactionProgress):Promise<DeviceRuntimeState>{
+  private set(operation:'dpi'|'dpi-y'|'stage'|'rate'|'debounce'|'lod'|'motion'|'angle'|'sleep'|'ripple'|'rotation',value:number,consent?:{confirm:true},requestedStage?:number,progress?:DpiTransactionProgress):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for MCHOSE writes.'));
     if(!this.model)return Promise.reject(new Error('The MCHOSE model has no confirmed setting ranges.'));
     if(this.issues.length)return Promise.reject(new Error(`This MCHOSE device is read-only: ${this.issues.map(issue=>issue.reason).join('; ')}`));
-    const valid=operation==='dpi'?this.validDpi(value):operation==='rate'?this.rates().includes(value):operation==='lod'?this.model.lod.includes(value):operation==='rotation'?Number.isInteger(value)&&value>=-30&&value<=30:operation==='motion'||operation==='angle'||operation==='ripple'?[0,1].includes(value):Number.isInteger(value)&&value>=0&&value<=(operation==='debounce'?20:operation==='sleep'?255:6);
+    const valid=operation==='dpi'?this.validDpi(value):operation==='dpi-y'?this.validY(value):operation==='rate'?this.rates().includes(value):operation==='lod'?this.model.lod.includes(value):operation==='rotation'?Number.isInteger(value)&&value>=-30&&value<=30:operation==='motion'||operation==='angle'||operation==='ripple'?[0,1].includes(value):Number.isInteger(value)&&value>=0&&value<=(operation==='debounce'?20:operation==='sleep'?255:6);
     if(!valid||requestedStage!==undefined&&(!Number.isInteger(requestedStage)||requestedStage<1||requestedStage>6)||operation==='stage'&&value<1)return Promise.reject(new Error('Unsupported MCHOSE setting value.'));
+    if(operation==='dpi-y'&&(!this.snapshot||!this.yStageEditable(this.snapshot,requestedStage!)))return Promise.reject(new Error('The MCHOSE stored Y stage is unavailable.'));
     if(operation==='rotation'&&(!this.snapshot||decodeMchoseAngle(this.snapshot.rotationValue)===undefined))return Promise.reject(new Error('The current MCHOSE angle cannot be decoded.'));
     const displayed=this.snapshot?mchoseSettingsKey(this.snapshot):undefined;
     return this.enqueue(async()=>{
@@ -245,7 +261,12 @@ class Session extends EventTarget implements MouseSession {
       // identity/settings preflight. No second lock and no duplicate SET path.
       if(progress){try{progress.revalidate();}catch(error){throw new StaleSettings(errorOf(error).message);}}
       const current=await this.preflight(displayed);let expected=current,command:number=MCHOSE_COMMAND.writeSettings,args:Uint8Array<ArrayBuffer>;
-      if(operation==='dpi'){
+      if(operation==='dpi-y'){
+        if(!this.yStageEditable(current,requestedStage!))throw new StaleSettings('The MCHOSE stored Y stage is unavailable.');
+        const raw=Uint8Array.from(current.raw);
+        new DataView(raw.buffer).setUint16(51+(requestedStage!-1)*2,value,true);
+        expected=decodeSettings(new DataView(raw.buffer));
+      }else if(operation==='dpi'){
         const stage=requestedStage===undefined?this.currentStage(current):requestedStage-1;
         if(stage<0||stage>=current.enabledDpiCount)throw new StaleSettings('The selected MCHOSE DPI stage is not enabled.');
         expected=patchMchoseSettings(current,{dpi:{stage,value}});
@@ -307,6 +328,11 @@ class Session extends EventTarget implements MouseSession {
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle',Number(value),consent):Promise.reject(new Error('Expected a MCHOSE boolean setting.'));}
   setAngleTuning(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('rotation',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    const yStage=/^mchose-dpi-([1-6])-y$/.exec(id);
+    if(yStage){
+      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'y'))return Promise.reject(new Error('Invalid MCHOSE Y setting.'));
+      return this.set('dpi-y',values.y,consent,Number(yStage[1]));
+    }
     if(id!=='mchose-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid MCHOSE ripple setting.'));
     return this.set('ripple',values.enabled,consent);
   }

@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "4beba212f6f29c31baea8d0dc9152f4cc5cc2b1fd8880989cc01887504381dc6",
+  "inputDigest": "dfdb0d221840dbde0a32fe13f4d60d773ac2edf8b180ffbd9b6037d5dcce526f",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1566,7 +1566,7 @@
     },
     {
       "path": "lib/protocols/corsair-codec.ts",
-      "sha256": "8e74ff20bc32ad3dc69512196f0f1f631e171c129023aa590109a019437c1cd3"
+      "sha256": "8a8cf3e3e4a87de26f3d50f84eca0c1e7a79e419577334870834a66ffac33c14"
     },
     {
       "path": "lib/protocols/darmoshark-candidates.ts",
@@ -1574,7 +1574,7 @@
     },
     {
       "path": "lib/protocols/eeprom16-codec.ts",
-      "sha256": "688e61b537a1689e66df444387bff57027b572ffc5d454746b7581474370d688"
+      "sha256": "538f30f735a9c9419a63512ff5b51e98d55637242c990e89617395c57b66c7bf"
     },
     {
       "path": "lib/protocols/endgame-candidates.ts",
@@ -1602,7 +1602,7 @@
     },
     {
       "path": "lib/protocols/incott-codec.ts",
-      "sha256": "c542382b85d9f879534de7b59ff7345743c8b6394b95cce1308690f92bb3bcdc"
+      "sha256": "e4d90292e7dc4b0447974adeeddd1a0bca752665e412f4e11effd29c1cae97ff"
     },
     {
       "path": "lib/protocols/keychron-candidates.ts",
@@ -1638,7 +1638,7 @@
     },
     {
       "path": "lib/protocols/razer-codec.ts",
-      "sha256": "820d0ce978686180c62c34d8b89440cfd2768088a43cd9f65aa4b2b9b2e47dd7"
+      "sha256": "9dc9b74b7066d9f12efd4a62de14ef85a41c95bb7532b5e0194b982310fbb274"
     },
     {
       "path": "lib/protocols/roccat-candidates.ts",
@@ -1650,7 +1650,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox-codec.ts",
-      "sha256": "a4a4d4b0c9c769d8aea1ca34d5cf8e15a08ed4bcc752d8b493dfa1019bf98782"
+      "sha256": "81211da0a19fcf0972bdd0e9c70d2e0a2605863049ddadec5dc97dcde1b5cd4b"
     },
     {
       "path": "lib/protocols/steelseries-candidates.ts",
@@ -1658,7 +1658,7 @@
     },
     {
       "path": "lib/protocols/steelseries-codec.ts",
-      "sha256": "7040c94b212a170ad7e67280804c8a1377318e6162d8af7fbb5fe71862a22635"
+      "sha256": "43da49eddf69b394876fad5eeaef530797a73c72800593d5273b803ac3186dc0"
     },
     {
       "path": "lib/protocols/valkyrie-candidates.ts",
@@ -3279,7 +3279,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 106,
-      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require model marker 0,106 and profile 1, not an exact firmware version; actual sensor and settings readback determine controls.",
       "sourcePath": "lib/protocols/koone-session.ts",
       "vendorId": 14142
     },
@@ -3288,7 +3288,7 @@
       "connection": "receiver",
       "mode": "experimental-device",
       "productId": 107,
-      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require model marker 0,106 and profile 1, not an exact firmware version; actual sensor and settings readback determine controls.",
       "sourcePath": "lib/protocols/koone-session.ts",
       "vendorId": 14142
     },
@@ -58809,7 +58809,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 106,
-          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require model marker 0,106 and profile 1, not an exact firmware version; actual sensor and settings readback determine controls.",
           "sourcePath": "lib/protocols/koone-session.ts",
           "vendorId": 14142
         }
@@ -58899,7 +58899,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 107,
-          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require model marker 0,106 and profile 1, not an exact firmware version; actual sensor and settings readback determine controls.",
           "sourcePath": "lib/protocols/koone-session.ts",
           "vendorId": 14142
         }

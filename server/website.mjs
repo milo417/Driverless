@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const packageRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -105,6 +106,7 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
     }
     await sendResponse(res, req, response);
   } catch (error) {
+    if (res.destroyed) return;
     console.error('[website] request failed:', error instanceof Error ? error.message : error);
     if (!res.headersSent) sendText(res, 500, 'Internal Server Error');
     else res.destroy();
@@ -192,8 +194,8 @@ async function serveStatic(pathname, req, res, statusCode = 200) {
     'Content-Type': contentTypes[extname(filename).toLowerCase()] ?? 'application/octet-stream',
     'X-Content-Type-Options': 'nosniff',
   });
-  if (req.method === 'HEAD') return void res.end();
-  createReadStream(filename).on('error', () => res.destroy()).pipe(res);
+  if (req.method === 'HEAD') { res.end(); return true; }
+  await pipeline(createReadStream(filename), res);
   return true;
 }
 
@@ -210,7 +212,9 @@ async function sendResponse(res, req, response) {
     response.body?.cancel().catch(() => {});
     return res.end();
   }
-  Readable.fromWeb(response.body).on('error', () => res.destroy()).pipe(res);
+  // pipeline propagates a disconnected HTTP destination back to the renderer
+  // stream, instead of leaving its producer running after pipe() detaches.
+  await pipeline(Readable.fromWeb(response.body), res);
 }
 
 function sendJson(res, status, value) {

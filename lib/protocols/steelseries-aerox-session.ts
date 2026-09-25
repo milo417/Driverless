@@ -5,8 +5,8 @@ import type { HidApi, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import {
   AEROX3, AEROX3_BRIGHTNESS_GROUP, aeroxCommand, aeroxDpi, aeroxInput, aeroxPolling, aeroxReply,
-  decodeAeroxTable, encodeAeroxActiveStage, encodeAeroxBrightness, encodeAeroxDpi,
-  encodeAeroxPolling, encodeAeroxTable, sameAeroxConfig, verifyAeroxAck,
+  encodeAeroxActiveStage, encodeAeroxBrightness, encodeAeroxDpi,
+  encodeAeroxPolling, encodeAeroxTable, readAeroxTable, sameAeroxConfig, verifyAeroxAck,
   verifyAeroxFirmware, verifyAeroxSlot, type AeroxConfig, type AeroxEdit,
 } from './steelseries-aerox-codec';
 
@@ -151,14 +151,20 @@ class AeroxSession extends EventTarget implements MouseSession {
     return this.exchange(aeroxCommand(command, ...parameters));
   }
   private async readConfig(): Promise<AeroxConfig> {
-    const table = decodeAeroxTable(await this.query(0xad));
-    for (let slot = 0; slot < 5; slot++) verifyAeroxSlot(await this.query(0xac, slot), table, slot);
-    if (aeroxReply(await this.query(0xae), 0xae, 1)[0] !== table.active) throw new Error('Aerox active-stage read disagrees with the DPI table.');
+    const reading = readAeroxTable(await this.query(0xad));
+    const table = reading.table;
+    // The slot and active-stage cross-reads exist to confirm the table this build decoded.
+    // With the table withheld there is nothing to confirm them against, and the raw 0xAD
+    // bytes already key stability; they are skipped, never compared against a null.
+    if (table) {
+      for (let slot = 0; slot < 5; slot++) verifyAeroxSlot(await this.query(0xac, slot), table, slot);
+      if (aeroxReply(await this.query(0xae), 0xae, 1)[0] !== table.active) throw new Error('Aerox active-stage read disagrees with the DPI table.');
+    }
     const pollingCode = aeroxReply(await this.query(0xab), 0xab, 1)[0];
     const brightness = aeroxReply(await this.query(0xa3), 0xa3, 1)[0];
     const buttons = decodeAeroxButtons(await this.query(0xaa));
     const reactive = decodeAeroxReactive(await this.query(0xa6));
-    return { table, pollingCode, brightness, buttons, reactive };
+    return { table, tableRaw: reading.raw, tableIssues: reading.issues, pollingCode, brightness, buttons, reactive };
   }
   private async stableConfig(): Promise<AeroxConfig> {
     const first = await this.readConfig();
@@ -168,20 +174,31 @@ class AeroxSession extends EventTarget implements MouseSession {
   }
   private publish(config: AeroxConfig): DeviceRuntimeState {
     this.connected();
-    const stages = config.table.codes.slice(0, config.table.count).map(aeroxDpi);
-    const stageIds = stages.map((_, index) => index + 1);
-    const current = stages[config.table.active];
+    const table = config.table;
+    // A withheld table cannot be indexed and cannot be offered for editing. The rest of the
+    // config was read independently and stays; the whole session goes read-only because
+    // every write re-reads and compares the entire config, table included.
     const state: DeviceRuntimeState = {
       adapterId: 'steelseries-aerox3', model: AEROX3.model, connection: 'wired',
       protocolVersion: `Aerox 3 ${AEROX3.firmware}; 64-byte report 0`,
-      hardwareVerified: false, writeMode: 'experimental-device',
-      dpi: { current, min: 200, max: 8500, step: 100, editableStages: stageIds },
-      dpiTable: { min: 200, max: 8500, step: 100, minStages: 1, maxStages: 5, axes: 'linked' },
-      activeDpiStage: { current: config.table.active + 1, options: stageIds },
-      telemetry: { firmware: AEROX3.firmware, activeStage: config.table.active + 1, dpiX: current, dpiY: current, dpiStages: stages.map(x => ({ x, y: x })) },
+      hardwareVerified: false, writeMode: table ? 'experimental-device' : 'read-only',
+      telemetry: { firmware: AEROX3.firmware },
       featureIssues: [], settingGroups: [],
       buttonActions: aeroxButtonCapabilities(config.buttons),
     };
+    if (table) {
+      const stages = table.codes.slice(0, table.count).map(aeroxDpi);
+      const stageIds = stages.map((_, index) => index + 1);
+      const current = stages[table.active];
+      state.dpi = { current, min: 200, max: 8500, step: 100, editableStages: stageIds };
+      state.dpiTable = { min: 200, max: 8500, step: 100, minStages: 1, maxStages: 5, axes: 'linked' };
+      state.activeDpiStage = { current: table.active + 1, options: stageIds };
+      Object.assign(state.telemetry!, { activeStage: table.active + 1, dpiX: current, dpiY: current, dpiStages: stages.map(x => ({ x, y: x })) });
+    } else state.featureIssues!.push(...config.tableIssues.map(issue => ({
+      feature: 'dpi' as const, kind: 'limitation' as const,
+      label: { zh: '部分设置暂不可读', en: 'Some settings unreadable' },
+      message: `Aerox ${issue.field} at byte ${issue.offset}: ${issue.reason}`,
+    })));
     if (config.pollingCode >= 1 && config.pollingCode <= 4) {
       const hz = aeroxPolling[config.pollingCode - 1];
       state.pollingRate = { current: hz, options: [...aeroxPolling] };
@@ -219,6 +236,10 @@ class AeroxSession extends EventTarget implements MouseSession {
     try {
       if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Aerox writes.');
       if (!this.displayed) throw this.failure ?? new Error('Read Aerox settings before editing.');
+      // Every setter routes through here. write() re-reads and compares the whole config, so
+      // a table this build could not read makes any save unverifiable. Thrown inside this
+      // try, so it rejects before enqueue(), which would otherwise end the session.
+      if (this.displayed.tableIssues.length) throw new Error(`This Aerox device is read-only: ${this.displayed.tableIssues.map(issue => issue.reason).join('; ')}`);
       const snapshot = structuredClone(this.displayed);
       const edit = build(snapshot);
       return this.enqueue(() => this.write(snapshot, edit));
@@ -240,7 +261,8 @@ class AeroxSession extends EventTarget implements MouseSession {
     return this.publish(after);
   }
   setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
-    return this.edit(consent, config => encodeAeroxDpi(config, config.table.active + 1, value));
+    // edit() has already refused a withheld table; the fallback stage only satisfies the type and encodeAeroxDpi rejects it.
+    return this.edit(consent, config => encodeAeroxDpi(config, (config.table?.active ?? -1) + 1, value));
   }
   setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit(consent, config => encodeAeroxDpi(config, stage, value));

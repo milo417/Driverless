@@ -4,7 +4,7 @@ import type { CompatibilityData } from '@/components/compatibility-catalog';
 export const dynamic = 'force-dynamic';
 export default async function DevicesPage({searchParams}: {searchParams: Promise<{query?: string}>}) {
   const query = String((await searchParams).query || '').slice(0, 200);
-  const params = new URLSearchParams({limit: '40'});
+  const params = new URLSearchParams({limit: '40', sources: 'page', sourceLimit: '1'});
   const usb = query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
   if (usb) { params.set('vendorId', `0x${usb[1]}`); params.set('productId', `0x${usb[2]}`); }
   else if (query) params.set('query', query);

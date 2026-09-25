@@ -2,7 +2,7 @@ import type {HidApi,HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import {createHidCloser} from './hid-close';
 import {ASUS_GHELPER_SOURCE,ASUS_KERIS_INTERFACE_SOURCE,ASUS_LIBRATBAG_SOURCE,asusWiredCandidate,type AsusCandidate} from './asus-candidates';
-import {ASUS_DEBOUNCE_MS,ASUS_POLLING_RATES,asusActiveStagePacket,asusAngleSnappingPacket,asusDebouncePacket,asusDpiPacket,asusRatePacket,asusReadPacket,asusReply,asusSavePacket,decodeAsusProfile,decodeAsusSettings,validAsusDpi,type AsusProfile,type AsusSettings} from './asus-codec';
+import {ASUS_DEBOUNCE_MS,ASUS_POLLING_RATES,asusActiveStagePacket,asusAngleSnappingPacket,asusDebouncePacket,asusDpiPacket,asusRatePacket,asusReadPacket,asusReply,asusSavePacket,readAsusProfile,readAsusSettings,validAsusDpi,type AsusProfileReading,type AsusSettingsReading} from './asus-codec';
 
 interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 export interface AsusSessionOptions extends MouseSessionOptions {settleAfterSaveMs?:number}
@@ -10,13 +10,17 @@ export function matchAsusAdapter(device:HidDevice):RuntimeAdapterMatch|null {
   const row=asusWiredCandidate(device);
   return row?{adapterId:'asus-wired-config',vendorId:row.vendorId,productId:row.productId,model:row.model,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[ASUS_LIBRATBAG_SOURCE,ASUS_GHELPER_SOURCE,...(row.productId===0x195c?[ASUS_KERIS_INTERFACE_SOURCE]:[])]}:null;
 }
-interface Snapshot {profile:AsusProfile;settings:AsusSettings}
+interface Snapshot {profile:AsusProfileReading;settings:AsusSettingsReading}
+/** Any unreadable value makes the whole session read-only: the write path re-reads and
+ *  compares the entire snapshot, so it cannot verify a save against a withheld field. */
+const issuesOf=(value:Snapshot)=>[...value.profile.issues,...value.settings.issues];
+const unreadable=(value:Snapshot)=>issuesOf(value).length>0;
 interface Pending {request:Uint8Array;resolve(bytes:Uint8Array<ArrayBuffer>):void;reject(error:Error):void;timer:ReturnType<typeof setTimeout>}
 class AsusReadTimeout extends Error {}
 class AsusStaleState extends Error {}
 const OWNERS=new WeakMap<object,symbol>();
-const profileKey=(value:AsusProfile)=>JSON.stringify(value);
-const profileIdentityKey=(value:AsusProfile)=>JSON.stringify([value.profile,value.primary,value.secondary]);
+const profileKey=(value:AsusProfileReading)=>JSON.stringify(value);
+const profileIdentityKey=(value:AsusProfileReading)=>JSON.stringify([value.profile,value.primary,value.secondary]);
 const snapshotKey=(value:Snapshot)=>`${profileKey(value.profile)}:${Array.from(value.settings.raw).join(',')}`;
 const errorOf=(value:unknown)=>value instanceof Error?value:new Error(String(value));
 
@@ -91,9 +95,9 @@ class AsusSession extends EventTarget implements MouseSession {
     for(let attempt=0;attempt<3;attempt++){try{return await this.exchange(asusReadPacket(kind));}catch(error){if(!(error instanceof AsusReadTimeout))throw error;}}
     throw new AsusReadTimeout('ASUS did not return readable configuration after three GET requests.');
   }
-  private async profile():Promise<AsusProfile>{return decodeAsusProfile(await this.query('profile'),this.candidate);}
+  private async profile():Promise<AsusProfileReading>{return readAsusProfile(await this.query('profile'),this.candidate);}
   private async once():Promise<Snapshot>{
-    const before=await this.profile(),settings=decodeAsusSettings(await this.query('settings'),this.candidate),after=await this.profile();
+    const before=await this.profile(),settings=readAsusSettings(await this.query('settings'),this.candidate),after=await this.profile();
     if(profileKey(before)!==profileKey(after))throw new AsusStaleState('ASUS profile or DPI stage changed while reading. Refresh the configuration.');
     return {profile:after,settings};
   }
@@ -104,15 +108,29 @@ class AsusSession extends EventTarget implements MouseSession {
   private publish(snapshot:Snapshot):DeviceRuntimeState {
     this.connected();this.displayed=structuredClone(snapshot);this.refreshRequired=false;
     const stages=snapshot.settings.stages,active=snapshot.profile.activeStage,limits={min:100,max:this.candidate.dpiMax,step:100,axes:'xy' as const};
-    const state:DeviceRuntimeState={adapterId:'asus-wired-config',model:this.candidate.model,protocolVersion:'ASUS wired 12/51 configuration',connection:'wired',settingsTarget:`asus:${this.candidate.productId}:${snapshot.profile.profile}`,hardwareVerified:false,writeMode:'experimental-device',
-      pollingRate:{current:snapshot.settings.rate,options:[...ASUS_POLLING_RATES]},
-      telemetry:{activeProfile:snapshot.profile.profile+1,dpiStages:stages.map(value=>({x:value,y:value})),pollingRateHz:snapshot.settings.rate,firmware:snapshot.profile.primary.join('.')}};
-    if(active!==null){
-      state.dpi={...limits,current:stages[active-1],editableStages:stages.map((_,index)=>index+1)};state.telemetry!.dpiX=stages[active-1];state.telemetry!.dpiY=stages[active-1];state.telemetry!.activeStage=active;
-      if(this.candidate.canSelectStage)state.activeDpiStage={current:active,options:stages.map((_,index)=>index+1)};
-    }else state.dpiStageControls={...limits,stages:stages.map((value,index)=>({stage:index+1,value}))};
+    const rate=snapshot.settings.rate,degraded=unreadable(snapshot);
+    // A bank byte this build cannot read is not published as a bank: drafts are scoped by
+    // settingsTarget and the UI renders activeProfile, and both would name a bank that does not exist.
+    const bank=snapshot.profile.issues.some(issue=>issue.field==='profile')?undefined:snapshot.profile.profile;
+    const state:DeviceRuntimeState={adapterId:'asus-wired-config',model:this.candidate.model,protocolVersion:'ASUS wired 12/51 configuration',connection:'wired',settingsTarget:`asus:${this.candidate.productId}:${bank??'unknown'}`,hardwareVerified:false,writeMode:degraded?'read-only':'experimental-device',
+      ...(rate===undefined?{}:{pollingRate:{current:rate,options:[...ASUS_POLLING_RATES]}}),
+      telemetry:{...(bank===undefined?{}:{activeProfile:bank+1}),...(stages===null?{}:{dpiStages:stages.map(value=>({x:value,y:value}))}),...(rate===undefined?{}:{pollingRateHz:rate}),firmware:snapshot.profile.primary.join('.')}};
+    // A withheld table cannot be indexed and cannot be offered for editing; a withheld
+    // active stage is never used as an index. Both paths below need the table.
+    if(stages!==null){
+      if(active!==null){
+        state.dpi={...limits,current:stages[active-1],editableStages:stages.map((_,index)=>index+1)};state.telemetry!.dpiX=stages[active-1];state.telemetry!.dpiY=stages[active-1];state.telemetry!.activeStage=active;
+        if(this.candidate.canSelectStage)state.activeDpiStage={current:active,options:stages.map((_,index)=>index+1)};
+      }else state.dpiStageControls={...limits,stages:stages.map((value,index)=>({stage:index+1,value}))};
+    }
     if(snapshot.settings.angleSnapping!==undefined)state.angleSnapping={current:snapshot.settings.angleSnapping};
     if(snapshot.settings.debounceMs!==undefined)state.debounce={current:snapshot.settings.debounceMs,min:12,max:32,step:4,values:[...ASUS_DEBOUNCE_MS]};
+    const issues=issuesOf(snapshot);
+    if(issues.length)(state.featureIssues??=[]).push(...issues.map(issue=>({
+      feature:issue.field==='polling-rate'?'polling-rate' as const:issue.field==='profile'?'profile' as const:'dpi' as const,
+      kind:'limitation' as const,
+      label:{zh:'部分设置暂不可读',en:'Some settings unreadable'},
+      message:`ASUS ${issue.field} at byte ${issue.offset}: ${issue.reason}`})));
     this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
@@ -125,9 +143,15 @@ class AsusSession extends EventTarget implements MouseSession {
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private mutate(change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm ASUS settings writes first.'));
+    // Every set* method routes through here. The readback below compares whole snapshots,
+    // so a field this build could not read makes any save unverifiable. Rejected before the
+    // queue is entered, because enqueue() treats a non-AsusStaleState throw as terminal and
+    // a refused write must leave the session connected.
+    if(this.displayed&&unreadable(this.displayed))return Promise.reject(new Error(`This ASUS device is read-only: ${issuesOf(this.displayed).map(issue=>issue.reason).join('; ')}`));
     const displayed=this.displayed?snapshotKey(this.displayed):undefined;
     return this.enqueue(async()=>{
       this.connected();if(!displayed||!this.displayed||this.refreshRequired||snapshotKey(this.displayed)!==displayed)throw new AsusStaleState('Refresh ASUS configuration before applying this edit.');
+      // snapshotKey covers the readings' issues too, so a key-equal `before` is readable whenever `displayed` was.
       const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw new AsusStaleState('ASUS settings changed since they were displayed. Refresh before editing.');
       const expected=structuredClone(before),packet=change(expected);if(snapshotKey(expected)===snapshotKey(before))return this.publish(before);
       // Native implementations require one field SET followed by one SAVE.
@@ -145,7 +169,8 @@ class AsusSession extends EventTarget implements MouseSession {
     if(!validAsusDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>this.candidate.dpiCount))return Promise.reject(new Error('Unsupported ASUS DPI value or stage.'));
     return this.mutate(expected=>{
       const target=stage??expected.profile.activeStage;if(target===null)throw new AsusStaleState('ASUS did not identify the active DPI stage. Edit a stored stage instead.');
-      const packet=asusDpiPacket(target,value,this.candidate),view=new DataView(expected.settings.raw.buffer);view.setUint16(4+(target-1)*2,value/100-1,true);expected.settings.stages[target-1]=value;return packet;
+      // mutate() has already refused an unreadable snapshot, so the table is present here.
+      const packet=asusDpiPacket(target,value,this.candidate),view=new DataView(expected.settings.raw.buffer);view.setUint16(4+(target-1)*2,value/100-1,true);expected.settings.stages![target-1]=value;return packet;
     },consent);
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,undefined,consent);}

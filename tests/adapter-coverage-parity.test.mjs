@@ -41,7 +41,9 @@ test('candidate discovery remains descriptor-only with no support promotion',()=
 test('AULA metadata never advertises unimplemented DPI, firmware or battery controls',()=>{
   assert.equal(rows('aula-native-eeprom').length,4);
   for(const row of rows('aula-native-eeprom')){
-    assert.deepEqual([...row.features],['read-polling','write-polling']);
+    assert.deepEqual([...row.features],[]);
+    assert.deepEqual([...row.conditionalFeatures],['polling','lod','debounce','motion-sync','angle-snapping','ripple','sleep']);
+    for(const feature of ['dpi','firmware','battery'])assert.equal([...row.features,...row.conditionalFeatures,...(row.readOnlyFeatures??[])].includes(feature),false);
     assert.match(adapterFunctions(row,true),/DPI.*not implemented/);
     assert.match(adapterFunctions(row,true),/CID\/MID/);
     assert.match(adapterFunctions(row,true),/profile/);

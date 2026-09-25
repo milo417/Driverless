@@ -57,113 +57,175 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
   const [detailLoaded,setDetailLoaded] = useState(false);
   const detailRequest = useRef(0);
   const authRevision=useRef(0);
+  const catalogRequest = useRef(0);
+  const alive = useRef(true);
+  const actionLocks = useRef(new Set<string>());
   const [saveBusy,setSaveBusy] = useState(false);
   const [detailError,setDetailError] = useState('');
   const [notice,setNotice] = useState('');
   const [edit,setEdit] = useState({status:'new',displayName:'',protocol:'',testedFirmware:'',testedConnection:'unknown',evidence:''});
+  const editRef = useRef(edit);
+  const [detailNotice,setDetailNotice] = useState('');
+  function replaceEdit(value:typeof edit) { editRef.current = value; setEdit(value); }
+  function updateEdit(change:Partial<typeof edit>) { replaceEdit({...editRef.current,...change}); }
 
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      authRevision.current += 1;
+      catalogRequest.current += 1;
+      detailRequest.current += 1;
+    };
+  }, []);
+  const isCurrentAuth = useCallback((session:number) => alive.current && session === authRevision.current, []);
   const readCatalog = useCallback(() => api<CatalogData>(admin?'/admin/devices':'/devices', {headers:token?{Authorization:`Bearer ${token}`}:{}}), [admin,token]);
 
   const refresh = useCallback(async () => {
+    if (!alive.current) return;
     if (admin && !token) { setLoading(false); return; }
+    const session = authRevision.current, request = ++catalogRequest.current;
+    const current = () => isCurrentAuth(session) && request === catalogRequest.current;
     setLoading(true);
     setError('');
     try {
-      setData(await readCatalog());
-    } catch (e) { setError((e as Error).message); }
-    finally { setLoading(false); }
-  }, [admin,token,readCatalog]);
+      const result = await readCatalog();
+      if (current()) setData(result);
+    } catch (e) { if (current()) setError((e as Error).message); }
+    finally { if (current()) setLoading(false); }
+  }, [admin,token,readCatalog,isCurrentAuth]);
   useEffect(() => {
     if (admin && !token) return;
-    let active = true;
+    const session = authRevision.current, request = ++catalogRequest.current;
+    const current = () => isCurrentAuth(session) && request === catalogRequest.current;
     readCatalog().then(result => {
-      if (active) { setData(result); setError(''); }
+      if (current()) { setData(result); setError(''); }
     }).catch((cause:Error) => {
-      if (active) setError(cause.message);
+      if (current()) setError(cause.message);
     }).finally(() => {
-      if (active) setLoading(false);
+      if (current()) setLoading(false);
     });
-    return () => { active = false; };
-  }, [admin,token,readCatalog,revision]);
+    return () => { catalogRequest.current += 1; };
+  }, [admin,token,readCatalog,revision,isCurrentAuth]);
 
   async function login(event:FormEvent) {
     event.preventDefault();
+    if (!alive.current || actionLocks.current.has('login')) return;
+    actionLocks.current.add('login');
+    const session = ++authRevision.current;
     setAuthBusy(true);
     setError('');
     try {
       const result = await api<CatalogData>('/admin/devices', {headers:{Authorization:`Bearer ${draftToken}`}});
+      if (!isCurrentAuth(session)) return;
       setData(result);
-      authRevision.current+=1;
       setToken(draftToken);
       setDraftToken('');
-    } catch (e) { setError((e as Error).message); }
-    finally { setAuthBusy(false); }
+    } catch (e) { if (isCurrentAuth(session)) setError((e as Error).message); }
+    finally { if (isCurrentAuth(session)) { actionLocks.current.delete('login'); setAuthBusy(false); } }
+  }
+
+  function logout() {
+    // Invalidate before clearing the visible state. Late private responses must
+    // neither repopulate a new login nor start a download after logout.
+    authRevision.current += 1; catalogRequest.current += 1; detailRequest.current += 1;
+    actionLocks.current.clear();
+    setToken(''); setDraftToken(''); setData(null); setSelected(null);
+    setReports([]); setHistory([]); setFeatureEvidence([]); setNotice(''); setError('');
+    setDetailError(''); setDetailLoaded(false); setDetailBusy(false); setLoading(false);
+    setAuthBusy(false); setSaveBusy(false); setExportBusy(false); setQueueBusy(false);
+    replaceEdit({status:'new',displayName:'',protocol:'',testedFirmware:'',testedConnection:'unknown',evidence:''});
+    setDetailNotice('');
   }
 
   function closeDetail() {
     detailRequest.current += 1;
     setSelected(null);
     setDetailBusy(false);
+    setDetailNotice('');
   }
 
   async function open(device:DeviceRecord) {
+    if (!alive.current || actionLocks.current.has('save')) return;
     const request = ++detailRequest.current;
+    const session = authRevision.current;
     setSelected(device);
     setDetailError('');
+    setDetailNotice('');
     setReports([]);
     setHistory([]);
     setFeatureEvidence([]);
     setDetailLoaded(!admin);
-    setEdit({status:device.status,displayName:device.display_name,protocol:device.protocol,testedFirmware:device.tested_firmware,testedConnection:device.tested_connection,evidence:device.evidence||''});
+    replaceEdit({status:device.status,displayName:device.display_name,protocol:device.protocol,testedFirmware:device.tested_firmware,testedConnection:device.tested_connection,evidence:device.evidence||''});
     if (!admin) return;
     setDetailBusy(true);
     try {
       const detail = await api<{device:DeviceRecord;reports:Report[];history:Audit[];featureEvidence?:FeatureEvidence[]}>(`/admin/devices/${device.fingerprint}`, {headers:{Authorization:`Bearer ${token}`}});
-      if (request !== detailRequest.current) return;
+      if (!isCurrentAuth(session) || request !== detailRequest.current) return;
       setSelected(detail.device);
       setReports(detail.reports);
       setHistory(detail.history);
       setFeatureEvidence(detail.featureEvidence||[]);
-      setEdit({status:detail.device.status,displayName:detail.device.display_name,protocol:detail.device.protocol,testedFirmware:detail.device.tested_firmware,testedConnection:detail.device.tested_connection,evidence:detail.device.evidence||''});
+      replaceEdit({status:detail.device.status,displayName:detail.device.display_name,protocol:detail.device.protocol,testedFirmware:detail.device.tested_firmware,testedConnection:detail.device.tested_connection,evidence:detail.device.evidence||''});
       setDetailLoaded(true);
-    } catch (e) { if (request === detailRequest.current) setDetailError((e as Error).message); }
-    finally { if (request === detailRequest.current) setDetailBusy(false); }
+    } catch (e) { if (isCurrentAuth(session) && request === detailRequest.current) setDetailError((e as Error).message); }
+    finally { if (isCurrentAuth(session) && request === detailRequest.current) setDetailBusy(false); }
   }
 
   async function save() {
-    if (!selected || !detailLoaded) return;
+    if (!alive.current || !token || !selected || !detailLoaded || actionLocks.current.has('save')) return;
+    actionLocks.current.add('save');
+    const session = authRevision.current, request = detailRequest.current;
+    const submitted = editRef.current;
     setSaveBusy(true);
     setDetailError('');
+    setDetailNotice('');
+    setNotice('');
     try {
-      await api(`/admin/devices/${selected.fingerprint}`, {method:'PATCH',headers:{Authorization:`Bearer ${token}`},body:JSON.stringify({...edit,version:selected.version})});
-      setSelected(null);
-      setNotice('审核已保存。');
+      const result = await api<{ok:boolean;version:number}>(`/admin/devices/${selected.fingerprint}`, {method:'PATCH',headers:{Authorization:`Bearer ${token}`},body:JSON.stringify({...submitted,version:selected.version})});
+      if (!isCurrentAuth(session) || request !== detailRequest.current) return;
+      if (result?.ok !== true || !Number.isSafeInteger(result.version) || result.version !== selected.version + 1) {
+        throw new Error(en ? 'Save acknowledgement is unconfirmed. Your input is retained; check the record before retrying.' : '保存回复尚未确认，输入已保留。请核对记录后再重试。');
+      }
+      // Only the submitted draft can be consumed by this acknowledgement.
+      if (editRef.current === submitted) {
+        closeDetail();
+        setNotice('审核已保存。');
+      } else {
+        setSelected(current => current?.fingerprint === selected.fingerprint ? {...current,version:result.version} : current);
+        setDetailNotice(en ? 'The submitted review was saved. Your later edits remain unsaved.' : '本次提交已保存，之后输入的修改仍未保存。');
+      }
       await refresh();
-    } catch (e) { setDetailError((e as Error).message); }
-    finally { setSaveBusy(false); }
+    } catch (e) { if (isCurrentAuth(session) && request === detailRequest.current) setDetailError((e as Error).message); }
+    finally { if (isCurrentAuth(session)) { actionLocks.current.delete('save'); setSaveBusy(false); } }
   }
 
   async function exportRecords() {
+    if (!alive.current || !token || actionLocks.current.has('export')) return;
+    actionLocks.current.add('export');
+    const session = authRevision.current;
     setExportBusy(true);
     try {
       const body = await api('/admin/export', {headers:{Authorization:`Bearer ${token}`}});
+      if (!isCurrentAuth(session)) return;
       downloadJson(body, 'driverless-devices.json');
       setNotice('已导出设备记录，最多 1,000 条，不含原始上报。');
-    } catch (e) { setError((e as Error).message); }
-    finally { setExportBusy(false); }
+    } catch (e) { if (isCurrentAuth(session)) setError((e as Error).message); }
+    finally { if (isCurrentAuth(session)) { actionLocks.current.delete('export'); setExportBusy(false); } }
   }
 
   async function exportResearchQueue() {
-    if(queueBusy||!token) return;
+    if(!alive.current || !token || actionLocks.current.has('queue')) return;
+    actionLocks.current.add('queue');
     const session=authRevision.current;
     setQueueBusy(true);setError('');
     try {
       const body=await api<ResearchExport>('/admin/research-queue?limit=100&includePrivate=false',{headers:{Authorization:`Bearer ${token}`}});
-      if(session!==authRevision.current) return;
+      if(!isCurrentAuth(session)) return;
       downloadJson(body,'driverless-research-queue.json');
       setNotice(en?`Exported ${body.devices.length} of ${body.pagination.total} research records without private report text.${body.pagination.hasMore?' More records are available through the paginated API.':''}`:`已导出 ${body.devices.length} / ${body.pagination.total} 条研究记录，不含用户上报的私有文本。${body.pagination.hasMore?'其余记录可通过分页接口继续导出。':''}`);
-    } catch(error) {if(session===authRevision.current)setError((error as Error).message);}
-    finally {setQueueBusy(false);}
+    } catch(error) {if(isCurrentAuth(session))setError((error as Error).message);}
+    finally {if(isCurrentAuth(session)){actionLocks.current.delete('queue');setQueueBusy(false);}}
   }
 
   const hasFilter = !!search.trim() || filter !== 'all';
@@ -206,7 +268,7 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
             {admin && <>
               <Button variant="outline" size="sm" onClick={exportRecords} disabled={exportBusy} aria-label={t("导出设备记录")}>{exportBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<Download aria-hidden="true"/>}{t("导出")}</Button>
               <Button variant="outline" size="sm" onClick={exportResearchQueue} disabled={queueBusy} aria-label={en?'Export redacted research queue':'导出脱敏研究队列'}>{queueBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<Download aria-hidden="true"/>}{en?'Research queue':'研究队列'}</Button>
-              <Button variant="ghost" size="sm" aria-label={t("退出支持后台")} onClick={()=>{authRevision.current+=1;detailRequest.current+=1;setToken('');setData(null);setSelected(null);setReports([]);setHistory([]);setFeatureEvidence([]);setNotice('');setError('');}}><LogOut aria-hidden="true"/>{t("退出")}</Button>
+              <Button variant="ghost" size="sm" aria-label={t("退出支持后台")} onClick={logout}><LogOut aria-hidden="true"/>{t("退出")}</Button>
             </>}
           </div>
         </div>
@@ -245,13 +307,13 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
           {detailBusy ? <p className="loading-copy" role="status"><LoaderCircle className="animate-spin" aria-hidden="true"/>{t("正在加载上报详情…")}</p> : detailLoaded && <>
             {admin ? <>
               <div className="form-grid">
-                <div className="field"><Label htmlFor="display-name">{t("公开名称")}</Label><Input id="display-name" value={edit.displayName} maxLength={120} onChange={event=>setEdit({...edit,displayName:event.target.value})}/></div>
-                <div className="field"><Label htmlFor="review-status">{t("审核阶段")}</Label><Select value={edit.status} onValueChange={value=>setEdit({...edit,status:value})}><SelectTrigger id="review-status" aria-label={t("审核阶段")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
-                <div className="field"><Label htmlFor="protocol">{t("协议 / 适配器")}</Label><Input id="protocol" maxLength={120} value={edit.protocol} onChange={event=>setEdit({...edit,protocol:event.target.value})} placeholder={t("尚未明确可留空")}/></div>
-                <div className="field"><Label htmlFor="tested-firmware">{t("实测固件版本")}</Label><Input id="tested-firmware" maxLength={100} value={edit.testedFirmware} onChange={event=>setEdit({...edit,testedFirmware:event.target.value})}/></div>
-                <div className="field"><Label htmlFor="tested-connection">{t("实测连接方式")}</Label><Select value={edit.testedConnection} onValueChange={value=>setEdit({...edit,testedConnection:value})}><SelectTrigger id="tested-connection" aria-label={t("实测连接方式")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
+                <div className="field"><Label htmlFor="display-name">{t("公开名称")}</Label><Input id="display-name" value={edit.displayName} maxLength={120} onChange={event=>updateEdit({displayName:event.target.value})}/></div>
+                <div className="field"><Label htmlFor="review-status">{t("审核阶段")}</Label><Select value={edit.status} onValueChange={value=>updateEdit({status:value})}><SelectTrigger id="review-status" aria-label={t("审核阶段")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(STATUSES).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
+                <div className="field"><Label htmlFor="protocol">{t("协议 / 适配器")}</Label><Input id="protocol" maxLength={120} value={edit.protocol} onChange={event=>updateEdit({protocol:event.target.value})} placeholder={t("尚未明确可留空")}/></div>
+                <div className="field"><Label htmlFor="tested-firmware">{t("实测固件版本")}</Label><Input id="tested-firmware" maxLength={100} value={edit.testedFirmware} onChange={event=>updateEdit({testedFirmware:event.target.value})}/></div>
+                <div className="field"><Label htmlFor="tested-connection">{t("实测连接方式")}</Label><Select value={edit.testedConnection} onValueChange={value=>updateEdit({testedConnection:value})}><SelectTrigger id="tested-connection" aria-label={t("实测连接方式")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(CONNECTIONS).map(([key,label])=><SelectItem key={key} value={key}>{t(label)}</SelectItem>)}</SelectContent></Select></div>
               </div>
-              <div className="field"><Label htmlFor="evidence">{t("测试证据与分析记录")}</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>setEdit({...edit,evidence:event.target.value})} placeholder={t("记录复现步骤、测试结果与已知限制。")} aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">{t("标记已审核记录需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。")}</p></div>
+              <div className="field"><Label htmlFor="evidence">{t("测试证据与分析记录")}</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>updateEdit({evidence:event.target.value})} placeholder={t("记录复现步骤、测试结果与已知限制。")} aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">{t("标记已审核记录需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。")}</p></div>
               <details className="payload-details"><summary>{t("最近上报")}{reports.length}</summary><div className="report-list">{reports.length?reports.map(report=><article key={report.id}><strong>{report.model||report.product_name||t("未填写型号")}</strong><span>{t(CONNECTIONS[report.connection])} {t("固件")}{report.firmware||t("未知")} / {date(report.created_at)}</span>{report.notes&&<p>{report.notes}</p>}<code>{report.id}</code></article>):<p>{t("暂无上报记录")}</p>}</div></details>
               <details className="payload-details"><summary>{t("HID 描述结构")}</summary><pre>{t(descriptorText(selected?.descriptor_json))}</pre></details>
               <details className="payload-details"><summary>{en?'Per-feature evidence':'逐项功能证据'} / {featureEvidence.length}</summary><p className="field-hint">{en?'Source analysis, mock fixtures and physical observations are tracked separately. An evidence record does not enable hardware access or automatically change review status.':'源码分析、模拟测试和实机观察分别记录。添加证据不会开启硬件权限，也不会自动变更审核阶段。'}</p><div className="report-list">{featureEvidence.length?featureEvidence.map(item=><article key={item.id}><strong>{item.feature} / {en?item.outcome:{pass:'通过',fail:'失败',inconclusive:'无法判断'}[item.outcome]}</strong><span>{item.protocol} / {item.adapter_version} / {t(CONNECTIONS[item.connection])}</span><span>{en?item.kind:{'source-only':'仅源码分析','offline-fixture':'离线模拟测试','hardware-observation':'实机观察','hardware-capture':'实机抓包记录'}[item.kind]} / {date(item.tested_at)}</span><span>{en?'Firmware':'固件'}: {item.firmware}</span>{item.notes&&<p>{item.notes}</p>}</article>):<p>{en?'No per-feature evidence has been recorded.':'尚未录入逐项功能证据。'}</p>}</div></details>
@@ -262,6 +324,7 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
             </>}
             <div className="privacy-notice"><LockKeyhole size={16} aria-hidden="true"/><span>{en?'Review records do not enable hardware controls. A local adapter must independently match the device and verify each operation.':'审核记录不会开启硬件控制。本地适配器需要独立匹配设备并核验每项操作。'}</span></div>
           </>}
+          {detailNotice && <p className="success-notice" role="status">{detailNotice}</p>}
           {detailError && <p className="form-error" role="alert">{t(detailError)}</p>}
           <DialogFooter><Button variant="outline" onClick={closeDetail} disabled={saveBusy}>{t("关闭")}</Button>{admin && !detailLoaded && !detailBusy && selected && <Button variant="outline" onClick={()=>open(selected)}>{t("重试")}</Button>}{admin && <Button onClick={save} disabled={saveBusy||detailBusy||!detailLoaded}>{saveBusy?<LoaderCircle className="animate-spin" aria-hidden="true"/>:<CheckCircle2 aria-hidden="true"/>}{t("保存审核")}</Button>}</DialogFooter>
         </DialogContent>

@@ -15,6 +15,7 @@ const { encodeNinjutsoV2Read: encode, inspectNinjutsoV2ControlReply: control, in
   await vite.ssrLoadModule('/lib/protocols/ninjutso-codec.ts');
 
 const {matchNinjutsoAdapter,createNinjutsoSession}=await vite.ssrLoadModule('/lib/protocols/ninjutso-session.ts');
+const {readNinjutsoV2Configuration:readConfig}=await vite.ssrLoadModule('/lib/protocols/ninjutso-codec.ts');
 const {decodeNinjutsoV2Angle,encodeNinjutsoV2AngleWrite,encodeNinjutsoV2DpiWrite,encodeNinjutsoV2PollingWrite,encodeNinjutsoV2ActiveStageWrite,encodeNinjutsoV2MotionSyncWrite,encodeNinjutsoV2ButtonDelayWrite,normalizeNinjutsoV2Reply}=await vite.ssrLoadModule('/lib/protocols/ninjutso-codec.ts');
 const {NINJUTSO_BUTTON_ACTIONS,NINJUTSO_KEYBOARD_USAGES,encodeNinjutsoButtonWrites,encodeNinjutsoKeyboard,ninjutsoButtonCurrent}=await vite.ssrLoadModule('/lib/protocols/ninjutso-buttons.ts');
 const {encodeNinjutsoMacroEvents,decodeNinjutsoMacroEvents,encodeNinjutsoMacroRead,encodeNinjutsoMacroWrites,decodeNinjutsoMacroBinding,encodeNinjutsoMacroBinding}=await vite.ssrLoadModule('/lib/protocols/ninjutso-macros.ts');
@@ -990,5 +991,26 @@ test('a Ninjutso value this build cannot read costs the field, not the device',a
       assert.equal(writes(d).length,before,`${fault}: a read-only device receives no write`);
       assert.equal(severed,0,`${fault}: refusing a write must not disconnect`);
     }finally{await s.disconnect();}
+  }
+});
+
+// inspectNinjutsoV2Configuration used to rethrow `issues[0].strictMessage`, which
+// scripts/decode-throw-scan.mjs can only record as that expression's source text: every
+// value message behind it was frozen as one opaque baseline entry, so a new one would have
+// moved nothing. All four fields now carry a literal; battery and charging repeat what the
+// strict helpers batteryPercent/charging throw. This pins all four to what the read recorded,
+// so the copies cannot drift apart.
+test('the strict Ninjutso configuration entry throws exactly what the tolerant read recorded',()=>{
+  const faults=[['dpi-stages',raw=>{raw[20]=0;}],['polling-rate',raw=>{raw[33]=4;}],
+    ['battery',raw=>{raw[16]=101;}],['charging',raw=>{raw[17]=9;}]];
+  for(const [field,mutate] of faults){
+    const raw=configFrame();mutate(raw);checksum(raw);
+    const reading=readConfig(view(raw),'short-73');
+    assert.equal(reading.issues.length,1,field);
+    assert.equal(reading.issues[0].field,field);
+    assert.throws(()=>config(view(raw),'short-73'),error=>{
+      assert.equal(error.message,reading.issues[0].strictMessage,field);
+      return true;
+    });
   }
 });

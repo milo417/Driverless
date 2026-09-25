@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { ADAPTER_INPUTS, buildCoverage, coverageMarkdown, DEFAULT_REVIEW_PATH, INPUT_PATHS, LOCAL_ADAPTERS, validateReviews } from '../scripts/driver-coverage.mjs';
+import { ADAPTER_INPUTS, assertCoverageOutput, buildCoverage, coverageMarkdown, DEFAULT_REVIEW_PATH, INPUT_PATHS, LOCAL_ADAPTERS, validateReviews } from '../scripts/driver-coverage.mjs';
 import { sha256, stableJson } from '../scripts/research-core.mjs';
 
 const commit = 'a'.repeat(40);
@@ -194,7 +194,7 @@ test('current derived ledger accounts for 345 protocol records and preserves rev
   assert.equal(report.counts.hardwareVerifiedSourceRows,0);
   assert.equal(report.counts.unresolvedMouseSourceRows+report.counts.nonMouseSourceRows,1239);
   assert.ok(report.rows.filter(row=>row.source.kind==='protocol-catalog').every(row=>row.source.commit===catalog.commit));
-  assert.equal(await readFile(new URL('../research/generated/driver-coverage.json',import.meta.url),'utf8'),stableJson(report));
+  assertCoverageOutput(await readFile(new URL('../research/generated/driver-coverage.json',import.meta.url),'utf8'),stableJson(report));
 });
 
 test('local candidate manifest contains reviewed descriptor scope and never claims hardware verification', () => {
