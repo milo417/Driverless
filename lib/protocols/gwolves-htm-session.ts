@@ -1,14 +1,14 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import type {HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
-import {createHidCloser} from './hid-close';
-import {groupSelectedFeatureInterfaces,hidDeviceIncludes} from './hid-feature-group';
+import {DeviceError} from './core/device-error';
+import {HidSession} from './core/session';
+import {requireTransport,type HidTransport} from './core/transport';
+import {groupSelectedFeatureInterfaces} from './hid-feature-group';
 import {HTM_COMMAND_REPORT,HTM_DATA_REPORT,readHtmActiveProfile,decodeHtmProfile,encodeHtmActiveProfileRead,encodeHtmProfileRead,sameHtmProfile,type HtmProfile} from './gwolves-htm-codec';
 
 import {HTM_ENDPOINTS} from './gwolves-htm-candidates';
 export {HTM_ENDPOINTS} from './gwolves-htm-candidates';
 const SOURCE='https://cdn.shopifycdn.net/s/files/1/0540/7981/5877/files/G-Wolves_HTM_Setup_V1.0.5_20240528.exe?v=1719320390';
-type Device=HidDevice&{opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>};
-const owners=new WeakMap<object,symbol>();
 const endpoint=(device:HidDevice)=>device&&HTM_ENDPOINTS.find(row=>row.vendorId===device.vendorId&&row.productId===device.productId);
 function bytes(report:HidReport):number {
   if(!Array.isArray(report.items)||!report.items.length||report.items.length>64)return -1;
@@ -47,68 +47,38 @@ export function groupHtmChooserSelection(devices:readonly HidDevice[]):HidDevice
   return matchHtmAdapter(group)?group:null;
 }
 
-class Session extends EventTarget implements MouseSession {
-  private token=Symbol('htm-readback');private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;
-  private failure?:Error;private aborter=new AbortController();private tail:Promise<unknown>=Promise.resolve();
-  private timeout:number;private hid?:HidApi;
-  constructor(private device:Device,private match:RuntimeAdapterMatch,private options:MouseSessionOptions){
-    super();this.timeout=options.timeoutMs??1800;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid HTM timeout.');
-    this.hid=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    this.hid?.addEventListener('disconnect',this.onUnplug);
+class Session extends HidSession implements MouseSession {
+  constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
+    const timeoutMs=options.timeoutMs??1800;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid HTM timeout.');
+    super(device,options,{label:'HTM',timeoutMs,text:{
+      timeout:'HTM read timed out. Reconnect before retrying.',
+      busy:'HTM configuration interfaces are already open or opening.',
+      consentRead:'Explicit confirmation is required for experimental HTM reads.',
+      identityChanged:'HTM identity or descriptor changed.',
+      disconnected:'HTM configuration interface disconnected.',
+      notConnected:'Connect HTM before reading settings.',
+    }});
   }
-  private onUnplug=(event:Event)=>{if(hidDeviceIncludes(this.device,(event as Event&{device:HidDevice}).device))this.end(new Error('HTM configuration interface disconnected.'));};
-  private check():void {
-    if(this.failure)throw this.failure;
-    if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for experimental HTM reads.');
+  protected identityHolds():boolean{
     const match=matchHtmAdapter(this.device);
-    if(!match||match.vendorId!==this.match.vendorId||match.productId!==this.match.productId)throw new Error('HTM identity or descriptor changed.');
-    if(this.owned&&owners.get(this.device)!==this.token)throw new Error('HTM session ownership changed.');
-  }
-  private close():Promise<void> {
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&owners.get(this.device)===this.token,opening:()=>this.opening,
-      release:()=>{if(owners.get(this.device)===this.token)owners.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'HTM'});
-    return this.closer();
-  }
-  private end(error:Error):void {
-    if(this.failure)return;this.failure=error;this.aborter.abort();this.hid?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private async io<T>(operation:()=>Promise<T>):Promise<T> {
-    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{
-      const value=await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
-        abort=()=>reject(this.failure??new Error('HTM read cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});
-        timer=setTimeout(()=>{const error=new Error('HTM read timed out. Reconnect before retrying.');this.end(error);reject(error);},this.timeout);
-      })]);this.check();return value;
-    }finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
-  }
-  private delay():Promise<void> {
-    this.check();return new Promise((resolve,reject)=>{
-      const abort=()=>{clearTimeout(timer);reject(this.failure??new Error('HTM read cancelled.'));};
-      const timer=setTimeout(()=>{this.aborter.signal.removeEventListener('abort',abort);resolve();},20);
-      this.aborter.signal.addEventListener('abort',abort,{once:true});
-    });
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){const cause=error instanceof Error?error:new Error(String(error));this.end(cause);throw cause;}});
-    this.tail=task.catch(()=>undefined);return task;
+    return !!match&&match.vendorId===this.match.vendorId&&match.productId===this.match.productId;
   }
   private async query(command:Uint8Array<ArrayBuffer>,reportId:number):Promise<DataView> {
-    this.check();if(!this.owned||!this.device.opened)throw new Error('Connect HTM before reading settings.');
-    await this.io(()=>this.device.sendFeatureReport(HTM_COMMAND_REPORT,command));await this.delay();
-    const result=await this.io(()=>this.device.receiveFeatureReport(reportId));await this.delay();return result;
+    this.check();this.requireOpen();
+    await this.io(()=>this.device.sendFeatureReport!(HTM_COMMAND_REPORT,command));await this.sleep(20);
+    const result=await this.io(()=>this.device.receiveFeatureReport!(reportId));await this.sleep(20);return result;
   }
   private async sample():Promise<{activeProfile:number|null;record?:HtmProfile;issue?:{feature:'profile';message:string}}> {
     const reading=readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT));
     // Without a profile number there is no stored profile to ask for, so none is requested.
     const record=reading.profile===null?undefined:decodeHtmProfile(await this.query(encodeHtmProfileRead(reading.profile),HTM_DATA_REPORT));
-    if(readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT)).profile!==reading.profile)throw new Error('HTM active profile changed during the read. Reconnect to refresh.');
+    if(readHtmActiveProfile(await this.query(encodeHtmActiveProfileRead(),HTM_COMMAND_REPORT)).profile!==reading.profile)throw this.fail('changed-during-read','HTM active profile changed during the read. Reconnect to refresh.');
     return {activeProfile:reading.profile,...(record?{record}:{}),...(reading.issue?{issue:reading.issue}:{})};
   }
   private async readState():Promise<DeviceRuntimeState> {
     const first=await this.sample(),last=await this.sample();
-    if(first.activeProfile!==last.activeProfile||(first.record?!last.record||!sameHtmProfile(first.record,last.record):!!last.record))throw new Error('HTM configuration changed during the read. Reconnect to refresh.');
+    if(first.activeProfile!==last.activeProfile||(first.record?!last.record||!sameHtmProfile(first.record,last.record):!!last.record))throw this.fail('changed-during-read','HTM configuration changed during the read. Reconnect to refresh.');
     this.check();const {activeProfile,record}=last;
     const state:DeviceRuntimeState={adapterId:this.match.adapterId,model:this.match.model,connection:'wired',protocolVersion:'HTM MsFw4 / readback only',
       settingsTarget:activeProfile===null?'htm:active-profile:unreadable':`htm:active-profile:${activeProfile}`,
@@ -121,23 +91,18 @@ class Session extends EventTarget implements MouseSession {
       state.telemetry!.activeStage=activeStage;state.telemetry!.dpiX=current.x;
       if(current.y!==undefined){state.telemetry!.dpiY=current.y;state.telemetry!.dpiStages=stages.map(stage=>({x:stage.x,y:stage.y!}));}
     }
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return state;
+    return this.showState(state);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
-    if(!this.owned){
-      if(this.device.opened||owners.has(this.device))throw new Error('HTM configuration interfaces are already open or opening.');
-      owners.set(this.device,this.token);this.owned=true;await this.io(()=>{this.opening=this.device.open();return this.opening;});
-    }
+    if(!this.owned)await this.open();
     return this.readState();
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(()=>this.readState());}
-  setDpi():Promise<never>{return Promise.reject(new Error('HTM DPI writes are not implemented; this adapter is read-only.'));}
-  setPollingRate():Promise<never>{return Promise.reject(new Error('HTM polling writes are not implemented; this adapter is read-only.'));}
-  cancel():void{this.end(new Error('HTM session cancelled.'));}
-  async disconnect():Promise<void>{this.cancel();await this.close();}
+  setDpi():Promise<never>{return Promise.reject(this.fail('unsupported','HTM DPI writes are not implemented; this adapter is read-only.',{keepSession:true,setting:'dpi'}));}
+  setPollingRate():Promise<never>{return Promise.reject(this.fail('unsupported','HTM polling writes are not implemented; this adapter is read-only.',{keepSession:true,setting:'pollingRate'}));}
 }
 export function createHtmSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
-  const match=matchHtmAdapter(device),feature=device as Device;
-  if(!match||!['open','close','sendFeatureReport','receiveFeatureReport'].every(key=>typeof feature[key as keyof Device]==='function'))throw new Error('No reviewed HTM readback interface matches this device.');
+  const match=matchHtmAdapter(device),feature=requireTransport(device,['feature']);
+  if(!match||!feature)throw new DeviceError('unsupported','No reviewed HTM readback interface matches this device.');
   return new Session(feature,match,{...options});
 }

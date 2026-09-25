@@ -1,5 +1,8 @@
-import { createHidCloser } from './hid-close';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice, HidReport } from '../hid';
+import {DeviceError} from './core/device-error';
+import { HidSession } from './core/session';
+import { requireTransport, type HidHost, type HidTransport } from './core/transport';
+import type { WriteTarget } from './core/write-gate';
 import type { DeviceSettingGroup } from './settings-types';
 import { endgameCandidate, endgameDpiValues, validEndgameDpi, type EndgameCandidate } from './endgame-candidates';
 import { ENDGAME_REPORT, readEndgameConfig, decodeEndgameFeature, encodeEndgameConfigQuery, encodeEndgameDpiStage, encodeEndgameDpiAxes, encodeEndgamePolling, encodeEndgameLiftOffDistance, encodeEndgameMotionSync, encodeEndgameForceMaxSensorFps, encodeEndgameSensorTuning, sameEndgameConfig, type EndgameConfig } from './endgame-codec';
@@ -25,7 +28,7 @@ export interface EndgameDeviceState {
   featureIssues?:DeviceRuntimeState['featureIssues'];
   telemetry:{dpiStages?:{x:number; y:number}[]; pollingRateHz?:number};
 }
-export interface EndgameSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
+export interface EndgameSessionOptions {hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean}
 export interface EndgameSession extends EventTarget {
   connect():Promise<EndgameDeviceState>; read():Promise<EndgameDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<never>;
@@ -36,13 +39,6 @@ export interface EndgameSession extends EventTarget {
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<EndgameDeviceState>;
   cancel():void; disconnect():Promise<void>;
 }
-interface FeatureDevice extends HidDevice {
-  opened:boolean; open():Promise<void>; close():Promise<void>;
-  sendFeatureReport(id:number, data:BufferSource):Promise<void>;
-  receiveFeatureReport(id:number):Promise<DataView>;
-}
-const OWNERS = new WeakMap<object, symbol>();
-class ReadOnlyWriteError extends Error {}
 
 function reportBytes(report:HidReport):number {
   if (!report || !Array.isArray(report.items) || report.items.length < 1 || report.items.length > 64) return -1;
@@ -79,115 +75,49 @@ export function matchEndgameAdapter(device:HidDevice):EndgameAdapterMatch | null
     connection:'wired', hardwareVerified:false, writeMode:'experimental-device', evidence:[candidate.sourceUrl]};
 }
 
-class Session extends EventTarget implements EndgameSession {
-  private closer?:()=>Promise<void>;
-  private readonly token = Symbol('endgame-session');
-  private readonly aborter = new AbortController();
-  private readonly timeout:number;
-  private readonly hidApi?:HidApi;
+class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements EndgameSession {
   private readonly candidate:EndgameCandidate;
-  private tail:Promise<unknown> = Promise.resolve();
-  private opening?:Promise<void>;
 
-  private owned = false;
-  private failure?:Error;
-  private state?:EndgameDeviceState;
-  private publishedConfig?:EndgameConfig;
-
-  constructor(private readonly device:FeatureDevice, private readonly match:EndgameAdapterMatch, private readonly options:EndgameSessionOptions) {
-    super(); this.timeout = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) throw new Error('Invalid Endgame timeout.');
+  constructor(device:HidTransport, private readonly match:EndgameAdapterMatch, options:EndgameSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Endgame timeout.');
+    super(device, options, {label:'Endgame', timeoutMs, text:{
+      timeout:'Endgame communication timed out. Reconnect before retrying.',
+      consentRead:'Explicit confirmation is required for experimental Endgame reads.',
+      identityChanged:'Endgame identity or descriptor changed.',
+    }});
     this.candidate = endgameCandidate(match.productId)!;
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {hid?:HidApi}).hid);
-    this.hidApi?.addEventListener('disconnect', this.onUnplug);
   }
 
-  private onUnplug = (event:Event):void => {
-    if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('Endgame device disconnected.'));
-  };
-
-  private check():void {
-    if (this.failure) throw this.failure;
-    if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for experimental Endgame reads.');
-    const current = matchEndgameAdapter(this.device);
-    if (!current || current.productId !== this.match.productId) throw new Error('Endgame identity or descriptor changed.');
-    if (this.owned && OWNERS.get(this.device) !== this.token) throw new Error('Endgame session ownership changed.');
+  protected identityHolds():boolean {
+    return matchEndgameAdapter(this.device)?.productId === this.match.productId;
   }
 
   private connected():void {
     this.check();
-    if (!this.owned || !this.device.opened) throw new Error('Connect the Endgame device first.');
-  }
-
-  private end(error:Error):void {
-    if (this.failure) return;
-    this.failure = error; this.state = undefined; this.publishedConfig = undefined; this.aborter.abort();
-    this.hidApi?.removeEventListener('disconnect', this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect', {detail:error}));
-    void this.close().catch(() => undefined);
-  }
-
-  private close():Promise<void> {
-    this.closer ??= createHidCloser({
-      device:this.device, ownsDevice:() => this.owned && OWNERS.get(this.device) === this.token,
-      opening:() => this.opening,
-      release:() => { if (OWNERS.get(this.device) === this.token) OWNERS.delete(this.device); this.owned = false; },
-      timeoutMs:this.timeout, label:'Endgame',
-    });
-    return this.closer();
-  }
-
-  private async io<T>(operation:()=>Promise<T>):Promise<T> {
-    this.check();
-    let timer:ReturnType<typeof setTimeout> | undefined;
-    let abort:()=>void = () => undefined;
-    try {
-      const value = await Promise.race([Promise.resolve().then(() => {this.check(); return operation();}), new Promise<never>((_, reject) => {
-        abort = () => reject(this.failure ?? new Error('Endgame session cancelled.'));
-        this.aborter.signal.addEventListener('abort', abort, {once:true});
-        timer = setTimeout(() => {const error = new Error('Endgame communication timed out. Reconnect before retrying.'); this.end(error); reject(error);}, this.timeout);
-      })]);
-      this.check(); return value;
-    } finally {clearTimeout(timer); this.aborter.signal.removeEventListener('abort', abort);}
-  }
-
-  private delay(milliseconds:number):Promise<void> {
-    this.check();
-    return new Promise((resolve, reject) => {
-      const abort = () => {clearTimeout(timer); reject(this.failure ?? new Error('Endgame session cancelled.'));};
-      const timer = setTimeout(() => {this.aborter.signal.removeEventListener('abort', abort); resolve();}, milliseconds);
-      this.aborter.signal.addEventListener('abort', abort, {once:true});
-    });
-  }
-
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const task = this.tail.then(async () => {
-      try {this.check(); return await operation();}
-      catch (error) {const failure = error instanceof Error ? error : new Error(String(error)); if (!(failure instanceof ReadOnlyWriteError)) this.end(failure); throw failure;}
-    });
-    this.tail = task.catch(() => undefined); return task;
+    this.requireOpen();
   }
 
   private async receive(reportId:number):Promise<Uint8Array> {
     this.connected();
     for (let attempt = 0; attempt < 10; attempt++) {
-      const reply = decodeEndgameFeature(await this.io(() => this.device.receiveFeatureReport(reportId)), reportId);
+      const reply = decodeEndgameFeature(await this.io(() => this.device.receiveFeatureReport!(reportId)), reportId);
       if (reply.status === 'ready') return reply.payload;
-      if (attempt < 9) await this.delay(100);
+      if (attempt < 9) await this.sleep(100);
     }
-    throw new Error('Endgame device stayed busy. Reconnect before retrying.');
+    throw this.fail('device-not-ready','Endgame device stayed busy. Reconnect before retrying.');
   }
 
   private async readConfig():Promise<EndgameConfig> {
     this.connected();
-    await this.io(() => this.device.sendFeatureReport(ENDGAME_REPORT.command, encodeEndgameConfigQuery()));
-    await this.delay(80);
+    await this.io(() => this.device.sendFeatureReport!(ENDGAME_REPORT.command, encodeEndgameConfigQuery()));
+    await this.sleep(80);
     return readEndgameConfig(await this.receive(ENDGAME_REPORT.config), this.candidate);
   }
 
   private async stableConfig():Promise<EndgameConfig> {
     const before = await this.readConfig(); const after = await this.readConfig();
-    if (!sameEndgameConfig(before.bytes, after.bytes)) throw new Error('Endgame configuration changed during the read. Reconnect to refresh.');
+    if (!sameEndgameConfig(before.bytes, after.bytes)) throw this.fail('changed-during-read','Endgame configuration changed during the read. Reconnect to refresh.');
     return after;
   }
 
@@ -230,107 +160,103 @@ class Session extends EventTarget implements EndgameSession {
       // Withheld whole rather than shortened: a partial list would read as if a later
       // stage's value belonged to an earlier stage number.
       telemetry:{...(config.stagesUsable ? {dpiStages:config.stages.map(({x, y}) => ({x, y}))} : {}), ...(rate === undefined ? {} : {pollingRateHz:rate})}};
-    this.state = structuredClone(state);
-    this.publishedConfig = structuredClone(config);
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
-    return structuredClone(state);
+    return this.showState(state, config);
   }
 
   connect():Promise<EndgameDeviceState> {
     return this.enqueue(async () => {
-      if (!this.state) {
-        if (this.device.opened || OWNERS.has(this.device)) throw new Error('Endgame device is already open or opening in another session.');
-        OWNERS.set(this.device, this.token); this.owned = true;
-        await this.io(() => {this.opening = this.device.open(); return this.opening;});
-      }
+      if (!this.state) await this.open();
       return this.publish(await this.stableConfig());
     });
   }
   read():Promise<EndgameDeviceState> {return this.enqueue(async () => this.publish(await this.stableConfig()));}
-  setDpi():Promise<never> {return Promise.reject(new Error('The running Endgame DPI stage is not reported. Select a specific DPI stage to edit.'));}
+  setDpi():Promise<never> {return Promise.reject(this.fail('unavailable','The running Endgame DPI stage is not reported. Select a specific DPI stage to edit.',{keepSession:true, setting:'dpi'}));}
 
   /** Every setter funnels through write(), so one gate here covers all of them. */
   private requireWritableRead(config:EndgameConfig):void {
-    if (config.issues.length) throw new ReadOnlyWriteError(`This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`);
+    if (config.issues.length) throw this.fail('read-only', `This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`, {keepSession:true});
   }
 
   private async write(displayed:EndgameConfig, build:(config:EndgameConfig)=>{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array}):Promise<EndgameDeviceState> {
     this.requireWritableRead(displayed);
-    if (!this.publishedConfig || !sameEndgameConfig(displayed.bytes, this.publishedConfig.bytes)) throw new Error('Endgame configuration changed since this edit was requested. Reconnect to refresh before editing.');
+    if (!this.shown || !sameEndgameConfig(displayed.bytes, this.shown.bytes)) throw this.fail('stale','Endgame configuration changed since this edit was requested. Reconnect to refresh before editing.');
     const config = await this.stableConfig();
     // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
     this.requireWritableRead(config);
-    if (!sameEndgameConfig(config.bytes, displayed.bytes)) throw new Error('Endgame configuration changed since it was displayed. Reconnect to refresh before editing.');
+    if (!sameEndgameConfig(config.bytes, displayed.bytes)) throw this.fail('stale','Endgame configuration changed since it was displayed. Reconnect to refresh before editing.');
     const {frame, expected} = build(config);
     if (sameEndgameConfig(config.bytes, expected)) return this.publish(config);
-    await this.io(() => this.device.sendFeatureReport(ENDGAME_REPORT.config, frame));
-    await this.delay(300);
-    await this.receive(ENDGAME_REPORT.command);
-    const confirmed = await this.stableConfig();
-    if (!sameEndgameConfig(confirmed.bytes, expected)) throw new Error('Endgame configuration readback mismatch. The device may have changed; reconnect to read it.');
+    await this.sending(async () => {
+      await this.io(() => this.device.sendFeatureReport!(ENDGAME_REPORT.config, frame));
+      await this.sleep(300);
+      await this.receive(ENDGAME_REPORT.command);
+    });
+    const confirmed = await this.verifying(() => this.stableConfig());
+    if (!sameEndgameConfig(confirmed.bytes, expected)) throw this.fail('readback-mismatch','Endgame configuration readback mismatch. The device may have changed; reconnect to read it.');
     return this.publish(confirmed);
   }
 
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
-    if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the Endgame device first.'));
-    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
-    if (!this.state.dpiStageControls?.stages.some(entry => entry.stage === stage) || !validEndgameDpi(this.candidate, value)) return Promise.reject(new Error('Unsupported Endgame DPI stage, value or step.'));
-    if (!this.publishedConfig) return Promise.reject(new Error('Read the Endgame configuration before writing.'));
-    const displayed = structuredClone(this.publishedConfig);
-    return this.enqueue(() => this.write(displayed, config => encodeEndgameDpiStage(config, this.candidate, stage, value)));
+    return this.writeSetting({setting:'dpiStage', item:stage}, consent, () => {
+      if (!this.state) throw this.failure ?? this.fail('not-connected','Connect the Endgame device first.',{keepSession:true, setting:'dpiStage'});
+      if (this.shown) this.requireWritableRead(this.shown);
+      if (!this.state.dpiStageControls?.stages.some(entry => entry.stage === stage) || !validEndgameDpi(this.candidate, value)) throw this.fail('invalid-value','Unsupported Endgame DPI stage, value or step.',{keepSession:true, setting:'dpiStage'});
+      if (!this.shown) throw this.fail('stale','Read the Endgame configuration before writing.',{keepSession:true, setting:'dpiStage'});
+      const displayed = structuredClone(this.shown);
+      return () => this.write(displayed, config => encodeEndgameDpiStage(config, this.candidate, stage, value));
+    });
   }
   setPollingRate(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
-    if (!this.state) return Promise.reject(this.failure ?? new Error('Connect the Endgame device first.'));
-    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
-    if (!this.candidate.pollingRates.includes(value)) return Promise.reject(new Error('Unsupported Endgame polling rate.'));
-    if (!this.publishedConfig) return Promise.reject(new Error('Read the Endgame configuration before writing.'));
-    const displayed = structuredClone(this.publishedConfig);
-    // Reject constraints already visible to the user without poisoning the queue.
-    try {encodeEndgamePolling(displayed, this.candidate, value);}
-    catch (error) {return Promise.reject(error);}
-    return this.enqueue(() => this.write(displayed, config => encodeEndgamePolling(config, this.candidate, value)));
+    return this.writeSetting({setting:'pollingRate'}, consent, () => {
+      if (!this.state) throw this.failure ?? this.fail('not-connected','Connect the Endgame device first.',{keepSession:true, setting:'pollingRate'});
+      if (this.shown) this.requireWritableRead(this.shown);
+      if (!this.candidate.pollingRates.includes(value)) throw this.fail('invalid-value','Unsupported Endgame polling rate.',{keepSession:true, setting:'pollingRate'});
+      if (!this.shown) throw this.fail('stale','Read the Endgame configuration before writing.',{keepSession:true, setting:'pollingRate'});
+      const displayed = structuredClone(this.shown);
+      // Reject constraints already visible to the user without poisoning the queue.
+      encodeEndgamePolling(displayed, this.candidate, value);
+      return () => this.write(displayed, config => encodeEndgamePolling(config, this.candidate, value));
+    });
   }
   private controlChange(kind:'liftOffDistance'|'motionSync', value:number|boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
-    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
-    if (!this.state?.[kind] || !this.publishedConfig) return Promise.reject(this.failure ?? new Error('This Endgame control is unavailable in the displayed configuration.'));
-    const displayed = structuredClone(this.publishedConfig);
-    const build = (config:EndgameConfig) => kind === 'liftOffDistance'
-      ? encodeEndgameLiftOffDistance(config, this.candidate, value as number)
-      : encodeEndgameMotionSync(config, this.candidate, value as boolean);
-    try {build(displayed);} catch (error) {return Promise.reject(error);}
-    return this.enqueue(() => this.write(displayed, build));
+    return this.writeSetting({setting:kind}, consent, () => {
+      if (this.shown) this.requireWritableRead(this.shown);
+      if (!this.state?.[kind] || !this.shown) throw this.failure ?? this.fail('unavailable','This Endgame control is unavailable in the displayed configuration.',{keepSession:true, setting:kind});
+      const displayed = structuredClone(this.shown);
+      const build = (config:EndgameConfig) => kind === 'liftOffDistance'
+        ? encodeEndgameLiftOffDistance(config, this.candidate, value as number)
+        : encodeEndgameMotionSync(config, this.candidate, value as boolean);
+      build(displayed);
+      return () => this.write(displayed, build);
+    });
   }
   setLiftOffDistance(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {return this.controlChange('liftOffDistance', value, consent);}
   setMotionSync(value:boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {return this.controlChange('motionSync', value, consent);}
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<EndgameDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
-    try {if (this.publishedConfig) this.requireWritableRead(this.publishedConfig);} catch (error) {return Promise.reject(error);}
-    const group = this.state?.settingGroups?.find(entry => entry.id === id);
-    if (!group || !this.publishedConfig) return Promise.reject(this.failure ?? new Error('This Endgame setting group is unavailable in the displayed configuration.'));
-    const axes = /^endgame-dpi-([1-4])-axes$/.exec(id);
-    if (axes) {
-      if (!values || Array.isArray(values) || Object.getPrototypeOf(values) !== Object.prototype || Object.keys(values).length !== 2
-        || !Object.hasOwn(values,'x') || !Object.hasOwn(values,'y') || !validEndgameDpi(this.candidate,values.x) || !validEndgameDpi(this.candidate,values.y)) return Promise.reject(new Error('Invalid Endgame axis values.'));
-      const displayed = structuredClone(this.publishedConfig), stage = Number(axes[1]), {x,y} = values;
-      return this.enqueue(() => this.write(displayed, config => encodeEndgameDpiAxes(config,this.candidate,stage,x,y)));
-    }
-    if(!['forceMaxSensorFps','cpiDownshift','smoothing'].includes(id))return Promise.reject(new Error('Unknown Endgame setting group.'));
-    const key=id==='forceMaxSensorFps'?'enabled':'mode';
-    if(!values||Array.isArray(values)||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,key)||!Number.isInteger(values[key])||values[key]<0||values[key]>(id==='forceMaxSensorFps'?1:id==='cpiDownshift'?3:2))return Promise.reject(new Error('Invalid Endgame setting group values.'));
-    const displayed=structuredClone(this.publishedConfig),value=values[key];
-    const build=(config:EndgameConfig)=>id==='forceMaxSensorFps'?encodeEndgameForceMaxSensorFps(config,this.candidate,value===1):encodeEndgameSensorTuning(config,this.candidate,id as 'cpiDownshift'|'smoothing',value);
-    try {build(displayed);} catch (error) {return Promise.reject(error);}
-    return this.enqueue(() => this.write(displayed, build));
+    return this.writeSetting({setting:'settingGroup', item:id}, consent, () => {
+      if (this.shown) this.requireWritableRead(this.shown);
+      const group = this.state?.settingGroups?.find(entry => entry.id === id);
+      if (!group || !this.shown) throw this.failure ?? this.fail('unavailable','This Endgame setting group is unavailable in the displayed configuration.',{keepSession:true, setting:'settingGroup'});
+      const axes = /^endgame-dpi-([1-4])-axes$/.exec(id);
+      if (axes) {
+        if (!values || Array.isArray(values) || Object.getPrototypeOf(values) !== Object.prototype || Object.keys(values).length !== 2
+          || !Object.hasOwn(values,'x') || !Object.hasOwn(values,'y') || !validEndgameDpi(this.candidate,values.x) || !validEndgameDpi(this.candidate,values.y)) throw this.fail('invalid-value','Invalid Endgame axis values.',{keepSession:true, setting:'settingGroup'});
+        const displayed = structuredClone(this.shown), stage = Number(axes[1]), {x,y} = values;
+        return () => this.write(displayed, config => encodeEndgameDpiAxes(config,this.candidate,stage,x,y));
+      }
+      if(!['forceMaxSensorFps','cpiDownshift','smoothing'].includes(id))throw this.fail('invalid-value','Unknown Endgame setting group.',{keepSession:true, setting:'settingGroup'});
+      const key=id==='forceMaxSensorFps'?'enabled':'mode';
+      if(!values||Array.isArray(values)||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,key)||!Number.isInteger(values[key])||values[key]<0||values[key]>(id==='forceMaxSensorFps'?1:id==='cpiDownshift'?3:2))throw this.fail('invalid-value','Invalid Endgame setting group values.',{keepSession:true, setting:'settingGroup'});
+      const displayed=structuredClone(this.shown),value=values[key];
+      const build=(config:EndgameConfig)=>id==='forceMaxSensorFps'?encodeEndgameForceMaxSensorFps(config,this.candidate,value===1):encodeEndgameSensorTuning(config,this.candidate,id as 'cpiDownshift'|'smoothing',value);
+      build(displayed);
+      return () => this.write(displayed, build);
+    });
   }
-  cancel():void {this.end(new Error('Endgame session cancelled.'));}
-  async disconnect():Promise<void> {this.cancel(); await this.close();}
 }
 
 export function createEndgameSession(device:HidDevice, options:EndgameSessionOptions = {}):EndgameSession {
-  const match = matchEndgameAdapter(device); const feature = device as FeatureDevice;
-  if (!match || !['open', 'close', 'sendFeatureReport', 'receiveFeatureReport'].every(key => typeof feature[key as keyof FeatureDevice] === 'function')) throw new Error('No reviewed Endgame configuration adapter matches this HID device.');
+  const match = matchEndgameAdapter(device); const feature = requireTransport(device, ['feature']);
+  if (!match || !feature) throw new DeviceError('unsupported','No reviewed Endgame configuration adapter matches this HID device.');
   return new Session(feature, match, {...options});
 }

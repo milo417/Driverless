@@ -1,10 +1,12 @@
-import type {HidApi,HidDevice} from '../hid';
+import type {HidDevice} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
-import {createHidCloser} from './hid-close';
+import {DeviceError} from './core/device-error';
+import {HidSession} from './core/session';
+import type {HidTransport,InputReport} from './core/transport';
+import type {WriteTarget} from './core/write-gate';
 import {ASUS_GHELPER_SOURCE,ASUS_KERIS_INTERFACE_SOURCE,ASUS_LIBRATBAG_SOURCE,asusWiredCandidate,type AsusCandidate} from './asus-candidates';
 import {ASUS_DEBOUNCE_MS,ASUS_POLLING_RATES,asusActiveStagePacket,asusAngleSnappingPacket,asusDebouncePacket,asusDpiPacket,asusRatePacket,asusReadPacket,asusReply,asusSavePacket,readAsusProfile,readAsusSettings,validAsusDpi,type AsusProfileReading,type AsusSettingsReading} from './asus-codec';
 
-interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 export interface AsusSessionOptions extends MouseSessionOptions {settleAfterSaveMs?:number}
 export function matchAsusAdapter(device:HidDevice):RuntimeAdapterMatch|null {
   const row=asusWiredCandidate(device);
@@ -15,98 +17,69 @@ interface Snapshot {profile:AsusProfileReading;settings:AsusSettingsReading}
  *  compares the entire snapshot, so it cannot verify a save against a withheld field. */
 const issuesOf=(value:Snapshot)=>[...value.profile.issues,...value.settings.issues];
 const unreadable=(value:Snapshot)=>issuesOf(value).length>0;
-interface Pending {request:Uint8Array;resolve(bytes:Uint8Array<ArrayBuffer>):void;reject(error:Error):void;timer:ReturnType<typeof setTimeout>}
-class AsusReadTimeout extends Error {}
-class AsusStaleState extends Error {}
-const OWNERS=new WeakMap<object,symbol>();
+/** One GET that went unanswered. query() retries it, so it keeps the session. */
+class AsusReadTimeout extends DeviceError {}
 const profileKey=(value:AsusProfileReading)=>JSON.stringify(value);
 const profileIdentityKey=(value:AsusProfileReading)=>JSON.stringify([value.profile,value.primary,value.secondary]);
 const snapshotKey=(value:Snapshot)=>`${profileKey(value.profile)}:${Array.from(value.settings.raw).join(',')}`;
-const errorOf=(value:unknown)=>value instanceof Error?value:new Error(String(value));
 
-class AsusSession extends EventTarget implements MouseSession {
-  private readonly owner=Symbol('asus');private readonly aborter=new AbortController();private readonly timeout:number;private readonly settle:number;private readonly api?:HidApi;
-  private tail:Promise<unknown>=Promise.resolve();private opening?:Promise<void>;private owned=false;private closer?:()=>Promise<void>;private failure?:Error;
-  private pending?:Pending;private displayed?:Snapshot;private refreshRequired=false;
-  constructor(private readonly device:OutputDevice,private readonly candidate:AsusCandidate,private readonly options:AsusSessionOptions){
-    super();this.timeout=options.timeoutMs??1200;this.settle=options.settleAfterSaveMs??20;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000||!Number.isInteger(this.settle)||this.settle<0||this.settle>1000)throw new Error('Invalid ASUS timing options.');
-    this.api=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    this.device.addEventListener('inputreport',this.onInput);this.api?.addEventListener('disconnect',this.onUnplug);
+class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession {
+  private readonly settle:number;
+  constructor(device:HidTransport,private readonly candidate:AsusCandidate,options:AsusSessionOptions){
+    const timeoutMs=options.timeoutMs??1200,settle=options.settleAfterSaveMs??20;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||!Number.isInteger(settle)||settle<0||settle>1000)throw new Error('Invalid ASUS timing options.');
+    super(device,options,{label:'ASUS',timeoutMs,input:'construct',text:{
+      timeout:'ASUS operation timed out.',
+      busy:'ASUS device is already open or opening.',
+      notConnected:'Connect the ASUS mouse first.',
+      disconnected:'ASUS mouse disconnected.',
+      consentRead:'Confirm ASUS configuration reads first.',
+      consentWrite:'Confirm ASUS settings writes first.',
+      identityChanged:'ASUS identity or configuration interface changed.',
+      concurrent:'An ASUS command is already pending.',
+      closed:'ASUS session closed.',
+    }});
+    this.settle=settle;
   }
-  private onUnplug=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('ASUS mouse disconnected.'));};
-  private onInput=(event:Event)=>{
-    const input=event as Event&{device:HidDevice;reportId:number;data:DataView},pending=this.pending;
-    if(!pending||input.device!==this.device||input.reportId!==0||!(input.data instanceof DataView)||input.data.byteLength!==64)return;
-    if(input.data.getUint16(0,true)===0xaaff){this.end(new Error('ASUS rejected the command or became unavailable.'));return;}
-    try{pending.resolve(asusReply(input.data,pending.request));}catch{/* Another command's notification or delayed response. */}
-  };
-  private check():void {
-    if(this.failure)throw this.failure;if(this.options.confirmRead!==true)throw new Error('Confirm ASUS configuration reads first.');
-    if(asusWiredCandidate(this.device)!==this.candidate)throw new Error('ASUS identity or configuration interface changed.');
-    if(this.owned&&OWNERS.get(this.device)!==this.owner)throw new Error('ASUS session ownership changed.');
-  }
-  private connected():void {this.check();if(!this.owned||!this.device.opened)throw new Error('Connect the ASUS mouse first.');}
-  private end(error:Error):void {
-    if(this.failure)return;this.failure=error;this.displayed=undefined;this.aborter.abort();
-    const pending=this.pending;this.pending=undefined;if(pending){clearTimeout(pending.timer);pending.reject(error);}
-    this.device.removeEventListener('inputreport',this.onInput);this.api?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private close():Promise<void>{
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&OWNERS.get(this.device)===this.owner,opening:()=>this.opening,
-      release:()=>{if(OWNERS.get(this.device)===this.owner)OWNERS.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'ASUS'});return this.closer();
-  }
-  private async bounded<T>(operation:()=>Promise<T>):Promise<T>{
-    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{
-      const value=await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
-        abort=()=>reject(this.failure??new Error('ASUS operation cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});
-        timer=setTimeout(()=>{const error=new Error('ASUS operation timed out.');this.end(error);reject(error);},this.timeout);
-      })]);this.check();return value;
-    }finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
-  }
-  private async delay():Promise<void>{
-    this.check();await new Promise<void>((resolve,reject)=>{
-      const abort=()=>{clearTimeout(timer);reject(this.failure??new Error('ASUS operation cancelled.'));};
-      const timer=setTimeout(()=>{this.aborter.signal.removeEventListener('abort',abort);resolve();},this.settle);this.aborter.signal.addEventListener('abort',abort,{once:true});
-    });this.check();
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T>{
-    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){const failure=errorOf(error);if(failure instanceof AsusStaleState)this.refreshRequired=true;else this.end(failure);throw failure;}});
-    this.tail=task.catch(()=>undefined);return task;
-  }
+  protected identityHolds():boolean{return asusWiredCandidate(this.device)===this.candidate;}
+  private connected():void {this.check();this.requireOpen();}
   private exchange(request:Uint8Array<ArrayBuffer>):Promise<Uint8Array<ArrayBuffer>> {
-    this.connected();if(this.pending)throw new Error('An ASUS command is already pending.');
-    return new Promise((resolve,reject)=>{
-      let sent=false,reply:Uint8Array<ArrayBuffer>|undefined;
-      const timer=setTimeout(()=>{
-        if(!sent){this.end(new Error('ASUS report send timed out.'));return;}
-        if(this.pending?.timer===timer)this.pending=undefined;
-        if(request[0]===0x12)reject(new AsusReadTimeout('ASUS did not return the requested configuration.'));
-        else{const error=new Error('ASUS write acknowledgement timed out. Reconnect before editing.');this.end(error);reject(error);}
-      },this.timeout);
-      const finish=()=>{if(!sent||!reply||this.failure||this.pending?.timer!==timer)return;clearTimeout(timer);this.pending=undefined;resolve(reply);};
-      this.pending={request,timer,reject,resolve:bytes=>{reply??=bytes;finish();}};
-      Promise.resolve().then(()=>{this.connected();return this.device.sendReport(0,request);}).then(()=>{sent=true;finish();},error=>this.end(errorOf(error)));
+    this.connected();
+    // The device may reply before sendReport resolves; the request settles once both have happened.
+    return this.request({
+      send:()=>{this.requireOpen();return this.device.sendReport!(0,request);},
+      accept:input=>this.reply(input,request),
+      onTimeout:sent=>this.replyTimeout(request,sent),
     });
+  }
+  /** The reply to `request`, or undefined for another command's notification or a delayed response. */
+  private reply(input:InputReport,request:Uint8Array):{value:Uint8Array<ArrayBuffer>}|undefined{
+    if(input.reportId!==0||!(input.data instanceof DataView)||input.data.byteLength!==64)return undefined;
+    if(input.data.getUint16(0,true)===0xaaff)throw this.fail('device-rejected','ASUS rejected the command or became unavailable.');
+    try{return {value:asusReply(input.data,request)};}catch{return undefined;}
+  }
+  /** An unsent report or an unacknowledged write ends the session; an unanswered GET is retried by query(). */
+  private replyTimeout(request:Uint8Array,sent:boolean):{end:DeviceError}|{error:DeviceError}{
+    if(!sent)return {end:this.fail('timeout','ASUS report send timed out.')};
+    if(request[0]===0x12)return {error:new AsusReadTimeout('timeout','ASUS did not return the requested configuration.',{keepSession:true})};
+    return {end:this.fail('timeout','ASUS write acknowledgement timed out. Reconnect before editing.')};
   }
   private async query(kind:'profile'|'settings'):Promise<Uint8Array<ArrayBuffer>> {
     for(let attempt=0;attempt<3;attempt++){try{return await this.exchange(asusReadPacket(kind));}catch(error){if(!(error instanceof AsusReadTimeout))throw error;}}
-    throw new AsusReadTimeout('ASUS did not return readable configuration after three GET requests.');
+    throw this.fail('timeout','ASUS did not return readable configuration after three GET requests.');
   }
   private async profile():Promise<AsusProfileReading>{return readAsusProfile(await this.query('profile'),this.candidate);}
   private async once():Promise<Snapshot>{
     const before=await this.profile(),settings=readAsusSettings(await this.query('settings'),this.candidate),after=await this.profile();
-    if(profileKey(before)!==profileKey(after))throw new AsusStaleState('ASUS profile or DPI stage changed while reading. Refresh the configuration.');
+    if(profileKey(before)!==profileKey(after))throw this.fail('changed-during-read','ASUS profile or DPI stage changed while reading. Refresh the configuration.',{keepSession:true,refresh:true});
     return {profile:after,settings};
   }
   private async snapshot():Promise<Snapshot>{
     const first=await this.once(),second=await this.once();
-    if(snapshotKey(first)!==snapshotKey(second))throw new AsusStaleState('ASUS configuration changed while reading. Refresh before editing.');return second;
+    if(snapshotKey(first)!==snapshotKey(second))throw this.fail('changed-during-read','ASUS configuration changed while reading. Refresh before editing.',{keepSession:true,refresh:true});return second;
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState {
-    this.connected();this.displayed=structuredClone(snapshot);this.refreshRequired=false;
+    this.connected();
     const stages=snapshot.settings.stages,active=snapshot.profile.activeStage,limits={min:100,max:this.candidate.dpiMax,step:100,axes:'xy' as const};
     const rate=snapshot.settings.rate,degraded=unreadable(snapshot);
     // A bank byte this build cannot read is not published as a bank: drafts are scoped by
@@ -131,77 +104,75 @@ class AsusSession extends EventTarget implements MouseSession {
       kind:'limitation' as const,
       label:{zh:'部分设置暂不可读',en:'Some settings unreadable'},
       message:`ASUS ${issue.field} at byte ${issue.offset}: ${issue.reason}`})));
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
-    if(!this.owned){
-      if(this.device.opened||OWNERS.has(this.device))throw new Error('ASUS device is already open or opening.');
-      OWNERS.set(this.device,this.owner);this.owned=true;await this.bounded(()=>{this.opening=this.device.open();return this.opening;});
-    }
+    if(!this.owned)await this.open();
     return this.publish(await this.snapshot());
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>this.publish(await this.snapshot()));}
-  private mutate(change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm ASUS settings writes first.'));
-    // Every set* method routes through here. The readback below compares whole snapshots,
-    // so a field this build could not read makes any save unverifiable. Rejected before the
-    // queue is entered, because enqueue() treats a non-AsusStaleState throw as terminal and
-    // a refused write must leave the session connected.
-    if(this.displayed&&unreadable(this.displayed))return Promise.reject(new Error(`This ASUS device is read-only: ${issuesOf(this.displayed).map(issue=>issue.reason).join('; ')}`));
-    const displayed=this.displayed?snapshotKey(this.displayed):undefined;
-    return this.enqueue(async()=>{
-      this.connected();if(!displayed||!this.displayed||this.refreshRequired||snapshotKey(this.displayed)!==displayed)throw new AsusStaleState('Refresh ASUS configuration before applying this edit.');
-      // snapshotKey covers the readings' issues too, so a key-equal `before` is readable whenever `displayed` was.
-      const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw new AsusStaleState('ASUS settings changed since they were displayed. Refresh before editing.');
-      const expected=structuredClone(before),packet=change(expected);if(snapshotKey(expected)===snapshotKey(before))return this.publish(before);
-      // Native implementations require one field SET followed by one SAVE.
-      // Each command is sent once. ACKs only synchronize; independent GETs below
-      // verify the actual fields. A profile change prevents saving another bank.
-      await this.exchange(packet);
-      if(profileIdentityKey(await this.profile())!==profileIdentityKey(expected.profile))throw new Error('ASUS profile changed during the edit. The save was not sent. Reconnect to inspect the mouse.');
-      await this.exchange(asusSavePacket());await this.delay();
-      let after:Snapshot;
-      try{after=await this.snapshot();}catch{throw new Error('ASUS configuration could not be verified after saving. Reconnect to inspect the mouse.');}
-      if(snapshotKey(after)!==snapshotKey(expected))throw new Error('ASUS saved configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
+  private mutate(target:WriteTarget,change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    return this.writeSetting(target,consent,()=>{
+      // Every set* method routes through here. The readback below compares whole snapshots,
+      // so a field this build could not read makes any save unverifiable. Refused before the
+      // queue is entered, so the session stays connected.
+      if(this.shown&&unreadable(this.shown))throw this.fail('read-only',`This ASUS device is read-only: ${issuesOf(this.shown).map(issue=>issue.reason).join('; ')}`,{keepSession:true});
+      const displayed=this.shown?snapshotKey(this.shown):undefined;
+      return async()=>{
+        this.connected();if(!displayed||!this.shown||this.refreshRequired||snapshotKey(this.shown)!==displayed)throw this.fail('stale','Refresh ASUS configuration before applying this edit.',{keepSession:true,refresh:true});
+        // snapshotKey covers the readings' issues too, so a key-equal `before` is readable whenever `displayed` was.
+        const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw this.fail('stale','ASUS settings changed since they were displayed. Refresh before editing.',{keepSession:true,refresh:true});
+        const expected=structuredClone(before),packet=change(expected);if(snapshotKey(expected)===snapshotKey(before))return this.publish(before);
+        // Native implementations require one field SET followed by one SAVE.
+        // Each command is sent once. ACKs only synchronize; independent GETs below
+        // verify the actual fields. A profile change prevents saving another bank.
+        await this.sending(()=>this.exchange(packet));
+        if(profileIdentityKey(await this.profile())!==profileIdentityKey(expected.profile))throw this.fail('changed-during-read','ASUS profile changed during the edit. The save was not sent. Reconnect to inspect the mouse.');
+        await this.sending(async()=>{
+          await this.exchange(asusSavePacket());
+          await this.sleep(this.settle);
+        });
+        let after:Snapshot;
+        try{after=await this.verifying(()=>this.snapshot());}catch{throw this.fail('write-unconfirmed','ASUS configuration could not be verified after saving. Reconnect to inspect the mouse.');}
+        if(snapshotKey(after)!==snapshotKey(expected))throw this.fail('readback-mismatch','ASUS saved configuration readback mismatch. Reconnect to inspect the mouse.');return this.publish(after);
+      };
     });
   }
-  private dpi(value:number,stage:number|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!validAsusDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>this.candidate.dpiCount))return Promise.reject(new Error('Unsupported ASUS DPI value or stage.'));
-    return this.mutate(expected=>{
-      const target=stage??expected.profile.activeStage;if(target===null)throw new AsusStaleState('ASUS did not identify the active DPI stage. Edit a stored stage instead.');
+  private dpi(target:WriteTarget,value:number,stage:number|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    if(!validAsusDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>this.candidate.dpiCount))return Promise.reject(this.fail('invalid-value','Unsupported ASUS DPI value or stage.',{keepSession:true,setting:target.setting}));
+    return this.mutate(target,expected=>{
+      const edited=stage??expected.profile.activeStage;if(edited===null)throw this.fail('unavailable','ASUS did not identify the active DPI stage. Edit a stored stage instead.',{keepSession:true,refresh:true,setting:'dpi'});
       // mutate() has already refused an unreadable snapshot, so the table is present here.
-      const packet=asusDpiPacket(target,value,this.candidate),view=new DataView(expected.settings.raw.buffer);view.setUint16(4+(target-1)*2,value/100-1,true);expected.settings.stages![target-1]=value;return packet;
+      const packet=asusDpiPacket(edited,value,this.candidate),view=new DataView(expected.settings.raw.buffer);view.setUint16(4+(edited-1)*2,value/100-1,true);expected.settings.stages![edited-1]=value;return packet;
     },consent);
   }
-  setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,undefined,consent);}
-  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,stage,consent);}
+  setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi({setting:'dpi'},value,undefined,consent);}
+  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi({setting:'dpiStage',item:stage},value,stage,consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!ASUS_POLLING_RATES.includes(value))return Promise.reject(new Error('Unsupported ASUS polling rate.'));
-    return this.mutate(expected=>{const packet=asusRatePacket(value,this.candidate);new DataView(expected.settings.raw.buffer).setUint16(4+this.candidate.dpiCount*2,ASUS_POLLING_RATES.indexOf(value),true);expected.settings.rate=value;return packet;},consent);
+    if(!ASUS_POLLING_RATES.includes(value))return Promise.reject(this.fail('invalid-value','Unsupported ASUS polling rate.',{keepSession:true,setting:'pollingRate'}));
+    return this.mutate({setting:'pollingRate'},expected=>{const packet=asusRatePacket(value,this.candidate);new DataView(expected.settings.raw.buffer).setUint16(4+this.candidate.dpiCount*2,ASUS_POLLING_RATES.indexOf(value),true);expected.settings.rate=value;return packet;},consent);
   }
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     let packet:Uint8Array<ArrayBuffer>;try{packet=asusActiveStagePacket(stage,this.candidate);}catch(error){return Promise.reject(error);}
-    return this.mutate(expected=>{if(expected.profile.activeStage===null)throw new AsusStaleState('ASUS active DPI stage is unavailable.');expected.profile.activeStage=stage;return packet;},consent);
+    return this.mutate({setting:'activeDpiStage',item:stage},expected=>{if(expected.profile.activeStage===null)throw this.fail('unavailable','ASUS active DPI stage is unavailable.',{keepSession:true,refresh:true,setting:'activeDpiStage'});expected.profile.activeStage=stage;return packet;},consent);
   }
   setAngleSnapping(enabled:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     let packet:Uint8Array<ArrayBuffer>;try{packet=asusAngleSnappingPacket(enabled,this.candidate);}catch(error){return Promise.reject(error);}
-    if(this.displayed?.settings.angleSnapping===undefined)return Promise.reject(new Error('ASUS angle snapping readback is unavailable.'));
-    return this.mutate(expected=>{
+    if(this.shown?.settings.angleSnapping===undefined)return Promise.reject(this.fail('unavailable','ASUS angle snapping readback is unavailable.',{keepSession:true,setting:'angleSnapping'}));
+    return this.mutate({setting:'angleSnapping'},expected=>{
       new DataView(expected.settings.raw.buffer).setUint16(8+this.candidate.dpiCount*2,Number(enabled),true);
       expected.settings.angleSnapping=enabled;return packet;
     },consent);
   }
   setDebounce(milliseconds:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     let packet:Uint8Array<ArrayBuffer>;try{packet=asusDebouncePacket(milliseconds,this.candidate);}catch(error){return Promise.reject(error);}
-    if(this.displayed?.settings.debounceMs===undefined)return Promise.reject(new Error('ASUS debounce readback is unavailable.'));
-    return this.mutate(expected=>{
+    if(this.shown?.settings.debounceMs===undefined)return Promise.reject(this.fail('unavailable','ASUS debounce readback is unavailable.',{keepSession:true,setting:'debounce'}));
+    return this.mutate({setting:'debounce'},expected=>{
       new DataView(expected.settings.raw.buffer).setUint16(6+this.candidate.dpiCount*2,packet[4],true);
       expected.settings.debounceMs=milliseconds;return packet;
     },consent);
   }
-  cancel():void{this.end(new Error('ASUS session cancelled.'));}
-  async disconnect():Promise<void>{this.end(new Error('ASUS session closed.'));await this.close();}
 }
 export function createAsusSession(device:HidDevice,options:AsusSessionOptions={}):MouseSession {
-  const candidate=asusWiredCandidate(device);if(!candidate)throw new Error('Unsupported ASUS wired configuration interface.');return new AsusSession(device as OutputDevice,candidate,options);
+  const candidate=asusWiredCandidate(device);if(!candidate)throw new DeviceError('unsupported','Unsupported ASUS wired configuration interface.');return new AsusSession(device as HidTransport,candidate,options);
 }

@@ -1,6 +1,8 @@
-import type {HidApi, HidCollection, HidDevice, HidReport} from '../hid';
+import type {HidCollection, HidDevice, HidReport} from '../hid';
 import type {DeviceRuntimeState} from './runtime';
-import {createHidCloser} from './hid-close';
+import {DeviceError} from './core/device-error';
+import {HidSession} from './core/session';
+import {requireTransport, type HidHost, type HidTransport, type InputReport} from './core/transport';
 import {NAPE_BINDING_COMMAND, decodeNapeEncoder, decodeNapeGestures, decodeNapeKeys, encodeNapeEncoderRead, encodeNapeGesturesRead, encodeNapeKeysRead} from './nape-bindings-codec';
 import {napeBindingGroups, napeBindingPlan} from './nape-binding-settings';
 import {NAPE_CANDIDATES, NAPE_DEFINITION_SOURCE, NAPE_LAUNCHER_SOURCE, NAPE_PRODUCT_API_SOURCE, NAPE_PRODUCT_SOURCE, NAPE_RECEIVER_API_SOURCE, napeCandidate, type NapeConnection} from './nape-candidates';
@@ -15,7 +17,7 @@ export interface NapeDeviceState extends DeviceRuntimeState {
   orientation:{current:number; options:number[]; layers:{layer:number; degrees:number}[]};
   pollingTransport:'usb' | 'receiver';
 }
-export interface NapeSessionOptions {confirmRead?:boolean; timeoutMs?:number; hidApi?:HidApi}
+export interface NapeSessionOptions {confirmRead?:boolean; timeoutMs?:number; hidApi?:HidHost}
 export interface NapeSession extends EventTarget {
   connect():Promise<NapeDeviceState>; read():Promise<NapeDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<NapeDeviceState>;
@@ -24,9 +26,6 @@ export interface NapeSession extends EventTarget {
   setPollingRate(value:number, consent?:{confirm:true}):Promise<NapeDeviceState>;
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<NapeDeviceState>;
   cancel():void; disconnect():Promise<void>;
-}
-interface NapeHidDevice extends HidDevice, EventTarget {
-  opened:boolean; open():Promise<void>; close():Promise<void>; sendReport(reportId:number, data:BufferSource):Promise<void>;
 }
 
 function reportBytes(report:HidReport):number {
@@ -68,141 +67,61 @@ export function matchNapeAdapter(device:HidDevice):NapeAdapterMatch | null {
     evidence:[NAPE_PRODUCT_SOURCE, NAPE_PRODUCT_API_SOURCE, NAPE_DEFINITION_SOURCE, NAPE_LAUNCHER_SOURCE, ...(candidate.connection === 'receiver' ? [NAPE_RECEIVER_API_SOURCE] : [])]};
 }
 
-const OWNERS = new WeakMap<object, symbol>();
-class StaleNapeSettings extends Error {}
+/** Reads that saw the device change keep the session and need a new read before the next edit. */
+const CHANGED = {keepSession:true, refresh:true};
 type BindingDomain = 'buttonKeymaps' | 'encoderKeymaps' | 'gestures';
-interface PendingReply {
-  command:number; subcommand?:number; resolve:(reply:DataView)=>void; reject:(error:Error)=>void; timer:ReturnType<typeof setTimeout>;
-  matches?:(data:Uint8Array)=>boolean; rejectOptional?:(error:Error)=>void;
-}
+/** The reply an exchange waits for. */
+interface ExpectedReply {command:number; subcommand?:number; optional:boolean; matches?:(data:Uint8Array)=>boolean}
 
-class Session extends EventTarget implements NapeSession {
-  private readonly owner = Symbol('nape-session');
-  private readonly aborter = new AbortController();
-  private readonly timeout:number;
-  private readonly hidApi?:HidApi;
-  private readonly confirmRead:boolean;
-  private tail:Promise<unknown> = Promise.resolve();
-  private opening?:Promise<void>;
-  private closer?:()=>Promise<void>;
-  private owned = false;
-  private terminal?:Error;
-  private pending?:PendingReply;
-  private snapshot?:NapeSnapshot;
-  private refreshRequired = false;
+class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeSession {
   private readonly bindingIssues = new Map<BindingDomain,string>();
 
-  constructor(private readonly device:NapeHidDevice, private readonly match:NapeAdapterMatch, options:NapeSessionOptions) {
-    super();
-    this.timeout = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) throw new Error('Invalid Nape timeout.');
-    this.confirmRead = options.confirmRead === true;
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {hid?:HidApi}).hid);
-    this.device.addEventListener('inputreport', this.onInput);
-    this.hidApi?.addEventListener('disconnect', this.onUnplug);
+  constructor(device:HidTransport, private readonly match:NapeAdapterMatch, options:NapeSessionOptions) {
+    const timeoutMs = options.timeoutMs ?? 1800;
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Nape timeout.');
+    super(device, options, {label:'Nape', timeoutMs, input:'construct', text:{
+      consentRead:'Explicit confirmation is required for experimental Nape reads.',
+      identityChanged:'Nape identity or descriptor changed.',
+      busy:'Nape device is already open or opening.',
+      timeout:'Nape communication timed out. Reconnect before retrying.',
+      openTimeout:'Nape open timed out.',
+      concurrent:'Connect the Nape device before protocol I/O.',
+    }});
   }
 
-  private check():void {
-    if (this.terminal) throw this.terminal;
-    if (!this.confirmRead) throw new Error('Explicit confirmation is required for experimental Nape reads.');
+  protected identityHolds():boolean {
     const current = matchNapeAdapter(this.device);
-    if (!current || current.productId !== this.match.productId || current.connection !== this.match.connection) throw new Error('Nape identity or descriptor changed.');
-    if (this.owned && OWNERS.get(this.device) !== this.owner) throw new Error('Nape session ownership changed.');
+    return !!current && current.productId === this.match.productId && current.connection === this.match.connection;
   }
 
-  private onUnplug = (event:Event):void => {
-    if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('Nape device disconnected.'));
-  };
-
-  private onInput = (event:Event):void => {
-    const input = event as Event & {device:HidDevice; reportId:number; data:DataView};
-    const pending = this.pending;
-    if (!pending || input.device !== this.device || input.reportId !== 0) return;
+  /** The copied reply, a reply of the wrong length, or undefined when the report answers another command. */
+  private reply(input:InputReport, expected:ExpectedReply):{value:DataView} | {error:DeviceError} | undefined {
+    if (input.reportId !== 0) return undefined;
     if (!(input.data instanceof DataView) || input.data.byteLength !== NAPE_REPORT_BYTES) {
-      const error = new Error('Nape reply length mismatch.');
-      if (pending.rejectOptional) pending.rejectOptional(error); else this.end(error);
-      return;
+      if (expected.optional) return {error:this.fail('unavailable', 'Nape reply length mismatch.')};
+      throw this.fail('protocol', 'Nape reply length mismatch.');
     }
     const data = new Uint8Array(input.data.buffer, input.data.byteOffset, input.data.byteLength);
-    if (data[0] !== pending.command || (pending.subcommand !== undefined && data[1] !== pending.subcommand)) return;
-    if (pending.matches && !pending.matches(data)) return;
+    if (data[0] !== expected.command || (expected.subcommand !== undefined && data[1] !== expected.subcommand)) return undefined;
+    if (expected.matches && !expected.matches(data)) return undefined;
     const copy = Uint8Array.from(data);
-    pending.resolve(new DataView(copy.buffer));
-  };
-
-  private end(error:Error):void {
-    if (this.terminal) return;
-    this.terminal = error; this.snapshot = undefined; this.aborter.abort();
-    const pending = this.pending; this.pending = undefined;
-    if (pending) {clearTimeout(pending.timer); pending.reject(error);}
-    this.device.removeEventListener('inputreport', this.onInput);
-    this.hidApi?.removeEventListener('disconnect', this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect', {detail:error}));
-    void this.close().catch(() => undefined);
-  }
-
-  private close():Promise<void> {
-    this.closer ??= createHidCloser({device:this.device,ownsDevice:()=>this.owned && OWNERS.get(this.device)===this.owner,opening:()=>this.opening,
-      release:()=>{if(OWNERS.get(this.device)===this.owner)OWNERS.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'Nape'});
-    return this.closer();
-  }
-
-  private async bounded<T>(operation:()=>Promise<T>, timeoutMessage:string):Promise<T> {
-    this.check();
-    let timer:ReturnType<typeof setTimeout> | undefined;
-    let abort:()=>void = () => undefined;
-    try {
-      const value = await Promise.race([Promise.resolve().then(() => {this.check(); return operation();}), new Promise<never>((_resolve, reject) => {
-        abort = () => reject(this.terminal ?? new Error('Nape session cancelled.'));
-        this.aborter.signal.addEventListener('abort', abort, {once:true});
-        timer = setTimeout(() => {const error = new Error(timeoutMessage); this.end(error); reject(error);}, this.timeout);
-      })]);
-      this.check(); return value;
-    } finally {clearTimeout(timer); this.aborter.signal.removeEventListener('abort', abort);}
-  }
-
-  private async open():Promise<void> {
-    if (this.device.opened || OWNERS.has(this.device)) throw new Error('Nape device is already open or opening.');
-    OWNERS.set(this.device, this.owner); this.owned = true;
-    await this.bounded(() => {this.opening = this.device.open(); return this.opening;}, 'Nape open timed out.');
-    this.check();
+    return {value:new DataView(copy.buffer)};
   }
 
   private exchange(packet:Uint8Array<ArrayBuffer>, command:number, subcommand?:number, optional=false, matches?:(data:Uint8Array)=>boolean):Promise<DataView> {
     this.check();
-    if (!this.device.opened || !this.owned || OWNERS.get(this.device) !== this.owner || this.pending) throw new Error('Connect the Nape device before protocol I/O.');
-    return new Promise((resolve, reject) => {
-      let sent = false; let response:DataView | undefined; let optionalError:Error | undefined;
-      const finish = () => {
-        if (!sent || this.terminal || (!response && !optionalError)) return;
-        clearTimeout(timer); this.pending = undefined;
-        if (optionalError) reject(optionalError); else resolve(response!);
-      };
-      const timer = setTimeout(() => {
-        if (optional && sent) {optionalError = new Error('Nape optional mapping read timed out.'); finish();}
-        else this.end(new Error('Nape communication timed out. Reconnect before retrying.'));
-      }, this.timeout);
-      this.pending = {command, subcommand, timer, reject, matches,
-        ...(optional ? {rejectOptional:(error:Error) => {optionalError ??= error; finish();}} : {}),
-        resolve:reply => {response ??= reply; finish();}};
-      Promise.resolve().then(() => {this.check(); return this.device.sendReport(0, packet);}).then(() => {sent = true; finish();}, error => this.end(error instanceof Error ? error : new Error(String(error))));
+    if (!this.owned || !this.device.opened) throw this.fail('not-connected', 'Connect the Nape device before protocol I/O.');
+    const expected:ExpectedReply = {command, subcommand, optional, matches};
+    // A failed optional read wins over a reply that also arrived; both wait for the send to finish.
+    return this.request({
+      send:() => this.device.sendReport!(0, packet),
+      accept:input => this.reply(input, expected),
+      onTimeout:sent => optional && sent ? {error:this.fail('timeout', 'Nape optional mapping read timed out.')} : 'end',
     });
   }
 
   private query(command:number, subcommand?:number, values:readonly number[] = []):Promise<DataView> {
     return this.exchange(encodeNapeCommand(command, subcommand, values), command, subcommand);
-  }
-
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
-    const task = this.tail.then(async () => {
-      try {this.check(); return await operation();}
-      catch (error) {
-        const failure = error instanceof Error ? error : new Error(String(error));
-        if (failure instanceof StaleNapeSettings) this.refreshRequired = true; else this.end(failure);
-        throw failure;
-      }
-    });
-    this.tail = task.catch(() => undefined); return task;
   }
 
   private async optionalBinding<T>(domain:BindingDomain, read:()=>Promise<T>):Promise<T | undefined> {
@@ -225,14 +144,14 @@ class Session extends EventTarget implements NapeSession {
     const firmware = decodeNapeFirmware(await this.query(NAPE_COMMAND.firmware));
     const layerCount = decodeNapeLayerCount(await this.query(NAPE_COMMAND.layerCount));
     const currentLayer = decodeNapeCurrentLayer(await this.query(NAPE_COMMAND.currentLayer));
-    if (currentLayer >= layerCount) throw new Error('Nape current layer exceeds the reported layer count.');
+    if (currentLayer >= layerCount) throw this.fail('protocol', 'Nape current layer exceeds the reported layer count.');
     const currentOrientation = decodeNapeOrientation(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.orientationGet), NAPE_COMMAND.orientationGet);
     const layerOrientations:number[] = [];
     for (let layer = 0; layer < layerCount; layer++) layerOrientations.push(decodeNapeOrientation(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.layerOrientationGet, [layer]), NAPE_COMMAND.layerOrientationGet));
-    if (currentOrientation !== layerOrientations[currentLayer]) throw new Error('Nape current orientation does not match the active layer.');
+    if (currentOrientation !== layerOrientations[currentLayer]) throw this.fail('protocol', 'Nape current orientation does not match the active layer.');
     const dpiGearCount = decodeNapeDpiGearCount(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiGearCountGet));
     const activeDpiStage = decodeNapeActiveDpiStage(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiStageGet));
-    if (activeDpiStage >= dpiGearCount) throw new Error('Nape active DPI stage exceeds the reported gear count.');
+    if (activeDpiStage >= dpiGearCount) throw this.fail('protocol', 'Nape active DPI stage exceeds the reported gear count.');
     const dpiStages:number[] = [];
     for (let stage = 0; stage < dpiGearCount; stage++) dpiStages.push(decodeNapeDpiValue(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiValueGet, [stage])));
     const polling = decodeNapePolling(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.pollingGet));
@@ -253,7 +172,7 @@ class Session extends EventTarget implements NapeSession {
       return rows;
     });
     const gestures = await this.optionalBinding('gestures',async () => decodeNapeGestures(await this.exchange(encodeNapeGesturesRead(),0xa7,NAPE_BINDING_COMMAND.gestureGet,true)));
-    if (receiver && JSON.stringify(receiver) !== JSON.stringify(decodeNapeReceiver(await this.query(NAPE_COMMAND.receiver)))) throw new StaleNapeSettings('Nape receiver identity changed during reading. Refresh settings.');
+    if (receiver && JSON.stringify(receiver) !== JSON.stringify(decodeNapeReceiver(await this.query(NAPE_COMMAND.receiver)))) throw this.fail('changed-during-read', 'Nape receiver identity changed during reading. Refresh settings.', CHANGED);
     return {connection:this.match.connection, firmware, layerCount, currentLayer, currentOrientation, layerOrientations,
       dpiGearCount, activeDpiStage, dpiStages, polling, ...(receiver ? {receiver} : {}),
       ...(buttonKeymaps ? {buttonKeymaps} : {}), ...(encoderKeymaps ? {encoderKeymaps} : {}), ...(gestures ? {gestures} : {})};
@@ -263,13 +182,12 @@ class Session extends EventTarget implements NapeSession {
     const before = await this.readSnapshot();
     const after = await this.readSnapshot();
     this.omitUnavailable(before); this.omitUnavailable(after);
-    if (napeSnapshotKey(before) !== napeSnapshotKey(after)) throw new StaleNapeSettings('Nape settings changed during reading. Refresh settings.');
+    if (napeSnapshotKey(before) !== napeSnapshotKey(after)) throw this.fail('changed-during-read', 'Nape settings changed during reading. Refresh settings.', CHANGED);
     return after;
   }
 
   private publish(snapshot:NapeSnapshot):NapeDeviceState {
     this.check();
-    this.snapshot = structuredClone(snapshot); this.refreshRequired = false;
     const receiver = snapshot.connection === 'receiver';
     const dpi = snapshot.dpiStages[snapshot.activeDpiStage];
     const rate = receiver ? snapshot.polling.receiverRate : snapshot.polling.usbRate;
@@ -290,8 +208,7 @@ class Session extends EventTarget implements NapeSession {
       telemetry:{firmware:snapshot.firmware, dpiX:dpi, dpiY:dpi, dpiStages:snapshot.dpiStages.map(value => ({x:value, y:value})), activeStage:snapshot.activeDpiStage + 1, pollingRateHz:rate},
     };
     if (this.bindingIssues.size) state.featureIssues = [...this.bindingIssues].map(([domain,message]) => ({feature:'buttons',kind:'read',message:`${domain}: ${message}`}));
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
-    return structuredClone(state);
+    return this.showState(state, snapshot);
   }
 
   connect():Promise<NapeDeviceState> {
@@ -302,138 +219,139 @@ class Session extends EventTarget implements NapeSession {
     return this.enqueue(async () => {this.bindingIssues.clear(); return this.publish(await this.stableSnapshot());});
   }
 
-  private write(shown:string, build:(snapshot:NapeSnapshot)=>{packet:Uint8Array<ArrayBuffer>; expected:NapeSnapshot}, ack?:{command:number;subcommand?:number;matches?:(data:Uint8Array)=>boolean}):Promise<NapeDeviceState> {
-    return this.enqueue(async () => {
-      const stale = () => {this.refreshRequired = true; return new StaleNapeSettings('Nape settings changed since display. Explicitly refresh before applying.');};
-      if (!this.snapshot || this.refreshRequired || napeSnapshotKey(this.snapshot) !== shown) throw stale();
-      let before:NapeSnapshot;
-      try {before = await this.stableSnapshot();} catch (error) {if (error instanceof StaleNapeSettings) throw stale(); throw error;}
-      if (napeSnapshotKey(before) !== shown) {this.publish(before); throw stale();}
-      const {packet, expected} = build(before);
-      if (napeSnapshotKey(before) === napeSnapshotKey(expected)) return this.publish(before);
-      // ACKs never replace independent GET verification.
+  /** The queued part of every write: re-read, build the frame, send it and verify it with an independent read. */
+  private async write(shown:string, build:(snapshot:NapeSnapshot)=>{packet:Uint8Array<ArrayBuffer>; expected:NapeSnapshot}, ack?:{command:number;subcommand?:number;matches?:(data:Uint8Array)=>boolean}):Promise<NapeDeviceState> {
+    const stale = () => {this.refreshRequired = true; return this.fail('stale', 'Nape settings changed since display. Explicitly refresh before applying.', CHANGED);};
+    if (!this.shown || this.refreshRequired || napeSnapshotKey(this.shown) !== shown) throw stale();
+    let before:NapeSnapshot;
+    try {before = await this.stableSnapshot();} catch (error) {if (error instanceof DeviceError && error.code === 'changed-during-read') throw stale(); throw error;}
+    if (napeSnapshotKey(before) !== shown) {this.publish(before); throw stale();}
+    const {packet, expected} = build(before);
+    if (napeSnapshotKey(before) === napeSnapshotKey(expected)) return this.publish(before);
+    // ACKs never replace independent GET verification.
+    await this.sending(async () => {
       if (ack) await this.exchange(packet, ack.command, ack.subcommand, false, ack.matches);
-      else await this.bounded(() => this.device.sendReport(0, packet), 'Nape write timed out. Reconnect before retrying.');
-      const after = await this.stableSnapshot().catch(error => {throw new Error(`Nape post-write snapshot failed: ${error instanceof Error ? error.message : String(error)}`);});
-      const missing = (['buttonKeymaps','encoderKeymaps','gestures'] as const).filter(domain => expected[domain] && !after[domain]);
-      if (missing.length) {
-        this.omitUnavailable(expected);
-        if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw new Error('Nape readback mismatch outside the unavailable mapping.');
-        this.publish(after); this.refreshRequired = true;
-        throw new StaleNapeSettings(`Nape write was sent, but ${missing.join(', ')} readback is unavailable. Refresh before applying again; the write was not retried.`);
-      }
-      if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw new Error('Nape setting readback mismatch or another setting changed.');
-      return this.publish(after);
+      else await this.io(() => this.device.sendReport!(0, packet), {timeoutText:'Nape write timed out. Reconnect before retrying.'});
     });
+    const after = await this.verifying(() => this.stableSnapshot()).catch(error => {throw this.fail('write-unconfirmed', `Nape post-write snapshot failed: ${error instanceof Error ? error.message : String(error)}`);});
+    const missing = (['buttonKeymaps','encoderKeymaps','gestures'] as const).filter(domain => expected[domain] && !after[domain]);
+    if (missing.length) {
+      this.omitUnavailable(expected);
+      if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw this.fail('readback-mismatch', 'Nape readback mismatch outside the unavailable mapping.');
+      this.publish(after); this.refreshRequired = true;
+      throw this.fail('write-unconfirmed', `Nape write was sent, but ${missing.join(', ')} readback is unavailable. Refresh before applying again; the write was not retried.`, CHANGED);
+    }
+    if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw this.fail('readback-mismatch', 'Nape setting readback mismatch or another setting changed.');
+    return this.publish(after);
   }
 
   setDpi(value:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Nape writes.'));
-    if (!validNapeDpi(value)) return Promise.reject(new Error('Nape DPI must be 400–4000 in steps of 50.'));
-    if (!this.snapshot) return Promise.reject(this.terminal ?? new Error('Connect the Nape device first.'));
-    const stage = this.snapshot.activeDpiStage;
-    return this.setDpiAt(stage, value);
+    return this.writeSetting({setting:'dpi'}, consent, () => {
+      if (!validNapeDpi(value)) throw this.fail('invalid-value', 'Nape DPI must be 400–4000 in steps of 50.', {keepSession:true, setting:'dpi'});
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'dpi'});
+      const stage = this.shown.activeDpiStage;
+      return this.dpiStageWrite(stage, value);
+    });
   }
 
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Nape writes.'));
-    if (!this.snapshot) return Promise.reject(this.terminal ?? new Error('Connect the Nape device first.'));
-    if (!Number.isInteger(stage) || stage < 1 || stage > this.snapshot.dpiGearCount || !validNapeDpi(value)) return Promise.reject(new Error('Unsupported Nape DPI stage or value.'));
-    return this.setDpiAt(stage - 1, value);
+    return this.writeSetting({setting:'dpiStage', item:stage}, consent, () => {
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'dpiStage'});
+      if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount || !validNapeDpi(value)) throw this.fail('invalid-value', 'Unsupported Nape DPI stage or value.', {keepSession:true, setting:'dpiStage'});
+      return this.dpiStageWrite(stage - 1, value);
+    });
   }
 
-  private setDpiAt(stage:number, value:number):Promise<NapeDeviceState> {
-    const shown = napeSnapshotKey(this.snapshot!);
+  /** The queued write that stores `value` in the zero-based `stage`. */
+  private dpiStageWrite(stage:number, value:number):()=>Promise<NapeDeviceState> {
+    const shown = napeSnapshotKey(this.shown!);
     encodeNapeDpiStageValue(stage, value);
-    return this.write(shown, snapshot => {
-      if (stage >= snapshot.dpiGearCount) throw new StaleNapeSettings('Nape DPI stage is no longer available. Refresh settings.');
+    return () => this.write(shown, snapshot => {
+      if (stage >= snapshot.dpiGearCount) throw this.fail('stale', 'Nape DPI stage is no longer available. Refresh settings.', CHANGED);
       const expected = structuredClone(snapshot); expected.dpiStages[stage] = value;
       return {packet:encodeNapeDpiStageValue(stage, value), expected};
     });
   }
 
   setActiveDpiStage(stage:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Nape writes.'));
-    if (!this.snapshot) return Promise.reject(this.terminal ?? new Error('Connect the Nape device first.'));
-    if (!Number.isInteger(stage) || stage < 1 || stage > this.snapshot.dpiGearCount) return Promise.reject(new Error('Unsupported Nape active DPI stage.'));
-    const target = stage - 1, shown = napeSnapshotKey(this.snapshot);
-    encodeNapeActiveDpiStage(target);
-    return this.write(shown, snapshot => {
-      if (target >= snapshot.dpiGearCount) throw new StaleNapeSettings('Nape DPI stage is no longer available. Refresh settings.');
-      const expected = structuredClone(snapshot); expected.activeDpiStage = target;
-      return {packet:encodeNapeActiveDpiStage(target), expected};
+    return this.writeSetting({setting:'activeDpiStage', item:stage}, consent, () => {
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'activeDpiStage'});
+      if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount) throw this.fail('invalid-value', 'Unsupported Nape active DPI stage.', {keepSession:true, setting:'activeDpiStage'});
+      const target = stage - 1, shown = napeSnapshotKey(this.shown);
+      encodeNapeActiveDpiStage(target);
+      return () => this.write(shown, snapshot => {
+        if (target >= snapshot.dpiGearCount) throw this.fail('stale', 'Nape DPI stage is no longer available. Refresh settings.', CHANGED);
+        const expected = structuredClone(snapshot); expected.activeDpiStage = target;
+        return {packet:encodeNapeActiveDpiStage(target), expected};
+      });
     });
   }
 
   setPollingRate(value:number, consent?:{confirm:true}):Promise<NapeDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Nape writes.'));
-    let exponent:number;
-    try {exponent = napePollingExponent(value);} catch (error) {return Promise.reject(error);}
-    if (!this.snapshot) return Promise.reject(this.terminal ?? new Error('Connect the Nape device first.'));
-    const displayedMask = this.snapshot.connection === 'receiver' ? this.snapshot.polling.receiverMask : this.snapshot.polling.usbMask;
-    if (!(displayedMask & (1 << exponent))) return Promise.reject(new Error('Polling rate is not present in the Nape transport table.'));
-    const shown = napeSnapshotKey(this.snapshot);
-    return this.write(shown, snapshot => {
-      const receiver = snapshot.connection === 'receiver';
-      const mask = receiver ? snapshot.polling.receiverMask : snapshot.polling.usbMask;
-      if (!(mask & (1 << exponent))) throw new Error('Polling rate is not present in the Nape transport table.');
-      const expected = structuredClone(snapshot);
-      if (receiver) {expected.polling.receiverExponent = exponent; expected.polling.receiverRate = value;}
-      else {expected.polling.usbExponent = exponent; expected.polling.usbRate = value;}
-      return {packet:encodeNapePolling(receiver ? snapshot.polling.usbExponent : exponent, receiver ? exponent : snapshot.polling.receiverExponent),
-        expected};
+    return this.writeSetting({setting:'pollingRate'}, consent, () => {
+      const exponent = napePollingExponent(value);
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'pollingRate'});
+      const displayedMask = this.shown.connection === 'receiver' ? this.shown.polling.receiverMask : this.shown.polling.usbMask;
+      if (!(displayedMask & (1 << exponent))) throw this.fail('invalid-value', 'Polling rate is not present in the Nape transport table.', {keepSession:true, setting:'pollingRate'});
+      const shown = napeSnapshotKey(this.shown);
+      return () => this.write(shown, snapshot => {
+        const receiver = snapshot.connection === 'receiver';
+        const mask = receiver ? snapshot.polling.receiverMask : snapshot.polling.usbMask;
+        if (!(mask & (1 << exponent))) throw this.fail('invalid-value', 'Polling rate is not present in the Nape transport table.', {setting:'pollingRate'});
+        const expected = structuredClone(snapshot);
+        if (receiver) {expected.polling.receiverExponent = exponent; expected.polling.receiverRate = value;}
+        else {expected.polling.usbExponent = exponent; expected.polling.usbRate = value;}
+        return {packet:encodeNapePolling(receiver ? snapshot.polling.usbExponent : exponent, receiver ? exponent : snapshot.polling.receiverExponent),
+          expected};
+      });
     });
   }
 
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<NapeDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Nape writes.'));
-    if (typeof id === 'string' && id.startsWith('nape-')) {
-      if (!this.snapshot) return Promise.reject(this.terminal ?? new Error('Connect the Nape device first.'));
-      try {
-        const plan = napeBindingPlan(this.snapshot,id,values);
-        const selected = {...values};
-        return this.write(napeSnapshotKey(this.snapshot),snapshot => napeBindingPlan(snapshot,id,selected),plan.ack);
-      } catch (error) {return Promise.reject(error);}
-    }
-    const field = id === 'trackballOrientation' ? 'degrees' : id === 'activeLayer' ? 'layer' : undefined;
-    if (!field || !values || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.prototype.hasOwnProperty.call(values, field)) {
-      return Promise.reject(new Error('Unsupported Nape setting group.'));
-    }
-    if (!this.snapshot) return Promise.reject(this.terminal ?? new Error('Connect the Nape device first.'));
-    if (id === 'activeLayer') {
-      const requested = values.layer;
-      if (!Number.isInteger(requested) || requested < 1 || requested > this.snapshot.layerCount) return Promise.reject(new Error('Unsupported Nape active layer.'));
-      const target = requested - 1, shown = napeSnapshotKey(this.snapshot);
-      return this.write(shown, snapshot => {
-        if (target >= snapshot.layerCount || snapshot.layerOrientations.length !== snapshot.layerCount) throw new StaleNapeSettings('Nape layer table changed. Refresh settings.');
-        const expected = structuredClone(snapshot);
-        expected.currentLayer = target;
-        expected.currentOrientation = expected.layerOrientations[target];
-        return {packet:encodeNapeLayer(target), expected};
-      }, {command:NAPE_COMMAND.user, subcommand:NAPE_COMMAND.layerSet});
-    }
-    const degrees = values.degrees;
-    try {encodeNapeOrientation(this.snapshot.currentLayer, degrees);} catch (error) {return Promise.reject(error);}
-    const layer = this.snapshot.currentLayer, shown = napeSnapshotKey(this.snapshot);
-    return this.write(shown, snapshot => {
-      if (snapshot.currentLayer !== layer || snapshot.currentOrientation !== snapshot.layerOrientations[layer]) {
-        throw new StaleNapeSettings('Nape active layer or orientation changed. Refresh settings.');
+    return this.writeSetting({setting:'settingGroup', item:id}, consent, () => {
+      if (typeof id === 'string' && id.startsWith('nape-')) {
+        if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'settingGroup'});
+        const plan = napeBindingPlan(this.shown,id,values);
+        const selected = {...values}, shown = napeSnapshotKey(this.shown);
+        return () => this.write(shown,snapshot => napeBindingPlan(snapshot,id,selected),plan.ack);
       }
-      const expected = structuredClone(snapshot);
-      expected.currentOrientation = degrees;
-      expected.layerOrientations[layer] = degrees;
-      return {packet:encodeNapeOrientation(layer, degrees), expected};
+      const field = id === 'trackballOrientation' ? 'degrees' : id === 'activeLayer' ? 'layer' : undefined;
+      if (!field || !values || Array.isArray(values) || Object.keys(values).length !== 1 || !Object.prototype.hasOwnProperty.call(values, field)) {
+        throw this.fail('invalid-value', 'Unsupported Nape setting group.', {keepSession:true, setting:'settingGroup'});
+      }
+      if (!this.shown) throw this.failure ?? this.fail('not-connected', 'Connect the Nape device first.', {keepSession:true, setting:'settingGroup'});
+      if (id === 'activeLayer') {
+        const requested = values.layer;
+        if (!Number.isInteger(requested) || requested < 1 || requested > this.shown.layerCount) throw this.fail('invalid-value', 'Unsupported Nape active layer.', {keepSession:true, setting:'settingGroup'});
+        const target = requested - 1, shown = napeSnapshotKey(this.shown);
+        return () => this.write(shown, snapshot => {
+          if (target >= snapshot.layerCount || snapshot.layerOrientations.length !== snapshot.layerCount) throw this.fail('stale', 'Nape layer table changed. Refresh settings.', CHANGED);
+          const expected = structuredClone(snapshot);
+          expected.currentLayer = target;
+          expected.currentOrientation = expected.layerOrientations[target];
+          return {packet:encodeNapeLayer(target), expected};
+        }, {command:NAPE_COMMAND.user, subcommand:NAPE_COMMAND.layerSet});
+      }
+      const degrees = values.degrees;
+      encodeNapeOrientation(this.shown.currentLayer, degrees);
+      const layer = this.shown.currentLayer, shown = napeSnapshotKey(this.shown);
+      return () => this.write(shown, snapshot => {
+        if (snapshot.currentLayer !== layer || snapshot.currentOrientation !== snapshot.layerOrientations[layer]) {
+          throw this.fail('stale', 'Nape active layer or orientation changed. Refresh settings.', CHANGED);
+        }
+        const expected = structuredClone(snapshot);
+        expected.currentOrientation = degrees;
+        expected.layerOrientations[layer] = degrees;
+        return {packet:encodeNapeOrientation(layer, degrees), expected};
+      });
     });
   }
-
-  cancel():void {this.end(new Error('Nape session cancelled.'));}
-  async disconnect():Promise<void> {this.cancel(); await this.close();}
 }
 
 export function createNapeSession(device:HidDevice, options:NapeSessionOptions = {}):NapeSession {
-  const match = matchNapeAdapter(device); const hid = device as NapeHidDevice;
-  if (!match || !['open','close','sendReport','addEventListener','removeEventListener'].every(key => typeof (hid as unknown as Record<string,unknown>)[key] === 'function')) {
-    throw new Error('No reviewed Keychron Nape Pro control interface.');
+  const match = matchNapeAdapter(device); const hid = requireTransport(device, ['output','input']);
+  if (!match || !hid) {
+    throw new DeviceError('unsupported', 'No reviewed Keychron Nape Pro control interface.');
   }
   return new Session(hid, match, options);
 }

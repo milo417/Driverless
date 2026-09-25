@@ -1,15 +1,25 @@
-import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
+import type {HidCollection,HidDevice,HidReport} from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
-import {createHidCloser} from './hid-close';
+import {DeviceError,toDeviceError} from './core/device-error';
+import {HidSession} from './core/session';
+import {requireTransport,type HidTransport,type InputReport} from './core/transport';
+import type {WriteTarget} from './core/write-gate';
 import {decodeEepromResponse,encodeEepromRead,encodeEepromSimple,updateEepromScalar} from './eeprom16-codec';
 import {AULA_PIDS,AULA_SLEEP_SECONDS,AULA_ADDRESSES,aulaPollingOptions,decodeAulaIdentity,decodeAulaSetting,encodeAulaIdentityRead,encodeAulaSetting,validAulaSetting,type AulaIdentity,type AulaSetting} from './aula-codec';
 
-type Device=HidDevice&EventTarget&{opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>};
 type Snapshot={identity:AulaIdentity;profile?:number;bytes:Uint8Array;known:Uint8Array;values:Partial<Record<AulaSetting,number>>};
-const owners=new WeakMap<object,symbol>();
 const settings=Object.keys(AULA_ADDRESSES) as AulaSetting[];
-class AulaConflict extends Error {}
-class OptionalRead extends Error {}
+/** Changes found by a read keep the session and need a new read before the next edit. */
+const CONFLICT={keepSession:true,refresh:true};
+/** An optional page or profile read that failed. The family records the gap and keeps reading. */
+class OptionalRead extends DeviceError {
+  constructor(message:string){super('unavailable',message);}
+}
+/** What a single-setting edit changes, as the write gate names it. */
+const SETTING_TARGETS:Record<Exclude<AulaSetting,'polling-rate'|'sensor-mode'>,WriteTarget>={
+  'motion-sync':{setting:'motionSync'},'angle-snapping':{setting:'angleSnapping'},lod:{setting:'liftOffDistance'},debounce:{setting:'debounce'},
+  ripple:{setting:'settingGroup',item:'aula-ripple'},sleep:{setting:'settingGroup',item:'aula-sleep'},
+};
 function reportBytes(report:HidReport):number{
   if(!Array.isArray(report.items)||!report.items.length)return -1;
   return report.items.reduce((bits,item)=>Number.isInteger(item.reportSize)&&Number.isInteger(item.reportCount)&&item.reportSize>0&&item.reportCount>0?bits+item.reportSize*item.reportCount:NaN,0)/8;
@@ -33,63 +43,44 @@ export function matchAulaAdapter(device:HidDevice):RuntimeAdapterMatch|null{
 function same(a:Snapshot,b:Snapshot):boolean{
   return JSON.stringify(a.identity)===JSON.stringify(b.identity)&&a.profile===b.profile&&a.bytes.every((byte,i)=>!a.known[i]||!b.known[i]||byte===b.bytes[i]);
 }
-class Session extends EventTarget implements MouseSession{
-  private token=Symbol('aula');private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;
-  private failure?:Error;private aborter=new AbortController();private tail:Promise<unknown>=Promise.resolve();
-  private displayed?:Snapshot;private refreshRequired=false;private timeout:number;private hid?:HidApi;
+class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession{
   private pages=new Map<number,string>();private profileIssue?:string;private fieldIssues=new Map<AulaSetting,string>();
-  private pending?:{request:Uint8Array;resolve:(data:Uint8Array)=>void;reject:(error:Error)=>void;optional:boolean};
-  constructor(private device:Device,private match:RuntimeAdapterMatch,private options:MouseSessionOptions){
-    super();this.timeout=options.timeoutMs??1800;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid AULA timeout.');
-    this.hid=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
-    device.addEventListener('inputreport',this.onInput);this.hid?.addEventListener('disconnect',this.onUnplug);
+  constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
+    const timeoutMs=options.timeoutMs??1800;
+    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid AULA timeout.');
+    super(device,options,{label:'AULA',timeoutMs,input:'construct',text:{
+      consentRead:'Confirm AULA reads before connecting.',
+      consentWrite:'Confirm AULA writes before applying.',
+      identityChanged:'AULA endpoint or descriptor changed.',
+      ownershipChanged:'AULA ownership changed.',
+      busy:'AULA device is already open.',
+      notConnected:'Connect AULA before exchanging commands.',
+      timeout:'AULA transport timed out. Reconnect to inspect the result.',
+      concurrent:'Connect AULA before exchanging commands.',
+      closed:'AULA session disconnected.',
+    }});
   }
-  private onUnplug=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('AULA device disconnected.'));};
-  private onInput=(event:Event)=>{
-    const e=event as Event&{device:HidDevice;reportId:number;data:DataView},p=this.pending;
-    if(!p||e.device!==this.device||e.reportId!==8||!(e.data instanceof DataView))return;
-    if(e.data.byteLength&&e.data.getUint8(0)!==p.request[0])return;
-    if(p.request[0]===8&&e.data.byteLength>=5&&(e.data.getUint8(2)!==p.request[2]||e.data.getUint8(3)!==p.request[3]))return;
-    try{p.resolve(decodeEepromResponse(e.data,p.request));}
-    catch(error){p.reject(p.optional?new OptionalRead(String(error)):error instanceof Error?error:new Error(String(error)));}
-  };
-  private check():void{
-    if(this.failure)throw this.failure;
-    if(this.options.confirmRead!==true)throw new Error('Confirm AULA reads before connecting.');
+  protected identityHolds():boolean{
     const match=matchAulaAdapter(this.device);
-    if(!match||match.productId!==this.match.productId)throw new Error('AULA endpoint or descriptor changed.');
-    if(this.owned&&owners.get(this.device)!==this.token)throw new Error('AULA ownership changed.');
+    return !!match&&match.productId===this.match.productId;
   }
-  private close():Promise<void>{
-    this.closer??=createHidCloser({device:this.device,ownsDevice:()=>this.owned&&owners.get(this.device)===this.token,opening:()=>this.opening,
-      release:()=>{if(owners.get(this.device)===this.token)owners.delete(this.device);this.owned=false;},timeoutMs:this.timeout,label:'AULA'});
-    return this.closer();
-  }
-  private end(error:Error):void{
-    if(this.failure)return;this.failure=error;this.displayed=undefined;this.aborter.abort();this.pending?.reject(error);this.pending=undefined;
-    this.device.removeEventListener('inputreport',this.onInput);this.hid?.removeEventListener('disconnect',this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect',{detail:error}));void this.close().catch(()=>undefined);
-  }
-  private async io<T>(operation:()=>Promise<T>,optionalTimeout?:()=>boolean):Promise<T>{
-    this.check();let timer:ReturnType<typeof setTimeout>|undefined;let abort=()=>{};
-    try{return await Promise.race([Promise.resolve().then(()=>{this.check();return operation();}),new Promise<never>((_,reject)=>{
-      abort=()=>reject(this.failure??new Error('AULA cancelled.'));this.aborter.signal.addEventListener('abort',abort,{once:true});
-      timer=setTimeout(()=>{if(optionalTimeout?.()){reject(new OptionalRead('AULA optional read timed out.'));return;}
-        const error=new Error('AULA transport timed out. Reconnect to inspect the result.');this.end(error);reject(error);},this.timeout);
-    })]);}finally{clearTimeout(timer);this.aborter.signal.removeEventListener('abort',abort);}
+  /** The reply to `request`: its payload, an undecodable reply, or undefined when the report answers another command. */
+  private reply(input:InputReport,request:Uint8Array,optional:boolean):{value:Uint8Array}|{error:DeviceError}|undefined{
+    if(input.reportId!==8||!(input.data instanceof DataView))return undefined;
+    if(input.data.byteLength&&input.data.getUint8(0)!==request[0])return undefined;
+    if(request[0]===8&&input.data.byteLength>=5&&(input.data.getUint8(2)!==request[2]||input.data.getUint8(3)!==request[3]))return undefined;
+    try{return {value:decodeEepromResponse(input.data,request)};}
+    catch(error){return {error:optional?new OptionalRead(String(error)):toDeviceError(error)};}
   }
   private async command(request:Uint8Array<ArrayBuffer>,optional=false):Promise<Uint8Array>{
-    this.check();if(!this.owned||!this.device.opened||this.pending)throw new Error('Connect AULA before exchanging commands.');
-    let sent=false;const response=new Promise<Uint8Array>((resolve,reject)=>{this.pending={request,optional,resolve,reject};});
-    void response.catch(()=>undefined);const pending=this.pending;
-    try{return await this.io(async()=>{await this.device.sendReport(8,request);sent=true;return response;},optional?()=>sent:undefined);}
-    finally{if(this.pending===pending)this.pending=undefined;}
-  }
-  private enqueue<T>(operation:()=>Promise<T>):Promise<T>{
-    const task=this.tail.then(async()=>{try{this.check();return await operation();}catch(error){
-      const e=error instanceof Error?error:new Error(String(error));if(e instanceof AulaConflict)this.refreshRequired=true;else this.end(e);throw e;
-    }});this.tail=task.catch(()=>undefined);return task;
+    this.check();if(!this.owned||!this.device.opened)throw this.fail('not-connected','Connect AULA before exchanging commands.');
+    return this.request({
+      send:()=>this.device.sendReport!(8,request),
+      accept:input=>this.reply(input,request,optional),
+      // An optional read that was sent but got no answer is a gap, not a lost device.
+      onTimeout:sent=>optional&&sent?{error:new OptionalRead('AULA optional read timed out.')}:'end',
+      firstReplyWins:true,
+    });
   }
   private async profile():Promise<number|undefined>{
     if(this.profileIssue)return;
@@ -100,7 +91,7 @@ class Session extends EventTarget implements MouseSession{
     const identity=decodeAulaIdentity(await this.command(encodeAulaIdentityRead()));
     if(identity.connection==='receiver'){
       const online=await this.command(encodeEepromSimple('online'));
-      if(online.length<1||online[0]!==1)throw new Error('AULA receiver has no online mouse.');
+      if(online.length<1||online[0]!==1)throw this.fail('device-not-ready','AULA receiver has no online mouse.');
     }
     return identity;
   }
@@ -112,10 +103,12 @@ class Session extends EventTarget implements MouseSession{
       catch(error){if(!(error instanceof OptionalRead))throw error;this.pages.set(address,error.message);}
     }
     const profile=await this.profile(),after=await this.identity();
-    if(JSON.stringify(identity)!==JSON.stringify(after)||firstProfile!==profile)throw new AulaConflict('AULA identity or profile changed during reading. Refresh settings.');
+    if(JSON.stringify(identity)!==JSON.stringify(after)||firstProfile!==profile)throw this.fail('changed-during-read','AULA identity or profile changed during reading. Refresh settings.',CONFLICT);
     const values:Snapshot['values']={};
     for(const setting of settings){const address=AULA_ADDRESSES[setting];
-      try{if(!known[address]||!known[address+1])throw new Error(`AULA ${setting} page is unavailable.`);values[setting]=decodeAulaSetting(bytes,setting);}
+      // The issue keeps the 'Error: ' prefix it had when this was a thrown plain Error.
+      if(!known[address]||!known[address+1]){this.fieldIssues.set(setting,`Error: AULA ${setting} page is unavailable.`);continue;}
+      try{values[setting]=decodeAulaSetting(bytes,setting);}
       catch(error){this.fieldIssues.set(setting,String(error));}
     }
     if(values['polling-rate']!==undefined&&!aulaPollingOptions(this.match.productId,identity).includes(values['polling-rate'])){
@@ -125,7 +118,7 @@ class Session extends EventTarget implements MouseSession{
   }
   private async snapshot():Promise<Snapshot>{
     const first=await this.sample(),last=await this.sample();
-    if(!same(first,last))throw new AulaConflict('AULA configuration changed during reading. Refresh settings.');
+    if(!same(first,last))throw this.fail('changed-during-read','AULA configuration changed during reading. Refresh settings.',CONFLICT);
     for(const setting of settings)if(this.fieldIssues.has(setting))delete last.values[setting];
     return last;
   }
@@ -147,59 +140,57 @@ class Session extends EventTarget implements MouseSession{
     if(groups.length)state.settingGroups=groups;
     const issues:NonNullable<DeviceRuntimeState['featureIssues']>=[...this.fieldIssues].map(([setting,message])=>({feature:setting==='sleep'?'power':['polling-rate','sensor-mode'].includes(setting)?'polling-rate':'sensor',message}));
     if(this.profileIssue)issues.push({feature:'profile',message:this.profileIssue});if(issues.length)state.featureIssues=issues;
-    this.displayed=structuredClone(snapshot);this.refreshRequired=false;this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return state;
+    return this.showState(state,snapshot);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
-    if(this.owned||this.device.opened||owners.has(this.device))throw new Error('AULA device is already open.');
-    owners.set(this.device,this.token);this.owned=true;this.opening=Promise.resolve().then(()=>{this.check();return this.device.open();});await this.io(()=>this.opening!);
+    await this.open();
     return this.publish(await this.snapshot());
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.pages.clear();this.fieldIssues.clear();this.profileIssue=undefined;return this.publish(await this.snapshot());});}
-  private set(setting:AulaSetting,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    return this.edit([{setting,value}],consent);
+  private set(setting:keyof typeof SETTING_TARGETS,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    return this.edit(SETTING_TARGETS[setting],[{setting,value}],consent);
   }
-  private edit(changes:{setting:AulaSetting;value:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    let shown:Snapshot;
-    try{this.check();if(consent?.confirm!==true)throw new Error('Confirm AULA writes before applying.');
-      if(changes.some(({setting,value})=>!validAulaSetting(setting,value)))throw new Error('Unsupported AULA setting value.');
-      if(!this.displayed||this.displayed.profile===undefined||changes.some(({setting})=>this.displayed!.values[setting]===undefined)||this.refreshRequired)throw new Error('Refresh the required AULA setting and profile before editing.');
-      shown=structuredClone(this.displayed);
-    }catch(error){return Promise.reject(error);}
-    return this.enqueue(async()=>{
-      if(!this.displayed||this.refreshRequired||!same(shown,this.displayed))throw new AulaConflict('AULA settings changed since the edit was requested. Refresh settings.');
-      let before=await this.snapshot();if(!same(shown,before)||changes.some(({setting})=>before.values[setting]===undefined))throw new AulaConflict('AULA preflight changed or required readback is unavailable. Refresh settings.');
-      for(const {setting,value} of changes){
-        if(before.values[setting]===undefined)throw new AulaConflict('AULA required readback became unavailable after a partial change. No SET was repeated; refresh settings.');
-        if(before.values[setting]===value)continue;
-        const packet=encodeAulaSetting(setting,value),expected=structuredClone(before);
-        expected.bytes=updateEepromScalar(before.bytes,AULA_ADDRESSES[setting],packet[5]);expected.values[setting]=value;
-        await this.command(packet);
-        const after=await this.snapshot();
-        if(after.values[setting]!==value||!same(expected,after))throw new AulaConflict('AULA independent readback did not confirm the write. No SET was repeated; refresh to inspect the result.');
-        before=after;
-      }
-      return this.publish(before);
+  private edit(target:WriteTarget,changes:{setting:AulaSetting;value:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    // Checked before consent, as before the shared core.
+    try{this.check();}catch(error){return Promise.reject(error);}
+    return this.writeSetting(target,consent,()=>{
+      if(changes.some(({setting,value})=>!validAulaSetting(setting,value)))throw this.fail('invalid-value','Unsupported AULA setting value.',{keepSession:true,setting:target.setting});
+      if(!this.shown||this.shown.profile===undefined||changes.some(({setting})=>this.shown!.values[setting]===undefined)||this.refreshRequired)throw this.fail('stale','Refresh the required AULA setting and profile before editing.',{keepSession:true,setting:target.setting});
+      const shown=structuredClone(this.shown);
+      return async()=>{
+        if(!this.shown||this.refreshRequired||!same(shown,this.shown))throw this.fail('stale','AULA settings changed since the edit was requested. Refresh settings.',CONFLICT);
+        let before=await this.snapshot();if(!same(shown,before)||changes.some(({setting})=>before.values[setting]===undefined))throw this.fail('stale','AULA preflight changed or required readback is unavailable. Refresh settings.',CONFLICT);
+        for(const {setting,value} of changes){
+          if(before.values[setting]===undefined)throw this.fail('write-unconfirmed','AULA required readback became unavailable after a partial change. No SET was repeated; refresh settings.',CONFLICT);
+          if(before.values[setting]===value)continue;
+          const packet=encodeAulaSetting(setting,value),expected=structuredClone(before);
+          expected.bytes=updateEepromScalar(before.bytes,AULA_ADDRESSES[setting],packet[5]);expected.values[setting]=value;
+          await this.sending(()=>this.command(packet));
+          const after=await this.verifying(()=>this.snapshot());
+          if(after.values[setting]!==value||!same(expected,after))throw this.fail('readback-mismatch','AULA independent readback did not confirm the write. No SET was repeated; refresh to inspect the result.',CONFLICT);
+          before=after;
+        }
+        return this.publish(before);
+      };
     });
   }
-  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(new Error('Expected a boolean.'));}
-  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(new Error('Expected a boolean.'));}
+  setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('motion-sync',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a boolean.',{keepSession:true,setting:'motionSync'}));}
+  setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle-snapping',Number(value),consent):Promise.reject(this.fail('invalid-value','Expected a boolean.',{keepSession:true,setting:'angleSnapping'}));}
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('lod',value,consent);}
   setDebounce(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('debounce',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const field=id==='aula-ripple'?'enabled':id==='aula-sleep'?'seconds':undefined;
-    if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(new Error('Invalid AULA setting group.'));
+    if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(this.fail('invalid-value','Invalid AULA setting group.',{keepSession:true,setting:'settingGroup'}));
     return this.set(id==='aula-ripple'?'ripple':'sleep',values[field],consent);
   }
-  setDpi():Promise<DeviceRuntimeState>{return Promise.reject(new Error('AULA DPI editing is not implemented.'));}
+  setDpi():Promise<DeviceRuntimeState>{return Promise.reject(this.fail('unsupported','AULA DPI editing is not implemented.',{keepSession:true,setting:'dpi'}));}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(!this.displayed||!aulaPollingOptions(this.match.productId,this.displayed.identity).includes(value))return Promise.reject(new Error('Unsupported AULA endpoint polling rate.'));
-    return this.edit([{setting:'sensor-mode',value:value>=1000?1:0},{setting:'polling-rate',value}],consent);
+    if(!this.shown||!aulaPollingOptions(this.match.productId,this.shown.identity).includes(value))return Promise.reject(this.fail('invalid-value','Unsupported AULA endpoint polling rate.',{keepSession:true,setting:'pollingRate'}));
+    return this.edit({setting:'pollingRate'},[{setting:'sensor-mode',value:value>=1000?1:0},{setting:'polling-rate',value}],consent);
   }
-  cancel():void{this.end(new Error('AULA session cancelled.'));}
-  async disconnect():Promise<void>{this.end(new Error('AULA session disconnected.'));await this.close();}
 }
 export function createAulaSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{
-  const match=matchAulaAdapter(device),native=device as Device;
-  if(!match||['open','close','sendReport','addEventListener','removeEventListener'].some(name=>typeof (native as unknown as Record<string,unknown>)[name]!=='function'))throw new Error('Unsupported AULA configuration interface.');
+  const match=matchAulaAdapter(device),native=requireTransport(device,['output','input']);
+  if(!match||!native)throw new DeviceError('unsupported','Unsupported AULA configuration interface.');
   return new Session(native,match,options);
 }

@@ -1,5 +1,6 @@
 import type {HidApi,HidDevice} from '../../lib/hid';
 import {createHidCloser} from '../../lib/protocols/hid-close';
+import type {HidHost} from '../../lib/protocols/core/transport';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from '../../lib/protocols/runtime';
 import {GLORIOUS_V2PRO_INFO_SOURCE,gloriousV2ProInfoCandidate,gloriousV2ProInfoTransport,encodeGloriousV2ProInfo,decodeGloriousV2ProFirmware,decodeGloriousV2ProBattery,type GloriousV2ProInfoCandidate} from './glorious-v2pro-info';
 
@@ -18,7 +19,7 @@ class Session extends EventTarget implements MouseSession {
   private readonly aborter=new AbortController();
   private readonly timeout:number;
   private readonly descriptor:string;
-  private readonly hidApi?:HidApi;
+  private readonly hidApi?:HidHost;
   private owned=false;
   private failure?:Error;
   private opening?:Promise<void>;

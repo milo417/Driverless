@@ -1149,3 +1149,178 @@ test('G602 stays unmatched until its transport shape is established', () => {
   assert.equal(matchRuntimeAdapter(mouse), null);
   assert.ok(!HIDPP_RECEIVER_CANDIDATES.some(row => row.productId === 0xc537));
 });
+
+// A receiver or routed mouse still in onboard mode is switched to software control
+// before a live edit; the settings are then read again under software control and
+// checked before the write. Each test below covers one branch of that path.
+const modeSwitches = mouse => mouse.sends.filter(p => p[1] === mouse.profileIndex && (p[2] & 0xf0) === 0x10);
+const inSoftwareMode = (mouse, packet, feature, command) => mouse.profileMode === 2 && packet[1] === feature && (packet[2] & 0xf0) === command;
+const profileModeOf = state => state.settingGroups.find(group => group.id === 'hidpp-profile-mode').fields[0].current;
+
+test('onboard-mode polling edits switch to software control before the rate write', async () => {
+  const mouse = new ReceiverMouseMock(); const session = sessionFor(mouse);
+  try {
+    const before = await session.connect();
+    const state = await session.setPollingRate(8000, {confirm:true});
+    assert.equal(state.pollingRate.current, 8000); assert.notEqual(state.settingsTarget, before.settingsTarget);
+    assert.equal(profileModeOf(state), 2); assert.equal(mouse.activeProfile, 3);
+    assert.deepEqual(receiverWrites(mouse).map(p => [p[0], p[1], p[2] & 0xf0, p[3]]), [[2, 8, 0x10, 2], [2, 14, 0x30, 6]]);
+  } finally { await session.disconnect(); }
+});
+
+test('onboard-mode polling edits recheck the rate list software control reports', async () => {
+  // Software control already runs at 8000 Hz: the rate is not written.
+  const same = new ReceiverMouseMock(); const first = sessionFor(same);
+  try {
+    await first.connect();
+    same.onSend = p => inSoftwareMode(same, p, same.extendedRateIndex, 0x20) ? same.reply(p, [6]) : same.defaultReply(p);
+    assert.equal((await first.setPollingRate(8000, {confirm:true})).pollingRate.current, 8000);
+    assert.deepEqual(receiverWrites(same).map(p => [p[1], p[2] & 0xf0]), [[8, 0x10]]);
+  } finally { await first.disconnect(); }
+  // Software control does not offer 8000 Hz: the session closes after the switch, without a rate write.
+  const narrower = new ReceiverMouseMock(); const second = sessionFor(narrower);
+  try {
+    await second.connect();
+    narrower.onSend = p => inSoftwareMode(narrower, p, narrower.extendedRateIndex, 0x10) ? narrower.reply(p, [0, 0x3f]) : narrower.defaultReply(p);
+    await assert.rejects(second.setPollingRate(8000, {confirm:true}), /软件模式的回报率/);
+    assert.deepEqual(receiverWrites(narrower).map(p => [p[1], p[2] & 0xf0]), [[8, 0x10]]);
+    await assert.rejects(second.read());
+  } finally { await second.disconnect(); }
+});
+
+test('onboard-mode DPI edits recheck the DPI range software control reports', async () => {
+  // Software control already runs at 1600 DPI: the DPI is not written.
+  const same = new ReceiverMouseMock(); const first = sessionFor(same);
+  try {
+    await first.connect();
+    same.onSend = p => inSoftwareMode(same, p, same.dpiIndex, 0x20) ? same.reply(p, [0, 6, 0x40, 3, 0x20]) : same.defaultReply(p);
+    assert.equal((await first.setDpi(1600, {confirm:true})).dpi.current, 1600);
+    assert.equal(writes(same).length, 0); assert.equal(modeSwitches(same).length, 1);
+  } finally { await first.disconnect(); }
+  // Software control reports only 400 and 800 DPI: the session closes after the switch, without a DPI write.
+  const narrower = new ReceiverMouseMock(); const second = sessionFor(narrower);
+  try {
+    await second.connect();
+    narrower.onSend = p => inSoftwareMode(narrower, p, narrower.dpiIndex, 0x10) ? narrower.reply(p, [0, 1, 0x90, 3, 0x20, 0, 0]) : narrower.defaultReply(p);
+    await assert.rejects(second.setDpi(1600, {confirm:true}), /软件模式的 DPI/);
+    assert.equal(writes(narrower).length, 0); assert.equal(modeSwitches(narrower).length, 1);
+    await assert.rejects(second.read());
+  } finally { await second.disconnect(); }
+});
+
+test('a DPI write acknowledgement for another value closes the session without a retry', async () => {
+  const mouse = new MouseMock(); const session = sessionFor(mouse);
+  try {
+    await session.connect();
+    mouse.onSend = p => p[1] === mouse.dpiIndex && (p[2] & 0xf0) === 0x30 ? mouse.reply(p, [0, 3, 0x20]) : mouse.defaultReply(p);
+    await assert.rejects(session.setDpi(1600, {confirm:true}), /确认值/);
+    assert.equal(writes(mouse).length, 1); await assert.rejects(session.read());
+  } finally { await session.disconnect(); }
+});
+
+// A receiver slot whose mouse reports 0x2202: routing from ReceiverMouseMock, extended DPI from ExtendedMouseMock.
+class ReceiverExtendedMouseMock extends ReceiverMouseMock {
+  dpiIndex = 0; extendedIndex = 21; extendedVersion = 0;
+  flags = 3; lodOptions = [1, 2, 3]; y = 1200; lod = 2; defaultX = 400; defaultY = 600;
+  rangeWords = [[100, 0xe032, 44000, 0], [300, 0xe096, 3000, 0]];
+  defaultReply(p) {
+    const lookup = p[1] === 0 && (p[2] & 0xf0) === 0 && p[3] === 0x22 && p[4] === 2;
+    if (p[0] === this.mouseSlot && (lookup || p[1] === this.extendedIndex)) return ExtendedMouseMock.prototype.defaultReply.call(this, p);
+    return super.defaultReply(p);
+  }
+}
+
+test('onboard-mode extended DPI edits switch to software control and write the whole group once', async () => {
+  const mouse = new ReceiverExtendedMouseMock(); const session = sessionFor(mouse);
+  try {
+    const before = await session.connect();
+    assert.equal(before.dpi.current, 800); assert.equal(before.liftOffDistance.current, 2); assert.equal(profileModeOf(before), 1);
+    const state = await session.setDpi(1600, {confirm:true});
+    assert.equal(state.dpi.current, 1600); assert.equal(state.telemetry.dpiY, 1200); assert.equal(state.liftOffDistance.current, 2);
+    assert.equal(profileModeOf(state), 2);
+    const written = mouse.sends.filter(p => modeSwitches(mouse).includes(p) || extendedWrites(mouse).includes(p));
+    assert.deepEqual(written.map(p => [p[0], p[1], p[2] & 0xf0, ...p.slice(3, 9)]), [[2, 8, 0x10, 2, 0, 0, 0, 0, 0], [2, 21, 0x60, 0, 6, 0x40, 4, 0xb0, 2]]);
+  } finally { await session.disconnect(); }
+});
+
+test('extended DPI value checks keep the session after the switch to software control, as they do before it', async () => {
+  // Software control reports a raw LOD of zero, so the group cannot be restated.
+  const mouse = new ReceiverExtendedMouseMock(); const session = sessionFor(mouse);
+  try {
+    await session.connect();
+    mouse.onSend = p => { mouse.defaultReply(p); if (modeSwitches(mouse).includes(p)) mouse.lod = 0; };
+    await assert.rejects(session.setDpi(1600, {confirm:true}), /零/);
+    assert.equal(modeSwitches(mouse).length, 1); assert.equal(extendedWrites(mouse).length, 0);
+    const state = await session.read();
+    assert.equal(state.dpi, undefined); assert.equal(state.telemetry.dpiX, 800); assert.equal(profileModeOf(state), 2);
+  } finally { await session.disconnect(); }
+});
+
+test('the configuration-source group rejects unknown modes, skips the current mode and closes on a mode readback mismatch', async () => {
+  const plain = new MouseMock(); const direct = sessionFor(plain);
+  try {
+    await direct.connect();
+    await assert.rejects(direct.setSettingGroup('hidpp-profile-mode', {mode:2}, {confirm:true}), /无效/);
+  } finally { await direct.disconnect(); }
+  const mouse = new ReceiverMouseMock(); const session = sessionFor(mouse);
+  try {
+    await session.connect();
+    for (const values of [{mode:3}, {mode:2, extra:1}, {}]) await assert.rejects(session.setSettingGroup('hidpp-profile-mode', values, {confirm:true}), /无效/);
+    assert.equal(profileModeOf(await session.setSettingGroup('hidpp-profile-mode', {mode:1}, {confirm:true})), 1);
+    assert.equal(receiverWrites(mouse).length, 0);
+    mouse.ignoreModeWrite = true;
+    await assert.rejects(session.setSettingGroup('hidpp-profile-mode', {mode:2}, {confirm:true}), /配置模式回读不匹配/);
+    assert.equal(receiverWrites(mouse).length, 1); await assert.rejects(session.read());
+  } finally { await session.disconnect(); }
+});
+
+test('setters reject a LOD the device never offered and a fractional rate without writing', async () => {
+  const mouse = new MouseMock(); const session = sessionFor(mouse);
+  try {
+    await session.connect();
+    await assert.rejects(session.setLiftOffDistance(1, {confirm:true}), /LOD/);
+    await assert.rejects(session.setPollingRate(500.5, {confirm:true}), /选项/);
+    assert.equal(writes(mouse).length, 0); assert.equal((await session.read()).dpi.current, 800);
+  } finally { await session.disconnect(); }
+});
+
+test('a handle closed outside the session fails the next command before any packet', async () => {
+  const mouse = new MouseMock(); const session = sessionFor(mouse);
+  try {
+    await session.connect(); const count = mouse.sends.length;
+    mouse.opened = false;
+    await assert.rejects(session.read(), /未打开/); assert.equal(mouse.sends.length, count);
+  } finally { await session.disconnect(); }
+});
+
+test('an open that never settles times out with its own message and sends nothing', async () => {
+  const mouse = new MouseMock(); mouse.open = () => new Promise(() => {});
+  const session = sessionFor(mouse, {timeoutMs:15});
+  await assert.rejects(session.connect(), /打开 HID 设备超时/);
+  assert.equal(mouse.sends.length, 0);
+  await assert.rejects(session.disconnect(), /close timed out/);
+});
+
+test('a read before connecting keeps the session, and a second connect reads again without reopening', async () => {
+  const mouse = new MouseMock(); const open = mouse.open.bind(mouse); let opens = 0;
+  mouse.open = () => { opens++; return open(); };
+  const session = sessionFor(mouse);
+  try {
+    await assert.rejects(session.read(), /请先连接/); assert.equal(mouse.sends.length, 0);
+    assert.equal((await session.connect()).dpi.current, 800);
+    const count = mouse.sends.length;
+    assert.equal((await session.connect()).dpi.current, 800);
+    assert.equal(opens, 1); assert.ok(mouse.sends.length > count);
+  } finally { await session.disconnect(); }
+});
+
+test('a rejected report send ends the session with the transport message', async () => {
+  const mouse = new MouseMock(); const session = sessionFor(mouse);
+  try {
+    await session.connect(); const count = mouse.sends.length;
+    mouse.onSend = () => { throw new Error('OS write failed'); };
+    await assert.rejects(session.read(), /OS write failed/);
+    await assert.rejects(session.setDpi(1600, {confirm:true}));
+    assert.equal(mouse.sends.length, count + 1); assert.equal(writes(mouse).length, 0);
+  } finally { await session.disconnect(); }
+});

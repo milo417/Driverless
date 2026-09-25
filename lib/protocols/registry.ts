@@ -1,4 +1,4 @@
-import type { HidDevice } from '../hid';
+import { getHid, type HidDevice } from '../hid';
 import { createMouseSession as createHidppSession, matchRuntimeAdapter as matchHidppAdapter, type MouseSession, type MouseSessionOptions, type RuntimeAdapterMatch } from './runtime';
 import { createCompxSession, matchCompxAdapter } from './compx-session';
 import { createFinalmouseSession, matchFinalmouseAdapter } from './finalmouse-session';
@@ -98,8 +98,9 @@ export function matchRuntimeAdapter(device:HidDevice):RuntimeAdapterMatch | null
   return resolveMouseDriver(device)?.match ?? null;
 }
 
+/** The composition root: a session gets navigator.hid here, unless the caller passes its own hidApi. */
 export function createMouseSession(device:HidDevice, options:MouseSessionOptions = {}):MouseSession {
   const resolved = resolveMouseDriver(device);
   if (!resolved) throw new Error('设备未匹配经过范围限制的适配器，仅允许提交描述信息。');
-  return resolved.driver.create(device, options);
+  return resolved.driver.create(device, {...options, hidApi:options.hidApi ?? getHid()});
 }

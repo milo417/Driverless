@@ -56,10 +56,18 @@ export function getRazerFeatureAccess(device:HidDevice):RazerFeatureAccess|null 
   return null;
 }
 
-export function getRazerAccessErrorMessage(error:unknown, platform:string = typeof navigator==='undefined' ? '' : navigator.platform):string {
+const currentPlatform = ():string => typeof navigator==='undefined' ? '' : navigator.platform;
+
+/** Whether a failed open is the macOS permission problem that the Input Monitoring steps fix. */
+export function isRazerMacAccessError(error:unknown, platform:string = currentPlatform()):boolean {
+  if (!/mac/i.test(platform)) return false;
   const message=error instanceof Error ? error.message : String(error);
-  if (!/mac/i.test(platform)) return message;
   const accessError=error instanceof Error && ['NotAllowedError','SecurityError','NetworkError'].includes(error.name);
-  if (!accessError && !/permission|access denied|not permitted|failed to open|could not open|cannot open/i.test(message)) return message;
+  return accessError || /permission|access denied|not permitted|failed to open|could not open|cannot open/i.test(message);
+}
+
+export function getRazerAccessErrorMessage(error:unknown, platform:string = currentPlatform()):string {
+  const message=error instanceof Error ? error.message : String(error);
+  if (!isRazerMacAccessError(error, platform)) return message;
   return `${message} On macOS, check System Settings → Privacy & Security → Input Monitoring for this browser, then fully quit and reopen the browser. Close other mouse configuration apps and reconnect the mouse before trying again.`;
 }

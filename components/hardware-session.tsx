@@ -16,6 +16,8 @@ import { retainedSettingDraftsFor } from '@/lib/protocols/setting-drafts';
 import { canDispatchHardwareCommand, performHardwareCommand, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { confirmMacroDraftWrite, retainedMacroDraftsFor } from '@/lib/protocols/macro-drafts';
 import { closeRetainedMouseSessions, retainedMouseSessionsFor } from '@/lib/protocols/session-cleanup';
+import { deviceErrorData } from '@/lib/protocols/core/device-error';
+import { formatDeviceError } from '@/lib/protocols/core/error-text';
 import { observeWriteProgress, type DeviceWritePhase } from '@/lib/protocols/write-progress';
 import './hardware-session.css';
 
@@ -63,20 +65,24 @@ export function observeHardwareWriteProgress(
   return () => { active = false; stop(); };
 }
 
+/** A device error with a code shows its catalog sentence; any other error shows its own message. */
 export function hardwareSessionErrorMessage(cause: unknown, locale: 'zh' | 'en'): string {
   const en = locale === 'en';
-  const error = cause as { code?: string; setting?: string; expected?: unknown; observed?: unknown } | null;
-  if (error?.code === 'FINALMOUSE_READBACK_MISMATCH' && typeof error.expected === 'number' && typeof error.observed === 'number') {
-    const setting = error.setting === 'dpi' ? 'DPI' : error.setting === 'polling-rate' ? en ? 'Polling rate' : '回报率' : null;
-    if (setting) {
-      const unit = error.setting === 'polling-rate' ? ' Hz' : '';
-      return en ? `${setting} readback is unconfirmed: requested ${error.expected}${unit}, device returned ${error.observed}${unit}. Read again to check the current value.`
-        : `${setting} 回读未确认：目标 ${error.expected}${unit}，设备返回 ${error.observed}${unit}。请重新读取确认当前值。`;
-    }
-  }
+  const data = deviceErrorData(cause);
+  if (data) return formatDeviceError(data, locale);
   const message = cause instanceof Error ? cause.message : typeof cause === 'string' ? cause : '';
   if (message === 'Finalmouse setting readback mismatch.') return en ? 'The device returned a different setting value. Read again to confirm.' : '设备返回的设置值与目标不一致，请重新读取确认。';
   return message || (en ? 'The operation did not finish. Please retry.' : '操作未完成，请重试。');
+}
+
+/** The English diagnostic behind a catalog sentence, for the technical details. Empty when the message is already shown as is. */
+export function hardwareSessionErrorDetail(cause: unknown): string {
+  return deviceErrorData(cause)?.message ?? '';
+}
+
+/** Whether a failed operation may have changed the device. A device error knows; for any other error, only a write could have. */
+export function hardwareSessionMayHaveChanged(cause: unknown, kind: Operation): boolean {
+  return deviceErrorData(cause)?.mayHaveChanged ?? kind === 'write';
 }
 
 function sourceLink(value: string) {
@@ -154,6 +160,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const [sessionClosed, setSessionClosed] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [errorDetail, setErrorDetail] = useState('');
   const [lookupConsent, setLookupConsent] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupError, setLookupError] = useState('');
@@ -164,6 +171,10 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const available = connected && !sessionClosed && !!adapter;
   const busy = operation !== null;
   const readbackStale = !!state && (!available || !!error || operation === 'connect');
+  const showError = useCallback((message: string, cause?: unknown) => {
+    setError(message);
+    setErrorDetail(cause === undefined ? '' : hardwareSessionErrorDetail(cause));
+  }, []);
 
   useEffect(() => {
     // This is the initial selection phase. Callback/dependency refreshes must
@@ -203,10 +214,11 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     setOperation(null);
     setWritePhase(null);
     setSessionClosed(true);
-    setError(hardwareSessionErrorMessage(detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.'), locale));
+    const cause = detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
+    showError(hardwareSessionErrorMessage(cause, locale), cause);
     setNotice(interruptedWrite ? l('设置操作未完成，请重新连接并读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Reconnect and read it to check its current values.') : '');
     onStatusChange('failed');
-  }, [l, locale, closingSessions, onStatusChange]);
+  }, [l, locale, closingSessions, onStatusChange, showError]);
 
   const run = useCallback(async (kind: Operation, action: (current: MouseSession) => Promise<DeviceRuntimeState>, onAccepted?: (next: DeviceRuntimeState) => void) => {
     if (!adapter || !connected || operationLock.current || (sessionClosed && kind !== 'connect')) return;
@@ -216,7 +228,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     let stopObserving: (() => void) | undefined;
     setOperation(kind);
     setWritePhase(null);
-    setError('');
+    showError('');
     setNotice('');
     onStatusChange(kind === 'write' ? 'applying' : 'reading');
     if (kind === 'connect') setSessionClosed(false);
@@ -248,14 +260,14 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     } catch (cause) {
       stopObserving?.();
       if (!alive.current || token !== generation.current) return;
-      setError(hardwareSessionErrorMessage(cause, locale));
+      showError(hardwareSessionErrorMessage(cause, locale), cause);
       onStatusChange('failed');
       if (cause instanceof DpiOperationConflict) {
         setNotice(l('设备设置已改变，本次尚未写入。请重新读取并确认草稿。', 'Device settings changed before this edit was written. Read again and review your draft.'));
         return;
       }
       setSessionClosed(true);
-      if (kind === 'write') setNotice(l('设置操作未完成，请重新读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Read it again to check its current values.'));
+      if (hardwareSessionMayHaveChanged(cause, kind)) setNotice(l('设置操作未完成，请重新读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Read it again to check its current values.'));
       // Detach before cancelling, so a cleanup event cannot replace the error.
       const previous = session.current;
       session.current = null;
@@ -271,7 +283,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
         setWritePhase(null);
       }
     }
-  }, [adapter, connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange]);
+  }, [adapter, connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange, showError]);
 
   useEffect(() => {
     // The parent only mounts this after Connect / Restore chose an authorized
@@ -299,13 +311,13 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     setWritePhase(null);
     setState(null);
     setSessionClosed(true);
-    setError('');
+    showError('');
     setNotice(interruptedWrite ? l('会话已停止，写入可能已经生效。请重新读取确认。', 'Session stopped. The write may have taken effect. Read again to confirm.') : '');
     onStatusChange('closing');
     try { await closeRetainedMouseSessions(closingSessions); if (alive.current && generation.current === token) onStatusChange('closed'); }
     catch (cause) {
       if (alive.current && generation.current === token) {
-        setError(cause instanceof Error ? cause.message : l('连接未能关闭，请重试。', 'The connection could not close. Please retry.'));
+        showError(cause instanceof Error ? cause.message : l('连接未能关闭，请重试。', 'The connection could not close. Please retry.'));
         setNotice(l('连接未能关闭，重新读取会先重试关闭旧连接。', 'The connection could not close. Read again to retry closing it before reconnecting.'));
         onStatusChange('failed');
       }
@@ -329,7 +341,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   async function applyDpi(request: DpiOperationRequest) {
     if (busy || !available || readbackStale || !session.current) return;
     if (!canDispatchDpiOperation(state, session.current, request)) {
-      setError(l('DPI 编辑目标或设置已改变，请重新读取并确认草稿。', 'The DPI target or settings changed. Read again and review your draft.'));
+      showError(l('DPI 编辑目标或设置已改变，请重新读取并确认草稿。', 'The DPI target or settings changed. Read again and review your draft.'));
       return;
     }
     const captured = structuredClone(request);
@@ -392,6 +404,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
         {adapter && <>
           <dl className="hs-identity"><div><dt>{l('适配器', 'Adapter')}</dt><dd><code>{adapter.adapterId}</code></dd></div><div><dt>{l('连接方式', 'Connection')}</dt><dd>{(state?.connection ?? adapter.connection) === 'receiver' ? l('接收器', 'Receiver') : (state?.connection ?? adapter.connection) === 'wired' ? l('有线', 'Wired') : l('未知', 'Unknown')}</dd></div><div><dt>{l('读写范围', 'Control scope')}</dt><dd>{(state?.writeMode ?? adapter.writeMode) === 'read-only' ? l('只读', 'Read only') : (state?.writeMode ?? adapter.writeMode) === 'experimental-device' ? l('设备当前配置', 'Current device configuration') : l('当前活动会话', 'Active session')}</dd></div></dl>
           <div className="hs-toolbar"><Button variant="outline" disabled={!connected || busy} onClick={readSettings}><RefreshCw/>{l('重新读取设置', 'Read settings again')}</Button>{(state || busy) && <Button variant="outline" onClick={() => void closeSession()} disabled={operation === 'close'}><Unplug/>{busy ? l('取消并关闭', 'Cancel and close') : l('关闭会话', 'Close session')}</Button>}</div>
+          {errorDetail && <p className="hs-error-detail"><span>{l('技术信息', 'Technical details')}</span><code>{errorDetail}</code></p>}
         </>}
         {state && available && !readbackStale && <div className="hs-readback" aria-label={l('设备回读值', 'Device readback values')}>
           <p className="hs-readback-caption"><CheckCircle2 size={15}/>{l('本次设备响应', 'Current device response')}<span>{state.protocolVersion}</span></p>
