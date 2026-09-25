@@ -326,8 +326,8 @@ export const FAMILIES = Object.freeze([
     label: 'Attack Shark X3 Pro CH585 offline decoder',
     kind: 'research-codec',
     adapterIds: [],
-    files: ['lib/protocols/attackshark-codec.ts'],
-    tests: ['tests/hid-attackshark.test.mjs'],
+    files: ['research/protocols/attackshark-codec.ts'],
+    tests: ['research/tests/hid-attackshark.test.mjs'],
     researchCaseId: 'attackshark-x3-pro-ch585',
   },
   {
@@ -335,8 +335,8 @@ export const FAMILIES = Object.freeze([
     label: 'Attack Shark X3 Pro Pan1080 offline decoder',
     kind: 'research-codec',
     adapterIds: [],
-    files: ['lib/protocols/attackshark-pan1080-codec.ts'],
-    tests: ['tests/hid-attackshark-pan1080.test.mjs'],
+    files: ['research/protocols/attackshark-pan1080-codec.ts'],
+    tests: ['research/tests/hid-attackshark-pan1080.test.mjs'],
     researchCaseId: 'attackshark-x3-pro-pan1080',
   },
 ].map(family => family.kind === 'runtime-implementation'

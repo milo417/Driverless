@@ -16,7 +16,7 @@ ARIA remains an older native family with a different `OemDrv.exe`. HELIOS II PRO
 
 ## Implemented ordinary configuration boundary
 
-`lib/protocols/teevolution-controlhub-codec.ts` describes a 16-byte report body under report ID 8. The request checksum includes the report ID and totals `0x55` modulo 256. Only identity, online, battery, current-profile identity, firmware identity, and bounded configuration-memory commands are exposed. Configuration chunks are at most ten bytes. Response validation checks report ID, exact body length, command, device status, and memory address/length. An input checksum or nonce-echo contract has not been established and is not invented.
+`research/protocols/teevolution-controlhub-codec.ts` describes a 16-byte report body under report ID 8. The request checksum includes the report ID and totals `0x55` modulo 256. Only identity, online, battery, current-profile identity, firmware identity, and bounded configuration-memory commands are exposed. Configuration chunks are at most ten bytes. Response validation checks report ID, exact body length, command, device status, and memory address/length. An input checksum or nonce-echo contract has not been established and is not invented.
 
 The implemented snapshot extent is `0x0000..0x1aff`, containing the base configuration, 16 shortcut records and 16 macro records. This extent is a source-derived experimental choice. The saved desktop `native-read-all.asm.txt:1-6` reads the base `0xc0` bytes; full-range access and timing have not been measured on hardware. The newer 3955 and virtual-center regions starting at `0x1b00` remain excluded.
 
@@ -37,7 +37,7 @@ Unedited data is copied from the actual baseline, including unknown fields, macr
 
 ## Session and failure semantics
 
-`lib/protocols/teevolution-controlhub-session.ts` only accepts an injected `ControlhubPort`. It imports no real HID API and has no registry entry. `quiesce()` must settle abandoned exchanges and discard late reports. The session verifies the frozen descriptor before and after each exchange and keeps the operation busy until the final result is published.
+`research/protocols/teevolution-controlhub-session.ts` only accepts an injected `ControlhubPort`. It imports no real HID API and has no registry entry. `quiesce()` must settle abandoned exchanges and discard late reports. The session verifies the frozen descriptor before and after each exchange and keeps the operation busy until the final result is published.
 
 A snapshot requires two matching full reads, bracketed by repeated model, connection, firmware, current-profile and radio-address checks. An edit uses a private immutable-by-copy baseline, requires the actual current snapshot reference, and rereads fresh full state before any write. Each chunk then has an immediate read precondition, a write, an independent readback, and another identity check. Successful ACK or request-value echo alone never completes a mutation. A final pair of full reads must match the entire intended image, including untouched bytes.
 

@@ -28,7 +28,7 @@ KO-ONE 当前 [会话实现](../../lib/protocols/koone-session.ts) 有线提供 
 
 OpenMouse 从 `eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf` 更新到 `3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4`，目录 340→345；13 个语义未变的审核引用已迁移。版本、归档/文件 SHA、字节区间见 [比较报告](openmouse-comparison.md) 和 [事实表](../../research/protocol-extraction/openmouse/reviewed-facts.json)。HID++ 审查固定 Solaar `e7304c4c451cc9bb4f206a914844525e67856a28`、libratbag `b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21`。OpenMouse 协议仓库许可未声明，本次只提取事实，不复制其驱动实现。比较报告中的早期后续建议，以当前发现策略为准。
 
-Fable 第一轮仓库审计已完成并修复；第二轮完整仓库审计被自动审批要求明确文件传送范围，尚未执行。安全替代的 [Fable 5.1 通用优化方案](../audit/public-hid-design-fable-5.1.md) 已完成，不读取项目代码或实机录制，也不等同仓库审计；取舍见 [修复记录](../audit/protocol-audit-resolution.md)。获得批准后再完成第二轮；随后补真实未知 HID++ 协商证据，按型号补设备模块及读写恢复录制，再推进宏及更多按键动作。不得从同厂、同芯片或方法存在推定兼容。
+Fable 第一轮仓库审计已完成并修复；第二轮完整仓库审计被自动审批要求明确文件传送范围，尚未执行。安全替代的 [Fable 5.1 通用优化方案](../../research/notes/audit/public-hid-design-fable-5.1.md) 已完成，不读取项目代码或实机录制，也不等同仓库审计；取舍见 [修复记录](../../research/notes/audit/protocol-audit-resolution.md)。获得批准后再完成第二轮；随后补真实未知 HID++ 协商证据，按型号补设备模块及读写恢复录制，再推进宏及更多按键动作。不得从同厂、同芯片或方法存在推定兼容。
 
 以下命令复查仓库产物及假设备测试，不操作物理 HID：
 
@@ -41,6 +41,6 @@ node --test tests/openmouse-import.test.mjs tests/hid-runtime.test.mjs tests/hid
 npm run test:capture
 ```
 
-最终检查：完整JavaScript/API回归415项（414通过、1项真实PostgreSQL因未配置测试库跳过），新增离线工具15项通过；Python35项通过。TypeScript、相关代码ESLint、SSR/VPS/Edge构建通过。详见[验证记录](../audit/protocol-final-verification.md)。
+最终检查：完整JavaScript/API回归415项（414通过、1项真实PostgreSQL因未配置测试库跳过），新增离线工具15项通过；Python35项通过。TypeScript、相关代码ESLint、SSR/VPS/Edge构建通过。详见[验证记录](../../research/notes/audit/protocol-final-verification.md)。
 
 原冻结pipeline的运行时代码保护仍因后续有意修改而拒绝通过；没有改写旧基线。[历史验证记录](../../research/protocol-extraction/frozen-pipeline-verification.json) 复核8个输入、693个资产文件及3份JSON输出，另列21个当前代码差异，未认可替代哈希。这证明采集快照内部一致，不表示当前运行时代码等同当时快照。

@@ -1,9 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
-import {join} from 'node:path';
-import {tmpdir} from 'node:os';
-import {openDatabase} from './sqlite.mjs';
+import {createTestDatabase,openTestDatabase} from '../tests/helpers/test-database.mjs';
 import {handleApi} from './api.mjs';
 import {importCompatibility} from './compatibility.mjs';
 import {DEMO_DEVICE} from '../shared/device-schema.mjs';
@@ -23,8 +20,8 @@ const catalog=()=>({schemaVersion:1,id:'support-fixture',repository:'https://git
   records:['A','B'].map(model=>({id:`model-${model}`,brand:'Example',model,protocol:'test-protocol',
     identifiers:[{vendorId:4660,productId:5678}],sourceUrl:'https://github.com/example/protocol',
     upstreamStatus:'verified',upstreamVerified:true,mouseLabStatus:'catalog-only'}))});
-function setup() {
-  const DB=openDatabase();
+async function setup() {
+  const DB=await openTestDatabase();
   const env={DB,ADMIN_TOKEN:token,PUBLIC_ORIGIN:origin,RATE_LIMIT_SALT:'test-support-salt'};
   const call=(path,method='GET',body,admin=false,headers={})=>handleApi(new Request(origin+'/api/v1'+path,
     {method,headers:{Origin:origin,'Content-Type':'application/json',...(admin?{Authorization:`Bearer ${token}`} : {}),...headers},
@@ -33,7 +30,7 @@ function setup() {
 }
 
 test('descriptor lookup is consented, non-persistent and never authorizes a catalog device',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const unknown=await(await call('/support/match','POST',lookup())).json();
     assert.equal(unknown.status,'unknown');assert.equal(unknown.knownDescriptor,false);
@@ -45,11 +42,11 @@ test('descriptor lookup is consented, non-persistent and never authorizes a cata
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM devices').first()).count,0);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,0);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM feature_evidence').first()).count,0);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('lookup rejects nonconsent, product strings, serial numbers and raw reports',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const bodies=[{...lookup(),consent:false},{...lookup(),consentVersion:'device-report-v1'},
       {...lookup(),device:{...lookup().device,productName:'Not allowed'}},
@@ -57,11 +54,11 @@ test('lookup rejects nonconsent, product strings, serial numbers and raw reports
     for(const body of bodies) assert.equal((await call('/support/match','POST',body)).status,400);
     const demo=lookup(DEMO_DEVICE);
     assert.equal((await call('/support/match','POST',demo)).status,400);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('lookup checks origin, JSON content type and actual streaming body size',async()=>{
-  const {DB,call,env}=setup();
+  const {DB,call,env}=await setup();
   try {
     assert.equal((await call('/support/match','POST',lookup(),false,{Origin:'https://attacker.test'})).status,403);
     assert.equal((await call('/support/match','POST',lookup(),false,{'Sec-Fetch-Site':'cross-site'})).status,403);
@@ -74,11 +71,11 @@ test('lookup checks origin, JSON content type and actual streaming body size',as
     assert.equal((await handleApi(request,env)).status,413);
     const invalid=new Request(origin+'/api/v1/support/match',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{invalid'});
     assert.equal((await handleApi(invalid,env)).status,400);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('matching a VID/PID never collapses distinct descriptor report layouts',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     await importCompatibility(DB,catalog());
     const first=report(),second=report();
@@ -94,11 +91,11 @@ test('matching a VID/PID never collapses distinct descriptor report layouts',asy
     const unknown=lookup();unknown.device.collections[0].usagePage=65283;
     const variant=await(await call('/support/match','POST',unknown)).json();
     assert.equal(variant.knownDescriptor,false);assert.equal(variant.candidates.length,2);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('descriptor canonicalization handles order but rejects duplicate paths and report IDs',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const a=report();a.device.collections.push({...structuredClone(a.device.collections[0]),path:'1'});
     a.device.collections[0].feature.push({id:4,items:[{size:8,count:16}]});
@@ -113,33 +110,33 @@ test('descriptor canonicalization handles order but rejects duplicate paths and 
     assert.equal((await call('/support/match','POST',ids)).status,400);
     const hugeReport=lookup();hugeReport.device.collections[0].feature[0].items=[{size:65535,count:65535}];
     assert.equal((await call('/support/match','POST',hugeReport)).status,400);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('changed context with the same submission ID conflicts without replacing stored report',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const first=report();assert.equal((await call('/reports','POST',first)).status,201);
     const changed=structuredClone(first);changed.context.notes='Changed notes';
     assert.equal((await call('/reports','POST',changed)).status,409);
     assert.equal((await DB.prepare('SELECT notes FROM reports WHERE id=?').bind(first.submissionId).first()).notes,first.context.notes);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('concurrent same-ID changed contexts preserve exactly one report',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const first=report(),second=structuredClone(first);second.context.notes='Other context';
     const statuses=(await Promise.all([call('/reports','POST',first),call('/reports','POST',second)])).map(response=>response.status);
     assert.deepEqual(statuses.sort(),[201,409]);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
     assert.equal((await DB.prepare('SELECT reports_count FROM devices').first()).reports_count,1);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('research queue is admin-only and strips free text and private context by default',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     await call('/reports','POST',report());await importCompatibility(DB,catalog());
     assert.equal((await call('/admin/research-queue')).status,401);
@@ -154,11 +151,11 @@ test('research queue is admin-only and strips free text and private context by d
     const detailed=await(await call('/admin/research-queue?includePrivate=true','GET',undefined,true)).json();
     assert.equal(detailed.privacy.privateContextIncluded,true);
     assert.equal(detailed.devices[0].privateContext.reports[0].model,'Private exact model');
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('research queue pagination, priority, filter and bounds are deterministic',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const first=report(),second=report();second.device.productId=1;
     await call('/reports','POST',first);await call('/reports','POST',second);
@@ -172,11 +169,11 @@ test('research queue pagination, priority, filter and bounds are deterministic',
     for(const query of ['limit=0','limit=101','offset=-1','offset=1000001','includePrivate=1','status=anything','limit=1%20OR%201=1']) {
       assert.equal((await call('/admin/research-queue?'+query,'GET',undefined,true)).status,400);
     }
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('feature evidence is idempotent, private by default, and cannot promote support',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const submitted=report();
     const {fingerprint}=await(await call('/reports','POST',submitted)).json();
@@ -196,11 +193,11 @@ test('feature evidence is idempotent, private by default, and cannot promote sup
     assert.equal(detail.featureEvidence[0].notes,'Private fixture observation');assert.equal(detail.device.version,0);
     const withPrivate=await(await call('/admin/research-queue?includePrivate=true','GET',undefined,true)).json();
     assert.equal(withPrivate.devices[0].privateContext.featureEvidence[0].firmware,'Private tested firmware');
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('evidence requires exact existing descriptor and rejects unsafe or unbounded fields',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const {fingerprint}=await(await call('/reports','POST',report())).json();
     const path='/admin/devices/'+fingerprint+'/evidence';
@@ -214,48 +211,47 @@ test('evidence requires exact existing descriptor and rejects unsafe or unbounde
     for(const record of records) assert.equal((await call(path,'POST',record,true)).status,400);
     assert.equal((await call(path,'POST',evidence(),true,{Origin:'https://attacker.test'})).status,403);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM feature_evidence').first()).count,0);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('catalog candidate lists are bounded and disclose truncation',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     const fixture=catalog();fixture.records=Array.from({length:45},(_,index)=>({...fixture.records[0],id:`model-${String(index).padStart(3,'0')}`}));
     await importCompatibility(DB,fixture);
     const matched=await(await call('/support/match','POST',lookup())).json();
     assert.equal(matched.candidates.length,40);assert.equal(matched.candidatesTruncated,true);
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
 test('support lookup rate limits survive requests and store no raw addresses',async()=>{
-  const {DB,call}=setup();
+  const {DB,call}=await setup();
   try {
     for(let i=0;i<60;i++) assert.equal((await call('/support/match','POST',lookup(),false,{'cf-connecting-ip':'203.0.113.77'})).status,200);
     assert.equal((await call('/support/match','POST',lookup(),false,{'cf-connecting-ip':'203.0.113.77'})).status,429);
     const stored=JSON.stringify(await DB.prepare('SELECT * FROM rate_limits').all());
     assert.ok(!stored.includes('203.0.113.77'));
-  } finally {DB.close();}
+  } finally {await DB.close();}
 });
 
-test('SQLite and PostgreSQL evidence migrations share identical portable SQL',()=>{
-  const sqlite=readFileSync(new URL('../drizzle/0001_support_evidence.sql',import.meta.url),'utf8');
-  const postgres=readFileSync(new URL('./migrations/postgres/0003_support_evidence.sql',import.meta.url),'utf8');
-  assert.equal(sqlite,postgres);
-});
-
-test('existing SQLite catalog databases gain evidence table without losing reports or catalog',async()=>{
-  const directory=mkdtempSync(join(tmpdir(),'driverless-migration-'));
-  const filename=join(directory,'test.sqlite');let DB=openDatabase(filename);
+test('existing databases gain the evidence table without losing reports or catalog',async()=>{
+  const database=await createTestDatabase();let DB;
   try {
+    await database.migrate();DB=await database.open();
     const environment={DB,ADMIN_TOKEN:token,PUBLIC_ORIGIN:origin};
     const request=new Request(origin+'/api/v1/reports',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(report())});
     assert.equal((await handleApi(request,environment)).status,201);
     await importCompatibility(DB,catalog());
-    DB.raw.exec("DROP TABLE feature_evidence; DELETE FROM _mouselab_migrations WHERE name='0001_support_evidence.sql'");
-    DB.close();DB=openDatabase(filename);
+    // Return the schema to its state before the evidence migration existed.
+    await DB.prepare('DROP TABLE feature_evidence').run();
+    await DB.prepare("DELETE FROM _mouselab_migrations WHERE name='0003_support_evidence.sql'").run();
+    await DB.close();DB=undefined;
+    await assert.rejects(database.open(),/missing migrations: 0003_support_evidence\.sql/);
+    assert.deepEqual((await database.migrate()).applied,['0003_support_evidence.sql']);
+    DB=await database.open();
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM compatibility_devices').first()).count,2);
     assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM feature_evidence').first()).count,0);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,5);
-  } finally {DB.close();rmSync(directory,{recursive:true,force:true});}
+    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,4);
+  } finally {await DB?.close();await database.drop();}
 });

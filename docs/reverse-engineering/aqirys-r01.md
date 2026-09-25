@@ -28,7 +28,7 @@
 
 ### INI 默认配置
 
-`lib/protocols/aqirys-r01-tga-config.ts` 提供：
+`research/protocols/aqirys-r01-tga-config.ts` 提供：
 
 * `parseAqirysTgaDefaults`：解析身份、DM、DPI 默认值、DC 色值、四字节按键默认元组、范围与原始 DR/DEFLEVEL。
 * `patchAqirysTgaDpiDefaults`：仅替换 DPI 的 ASCII 数值片段，保留其它原始字节、注释、换行、未知字段与未知重复键。身份或需要解释的字段存在重复时拒绝解析。
@@ -41,7 +41,7 @@ original 与 Alpha 的 `DPIRANGE` 明确给出 `50..10000 / step 50` 及 `10100.
 
 ### original 与 Alpha 的 830 字节文件容器
 
-`lib/protocols/aqirys-r01-tga-profile.ts` 提供容器级解析与封装。两套本体分别验证下列指令证据，完整 VA、文件偏移、原始指令字节见 `TGA_PROFILE_CONTAINER_EVIDENCE.json`。
+`research/protocols/aqirys-r01-tga-profile.ts` 提供容器级解析与封装。两套本体分别验证下列指令证据，完整 VA、文件偏移、原始指令字节见 `TGA_PROFILE_CONTAINER_EVIDENCE.json`。
 
 | 操作 | original VA | Alpha VA | 观察 |
 | --- | --- | --- | --- |
@@ -80,9 +80,9 @@ original 与 Alpha 的 `DPIRANGE` 明确给出 `50..10000 / step 50` 及 `10100.
 
 ### 普通配置 payload
 
-`lib/protocols/aqirys-r01-450-models.ts` 存放上述边界及两个 64 字节矩阵。
+`research/protocols/aqirys-r01-450-models.ts` 存放上述边界及两个 64 字节矩阵。
 
-`lib/protocols/aqirys-r01-450-codec.ts` 提供固定布局解析及草稿：
+`research/protocols/aqirys-r01-450-codec.ts` 提供固定布局解析及草稿：
 
 | 项目 | 已确认来源布局 | 本批实现 |
 | --- | --- | --- |

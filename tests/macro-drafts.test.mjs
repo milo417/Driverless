@@ -8,7 +8,7 @@ import { macroFixture } from './helpers/macro-fixture.mjs';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const { retainedMacroDraftsFor, macroDraftScope, macroDraftHasConflict, rememberMacroDraft, reviewMacroDraft, confirmMacroDraftWrite, exportMacroDrafts } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');

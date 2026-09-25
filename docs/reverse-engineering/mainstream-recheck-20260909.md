@@ -31,4 +31,4 @@ GET `0E 01` 返回身份/固件/回报间隔，`0E 13 05` 为启用掩码，`0E 
 
 ## 验证
 
-本批单次最终回归 **272/272 通过**，TypeScript、定向 ESLint、VPS 构建、派生覆盖清单与研究清单检查通过；实际工作台的 **7 组合成 HID 场景**均完成设置与回读。代码/测试指纹见 [最终验证清单](../../research/artifacts/mainstream-recheck-20260909-validation.json)，浏览器结果见 [验证目录](../../output/browser/mainstream-recheck-20260909/README.md)。自动化使用合成 HID 设备；真实浏览器运行实际工作台与实际会话代码，逐项确认连接、修改和独立回读。没有新增真实鼠标验证，也没有将上游设备记录算作本项目硬件验收。
+本批单次最终回归 **272/272 通过**，TypeScript、定向 ESLint、VPS 构建、派生覆盖清单与研究清单检查通过；实际工作台的 **7 组合成 HID 场景**均完成设置与回读。代码/测试指纹见 [最终验证清单](../../research/artifacts/mainstream-recheck-20260909-validation.json)，浏览器结果见 验证目录（`output/browser/mainstream-recheck-20260909/README.md`，仅本地）。自动化使用合成 HID 设备；真实浏览器运行实际工作台与实际会话代码，逐项确认连接、修改和独立回读。没有新增真实鼠标验证，也没有将上游设备记录算作本项目硬件验收。

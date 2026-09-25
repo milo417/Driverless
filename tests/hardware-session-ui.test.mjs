@@ -8,7 +8,7 @@ import { createServer } from 'vite';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
 const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');

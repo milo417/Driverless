@@ -4,12 +4,8 @@
 @source "./";
 @source "../components";
 @source "../lib";
-@source "../hooks";
 @font-face { font-family:"Geist Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family:"Geist Mono Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2"); }
-@utility scrollbar-thin { scrollbar-width: thin; }
-@utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
-@utility scrollbar-gutter-stable { scrollbar-gutter: stable; }
 
 :root {
   --background:#fff; --foreground:#181a1c; --card:#fff; --card-foreground:#181a1c;

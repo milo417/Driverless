@@ -74,4 +74,4 @@ c23cea7d.js  fc0eca61325fd1cc721bbfe3817e0d274ad06d8a84f985f0c51c8ac68a076ef2
 
 `TEST_ATTEMPT_01.json` 保留早期 46 项通过记录；`TEST_ATTEMPT_02.json` 保留增加 R2 3016、来源版本及写入恢复边界后的 53 项通过记录。最后的源码复查修复了 Node Buffer 的 slice 共享数据和带偏移 buffer 的身份解析问题，并拒绝回报率参数隐式类型转换。当前 `TEST_ATTEMPT_03.json` 为 56 项通过、0 项失败，四个明确 TypeScript 入口检查退出码 0，13 个记录输入前后哈希一致。三个批次均保留，最终源码以第三轮输入哈希为准。
 
-验证命令、实际 Node 路径、退出码和日志见相应 JSON 与 `.tests.log`、`.types.log`。模拟器为 `tests/helpers/gearhub-pan1080-synthetic.mjs`，不调用实现中的编码函数生成响应。无全库测试、构建、浏览器或实机验证。
+验证命令、实际 Node 路径、退出码和日志见相应 JSON 与 `.tests.log`、`.types.log`。模拟器为 `research/tests/helpers/gearhub-pan1080-synthetic.mjs`，不调用实现中的编码函数生成响应。无全库测试、构建、浏览器或实机验证。

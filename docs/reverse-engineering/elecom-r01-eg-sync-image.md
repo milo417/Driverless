@@ -4,7 +4,7 @@
 
 This module parses an application-level synchronization image. It has no HID report framing, transport, registry registration, device discovery or device writes. It does not identify a commercial mouse from its image length. No hardware test was performed.
 
-The implementation is `lib/protocols/elecom-r01-eg-sync-image.ts`. The evidence and handoff directory is `output/reviews/brand-parallel-20260912/pro/elecom-r01/`.
+The implementation is `research/protocols/elecom-r01-eg-sync-image.ts`. The evidence and handoff directory is `output/reviews/brand-parallel-20260912/pro/elecom-r01/`.
 
 Source: `EG_Tool_V163.exe`, SHA256 `3b847d26d9c6b738c7fb65d9b0d232abd6e06667592c6bf2fc09850c83c31eba`; statically extracted `elecomui.exe`, SHA256 `914f540614e2904d5f65053ca173dbaab0a52f86d3246be0bd1b95b62dd26150`. No vendor application, script, installer or library was executed.
 
@@ -24,7 +24,7 @@ The following `Lenny.Module.<module>.Protocol.SyncPacket::Parse` methods each es
 | MG647AB | 06000eb1 | 00077ce4 |
 | MG646AB | 06000ffa | 00084334 |
 
-Exact 238-byte method bodies, file offsets, hashes and per-module IL file hashes are in `tests/fixtures/elecom-r01-eg-sync-source.json`. The selected IL files are retained under the handoff directory's `static/eg-tool/selected-il/`.
+Exact 238-byte method bodies, file offsets, hashes and per-module IL file hashes are in `research/tests/fixtures/elecom-r01-eg-sync-source.json`. The selected IL files are retained under the handoff directory's `static/eg-tool/selected-il/`.
 
 ## Image layout
 
@@ -59,7 +59,7 @@ Complete GET transport, acknowledgement/error framing, independent write readbac
 
 ## Verification
 
-`node --test tests/hid-elecom-r01-eg-sync.test.mjs` passed 24 tests: 9 source-anchored regressions and 15 synthetic robustness tests. Source-anchored tests validate actual CIL bytes and independently derived image boundaries using synthetic image contents. They are not hardware captures.
+`node --test research/tests/hid-elecom-r01-eg-sync.test.mjs` passed 24 tests: 9 source-anchored regressions and 15 synthetic robustness tests. Source-anchored tests validate actual CIL bytes and independently derived image boundaries using synthetic image contents. They are not hardware captures.
 
 The isolated TypeScript check passed with strict mode, unchecked-index checks and exact optional-property checks. Exact commands, timestamps, input hashes, stdout, stderr and exit codes are in `VALIDATION.json` and `logs/{tests,types}.log`. Passing unchanged tests were not rerun.
 

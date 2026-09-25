@@ -4,7 +4,7 @@
 
 DECUS NX SL-680024-RRBK, Windows package 1.0. The executable name `Gaming Mouse 3.0.exe` does not establish a package version. This delivery implements two file-only views: the six raw shared DPI stage values and the four configured profile names/current raw selection. It has no HID transport, report builder, device matcher, session, ACK decoder or device save operation.
 
-`lib/protocols/speedlink-r01-decus-nx-offline.ts` exposes `readDecusNxOfflineConfig(Uint8Array)`. Its output explicitly has `kind: "offline-file"` and unknown physical DPI units. `writeBaselineEligible`, production registration and hardware verification are false. Independent GET, freshness, cache exclusion and persistence remain unproven.
+`research/protocols/speedlink-r01-decus-nx-offline.ts` exposes `readDecusNxOfflineConfig(Uint8Array)`. Its output explicitly has `kind: "offline-file"` and unknown physical DPI units. `writeBaselineEligible`, production registration and hardware verification are false. Independent GET, freshness, cache exclusion and persistence remain unproven.
 
 ## Sources and exact observations
 
@@ -49,7 +49,7 @@ Unknown-section assignments are recorded under that section in `entries` and `co
 
 The input is copied with `Uint8Array.from`, including when the caller supplies a Node Buffer. Returned source/value copies cannot mutate the stored snapshot. This ownership property is unrelated to hardware freshness.
 
-Current correction command: `node tests/helpers/speedlink-r01-validate.mjs decus 02`.
+Current correction command: `node research/tests/helpers/speedlink-r01-validate.mjs decus 02`.
 
 Actual result: exit 0, 24 tests passed, no failures/cancellations/skips, and 0 directed TypeScript diagnostics. Six new regression tests use in-memory copies of the unchanged fixtures to cover dotted section isolation, missing-field non-completion, immediate scope termination, punctuation/comments/raw preservation, malformed-heading rejection and genuine duplicate detection. The checker uses actual `tsconfig.json` compiler options with a single root source file, ES2017/ESNext/bundler, no emission and no incremental file. It does not enable `allowImportingTsExtensions`. Tests run with isolation `none` and concurrency 1 in the same process. Source, test, helper, fixture and config SHA256 values, exact argv, stdout/stderr and counts are recorded in `decus-validation-02.json` and sibling logs.
 

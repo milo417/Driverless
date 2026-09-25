@@ -2,7 +2,7 @@
 
 ## 状态
 
-交付为部分完成的离线研究结果。唯一实现模块是 `lib/protocols/acer-r01-quartermaster-record.ts`。没有注册适配器，没有设备 session，没有 HID 报文、保存或连接入口。真实硬件验证数为 0。
+交付为部分完成的离线研究结果。唯一实现模块是 `research/protocols/acer-r01-quartermaster-record.ts`。没有注册适配器，没有设备 session，没有 HID 报文、保存或连接入口。真实硬件验证数为 0。
 
 本次真实 session：`wc_sess_1418e2d5fa5b4f7b80a825fb3de294b8`。证据目录为 `output/reviews/brand-parallel-20260912/pro/acer-r01/`，以下相对证据路径均以此目录为根。
 

@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate } from 'node:timers/promises';
-import { openDatabase } from '../server/sqlite.mjs';
+import { openTestDatabase } from './helpers/test-database.mjs';
 import { researchQueue, recordFeatureEvidence } from '../server/support.mjs';
 import { importCompatibility } from '../server/compatibility.mjs';
 import { canonicalDevice, sha256 } from '../shared/device-schema.mjs';
 
 async function fixture(count = 16) {
-  const DB = openDatabase();
+  const DB = await openTestDatabase();
   for (let index = 0; index < count; index++) {
     const descriptor = { vendorId: 1234, productId: 5678, collections: [{ path: '0', usagePage: 65535, usage: 1, input: [], output: [], feature: [{ id: 0, items: [{ size: 8, count: index + 1 }] }] }] };
     const json = canonicalDevice(descriptor), fingerprint = await sha256(json), date = `2026-09-01T00:00:${String(index).padStart(2, '0')}.000Z`;
@@ -49,7 +49,7 @@ test('review04: research queue deduplicates VID/PID lookups and batches connecti
     assert.equal(probe.queries.filter(sql => sql.includes('FROM compatibility_devices')).length, 1);
     assert.equal(probe.queries.filter(sql => sql.includes('FROM reports')).length, 1);
     assert.equal(probe.queries.length, 20); // two page queries + one connections + one catalog + 16 evidence
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('review04: private research enrichment has bounded in-flight queries and retains privacy opt-in', async () => {
@@ -62,7 +62,7 @@ test('review04: private research enrichment has bounded in-flight queries and re
     console.log('review04 private queue queries=' + probe.queries.length + ' maximumInFlight=' + probe.maximum());
     assert.ok(probe.maximum() <= 8, `Queued ${probe.maximum()} queries concurrently`);
     assert.equal(probe.queries.length, 52);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('review04: empty research pages do not issue enrichment queries', async () => {
@@ -72,7 +72,7 @@ test('review04: empty research pages do not issue enrichment queries', async () 
     const queue = await researchQueue(probe.DB, new URLSearchParams());
     assert.equal(queue.devices.length, 0);
     assert.equal(probe.queries.length, 2);
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('review04: shared catalog candidates never share descriptor evidence or private reports', async () => {
@@ -91,7 +91,7 @@ test('review04: shared catalog candidates never share descriptor evidence or pri
     assert.equal(second.privateContext.reports[0].notes, 'Only descriptor B');
     assert.equal(first.privateContext.reports[0].notes, 'Private note');
     assert.ok(queue.devices.every(device => device.hardwareControlAvailable === false));
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });
 
 test('review04: candidate memoization does not outlive an individual research request', async () => {
@@ -103,5 +103,5 @@ test('review04: candidate memoization does not outlive an individual research re
     await DB.prepare('DELETE FROM compatibility_devices').run();
     const second = await researchQueue(DB, new URLSearchParams());
     assert.ok(second.devices.every(device => device.candidates.length === 0));
-  } finally { DB.close(); }
+  } finally { await DB.close(); }
 });

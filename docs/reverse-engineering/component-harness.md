@@ -46,7 +46,7 @@ npm run research:harness -- --case mchose-a7-v2-pro
 npm run research:harness -- --case attackshark-x3-pro-ch585
 npm run research:harness -- --case attackshark-x3-pro-pan1080
 npm run research:harness -- --case all
-node --test tests/research-harness*.test.mjs
+node --test research/tests/research-harness*.test.mjs
 ```
 
 默认运行全量清单与全部 17 个鼠标组件。`--family` 保留全量清单，只执行选中协议组件；`--case` 聚焦一个详细证据分支。`--list` 列出两个层次的入口。
@@ -107,4 +107,4 @@ MCHOSE 和 Attack Shark 的新文件均未接入 runtime registry。CH585 的 GE
 
 日志确认 13 个运行时协议族各启动一次，4 个研究解析器的测试结果各复用一次；3,159 条原始记录及 124 条本地补充与逐条研究项的来源键完全一致。首次整轮因 KO-ONE 120 秒时限停止该组件，调整为该族专用的 240 秒后，最终完整整轮通过。
 
-汇总见[验证清单](../../research/artifacts/component-harness-2026-09-08.json)，逐条进度见[完整本地报告](../../.mouselab-local/harness/2026-09-09T00-49-54-853Z-7dd75067/REPORT.md)。G-Wolves 共享接收器和 Aerox 3 的详细 case 仍明确没有 codec；全量研究入口已经覆盖它们，尚未增加实际控制能力。
+汇总见[验证清单](../../research/artifacts/component-harness-2026-09-08.json)，逐条进度见完整本地报告（`.mouselab-local/harness/2026-09-09T00-49-54-853Z-7dd75067/REPORT.md`，仅本地）。G-Wolves 共享接收器和 Aerox 3 的详细 case 仍明确没有 codec；全量研究入口已经覆盖它们，尚未增加实际控制能力。

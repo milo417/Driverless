@@ -101,7 +101,7 @@ Feature 6 命令 1/2，payload 是实际 Hz 的 u16le，来源选项为 125/250/
 
 测试涵盖源码默认字节、独立 CRC 推导、单比特损坏、长度、枚举、错误状态、未知字段、Buffer 视图、请求串线、超时、断连、排队、写后读回不符和 JSON 资源边界。全部属于合成验证。没有实际鼠标、Ego 页面或生产集成验证。
 
-复现命令入口为 `node tests/helpers/bequiet-r01-validate.mjs NNN both` 或 `NNN profile`，NNN 必须是未使用的三位编号；本轮已经完成的测试无需为收尾重复运行。精确 Node/tsc 命令、开始结束时间、退出码和输入 SHA256 见各 `RESULT.json`。
+复现命令入口为 `node research/tests/helpers/bequiet-r01-validate.mjs NNN both` 或 `NNN profile`，NNN 必须是未使用的三位编号；本轮已经完成的测试无需为收尾重复运行。精确 Node/tsc 命令、开始结束时间、退出码和输入 SHA256 见各 `RESULT.json`。
 
 ## Windows 与固件
 

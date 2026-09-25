@@ -24,7 +24,7 @@
 | **Endgame**：OP1 8k `3367:1964`、XM2 8k v2 `1980` 有线 | 逐档 DPI、回报率、Motion Sync；OP1 1/2 mm LOD；XM2普通模式0.7–1.7 mm、Glass Mode 1/2 mm LOD及 Force max Sensor FPS；全1024字节配置比较 | 按钮等native功能需逐项提取，不能将SDK/社区名称直接计为已还原功能 | 当前配置不报告活动档，故不提供当前DPI/活动档切换。XM2完整apply路径的body[9]/mode[111]和body[113]映射已确认，未知模式/代码保留；单独selector的另一编码不能混用。下一步研究按钮记录/GET和保留边界。[实现](endgame-write-support.md) |
 | **Keychron M6**：`3434:d060` 有线、`d029` 接收器仅一个活动 `d060` | 原有当前/五档 DPI、活动档、回报率、1–240 分钟休眠；本批新增 1/2 mm LOD | 按键时序、其余传感器字段、灯效、按钮/宏 | 当前 M6 配置与状态字段确认 LOD=1/2；B3/42 SET 保留其余 B4 传感器位，独立 B4 GET 验证。0/3 未知代码隐藏并保留。见 [实现](keychron-m6-write-support.md)、[LOD 来源](../../research/protocol-extraction/keychron/m6-lod-source-review.json) |
 | **G-Wolves**：GW_056 `33e4:5608/5617` 由 CompX 页面分支服务；`5618` 为独立有线 Output8 EEPROM 运行时 | GW_056 完整 X/Y DPI 表/数量/活动档、回报率、LOD、Motion Sync、直线修正、角度、休眠、四段消抖/预设、SPDT、竞技、抬起消抖、滚轮等级/消抖、七档颜色、DPI 灯效、32种固定按钮动作、101个usage/修饰键组合；精确固件00 00 09 04 56 08另有三个宏槽完整生命周期；5618 只有当前活动档 DPI 与回报率；见 [GW_056 字段](../../research/protocol-extraction/gwolves/gw056-controls-source-facts.json)与 [5618 实现](gwolves-write-support.md) | GW_056 其他固件的宏、复位/刷写流程尚未接入 | 0.0.9.4固件已补齐分配、删除与14条绑定记录修复，因多块分配缺陷限制为≤4090字节单块；见 [宏生命周期](gwolves-gw056-macro-lifecycle.md)；下载固件链接不等于刷写流程，SDK profile 方法不等于该页面提供切换。GW_056 ripple 还缺 UI 调用；5618 要查 SDK `Get_Device_Eeprom_Buffer` 所属类的实际实例化与 JM_056 路由，再决定是否能扩展旧地址表；不能把 5608/5617 的功能直接移给 5618 |
-| **SteelSeries Rival 3**：`1038:1824` 有线、固件 0.81 | 当前/逐档 DPI、回报率；本轮活动档切换已接入，保留五个存储槽/档数/DCPI/回报率 | DPI 档数调整已有官方 setter，但完整未启用槽行为尚未确定；按钮/灯光等仍需产品资源逐项还原 | 查已解密 `rival-3.edevice`（SHA `1057127f…`）的 dpi setter 模板，以及 firmware `0x1108` 是否复制 count 之外的槽。Aerox 3 是另一协议/描述符，不是 Rival 3 的漏项；其 DPI GET 尚不完整。[实现](steelseries-round2.md)、[native T4/T8](../audit/fable-source-instructions-20260909/native-components.md) |
+| **SteelSeries Rival 3**：`1038:1824` 有线、固件 0.81 | 当前/逐档 DPI、回报率；本轮活动档切换已接入，保留五个存储槽/档数/DCPI/回报率 | DPI 档数调整已有官方 setter，但完整未启用槽行为尚未确定；按钮/灯光等仍需产品资源逐项还原 | 查已解密 `rival-3.edevice`（SHA `1057127f…`）的 dpi setter 模板，以及 firmware `0x1108` 是否复制 count 之外的槽。Aerox 3 是另一协议/描述符，不是 Rival 3 的漏项；其 DPI GET 尚不完整。[实现](steelseries-round2.md)、[native T4/T8](../../research/notes/audit/fable-source-instructions-20260909/native-components.md) |
 | **Keychron Nape**：`3434:0440` 有线、`d026` 接收器仅一个活动 `0440` | 原有 DPI、活动档、回报率；本批新增当前层方向 0–315°、步进 45° 和活动层切换，保留其他层方向 | 手势、tap-hold、combo、profile 等记录功能 | 官方 Launcher 已确认 layer0 用 A7/34、其他层用 A7/39；A7/2D 切换层。当前 A7/20 必须等于活动层 A7/38，完整前后快照不接受矛盾状态。见 [来源](../../research/protocol-extraction/keychron/nape-orientation-source-review.json)、[实现](keychron-atk-vgn-round2.md) |
 | **K-snake X11**：`a8a4:2255` USB、`a8a5:2255` 接收器 | 当前/逐档 DPI、活动档、连接限定回报率、LOD 与有限按钮动作 | 宏和未解释的按键扩展 | GET 没有已确认 nonce/echo，按实际配置字段和重复查询验证，不能声称回复具有强关联认证；见 [实现](ksnake-x11-implementation-20260909.md) |
 | **Zaunkoenig M2K/M3K**：`0483:a3cf/a462` | DPI、回报率、型号对应 LOD、直线修正、左右键交换 | 复位、固件升级 | 官方 parawizard new v0.8 格式，修改对应位并保留其他位，独立完整配置回读；见 [实现](zaunkoenig.md) |
@@ -51,7 +51,7 @@ GW_056 出现在 G-Wolves 行是为保持品牌功能清单易读；它实际复
 
 - [整体驱动与面板方案](../driver-panel-plan.md)：页面职责、共用架构、本轮交付、后续执行顺序和实机范围。
 - [统一控件说明](../shared-device-controls.md)：注册表、共用语义操作与各家代码入口；本页补充逐家未完成清单，冻结版本的旧说明不覆盖后续实现。
-- [本轮来源执行入口](../audit/fable-source-instructions-20260909/README.md)：四组原稿、固定输入、失败状态；READY 是建议，不是完成标记。
+- [本轮来源执行入口](../../research/notes/audit/fable-source-instructions-20260909/README.md)：四组原稿、固定输入、失败状态；READY 是建议，不是完成标记。
 - [原生 G HUB/Razer 静态研究](native-ghub-razer-20260909.md)：已取得包、未取得模块、尚未建立的运行与桥接路径。
 - [验证记录](../verification.md)：按批次区分合成协议测试、真实浏览器和硬件操作；本轮最终全局结果已回填，不累加历史批次与复验计数。
 
@@ -81,7 +81,7 @@ TMR 页面左右分别选择 Mechanical/Analog（0/1）；Mechanical 时禁止�
 
 ## Fable 与前一批退出状态（保留历史）
 
-真实 `claude-fable-5-1` 完成的原稿只有四组：[native/components](../audit/fable-source-instructions-20260909/native-components.md)、[model-specific](../audit/fable-source-instructions-20260909/model-specific.md)、[structured](../audit/fable-source-instructions-20260909/structured.md)、[expanded](../audit/fable-source-instructions-20260909/expanded.md)。第五组交叉核验因 API 429 会话额度失败；原生补充任务在第一次请求即 429，没有读取来源或输出审计。状态、原文和来源清单见 [execution.json](../audit/fable-source-instructions-20260909/execution.json)；没有替换成其他模型并署名 Fable。
+真实 `claude-fable-5-1` 完成的原稿只有四组：[native/components](../../research/notes/audit/fable-source-instructions-20260909/native-components.md)、[model-specific](../../research/notes/audit/fable-source-instructions-20260909/model-specific.md)、[structured](../../research/notes/audit/fable-source-instructions-20260909/structured.md)、[expanded](../../research/notes/audit/fable-source-instructions-20260909/expanded.md)。第五组交叉核验因 API 429 会话额度失败；原生补充任务在第一次请求即 429，没有读取来源或输出审计。状态、原文和来源清单见 [execution.json](../../research/notes/audit/fable-source-instructions-20260909/execution.json)；没有替换成其他模型并署名 Fable。
 
 本研究分支启动的官网 crawl 与两个 Fable 启动进程均已结束，06:30 UTC 的进程核验未见这些命令残留。原始响应、冻结快照、成功原稿与失败日志全部保留。没有运行厂商程序或进行新的实机 HID 操作。
 
@@ -92,10 +92,10 @@ TMR 页面左右分别选择 Mechanical/Analog（0/1）；Mechanical 时禁止�
 
 ## 两小时继续复核
 
-新的真实Fable 5.1 Workflow已完成：A复核四组旧报告，B追踪Razer原生/网页路径，第三组综合交叉核对；共224次只读工具调用。原稿和精确模型/输入范围见 [本次Fable记录](../audit/fable-continuation-20260909/README.md)。此次使用冻结来源，没有审查后来加入的GW 0.0.9.4固件及全部最终生产代码；旧429失败日志保持原样。
+新的真实Fable 5.1 Workflow已完成：A复核四组旧报告，B追踪Razer原生/网页路径，第三组综合交叉核对；共224次只读工具调用。原稿和精确模型/输入范围见 [本次Fable记录](../../research/notes/audit/fable-continuation-20260909/README.md)。此次使用冻结来源，没有审查后来加入的GW 0.0.9.4固件及全部最终生产代码；旧429失败日志保持原样。
 
 当前续作的第二轮完整协议 harness 为721/721，应用311/311，服务端38通过、1项真实PostgreSQL环境跳过，合计1070通过、0失败、1跳过。完整计数与范围见[当前验证记录](../verification.md)。新增SUPERLIGHT 2按键追踪只提供下一步来源入口，缺失环节见[G HUB后续](ghub-followup-20260909.md)，未开放新的按键写入。
 
 ## 本批直接源码分析与官方虚拟设备试验
 
-14:38 UTC 起的批量工作单独记录在 [本批交付](../audit/direct-batch-2h-20260909/README.md)。本批未使用逆向 skill 工作流；最终代码与验证不归入先前 Fable 的只读结论。官方 LAMZU 网页程序在隔离浏览器中操作 JavaScript WebHID 模拟设备，属于新增的官方客户端互操作证据；它不改变任何实机或断电持久化验证等级。
+14:38 UTC 起的批量工作单独记录在 [本批交付](../../research/notes/audit/direct-batch-2h-20260909/README.md)。本批未使用逆向 skill 工作流；最终代码与验证不归入先前 Fable 的只读结论。官方 LAMZU 网页程序在隔离浏览器中操作 JavaScript WebHID 模拟设备，属于新增的官方客户端互操作证据；它不改变任何实机或断电持久化验证等级。

@@ -162,14 +162,13 @@ async function main(args) {
   };
   try {
     if (!testsOnly) {
-      // Fail on stale committed inputs before spending time on builds or tests.
-      await step('Research snapshot', 'scripts/research-run.mjs', '--check');
-      await step('Driver coverage snapshot', 'scripts/driver-coverage.mjs', '--check');
+      // Research snapshots and research/tests run in the Protocol research workflow.
       await step('TypeScript', 'node_modules/typescript/bin/tsc', '--noEmit', '--incremental', 'false');
       await step('VPS client', 'node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vps.config.ts');
       await step('VPS SSR runtime', 'scripts/build-website-release.mjs');
     }
     console.log(`[verify] ${files.length}/${all.length} files; shard ${shard}; at most ${TEST_CONCURRENCY} file processes.`);
+    console.log(`[verify] Database tests use ${process.env.TEST_DATABASE_URL ? 'TEST_DATABASE_URL' : 'a throwaway local PostgreSQL (embedded-postgres)'}.`);
     const result = await runTests(files, {env, signal: controller.signal});
     if (result.exitCode) { process.exitCode = result.exitCode; return; }
     if (!testsOnly) await step('Cloudflare gateway upload', 'node_modules/wrangler/bin/wrangler.js', 'deploy', '--config', 'wrangler.jsonc', '--dry-run', '--experimental-provision=false');
@@ -177,7 +176,6 @@ async function main(args) {
   } finally {
     process.off('SIGINT', interrupt);
     process.off('SIGTERM', interrupt);
-    if (!process.env.TEST_DATABASE_URL) console.log('[verify] Real PostgreSQL integration was skipped: TEST_DATABASE_URL is not set.');
   }
 }
 

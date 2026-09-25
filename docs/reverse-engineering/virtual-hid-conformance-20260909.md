@@ -28,7 +28,7 @@ Scyrox 核心位于 [`scyrox-device.mjs`](../../scripts/research/virtual-hid/scy
 - 官方界面能够读取初始配置并完成全部动作；没有客户端错误。
 - 初始化读取没有写入设置。设备最后已关闭，独立浏览器空间已清理。
 
-证据：[冻结向量及验证记录](../../research/artifacts/vendor-virtual-hid-scyrox-20260909.json)、[独立模拟器中的官方客户端实际记录](../../output/browser/native-batch-20260909/scyrox-independent-final.json)、[截图](../../output/browser/native-batch-20260909/scyrox-independent-official.png)。官方发出的命令是独立观察；GET 的模拟回复不是物理固件证据。
+证据：[冻结向量及验证记录](../../research/artifacts/vendor-virtual-hid-scyrox-20260909.json)、独立模拟器中的官方客户端实际记录（`output/browser/native-batch-20260909/scyrox-independent-final.json`，仅本地）、截图（`output/browser/native-batch-20260909/scyrox-independent-official.png`，仅本地）。官方发出的命令是独立观察；GET 的模拟回复不是物理固件证据。
 
 ## 故障测试的判据
 

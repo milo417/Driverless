@@ -1,23 +1,21 @@
 import { spawn, fork } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { once } from 'node:events';
-import { DatabaseSync } from 'node:sqlite';
 import { createServer } from 'node:net';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createTestDatabase } from '../tests/helpers/test-database.mjs';
 
-test('VPS production static routes, API authentication, reporting and live backup',{timeout:15000},async()=>{
+test('VPS production static routes, API authentication, reporting and stored rows',{timeout:15000},async()=>{
   const probe=createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');const port=probe.address().port;await new Promise(r=>probe.close(r));
-  const temp=await mkdtemp(join(tmpdir(),'mouselab-vps-check-'));
+  const database=await createTestDatabase();await database.migrate();
   const token='integration-test-only-admin-token-00000000000000';
   const origin=`http://localhost:${port}`;
-  const child=spawn(process.execPath,['server/vps.mjs'],{cwd:resolve(import.meta.dirname,'..'),env:{...process.env,DATABASE_URL:'',ORIGIN_SHARED_SECRET:'',API_ONLY:'',PORT:String(port),DB_PATH:join(temp,'test.sqlite'),PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token},stdio:['ignore','pipe','pipe']});
+  const child=spawn(process.execPath,['server/vps.mjs'],{cwd:resolve(import.meta.dirname,'..'),env:{...process.env,DATABASE_URL:database.url,ORIGIN_SHARED_SECRET:'',API_ONLY:'',PORT:String(port),PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token},stdio:['ignore','pipe','pipe']});
   const exited=once(child,'exit');let diagnostic='';child.stderr.on('data',d=>diagnostic+=d.toString());
   try{
     await Promise.race([once(child.stdout,'data'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('startup timeout')),5000);t.unref();})]);
-    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);assert.equal((await health.json()).storage,'vps-sqlite');
+    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);assert.equal((await health.json()).storage,'vps-postgres');
     const page=await fetch(origin);assert.equal(page.status,200);const html=await page.text();assert.ok(html.includes('Driverless'));assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
     for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)){assert.equal((await fetch(origin+match[1])).status,200);}
     assert.equal((await fetch(origin+'/admin')).status,200);
@@ -31,17 +29,18 @@ test('VPS production static routes, API authentication, reporting and live backu
     assert.equal((await fetch(origin+'/api/v1/protocol-captures',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:captureBody})).status,201);
     assert.equal((await fetch(origin+'/api/v1/reports',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:captureBody})).status,413);
     assert.equal((await fetch(origin+'/api/v1/protocol-captures',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:' '.repeat(786433)})).status,413);
-    const backupPath=join(temp,'backup.sqlite');const backup=spawn(process.execPath,['server/backup.mjs',backupPath],{cwd:resolve(import.meta.dirname,'..'),env:{...process.env,DB_PATH:join(temp,'test.sqlite')},stdio:'pipe'});const [code]=await once(backup,'exit');assert.equal(code,0);
-    const restored=new DatabaseSync(backupPath,{readOnly:true});assert.equal(restored.prepare('SELECT COUNT(*) AS n FROM reports').get().n,1);restored.close();
-  }finally{if(child.exitCode===null)child.kill('SIGTERM');await exited;await rm(temp,{recursive:true,force:true});}
+    const stored=await database.open();
+    try{assert.equal((await stored.prepare('SELECT COUNT(*) AS n FROM reports').first()).n,1);assert.equal((await stored.prepare('SELECT COUNT(*) AS n FROM protocol_captures').first()).n,1);}
+    finally{await stored.close();}
+  }finally{if(child.exitCode===null)child.kill('SIGTERM');await exited;await database.drop();}
 });
 
 test('API-only origin authenticates the edge, preserves admin auth and trusts only its client IP',{timeout:15000},async()=>{
-  const temp=await mkdtemp(join(tmpdir(),'mouselab-origin-check-'));
+  const database=await createTestDatabase();await database.migrate();
   const token='integration-test-only-admin-token-00000000000000';
   const originToken='integration-test-only-origin-token-000000000000';
   const origin='https://mouselab.test';
-  const child=fork(resolve(import.meta.dirname,'vps.mjs'),[],{env:{...process.env,DATABASE_URL:'',PORT:'0',HOST:'127.0.0.1',DB_PATH:join(temp,'test.sqlite'),PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token,API_ONLY:'1',ORIGIN_SHARED_SECRET:originToken},stdio:['ignore','pipe','pipe','ipc']});
+  const child=fork(resolve(import.meta.dirname,'vps.mjs'),[],{env:{...process.env,DATABASE_URL:database.url,PORT:'0',HOST:'127.0.0.1',PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token,API_ONLY:'1',ORIGIN_SHARED_SECRET:originToken},stdio:['ignore','pipe','pipe','ipc']});
   const exited=once(child,'exit');let diagnostic='';child.stderr.on('data',data=>diagnostic+=data.toString());
   try {
     const [ready]=await Promise.race([once(child,'message'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('startup timeout')),5000);timer.unref();})]);
@@ -61,6 +60,56 @@ test('API-only origin authenticates the edge, preserves admin auth and trusts on
     assert.equal((await post({Origin:origin,'x-mouselab-client-ip':'203.0.113.3'})).status,201);
   } finally {
     if(child.exitCode===null)child.kill('SIGTERM');
-    await exited;await rm(temp,{recursive:true,force:true});
+    await exited;await database.drop();
   }
+});
+
+// Starts server/vps.mjs with a complete configuration plus overrides and
+// resolves when it exits, which a refused configuration does at startup.
+async function refusedStartup(overrides) {
+  const env={...process.env,PORT:'0',HOST:'127.0.0.1',ADMIN_TOKEN:'integration-test-only-admin-token-00000000000000',API_ONLY:'1',...overrides};
+  const child=fork(resolve(import.meta.dirname,'vps.mjs'),[],{env,stdio:['ignore','ignore','pipe','ipc']});
+  let diagnostics='';
+  child.stderr.on('data',chunk=>{diagnostics+=chunk;});
+  child.on('message',()=>child.kill('SIGTERM'));
+  const [code]=await once(child,'exit');
+  return {code,diagnostics};
+}
+
+test('a public origin never runs without the Worker shared secret',{timeout:15000},async()=>{
+  const database=await createTestDatabase();await database.migrate();
+  try {
+    const missing=await refusedStartup({DATABASE_URL:database.url,PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:''});
+    assert.notEqual(missing.code,0);
+    assert.match(missing.diagnostics,/Set ORIGIN_SHARED_SECRET/);
+    const short=await refusedStartup({DATABASE_URL:database.url,PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:'too-short'});
+    assert.notEqual(short.code,0);
+    assert.match(short.diagnostics,/at least 32 characters/);
+  } finally { await database.drop(); }
+});
+
+test('only a loopback origin served on a loopback host may skip the Worker secret',{timeout:15000},async()=>{
+  const database=await createTestDatabase();await database.migrate();
+  const local={DATABASE_URL:database.url,PUBLIC_ORIGIN:'http://127.0.0.1:4173',ORIGIN_SHARED_SECRET:''};
+  try {
+    const exposed=await refusedStartup({...local,HOST:'0.0.0.0'});
+    assert.notEqual(exposed.code,0);
+    assert.match(exposed.diagnostics,/Set ORIGIN_SHARED_SECRET/);
+    // The same configuration on 127.0.0.1 starts, then stops on SIGTERM.
+    assert.equal((await refusedStartup({...local,HOST:'127.0.0.1'})).code,0);
+  } finally { await database.drop(); }
+});
+
+test('the API refuses to start without PostgreSQL or on an unmigrated schema',{timeout:15000},async()=>{
+  const origin={PUBLIC_ORIGIN:'https://driverless.test',ORIGIN_SHARED_SECRET:'integration-test-only-origin-token-000000000000'};
+  const noDatabase=await refusedStartup({...origin,DATABASE_URL:''});
+  assert.notEqual(noDatabase.code,0);
+  assert.match(noDatabase.diagnostics,/DATABASE_URL is required/);
+  const database=await createTestDatabase();
+  try {
+    const unmigrated=await refusedStartup({...origin,DATABASE_URL:database.url});
+    assert.notEqual(unmigrated.code,0);
+    assert.match(unmigrated.diagnostics,/missing migrations: 0001_devices\.sql/);
+    assert.match(unmigrated.diagnostics,/node server\/migrate\.mjs/);
+  } finally { await database.drop(); }
 });

@@ -4,7 +4,7 @@
 
 已实现独立 codec 与合成 session，未注册 Driverless 生产入口。验证范围是原始安装器静态证据与有状态模拟；没有执行 Microsoft 程序、加载厂商托管程序集、访问 HID、运行固件或操作浏览器。
 
-代码：`lib/protocols/microsoft-intellimouse-codec.ts`、`lib/protocols/microsoft-intellimouse-session.ts`。本路证据目录：`output/reviews/oem-expansion-20260912/pro/microsoft-orbital/`。
+代码：`research/protocols/microsoft-intellimouse-codec.ts`、`research/protocols/microsoft-intellimouse-session.ts`。本路证据目录：`output/reviews/oem-expansion-20260912/pro/microsoft-orbital/`。
 
 ## 原件与组件对应
 

@@ -21,15 +21,15 @@
 
 | 品牌 / 模块 | 当前源码 | 选定验证记录 | 当前测试 |
 |---|---|---|---:|
-| KROM / Korps | [krom-r01-korps-source.ts](/Users/milo/Projects/Repos/Driverless/lib/protocols/krom-r01-korps-source.ts) | [korps/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/krom-r01/test.validation.json) | 15 |
-| NACON / GM420 | [nacon-r01-gm420-resources.ts](/Users/milo/Projects/Repos/Driverless/lib/protocols/nacon-r01-gm420-resources.ts) | [gm420/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/nacon-r01/validation/gm420-test-01.json) | 14 |
-| Ozone / Neon X40 / Exon X90 | [ozone-r01-offline.ts](/Users/milo/Projects/Repos/Driverless/lib/protocols/ozone-r01-offline.ts) | [offline/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/ozone-r01/VALIDATION_SUMMARY.json) | 35 |
-| SPEEDLINK / DECUS NX | [speedlink-r01-decus-nx-offline.ts](/Users/milo/Projects/Repos/Driverless/lib/protocols/speedlink-r01-decus-nx-offline.ts) | [decus-nx/validation-02](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/speedlink-r01/decus-validation-02.json) | 24 |
-| SPEEDLINK / VELOX | [speedlink-r01-velox-offline.ts](/Users/milo/Projects/Repos/Driverless/lib/protocols/speedlink-r01-velox-offline.ts) | [velox/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/speedlink-r01/velox-validation-01.json) | 25 |
+| KROM / Korps | [krom-r01-korps-source.ts](/Users/milo/Projects/Repos/Driverless/research/protocols/krom-r01-korps-source.ts) | [korps/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/krom-r01/test.validation.json) | 15 |
+| NACON / GM420 | [nacon-r01-gm420-resources.ts](/Users/milo/Projects/Repos/Driverless/research/protocols/nacon-r01-gm420-resources.ts) | [gm420/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/nacon-r01/validation/gm420-test-01.json) | 14 |
+| Ozone / Neon X40 / Exon X90 | [ozone-r01-offline.ts](/Users/milo/Projects/Repos/Driverless/research/protocols/ozone-r01-offline.ts) | [offline/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/ozone-r01/VALIDATION_SUMMARY.json) | 35 |
+| SPEEDLINK / DECUS NX | [speedlink-r01-decus-nx-offline.ts](/Users/milo/Projects/Repos/Driverless/research/protocols/speedlink-r01-decus-nx-offline.ts) | [decus-nx/validation-02](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/speedlink-r01/decus-validation-02.json) | 24 |
+| SPEEDLINK / VELOX | [speedlink-r01-velox-offline.ts](/Users/milo/Projects/Repos/Driverless/research/protocols/speedlink-r01-velox-offline.ts) | [velox/validation-01](/Users/milo/Projects/Repos/Driverless/output/reviews/brand-parallel-20260912/pro/speedlink-r01/velox-validation-01.json) | 25 |
 
 源码 SHA 均为既有记录中的版本。快照的 `recordedSha256` 和 `evidenceRef` 保存对应关系；本次未将其标记为当前重新核验。
 
-Hama 未验收文件仅保留路径引用：`lib/protocols/hamaurage-r01-ini.ts`、`lib/protocols/hamaurage-r01-reaper430-defaults.ts`。修改后的验证没有成功记录，不能按旧 19 项通过数提升验收状态。
+Hama 未验收文件仅保留路径引用：`research/protocols/hamaurage-r01-ini.ts`、`research/protocols/hamaurage-r01-reaper430-defaults.ts`。修改后的验证没有成功记录，不能按旧 19 项通过数提升验收状态。
 
 ## 版本与计数
 

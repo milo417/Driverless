@@ -19,7 +19,7 @@ HID 通信发生在用户电脑上。设备资料查询、上报遵守已有预�
 
 ## Product and Architecture
 
-Driverless 是免费的多品牌鼠标与 VIA 键盘工作台，保持中英文体验和真实/演示状态分离。当前采用 React/TypeScript、Vite/vinext、Cloudflare Worker、VPS Node API 与 PostgreSQL；本地开发使用 SQLite。以 README.md 和代码核对现状，HANDOFF-ASTRA.md 提供历史交接背景；旧交接中的计数和能力不覆盖更新的实现与证据。
+Driverless 是免费的多品牌鼠标与 VIA 键盘工作台，保持中英文体验和真实/演示状态分离。当前采用 React/TypeScript、Vite/vinext、Cloudflare Worker、VPS Node API 与 PostgreSQL；本地开发与测试使用 `embedded-postgres` 启动的本机 PostgreSQL。以 README.md 和代码核对现状，research/notes/handoffs/HANDOFF-ASTRA.md 提供历史交接背景；旧交接中的计数和能力不覆盖更新的实现与证据。
 
 ## Development Workflow
 

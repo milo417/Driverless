@@ -47,4 +47,4 @@ Smart Tracking 已追到真实 Orca 5 Plus 引擎、proximity class 0、sensor 4
 
 可复核摘要留在本页和机器清单；完整厂商代码及可执行文件留在忽略目录。根目录本轮反汇编生成的两个 `.resources` 文件已移到 `extracted/razer-bootstrapper-resources`，移动前后 SHA-256 相同，清单保存在本地 `reports/organization.json`。没有清理用户已有的未提交文件。
 
-Fable 的官方网页源码四组研究及后续受限情况见[执行记录](../audit/fable-source-instructions-20260909/README.md)。原生静态提取、Codex 源码复核、Fable 审查和实机验证分别记录；以上材料没有增加实机通过的声明。
+Fable 的官方网页源码四组研究及后续受限情况见[执行记录](../../research/notes/audit/fable-source-instructions-20260909/README.md)。原生静态提取、Codex 源码复核、Fable 审查和实机验证分别记录；以上材料没有增加实机通过的声明。

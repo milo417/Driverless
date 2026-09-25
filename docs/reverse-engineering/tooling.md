@@ -72,9 +72,9 @@ npm run research:check
 npm run driver:coverage:check
 ```
 
-The two snapshot checks fail when committed output differs from a fresh deterministic rendering. `npm run verify` runs both checks along with application tests and production builds. Its test discovery includes all `tests/driver-*.test.mjs` files.
+The two snapshot checks fail when committed output differs from a fresh deterministic rendering. They are not part of `npm run verify`, which builds and tests only the product. `npm run test:research` runs every file in `research/tests`, including `research/tests/driver-*.test.mjs`.
 
-The `Protocol research` workflow runs these evidence tests and snapshot checks when a pull request changes research inputs, driver tools, protocol adapters or their related pipeline files. It needs Node.js 22 and no package installation. Uploaded results include generated coverage, research reports and the JSON artifact ledgers. Vendor installers and executables are excluded from the artifact paths.
+The `Protocol research` workflow runs these evidence tests and snapshot checks, plus a type check of `research/protocols`, when a pull request changes research inputs, driver tools, the product code research imports (`lib/`, `shared/`) or their related pipeline files. It needs Node.js 22 and installs the locked dependencies with `npm ci`. Uploaded results include generated coverage, research reports and the JSON artifact ledgers. Vendor installers and executables are excluded from the artifact paths.
 
 Its existing weekly schedule and optional manual refresh fetch only the public OpenMouse static source through the research collector. Refreshed reports are uploaded for review, and committed evidence remains unchanged. The workflow does not download or execute vendor binaries, inspect arbitrary user URLs, or promote research findings into runtime HID permissions. A newly downloaded local artifact can be inspected explicitly with `driver:inspect` and reviewed before its evidence is committed.
 

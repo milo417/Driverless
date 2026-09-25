@@ -54,7 +54,7 @@ export async function runCodecChecks(root, { files, tests, timeoutMs = 120000 })
     const bytes = await readProjectFile(root, relative);
     lineage.push({ path: relative, sha256: digest(bytes) });
   }
-  if (tests.some(test => !/^tests\/hid-[a-z0-9-]+\.test\.mjs$/.test(test))) throw new Error('Expected reviewed local protocol test files');
+  if (tests.some(test => !/^(?:research\/)?tests\/hid-[a-z0-9-]+\.test\.mjs$/.test(test))) throw new Error('Expected reviewed local protocol test files');
   let stdout, stderr;
   try {
     ({ stdout, stderr } = await executeFile(process.execPath, ['--test', ...tests], { cwd: root, timeout: timeoutMs, maxBuffer: 2 * 1024 * 1024 }));

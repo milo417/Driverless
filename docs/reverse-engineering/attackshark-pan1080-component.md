@@ -69,7 +69,7 @@ unknown bytes from becoming a plausible setting. It retains the complete body.
 
 ## API and remaining limits
 
-[`attackshark-pan1080-codec.ts`](../../lib/protocols/attackshark-pan1080-codec.ts)
+[`attackshark-pan1080-codec.ts`](../../research/protocols/attackshark-pan1080-codec.ts)
 exports:
 
 - `decodeAttackSharkPan1080IdentityBody`
