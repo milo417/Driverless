@@ -85,6 +85,12 @@ export class CDP {
       } else this.events.push(message);
     });
   }
+  // Calls `listener` with every event from now on; returns a function that stops it.
+  onEvent(listener) {
+    const handle = event => { const message = JSON.parse(event.data); if (!message.id) listener(message); };
+    this.ws.addEventListener('message', handle);
+    return () => this.ws.removeEventListener('message', handle);
+  }
   static async connect(url, options) {
     const ws = new WebSocket(url);
     await new Promise((resolveOpen, reject) => { ws.addEventListener('open', resolveOpen, { once: true }); ws.addEventListener('error', reject, { once: true }); });

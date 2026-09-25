@@ -90,8 +90,12 @@ export function virtualScyroxScript(seedChanges = {}, { productName } = {}) {
 // a test puts it inside a larger expression and hands that to
 // page.evaluate(), page.waitFor() or page.click(), which run it in the page.
 
-// The text of the connection status badge, such as "Settings ready".
+// The live connection status under the connection steps, such as "Settings ready".
 export const status = `document.querySelector('.connection-status')?.textContent`;
+// Every options object the page passed to navigator.hid.requestDevice(), in order.
+export const requestDeviceCalls = 'window.__requestDeviceCalls';
+// The visible text of the page's main area, without the site header.
+export const mainText = `document.querySelector('main').innerText`;
 // The virtual device model. See the README for what it records.
 export const device = 'window.DriverlessVirtualHid.device';
 // The DPI stage tile marked Active.
@@ -118,11 +122,55 @@ export function section(heading) {
   return `[...document.querySelectorAll('section')].find(el => el.checkVisibility() && el.querySelector(':scope > div > h3')?.textContent.trim() === ${JSON.stringify(heading)})`;
 }
 
+// Records the options of every requestDevice() call in window.__requestDeviceCalls.
+// Installed after the device script, so it wraps whatever navigator.hid is.
+const recordRequestDevice = `(() => {
+  const hid = navigator.hid;
+  window.__requestDeviceCalls = [];
+  if (!hid) return;
+  const requestDevice = hid.requestDevice.bind(hid);
+  hid.requestDevice = options => { window.__requestDeviceCalls.push(JSON.parse(JSON.stringify(options ?? null))); return requestDevice(options); };
+})();`;
+
+// A second HID interface of the same device, listed first: an input-only mouse
+// collection, the way receivers list theirs before the vendor configuration
+// interface. Chooser results and restored devices both include it. No driver
+// accepts it; opening it works, but it answers no reports.
+export const extraInterfaceScript = `(() => {
+  const hid = navigator.hid, real = window.DriverlessVirtualHid.device;
+  const extra = Object.assign(new EventTarget(), {
+    vendorId: real.vendorId, productId: real.productId, productName: real.productName, opened: false,
+    collections: [{ usagePage: 0x0001, usage: 0x0002, children: [], inputReports: [{ reportId: 1, items: [{ reportSize: 8, reportCount: 7 }] }], outputReports: [], featureReports: [] }],
+    async open() { this.opened = true; }, async close() { this.opened = false; },
+    async sendReport() { throw new Error('Input-only interface.'); },
+  });
+  window.DriverlessExtraInterface = extra;
+  const withExtra = call => async options => { const list = await call(options); return list.length ? [extra, ...list] : list; };
+  hid.requestDevice = withExtra(hid.requestDevice.bind(hid));
+  hid.getDevices = withExtra(hid.getDevices.bind(hid));
+})();`;
+
+// Takes WebHID away, as on a phone or in Safari and Firefox.
+export const noWebHidScript = `Object.defineProperty(navigator, 'hid', { configurable: true, value: undefined });`;
+
+// A complete catalog response with the given records, the shape the Device
+// support tab and the result card load from /api/v1/compatibility.
+export function catalogFixture(records) {
+  return {
+    devices: records, sources: [],
+    stats: { devices: records.length, sources: 0, upstreamVerified: 0, mouseLabValidated: 0 },
+    pagination: { offset: 0, limit: 200, total: records.length, hasMore: false },
+    hardwareControlAvailable: true,
+  };
+}
+
 // Opens /mouse in a fresh browser context (its own storage and permissions),
-// in English, with `deviceScript` installed before the app starts. The page
-// closes after the test; a failed test leaves a screenshot and the page text
-// in outputs/e2e/.
-export async function openMousePage(t, { browser, app, deviceScript }) {
+// in English unless `locale` is 'zh', with `deviceScript` and then `scripts`
+// installed before the app starts. With `catalog`, requests to
+// /api/v1/compatibility are answered with it; otherwise they reach the preview
+// server, which has no API. The page closes after the test; a failed test
+// leaves a screenshot and the page text in outputs/e2e/.
+export async function openMousePage(t, { browser, app, deviceScript, scripts = [], locale = 'en', catalog, viewport, ready = 'connect' }) {
   const { cdp } = browser;
   const { browserContextId } = await cdp.call('Target.createBrowserContext');
   const { targetId } = await cdp.call('Target.createTarget', { url: 'about:blank', browserContextId });
@@ -134,23 +182,41 @@ export async function openMousePage(t, { browser, app, deviceScript }) {
   });
   await page.send('Runtime.enable');
   await page.send('Page.enable');
-  // English app text, and en-US number formatting ("1,000 Hz") whatever the machine's locale.
-  await page.send('Emulation.setLocaleOverride', { locale: 'en-US' });
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('driverless-language', 'en');` });
-  if (deviceScript) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: deviceScript });
+  await page.send('Network.enable');
+  if (viewport) await page.setViewport(viewport);
+  // The app's language, and matching number formatting ("1,000 Hz") whatever the machine's locale.
+  await page.send('Emulation.setLocaleOverride', { locale: locale === 'zh' ? 'zh-CN' : 'en-US' });
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('driverless-language', ${JSON.stringify(locale)});` });
+  for (const source of [deviceScript, ...scripts, recordRequestDevice].filter(Boolean)) await page.send('Page.addScriptToEvaluateOnNewDocument', { source });
+  if (catalog) {
+    const body = Buffer.from(JSON.stringify(catalog)).toString('base64');
+    const stop = browser.cdp.onEvent(event => {
+      if (event.sessionId !== sessionId || event.method !== 'Fetch.requestPaused') return;
+      page.send('Fetch.fulfillRequest', { requestId: event.params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }], body }).catch(() => {});
+    });
+    t.after(stop);
+    await page.send('Fetch.enable', { patterns: [{ urlPattern: '*/api/v1/compatibility*' }] });
+  }
   await page.send('Page.navigate', { url: `${app.url}/mouse` });
-  await page.waitFor(`${button('Connect mouse')}?.disabled === false`, 'the /mouse page to offer "Connect mouse"');
+  if (ready === 'connect') {
+    const label = locale === 'zh' ? '连接鼠标' : 'Connect mouse';
+    await page.waitFor(`${button(label)}?.disabled === false`, `the /mouse page to offer "${label}"`);
+  } else await page.waitFor(ready, 'the /mouse page to be ready');
+  // The Geist font swaps in when it loads (font-display: swap) and can rewrap
+  // text above a button between finding it and clicking it.
+  await page.evaluate('document.fonts.ready.then(() => true)');
   return page;
 }
 
 // Opens /mouse with the virtual Scyrox device, clicks Connect mouse and waits
 // until the page has read the settings. The status badge is recorded from
 // before the click, so statusHistory() has every phase of the connection.
-export async function connectScyrox(t, { browser, app, deviceScript = virtualScyroxScript() }) {
-  const page = await openMousePage(t, { browser, app, deviceScript });
+export async function connectScyrox(t, { browser, app, deviceScript = virtualScyroxScript(), ...options }) {
+  const page = await openMousePage(t, { browser, app, deviceScript, ...options });
+  const zh = options.locale === 'zh';
   await page.recordStatus();
-  await page.click(button('Connect mouse'));
-  await page.waitFor(`${status} === 'Settings ready'`, 'the settings to be read');
+  await page.click(button(zh ? '连接鼠标' : 'Connect mouse'));
+  await page.waitFor(`${status} === ${JSON.stringify(zh ? '设置读取成功' : 'Settings ready')}`, 'the settings to be read');
   return page;
 }
 
@@ -220,6 +286,30 @@ class MousePage {
     })()`);
   }
   statusHistory() { return this.evaluate('window.__statusHistory'); }
+
+  // Emulates a window of this size: { width, height, mobile }.
+  setViewport({ width, height, mobile = width < 700 }) {
+    return this.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  }
+
+  // How far the page is wider than its window, in CSS pixels. 0 means no horizontal scrolling.
+  overflow() {
+    return this.evaluate('Math.max(0, document.documentElement.scrollWidth - window.innerWidth)');
+  }
+
+  // Saves a PNG of the whole page. From the top: a full-page capture of a
+  // scrolled page draws fixed elements at their scrolled position, so the
+  // skip link, parked just above the window, would show up in the picture.
+  async screenshot(path) {
+    await this.evaluate('window.scrollTo(0, 0)');
+    const { data } = await this.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+    await writeFile(path, Buffer.from(data, 'base64'));
+  }
+
+  // The URL of every request the page has made so far.
+  requests() {
+    return this.cdp.events.filter(event => event.sessionId === this.sessionId && event.method === 'Network.requestWillBeSent').map(event => event.params.request.url);
+  }
 
   // Uncaught exceptions the page has thrown so far.
   exceptions() {

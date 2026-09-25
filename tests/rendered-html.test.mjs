@@ -88,6 +88,27 @@ test("renders standalone application metadata without development branding", asy
   assert.match(html, /<title>Driverless/);
 });
 
+test("icons and canonical links point at the production site only in production", async () => {
+  const saved = { NODE_ENV: process.env.NODE_ENV, PUBLIC_ORIGIN: process.env.PUBLIC_ORIGIN };
+  const metadataLinks = async path => [...(await (await render(path)).text()).matchAll(/<link\b[^>]*\brel="(?:icon|shortcut icon|canonical)"[^>]*>/g)].map(match => match[0].match(/href="([^"]*)"/)[1]);
+  try {
+    // A local build: no origin, a loopback origin (npm run dev), or not production.
+    for (const env of [{}, { NODE_ENV: 'production' }, { NODE_ENV: 'production', PUBLIC_ORIGIN: 'http://127.0.0.1:4173' }, { NODE_ENV: 'development', PUBLIC_ORIGIN: 'https://driverless.click' }]) {
+      delete process.env.NODE_ENV; delete process.env.PUBLIC_ORIGIN; Object.assign(process.env, env);
+      for (const path of ['/', '/docs']) {
+        const response = await render(path);
+        assert.doesNotMatch(await response.text(), /driverless\.click/, `${path} with ${JSON.stringify(env)}`);
+      }
+      assert.deepEqual(await metadataLinks('/docs'), ['/favicon.svg?v=20260907-brand2', '/favicon.svg?v=20260907-brand2', '/docs']);
+    }
+    // The deploy sets NODE_ENV=production and the public HTTPS origin.
+    Object.assign(process.env, { NODE_ENV: 'production', PUBLIC_ORIGIN: 'https://driverless.click' });
+    assert.deepEqual(await metadataLinks('/docs'), ['https://driverless.click/favicon.svg?v=20260907-brand2', 'https://driverless.click/favicon.svg?v=20260907-brand2', 'https://driverless.click/docs']);
+  } finally {
+    for (const [key, value] of Object.entries(saved)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  }
+});
+
 test("server-renders device rows through the configured VPS backend", async () => {
   const requests = [];
   let backendData;

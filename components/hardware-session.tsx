@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { useI18n } from '@/lib/i18n';
 import { api, createMouseSession, downloadJson, matchRuntimeAdapter, type DeviceRuntimeState, type DeviceSnapshot, type HidDevice, type MouseSession } from '@/lib/hid';
 import { HardwareControls } from '@/components/mouse-controls/hardware-controls';
+import { MacroDraftDownloads } from '@/components/mouse-controls/hardware-macros';
 import { canDispatchDpiOperation, canDispatchHardwareWrite, performDpiOperation, performHardwareWrite, type HardwareWriteKind } from '@/lib/protocols/control-actions';
 import { DpiOperationConflict, type DpiOperationRequest } from '@/lib/protocols/dpi-operations';
 import { retainedDpiDraftsFor } from '@/lib/protocols/dpi-drafts';
@@ -128,12 +129,22 @@ export function ReadOnlyTelemetry({ telemetry, readOnly = true }: {
   </>;
 }
 
-export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, deviceTools }: {
+/**
+ * The notice for a write the session lost when it stopped. Its words are
+ * chosen when it is shown, since the mouse may be unplugged only afterwards:
+ * reconnect when it was, read again when it is still plugged in.
+ */
+const WRITE_CUT_OFF: unique symbol = Symbol('write cut off');
+
+export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, onReconnect, deviceTools }: {
   device: HidDevice;
   snapshot: DeviceSnapshot;
+  /** False once the device is unplugged. The session stays mounted so its disconnect notice survives. */
   connected: boolean;
   reportedSupport: SupportMatch | null;
   onStatusChange: (phase: HardwareSessionPhase) => void;
+  /** Opens the device chooser again after an unplug. */
+  onReconnect?: () => void;
   deviceTools?: ReactNode;
 }) {
   const { locale, t } = useI18n();
@@ -158,7 +169,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const [writePhase, setWritePhase] = useState<DeviceWritePhase | null>(null);
   const [state, setState] = useState<DeviceRuntimeState | null>(null);
   const [sessionClosed, setSessionClosed] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<string | typeof WRITE_CUT_OFF>('');
   const [error, setError] = useState('');
   const [errorDetail, setErrorDetail] = useState('');
   const [lookupConsent, setLookupConsent] = useState(false);
@@ -216,7 +227,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     setSessionClosed(true);
     const cause = detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
     showError(hardwareSessionErrorMessage(cause, locale), cause);
-    setNotice(interruptedWrite ? l('设置操作未完成，请重新连接并读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Reconnect and read it to check its current values.') : '');
+    setNotice(interruptedWrite ? WRITE_CUT_OFF : '');
     onStatusChange('failed');
   }, [l, locale, closingSessions, onStatusChange, showError]);
 
@@ -386,18 +397,30 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     }
   }
 
+  // Once unplugged, the disconnect says it all; a write it interrupted adds its notice.
+  const unplugged = !connected;
+  const shownNotice = notice !== WRITE_CUT_OFF ? notice : unplugged
+    ? l('断开时正在保存修改，这项修改可能已经写入鼠标。请重新连接并再次读取设置，确认鼠标当前的值。', 'A change was being saved when the mouse disconnected, so it may already be on the mouse. Reconnect it and read the settings again to see what it holds.')
+    : l('连接停止时正在保存修改，这项修改可能已经写入鼠标。请重新读取设置，确认鼠标当前的值。', 'A change was being saved when the connection stopped, so it may already be on the mouse. Read the settings again to see what it holds.');
+  const statusText = unplugged ? <>{l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.')}{shownNotice && <> <strong className="hs-disconnect-notice">{shownNotice}</strong></>}</>
+    : busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</>
+      : error ? <>{t(error)}{shownNotice && <> {shownNotice}</>}</>
+        : shownNotice || l('配置连接已停止。', 'Configuration connection stopped.');
   return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
-    {(busy || !connected || sessionClosed || error || notice) && <div className="hs-statusbar" aria-live="polite">
-      <p className={error ? 'hs-error hs-error-visible' : undefined} role={error ? 'alert' : 'status'}>{busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</> : error ? <>{t(error)}{notice && <> {notice}</>}</> : !connected ? l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.') : notice || l('配置连接已停止。', 'Configuration connection stopped.')}</p>
+    {(busy || unplugged || sessionClosed || error || shownNotice) && <div className="hs-statusbar" aria-live="polite" data-disconnected={unplugged || undefined}>
+      <p className={error && !unplugged ? 'hs-error hs-error-visible' : undefined} role={error && !unplugged || unplugged && shownNotice ? 'alert' : 'status'}>{statusText}</p>
       {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
+      {unplugged && onReconnect && <button type="button" className="mc-button mc-button-primary" onClick={onReconnect}><Usb size={15}/>{l('重新连接', 'Reconnect')}</button>}
     </div>}
+    {/* A new connection is a new HID device with no drafts: offer unsaved macros for download now. */}
+    {unplugged && <MacroDraftDownloads cache={macroDraftCache}/>}
     {connected && !adapter && <div className="hs-unsupported" role="status"><Info size={18}/><div><h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4><p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p></div></div>}
     {available && state && !readbackStale && <div className="hs-devicebar">
       <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter?.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter?.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
       <button type="button" className="device-text-action" disabled={busy} onClick={() => void run('read', current => current.read())}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
     </div>}
-    {readbackStale && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
-    <HardwareControls state={state} connected={available} readbackStale={readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} navigation="tabs" macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>
+    {readbackStale && !unplugged && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
+    {!unplugged && <HardwareControls state={state} connected={available} readbackStale={readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} navigation="tabs" macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>
 <details className="hs-technical">
       <summary>{l('会话、回读与导出', 'Session, readback and export')}</summary>
       <div className="hs-technical-body">
@@ -422,7 +445,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
 
       </div>
     </details>
-{deviceTools}</>}/>
+{deviceTools}</>}/>}
 
 
   </section>;

@@ -80,6 +80,10 @@
 .hs-stage-table th, .hs-stage-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
 .hs-statusbar {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;margin:0;padding:8px 24px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground)}
 .hs-statusbar>p {display:flex;align-items:center;gap:8px}
+.hs-statusbar[data-disconnected] {align-items:center;margin:0 0 8px;padding:14px 20px;border:1px solid var(--border);border-radius:8px;background:#f7f8f5;color:#4f5750;font-size:13px;line-height:1.7}
+.hs-statusbar[data-disconnected]>p {display:block}
+.hs-statusbar[data-disconnected]>.mc-button {flex-shrink:0}
+.hs-disconnect-notice {display:block;margin-top:6px;color:#805614;font-weight:500}
 .hs-technical {border-top:1px solid var(--border);margin-top:32px;font-size:14px}
 .hs-technical>summary {padding:20px 0;color:var(--muted-foreground);cursor:pointer}
 .hs-technical-body {padding:0 0 20px}
@@ -101,6 +105,7 @@
 .hc-config-values dd {font-variant-numeric:tabular-nums}
 @media (max-width:600px) {
   .hs-statusbar {align-items:flex-start}
+  .hs-statusbar[data-disconnected] {flex-direction:column;align-items:stretch}
   .hc-macro-placeholder {grid-template-columns:1fr}
   .hc-config-values {grid-template-columns:1fr}
   .hc-polling-control>.mc-button {flex:0 0 auto}
