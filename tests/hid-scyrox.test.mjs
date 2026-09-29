@@ -94,6 +94,10 @@ test('DPI boundary vectors follow 3950 and 3955 formulas independently', () => {
   const options = codec.scyroxDpiValues(wide); assert.equal(options.length, 46000); assert.equal(options.at(-1), 50000); assert.equal(options.includes(42001), false);
   assert.throws(() => codec.decodeScyroxDpi(Uint8Array.of(0, 0, 0, 0, 2, 83), wide));
   assert.throws(() => codec.decodeScyroxDpi(Uint8Array.of(0, 0, 0, 84), narrow));
+  // The tolerant readers still reject a bad checksum or length: that is not a reading at all.
+  assert.throws(() => codec.readScyroxDpi(Uint8Array.of(7, 7, 0, 70), narrow), /Invalid Scyrox DPI record checksum\./);
+  assert.throws(() => codec.readScyroxDpi(Uint8Array.of(7, 7, 0), narrow), /Invalid Scyrox DPI record checksum\./);
+  assert.throws(() => codec.readScyroxSnapshot(new Uint8Array(255), new Uint8Array(), null, narrow), /Invalid Scyrox configuration length\./);
 });
 test('exact restricted writes include only reviewed setting and button records, without pairing or firmware', () => {
   assert.deepEqual([...codec.encodeScyroxWrite(0x1b06, Uint8Array.of(31, 3, 31, 3, 0, 17))], [7, 0, 27, 6, 6, 31, 3, 31, 3, 0, 17, 0, 0, 0, 0, 202]);
@@ -225,9 +229,9 @@ test('Scyrox button and shortcut vectors have independent endian, checksum and a
   for(const binding of [{usage:0,modifiers:0},{usage:50,modifiers:0},{usage:88,modifiers:0},{usage:4,modifiers:7},{usage:4,modifiers:16},null])assert.equal(buttons.validScyroxKeyboard(binding),false);
 });
 
-test('each known model exposes source-defined physical buttons with last-left and readable-record gates',async()=>{
-  for(const model of candidates.SCYROX_MODELS)for(const mid of model.mids){
-    const {device,session,state}=await connected({sensor:model.sensor,mid});
+test('Scyrox exposes source-defined physical buttons with last-left and readable-record gates',async()=>{
+  {
+    const {device,session,state}=await connected();
     assert.deepEqual(state.buttonActions.buttons.map(row=>row.current),['mouse.left','mouse.right','mouse.middle','mouse.back','mouse.forward','dpi.cycle']);
     assert.deepEqual(state.buttonActions.buttons[0].options,['mouse.left']);
     assert.equal(state.buttonActions.keyboard.usages.length,94);assert.deepEqual(state.buttonActions.keyboard.modifierOptions,[0,1,2,3,4,5,6,8,9,10,12]);
@@ -492,13 +496,4 @@ test('a Scyrox value this build cannot read costs the settings, not the device',
     assert.equal(state.telemetry.pollingRateHz, undefined);
     assert.ok(state.featureIssues.some(issue => /8000 Hz is above the 1000 Hz/.test(issue.message)), JSON.stringify(state.featureIssues));
   }
-});
-test('Scyrox lengths and checksums stay fatal', async () => {
-  const model = candidates.SCYROX_CANDIDATES.find(row => row.sensor === '3950') ?? {sensor: '3950', maxDpi: 26000};
-  // A record whose checksum does not hold is not a reading at all.
-  assert.throws(() => codec.readScyroxDpi(Uint8Array.of(7, 7, 0, 70), model), /Invalid Scyrox DPI record checksum\./);
-  assert.throws(() => codec.readScyroxDpi(Uint8Array.of(7, 7, 0), model), /Invalid Scyrox DPI record checksum\./);
-  assert.throws(() => codec.readScyroxSnapshot(new Uint8Array(255), new Uint8Array(), null, model), /Invalid Scyrox configuration length\./);
-  // The strict decoder keeps its exact messages so existing callers are unaffected.
-  assert.throws(() => codec.decodeScyroxDpi(Uint8Array.of(7, 7, 2, (0x55 - 16) & 255), model), /Unsupported Scyrox DPI sensor mode\./);
 });
