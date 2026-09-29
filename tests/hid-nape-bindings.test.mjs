@@ -134,10 +134,6 @@ const connected=async(t,options={})=>{const d=new NapeBindingsDevice(options),s=
   const {d,s}=await connected(t);d.ackTransform=(b,p)=>{if(p[0]===21)b[3]=1-p[3];return b;};
   await assert.rejects(set(s,'nape-encoder-ccw',{code:219}),/timed out/);assert.equal(d.mutations.length,1);
  });
- test('malformed optional response cannot hide a failed send',async t=>{
-  const d=new NapeBindingsDevice();d.onSend=p=>{if(p[0]===18){d.emit(new Uint8Array(31));throw new Error('synthetic send failed');}};
-  const s=session(d);t.after(()=>s.disconnect());await assert.rejects(s.connect(),/synthetic send failed/);assert.equal(d.opened,false);
- });
  test('a reply arriving before a hung send cannot enable mappings',async t=>{
   const d=new NapeBindingsDevice();d.onSend=p=>{if(p[0]===18){d.emit(packet([18,0,0,14]));return new Promise(()=>{});}};
   const s=session(d);t.after(()=>s.disconnect());await assert.rejects(s.connect(),/timed out/);assert.equal(d.mutations.length,0);

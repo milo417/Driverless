@@ -3,7 +3,7 @@ export const FAMILIES = Object.freeze([
     id: 'gwolves-htm', label: 'G-Wolves legacy HTM readback', kind: 'runtime-implementation',
     adapterIds: ['gwolves-htm-readback'],
     files: ['lib/protocols/gwolves-htm-session.ts','lib/protocols/gwolves-htm-codec.ts','lib/protocols/gwolves-htm-candidates.ts','lib/protocols/hid-feature-group.ts'],
-    tests: ['tests/hid-gwolves-htm.test.mjs','tests/htm-telemetry-ui.test.mjs'],
+    tests: ['tests/hid-gwolves-htm.test.mjs'],
   },
   {
     id: 'steelseries-aerox3', label: 'SteelSeries Aerox 3 wired', kind: 'runtime-implementation',

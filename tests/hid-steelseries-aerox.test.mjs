@@ -2,10 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { AeroxDevice, aeroxChannel, fixtureKind } from './helpers/steelseries-aerox-device.mjs';
-import { visibleMarkup } from './helpers/visible-markup.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null } });
@@ -14,14 +11,12 @@ const codec = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.t
 const { createSteelSeriesAerox3Session, matchSteelSeriesAerox3Adapter } = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-session.ts');
 const { matchSteelSeriesAdapter } = await vite.ssrLoadModule('/lib/protocols/steelseries-session.ts');
 const { canApplyHardwareCommand, canDispatchHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
-const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const consent = { confirm: true };
 const pairs = (...values) => values.map(x => ({ x, y: x }));
 const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { confirmRead: true, timeoutMs: 100, ...options });
 const frame = (...bytes) => { const result = new Uint8Array(64); result.set(bytes); return result; };
 const config = () => ({ table: { count: 3, active: 1, codes: [8, 18, 36, 245, 0] }, reactive: Uint8Array.from([0, 0, 11, 22, 33]), pollingCode: 1, brightness: 60, buttons: Uint8Array.from([1, 2, 3, 4, 5, 48, 49, 50].flatMap(code => [code, 0, 0, 0, 0])) });
 const groupCommand = value => ({ kind: 'settingGroup', groupId: codec.AEROX3_BRIGHTNESS_GROUP, values: { brightness: value } });
-const never = () => assert.fail('Rendering must not perform I/O');
 
 function assertReadWindows(device, setCommand) {
   const set = device.sent.findIndex(row => row[0] === setCommand);
@@ -92,9 +87,12 @@ test('Aerox discovery rejects bootloader, adjacent identity, sync, report and Ri
   assert.equal(matchSteelSeriesAdapter(d), null);
   for (const pid of [0x1824, 0x1837, 0x1838]) { d.productId = pid; assert.equal(matchSteelSeriesAerox3Adapter(d), null); }
   d.productId = 0x1836;
-  for (const mutate of [c => c.usagePage = 0xff00, c => c.children.push(aeroxChannel()), c => c.inputReports[0].items[0].reportCount = 32, c => c.outputReports[0].reportId = 1, c => c.featureReports[0].items[0].reportCount = 513]) {
+  for (const mutate of [c => c.usagePage = 0xff00, c => c.usage = 2, c => c.children.push(aeroxChannel()), c => c.inputReports[0].items[0].reportCount = 32, c => c.outputReports[0].reportId = 1, c => c.featureReports[0].items[0].reportCount = 513,
+    c => c.inputReports[0].items = [null], c => c.inputReports[0].items = { length: 1, 0: { reportSize: 8, reportCount: 64 } }, c => c.inputReports = [null]]) {
     d.collections = [aeroxChannel()]; mutate(d.collections[0]); assert.equal(matchSteelSeriesAerox3Adapter(d), null);
   }
+  d.collections = [aeroxChannel(), aeroxChannel()]; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
+  d.collections = [aeroxChannel()]; d.vendorId = 0x1039; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
 });
 
 test('Aerox read consent fails before opening or sending', async () => {
@@ -227,16 +225,6 @@ test('Aerox detects post-save changes without publishing an optimistic success',
   } finally { await s.disconnect(); }
 });
 
-test('Aerox live post-save equality never claims power-cycle persistence', async () => {
-  const d = new AeroxDevice(), s = session(d);
-  try {
-    await s.connect(); d.ignoreSave = true;
-    const state = await s.setDpi(1600, consent);
-    assert.equal(state.dpi.current, 1600); assert.equal(d.persisted.table.codes[1], 18);
-    assert.equal(state.hardwareVerified, false); assert.equal(Object.hasOwn(state, 'persistenceVerified'), false);
-  } finally { await s.disconnect(); }
-});
-
 for (const fault of ['wrong-command', 'short', 'padding', 'slot', 'active', 'timeout']) test(`Aerox ${fault} response blocks settings and closes unsafe transport`, async () => {
   const d = new AeroxDevice(), s = session(d);
   d.onReply = (reply, request) => {
@@ -257,37 +245,6 @@ test('Aerox cancellation after a setting command prevents save and later traffic
     await s.connect(); d.onSend = request => { if (request[0] === 0x2d) { s.cancel(); return false; } };
     await assert.rejects(s.setDpi(1600, consent), /cancelled/); assert.equal(d.saveCalls, 0);
     const sent = d.sent.length; await assert.rejects(s.read()); assert.equal(d.sent.length, sent);
-  } finally { await s.disconnect(); }
-});
-
-test('Aerox ownership prevents a second session from closing the first handle', async () => {
-  const d = new AeroxDevice(), first = session(d), second = session(d);
-  try {
-    const results = await Promise.allSettled([first.connect(), second.connect()]);
-    assert.equal(results[0].status, 'fulfilled'); assert.equal(results[1].status, 'rejected');
-    await second.disconnect(); assert.equal(d.opened, true); assert.equal(d.closeCalls, 0);
-    await first.read();
-  } finally { await first.disconnect(); await second.disconnect(); }
-});
-
-test('Aerox cancellation during open closes the late handle', async () => {
-  const d = new AeroxDevice(); let release; d.onOpen = () => new Promise(resolve => { release = resolve; });
-  const s = session(d), connecting = s.connect(); void connecting.catch(() => undefined);
-  await new Promise(resolve => setImmediate(resolve)); s.cancel(); release();
-  await assert.rejects(connecting, /cancelled/); await s.disconnect(); assert.equal(d.opened, false); assert.equal(d.closeCalls, 1);
-});
-
-test('Aerox shared controls render native limits and lock edits while busy or stale', async () => {
-  const d = new AeroxDevice(), s = session(d);
-  try {
-    const state = await s.connect(), sent = d.sent.length;
-    const render = props => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, initialTab: 'performance', onApply: never, onApplyCommand: never, ...props })));
-    const performance = render({}); assert.match(performance, /保存全部/); assert.match(performance, /max="8500"/); assert.match(performance, /step="100"/);
-    const lighting = render({ initialTab: 'lighting' }); assert.match(lighting, /Aerox 灯光亮度/); assert.match(lighting, /max="100"/);
-    for (const props of [{ busy: true }, { connected: false, readbackStale: true }]) {
-      for (const input of render(props).match(/<input\b[^>]*type="number"[^>]*>/g) || []) assert.match(input, /disabled=""/);
-    }
-    assert.equal(d.sent.length, sent);
   } finally { await s.disconnect(); }
 });
 

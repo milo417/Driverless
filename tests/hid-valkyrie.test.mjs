@@ -137,6 +137,17 @@ test('ownership, disconnect, cancellation, hung operations and late opens retain
   for(const method of ['onSend','onReceive']){const hung=new Device();hung[method]=()=>new Promise(()=>{});const t=session(hung,{timeoutMs:20});try{await assert.rejects(t.connect(),/timed out/);assert.equal(hung.sends.length,1);assert.equal(hung.writes.length,0);}finally{await t.disconnect();}}
   const failed=new Device(),t=session(failed);await t.connect();failed.onSend=q=>{if(q[0]<0x80)throw new Error('synthetic write failure');};try{await assert.rejects(t.setDpi(1200,consent),/synthetic write failure/);assert.equal(failed.writes.length,1);}finally{await t.disconnect();}
 });
+for(const phase of ['send','settle','timeout'])test(`color group ${phase} interruption keeps one SET and terminal close behavior`,{timeout:3000},async()=>{
+  const d=new Device(),s=session(d,{timeoutMs:40,settleAfterWriteMs:phase==='settle'?30:0}),color={r:18,g:52,b:86};let published=0;
+  try{
+    await s.connect();s.addEventListener('statechange',()=>published++);
+    d.onSend=q=>{if(q[0]!==0x10)return;if(phase==='send')s.cancel();else if(phase==='settle')setTimeout(()=>s.cancel(),1);else return new Promise(()=>{});};
+    await assert.rejects(s.setSettingGroup('valkyrie-color-1',color,consent),/cancelled|timed out/);
+    assert.equal(d.writes.length,1);assert.equal(published,0);
+    assert.equal(d.sends.at(-1)[0],0x10);const sent=d.sends.length;
+    await assert.rejects(s.setSettingGroup('valkyrie-color-1',color,consent));assert.equal(d.sends.length,sent);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});
 
 for(const candidate of VALKYRIE_CANDIDATES)for(const modelId of candidate.modelIds){
   if(modelId===2914||modelId===3090)test(`Valkyrie ${modelId} exposes only source-scoped enabled stage groups`,async()=>{

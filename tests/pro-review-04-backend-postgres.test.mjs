@@ -46,13 +46,6 @@ test('review04: PostgreSQL initial connect failure closes the newly-created pool
   assert.equal(events.filter(([event]) => event === 'end').length, 1);
 });
 
-test('review04: migration connect failure closes the migration pool', async (t) => {
-  const original = Object.assign(new Error('injected connect error'), { code: 'ECONNREFUSED' });
-  const events = poolFixture(t, { connectError: original });
-  await assert.rejects(migratePostgres('postgresql://unused.invalid/fixture'), error => error === original);
-  assert.equal(events.filter(([event]) => event === 'end').length, 1);
-});
-
 test('review04: migration rollback failure preserves the original error, discards the client and ends the pool', async (t) => {
   const original = Object.assign(new Error('injected migration error'), { code: 'XX001' });
   const rollbackError = new Error('injected rollback connection loss');

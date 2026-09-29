@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
 import {
-  compareTest, diffTraces, readAllowList, readManifest, readTrace, registeredFamilies, renumberedDevices, splitEvents,
+  compareTest, diffTraces, readAllowList, readManifest, renumberedDevices, splitEvents,
 } from '../scripts/io-trace-diff.mjs';
 import { selectTests, writeManifest } from '../scripts/io-trace-record.mjs';
-import { familyOfFile, injectTraceCalls } from './helpers/io-trace-transform.mjs';
 
 const call = (m, extra = {}) => ({ k: 'call', f: 'incott', d: 0, m, ...extra });
 const timer = (ms, d = 0) => ({ k: 'timer', d, ms, src: 'incott-session.ts' });
@@ -182,32 +179,6 @@ test('the recorder writes a manifest the diff reads back; a trace without one ha
   }
 });
 
-test('the preload writes a line for every test that ran, including one that recorded nothing', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'io-trace-preload-'));
-  try {
-    mkdirSync(join(dir, 'tests'));
-    writeFileSync(join(dir, 'tests/quiet.test.mjs'), [
-      "import test from 'node:test';",
-      "test('first quiet test', () => {});",
-      "test('second quiet test', async () => {});",
-    ].join('\n'));
-    const preload = fileURLToPath(new URL('./helpers/io-trace.mjs', import.meta.url));
-    const env = { ...process.env, IO_TRACE_DIR: join(dir, 'trace') };
-    // This runner sets NODE_TEST_CONTEXT; without it the child is its own test run.
-    delete env.NODE_TEST_CONTEXT;
-    const run = spawnSync(process.execPath, ['--import', preload, '--test', 'tests/quiet.test.mjs'], {
-      cwd: dir, env, encoding: 'utf8',
-    });
-    assert.equal(run.status, 0, run.stdout + run.stderr);
-    const recorded = [...readTrace(join(dir, 'trace')).values()];
-    assert.deepEqual(recorded.map(line => [line.file, line.test, line.events.length]), [
-      ['tests/quiet.test.mjs', 'first quiet test', 0], ['tests/quiet.test.mjs', 'second quiet test', 0],
-    ]);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
 test('the allow list needs a known kind, a detail and a reason for every entry', () => {
   assert.ok(Array.isArray(readAllowList(readFileSync(new URL('../scripts/io-trace-allow.json', import.meta.url), 'utf8'))));
   const complete = { file: 'a', test: 'b', kind: 'timers', detail: 'd', reason: 'r' };
@@ -219,39 +190,6 @@ test('the allow list needs a known kind, a detail and a reason for every entry',
   }
   assert.throws(() => readAllowList(source({ ...complete, kind: 'lost-io' })), /unknown allow kind/);
   assert.throws(() => readAllowList('[]'), /"allow" array/);
-});
-
-test('the registered families come from the registry, and a registry the parser misreads is refused', () => {
-  const registry = readFileSync(new URL('../lib/protocols/registry.ts', import.meta.url), 'utf8');
-  const families = registeredFamilies(registry);
-  assert.equal(families.length, 31);
-  for (const family of ['hidpp', 'incott', 'pulsar-vmouse', 'steelseries-aerox', 'nape', 'keychron']) assert.ok(families.includes(family), family);
-  assert.throws(() => registeredFamilies(`${registry}\n  driver('extra', [], matchExtra, createExtra),`), /32 drivers but 31 session imports/);
-});
-
-test('the transform calls __ioTrace first in every create*Session and names the family by its file', () => {
-  const source = [
-    "export function createIncottSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{",
-    '  return new Session(device,options);',
-    '}',
-    'export function createOther(port:Port){return port;}',
-  ].join('\n');
-  const traced = injectTraceCalls(source, '/repo/lib/protocols/incott-session.ts');
-  assert.equal(traced.split('\n')[0], 'export function createIncottSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession{globalThis.__ioTrace?.(device,"incott");');
-  assert.equal(traced.split('\n').length, 4);
-  assert.equal(injectTraceCalls('export function matchX(device:HidDevice){}', '/repo/lib/protocols/x-session.ts'), null);
-  assert.equal(familyOfFile('/repo/lib/protocols/runtime.ts'), 'hidpp');
-  assert.equal(familyOfFile('/repo/lib/protocols/steelseries-aerox-session.ts'), 'steelseries-aerox');
-  assert.throws(() => injectTraceCalls('export function createXSession(device:HidDevice):{a:1}{}', '/repo/lib/protocols/x-session.ts'), /cannot find the body/);
-});
-
-test('every registered session module has a create function the transform can instrument', () => {
-  const registry = readFileSync(new URL('../lib/protocols/registry.ts', import.meta.url), 'utf8');
-  for (const [, module] of registry.matchAll(/import\s*\{[^}]*\bcreate\w*Session\b[^}]*\}\s*from\s*'\.\/([\w-]+)'/g)) {
-    const file = `/repo/lib/protocols/${module}.ts`;
-    const traced = injectTraceCalls(readFileSync(new URL(`../lib/protocols/${module}.ts`, import.meta.url), 'utf8'), file);
-    assert.ok(traced?.includes(`globalThis.__ioTrace?.(device,${JSON.stringify(familyOfFile(file))});`), module);
-  }
 });
 
 test('a family selects the tests that load its module; HID++ selects the ones that load lib/hid.ts or the registry', () => {

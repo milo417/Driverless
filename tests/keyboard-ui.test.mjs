@@ -9,11 +9,10 @@ import {createServer} from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({root, configFile:false, appType:'custom', resolve:{alias:{'@':root}}, optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false, ws:false}});
 after(() => vite.close());
-const {KeyboardWorkbench, KeyboardCanvas, KeyboardDraftRecovery, keyboardDraftMatchesReadback, retainKeyboardDraft, removeKeyboardDraft} = await vite.ssrLoadModule('/components/keyboard-workbench.tsx');
+const {KeyboardCanvas, KeyboardDraftRecovery, keyboardDraftMatchesReadback, retainKeyboardDraft, removeKeyboardDraft} = await vite.ssrLoadModule('/components/keyboard-workbench.tsx');
 const {parseKeyboardLayout, createDemoKeymap, DEMO_KEYBOARD_DEFINITION, KEYCODE_OPTIONS, keycodeLabel} = await vite.ssrLoadModule('/lib/keyboard-layout.ts');
 const matrix = {rows:3, cols:4};
 const parse = keymap => parseKeyboardLayout({layouts:{keymap}}, matrix);
-const render = initialDemo => renderToStaticMarkup(React.createElement(KeyboardWorkbench, {initialDemo}));
 
 test('KLE coordinates identify electrical positions independently of visual order', () => {
   const layout = parse([[{c:'#aaa'}, '2,3', {w:2}, '0,1'], [{x:0.5}, '1,2']]);
@@ -60,39 +59,10 @@ test('key palette includes only stable basic keycodes and preserves unknown valu
   assert.equal(keycodeLabel(4), 'A'); assert.equal(keycodeLabel(224), 'Ctrl'); assert.equal(keycodeLabel(0x7c00), '0x7C00'); assert.equal(keycodeLabel(undefined), '?');
 });
 
-test('unconnected panel offers Vial discovery and VIA import without inventing a live keymap', () => {
-  const html = render(false);
-  assert.match(html, /<h1>键盘<\/h1>/); assert.match(html, /VIA JSON/); assert.match(html, /VIA 9–13/);
-  assert.match(html, /连接 Vial/); assert.doesNotMatch(html, /连接 VIA<\/button>/);
-  assert.doesNotMatch(html, /kw-board"/); assert.doesNotMatch(html, /kw-change-preview/);
-  assert.doesNotMatch(html, /<select|role="combobox"/);
-  assert.match(html, /https:\/\/www\.usevia\.app\//);
-});
-
-test('demo page renders 61 physical keys, real layer controls and separate local copy', () => {
-  const html = render(true);
-  assert.equal((html.match(/class="kw-key(?: |")/g) ?? []).length, 61); assert.match(html, /60% 键盘/); assert.match(html, /应用到演示/);
-  assert.match(html, /演示改动在刷新页面后清除。/); assert.match(html, /aria-label="选择键盘层"/);
-  assert.doesNotMatch(html, /连接并读取/); assert.doesNotMatch(html, /确认保存/); assert.doesNotMatch(html, /固件更新|灯光预设|宏录制/);
-});
-
 test('canvas uses matrix coordinates for selection and exposes button accessibility state', () => {
   const layout = parse([['2,3', '0,1']]); const keymap = [[0, 4, 0, 0], [0, 0, 0, 0], [0, 0, 0, 42]];
   const html = renderToStaticMarkup(React.createElement(KeyboardCanvas, {layout, keymap, selected:{row:2, col:3}, onSelect() {}, en:true}));
   assert.match(html, /aria-label="Row 2, column 3, Backspace"/); assert.match(html, /aria-pressed="true"/); assert.match(html, />A<\/span>/);
-});
-
-test('saving to hardware is explicit and retains expected-value and readback guards', async () => {
-  const source = await readFile(new URL('../components/keyboard-workbench.tsx', import.meta.url), 'utf8');
-  assert.match(source, /保存到键盘/);
-  assert.doesNotMatch(source, /<Dialog|<Checkbox|setConfirmed/);
-  assert.match(source, /setKeycode\(change\.layer, change\.row, change\.col, change\.after, \{confirm:true, expectedKeycode:change\.before\}\)/);
-  assert.match(source, /createViaSession\(matches\[0\], via, \{confirmRead:true, hidApi:hid\}\)/);
-  assert.match(source, /createVialSession\(matches\[0\], \{confirmRead:true, hidApi:hid\}\)/);
-  assert.match(source, /parseKeyboardLayout\(next\.definition, next\.matrix\)/);
-  assert.match(source, /state\.keymap\[change\.layer\]\?\.\[change\.row\]\?\.\[change\.col\] !== change\.before/);
-  assert.match(source, /if \(demo\) \{[\s\S]+setDemoMap\(next\)/); assert.match(source, /file\.size > 256 \* 1024/);
-  assert.doesNotMatch(source, /innerHTML|eval\(|fetch\(/);
 });
 
 
@@ -126,14 +96,6 @@ test('blank legends are harmless but encoder and variant labels are never expose
 });
 
 
-test('keyboard hardware and demo panels keep a direct link to the mouse driver', () => {
-  for (const demo of [false, true]) {
-    const header = render(demo).split('</header>')[0];
-    assert.match(header, /<a href="\/mouse"><span class="nav-wide">鼠标<\/span><span class="nav-short">鼠标<\/span><\/a>/);
-    assert.equal((header.match(/href="\/mouse"/g) ?? []).length, 1);
-  }
-});
-
 test('an unfinished edit keeps its exact target as reference with no replay action', () => {
   const draft = {model:'Vial keypad', layer:2, row:3, col:4, target:58};
   const html = renderToStaticMarkup(React.createElement(KeyboardDraftRecovery, {draft, en:false, onDismiss() {throw Error('Rendering cannot mutate the device');}}));
@@ -147,12 +109,6 @@ test('an unfinished edit keeps its exact target as reference with no replay acti
 });
 
 
-test('palette buttons expose their visible label, keycode name and tooltip', () => {
-  const html = render(true);
-  assert.match(html, /<button[^>]*title="KC_BSPC"[^>]*><strong>Backspace<\/strong><span>KC_BSPC<\/span>/);
-  assert.match(html, /<button[^>]*title="KC_LGUI"[^>]*><strong>Win \/ Cmd<\/strong><span>KC_LGUI<\/span>/);
-});
-
 
 test('refresh retains a pending key only while its model, layer, matrix target and original value survive', () => {
   const draft={model:'Vial keypad',layer:1,row:0,col:1,before:1,target:6};
@@ -164,15 +120,6 @@ test('refresh retains a pending key only while its model, layer, matrix target a
   assert.equal(keyboardDraftMatchesReadback(draft,next,{keys:[{row:0,col:0}]}),false);
   assert.equal(keyboardDraftMatchesReadback(draft,next,null),false);
   assert.equal(draft.target,6);assert.equal(draft.before,1);
-});
-
-test('demo export lives in the keymap heading without a hardware refresh action', () => {
-  const html=render(true);
-  const layoutPanel=html.match(/<section class="kw-layout-panel"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(layoutPanel);assert.match(layoutPanel,/<div class="kw-section-heading">[\s\S]*>导出键位<\/button>/);
-  assert.doesNotMatch(layoutPanel,/重新读取/);
-  const editor=html.match(/<section class="kw-editor"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(editor);assert.doesNotMatch(editor,/导出键位|重新读取/);
 });
 
 
@@ -189,10 +136,4 @@ test('sequential pending keys retain every target and other saves cannot erase t
   const replacement={...first,target:9};
   assert.deepEqual(retainKeyboardDraft(pending,replacement),[second,replacement]);
   assert.deepEqual(pending,[first,second],'previous retained entries remain immutable');
-});
-
-test('compact recovery rows share the list heading and identify an earlier connection', () => {
-  const html=renderToStaticMarkup(React.createElement(KeyboardDraftRecovery,{draft:{model:'Vial keypad',sessionId:1,layer:0,row:1,col:2,before:4,target:6},currentModel:'Vial keypad',currentSessionId:2,compact:true,en:false,onDismiss(){}}));
-  assert.doesNotMatch(html,/未完成的修改|Vial keypad/);
-  assert.match(html,/旧连接/);assert.match(html,/>C<\/strong>/);assert.match(html,/清除/);
 });

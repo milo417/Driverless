@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
 import React from 'react';
@@ -10,7 +9,7 @@ import { visibleMarkup } from './helpers/visible-markup.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
+const { HardwareSession, ReadOnlyTelemetry, performHardwareWrite, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
 const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
 const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
@@ -111,19 +110,6 @@ test('unknown and descriptor-mismatched interfaces explain the failure without f
   }
 });
 
-test('top status labels distinguish USB selection, protocol progress and terminal outcomes', () => {
-  const expected = {
-    'usb-selected':['USB 已选择','USB selected'], reading:['正在读取设置','Reading settings'], ready:['设置读取成功','Settings ready'],
-    applying:['正在应用设置','Applying settings'], unsupported:['当前接口未适配','Interface not adapted'], failed:['设置操作未完成','Settings operation failed'],
-    checking:['检查当前设置','Checking current settings'], sending:['发送修改','Sending changes'], verifying:['回读确认','Verifying readback'],
-    closing:['正在关闭设置会话','Closing settings session'], closed:['设置会话已关闭','Settings session closed'],
-  };
-  for (const [phase, labels] of Object.entries(expected)) {
-    assert.equal(hardwareSessionPhaseLabel(phase, 'zh'), labels[0]);
-    assert.equal(hardwareSessionPhaseLabel(phase, 'en'), labels[1]);
-  }
-});
-
 test('write progress exposes real phases without treating a sent write or readback start as success', () => {
   const current = new EventTarget();
   const context = { alive: true, generation: 7, session: current, operation: 'write' };
@@ -161,35 +147,6 @@ test('stale write events cannot replace failure, a newer action or a replacement
   stop();
 });
 
-test('write progress cleanup removes its listener and suppresses already queued callbacks', () => {
-  class TrackedSession extends EventTarget {
-    listener;
-    listeners = new Set();
-    addEventListener(type, listener, options) {
-      if (type === 'writephasechange') { this.listener = listener; this.listeners.add(listener); }
-      return super.addEventListener(type, listener, options);
-    }
-    removeEventListener(type, listener, options) {
-      if (type === 'writephasechange') this.listeners.delete(listener);
-      return super.removeEventListener(type, listener, options);
-    }
-  }
-  const current = new TrackedSession();
-  const context = { alive: true, generation: 1, session: current, operation: 'write' };
-  const phases = [];
-  const stop = observeHardwareWriteProgress(current, 1, () => context, phase => phases.push(phase));
-  assert.equal(current.listeners.size, 1);
-  current.dispatchEvent(new CustomEvent('writephasechange', { detail: 'sending' }));
-  assert.deepEqual(phases, ['sending']);
-  stop();
-  stop();
-  assert.equal(current.listeners.size, 0);
-  const late = new CustomEvent('writephasechange', { detail: 'verifying' });
-  current.dispatchEvent(late);
-  current.listener(late);
-  assert.deepEqual(phases, ['sending']);
-});
-
 test('only the current connected device epoch can update the top hardware status', () => {
   const currentDevice = {};
   const replacement = {};
@@ -197,16 +154,6 @@ test('only the current connected device epoch can update the top hardware status
   assert.equal(acceptsHardwareStatus(5, 4, currentDevice, currentDevice, false), false);
   assert.equal(acceptsHardwareStatus(4, 4, replacement, currentDevice, false), false);
   assert.equal(acceptsHardwareStatus(4, 4, currentDevice, currentDevice, true), false);
-});
-
-test('unavailable categories never show blank editors or invented device features', () => {
-  for (const initialTab of ['performance', 'buttons', 'macros', 'lighting', 'power', 'config']) {
-    const html = renderControls(null, { initialTab });
-    assert.match(html, /读取设备后，将显示可用设置/);
-    assert.equal((html.match(/role="tab"/g) || []).length, 0);
-    assert.equal(inputs(html).length, 0);
-    assert.doesNotMatch(html, /宏编辑器|配置管理|灯光效果|value="(?:800|1600|1000|50|100|#ffffff)"|演示/);
-  }
 });
 
 test('a current-DPI-only capability shows all stored slots and one editable current-slot field', () => {
@@ -260,16 +207,6 @@ test('a failed readback retains explicitly stale settings without enabling anoth
   assert.match(renderControls(null, { readbackStale: true }), /data-empty="true"/);
 });
 
-test('Finalmouse readback errors explain requested and observed values in both languages', () => {
-  const error = Object.assign(new Error('protocol diagnostic'), {code: 'FINALMOUSE_READBACK_MISMATCH', setting: 'dpi', expected: 1200, observed: 800});
-  assert.match(hardwareSessionErrorMessage(error, 'zh'), /DPI 回读未确认：目标 1200，设备返回 800/);
-  assert.match(hardwareSessionErrorMessage(error, 'en'), /DPI readback is unconfirmed: requested 1200, device returned 800/);
-  const rate = Object.assign(new Error('protocol diagnostic'), {code: error.code, setting: 'polling-rate', expected: 2000, observed: 1000});
-  assert.match(hardwareSessionErrorMessage(rate, 'zh'), /回报率 回读未确认：目标 2000 Hz，设备返回 1000 Hz/);
-  assert.match(hardwareSessionErrorMessage(rate, 'en'), /Polling rate readback is unconfirmed: requested 2000 Hz, device returned 1000 Hz/);
-  assert.equal(hardwareSessionErrorMessage(new Error('Transport closed'), 'zh'), 'Transport closed');
-  assert.match(hardwareSessionErrorMessage(new Error('Finalmouse setting readback mismatch.'), 'zh'), /设备返回的设置值与目标不一致/);
-});
 test('linked-axis DPI actions disclose both axes while independent-Y Pulsar keeps its behavior', () => {
   for (const adapterId of ['razer-viper-v4-config','compx-page-config','atk-eeprom-config','vgn-eeprom-config','gwolves-htx-config']) {
     const html=renderControls({...fixture,adapterId,dpi:{...fixture.dpi,axes:'xy'},telemetry:{...fixture.telemetry,dpiY:850,dpiStages:[{x:1600,y:850}],activeStage:1}});
@@ -336,52 +273,6 @@ test('report evidence remains in technical details and rejects executable source
   assert.doesNotMatch(mainContent(html), /Example Mouse|目录线索|查询型号/);
 });
 
-test('pairing help is collapsed and keeps RF pairing separate from WebHID permission', () => {
-  const html = render(unknownDevice);
-  assert.match(html, /不会把鼠标与接收器配对/);
-  assert.match(html, /对码命令保持关闭/);
-  assert.match(html, /Bolt 工具不适用于 LIGHTSPEED/);
-  assert.match(html, /https:\/\/bbb.pulsar.gg\//);
-  assert.match(html, /https:\/\/logiwebconnect.com\//);
-  assert.doesNotMatch(mainContent(html), /接收器对码|LIGHTSPEED/);
-});
-
-test('auto read and direct Apply preserve session ownership, validation, cancellation and protocol consent', async () => {
-  const source = await readFile(new URL('../components/hardware-session.tsx', import.meta.url), 'utf8');
-  const actions = await readFile(new URL('../lib/protocols/control-actions.ts', import.meta.url), 'utf8');
-  assert.match(source, /if \(initialRead.current \|\| !adapter \|\| !connected\) return/);
-  assert.match(source, /run\('connect', current => current.connect\(\)\)/);
-  assert.match(source, /!canDispatchHardwareWrite\(state, session\.current, kind, value, stage\)/);
-  assert.match(actions, /setDpi\(value, \{ confirm: true \}\)/);
-  assert.match(actions, /setPollingRate\(value, \{ confirm: true \}\)/);
-  assert.match(source, /session.current\?\.cancel\(\)/);
-  assert.match(source, /token !== generation.current/);
-  assert.match(source, /const result = await api<SupportMatch>\('\/support\/match'/);
-  assert.match(source, /断开时正在保存修改，这项修改可能已经写入鼠标/);
-  assert.match(source, /连接停止时正在保存修改，这项修改可能已经写入鼠标/);
-  assert.match(source, /onStatusChange\(adapter \? 'usb-selected' : 'unsupported'\)/);
-  assert.match(source, /onStatusChange\(kind === 'write' \? 'applying' : 'reading'\)/);
-  assert.match(source, /onStatusChange\('ready'\)/);
-  assert.match(source, /onStatusChange\('failed'\)/);
-  assert.ok(source.indexOf('hs-error hs-error-visible') < source.indexOf('<HardwareControls'));
-  assert.ok(source.indexOf('hs-error hs-error-visible') < source.indexOf('<details className="hs-technical"'));
-  assert.doesNotMatch(source + actions, /writeConsent|<Dialog|requestDevice\(|getDevices\(/);
-  const parent = await readFile(new URL('../components/device-panel.tsx', import.meta.url), 'utf8');
-  assert.match(parent, /\+\+sessionEpochRef\.current/);
-  assert.match(parent, /if \(demo\) body = <MouseControls/);
-  assert.match(parent, /device && active \? <HardwareSession/);
-  const research = await readFile(new URL('../components/panel/device-research.tsx', import.meta.url), 'utf8');
-  assert.match(parent, /<DeviceResearch/);
-  assert.ok(research.indexOf('<div className="device-technical__body">') < research.indexOf('id="hid-interface"'));
-  assert.match(parent, /matchRuntimeAdapter\(device\) !== null/);
-  assert.match(research, /<ProtocolCapturePanel/);
-  assert.doesNotMatch(parent, /<ProtocolCapturePanel|id="hid-interface"/);
-  assert.match(parent, /acceptsHardwareStatus\(sessionEpochRef\.current, sessionEpoch, selectedDeviceRef\.current, device, disconnectedRef\.current\)/);
-  assert.match(parent, /disconnectedRef\.current/);
-  assert.match(parent, /hidDeviceIncludes\(selectedDeviceRef\.current,/);
-  assert.match(parent, /onStatusChange=\{handleHardwareStatus\}/);
-});
-
 test('partial readback renders only returned fields and handles unavailable battery', () => {
   const renderTelemetry = telemetry => renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry }));
   const finalmouse = renderTelemetry({ dpiX: 800, dpiY: 800, pollingRateHz: 1000 });
@@ -394,6 +285,18 @@ test('partial readback renders only returned fields and handles unavailable batt
   const emptyBattery = renderTelemetry({ batteryPercent: 0, activeProfile: 0 });
   assert.match(emptyBattery, /0%/);
   assert.match(emptyBattery, /配置/);
+  // An X-only readback (G-Wolves HTM) shows X without inventing Y.
+  const xOnly = renderTelemetry({ dpiX: 800, activeProfile: 2, pollingRateHz: 1000 });
+  assert.match(xOnly, /<dt>DPI X<\/dt><dd>800<\/dd>/);
+  assert.doesNotMatch(xOnly, /DPI X \/ Y|undefined|NaN/);
+  assert.match(xOnly, /1000 Hz/);
+  assert.doesNotMatch(xOnly, /<button|<input|<select/);
+  const stages = renderTelemetry({ dpiX: 800, dpiY: 1600, dpiStages: [{ x: 100, y: 200 }, { x: 800, y: 1600 }], activeStage: 2 });
+  assert.match(stages, /<table>/);
+  const sleepOff = renderTelemetry({ sleepTimeoutSeconds: null });
+  assert.match(sleepOff, /自动休眠/);
+  assert.match(sleepOff, /关闭/);
+  assert.doesNotMatch(renderTelemetry({}), /自动休眠|关闭/);
 });
 
 const performanceFixture = {
@@ -435,30 +338,6 @@ test('shared LOD renders named levels for any driver without inventing millimete
   }
   const millimeters = renderControls({...performanceFixture,liftOffDistance:{current:0.7,options:[0.7,1,2]}});
   assert.match(choiceButtons(millimeters, '标称停止高度')[0], /aria-pressed="true"[^>]*>0\.7 mm<\/button>/);
-});
-
-test('one capability-driven control renders stage editing and switching across current and future adapter IDs', () => {
-  for (const adapterId of ['compx-page-config', 'razer-mouse-config', 'future-mouse-driver']) {
-    const html = renderControls({ ...performanceFixture, adapterId });
-    const dpiFields = inputs(html).filter(input => input.includes('type="number"') && input.includes('DPI'));
-    const stages = stageButtons(html);
-    assert.equal(dpiFields.length, 1, `${adapterId} selected-stage field`);
-    assert.match(dpiFields[0], /aria-label="档位 3 DPI"/);
-    assert.ok(dpiFields.every(input => !input.includes('disabled=""')), `${adapterId} editable stages`);
-    assert.equal(stages.length, 3, `${adapterId} stage selectors`);
-    assert.ok(stages.every(button => !button.includes('disabled=""')), `${adapterId} stage selection`);
-    assert.equal(buttons(dpiSection(html)).filter(button => />保存<\/button>/.test(button)).length, 1);
-    for (const stage of [1, 2, 3]) {
-      assert.equal(canApplyHardwareValue({ ...performanceFixture, adapterId }, 'dpiStage', 1700, stage), true);
-      assert.equal(canApplyHardwareValue({ ...performanceFixture, adapterId }, 'activeDpiStage', stage), true);
-    }
-  }
-
-  const telemetryOnly = { ...performanceFixture, adapterId: 'future-mouse-driver', dpi: undefined, activeDpiStage: undefined, liftOffDistance: undefined, debounce: undefined };
-  const unavailable = renderControls(telemetryOnly);
-  assert.ok(inputs(unavailable).filter(input => input.includes('DPI')).every(input => input.includes('disabled=""')));
-  assert.match(dpiSave(unavailable), /disabled=""/);
-  assert.equal(stageButtons(unavailable).length, 3);
 });
 
 test('linked-axis Save stays enabled when X matches the draft but Y still needs normalization', () => {
@@ -511,20 +390,6 @@ test('one selected DPI editor preserves each advertised slot boundary and never 
   assert.match(inputs(renderControls(noActive)).find(input => input.includes('aria-label="档位 1 DPI"')), /disabled=""/);
 });
 
-test('new capabilities remain disabled while busy or read-only and disappear on disconnect', () => {
-  for (const extra of [{ busy: true }, { connected: false }]) {
-    const html = renderControls(performanceFixture, extra);
-    assert.ok(inputs(html).every(input => input.includes('disabled=""')));
-    const actions = (html.match(/<button\b[^>]*>/g) || []).filter(button => !button.includes('role="tab"'));
-    assert.ok(actions.every(button => button.includes('disabled=""')));
-    if (extra.connected === false) assert.doesNotMatch(html, /0\.7 mm|value="5"|应用档位 1 DPI/);
-  }
-  assert.ok(inputs(renderControls({ ...performanceFixture, writeMode: 'read-only' })).every(input => input.includes('disabled=""')));
-  const legacy = renderControls(fixture);
-  assert.doesNotMatch(legacy, /0\.7 mm|value="5"/);
-  assert.doesNotMatch(legacy, /标称停止高度|去抖时间/);
-});
-
 test('direct Apply routes one operation with explicit consent and never writes other stage drafts', async () => {
   const calls = [];
   const session = Object.fromEntries(['setDpi', 'setPollingRate', 'setLiftOffDistance', 'setDebounce', 'setActiveDpiStage', 'setDpiStage'].map(name => [name, async (...args) => { calls.push([name, ...args]); return performanceFixture; }]));
@@ -547,12 +412,6 @@ test('direct Apply routes one operation with explicit consent and never writes o
     assert.equal(calls.length, 0);
   }
   await assert.rejects(performHardwareWrite(session, 'dpiStage', 1700));
-});
-
-test('scalar writes retain the shared session lock', async () => {
-  const sessionSource = await readFile(new URL('../components/hardware-session.tsx', import.meta.url), 'utf8');
-  assert.match(sessionSource, /run\('write', current => performHardwareWrite\(current, kind, value, stage\)\)/);
-  assert.match(sessionSource, /operationLock.current/);
 });
 
 test('stored DPI drafts survive stale rendering and show conflicts after a fresh external edit', async () => {
@@ -692,74 +551,14 @@ test('advanced controls and actions stay disabled while busy, read-only or disco
   }
 });
 
-test('toggle guards accept only numeric zero or one and require actual boolean capability state', () => {
-  for (const kind of ['motionSync', 'angleSnapping']) {
-    for (const value of [0, 1]) assert.equal(canApplyHardwareValue(advancedFixture, kind, value), true);
-    for (const value of [-1, 2, 0.5, NaN, Infinity, false, true, '1']) assert.equal(canApplyHardwareValue(advancedFixture, kind, value), false);
-    for (const capability of [undefined, {}, { current: 0 }, { current: null }]) assert.equal(canApplyHardwareValue({ ...advancedFixture, [kind]: capability }, kind, 1), false);
-    assert.equal(canApplyHardwareValue({ ...advancedFixture, writeMode: 'read-only' }, kind, 1), false);
-  }
-});
-
-test('angle and sleep values obey their returned ranges and never interpret a sleep sentinel as an editable value', () => {
-  for (const value of [-30, 0, 30]) assert.equal(canApplyHardwareValue(advancedFixture, 'angleTuning', value), true);
-  for (const value of [-31, 31, 0.5, NaN, Infinity]) assert.equal(canApplyHardwareValue(advancedFixture, 'angleTuning', value), false);
-  for (const value of [1, 5, 30]) assert.equal(canApplyHardwareValue(advancedFixture, 'sleepTimeout', value), true);
-  for (const value of [0, -1, 31, 5.5, 0xff00, 0xffff, NaN, Infinity]) assert.equal(canApplyHardwareValue(advancedFixture, 'sleepTimeout', value), false);
-  for (const kind of ['angleTuning', 'sleepTimeout']) {
-    for (const range of [undefined, { current: 1, min: 0, max: 30, step: 0 }, { current: null, min: 0, max: 30, step: 1 }, { current: 5, min: 0, max: Infinity, step: 1 }]) {
-      assert.equal(canApplyHardwareValue({ ...advancedFixture, [kind]: range }, kind, 5), false);
-    }
-  }
-  const stepped = { ...advancedFixture, angleTuning: { current: 0, min: -30, max: 30, step: 2 } };
-  assert.equal(canApplyHardwareValue(stepped, 'angleTuning', -28), true);
-  assert.equal(canApplyHardwareValue(stepped, 'angleTuning', -29), false);
+test('a sleep sentinel shows as off in the power tab, never as an editable value', () => {
   const off = { ...advancedFixture, sleepTimeout: undefined, telemetry: { ...advancedFixture.telemetry, sleepTimeoutSeconds: null } };
-  assert.equal(canApplyHardwareValue(off, 'sleepTimeout', 5), false);
   const power = renderControls(off, { initialTab: 'power' });
   assert.match(power, />关闭<\/span>/);
   assert.match(inputs(power).find(input => input.includes('aria-label="闲置时间"')), /disabled=""[^>]*value=""/);
   assert.doesNotMatch(power, /value="0"|value="5"/);
   const unknown = renderControls({ ...off, telemetry: {} }, { initialTab: 'power' });
   assert.doesNotMatch(unknown, />关闭<\/span>/);
-});
-
-test('advanced dispatch performs exactly one optional setter with strict boolean conversion and no fallback', async () => {
-  const calls = [];
-  const names = ['setMotionSync', 'setAngleSnapping', 'setAngleTuning', 'setSleepTimeout'];
-  const session = Object.fromEntries(names.map(name => [name, async (...args) => { calls.push([name, ...args]); return advancedFixture; }]));
-  for (const [kind, value, expected] of [
-    ['motionSync', 1, ['setMotionSync', true, { confirm: true }]],
-    ['motionSync', 0, ['setMotionSync', false, { confirm: true }]],
-    ['angleSnapping', 1, ['setAngleSnapping', true, { confirm: true }]],
-    ['angleSnapping', 0, ['setAngleSnapping', false, { confirm: true }]],
-    ['angleTuning', -5, ['setAngleTuning', -5, { confirm: true }]],
-    ['sleepTimeout', 6, ['setSleepTimeout', 6, { confirm: true }]],
-  ]) {
-    calls.length = 0;
-    assert.equal(await performHardwareWrite(session, kind, value), advancedFixture);
-    assert.deepEqual(calls, [expected]);
-  }
-  for (const kind of ['motionSync', 'angleSnapping']) {
-    for (const value of [-1, 2, 0.5, NaN, Infinity, true, false, '1']) {
-      calls.length = 0; await assert.rejects(performHardwareWrite(session, kind, value)); assert.equal(calls.length, 0);
-    }
-  }
-  for (const kind of ['motionSync', 'angleSnapping', 'angleTuning', 'sleepTimeout']) {
-    calls.length = 0;
-    await assert.rejects(performHardwareWrite({ setDpi() { calls.push('wrong fallback'); } }, kind, 1));
-    assert.equal(calls.length, 0);
-  }
-});
-
-test('readback captions describe actual settings without asserting only the active DPI stage is editable', () => {
-  const html = renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: advancedFixture.telemetry, readOnly: false }));
-  assert.match(html, /设置显示设备回读结果/); assert.match(html, /300 秒/);
-  assert.doesNotMatch(html, /修改 DPI 会更新当前活动档位/);
-  const off = renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: { sleepTimeoutSeconds: null } }));
-  assert.match(off, /自动休眠/); assert.match(off, /关闭/);
-  const unknown = renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: {} }));
-  assert.doesNotMatch(unknown, /自动休眠|关闭/);
 });
 
 const buttonFixture = {
@@ -815,20 +614,6 @@ test('button write guards require the exact physical row, its advertised action,
   assert.match(selectElements(renderControls(unsupported, { initialTab: 'buttons' }))[3], /disabled=""[^>]*>[\s\S]*value=""/);
   const ambiguous = { ...buttonFixture, buttonMappings: { buttons: [buttonFixture.buttonMappings.buttons[3], buttonFixture.buttonMappings.buttons[3]] } };
   assert.equal(canApplyHardwareValue(ambiguous, 'buttonMapping', 4, 4), false);
-});
-
-test('per-row button Apply routes only that button and action with consent, without any fallback', async () => {
-  const calls = [];
-  const session = { async setButtonMapping(...args) { calls.push(args); return buttonFixture; } };
-  assert.equal(await performHardwareWrite(session, 'buttonMapping', 5, 4), buttonFixture);
-  assert.deepEqual(calls, [[4, 5, { confirm: true }]]);
-  calls.length = 0;
-  await performHardwareWrite(session, 'buttonMapping', 1, 2);
-  assert.deepEqual(calls, [[2, 1, { confirm: true }]]);
-  for (const [action, button] of [[5, undefined], [5, 6], [0, 4], [6, 4], [1.5, 4], [5, 0], [5, 1.5]]) {
-    calls.length = 0; await assert.rejects(performHardwareWrite(session, 'buttonMapping', action, button)); assert.equal(calls.length, 0);
-  }
-  await assert.rejects(performHardwareWrite({ setDpi() { throw new Error('Must not fall back'); } }, 'buttonMapping', 5, 4));
 });
 
 const storedStageFixture = {

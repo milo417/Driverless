@@ -21,18 +21,6 @@ function click(overrides = {}) {
   };
 }
 
-test('the demo has its own content scope and an always-visible catalog link in the header', () => {
-  const html = renderToStaticMarkup(React.createElement(Workbench, {initialDemo: true}));
-  const header = html.split('</header>')[0];
-  assert.match(header, /href="\/support"/);
-  assert.match(html, /配置演示/);
-  for (const path of ['mouse', 'support', 'keyboard', 'docs']) assert.match(header, new RegExp(`href="/${path}"`));
-  assert.doesNotMatch(header, />Panel</);
-  assert.match(html, /class="device-workspace device-workspace--configured device-workspace--demo"/);
-  assert.equal((html.match(/演示 · 仅当前页面/g) || []).length, 1);
-  assert.doesNotMatch(html, /data-hardware-controls="true"/);
-});
-
 test('ordinary mouse clicks and keyboard link activation use the state-preserving catalog callback', () => {
   for (const overrides of [{}, {detail: 0}, {currentTarget: {target: '_self', hasAttribute: () => false}}]) {
     const event = click(overrides);

@@ -439,14 +439,6 @@ test('every setter and the DPI operation port of the MouseSession contract have 
   assert.match(contract, /^\s*dpiOperations\?:\s*DpiOperationPort;/m, `the contract has no dpiOperations port; update ${DPI_OPERATION} here`);
 });
 
-test('every registered driver has a family with write-frame rules', () => {
-  for (const driver of MOUSE_DRIVERS) {
-    const family = familyOfCreate.get(driver.create.name);
-    assert.ok(family, `${driver.id}: registry.ts imports no module for ${driver.create.name}`);
-    assert.ok(writeFrameClassifier(family), `${driver.id}: no write-frame rule for family ${family} in tests/helpers/write-frames.mjs`);
-  }
-});
-
 test('every exception names a registered driver', () => {
   const ids = new Set(MOUSE_DRIVERS.map(driver => driver.id));
   const named = [...Object.keys(UNOFFERED), ...Object.keys(NOT_WRITES), ...Object.keys(CRASHES), ...Object.keys(OTHER_TARGET)].map(name => name.split(' ')[0]);

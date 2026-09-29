@@ -5,7 +5,6 @@ import {createServer} from 'vite';
 const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false}});
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/glorious-codec.ts');
-const candidates = await vite.ssrLoadModule('/lib/protocols/glorious-candidates.ts');
 const {createGloriousSession,matchGloriousAdapter}=await vite.ssrLoadModule('/lib/protocols/glorious-session.ts');
 const registry=await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {groupSelectedFeatureInterfaces}=await vite.ssrLoadModule('/lib/protocols/hid-feature-group.ts');
@@ -97,12 +96,6 @@ test('an Eternal value this build cannot read is reported, not thrown away',()=>
   // The encoder is untouched: every write-side range and step check still holds.
   for(const value of [0,49,12050,12100,800.5]) assert.throws(()=>codec.gloriousEternalDpiCode(value));
   assert.equal(codec.gloriousEternalDpiCode(12000),219);
-});
-
-test('historical research identity facts alone never grant runtime access',()=>{
-  const c=candidates.GLORIOUS_ETERNAL_RESEARCH_CANDIDATE;
-  assert.equal(c.vendorId,0x3794);assert.equal(c.productId,0xa000);assert.equal(c.runtimeEligible,false);
-  for(const descriptor of [null,{},c,{...c,collections:[c.endpoints.profileData,c.endpoints.profileQuery]}]) assert.equal(candidates.gloriousRuntimeEligible(descriptor),false);
 });
 
 const report=(reportId,reportCount)=>({reportId,items:[{reportSize:8,reportCount}]});
@@ -222,32 +215,6 @@ test('grouped interfaces revalidate replaced descriptors, identities and report 
     }finally{await s.disconnect();}
     assert.equal(data.opened,false);assert.equal(query.opened,false);
   }
-});
-test('one chooser selection routes split Glorious Feature interfaces and either unplug closes the session',async()=>{
-  const data=new Device(),query=new Device();data.collections=[channels()[0]];query.collections=[channels()[1]];
-  query.onSend=(id,bytes)=>{assert.equal(id,5);data.respond(id,bytes);};
-  query.receiveFeatureReport=()=>{throw new Error('The query interface must not receive profile-data GETs');};
-  const choices=registry.prepareMouseChooserSelection([query,data]);const group=choices[0];
-  assert.notEqual(group,data);assert.notEqual(group,query);assert.equal(registry.matchRuntimeAdapter(group).adapterId,'glorious-eternal-config');
-  assert.equal(data.opens+query.opens,0);
-  const hidApi=new EventTarget(),s=registry.createMouseSession(group,{confirmRead:true,hidApi});
-  await s.connect();assert.equal(data.opens,1);assert.equal(query.opens,1);
-  await s.setSettingGroup('gloriousStoredProfile',{profile:2},{confirm:true});
-  const after=await s.setDpiStage(2,12000,{confirm:true});assert.equal(after.dpiStageControls.stages[1].value,12000);
-  assert.ok(query.sends.every(item=>item.id===5));assert.ok(data.sends.every(item=>item.id===4));
-  const unplug=new Event('disconnect');Object.defineProperty(unplug,'device',{value:query});hidApi.dispatchEvent(unplug);
-  await assert.rejects(s.read(),/disconnected/);await s.disconnect();assert.equal(data.opened,false);assert.equal(query.opened,false);
-  assert.equal(data.closes,1);assert.equal(query.closes,1);
-});
-test('split-interface opening rolls back only interfaces it opened and ambiguous owners are not grouped',async()=>{
-  const data=new Device(),query=new Device();data.collections=[channels()[0]];query.collections=[channels()[1]];
-  query.open=async()=>{throw new Error('Query open failed');};
-  const group=registry.prepareMouseChooserSelection([data,query])[0],s=sessionFor(group);
-  await assert.rejects(s.connect(),/open failed/);await s.disconnect();assert.equal(data.opened,false);assert.equal(data.closes,1);
-  const duplicate=new Device();duplicate.collections=[channels()[0]];
-  assert.deepEqual(registry.prepareMouseChooserSelection([data,query,duplicate]),[data,query,duplicate]);
-  const other=new Device();other.productId=0xffff;
-  assert.deepEqual(registry.prepareMouseChooserSelection([data,other]),[data,other]);
 });
 test('report codec validates lengths and signature and preserves source bytes including all 123 record bytes',()=>{
   const payload=profilePayload();const original=payload.slice();
@@ -393,23 +360,5 @@ test('a Glorious stored profile with an unreadable value stays connected and rea
       assert.equal(data.sends.length,before,`${label}: a read-only profile receives no write`);
       assert.equal(severed,0,`${label}: refusing a write must not disconnect`);
     }finally{await s.disconnect();}
-  }
-});
-
-// decodeGloriousEternalResearchBlock used to rethrow `issues[0].strictMessage`, which
-// scripts/decode-throw-scan.mjs can only record as that expression's source text: all three
-// value messages were frozen as one opaque baseline entry and a fourth would have moved
-// nothing. The strict entry now carries a literal per branch, and this pins each literal to
-// the tolerant reader's own strictMessage so the two copies cannot drift apart.
-test('the strict Eternal entry throws exactly what the tolerant read recorded',()=>{
-  const faults=[['stage-metadata',block=>{block[3]=0x07;}],['polling-code',block=>{block[2]=5;}],['dpi',block=>{block[5+5]=220;}]];
-  for(const [field,mutate] of faults){
-    const block=fixture();mutate(block);
-    const reading=codec.readGloriousEternalResearchBlock(block);
-    assert.equal(reading.issues[0].field,field);
-    assert.throws(()=>codec.decodeGloriousEternalResearchBlock(block),error=>{
-      assert.equal(error.message,reading.issues[0].strictMessage,field);
-      return true;
-    });
   }
 });

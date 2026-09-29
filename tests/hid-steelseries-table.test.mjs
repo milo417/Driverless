@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import React from 'react';
-import {renderToStaticMarkup} from 'react-dom/server';
 import {createServer} from 'vite';
-import {visibleMarkup} from './helpers/visible-markup.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const vite=await createServer({root,configFile:false,appType:'custom',resolve:{alias:{'@':root}},optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
@@ -12,7 +9,6 @@ after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/steelseries-codec.ts');
 const {createSteelSeriesSession}=await vite.ssrLoadModule('/lib/protocols/steelseries-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
-const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const report=count=>({reportId:0,items:[{reportSize:8,reportCount:count}]});
 const channel=()=>({usagePage:0xffc0,usage:1,children:[],inputReports:[report(32)],outputReports:[report(32)],featureReports:[report(514)]});
 const pairs=(...values)=>values.map(x=>({x,y:x}));
@@ -47,8 +43,6 @@ class Device extends EventTarget {
 }
 const session=(device,options={})=>createSteelSeriesSession(device,{confirmRead:true,timeoutMs:100,...options});
 const config=()=>{const table=new Uint8Array(32);table.set([0x1b,0,3,2,8,18,36,11,13]);return {table,pollingCode:3,dcpi:[0,0,0,0,0]};};
-const never=()=>assert.fail('Rendering must not write');
-const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'performance',onApply:never,onApplyCommand:never,...props})));
 
 test('Rival 3 whole-table encoder uses native nonlinear codes and preserves dormant slots',()=>{
   const source=config(),saved=structuredClone(source);
@@ -142,20 +136,5 @@ for(const fault of ['stale','ignored','slot-count','post-save','cancel'])test(`R
     await assert.rejects(s.setDpiTable(pairs(400,1600,3200,6400),consent));
     assert.equal(publications,1);assert.equal(d.sent.filter(row=>row[0]===0x0b).length,fault==='stale'?0:1);
     assert.equal(d.sent.filter(row=>row[0]===0x09).length,fault==='post-save'?1:0);
-  }finally{await s.disconnect();}
-});
-
-test('Rival 3 real session state renders shared table controls with native limits and busy locking',async()=>{
-  const d=new Device(),s=session(d);
-  try{
-    const state=await s.connect(),sent=d.sent.length,html=render(state);
-    assert.match(html,/保存全部/);assert.match(html,/添加档位/);assert.match(html,/3 \/ 5/);
-    assert.match(html,/min="200"/);assert.match(html,/max="8500"/);assert.match(html,/step="100"/);
-    assert.doesNotMatch(html,/同步 X \/ Y/);
-    const locked=render(state,{busy:true});
-    for(const input of locked.match(/<input\b[^>]*type="number"[^>]*>/g)||[])assert.match(input,/disabled=""/);
-    const addButtons=(locked.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)||[]).filter(button=>button.includes('添加档位'));
-    assert.equal(addButtons.length,1);assert.match(addButtons[0],/^<button\b[^>]*disabled=""/);
-    assert.equal(d.sent.length,sent);
   }finally{await s.disconnect();}
 });

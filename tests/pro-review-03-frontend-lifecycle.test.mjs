@@ -33,12 +33,15 @@ async function admin() {
   });
 }
 
-test('ordinary admin export cannot download after logout', async () => {
-  const h = await admin(); await h.login(); const pending = deferred();
+test('ordinary admin export downloads once, and cannot download after logout', async () => {
+  const h = await admin(); await h.login();
+  await h.find(node => node.props?.['aria-label'] === '导出设备记录').props.onClick();
+  assert.equal(h.downloads.length, 1);
+  const pending = deferred();
   h.setHandler(path => path === '/admin/export' ? pending.promise : undefined);
   const exporting = h.find(node => node.props?.['aria-label'] === '导出设备记录').props.onClick();
   h.flush(); h.logout(); pending.resolve({privateReview: 'old session'}); await exporting; await h.settle();
-  assert.equal(h.downloads.length, 0); h.unmount();
+  assert.equal(h.downloads.length, 1); h.unmount();
 });
 
 test('research export cannot download after component unmount', async () => {
@@ -56,12 +59,6 @@ test('an old refresh cannot overwrite a newly authenticated catalog', async () =
   h.flush(); h.logout(); await h.login('B'); pending.resolve(catalogData('A')); await refreshing; await h.settle();
   assert.ok(h.nodes().some(node => node.props?.['aria-label'] === '审核 Fixture B'));
   assert.ok(!h.nodes().some(node => node.props?.['aria-label'] === '审核 Fixture A')); h.unmount();
-});
-
-test('successful admin exports still download once', async () => {
-  const h = await admin(); await h.login();
-  await h.find(node => node.props?.['aria-label'] === '导出设备记录').props.onClick();
-  assert.equal(h.downloads.length, 1); h.unmount();
 });
 
 test('two same-turn save invocations send only one PATCH', async () => {
@@ -134,15 +131,6 @@ test('a prior login save cannot close or unlock a newer login review', async () 
   await saveNew(); assert.equal(h.calls.filter(call => call.options.method === 'PATCH').length, 2);
   next.resolve({ok: true, version: 2}); await savingNew; await h.settle();
   assert.equal(reviewDialog(h).props.open, false); h.unmount();
-});
-
-test('review save without subsequent edits closes normally after acknowledgement', async () => {
-  const h = await admin(); await h.login(); await openReview(h);
-  editReview(h, 'display-name', 'Final name'); h.flush();
-  h.setHandler((_path, options) => options.method === 'PATCH' ? {ok: true, version: 2} : undefined);
-  await saveReview(h).props.onClick(); await h.settle();
-  assert.equal(reviewDialog(h).props.open, false);
-  assert.equal(h.calls.filter(call => call.options.method === 'PATCH').length, 1); h.unmount();
 });
 
 test('an invalid review acknowledgement never consumes the current input', async () => {

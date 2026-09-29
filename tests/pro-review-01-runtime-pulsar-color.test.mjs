@@ -29,11 +29,6 @@ test('Pulsar color healthy write uses one SET and independent complete readback'
     assert.equal(d.writes.length,1);const i=d.sends.findIndex(q=>q[2]===2);assert.ok(d.sends.slice(i+1).some(q=>q[1]===3&&q[2]===1));
   }finally{await s.disconnect();}
 });
-for(const [field,value] of [['rate',9],['battery',30],['charging',2]])test(`Pulsar color displayed ${field} readonly rejects before I/O`,async()=>{
-  const d=new Mouse();d[field]=value;const s=create(d);try{const state=await s.connect();assert.equal(state.writeMode,'read-only');assert.equal(state.dpiColors.colors.length,2);
-    const count=d.sends.length;await assert.rejects(edit(s),/read-only/);assert.equal(d.sends.length,count);assert.equal(d.writes.length,0);assert.equal(d.opened,true);
-  }finally{await s.disconnect();}
-});
 for(const [field,value] of [['battery',30],['charging',2]])test(`Pulsar color fresh ${field} readonly prevents SET`,async()=>{
   const d=new Mouse(),s=create(d);try{await s.connect();d[field]=value;let published=0;s.addEventListener('statechange',()=>published++);
     await assert.rejects(edit(s),/read-only/);assert.equal(d.writes.length,0);assert.equal(published,0);

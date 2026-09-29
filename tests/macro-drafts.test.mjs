@@ -72,11 +72,12 @@ test('only matching accepted save or confirmed delete clears a target; unrelated
 
 test('draft JSON contains detached user events and baselines without firmware or device identity', () => {
   const cache = new Map(); rememberMacroDraft(cache, 1, delay(100), delay(200)); rememberMacroDraft(cache, 2, [], delay(500));
-  const snapshot = exportMacroDrafts(cache, [1]);
-  assert.deepEqual(snapshot, { schemaVersion: 1, kind: 'driverless-macro-drafts', drafts: [{ slot: 1, baseline: delay(100), events: delay(200) }] });
+  rememberMacroDraft(cache, 3, delay(100), delay(300), delay(100), macroDraftScope(macroFixture(), 'private-session-id'));
+  const snapshot = exportMacroDrafts(cache, [1, 3]);
+  assert.deepEqual(snapshot, { schemaVersion: 1, kind: 'driverless-macro-drafts', drafts: [{ slot: 1, baseline: delay(100), events: delay(200) }, { slot: 3, baseline: delay(100), events: delay(300) }] });
   snapshot.drafts[0].events[0].milliseconds = 999;
   assert.equal(cache.get(1).events[0].milliseconds, 200);
-  assert.equal(exportMacroDrafts(cache).drafts.length, 2);
+  assert.equal(exportMacroDrafts(cache).drafts.length, 3);
 });
 
 test('offline controls keep actual values hidden and expose only an independent draft download', () => {
@@ -194,14 +195,6 @@ test('old profile or session completions cannot clear a newly reviewed draft', (
   assert.equal(cache.has(1), true);
   confirmMacroDraftWrite(cache, command, savedSecond, 'session-2');
   assert.equal(cache.has(1), false);
-});
-
-test('exporting scoped drafts contains only user events and omits the target identity', () => {
-  const state = macroFixture(), cache = new Map();
-  rememberForState(cache, state, 1, delay(200), 'private-session-id');
-  const exported = exportMacroDrafts(cache);
-  assert.deepEqual(Object.keys(exported.drafts[0]), ['slot', 'baseline', 'events']);
-  assert.doesNotMatch(JSON.stringify(exported), /private-session-id|Synthetic macro mouse|scope/);
 });
 
 test('an opaque or locked source cannot apply a restored draft', () => {

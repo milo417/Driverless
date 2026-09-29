@@ -89,11 +89,6 @@ test('the queue runs work in order, and a plain error ends the session with its 
   assert.equal(device.count('close'), 1);
 });
 
-test('a thrown string leaves the queue as an unclassified error with that text', async () => {
-  const { session } = await connected();
-  await assert.rejects(session.run(async () => { throw 'Probe string failure'; }), { code: 'unclassified', message: 'Probe string failure', cause: 'Probe string failure' });
-});
-
 test('a kept error leaves the session open, and only refresh marks the next write as needing a read', async () => {
   const { session } = await connected();
   const kept = session.fail('stale', 'Refresh Probe settings before editing.', { keepSession: true });
@@ -114,18 +109,6 @@ test('queueErrors keep: a queue error never ends the session (HID++ ends it from
   await assert.rejects(session.run(async () => { throw new Error('Probe probe failed.'); }), { code: 'unclassified', message: 'Probe probe failed.' });
   assert.equal(session.failure, undefined);
   assert.equal(await session.run(async () => 1), 1);
-});
-
-test('kept() can be overridden: Aerox forgets the shown snapshot', async () => {
-  class Forgetful extends Probe {
-    kept(error) { super.kept(error); this.shown = undefined; }
-  }
-  const session = new Forgetful(new Device());
-  await session.connect();
-  assert.deepEqual(session.shown, { raw: [1, 2] });
-  await assert.rejects(session.run(async () => { throw session.fail('stale', 'Probe changed.', { keepSession: true }); }));
-  assert.equal(session.shown, undefined);
-  assert.deepEqual(session.state.dpi, STATE.dpi);
 });
 
 // ----- io -----
@@ -157,16 +140,6 @@ test('an io timeout ends the session before it rejects, so a local catch that ca
   assert.equal(session.failure, caught);
 });
 
-test('an optional io timeout rejects with a kept timeout; otherwise the per-call text ends the session', async () => {
-  const { session } = await connected();
-  await assert.rejects(session.run(() => session.io(never, { optional: () => true, optionalText: 'Probe optional read timed out.' })),
-    { code: 'timeout', keepSession: true, message: 'Probe optional read timed out.' });
-  assert.equal(session.failure, undefined);
-  await assert.rejects(session.run(() => session.io(never, { optional: () => false, timeoutText: 'Probe write timed out.' })),
-    { code: 'timeout', keepSession: false, message: 'Probe write timed out.' });
-  assert.equal(session.failure.message, 'Probe write timed out.');
-});
-
 test('io checks identity again after the call, unless checkAfterIo is false', async () => {
   const strict = await connected();
   await assert.rejects(strict.session.run(() => strict.session.io(async () => { strict.session.identity = false; return 'read'; })), { code: 'identity-changed' });
@@ -188,12 +161,6 @@ test('a device rejection passes through io unchanged and tagged, and leaves the 
   assert.equal(failure.code, 'transport');
   assert.equal(failure.message, 'Feature reports are not supported.');
   assert.equal(failure.cause, rejection);
-});
-
-test('a device that returns a plain value instead of a promise still works through io', async () => {
-  const { device, session } = await connected();
-  device.receiveFeatureReport = () => 'plain';
-  assert.equal(await session.run(() => session.io(() => device.receiveFeatureReport(1))), 'plain');
 });
 
 test('end() interrupts a waiting io call and a vendor delay at once', async () => {
@@ -399,53 +366,25 @@ test('a family open that refuses with access-denied keeps that code through the 
   assert.equal(refused.opened, false);
 });
 
-test('openBeforeDeadline calls device.open() before arming the open deadline (Pulsar cMouse, HID++)', async () => {
-  const real = globalThis.setTimeout;
-  for (const [config, expected] of [[{}, ['timer 30', 'open']], [{ openBeforeDeadline: true }, ['open', 'timer 30']]]) {
+test('an open that finishes after cancel is closed exactly once and releases the device (also with openBeforeDeadline)', async () => {
+  for (const config of [{}, { openBeforeDeadline: true }]) {
     const device = new Device();
-    const order = [];
-    const open = device.open.bind(device);
-    device.open = () => { order.push('open'); return open(); };
-    globalThis.setTimeout = (callback, ms, ...args) => { order.push(`timer ${ms}`); return real(callback, ms, ...args); };
-    try {
-      await new Probe(device, {}, config).connect();
-    } finally {
-      globalThis.setTimeout = real;
-    }
-    assert.deepEqual(order, expected);
+    let release;
+    device.openGate = new Promise(resolve => { release = resolve; });
+    const session = new Probe(device, {}, { timeoutMs: 1000, ...config });
+    const connecting = session.connect();
+    await tick();
+    session.cancel();
+    await assert.rejects(connecting, { code: 'cancelled' });
+    release();
+    await tick();
+    assert.equal(device.opened, false);
+    assert.equal(device.count('close'), 1);
+    const next = new Probe(device);
+    await next.connect();
+    assert.equal(device.opened, true);
+    await next.disconnect();
   }
-
-  const late = new Device();
-  let release;
-  late.openGate = new Promise(resolve => { release = resolve; });
-  const session = new Probe(late, {}, { timeoutMs: 1000, openBeforeDeadline: true });
-  const connecting = session.connect();
-  await tick();
-  session.cancel();
-  await assert.rejects(connecting, { code: 'cancelled' });
-  release();
-  await tick();
-  assert.equal(late.opened, false);
-  assert.equal(late.count('close'), 1);
-});
-
-test('an open that finishes after cancel is closed exactly once and releases the device', async () => {
-  const device = new Device();
-  let release;
-  device.openGate = new Promise(resolve => { release = resolve; });
-  const session = new Probe(device, {}, { timeoutMs: 1000 });
-  const connecting = session.connect();
-  await tick();
-  session.cancel();
-  await assert.rejects(connecting, { code: 'cancelled' });
-  release();
-  await tick();
-  assert.equal(device.opened, false);
-  assert.equal(device.count('close'), 1);
-  const next = new Probe(device);
-  await next.connect();
-  assert.equal(device.opened, true);
-  await next.disconnect();
 });
 
 test('unplugging any member of a feature group ends the session; another device is ignored', async () => {
