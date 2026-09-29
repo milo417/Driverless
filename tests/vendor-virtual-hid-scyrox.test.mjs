@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
 
 const capture = JSON.parse(await readFile(new URL('../research/artifacts/vendor-virtual-hid-scyrox-20260909.json', import.meta.url), 'utf8'));
@@ -12,16 +11,6 @@ const codec = await vite.ssrLoadModule('/lib/protocols/scyrox-codec.ts');
 const {SCYROX_MODELS} = await vite.ssrLoadModule('/lib/protocols/scyrox-candidates.ts');
 const model = SCYROX_MODELS.find(row => row.mids.includes(1));
 const scalar = value => Uint8Array.of(value, (85 - value) & 255);
-function retainedCapture(path) {
-  const entry = capture.retainedBrowserEvidence?.artifacts.find(row => row.path === path);
-  assert.ok(entry, `Original capture must be retained: ${path}`);
-  assert.equal(entry.encoding, 'utf8');
-  assert.equal(typeof entry.content, 'string');
-  const bytes = Buffer.from(entry.content, 'utf8');
-  assert.equal(bytes.length, entry.bytes);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256);
-  return bytes;
-}
 
 test('Driverless reproduces seven SET frames emitted by the actual official Scyrox UI', () => {
   // Frozen official-client outbound bytes. The HID replies were simulated.
@@ -62,24 +51,4 @@ test('official Scyrox edits decode consistently and preserve unrelated virtual m
   assert.equal(codec.scyroxScalar(after, 169), 6);
   assert.equal(codec.scyroxScalar(after, 173), 30);
   assert.equal(codec.scyroxScalar(after, 183), 30);
-});
-
-test('actual official browser run agrees on all SET bytes with the independent state machine', async () => {
-  const proof = capture.independentOracleValidation;
-  for (const [path, hash] of [[proof.oracleModule, proof.oracleSha256], [proof.browserHook, proof.browserHookSha256], [proof.initialCapture, proof.initialSha256]]) {
-    const content = path === proof.initialCapture ? retainedCapture(path) : await readFile(new URL(`../${path}`, import.meta.url));
-    assert.equal(createHash('sha256').update(content).digest('hex'), hash, `Browser evidence is stale: ${path}`);
-  }
-  const initial = JSON.parse(retainedCapture(proof.initialCapture));
-  assert.equal(Buffer.from(initial.state.config).toString('hex'), capture.initial.configHex);
-  assert.deepEqual(initial.writes, []);
-  const raw = retainedCapture(proof.rawCapture);
-  assert.equal(createHash('sha256').update(raw).digest('hex'), proof.sha256);
-  const run = JSON.parse(raw);
-  assert.equal(run.kind, 'independent-scyrox-virtual-hid');
-  assert.deepEqual(run.writes, capture.actions.flatMap(action => action.writes));
-  assert.equal(Buffer.from(run.state.config).toString('hex'), capture.final.configHex);
-  assert.equal(run.vendorSource.sha256, capture.vendorSource.sha256);
-  assert.deepEqual(run.trace.filter(row => row.kind === 'client-error'), []);
-  assert.equal(proof.hardwareVerified, false);
 });

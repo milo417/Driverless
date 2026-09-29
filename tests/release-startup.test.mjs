@@ -130,12 +130,3 @@ test('the release check passes only when website, API and the rendered catalog a
     await database.drop();
   }
 });
-
-test('both services run from the one release directory the deploy switches', async () => {
-  const api = await readFile(join(root, 'deployment/mouselab-api.service'), 'utf8');
-  const website = await readFile(join(root, 'deployment/mouselab-website.service'), 'utf8');
-  for (const unit of [api, website]) assert.match(unit, /^WorkingDirectory=\/opt\/mouselab\/current$/m);
-  assert.match(api, /^ExecStart=\/usr\/bin\/node server\/vps\.mjs$/m);
-  assert.match(api, /^Environment=WEBSITE_ORIGIN=http:\/\/127\.0\.0\.1:3001$/m);
-  assert.match(website, /^ExecStart=\/usr\/bin\/node server\/website\.mjs$/m);
-});

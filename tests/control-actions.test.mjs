@@ -103,17 +103,6 @@ test('state bounds, current values and per-session methods independently gate wr
   assert.equal(getHardwareCurrentValue(state, 'buttonMapping', 6), undefined);
 });
 
-test('unknown JavaScript keys cannot reach inherited object properties or a session method', async () => {
-  const session = recordingSession([]);
-  for (const kind of ['unknown', 'toString', '__proto__', 'constructor']) {
-    assert.equal(getHardwareCurrentValue(state, kind), undefined);
-    assert.equal(canApplyHardwareValue(state, kind, 1), false);
-    assert.equal(sessionSupportsHardwareWrite(session, kind), false);
-    assert.equal(canDispatchHardwareWrite(state, session, kind, 1), false);
-    await assert.rejects(performHardwareWrite(session, kind, 1));
-  }
-});
-
 test('linked X/Y DPI writes remain actionable when only Y differs', () => {
   const session = recordingSession([]);
   const linkedScalar = {

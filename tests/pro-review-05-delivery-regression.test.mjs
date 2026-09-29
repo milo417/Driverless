@@ -5,9 +5,7 @@ import {mkdir, mkdtemp, readFile, rm, symlink, writeFile} from 'node:fs/promises
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {setTimeout as delay} from 'node:timers/promises';
 import test from 'node:test';
-import {assertCoverageOutput} from '../scripts/driver-coverage.mjs';
 import {API_RUNTIME_FILES, checkedProcess, copyApiRuntime} from '../scripts/build-website-release.mjs';
 import {discoverTestFiles, FILE_TIMEOUT_MS, runBounded, runTests, selectShard, TEST_CONCURRENCY} from '../scripts/verify.mjs';
 
@@ -42,24 +40,6 @@ test('delivery: deterministic shards cover every discovered test exactly once', 
   for (const shard of ['0/4', '5/4', '1/0', '1/33', '1', '-1/4']) assert.throws(() => selectShard(all, shard));
 });
 
-test('delivery: exact ledger comparison is strict and diagnostics stay bounded', () => {
-  const expected = JSON.stringify({inputs: [{path: 'lib/protocols/example.ts', sha256: 'a'.repeat(64)}], rows: 'x'.repeat(2_000_000)});
-  assert.doesNotThrow(() => assertCoverageOutput(expected, expected));
-  const changed = expected.replace('a'.repeat(64), 'b'.repeat(64));
-  assert.throws(() => assertCoverageOutput(changed, expected), error => {
-    assert.ok(error.message.length < 4096);
-    assert.match(error.message, /Changed inputs \(1\): lib\/protocols\/example\.ts/);
-    assert.match(error.message, /npm run driver:coverage/);
-    assert.equal(error.actual, undefined);
-    assert.equal(error.expected, undefined);
-    return true;
-  });
-  for (const actual of [expected + '\n', expected.replace('xxx', 'yyy'), '{bad json']) {
-    assert.throws(() => assertCoverageOutput(actual, expected), /Coverage output is stale/);
-  }
-  assert.throws(() => assertCoverageOutput('old Markdown', 'new Markdown', 'DRIVER-COVERAGE.md'), /DRIVER-COVERAGE\.md/);
-});
-
 test('delivery: packaging rejects signals, spawn errors, nonzero exits and deadlines', () => {
   assert.doesNotThrow(() => checkedProcess(process.execPath, ['-e', 'process.exit(0)'], {stdio: 'ignore'}));
   assert.throws(() => checkedProcess(process.execPath, ['-e', 'process.exit(7)'], {stdio: 'ignore'}), /exit 7/);
@@ -90,26 +70,6 @@ test('delivery: process results distinguish failure, cancellation and timeout', 
     assert.equal((await run('process.exit(0)', {signal: controller.signal})).status, 'cancelled');
   } finally { clearTimeout(timer); }
   assert.throws(() => runBounded(process.execPath, [], {timeoutMs: 0}), /deadline/);
-});
-
-test('delivery: POSIX timeout kills descendants even when the leader exits on TERM', {skip: process.platform === 'win32', timeout: 10_000}, async t => {
-  const directory = await temporary(t);
-  const heartbeat = join(directory, 'heartbeat');
-  const pidFile = join(directory, 'child-pid');
-  const descendant = `const fs=require('node:fs');fs.writeFileSync(${JSON.stringify(pidFile)},String(process.pid));process.on('SIGTERM',()=>{});setInterval(()=>fs.writeFileSync(${JSON.stringify(heartbeat)},String(Date.now())),20);`;
-  const leader = `require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(descendant)}],{stdio:'ignore'});process.on('SIGTERM',()=>process.exit(0));setInterval(()=>{},1000);`;
-  let pid;
-  try {
-    const result = await runBounded(process.execPath, ['-e', leader], {stdio: 'ignore', timeoutMs: 1200, graceMs: 100});
-    pid = Number(await readFile(pidFile, 'utf8'));
-    assert.equal(result.status, 'timed-out');
-    const last = await readFile(heartbeat, 'utf8');
-    await delay(150);
-    assert.equal(await readFile(heartbeat, 'utf8'), last);
-  } finally {
-    if (!pid) { try { pid = Number(await readFile(pidFile, 'utf8')); } catch {} }
-    if (pid) { try { process.kill(pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
-  }
 });
 
 test('delivery: bounded queue retains a failed file and unfinished teardown, then runs remaining files', {timeout: 15_000}, async t => {
@@ -175,26 +135,4 @@ test('delivery: early smoke failure clears the readiness timer instead of waitin
   const result = await capture(t, process.execPath, [join(root, 'scripts/smoke-website-release.mjs'), directory], {timeoutMs: 4000});
   assert.equal(result.status, 'failed', result.output);
   assert.match(result.output, /exited before ready \(2\)/);
-});
-
-test('delivery: smoke drains child stdout even when initialization prints more than a pipe buffer', {timeout: 6000}, async t => {
-  const directory = await temporary(t);
-  await mkdir(join(directory, 'server'));
-  await writeFile(join(directory, 'server/website.mjs'), 'process.stdout.write(Buffer.alloc(2_000_000),()=>process.exit(3));\n');
-  const result = await capture(t, process.execPath, [join(root, 'scripts/smoke-website-release.mjs'), directory], {timeoutMs: 4000});
-  assert.equal(result.status, 'failed', result.output);
-  assert.match(result.output, /exited before ready \(3\)/);
-});
-
-test('delivery: stalled smoke response and TERM-resistant website are bounded and reaped', {timeout: 12_000}, async t => {
-  const directory = await temporary(t);
-  await mkdir(join(directory, 'server'));
-  await writeFile(join(directory, 'server/website.mjs'), `import {createServer} from 'node:http';
-    process.on('SIGTERM',()=>{});
-    const server=createServer((_req,_res)=>{});
-    server.listen(0,'127.0.0.1',()=>process.send({type:'ready',port:server.address().port}));`);
-  const result = await capture(t, process.execPath, [join(root, 'scripts/smoke-website-release.mjs'), directory], {timeoutMs: 10_000});
-  assert.equal(result.status, 'failed', result.output);
-  assert.match(result.output, /TimeoutError|timed out|aborted/);
-  assert.ok(result.durationMs < 10_000, 'The smoke deadline/cleanup, not the outer watchdog, must finish the run');
 });

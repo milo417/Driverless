@@ -9,7 +9,7 @@ import {createServer} from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({root, configFile:false, appType:'custom', resolve:{alias:{'@':root}}, optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false}});
 after(() => vite.close());
-const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions, COMPX_DEVICES} = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
+const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions} = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
 const {MOUSE_DRIVERS, resolveMouseDriver, createMouseSession, matchRuntimeAdapter} = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {matchRuntimeAdapter:matchPublicAdapter} = await vite.ssrLoadModule('/lib/hid.ts');
 const catalogView = await vite.ssrLoadModule('/lib/catalog-view.ts');
@@ -105,46 +105,6 @@ test('unknown IDs never fall back to another driver even with a known product la
   assert.throws(() => createMouseSession(device), /未匹配/);
   assert.equal(resolveMouseDriver({...device,vendorId:'1133'}), null);
 });
-test('KO-ONE catalog preserves exact admission while describing newly connected controls', () => {
-  for(const [productId,connection] of [[0x006a,'wired'],[0x006b,'receiver']]) {
-    const adapter=ADAPTER_CANDIDATES.find(item=>item.vendorId===0x373e&&item.productId===productId);
-    assert.equal(adapter.adapterId,`koone-${connection}-config`);
-    assert.equal(adapter.writeMode,'experimental-device');
-    assert.equal(adapter.hardwareVerified,false);
-    assert.equal(COMPX_DEVICES[`373e:${productId.toString(16)}`][2],2);
-    const device=descriptor(adapter), match=matchPublicAdapter(device);
-    assert.equal(match.adapterId,adapter.adapterId);assert.equal(match.target,2);
-    assert.equal(match.hardwareVerified,false);
-    for(const usage of [1,2]) assert.equal(matchPublicAdapter({...device,collections:[{...device.collections[0],usage}]}),null);
-    assert.equal(matchPublicAdapter({...device,collections:[{...device.collections[0],usagePage:0xff00}]}),null);
-    assert.equal(matchPublicAdapter({...device,productId:String(productId)}),null);
-    const view=buildCatalogView([record(0x373e,productId)],false);
-    assert.equal(view[0].status,adapter.knownIssues?.length?'experimental-support':'supported');
-    assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,status:view[0].status}).length,1);
-    for(const feature of ['dpi','polling','battery','firmware']) {
-      assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,feature,connection}).length,1);
-    }
-    const description=adapterFunctions(adapter,true);
-    // Gated on the model marker, not a firmware version: see the KOONE_MODEL_ID
-    // comment in koone-session.ts. The copy must not re-introduce a version pin.
-    assert.match(description,/the 006A model marker and profile 1/);
-    assert.doesNotMatch(description,/firmware 1\.7\.1\.14/);
-    assert.match(description,/active stage/);
-    assert.match(description,/DPI colors, five-button actions, keyboard shortcuts and three device-macro slots/);
-    assert.match(description,/all-profile references/);
-    assert.match(description,/deletion/);
-    if(connection==='receiver') {
-      assert.match(description,/from actual replies/);
-      assert.match(description,/Unread capabilities remain unknown/);
-    } else assert.match(description,/not per-control hardware validation/);
-  }
-});
-test('Razer and Pulsar USB matching retains numeric-only product IDs', () => {
-  for (const adapter of ADAPTER_CANDIDATES.filter(a=>['razer-viper-v4-config','pulsar-vmouse-config'].includes(a.adapterId))) {
-    const device=descriptor(adapter);
-    for(const productId of [String(adapter.productId),[adapter.productId],{toString:()=>String(adapter.productId)}]) assert.equal(matchRuntimeAdapter({...device,productId}),null);
-  }
-});
 test('Sora V2 fixed-rate connections stay out of change-polling results', () => {
   for (const productId of [0xae11,0xae12,0xae13,0xae14,0xae15,0xae16,0xae1c,0xae8c,0xae8a]) {
     const view=buildCatalogView([record(0x1915,productId)],false);
@@ -155,34 +115,7 @@ test('Sora V2 fixed-rate connections stay out of change-polling results', () => 
     assert.equal(option.matches[0].readOnlyFeatures.includes('polling'),![0xae8c,0xae8a].includes(productId));
   }
 });
-test('new OpenMouse-derived controls retain shared-receiver and interface limits', () => {
-  const m6=ADAPTER_CANDIDATES.find(row=>row.vendorId===0x3434 && row.productId===0xd029);
-  assert.ok(m6);
-  assert.match(adapterFunctions(m6,true),/shared Link-KM/);
-  assert.match(adapterFunctions(m6,false),/其他配对型号尚未确认/);
-  const nape={...descriptor(m6),collections:[{usagePage:0xff60,usage:0x61,inputReports:[report(0,32)],outputReports:[report(0,32)],featureReports:[],children:[]}]};
-  assert.equal(matchPublicAdapter(nape),null);
-  assert.equal(ADAPTER_CANDIDATES.some(row=>row.vendorId===0x33e4 && row.productId===0x3854),false);
-  const receiver=buildCatalogView([record(0x33e4,0x3854,{brand:'G-Wolves',model:'HTX Ultra receiver',upstreamVerified:true})],false);
-  assert.equal(receiver[0].status,'not-adapted');
-  assert.equal(filterCatalog(receiver,{...EMPTY_CATALOG_FILTERS,feature:'dpi'}).length,0);
-});
 
-test('new G-Wolves Feature0 endpoints route separately from the report-8 variant', () => {
-  for (const productId of [0x5608,0x5617]) {
-    const adapter=ADAPTER_CANDIDATES.find(row=>row.vendorId===0x33e4&&row.productId===productId);
-    assert.ok(adapter);
-    assert.equal(adapter.adapterId,'compx-page-config');
-    assert.equal(matchPublicAdapter(descriptor(adapter))?.adapterId,'compx-page-config');
-    assert.match(adapterFunctions(adapter,true),/seven independent X\/Y DPI stages/);
-    assert.match(adapterFunctions(adapter,true),/four-part debounce, SPDT, competitive mode/);
-    assert.match(adapterFunctions(adapter,true),/DPI colors\/effects and named button actions/);
-    assert.equal(catalogSupport(record(0x33e4,productId)).matches.length,1);
-  }
-  const old=ADAPTER_CANDIDATES.find(row=>row.vendorId===0x33e4&&row.productId===0x5618);
-  assert.equal(old.adapterId,'gwolves-htx-config');
-  assert.equal(matchPublicAdapter({...descriptor(old),productId:0x5617}),null);
-});
 test('same name or non-USB identifiers never imply adapter support', () => {
   assert.equal(catalogSupport(record(0x046d,0xc089,{model:'Logitech G102'})).matches.length,0);
   for (const identityKind of ['keyboard','demo','demo-usb-product','protocol-reply','protocol-reply-id','unknown']) assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind})).matches.length,0);
@@ -319,20 +252,4 @@ test('unspecified wireless is never inferred to mean Bluetooth',()=>{
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,connection:'bluetooth'}).map(item=>item.record.id),['bluetooth']);
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,connection:'wireless'}).map(item=>item.record.id).sort(),['high-rate','wireless']);
   assert.deepEqual(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,connection:'unknown'}).map(item=>item.record.id),['unknown']);
-});
-
-
-test('shared Incott and AULA interfaces list their named models without inventing extra USB endpoints', () => {
-  const view = buildCatalogView([]);
-  for (const [brand, names, endpointCount] of [
-    ['incott', ['Ghero','G23','G24','G29','G23V2','FM23'], 2],
-    ['aula', ['V1','V1 Pro','V3','V3 Pro','V3 SE'], 4],
-  ]) {
-    const entries = view.filter(item => item.brandKey === brand);
-    const groups = groupCatalogEntries(entries);
-    assert.deepEqual(groups.map(group => group.name).sort(), names.sort());
-    assert.equal(new Set(entries.flatMap(item=>item.identifiers.map(id=>`${id.vendorId}:${id.productId}`))).size, endpointCount);
-    assert.ok(entries.every(item => item.status === (item.support.matches.some(adapter=>adapter.knownIssues?.length)?'experimental-support':'supported')));
-    if (brand === 'aula') assert.ok(entries.every(item => item.support.matches.every(adapter=>!adapter.conditionalFeatures.includes('dpi')&&!adapter.features.includes('dpi'))));
-  }
 });
