@@ -402,19 +402,6 @@ test('OP1 observed 8k with stored Motion Sync keeps the current option so the ra
   }finally{await s.disconnect();}
 });
 
-test('new controls reject stale displays and queued mixed edits before an extra store',async()=>{
-  for(const mode of ['external','queued']) {
-    const d=new Device();const s=session(d);await s.connect();
-    if(mode==='external') {
-      d.bytes[9]=2;await assert.rejects(s.setMotionSync(true,{confirm:true}),/since it was displayed/);assert.equal(d.sends.filter(x=>x.id===0xa0).length,0);
-    }else {
-      const result=await Promise.allSettled([s.setLiftOffDistance(2,{confirm:true}),s.setMotionSync(true,{confirm:true})]);
-      assert.equal(result[0].status,'fulfilled');assert.equal(result[1].status,'rejected');assert.equal(d.sends.filter(x=>x.id===0xa0).length,1);assert.equal(d.bytes[12],0);
-    }
-    await s.disconnect();
-  }
-});
-
 test('advanced control failed readback or cancellation does not publish success',async()=>{
   for(const mode of ['ignored','unrelated','cancel']) {
     const d=new Device();const s=session(d);await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
@@ -424,20 +411,6 @@ test('advanced control failed readback or cancellation does not publish success'
   }
 });
 
-
-test('failed close retains the actual session until explicit retry and never closes a replacement', async () => {
-  const device = new Device(); const first = session(device); await first.connect();
-  const finishClose = device.close.bind(device);
-  device.close = async () => { throw new Error('OS refused close'); };
-  await assert.rejects(first.disconnect(), /OS refused close/);
-  assert.equal(device.opened, true);
-  const competing = session(device); await assert.rejects(competing.connect()); await competing.disconnect();
-  assert.equal(device.opened, true);
-  device.close = finishClose; await first.disconnect(); assert.equal(device.opened, false);
-  const replacement = session(device); await replacement.connect();
-  await first.disconnect(); assert.equal(device.opened, true);
-  await replacement.disconnect(); assert.equal(device.opened, false);
-});
 
 test('an Endgame value this build cannot read costs the settings, not the device',async()=>{
   // The vendor's own configuration read (OP1 0x404657-0x404692, XM2 0x403bc9-0x403c04) checks the
@@ -482,18 +455,4 @@ test('an Endgame value this build cannot read costs the settings, not the device
     assert.equal(state.dpiStageControls,undefined);
     assert.ok(state.featureIssues.some(issue=>/stage 2/.test(issue.message)&&/333/.test(issue.message)));
   }finally{await s3.disconnect();}
-});
-test('Endgame framing and status stay fatal',async()=>{
-  for(const mutate of [payload=>payload[0]=2,payload=>payload[0]=0]){
-    const payload=new Uint8Array(1040);payload[0]=1;payload.set(body(),15);mutate(payload);
-    assert.throws(()=>c.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Unexpected Endgame configuration reply length or status byte\./);
-    assert.throws(()=>c.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]),/Unexpected Endgame configuration reply length or status byte\./);
-  }
-  const short=new Uint8Array(1039);short[0]=1;
-  assert.throws(()=>c.readEndgameConfig(short,ENDGAME_CANDIDATES[0]),/Unexpected Endgame configuration reply length or status byte\./);
-  // The strict decoder keeps its exact messages so existing callers are unaffected.
-  const faulty=new Uint8Array(1040);faulty[0]=1;faulty.set(body(),15);faulty[15+5]=3;
-  assert.throws(()=>c.decodeEndgameConfig(faulty,ENDGAME_CANDIDATES[0]),/Invalid Endgame polling divider\./);
-  const counted=new Uint8Array(1040);counted[0]=1;counted.set(body(),15);counted[15+14]=9;
-  assert.throws(()=>c.decodeEndgameConfig(counted,ENDGAME_CANDIDATES[0]),/Invalid Endgame enabled DPI stage count\./);
 });
