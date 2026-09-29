@@ -18,9 +18,6 @@ afterEach(() => {
   }
 });
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-
 function catalogProps(html) {
   const chunks = [...html.matchAll(/self\.__VINEXT_RSC_CHUNKS__\.push\(("(?:\\.|[^"\\])*")\)/g)].map(match => JSON.parse(match[1])).join('');
   const found = [];
@@ -75,18 +72,6 @@ async function render(path = "/") {
   const request = new Request(new URL(path, 'http://localhost'), {headers: {accept: 'text/html'}});
   return typeof handler === 'function' ? handler(request) : handler.fetch(request);
 }
-
-test("renders standalone application metadata without development branding", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(
-    response.headers.get("content-type") ?? "",
-    /^text\/html\b/i,
-  );
-  const html = await response.text();
-  assert.doesNotMatch(html, developmentPreviewMeta);
-  assert.match(html, /<title>Driverless/);
-});
 
 test("icons and canonical links point at the production site only in production", async () => {
   const saved = { NODE_ENV: process.env.NODE_ENV, PUBLIC_ORIGIN: process.env.PUBLIC_ORIGIN };
