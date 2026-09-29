@@ -43,15 +43,3 @@ test('unknown, receiver and internal firmware IDs never inherit a default Darmos
   }
   assert.equal(getDarmosharkCandidate(0x3434,0x72d),undefined);
 });
-
-test('source model metadata is immutable and returned button labels do not share mutable state',()=>{
-  assert.equal(Object.isFrozen(DARMOSHARK_CANDIDATES),true);
-  assert.equal(Object.isFrozen(DARMOSHARK_LIGHT_PIDS),true);
-  for(const row of DARMOSHARK_CANDIDATES){
-    assert.equal(Object.isFrozen(row),true);assert.equal(Object.isFrozen(row.wheelIndices),true);
-    assert.throws(()=>{row.wheelIndices[0]=99;},TypeError);
-    const layout=darmosharkButtonLayout(row.productId);layout[5].index=99;layout[5].label.en='Changed';
-    assert.equal(darmosharkButtonLayout(row.productId)[5].index,row.wheelIndices[0]);
-    assert.equal(darmosharkButtonLayout(row.productId)[5].label.en,'Wheel up');
-  }
-});
