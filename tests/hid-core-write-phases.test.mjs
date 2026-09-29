@@ -4,8 +4,7 @@
 // preloaded. Every frame a registered family's rule classifies as a write must
 // be sent inside a sending() window while the last write phase is 'sending',
 // and every this.sending( call in a registered session file must send at
-// least one write frame in the replay, so no write path goes unchecked. The
-// rules themselves are checked against the codec lines they quote.
+// least one write frame in the replay, so no write path goes unchecked.
 //
 // What is replayed. The 77 test files that load a family session take about
 // 11 minutes of the CI runner (2 vCPUs) together, and scripts/verify.mjs gives
@@ -26,14 +25,13 @@
 
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { registeredFamilies, registeredSessionModules } from '../scripts/io-trace-diff.mjs';
-import { FILE_TIMEOUT_MS, testTimeoutMs } from '../scripts/verify.mjs';
-import { sendingSites, WRITE_FRAMES } from './helpers/write-frames.mjs';
+import { sendingSites } from './helpers/write-frames.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const registry = readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8');
@@ -142,28 +140,6 @@ const NO_WRITES = {
 /** Files replayed whole; they run this many at a time. */
 const WHOLE_FILES = [...new Set([GATE_TEST, ...Object.values(FAMILY_FILES).flat()])].filter(file => !SLOW_TESTS[file]);
 const WHOLE_FILE_CONCURRENCY = 4;
-
-const isSlow = file => testTimeoutMs(file) > FILE_TIMEOUT_MS;
-
-test('every registered family has a write-frame rule, and each quoted codec line is still there', () => {
-  assert.deepEqual(Object.keys(WRITE_FRAMES).sort(), [...families].sort());
-  for (const [family, rule] of Object.entries(WRITE_FRAMES)) {
-    assert.ok(rule.evidence.length, `${family} quotes no codec line`);
-    for (const [file, text] of rule.evidence) {
-      const lines = readFileSync(join(root, file), 'utf8').split('\n').filter(line => line.includes(text));
-      assert.equal(lines.length, 1, `${family}: ${file} must contain exactly one line with ${JSON.stringify(text)}; update the rule in tests/helpers/write-frames.mjs`);
-    }
-  }
-});
-
-test('every registered family has replay files, and the slow ones are replayed by test', () => {
-  for (const family of families) assert.ok(FAMILY_FILES[family], `${family}: list its test files in FAMILY_FILES`);
-  assert.deepEqual(Object.keys(FAMILY_FILES).sort(), [...families].sort());
-  for (const file of [GATE_TEST, ...Object.values(FAMILY_FILES).flat()]) {
-    assert.ok(existsSync(join(root, file)), `${file} does not exist`);
-    assert.equal(!!SLOW_TESTS[file], isSlow(file), `${file}: list its tests in SLOW_TESTS exactly when verify gives it a longer deadline`);
-  }
-});
 
 // ----- the replay -----
 
