@@ -5,8 +5,8 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {FILE_TIMEOUT_MS, runTests, testTimeoutMs} from '../scripts/verify.mjs';
 
-const slow = 'tests/hid-koone.test.mjs';
-const additionalSlow = ['tests/hid-razer.test.mjs', 'tests/hid-gwolves-new.test.mjs', 'tests/hid-compx.test.mjs'];
+const slow = 'tests/hid-razer.test.mjs';
+const additionalSlow = ['tests/hid-gwolves-new.test.mjs'];
 const env = {...process.env, DATABASE_URL: '', TEST_DATABASE_URL: '', NODE_OPTIONS: '', NODE_TEST_CONTEXT: 'child-v8'};
 const pass = "import test from 'node:test';test('tiny fixture',()=>{});\n";
 
@@ -33,7 +33,7 @@ test('delivery deadlines: exact slow-file selection and explicit override preced
     assert.equal(testTimeoutMs(file), 900_000);
     for (const near of [file.replace('.test.', '-extra.test.'), file.replace('tests/', 'server/'), file.slice(6)]) assert.equal(testTimeoutMs(near), 300_000);
   }
-  for (const file of ['tests/ordinary.test.mjs', 'tests/hid-other.test.mjs', 'tests/hid-koone-extra.test.mjs', 'server/hid-koone.test.mjs', 'hid-koone.test.mjs', 'toString']) {
+  for (const file of ['tests/ordinary.test.mjs', 'tests/hid-other.test.mjs', 'tests/hid-razer-extra.test.mjs', 'server/hid-razer.test.mjs', 'hid-razer.test.mjs', 'toString', 'tests/hid-koone.test.mjs', 'tests/hid-compx.test.mjs']) {
     assert.equal(testTimeoutMs(file), 300_000, file);
   }
   for (const value of [1, 1000, 300_000, 1_200_000]) {
@@ -53,8 +53,8 @@ test('delivery deadlines: small fixtures record default and dedicated budgets pe
   const options = await fixtures(t, Object.fromEntries(files.map(file => [file, pass])));
   const result = await runTests(files, options);
   assert.equal(result.exitCode, 0);
-  assert.deepEqual(result.rows.map(row => row.status), ['passed', 'passed', 'passed', 'passed', 'passed']);
-  assert.deepEqual(result.rows.map(row => row.timeoutMs), [900_000, 900_000, 900_000, 900_000, 300_000]);
+  assert.deepEqual(result.rows.map(row => row.status), ['passed', 'passed', 'passed']);
+  assert.deepEqual(result.rows.map(row => row.timeoutMs), [900_000, 900_000, 300_000]);
   assert.ok(result.rows.every(row => row.tests === 1 && row.childExitCode === 0));
   const saved = await summary(result);
   assert.equal(saved.timeoutMs, null);

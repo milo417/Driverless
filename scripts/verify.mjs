@@ -9,10 +9,8 @@ export const TEST_CONCURRENCY = 2;
 
 // Measured slow files only; protocol timing stays unchanged.
 const FILE_TIMEOUTS = new Map([
-  ['tests/hid-koone.test.mjs', 900_000],
   ['tests/hid-razer.test.mjs', 900_000],
   ['tests/hid-gwolves-new.test.mjs', 900_000],
-  ['tests/hid-compx.test.mjs', 900_000],
 ]);
 export function testTimeoutMs(file, override) {
   const value = override === undefined ? FILE_TIMEOUTS.get(file) ?? FILE_TIMEOUT_MS : override;
