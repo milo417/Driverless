@@ -65,7 +65,7 @@ npm run test:e2e -- "while a write is in flight"
    `catalog` below). A scenario that needs the support lookup or to submit a
    report would need `npm run dev:local` instead.
 3. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
-   the small DevTools Protocol helper `tests/hid-nape-ui.test.mjs` also uses.
+   a small DevTools Protocol helper.
 4. `openMousePage()` opens `/mouse` in a new browser context for each test, so
    no storage or permission carries over. It sets the app to English and
    numbers to en-US ("1,000 Hz") whatever the machine's locale, and installs

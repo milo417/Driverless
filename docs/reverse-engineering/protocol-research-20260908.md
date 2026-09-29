@@ -37,7 +37,7 @@ npm run research:protocols:check
 npm run research:check
 npm run driver:coverage:check
 node scripts/research/build-capture-hook.mjs --check
-node --test tests/openmouse-import.test.mjs tests/hid-runtime.test.mjs tests/hid-koone.test.mjs
+node --test tests/hid-runtime.test.mjs tests/hid-koone.test.mjs
 npm run test:capture
 ```
 

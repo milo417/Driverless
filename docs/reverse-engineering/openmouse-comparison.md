@@ -105,7 +105,6 @@ F=sendFeatureReport，G=receiveFeatureReport，O=sendReport，I=inputreport。�
 ```sh
 node scripts/import-openmouse-catalog.mjs --commit 3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4 --source /path/to/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4
 node scripts/research/openmouse-compare.mjs --source /path/to/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4 --compare research/protocol-extraction/openmouse/official-compare.json --archive /path/to/archive.tar.gz
-node --test tests/openmouse-import.test.mjs
 ```
 
 本次OpenMouse回归测试通过，历史340条重新导入逐值一致。`catalog-support` 的新594源行/601显示行/30品牌字段断言通过；KO-ONE runtime/metadata原有不一致由对应owner另行修复。本次静态研究未运行动态硬件测试。
