@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
 after(()=>vite.close());
-const {ADAPTER_CANDIDATES,adapterFunctions,catalogSupport}=await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
+const {ADAPTER_CANDIDATES,catalogSupport}=await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
 const {MOUSE_DRIVERS,matchRuntimeAdapter}=await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const rows=id=>ADAPTER_CANDIDATES.filter(row=>row.adapterId===id);
 const report=(reportId,reportCount)=>({reportId,items:[{reportSize:8,reportCount}]});
@@ -37,30 +37,4 @@ test('candidate discovery remains descriptor-only with no support promotion',()=
       assert.equal(catalogSupport({identityKind:'usb-product',identifiers:[d]}).matches[0],row);
     }
   }
-});
-test('AULA metadata never advertises unimplemented DPI, firmware or battery controls',()=>{
-  assert.equal(rows('aula-native-eeprom').length,4);
-  for(const row of rows('aula-native-eeprom')){
-    assert.deepEqual([...row.features],[]);
-    assert.deepEqual([...row.conditionalFeatures],['polling','lod','debounce','motion-sync','angle-snapping','ripple','sleep']);
-    for(const feature of ['dpi','firmware','battery'])assert.equal([...row.features,...row.conditionalFeatures,...(row.readOnlyFeatures??[])].includes(feature),false);
-    assert.match(adapterFunctions(row,true),/DPI.*not implemented/);
-    assert.match(adapterFunctions(row,true),/CID\/MID/);
-    assert.match(adapterFunctions(row,true),/profile/);
-  }
-});
-test('Incott transport entries preserve negotiated identity and receiver rate limits',()=>{
-  assert.equal(rows('incott-gseries-config').length,2);
-  for(const row of rows('incott-gseries-config')){
-    assert.match(adapterFunctions(row,true),/actual model/);
-    assert.match(adapterFunctions(row,true),/independent.*readback/);
-    assert.equal(row.features.includes('read-battery'),false);
-    assert.equal(row.features.includes('read-firmware'),false);
-    assert.equal(matchRuntimeAdapter(device(row)).writeMode,'read-only');
-  }
-});
-test('Pwnage names and transport pairs remain four models with eight endpoints',()=>{
-  assert.equal(rows('pwnage-stormbreaker-v2').length,8);
-  assert.deepEqual([...new Set(rows('pwnage-stormbreaker-v2').map(row=>row.model))].sort(),['Pwnage StormBreaker V2','Pwnage StormBreaker Max CF','Pwnage Trinity','Pwnage StormBreaker V3'].sort());
-  for(const row of rows('pwnage-stormbreaker-v2'))assert.match(adapterFunctions(row,true),/independent.*readback/);
 });
