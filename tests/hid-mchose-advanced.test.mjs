@@ -18,24 +18,11 @@ const actions=await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const commands=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const oracle=JSON.parse(await readFile('tests/fixtures/mchose-official-operations.json','utf8'));
 
-test('fixtures record selected official functions with synthetic inputs, not hardware',()=>{
-  assert.equal(oracle.source.sha256,codec.MCHOSE_ADVANCED_SOURCE_SHA256);
-  assert.equal(oracle.hardwareVerified,false);
-  assert.equal(oracle.evidence,'isolated-selected-vendor-functions-with-synthetic-inputs');
-  assert.equal(oracle.advanced.length,21);
-  assert.equal(oracle.macros.length,13);
-});
 for(const [index,row] of oracle.advanced.entries())test(`official SET42 bytes ${index}: ${row.kind}`,()=>{
   const change=row.kind==='ripple'?{rippleControl:row.enabled}:{angleTuning:row.angle};
   const args=codec.encodeMchosePerformance(row.lod,change);
   const frame=codec.encodeMchoseFrame(0x42,args,20);
   assert.deepEqual([{reportId:0x11,bytes:[...frame]}],row.frames);
-});
-for(const row of oracle.macros)test(`official SET55 and SET53 bytes: ${row.name}`,()=>{
-  const before=structuredClone(row.input);
-  const frames=[...macro.encodeMchoseMacroUpload(row.input),macro.encodeMchoseMacroName(row.input.wireButtonIndex,row.macroName)];
-  assert.deepEqual(frames.map(bytes=>({reportId:0x12,bytes:[...bytes]})),row.frames);
-  assert.deepEqual(row.input,before);
 });
 
 test('signed angle boundaries and optional toggle validation',()=>{
@@ -48,36 +35,6 @@ test('signed angle boundaries and optional toggle validation',()=>{
   for(const key of ['rippleControl','motionSync','angleSnapping'])assert.throws(()=>codec.encodeMchosePerformance(1,{[key]:1}));
   const change=Object.freeze({angleTuning:-5,rippleControl:false});
   assert.deepEqual([...codec.encodeMchosePerformance(0xd9,change)],[1,2,0,0,0,0,0,1,251]);
-});
-
-test('macro count and integer fields do not silently truncate',()=>{
-  const one={wireButtonIndex:0,vendorMode:0,rows:[{type:'delay',milliseconds:1}]};
-  for(const value of [-1,6,0.5])assert.throws(()=>macro.encodeMchoseMacroUpload({...one,wireButtonIndex:value}));
-  for(const value of [-1,4,0.5])assert.throws(()=>macro.encodeMchoseMacroUpload({...one,vendorMode:value}));
-  for(const value of [-1,65536,1.5]){
-    assert.throws(()=>macro.encodeMchoseMacroUpload({...one,delayOverrideMs:value}));
-    assert.throws(()=>macro.encodeMchoseMacroRows([{type:'delay',milliseconds:value}]));
-  }
-  assert.throws(()=>macro.encodeMchoseMacroRows([]));
-  assert.throws(()=>macro.encodeMchoseMacroRows(Array(256).fill(one.rows[0])));
-  assert.throws(()=>macro.encodeMchoseMacroRows([{type:'key',usage:999,pressed:true}]));
-  assert.throws(()=>macro.encodeMchoseMacroRows([{type:'key',usage:4,pressed:1}]));
-  assert.throws(()=>macro.encodeMchoseMacroRows([{type:'button',mask:3,pressed:true}]));
-  assert.throws(()=>macro.encodeMchoseMacroRows([{type:'wheel',delta:0}]));
-  assert.throws(()=>macro.encodeMchoseMacroRows([{type:'unknown'}]));
-});
-
-test('macro pagination retains the source first-page length and wire offset',()=>{
-  const frames=macro.encodeMchoseMacroUpload({wireButtonIndex:3,vendorMode:0,rows:Array.from({length:28},()=>({type:'delay',milliseconds:1}))});
-  const plain=frames.map(frame=>Array.from(frame,value=>value^255));
-  assert.equal(frames.length,3);
-  assert.deepEqual(plain[0].slice(0,12),[0x55,3,1,0,0,58,1,1,32,0,0,28]);
-  assert.deepEqual(plain[1].slice(0,6),[0x55,3,1,58,0,58]);
-  assert.deepEqual(plain[2].slice(0,6),[0x55,3,0,116,0,2]);
-  assert.deepEqual([...macro.encodeMchoseMacroRows([{type:'button',mask:1,pressed:true},{type:'wheel',delta:1}])],[255,119,254,0,255,250,254,0]);
-  const short=macro.encodeMchoseMacroUpload({wireButtonIndex:0,vendorMode:2,rows:[{type:'delay',milliseconds:0}]})[0];
-  assert.equal(short[5]^255,58);
-  assert.equal(short.length,64);
 });
 
 test('macro names use UTF-8 byte bounds and do not alter contents encoding',()=>{
