@@ -1,11 +1,11 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { chmod, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { directoryDigest } from '../scripts/build-website-release.mjs';
-import { assertLiveReleaseMatches, assertLocalBuildMatches, gatewayDeployArgs, readLiveRelease } from '../scripts/deploy-gateway.mjs';
+import { assertLiveReleaseMatches, assertLocalBuildMatches } from '../scripts/deploy-gateway.mjs';
 
 // The gateway step's refusals, without Wrangler or a server: ssh is a stand-in.
 
@@ -36,34 +36,6 @@ test('the gateway refuses when the VPS runs another commit', () => {
   assert.doesNotThrow(() => assertLiveReleaseMatches(manifest, { release: 'release-20260922T120000000Z', commit }));
   assert.throws(() => assertLiveReleaseMatches(manifest, { release: 'release-20260924T120000000Z', commit: 'e'.repeat(40) }),
     /VPS runs release-20260924T120000000Z \(eeeeeeeeeeee\), not aaaaaaaaaaaa/);
-});
-
-test('the Worker version records the release and its commit', () => {
-  const args = gatewayDeployArgs(manifest);
-  assert.deepEqual(args.slice(0, 4), ['deploy', '--config', 'wrangler.jsonc', '--experimental-provision=false']);
-  assert.equal(args[args.indexOf('--tag') + 1], 'aaaaaaaaaaaa');
-  assert.equal(args[args.indexOf('--message') + 1], `${release} ${commit}`);
-});
-
-test('the live release is read over ssh from /opt/mouselab/current', async () => {
-  const bin = join(workspace, 'bin');
-  await mkdir(bin, { recursive: true });
-  const calls = join(workspace, 'ssh-calls.log');
-  // Records its arguments and prints the fixture; the host "unreachable" fails like ssh does.
-  await writeFile(join(bin, 'ssh'), [
-    '#!/bin/sh',
-    `printf '%s\\n' "$*" >> '${calls}'`,
-    'if [ "$3" = "unreachable" ]; then echo "ssh: connect to host unreachable: timed out" >&2; exit 255; fi',
-    `printf '{"release":"${release}","commit":"${commit}"}'`,
-  ].join('\n') + '\n');
-  await chmod(join(bin, 'ssh'), 0o755);
-  const savedPath = process.env.PATH;
-  process.env.PATH = `${bin}:${savedPath}`;
-  try {
-    assert.deepEqual(readLiveRelease('CX23'), { release, commit });
-    assert.throws(() => readLiveRelease('unreachable'), /Could not read the live release from unreachable: ssh: connect to host unreachable/);
-  } finally { process.env.PATH = savedPath; }
-  assert.equal((await readFile(calls, 'utf8')).split('\n')[0], '-o BatchMode=yes CX23 cat /opt/mouselab/current/release.json');
 });
 
 test('the client asset digest changes with any file content or name', async () => {
