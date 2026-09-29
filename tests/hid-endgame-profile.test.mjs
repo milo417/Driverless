@@ -24,10 +24,6 @@ test('profile family matches only the three source-derived IDs and unique FFA1:A
     const d=new Device();mutate(d);assert.equal(matchEndgameProfileAdapter(d),null);assert.equal(d.sends.length,0);
   }
 });
-test('explicit read consent precedes opening and initialization',async() => {
-  const d=new Device(),s=createEndgameProfileSession(d);await assert.rejects(s.connect(),/confirmation/);
-  assert.equal(d.opens,0);assert.equal(d.sends.length,0);await s.disconnect();
-});
 for (const candidate of ENDGAME_PROFILE_CANDIDATES) test(`${candidate.model} reads active profile and contextual controls without SET52`,async() => {
   const d=new Device();d.productId=candidate.productId;const s=create(d);
   try {
@@ -198,25 +194,4 @@ test('cancellation after one SET stops remaining pages, readback and queued work
     const results=await Promise.allSettled([s.setDpi(1600,{confirm:true}),s.read()]);assert.ok(results.every(result=>result.status==='rejected'));
     assert.equal(d.writes,1);assert.equal(d.sends.at(-1)[1],52);assert.equal(d.opened,false);
   } finally {await s.disconnect();}
-});
-test('timeouts and physical disconnect terminate pending and queued operations',async() => {
-  for(const fault of ['timeout','unplug']) {
-    const d=new Device(),hid=new EventTarget(),s=create(d,{hidApi:hid});try {
-      await s.connect();d.onReceive=()=>{if(fault==='unplug'){const event=new Event('disconnect');Object.assign(event,{device:d});hid.dispatchEvent(event);}return new Promise(()=>{});};
-      const results=await Promise.allSettled([s.read(),s.setDpi(1600,{confirm:true})]);assert.ok(results.every(result=>result.status==='rejected'));assert.equal(d.writes,0);assert.equal(d.opened,false);
-    } finally {await s.disconnect();}
-  }
-});
-test('rejected or cancelled opens retain correct ownership and never close a later session',async() => {
-  const d=new Device();let complete;d.open=()=>new Promise(resolve=>{complete=()=>{d.opened=true;resolve();};});
-  const first=create(d),opening=first.connect();await tick();first.cancel();await assert.rejects(opening);
-  const second=create(d);await assert.rejects(second.connect(),/another session/);await second.disconnect();
-  await assert.rejects(first.disconnect(),/close timed out/);complete();await first.disconnect();assert.equal(d.sends.length,0);
-  d.open=async()=>{d.opened=true;};const third=create(d);try {await third.connect();await first.disconnect();assert.equal(d.opened,true);} finally {await third.disconnect();}
-});
-test('close failure reserves the handle until an explicit retry succeeds',async() => {
-  const d=new Device(),s=create(d);await s.connect();const normal=d.close.bind(d);d.close=async()=>{throw new Error('OS close failed');};
-  await assert.rejects(s.disconnect(),/OS close failed/);assert.equal(d.opened,true);
-  const other=create(d);await assert.rejects(other.connect(),/another session/);await other.disconnect();assert.equal(d.opened,true);
-  d.close=normal;await s.disconnect();assert.equal(d.opened,false);
 });

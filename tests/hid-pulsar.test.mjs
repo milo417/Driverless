@@ -136,6 +136,8 @@ test('Pulsar lighting codec reproduces exact native LED frames without fallback 
   assert.deepEqual([...codec.encodePulsarVRead({operation:'dongle-led'}).slice(0,5)],[0xa5,30,1,1,0]);
   for(const brightness of[0,11,2.5,NaN])assert.throws(()=>codec.encodePulsarVMouseLedWrite(true,brightness));
   for(const enabled of[0,1,null,'true']){assert.throws(()=>codec.encodePulsarVMouseLedWrite(enabled,5));assert.throws(()=>codec.encodePulsarVDongleLedWrite(enabled));}
+  for(const payload of[[1,0],[0,11]])assert.equal(codec.decodePulsarVMouseLed(Uint8Array.from(payload)),undefined);
+  for(const payload of[[2],[0,0]])assert.equal(codec.decodePulsarVDongleLed(Uint8Array.from(payload)),undefined);
 });
 
 for(const connection of['wired','receiver'])test(`Pulsar lighting ${connection} uses independent full readback and exact native brightness units`,async()=>{
@@ -186,6 +188,15 @@ for(const fault of['stale','ignored','other-light','profile','cancel'])test(`Pul
     if(fault==='stale')d.mouseLed=[1,6];if(fault==='ignored')d.ignoreWrite=true;
     d.onSend=frame=>{if(frame[1]!==31||frame[2]!==2)return;if(fault==='other-light')d.dongleLed=0;if(fault==='profile')d.profile=2;if(fault==='cancel')s.cancel();};
     await assert.rejects(s.setSettingGroup('mouseLed',{enabled:0,brightness:4},{confirm:true}));assert.equal(published,0);assert.equal(d.opened,false);assert.equal(d.sends.filter(frame=>frame[2]===2).length,fault==='stale'?0:1);
+  }finally{await s.disconnect();}
+});
+
+test('Pulsar mouseLed readback degradation cannot report success',async()=>{
+  const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;const s=sessionFor(d);try{
+    await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
+    d.onSend=frame=>{if(frame[2]===2)d.battery=30;};
+    await assert.rejects(s.setSettingGroup('mouseLed',{enabled:0,brightness:3},{confirm:true}),/readback/);
+    assert.equal(published,0);assert.equal(d.sends.filter(frame=>frame[2]===2).length,1);
   }finally{await s.disconnect();}
 });
 
@@ -433,6 +444,17 @@ test('pending responses poll without resending and have a finite retry budget', 
   assert.equal(pendingDevice.sends.length, 1);
   assert.equal(pendingDevice.reads, 8);
   await pendingSession.disconnect();
+});
+
+test('Pulsar dongle pending polls five times per GET without payload 5 or retransmission',async()=>{
+  const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;let dongleReads=0;
+  d.onRead=query=>{if(query[1]!==30)return d.response(query);dongleReads++;return reply(query,[],3);};
+  const s=sessionFor(d);try{
+    const state=await s.connect(),groups=state.settingGroups.map(group=>group.id);
+    assert.equal(groups.includes('dongleLed'),false);assert.ok(groups.includes('mouseLed'));
+    const requests=d.sends.filter(frame=>frame[1]===30);assert.equal(requests.length,2);
+    assert.equal(dongleReads,10);assert.ok(requests.every(frame=>frame.slice(4).every(value=>value===0)));
+  }finally{await s.disconnect();}
 });
 
 test('failed feature send stops without legacy output-report fallbacks', async () => {
@@ -798,6 +820,12 @@ test('Pulsar angle state must agree across repeated optional reads',async()=>{
     const d=new Receiver();let reads=0;d.onRead=q=>q[1]===command&&++reads===2?reply(q,command===24?[1,1]:[1]):d.response(q);const s=sessionFor(d);
     try{await assert.rejects(s.connect(),/changed during the read/);}finally{await s.disconnect();}
   }
+});
+
+test('Pulsar repeated LED snapshot rejects lost-support',async()=>{
+  const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;let reads=0;
+  d.onRead=q=>{if(q[1]===31&&++reads===2)d.mouseLed=undefined;return d.response(q);};const s=sessionFor(d);
+  try{await assert.rejects(s.connect(),/lighting changed/);assert.equal(d.sends.filter(q=>q[2]===2).length,0);}finally{await s.disconnect();}
 });
 
 test('Pulsar DPI colors use exact command 3 read/write and stage/RGB bounds',()=>{

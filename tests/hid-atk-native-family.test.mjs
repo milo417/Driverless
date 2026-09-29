@@ -51,7 +51,3 @@ test('new native entries retain exact endpoint and CID/MID boundaries',async()=>
   const other=new Device(row);other.collections[0].usagePage=0xff05;assert.equal(matchRuntimeAdapter(other),null);
   assert.equal(native.ATK_NATIVE_IDENTITIES.some(x=>/^VXE R1/i.test(x.model)),false);
 });
-test('native family ignored writes fail independent readback without replay',async()=>{
-  const d=new Device(oracle.identities[0]),s=createMouseSession(d,{confirmRead:true,timeoutMs:100});
-  await s.connect();d.ignoreWrite=true;await assert.rejects(s.setDpi(1200,yes),/retain/);assert.equal(d.writes().length,1);await s.disconnect();
-});

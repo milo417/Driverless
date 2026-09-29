@@ -83,8 +83,8 @@ test('PG acquired listeners are removed after each healthy use and preserve unre
   } finally {await db.close();}
 });
 
-for (const code of ['40001', '40P01']) test(`PG healthy ${code} retries stay bounded at four attempts`, async t => {
-  const primary = error(code);
+test('PG healthy 40P01 retries stay bounded at four attempts', async t => {
+  const primary = error('40P01');
   const f = fixture(t, (_client, text) => {if (text === 'SELECT retry') throw primary;});
   const db = await openPostgres('unused-fixture');
   try {

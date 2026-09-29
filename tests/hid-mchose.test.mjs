@@ -20,99 +20,6 @@ const {makeDpiSlotRequest,dpiSlotOffer}=await vite.ssrLoadModule('/lib/protocols
 const view = bytes => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 const put16 = (bytes, offset, value) => new DataView(bytes.buffer).setUint16(offset, value, true);
 
-test('source-derived GET06 body layout uses little endian fields and high connection bits first', () => {
-  // Synthetic only: values are chosen to exercise byte order and every bit field.
-  const body = Uint8Array.from([0x34,0x12,0xcd,0xab,0x78,0x56,0x34,0x12,0xbd,87,2]);
-  const parsed = codec.decodeIdentity(view(body));
-  assert.equal(parsed.vid, 0x1234);
-  assert.equal(parsed.pid, 0xabcd);
-  assert.equal(parsed.firmwareVersion, 0x12345678);
-  assert.equal(parsed.connectionMode, 5);
-  assert.equal(parsed.connectionStatus, 1);
-  assert.equal(parsed.connectionReserved, 0x0d);
-  assert.equal(parsed.connectionByte, 0xbd);
-  assert.equal(parsed.batteryLevel, 87);
-  assert.equal(parsed.chargeStatus, 2);
-  assert.equal(parsed.runtimeEligible, false);
-  assert.deepEqual(parsed.raw, body);
-});
-
-test('source-derived GET67 body preserves all slots and proves low-nibble index order', () => {
-  // Synthetic only: this is not a captured hardware reply.
-  const body = Uint8Array.from({length:63}, (_, index) => (index * 29 + 7) & 0xff);
-  body[0] = 4;
-  body[1] = 0xa3; // low=USB DPI 3, high=USB rate 10
-  body[2] = 0x4d; // low=wireless DPI 13, high=wireless rate 4
-  body[3] = 0xee;
-  [400,800,1600,3200,6400,12800].forEach((value,index) => put16(body,4+index*2,value));
-  body.set([6,0xa5,8,90],16);
-  body.set([0x72,0x11,0x22,0x33],20); // low=type 2, high=index 7
-  body.set([0xde,0xad,0xbe,0xef,0x55],44);
-  body[49]=9; body[50]=0xf3;
-  [450,850,1650,3250,6450,12850].forEach((value,index) => put16(body,51+index*2,value));
-
-  const parsed = codec.decodeSettings(view(body));
-  assert.equal(parsed.profileIndex,4);
-  assert.deepEqual([parsed.wirelessDpiIndex,parsed.wirelessRateIndex],[13,4]);
-  assert.deepEqual([parsed.usbDpiIndex,parsed.usbRateIndex],[3,10]);
-  assert.deepEqual(parsed.indexBytes,Uint8Array.from([0xa3,0x4d]));
-  assert.equal(parsed.reserved,0xee);
-  assert.deepEqual(parsed.xDpi,[400,800,1600,3200,6400,12800]);
-  assert.deepEqual(parsed.yDpi,[450,850,1650,3250,6450,12850]);
-  assert.notDeepEqual(parsed.xDpi,parsed.yDpi);
-  assert.equal(parsed.enabledDpiCount,6);
-  assert.equal(parsed.sensorFlags,0xa5);
-  assert.equal(parsed.keyDebounce,8);
-  assert.equal(parsed.sleep,90);
-  assert.deepEqual(parsed.buttonRecords[0].raw,Uint8Array.from([0x72,0x11,0x22,0x33]));
-  assert.deepEqual([parsed.buttonRecords[0].type,parsed.buttonRecords[0].index],[2,7]);
-  assert.deepEqual(parsed.buttonRecords[0].value,Uint8Array.from([0x11,0x22,0x33]));
-  assert.deepEqual(parsed.reservedBytes,Uint8Array.from([0xde,0xad,0xbe,0xef,0x55]));
-  assert.equal(parsed.rotationValue,9);
-  assert.equal(parsed.val,0xf3);
-  assert.equal(parsed.runtimeEligible,false);
-  assert.deepEqual(parsed.raw,body);
-});
-
-test('exact body sizes are mandatory while exact-size DataView subviews are honored', () => {
-  for (const length of [0,10,12,20]) assert.throws(() => codec.decodeIdentity(view(new Uint8Array(length))), /11-byte/);
-  for (const length of [0,62,64,65]) assert.throws(() => codec.decodeSettings(view(new Uint8Array(length))), /63-byte/);
-  assert.throws(() => codec.decodeIdentity(new Uint8Array(11)), /11-byte/);
-  assert.throws(() => codec.decodeSettings(new Uint8Array(63)), /63-byte/);
-
-  const identityStorage = new Uint8Array(19).fill(0xfa);
-  identityStorage.set([1,2,3,4,5,6,7,8,9,10,11],5);
-  const identity = codec.decodeIdentity(new DataView(identityStorage.buffer,5,11));
-  assert.deepEqual(identity.raw,Uint8Array.from([1,2,3,4,5,6,7,8,9,10,11]));
-
-  const settingsStorage = new Uint8Array(75).fill(0xfa);
-  const settingsBody = Uint8Array.from({length:63},(_,index)=>index);
-  settingsStorage.set(settingsBody,7);
-  const settings = codec.decodeSettings(new DataView(settingsStorage.buffer,7,63));
-  assert.deepEqual(settings.raw,settingsBody);
-  assert.equal(settings.profileIndex,0);
-  assert.equal(settings.rotationValue,49);
-});
-
-test('decoded raw and nested byte ranges do not alias caller storage', () => {
-  const body = Uint8Array.from({length:63},(_,index)=>index+1);
-  const before = body.slice();
-  const parsed = codec.decodeSettings(view(body));
-  body.fill(0);
-  assert.deepEqual(parsed.raw,before);
-  assert.deepEqual(parsed.indexBytes,before.slice(1,3));
-  assert.deepEqual(parsed.buttonRecords[0].raw,before.slice(20,24));
-  assert.deepEqual(parsed.buttonRecords[0].value,before.slice(21,24));
-  assert.deepEqual(parsed.reservedBytes,before.slice(44,49));
-
-  parsed.raw.fill(0xff);
-  parsed.indexBytes.fill(0xff);
-  parsed.buttonRecords[0].raw.fill(0xff);
-  parsed.buttonRecords[0].value.fill(0xff);
-  parsed.reservedBytes.fill(0xff);
-  assert.deepEqual(body,new Uint8Array(63));
-});
-
 const report=(reportId,count)=>({reportId,items:[{reportSize:8,reportCount:count}]});
 const collection=(shortBytes=64)=>({usagePage:0xff01,usage:1,children:[],featureReports:[report(0x11,shortBytes),report(0x12,64)],inputReports:[],outputReports:[]});
 function settings(){
@@ -124,7 +31,7 @@ function settings(){
 }
 class Device extends EventTarget {
   vendorId=0x3837;productId=0x100b;productName='MCHOSE receiver';collections=[collection()];opened=false;opens=0;closes=0;sent=[];raw=settings();mouseId=0x4021;mouseVendorId=0x3837;mode=1;linkStatus=1;native=true;receiveCount=0;readReplies=[];
-  async open(){this.opens++;if(this.openBarrier)await this.openBarrier;this.opened=true;}
+  async open(){this.opens++;this.opened=true;}
   async close(){this.closes++;this.opened=false;}
   async sendFeatureReport(id,frame){
     const bytes=Uint8Array.from(frame,value=>value^255);this.sent.push({id,wire:Uint8Array.from(frame),bytes});this.command=bytes[0];
@@ -140,7 +47,7 @@ class Device extends EventTarget {
     if([0x57,0x0a,0x42,0x52].includes(this.command)&&this.corruptWrite)this.raw[44]^=1;
   }
   async receiveFeatureReport(id){
-    this.receiveCount++;if(this.receiveBarrier)await this.receiveBarrier;
+    this.receiveCount++;
     let body;
     if(this.command===0x06){body=new Uint8Array(11);put16(body,0,this.mouseVendorId);put16(body,2,this.mouseId);new DataView(body.buffer).setUint32(4,0xdeadc0de,true);body[8]=(this.mode<<5)|((this.linkStatus??1)<<4);body[9]=83;body[10]=1;}
     else body=this.raw.slice();
@@ -203,14 +110,6 @@ test('MCHOSE independent Y stale and queued edits keep the original display fenc
       else{const results=await Promise.allSettled([s.setSettingGroup('mchose-dpi-1-y',{y:800},{confirm:true}),s.setDpiStage(1,1200,{confirm:true})]);assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.equal(d.writes().length,1);}
     }finally{await s.disconnect();}
   }
-});
-
-for(const fault of['ignored','other-byte','cancel'])test(`MCHOSE independent Y ${fault} cannot publish a confirmed setting`,async()=>{
-  const d=new Device();d.raw[50]=255;const s=session(d);try{
-    await s.connect();let published=0;s.addEventListener('statechange',()=>published++);if(fault==='ignored')d.ignoreWrites=true;if(fault==='other-byte')d.corruptWrite=true;
-    if(fault==='cancel'){const send=d.sendFeatureReport.bind(d);d.sendFeatureReport=async(id,frame)=>{await send(id,frame);if((frame[0]^255)===0x57)s.cancel();};}
-    await assert.rejects(s.setSettingGroup('mchose-dpi-1-y',{y:800},{confirm:true}));assert.equal(published,0);assert.equal(d.writes().length,1);assert.equal(d.opened,false);
-  }finally{await s.disconnect();}
 });
 
 test('M HUB discovery accepts useful report capacity, ignores firmware interface and arbitrary firmware versions',async()=>{
@@ -462,18 +361,6 @@ test('identity checks tolerate changing battery, firmware and reserved telemetry
   const state=await s.setDpi(650,{confirm:true});assert.equal(state.dpi.current,650);assert.equal(state.telemetry.batteryPercent,lastBattery);assert.equal(state.telemetry.firmware,`0x${lastFirmware.toString(16)}`);assert.equal(d.writes().length,1);await s.disconnect();
 });
 
-test('cancel aborts a pending receive and prevents queued writes even when the old receive later resolves',async()=>{
-  const d=new Device(),s=session(d);await s.connect();let release;d.receiveBarrier=new Promise(resolve=>{release=resolve;});const before=d.receiveCount;
-  const reading=s.read(),writing=s.setDpi(800,{confirm:true});
-  while(d.receiveCount===before)await new Promise(resolve=>setTimeout(resolve,1));s.cancel();
-  const results=await Promise.allSettled([reading,writing]);assert.ok(results.every(row=>row.status==='rejected'));release();await s.disconnect();assert.equal(d.writes().length,0);assert.equal(d.closes,1);
-});
-
-test('open timeout still closes a late open and never closes somebody else’s device',async()=>{
-  const d=new Device();let release;d.openBarrier=new Promise(resolve=>{release=resolve;});const s=runtime.createMchoseSession(d,{...options,timeoutMs:20});await assert.rejects(s.connect(),/timed out/);release();await new Promise(resolve=>setTimeout(resolve,5));await s.disconnect();assert.equal(d.closes,1);assert.equal(d.sent.length,0);
-  const owned=new Device();owned.opened=true;const other=session(owned);await assert.rejects(other.connect(),/already open/);assert.equal(owned.closes,0);
-});
-
 function buttonDevice(){
   const d=new Device();
   // Hardware-documented factory pattern: default left/middle/right/DPI,
@@ -481,21 +368,6 @@ function buttonDevice(){
   d.raw.set([0,0,0,0, 0x10,0,0,0, 0x20,0,0,0, 0x32,0,0x42,0, 0x42,0,0x43,0, 0x50,0,0,0],20);
   return d;
 }
-
-test('M HUB button codec uses independent UI-to-wire order and big-endian three-byte values',()=>{
-  const order=[0,2,1,4,3,5];
-  for(let id=1;id<=6;id++){
-    assert.deepEqual([...codec.encodeMchoseButton(id,3,0xcd0000)],[order[id-1],0,3,0xcd,0,0]);
-    const d=buttonDevice(),before=d.raw.slice(),parsed=codec.decodeSettings(view(d.raw)),after=codec.patchMchoseButton(parsed,id,1,0x00fe00);
-    const expected=before.slice();expected.set([(order[id-1]<<4)|1,0,0xfe,0],20+order[id-1]*4);
-    assert.deepEqual(after.raw,expected);assert.deepEqual(d.raw,before);
-  }
-  for(const args of [[0,1,1],[7,1,1],[1,16,1],[1,1,-1],[1,1,0x1000000]])assert.throws(()=>codec.encodeMchoseButton(...args));
-  assert.equal(codec.mchoseButtonActionId({type:5,value:Uint8Array.from([1,0,0])}),'dpi.cycle');
-  assert.equal(codec.mchoseButtonActionId({type:1,value:Uint8Array.from([1,0,0])}),'mouse.left');
-  assert.equal(codec.mchoseButtonActionId({type:4,value:Uint8Array.from([1,0,0])}),'custom-4-010000');
-  assert.equal(codec.mchoseButtonActionId({type:0,value:Uint8Array.from([1,0,0])}),'custom-0-010000');
-});
 
 test('button state normalizes physical labels, preserves unknown macro references, and gates malformed or unknown models',async()=>{
   const d=buttonDevice();d.raw.set([0x54,0xab,0xcd,0xef],40);

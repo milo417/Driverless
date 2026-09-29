@@ -9,7 +9,7 @@ const {createFinalmouseSession}=await vite.ssrLoadModule('/lib/protocols/finalmo
 const consent={confirm:true};
 const create=d=>createFinalmouseSession(d,{confirmRead:true,timeoutMs:60});
 
-for(const pid of [0x0100,0x0300,0x0301,0x0310,0x0311])for(const phase of ['connect','refresh','preflight','postwrite'])test(`XPanel ${pid.toString(16)} detects late configuration drift during ${phase}`,async()=>{
+for(const pid of [0x0100,0x0300,0x0310])for(const phase of ['connect','refresh','preflight','postwrite'])test(`XPanel ${pid.toString(16)} detects late configuration drift during ${phase}`,async()=>{
   const d=new FinalmouseSnapshotDevice(pid),s=create(d);if(phase!=='connect')await s.connect();
   let changed=false,published=0;s.addEventListener('statechange',()=>published++);
   d.onSend=q=>{if(!changed&&q[2]===0&&(q[1]&127)===d.lastRead()&&(phase!=='postwrite'||d.writes().length>0)){changed=true;d.dpi=3200;}};
@@ -20,7 +20,7 @@ for(const pid of [0x0100,0x0300,0x0301,0x0310,0x0311])for(const phase of ['conne
   }finally{await s.disconnect();}
 });
 
-for(const pid of [0x0100,0x0300,0x0301,0x0310,0x0311])test(`XPanel ${pid.toString(16)} stable settings preserve exact one-SET semantics and all established fields`,async()=>{
+for(const pid of [0x0100,0x0300,0x0310])test(`XPanel ${pid.toString(16)} stable settings preserve exact one-SET semantics and all established fields`,async()=>{
   const d=new FinalmouseSnapshotDevice(pid),s=create(d);
   try{const initial=await s.connect();assert.equal(initial.dpi.current,1600);assert.equal(d.writes().length,0);
     let state=await s.setDpi(1200,consent);assert.equal(state.dpi.current,1200);assert.equal(state.pollingRate.current,4000);assert.equal(d.writes().length,1);

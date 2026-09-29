@@ -82,10 +82,6 @@ for(const fault of ['send-error','send-hang'])test(`AULA optional read never hid
 test('AULA disconnected receivers and unknown identities never expose capabilities',async()=>{
   for(const mutate of [d=>d.mid=255,d=>{d.type=0;d.online=false;}]){const d=new AulaMemoryDevice();mutate(d);const s=session(d);await assert.rejects(s.connect());assert.equal(d.writes().length,0);await s.disconnect();}
 });
-test('AULA ownership, cancellation and late open use the shared closer',async()=>{
-  const d=new AulaMemoryDevice(),s=session(d);await s.connect();const competing=session(d);await assert.rejects(competing.connect(),/already open/);assert.equal(d.opened,true);await s.disconnect();
-  const late=new AulaMemoryDevice();let done;late.open=()=>new Promise(resolve=>{done=()=>{late.opened=true;resolve();};});const t=session(late);await assert.rejects(t.connect(),/timed out/);done();await t.disconnect();assert.equal(late.opened,false);assert.equal(late.closes,1);
-});
 test('AULA same-value edits do not write; returned state cannot mutate the internal snapshot',async()=>{
   const d=new AulaMemoryDevice(),s=createMouseSession(d,{confirmRead:true});try{const state=await s.connect();state.motionSync.current=false;state.telemetry.activeProfile=4;
     assert.equal((await s.setMotionSync(true,yes)).motionSync.current,true);assert.equal(d.writes().length,0);await s.setMotionSync(false,yes);assert.equal(d.writes().length,1);

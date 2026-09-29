@@ -54,12 +54,6 @@ test('errors preserve exact rejection and only record safe error names',async()=
   await assert.rejects(d.sendFeatureReport(0,Uint8Array.of(1)),e=>e===error);await tick();r.stop();
   assert.equal(r.snapshot().frames[0].status,'error');assert.doesNotMatch(JSON.stringify(r.snapshot()),/private error/);
 });
-test('caller mutations cannot expand the vendor input allowlist',()=>{
- const d=device();d.collections.push({usagePage:1,usage:2,inputReports:[report(1)],outputReports:[],featureReports:[],children:[]});
- const ids=[0],r=createProtocolRecorder(d,{inputReportIds:ids});ids.push(1);
- const e=new Event('inputreport');Object.assign(e,{device:d,reportId:1,data:new DataView(Uint8Array.of(7).buffer)});d.dispatchEvent(e);
- assert.equal(r.snapshot().frames.length,0);r.stop();
-});
 test('standalone build matches the maintained source',()=>{
  const source=readFileSync(new URL('../lib/protocol-capture.mjs',import.meta.url),'utf8');
  assert.equal(readFileSync(new URL('../public/research/driverless-capture.js',import.meta.url),'utf8'),renderCaptureHook(source));

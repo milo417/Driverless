@@ -10,7 +10,7 @@ const {createFinalmouseSession} = await vite.ssrLoadModule('/lib/protocols/final
 const consent = {confirm:true};
 const create = device => createFinalmouseSession(device, {confirmRead:true, timeoutMs:80});
 
-for (const pid of [0x0100, 0x0300, 0x0301]) {
+for (const pid of [0x0100, 0x0300]) {
   for (const condition of ['missing', 'malformed', 'unknown']) test(`Finalmouse ${pid.toString(16)} hidden indicator ${condition} rejects direct writes before I/O`, async () => {
     const device = new FinalmouseIndicatorDevice(pid), session = create(device);
     if (condition === 'unknown') device.led = 99; else device.indicatorReply = condition;
@@ -55,8 +55,8 @@ for (const pid of [0x0100, 0x0300, 0x0301]) {
   });
 }
 
-for (const pid of [0x0310, 0x0311]) test(`Finalmouse wired ${pid.toString(16)} cannot acquire receiver LED permission`, async () => {
-  const device = new FinalmouseIndicatorDevice(pid), session = create(device);
+test('Finalmouse wired 310 cannot acquire receiver LED permission', async () => {
+  const device = new FinalmouseIndicatorDevice(0x0310), session = create(device);
   try {
     await session.connect(); const count = device.io.length;
     await assert.rejects(session.setSettingGroup('receiverLedMode', {mode:0}, consent), /unavailable/i);

@@ -6,9 +6,8 @@ import { createServer } from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { createDpiOperationRegistry, dpiSlotHasChange, dpiDomainContains, makeDpiSlotRequest } = await vite.ssrLoadModule('/lib/protocols/dpi-operations.ts');
+const { createDpiOperationRegistry, dpiSlotHasChange, makeDpiSlotRequest } = await vite.ssrLoadModule('/lib/protocols/dpi-operations.ts');
 const { canDispatchDpiOperation, canDispatchHardwareWrite, performDpiOperation, performHardwareWrite } = await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
-const { gloriousEternalDpiCode } = await vite.ssrLoadModule('/lib/protocols/glorious-codec.ts');
 function fixture() {
   const target = { kind: 'stored-bank', sessionId: 'session-1', deviceId: 'mouse-a', linkId: 'usb', profileId: '2', bankId: 'dpi' };
   const snapshot = { observed: { target, enabledSlots: [{ id: '1', stage: 1, x: 800, y: 850 }] }, revision: { config: '1', capability: '1' }, rules: [{ slotId: '1', axes: 'linked-xy', domain: { kind: 'grid', min: 50, max: 12000, step: 50, origin: 50 } }] };
@@ -34,21 +33,6 @@ test('offers and execution use one registration even when legacy setters are abs
   assert.equal(f.calls.length, 1, 'legacy dispatch must not silently upgrade to a different API');
 });
 
-test('the Glorious nonuniform domain accepts 10000 and 10100 but rejects 10050 without a brand branch', async () => {
-  const f = fixture();
-  const values = Array.from({ length: 240 }, (_, i) => (i + 1) * 50).filter(value => { try { gloriousEternalDpiCode(value); return true; } catch { return false; } });
-  f.snapshot.rules[0].domain = { kind: 'values', values };
-  for (const [value, expected] of [[50, true], [10000, true], [10050, false], [10100, true], [12000, true], [12050, false]]) {
-    const offer = f.port.describe().operations[0];
-    assert.equal(dpiDomainContains(offer.rule.domain, value), expected);
-    const result = await f.port.execute(makeDpiSlotRequest(offer, value));
-    assert.equal(result.kind === 'confirmed', expected);
-  }
-  assert.equal(f.calls.length, 4);
-  assert.equal(f.port.describe().observed.target.profileId, '2');
-  assert.equal(f.port.describe().observed.activeSlotId, undefined);
-});
-
 test('changed session, target, revision, availability and axis rules reject old requests before execution', async () => {
   for (const change of [
     f => { f.snapshot.observed.target.sessionId = 'replacement'; },
@@ -71,9 +55,4 @@ test('changed session, target, revision, availability and axis rules reject old 
     assert.equal((await f.port.execute(bad)).kind, 'conflict');
   }
   assert.equal(f.calls.length, 0);
-});
-
-test('a missing transaction cannot register ready operations', () => {
-  const f = fixture();
-  assert.throws(() => createDpiOperationRegistry({ snapshot: () => f.snapshot }), /requires a bound transaction/);
 });

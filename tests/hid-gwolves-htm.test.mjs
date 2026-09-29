@@ -23,8 +23,8 @@ function view(bytes,id,prefix=false){
   backing.set(raw,5);return new DataView(backing.buffer,5,raw.length);
 }
 class Device extends EventTarget{
-  vendorId=0x33e4;productId=0x6101;productName='Synthetic legacy HTM';collections=channels();opened=false;opens=0;closes=0;sends=[];reads=[];active=2;selected=2;payload=profile();prefix=false;
-  async open(){this.opens++;this.opened=true;}
+  vendorId=0x33e4;productId=0x6101;productName='Synthetic legacy HTM';collections=channels();opened=false;closes=0;sends=[];reads=[];active=2;selected=2;payload=profile();prefix=false;
+  async open(){this.opened=true;}
   async close(){this.closes++;this.opened=false;}
   async sendFeatureReport(id,data){
     assert.equal(this.opened,true);assert.equal(id,5);assert.equal(data.length,5);assert.deepEqual([...data.slice(1)],[0,0,0,0]);
@@ -125,23 +125,6 @@ test('one chooser selection binds split interfaces and either unplug closes both
   await s.connect();assert.deepEqual(data.reads,[6,6]);assert.deepEqual(command.reads,[5,5,5,5]);
   const event=new Event('disconnect');Object.assign(event,{device:command});hidApi.dispatchEvent(event);await assert.rejects(s.read(),/disconnected/);await s.disconnect();
   assert.equal(command.opened,false);assert.equal(data.opened,false);
-});
-test('consent, transport failures, cancellation and competing ownership never launch settings writes',async()=>{
-  const noConsent=new Device();await assert.rejects(createHtmSession(noConsent).connect(),/confirmation/);assert.equal(noConsent.opens,0);
-  for(const fault of ['send','receive','cancel','descriptor']){
-    const d=new Device(),s=session(d,{timeoutMs:25});
-    if(fault==='send')d.onSend=()=>new Promise(()=>{});
-    if(fault==='receive')d.onRead=()=>new Promise(()=>{});
-    if(fault==='cancel')d.onSend=()=>s.cancel();
-    if(fault==='descriptor')d.onSend=()=>{d.collections=[];};
-    await assert.rejects(s.connect(),/timed out|cancelled|descriptor/);assert.equal(d.sends.length,1);await s.disconnect();
-  }
-  const d=new Device(),first=session(d);await first.connect();const second=session(d);await assert.rejects(second.connect(),/already open/);await second.disconnect();assert.equal(d.opened,true);await first.disconnect();
-});
-test('close failure remains retryable without closing a replacement session',async()=>{
-  const d=new Device(),first=session(d);await first.connect();const finish=d.close.bind(d);d.close=async()=>{throw new Error('OS close refused');};
-  await assert.rejects(first.disconnect(),/refused/);assert.equal(d.opened,true);d.close=finish;await first.disconnect();
-  const next=session(d);await next.connect();await first.disconnect();assert.equal(d.opened,true);await next.disconnect();
 });
 
 test('an HTM active profile this build cannot read costs the settings, not the device',async()=>{

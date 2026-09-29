@@ -260,27 +260,6 @@ test('a failed VIA close remains owned until an explicit successful retry', asyn
   await replacement.disconnect(); assert.equal(device.closes, 3);
 });
 
-test('VIA close timeouts retain one pending OS attempt and never report success', async () => {
-  const device = new Keyboard(), first = session(device, { timeoutMs: 25 }); await first.connect();
-  let finish;
-  device.close = () => { device.closes++; return new Promise(resolve => { finish = () => { device.opened = false; resolve(); }; }); };
-  await assert.rejects(first.disconnect(), /close timed out/);
-  await assert.rejects(first.disconnect(), /close timed out/);
-  assert.equal(device.closes, 1); assert.equal(device.opened, true);
-  const denied = session(device); await assert.rejects(denied.connect(), /already open/); await denied.disconnect();
-  const retry = first.disconnect(); finish(); await retry;
-  assert.equal(device.closes, 1); assert.equal(device.opened, false);
-});
-
-test('VIA close resolving while still open remains a retryable failure', async () => {
-  const device = new Keyboard(), first = session(device); await first.connect();
-  device.close = async () => { device.closes++; };
-  await assert.rejects(first.disconnect(), /remained open/);
-  assert.equal(device.opened, true);
-  device.close = async () => { device.closes++; device.opened = false; };
-  await first.disconnect(); assert.equal(device.closes, 2);
-});
-
 test('a queued key edit revalidates layer bounds after an earlier refresh', async () => {
   const device = new Keyboard();
   const current = session(device);

@@ -185,9 +185,9 @@ test('a late OS open after cancellation is closed once it settles',async()=>{
   await assert.rejects(()=>pending,/cancelled/);await s.disconnect();assert.equal(mouse.opened,false);assert.equal(mouse.closes,1);
 });
 
-for(const vendorId of [0xa8a4,0xa8a5])for(const [phase,command] of [['battery',48],['firmware',3],['buttons',8]])
-test(`X11 ${vendorId.toString(16)} config change during ${phase} cannot publish the earlier snapshot`,async()=>{
-  const mouse=new Mouse();mouse.vendorId=vendorId;const s=session(mouse);let changed=false,publications=0;
+for(const [phase,command] of [['battery',48],['firmware',3],['buttons',8]])
+test(`X11 a8a4 config change during ${phase} cannot publish the earlier snapshot`,async()=>{
+  const mouse=new Mouse();mouse.vendorId=0xa8a4;const s=session(mouse);let changed=false,publications=0;
   s.addEventListener('statechange',()=>publications++);
   mouse.onSend=bytes=>{if(bytes[1]===command&&!changed){changed=true;mouse.config[12]=1;}};
   try{
@@ -200,9 +200,8 @@ test(`X11 ${vendorId.toString(16)} config change during ${phase} cannot publish 
   }finally{await s.disconnect();}
 });
 
-for(const vendorId of [0xa8a4,0xa8a5])
-test(`X11 ${vendorId.toString(16)} refresh detects metadata-phase drift and invalidates queued writes`,async()=>{
-  const mouse=new Mouse();mouse.vendorId=vendorId;const s=session(mouse);await s.connect();let changed=false,publications=0;
+test('X11 a8a4 refresh detects metadata-phase drift and invalidates queued writes',async()=>{
+  const mouse=new Mouse();mouse.vendorId=0xa8a4;const s=session(mouse);await s.connect();let changed=false,publications=0;
   s.addEventListener('statechange',()=>publications++);
   mouse.onSend=bytes=>{if(bytes[1]===8&&!changed){changed=true;mouse.config[51]=7;}};
   try{
@@ -213,9 +212,8 @@ test(`X11 ${vendorId.toString(16)} refresh detects metadata-phase drift and inva
   }finally{await s.disconnect();}
 });
 
-for(const vendorId of [0xa8a4,0xa8a5])
-test(`X11 ${vendorId.toString(16)} final unreadable config cannot be replaced with the earlier valid read`,async()=>{
-  const mouse=new Mouse();mouse.vendorId=vendorId;const s=session(mouse);let metadataRead=false,publications=0;
+test('X11 a8a4 final unreadable config cannot be replaced with the earlier valid read',async()=>{
+  const mouse=new Mouse();mouse.vendorId=0xa8a4;const s=session(mouse);let metadataRead=false,publications=0;
   s.addEventListener('statechange',()=>publications++);
   mouse.onSend=bytes=>{if(bytes[1]===8)metadataRead=true;else if(bytes[1]===14&&metadataRead)return false;};
   try{

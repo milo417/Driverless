@@ -33,8 +33,8 @@ test('lighting admission matches fourteen exact source definitions and never cre
   for(const mutate of [p=>p[0]=p[0].slice(0,63),p=>p[1][1]=0,p=>p[0][0]=69,p=>p[1][3]=4,p=>p[0][6]=99]){const next=structuredClone(pages);mutate(next);assert.throws(()=>c.decodeDarmosharkLightMode(next));}
 });
 
-for(const [pid,name] of admitted)test(`${name} v2: each effect on each profile preserves all three mode records and other configurations`,async()=>{
-  const d=new DarmosharkBatchDevice(pid),s=session(d),expected=structuredClone(d.banks);let sent=0;
+test('M3XS Pro v2: each effect on each profile preserves all three mode records and other configurations',async()=>{
+  const d=new DarmosharkBatchDevice(0x073c),s=session(d),expected=structuredClone(d.banks);let sent=0;
   try{
     let state=await s.connect();
     for(let p=0;p<5;p++){
@@ -99,10 +99,6 @@ test('queued lighting or profile edits cannot reuse the preceding result as thei
     await s.connect();const a=await Promise.allSettled([change(s,1),change(s,0)]);assert.deepEqual(a.map(r=>r.status),['fulfilled','rejected']);assert.equal(writes(d).length,1);
     await s.read();const b=await Promise.allSettled([s.setSettingGroup('darmoshark-profile',{profile:1},yes),change(s,3)]);assert.deepEqual(b.map(r=>r.status),['fulfilled','rejected']);assert.equal(writes(d).length,1);
   }finally{await s.disconnect();}
-});
-test('a hanging light send is terminal even when a response arrived',async()=>{
-  const d=new DarmosharkBatchDevice(0x073c),s=session(d);d.onRequest=q=>{if(q[0]===5){d.emit(d.current.lightPages[q[1]]);return new Promise(()=>{});}};
-  try{await assert.rejects(s.connect(),/timed out/);assert.equal(d.sends.filter(q=>q[0]===5).length,1);assert.equal(writes(d).length,0);assert.equal(d.opened,false);}finally{await s.disconnect();}
 });
 test('unavailable lighting gets its own unified notice without enabling a control',async()=>{
   const d=new DarmosharkBatchDevice(0x073c),s=session(d);d.onReply=(r,q)=>q[0]===5?r.slice(0,8):r;

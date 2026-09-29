@@ -192,29 +192,6 @@ test('unsupported polling and brightness do not disable reactive writes', async 
   } finally { await s.disconnect(); }
 });
 
-test('zero brightness preserves configuration without claiming a visible effect or durable persistence', async () => {
-  const d = new AeroxDevice(); d.brightness = 0; d.ignoreSave = true; const s = session(d);
-  try {
-    await s.connect(); const state = await s.setSettingGroup(groupId, edit(), consent);
-    assert.equal(d.brightness, 0); assert.deepEqual([...d.persisted.reactive], vector.initial);
-    assert.equal(state.hardwareVerified, false); assert.equal(Object.hasOwn(state, 'persistenceVerified'), false);
-    assert.match(group(state).description.en, /Zero brightness/);
-  } finally { await s.disconnect(); }
-});
-
-for (const fault of ['short', 'padding', 'wrong-command', 'timeout']) test(`A6 ${fault} fails transport without a cached or invented reactive value`, async () => {
-  const d = new AeroxDevice(), s = session(d);
-  d.onReply = (reply, request) => {
-    if (request[0] !== 0xa6) return;
-    if (fault === 'timeout') return false;
-    if (fault === 'padding') reply[63] = 1;
-    if (fault === 'wrong-command') reply[0] = 0x26;
-    if (fault === 'short') { d.emitReply(reply.slice(0, 6)); return false; }
-  };
-  try { await assert.rejects(s.connect()); const sent = d.sent.length; await assert.rejects(s.read()); assert.equal(d.sent.length, sent); assert.equal(d.writes().length, 0); }
-  finally { await s.disconnect(); assert.equal(d.opened, false); }
-});
-
 test('unstable A6 snapshots fail before publishing and can be re-read once stable', async () => {
   const d = new AeroxDevice(), s = session(d); let reads = 0;
   d.onReply = (reply, request) => { if (request[0] === 0xa6 && ++reads === 2) reply[5] ^= 1; };

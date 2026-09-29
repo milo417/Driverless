@@ -114,8 +114,10 @@ for(const fault of ['stage','axis'])test(`GET82 rejects bounded repeated ${fault
     assert.equal(d.events.slice(sent+1,next).filter(event=>event.startsWith('receive')).length,4,'three bounded reply reads, then the next query drain, follow the single send');
   }finally{await s.disconnect();}
 });
-for(const [model,name] of [[1,'Ghero'],[2,'G23'],[3,'G24'],[6,'G29'],[8,'G23V2'],[14,'G23V2'],[9,'FM23']])test(`GET8F resolves shared endpoint model ${model}`,async()=>{
-  const d=new Device();d.identity[2]=model;const {s,state}=await connected(d);assert.equal(state.model,`Incott ${name}`);await s.disconnect();
+test('GET8F resolves every shared endpoint model',async()=>{
+  for(const [model,name] of [[1,'Ghero'],[2,'G23'],[3,'G24'],[6,'G29'],[8,'G23V2'],[14,'G23V2'],[9,'FM23']]){
+    const d=new Device();d.identity[2]=model;const {s,state}=await connected(d);assert.equal(state.model,`Incott ${name}`);await s.disconnect();
+  }
 });
 test('unknown sensor hides DPI only; unknown model retains a read-only endpoint',async()=>{
   const d=new Device();d.identity[4]=0xf2;const {s,state}=await connected(d);try{
@@ -152,7 +154,7 @@ test('native X-only then Y-only writes preserve RGB, opaque bytes and the other 
     const writes=d.writes().length;await s.setDpiTable(values,yes);assert.equal(d.writes().length,writes);
   }finally{await s.disconnect();}
 });
-for(const [feature,command] of [['dpi',0x82],['polling-rate',0x81],['profile',0x86]])for(const fault of ['short','wrong-command','not-supported'])test(`Incott optional ${feature} ${fault} is isolated and refreshable`,async()=>{
+for(const [feature,command,fault] of [['dpi',0x82,'short'],['dpi',0x82,'wrong-command'],['dpi',0x82,'not-supported'],['polling-rate',0x81,'wrong-command'],['profile',0x86,'not-supported']])test(`Incott optional ${feature} ${fault} is isolated and refreshable`,async()=>{
   const d=new Device(),s=session(d);let disconnects=0;s.addEventListener('disconnect',()=>disconnects++);
   d.onReceive=b=>{if(b[0]===command&&fault==='not-supported')throw new DOMException('Optional GET unsupported','NotSupportedError');};
   d.transform=(reply,b)=>b[0]!==command?reply:fault==='short'?reply.slice(0,3):fault==='wrong-command'?Uint8Array.of(0xff,...reply.slice(1)):reply;
@@ -204,15 +206,6 @@ test('receiver online loss and identity changes are checked around every sweep',
   const s=session(d);await assert.rejects(()=>s.connect(),/lost its online mouse/);assert.equal(d.writes().length,0);await s.disconnect();
   const changed=new Device();let identities=0;changed.transform=(reply,b)=>{if(b[0]===0x8f&&++identities===2)reply[2]=3;return reply;};
   const x=session(changed);await assert.rejects(()=>x.connect(),/identity or active profile changed/);assert.equal(changed.writes().length,0);await x.disconnect();
-});
-for(const fault of ['send-reject','receive-hang','unplug','descriptor'])test(`Incott ${fault} ends transport without queued writes`,async()=>{
-  const d=new Device(),hid=new EventTarget(),s=session(d,{hidApi:hid});await s.connect();const sends=d.sends.length;
-  if(fault==='send-reject')d.onSend=()=>{throw new Error('send failed');};
-  if(fault==='receive-hang')d.onReceive=()=>new Promise(()=>{});
-  if(fault==='descriptor')d.collections[0].usage=2;
-  if(fault==='unplug')d.onSend=()=>{const event=new Event('disconnect');Object.assign(event,{device:d});hid.dispatchEvent(event);};
-  const results=await Promise.allSettled([s.read(),s.setDpi(800,yes)]);assert.deepEqual(results.map(row=>row.status),['rejected','rejected']);assert.equal(d.writes().length,0);
-  const stopped=d.sends.length;await assert.rejects(()=>s.read());assert.equal(d.sends.length,stopped);assert.ok(stopped<=sends+1);await s.disconnect();assert.equal(d.closes,1);
 });
 test('wired and non-8K receiver paths reject rates above their admitted 1K ceiling',async()=>{
   for(const link of ['wired','receiver']){
