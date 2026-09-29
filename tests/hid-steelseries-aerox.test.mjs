@@ -87,9 +87,12 @@ test('Aerox discovery rejects bootloader, adjacent identity, sync, report and Ri
   assert.equal(matchSteelSeriesAdapter(d), null);
   for (const pid of [0x1824, 0x1837, 0x1838]) { d.productId = pid; assert.equal(matchSteelSeriesAerox3Adapter(d), null); }
   d.productId = 0x1836;
-  for (const mutate of [c => c.usagePage = 0xff00, c => c.children.push(aeroxChannel()), c => c.inputReports[0].items[0].reportCount = 32, c => c.outputReports[0].reportId = 1, c => c.featureReports[0].items[0].reportCount = 513]) {
+  for (const mutate of [c => c.usagePage = 0xff00, c => c.usage = 2, c => c.children.push(aeroxChannel()), c => c.inputReports[0].items[0].reportCount = 32, c => c.outputReports[0].reportId = 1, c => c.featureReports[0].items[0].reportCount = 513,
+    c => c.inputReports[0].items = [null], c => c.inputReports[0].items = { length: 1, 0: { reportSize: 8, reportCount: 64 } }, c => c.inputReports = [null]]) {
     d.collections = [aeroxChannel()]; mutate(d.collections[0]); assert.equal(matchSteelSeriesAerox3Adapter(d), null);
   }
+  d.collections = [aeroxChannel(), aeroxChannel()]; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
+  d.collections = [aeroxChannel()]; d.vendorId = 0x1039; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
 });
 
 test('Aerox read consent fails before opening or sending', async () => {
