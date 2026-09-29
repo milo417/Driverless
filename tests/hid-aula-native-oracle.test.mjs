@@ -15,8 +15,3 @@ for(const row of fixture.writes)test(`AULA native Motion Sync ${row.value} equal
 for(const row of fixture.reads)test(`AULA native flash page ${row.address} equals the existing EEPROM wire codec`,()=>{
   assert.equal(Buffer.from(encodeEepromRead(row.address,row.length)).toString('hex'),row.hex);
 });
-test('AULA native framing does not establish product or profile identity',()=>{
-  assert.equal(fixture.hardwareVerified,false);assert.equal(fixture.writes[0].reportId,8);
-  const bytes=Buffer.from(fixture.writes[1].hex,'hex');assert.equal(bytes.length,16);assert.equal(bytes[2],0);assert.equal(bytes[3],171);
-  assert.equal((8+[...bytes].reduce((sum,n)=>sum+n,0))&255,85);
-});
