@@ -3,6 +3,7 @@ import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {readFile} from 'node:fs/promises';
 import { createServer } from 'vite';
+import { fastPause } from './helpers/vendor-waits.mjs';
 
 const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true,hmr:false,ws:false}});
 after(() => vite.close());
@@ -91,7 +92,10 @@ class RecordedKoone extends Receiver {
     return new DataView(Uint8Array.from(response).buffer);
   }
 }
-const sessionFor = (device, options = {}) => createCompxSession(device, {confirmRead:true, timeoutMs:80, ...options});
+// compx-session.ts waits 15 to 200 ms after every command and pending poll,
+// about 12 minutes over this file. These sessions wait 0 ms instead; the
+// settle delay test at the end checks the production values.
+const sessionFor = (device, options = {}) => fastPause(createCompxSession(device, {confirmRead:true, timeoutMs:80, ...options}));
 
 test('read request facts encode report payload without a report ID or settings write', () => {
   const q = codec.encodeCompxRead({target:2, operation:'dpi-stages', profile:1});
@@ -996,4 +1000,28 @@ test('compx tolerant readers degrade only the sub-conditions the audit cleared',
   for (const bad of [[0, 101], [2, 50]]) assert.throws(() => codec.decodeCompxBattery(Uint8Array.from(bad)));
   assert.throws(() => codec.decodeCompxProfile(Uint8Array.from([0])));
   assert.throws(() => codec.decodeCompxDpiStages(Uint8Array.from([1, 2, 0, 0, 0, 0, ...stage(800)]), 1));
+});
+
+test('CompX settle delays keep the LAMZU and WLMOUSE app values', async () => {
+  // [app, after the firmware GET, after the DPI color GET, every other command and poll]
+  for (const [app, firmware, colors, common] of [['LAMZU', 100, 30, 15], ['WLMOUSE', 200, 100, 30]]) {
+    const d = new ConfigDevice(); if (app === 'WLMOUSE') {d.vendorId = 0x36a7; d.productId = 0xa883;}
+    let pending = 1; d.onRead = q => q[4] === 1 && q[5] === 128 && pending-- > 0 ? makeFrame(q, [], 0xa0) : d.response(q);
+    const waits = [], s = fastPause(createCompxSession(d, {confirmRead:true, timeoutMs:80}), ms => { const q = d.sends.at(-1); waits.push([`${q[4]}:${q[5]}`, ms]); });
+    try { await s.connect(); await s.setDpi(1600, {confirm:true}); } finally { await s.disconnect(); }
+    const waitsAfter = key => waits.filter(([k]) => k === key).map(([, ms]) => ms);
+    assert.deepEqual([...new Set(waitsAfter('0:129'))], [firmware], app);
+    assert.deepEqual([...new Set(waitsAfter('0:131'))], [100], `${app} battery`);
+    assert.deepEqual([...new Set(waitsAfter('2:129'))], [colors], app);
+    // The DPI table waits 100 ms after its GET, then the common wait once it is ready.
+    const table = waitsAfter('1:129'); assert.ok(table.length >= 4); assert.deepEqual(table, table.map((_, i) => i % 2 ? common : 100), app);
+    // A DPI SET waits the common time after sending and again after its ready ACK.
+    assert.deepEqual(waitsAfter('1:1'), [common, common], app);
+    // Classic macro storage reads wait 30 ms in both apps.
+    assert.deepEqual([...new Set(waitsAfter('4:129'))], [30], app);
+    // The one pending polling-rate reply cost one more common wait before the poll.
+    assert.equal(waitsAfter('1:128').length, d.sends.filter(q => q[4] === 1 && q[5] === 128).length + 1, app);
+    const rest = waits.filter(([k]) => !['0:129', '0:131', '2:129', '1:129', '1:1', '4:129'].includes(k));
+    assert.ok(rest.length >= 50); assert.deepEqual([...new Set(rest.map(([, ms]) => ms))], [common], app);
+  }
 });

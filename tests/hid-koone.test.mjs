@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
+import {fastPause} from './helpers/vendor-waits.mjs';
 
 const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
 after(() => vite.close());
@@ -103,7 +104,10 @@ class Receiver extends EventTarget {
     return new DataView(Uint8Array.from(reply).buffer);
   }
 }
-const create = (d,opts={}) => createKooneSession(d,{confirmRead:true,...opts});
+// koone-session.ts waits 20 to 100 ms after every command and pending poll,
+// about 12 minutes over this file. These sessions wait 0 ms instead; the
+// settle delay test at the end checks the production values.
+const create = (d,opts={}) => fastPause(createKooneSession(d,{confirmRead:true,...opts}));
 
 test('receiver and wired modes have distinct routes; unrelated interfaces stay outside',()=>{
   const d=new Receiver();assert.equal(registry.matchRuntimeAdapter(d).adapterId,'koone-receiver-config');
@@ -158,7 +162,7 @@ test('FIX-06 sensor 1 retains existing high DPI as read-only telemetry',async()=
 
 test('wired profile 1 replays captured target-2 reads and enables only the verified variant',async()=>{
   const d=new Receiver();d.productId=0x006a;d.data=structuredClone(wiredCapture.baseline);
-  const s=registry.createMouseSession(d,{confirmRead:true});
+  const s=fastPause(registry.createMouseSession(d,{confirmRead:true}));
   d.receiveFeatureReport=async id=>{
     assert.equal(id,0);
     const sent=d.sends.at(-1),record=[...wiredCapture.frames,...performanceCapture.frames.filter(f=>['debounce-ms','lift-off-distance'].includes(f.label)),...extendedReadCapture.frames,...buttonCapture.frames].find(f=>f.request.every((byte,index)=>byte===sent[index]));
@@ -1302,4 +1306,21 @@ test('write progress follows KO-ONE preflight, SET acknowledgement and full read
     assert.equal(phases.includes('ready'),false);
     await s.disconnect();
   }
+});
+
+test('KO-ONE settle delays keep the vendor app values',async()=>{
+  const d=macroReceiver();let pending=1;d.alterReply=(reply,q)=>{if(q[4]===1&&q[5]===128&&pending-->0)reply[0]=0xa0;return reply;};
+  const waits=[],s=fastPause(createKooneSession(d,{confirmRead:true}),ms=>{const q=d.sends.at(-1);waits.push([`${q[4]}:${q[5]}`,ms]);});
+  try{await s.connect();await s.setDpi(1700,{confirm:true});}finally{await s.disconnect();}
+  const waitsAfter=key=>waits.filter(([k])=>k===key).map(([,ms])=>ms);
+  // 100 ms after the firmware, battery and DPI color GETs, and after every SET.
+  for(const key of ['0:129','0:131','2:129','1:1'])assert.deepEqual([...new Set(waitsAfter(key))],[100],key);
+  // The DPI table waits 100 ms after its GET, then 20 ms once it is ready.
+  const table=waitsAfter('1:129');assert.ok(table.length>=4);assert.deepEqual(table,table.map((_,i)=>i%2?20:100));
+  // Macro storage waits 50 ms after a size GET and 30 ms after a content GET.
+  assert.deepEqual([...new Set(waitsAfter('4:129'))],[50]);assert.deepEqual([...new Set(waitsAfter('4:131'))],[30]);
+  // The one pending polling-rate reply cost one more 20 ms wait before the poll.
+  assert.equal(waitsAfter('1:128').length,d.sends.filter(q=>q[4]===1&&q[5]===128).length+1);
+  const rest=waits.filter(([k])=>!['0:129','0:131','2:129','1:1','1:129','4:129','4:131'].includes(k));
+  assert.ok(rest.length>=50);assert.deepEqual([...new Set(rest.map(([,ms])=>ms))],[20]);
 });
