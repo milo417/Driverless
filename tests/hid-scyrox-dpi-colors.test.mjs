@@ -62,4 +62,3 @@ test('Scyrox color payload validation and fixed-profile operation remain exact',
     const next = await session.setSettingGroup('dpiColor:1', {r: 0, g: 255, b: 255}, consent); assert.equal(next.settingsTarget, state.settingsTarget); assert.equal(device.writes().length, 1);
   } finally {await session.disconnect();}
 });
-
