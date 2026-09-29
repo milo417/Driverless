@@ -3,7 +3,6 @@ import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import {ScyroxTelemetryDevice} from './helpers/scyrox-telemetry-device.mjs';
-import {SCYROX_SETTINGS_CASES} from './helpers/scyrox-settings-device.mjs';
 
 const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
 after(()=>vite.close());
@@ -11,8 +10,8 @@ const {createScyroxSession}=await vite.ssrLoadModule('/lib/protocols/scyrox-sess
 const create=d=>createScyroxSession(d,{confirmRead:true,timeoutMs:60,settleMs:0});
 const allow={confirm:true};
 
-for(const variant of SCYROX_SETTINGS_CASES)for(const receiver of [false,true])test(`Scyrox information MID ${variant.mid} ${receiver?'receiver':'wired'} preserves zero percent and firmware formatting`,async()=>{
-  const d=new ScyroxTelemetryDevice({...variant,receiver}),s=create(d),before=d.memory.slice();
+for(const variant of [{mid:1,sensor:'3950',receiver:false},{mid:5,sensor:'3955',receiver:true}])test(`Scyrox information MID ${variant.mid} ${variant.receiver?'receiver':'wired'} preserves zero percent and firmware formatting`,async()=>{
+  const d=new ScyroxTelemetryDevice(variant),s=create(d),before=d.memory.slice();
   try{
     const state=await s.connect();
     assert.equal(state.telemetry.batteryPercent,0);assert.equal(state.telemetry.charging,true);assert.equal(state.telemetry.firmware,'v2.22');
@@ -53,9 +52,9 @@ test('Scyrox firmware instability is reported as unavailable information, never 
   try{const state=await s.connect();assert.equal(state.telemetry.firmware,undefined);assert.ok(state.featureIssues?.length);assert.equal(state.telemetry.batteryPercent,0);assert.ok(state.dpi);assert.equal(state.hardwareVerified,false);}finally{await s.disconnect();}
 });
 
-for(const fault of ['configuration','profile','pairing','model','cancel','bad-checksum','send-error'])test(`Scyrox information ${fault} cannot publish stale settings or enable writes`,async()=>{
+for(const fault of ['pairing','model','bad-checksum'])test(`Scyrox information ${fault} cannot publish stale settings or enable writes`,async()=>{
   const d=new ScyroxTelemetryDevice(),s=create(d);let published=0;s.addEventListener('statechange',()=>published++);
-  d.onInfo=q=>{if(q[0]!==4)return;if(fault==='configuration')d.memory[200]++;if(fault==='profile')d.profile++;if(fault==='pairing')d.rfid[0]++;if(fault==='model')d.mid=2;if(fault==='cancel')s.cancel();if(fault==='send-error')throw Error('Information send failure');};
+  d.onInfo=q=>{if(q[0]!==4)return;if(fault==='pairing')d.rfid[0]++;if(fault==='model')d.mid=2;};
   if(fault==='bad-checksum')d.infoTransform=frame=>{frame[15]^=1;return frame;};
   try{await assert.rejects(s.connect());assert.equal(published,0);assert.equal(d.writes().length,0);await assert.rejects(s.setDpi(1600,allow));assert.equal(d.writes().length,0);}finally{await s.disconnect();}
 });

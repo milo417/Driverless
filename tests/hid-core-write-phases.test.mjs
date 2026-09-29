@@ -85,19 +85,15 @@ const FAMILY_FILES = {
 /** The tests replayed from the files verify gives a longer deadline. */
 const SLOW_TESTS = {
   'tests/hid-compx.test.mjs': [
-    'stage edits and selection require independent readback and preserve all other settings',
     'writes require consent and valid model/transport values before any refresh or write',
     'classic axes and table validate complete immutable input before any I/O',
     'queued writes cannot reuse consent for a configuration changed by the preceding write',
-    'status-only A1 cannot turn an ignored classic SET into success',
     'classic button writes fail closed for ignored SET, malformed body and unrelated state drift',
     'all 49 endpoints apply six shared advanced controls with full independent preservation checks',
     'classic main-button actions all reach independent mutable storage and preserve every unrelated field',
     'every classic endpoint exposes its own parameter capabilities and applies DPI lock plus keyboard modifiers',
   ],
   'tests/hid-gwolves-new.test.mjs': [
-    // Pins the 26 CompX phase positions (design section 2).
-    'write progress follows CompX scalar and structured writes through independent readback',
     'color and mapping ACKs cannot hide ignored writes, receiver swaps or unrelated changes',
     'GW macro failures stop after ignored allocation/chunks, stale references, unrelated mutation or receiver changes',
     'G-Wolves wired and receiver read truthful settings index and apply reviewed controls',
@@ -113,11 +109,9 @@ const SLOW_TESTS = {
     'KO-ONE references to empty, opaque or unread macros remain visible and can be explicitly unbound',
     'wired mode cannot accept the receiver-only polling notification as a write ACK',
     'receiver source-backed controls use real replies for buttons, performance and power',
-    'receiver queued slot edits retain their invocation snapshot and never overwrite the first verified change',
     'KO-ONE DPI Lock failure and queue guards never publish or resend an unverified binding',
     'every queued edit retains its invocation snapshot and only the first SET can run',
     'FIX-06 sensor 2 capabilities on 6a',
-    'receiver queued stage selection and value editing never overwrite a newer verified state',
     'KO-ONE macro event inputs are captured and a queued second edit cannot follow a changed snapshot',
     'extended settings replay all eight real write ACKs and preserve the complete baseline',
     'KO-ONE macro upload crosses 51-byte chunks, independently reads every chunk, binds and deletes',

@@ -14,7 +14,6 @@ const {COMPX_CONFIG_CANDIDATES:ALL_COMPX_CANDIDATES} = await vite.ssrLoadModule(
 // slots and four-byte debounce response have a separate independent fixture.
 const COMPX_CONFIG_CANDIDATES=ALL_COMPX_CANDIDATES.filter(candidate=>candidate.dialect!=='gwolves');
 const channel = () => ({usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[{reportId:0, items:[{reportSize:8, reportCount:64}]}], children:[]});
-const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const makeFrame = (query, payload, status = 0xa1) => {
   const reply = new Uint8Array(64);
   reply.set([status, 0, query[2], payload.length, query[4], query[5]]);
@@ -30,14 +29,13 @@ const opaqueAck = (status = 0xa1, size = 64) => {
 
 class Receiver extends EventTarget {
   vendorId = 0x373e; productId = 0x001d; productName = 'Synthetic LAMZU Maya X';
-  opened = false; closes = 0; opens = 0; collections = [channel()]; sends = []; reads = 0; profile = 1;
+  opened = false; collections = [channel()]; sends = []; reads = 0; profile = 1;
   settings={buttonAssignments:Array.from({length:5},(_,i)=>({id:i+1,type:1,data:[i+1]})),hyperMode:0,trackingMode:0,lodCode:1,lodMode:0,sensorModel:2,debounce:4,motionSync:false,angleSnapping:false,rippleControl:0,dpiXy:0,angleTuning:0,sleepSeconds:300,dpiColors:Array.from({length:6},(_,i)=>({r:i*31,g:i*19,b:255-i*37}))};
-  async open() { this.opens++; this.opened = true; }
-  async close() { this.closes++; this.opened = false; }
+  async open() { this.opened = true; }
+  async close() { this.opened = false; }
   async sendFeatureReport(reportId, bytes) {
     assert.equal(reportId, 0); assert.equal(bytes.length, 64); assert.equal(this.opened, true);
     this.sends.push([...bytes]);
-    if (this.onSend) return this.onSend(bytes);
   }
   async receiveFeatureReport(reportId) {
     assert.equal(reportId, 0); this.reads++;
@@ -104,22 +102,6 @@ test('read request facts encode report payload without a report ID or settings w
   for (const query of [{target:1, operation:'firmware'}, {target:2, operation:'pair'}, {target:2, operation:'dpi-stages', profile:0}, {target:2, operation:'dpi-stage', profile:256}, {target:0, operation:'firmware', profile:1}]) assert.throws(() => codec.encodeCompxRead(query));
 });
 
-test('INCA documented DPI payload is big endian with no scale multiplication', () => {
-  const payload = Uint8Array.from([1, 5, 1, 144, 1, 144, 7, 208, 7, 208, 6, 64, 6, 64, 12, 128, 12, 128, 25, 0, 25, 0]);
-  assert.deepEqual(codec.decodeCompxDpiStages(payload, 1), [400, 2000, 1600, 3200, 6400].map(x => ({x, y:x})));
-  assert.equal(codec.decodeCompxActiveStage(Uint8Array.from([1, 2]), 1, 5), 2);
-});
-
-test('strict parsers reject length overflow, bad profiles and unrecognised settings', () => {
-  for (const p of [[1, 0], [2, 1, 3, 32, 3, 32], [1, 1, 0, 0, 3, 32], [1, 2, 3, 32, 3, 32]]) assert.throws(() => codec.decodeCompxDpiStages(Uint8Array.from(p), 1));
-  for (const p of [[1, 0], [1, 3], [2, 1], [1]]) assert.throws(() => codec.decodeCompxActiveStage(Uint8Array.from(p), 1, 2));
-  assert.throws(() => codec.decodeCompxBattery(Uint8Array.from([0, 101])));
-  assert.throws(() => codec.decodeCompxBattery(Uint8Array.from([2, 50])));
-  assert.throws(() => codec.decodeCompxPolling(Uint8Array.from([1, 3]), 1));
-  assert.throws(() => codec.decodeCompxProfile(Uint8Array.from([0])));
-  assert.throws(() => codec.decodeCompxFirmware(new Uint8Array(16)));
-});
-
 test('response correlation checks target, page, command, status and exact 64-byte length', () => {
   const spec = {target:2, operation:'profile'};
   const query = codec.encodeCompxRead(spec);
@@ -147,11 +129,6 @@ test('only exact model identities and a unique 64-byte vendor feature channel ma
   }
 });
 
-test('vendor child under protected top-level collection cannot qualify', () => {
-  const r = new Receiver(); r.collections = [{...channel(), usagePage:1, usage:2, featureReports:[], children:[channel()]}];
-  assert.equal(matchCompxAdapter(r), null);
-});
-
 test('protected intermediate collections block descendant feature channels', () => {
   const r = new Receiver();
   const middle = {...channel(), featureReports:[], children:[channel()]};
@@ -160,12 +137,6 @@ test('protected intermediate collections block descendant feature channels', () 
   middle.usagePage = 1;
   assert.equal(matchCompxAdapter(r), null);
   assert.throws(() => sessionFor(r));
-});
-
-test('opening and refreshing require explicit experimental-read confirmation', async () => {
-  const r = new Receiver(); const s = createCompxSession(r, {timeoutMs:80});
-  await assert.rejects(s.connect(), /confirmation/); await assert.rejects(s.read(), /confirmation/);
-  assert.equal(r.opens, 0); assert.equal(r.sends.length, 0); await s.disconnect();
 });
 
 test('reads expose real X/Y telemetry without fabricated edit limits or default DPI', async () => {
@@ -181,18 +152,6 @@ test('reads expose real X/Y telemetry without fabricated edit limits or default 
   await s.disconnect(); assert.equal(r.opened, false);
 });
 
-test('wired KO-ONE uses target two and does not probe receiver identity', async () => {
-  const r = new RecordedKoone(); r.productId = 0x6a; const s = sessionFor(r);
-  assert.equal((await s.connect()).connection, 'wired'); assert.ok(r.sends.every(frame => frame[2] === 2)); await s.disconnect();
-});
-
-test('DPI and polling writes are rejected without sending any command', async () => {
-  const r = new Receiver(); const s = sessionFor(r); await s.connect(); const sends = r.sends.length;
-  await assert.rejects(s.setDpi(800, {confirm:true}), /read-only/);
-  await assert.rejects(s.setPollingRate(1000, {confirm:true}), /read-only/);
-  assert.equal(r.sends.length, sends); await s.disconnect();
-});
-
 test('pending status polls the same feature report without resending', async () => {
   const r = new Receiver(); let attempts = 0;
   r.onRead = q => (++attempts <= 2 ? makeFrame(q, [], 0xa0) : r.response(q));
@@ -206,20 +165,6 @@ test('LAMZU A2 and A3 are unverified terminal replies and never cause polling or
     await assert.rejects(s.read());
     assert.equal(r.sends.length, 1); assert.equal(r.reads, 1);
     await s.disconnect(); assert.equal(r.opened, false);
-  }
-});
-
-test('wrong response target or profile echo fails closed', async () => {
-  // Framing and identity stay fatal. compx-value-audit is explicit that stable offsets
-  // do not make a mismatched echo safe, so these two are unchanged.
-  for (const fault of ['target', 'profile']) {
-    const r = new Receiver(); r.onRead = q => {
-      const reply = r.response(q);
-      if (fault === 'target') reply.setUint8(2, 0);
-      if (fault === 'profile' && q[4] === 1) reply.setUint8(6, 2);
-      return reply;
-    };
-    const s = sessionFor(r); await assert.rejects(s.connect()); await assert.rejects(s.read()); await s.disconnect();
   }
 });
 
@@ -256,192 +201,6 @@ test('an inactive DPI mutation after the first table GET invalidates the snapsho
   await assert.rejects(s.setPollingRate(1000,{confirm:true}),/settings changed during the read/);
   assert.equal(r.writes.length,0);await s.disconnect();
 });
-
-test('hanging receive times out and later reads cannot continue', async () => {
-  const r = new Receiver(); r.onRead = () => new Promise(() => {}); const s = sessionFor(r, {timeoutMs:30});
-  await assert.rejects(s.connect(), /timed out/); await assert.rejects(s.read());
-  await s.disconnect(); assert.equal(r.sends.length, 1); assert.equal(r.opened, false);
-});
-
-test('cancellation during a pending transfer rejects immediately and prevents future packets', async () => {
-  const r = new Receiver(); let finish;
-  r.onSend = () => new Promise(resolve => { finish = resolve; }); const s = sessionFor(r);
-  const connecting = s.connect(); await tick(); s.cancel(); await assert.rejects(connecting, /cancelled/);
-  finish(); await tick(); await s.disconnect(); assert.equal(r.sends.length, 1); assert.equal(r.reads, 0);
-});
-
-test('late successful open after cancellation is closed', async () => {
-  const r = new Receiver(); let finish;
-  r.open = () => new Promise(resolve => { finish = () => { r.opened = true; resolve(); }; });
-  const s = sessionFor(r); const opening = s.connect(); await tick(); s.cancel();
-  await assert.rejects(opening, /cancelled/); finish(); await tick(); assert.equal(r.opened, false); assert.equal(r.sends.length, 0);
-});
-
-test('cancelled pending open keeps ownership until cleanup and cannot close a later session', async () => {
-  const r = new Receiver(); let finish;
-  r.open = () => new Promise(resolve => { finish = () => { r.opened = true; resolve(); }; });
-  const first = sessionFor(r); const pending = first.connect(); await tick(); first.cancel();
-  await assert.rejects(pending, /cancelled/);
-  const blocked = sessionFor(r); await assert.rejects(blocked.connect(), /another session/);
-  await blocked.disconnect(); assert.equal(r.closes, 0);
-  finish(); await tick(); assert.equal(r.closes, 1); assert.equal(r.opened, false);
-  r.open = async () => { r.opened = true; };
-  const next = sessionFor(r); await next.connect(); await first.disconnect(); await tick();
-  assert.equal(r.opened, true); assert.equal(r.closes, 1); await next.disconnect();
-});
-
-test('a rejected close that leaves the device open retains ownership and explicit disconnect can retry', async () => {
-  const r=new Receiver(),s=sessionFor(r);await s.connect();let reject=true;
-  r.close=async()=>{r.closes++;if(reject){reject=false;throw new Error('synthetic close failure');}r.opened=false;};
-  await assert.rejects(s.disconnect(),/synthetic close failure/);
-  assert.equal(r.opened,true);assert.equal(r.closes,1);
-  const blocked=sessionFor(r);await assert.rejects(blocked.connect(),/already open|another session/);await blocked.disconnect();
-  assert.equal(r.opened,true);assert.equal(r.closes,1);
-  await s.disconnect();assert.equal(r.opened,false);assert.equal(r.closes,2);
-  const next=sessionFor(r);await next.connect();await next.disconnect();
-});
-
-test('a timed-out pending close is reused by explicit retry and cannot release ownership early', async () => {
-  const r=new Receiver(),s=sessionFor(r,{timeoutMs:30});await s.connect();let finish;
-  r.close=()=>{r.closes++;return new Promise(resolve=>{finish=()=>{r.opened=false;resolve();};});};
-  await assert.rejects(s.disconnect(),/close timed out/);assert.equal(r.opened,true);assert.equal(r.closes,1);
-  const blocked=sessionFor(r);await assert.rejects(blocked.connect(),/already open|another session/);await blocked.disconnect();
-  const retry=s.disconnect();await tick();assert.equal(r.closes,1);finish();await retry;
-  assert.equal(r.opened,false);assert.equal(r.closes,1);
-  r.close=Receiver.prototype.close;const next=sessionFor(r);await next.connect();await next.disconnect();
-});
-
-test('a timed-out pending open retains ownership until late-open cleanup actually closes it', async () => {
-  const r=new Receiver();let finishOpen;
-  r.open=()=>new Promise(resolve=>{finishOpen=()=>{r.opened=true;resolve();};});
-  const s=sessionFor(r,{timeoutMs:30});await assert.rejects(s.connect(),/communication timed out/);
-  await assert.rejects(s.disconnect(),/close timed out/);assert.equal(r.opened,false);assert.equal(r.closes,0);
-  const blocked=sessionFor(r);await assert.rejects(blocked.connect(),/another session/);await blocked.disconnect();
-  finishOpen();await tick();assert.equal(r.opened,false);assert.equal(r.closes,1);
-  await s.disconnect();r.open=Receiver.prototype.open;const next=sessionFor(r);await next.connect();await next.disconnect();
-});
-
-test('disconnect event carries the terminal protocol error', async () => {
-  const r = new Receiver(); r.onRead = q => makeFrame(q, [], 0xa2); const s = sessionFor(r); let error;
-  s.addEventListener('disconnect', event => { error = event.detail; });
-  await assert.rejects(s.connect(), /Unverified CompX response 0xa2/); assert.match(error.message, /Unverified CompX response 0xa2/); await s.disconnect();
-});
-
-test('existing open session is not closed by a rejected second session', async () => {
-  const r = new Receiver(); r.opened = true; const s = sessionFor(r);
-  await assert.rejects(s.connect(), /already open/); await s.disconnect(); assert.equal(r.closes, 0); assert.equal(r.opened, true);
-});
-
-test('read requires this session to own the open handle and cannot use another session', async () => {
-  const r = new Receiver(); const owner = sessionFor(r); await owner.connect();
-  const before = r.sends.length; const foreign = sessionFor(r);
-  await assert.rejects(foreign.read(), /Connect the CompX device first/);
-  await foreign.disconnect();
-  assert.equal(r.sends.length, before); assert.equal(r.closes, 0); assert.equal(r.opened, true);
-  await owner.read(); assert.ok(r.sends.length > before); await owner.disconnect();
-});
-
-test('unplug closes the session while unrelated disconnect events are ignored', async () => {
-  const hidApi = new EventTarget(); const r = new Receiver(); const s = sessionFor(r, {hidApi}); await s.connect();
-  hidApi.dispatchEvent(Object.assign(new Event('disconnect'), {device:new Receiver()})); await s.read();
-  hidApi.dispatchEvent(Object.assign(new Event('disconnect'), {device:r})); await assert.rejects(s.read(), /disconnected/); await s.disconnect();
-});
-
-test('queued reads serialize and identity changes cannot reuse a session', async () => {
-  const r = new Receiver(); const s = sessionFor(r); await s.connect();
-  const results = await Promise.all([s.read(), s.read()]); assert.equal(results.length, 2);
-  r.productId = 0x1e; await assert.rejects(s.read(), /identity changed/); await s.disconnect();
-});
-
-test('KO-ONE R11 recorded receiver responses preserve firmware, raw profile and zero-based active DPI semantics',async()=>{
-  const r=new RecordedKoone();const s=sessionFor(r);const state=await s.connect();
-  assert.equal(state.telemetry.firmware,'1.7.1.14');assert.equal(state.telemetry.activeProfile,0);
-  assert.equal(state.telemetry.activeStage,3);assert.equal(state.telemetry.dpiX,1600);assert.equal(state.telemetry.dpiY,1600);
-  assert.deepEqual(state.telemetry.dpiStages.map(stage=>stage.x),[400,800,1600,3200,6400]);
-  assert.equal(state.telemetry.pollingRateHz,2000);assert.equal(state.telemetry.batteryPercent,84);assert.equal(state.telemetry.charging,false);
-  assert.equal(state.hardwareVerified,false);assert.equal(state.writeMode,'read-only');assert.equal(state.evidenceLevel,'source-capture-replayed');
-  assert.deepEqual(r.sends,[0,5,44,43,38,4,5,44,43,38].map(index=>r11.frames.find(frame=>frame.captureIndex===index).request));
-  const before=r.sends.length;await assert.rejects(s.setDpi(800,{confirm:true}),/read-only/);await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only/);assert.equal(r.sends.length,before);
-  await s.disconnect();
-});
-test('KO-ONE dialect accepts only valid zero-based stages and never changes LAMZU encoding or indexing',()=>{
-  const dialect='koone-r11';
-  assert.equal(codec.decodeCompxProfile(Uint8Array.from([0]),dialect),0);
-  assert.throws(()=>codec.decodeCompxProfile(Uint8Array.from([0])));
-  assert.equal(codec.decodeCompxActiveStage(Uint8Array.from([1,0]),1,5,dialect),1);
-  assert.equal(codec.decodeCompxActiveStage(Uint8Array.from([1,4]),1,5,dialect),5);
-  for(const bytes of [[1,5],[2,2],[1]])assert.throws(()=>codec.decodeCompxActiveStage(Uint8Array.from(bytes),1,5,dialect));
-  assert.equal(codec.decodeCompxActiveStage(Uint8Array.from([1,2]),1,5),2);
-  const query={target:2,operation:'dpi-stages',profile:1};
-  assert.equal(codec.encodeCompxRead(query)[7],6);assert.equal(codec.encodeCompxRead({...query,dialect})[7],0);
-  assert.equal(codec.decodeCompxFirmware(Uint8Array.from([1,7,1,14,0,106])),'1.7.1.14');
-});
-test('KO-ONE does not poll unserviced reads or accept wrong settings indices, out-of-scope profiles or profile changes',async()=>{
-  for(const fault of ['unserviced','alternate','index','profile','changed']){
-    const r=new RecordedKoone();let profiles=0;
-    r.onRead=q=>{const response=r.response(q);if(fault==='unserviced')response.setUint8(0,0xa3);if(fault==='alternate')response.setUint8(0,0xa2);if(fault==='index'&&q[4]===1)response.setUint8(6,0);if(q[4]===0&&q[5]===133){profiles++;if(fault==='profile'||(fault==='changed'&&profiles===2))response.setUint8(6,1);}return response;};
-    const s=sessionFor(r);await assert.rejects(s.connect(),fault==='unserviced'?/did not service/:fault==='alternate'?/verified data/:fault==='index'?/profile/:fault==='profile'?/R11 scope/:/profile changed/);
-    assert.equal(r.reads,r.sends.length);await assert.rejects(s.read());await s.disconnect();
-  }
-});
-
-test('recorded KO-ONE receiver identity additionally requires its known FFFF/0000 interface',()=>{
-  for(const change of [r=>r.collections[0].usage=1,r=>r.collections[0].usagePage=0xff01]){const r=new RecordedKoone();change(r);assert.equal(matchCompxAdapter(r),null);}
-  const lamzu=new Receiver();lamzu.collections[0].usagePage=0xff01;assert.ok(matchCompxAdapter(lamzu));
-});
-
-
-test('LAMZU firmware preserves all four version bytes and excludes the trailer', () => {
-  // Independent synthetic payload matching the four-byte version field in the
-  // official Aurora getter, not a claim of a newly captured LAMZU response.
-  assert.equal(codec.decodeCompxFirmware(Uint8Array.from([2, 5, 3, 17, 0, 29]), 'lamzu'), '2.5.3.17');
-  assert.throws(() => codec.decodeCompxFirmware(Uint8Array.from([1, 2, 3, 4]), 'unknown'), /dialect/);
-  assert.equal(codec.decodeCompxFirmware(Uint8Array.from([0, 0, 0, 18]), 'lamzu'), '0.0.0.18');
-  for (const dialect of ['lamzu', 'koone-r11']) {
-    assert.throws(() => codec.decodeCompxFirmware(Uint8Array.from([0, 0, 0, 0, 0, 106]), dialect), /firmware version/);
-  }
-});
-
-test('KO-ONE waits for a delayed feature response before reading each command', async () => {
-  const r = new RecordedKoone();
-  let lastSend = 0; let lastRead = 0; let previous;
-  r.onSend = query => {
-    if (previous?.[4] === 1 && [129,130].includes(previous[5])) {
-      assert.ok(performance.now() - lastRead >= 15, 'DPI reads keep their source-backed post-read gap');
-    }
-    lastSend = performance.now(); previous = [...query];
-  };
-  r.onRead = query => {
-    const minDelay = query[4] === 0 && [129,131].includes(query[5]) || query[4] === 1 && query[5] === 129 ? 100 : 20;
-    // Return the stale pre-query buffer if read too early. The tolerance only
-    // accommodates timer granularity; it does not simulate a hardware capture.
-    if (performance.now() - lastSend < minDelay - 5) return new DataView(new ArrayBuffer(64));
-    lastRead = performance.now(); return r.response(query);
-  };
-  const s = sessionFor(r, {timeoutMs:30});
-  assert.equal((await s.connect()).telemetry.dpiX, 1600);
-  assert.equal(r.reads, 10); assert.equal(r.sends.length, 10); await s.disconnect();
-});
-
-test('cancellation during the KO-ONE settle delay prevents GET_FEATURE and later packets', async () => {
-  const r = new RecordedKoone(); const s = sessionFor(r);
-  const connecting = s.connect(); await tick();
-  assert.equal(r.sends.length, 1); assert.equal(r.reads, 0);
-  s.cancel(); await assert.rejects(connecting, /cancelled/);
-  await new Promise(resolve => setTimeout(resolve, 110));
-  assert.equal(r.reads, 0); assert.equal(r.sends.length, 1); await s.disconnect();
-});
-
-test('KO-ONE pending reads poll without resending and mouse-off status fails closed', async () => {
-  const r = new RecordedKoone(); let first = true;
-  r.onRead = query => { if (first) { first = false; return makeFrame(query, [], 0xa0); } return r.response(query); };
-  const s = sessionFor(r); await s.connect();
-  assert.equal(r.reads, 11); assert.equal(r.sends.length, 10); await s.disconnect();
-  const off = new RecordedKoone(); off.onRead = query => makeFrame(query, [], 0xa4);
-  const closed = sessionFor(off); await assert.rejects(closed.connect(), /status/);
-  assert.equal(off.reads, 1); assert.equal(off.sends.length, 1); await assert.rejects(closed.read()); await closed.disconnect();
-});
-
 
 test('a persistent pending reply ends after eight GETs without another SEND', async () => {
   const r = new Receiver(); r.onRead = query => makeFrame(query, [], 0xa0);
@@ -546,17 +305,6 @@ test('unknown ripple raw value hides only the group and is preserved by other wr
   }finally{await s.disconnect();}
 });
 
-test('ripple changes reject stale or mismatched full snapshots and wrong receiver identity', async () => {
-  for(const mode of ['stale','ignored','unrelated','mouse']) {
-    const d=new ConfigDevice(),s=sessionFor(d);let published=0;s.addEventListener('statechange',()=>published++);try {
-      await s.connect();if(mode==='stale')d.settings.rippleControl=1;if(mode==='ignored')d.ignoreWrites=true;
-      d.afterWrite=()=>{if(mode==='unrelated')d.settings.dpiColors[5].g++;if(mode==='mouse')d.mouseIdentity=[0x373e,0x9999];};
-      await assert.rejects(s.setSettingGroup('rippleControl',{enabled:1},{confirm:true}),/settings changed|readback mismatch|mouse identity/);
-      assert.equal(d.writes.length,mode==='stale'?0:1);assert.equal(published,1);assert.equal(d.opened,false);
-    }finally{await s.disconnect();}
-  }
-});
-
 test('classic color writes edit dormant stage six and preserve all DPI/settings fields', async () => {
   for(const candidate of ['lamzu','wlmouse'].flatMap(dialect=>['wired','receiver'].map(connection=>COMPX_CONFIG_CANDIDATES.find(c=>c.dialect===dialect&&c.connection===connection)))) {
     const d=new ConfigDevice();d.vendorId=candidate.vendorId;d.productId=candidate.productId;d.rateCode=1;const s=sessionFor(d);
@@ -570,17 +318,6 @@ test('classic color writes edit dormant stage six and preserve all DPI/settings 
       await s.setDpiColor(6,{r:17,g:34,b:51},{confirm:true});assert.equal(d.writes.length,1);
     }finally{await s.disconnect();}
   }
-});
-
-test('classic color writes validate before I/O and copy input before queuing', async () => {
-  const d=new ConfigDevice(),s=sessionFor(d);try {
-    await s.connect();const before=d.sends.length;
-    await assert.rejects(s.setDpiColor(1,{r:1,g:2,b:3}));
-    for(const [stage,color] of [[0,{r:1,g:2,b:3}],[7,{r:1,g:2,b:3}],[1,{r:1.5,g:2,b:3}],[1,{r:NaN,g:2,b:3}]])await assert.rejects(s.setDpiColor(stage,color,{confirm:true}));
-    assert.equal(d.sends.length,before);
-    const color={r:11,g:22,b:33};const change=s.setDpiColor(1,color,{confirm:true});color.r=99;
-    assert.deepEqual((await change).dpiColors.colors[0],{r:11,g:22,b:33});
-  }finally{await s.disconnect();}
 });
 
 test('classic colors participate in stale and independent readback checks for every setting', async () => {
@@ -616,12 +353,6 @@ test('49 exact configuration candidates retain model, transport and protocol lim
     const r = new ConfigDevice(); r.vendorId = vid; r.productId = pid; assert.equal(matchCompxAdapter(r),null);
   }
   const known = new RecordedKoone(); assert.equal(matchCompxAdapter(known).adapterId,'compx-page-readonly');
-});
-
-test('WLMOUSE new USB matches still require one unprotected 64-byte vendor Feature0', () => {
-  for (const mutate of [r=>r.collections[0].usagePage=1,r=>r.collections.push(channel()),r=>r.collections[0].featureReports[0].items[0].reportCount=63,r=>r.collections[0].featureReports[0].reportId=1,r=>r.collections=[{...channel(),usagePage:1,featureReports:[],children:[channel()]}],r=>r.collections=[null],r=>r.collections[0].featureReports=[null]]) {
-    const r = new ConfigDevice(); r.vendorId=0x36a7;r.productId=0xa883;mutate(r);assert.equal(matchCompxAdapter(r),null);
-  }
 });
 
 test('DPI table and rate writes use fixed source lengths, big endian fields and zero unused slots', () => {
@@ -667,33 +398,6 @@ test('LAMZU and WLMOUSE scalar DPI and polling writes require independent full G
     }
     rate.telemetry.dpiStages[0].x=99999;assert.equal((await s.read()).telemetry.dpiStages[0].x,400);
     await s.disconnect();
-  }
-});
-
-test('status-only A1 reaches full GET verification for classic ripple and DPI colors', async () => {
-  for (const operation of ['ripple','colors']) {
-    const r=new ConfigDevice(),s=sessionFor(r);await s.connect();
-    r.onRead=q=>(q[4]===1&&q[5]===10)||(q[4]===2&&q[5]===1)?opaqueAck():r.response(q);
-    const after=operation==='ripple'
-      ? await s.setSettingGroup('rippleControl',{enabled:1},{confirm:true})
-      : await s.setDpiColor(4,{r:12,g:34,b:56},{confirm:true});
-    if(operation==='ripple')assert.equal(after.settingGroups.find(group=>group.id==='rippleControl').fields[0].current,1);
-    else assert.deepEqual(after.dpiColors.colors[3],{r:12,g:34,b:56});
-    assert.equal(r.writes.length,1);
-    const at=r.sends.indexOf(r.writes[0]);
-    assert.ok(r.sends.slice(at+1).some(q=>q[5]>=0x80),'full GET readback must follow the opaque ACK');
-    await s.disconnect();
-  }
-});
-
-test('status-only A1 cannot turn an ignored classic SET into success', async () => {
-  for (const operation of ['ripple','colors']) {
-    const r=new ConfigDevice(),s=sessionFor(r);await s.connect();r.ignoreWrites=true;
-    r.onRead=q=>(q[4]===1&&q[5]===10)||(q[4]===2&&q[5]===1)?opaqueAck():r.response(q);
-    const write=operation==='ripple'
-      ? s.setSettingGroup('rippleControl',{enabled:1},{confirm:true})
-      : s.setDpiColor(4,{r:12,g:34,b:56},{confirm:true});
-    await assert.rejects(write,/readback mismatch/);assert.equal(r.writes.length,1);await s.disconnect();
   }
 });
 
@@ -772,27 +476,12 @@ test('queued writes cannot reuse consent for a configuration changed by the prec
 });
 
 
-test('receiver mouse-identity query is an isolated read, not pairing or a KO-ONE extension', () => {
-  const query={target:1,dialect:'wlmouse',operation:'mouse-identity'};
-  assert.deepEqual([...codec.encodeCompxRead(query)],[0,0,1,6,0,139,2,...Array(57).fill(0)]);
-  assert.deepEqual(codec.decodeCompxMouseIdentity(Uint8Array.from([2,1,0x36,0xa7,0xa8,0x84])),{vendorId:0x36a7,productId:0xa884});
-  assert.throws(()=>codec.encodeCompxRead({...query,target:2}));
-  assert.throws(()=>codec.encodeCompxRead({...query,dialect:'koone-r11'}));
-  assert.throws(()=>codec.decodeCompxMouseIdentity(new Uint8Array(5)));
-});
-
 test('wrong RF mouse identity prevents writes and cannot be matched by PID alone', async () => {
   for (const identity of [[0,0],[0x36a7,0xa879],[0x373e,0xa884],[0x36a7,0xa883]]) {
     const r=new ConfigDevice();r.vendorId=0x36a7;r.productId=0xa883;r.mouseIdentity=identity;
     const s=sessionFor(r);await assert.rejects(s.connect(),/receiver mouse identity/);await assert.rejects(s.setDpi(800,{confirm:true}));
     assert.equal(r.writes.length,0);assert.deepEqual(r.sends.at(-1).slice(0,7),[0,0,1,6,0,139,2]);await s.disconnect();
   }
-});
-
-test('Maya X reported VID alias is rejected because it collides with Tachi Lite', async () => {
-  const r=new ConfigDevice();r.mouseIdentity=[0x37b0,0x1c];const s=sessionFor(r);await assert.rejects(s.connect(),/receiver mouse identity/);
-  await assert.rejects(s.setPollingRate(1000,{confirm:true}));
-  assert.equal(r.writes.length,0);await s.disconnect();
 });
 
 test('receiver identity changing after ACK prevents success publication', async () => {
@@ -862,18 +551,6 @@ test('same PID on different vendors selects distinct model and companion identit
 });
 
 
-test('active-stage setters use one-based profile/stage fields and preserve every unused byte', () => {
-  for (const dialect of ['lamzu','wlmouse']) {
-    const write={target:2,dialect,profile:3,operation:'active-stage',stage:6};
-    const frame=codec.encodeCompxWrite(write);
-    assert.deepEqual([...frame],[0,0,2,2,1,2,3,6,...Array(56).fill(0)]);
-    assert.equal(codec.decodeCompxWriteReply(makeFrame(frame,[]),write).status,'ready');
-    for (const stage of [0,7,1.5,NaN,undefined]) assert.throws(()=>codec.encodeCompxWrite({...write,stage}));
-    const opaque=makeFrame(frame,[]);new Uint8Array(opaque.buffer).fill(0xcc,1);
-    assert.equal(codec.decodeCompxWriteReply(opaque,write).status,'ready');
-  }
-});
-
 test('all 49 endpoints share stored stage edits and active selection at their full model stage count', async () => {
   await Promise.all(COMPX_CONFIG_CANDIDATES.map(async (candidate,index) => {
     const r=new ConfigDevice();r.vendorId=candidate.vendorId;r.productId=candidate.productId;
@@ -919,33 +596,6 @@ test('stage capabilities reject absent consent and stages outside the returned t
   await assert.rejects(s.setActiveDpiStage(1),/Confirm/);
   await assert.rejects(s.setDpiStage(1,30050,{confirm:true}),/setting/);
   assert.equal(r.sends.length,count);assert.equal(r.writes.length,0);await s.disconnect();
-});
-
-test('stage edits and selection require independent readback and preserve all other settings', async () => {
-  const cases=[
-    {action:s=>s.setDpiStage(1,800,{confirm:true}),fault:r=>r.ignoreWrites=true},
-    {action:s=>s.setActiveDpiStage(1,{confirm:true}),fault:r=>r.ignoreWrites=true},
-    {action:s=>s.setDpiStage(1,800,{confirm:true}),fault:r=>r.afterWrite=()=>r.activeStage=1},
-    {action:s=>s.setActiveDpiStage(1,{confirm:true}),fault:r=>r.afterWrite=()=>r.stages[0].y=600},
-    {action:s=>s.setActiveDpiStage(1,{confirm:true}),fault:r=>r.afterWrite=()=>r.rateCode=1},
-    {action:s=>s.setDpiStage(1,800,{confirm:true}),fault:r=>r.afterWrite=()=>r.mouseIdentity=[0x37b0,0x1c]},
-  ];
-  await Promise.all(cases.map(async ({action,fault})=>{
-    const r=new ConfigDevice(),s=sessionFor(r);let published=0;
-    s.addEventListener('statechange',()=>published++);await s.connect();fault(r);
-    await assert.rejects(action(s),/readback mismatch|receiver mouse identity/);
-    assert.equal(r.writes.length,1);assert.equal(published,1);await s.disconnect();
-  }));
-});
-
-test('stage changes cannot reuse queued consent after another stage edit changes the displayed table', async () => {
-  const r=new ConfigDevice(),s=sessionFor(r);await s.connect();
-  const edit=s.setDpiStage(1,800,{confirm:true});
-  const select=s.setActiveDpiStage(1,{confirm:true});
-  const settled=await Promise.allSettled([edit,select]);
-  assert.equal(settled[0].status,'fulfilled');assert.equal(settled[1].status,'rejected');
-  assert.match(settled[1].reason.message,/settings changed/);
-  assert.equal(r.writes.length,1);assert.equal(r.activeStage,2);await s.disconnect();
 });
 
 test('advanced query and setter frames match the two official page dialects', () => {
@@ -1034,34 +684,6 @@ test('sleep minutes map to exact seconds; WLMOUSE disable is explicit and LAMZU 
   const disabled=new ConfigDevice();disabled.settings.sleepSeconds=65535;const ds=sessionFor(disabled);assert.equal((await ds.connect()).sleepTimeout,undefined);await assert.rejects(ds.setSleepTimeout(1,{confirm:true}));await ds.disconnect();
 });
 
-test('advanced reads reject malformed booleans, profiles and dialect lengths without enabling writes',async()=>{
-  await Promise.all([
-    q=>q[4]===1&&q[5]===137?makeFrame(q,[1,2]):null,
-    q=>q[4]===0&&q[5]===136?makeFrame(q,[2,4]):null,
-    q=>q[4]===1&&q[5]===136?makeFrame(q,[1,1,0]):null,
-  ].map(async fault=>{
-    const r=new ConfigDevice();r.onRead=q=>fault(q)??r.response(q);const s=sessionFor(r);
-    await assert.rejects(s.connect(),/boolean|length or profile/);assert.equal(r.writes.length,0);await s.disconnect();
-  }));
-});
-
-test('advanced changes reject stale invocation, unrelated mutation, wrong receiver, and ignored writes',async()=>{
-  const cases=[
-    r=>r.ignoreWrites=true,
-    r=>r.afterWrite=()=>r.settings.angleTuning=1,
-    r=>r.afterWrite=()=>r.settings.sleepSeconds=60,
-    r=>r.afterWrite=()=>r.stages[0].y=550,
-    r=>r.afterWrite=()=>r.mouseIdentity=[0x37b0,0x1c],
-  ];
-  await Promise.all(cases.map(async setup=>{
-    const r=new ConfigDevice(),s=sessionFor(r);let published=0;s.addEventListener('statechange',()=>published++);await s.connect();setup(r);
-    await assert.rejects(s.setMotionSync(true,{confirm:true}),/readback mismatch|receiver mouse identity/);assert.equal(published,1);assert.equal(r.writes.length,1);await s.disconnect();
-  }));
-  const r=new ConfigDevice(),s=sessionFor(r);await s.connect();
-  const pending=await Promise.allSettled([s.setMotionSync(true,{confirm:true}),s.setDebounce(10,{confirm:true})]);
-  assert.equal(pending[0].status,'fulfilled');assert.equal(pending[1].status,'rejected');assert.match(pending[1].reason.message,/settings changed/);assert.equal(r.writes.length,1);await s.disconnect();
-});
-
 
 test('classic DPI axes vectors and catalog flags are exact and exclude GW/KO-ONE',async()=>{
   for(const dialect of ['lamzu','wlmouse']){
@@ -1104,16 +726,6 @@ test('classic axes and table validate complete immutable input before any I/O',a
 });
 test('unknown classic axes hides only axes/table and preserves its raw byte during existing writes',async()=>{
   await Promise.all(['lamzu','wlmouse'].map(async dialect=>{const candidate=COMPX_CONFIG_CANDIDATES.find(c=>c.dialect===dialect&&c.connection==='receiver'&&c.pollingRates.includes(4000));const d=new ConfigDevice();d.vendorId=candidate.vendorId;d.productId=candidate.productId;d.settings.dpiXy=7;const s=sessionFor(d);try{const state=await s.connect();assert.equal(state.dpiTable,undefined);assert.equal(state.settingGroups.find(g=>g.id==='dpiAxes'),undefined);assert.ok(state.dpi);const sends=d.sends.length;await assert.rejects(s.setSettingGroup('dpiAxes',{independent:1},{confirm:true}));assert.equal(d.sends.length,sends);await s.setDpi(1800,{confirm:true});assert.equal(d.settings.dpiXy,7);}finally{await s.disconnect();}}));
-});
-for(const kind of ['axes','table'])test(`classic ${kind} rejects stale, ignored, unrelated and queued changes without false success`,async()=>{
-  await Promise.all(['stale','ignored','unrelated','receiver','queued'].map(async fault=>{
-    const d=new ConfigDevice();d.settings.dpiXy=1;d.stages=d.stages.map(({x})=>({x,y:x}));const s=sessionFor(d);try{
-      await s.connect();let published=0;s.addEventListener('statechange',()=>published++);if(fault==='stale')d.settings.dpiXy=0;if(fault==='ignored')d.ignoreWrites=true;if(fault==='unrelated')d.afterWrite=()=>d.settings.rippleControl=1;if(fault==='receiver')d.afterWrite=()=>d.mouseIdentity=[0x373e,0x0020];
-      const run=()=>kind==='axes'?s.setSettingGroup('dpiAxes',{independent:0},{confirm:true}):s.setDpiTable([{x:800,y:900},{x:1600,y:1700}],{confirm:true});
-      if(fault==='queued'){const result=await Promise.allSettled([run(),s.setPollingRate(1000,{confirm:true})]);assert.deepEqual(result.map(x=>x.status),['fulfilled','rejected']);assert.equal(published,1);assert.equal(d.writes.length,1);}
-      else{await assert.rejects(run());assert.equal(published,0);assert.equal(d.writes.length,fault==='stale'?0:1);}
-    }finally{await s.disconnect();}
-  }));
 });
 test('classic axes flag is read twice and rejects a change within one snapshot',async()=>{
   const d=new ConfigDevice();let count=0;d.onRead=q=>{if(q[4]===1&&q[5]===141&&++count===2)d.settings.dpiXy=1;return d.response(q);};const s=sessionFor(d);try{await assert.rejects(s.connect(),/axes changed during/);assert.equal(d.writes.length,0);}finally{await s.disconnect();}

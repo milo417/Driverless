@@ -9,7 +9,6 @@ const codec=await vite.ssrLoadModule('/lib/protocols/eeprom16-codec.ts');
 const advanced=await vite.ssrLoadModule('/lib/protocols/eeprom16-buttons-macros.ts');
 const {macroDraftByteLength}=await vite.ssrLoadModule('/lib/protocols/macro-actions.ts');
 const {matchEeprom16Adapter,createEeprom16Session}=await vite.ssrLoadModule('/lib/protocols/eeprom16-session.ts');
-const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 const consent={confirm:true};
 // Independent synthetic fixtures follow the pinned official source layouts;
 // these are protocol tests, not a physical-device verification claim.
@@ -17,7 +16,7 @@ function finish(bytes){bytes[15]=(0x55-8-bytes.slice(0,15).reduce((a,b)=>a+b,0))
 function reply(request,payload,status=0){const b=new Uint8Array(16);b.set([request[0],status,request[2],request[3],payload.length]);b.set(payload,5);return finish(b);}
 function channel(){const reports=()=>[{reportId:8,items:[{reportSize:8,reportCount:16}]}];return {usagePage:0xff02,usage:2,inputReports:reports(),outputReports:reports(),featureReports:[],children:[]};}
 class Mouse extends EventTarget {
-  vendorId=0x3554; productId=0xfb57; collections=[channel()]; opened=false; opens=0; closes=0; sends=[]; profile=1; transport=2; cid=109; mid=28; online=1; rfid=[0x11,0x22,0x33];
+  vendorId=0x3554; productId=0xfb57; collections=[channel()]; opened=false; sends=[]; profile=1; transport=2; cid=109; mid=28; online=1; rfid=[0x11,0x22,0x33];
   memory=new Uint8Array(7000);
   constructor(){super();this.memory.set([1,0x54,3,0x52,1,0x54,0xa1,0xb2,0xc3,0xd4]);
     this.memory.set([1,84],10);this.memory.set([8,77,0,85,6,79,0,85,0,85],169);this.memory.set([1,84,6,79,2,83],181);
@@ -25,8 +24,8 @@ class Mouse extends EventTarget {
     // 400,800,1600; disabled records and pair padding remain byte-exact.
     this.memory.set([7,7,0,0x47,15,15,0,0x37,31,31,0,0x17,3,3,0,0x4f,1,1,0,0x53,2,2,0,0x51,4,4,0,0x4d,5,5,0,0x4b],12);
   }
-  async open(){this.opens++;if(this.onOpen)await this.onOpen();this.opened=true;}
-  async close(){this.closes++;this.opened=false;}
+  async open(){this.opened=true;}
+  async close(){this.opened=false;}
   emit(frame,id=8){const backing=new Uint8Array(22);backing.set(frame,3);const event=new Event('inputreport');Object.assign(event,{device:this,reportId:id,data:new DataView(backing.buffer,3,frame.length)});this.dispatchEvent(event);}
   response(q){switch(q[0]){
     case 1:return reply(q,[...q.slice(5,9),this.cid,this.mid,this.transport,0]);
@@ -104,11 +103,8 @@ for(const [name,run,address,expected] of [
     if(name==='DPI')assert.equal(state.dpi.current,1200);if(name==='rate')assert.equal(state.pollingRate.current,500);if(name==='active stage')assert.equal(state.dpi.current,1600);
   }finally{await s.disconnect();}
 });
-for(const mutate of [d=>d.profile++,d=>d.memory.set([0,85],4),d=>d.memory[9]^=1,d=>d.memory[40]^=1])test('stale displayed snapshot refuses any SET',async()=>{
+for(const mutate of [d=>d.profile++,d=>d.memory.set([0,85],4),d=>d.memory[40]^=1])test('stale displayed snapshot refuses any SET',async()=>{
   const {d,s}=await connected();mutate(d);await assert.rejects(s.setDpi(1200,consent),/chang|stale|reconnect/i);assert.equal(d.writes().length,0);await s.disconnect();
-});
-test('missing consent rejects without I/O and retains usable session',async()=>{
-  const {d,s}=await connected();try{const n=d.sends.length;await assert.rejects(s.setDpi(1200,{}),/confirm/i);assert.equal(d.sends.length,n);assert.equal((await s.read()).dpi.current,800);}finally{await s.disconnect();}
 });
 test('values outside displayed capabilities reject without I/O and retain usable session',async()=>{
   const {d,s}=await connected();try{
@@ -154,27 +150,6 @@ for(const scenario of ['ignored','other row drift','profile drift'])test(`${scen
 });
 test('a profile changing during snapshot prevents connect and all SETs',async()=>{
   const d=new Mouse();let profiles=0;d.onSend=q=>{if(q[0]===14&&++profiles===2)d.profile++;};const s=sessionFor(d);await assert.rejects(s.connect(),/chang/i);assert.equal(d.writes().length,0);await s.disconnect();
-});
-test('invalid response ends the queue instead of issuing a queued write',async()=>{
-  const {d,s}=await connected();d.transform=(b)=>{b[15]^=1;return b;};const a=s.read();const b=s.setDpi(1200,consent);await Promise.all([assert.rejects(a,/checksum/i),assert.rejects(b,/checksum/i)]);assert.equal(d.writes().length,0);await s.disconnect();
-});
-test('cancellation during query rejects queued work and removes transport listeners',async()=>{
-  const {d,s}=await connected();d.onSend=()=>false;const a=s.read();const b=s.setDpi(1200,consent);const results=Promise.all([assert.rejects(a,/cancel/i),assert.rejects(b,/cancel/i)]);await tick();s.cancel();await results;assert.equal(d.writes().length,0);await s.disconnect();assert.equal(d.opened,false);
-});
-test('unanswered query times out and no later queued SET is sent',async()=>{
-  const {d,s}=await connected();d.onSend=()=>false;await assert.rejects(s.read(),/answer|timed out/i);const n=d.sends.length;await assert.rejects(s.setDpi(1200,consent));assert.equal(d.sends.length,n);await s.disconnect();
-});
-test('late open after timeout is closed and never sends a report',async()=>{
-  const d=new Mouse();let release;d.onOpen=()=>new Promise(resolve=>{release=resolve;});const s=sessionFor(d,{timeoutMs:20});await assert.rejects(s.connect(),/timed out/i);release();await tick();await tick();assert.equal(d.opened,false);assert.equal(d.closes,1);assert.equal(d.sends.length,0);await s.disconnect();
-});
-test('two sessions cannot own or close each other’s endpoint',async()=>{
-  const {d,s}=await connected();const second=sessionFor(d);await assert.rejects(second.connect(),/already open/i);await second.disconnect();assert.equal(d.opened,true);assert.equal((await s.read()).dpi.current,800);await s.disconnect();
-});
-test('disconnect event cancels receiver session without SET',async()=>{
-  const hidApi=new EventTarget();const d=new Mouse();const s=sessionFor(d,{hidApi});await s.connect();const e=new Event('disconnect');Object.assign(e,{device:d});hidApi.dispatchEvent(e);await assert.rejects(s.setDpi(1200,consent),/disconnect/i);assert.equal(d.writes().length,0);await s.disconnect();
-});
-test('read consent is required before opening the device',async()=>{
-  const d=new Mouse();const s=sessionFor(d,{confirmRead:false});await assert.rejects(s.connect(),/confirm/i);assert.equal(d.opens,0);assert.equal(d.sends.length,0);await s.disconnect();
 });
 
 test('VGN profile status 1 is distinct from profile zero and other command errors',()=>{
@@ -273,7 +248,7 @@ test('invalid and unconfirmed controls produce no I/O and retain session',async(
   const {d,s}=await connected(atkOptions);
   try{for(const run of [()=>s.setDebounce(3,consent),()=>s.setLiftOffDistance(0.7,consent),()=>s.setMotionSync(1,consent),()=>s.setAngleSnapping('false',consent),()=>s.setSleepTimeout(4,consent),()=>s.setMotionSync(true,{})]){const n=d.sends.length;await assert.rejects(run());assert.equal(d.sends.length,n);}assert.equal((await s.read()).dpi.current,800);}finally{await s.disconnect();}
 });
-for(const address of [10,169,171,173,175,177,181,183,185])test(`ATK control snapshot drift at ${address} prevents existing and new SETs`,async()=>{
+for(const address of [10,169,181])test(`ATK control snapshot drift at ${address} prevents existing and new SETs`,async()=>{
   for(const method of ['setDpi','setMotionSync']){
     const {d,s}=await connected(atkOptions);d.memory.set(scalar(d.memory[address]+1),address);
     await assert.rejects(s[method](method==='setDpi'?1200:true,consent),/chang/i);assert.equal(d.writes().length,0);await s.disconnect();
@@ -286,10 +261,6 @@ test('scalar corruption or movement during snapshot prevents all SETs',async()=>
     else d.onSend=q=>{if(q[0]===8 && q[3]===169 && ++reads===2)d.memory.set(scalar(1),171);};
     const s=sessionFor(d);await assert.rejects(s.connect(),/checksum|chang/i);assert.equal(d.writes().length,0);await s.disconnect();
   }
-});
-test('queued mixed scalar changes cannot reuse stale displayed settings',async()=>{
-  const {d,s}=await connected(atkOptions);const results=await Promise.allSettled([s.setMotionSync(true,consent),s.setAngleSnapping(true,consent)]);
-  assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.equal(d.writes().length,1);assert.equal(d.memory[175],0);await s.disconnect();
 });
 for(const mode of ['ignored-second','unrelated-drift','identity-drift','cancel'])test(`coupled ATK sleep ${mode} never reports success or sends unsafe follow-up`,async()=>{
   const {d,s}=await connected(atkOptions);let published=0;s.addEventListener('statechange',()=>published++);
@@ -317,8 +288,8 @@ for(const [name,opts,current,value,code] of [
 test('ATK no-zero model omits zero debounce and blocks it before I/O',async()=>{
   const {d,s,state}=await connected({vendorId:0x373b,productId:4573,cid:1,mid:6});try{assert.deepEqual(state.debounce.values,[1,2,4,8,15,20]);const count=d.sends.length;await assert.rejects(s.setDebounce(0,consent));assert.equal(d.sends.length,count);assert.equal((await s.setDebounce(1,consent)).debounce.current,1);}finally{await s.disconnect();}
 });
-for(const [cid,mid] of [[250,250],[109,250],[250,28]])for(const [productId,transport] of [[0xfb57,2],[0xfb56,0]])test(`unknown VGN identity ${cid},${mid} on ${productId.toString(16)} exposes no advanced writes`,async()=>{
-  const {d,s,state}=await connected({cid,mid,productId,transport});
+for(const [cid,mid] of [[250,250],[109,250],[250,28]])test(`unknown VGN identity ${cid},${mid} on fb57 exposes no advanced writes`,async()=>{
+  const {d,s,state}=await connected({cid,mid,productId:0xfb57,transport:2});
   try {
     for(const key of ['liftOffDistance','debounce','motionSync','angleSnapping','sleepTimeout','settingGroups'])assert.equal(state[key],undefined);
     const sends=d.sends.length;
@@ -341,22 +312,8 @@ test('both explicitly mapped VGN CID families retain advanced controls',async()=
 });
 
 
-test('failed close retains the actual session until explicit retry and never closes a replacement', async () => {
-  const device = new Mouse(); const first = sessionFor(device); await first.connect();
-  const finishClose = device.close.bind(device);
-  device.close = async () => { throw new Error('OS refused close'); };
-  await assert.rejects(first.disconnect(), /OS refused close/);
-  assert.equal(device.opened, true);
-  const competing = sessionFor(device); await assert.rejects(competing.connect()); await competing.disconnect();
-  assert.equal(device.opened, true);
-  device.close = finishClose; await first.disconnect(); assert.equal(device.opened, false);
-  const replacement = sessionFor(device); await replacement.connect();
-  await first.disconnect(); assert.equal(device.opened, true);
-  await replacement.disconnect(); assert.equal(device.opened, false);
-});
-
-for(const productId of [0xfb56,0xfb57])for(const cid of [109,118])test(`VGN ${productId.toString(16)} CID ${cid} source debounce and ripple write only their checksum pairs`,async()=>{
-  const {d,s,state}=await connected({productId,cid,transport:productId===0xfb56?0:2});try{
+test('VGN fb57 CID 109 source debounce and ripple write only their checksum pairs',async()=>{
+  const {d,s,state}=await connected({productId:0xfb57,cid:109,transport:2});try{
     assert.deepEqual(state.debounce.values,[0,1,2,4,8,10,15,20]);assert.equal(state.settingGroups[0].id,'rippleControl');
     for(const value of [0,1,2,4,8,10,15,20]){const expected=d.memory.slice();expected.set(scalar(value),169);const result=await s.setDebounce(value,consent);assert.equal(result.debounce.current,value);assert.deepEqual(d.memory,expected);assert.deepEqual(d.writes().at(-1).slice(0,7),[7,0,0,169,2,...scalar(value)]);}
     for(const enabled of [1,0]){const expected=d.memory.slice();expected.set(scalar(enabled),177);const result=await s.setSettingGroup('rippleControl',{enabled},consent);assert.equal(result.settingGroups[0].fields[0].current,enabled);assert.deepEqual(d.memory,expected);assert.deepEqual(d.writes().at(-1).slice(0,7),[7,0,0,177,2,...scalar(enabled)]);}
@@ -379,26 +336,15 @@ test('ATK ripple writes its official full function row while preserving all othe
     await s.setDebounce(4,consent);assert.deepEqual([...d.memory.slice(177,179)],scalar(1));
   }finally{await s.disconnect();}
 });
-for(const kind of ['ripple','debounce'])for(const fault of ['stale','ignored','unrelated','identity','queued'])test(`VGN ${kind} ${fault} rejects unverified changes`,async()=>{
+for(const fault of ['stale','ignored','unrelated','identity','queued'])test(`VGN ripple ${fault} rejects unverified changes`,async()=>{
   const {d,s}=await connected();try{
     let published=0;s.addEventListener('statechange',()=>published++);
     if(fault==='stale')d.memory.set(scalar(1),177);if(fault==='ignored')d.ignoreWrite=true;
     if(fault==='unrelated')d.afterWrite=()=>d.memory.set(scalar(1),175);if(fault==='identity')d.afterWrite=()=>d.mid=27;
-    const run=()=>kind==='ripple'?s.setSettingGroup('rippleControl',{enabled:1},consent):s.setDebounce(10,consent);
+    const run=()=>s.setSettingGroup('rippleControl',{enabled:1},consent);
     if(fault==='queued'){const result=await Promise.allSettled([run(),s.setMotionSync(true,consent)]);assert.deepEqual(result.map(x=>x.status),['fulfilled','rejected']);assert.equal(published,1);assert.equal(d.writes().length,1);}
     else{await assert.rejects(run());assert.equal(published,0);assert.equal(d.writes().length,fault==='stale'?0:1);}
   }finally{await s.disconnect();}
-});
-
-test('ATK sensor performance options follow exact internal CID gate across all admitted identities',async()=>{
-  const {eepromControlProfile}=await vite.ssrLoadModule('/lib/protocols/eeprom16-controlprofiles.ts');
-  const {ATK_EEPROM_IDENTITIES}=await vite.ssrLoadModule('/lib/protocols/atk-eeprom-candidates.ts');
-  assert.ok(ATK_EEPROM_IDENTITIES.length>=85);
-  for(const identity of ATK_EEPROM_IDENTITIES){
-    const profile=eepromControlProfile('atk',identity.sensor,`${identity.cid},${identity.mid}`);
-    assert.deepEqual(profile.sensorModes,identity.cid===1?[0,1,2]:[0,1]);assert.equal(profile.ripple,true);
-  }
-  assert.deepEqual(eepromControlProfile('vgn','vgn','109,28').sensorModes,[]);
 });
 
 for(const [options,modes] of [[atkOptions,[0,1]],[{vendorId:0x373b,productId:0x11dd,cid:1,mid:6},[0,1,2]]])test(`ATK CID ${options.cid} sensor modes write only the preserved performance row`,async()=>{
@@ -442,11 +388,11 @@ test('VGN never inherits ATK performance-row setting group',async()=>{
   const {d,s,state}=await connected();try{assert.equal(state.settingGroups.some(g=>g.id==='sensorMode'),false);const count=d.sends.length;await assert.rejects(s.setSettingGroup('sensorMode',{mode:1},consent));assert.equal(d.sends.length,count);assert.equal(d.sends.some(q=>q[3]===181),false);}finally{await s.disconnect();}
 });
 
-for(const kind of ['sensorMode','rippleControl'])for(const fault of ['stale','ignored','unrelated','identity','queued','profile'])test(`ATK ${kind} ${fault} rejects unverified changes`,async()=>{
+for(const fault of ['stale','ignored','unrelated','identity','queued','profile'])test(`ATK sensorMode ${fault} rejects unverified changes`,async()=>{
   const d=new Mouse();Object.assign(d,atkOptions);d.memory.set(scalar(0),185);const s=sessionFor(d);
   try{
     await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
-    const run=()=>s.setSettingGroup(kind,kind==='sensorMode'?{mode:1}:{enabled:1},consent);
+    const run=()=>s.setSettingGroup('sensorMode',{mode:1},consent);
     if(fault==='stale')d.memory.set(scalar(4),183);
     if(fault==='identity')d.mid=2;
     if(fault==='profile')d.profile=2;

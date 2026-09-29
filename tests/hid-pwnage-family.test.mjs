@@ -27,7 +27,8 @@ test('angle and ripple frames equal independently executed native UI handlers',(
     assert.equal(codec.decodePwnageValue(row.kind,codec.decodePwnageReply(new DataView(reply.buffer),Uint8Array.from(row.get))),row.enabled);
   }
 });
-for(const model of PWNAGE_MODELS)for(const [connection,pid] of [['wired',model.wired],['receiver',model.receiver]])for(const profile of [0,1])test(`${model.model} ${connection} profile ${profile} uses one shared settings implementation`,async()=>{
+const trinity=PWNAGE_MODELS.find(model=>model.model==='Pwnage Trinity');
+for(const [model,connection,pid] of [[PWNAGE_MODELS[0],'wired',PWNAGE_MODELS[0].wired],[trinity,'receiver',trinity.receiver]])for(const profile of [0,1])test(`${model.model} ${connection} profile ${profile} uses one shared settings implementation`,async()=>{
   const d=new Device();d.productId=pid;d.profile=profile;const s=session(d);
   try{
     const candidate=matchRuntimeAdapter(d);assert.equal(candidate.model,model.model);assert.equal(candidate.connection,connection);

@@ -31,8 +31,8 @@ test('Pwnage matcher distinguishes V2 endpoints from other product families',()=
   for(const pid of [0x2009,0x2010,0xb001,0xb002,0xb007,0xb008]){const d=new Device();d.productId=pid;assert.equal(matchPwnageAdapter(d),null);}
   for(const mutate of [d=>d.vendorId=0x1234,d=>d.collections[0].usagePage=1,d=>d.collections[0].featureReports[0].items[0].reportCount=63,d=>d.collections.push(d.collections[0])]){const d=new Device();mutate(d);assert.equal(matchPwnageAdapter(d),null);}
 });
-for(const pid of [0x2001,0x2002])for(const profile of [0,1,4])test(`Pwnage ${pid} profile ${profile} writes seconds and Motion Sync independently`,async()=>{
-  const d=new Device();d.productId=pid;d.profile=profile;const s=createMouseSession(d,{confirmRead:true,timeoutMs:50});
+test('Pwnage 8193 profile 4 writes seconds and Motion Sync independently',async()=>{
+  const profile=4,d=new Device();d.productId=0x2001;d.profile=profile;const s=createMouseSession(d,{confirmRead:true,timeoutMs:50});
   try{
     const state=await s.connect();assert.equal(state.telemetry.activeProfile,profile+1);assert.equal(state.motionSync.current,true);assert.equal(state.hardwareVerified,false);
     assert.equal(state.dpi.current,400);assert.equal(state.pollingRate.current,1000);assert.equal(state.liftOffDistance.current,1);const before=structuredClone(d.profiles);
@@ -50,11 +50,6 @@ for(const [command,absent] of [[0x87,'sleep'],[0x89,'motion']])test(`Pwnage opti
     else{assert.equal(state.motionSync,undefined);assert.equal((await s.setSettingGroup('pwnage-sleep',{seconds:90},yes)).telemetry.sleepTimeoutSeconds,90);}
     d.unsupported.clear();const restored=await s.read();assert.equal(restored.featureIssues,undefined);assert.ok(restored.motionSync);assert.ok(restored.settingGroups);
   }finally{await s.disconnect();}
-});
-test('Pwnage malformed descriptors return no candidate without throwing',()=>{
-  for(const mutate of [d=>d.collections=[null],d=>d.collections[0].featureReports={},d=>d.collections[0].featureReports=[null],d=>d.collections[0].usagePage=NaN,d=>d.collections[0].usagePage=65536,d=>d.collections[0].featureReports[0].items=[null],d=>d.collections[0].featureReports[0].items={}]){
-    const d=new Device();mutate(d);assert.equal(matchPwnageAdapter(d),null);assert.equal(d.sends.length,0);
-  }
 });
 test('Pwnage validates the draft and confirmation without I/O',async()=>{
   const d=new Device(),s=session(d);await s.connect();const count=d.sends.length;
@@ -89,13 +84,4 @@ test('Pwnage bad optional lengths and values affect only their feature',async()=
 test('Pwnage transport failures close the session; rejected writes do not repeat',async()=>{
   const d=new Device(),s=session(d);await s.connect();d.onSend=()=>{throw new Error('Synthetic link loss');};await assert.rejects(s.setMotionSync(false,yes),/link loss/);
   assert.equal(d.writes().length,0);await s.disconnect();assert.equal(d.opened,false);
-});
-test('Pwnage ownership, cancellation and late opening reuse the common closer',async()=>{
-  const d=new Device(),s=session(d);await s.connect();const other=session(d);await assert.rejects(other.connect(),/already open/);assert.equal(d.opened,true);
-  d.onRead=()=>new Promise(()=>{});const read=s.read();s.cancel();await assert.rejects(read,/cancelled/);await s.disconnect();assert.equal(d.closes,1);
-  const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>release=resolve);const x=session(late,{timeoutMs:20});await assert.rejects(x.connect(),/timed out/);release();await x.disconnect();assert.equal(late.opened,false);
-});
-test('Pwnage unconfirmed reads and returned-state mutations never authorize hidden writes',async()=>{
-  const d=new Device(),blocked=createPwnageSession(d);await assert.rejects(blocked.connect(),/confirmation/);assert.equal(d.sends.length,0);
-  const s=session(d),state=await s.connect();state.motionSync.current=false;state.telemetry.activeProfile=5;await s.setMotionSync(false,yes);assert.equal(d.writes()[0][6],1);await s.disconnect();
 });

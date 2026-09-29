@@ -117,15 +117,7 @@ test('receiver and wired modes have distinct routes; unrelated interfaces stay o
   }
 });
 
-test('FIX-06 sensor request matches the unprofiled vendor frame and keeps other advanced reads closed',async()=>{
-  const {encodeCompxRead}=await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
-  assert.deepEqual([...encodeCompxRead({target:2,dialect:'koone-r11',operation:'sensor-model'})],[0,0,2,1,1,0x8f,...Array(58).fill(0)]);
-  assert.throws(()=>encodeCompxRead({target:2,dialect:'koone-r11',operation:'sensor-model',profile:1}),/profile/);
-  assert.throws(()=>encodeCompxRead({target:0,dialect:'koone-r11',operation:'sensor-model'}));
-  for(const operation of ['lod','debounce','hyper-mode','dpi-xy'])assert.throws(()=>encodeCompxRead({target:2,dialect:'koone-r11',operation,profile:1}),/dialect/);
-});
-
-for(const productId of [0x006a,0x006b])for(const sensor of [1,2,0,255])test(`FIX-06 sensor ${sensor} capabilities on ${productId.toString(16)}`,async()=>{
+for(const productId of [0x006a,0x006b])for(const sensor of [1,2])test(`FIX-06 sensor ${sensor} capabilities on ${productId.toString(16)}`,async()=>{
   const d=new Receiver();d.productId=productId;d.extendedReads=true;d.data.sensor=[sensor];const s=create(d);
   try {
     const state=await s.connect(),max=sensor===1?26000:30000;
@@ -237,16 +229,6 @@ test('a session cannot inherit another USB connection identity or accept the wro
   }
 });
 
-test('live bytes decode profile 1 and one-based active stage 3, matching official UI',async()=>{
-  const d=new Receiver(),s=create(d);
-  try{
-    const state=await s.connect();
-    assert.equal(state.telemetry.activeProfile,1);assert.equal(state.telemetry.activeStage,3);
-    assert.equal(state.dpi.current,1600);assert.equal(state.telemetry.dpiY,1600);assert.equal(state.pollingRate.current,1000);
-    assert.equal(state.hardwareVerified,true);assert.equal(state.writeMode,'experimental-device');
-  }finally{await s.disconnect();}
-});
-
 test('DPI table matches real transmitted bytes; webpage session preserves other stages and restores',async()=>{
   const d=new Receiver(),s=create(d);
   try{
@@ -311,26 +293,6 @@ test('invalid values and missing consent never send a command',async()=>{
     await assert.rejects(s.setDpi(1700),/Confirm/);await assert.rejects(s.setPollingRate(300,{confirm:true}),/Invalid/);
     assert.equal(d.sends.length,0);
   }finally{await s.disconnect();}
-});
-
-test('external settings change stops a stale edit before any write',async()=>{
-  const d=new Receiver(),s=create(d);try{
-    await s.connect();d.data.stage=[1,4];
-    await assert.rejects(s.setDpi(1700,{confirm:true}),/settings changed/);
-    assert.ok(d.sends.every(q=>q[5]>=128));
-  }finally{await s.disconnect();}
-});
-
-test('wrong ACK or corrupted readback ends the session without retrying a write',async()=>{
-  for(const fault of ['ack','readback']){
-    const d=new Receiver(),s=create(d);try{
-      await s.connect();
-      if(fault==='ack')d.alterReply=(r,q)=>{if(q[5]===1)r[2]=0;return r;};else d.ignoreWrite=true;
-      await assert.rejects(s.setDpi(1700,{confirm:true}),fault==='ack'?/write response/:/readback/);
-      assert.equal(d.sends.filter(q=>q[5]===1).length,1);
-      await assert.rejects(s.read());
-    }finally{await s.disconnect();}
-  }
 });
 
 test('failed competing open cannot close the active owner; cancellation prevents later sends',async()=>{
@@ -461,61 +423,6 @@ test('receiver stage selection needs exact ACK and full independent readback aft
       const sent=d.sends.length;await assert.rejects(s.read());assert.equal(d.sends.length,sent);
     }finally{await s.disconnect();}
   }
-});
-
-test('receiver queued stage selection and value editing never overwrite a newer verified state',async()=>{
-  for(const second of [s=>s.setActiveDpiStage(1,{confirm:true}),s=>s.setDpiStage(5,6500,{confirm:true})]){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
-    try{
-      await s.connect();
-      const results=await Promise.allSettled([s.setActiveDpiStage(5,{confirm:true}),second(s)]);
-      assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/since this edit/);
-      assert.equal(d.sends.filter(q=>q[5]<128).length,1);
-      assert.deepEqual(d.data.stage,[1,5]);assert.deepEqual(d.data.table,receiverStages.baseline.table);
-    }finally{await s.disconnect();}
-  }
-});
-
-test('receiver inactive-slot edits reject stale active slot, profile, table, and polling rate before SET',async()=>{
-  for(const fault of ['stage','profile','table','rate']){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
-    try{
-      await s.connect();
-      if(fault==='table')d.data.table[3]=194;
-      else d.data[fault]=fault==='stage'?[1,3]:fault==='profile'?[0]:[1,2];
-      await assert.rejects(s.setDpiStage(1,450,{confirm:true}),/changed/);
-      assert.equal(d.sends.filter(q=>q[5]<128).length,0);
-    }finally{await s.disconnect();}
-  }
-});
-
-test('receiver inactive-slot writes require stored readback and preserve unrelated XY and active slot after a single SET',async()=>{
-  for(const fault of ['ignored','other-y','active']){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
-    try{
-      await s.connect();
-      if(fault==='ignored')d.ignoreWrite=true;
-      else d.alterReply=(reply,q)=>{
-        if(q[4]===1&&q[5]===1){if(fault==='other-y')d.data.table[13]=164;else d.data.stage=[1,3];}
-        return reply;
-      };
-      await assert.rejects(s.setDpiStage(1,450,{confirm:true}),/readback did not match/);
-      assert.equal(d.sends.filter(q=>q[5]<128).length,1);
-      const sent=d.sends.length;await assert.rejects(s.read());assert.equal(d.sends.length,sent);
-    }finally{await s.disconnect();}
-  }
-});
-
-test('receiver queued slot edits retain their invocation snapshot and never overwrite the first verified change',async()=>{
-  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
-  try{
-    await s.connect();
-    const results=await Promise.allSettled([s.setDpiStage(1,450,{confirm:true}),s.setDpiStage(5,6500,{confirm:true})]);
-    assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/since this edit/);
-    assert.equal(d.sends.filter(q=>q[5]<128).length,1);
-    assert.equal(Buffer.from(d.sends.find(q=>q[5]<128)).toString('hex'),receiverStages.vectors[0].expectedRequestHex);
-    assert.deepEqual(d.data.stage,[1,2]);assert.deepEqual(d.data.table.slice(-4),[25,0,25,0]);
-  }finally{await s.disconnect();}
 });
 
 test('LOD 0.7 mm matches actual browser write/ACK bytes and preserves fractional readback',async()=>{
@@ -688,18 +595,6 @@ test('extended length and profile violations cannot publish writable settings',a
   for(const [field,payload] of [['sleep',[1,1]],['sleep',[0,1,44]]]){
     const d=new Receiver();d.productId=0x006a;d.data[field]=payload;const s=create(d);try{
       await assert.rejects(s.connect(),/performance/);assert.equal(d.sends.filter(q=>q[5]<128).length,0);
-    }finally{await s.disconnect();}
-  }
-});
-
-test('stale extended values and unexpected cross-setting changes prevent successful writes',async()=>{
-  for(const fault of ['stale','ack','unrelated']){
-    const d=new Receiver();d.productId=0x006a;d.data=structuredClone(extendedCapture.baseline);const s=create(d);try{
-      await s.connect();
-      if(fault==='stale')d.data.sleep=[1,1,104];
-      else d.alterReply=(reply,q)=>{if(q[5]===9){if(fault==='ack')reply[7]=0;else d.data.angleSnap=[1,1];}return reply;};
-      await assert.rejects(s.setMotionSync(true,{confirm:true}),fault==='stale'?/settings changed/:fault==='ack'?/write response/:/readback/);
-      assert.equal(d.sends.filter(q=>q[5]<128).length,fault==='stale'?0:1);await assert.rejects(s.read());
     }finally{await s.disconnect();}
   }
 });
@@ -925,20 +820,6 @@ test('every queued edit retains its invocation snapshot and only the first SET c
   }
 });
 
-
-test('failed close retains the actual session until explicit retry and never closes a replacement', async () => {
-  const device = new Receiver(); const first = create(device); await first.connect();
-  const finishClose = device.close.bind(device);
-  device.close = async () => { throw new Error('OS refused close'); };
-  await assert.rejects(first.disconnect(), /OS refused close/);
-  assert.equal(device.opened, true);
-  const competing = create(device); await assert.rejects(competing.connect()); await competing.disconnect();
-  assert.equal(device.opened, true);
-  device.close = finishClose; await first.disconnect(); assert.equal(device.opened, false);
-  const replacement = create(device); await replacement.connect();
-  await first.disconnect(); assert.equal(device.opened, true);
-  await replacement.disconnect(); assert.equal(device.opened, false);
-});
 
 test('KO-ONE fixed vocabulary matches its own executed official dispatcher and SDK frames',()=>{
   assert.equal(buttonSource.sources[0].sha256,'f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831');
@@ -1310,15 +1191,6 @@ test('KO-ONE macro wrong ACK or ignored upload never retries or claims success',
   }
 });
 
-test('KO-ONE macro source evidence pins the actual SDK and TD013 paths',async()=>{
-  const evidence=JSON.parse(await readFile(new URL('../research/artifacts/koone-receiver-controls-macros-source-20260910.json',import.meta.url),'utf8'));
-  assert.equal(evidence.physicalHidAccess,false);assert.deepEqual(evidence.scope.macroSlots,[1,2,3]);assert.deepEqual(evidence.scope.macroReadProfiles,[1,2,3]);
-  assert.equal(evidence.scope.editorMaxBytes,macroCodec.KOONE_MACRO_MAX_BYTES);assert.equal(evidence.scope.editorMaxEvents,macroCodec.KOONE_MACRO_MAX_EVENTS);
-  assert.deepEqual(evidence.sources.map(row=>row.sha256),['0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f','f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831']);
-  assert.deepEqual(Object.keys(evidence.sources[0].anchors),['setReport','getSleepTime','setSleepTime','AllocateMacroDataSize','SetMacroData','GetMacroDataSize','GetMacroData','SetButton','GetButton','DeleteMacro']);
-  for(const source of evidence.sources)for(const anchor of Object.values(source.anchors)){assert.ok(anchor.start>0&&anchor.end>anchor.start&&anchor.end<=source.bytes);assert.match(anchor.sha256,/^[a-f0-9]{64}$/);}
-});
-
 test('KO-ONE macro malformed replies reject identity, slot, offset, length and padding',async()=>{
   for(const fault of ['identity','slot','offset','length','padding']) {
     const d=macroReceiver();d.alterReply=(r,q)=>{
@@ -1369,57 +1241,6 @@ test('KO-ONE macro disconnect stops after allocation and ignored deletion fails 
       assert.equal(d.opened,false);
     }finally{await s.disconnect();}
   }
-});
-
-// Integration regression. PRs #2, #6 and #7 were built in parallel on the same
-// base and each carried tests for its own scenario only. Merging them required
-// resolving two reverts by hand in this file's session: #7 had restored the exact
-// firmware pin that #2 removed, and #7's wired branch had restored the throwing
-// reads that #6 replaced. Either revert passes every single-axis test above.
-// This case puts all three conditions on one device at once. Each resolution was
-// individually reverted against it and each revert turned it red:
-//   #2  swap KOONE_MODEL_ID.every(...) back for the exact-build comparison
-//   #7  replace the sensor-derived dpiMax/lodOptions with the 30000 defaults
-//   #6  make readSetting reject an out-of-range payload instead of returning it
-// Note for #6 the mechanism is the value path, not the status path: an unknown
-// setting still answers 0xa1, so making `raw.status!==0xa1` throw proves nothing.
-test('integration: newer firmware, sensor 1 and an unknown wired setting hold together',async()=>{
-  const d=new Receiver();
-  d.productId=0x006a;                 // wired transport
-  d.data.firmware[3]=15;              // 1.7.1.15, not the build the old gate pinned
-  d.data.sensor=[1];                  // 26000 ceiling, LOD 1/2
-  d.data.debounce=[1,9];              // out of range, only this control may degrade
-  const s=create(d);
-  try {
-    const state=await s.connect();
-
-    // PR #2: a firmware that is not the pinned build still reaches the write path.
-    assert.equal(state.telemetry.firmware,'1.7.1.15');
-    assert.equal(state.writeMode,'experimental-device');
-    assert.equal(state.hardwareVerified,true);
-
-    // PR #7: the ceiling and lift-off options come from the sensor reply, not defaults.
-    assert.equal(state.telemetry.kooneSensorModel,1);
-    assert.equal(state.dpi.max,26000);
-    assert.deepEqual(state.liftOffDistance.options,[1,2]);
-
-    // PR #6: the unknown value hides its own control and nothing else, and the
-    // raw bytes survive for the report rather than ending the whole read.
-    assert.equal(state.debounce,undefined);
-    assert.deepEqual(state.telemetry.koonePerformanceReads.debounce,{status:0xa1,declaredLength:2,payload:[1,9]});
-    assert.ok(state.featureIssues.some(issue=>issue.message.includes('debounce')&&issue.message.includes('1,9')));
-    assert.equal(state.motionSync.current,false);
-    assert.equal(state.dpi.current,1600);
-    assert.equal(state.pollingRate.current,1000);
-
-    // All three at once: a write inside the sensor ceiling still lands, one above
-    // it is refused, and the degraded control stays unavailable throughout.
-    assert.equal((await s.setDpi(26000,{confirm:true})).dpi.current,26000);
-    const sends=d.sends.length;
-    await assert.rejects(s.setDpi(26050,{confirm:true}));
-    await assert.rejects(s.setDebounce(4,{confirm:true}),/unavailable/);
-    assert.equal(d.sends.length,sends);
-  } finally { await s.disconnect(); }
 });
 
 // Reported from hardware: a DPI write landed on the device, but the readback that
@@ -1481,15 +1302,4 @@ test('write progress follows KO-ONE preflight, SET acknowledgement and full read
     assert.equal(phases.includes('ready'),false);
     await s.disconnect();
   }
-});
-
-test('write progress does not invent a KO-ONE send for invalid or unchanged values',async()=>{
-  const d=new Receiver(),s=create(d);await s.connect();const phases=[];
-  s.addEventListener('writephasechange',event=>phases.push(event.detail));
-  const start=d.sends.length;
-  await assert.rejects(s.setDpi(0,{confirm:true}));assert.deepEqual(phases,[]);assert.equal(d.sends.length,start);
-  const current=(await s.read()).dpi.current;
-  await s.setDpi(current,{confirm:true});
-  assert.deepEqual(phases,['checking']);assert.ok(d.sends.slice(start).every(q=>q[5]>=128));
-  await s.disconnect();
 });

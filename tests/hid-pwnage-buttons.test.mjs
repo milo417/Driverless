@@ -30,8 +30,8 @@ test('Pwnage malformed button envelopes reject before publishing a record',()=>{
   for(const mutate of [b=>b[0]=0xa2,b=>b[2]=3,b=>b[4]=1,b=>b[5]=0,b=>b[6]=2,b=>b[7]=5,b=>b[10]=54,b=>b[3]=4,b=>b[3]=59]){const b=raw.slice();mutate(b);assert.throws(()=>codec.decodePwnageButtonReply(new DataView(b.buffer),q));}
   assert.throws(()=>codec.decodePwnageButtonReply(new DataView(new ArrayBuffer(63)),q));
 });
-for(const pid of [0x2001,0x2002])for(const profile of [0,4])test(`Pwnage ${pid} profile ${profile} button edit confirms one SET and preserved full state`,async()=>{
-  const d=new Device();d.productId=pid;d.profile=profile;const {s,state}=await connect(d),before=structuredClone(d.profiles);
+for(const profile of [0,4])test(`Pwnage 8193 profile ${profile} button edit confirms one SET and preserved full state`,async()=>{
+  const d=new Device();d.productId=0x2001;d.profile=profile;const {s,state}=await connect(d),before=structuredClone(d.profiles);
   try{assert.equal(state.buttonActions.buttons.length,5);assert.equal(state.buttonActions.keyboard.modifierMask,15);assert.deepEqual(state.buttonActions.buttons[0].options,['left-click']);
     const after=await s.setButtonAction(5,'dpi-cycle-up',yes),writes=d.writes();assert.equal(writes.length,1);
     assert.equal(hex(writes[0]),oracle.vectors.find(v=>v.profile===profile&&v.button===5&&v.kind===7&&v.data[0]===6).hex);

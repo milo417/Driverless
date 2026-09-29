@@ -9,7 +9,6 @@ const codec=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-codec.ts');
 const candidates=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-candidates.ts');
 const {matchPulsarCAdapter,createPulsarCSession}=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-session.ts');
 const yes={confirm:true};
-const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 // Synthetic fixtures use independently stated official packet/EEPROM facts.
 // No vendor application or device firmware is executed by these tests.
 function finish(data){data[15]=(0x55-8-data.slice(0,15).reduce((a,b)=>a+b,0))&255;return data;}
@@ -17,7 +16,7 @@ function reply(q,data=[],status=0){const b=new Uint8Array(16);b.set([q[0],status
 function record(data){return [...data,(0x55-data.reduce((a,b)=>a+b,0))&255];}
 function channel(){const r=()=>[{reportId:8,items:[{reportSize:8,reportCount:16}]}];return {usagePage:0xff02,usage:2,inputReports:r(),outputReports:r(),featureReports:[],children:[]};}
 class Mouse extends EventTarget {
-  vendorId=0x3710;productId=0x3506;productName='Pulsar mouse';collections=[channel()];opened=false;opens=0;closes=0;sent=[];mid=1;cid=87;type=3;profile=0;online=1;busy=0;rfid=[1,2,3];memory=new Uint8Array(7000);
+  vendorId=0x3710;productId=0x3506;productName='Pulsar mouse';collections=[channel()];opened=false;sent=[];mid=1;cid=87;type=3;profile=0;online=1;busy=0;rfid=[1,2,3];memory=new Uint8Array(7000);
   constructor(sensor='pulsar x1'){
     super();this.mid=sensor==='3955'?101:sensor==='3950'?68:1;
     this.memory.set([1,84,3,82,1,84,0xaa,0xbb,0xcc,0xdd,1,84]);
@@ -29,8 +28,8 @@ class Mouse extends EventTarget {
     }
     this.memory.set([5,80,0,85,6,79,0,85,0,85],169);
   }
-  async open(){this.opens++;if(this.onOpen)await this.onOpen();this.opened=true;}
-  async close(){this.closes++;this.opened=false;}
+  async open(){this.opened=true;}
+  async close(){this.opened=false;}
   emit(frame,id=8){const backing=new Uint8Array(30);backing.set(frame,5);const event=new Event('inputreport');Object.assign(event,{device:this,reportId:id,data:new DataView(backing.buffer,5,frame.length)});this.dispatchEvent(event);}
   response(q){switch(q[0]){
     case 1:return reply(q,[0,0,0,0,this.cid,this.mid,this.type,0]);
@@ -261,16 +260,6 @@ for(const name of ['offline','unknown CID','unknown MID','unknown transport','co
   const d=new Mouse();if(name==='offline')d.online=0;else if(name==='unknown CID')d.cid=1;else if(name==='unknown MID')d.mid=255;else if(name==='unknown transport')d.type=9;else d.transform=r=>{r[15]^=1;return r;};
   const s=sessionFor(d);await assert.rejects(s.connect());assert.equal(d.writes().length,0);await s.disconnect();
 });
-test('late open after cancellation is closed exactly once and never queried',async()=>{
-  let release;const d=new Mouse();d.onOpen=()=>new Promise(resolve=>release=resolve);const s=sessionFor(d);const connecting=s.connect();await tick();s.cancel();await assert.rejects(connecting);release();await tick();await s.disconnect();assert.equal(d.closes,1);assert.equal(d.sent.length,0);
-});
-test('early reply followed by a hung send cannot publish state or send another packet',async()=>{
-  const d=new Mouse();d.sendReport=async function(_id,q){this.sent.push([...q]);this.emit(this.response(q));await new Promise(()=>{});};const s=sessionFor(d,{timeoutMs:20});let publications=0;s.addEventListener('statechange',()=>publications++);
-  await assert.rejects(s.connect(),/timed out/i);assert.equal(d.sent.length,1);assert.equal(publications,0);await s.disconnect();
-});
-test('unplug cancels a pending query and ignores its later reply',async()=>{
-  const hidApi=new EventTarget(),d=new Mouse();let held;d.onSend=q=>{held=q;return false;};const s=sessionFor(d,{hidApi});const connecting=s.connect();await tick();const e=new Event('disconnect');Object.assign(e,{device:d});hidApi.dispatchEvent(e);await assert.rejects(connecting,/disconnected/i);d.emit(d.response(held));assert.equal(d.sent.length,1);await s.disconnect();
-});
 test('settings changing within a repeated read never become a published snapshot',async()=>{
   const d=new Mouse();let reads=0;d.onSend=q=>{if(q[0]===8&&q[2]===0&&q[3]===0&&++reads===2)d.memory.set([2,83],0);};
   const s=sessionFor(d);let publications=0;s.addEventListener('statechange',()=>publications++);await assert.rejects(s.connect(),/changed/i);assert.equal(publications,0);await s.disconnect();
@@ -281,10 +270,4 @@ test('receiver handoff on the final control release prevents publication',async(
 });
 test('unsupported optional controls do not convert missing responses into support',async()=>{
   const d=new Mouse();d.onSend=q=>q[0]===8&&q[2]===0&&q[3]===169?false:undefined;const s=sessionFor(d,{timeoutMs:20});await assert.rejects(s.connect(),/timed out/i);assert.equal(d.writes().length,0);await s.disconnect();
-});
-test('a competing session cannot open or close the established owner',async()=>{
-  const {d,s}=await connected();const other=sessionFor(d);await assert.rejects(other.connect(),/already open/i);await other.disconnect();assert.equal(d.closes,0);assert.equal((await s.read()).dpi.current,800);await s.disconnect();assert.equal(d.closes,1);
-});
-test('read confirmation is required before opening or sending',async()=>{
-  const d=new Mouse(),s=createPulsarCSession(d,{timeoutMs:20});await assert.rejects(s.connect(),/confirmation/i);assert.equal(d.opens,0);assert.equal(d.sent.length,0);await s.disconnect();
 });

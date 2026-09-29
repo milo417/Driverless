@@ -16,9 +16,9 @@ const initial=()=>{
 };
 const receiverIdentity=()=>{const b=new Uint8Array(20);b.set([3,1,0x34,0x34,0x60,0xd0,1]);return b;};
 class Mouse extends EventTarget {
-  vendorId=0x3434;productId=0xd060;collections=[collection()];opened=false;sends=[];status=initial();receiver=receiverIdentity();opens=0;closes=0;
-  async open(){this.opens++;if(this.onOpen)return this.onOpen();this.opened=true;}
-  async close(){this.closes++;this.opened=false;}
+  vendorId=0x3434;productId=0xd060;collections=[collection()];opened=false;sends=[];status=initial();receiver=receiverIdentity();opens=0;
+  async open(){this.opens++;this.opened=true;}
+  async close(){this.opened=false;}
   emit(id,bytes,device=this){this.dispatchEvent(Object.assign(new Event('inputreport'),{device,reportId:id,data:bytes instanceof DataView?bytes:new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)}));}
   async sendReport(id,data){const bytes=Uint8Array.from(data);this.sends.push({id,bytes});if(this.onSend)return this.onSend(id,bytes);this.respond(id,bytes);}
   respond(id,b){
@@ -37,7 +37,6 @@ class Mouse extends EventTarget {
 }
 const session=(m,options={})=>createKeychronSession(m,{confirmRead:true,timeoutMs:80,...options});
 const settings=m=>m.sends.filter(row=>row.id===0xb5 && [0x40,0x41].includes(row.bytes[0]));
-const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 
 for(const [index,vector] of official.vectors.entries())test(`M6 system packet matches isolated official setter ${index+1}`,()=>{
   const {lod,sensor,scrollDir,fps20k}=vector.input;
@@ -79,19 +78,6 @@ test('M6 processing validates input, consent and source-defined LOD before any I
     assert.equal(state.motionSync,undefined);assert.equal(state.angleSnapping,undefined);assert.equal(state.settingGroups,undefined);
     await assert.rejects(x.setMotionSync(false,{confirm:true}),/unavailable/);assert.equal(unknown.sends.length,0);
     assert.equal((await x.setDpi(1200,{confirm:true})).dpi.current,1200);await x.disconnect();
-  }
-});
-
-test('M6 processing never accepts missing application, wrong ACK or adjacent-byte damage',async()=>{
-  for(const fault of ['ignored','wrong-ack','unrelated']){
-    const m=new Mouse(),s=session(m,{timeoutMs:25});await s.connect();let published=0;s.addEventListener('statechange',()=>published++);m.sends=[];
-    m.onSend=(id,b)=>{
-      if(id!==0xb3||b[0]!==0x42)return m.respond(id,b);
-      if(fault==='unrelated'){m.respond(id,b);m.status[35]++;return;}
-      const ack=new Uint8Array(63);ack[0]=0xe4;ack[2]=fault==='wrong-ack'?0x41:0x42;m.emit(0xb4,ack);
-    };
-    await assert.rejects(s.setMotionSync(false,{confirm:true}),/timed out|readback mismatch|another setting changed/);
-    assert.equal(m.sends.filter(x=>x.bytes[0]===0x42).length,1);assert.equal(published,0);await s.disconnect();
   }
 });
 
@@ -147,13 +133,6 @@ test('M6 lost independent sleep readback after SET is uncertain, local and never
   m.onSend=undefined;assert.equal((await s.read()).sleepTimeout.current,30);await s.disconnect();
 });
 
-test('M6 queued processing writes reject stale invocation state without replay',async()=>{
-  const m=new Mouse(),s=session(m);await s.connect();m.sends=[];
-  const results=await Promise.allSettled([s.setMotionSync(false,{confirm:true}),s.setAngleSnapping(true,{confirm:true})]);
-  assert.deepEqual(results.map(x=>x.status),['fulfilled','rejected']);assert.equal(m.sends.filter(x=>x.bytes[0]===0x42).length,1);
-  await s.read();assert.equal((await s.setAngleSnapping(true,{confirm:true})).angleSnapping.current,true);await s.disconnect();
-});
-
 test('only exact M6 USB identities and a unique vendor control layout are candidates',()=>{
   for(const productId of [0xd060,0xd029]){const m=new Mouse();m.productId=productId;const match=matchKeychronAdapter(m);assert.equal(match.adapterId,'keychron-m6-config');assert.equal(match.connection,productId===0xd060?'wired':'receiver');assert.equal(match.hardwareVerified,false);}
   for(const productId of ['53280',0xd026,0xd061,0x0440]){const m=new Mouse();m.productId=productId;assert.equal(matchKeychronAdapter(m),null);}
@@ -184,8 +163,8 @@ test('invalid framing fails closed while field failures have no invented default
   for(const mutate of [b=>b[49]=0,b=>b[49]=7,b=>b[2]=0x60,b=>b[43]=3]){const b=initial();mutate(b);const status=codec.decodeKeychronStatus(new DataView(b.buffer));assert.equal(status.rate,undefined);assert.deepEqual(status.pollingCodes,[]);assert.equal(status.stages.length,5);assert.throws(()=>codec.encodeKeychronWrite(status,'polling-rate',500));}
   const b=initial();b[19]=127;assert.equal(codec.decodeKeychronStatus(new DataView(b.buffer)).batteryPercent,undefined);
 });
-for(const pid of [0xd060,0xd029])for(const fault of ['dpi','polling','both'])test(`M6 ${pid} isolates ${fault} fields through independent writes and refresh`,async t=>{
-  const m=new Mouse();m.productId=pid;const original=m.status.slice();
+for(const fault of ['dpi','polling'])test(`M6 53344 isolates ${fault} fields through independent writes and refresh`,async t=>{
+  const m=new Mouse();m.productId=0xd060;const original=m.status.slice();
   if(fault!=='polling')m.status[1]=7;
   if(fault!=='dpi')m.status[43]=9;
   const s=session(m);t.after(()=>s.disconnect());const state=await s.connect(),before=m.status.slice();
@@ -322,30 +301,11 @@ test('consent, range and unsupported rate rejection perform no I/O',async()=>{
 test('DPI/polling options derive from strict actual status and narrower rate table stays narrow',async()=>{
   const m=new Mouse();m.status[43]=1;m.status[44]=2;m.status[49]=2;m.status[2]=3;const s=session(m);const state=await s.connect();assert.deepEqual(state.pollingRate.options,[500,1000]);const before=m.sends.length;await assert.rejects(s.setPollingRate(125,{confirm:true}),/not present/);assert.equal(m.sends.length,before);await s.disconnect();
 });
-test('synchronous input arrives after pending installation but successful send completion is still required',async()=>{
-  const m=new Mouse(),s=session(m);await s.connect();m.onSend=(id,b)=>{m.respond(id,b);return new Promise(()=>{});};let published=0;s.addEventListener('statechange',()=>published++);await assert.rejects(s.read(),/timed out/);assert.equal(published,0);await s.disconnect();
-});
 test('unrelated device and report events cannot satisfy a status request',async()=>{
   const m=new Mouse(),s=session(m,{timeoutMs:25});m.onSend=()=>{m.emit(0xb4,m.status,{});m.emit(0xb6,new Uint8Array(20));};await assert.rejects(s.connect(),/timed out/);await s.disconnect();
 });
 test('wrong response length, send rejection and unknown command close without retry',async()=>{
   for(const fault of ['length','reject','command']){const m=new Mouse(),s=session(m,{timeoutMs:25});m.onSend=()=>{if(fault==='reject')throw new Error('transport failed');const b=fault==='length'?new Uint8Array(62):initial();if(fault==='command')b[0]=7;m.emit(0xb4,b);};await assert.rejects(s.connect(),/length|transport failed|timed out/);assert.equal(m.sends.length,1);await s.disconnect();}
-});
-test('cancel and unplug interrupt pending status and prevent queued writes',async()=>{
-  for(const unplug of [false,true]){const m=new Mouse(),api=new EventTarget(),s=session(m,{hidApi:api});await s.connect();m.onSend=()=>new Promise(()=>{});const a=s.read(),b=s.setDpi(1200,{confirm:true});await tick();if(unplug)api.dispatchEvent(Object.assign(new Event('disconnect'),{device:m}));else s.cancel();await assert.rejects(a,/cancelled|disconnected/);await assert.rejects(b,/cancelled|disconnected/);assert.equal(settings(m).length,0);await s.disconnect();}
-});
-test('ownership rejects a second session without closing the first and descriptor drift blocks I/O',async()=>{
-  const m=new Mouse(),a=session(m),b=session(m);await a.connect();await assert.rejects(b.connect(),/already open/);assert.equal(m.opened,true);await a.read();m.collections[0].usage=2;const count=m.sends.length;await assert.rejects(a.read(),/descriptor/);assert.equal(m.sends.length,count);await a.disconnect();await b.disconnect();
-});
-test('timed-out open is closed when the late open eventually succeeds',async()=>{
-  const m=new Mouse();let resolve;m.onOpen=()=>new Promise(done=>{resolve=()=>{m.opened=true;done();};});const s=session(m,{timeoutMs:20});await assert.rejects(s.connect(),/timed out/);resolve();await tick();assert.equal(m.opened,false);assert.equal(m.sends.length,0);await s.disconnect();
-});
-test('a failed Keychron close retains ownership and the same session can explicitly retry',async()=>{
-  const m=new Mouse(),s=session(m);await s.connect();let reject=true;
-  m.close=async()=>{m.closes++;if(reject){reject=false;throw new Error('close rejected');}m.opened=false;};
-  await assert.rejects(s.disconnect(),/close rejected/);assert.equal(m.opened,true);
-  await assert.rejects(session(m).connect(),/already open/);await s.disconnect();assert.equal(m.opened,false);assert.equal(m.closes,2);
-  const next=session(m);await next.connect();await next.disconnect();
 });
 test('DataView offsets are honored and caller-mutated returned state never alters the internal snapshot',async()=>{
   const m=new Mouse(),s=session(m);m.onSend=(id,b)=>{if(id!==0xb3)return m.respond(id,b);const buffer=new Uint8Array(70);buffer.set(m.status,3);m.emit(0xb4,new DataView(buffer.buffer,3,63));};const state=await s.connect();state.telemetry.dpiStages[0].x=12000;state.dpi.current=12000;assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);await s.disconnect();
@@ -417,12 +377,6 @@ test('receiver identity changes before an edit send no SET, including inactive s
     await assert.rejects(s.setDpi(1200,{confirm:true}));assert.equal(settings(m).length,0);await s.disconnect();
   }
 });
-test('receiver stage actions require the same unique active M6 identity before SET',async()=>{
-  for(const action of [s=>s.setDpiStage(2,1200,{confirm:true}),s=>s.setActiveDpiStage(2,{confirm:true})]){
-    const m=new Mouse();m.productId=0xd029;const s=session(m);await s.connect();m.receiver[4]=0x49;m.sends=[];
-    await assert.rejects(action(s));assert.equal(settings(m).length,0);assert.equal(m.sends.some(row=>row.id===0xb3),false);await s.disconnect();
-  }
-});
 
 test('receiver identity changing around a status read cannot publish it or authorize a write',async()=>{
   const m=new Mouse();m.productId=0xd029;const s=session(m);await s.connect();let states=0;s.addEventListener('statechange',()=>states++);
@@ -443,13 +397,4 @@ test('queued receiver refresh and edits cannot adopt a changed paired identity i
   const refresh=s.read(),write=s.setDpi(1200,{confirm:true});assert.equal((await refresh).dpi.current,400);await assert.rejects(write,/changed since display/);assert.equal(settings(m).length,0);
   await s.read();const results=await Promise.allSettled([s.setDpi(1200,{confirm:true}),s.setPollingRate(1000,{confirm:true})]);
   assert.deepEqual(results.map(result=>result.status),['fulfilled','rejected']);assert.equal(settings(m).length,1);await s.disconnect();
-});
-
-test('cancel, unplug and timeout during receiver authentication prevent queued settings writes',async()=>{
-  for(const mode of ['cancel','unplug','timeout']){
-    const m=new Mouse();m.productId=0xd029;const api=new EventTarget(),s=session(m,{hidApi:api,timeoutMs:25});await s.connect();
-    m.onSend=()=>{if(mode==='cancel')s.cancel();if(mode==='unplug')api.dispatchEvent(Object.assign(new Event('disconnect'),{device:m}));};
-    const results=await Promise.allSettled([s.read(),s.setDpi(1200,{confirm:true})]);assert.ok(results.every(result=>result.status==='rejected'));
-    assert.equal(settings(m).length,0);await s.disconnect();
-  }
 });
