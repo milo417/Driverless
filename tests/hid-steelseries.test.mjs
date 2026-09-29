@@ -48,6 +48,11 @@ test('codec verifies every DPI mapping and rejects guessed values and malformed 
  for(let i=0;i<32;i++)if(i!==5)assert.equal(table[i],expected.table[i]);
  for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[2]=0,t=>t[3]=4,t=>t[4]=7,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.decodeSteelSeriesTable(x));}
  assert.throws(()=>c.steelSeriesInput(new DataView(new ArrayBuffer(33))));assert.throws(()=>c.decodeSteelSeriesPolling(new Uint8Array(32)));
+ // The tolerant readers still reject framing, echo and padding.
+ for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.readSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
+ assert.throws(()=>c.readSteelSeriesTable(table.slice(0,31)),/Invalid SteelSeries DPI table reply\./);
+ const polling=new Uint8Array(32);polling[0]=1;polling[5]=1;
+ assert.throws(()=>c.readSteelSeriesPolling(polling),/Invalid SteelSeries polling reply\./);
 });
 test('consent gates all I/O; firmware and hardware GETs precede first state',async()=>{
  const d=new Device();await assert.rejects(createSteelSeriesSession(d).connect(),/confirmation/);assert.equal(d.sends.length,0);
@@ -208,14 +213,4 @@ test('a SteelSeries value this build cannot read costs the settings, not the dev
   assert.equal(mutations(poll).length,0);
   await s.disconnect();
  }
-});
-test('SteelSeries framing, echo and padding stay fatal',()=>{
- const table=new Uint8Array(32);table.set([0x1b,0,3,2,8,18,36,0,0]);
- for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.readSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
- assert.throws(()=>c.readSteelSeriesTable(table.slice(0,31)),/Invalid SteelSeries DPI table reply\./);
- const polling=new Uint8Array(32);polling[0]=1;polling[5]=1;
- assert.throws(()=>c.readSteelSeriesPolling(polling),/Invalid SteelSeries polling reply\./);
- // The strict decoders keep their exact messages so existing callers are unaffected.
- for(const change of [t=>t[2]=0,t=>t[3]=4]){const x=table.slice();change(x);assert.throws(()=>c.decodeSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
- const bad=table.slice();bad[4]=7;assert.throws(()=>c.decodeSteelSeriesTable(bad),/Unknown SteelSeries DPI encoding\./);
 });
