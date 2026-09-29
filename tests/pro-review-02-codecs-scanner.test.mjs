@@ -125,6 +125,8 @@ test('real rethrows and reassigned catch variables are distinguished', () => {
   const reassigned = scanSource("export function readX(){try{}catch(error){error=new Error('Bad DPI.');throw error;}}");
   assert.equal(reassigned[0].classification, 'value');
   assert.ok(reassigned[0].contextHash);
+  const shadowed = scanSource("export function readX(){try{}catch(error){{const error=new Error('Bad DPI.');throw error;}}}");
+  assert.equal(shadowed.length, 1); assert.equal(shadowed[0].classification, 'value'); assert.equal(shadowed[0].message, 'Bad DPI.');
 });
 
 test('decoder class properties and private helper methods are reachable', () => {
@@ -142,6 +144,9 @@ test('a later statement annotation cannot hide an earlier value throw', () => {
 test('an async helper rejection is not caught by a synchronous try', () => {
   const source = `async function helper(){throw new Error('Bad value.');} export function readX(){try{return helper();}catch(e){return null;}}`;
   assert.ok(readerValueThrows(analyzeSource(source, file), file, 'readX').length > 0);
+  // A callback returned from the try throws later, outside it.
+  const deferred = scanSource(`export function readX(){try{return ()=>{throw new Error('Bad value.');};}catch(e){return null;}}`);
+  assert.equal(deferred[0].classification, 'value');
 });
 
 test('all-type named imports do not widen registry reachability', () => {

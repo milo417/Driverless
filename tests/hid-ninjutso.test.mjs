@@ -169,7 +169,9 @@ test('Ninjutso SET vectors independently encode profile, enabled table and LE16 
   assert.deepEqual([...table.data.slice(0,17)],[5,0,0,1,0,2,22,0,3,7,0,15,0,32,0,0,0]);assert.ok(table.data.slice(17).every(x=>x===0));
   assert.deepEqual([...encodeNinjutsoV2PollingWrite(0,4000).data.slice(0,9)],[6,0,0,1,0,0,22,0,2]);
   assert.deepEqual([...encodeNinjutsoV2ActiveStageWrite(2,3).data.slice(0,9)],[14,0,0,1,0,2,22,0,3]);
-  for(const values of [[],[0],[51],[26050],Array(5).fill(800)])assert.throws(()=>encodeNinjutsoV2DpiWrite(0,values,26000));
+  const bounds=encodeNinjutsoV2DpiWrite(2,[100,150,800,30000],30000);
+  assert.deepEqual([...bounds.data.slice(0,17)],[5,0,0,1,0,2,22,0,4,1,0,2,0,15,0,0x57,2]);assert.ok(bounds.data.slice(17).every(x=>x===0));
+  for(const values of [[],[0],[51],[26050],Array(5).fill(800),new Array(1),[800,,1600],[undefined],[NaN],[Infinity],[99]])assert.throws(()=>encodeNinjutsoV2DpiWrite(0,values,26000));
   assert.throws(()=>encodeNinjutsoV2DpiWrite(3,[800],26000));assert.throws(()=>encodeNinjutsoV2PollingWrite(0,500));assert.throws(()=>encodeNinjutsoV2ActiveStageWrite(0,4));
 });
 
