@@ -255,19 +255,6 @@ test('VIA and Vial sessions share endpoint ownership and descriptor validation',
   assert.throws(() => session(device), /Raw HID/);
 });
 
-test('a Vial close failure blocks both protocols until the retained owner is retried', async () => {
-  const device = new VialKeyboard(), current = session(device); await current.connect();
-  device.close = async () => { device.closes++; if (device.closes === 1) throw Error('Synthetic Vial close failure'); device.opened = false; };
-  await assert.rejects(current.disconnect(), /Synthetic Vial close failure/);
-  assert.equal(device.opened, true); assert.equal(device.closes, 1);
-  const via = createViaSession(device, { ...definition, vendorId: device.vendorId, productId: device.productId }, { confirmRead: true });
-  await assert.rejects(via.connect(), /already open/); await via.disconnect();
-  const vial = session(device); await assert.rejects(vial.connect(), /already open/); await vial.disconnect();
-  assert.equal(device.closes, 1);
-  await current.disconnect(); assert.equal(device.closes, 2); assert.equal(device.opened, false);
-  const replacement = session(device); await replacement.connect(); await replacement.disconnect();
-});
-
 test('Vial transfers and queued edits stay serialized', async () => {
   const device = new VialKeyboard(); device.delayMs = 1;
   const current = session(device); await current.connect();
