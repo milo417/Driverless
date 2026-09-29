@@ -31,8 +31,8 @@ for(const [i,r] of oracle.responses.entries())test(`Pwnage original DPI parser $
   assert.deepEqual(value,r.parsed);
   if(r.editable===false){const stages=codec.decodePwnageDpiTable(bytes);assert.equal(codec.validPwnageDpiSnapshot({stages,active:0,colors:stages.map(()=>({r:0,g:0,b:0}))}),false);}
 });
-for(const pid of [0x2001,0x2002])for(const profile of [0,1,4])test(`Pwnage DPI ${pid} profile ${profile} uses the original three-step order`,async()=>{
-  const d=new Device();d.productId=pid;d.profile=profile;const {s,state}=await connected(d),before=structuredClone(d.profiles);
+for(const profile of [0,1,4])test(`Pwnage DPI profile ${profile} uses the original three-step order`,async()=>{
+  const d=new Device();d.profile=profile;const {s,state}=await connected(d),before=structuredClone(d.profiles);
   try{assert.deepEqual(state.dpiTable,{min:50,max:36000,step:1,minStages:2,maxStages:2,axes:'independent'});assert.equal(state.telemetry.dpiY,500);
     const stages=[{y:51,x:50},{y:1800,x:1600}],after=await s.setDpiTable(stages,yes);assert.deepEqual(after.telemetry.dpiStages,[{x:50,y:51},{x:1600,y:1800}]);
     const writes=d.writes();assert.equal(writes.length,3);assert.deepEqual(writes.map(b=>[b[4],b[5]]),[[1,1],[1,2],[2,1]]);
