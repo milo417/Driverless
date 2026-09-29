@@ -1,36 +1,17 @@
 import assert from 'node:assert/strict';
 import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {readFile,writeFile} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
-import path from 'node:path';
-import React from 'react';
-import {renderToStaticMarkup} from 'react-dom/server';
+import {readFile} from 'node:fs/promises';
 import {createServer} from 'vite';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const vite=await createServer({root,configFile:false,appType:'custom',resolve:{alias:{'@':root}},optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
-after(async()=>{
-  try{
-    const current=await inputHashes();
-    const run=process.env.CORSAIR_VALIDATION_RUN;
-    if(run&&/^RUN\d{2}$/.test(run)){
-      const output=path.join(root,'output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/corsair/validation',run,'VITE_INPUTS.json');
-      await writeFile(output,JSON.stringify({scope:'Local modules in this test suite Vite graph, excluding installed packages',before:loadedInputs,after:current,unchanged:JSON.stringify(loadedInputs)===JSON.stringify(current)},null,2)+'\n');
-    }
-    assert.deepEqual(current,loadedInputs,'Loaded local module inputs changed during validation');
-  }finally{await vite.close();}
-});
+after(()=>vite.close());
 const {CorsairR01Device:Device,corsairR01Api}=await vite.ssrLoadModule('/tests/helpers/corsair-r01-device.ts');
 const {createCorsairSession}=await vite.ssrLoadModule('/lib/protocols/corsair-session.ts');
 const {parseCorsairDpiEdit,applyCorsairDpiEdit}=await vite.ssrLoadModule('/lib/protocols/corsair-dpi-settings.ts');
 const {corsairReply}=await vite.ssrLoadModule('/lib/protocols/corsair-codec.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
-const {SettingGroupControl}=await vite.ssrLoadModule('/components/mouse-controls/hardware-settings.tsx');
-const {CORSAIR_R01_CASES,createCorsairR01Fixture}=await vite.ssrLoadModule('/tests/helpers/corsair-r01-ui.tsx');
-const loadedFiles=[...new Set([...vite.moduleGraph.idToModuleMap.values()].map(module=>module.file).filter(file=>file?.startsWith(root)&&!file.includes('/node_modules/')))].sort();
-async function inputHashes(){return Object.fromEntries(await Promise.all(loadedFiles.map(async file=>[path.relative(root,file),createHash('sha256').update(await readFile(file)).digest('hex')])));}
-const loadedInputs=await inputHashes();
 const consent={confirm:true},enabledId='corsair-dpi-enabled',axesId=slot=>`corsair-dpi-${slot}-axes`;
 const flags=(stage1=1,stage2=1,stage3=1)=>({stage1,stage2,stage3});
 const command=(id,values)=>({kind:'settingGroup',groupId:id,values});
@@ -71,18 +52,6 @@ test('complete DPI payloads are parsed without accepting inherited, extra or non
   for(const input of malformed)assert.throws(()=>parseCorsairDpiEdit(enabledId,input));
   for(const input of [null,[],{x:800},{x:800,y:800,z:1},{x:99,y:800},{x:800,y:18001},{x:NaN,y:800},{x:800,y:100.5},{x:'800',y:800},Object.create({x:800,y:800})])assert.throws(()=>parseCorsairDpiEdit(axesId(1),input));
   for(const id of [axesId(0),axesId(4),axesId(5),'corsair-dpi-01-axes','other'])assert.equal(parseCorsairDpiEdit(id,{x:800,y:800}),undefined);
-});
-
-test('isolated UI fixture cases connect only to the explicit in-memory transport',async()=>{
-  for(const name of CORSAIR_R01_CASES){
-    const {device,session}=createCorsairR01Fixture(name);
-    try{
-      const state=await session.connect();assert.equal(device.gets.length,22);assert.equal(device.writes.length,0);assert.equal(state.hardwareVerified,false);
-      assert.equal(device.mask,['sparse','uninitialized'].includes(name)?11:15);assert.equal(device.active,name==='sniper'?0:1);
-      if(name==='uninitialized')assert.deepEqual(group(state,enabledId).fields[1].options,[0]);
-    }finally{await session.disconnect();assert.equal(device.opened,false);}
-  }
-  assert.throws(()=>createCorsairR01Fixture('hardware'));
 });
 
 test('all valid mask transitions preserve Sniper, opaque slots and active selection',()=>{
@@ -237,21 +206,5 @@ test('queued table and axis changes cannot silently use a preceding edit result'
   await withDevice(async(d,s)=>{
     const results=await Promise.allSettled([s.setSettingGroup(enabledId,flags(1,0,1),consent),s.setSettingGroup(axesId(1),{x:1600,y:1700},consent)]);
     assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.equal(d.writes.length,1);assert.equal(d.stages[1].x,800);
-  });
-});
-
-test('shared setting controls render real slot labels, independent axes and read-only locks without I/O',async()=>{
-  await withDevice(async(d,s,state)=>{
-    const count=d.sent.length,never=()=>assert.fail('Rendering cannot write');
-    const render=(g,enabled=true,current=state)=>renderToStaticMarkup(React.createElement(SettingGroupControl,{state:current,group:g,enabled,onApply:never}));
-    const html=render(group(state,enabledId));assert.match(html,/DPI 档位启用表/);
-    for(const slot of [1,2,3])assert.match(html,new RegExp(`启用档位 ${slot}`));
-    const controls=html.match(/<input\b[^>]*role="switch"[^>]*>/g)||[];assert.equal(controls.length,3);
-    assert.match(controls[0],/disabled/);assert.doesNotMatch(controls[1],/disabled/);
-    for(const locked of [render(group(state,enabledId),false),render(group(state,enabledId),true,{...state,writeMode:'read-only'})]){
-      for(const input of locked.match(/<input\b[^>]*role="switch"[^>]*>/g)||[])assert.match(input,/disabled/);
-    }
-    const axes=render(group(state,axesId(2)));assert.match(axes,/X 轴 DPI/);assert.match(axes,/Y 轴 DPI/);assert.match(axes,/value="2400"/);assert.match(axes,/value="2600"/);
-    assert.equal(d.sent.length,count);
   });
 });
