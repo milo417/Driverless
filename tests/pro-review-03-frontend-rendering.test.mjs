@@ -8,7 +8,8 @@ import {createServer} from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({root, configFile: false, appType: 'custom', resolve: {alias: {'@': root}}, esbuild: {jsx: 'automatic'}, optimizeDeps: {noDiscovery: true, include: []}, server: {middlewareMode: true, hmr: false, ws: false}});
 after(() => vite.close());
-const {HardwareControls, canApplyHardwareValue} = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {HardwareControls} = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {canApplyHardwareValue} = await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 
 const renderSleep = seconds => {
   // koone-session.ts preserves raw seconds but supplies editable minutes only

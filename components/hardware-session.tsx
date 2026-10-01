@@ -22,8 +22,6 @@ import { formatDeviceError } from '@/lib/protocols/core/error-text';
 import { observeWriteProgress, type DeviceWritePhase } from '@/lib/protocols/write-progress';
 import './hardware-session.css';
 
-export { performHardwareWrite } from '@/lib/protocols/control-actions';
-
 export interface SupportMatch {
   fingerprint: string;
   status: string;

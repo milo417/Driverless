@@ -21,8 +21,6 @@ import type { SettingDraftCache } from '@/lib/protocols/setting-drafts';
 import './mouse-controls.css';
 
 export type HardwareControlTab = 'performance' | 'buttons' | 'macros' | 'lighting' | 'power' | 'config';
-export { canApplyHardwareValue } from '@/lib/protocols/control-actions';
-export type { HardwareWriteKind } from '@/lib/protocols/control-actions';
 
 function Unavailable({ children }: { children?: ReactNode }) {
   const l = useControlText();
