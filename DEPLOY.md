@@ -186,9 +186,9 @@ GitHub 专用 Cloudflare 与 SSH secrets 尚未完成实跑验权，因此不能
 
 ## 8. 本地开发与测试
 
-`npm run dev:local`（`npm run dev` 是同一命令）启动页面与 API，默认地址 `http://127.0.0.1:4173`。启动器在 `.mouselab-local/postgres` 运行一个本机 PostgreSQL 18（首次启动时创建，之后保留数据），执行与发布相同的迁移和目录导入，然后启动 `server/vps.mjs`。它显式替换继承的 `DATABASE_URL`，清空 `ORIGIN_SHARED_SECRET`，设置 `API_ONLY=0`；本地数据库只监听 `127.0.0.1`，与生产 PostgreSQL 不同步。旧的 `.mouselab-local/mouselab.sqlite` 不再读取，数据不会自动迁移，需要时自行删除。
+`npm run dev` 启动页面与 API，默认地址 `http://127.0.0.1:4173`。启动器在 `.mouselab-local/postgres` 运行一个本机 PostgreSQL 18（首次启动时创建，之后保留数据），执行与发布相同的迁移和目录导入，然后启动 `server/vps.mjs`。它显式替换继承的 `DATABASE_URL`，清空 `ORIGIN_SHARED_SECRET`，设置 `API_ONLY=0`；本地数据库只监听 `127.0.0.1`，与生产 PostgreSQL 不同步。旧的 `.mouselab-local/mouselab.sqlite` 不再读取，数据不会自动迁移，需要时自行删除。
 
-测试不需要准备数据库：`npm test`、`npm run test:api`（先构建 `dist-vps`，`server/vps.test.mjs` 需要它）或 `node scripts/verify.mjs` 里的数据库测试，每个测试进程按需启动一个临时 PostgreSQL，每个测试数据库是一个随机 schema，结束后删除服务器和数据目录。设置 `TEST_DATABASE_URL` 时改用该服务器（CI 的临时 PostgreSQL 18 服务），同样按 schema 隔离；不要把它指向生产库。
+测试不需要准备数据库：`npm test`（即 `node scripts/verify.mjs`）里的数据库测试，每个测试进程按需启动一个临时 PostgreSQL，每个测试数据库是一个随机 schema，结束后删除服务器和数据目录。设置 `TEST_DATABASE_URL` 时改用该服务器（CI 的临时 PostgreSQL 18 服务），同样按 schema 隔离；不要把它指向生产库。
 
 **为什么用 embedded-postgres。** 本地与测试的 PostgreSQL 来自 npm 开发依赖 [`embedded-postgres`](https://github.com/leinelissen/embedded-postgres)：它附带各平台的真实 PostgreSQL 18 二进制（macOS arm64 约 140 MB，Linux x64 约 60 MB，只安装当前平台的一份），作为子进程运行，创建并启动一个临时库约 1 秒（机器首次运行、磁盘缓存为空时实测约 5 秒），不需要 Docker 或系统安装。生产代码仍只有一条路径：`server/postgres.mjs` 通过 `pg` 驱动连接普通的 `DATABASE_URL`，本地、测试和生产走同一段代码。评估过的另外两种方式：
 

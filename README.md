@@ -121,7 +121,7 @@ Redragon、Microsoft、moddoMOUSE、Attack Shark 等只有编解码器或离线�
 
 ```sh
 npm ci
-npm run dev:local
+npm run dev
 ```
 
 默认地址为 `http://127.0.0.1:4173`，页面和 API 同源，只监听本机；可用 `MOUSELAB_DEV_PORT` 固定端口。启动器在 `.mouselab-local/postgres` 运行一个本机 PostgreSQL 18（开发依赖 `embedded-postgres`，不需要 Docker 或系统安装，首次启动时创建），执行与发布相同的迁移，清除继承的生产数据库和服务认证配置，并幂等导入 `data/upstream/` 的公开目录，不生成虚构的用户报告；本地数据不与线上同步。管理员密钥每次启动轮换，写入 `.mouselab-local/admin-token.txt`（仅当前用户可读写），在管理界面填入即可查看研究队列。不要提交 `.mouselab-local/`，也不要用本地密钥部署生产环境。

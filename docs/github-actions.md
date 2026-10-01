@@ -20,7 +20,7 @@ POSIX 进程组先 TERM、1 秒后 KILL；本地 Windows 只保证直属子进�
 
 CI 使用临时 PostgreSQL 18 service，`TEST_DATABASE_URL` 指向该 runner 的数据库。文件里的数据库密码只用于这次临时容器，不是 VPS 密码。每个测试数据库是一个隔离 schema，用完删除；CI 不连接生产 PostgreSQL、R2 或 VPS。没有 `TEST_DATABASE_URL` 的环境（本机）由测试自己启动临时 PostgreSQL（`embedded-postgres`），同样全部运行。发布包构建里的冒烟检查总是使用这种临时 PostgreSQL。
 
-`npm run build:website` 生成欧洲 VPS 使用的发布包（API 与 SSR 网站，同一提交）和客户端资源；`npm run build:edge` 是该构建的兼容别名。Cloudflare Worker 本身只负责静态资源、公开入口和经 VPC/Tunnel 到 VPS 的代理，不在 Cloudflare 执行 SSR。
+`npm run build:website` 生成欧洲 VPS 使用的发布包（API 与 SSR 网站，同一提交）和客户端资源。Cloudflare Worker 本身只负责静态资源、公开入口和经 VPC/Tunnel 到 VPS 的代理，不在 Cloudflare 执行 SSR。
 
 两个官方 GitHub Actions 固定到已核实的 v6 提交哈希；Node.js 项目运行时固定为 22。GitHub token 只有 `contents: read`；checkout 不持久化凭证。PR 测试不继承 Cloudflare 或 SSH 密钥。没有自动部署 push 触发器，也没有 `pull_request_target`。
 

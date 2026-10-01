@@ -6,7 +6,7 @@
 
 ```sh
 npm ci
-npm run dev:local
+npm run dev
 ```
 
 使用 Node.js 22.13+ 和桌面 Chrome / Edge，打开终端显示的 localhost 地址，默认 `http://127.0.0.1:4173`。启动时使用 `.mouselab-local/postgres` 里的本地 PostgreSQL（`embedded-postgres`，首次启动时创建，不需要 Docker），从两份本地来源目录导入 594 条公开资料（OpenMouse 345、厂商目录 249）。`/app?demo=1` 仅演示；真实鼠标从 `/app` 的选择入口授权。VIA 键盘使用 `/keyboard`，无设备预览为 `/keyboard?demo=1`。

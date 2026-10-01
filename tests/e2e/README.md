@@ -57,13 +57,13 @@ npm run test:e2e -- "while a write is in flight"
    leaves no test to run in a file, node runs `after` straight away, and a
    Chrome started later would keep the run from ever ending.
 2. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
-   `npm run dev:local` and the VPS use, into a temporary folder, and serves it
+   `npm run dev` and the VPS use, into a temporary folder, and serves it
    with `vite preview` on a random `127.0.0.1` port. The single-page fallback
    turns `/mouse` into the app. There is no API server and no database. The
    one API call these scenarios make, the result card loading the public
    catalog from `/api/v1/compatibility`, is answered by the test (see
    `catalog` below). A scenario that needs the support lookup or to submit a
-   report would need `npm run dev:local` instead.
+   report would need `npm run dev` instead.
 3. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
    a small DevTools Protocol helper.
 4. `openMousePage()` opens `/mouse` in a new browser context for each test, so
