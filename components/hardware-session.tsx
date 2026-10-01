@@ -17,7 +17,7 @@ import { retainedSettingDraftsFor } from '@/lib/protocols/setting-drafts';
 import { canDispatchHardwareCommand, performHardwareCommand, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { confirmMacroDraftWrite, retainedMacroDraftsFor } from '@/lib/protocols/macro-drafts';
 import { closeRetainedMouseSessions, retainedMouseSessionsFor } from '@/lib/protocols/session-cleanup';
-import { deviceErrorData } from '@/lib/protocols/core/device-error';
+import { deviceErrorData, type DeviceError } from '@/lib/protocols/core/device-error';
 import { formatDeviceError } from '@/lib/protocols/core/error-text';
 import { observeWriteProgress, type DeviceWritePhase } from '@/lib/protocols/write-progress';
 import './hardware-session.css';
@@ -212,8 +212,6 @@ export function HardwareSession({ device, adapter, snapshot, connected, reported
   const handleDisconnect = useCallback((current: MouseSession, event: Event) => {
     if (!alive.current || session.current !== current) return;
     const interruptedWrite = activeOperation.current === 'write';
-    const detail = (event as CustomEvent<{ reason?: string; error?: Error } | Error | undefined>).detail;
-    const reason = detail instanceof Error ? detail.message : detail?.reason;
     writeProgressCleanup.current?.();
     writeProgressCleanup.current = null;
     generation.current += 1;
@@ -224,7 +222,7 @@ export function HardwareSession({ device, adapter, snapshot, connected, reported
     setOperation(null);
     setWritePhase(null);
     setSessionClosed(true);
-    const cause = detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
+    const cause = (event as CustomEvent<DeviceError | undefined>).detail ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
     showError(hardwareSessionErrorMessage(cause, locale), cause);
     setNotice(interruptedWrite ? WRITE_CUT_OFF : '');
     onStatusChange('failed');
