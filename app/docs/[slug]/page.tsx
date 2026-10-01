@@ -9,7 +9,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const chapter = docChapter(slug);
   if (!chapter) return {};
-  return { title: `${chapter.title.zh} / ${chapter.title.en} / Driverless`, alternates: { canonical: `/docs/${slug}` } };
+  const title = chapter.headTitle ?? `${chapter.title.zh} / ${chapter.title.en}`;
+  return { title: `${title} / Driverless`, alternates: { canonical: `/docs/${slug}` } };
 }
 export default async function DocPage({ params }: PageProps) {
   const { slug } = await params;
