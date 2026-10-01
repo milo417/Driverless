@@ -415,7 +415,7 @@ export function HardwareSession({ device, adapter, snapshot, connected, reported
       <button type="button" className="device-text-action" disabled={busy} onClick={() => void run('read', current => current.read())}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
     </div>}
     {readbackStale && !unplugged && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
-    {!unplugged && <HardwareControls state={state} connected={available} readbackStale={readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} navigation="tabs" macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>
+    {!unplugged && <HardwareControls state={state} connected={available} readbackStale={readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>
 <details className="hs-technical">
       <summary>{l('会话、回读与导出', 'Session, readback and export')}</summary>
       <div className="hs-technical-body">

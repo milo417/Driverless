@@ -15,6 +15,7 @@ const {createZaunkoenigSession}=await vite.ssrLoadModule('/lib/protocols/zaunkoe
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {canDispatchHardwareWrite,performHardwareWrite}=await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const report=(reportId,count)=>({reportId,items:[{reportSize:8,reportCount:count}]});
 const channel=()=>({usagePage:0xff00,usage:1,children:[],inputReports:[],outputReports:[],featureReports:[report(2,48),report(3,4)]});
 const view=bytes=>{const storage=new Uint8Array(bytes.length+7);storage.set(bytes,3);return new DataView(storage.buffer,3,bytes.length);};
@@ -41,7 +42,7 @@ class Device extends EventTarget {
 }
 const session=(device,options={})=>createZaunkoenigSession(device,{confirmRead:true,timeoutMs:80,...options});
 const never=()=>assert.fail('Rendering must not write');
-const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'performance',onApply:never,onApplyCommand:never,...props})));
+const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'performance',onApply:never,onApplyCommand:never,...props})));
 
 for(const productId of [0xa3cf,0xa462])test(`Zaunkoenig ${productId.toString(16)} completes all six source-listed settings through shared dispatch`,async()=>{
   const d=new Device(productId),s=session(d);

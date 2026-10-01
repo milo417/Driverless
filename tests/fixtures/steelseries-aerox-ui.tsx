@@ -7,6 +7,7 @@ import { createSteelSeriesAerox3Session } from '../../lib/protocols/steelseries-
 import type { DeviceRuntimeState } from '../../lib/protocols/runtime';
 import type { HidApi } from '../../lib/hid';
 import { AeroxDevice, fixtureKind } from '../helpers/steelseries-aerox-device.mjs';
+import { hardwareControlsProps } from '../helpers/hardware-controls-props';
 
 const device = new AeroxDevice();
 const session = createSteelSeriesAerox3Session(device, { confirmRead: true, hidApi: new EventTarget() as unknown as HidApi });
@@ -24,6 +25,7 @@ function App() {
   const [forcedBusy, forceBusy] = useState(false);
   const [forcedStale, forceStale] = useState(false);
   const [error, setError] = useState('');
+  const [controls] = useState(hardwareControlsProps);
   Object.assign(record, { state, busy: busy || forcedBusy, stale: stale || forcedStale, error });
   useEffect(() => {
     const receive = (event: Event) => setState((event as CustomEvent<DeviceRuntimeState>).detail);
@@ -52,7 +54,7 @@ function App() {
     <p>{fixtureKind}</p>
     <output id="fixture-status">{state ? 'ready' : 'connecting'}; {record.successes} completed actions</output>
     {error && <p id="fixture-error" role="alert">{error}</p>}
-    <HardwareControls state={state} connected={!!state} busy={busy || forcedBusy} readbackStale={stale || forcedStale}
+    <HardwareControls {...controls} state={state} connected={!!state} busy={busy || forcedBusy} readbackStale={stale || forcedStale}
       initialTab="performance" dpiSessionId="steelseries-aerox-ui-only"
       onApply={(kind, value, stage) => execute(() => performHardwareWrite(session, kind, value, stage), { kind, value, stage })}
       onApplyCommand={command => execute(() => performHardwareCommand(session, command), command)} />

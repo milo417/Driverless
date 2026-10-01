@@ -19,6 +19,7 @@ const codec = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-codec.ts');
 const { matchPulsarVAdapter, createPulsarVSession } = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 
 function channel() {
   return {
@@ -215,7 +216,7 @@ test('Pulsar lighting a hanging optional GET remains terminal and cannot overlap
 test('Pulsar lighting groups render in the unified lighting section with native bounds and busy locking',async()=>{
   const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;const s=sessionFor(d);try{
     const state=await s.connect(),count=d.sends.length,neverWrite=()=>assert.fail('Render must not write');
-    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'lighting',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
+    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'lighting',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
     const html=render({});assert.match(html,/鼠标灯光/);assert.match(html,/接收器指示灯/);assert.match(html,/aria-label="灯光亮度"[^>]*min="1" max="10" step="1"[^>]*value="7"/);
     const busy=render({busy:true});const fields=(busy.match(/<input\b[^>]*>/g)||[]).filter(tag=>/aria-label="(?:鼠标灯光开关|接收器指示灯开关|灯光亮度)"/.test(tag));assert.equal(fields.length,3);assert.ok(fields.every(tag=>tag.includes('disabled=""')));assert.equal(d.sends.length,count);
   }finally{await s.disconnect();}

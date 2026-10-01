@@ -14,6 +14,7 @@ const {ENDGAME_CANDIDATES}=await vite.ssrLoadModule('/lib/protocols/endgame-cand
 const {createEndgameSession}=await vite.ssrLoadModule('/lib/protocols/endgame-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const channel=()=>({usagePage:0xff01,usage:2,children:[],inputReports:[],outputReports:[],featureReports:[{reportId:0xa0,items:[{reportSize:8,reportCount:1040}]},{reportId:0xa1,items:[{reportSize:8,reportCount:63}]}]});
 class Device extends EventTarget {
   vendorId=0x3367;productId=0x1964;collections=[channel()];opened=false;sends=[];
@@ -73,7 +74,7 @@ test('unknown/disabled groups, missing consent and model-specific steps reject b
 test('native axes groups render in the unified controls without inventing a running DPI stage',async()=>{
   const d=new Device(0x1980),s=session(d);try{
     const state=await s.connect(),sends=d.sends.length,neverWrite=()=>assert.fail('Rendering must not write');
-    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
+    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
     const html=render({});assert.match(html,/存储档位 2 独立轴/);assert.match(html,/aria-label="档位 2 X"[^>]*value="800"/);assert.match(html,/aria-label="档位 2 Y"[^>]*value="850"/);
     assert.doesNotMatch(html,/存储档位 4 独立轴/);assert.equal(state.activeDpiStage,undefined);
     const locked=render({busy:true});const axes=(locked.match(/<input\b[^>]*>/g)||[]).filter(tag=>/aria-label="档位 [123] [XY]"/.test(tag));assert.equal(axes.length,6);assert.ok(axes.every(tag=>tag.includes('disabled=""')));assert.equal(d.sends.length,sends);

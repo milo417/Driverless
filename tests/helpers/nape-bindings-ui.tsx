@@ -7,6 +7,7 @@ import {createNapeSession} from '../../lib/protocols/nape-session';
 import {performHardwareCommand, type HardwareCommand} from '../../lib/protocols/hardware-commands';
 import type {DeviceRuntimeState} from '../../lib/protocols/runtime';
 import {NapeBindingsDevice} from './nape-bindings-device.mjs';
+import {hardwareControlsProps} from './hardware-controls-props';
 
 let device:NapeBindingsDevice;
 let session:ReturnType<typeof createNapeSession>;
@@ -25,6 +26,7 @@ function App(){
   const [current,setCurrent]=useState(state);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
+  const [controls]=useState(hardwareControlsProps);
   update=value=>{state=value;setCurrent(value);};
   async function apply(command:HardwareCommand){
     setBusy(true);setError('');events.push({type:'submit',command});
@@ -37,7 +39,7 @@ function App(){
       return undefined;
     }finally{setBusy(false);}
   }
-  return <I18nProvider><p role="alert">{error}</p><HardwareControls state={current} connected={device.opened} busy={busy}
+  return <I18nProvider><p role="alert">{error}</p><HardwareControls {...controls} state={current} connected={device.opened} busy={busy}
     initialTab="buttons" settingDraftCache={draftCache} dpiSessionId="nape-ui-batch"
     onApply={()=>{throw new Error('This fixture exercises setting-group controls only.');}} onApplyCommand={apply}/></I18nProvider>;
 }

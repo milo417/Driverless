@@ -10,6 +10,7 @@ const vite=await createServer({root,configFile:false,appType:'custom',resolve:{a
 after(()=>vite.close());
 const {createEndgameSession}=await vite.ssrLoadModule('/lib/protocols/endgame-session.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const channel=()=>({usagePage:0xff01,usage:2,inputReports:[],outputReports:[],children:[],featureReports:[{reportId:0xa0,items:[{reportSize:8,reportCount:1040}]},{reportId:0xa1,items:[{reportSize:8,reportCount:63}]}]});
 class ReadFixture extends EventTarget{
   vendorId=0x3367;productId=0x1978;collections=[channel()];opened=false;sends=0;tuning=0;
@@ -24,7 +25,7 @@ class ReadFixture extends EventTarget{
   }
 }
 const neverWrite=()=>assert.fail('Rendering a setting group must not write');
-const render=(state,extra={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,navigation:'sidebar',initialTab:'performance',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
+const render=(state,extra={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'performance',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
 test('native v2 session groups render through the unified panel with the observed enum selection',async()=>{
   const d=new ReadFixture();d.tuning=0xa9;const s=createEndgameSession(d,{confirmRead:true,timeoutMs:60});
   try{

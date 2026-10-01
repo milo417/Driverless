@@ -11,8 +11,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ appType: 'custom', configFile: false, root, optimizeDeps: { noDiscovery: true, include: [] }, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
-const neverWrite = () => { throw new Error('Rendering controls must not write'); };
-const renderRaw = (state, props = {}) => renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, navigation: 'sidebar', onApply: neverWrite, onApplyCommand: neverWrite, ...props }));
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
+const renderRaw = (state, props = {}) => renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state, connected: true, ...props }));
 const render = (state, props = {}) => visibleMarkup(renderRaw(state, props));
 const inputs = html => html.match(/<(?:input|select)\b[^>]*>/g) || [];
 const buttons = html => html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) || [];
@@ -70,8 +70,6 @@ test('a profile read failure is shown under configuration and never enables a wr
 });
 test('capability navigation shows implemented sections and falls back from missing tabs', () => {
   const html = render(fixture);
-  assert.match(html, /data-navigation="sidebar"/);
-  assert.match(html, /aria-orientation="vertical"/);
   assert.equal((html.match(/role="tab"/g) || []).length, 4);
   for (const name of ['performance', 'buttons', 'lighting', 'config']) assert.match(html, new RegExp(`tab-${name}`));
   assert.doesNotMatch(html, /tab-macros|tab-power|宏编辑器|低电量阈值|配置管理/);

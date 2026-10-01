@@ -16,10 +16,11 @@ const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-p
 const { matchRuntimeAdapter, snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
 const { closeRetainedMouseSessions, retainedMouseSessionsFor } = await vite.ssrLoadModule('/lib/protocols/session-cleanup.ts');
 const { retainedMacroDraftsFor } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const reports = [{ reportId: 0x11, items: [{ reportSize: 8, reportCount: 19 }] }];
 const knownDevice = { vendorId: 0x046d, productId: 0xc084, productName: 'G203', collections: [{ usagePage: 0xff00, usage: 0x02, children: [], inputReports: reports, outputReports: reports, featureReports: [] }] };
 const render = (device, extra = {}) => renderToStaticMarkup(React.createElement(HardwareSession, { device, adapter: matchRuntimeAdapter(device), snapshot: snapshotDevice(device), connected: true, reportedSupport: null, onStatusChange() {}, ...extra }));
-const renderControls = (state = null, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, onApply() { throw new Error('SSR must not write'); }, ...extra })));
+const renderControls = (state = null, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state, connected: true, ...extra })));
 const mainContent = html => html.split('<details class="hs-technical">')[0];
 const inputs = html => html.match(/<(?:input|select)\b[^>]*>/g) || [];
 const buttons = html => html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) || [];
@@ -176,7 +177,7 @@ test('disconnected and busy controls are disabled, and disconnection removes cur
 
 test('a failed readback retains explicitly stale settings without enabling another write', () => {
   for (const connected of [false, true]) {
-    const html = renderControls(fixture, { connected, readbackStale: true, navigation: 'sidebar' });
+    const html = renderControls(fixture, { connected, readbackStale: true });
     assert.match(html, /aria-label="上次读取的设置"/);
     assert.match(html, /data-readback-stale="true"/);
     assert.equal((html.match(/role="tab"/g) || []).length, 3);
@@ -400,7 +401,7 @@ test('direct Apply routes one operation with explicit consent and never writes o
 test('stored DPI drafts survive stale rendering and show conflicts after a fresh external edit', async () => {
   const { createDpiDraftStore, dpiScalarSource } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
   const selected = atStage(performanceFixture, 1);
-  const store = createDpiDraftStore(), src = dpiScalarSource(selected, 'local', 1);
+  const store = createDpiDraftStore(), src = dpiScalarSource(selected, 'session', 1);
   store.dispatch({ type: 'edit', source: src, raw: '600' });
   const stale = renderControls(selected, { dpiDraftStore: store, readbackStale: true, connected: false });
   assert.match(inputs(stale).find(input => input.includes('档位 1 DPI')), /disabled=""[^>]*value="600"/);
