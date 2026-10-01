@@ -275,6 +275,7 @@ test('the Device support tab renders the shared public catalog',async()=>{
     '@/lib/protocols/adapter-metadata': {adapterFunctions},
     '@/lib/catalog-view': catalogView,
     '@/lib/catalog-support-view': supportView,
+    '@/shared/device-schema.mjs': await import('../shared/device-schema.mjs'),
     'lucide-react': await import('lucide-react'),
   });
   try {
