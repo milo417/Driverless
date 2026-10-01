@@ -25,7 +25,7 @@ class Session extends EventTarget implements MouseSession {
   private opening?:Promise<void>;
   private closer?:()=>Promise<void>;
   private tail:Promise<unknown>=Promise.resolve();
-  constructor(private readonly device:FeatureDevice,private readonly candidate:GloriousV2ProInfoCandidate,private readonly options:MouseSessionOptions){
+  constructor(private readonly device:FeatureDevice,private readonly candidate:GloriousV2ProInfoCandidate,options:MouseSessionOptions){
     super();this.timeout=options.timeoutMs??1800;
     if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid Glorious information timeout.');
     this.descriptor=JSON.stringify(device.collections);
@@ -92,5 +92,5 @@ class Session extends EventTarget implements MouseSession {
 export function createGloriousV2ProInfoSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const candidate=gloriousV2ProInfoCandidate(device),endpoint=device as FeatureDevice;
   if(!candidate||!gloriousV2ProInfoTransport(device)||!['open','close','sendFeatureReport','receiveFeatureReport'].every(key=>typeof endpoint[key as keyof FeatureDevice]==='function'))throw new Error('No reviewed Glorious V2Pro information interface.');
-  return new Session(endpoint,candidate,{...options});
+  return new Session(endpoint,candidate,options);
 }
