@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createTestDatabase } from './helpers/test-database.mjs';
 import { copyDependencyClosure } from '../scripts/lib/runtime-dependency-closure.mjs';
 import { API_PACKAGES } from '../scripts/build-website-release.mjs';
-import { assertDeployable, remoteDeployScript } from '../scripts/deploy-website.mjs';
+import { assertDeployable, deployCommands, remoteDeployScript } from '../scripts/deploy-website.mjs';
 
 // Runs the exact script the VPS receives, locally, inside a temporary directory
 // tree. systemctl, runuser, chown and flock are stand-ins; migrations and
@@ -263,6 +263,16 @@ test('only a clean build of the checked-out commit can be deployed', () => {
   assert.throws(() => assertDeployable(manifest, { commit, dirty: true }), /working tree has uncommitted changes/);
   assert.throws(() => assertDeployable({ ...manifest, dirty: true }, { commit, dirty: false }), /uncommitted changes/);
   assert.throws(() => assertDeployable(manifest, { commit: 'c'.repeat(40), dirty: false }), /built from aaaaaaaaaaaa but HEAD is cccccccccccc/);
-  assert.throws(() => remoteDeployScript({ release: `${release}'; reboot; '`, commit }), /Invalid release manifest/);
-  assert.throws(() => remoteDeployScript({ release, commit: 'HEAD' }), /Invalid release manifest/);
+});
+
+test('a release name or commit unsafe on the server stops the deploy before the archive is copied', () => {
+  const manifest = { release, file: join(root, 'outputs', `${release}.tgz`), commit, dirty: false };
+  assert.deepEqual(deployCommands(manifest, 'CX23'), [
+    { command: 'scp', args: ['-o', 'BatchMode=yes', '-q', manifest.file, `CX23:/tmp/${release}.tgz`] },
+    { command: 'ssh', args: ['-o', 'BatchMode=yes', 'CX23', 'bash -s'], input: remoteDeployScript(manifest) },
+  ]);
+  // The scp destination is built from the release name, so the name is refused before any command exists.
+  for (const unsafe of [{ release: '../../root/.ssh/authorized_keys' }, { release: `${release}'; reboot; '` }, { commit: 'HEAD' }]) {
+    assert.throws(() => deployCommands({ ...manifest, ...unsafe }, 'CX23'), /Invalid release manifest/);
+  }
 });

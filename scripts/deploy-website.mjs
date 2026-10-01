@@ -168,13 +168,27 @@ function run(command, args, input) {
   if (result.status !== 0) throw new Error(`${command} failed (${result.signal ?? `exit ${result.status}`})`);
 }
 
+/**
+ * The two commands that ship a release: copy the archive, then run the deploy
+ * script as root. Building the script refuses a release name or commit that is
+ * unsafe in the server's paths and shell, so a bad manifest stops here, before
+ * scp writes anything.
+ */
+export function deployCommands(manifest, host) {
+  const script = remoteDeployScript(manifest);
+  return [
+    { command: 'scp', args: ['-o', 'BatchMode=yes', '-q', manifest.file, `${host}:${PRODUCTION_PATHS.archives}/${manifest.release}.tgz`] },
+    { command: 'ssh', args: ['-o', 'BatchMode=yes', host, 'bash -s'], input: script },
+  ];
+}
+
 async function main() {
   const manifest = await readLatestManifest();
   assertDeployable(manifest, sourceRevision());
   const host = sshHost();
+  const commands = deployCommands(manifest, host);
   console.log(`Deploying ${manifest.release} (commit ${manifest.commit}) to ${host}`);
-  run('scp', ['-o', 'BatchMode=yes', '-q', manifest.file, `${host}:${PRODUCTION_PATHS.archives}/${manifest.release}.tgz`]);
-  run('ssh', ['-o', 'BatchMode=yes', host, 'bash -s'], remoteDeployScript(manifest));
+  for (const { command, args, input } of commands) run(command, args, input);
   console.log('VPS release is live. Publish the matching gateway next: npm run deploy:gateway');
 }
 
