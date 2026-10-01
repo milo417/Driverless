@@ -56,7 +56,7 @@ The chosen device must match the definition's VID and PID and expose exactly one
 
 ```ts
 const definition = parseViaDefinition(importedJson);
-const session = createViaSession(device, definition, { confirmRead: true });
+const session = createViaSession(device, definition);
 const state = await session.connect();
 
 const updated = await session.setKeycode(0, 0, 0, 0x0029, {

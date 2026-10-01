@@ -52,7 +52,7 @@ Polling codes for 125/250/500/1000/2000/4000/8000 Hz are respectively 8/4/2/1/16
 
 ## Transaction behavior
 
-Every read requires explicit experimental-read consent. Writes require per-operation consent and capture the displayed raw profile before entering the serial queue. An edit queued against an old display is rejected if another edit or refresh changes that snapshot.
+Writes require per-operation consent and capture the displayed raw profile before entering the serial queue. An edit queued against an old display is rejected if another edit or refresh changes that snapshot.
 
 The session takes two matching fresh 44-byte reads, checks they match the displayed snapshot, prepares the minimal write, and skips a no-op. A write response must have exactly 16 bytes, opcode 7, success status and a valid packet checksum. The published 1650 DPI capture echoes the complete SET packet, but this does not establish a universal echo contract. The official generic SET waiter (`retrySetGetWithDelayCompx`, character 1,426,870) checks only length and opcode, so SET acknowledgement address, data length and data are not required to echo the request. GET replies still require exact requested address and data length. Two subsequent full profile reads must agree and equal the expected profile, including every unrelated byte. State is published only then. The original 20 ms command spacing is retained.
 

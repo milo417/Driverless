@@ -23,7 +23,7 @@ class Device extends EventTarget {
   async sendFeatureReport(id,bytes){this.sends.push({id,bytes:Uint8Array.from(bytes)});if(id===0xa0)this.bytes=bytes.slice(15,1039);}
   async receiveFeatureReport(id){const bytes=new Uint8Array(id===0xa0?1040:63);bytes[0]=1;if(id===0xa0)bytes.set(this.bytes,15);return new DataView(bytes.buffer);}
 }
-const session=d=>createEndgameSession(d,{confirmRead:true,timeoutMs:80});
+const session=d=>createEndgameSession(d,{timeoutMs:80});
 const groupId=stage=>`endgame-dpi-${stage}-axes`;
 const command=(stage,x,y)=>({kind:'settingGroup',groupId:groupId(stage),values:{x,y}});
 function expectedAxes(bytes,stage,x,y){const result=bytes.slice(),offset=35+(stage-1)*5,view=new DataView(result.buffer);result[offset]=Number(x!==y);view.setUint16(offset+1,x,true);view.setUint16(offset+3,y,true);return result;}

@@ -29,12 +29,7 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
   private readonly descriptor:string;
 
   constructor(device:HidTransport,private readonly candidate:RapooCandidate,options:MouseSessionOptions) {
-    const timeoutMs=options.timeoutMs??1800;
-    if (!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000) throw new Error('Invalid Rapoo timeout.');
-    super(device,options,{label:'Rapoo',timeoutMs,text:{
-      consentRead:'Explicit confirmation is required for experimental Rapoo reads.',
-      identityChanged:'Rapoo identity or descriptor changed.',
-    }});
+    super(device,options,{label:'Rapoo',timeoutMs:options.timeoutMs??1800});
     this.descriptor=JSON.stringify(getRapooTransport(device));
   }
   protected identityHolds():boolean {
@@ -111,18 +106,12 @@ class Session extends HidSession<DeviceRuntimeState,RapooSnapshot> implements Mo
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private change(target:WriteTarget,change:RapooChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if (!this.shown) throw this.failure??this.fail('stale','Read Rapoo settings before editing.',{keepSession:true});
-      // Every setter funnels through here, so one gate covers all of them.
-      const displayedIssues=readRapooSettings(this.shown,this.candidate).issues;
-      if (displayedIssues.length) throw this.fail('read-only',`Rapoo is read-only because a value could not be decoded: ${displayedIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
+      if (!this.shown) throw this.fail('stale','Read Rapoo settings before editing.',{keepSession:true});
       const shown=structuredClone(this.shown),requested=structuredClone(change);
       planRapooChange(shown,this.candidate,requested);
       return async()=>{
         if (!this.shown||!sameRapooSnapshot(shown,this.shown)) throw this.fail('stale','Rapoo settings changed since this edit was requested. Refresh before editing.',{keepSession:true});
         const before=await this.snapshot();
-        // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
-        const issues=readRapooSettings(before,this.candidate).issues;
-        if (issues.length) throw this.fail('read-only',`Rapoo is read-only because a value could not be decoded: ${issues.map(issue=>issue.reason).join('; ')}`);
         if (!sameRapooSnapshot(shown,before)) throw this.fail('stale','Rapoo settings changed since they were displayed. Refresh before editing.',{keepSession:true});
         const patches=planRapooChange(before,this.candidate,requested);
         let expected=before;
@@ -150,5 +139,5 @@ export function createRapooSession(device:HidDevice,options:MouseSessionOptions=
   // Rapoo writes with output reports and reads feature replies; it never sends a feature report.
   const candidate=device&&getRapooCandidate(device.vendorId,device.productId),endpoint=requireTransport(device,['output']);
   if (!candidate||!getRapooTransport(device)||!endpoint||typeof endpoint.receiveFeatureReport!=='function') throw new DeviceError('unsupported','No supported Rapoo VT wired configuration interface matches this device.');
-  return new Session(endpoint,candidate,{...options});
+  return new Session(endpoint,candidate,options);
 }

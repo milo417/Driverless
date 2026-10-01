@@ -21,12 +21,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   private readonly descriptor:string;
 
   constructor(device:HidTransport,private readonly candidate:ZaunkoenigCandidate,options:MouseSessionOptions) {
-    const timeoutMs=options.timeoutMs??1800;
-    if (!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000) throw new Error('Invalid Zaunkoenig timeout.');
-    super(device,options,{label:'Zaunkoenig',timeoutMs,text:{
-      consentRead:'Explicit confirmation is required for experimental Zaunkoenig reads.',
-      identityChanged:'Zaunkoenig identity or descriptor changed.',
-    }});
+    super(device,options,{label:'Zaunkoenig',timeoutMs:options.timeoutMs??1800});
     this.descriptor=JSON.stringify(getZaunkoenigTransport(device));
   }
   protected identityHolds():boolean {
@@ -77,16 +72,13 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private change(target:WriteTarget,change:ZaunkoenigChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if (!this.shown) throw this.failure??this.fail('stale','Read Zaunkoenig settings before editing.',{keepSession:true});
-      if (this.shown.config.issues.length) throw this.fail('read-only',`Zaunkoenig is read-only because a value could not be decoded: ${this.shown.config.issues.map(issue=>issue.reason).join('; ')}`);
+      if (!this.shown) throw this.fail('stale','Read Zaunkoenig settings before editing.',{keepSession:true});
       const shown=structuredClone(this.shown);
       const requested={...change};
       patchZaunkoenigConfig(shown.config,this.candidate,requested);
       return async()=>{
         if (!this.shown||!sameSnapshot(shown,this.shown)) throw this.fail('stale','Zaunkoenig settings changed since this edit was requested. Refresh before editing.',{keepSession:true});
         const before=await this.snapshot();
-        // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
-        if (before.config.issues.length) throw this.fail('read-only',`Zaunkoenig is read-only because a value could not be decoded: ${before.config.issues.map(issue=>issue.reason).join('; ')}`);
         if (!sameSnapshot(shown,before)) throw this.fail('stale','Zaunkoenig settings changed since they were displayed. Refresh before editing.',{keepSession:true});
         const config=patchZaunkoenigConfig(before.config,this.candidate,requested);
         if (config.word===before.config.word) return this.publish(before);
@@ -115,5 +107,5 @@ export function createZaunkoenigSession(device:HidDevice,options:MouseSessionOpt
   const candidate=device&&getZaunkoenigCandidate(device.vendorId,device.productId);
   const feature=requireTransport(device,['feature']);
   if (!candidate||!getZaunkoenigTransport(device)||!feature) throw new DeviceError('unsupported','No Zaunkoenig M2K/M3K configuration interface matches this device.');
-  return new Session(feature,candidate,{...options});
+  return new Session(feature,candidate,options);
 }

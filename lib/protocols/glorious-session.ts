@@ -6,7 +6,7 @@ import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import { GLORIOUS_ETERNAL_CANDIDATE as C, gloriousRuntimeEligible } from './glorious-candidates';
-import { GLORIOUS_ETERNAL_DPI_VALUES, GLORIOUS_ETERNAL_PROFILES, decodeGloriousEternalReport, readGloriousEternalResearchBlock, type GloriousReadIssue, encodeGloriousEternalQuery, encodeGloriousEternalWrite, sameGloriousEternalSnapshot, type GloriousEternalResearchChange, type GloriousEternalSnapshot } from './glorious-codec';
+import { GLORIOUS_ETERNAL_DPI_VALUES, GLORIOUS_ETERNAL_PROFILES, decodeGloriousEternalReport, readGloriousEternalResearchBlock, encodeGloriousEternalQuery, encodeGloriousEternalWrite, sameGloriousEternalSnapshot, type GloriousEternalResearchChange, type GloriousEternalSnapshot } from './glorious-codec';
 
 export function matchGloriousAdapter(device:HidDevice):RuntimeAdapterMatch | null {
   return gloriousRuntimeEligible(device) ? {adapterId:'glorious-eternal-config',model:C.model,vendorId:C.vendorId,productId:C.productId,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[C.sourceUrl]} : null;
@@ -26,13 +26,7 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
   private profile=1;
 
   constructor(device:HidTransport,options:MouseSessionOptions) {
-    const timeoutMs=options.timeoutMs??1800;
-    if (!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000) throw new Error('Invalid Glorious timeout.');
-    super(device,options,{label:'Glorious',timeoutMs,text:{
-      timeout:'Glorious communication timed out. Reconnect before retrying.',
-      consentRead:'Explicit confirmation is required for experimental Glorious reads.',
-      identityChanged:'Glorious identity or descriptor changed.',
-    }});
+    super(device,options,{label:'Glorious',timeoutMs:options.timeoutMs??1800});
   }
   protected identityHolds():boolean {return matchGloriousAdapter(this.device)!==null;}
   private connected():void {this.check();this.requireOpen();}
@@ -48,10 +42,8 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
     if (!sameGloriousEternalSnapshot(first,second)) throw this.fail('changed-during-read','Glorious stored profile changed during the read.');
     return second;
   }
-  private readIssues:GloriousReadIssue[]=[];
   private publish(snapshot:GloriousEternalSnapshot):DeviceRuntimeState {
     this.connected();const parsed=readGloriousEternalResearchBlock(snapshot.block);
-    this.readIssues=parsed.issues;
     const usable=parsed.issues.length===0;
     const state:DeviceRuntimeState={adapterId:'glorious-eternal-config',model:C.model,protocolVersion:`Glorious Eternal / stored profile ${snapshot.profile}`,connection:'wired',settingsTarget:`stored-profile:${snapshot.profile}`,hardwareVerified:false,
       // A field this build could not read is a field it cannot preserve across a write.
@@ -78,8 +70,7 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
   setDpi():Promise<never> {return Promise.reject(this.fail('unavailable','The active Glorious hardware profile is not queried. Select a stored DPI stage to edit.',{keepSession:true,setting:'dpi'}));}
   private change(target:WriteTarget,change:GloriousEternalResearchChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if(!this.shown)throw this.failure??this.fail('stale','Read a Glorious stored profile before editing.',{keepSession:true});
-      if(this.readIssues.length)throw this.fail('read-only',`This Glorious stored profile is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
+      if(!this.shown)throw this.fail('stale','Read a Glorious stored profile before editing.',{keepSession:true});
       const shown=structuredClone(this.shown);
       encodeGloriousEternalWrite(shown,change);
       return async()=>{
@@ -112,5 +103,5 @@ class Session extends HidSession<DeviceRuntimeState,GloriousEternalSnapshot> imp
 export function createGloriousSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const feature=requireTransport(device,['feature']);
   if(!matchGloriousAdapter(device)||!feature)throw new DeviceError('unsupported','No reviewed Glorious configuration adapter matches this HID device.');
-  return new Session(feature,{...options});
+  return new Session(feature,options);
 }

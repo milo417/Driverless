@@ -71,20 +71,7 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
   private maxRate=1000;
 
   constructor(device:HidTransport,private readonly match:Match,options:MouseSessionOptions) {
-    const timeoutMs=options.timeoutMs??1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs<20 || timeoutMs>10000) throw new Error('Invalid EEPROM timeout.');
-    super(device,options,{label:'Mouse',timeoutMs,input:'construct',text:{
-      consentRead:'Confirm access before reading mouse settings.',
-      consentWrite:'Confirm the mouse setting change.',
-      identityChanged:'Mouse HID identity changed.',
-      busy:'Mouse is already open or opening in another session.',
-      notConnected:'Connect the mouse first.',
-      timeout:'Mouse operation timed out. Reconnect before trying again.',
-      replyTimeout:'Mouse did not answer the query. Reconnect before trying again.',
-      concurrent:'Mouse connection is not ready.',
-      disconnected:'Mouse disconnected.',
-      readOnly:'This mouse record is read-only: a stored field was not decoded, so writes are refused.',
-    }});
+    super(device,options,{label:'Mouse',timeoutMs:options.timeoutMs??1800,input:'construct'});
     this.model=match.model;this.connection=match.candidate.connection;
   }
   protected identityHolds():boolean {
@@ -102,7 +89,7 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
     return {value:decodeEepromResponse(input.data,request)};
   }
   private query(request:Uint8Array<ArrayBuffer>):Promise<Uint8Array> {
-    this.check();if(!this.owned || !this.device.opened)throw this.fail('not-connected','Mouse connection is not ready.');
+    this.check();this.requireOpen();
     // A fast device replies before sendReport settles; the core waits for both.
     return this.request({
       send:()=>this.device.sendReport!(8,request),
@@ -237,14 +224,10 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state)throw this.fail('not-connected','Connect the mouse first.');await this.identify(false);return this.publish(await this.snapshot());});}
   private change(target:WriteTarget,kind:'dpi'|'rate'|'stage',value:number,consent:{confirm:true},requestedStage?:number):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if(this.failure)throw this.failure;
       if(!Number.isInteger(value) || (requestedStage!==undefined && (!Number.isInteger(requestedStage) || requestedStage<1 || requestedStage>8)))throw this.fail('invalid-value','Invalid mouse setting value.',{keepSession:true,setting:target.setting});
       const shownState=this.state?structuredClone(this.state):undefined;
       const shown=this.shown?structuredClone(this.shown):undefined;
       if(!shownState || !shown)throw this.fail('not-connected','Connect the mouse first.',{keepSession:true,setting:target.setting});
-      // Refused before any I/O. A write re-emits a whole record, so a field this build
-      // never decoded would be replaced by a guess.
-      if(shownState.writeMode==='read-only')throw this.fail('read-only','This mouse record is read-only: a stored field was not decoded, so writes are refused.',{keepSession:true,setting:target.setting});
       if(kind==='dpi') {
         const dpi=shownState.dpi;
         const valid=!!dpi && (dpi.values ? dpi.values.includes(value) : value>=dpi.min && value<=dpi.max && (value-dpi.min)%dpi.step===0);
@@ -289,11 +272,9 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
   private controlChange(kind:'liftOffDistance'|'debounce'|'motionSync'|'angleSnapping'|'sleepTimeout'|'rippleControl'|'sensorMode',value:number|boolean,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     const target:WriteTarget=kind==='rippleControl'||kind==='sensorMode'?{setting:'settingGroup',item:kind}:{setting:kind};
     return this.writeSetting(target,consent,()=>{
-      if(this.failure)throw this.failure;
       const shown=this.shown?structuredClone(this.shown):undefined;
       const capability=kind==='rippleControl'||kind==='sensorMode'?this.state?.settingGroups?.find(group=>group.id===kind):this.state?.[kind];
       if(!shown || !capability)throw this.fail('unavailable','This control is not supported by the displayed mouse settings.',{keepSession:true,setting:target.setting});
-      if(this.state?.writeMode==='read-only')throw this.fail('read-only','This mouse record is read-only: a stored field was not decoded, so writes are refused.',{keepSession:true,setting:target.setting});
       const profile=eepromControlProfile(this.match.family,this.sensor,this.identityKey!);
       const valid=kind==='motionSync'||kind==='angleSnapping'||kind==='rippleControl' ? typeof value==='boolean' : typeof value==='number' && Number.isFinite(value) && (kind==='liftOffDistance'?profile.lod.some(([mm])=>mm===value):kind==='debounce'?profile.debounce.includes(value):kind==='sensorMode'?profile.sensorModes.includes(value):profile.sleepSeconds.some(seconds=>seconds/60===value));
       if(!valid)throw this.fail('invalid-value','Value is outside this control’s displayed supported values.',{keepSession:true,setting:target.setting});
@@ -347,7 +328,6 @@ class EepromSession extends HidSession<DeviceRuntimeState,Snapshot> implements M
   }
   private buttonMacroChange(target:WriteTarget,command:HardwareCommand,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,()=>{
-      if(this.failure)throw this.failure;
       const shown=this.shown?structuredClone(this.shown):undefined;
       if(!shown||!this.state||!canApplyHardwareCommand(this.state,command))throw this.fail('invalid-value','This button or macro edit is outside the displayed supported values.',{keepSession:true,setting:target.setting});
       const request=structuredClone(command);

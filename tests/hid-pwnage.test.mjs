@@ -15,7 +15,7 @@ const nativeTimeout=globalThis.setTimeout;
 globalThis.setTimeout=(fn,ms,...args)=>nativeTimeout(fn,ms===10?1:ms,...args);
 after(async()=>{globalThis.setTimeout=nativeTimeout;await vite.close();});
 const yes={confirm:true},hex=bytes=>Buffer.from(bytes).toString('hex');
-const session=(d,options={})=>createPwnageSession(d,{confirmRead:true,timeoutMs:50,...options});
+const session=(d,options={})=>createPwnageSession(d,{timeoutMs:50,...options});
 for(const [index,row] of oracle.vectors.entries())test(`Pwnage native command ${index+1} matches original WASM`,()=>{
   const kind=row.name.includes('profile')?'profile':row.name.includes('motion')?'motion-sync':'sleep';
   const actual=row.name.startsWith('set_')?codec.encodePwnageWrite(kind,...row.args):codec.encodePwnageRead(kind,...row.args);
@@ -32,7 +32,7 @@ test('Pwnage matcher distinguishes V2 endpoints from other product families',()=
   for(const mutate of [d=>d.vendorId=0x1234,d=>d.collections[0].usagePage=1,d=>d.collections[0].featureReports[0].items[0].reportCount=63,d=>d.collections.push(d.collections[0])]){const d=new Device();mutate(d);assert.equal(matchPwnageAdapter(d),null);}
 });
 test('Pwnage 8193 profile 4 writes seconds and Motion Sync independently',async()=>{
-  const profile=4,d=new Device();d.productId=0x2001;d.profile=profile;const s=createMouseSession(d,{confirmRead:true,timeoutMs:50});
+  const profile=4,d=new Device();d.productId=0x2001;d.profile=profile;const s=createMouseSession(d,{timeoutMs:50});
   try{
     const state=await s.connect();assert.equal(state.telemetry.activeProfile,profile+1);assert.equal(state.motionSync.current,true);assert.equal(state.hardwareVerified,false);
     assert.equal(state.dpi.current,400);assert.equal(state.pollingRate.current,1000);assert.equal(state.liftOffDistance.current,1);const before=structuredClone(d.profiles);

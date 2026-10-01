@@ -81,7 +81,7 @@ export class Device extends EventTarget {
   writes(){return this.sends.filter(p=>p[0]===4&&[2,4].includes(p[3])||p[0]===3&&p[3]===4);}
   saves(){return this.sends.filter(p=>p[0]===10);}
 }
-const session=(device,options={})=>createDarmosharkSession(device,{confirmRead:true,timeoutMs:80,...options});
+const session=(device,options={})=>createDarmosharkSession(device,{timeoutMs:80,...options});
 async function connected(variant='dms',values={}){const device=new Device(variant);Object.assign(device,values);const client=session(device);const state=await client.connect();return {device,client,state};}
 const body=bytes=>[...bytes.slice(4,63)];
 
@@ -171,7 +171,7 @@ test('v2 macro binding rejects invalid input, last-left replacement and unproven
     await assert.rejects(()=>client.setMacroBinding(4,{slot:1,mode:'repeat',repeat:1}),/confirmation/);
     await assert.rejects(()=>client.setMacroBinding(1,{slot:1,mode:'repeat',repeat:1},yes),/Left click/);assert.equal(device.sends.length,before);
   }finally{await client.disconnect();}
-  const legacy=new Device(),old=session(legacy);await old.connect();legacy.sends=[];await assert.rejects(()=>old.setMacroBinding(4,{slot:1,mode:'repeat',repeat:1},yes),/verified macro readback/);assert.equal(legacy.sends.length,0);await old.disconnect();
+  const legacy=new Device(),old=session(legacy);await old.connect();legacy.sends=[];await assert.rejects(()=>old.setMacroBinding(4,{slot:1,mode:'repeat',repeat:1},yes),{code:'unavailable'});assert.equal(legacy.sends.length,0);await old.disconnect();
 });
 for(const fault of ['timeout','short','wrong-page','record-length'])test(`v2 macro ${fault} is feature-local and explicitly recoverable`,async()=>{
   const device=new Device('dms_v2');device.macroBytes=macroSource();const client=session(device,{timeoutMs:25});let disconnects=0;client.addEventListener('disconnect',()=>disconnects++);

@@ -64,7 +64,7 @@ class Device extends EventTarget {
     return view(this.prefixed ? raw : raw.slice(1));
   }
 }
-const session = (device, extra = {}) => createRoccatSession(device, {confirmRead: true, timeoutMs: 80, pollIntervalMs: 0, busyDelayMs: 0, ...extra});
+const session = (device, extra = {}) => createRoccatSession(device, {timeoutMs: 80, pollIntervalMs: 0, busyDelayMs: 0, ...extra});
 
 test('EMP wire fields, nonzero DataView offsets and exact report-prefix forms', () => {
   const raw = fixture();
@@ -101,7 +101,6 @@ test('only EMP VID/PID and unique vendor feature 4/5/6 capacities match', async 
   }
   const d = new Device(); d.productName = 'Different firmware product string';
   assert.ok(matchRoccatAdapter(d)); assert.equal(d.opens, 0);
-  const s = session(d, {confirmRead: false}); await assert.rejects(s.connect(), /Confirm/); assert.equal(d.opens, 0);
 });
 
 test('connect performs only read-bank selection and repeated profile-bracketed settings GETs', async () => {
@@ -155,7 +154,7 @@ test('disabled slots preserve arbitrary bytes and cannot be selected or edited',
   try {
     const state = await s.connect(); assert.deepEqual(state.dpi.editableStages, [1, 3, 5]);
     const before = d.io.length;
-    await assert.rejects(s.setDpiStage(2, 800, consent), /disabled/); await assert.rejects(s.setActiveDpiStage(2, consent), /disabled/);
+    await assert.rejects(s.setDpiStage(2, 800, consent), {code: 'unavailable'}); await assert.rejects(s.setActiveDpiStage(2, consent), {code: 'unavailable'});
     assert.equal(d.io.length, before); await s.setDpi(2000, consent); assert.equal(d.reports[2][8], 255); assert.equal(d.reports[2][13], 201);
   } finally {await s.disconnect();}
 });

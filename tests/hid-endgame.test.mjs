@@ -30,7 +30,7 @@ class Device extends EventTarget {
     return new DataView(data.buffer);
   }
 }
-const session = (d, options = {}) => createEndgameSession(d, {confirmRead:true, timeoutMs:50, ...options});
+const session = (d, options = {}) => createEndgameSession(d, {timeoutMs:50, ...options});
 const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.decodeEndgameConfig(p, candidate);};
 
 test('source-listed Endgame PIDs require unique FF01:2 A0/A1 feature sizes', () => {
@@ -186,8 +186,7 @@ test('v2 uses native piecewise 10/50 DPI range and source-specific polling', () 
   assert.equal(c.encodeEndgamePolling(parsed(d,v2),v2,8000).expected[5],1); assert.throws(() => c.encodeEndgamePolling(parsed(d),op1,125));
   d.bytes[111] = 1; assert.throws(() => c.encodeEndgamePolling(parsed(d,v2),v2,1000));
 });
-test('read consent sends nothing; state exposes real stages without active/current DPI', async () => {
-  const blocked = new Device(); await assert.rejects(createEndgameSession(blocked).connect(),/confirmation/); assert.equal(blocked.sends.length,0);
+test('state exposes real stages without active/current DPI', async () => {
   const d = new Device(); d.prefix = true; const s = session(d); const state = await s.connect();
   assert.equal(state.dpi,undefined); assert.equal(state.activeStage,undefined); assert.deepEqual(state.telemetry.dpiStages[1],{x:800,y:850}); assert.equal(state.dpiStageControls.stages.length,3);
   await assert.rejects(s.setDpi(800,{confirm:true}),/specific DPI stage/); await assert.rejects(s.setDpiStage(2,1600),/confirmation/); assert.equal(d.sends.length,2);
@@ -272,7 +271,8 @@ test('Endgame displayed Motion Sync and Glass Mode reject polling before I/O wit
     else{d.productId=0x1980;d.bytes[111]=1;}
     const s=session(d);try {
       await s.connect();const sends=d.sends.length;
-      await assert.rejects(s.setPollingRate(mode==='motion-sync'?8000:2000,{confirm:true}),/Motion Sync|Glass Mode/);
+      // Glass Mode publishes no polling control, so the gate refuses it; Motion Sync hides only 8000 Hz.
+      await assert.rejects(s.setPollingRate(mode==='motion-sync'?8000:2000,{confirm:true}),mode==='glass'?{code:'unavailable'}:/Motion Sync/);
       assert.equal(d.sends.length,sends);assert.equal(d.opened,true);
       await s.read();
       const state=await s.setDpiStage(1,800,{confirm:true});assert.equal(state.dpiStageControls.stages[0].value,800);

@@ -51,7 +51,7 @@ class Device extends EventTarget {
     return viewOf(reply);
   }
 }
-const session=(device,extra={})=>createValkyrieSession(device,{confirmRead:true,timeoutMs:80,commandDelayMs:0,settleAfterWriteMs:0,...extra});
+const session=(device,extra={})=>createValkyrieSession(device,{timeoutMs:80,commandDelayMs:0,settleAfterWriteMs:0,...extra});
 
 test('packet fixtures use report zero, complementary header sum, literal LE X/Y and the official rate codes',()=>{
   assert.deepEqual([...codec.valkyriePacket(0x90,[2]).slice(0,9)],[0x90,2,0,0,0,0,0,0x6d,0]);
@@ -106,7 +106,6 @@ test('invalid writes, disabled stage and missing consent fail before any I/O',as
     for(const value of [0,49,75,24050,NaN,'800'])await assert.rejects(s.setDpi(value,consent));for(const stage of [0,4,7,1.5])await assert.rejects(s.setDpiStage(stage,800,consent));
     for(const rate of [0,200,2000,'500'])await assert.rejects(s.setPollingRate(rate,consent));await assert.rejects(s.setDpi(1200));await assert.rejects(s.setPollingRate(500));assert.equal(d.sends.length,count);
   }finally{await s.disconnect();}
-  const noConsent=new Device(),blocked=session(noConsent,{confirmRead:false});try{await assert.rejects(blocked.connect(),/Confirm/);assert.equal(noConsent.opens,0);}finally{await blocked.disconnect();}
 });
 test('live profile/table/rate changes and already queued edits cannot reuse a displayed snapshot',async()=>{
   for(const change of [d=>d.profile=3,d=>d.active=2,d=>d.dpi[50]++,d=>d.rateCode=2]){const d=new Device(),s=session(d);try{await s.connect();change(d);await assert.rejects(s.setDpi(1200,consent),/changed/);assert.equal(d.writes.length,0);await s.read();await s.setPollingRate(250,consent);assert.equal(d.writes.length,1);}finally{await s.disconnect();}}

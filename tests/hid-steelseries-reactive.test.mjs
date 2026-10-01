@@ -24,7 +24,7 @@ const command = values => ({ kind: 'settingGroup', groupId, values });
 const frame = (...prefix) => { const bytes = new Uint8Array(64); bytes.set(prefix); return bytes; };
 const fields = bytes => Object.fromEntries(vector.fieldOrder.map((key, index) => [key, bytes[index]]));
 const group = state => state.settingGroups.find(item => item.id === groupId);
-const session = device => createMouseSession(device, { confirmRead: true, timeoutMs: 100, hidApi: new EventTarget() });
+const session = device => createMouseSession(device, { timeoutMs: 100, hidApi: new EventTarget() });
 const preserve = d => ({ table: d.snapshot().table, buttons: [...d.buttonBytes], polling: d.poll, brightness: d.brightness, defaultLighting: d.defaultLighting, increment: d.reactiveIncrement, effect: [...d.lightingEffect] });
 function independentWindows(d) {
   const set = d.sent.findIndex(row => row[0] === 0x26), save = d.sent.findIndex(row => row[0] === 0x11);

@@ -66,7 +66,7 @@ const calibrationReads=['11:131','11:139','11:133','11:131','11:139','11:133'];
 const extraReads=(pid=0xe5)=>Array(2).fill(['0:135','11:148','7:131','7:129',...(pid===0xe6 ? ['7:149'] : []),'0:135']).flat();
 const snapshotReads=(pid=0xe5)=>['4:134','0:192','7:128','7:132',...calibrationReads,...extraReads(pid),'4:134','0:192'];
 const preflightReads=(pid=0xe5)=>['4:134','0:192',...calibrationReads,...extraReads(pid),'4:134','0:192'];
-const session = (device, options = {}) => createRazerSession(device, {confirmRead:true, timeoutMs:100, ...options});
+const session = (device, options = {}) => createRazerSession(device, {timeoutMs:100, ...options});
 
 test('read codec reproduces captured polling and DPI-stage headers with report ID excluded', () => {
   const polling = codec.encodeRazerRead({operation:'polling-rate', transaction:30});
@@ -589,12 +589,12 @@ test('unknown smart prerequisites remain raw, hide the group and survive ordinar
   for(const [key,value] of [['sensorState',0],['sensorState',2],['liftMode',0],['liftMode',4],['liftMode',255],['liftHeight',3],['liftHeight',255]]) {
     const m=new Mouse();m[key]=value;const s=session(m);const state=await s.connect();assert.equal(state.settingGroups?.some(group=>group.id==='smartTracking'),false);
     const raw=structuredClone(state.telemetry.smartTracking),sent=m.sends.length;
-    await assert.rejects(s.setSettingGroup('smartTracking',{height:1},{confirm:true}),/unavailable/);assert.equal(m.sends.length,sent);
+    await assert.rejects(s.setSettingGroup('smartTracking',{height:1},{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,sent);
     assert.deepEqual((await s.setDpi(1200,{confirm:true})).telemetry.smartTracking,raw);
     assert.equal(m.sends.filter(q=>q[6]===11&&q[7]<128).length,0);await s.disconnect();
   }
   const m=new FamilyMouse(getRazerCandidate(0x1532,0xc1)),s=session(m);const state=await s.connect();assert.equal(state.settingGroups,undefined);assert.equal(state.telemetry.smartTracking,undefined);
-  const sent=m.sends.length;await assert.rejects(s.setSettingGroup('smartTracking',{height:1},{confirm:true}),/unavailable/);assert.equal(m.sends.length,sent);assert.equal(m.sends.filter(q=>q[6]===11).length,0);await s.disconnect();
+  const sent=m.sends.length;await assert.rejects(s.setSettingGroup('smartTracking',{height:1},{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,sent);assert.equal(m.sends.filter(q=>q[6]===11).length,0);await s.disconnect();
 });
 
 test('smart height validation and caller snapshot prevent extra fields, blind mode changes and queued stale writes',async()=>{
@@ -719,7 +719,7 @@ test('V4 sleep uses minutes, accepts empty ACK payload semantics, and preserves 
   await s.disconnect();
   for(const seconds of [0,61,65535]) {
     const m=new Mouse();m.sleepSeconds=seconds;const s=session(m);assert.equal((await s.connect()).sleepTimeout,undefined);
-    const sent=m.sends.length;await assert.rejects(s.setSleepTimeout(5,{confirm:true}),/unavailable/);assert.equal(m.sends.length,sent);
+    const sent=m.sends.length;await assert.rejects(s.setSleepTimeout(5,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,sent);
     assert.equal((await s.setDpi(800,{confirm:true})).telemetry.v4Settings.sleepSeconds,seconds);await s.disconnect();
   }
 });
@@ -732,7 +732,7 @@ test('V4 low-power threshold follows source rounding and the 1000 Hz availabilit
     assert.equal(state.telemetry.v4Settings.criticalLevel,Math.ceil(percent/100*255));assert.equal(state.telemetry.v4Settings.sleepSeconds,300);
   }
   const high=await s.setPollingRate(2000,{confirm:true});assert.equal(high.settingGroups.some(group=>group.id==='lowPowerThreshold'),false);
-  const sent=m.sends.length;await assert.rejects(s.setSettingGroup('lowPowerThreshold',{percent:5},{confirm:true}),/unavailable/);assert.equal(m.sends.length,sent);
+  const sent=m.sends.length;await assert.rejects(s.setSettingGroup('lowPowerThreshold',{percent:5},{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,sent);
   assert.ok((await s.setPollingRate(1000,{confirm:true})).settingGroups.some(group=>group.id==='lowPowerThreshold'));
   m.criticalLevel=17;const raw=await s.read();assert.equal(raw.settingGroups.some(group=>group.id==='lowPowerThreshold'),false);
   assert.equal((await s.setSleepTimeout(1,{confirm:true})).telemetry.v4Settings.criticalLevel,17);await s.disconnect();
@@ -752,7 +752,7 @@ test('receiver indicators support all five source choices and require a complete
   assert.deepEqual((await s.setDpi(800,{confirm:true})).telemetry.v4Settings.indicators,[255,1,3]);await s.disconnect();
   const wired=new Mouse(),a=session(wired);const state=await a.connect();assert.equal(state.settingGroups.some(group=>group.id==='receiverIndicators'),false);
   assert.equal(wired.sends.some(q=>q[6]===7&&q[7]===149),false);
-  const n=wired.sends.length;await assert.rejects(a.setSettingGroup('receiverIndicators',{led1:1,led2:2,led3:3},{confirm:true}),/unavailable/);assert.equal(wired.sends.length,n);await a.disconnect();
+  const n=wired.sends.length;await assert.rejects(a.setSettingGroup('receiverIndicators',{led1:1,led2:2,led3:3},{confirm:true}),{code:'unavailable'});assert.equal(wired.sends.length,n);await a.disconnect();
 });
 
 test('new V4 settings participate in every preflight and require refresh after out-of-band changes',async()=>{
@@ -799,8 +799,8 @@ test('other Razer families gain no V4 power, indicator or full-table capabilitie
   const m=new FamilyMouse(getRazerCandidate(0x1532,0xc1)),s=session(m);const state=await s.connect();
   for(const key of ['dpiTable','sleepTimeout','settingGroups']) assert.equal(state[key],undefined);
   const sent=m.sends.length;
-  await assert.rejects(s.setDpiTable([{x:100,y:100}],{confirm:true}),/unavailable/);
-  await assert.rejects(s.setSleepTimeout(1,{confirm:true}),/unavailable/);
+  await assert.rejects(s.setDpiTable([{x:100,y:100}],{confirm:true}),{code:'unavailable'});
+  await assert.rejects(s.setSleepTimeout(1,{confirm:true}),{code:'unavailable'});
   assert.equal(m.sends.length,sent);assert.equal(m.sends.some(q=>q[6]===7&&[129,131,149].includes(q[7])),false);await s.disconnect();
 });
 
@@ -849,7 +849,7 @@ test('V4 rotation firmware gate never substitutes dock firmware or writes unknow
   const m=new Mouse();m.productId=0xe6;if(fault==='old')m.mouseFirmware[2]=17;if(fault==='equal')m.mouseFirmware[3]=8;if(fault==='unknown')m.mouseFirmware.fill(255);if(fault==='unknown-state')m.rotationState=2;if(fault==='unknown-angle')m.rotationRawAngle=45;
   m.onRead=q=>{if(fault==='unsupported-empty-firmware'&&q[6]===0&&q[7]===135){const value=reply(q,[],5);value.setUint8(5,0);return recalculate(value);}return ((fault==='unsupported-firmware'&&q[6]===0&&q[7]===135)||(fault==='unsupported-rotation'&&q[6]===11&&q[7]===148))?reply(q,[],5):m.respond(q);};
   const s=session(m),state=await s.connect();assert.equal(state.settingGroups.some(g=>g.id==='rotation'),false);
-  const count=m.sends.length;await assert.rejects(s.setSettingGroup('rotation',{enabled:1,degrees:1},{confirm:true}),/unavailable/);assert.equal(m.sends.length,count);
+  const count=m.sends.length;await assert.rejects(s.setSettingGroup('rotation',{enabled:1,degrees:1},{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,count);
   const after=await s.setSleepTimeout(1,{confirm:true});assert.deepEqual(after.telemetry.v4Settings.mouseFirmware,state.telemetry.v4Settings.mouseFirmware);assert.deepEqual(after.telemetry.v4Settings.rotation,state.telemetry.v4Settings.rotation);await s.disconnect();
  }
 });
@@ -889,11 +889,11 @@ for (const [operation,key,missingGroup] of [
   if(missingGroup)assert.equal(before.settingGroups?.some(group=>group.id===missingGroup)??false,false);
   if(operation==='sleep-timeout'){
     assert.equal(before.sleepTimeout,undefined);assert.equal(before.telemetry.v4Settings.sleepSeconds,undefined);
-    const count=m.sends.length;await assert.rejects(s.setSleepTimeout(2,{confirm:true}),/unavailable/);assert.equal(m.sends.length,count);
+    const count=m.sends.length;await assert.rejects(s.setSleepTimeout(2,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,count);
   }else assert.ok(before.sleepTimeout);
   if(operation==='polling-rate'){
     assert.equal(before.pollingRate,undefined);assert.equal(before.telemetry.pollingRateHz,undefined);
-    const count=m.sends.length;await assert.rejects(s.setPollingRate(500,{confirm:true}),/unavailable/);assert.equal(m.sends.length,count);
+    const count=m.sends.length;await assert.rejects(s.setPollingRate(500,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,count);
   }else assert.equal(before.pollingRate.current,1000);
   if(operation==='battery')assert.equal(before.telemetry.batteryPercent,undefined);
   if(operation==='charging')assert.equal(before.telemetry.charging,undefined);
@@ -946,7 +946,7 @@ test('classic wired and receiver polling can be unsupported without hiding curre
     m.onRead=q=>q[6]===0&&[133,192].includes(q[7])?unsupportedOptionalReply(q):m.respond(q);
     const state=await s.connect();assert.equal(state.pollingRate,undefined);assert.equal(state.telemetry.pollingRateHz,undefined);
     assert.ok(state.featureIssues.some(issue=>issue.feature==='polling-rate'));
-    const count=m.sends.length;await assert.rejects(s.setPollingRate(500,{confirm:true}),/unavailable/);assert.equal(m.sends.length,count);
+    const count=m.sends.length;await assert.rejects(s.setPollingRate(500,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,count);
     const after=await s.setDpi(2000,{confirm:true});assert.equal(after.dpi.current,2000);assert.equal(after.pollingRate,undefined);await s.disconnect();
   }
 });

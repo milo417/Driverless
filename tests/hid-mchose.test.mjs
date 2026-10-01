@@ -60,7 +60,7 @@ class Device extends EventTarget {
   }
   writes(){return this.sent.filter(row=>[0x57,0x42,0x0a,0x52].includes(row.bytes[0]));}
 }
-const options={confirmRead:true,pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:120};
+const options={pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:120};
 const session=device=>runtime.createMchoseSession(device,options);
 
 test('MCHOSE independent Y edits preserve X, both links, profile, capability marker and opaque bytes',async()=>{
@@ -180,7 +180,7 @@ test('unknown GET06 model reads current values but cannot inherit another model 
   const d=new Device();d.mouseId=0x7777;d.productName='MCHOSE A7 V2 Ultra+';const s=session(d),state=await s.connect();
   assert.equal(state.writeMode,'read-only');assert.equal(state.telemetry.dpiX,1600);assert.equal(state.dpi,undefined);assert.equal(state.pollingRate,undefined);
   assert.equal(state.dpiStageControls,undefined);
-  await assert.rejects(s.setDpi(800,{confirm:true}),/model/);assert.equal(d.writes().length,0);await s.disconnect();
+  await assert.rejects(s.setDpi(800,{confirm:true}),{code:'read-only'});assert.equal(d.writes().length,0);await s.disconnect();
 });
 
 test('wrong command echoes and half-written bodies are polled until two current bodies agree',async()=>{
@@ -303,7 +303,6 @@ test('unchanged requests perform fresh reads but do not write; invalid values an
   const d=new Device(),s=session(d);await s.connect();await s.setDpi(1600,{confirm:true});assert.equal(d.writes().length,0);const count=d.sent.length;
   for(const promise of [s.setDpi(1600),s.setDpi(653,{confirm:true}),s.setDpiStage(0,800,{confirm:true}),s.setPollingRate(250,{confirm:true}),s.setDebounce(21,{confirm:true}),s.setMotionSync('true',{confirm:true})])await assert.rejects(promise);
   assert.equal(d.sent.length,count);await s.disconnect();
-  const denied=new Device(),unconfirmed=runtime.createMchoseSession(denied,{});await assert.rejects(unconfirmed.connect(),/confirmation/);assert.equal(denied.opens,0);assert.equal(denied.sent.length,0);
 });
 
 test('fresh full configuration preflight detects external changes and requires refresh without overwriting',async()=>{

@@ -28,7 +28,7 @@ export interface EndgameDeviceState {
   featureIssues?:DeviceRuntimeState['featureIssues'];
   telemetry:{dpiStages?:{x:number; y:number}[]; pollingRateHz?:number};
 }
-export interface EndgameSessionOptions {hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean}
+export interface EndgameSessionOptions {hidApi?:HidHost; timeoutMs?:number}
 export interface EndgameSession extends EventTarget {
   connect():Promise<EndgameDeviceState>; read():Promise<EndgameDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<never>;
@@ -79,13 +79,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
   private readonly candidate:EndgameCandidate;
 
   constructor(device:HidTransport, private readonly match:EndgameAdapterMatch, options:EndgameSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Endgame timeout.');
-    super(device, options, {label:'Endgame', timeoutMs, text:{
-      timeout:'Endgame communication timed out. Reconnect before retrying.',
-      consentRead:'Explicit confirmation is required for experimental Endgame reads.',
-      identityChanged:'Endgame identity or descriptor changed.',
-    }});
+    super(device, options, {label:'Endgame', timeoutMs:options.timeoutMs ?? 1800});
     this.candidate = endgameCandidate(match.productId)!;
   }
 
@@ -172,17 +166,11 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
   read():Promise<EndgameDeviceState> {return this.enqueue(async () => this.publish(await this.stableConfig()));}
   setDpi():Promise<never> {return Promise.reject(this.fail('unavailable','The running Endgame DPI stage is not reported. Select a specific DPI stage to edit.',{keepSession:true, setting:'dpi'}));}
 
-  /** Every setter funnels through write(), so one gate here covers all of them. */
-  private requireWritableRead(config:EndgameConfig):void {
-    if (config.issues.length) throw this.fail('read-only', `This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`, {keepSession:true});
-  }
-
   private async write(displayed:EndgameConfig, build:(config:EndgameConfig)=>{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array}):Promise<EndgameDeviceState> {
-    this.requireWritableRead(displayed);
     if (!this.shown || !sameEndgameConfig(displayed.bytes, this.shown.bytes)) throw this.fail('stale','Endgame configuration changed since this edit was requested. Reconnect to refresh before editing.');
     const config = await this.stableConfig();
-    // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
-    this.requireWritableRead(config);
+    // A fresh read that no longer decodes is refused as read-only and keeps the session, so a queued read can show it.
+    if (config.issues.length) throw this.fail('read-only', `This Endgame device is read-only because a field could not be decoded: ${config.issues.map(issue => issue.reason).join('; ')}`, {keepSession:true});
     if (!sameEndgameConfig(config.bytes, displayed.bytes)) throw this.fail('stale','Endgame configuration changed since it was displayed. Reconnect to refresh before editing.');
     const {frame, expected} = build(config);
     if (sameEndgameConfig(config.bytes, expected)) return this.publish(config);
@@ -198,8 +186,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
 
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     return this.writeSetting({setting:'dpiStage', item:stage}, consent, () => {
-      if (!this.state) throw this.failure ?? this.fail('not-connected','Connect the Endgame device first.',{keepSession:true, setting:'dpiStage'});
-      if (this.shown) this.requireWritableRead(this.shown);
+      if (!this.state) throw this.fail('not-connected','Connect the Endgame device first.',{keepSession:true, setting:'dpiStage'});
       if (!this.state.dpiStageControls?.stages.some(entry => entry.stage === stage) || !validEndgameDpi(this.candidate, value)) throw this.fail('invalid-value','Unsupported Endgame DPI stage, value or step.',{keepSession:true, setting:'dpiStage'});
       if (!this.shown) throw this.fail('stale','Read the Endgame configuration before writing.',{keepSession:true, setting:'dpiStage'});
       const displayed = structuredClone(this.shown);
@@ -208,8 +195,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
   }
   setPollingRate(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     return this.writeSetting({setting:'pollingRate'}, consent, () => {
-      if (!this.state) throw this.failure ?? this.fail('not-connected','Connect the Endgame device first.',{keepSession:true, setting:'pollingRate'});
-      if (this.shown) this.requireWritableRead(this.shown);
+      if (!this.state) throw this.fail('not-connected','Connect the Endgame device first.',{keepSession:true, setting:'pollingRate'});
       if (!this.candidate.pollingRates.includes(value)) throw this.fail('invalid-value','Unsupported Endgame polling rate.',{keepSession:true, setting:'pollingRate'});
       if (!this.shown) throw this.fail('stale','Read the Endgame configuration before writing.',{keepSession:true, setting:'pollingRate'});
       const displayed = structuredClone(this.shown);
@@ -220,8 +206,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
   }
   private controlChange(kind:'liftOffDistance'|'motionSync', value:number|boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     return this.writeSetting({setting:kind}, consent, () => {
-      if (this.shown) this.requireWritableRead(this.shown);
-      if (!this.state?.[kind] || !this.shown) throw this.failure ?? this.fail('unavailable','This Endgame control is unavailable in the displayed configuration.',{keepSession:true, setting:kind});
+      if (!this.state?.[kind] || !this.shown) throw this.fail('unavailable','This Endgame control is unavailable in the displayed configuration.',{keepSession:true, setting:kind});
       const displayed = structuredClone(this.shown);
       const build = (config:EndgameConfig) => kind === 'liftOffDistance'
         ? encodeEndgameLiftOffDistance(config, this.candidate, value as number)
@@ -234,9 +219,8 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
   setMotionSync(value:boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {return this.controlChange('motionSync', value, consent);}
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<EndgameDeviceState> {
     return this.writeSetting({setting:'settingGroup', item:id}, consent, () => {
-      if (this.shown) this.requireWritableRead(this.shown);
       const group = this.state?.settingGroups?.find(entry => entry.id === id);
-      if (!group || !this.shown) throw this.failure ?? this.fail('unavailable','This Endgame setting group is unavailable in the displayed configuration.',{keepSession:true, setting:'settingGroup'});
+      if (!group || !this.shown) throw this.fail('unavailable','This Endgame setting group is unavailable in the displayed configuration.',{keepSession:true, setting:'settingGroup'});
       const axes = /^endgame-dpi-([1-4])-axes$/.exec(id);
       if (axes) {
         if (!values || Array.isArray(values) || Object.getPrototypeOf(values) !== Object.prototype || Object.keys(values).length !== 2
@@ -258,5 +242,5 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
 export function createEndgameSession(device:HidDevice, options:EndgameSessionOptions = {}):EndgameSession {
   const match = matchEndgameAdapter(device); const feature = requireTransport(device, ['feature']);
   if (!match || !feature) throw new DeviceError('unsupported','No reviewed Endgame configuration adapter matches this HID device.');
-  return new Session(feature, match, {...options});
+  return new Session(feature, match, options);
 }

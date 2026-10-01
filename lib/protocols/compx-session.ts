@@ -54,7 +54,7 @@ export interface CompxDeviceState {
   evidenceLevel:'source-reviewed-synthetic-tested' | 'source-capture-replayed';
   telemetry:{classicMacroStore?:ClassicMacroSnapshot;gwolvesMacroStore?:GwolvesMacroSnapshot;firmware:string; activeProfile?:number; settingsIndex?:number; dpiX?:number; dpiY?:number; dpiStages?:CompxDpiStage[]; activeStage?:number; pollingRateHz?:number; pollingRateCode?:number; batteryPercent?:number; charging?:boolean; compxSettings?:CompxAdvancedSettings; sleepTimeoutSeconds?:number | null};
 }
-export interface CompxSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
+export interface CompxSessionOptions { hidApi?:HidHost; timeoutMs?:number }
 export interface CompxReadSession extends EventTarget {
   connect():Promise<CompxDeviceState>; read():Promise<CompxDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<CompxDeviceState>;
@@ -144,13 +144,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   private firmwareSignature?:string;
 
   constructor(device:HidTransport, private readonly match:CompxAdapterMatch, options:CompxSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid CompX timeout.');
-    super(device, {...options}, {label:'CompX', timeoutMs, text:{
-      consentRead:'Explicit confirmation is required for experimental CompX reads.',
-      consentWrite:'Confirm this experimental CompX write.',
-      identityChanged:'CompX device identity changed.',
-    }});
+    super(device, options, {label:'CompX', timeoutMs:options.timeoutMs ?? 1800});
   }
 
   protected identityHolds():boolean {
@@ -378,7 +372,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     const unavailable='Read the complete macro contents and profile references before editing.';
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
       const shownSlot=this.state?.macros?.slots.find(s=>s.id===slot);
-      if(this.state?.writeMode!=='experimental-device'||!shownSlot?.editable)throw this.fail('read-only',unavailable,{keepSession:true,setting:'macro'});
+      if(!this.state||!shownSlot?.editable)throw this.fail('read-only',unavailable,{keepSession:true,setting:'macro'});
       if(events===undefined&&!shownSlot.deletable)throw this.fail('rule-violation','Unbind this macro before deleting it.',{keepSession:true,setting:'macro',params:{rule:'unbind-before-delete'}});
       const data=events?encodeClassicMacroEvents(events,this.match.dialect as ClassicMacroDialect):undefined;
       const shown=structuredClone(this.state),signature=this.firmwareSignature;
@@ -415,7 +409,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','Classic macro full readback mismatch. Reconnect and inspect the device.');
         return this.showState(after);
       };
-    },{consentText:unavailable});
+    });
   }
   private classicMacroBind(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
     const dialect=this.match.dialect as ClassicMacroDialect;
@@ -453,7 +447,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','Classic macro binding readback mismatch. The binding may have applied.');
         return this.showState(after);
       };
-    },{consentText:unavailable});
+    });
   }
 
   private async macroOperation(operation:GwolvesMacroOperation):Promise<number[]> {
@@ -595,21 +589,21 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return this.classicMacroChange(slot,events,consent);
     }
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
-      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.readOnlyOr('G-Wolves macro editing is not available.','macro');
+      if(this.match.dialect!=='gwolves'||!this.state||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.unavailable('G-Wolves macro editing is not available.','macro');
       return this.macroWriteBody(slot,encodeGwolvesMacroEvents(events));
-    },{consentText:'Confirm this experimental G-Wolves macro write.'});
+    });
   }
   deleteMacro(slot:number,consent?:{confirm:true}):Promise<CompxDeviceState> {
     if(this.match.dialect==='lamzu'||this.match.dialect==='wlmouse')return this.classicMacroChange(slot,undefined,consent);
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
-      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.readOnlyOr('G-Wolves macro deletion is not available.','macro');
+      if(this.match.dialect!=='gwolves'||!this.state||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.unavailable('G-Wolves macro deletion is not available.','macro');
       return this.macroWriteBody(slot,undefined);
-    },{consentText:'Confirm this experimental G-Wolves macro deletion.'});
+    });
   }
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
     if(this.match.dialect==='lamzu'||this.match.dialect==='wlmouse')return this.classicMacroBind(button,binding,consent);
     return this.writeSetting({setting:'macroBinding',item:button},consent,()=>{
-      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!validGwolvesMacroBinding(binding)||!this.state.macros?.slots.find(slot=>slot.id===binding.slot&&slot.byteLength>0)?.editable||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw this.readOnlyOr('G-Wolves macro binding is unavailable. Keep at least one left-click binding.','macroBinding');
+      if(this.match.dialect!=='gwolves'||!this.state||!Number.isInteger(button)||!validGwolvesMacroBinding(binding)||!this.state.macros?.slots.find(slot=>slot.id===binding.slot&&slot.byteLength>0)?.editable||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('macro.binding'))throw this.unavailable('G-Wolves macro binding is unavailable. Keep at least one left-click binding.','macroBinding');
       const captured={slot:binding.slot,mode:binding.mode,repeat:binding.repeat},shown=structuredClone(this.state),signature=this.firmwareSignature;
       return async()=>{
         if(!this.state||!sameConfiguration(shown,this.state)||signature!==this.firmwareSignature)throw this.fail('stale','G-Wolves macro settings changed since this edit was requested.');
@@ -623,7 +617,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw this.fail('readback-mismatch','G-Wolves macro binding readback mismatch. The write may have applied.');
         return this.showState(after);
       };
-    },{consentText:'Confirm this experimental G-Wolves macro binding.'});
+    });
   }
   private async readAdvanced(profile:number, config:CompxConfigCandidate, firmware:string):Promise<CompxAdvancedSettings> {
     const read = async (operation:CompxAdvancedRead) => decodeCompxSetting(await this.query(operation,operation === 'sensor-model' ? undefined : profile),profile,operation,config.dialect);
@@ -752,7 +746,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     // Bad input/absent consent cannot trigger even the pre-write refresh.
     return this.writeSetting(changeTarget(kind,value,requestedStage), consent, () => {
       const config = this.match.configuration;
-      if (!config || !this.state || this.state.writeMode !== 'experimental-device') throw this.fail('read-only','CompX configuration is read-only. Read a supported configuration before writing.',{keepSession:true});
+      if (!config || !this.state) throw this.fail('read-only','CompX configuration is read-only. Read a supported configuration before writing.',{keepSession:true});
       const validValue = kind === 'dpi' ? !!this.state.dpi&&validCompxDpi(value,this.state.dpi.max)
         : kind === 'rate' ? !!this.state.pollingRate&&Number.isInteger(value) && config.pollingRates.includes(value)
         : kind === 'stage' ? Number.isInteger(value) && this.state.activeDpiStage?.options.includes(value)
@@ -828,16 +822,9 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       };
     });
   }
-  /**
-   * The refusal of an edit before the queue: 'read-only' with the read-only
-   * reasons when the last read left the device read-only, otherwise
-   * 'unavailable' with the edit's own reason.
-   */
-  private readOnlyOr(reason:string, setting:SettingKey):DeviceError {
-    const refused={keepSession:true,setting};
-    if (!this.state || this.state.writeMode==='experimental-device') return this.fail('unavailable',reason,refused);
-    const issues=(this.state.featureIssues??[]).map(issue=>issue.message).join('; ');
-    return this.fail('read-only',`This CompX device is read-only: ${issues || 'a stored field was not read'}`,refused);
+  /** The refusal of an edit the displayed state does not offer, before the queue. */
+  private unavailable(reason:string, setting:SettingKey):DeviceError {
+    return this.fail('unavailable',reason,{keepSession:true,setting});
   }
   // Structured operations use the same invocation snapshot, full preflight and
   // independent post-ACK readback as scalar changes. Caller input is copied
@@ -884,7 +871,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<CompxDeviceState> {
     return this.writeSetting({setting:'dpiTable'},consent,()=>{
       const table=this.state?.dpiTable;
-      if(!this.match.configuration||!table||this.state?.writeMode!=='experimental-device')throw this.readOnlyOr('CompX DPI table is not available.','dpiTable');
+      if(!this.match.configuration||!this.state||!table)throw this.unavailable('CompX DPI table is not available.','dpiTable');
       const current=this.state;
       requireDecodedSnapshot(current,'read-only');
       if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<current.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))throw this.fail('invalid-value','Invalid CompX DPI table. Keep the active stage in the table.',{keepSession:true,setting:'dpiTable'});
@@ -901,7 +888,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     return this.writeSetting({setting:'settingGroup',item:id},consent,()=>{
       const group=this.state?.settingGroups?.find(group=>group.id===id);
       const supportedGroup=this.match.dialect==='gwolves'?['clickDebounce','switchMode','competitiveMode','liftOffDebounce','wheelSettings','dpiLighting'].includes(id):!!this.match.configuration&&['rippleControl','dpiAxes','performanceMode'].includes(id);
-      if(!supportedGroup||!group||this.state?.writeMode!=='experimental-device')throw this.readOnlyOr('CompX setting group is not available.','settingGroup');
+      if(!supportedGroup||!group)throw this.unavailable('CompX setting group is not available.','settingGroup');
       if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.options!==undefined&&!field.options.includes(values[field.key]))||(field.kind==='boolean'?![0,1].includes(values[field.key]):values[field.key]<field.min!||values[field.key]>field.max!||(field.options!==undefined&&!field.options.includes(values[field.key])))))throw this.fail('invalid-value','Invalid CompX setting group. Supply exactly its complete fields.',{keepSession:true,setting:'settingGroup'});
       const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
       return this.structuredWriteBody((before,expected)=>{
@@ -949,7 +936,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   setDpiColor(stage:number,color:CompxRgb,consent?:{confirm:true}):Promise<CompxDeviceState> {
     return this.writeSetting({setting:'dpiColor',item:stage},consent,()=>{
       const config=this.match.configuration;
-      if(!config||this.state?.writeMode!=='experimental-device'||!this.state.dpiColors)throw this.readOnlyOr('CompX DPI colors are not available.','dpiColor');
+      if(!config||!this.state?.dpiColors)throw this.unavailable('CompX DPI colors are not available.','dpiColor');
       if(!Number.isInteger(stage)||stage<1||stage>this.state.dpiColors.colors.length||!validCompxRgb(color))throw this.fail('invalid-value','Invalid CompX DPI color.',{keepSession:true,setting:'dpiColor'});
       const captured={r:color.r,g:color.g,b:color.b};
       return this.structuredWriteBody((before,expected)=>{
@@ -962,7 +949,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   }
   setButtonMapping(button:number,action:number,consent?:{confirm:true}):Promise<CompxDeviceState> {
     return this.writeSetting({setting:'buttonMapping',item:button},consent,()=>{
-      if(this.match.dialect!=='gwolves'||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!Number.isInteger(action)||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw this.readOnlyOr('CompX button mapping is not available. Keep at least one left-click binding.','buttonMapping');
+      if(this.match.dialect!=='gwolves'||!this.state||!Number.isInteger(button)||!Number.isInteger(action)||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw this.unavailable('CompX button mapping is not available. Keep at least one left-click binding.','buttonMapping');
       return this.structuredWriteBody((before,expected)=>{
         if(!before.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw this.fail('stale','CompX button mapping is no longer available.',{setting:'buttonMapping'});
         const assignments=expected.telemetry.compxSettings!.buttonAssignments!,row=assignments.find(row=>row.id===button)!;row.type=1;row.data=[action];
@@ -972,7 +959,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
     return this.writeSetting({setting:'keyboardBinding',item:button},consent,()=>{
-      if(!this.match.configuration||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!(this.match.dialect==='gwolves'?validGwolvesKeyboardBinding(binding):validCompxClassicKeyboard(binding,this.match.dialect))||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('keyboard.combo'))throw this.readOnlyOr('CompX keyboard binding is not available. Keep at least one left-click binding.','keyboardBinding');
+      if(!this.match.configuration||!this.state||!Number.isInteger(button)||!(this.match.dialect==='gwolves'?validGwolvesKeyboardBinding(binding):validCompxClassicKeyboard(binding,this.match.dialect))||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes('keyboard.combo'))throw this.unavailable('CompX keyboard binding is not available. Keep at least one left-click binding.','keyboardBinding');
       const captured={usage:binding.usage,modifiers:binding.modifiers};
       if(this.match.dialect!=='gwolves') {
         const rows=this.state.telemetry.compxSettings!.buttonAssignments!,row=rows.find(row=>row.id===button)!;
@@ -988,7 +975,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   setButtonParameters(button:number,actionId:string,values:Record<string,number>,consent?:{confirm:true}):Promise<CompxDeviceState> {
     return this.writeSetting({setting:'buttonParameters',item:button},consent,()=>{
       const cap=this.state?.buttonActions?.parameters?.find(cap=>cap.actionId===actionId),max=cap?.fields.find(field=>field.key==='dpi')?.max??30000;
-      if(!cap||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId)||!validCompxClassicParameters(this.match.dialect,actionId,values,max))throw this.readOnlyOr('CompX button parameters are not available or invalid. Keep at least one left-click binding.','buttonParameters');
+      if(!cap||!this.state||!Number.isInteger(button)||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId)||!validCompxClassicParameters(this.match.dialect,actionId,values,max))throw this.unavailable('CompX button parameters are not available or invalid. Keep at least one left-click binding.','buttonParameters');
       const captured={...values};
       const rows=this.state.telemetry.compxSettings!.buttonAssignments!,row=rows.find(row=>row.id===button)!,desired=compxClassicParameterRow(button,actionId,captured);
       if(!rows.some(row=>row.type===1&&row.data.length===1&&row.data[0]===1)&&(row.type!==desired.type||JSON.stringify(row.data)!==JSON.stringify(desired.data)))throw this.fail('rule-violation','Keep at least one CompX left-click binding.',{keepSession:true,setting:'buttonParameters',params:{rule:'keep-left-click'}});
@@ -1004,7 +991,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<CompxDeviceState> {
     return this.writeSetting({setting:'buttonAction',item:button},consent,()=>{
       const action=(this.match.dialect==='gwolves'?GWOLVES_BUTTON_ACTIONS:COMPX_CLASSIC_BUTTON_ACTIONS).find(action=>action.id===actionId);
-      if(!this.match.configuration||this.state?.writeMode!=='experimental-device'||!Number.isInteger(button)||!action||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.readOnlyOr('CompX button action is not available. Keep at least one left-click binding.','buttonAction');
+      if(!this.match.configuration||!this.state||!Number.isInteger(button)||!action||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.unavailable('CompX button action is not available. Keep at least one left-click binding.','buttonAction');
       return this.structuredWriteBody((before,expected)=>{
         if(!before.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.fail('stale','CompX button action is no longer available.',{setting:'buttonAction'});
         const row=expected.telemetry.compxSettings!.buttonAssignments!.find(row=>row.id===button)!;row.type=action.type;row.data=[...action.data];

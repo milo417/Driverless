@@ -28,14 +28,7 @@ export function matchSteelSeriesAerox3Adapter(device: HidDevice): RuntimeAdapter
 
 class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implements MouseSession {
   constructor(device: HidTransport, options: MouseSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Aerox timeout.');
-    super(device, options, { label: 'Aerox', timeoutMs, input: 'open', unsolicitedInput: 'end', text: {
-      timeout: 'Aerox communication timed out. Reconnect before retrying.',
-      consentRead: 'Explicit confirmation is required for experimental Aerox reads.',
-      identityChanged: 'Aerox identity or descriptor changed.',
-      ownershipChanged: 'Aerox ownership changed.',
-    } });
+    super(device, options, { label: 'Aerox', timeoutMs: options.timeoutMs ?? 1800, input: 'open', unsolicitedInput: 'end' });
   }
   protected identityHolds(): boolean { return matchSteelSeriesAerox3Adapter(this.device) !== null; }
   /** An edit that keeps the session forgets the shown settings, so the next edit asks for a fresh read. */
@@ -146,11 +139,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
   read(): Promise<DeviceRuntimeState> { return this.enqueue(async () => this.publish(await this.stableConfig())); }
   private edit(target: WriteTarget, consent: { confirm: true } | undefined, build: (config: AeroxConfig) => AeroxEdit): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown) throw this.failure ?? this.fail('stale', 'Read Aerox settings before editing.', { keepSession: true });
-      // Every setter routes through here. write() re-reads and compares the whole config, so
-      // a table this build could not read makes any save unverifiable. Refused before the
-      // queue, so the session stays open.
-      if (this.shown.tableIssues.length) throw this.fail('read-only', `This Aerox device is read-only: ${this.shown.tableIssues.map(issue => issue.reason).join('; ')}`, { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read Aerox settings before editing.', { keepSession: true });
       const snapshot = structuredClone(this.shown);
       const edit = build(snapshot);
       return () => this.write(snapshot, edit);
@@ -207,5 +196,5 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
 export function createSteelSeriesAerox3Session(device: HidDevice, options: MouseSessionOptions = {}): MouseSession {
   const output = requireTransport(device, ['output', 'input']);
   if (!matchSteelSeriesAerox3Adapter(device) || !output) throw new DeviceError('unsupported', 'No reviewed Aerox 3 adapter matches this HID device.');
-  return new AeroxSession(output, { ...options });
+  return new AeroxSession(output, options);
 }

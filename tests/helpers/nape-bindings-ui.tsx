@@ -47,7 +47,7 @@ async function reset(options:{receiver?:boolean;drop?:string}={}){
   draftCache.clear();events.length=0;errors=[];releaseWrite=undefined;
   device=new NapeBindingsDevice({receiver:options.receiver});
   if(options.drop)device.drop.add(options.drop);
-  session=createNapeSession(device,{confirmRead:true,timeoutMs:40,hidApi:Object.assign(new EventTarget(),{requestDevice:async()=>[],getDevices:async()=>[]})});
+  session=createNapeSession(device,{timeoutMs:40,hidApi:Object.assign(new EventTarget(),{requestDevice:async()=>[],getDevices:async()=>[]})});
   state=await session.connect();
   session.addEventListener('statechange',event=>update?.((event as CustomEvent).detail));
   root=createRoot(document.getElementById('root')!);root.render(<App/>);

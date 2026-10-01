@@ -185,7 +185,7 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
         if (!devices.length) return;
         const matches = devices.filter(device => via ? matchViaDevice(device, via) : matchVialDevice(device));
         if (matches.length !== 1) throw new Error(l('所选接口与键盘协议不匹配。请重新选择。', 'The selected interface does not match this keyboard protocol. Choose again.'));
-        const current = via ? createViaSession(matches[0], via, {confirmRead:true, hidApi:hid}) : createVialSession(matches[0], {confirmRead:true, hidApi:hid});
+        const current = via ? createViaSession(matches[0], via, {hidApi:hid}) : createVialSession(matches[0], {hidApi:hid});
         current.addEventListener('disconnect', (event:Event) => disconnected(current, event), {once:true}); session.current = current; sessionId.current++; setVisibleSessionId(sessionId.current);
       }
       const current = session.current;

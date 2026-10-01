@@ -20,7 +20,7 @@ export interface SteelSeriesDeviceState extends DeviceRuntimeState {
   pollingRate?:{current:number;options:number[]};
   telemetry:{firmware:string;activeStage?:number;dpiStages?:{x:number;y:number}[];dpiX?:number;dpiY?:number;pollingRateHz?:number};
 }
-export interface SteelSeriesSessionOptions {hidApi?:HidHost;timeoutMs?:number;confirmRead?:boolean}
+export interface SteelSeriesSessionOptions {hidApi?:HidHost;timeoutMs?:number}
 export interface SteelSeriesSession extends EventTarget {
   connect():Promise<SteelSeriesDeviceState>;read():Promise<SteelSeriesDeviceState>;
   setDpi(value:number,consent?:{confirm:true}):Promise<SteelSeriesDeviceState>;
@@ -43,14 +43,7 @@ export function matchSteelSeriesAdapter(device:HidDevice):SteelSeriesAdapterMatc
 }
 class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> implements SteelSeriesSession {
   constructor(device:HidTransport,options:SteelSeriesSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid SteelSeries timeout.');
-    super(device,options,{label:'SteelSeries',timeoutMs,input:'open',unsolicitedInput:'end',text:{
-      timeout:'SteelSeries communication timed out. Reconnect before retrying.',
-      consentRead:'Explicit confirmation is required for experimental SteelSeries reads.',
-      identityChanged:'SteelSeries identity or descriptor changed.',
-      ownershipChanged:'SteelSeries ownership changed.',
-    }});
+    super(device,options,{label:'SteelSeries',timeoutMs:options.timeoutMs ?? 1800,input:'open',unsolicitedInput:'end'});
   }
   protected identityHolds():boolean {return matchSteelSeriesAdapter(this.device) !== null;}
   private connected():void {this.check();this.requireOpen();}
@@ -123,8 +116,6 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
   read():Promise<SteelSeriesDeviceState> {return this.enqueue(async()=>this.publish(await this.stableConfig()));}
   private async write(snapshot:SteelSeriesConfig,build:(c:SteelSeriesConfig)=>{frame:Uint8Array<ArrayBuffer>;expected:SteelSeriesConfig}):Promise<SteelSeriesDeviceState> {
     const before=await this.stableConfig();
-    // Re-checked on the fresh read: the displayed snapshot is not trusted at the write boundary.
-    if (before.issues.length) throw this.fail('read-only',`SteelSeries is read-only because a value could not be decoded: ${before.issues.map(issue=>issue.reason).join('; ')}`);
     if (!sameSteelSeriesConfig(before,snapshot)) throw this.fail('stale','SteelSeries settings changed since they were displayed. Reconnect and read settings before editing.');
     const {frame,expected}=build(before);if (sameSteelSeriesConfig(before,expected)) return this.publish(before);
     await this.sending(async()=>{
@@ -140,9 +131,7 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
     const after=await this.verifying(()=>this.stableConfig());if (!sameSteelSeriesConfig(after,expected)) throw this.fail('readback-mismatch','SteelSeries post-save readback mismatch.');return this.publish(after);
   }
   private snapshot():SteelSeriesConfig {
-    if (!this.shown) throw this.failure ?? this.fail('not-connected','Connect the SteelSeries device first.',{keepSession:true});
-    // Every setter funnels through here, so one gate covers all of them.
-    if (this.shown.issues.length) throw this.fail('read-only',`SteelSeries is read-only because a value could not be decoded: ${this.shown.issues.map(issue=>issue.reason).join('; ')}`,{keepSession:true});
+    if (!this.shown) throw this.fail('not-connected','Connect the SteelSeries device first.',{keepSession:true});
     return structuredClone(this.shown);
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<SteelSeriesDeviceState> {
@@ -186,5 +175,5 @@ class Session extends HidSession<SteelSeriesDeviceState,SteelSeriesConfig> imple
 export function createSteelSeriesSession(device:HidDevice,options:SteelSeriesSessionOptions={}):SteelSeriesSession {
   const output=requireTransport(device,['output','input']);
   if (!matchSteelSeriesAdapter(device) || !output) throw new DeviceError('unsupported','No reviewed SteelSeries adapter matches this HID device.');
-  return new Session(output,{...options});
+  return new Session(output,options);
 }

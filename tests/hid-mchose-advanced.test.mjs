@@ -90,7 +90,7 @@ class MemoryDevice extends EventTarget {
   }
   writes(){return this.sent.filter(row=>[0x42,0x57].includes(row.bytes[0]^255));}
 }
-const options={confirmRead:true,pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:120};
+const options={pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:120};
 const session=device=>runtime.createMchoseSession(device,options);
 const ripple=enabled=>({kind:'settingGroup',groupId:'mchose-ripple',values:{enabled:Number(enabled)}});
 const rippleValue=state=>state.settingGroups.find(row=>row.id==='mchose-ripple').fields[0].current;
@@ -131,7 +131,7 @@ test('unknown angle is unavailable without disabling ripple or DPI',async t=>{
   const d=new MemoryDevice();d.raw[49]=200;const s=session(d);t.after(()=>s.disconnect());
   const state=await s.connect();assert.equal(state.angleTuning,undefined);assert.ok(state.dpi);
   const readCount=d.sent.length;
-  await assert.rejects(s.setAngleTuning(1,{confirm:true}),/cannot be decoded/);
+  await assert.rejects(s.setAngleTuning(1,{confirm:true}),{code:'unavailable'});
   assert.equal(d.sent.length,readCount);assert.equal(d.opened,true);
   const off=await commands.performHardwareCommand(s,ripple(false));assert.equal(rippleValue(off),0);assert.equal(d.raw[49],200);
   const dpi=await s.setDpi(1250,{confirm:true});assert.equal(dpi.dpi.current,1250);assert.equal(d.raw[49],200);

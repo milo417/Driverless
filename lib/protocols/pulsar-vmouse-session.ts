@@ -85,7 +85,6 @@ export interface PulsarVDeviceState {
 export interface PulsarVSessionOptions {
   hidApi?: HidHost;
   timeoutMs?: number;
-  confirmRead?: boolean;
   commandIntervalMs?: number;
 }
 export interface PulsarVReadSession extends EventTarget {
@@ -177,18 +176,8 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
   private readonly interval: number;
   private queried = false;
   constructor(device: HidTransport, private readonly match: PulsarVAdapterMatch, options: PulsarVSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    const interval = options.commandIntervalMs ?? 80;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000 || !Number.isInteger(interval) || interval < 0 || interval > 1000) {
-      throw new Error('Invalid Pulsar communication timing.');
-    }
-    super(device, options, { label: 'Pulsar', timeoutMs, text: {
-      timeout: 'Pulsar communication timed out. Reconnect to retry.',
-      consentRead: 'Explicit confirmation is required for experimental Pulsar reads.',
-      identityChanged: 'Pulsar HID identity or descriptor changed.',
-      consentWrite: 'Confirm this Pulsar write.',
-    } });
-    this.interval = interval;
+    super(device, options, { label: 'Pulsar', timeoutMs: options.timeoutMs ?? 1800 });
+    this.interval = options.commandIntervalMs ?? 80;
   }
   protected identityHolds(): boolean {
     return matchPulsarVAdapter(this.device)?.productId === this.match.productId;
@@ -416,13 +405,12 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         kind==='angle-tune'?value>=-30&&value<=30:kind==='active-stage'||value>=50&&value<=42000);
       if(!valid)throw this.fail('invalid-value','Invalid Pulsar setting value.',{keepSession:true,setting:target.setting});
       if(!this.state)throw this.fail('stale','Read the Pulsar configuration before writing.',{keepSession:true,setting:target.setting});
-      if(this.state.writeMode==='read-only')throw this.fail('read-only',`Pulsar is read-only because a value could not be decoded: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`,{keepSession:true});
       if(kind==='lod'&&!this.state.liftOffDistance)throw this.fail('unavailable','Pulsar LOD is unavailable in the displayed configuration.',{keepSession:true,setting:'liftOffDistance'});
       if(kind==='motion-sync'&&(!this.state.motionSync||![0,1].includes(value)))throw this.fail('unavailable','Pulsar MotionSync is unavailable in the displayed configuration.',{keepSession:true,setting:'motionSync'});
       if(kind==='angle-snap'&&!this.state.angleSnapping)throw this.fail('unavailable','Pulsar angle snapping is unavailable.',{keepSession:true,setting:'angleSnapping'});
       if(kind==='angle-tune'&&!this.state.angleTuning)throw this.fail('unavailable','Pulsar angle tuning is unavailable.',{keepSession:true,setting:'angleTuning'});
       if(kind==='sensor-mode'&&!this.state.settingGroups?.some(group=>group.id==='sensorMode'))throw this.fail('unavailable','Pulsar sensor mode is unavailable.',{keepSession:true,setting:'settingGroup'});
-      // writeMode is not 'read-only' past this point, so every control below was published.
+      // writeSetting() refused a read-only state, so every control below was published.
       const targetStage=kind==='dpi'?this.state.activeDpiStage!.current:kind==='dpi-stage'?requestedStage:undefined;
       if(kind==='dpi-stage'&&(!Number.isInteger(targetStage)||!this.state.dpi!.editableStages?.includes(targetStage!)))throw this.fail('unavailable','Pulsar DPI stage is not enabled.',{keepSession:true,setting:'dpiStage'});
       if(kind==='active-stage'&&!this.state.activeDpiStage!.options.includes(value))throw this.fail('unavailable','Pulsar DPI stage is not enabled.',{keepSession:true,setting:'activeDpiStage'});
@@ -501,7 +489,6 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
       const {enabled,brightness}=values;
       if(![0,1].includes(enabled)||(id==='mouseLed'&&(!Number.isInteger(brightness)||brightness<1||brightness>10)))throw this.fail('invalid-value','Invalid Pulsar lighting value.',{keepSession:true,setting:'settingGroup'});
       if(!this.state)throw this.fail('stale','Read the Pulsar configuration before writing.',{keepSession:true,setting:'settingGroup'});
-      if(this.state.writeMode==='read-only')throw this.fail('read-only',`Pulsar is read-only because a value could not be decoded: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`,{keepSession:true});
       if((id==='dongleLed'&&this.match.connection!=='receiver')||!this.state.settingGroups?.some(group=>group.id===id))throw this.fail('unavailable','Pulsar lighting is unavailable in the displayed configuration.',{keepSession:true,setting:'settingGroup'});
       const displayed=structuredClone(this.state);
       return async()=>{
@@ -532,7 +519,6 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
     return this.writeSetting({setting:'dpiColor',item:stage},consent,()=>{
       if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==3||!(['r','g','b'] as const).every(key=>Object.hasOwn(values,key)&&Number.isInteger(values[key])&&values[key]>=0&&values[key]<=255))throw this.fail('invalid-value','Invalid Pulsar DPI color.',{keepSession:true,setting:'dpiColor'});
       if(!this.state?.dpiColors||!Number.isInteger(stage)||stage<1||stage>this.state.dpiColors.colors.length)throw this.fail('unavailable','Pulsar DPI stage color is unavailable.',{keepSession:true,setting:'dpiColor'});
-      if(this.state.writeMode==='read-only')throw this.fail('read-only',`Pulsar is read-only because a value could not be decoded: ${(this.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`,{keepSession:true});
       const displayed=structuredClone(this.state),color=[stage,values.r,values.g,values.b];
       return async()=>{
         if(!this.state||!this.sameSettings(displayed,this.state))throw this.fail('stale','Pulsar settings changed since this color edit was requested.');
@@ -556,5 +542,5 @@ export function createPulsarVSession(device: HidDevice, options: PulsarVSessionO
   if (!match || !feature) {
     throw new DeviceError('unsupported','No reviewed Pulsar vMouse configuration adapter matches this device.');
   }
-  return new Session(feature, match, { ...options });
+  return new Session(feature, match, options);
 }

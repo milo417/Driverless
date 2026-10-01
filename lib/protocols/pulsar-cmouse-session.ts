@@ -27,20 +27,7 @@ interface Snapshot {identity:PulsarCDeviceIdentity;profile:number|null;address:n
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 class Session extends HidSession<PulsarCState,Snapshot> implements MouseSession {
   constructor(device:HidTransport,private readonly match:RuntimeAdapterMatch,options:MouseSessionOptions){
-    const timeoutMs=options.timeoutMs??1800;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<10||timeoutMs>10000)throw new Error('Invalid Pulsar timeout.');
-    super(device,options,{label:'Pulsar cMouse',timeoutMs,input:'construct',openBeforeDeadline:true,text:{
-      timeout:'Pulsar communication timed out. Reconnect to retry.',
-      cancelled:'Pulsar session cancelled. Reconnect to retry.',
-      busy:'Pulsar device is already open or opening in another session.',
-      disconnected:'Pulsar device disconnected.',
-      consentRead:'Explicit confirmation is required for Pulsar experimental reads.',
-      identityChanged:'Pulsar HID identity or descriptor changed.',
-      notConnected:'Connect the Pulsar device first.',
-      concurrent:'Concurrent Pulsar command blocked.',
-      openTimeout:'Pulsar open timed out.',
-      consentWrite:'Every Pulsar write requires explicit confirmation.',
-    }});
+    super(device,options,{label:'Pulsar cMouse',timeoutMs:options.timeoutMs??1800,input:'construct',openBeforeDeadline:true});
   }
   protected identityHolds():boolean{
     return this.device.vendorId===this.match.vendorId&&this.device.productId===this.match.productId&&!!matchPulsarCAdapter(this.device);
@@ -157,10 +144,6 @@ class Session extends HidSession<PulsarCState,Snapshot> implements MouseSession 
   private edit(edited:WriteTarget,consent:{confirm:true}|undefined,prepare:(snapshot:Snapshot,state:PulsarCState)=>{address:number;data:Uint8Array}):Promise<PulsarCState>{
     return this.writeSetting(edited,consent,()=>{
       if(!this.shown||!this.state)throw this.fail('stale','Read the Pulsar device before writing.',{keepSession:true});
-      // Every write is confirmed by a byte-exact readback of the whole snapshot, which means
-      // it must restate fields this build could not read. dpiPatch additionally decides axis
-      // coupling from the previous record's two values, so an unread Y cannot be re-encoded.
-      if(this.state.writeMode==='read-only')throw this.fail('read-only',`This Pulsar device is read-only: ${this.state.featureIssues?.map(issue=>issue.message).join('; ')}`,{keepSession:true});
       const displayed=structuredClone(this.shown),state=structuredClone(this.state);
       const patch=prepare(displayed,state);encodePulsarCWrite(patch.address,patch.data);
       return async()=>{
@@ -219,5 +202,5 @@ class Session extends HidSession<PulsarCState,Snapshot> implements MouseSession 
 export function createPulsarCSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const match=matchPulsarCAdapter(device),transport=requireTransport(device,['output','input']);
   if(!match||!transport)throw new DeviceError('unsupported','No reviewed Pulsar cMouse output/input adapter matches this device.');
-  return new Session(transport,match,{...options});
+  return new Session(transport,match,options);
 }

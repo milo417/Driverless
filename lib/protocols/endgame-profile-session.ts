@@ -41,21 +41,7 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
   private firmwareIssue?:string;
 
   constructor(device:HidTransport,private readonly match:RuntimeAdapterMatch,options:MouseSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Endgame profile timeout.');
-    super(device,options,{label:'Endgame profile',timeoutMs,
-      // The UI reads detail.reason from this family's disconnect event.
-      disconnectDetail:error => ({reason:error.message,error}),
-      text:{
-        timeout:'Endgame communication timed out. Reconnect before retrying.',
-        cancelled:'Endgame session cancelled.',
-        busy:'Endgame device is already open or opening in another session.',
-        disconnected:'Endgame device disconnected.',
-        identityChanged:'Endgame identity or descriptor changed.',
-        ownershipChanged:'Endgame session ownership changed.',
-        notConnected:'Connect the Endgame device first.',
-        consentWrite:'Explicit confirmation is required for Endgame writes.',
-      }});
+    super(device,options,{label:'Endgame profile',timeoutMs:options.timeoutMs ?? 1800});
     this.candidate = endgameProfileCandidate(match.productId)!;
   }
   protected identityHolds():boolean {
@@ -120,7 +106,7 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
 
   private change(target:WriteTarget,change:EndgameProfileChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting(target,consent,() => {
-      if (!this.shown) throw this.failure ?? this.fail('stale','Read the Endgame profile before writing.',{keepSession:true});
+      if (!this.shown) throw this.fail('stale','Read the Endgame profile before writing.',{keepSession:true});
       const displayed = structuredClone(this.shown),request = structuredClone(change);
       changeEndgameProfile(displayed,this.candidate,request);
       return async () => {
@@ -173,5 +159,5 @@ class Session extends HidSession<DeviceRuntimeState,EndgameProfileSnapshot> impl
 export function createEndgameProfileSession(device:HidDevice,options:MouseSessionOptions = {}):MouseSession {
   const match = matchEndgameProfileAdapter(device),feature = requireTransport(device,['feature']);
   if (!match || !feature) throw new DeviceError('unsupported','No reviewed Endgame profile adapter matches this device.');
-  return new Session(feature,match,{...options});
+  return new Session(feature,match,options);
 }

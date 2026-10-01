@@ -95,7 +95,7 @@ class RecordedKoone extends Receiver {
 // compx-session.ts waits 15 to 200 ms after every command and pending poll,
 // about 12 minutes over this file. These sessions wait 0 ms instead; the
 // settle delay test at the end checks the production values.
-const sessionFor = (device, options = {}) => fastPause(createCompxSession(device, {confirmRead:true, timeoutMs:80, ...options}));
+const sessionFor = (device, options = {}) => fastPause(createCompxSession(device, {timeoutMs:80, ...options}));
 
 test('read request facts encode report payload without a report ID or settings write', () => {
   const q = codec.encodeCompxRead({target:2, operation:'dpi-stages', profile:1});
@@ -409,7 +409,7 @@ test('writes require consent and valid model/transport values before any refresh
   const r=new ConfigDevice();r.productId=0x1c;r.rateCode=1;const s=sessionFor(r);
   await assert.rejects(s.setDpi(800,{confirm:true}),/read-only/);assert.equal(r.sends.length,0);
   await s.connect();const count=r.sends.length;
-  for (const consent of [undefined,{confirm:false},{}]) await assert.rejects(s.setDpi(800,consent),/Confirm/);
+  for (const consent of [undefined,{confirm:false},{}]) await assert.rejects(s.setDpi(800,consent),{code:'consent-required'});
   for (const value of [NaN,Infinity,0,49,51,30050,'800',800.5]) await assert.rejects(s.setDpi(value,{confirm:true}),/Invalid/);
   for (const value of [0,2000,8000,1000.5,'1000']) await assert.rejects(s.setPollingRate(value,{confirm:true}),/Invalid/);
   assert.equal(r.sends.length,count);
@@ -593,11 +593,11 @@ test('all 49 endpoints share stored stage edits and active selection at their fu
 test('stage capabilities reject absent consent and stages outside the returned table before sending', async () => {
   const r=new ConfigDevice(),s=sessionFor(r);await s.connect();const count=r.sends.length;
   for (const stage of [0,4,6,7,-1,1.5,NaN,undefined]) {
-    await assert.rejects(s.setDpiStage(stage,800,{confirm:true}),/stage/);
+    await assert.rejects(s.setDpiStage(stage,800,{confirm:true}),{code:'unavailable'});
     await assert.rejects(s.setActiveDpiStage(stage,{confirm:true}),/setting/);
   }
-  await assert.rejects(s.setDpiStage(1,800),/Confirm/);
-  await assert.rejects(s.setActiveDpiStage(1),/Confirm/);
+  await assert.rejects(s.setDpiStage(1,800),{code:'consent-required'});
+  await assert.rejects(s.setActiveDpiStage(1),{code:'consent-required'});
   await assert.rejects(s.setDpiStage(1,30050,{confirm:true}),/setting/);
   assert.equal(r.sends.length,count);assert.equal(r.writes.length,0);await s.disconnect();
 });
@@ -1007,7 +1007,7 @@ test('CompX settle delays keep the LAMZU and WLMOUSE app values', async () => {
   for (const [app, firmware, colors, common] of [['LAMZU', 100, 30, 15], ['WLMOUSE', 200, 100, 30]]) {
     const d = new ConfigDevice(); if (app === 'WLMOUSE') {d.vendorId = 0x36a7; d.productId = 0xa883;}
     let pending = 1; d.onRead = q => q[4] === 1 && q[5] === 128 && pending-- > 0 ? makeFrame(q, [], 0xa0) : d.response(q);
-    const waits = [], s = fastPause(createCompxSession(d, {confirmRead:true, timeoutMs:80}), ms => { const q = d.sends.at(-1); waits.push([`${q[4]}:${q[5]}`, ms]); });
+    const waits = [], s = fastPause(createCompxSession(d, {timeoutMs:80}), ms => { const q = d.sends.at(-1); waits.push([`${q[4]}:${q[5]}`, ms]); });
     try { await s.connect(); await s.setDpi(1600, {confirm:true}); } finally { await s.disconnect(); }
     const waitsAfter = key => waits.filter(([k]) => k === key).map(([, ms]) => ms);
     assert.deepEqual([...new Set(waitsAfter('0:129'))], [firmware], app);

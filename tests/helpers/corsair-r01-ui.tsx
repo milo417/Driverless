@@ -16,7 +16,7 @@ export function createCorsairR01Fixture(caseName:string){
   if(caseName==='uninitialized')device.stages[2]={x:0,y:0,rgb:[23,45,67]};
   if(caseName==='sniper')device.active=0;
   if(caseName==='ignored')device.ignoreWrites=true;
-  const session=createCorsairSession(device,{confirmRead:true,settleMs:0,timeoutMs:250,hidApi:corsairR01Api(device)});
+  const session=createCorsairSession(device,{settleMs:0,timeoutMs:250,hidApi:corsairR01Api(device)});
   return {device,session};
 }
 

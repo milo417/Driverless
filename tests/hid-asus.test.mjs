@@ -47,7 +47,7 @@ class Device extends EventTarget {
     this.emit(reply);
   }
 }
-const session=(device,extra={})=>createAsusSession(device,{confirmRead:true,timeoutMs:80,settleAfterSaveMs:0,...extra});
+const session=(device,extra={})=>createAsusSession(device,{timeoutMs:80,settleAfterSaveMs:0,...extra});
 
 test('wire fixtures keep all 64 bytes under report zero and use two/four-stage field offsets',()=>{
   for(const candidate of ASUS_WIRED_CANDIDATES){
@@ -94,7 +94,7 @@ test('active-stage choice is source-scoped and may become visible only after SAV
 });
 test('unknown current DPI stage exposes stored-stage edits without inventing active DPI',async()=>{
   const d=new Device();d.active=0;const s=session(d);try{const state=await s.connect();assert.equal(state.dpi,undefined);assert.equal(state.activeDpiStage,undefined);assert.deepEqual(state.dpiStageControls.stages.map(row=>row.value),[400,800,1600,3200]);
-    await assert.rejects(s.setDpi(1200,consent),/active DPI stage/);assert.equal(d.writes.length,0);await s.read();await s.setDpiStage(3,2000,consent);assert.equal(d.active,0);assert.equal(d.settings[8],19);
+    await assert.rejects(s.setDpi(1200,consent),{code:'unavailable'});assert.equal(d.writes.length,0);await s.read();await s.setDpiStage(3,2000,consent);assert.equal(d.active,0);assert.equal(d.settings[8],19);
   }finally{await s.disconnect();}
 });
 test('invalid writes and missing consent fail before I/O',async()=>{
@@ -104,7 +104,6 @@ test('invalid writes and missing consent fail before I/O',async()=>{
     for(const rate of [0,200,2000,'500'])await assert.rejects(s.setPollingRate(rate,consent));
     await assert.rejects(s.setDpi(1200));await assert.rejects(s.setPollingRate(500));assert.equal(d.sends.length,start);
   }finally{await s.disconnect();}
-  const unread=new Device(),pending=session(unread,{confirmRead:false});try{await assert.rejects(pending.connect(),/Confirm/);assert.equal(unread.opens,0);}finally{await pending.disconnect();}
 });
 test('external settings, firmware and profile changes block stale and already queued edits',async()=>{
   for(const mutate of [d=>d.profile=2,d=>d.active=1,d=>d.primary[2]++,d=>d.settings[40]++]){const d=new Device(),s=session(d);try{await s.connect();mutate(d);await assert.rejects(s.setDpi(1200,consent),/changed/);assert.equal(d.writes.length,0);await s.read();await s.setPollingRate(500,consent);assert.equal(d.writes.length,2);}finally{await s.disconnect();}}

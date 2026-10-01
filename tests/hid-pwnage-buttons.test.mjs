@@ -11,7 +11,7 @@ const oracle=JSON.parse(await readFile(new URL('./fixtures/pwnage-native-buttons
 const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>timeout(fn,ms===10?1:ms,...args);
 after(async()=>{globalThis.setTimeout=timeout;await vite.close();});
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
-async function connect(d=new Device()){const s=createMouseSession(d,{confirmRead:true,timeoutMs:40});return{d,s,state:await s.connect()};}
+async function connect(d=new Device()){const s=createMouseSession(d,{timeoutMs:40});return{d,s,state:await s.connect()};}
 for(const kind of [0,1,4,5,7,16,17,18])test(`Pwnage native button kind ${kind} complete wire/parser matrix`,()=>{
   for(const v of oracle.vectors.filter(v=>v.kind===kind)){
     const bytes=Uint8Array.from(Buffer.from(v.replyHex,'hex')),backing=new Uint8Array(79);backing.set(bytes,7);
@@ -59,7 +59,7 @@ test('Pwnage opaque macro bindings survive other button and DPI changes byte-for
 });
 test('Pwnage button GET failure is local and explicit refresh recovers it',async()=>{
   const d=new Device();d.unsupported.add('3:128');const {s,state}=await connect(d);
-  try{assert.equal(state.buttonActions,undefined);assert.equal(state.featureIssues.length,1);assert.equal(state.featureIssues[0].feature,'buttons');await s.setPollingRate(2000,yes);await s.setDpi(1200,yes);assert.equal(d.writes().length,4);await assert.rejects(s.setButtonAction(4,'mute',yes),/Read/);
+  try{assert.equal(state.buttonActions,undefined);assert.equal(state.featureIssues.length,1);assert.equal(state.featureIssues[0].feature,'buttons');await s.setPollingRate(2000,yes);await s.setDpi(1200,yes);assert.equal(d.writes().length,4);await assert.rejects(s.setButtonAction(4,'mute',yes),{code:'unavailable'});
     d.unsupported.clear();assert.ok((await s.read()).buttonActions);await s.setButtonAction(4,'mute',yes);assert.equal(d.writes().length,5);
   }finally{await s.disconnect();}
 });

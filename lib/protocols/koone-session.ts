@@ -122,18 +122,7 @@ function validChangeValue(kind:Change, value:number, dpiMax:number):boolean {
 
 class KooneSession extends HidSession implements MouseSession {
   constructor(device:HidTransport, private match:KooneAdapterMatch, options:MouseSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid KO-ONE timeout.');
-    super(device, options, {label:'KO-ONE', timeoutMs, text:{
-      consentRead:'Confirm the KO-ONE connection before reading.',
-      consentWrite:'Confirm this KO-ONE write.',
-      identityChanged:'KO-ONE interface or connection identity changed.',
-      busy:'KO-ONE is already open in another session.',
-      notConnected:'Connect KO-ONE first.',
-      timeout:'KO-ONE communication timed out. Reconnect and read again.',
-      cancelled:'KO-ONE configuration session closed.',
-      disconnected:'KO-ONE USB device disconnected.',
-    }});
+    super(device, options, {label:'KO-ONE', timeoutMs:options.timeoutMs ?? 1800});
   }
   protected identityHolds():boolean {
     const current = matchKooneAdapter(this.device);
@@ -455,7 +444,7 @@ class KooneSession extends HidSession implements MouseSession {
     return this.writeSetting(changeTarget(kind,value,stage), consent, () => {
       const valid = validChangeValue(kind,value,this.state?.dpi?.max??30000);
       if (!valid || (kind==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>6))) throw this.fail('invalid-value','Invalid KO-ONE setting value.',{keepSession:true});
-      if (!this.state || this.state.writeMode !== 'experimental-device') throw this.fail('read-only','Read a supported KO-ONE configuration before writing.',{keepSession:true});
+      if (!this.state) throw this.fail('read-only','Read a supported KO-ONE configuration before writing.',{keepSession:true});
       if (kind==='dpi-stage'&&!this.state.dpi?.editableStages?.includes(stage!)) throw this.fail('unavailable','This KO-ONE DPI stage cannot be edited.',{keepSession:true, setting:'dpiStage'});
       if (kind==='stage'&&!this.state.activeDpiStage?.options.includes(value)) throw this.fail('unavailable','KO-ONE stage selection is unavailable.',{keepSession:true, setting:'activeDpiStage'});
       if (kind==='lod'&&!this.state.liftOffDistance?.options.includes(value)) throw this.fail('unavailable','KO-ONE lift-off adjustment is unavailable.',{keepSession:true, setting:'liftOffDistance'});
@@ -558,15 +547,15 @@ class KooneSession extends HidSession implements MouseSession {
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.fail('read-only','Read this KO-ONE macro completely with every profile reference before editing.',{keepSession:true,setting:'macro'});
+      if(!this.state||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.editable)throw this.fail('read-only','Read this KO-ONE macro completely with every profile reference before editing.',{keepSession:true,setting:'macro'});
       return this.macroWriteBody(slot,encodeKooneMacroEvents(events));
-    },{consentText:'Confirm this KO-ONE macro write.'});
+    });
   }
   deleteMacro(slot:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.deletable)throw this.fail('rule-violation','Read this KO-ONE macro completely and remove its button bindings before deleting.',{keepSession:true,setting:'macro',params:{rule:'unbind-before-delete'}});
+      if(!this.state||!Number.isInteger(slot)||!this.state.macros?.slots.find(row=>row.id===slot)?.deletable)throw this.fail('rule-violation','Read this KO-ONE macro completely and remove its button bindings before deleting.',{keepSession:true,setting:'macro',params:{rule:'unbind-before-delete'}});
       return this.macroWriteBody(slot,undefined);
-    },{consentText:'Confirm this KO-ONE macro deletion.'});
+    });
   }
   setMacroBinding(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if(!validKooneMacroBinding(binding)||!this.state?.macros?.slots.some(slot=>slot.id===binding.slot&&slot.byteLength>0&&slot.events!==undefined))return Promise.reject(this.fail('unavailable','Read a nonempty KO-ONE macro before binding it.',{keepSession:true,setting:'macroBinding'}));
@@ -576,7 +565,7 @@ class KooneSession extends HidSession implements MouseSession {
   setButtonMapping(button:number,action:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'buttonMapping',item:button},consent,()=>{
       if(!Number.isInteger(button)||button<1||button>5||!Number.isInteger(action)||action<1||action>5)throw this.fail('invalid-value','Invalid KO-ONE button mapping.',{keepSession:true,setting:'buttonMapping'});
-      if(this.state?.writeMode!=='experimental-device'||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw this.fail('unavailable','This KO-ONE button mapping is unavailable.',{keepSession:true,setting:'buttonMapping'});
+      if(!this.state||!this.state.buttonMappings?.buttons.find(row=>row.id===button)?.options.includes(action))throw this.fail('unavailable','This KO-ONE button mapping is unavailable.',{keepSession:true,setting:'buttonMapping'});
       const shown=structuredClone(this.state);
       return async()=>{
         if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
@@ -598,7 +587,7 @@ class KooneSession extends HidSession implements MouseSession {
   }
   private changeButton(setting:'buttonAction'|'buttonParameters'|'keyboardBinding'|'macroBinding',button:number,actionId:string,frame:Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting,item:button},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.fail('unavailable','This KO-ONE button action is unavailable. Keep at least one left-click binding.',{keepSession:true,setting});
+      if(!this.state||!this.state.buttonActions?.buttons.find(row=>row.id===button)?.options.includes(actionId))throw this.fail('unavailable','This KO-ONE button action is unavailable. Keep at least one left-click binding.',{keepSession:true,setting});
       const shown=structuredClone(this.state);
       return async()=>{
         if(!this.state||!sameSettings(shown,this.state))throw this.fail('stale','KO-ONE settings changed since this edit was requested. Read again before writing.');
@@ -638,7 +627,7 @@ class KooneSession extends HidSession implements MouseSession {
   }
   setDpiColor(stage:number,color:KooneRgb,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'dpiColor',item:stage},consent,()=>{
-      if(this.state?.writeMode!=='experimental-device'||!this.state.dpiColors||!Number.isInteger(stage)||stage<1||stage>6||!validRgb(color))throw this.fail('unavailable','This KO-ONE DPI color is unavailable.',{keepSession:true,setting:'dpiColor'});
+      if(!this.state?.dpiColors||!Number.isInteger(stage)||stage<1||stage>6||!validRgb(color))throw this.fail('unavailable','This KO-ONE DPI color is unavailable.',{keepSession:true,setting:'dpiColor'});
       const captured={r:color.r,g:color.g,b:color.b};
       const shown=structuredClone(this.state);
       return async()=>{
@@ -662,7 +651,7 @@ class KooneSession extends HidSession implements MouseSession {
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'settingGroup',item:id},consent,()=>{
       const group=this.state?.settingGroups?.find(candidate=>candidate.id===id);
-      if(this.state?.writeMode!=='experimental-device'||!group||!['rippleControl','competitiveMode','wheelScroll'].includes(id))throw this.fail('unavailable','This KO-ONE setting group is unavailable.',{keepSession:true,setting:'settingGroup'});
+      if(!this.state||!group||!['rippleControl','competitiveMode','wheelScroll'].includes(id))throw this.fail('unavailable','This KO-ONE setting group is unavailable.',{keepSession:true,setting:'settingGroup'});
       if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.kind==='boolean'?![0,1].includes(values[field.key]):!field.options?.includes(values[field.key]))))throw this.fail('invalid-value','Invalid KO-ONE setting group. Supply exactly its complete fields.',{keepSession:true,setting:'settingGroup'});
       const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
       const shown=structuredClone(this.state);
@@ -710,5 +699,5 @@ export function createKooneSession(device:HidDevice, options:MouseSessionOptions
   const feature = requireTransport(device, ['feature']);
   const match = matchKooneAdapter(device);
   if (!match || !feature) throw new DeviceError('unsupported','No KO-ONE configuration channel.');
-  return new KooneSession(feature, match, {...options});
+  return new KooneSession(feature, match, options);
 }

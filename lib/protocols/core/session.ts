@@ -14,88 +14,44 @@ import { writeRefusal, type WriteRefusal, type WriteTarget } from './write-gate'
  * queue, cancellable delays, request/reply correlation, state publication and
  * the write entry point. Every protocol byte, retry count, delay value and
  * readback comparison stays in the family file.
- *
- * The semantics are copied from the family sessions as they were before the
- * core existed (CompX, Razer, Incott, HID++, Pulsar cMouse); the comments name
- * the behavior each one depends on.
  */
 
-/** Every infrastructure message a session shows. Families pass their own text so messages stay byte for byte. */
-export interface SessionText {
-  consentRead: string;
-  consentWrite: string;
-  identityChanged: string;
-  ownershipChanged: string;
-  /** The device is already open. */
-  busy: string;
-  /** Another session still owns the device (opening or closing it). */
-  busyOpening: string;
-  notConnected: string;
-  timeout: string;
-  openTimeout: string;
-  replyTimeout: string;
-  concurrent: string;
-  cancelled: string;
-  closed: string;
-  disconnected: string;
-  readOnly: string;
-  unavailable: string;
-  /** An input report arrived with no request waiting, and the config says that ends the session. */
-  unexpectedInput: string;
-}
-
-export function sessionText(label: string, text: Partial<SessionText> = {}): SessionText {
-  const timeout = text.timeout ?? `${label} communication timed out. Reconnect before trying again.`;
-  const cancelled = text.cancelled ?? `${label} session cancelled.`;
-  const busy = text.busy ?? `${label} device is already open or opening in another session.`;
+/** The infrastructure messages of a session, built from its label. */
+function sessionText(label: string) {
   return {
-    consentRead: `Explicit confirmation is required for ${label} reads.`,
     consentWrite: `Explicit confirmation is required for ${label} writes.`,
     identityChanged: `${label} device identity or descriptor changed.`,
     ownershipChanged: `${label} session ownership changed.`,
-    busy,
-    busyOpening: busy,
+    busy: `${label} device is already open or opening in another session.`,
     notConnected: `Connect the ${label} device first.`,
-    timeout,
-    openTimeout: timeout,
-    replyTimeout: timeout,
+    timeout: `${label} communication timed out. Reconnect before trying again.`,
     concurrent: `Concurrent ${label} command blocked.`,
-    cancelled,
-    closed: cancelled,
+    cancelled: `${label} session cancelled.`,
     disconnected: `${label} device disconnected.`,
     readOnly: `${label} settings are read-only. Read settings again before applying.`,
     unavailable: `${label} does not offer this setting in the current settings.`,
+    /** An input report arrived with no request waiting, and the config says that ends the session. */
     unexpectedInput: `Unexpected ${label} input report.`,
-    ...text,
   };
 }
 
 export interface SessionConfig {
   /** Text prefix and the createHidCloser label. */
   label: string;
-  /** Validated by the family before super(), with its own message and bounds. */
+  /** The deadline of every device call, open and request. */
   timeoutMs: number;
-  text?: Partial<SessionText>;
   /** Attach one inputreport listener: at construction, or when open() starts (SteelSeries, Aerox). */
   input?: 'construct' | 'open';
   /**
    * Pulsar cMouse and HID++: call device.open() first and arm the open
-   * deadline after it, as their own race did. Everyone else opens inside the
-   * deadline, in a microtask after a check.
+   * deadline after it. Everyone else opens inside the deadline, in a
+   * microtask after a check.
    */
   openBeforeDeadline?: true;
   /** An input report with no request waiting: ignore it (default), or end the session (SteelSeries, Aerox). */
   unsolicitedInput?: 'ignore' | 'end';
-  /** HID++ reads without a separate read confirmation. */
-  readConsent?: false;
   /**
-   * Scyrox: writeSetting() does not refuse a read-only state before the queue.
-   * The family refuses it inside the queue, after its fresh read, as it did
-   * before the core. sending() still refuses a read-only state.
-   */
-  readOnlyBeforeQueue?: false;
-  /**
-   * Pwnage: skip the check after each io(). It checked before each device
+   * Pwnage: skip the check after each io(). It checks before each device
    * call only, and its write catches keep the session on an error from a live
    * session, so a check after the call would keep an identity change instead
    * of ending the session.
@@ -105,8 +61,6 @@ export interface SessionConfig {
   queueErrors?: 'keep';
   /** HID++: an identity change ends the session wherever it is found, not only inside the queue. */
   endOnIdentityChange?: true;
-  /** HID++ and Endgame profile dispatch {reason, error}; everyone else dispatches the error itself. */
-  disconnectDetail?(error: DeviceError): unknown;
 }
 
 /** One request/reply exchange over input reports. */
@@ -115,7 +69,7 @@ export interface RequestSpec<R> {
   send(): Promise<void>;
   /** Reads one input report: a reply, an error reply, or undefined when it is not ours. A throw ends the session. */
   accept(input: InputReport): { value: R } | { error: DeviceError } | undefined;
-  /** At the deadline. Default 'end' with text.replyTimeout. `sent` says whether send() had finished. */
+  /** At the deadline. Default 'end' with text.timeout. `sent` says whether send() had finished. */
   onTimeout?(sent: boolean): 'end' | { end: DeviceError } | { value: R } | { error: DeviceError };
   /** AULA: the first reply settles the request. Otherwise the first error reply wins over a value (HID++). */
   firstReplyWins?: true;
@@ -124,14 +78,6 @@ export interface RequestSpec<R> {
 export interface IoOptions {
   /** Timeout text for this call, when it differs from text.timeout. */
   timeoutText?: string;
-  /**
-   * Evaluated at the deadline: true rejects with a kept 'timeout' error instead
-   * of ending the session. No family passes it today: their optional reads
-   * are request() exchanges and decide in onTimeout().
-   */
-  optional?: () => boolean;
-  /** The message of that kept error. */
-  optionalText?: string;
 }
 
 type Verdict<R> = { value: R } | { error: DeviceError };
@@ -157,9 +103,8 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   protected shown?: Shown;
   protected refreshRequired = false;
 
-  private readonly options: MouseSessionOptions;
   private readonly config: SessionConfig;
-  private readonly text: SessionText;
+  private readonly text: ReturnType<typeof sessionText>;
   private readonly host?: HidHost;
   private readonly token: symbol;
   private readonly aborter = new AbortController();
@@ -174,10 +119,9 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   constructor(device: HidTransport, options: MouseSessionOptions, config: SessionConfig) {
     super();
     this.device = device;
-    this.options = options;
     this.config = config;
     this.timeout = config.timeoutMs;
-    this.text = sessionText(config.label, config.text);
+    this.text = sessionText(config.label);
     this.token = Symbol(config.label);
     this.host = options.hidApi;
     if (config.input === 'construct') this.device.addEventListener?.('inputreport', this.onInput);
@@ -196,12 +140,9 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 
   // ----- checks -----
 
-  /** Throws when the session ended, reads are unconfirmed, the identity changed or another session took the device. */
+  /** Throws when the session ended, the identity changed or another session took the device. */
   protected check(): void {
     if (this.ended) throw this.ended;
-    if (this.config.readConsent !== false && this.options.confirmRead !== true) {
-      throw this.fail('consent-required', this.text.consentRead);
-    }
     if (!this.identityHolds()) {
       const error = this.fail('identity-changed', this.text.identityChanged);
       if (this.config.endOnIdentityChange) this.end(error);
@@ -220,8 +161,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 
   /** Claims the device and opens it within the timeout. Razer passes its own open, to map access errors. */
   protected async open(openDevice?: () => Promise<void>): Promise<void> {
-    if (OWNERS.has(this.device)) throw this.fail('busy-elsewhere', this.text.busyOpening);
-    if (this.device.opened) throw this.fail('busy-elsewhere', this.text.busy);
+    if (OWNERS.has(this.device) || this.device.opened) throw this.fail('busy-elsewhere', this.text.busy);
     OWNERS.set(this.device, this.token);
     this.ownsDevice = true;
     if (this.config.input === 'open') this.device.addEventListener?.('inputreport', this.onInput);
@@ -229,12 +169,11 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
       this.opening = openDevice ? openDevice() : this.device.open();
       return this.opening;
     };
-    const bounds = { timeoutText: this.text.openTimeout };
     if (this.config.openBeforeDeadline) {
       const opening = startOpen();
-      await this.io(() => opening, bounds);
+      await this.io(() => opening);
     } else {
-      await this.io(startOpen, bounds);
+      await this.io(startOpen);
     }
   }
 
@@ -251,7 +190,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     this.pending = undefined;
     this.device.removeEventListener?.('inputreport', this.onInput);
     this.host?.removeEventListener('disconnect', this.onUnplug);
-    this.dispatchEvent(new CustomEvent('disconnect', { detail: this.config.disconnectDetail?.(failure) ?? failure }));
+    this.dispatchEvent(new CustomEvent('disconnect', { detail: failure }));
     void this.close().catch(() => undefined);
   }
 
@@ -275,7 +214,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   }
 
   async disconnect(): Promise<void> {
-    this.end(this.fail('cancelled', this.text.closed));
+    this.end(this.fail('cancelled', this.text.cancelled));
     try {
       await this.close();
     } catch (error) {
@@ -338,9 +277,9 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
       abort = () => reject(this.ended);
       this.aborter.signal.addEventListener('abort', abort, { once: true });
       timer = globalThis.setTimeout(() => {
-        const error = this.ioTimeoutError(options);
+        const error = this.fail('timeout', options.timeoutText ?? this.text.timeout);
         // End before rejecting: a family that catches the timeout and calls check() must see the failure.
-        if (!error.keepSession) this.end(error);
+        this.end(error);
         reject(error);
       }, this.timeout);
     });
@@ -353,14 +292,6 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     }
     if (this.config.checkAfterIo !== false) this.check();
     return result;
-  }
-
-  /** The error at an io() deadline: kept when the call is optional right now, otherwise one that ends the session. */
-  private ioTimeoutError(options: IoOptions): DeviceError {
-    if (options.optional?.()) {
-      return this.fail('timeout', options.optionalText ?? this.text.timeout, { keepSession: true });
-    }
-    return this.fail('timeout', options.timeoutText ?? this.text.timeout);
   }
 
   /**
@@ -433,7 +364,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   ): void {
     const outcome = spec.onTimeout?.(sent) ?? 'end';
     if (outcome === 'end') {
-      this.end(this.fail('timeout', this.text.replyTimeout));
+      this.end(this.fail('timeout', this.text.timeout));
       return;
     }
     if ('end' in outcome) {
@@ -477,28 +408,33 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   // ----- writes -----
 
   /**
-   * The one entry point for a write. In order: consent, then prepare() (the
-   * family's synchronous validation, which returns the body), then read-only
-   * (unless readOnlyBeforeQueue is false); a rejection there sends nothing and
-   * emits no event. The body runs in the queue after a 'checking' event. If it
-   * fails after sending() let a frame out, the error says the device may have
+   * The one entry point for a write. In order: a session that ended rejects
+   * with its failure; then consent; then the write gate against the shown
+   * state, which refuses a read-only state and one without the setting or
+   * item; then prepare(), the family's synchronous validation, which returns
+   * the body. A refusal there sends nothing and emits no event. With no shown
+   * state the write still queues, because HID++ setters queue behind a
+   * connect() that has not finished; sending() refuses it if there is still
+   * none. The body runs in the queue after a 'checking' event. If it fails
+   * after sending() let a frame out, the error says the device may have
    * changed.
    */
   protected writeSetting<R>(target: WriteTarget, consent: { confirm: true } | undefined,
-    prepare: () => () => Promise<R>, options: { consentText?: string } = {}): Promise<R> {
+    prepare: () => () => Promise<R>): Promise<R> {
+    if (this.ended) return Promise.reject(this.ended);
     const refused = { keepSession: true, setting: target.setting };
     if (consent?.confirm !== true) {
-      return Promise.reject(this.fail('consent-required', options.consentText ?? this.text.consentWrite, refused));
+      return Promise.reject(this.fail('consent-required', this.text.consentWrite, refused));
+    }
+    const refusal = writeRefusal(this.state, target);
+    if (refusal === 'read-only' || refusal === 'unavailable') {
+      return Promise.reject(this.fail(refusal, this.refusalText(refusal), refused));
     }
     let body: () => Promise<R>;
     try {
       body = prepare();
     } catch (thrown) {
       return Promise.reject(prepareFailure(thrown));
-    }
-    // No full check() here: HID++ setters queue behind a connect() that has not finished yet.
-    if (!this.ended && this.config.readOnlyBeforeQueue !== false && this.state?.writeMode === 'read-only') {
-      return Promise.reject(this.fail('read-only', this.text.readOnly, refused));
     }
     return this.enqueue(async () => {
       emitWritePhase(this, 'checking');
@@ -543,9 +479,8 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
 
 /**
  * Tags the device call's rejection, if it rejects, so the queue reports it as
- * 'transport'. Returns the call itself, so the caller waits exactly as long as
- * it did before the core existed. Some test devices return a plain value
- * instead of a promise.
+ * 'transport'. Returns the call itself, so the caller waits on the device call
+ * and nothing more. Some test devices return a plain value instead of a promise.
  */
 function tagDeviceRejection<T>(call: Promise<T>): Promise<T> {
   if (typeof call?.then === 'function') call.then(undefined, tagTransportRejection);

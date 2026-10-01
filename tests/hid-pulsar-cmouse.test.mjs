@@ -47,7 +47,7 @@ class Mouse extends EventTarget {
   }
   writes(){return this.sent.filter(q=>q[0]===7);}
 }
-const sessionFor=(mouse,options={})=>createPulsarCSession(mouse,{confirmRead:true,timeoutMs:70,...options});
+const sessionFor=(mouse,options={})=>createPulsarCSession(mouse,{timeoutMs:70,...options});
 async function connected(sensor='pulsar x1',options={}){const d=new Mouse(sensor);Object.assign(d,options);const s=sessionFor(d);const state=await s.connect();return {d,s,state};}
 
 test('current official cMouse candidates are protocol candidates, not asserted model verification',()=>{

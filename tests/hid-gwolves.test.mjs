@@ -20,7 +20,7 @@ class Device extends EventTarget{
  respond(packet){const response=Uint8Array.from(packet);const address=(packet[2]<<8)|packet[3];if(packet[0]===8)response.set(this.bytes.subarray(address,address+packet[4]),5);else this.bytes.set(packet.subarray(5,5+packet[4]),address);this.emit(crc(response));}
  async sendReport(id,data){assert.equal(id,8);assert.equal(this.opened,true);const packet=Uint8Array.from(data);this.sends.push(packet);if(this.onSend)return this.onSend(packet);this.respond(packet);}
 }
-const session=(d,options={})=>createGwolvesSession(d,{confirmRead:true,timeoutMs:60,...options});
+const session=(d,options={})=>createGwolvesSession(d,{timeoutMs:60,...options});
 const writes=d=>d.sends.filter(p=>p[0]===7);
 
 test('only wired HTX PID matches unique FF02 input/output report8 exactly16 payload bytes',()=>{
@@ -79,8 +79,7 @@ test('all seven enabled DPI records can be addressed without changing selection 
  }
  for(const selected of [0,8,-1,1.5,NaN])assert.throws(()=>c.encodeGWolvesDpi(parsed,800,selected),/stage/);
 });
-test('read and per-write consent required, returned state mutation cannot change stored snapshot',async()=>{
- const blocked=new Device();await assert.rejects(createGwolvesSession(blocked).connect(),/confirmation/);assert.equal(blocked.sends.length,0);
+test('per-write consent required, returned state mutation cannot change stored snapshot',async()=>{
  const d=new Device();const s=session(d);const state=await s.connect();assert.equal(state.hardwareVerified,false);assert.equal(state.identityVerified,false);assert.equal(state.dpi.current,1600);assert.equal(state.telemetry.dpiStages[1].y,850);state.dpi.current=600;state.telemetry.dpiStages[0].x=600;
  await assert.rejects(s.setDpi(800),/confirmation/);await assert.rejects(s.setPollingRate(500),/confirmation/);assert.equal(writes(d).length,0);await s.disconnect();
 });
@@ -122,7 +121,7 @@ test('shared controls can edit inactive stages and retain actual active DPI, sta
  assert.equal(writes(d).length,1);
  await s.setDpiStage(2,800,{confirm:true});assert.equal(writes(d).length,1);
  const sent=d.sends.length;
- for(const selected of [undefined,0,4,NaN,1.5])await assert.rejects(s.setDpiStage(selected,800,{confirm:true}),/stage/);
+ for(const selected of [undefined,0,4,NaN,1.5])await assert.rejects(s.setDpiStage(selected,800,{confirm:true}),{code:'unavailable'});
  await assert.rejects(s.setDpiStage(2,900),/confirmation/);assert.equal(d.sends.length,sent);
  await s.disconnect();
 });
