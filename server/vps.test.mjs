@@ -16,7 +16,7 @@ test('VPS API authentication, reporting, body limits and stored rows',{timeout:1
   try{
     await Promise.race([once(child.stdout,'data'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('startup timeout')),5000);t.unref();})]);
     const framingDenied=response=>{assert.ok(response.headers.get('content-security-policy').includes("frame-ancestors 'none'"));assert.equal(response.headers.get('x-frame-options'),'DENY');};
-    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);framingDenied(health);
+    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);framingDenied(health);assert.deepEqual(await health.json(),{ok:true});
     // Without WEBSITE_ORIGIN the API serves no pages.
     for(const path of ['/','/mouse','/assets/index.js']){const response=await fetch(origin+path);assert.equal(response.status,404);framingDenied(response);}
     assert.equal((await fetch(origin+'/api/v1/admin/devices')).status,401);

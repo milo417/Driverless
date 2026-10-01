@@ -38,6 +38,8 @@ test('descriptor lookup is consented and non-persistent',async()=>{
     await importCompatibility(DB,catalog());
     const matched=await(await call('/support/match','POST',lookup())).json();
     assert.equal(matched.status,'catalog-candidate');assert.equal(matched.candidates.length,2);
+    assert.deepEqual(Object.keys(matched).sort(),['candidates','candidatesTruncated','evidence','fingerprint','knownDescriptor','registryStatus','reportsCount','status']);
+    assert.deepEqual(Object.keys(matched.candidates[0]).sort(),['brand','id','model','protocol','sourceId','sourceUrl','upstreamStatus']);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM devices')).rows[0].count,0);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count,0);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM feature_evidence')).rows[0].count,0);

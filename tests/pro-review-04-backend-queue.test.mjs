@@ -53,12 +53,15 @@ test('review04: shared catalog candidates never share descriptor evidence or pri
   try {
     const initial = await researchQueue(DB, new URLSearchParams());
     const [a, b] = initial.devices;
-    await recordFeatureEvidence(DB, a.fingerprint, { schemaVersion:1,id:crypto.randomUUID(),protocol:'fixture',adapterVersion:'1',feature:'battery',outcome:'pass',kind:'offline-fixture',connection:'wired',firmware:'unknown',notes:'Only descriptor A',testedAt:'2026-09-01T00:00:00.000Z' });
+    const saved = await recordFeatureEvidence(DB, a.fingerprint, { schemaVersion:1,id:crypto.randomUUID(),protocol:'fixture',adapterVersion:'1',feature:'battery',outcome:'pass',kind:'offline-fixture',connection:'wired',firmware:'unknown',notes:'Only descriptor A',testedAt:'2026-09-01T00:00:00.000Z' });
     await DB.query('UPDATE reports SET notes=$1 WHERE fingerprint=$2', ['Only descriptor B', b.fingerprint]);
     const queue = await researchQueue(DB, new URLSearchParams('includePrivate=true'));
     const first = queue.devices.find(device => device.fingerprint === a.fingerprint);
     const second = queue.devices.find(device => device.fingerprint === b.fingerprint);
+    assert.deepEqual(Object.keys(saved).sort(), ['duplicate', 'fingerprint', 'id', 'ok']);
     assert.equal(first.evidence.length, 1);
+    assert.deepEqual(Object.keys(first.evidence[0]).sort(), ['adapterVersion', 'connection', 'count', 'feature', 'kind', 'outcome', 'protocol']);
+    assert.equal('hardwareControlAvailable' in first, false);
     assert.equal(second.evidence.length, 0);
     assert.equal(first.privateContext.featureEvidence[0].notes, 'Only descriptor A');
     assert.equal(second.privateContext.reports[0].notes, 'Only descriptor B');
