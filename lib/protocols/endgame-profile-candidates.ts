@@ -1,5 +1,4 @@
 export const ENDGAME_PROFILE_SOURCE = 'https://img.endgamegear.com/downloads/Endgame-Gear-Configuration-Software-OP1-and+OP1-RGB-1.6.400.exe';
-export const ENDGAME_PROFILE_SOURCE_SHA256 = '7475de90d0eae6e9530285332ddefd99b7c5a71f3556816b0146824f1abd97f8';
 
 export const ENDGAME_PROFILE_CANDIDATES = Object.freeze([
   {vendorId:0x3367, productId:0x1903, model:'Endgame Gear XM1r', dpiMax:19000, rgb:false},

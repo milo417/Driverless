@@ -1,5 +1,5 @@
 import { STEELSERIES_POLLING } from './steelseries-candidates';
-import { steelSeriesDpi, steelSeriesDpiCode } from './steelseries-codec';
+import { steelSeriesDpiCode } from './steelseries-codec';
 import { STEELSERIES_DPI_CODES } from './steelseries-candidates';
 
 export const AEROX3 = Object.freeze({
@@ -23,10 +23,6 @@ export interface AeroxConfig {
   pollingCode: number; brightness: number; buttons: Uint8Array; reactive: Uint8Array;
 }
 export interface AeroxEdit { frame: Uint8Array<ArrayBuffer>; expected: AeroxConfig }
-
-// GG's Aerox and Rival 3 maps agree; their frames and stage selectors differ.
-export { steelSeriesDpi as aeroxDpi, steelSeriesDpiCode as aeroxDpiCode };
-export const aeroxPolling = STEELSERIES_POLLING;
 
 export function aeroxCommand(command: number, ...parameters: number[]): Uint8Array<ArrayBuffer> {
   const bytes = [command, ...parameters];

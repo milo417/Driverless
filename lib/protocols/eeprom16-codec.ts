@@ -2,7 +2,6 @@ import type { AtkEepromSensor } from './atk-eeprom-candidates';
 import {isNativeEepromSensor,nativeEepromTable,nativeEepromDpiValues,type NativeEepromSensor} from './atk-native-eeprom-data';
 
 export const EEPROM_REPORT_ID = 8;
-export const EEPROM_REPORT_LENGTH = 16;
 export type EepromDpiFormat = 'vgn' | AtkEepromSensor | NativeEepromSensor;
 export type EepromSimpleCommand = 'identity' | 'profile' | 'online' | 'battery' | 'firmware';
 const commands = {identity:16, profile:14, online:3, battery:4, firmware:18} as const;

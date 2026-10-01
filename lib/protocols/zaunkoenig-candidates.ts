@@ -1,7 +1,6 @@
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 
 export const ZAUNKOENIG_SOURCE = 'https://zaunkoenig.co/zaunkoenfigurator';
-export const ZAUNKOENIG_SOURCE_SHA256 = 'ca20bc2da6cadc02b2f9d0e1e2ad45d2a6ffb5b3f2875344c129a406784fb188';
 export interface ZaunkoenigCandidate {
   readonly vendorId:0x0483;
   readonly productId:number;

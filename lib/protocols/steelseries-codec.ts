@@ -1,5 +1,4 @@
 import {STEELSERIES_DPI_CODES, STEELSERIES_POLLING} from './steelseries-candidates';
-export const STEELSERIES_REPORT_BYTES = 32;
 /** A value in an already-framed Rival 3 reply that this build cannot interpret. */
 export interface SteelSeriesReadIssue {
   field:'stage-count' | 'active-stage' | 'dpi-code' | 'polling-code';

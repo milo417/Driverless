@@ -50,7 +50,6 @@ export const FINALMOUSE_DEVICES:Record<number, readonly [string, 'wired' | 'rece
   0x0311:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
 };
 
-export const RAZER_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = Object.freeze(Object.fromEntries(RAZER_BROWSER_CANDIDATES.map(row => [row.productId, row.connection])));
 export const PULSAR_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = {0x9604:'wired', 0x5602:'receiver'};
 export type AdapterFeature = 'dpi' | 'polling' | 'lod' | 'debounce' | 'motion-sync' | 'angle-snapping' | 'sleep' | 'buttons' | 'macros' | 'lighting' | 'battery' | 'firmware' | 'angle-tuning' | 'ripple';
 export type AdapterCandidate = {

@@ -2,7 +2,6 @@
 export const SCYROX_SOURCE = 'https://www.scyrox.net/assets/index-DUfu8aky.js';
 export const SCYROX_CONFIG_SOURCE = 'https://www.scyrox.net/cfg.json';
 export const SCYROX_SENSOR_SOURCE = 'https://www.scyrox.net/sensor.json';
-export const SCYROX_SOURCE_SHA256 = 'd560f4865814980807d4e2a58d6340474405c66b75626f572077ea370236532f';
 export const SCYROX_CANDIDATES = [
   ...[0xf5f4, 0xf5f7, 0xf517].map(productId => ({vendorId: 0x3554, productId, model: 'Scyrox receiver', connection: 'receiver' as const})),
   ...[0xf5f6, 0xf515].map(productId => ({vendorId: 0x3554, productId, model: 'Scyrox wired mouse', connection: 'wired' as const})),

@@ -22,6 +22,8 @@ const SET_STAGE2_X_20000 = Uint8Array.of(0x09, 0x02, 0x02, 0x8f, 0x01, 0x12, 0x3
 const SET_STAGE5_Y_45000 = Uint8Array.of(0x09, 0x02, 0x05, 0x83, 0x03, 0xab, 0xcd, 0xef, 0x02);
 const SET_STAGE0_BOTH_50 = Uint8Array.of(0x09, 0x02, 0x00, 0x00, 0x00, 0x12, 0x34, 0x56, 0x00);
 const bodyOf = native => native.slice(1);
+// Windows HidD_*Feature buffers are the report ID followed by the eight-byte body.
+const windowsFeatureBuffer = body => Uint8Array.of(codec.INCOTT_FEATURE_REPORT_ID, ...body);
 const viewOf = bytes => {
   const backing = new Uint8Array(bytes.length + 11).fill(0xdc);
   backing.set(bytes, 5);
@@ -34,7 +36,7 @@ test('Incott frozen GET82 vectors keep native report ID separate from WebHID sen
     assert.deepEqual(actual, bodyOf(native));
     assert.equal(actual.byteLength, 8);
     assert.equal(actual[0], 0x82);
-    assert.deepEqual(codec.incottWindowsFeatureBuffer(actual), native);
+    assert.deepEqual(windowsFeatureBuffer(actual), native);
   }
   assert.equal(codec.INCOTT_FEATURE_REPORT_ID, 9);
 });
@@ -56,7 +58,6 @@ test('Incott feature normalization respects DataView bounds and exact native fra
   assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), codec.incottStateReadRequest('stages')), null);
   assert.equal(codec.incottFeatureReply(REPLY_800, request), null);
   assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), Uint8Array.of(0x82)), null);
-  assert.throws(() => codec.incottWindowsFeatureBuffer(REPLY_800), /eight-byte/);
 });
 
 test('Incott selector-bearing state replies must echo their query selector', () => {
@@ -92,7 +93,7 @@ test('Incott frozen SET02 vectors preserve read RGB and select only the requeste
   const before = bodyOf(REPLY_800);
   const x = codec.incottDpiWriteRequest(2, 1, 20000, 0x3395, before);
   assert.deepEqual(x, bodyOf(SET_STAGE2_X_20000));
-  assert.deepEqual(codec.incottWindowsFeatureBuffer(x), SET_STAGE2_X_20000);
+  assert.deepEqual(windowsFeatureBuffer(x), SET_STAGE2_X_20000);
   assert.deepEqual(codec.incottDpiWriteRequest(5, 2, 45000, 0x3950, bodyOf(REPLY_20000)), bodyOf(SET_STAGE5_Y_45000));
   assert.deepEqual(codec.incottDpiWriteRequest(0, 0, 50, 0x3395, before), bodyOf(SET_STAGE0_BOTH_50));
   assert.deepEqual(before, bodyOf(REPLY_800), 'source reading remains unchanged');
