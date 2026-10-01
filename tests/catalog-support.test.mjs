@@ -94,7 +94,7 @@ test('every model uses its registered driver factory without sending I/O during 
     const resolved = resolveMouseDriver(device);
     assert.ok(resolved?.driver.adapterIds.includes(adapter.adapterId));
     assert.equal(resolved.match.adapterId, adapter.adapterId);
-    const session = createMouseSession(device, {confirmRead:true, timeoutMs:100});
+    const session = createMouseSession(device, {timeoutMs:100});
     for (const action of ['connect','read','setDpi','setPollingRate','cancel','disconnect']) assert.equal(typeof session[action], 'function');
     await session.disconnect();
   }

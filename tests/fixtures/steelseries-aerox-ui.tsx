@@ -9,7 +9,7 @@ import type { HidApi } from '../../lib/hid';
 import { AeroxDevice, fixtureKind } from '../helpers/steelseries-aerox-device.mjs';
 
 const device = new AeroxDevice();
-const session = createSteelSeriesAerox3Session(device, { confirmRead: true, hidApi: new EventTarget() as unknown as HidApi });
+const session = createSteelSeriesAerox3Session(device, { hidApi: new EventTarget() as unknown as HidApi });
 const record = { ready: false, busy: false, stale: false, error: '', successes: 0, commands: [] as unknown[], state: null as DeviceRuntimeState | null };
 const bridge: Record<string, unknown> = {
   snapshot: () => structuredClone({ ...record, fixtureKind, raw: device.snapshot(), sent: device.sent.map(frame => [...frame]), saveCalls: device.saveCalls }),

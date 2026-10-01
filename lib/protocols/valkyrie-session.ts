@@ -22,23 +22,12 @@ const snapshotKey=(value:Snapshot)=>JSON.stringify([identityKey(value.identity),
 class ValkyrieSession extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession {
   private readonly commandDelay:number;private readonly settle:number;private identity?:ValkyrieIdentity;
   constructor(device:HidTransport,private readonly candidate:ValkyrieCandidate,options:ValkyrieSessionOptions){
-    const timeoutMs=options.timeoutMs??1500,commandDelay=options.commandDelayMs??10,settle=options.settleAfterWriteMs??100;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||[commandDelay,settle].some(value=>!Number.isInteger(value)||value<0||value>3000))throw new Error('Invalid Valkyrie timing options.');
-    super(device,options,{label:'Valkyrie',timeoutMs,text:{
-      timeout:'Valkyrie operation timed out.',
-      busy:'Valkyrie device is already open or opening.',
-      consentRead:'Confirm Valkyrie configuration reads first.',
-      consentWrite:'Confirm Valkyrie settings writes first.',
-      identityChanged:'Valkyrie USB identity or configuration interface changed.',
-      notConnected:'Connect the Valkyrie mouse first.',
-      disconnected:'Valkyrie disconnected.',
-      closed:'Valkyrie session closed.',
-    }});
-    this.commandDelay=commandDelay;this.settle=settle;
+    super(device,options,{label:'Valkyrie',timeoutMs:options.timeoutMs??1500});
+    this.commandDelay=options.commandDelayMs??10;this.settle=options.settleAfterWriteMs??100;
   }
   protected identityHolds():boolean {return valkyrieCandidate(this.device)===this.candidate;}
   private connected():void {this.check();this.requireOpen();}
-  /** A 0 ms delay schedules no timer, as before the shared core. */
+  /** A vendor delay. A 0 ms delay schedules no timer, only the check. */
   private async delay(milliseconds:number):Promise<void>{
     if(milliseconds===0){this.check();return;}
     await this.sleep(milliseconds);

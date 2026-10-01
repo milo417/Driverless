@@ -35,7 +35,7 @@ class Device extends EventTarget {
   }
   async receiveFeatureReport(id){assert.equal(id,0);const q=this.last;assert.equal(q[0],14,'SET ACK must never substitute for a GET');this.reads.push(q);const p=this.onRead?await this.onRead(q):this.response(q);return viewOf(this.prefix?Uint8Array.from([0,...p]):p);}
 }
-const session=(d,extra={})=>createCorsairSession(d,{confirmRead:true,settleMs:0,timeoutMs:100,...extra});
+const session=(d,extra={})=>createCorsairSession(d,{settleMs:0,timeoutMs:100,...extra});
 test('capture wire facts use GET big-endian DPI, SET little-endian DPI, RGB and optional report prefix',()=>{
   const q=codec.corsairPacket(false,0x13,0xd2),d=new Device(),p=d.response(q);
   for(const raw of [p,Uint8Array.from([0,...p])])assert.deepEqual(codec.corsairStage(codec.corsairReply(viewOf(raw),q)),d.stages[2]);

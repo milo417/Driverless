@@ -35,7 +35,7 @@ class Mouse extends EventTarget {
     const ack=new Uint8Array(this.collections[0].inputReports[1].items[0].reportCount);ack[0]=b[0]===0x0a?0xe4:b[0];ack.fill(0x77,1);if(b[0]===0x0a)ack[2]=0x0a;this.emit(0xb6,ack);
   }
 }
-const session=(m,options={})=>createKeychronSession(m,{confirmRead:true,timeoutMs:80,...options});
+const session=(m,options={})=>createKeychronSession(m,{timeoutMs:80,...options});
 const settings=m=>m.sends.filter(row=>row.id===0xb5 && [0x40,0x41].includes(row.bytes[0]));
 
 for(const [index,vector] of official.vectors.entries())test(`M6 system packet matches isolated official setter ${index+1}`,()=>{
@@ -76,7 +76,7 @@ test('M6 processing validates input, consent and source-defined LOD before any I
   for(const lod of [0,3]){
     const unknown=new Mouse();unknown.status[15]=(unknown.status[15]&0xfc)|lod;const x=session(unknown);const state=await x.connect();unknown.sends=[];
     assert.equal(state.motionSync,undefined);assert.equal(state.angleSnapping,undefined);assert.equal(state.settingGroups,undefined);
-    await assert.rejects(x.setMotionSync(false,{confirm:true}),/unavailable/);assert.equal(unknown.sends.length,0);
+    await assert.rejects(x.setMotionSync(false,{confirm:true}),{code:'unavailable'});assert.equal(unknown.sends.length,0);
     assert.equal((await x.setDpi(1200,{confirm:true})).dpi.current,1200);await x.disconnect();
   }
 });
@@ -93,7 +93,7 @@ test('M6 optional sleep reply failures leave core controls live on both endpoint
     };
     const connected=await s.connect();assert.equal(connected.sleepTimeout,undefined);assert.equal(connected.dpi.current,400);
     assert.equal(connected.featureIssues[0].feature,'power');assert.equal(disconnected,0);assert.equal(m.opened,true);
-    await assert.rejects(s.setSleepTimeout(30,{confirm:true}),/unavailable/);
+    await assert.rejects(s.setSleepTimeout(30,{confirm:true}),{code:'unavailable'});
     assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);
     assert.equal((await s.setMotionSync(false,{confirm:true})).motionSync.current,false);
     assert.equal(m.sends.filter(x=>x.bytes[0]===0x0a&&x.bytes[1]===2).length,1);
@@ -172,8 +172,8 @@ for(const fault of ['dpi','polling'])test(`M6 53344 isolates ${fault} fields thr
   if(fault!=='polling'){assert.equal(state.activeDpiStage,undefined);assert.equal(state.telemetry.dpiStages,undefined);assert.ok(state.featureIssues.some(issue=>issue.feature==='dpi'));}
   if(fault!=='dpi')assert.ok(state.featureIssues.some(issue=>issue.feature==='polling-rate'));
   const sent=m.sends.length;
-  if(fault!=='polling')await assert.rejects(s.setDpi(800,{confirm:true}),/unavailable/);
-  if(fault!=='dpi')await assert.rejects(s.setPollingRate(1000,{confirm:true}),/not present/);
+  if(fault!=='polling')await assert.rejects(s.setDpi(800,{confirm:true}),{code:'unavailable'});
+  if(fault!=='dpi')await assert.rejects(s.setPollingRate(1000,{confirm:true}),{code:'unavailable'});
   assert.equal(m.sends.length,sent);
   const changed=await s.setMotionSync(false,{confirm:true});assert.equal(changed.motionSync.current,false);
   const expected=before.slice();expected[15]&=~0x10;assert.deepEqual(m.status,expected);
@@ -201,7 +201,7 @@ test('M6 LOD rejects absent capability, invalid input, wrong ACK and failed read
   const invalid=new Mouse(),s=session(invalid);await s.connect();invalid.sends=[];await assert.rejects(s.setLiftOffDistance(2),/confirmation/);
   for(const value of [0,3,1.5,NaN])await assert.rejects(s.setLiftOffDistance(value,{confirm:true}));assert.equal(invalid.sends.length,0);await s.disconnect();
   for(const raw of [0,3]){const m=new Mouse();m.status[15]=(m.status[15]&0xfc)|raw;const hidden=session(m);const state=await hidden.connect();assert.equal(state.liftOffDistance,undefined);m.sends=[];
-    await assert.rejects(hidden.setLiftOffDistance(1,{confirm:true}),/unavailable/);assert.equal(m.sends.length,0);await hidden.disconnect();}
+    await assert.rejects(hidden.setLiftOffDistance(1,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,0);await hidden.disconnect();}
   for(const fault of ['wrong-ack','ignored','unrelated']){const m=new Mouse(),x=session(m,{timeoutMs:25});await x.connect();m.onSend=(id,b)=>{
       if(id!==0xb3||b[0]!==0x42)return m.respond(id,b);const ack=new Uint8Array(63);ack[0]=0xe4;ack[2]=fault==='wrong-ack'?0x41:0x42;m.emit(0xb4,ack);
       if(fault!=='ignored')m.status[15]=(m.status[15]&0xfc)|b[1];if(fault==='unrelated')m.status[35]++;
@@ -246,7 +246,7 @@ test('sleep validation and B4/direct-GET disagreement fail before unsafe writes'
     drift.respond(id,b);
   };
   const mismatched=session(drift),partial=await mismatched.connect();assert.equal(partial.sleepTimeout,undefined);assert.equal(partial.featureIssues[0].feature,'power');
-  await assert.rejects(mismatched.setSleepTimeout(30,{confirm:true}),/unavailable/);assert.equal(drift.sends.some(row=>row.bytes[0]===0x0a&&row.bytes[1]===1),false);
+  await assert.rejects(mismatched.setSleepTimeout(30,{confirm:true}),{code:'unavailable'});assert.equal(drift.sends.some(row=>row.bytes[0]===0x0a&&row.bytes[1]===1),false);
   assert.equal((await mismatched.setDpi(1200,{confirm:true})).dpi.current,1200);await mismatched.disconnect();
 });
 test('unknown raw sleep values stay preserved while DPI and polling remain usable',async()=>{
@@ -256,7 +256,7 @@ test('unknown raw sleep values stay preserved while DPI and polling remain usabl
     assert.equal(codec.decodeKeychronSleep(new DataView(Uint8Array.of(0x0a,2,raw).buffer)),raw);
     m.sends=[];assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);
     assert.equal((await s.setPollingRate(1000,{confirm:true})).pollingRate.current,1000);assert.equal(m.status[18],raw);
-    const sends=m.sends.length;await assert.rejects(s.setSleepTimeout(30,{confirm:true}),/unavailable/);assert.equal(m.sends.length,sends);
+    const sends=m.sends.length;await assert.rejects(s.setSleepTimeout(30,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,sends);
     assert.equal(m.sends.some(row=>row.id===0xb5&&row.bytes[0]===0x0a&&row.bytes[1]===1),false);await s.disconnect();
   }
 });
@@ -296,7 +296,6 @@ test('SET acknowledgement cannot substitute for target or preserved-setting GET 
 test('consent, range and unsupported rate rejection perform no I/O',async()=>{
   const m=new Mouse(),s=session(m);await s.connect();m.sends=[];await assert.rejects(s.setDpi(1200),/confirmation/);
   for(const value of [0,99,125,26050,NaN])await assert.rejects(s.setDpi(value,{confirm:true}));for(const value of [250,2000,NaN])await assert.rejects(s.setPollingRate(value,{confirm:true}));assert.equal(m.sends.length,0);await s.disconnect();
-  const noConsent=new Mouse(),r=createKeychronSession(noConsent);await assert.rejects(r.connect(),/confirmation/);assert.equal(noConsent.opens,0);await r.disconnect();
 });
 test('DPI/polling options derive from strict actual status and narrower rate table stays narrow',async()=>{
   const m=new Mouse();m.status[43]=1;m.status[44]=2;m.status[49]=2;m.status[2]=3;const s=session(m);const state=await s.connect();assert.deepEqual(state.pollingRate.options,[500,1000]);const before=m.sends.length;await assert.rejects(s.setPollingRate(125,{confirm:true}),/not present/);assert.equal(m.sends.length,before);await s.disconnect();

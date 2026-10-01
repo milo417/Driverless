@@ -49,19 +49,11 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   private powerDetected=false;private powerUnavailable=false;private powerIssue?:string;
   private powerDraftSeconds=new Map<number,number>();
   constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
-    const timeoutMs=options.timeoutMs??1800;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Pwnage timeout.');
-    // Pwnage checked the session before each device call, not after it. The
+    // Pwnage checks the session before each device call, not after it. The
     // write catches below keep the session on any error from a live session,
     // so a check after the call would turn an identity change into a kept error
     // instead of ending the session.
-    super(device,options,{label:'Pwnage',timeoutMs,checkAfterIo:false,text:{
-      timeout:'Pwnage transport timed out. Reconnect to inspect the result.',
-      busy:'Pwnage device is already open.',
-      identityChanged:'Pwnage descriptor or identity changed.',
-      notConnected:'Connect Pwnage first.',
-      disconnected:'Pwnage disconnected.',
-    }});
+    super(device,options,{label:'Pwnage',timeoutMs:options.timeoutMs??1800,checkAfterIo:false});
   }
   protected identityHolds():boolean{
     return matchPwnageAdapter(this.device)?.productId===this.match.productId;
@@ -223,8 +215,6 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     return power;
   }
   private setPower(values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    // Checked before consent, as before the shared core.
-    try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting({setting:'settingGroup',item:'pwnage-power'},consent,()=>{
       const draft=validatePwnagePowerDraft(values);
       if(this.shown?.power?.deep===undefined||this.refreshRequired||this.powerIssue)throw this.fail('stale','Read both Pwnage sleep settings before applying.',{keepSession:true,setting:'settingGroup'});
@@ -260,8 +250,6 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     });
   }
   private editButton(target:WriteTarget,button:number,value:{kind:number;data:number[]},consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    // Checked before consent, as before the shared core.
-    try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
       if(!this.shown?.buttons||this.refreshRequired)throw this.fail('stale','Read Pwnage button assignments before editing.',{keepSession:true,setting:target.setting});
       const shown=structuredClone(this.shown),packet=encodePwnageButtonWrite(shown.profile,button,value);
@@ -289,8 +277,6 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     try{return this.editButton({setting:'keyboardBinding',item:button},button,pwnageKeyboardValue(binding),consent);}catch(error){return Promise.reject(error);}
   }
   private editDpi(target:WriteTarget,change:PwnageDpiChange,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    // Checked before consent, as before the shared core.
-    try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
       if(!this.shown?.dpi||this.refreshRequired)throw this.fail('stale','Read Pwnage DPI before editing.',{keepSession:true,setting:target.setting});
       const shown=structuredClone(this.shown),request=structuredClone(change);planPwnageDpi(shown.profile,shown.dpi!,request);

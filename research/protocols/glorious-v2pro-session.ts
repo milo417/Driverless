@@ -35,7 +35,6 @@ class Session extends EventTarget implements MouseSession {
   private onUnplug=(event:Event):void=>{if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('Glorious device disconnected.'));};
   private check():void {
     if(this.failure)throw this.failure;
-    if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for Glorious information reads.');
     if(this.device.vendorId!==this.candidate.vendorId||this.device.productId!==this.candidate.productId||!gloriousV2ProInfoTransport(this.device)||JSON.stringify(this.device.collections)!==this.descriptor)throw new Error('Glorious identity or descriptor changed.');
     if(this.owned&&OWNERS.get(this.device)!==this.token)throw new Error('Glorious information ownership changed.');
   }

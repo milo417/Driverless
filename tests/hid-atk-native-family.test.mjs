@@ -32,7 +32,7 @@ test('nonlinear layouts and doubled flags are distinct from classic 3395',()=>{
   for(const sensor of ['PAW3395SE','PAW3311','PAW3315'])assert.throws(()=>codec.decodeEepromDpi(Uint8Array.of(0,0,0,85),sensor));
 });
 for(const row of oracle.identities)test(`${row.model} exact native identity reuses EEPROM DPI, stage and rate`,async()=>{
-  const d=new Device(row),s=createMouseSession(d,{confirmRead:true,timeoutMs:100});
+  const d=new Device(row),s=createMouseSession(d,{timeoutMs:100});
   try{
     assert.equal(matchRuntimeAdapter(d).adapterId,'atk-eeprom-config');
     const state=await s.connect();assert.equal(state.model,row.model);assert.equal(state.hardwareVerified,false);assert.equal(state.dpi.max,oracle.ranges[row.sensor].max);
@@ -46,7 +46,7 @@ for(const row of oracle.identities)test(`${row.model} exact native identity reus
   }finally{await s.disconnect();}
 });
 test('new native entries retain exact endpoint and CID/MID boundaries',async()=>{
-  const row=oracle.identities[0],d=new Device(row);d.mid=250;const s=createMouseSession(d,{confirmRead:true,timeoutMs:100});
+  const row=oracle.identities[0],d=new Device(row);d.mid=250;const s=createMouseSession(d,{timeoutMs:100});
   await assert.rejects(s.connect(),/internal model/);assert.equal(d.writes().length,0);await s.disconnect();
   const other=new Device(row);other.collections[0].usagePage=0xff05;assert.equal(matchRuntimeAdapter(other),null);
   assert.equal(native.ATK_NATIVE_IDENTITIES.some(x=>/^VXE R1/i.test(x.model)),false);

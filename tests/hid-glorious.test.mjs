@@ -140,7 +140,7 @@ class Device extends EventTarget {
     return new DataView(backing.buffer,5,data.length);
   }
 }
-const sessionFor=(device,extra={})=>createGloriousSession(device,{confirmRead:true,timeoutMs:50,...extra});
+const sessionFor=(device,extra={})=>createGloriousSession(device,{timeoutMs:50,...extra});
 const mutations=device=>device.sends.filter(row=>row.id===4);
 test('one chooser selection routes split Glorious Feature interfaces and either unplug closes the session',async()=>{
   const data=new Device(),query=new Device();data.collections=[channels()[0]];query.collections=[channels()[1]];
@@ -149,7 +149,7 @@ test('one chooser selection routes split Glorious Feature interfaces and either 
   const choices=registry.prepareMouseChooserSelection([query,data]);const group=choices[0];
   assert.notEqual(group,data);assert.notEqual(group,query);assert.equal(registry.matchRuntimeAdapter(group).adapterId,'glorious-eternal-config');
   assert.equal(data.opens+query.opens,0);
-  const hidApi=new EventTarget(),s=registry.createMouseSession(group,{confirmRead:true,hidApi});
+  const hidApi=new EventTarget(),s=registry.createMouseSession(group,{hidApi});
   await s.connect();assert.equal(data.opens,1);assert.equal(query.opens,1);
   await s.setSettingGroup('gloriousStoredProfile',{profile:2},{confirm:true});
   const after=await s.setDpiStage(2,12000,{confirm:true});assert.equal(after.dpiStageControls.stages[1].value,12000);
@@ -195,7 +195,7 @@ test('exact Eternal paired collections register one adapter without I/O or joini
     const x=new Device();alter(x);assert.equal(matchGloriousAdapter(x),null);
   }
   for(const channel of channels())assert.equal(matchGloriousAdapter({...d,collections:[channel]}),null);
-  const s=registry.createMouseSession(d,{confirmRead:true});await s.disconnect();assert.equal(d.opens,0);
+  const s=registry.createMouseSession(d);await s.disconnect();assert.equal(d.opens,0);
 });
 
 test('grouped interfaces revalidate replaced descriptors, identities and report owners before I/O',async()=>{
@@ -319,7 +319,7 @@ test('session ownership, unplug and close failures retain bounded cleanup',async
   fail=false;await a.disconnect();assert.equal(x.opened,false);
 });
 test('shared UI command contract dispatches selected profile and stored-stage edits end to end',async()=>{
-  const d=new Device();const s=registry.createMouseSession(d,{confirmRead:true,timeoutMs:50});let state=await s.connect();
+  const d=new Device();const s=registry.createMouseSession(d,{timeoutMs:50});let state=await s.connect();
   const command={kind:'settingGroup',groupId:'gloriousStoredProfile',values:{profile:2}};
   assert.equal(commands.canDispatchHardwareCommand(state,s,command),true);
   state=await commands.performHardwareCommand(s,command);

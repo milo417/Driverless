@@ -12,7 +12,7 @@ const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>timeo
 after(async()=>{globalThis.setTimeout=timeout;await vite.close();});
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
 const which=name=>name.includes('stages_info')?'table':name.includes('active_stage')?'active':name.includes('max_range')?'maximum':'colors';
-async function connected(d=new Device()){const s=createMouseSession(d,{confirmRead:true,timeoutMs:40});return{d,s,state:await s.connect()};}
+async function connected(d=new Device()){const s=createMouseSession(d,{timeoutMs:40});return{d,s,state:await s.connect()};}
 for(const [i,v] of oracle.vectors.entries()){
   if(v.name==='set_device_dpi_max_range')continue;
   test(`Pwnage native DPI command ${i+1}`,()=>{
@@ -61,7 +61,7 @@ for(const command of [0x81,0x82])test(`Pwnage DPI GET ${command} failure leaves 
 });
 test('missing DPI range preserves device values, active selection, color and scalar controls',async()=>{
   const d=new Device();d.unsupported.add(0x8c);const {s,state}=await connected(d);try{assert.equal(state.dpi,undefined);assert.equal(state.telemetry.dpiX,400);assert.ok(state.activeDpiStage);assert.ok(state.dpiColors);
-    await assert.rejects(s.setDpi(800,yes),/range/);await s.setActiveDpiStage(2,yes);await s.setDpiColor(1,{r:3,g:2,b:1},yes);await s.setPollingRate(500,yes);assert.equal(d.writes().length,3);
+    await assert.rejects(s.setDpi(800,yes),{code:'unavailable'});await s.setActiveDpiStage(2,yes);await s.setDpiColor(1,{r:3,g:2,b:1},yes);await s.setPollingRate(500,yes);assert.equal(d.writes().length,3);
     d.unsupported.clear();d.maximumDpi=26000;const read=await s.read();assert.equal(read.dpi.max,26000);await assert.rejects(s.setDpi(26001,yes));
   }finally{await s.disconnect();}
 });

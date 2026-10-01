@@ -49,7 +49,7 @@ class Mouse extends EventTarget {
   }
   get writes(){return this.sends.filter(q=>q[2]===2);}
 }
-const create=(d,options={})=>createPulsarVSession(d,{confirmRead:true,timeoutMs:100,commandIntervalMs:0,...options});
+const create=(d,options={})=>createPulsarVSession(d,{timeoutMs:100,commandIntervalMs:0,...options});
 const apply=(s,id='mouseLed')=>s.setSettingGroup(id,id==='mouseLed'?{enabled:0,brightness:3}:{enabled:0},yes);
 
 for(const id of ['mouseLed','dongleLed'])for(const [field,value] of [['battery',30],['charging',2]])test(`Pulsar LED ${id} fresh ${field} readonly blocks SET`,async()=>{

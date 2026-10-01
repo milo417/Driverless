@@ -26,20 +26,8 @@ const snapshotKey=(value:Snapshot)=>`${profileKey(value.profile)}:${Array.from(v
 class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession {
   private readonly settle:number;
   constructor(device:HidTransport,private readonly candidate:AsusCandidate,options:AsusSessionOptions){
-    const timeoutMs=options.timeoutMs??1200,settle=options.settleAfterSaveMs??20;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||!Number.isInteger(settle)||settle<0||settle>1000)throw new Error('Invalid ASUS timing options.');
-    super(device,options,{label:'ASUS',timeoutMs,input:'construct',text:{
-      timeout:'ASUS operation timed out.',
-      busy:'ASUS device is already open or opening.',
-      notConnected:'Connect the ASUS mouse first.',
-      disconnected:'ASUS mouse disconnected.',
-      consentRead:'Confirm ASUS configuration reads first.',
-      consentWrite:'Confirm ASUS settings writes first.',
-      identityChanged:'ASUS identity or configuration interface changed.',
-      concurrent:'An ASUS command is already pending.',
-      closed:'ASUS session closed.',
-    }});
-    this.settle=settle;
+    super(device,options,{label:'ASUS',timeoutMs:options.timeoutMs??1200,input:'construct'});
+    this.settle=options.settleAfterSaveMs??20;
   }
   protected identityHolds():boolean{return asusWiredCandidate(this.device)===this.candidate;}
   private connected():void {this.check();this.requireOpen();}
@@ -113,10 +101,6 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>this.publish(await this.snapshot()));}
   private mutate(target:WriteTarget,change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     return this.writeSetting(target,consent,()=>{
-      // Every set* method routes through here. The readback below compares whole snapshots,
-      // so a field this build could not read makes any save unverifiable. Refused before the
-      // queue is entered, so the session stays connected.
-      if(this.shown&&unreadable(this.shown))throw this.fail('read-only',`This ASUS device is read-only: ${issuesOf(this.shown).map(issue=>issue.reason).join('; ')}`,{keepSession:true});
       const displayed=this.shown?snapshotKey(this.shown):undefined;
       return async()=>{
         this.connected();if(!displayed||!this.shown||this.refreshRequired||snapshotKey(this.shown)!==displayed)throw this.fail('stale','Refresh ASUS configuration before applying this edit.',{keepSession:true,refresh:true});
@@ -142,7 +126,7 @@ class AsusSession extends HidSession<DeviceRuntimeState,Snapshot> implements Mou
     if(!validAsusDpi(value,this.candidate)||stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>this.candidate.dpiCount))return Promise.reject(this.fail('invalid-value','Unsupported ASUS DPI value or stage.',{keepSession:true,setting:target.setting}));
     return this.mutate(target,expected=>{
       const edited=stage??expected.profile.activeStage;if(edited===null)throw this.fail('unavailable','ASUS did not identify the active DPI stage. Edit a stored stage instead.',{keepSession:true,refresh:true,setting:'dpi'});
-      // mutate() has already refused an unreadable snapshot, so the table is present here.
+      // The snapshot matches the displayed one, which was writable and so readable: the table is present.
       const packet=asusDpiPacket(edited,value,this.candidate),view=new DataView(expected.settings.raw.buffer);view.setUint16(4+(edited-1)*2,value/100-1,true);expected.settings.stages![edited-1]=value;return packet;
     },consent);
   }

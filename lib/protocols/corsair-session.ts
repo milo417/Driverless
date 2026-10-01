@@ -31,20 +31,8 @@ class CorsairSession extends HidSession<DeviceRuntimeState,Snapshot> implements 
   private readonly settle:number;
   private liftAvailable?:boolean;private snapAvailable?:boolean;
   constructor(device:HidTransport,options:CorsairSessionOptions){
-    const timeoutMs=options.timeoutMs??1500,settle=options.settleMs??20;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||!Number.isInteger(settle)||settle<0||settle>1000)throw new Error('Invalid Corsair timing.');
-    super(device,options,{label:'Corsair',timeoutMs,text:{
-      timeout:'Corsair communication timed out.',
-      busy:'Corsair device is already open or opening.',
-      consentRead:'Confirm Corsair reads first.',
-      consentWrite:'Confirm Corsair settings writes first.',
-      identityChanged:'Corsair identity or interface changed.',
-      ownershipChanged:'Corsair ownership changed.',
-      notConnected:'Connect the Corsair mouse first.',
-      disconnected:'Corsair mouse disconnected.',
-      closed:'Corsair session closed.',
-    }});
-    this.settle=settle;
+    super(device,options,{label:'Corsair',timeoutMs:options.timeoutMs??1500});
+    this.settle=options.settleMs??20;
   }
   protected identityHolds():boolean {return matchCorsairAdapter(this.device)!==null;}
   private connected():void {this.check();this.requireOpen();}

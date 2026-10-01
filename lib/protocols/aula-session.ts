@@ -46,19 +46,7 @@ function same(a:Snapshot,b:Snapshot):boolean{
 class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession{
   private pages=new Map<number,string>();private profileIssue?:string;private fieldIssues=new Map<AulaSetting,string>();
   constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
-    const timeoutMs=options.timeoutMs??1800;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid AULA timeout.');
-    super(device,options,{label:'AULA',timeoutMs,input:'construct',text:{
-      consentRead:'Confirm AULA reads before connecting.',
-      consentWrite:'Confirm AULA writes before applying.',
-      identityChanged:'AULA endpoint or descriptor changed.',
-      ownershipChanged:'AULA ownership changed.',
-      busy:'AULA device is already open.',
-      notConnected:'Connect AULA before exchanging commands.',
-      timeout:'AULA transport timed out. Reconnect to inspect the result.',
-      concurrent:'Connect AULA before exchanging commands.',
-      closed:'AULA session disconnected.',
-    }});
+    super(device,options,{label:'AULA',timeoutMs:options.timeoutMs??1800,input:'construct'});
   }
   protected identityHolds():boolean{
     const match=matchAulaAdapter(this.device);
@@ -73,7 +61,7 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     catch(error){return {error:optional?new OptionalRead(String(error)):toDeviceError(error)};}
   }
   private async command(request:Uint8Array<ArrayBuffer>,optional=false):Promise<Uint8Array>{
-    this.check();if(!this.owned||!this.device.opened)throw this.fail('not-connected','Connect AULA before exchanging commands.');
+    this.check();this.requireOpen();
     return this.request({
       send:()=>this.device.sendReport!(8,request),
       accept:input=>this.reply(input,request,optional),
@@ -151,8 +139,6 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
     return this.edit(SETTING_TARGETS[setting],[{setting,value}],consent);
   }
   private edit(target:WriteTarget,changes:{setting:AulaSetting;value:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    // Checked before consent, as before the shared core.
-    try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
       if(changes.some(({setting,value})=>!validAulaSetting(setting,value)))throw this.fail('invalid-value','Unsupported AULA setting value.',{keepSession:true,setting:target.setting});
       if(!this.shown||this.shown.profile===undefined||changes.some(({setting})=>this.shown!.values[setting]===undefined)||this.refreshRequired)throw this.fail('stale','Refresh the required AULA setting and profile before editing.',{keepSession:true,setting:target.setting});

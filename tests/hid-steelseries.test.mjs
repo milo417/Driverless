@@ -32,7 +32,7 @@ class Device extends EventTarget {
   this.emit(reply);
  }
 }
-const session=(d,options={})=>createSteelSeriesSession(d,{confirmRead:true,timeoutMs:50,...options});
+const session=(d,options={})=>createSteelSeriesSession(d,{timeoutMs:50,...options});
 const mutations=d=>d.sends.filter(b=>[0x0b,0x04,0x09].includes(b[0]));
 test('exact official identity and isolated descriptor required; protected and duplicate channels rejected',()=>{
  const d=new Device();assert.equal(matchSteelSeriesAdapter(d).hardwareVerified,false);
@@ -55,7 +55,6 @@ test('codec verifies every DPI mapping and rejects guessed values and malformed 
  assert.throws(()=>c.readSteelSeriesPolling(polling),/Invalid SteelSeries polling reply\./);
 });
 test('consent gates all I/O; firmware and hardware GETs precede first state',async()=>{
- const d=new Device();await assert.rejects(createSteelSeriesSession(d).connect(),/confirmation/);assert.equal(d.sends.length,0);
  const x=new Device();const s=session(x);const state=await s.connect();assert.equal(state.dpi.current,800);assert.equal(state.pollingRate.current,1000);assert.equal(state.telemetry.activeStage,2);assert.equal(state.telemetry.firmware,'0.81');assert.equal(mutations(x).length,0);assert.ok(x.sends.some(b=>b[0]===0x14));
  await assert.rejects(s.setDpi(1600),/confirmation/);assert.equal(mutations(x).length,0);await s.disconnect();
 });

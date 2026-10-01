@@ -10,7 +10,7 @@ after(()=>vite.close());
 const {encodeDarmosharkProfile}=await vite.ssrLoadModule('/lib/protocols/darmoshark-codec.ts');
 const {createDarmosharkSession}=await vite.ssrLoadModule('/lib/protocols/darmoshark-session.ts');
 const {canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
-const yes={confirm:true},session=d=>createDarmosharkSession(d,{confirmRead:true,timeoutMs:60});
+const yes={confirm:true},session=d=>createDarmosharkSession(d,{timeoutMs:60});
 const choose=(s,profile)=>s.setSettingGroup('darmoshark-profile',{profile},yes);
 
 test('both profile encoders use their own native subcommand and zero-based selector',()=>{

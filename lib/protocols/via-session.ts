@@ -45,7 +45,6 @@ export interface ViaState {
 }
 
 export interface ViaSessionOptions {
-  confirmRead?: boolean;
   hidApi?: HidApi;
   timeoutMs?: number;
 }
@@ -127,7 +126,7 @@ class KeyboardSession extends EventTarget implements ViaSession {
   constructor(
     private readonly device: RawHidDevice,
     private definition: ViaDefinition | undefined,
-    private readonly options: ViaSessionOptions,
+    options: ViaSessionOptions,
     private readonly vial = false,
   ) {
     super();
@@ -167,9 +166,6 @@ class KeyboardSession extends EventTarget implements ViaSession {
   private check(): void {
     if (this.failure) {
       throw this.failure;
-    }
-    if (this.options.confirmRead !== true) {
-      throw new Error('Confirm the experimental VIA read before connecting.');
     }
     if (this.vial ? !matchVialDevice(this.device) : !this.definition || !matchViaDevice(this.device, this.definition)) {
       throw new Error('The HID device no longer matches this VIA definition.');
@@ -429,7 +425,7 @@ export function createViaSession(device: HidDevice, input: unknown, options: Via
     || typeof raw.addEventListener !== 'function') {
     throw new Error('This device does not expose the reviewed VIA Raw HID interface for the selected definition.');
   }
-  return new KeyboardSession(raw, definition, { ...options });
+  return new KeyboardSession(raw, definition, options);
 }
 
 export function createVialSession(device: HidDevice, options: ViaSessionOptions = {}): ViaSession {
@@ -439,5 +435,5 @@ export function createVialSession(device: HidDevice, options: ViaSessionOptions 
     || typeof raw.addEventListener !== 'function') {
     throw new Error('This device does not expose the reviewed Vial Raw HID interface.');
   }
-  return new KeyboardSession(raw, undefined, { ...options }, true);
+  return new KeyboardSession(raw, undefined, options, true);
 }

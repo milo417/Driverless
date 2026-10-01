@@ -86,7 +86,7 @@ class Keyboard extends EventTarget {
 }
 
 function session(device, options = {}) {
-  return createViaSession(device, definition, { confirmRead: true, timeoutMs: 60, ...options });
+  return createViaSession(device, definition, { timeoutMs: 60, ...options });
 }
 
 test('VIA definition validation and Raw HID selection reject mismatched devices', () => {

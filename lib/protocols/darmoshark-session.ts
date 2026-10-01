@@ -68,13 +68,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
   private macroReadIssue?:string;
   private lightReadIssue?:string;
   constructor(device:HidTransport,private readonly candidate:DarmosharkCandidate,options:MouseSessionOptions) {
-    const timeoutMs=options.timeoutMs??1800;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Darmoshark timeout.');
-    super(device,options,{label:'Darmoshark',timeoutMs,input:'construct',text:{
-      consentRead:'Explicit confirmation is required for experimental Darmoshark reads.',
-      identityChanged:'Darmoshark identity or descriptor changed.',
-      concurrent:'Overlapping Darmoshark commands are not allowed.',
-    }});
+    super(device,options,{label:'Darmoshark',timeoutMs:options.timeoutMs??1800,input:'construct'});
     this.descriptor=JSON.stringify(getDarmosharkTransport(device));
   }
   protected identityHolds():boolean {
@@ -106,7 +100,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
       },
       onTimeout:sent=>optional&&sent?{error:new OptionalDarmosharkRead('Darmoshark macro read timed out. Refresh to retry this feature.')}:'end',
     });
-    // Every command ends with a check, as its bounded exchange did before the shared core.
+    // Every command ends with a check.
     this.check();
     return reply;
   }
@@ -256,7 +250,7 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
   private switchProfile(profile:number,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'settingGroup',item:'darmoshark-profile'},consent,()=>{
       if(this.readIssues.length)throw this.fail('read-only',`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true,setting:'settingGroup'});
-      if(!this.shown)throw this.failure??this.fail('stale','Read Darmoshark settings before selecting a profile.',{keepSession:true,setting:'settingGroup'});
+      if(!this.shown)throw this.fail('stale','Read Darmoshark settings before selecting a profile.',{keepSession:true,setting:'settingGroup'});
       const shown=structuredClone(this.shown);
       const packet=encodeDarmosharkProfile(shown.variant,profile);
       return async()=>{
@@ -298,11 +292,10 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
     });
   }
   private change(change:DarmosharkChange,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
-    // Record edits share this gate; profile and lighting paths check it separately.
-    // It runs before consent, as before the shared core.
+    // Record edits share this gate, before consent; profile and lighting paths check it separately.
     if(this.readIssues.length)return Promise.reject(this.fail('read-only',`This Darmoshark device is read-only: ${this.readIssues.map(issue=>issue.reason).join('; ')}`,{keepSession:true}));
     return this.writeSetting(changeTarget(change),consent,()=>{
-      if(!this.shown)throw this.failure??this.fail('stale','Read Darmoshark settings before editing.',{keepSession:true});
+      if(!this.shown)throw this.fail('stale','Read Darmoshark settings before editing.',{keepSession:true});
       const shown=structuredClone(this.shown),requested=structuredClone(change);
       planDarmosharkChange(shown,this.candidate,requested);
       return async()=>{
@@ -358,5 +351,5 @@ class Session extends HidSession<DeviceRuntimeState,DarmosharkSnapshot> implemen
 export function createDarmosharkSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const candidate=device&&getDarmosharkCandidate(device.vendorId,device.productId),endpoint=requireTransport(device,['output','input']);
   if(!candidate||!getDarmosharkTransport(device)||!endpoint)throw new DeviceError('unsupported','No supported Darmoshark wired configuration interface matches this device.');
-  return new Session(endpoint,candidate,{...options});
+  return new Session(endpoint,candidate,options);
 }

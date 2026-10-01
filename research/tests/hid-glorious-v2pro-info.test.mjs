@@ -7,7 +7,7 @@ import {GloriousInfoDevice,GLORIOUS_INFO_MODEL_PIDS} from './helpers/glorious-v2
 const vite=await createServer({root:fileURLToPath(new URL('../..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});after(()=>vite.close());
 const c=await vite.ssrLoadModule('/research/protocols/glorious-v2pro-info.ts');
 const {matchGloriousV2ProInfo,createGloriousV2ProInfoSession}=await vite.ssrLoadModule('/research/protocols/glorious-v2pro-session.ts');
-const client=(d,options={})=>createGloriousV2ProInfoSession(d,{confirmRead:true,timeoutMs:60,...options});
+const client=(d,options={})=>createGloriousV2ProInfoSession(d,{timeoutMs:60,...options});
 const view=(bytes)=>new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
 
 test('V2Pro admission is eleven cable identities, with shared, receiver and bootloader identities excluded',()=>{
@@ -49,4 +49,3 @@ for(const fault of ['firmware-drift','send-failure','get-failure','hanging-send'
 test('V2Pro ownership and changed descriptors prevent cross-session reads',async()=>{
   const d=new GloriousInfoDevice(),a=client(d),b=client(d);try{await a.connect();await assert.rejects(b.connect());assert.equal(d.opened,true);const n=d.sends.length;d.collections[0].usage=1;await assert.rejects(a.read());assert.equal(d.sends.length,n);}finally{await b.disconnect();await a.disconnect();}
 });
-test('V2Pro requires consent before any device opens',async()=>{const d=new GloriousInfoDevice(),s=createGloriousV2ProInfoSession(d);try{await assert.rejects(s.connect());assert.equal(d.opens,0);assert.equal(d.sends.length,0);}finally{await s.disconnect();}});

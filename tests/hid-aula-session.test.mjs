@@ -13,7 +13,7 @@ const {createMouseSession,matchRuntimeAdapter}=await vite.ssrLoadModule('/lib/pr
 const {performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const oracle=JSON.parse(await readFile(new URL('./fixtures/aula-native-settings.json',import.meta.url),'utf8'));
 const yes={confirm:true},hex=bytes=>Buffer.from(bytes).toString('hex');
-const session=(device,options={})=>createAulaSession(device,{confirmRead:true,timeoutMs:35,...options});
+const session=(device,options={})=>createAulaSession(device,{timeoutMs:35,...options});
 const methods={Set_MS_MotionSync:'motion-sync',Set_MS_Angle:'angle-snapping',Set_MS_Ripple:'ripple',Set_MS_LOD:'lod',Set_MS_DebounceTime:'debounce',Set_MS_LightOffTime:'sleep'};
 for(const v of oracle.writes)test(`AULA native ${v.method} ${v.value}`,()=>assert.equal(hex(codec.encodeAulaSetting(methods[v.method],v.value)),v.hex));
 for(const v of oracle.identities)test(`AULA original identity ${v.cid}:${v.mid}:${v.type}`,()=>{
@@ -45,8 +45,7 @@ for(const [name,invoke,address,value] of [
   }finally{await s.disconnect();}
 });
 test('AULA consent and invalid values emit no traffic',async()=>{
-  const d=new AulaMemoryDevice(),blocked=createAulaSession(d);await assert.rejects(blocked.connect(),/Confirm/);assert.equal(d.sends.length,0);
-  const s=session(d);await s.connect();const before=d.sends.length;
+  const d=new AulaMemoryDevice(),s=session(d);await s.connect();const before=d.sends.length;
   for(const call of [()=>s.setMotionSync(false),()=>s.setMotionSync(1,yes),()=>s.setDebounce(16,yes),()=>s.setDebounce(NaN,yes),()=>s.setLiftOffDistance(3,yes),()=>s.setSettingGroup('aula-sleep',{seconds:20},yes),()=>s.setSettingGroup('aula-ripple',{enabled:1,other:2},yes),()=>s.setDpi(800,yes),()=>s.setPollingRate(333,yes)])await assert.rejects(call);
   assert.equal(d.sends.length,before);await s.disconnect();
 });
@@ -83,7 +82,7 @@ test('AULA disconnected receivers and unknown identities never expose capabiliti
   for(const mutate of [d=>d.mid=255,d=>{d.type=0;d.online=false;}]){const d=new AulaMemoryDevice();mutate(d);const s=session(d);await assert.rejects(s.connect());assert.equal(d.writes().length,0);await s.disconnect();}
 });
 test('AULA same-value edits do not write; returned state cannot mutate the internal snapshot',async()=>{
-  const d=new AulaMemoryDevice(),s=createMouseSession(d,{confirmRead:true});try{const state=await s.connect();state.motionSync.current=false;state.telemetry.activeProfile=4;
+  const d=new AulaMemoryDevice(),s=createMouseSession(d);try{const state=await s.connect();state.motionSync.current=false;state.telemetry.activeProfile=4;
     assert.equal((await s.setMotionSync(true,yes)).motionSync.current,true);assert.equal(d.writes().length,0);await s.setMotionSync(false,yes);assert.equal(d.writes().length,1);
   }finally{await s.disconnect();}
 });

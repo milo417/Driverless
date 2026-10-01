@@ -123,7 +123,6 @@ class Receiver extends EventTarget {
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const sessionFor = (device, options = {}) => createPulsarVSession(device, {
-  confirmRead: true,
   timeoutMs: 100,
   commandIntervalMs: 0,
   ...options,
@@ -223,7 +222,7 @@ test('Pulsar lighting groups render in the unified lighting section with native 
 
 test('the minimum transfer timeout permits the default Pulsar command interval', async () => {
   const device = new Receiver();
-  const session = createPulsarVSession(device, { confirmRead: true, timeoutMs: 20 });
+  const session = createPulsarVSession(device, { timeoutMs: 20 });
   const state = await session.connect();
   assert.equal(state.hardwareVerified, false);
   assert.ok(device.sends.length > 1);
@@ -235,7 +234,7 @@ test('cancel and unplug interrupt the Pulsar interval before another command is 
   for (const action of ['cancel', 'unplug']) {
     const device = new Receiver();
     const hidApi = new EventTarget();
-    const session = createPulsarVSession(device, { confirmRead: true, hidApi });
+    const session = createPulsarVSession(device, { hidApi });
     const pending = session.connect();
     while (!device.reads) await tick();
     assert.equal(device.sends.length, 1);
@@ -335,15 +334,6 @@ test('only eS Xlite identities and one precise vendor feature collection match',
     assert.throws(() => sessionFor(device));
     assert.equal(device.opens, 0);
   }
-});
-
-test('explicit experimental-read confirmation is required before opening', async () => {
-  const device = new Receiver();
-  const session = createPulsarVSession(device);
-  await assert.rejects(session.connect(), /confirmation/);
-  assert.equal(device.opens, 0);
-  assert.equal(device.sends.length, 0);
-  await session.disconnect();
 });
 
 test('Pulsar readback exposes only returned telemetry and rechecks identity and selection', async () => {

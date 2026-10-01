@@ -26,7 +26,7 @@ class ReadFixture extends EventTarget{
 const neverWrite=()=>assert.fail('Rendering a setting group must not write');
 const render=(state,extra={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,navigation:'sidebar',initialTab:'performance',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
 test('native v2 session groups render through the unified panel with the observed enum selection',async()=>{
-  const d=new ReadFixture();d.tuning=0xa9;const s=createEndgameSession(d,{confirmRead:true,timeoutMs:60});
+  const d=new ReadFixture();d.tuning=0xa9;const s=createEndgameSession(d,{timeoutMs:60});
   try{
     const state=await s.connect(),sends=d.sends,html=render(state);
     assert.match(html,/CPI 降档调节/);assert.match(html,/平滑调节/);
@@ -37,7 +37,7 @@ test('native v2 session groups render through the unified panel with the observe
   }finally{await s.disconnect();}
 });
 test('unknown smoothing hides only that group and read-only mode locks the remaining choices',async()=>{
-  const d=new ReadFixture();d.tuning=0xb3;const s=createEndgameSession(d,{confirmRead:true,timeoutMs:60});
+  const d=new ReadFixture();d.tuning=0xb3;const s=createEndgameSession(d,{timeoutMs:60});
   try{
     const state=await s.connect(),html=render(state);assert.match(html,/CPI 降档调节/);assert.doesNotMatch(html,/平滑调节/);
     const locked=render({...state,writeMode:'read-only'});

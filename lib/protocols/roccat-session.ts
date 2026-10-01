@@ -53,25 +53,9 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
   private readonly busyDelay: number;
 
   constructor(device: HidTransport, options: RoccatSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1500;
-    const interval = options.pollIntervalMs ?? 10;
-    const busyDelay = options.busyDelayMs ?? 100;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000
-      || !Number.isInteger(interval) || interval < 0 || interval > 1000
-      || !Number.isInteger(busyDelay) || busyDelay < 0 || busyDelay > 1000) throw new Error('Invalid ROCCAT timing.');
-    super(device, options, {label: 'ROCCAT', timeoutMs, text: {
-      timeout: 'ROCCAT communication timed out.',
-      busy: 'ROCCAT device is already in use.',
-      consentRead: 'Confirm ROCCAT reads first.',
-      consentWrite: 'Confirm the ROCCAT settings change first.',
-      identityChanged: 'ROCCAT identity or configuration interface changed.',
-      ownershipChanged: 'ROCCAT device ownership changed.',
-      notConnected: 'Connect the ROCCAT mouse first.',
-      disconnected: 'ROCCAT mouse disconnected.',
-      closed: 'ROCCAT session closed.',
-    }});
-    this.interval = interval;
-    this.busyDelay = busyDelay;
+    super(device, options, {label: 'ROCCAT', timeoutMs: options.timeoutMs ?? 1500});
+    this.interval = options.pollIntervalMs ?? 10;
+    this.busyDelay = options.busyDelayMs ?? 100;
   }
 
   protected identityHolds(): boolean {
@@ -136,8 +120,6 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
     return this.enqueue(async () => {this.connected(); return this.publish(await this.snapshot());});
   }
   private mutate(target: WriteTarget, change: RoccatChange, consent?: {confirm: true}): Promise<DeviceRuntimeState> {
-    // Checked before consent, as before the shared core.
-    try {this.connected();} catch (error) {return Promise.reject(error);}
     return this.writeSetting(target, consent, () => {
       if (!this.shown || this.refreshRequired) throw this.fail('stale', 'Refresh ROCCAT settings before editing.', {keepSession: true});
       const before = this.shown.slice(), expected = patchRoccatSettings(before, change);

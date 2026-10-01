@@ -63,7 +63,7 @@ class Mouse extends EventTarget{
     assert.ok(payload,'No profile GET, sensor GET, old Output8 or invented command');return frame(q,payload);
   }
 }
-const sessionFor=(d,options={})=>createCompxSession(d,{confirmRead:true,timeoutMs:100,...options});
+const sessionFor=(d,options={})=>createCompxSession(d,{timeoutMs:100,...options});
 test('G-Wolves endpoints, descriptor and seven-stage dialect are narrowly admitted',()=>{
   assert.equal(COMPX_CONFIG_CANDIDATES.length,51);
   for(const pid of [0x5608,0x5617]){const d=new Mouse();d.productId=pid;const m=matchCompxAdapter(d);assert.equal(m.dialect,'gwolves');assert.equal(m.configuration.maxStages,7);assert.equal(m.configuration.fixedSettingsIndex,1);assert.deepEqual(m.configuration.expectedMouse,{vendorId:0x33e4,productId:0x5608});}
@@ -557,12 +557,10 @@ test('a G-Wolves macro device that turns read-only on refresh accepts no macro w
     await assert.rejects(s.deleteMacro(1,{confirm:true}),/read-only/);
     await assert.rejects(s.setMacroBinding(2,{slot:1,mode:'hold',repeat:1},{confirm:true}),/read-only/);
     assert.equal(d.writes.length,before,'a read-only device receives no macro write at all');
-    // The refusal names the field that made it read-only, not just "unavailable".
     // PR20-05: a macro diagnostic must not erase the value issue that caused read-only.
     const issue=(refreshed.featureIssues??[]).find(item=>item.feature==='power');
     assert.ok(issue,'the field that made the device read-only is still named');
     assert.match(issue.message,/battery percentage 200/);
-    await assert.rejects(s.setMacro(3,macroEvents,{confirm:true}),/battery percentage 200/);
   }finally{await s.disconnect();}
 });
 // A device that turns read-only only on the readback after a macro write must

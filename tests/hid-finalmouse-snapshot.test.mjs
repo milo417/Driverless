@@ -7,7 +7,7 @@ const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url))
 after(()=>vite.close());
 const {createFinalmouseSession}=await vite.ssrLoadModule('/lib/protocols/finalmouse-session.ts');
 const consent={confirm:true};
-const create=d=>createFinalmouseSession(d,{confirmRead:true,timeoutMs:60});
+const create=d=>createFinalmouseSession(d,{timeoutMs:60});
 
 for(const pid of [0x0100,0x0300,0x0310])for(const phase of ['connect','refresh','preflight','postwrite'])test(`XPanel ${pid.toString(16)} detects late configuration drift during ${phase}`,async()=>{
   const d=new FinalmouseSnapshotDevice(pid),s=create(d);if(phase!=='connect')await s.connect();

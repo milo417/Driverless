@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { HidSession, sessionText } = await vite.ssrLoadModule('/lib/protocols/core/session.ts');
+const { HidSession } = await vite.ssrLoadModule('/lib/protocols/core/session.ts');
 const { DeviceError, isTransportRejection } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
 const { groupSelectedFeatureInterfaces } = await vite.ssrLoadModule('/lib/protocols/hid-feature-group.ts');
 const registry = await vite.ssrLoadModule('/lib/protocols/registry.ts');
@@ -43,7 +43,7 @@ const STATE = {
 class Probe extends HidSession {
   identity = true;
   constructor(device, options = {}, config = {}) {
-    super(device, { confirmRead: true, ...options }, { label: 'Probe', timeoutMs: 30, ...config });
+    super(device, options, { label: 'Probe', timeoutMs: 30, ...config });
   }
   identityHolds() { return this.identity; }
   connect(state = STATE) { return this.enqueue(async () => { await this.open(); return this.showState(state, { raw: [1, 2] }); }); }
@@ -231,10 +231,10 @@ test('an error reply wins over a value, unless the first reply wins (AULA)', asy
   }
 });
 
-test('a request timeout ends the session with the reply timeout text by default', async () => {
-  const { session } = await connected({}, { input: 'construct', text: { replyTimeout: 'Probe reply timed out.' } });
-  await assert.rejects(session.run(() => session.request({ send: async () => {}, accept: () => undefined })), { code: 'timeout', message: 'Probe reply timed out.' });
-  assert.equal(session.failure.message, 'Probe reply timed out.');
+test('a request timeout ends the session with the timeout text by default', async () => {
+  const { session } = await connected({}, { input: 'construct' });
+  await assert.rejects(session.run(() => session.request({ send: async () => {}, accept: () => undefined })), { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' });
+  assert.equal(session.failure.message, 'Probe communication timed out. Reconnect before trying again.');
 });
 
 test('onTimeout can end with its own error, resolve a value or reject a kept error, and learns whether send finished', async () => {
@@ -314,12 +314,11 @@ test('a second request while one is waiting is refused as a family bug', async (
 test('open refuses a device that is already open, or owned by another session, before any I/O', async () => {
   const open = new Device();
   open.opened = true;
-  const text = { busy: 'Probe device is already open.', busyOpening: 'Probe device is still opening or closing.' };
-  await assert.rejects(new Probe(open, {}, { text }).connect(), { code: 'busy-elsewhere', message: 'Probe device is already open.' });
+  await assert.rejects(new Probe(open).connect(), { code: 'busy-elsewhere', message: 'Probe device is already open or opening in another session.' });
   assert.deepEqual(open.calls, []);
 
   const { device, session } = await connected();
-  await assert.rejects(new Probe(device, {}, { text }).connect(), { code: 'busy-elsewhere', message: 'Probe device is still opening or closing.' });
+  await assert.rejects(new Probe(device).connect(), { code: 'busy-elsewhere', message: 'Probe device is already open or opening in another session.' });
   assert.equal(device.count('open'), 1);
   await session.disconnect();
   const next = new Probe(device);
@@ -328,7 +327,7 @@ test('open refuses a device that is already open, or owned by another session, b
   await next.disconnect();
 });
 
-test('open uses the family open when given one, and times out with the open text', async () => {
+test('open uses the family open when given one, and times out with the timeout text', async () => {
   class Mapped extends Probe {
     connect() {
       return this.enqueue(() => this.open(() => this.device.open().catch(error => { throw new Error(`Probe access was refused: ${error.message}`, { cause: error }); })));
@@ -340,7 +339,7 @@ test('open uses the family open when given one, and times out with the open text
 
   const slow = new Device();
   slow.openGate = never();
-  await assert.rejects(new Probe(slow, {}, { text: { openTimeout: 'Probe open timed out.' } }).connect(), { code: 'timeout', message: 'Probe open timed out.' });
+  await assert.rejects(new Probe(slow).connect(), { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' });
 });
 
 test('a family open that refuses with access-denied keeps that code through the queue and ends the session (Razer on macOS)', async () => {
@@ -428,14 +427,15 @@ test('end() runs once: it clears the state, rejects the waiting request, removes
   assert.equal(device.count('close'), 1);
 });
 
-test('disconnectDetail shapes the event for HID++, and disconnect() ends with the closed text', async () => {
-  const { device, session } = await connected({}, { disconnectDetail: error => ({ reason: error.message, error }), text: { closed: 'Probe session disconnected.' } });
+test('disconnect() ends the session with a cancelled failure, dispatches that failure and closes the device', async () => {
+  const { device, session } = await connected();
   const details = [];
   session.addEventListener('disconnect', event => details.push(event.detail));
   await session.disconnect();
   assert.equal(details.length, 1);
-  assert.equal(details[0].reason, 'Probe session disconnected.');
-  assert.equal(details[0].error, session.failure);
+  assert.equal(details[0], session.failure);
+  assert.equal(details[0].code, 'cancelled');
+  assert.equal(details[0].message, 'Probe session cancelled.');
   assert.equal(device.opened, false);
 });
 
@@ -445,10 +445,7 @@ test('a close that fails rejects disconnect() as close-failed with the closer me
   await assert.rejects(session.disconnect(), { code: 'close-failed', message: 'Probe device remained open after close.' });
 });
 
-test('check() refuses unconfirmed reads and a changed identity; HID++ skips read consent and ends on identity', async () => {
-  await assert.rejects(new Probe(new Device(), { confirmRead: false }).connect(), { code: 'consent-required', message: 'Explicit confirmation is required for Probe reads.' });
-  await new Probe(new Device(), { confirmRead: false }, { readConsent: false }).connect();
-
+test('check() refuses a changed identity; with endOnIdentityChange (HID++) it also ends the session', async () => {
   const lenient = await connected();
   lenient.session.identity = false;
   assert.throws(() => lenient.session.check(), { code: 'identity-changed' });
@@ -493,7 +490,7 @@ test('showState stores and publishes clones and clears refreshRequired', async (
 
 // ----- writes -----
 
-test('writeSetting checks consent, then prepare, then read-only; a refusal sends nothing and emits nothing', async () => {
+test('writeSetting checks an ended session, then consent, then the gate, then prepare; a refusal sends nothing and emits nothing', async () => {
   const { device, session } = await connected();
   const seen = phases(session);
   let prepared = 0;
@@ -502,7 +499,18 @@ test('writeSetting checks consent, then prepare, then read-only; a refusal sends
     return async () => { await session.sending(() => session.io(() => device.sendFeatureReport(1, [1]))); return 'written'; };
   };
   await assert.rejects(session.writeSetting({ setting: 'dpi' }, undefined, prepare), { code: 'consent-required', keepSession: true, message: 'Explicit confirmation is required for Probe writes.' });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, { confirm: false }, prepare, { consentText: 'Confirm the Probe macro write.' }), { message: 'Confirm the Probe macro write.' });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, { confirm: false }, prepare), { code: 'consent-required' });
+
+  // The gate runs on the shown state before prepare(): read-only first, then the setting and its item.
+  session.showState({ ...STATE, writeMode: 'read-only' });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, prepare),
+    { code: 'read-only', keepSession: true, setting: 'dpi', message: 'Probe settings are read-only. Read settings again before applying.' });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw new Error('Probe DPI must be a multiple of 100.'); }), { code: 'read-only' });
+  session.showState(STATE);
+  for (const target of [{ setting: 'pollingRate' }, { setting: 'dpiStage', item: 3 }]) {
+    await assert.rejects(session.writeSetting(target, yes, prepare),
+      { code: 'unavailable', keepSession: true, setting: target.setting, message: 'Probe does not offer this setting in the current settings.' });
+  }
   assert.equal(prepared, 0);
 
   await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw new Error('Probe DPI must be a multiple of 100.'); }),
@@ -514,53 +522,54 @@ test('writeSetting checks consent, then prepare, then read-only; a refusal sends
   await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw invalid; }),
     { code: 'invalid-value', message: 'Probe DPI is out of range.', setting: 'dpi', params: range, keepSession: true });
 
-  session.showState({ ...STATE, writeMode: 'read-only' });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, prepare), { code: 'read-only', keepSession: true, setting: 'dpi' });
-  assert.equal(prepared, 1);
   assert.deepEqual(seen, []);
   assert.deepEqual(device.writes(), []);
   assert.equal(session.failure, undefined);
-});
 
-test('readOnlyBeforeQueue false lets a read-only write run its fresh read in the queue; sending() still refuses it (Scyrox)', async () => {
-  const { device, session } = await connected({}, { readOnlyBeforeQueue: false });
-  session.showState({ ...STATE, writeMode: 'read-only' });
-  const seen = phases(session);
-  const write = () => session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
-    await session.io(() => device.receiveFeatureReport(1));
-    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
-  });
-
-  const refused = await write().catch(error => error);
-  assert.equal(refused.code, 'read-only');
-  assert.equal(refused.keepSession, true);
-  assert.equal(refused.setting, 'dpi');
-  assert.equal(refused.mayHaveChanged, false);
-  assert.deepEqual(seen, ['checking']);
-  assert.equal(device.count('get 1'), 1);
-  assert.deepEqual(device.writes(), []);
-  assert.equal(session.failure, undefined);
-
-  // The family's own refusal after its read is what the caller sees.
-  const stale = session.fail('read-only', 'Probe is read-only because a field could not be decoded.', { keepSession: true, refresh: true });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
-    await session.io(() => device.receiveFeatureReport(1));
-    throw stale;
-  }), error => error === stale);
-  assert.equal(device.count('get 1'), 2);
-  assert.equal(session.refreshRequired, true);
-  assert.deepEqual(device.writes(), []);
-});
-
-test('a prepare() that finds the session already ended rejects with that terminal failure, not a kept one', async () => {
-  const { session } = await connected();
+  // An ended session rejects with its terminal failure before consent, the gate or prepare().
   session.cancel();
+  for (const consent of [undefined, yes]) {
+    const rejected = await session.writeSetting({ setting: 'pollingRate' }, consent, prepare).catch(error => error);
+    assert.equal(rejected, session.failure);
+    assert.equal(rejected.code, 'cancelled');
+    assert.equal(rejected.terminal, true);
+  }
+  assert.equal(prepared, 0);
+});
+
+test('with no shown state a write queues behind the connect ahead of it, and sending() checks what that connect showed', async () => {
+  const device = new Device();
+  const session = new Probe(device);
+  const connecting = session.connect();
+  const written = await session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+    return 'written';
+  });
+  await connecting;
+  assert.equal(written, 'written');
+  assert.deepEqual(device.writes(), ['set 1 01']);
+
+  const fresh = new Device();
+  const unoffered = new Probe(fresh);
+  const connectingAgain = unoffered.connect();
+  const refused = await unoffered.writeSetting({ setting: 'pollingRate' }, yes, () => async () => {
+    await unoffered.sending(() => unoffered.io(() => fresh.sendFeatureReport(1, [1])));
+  }).catch(error => error);
+  await connectingAgain;
+  assert.equal(refused.code, 'unavailable');
+  assert.equal(refused.keepSession, true);
+  assert.deepEqual(fresh.writes(), []);
+});
+
+test('a prepare() that ends the session rejects with that terminal failure, not a kept one', async () => {
+  const { session } = await connected({}, { endOnIdentityChange: true });
+  session.identity = false;
   const rejected = await session.writeSetting({ setting: 'dpi' }, yes, () => {
     session.check();
     return async () => {};
   }).catch(error => error);
   assert.equal(rejected, session.failure);
-  assert.equal(rejected.code, 'cancelled');
+  assert.equal(rejected.code, 'identity-changed');
   assert.equal(rejected.terminal, true);
   assert.equal(rejected.keepSession, false);
 });
@@ -580,22 +589,9 @@ test('a write emits checking, then every sending and verifying call in order, wi
   assert.deepEqual(device.writes(), ['set 1 01']);
 });
 
-test('sending() is refused outside writeSetting, and when the shown state does not offer the setting or item', async () => {
+test('sending() is refused outside writeSetting', async () => {
   const { device, session } = await connected();
   await assert.rejects(session.sending(() => device.sendFeatureReport(1, [1])), { code: 'internal' });
-  const seen = phases(session);
-  for (const target of [{ setting: 'pollingRate' }, { setting: 'dpiStage', item: 3 }]) {
-    const refused = await session.writeSetting(target, yes, () => async () => {
-      await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
-    }).catch(error => error);
-    assert.equal(refused.code, 'unavailable');
-    assert.equal(refused.setting, target.setting);
-    assert.equal(refused.keepSession, true);
-    assert.equal(refused.mayHaveChanged, false);
-  }
-  assert.deepEqual(seen, ['checking', 'checking']);
-  assert.deepEqual(device.writes(), []);
-  assert.equal(session.failure, undefined);
   await session.writeSetting({ setting: 'dpiStage', item: 2 }, yes, () => () => session.sending(async () => {}));
 });
 
@@ -617,6 +613,16 @@ test('sending() checks the state a read queued ahead of the write left behind', 
   assert.equal(readOnly.mayHaveChanged, false);
 
   session.showState(STATE);
+  const unofferingRead = session.run(async () => { session.showState({ ...STATE, dpi: undefined }); });
+  const unavailable = await write().catch(error => error);
+  await unofferingRead;
+  assert.equal(unavailable.code, 'unavailable');
+  assert.equal(unavailable.message, 'Probe does not offer this setting in the current settings.');
+  assert.equal(unavailable.setting, 'dpi');
+  assert.equal(unavailable.keepSession, true);
+  assert.equal(unavailable.mayHaveChanged, false);
+
+  session.showState(STATE);
   const clearingRead = session.run(async () => { session.state = undefined; });
   const notConnected = await write().catch(error => error);
   await clearingRead;
@@ -625,7 +631,7 @@ test('sending() checks the state a read queued ahead of the write left behind', 
   assert.equal(notConnected.keepSession, true);
   assert.equal(notConnected.mayHaveChanged, false);
 
-  assert.deepEqual(seen, ['checking', 'checking']);
+  assert.deepEqual(seen, ['checking', 'checking', 'checking']);
   assert.deepEqual(device.writes(), []);
   assert.equal(session.failure, undefined);
 });
@@ -645,17 +651,7 @@ test('an error after a frame was sent says the device may have changed; an error
   assert.equal(late.session.failure, undefined);
 });
 
-// ----- text and composition root -----
-
-test('default texts come from the label, and the derived slots follow the texts a family passes', () => {
-  const text = sessionText('Probe', { timeout: 'Probe timed out.', cancelled: 'Probe stopped.', busy: 'Probe is busy.' });
-  assert.equal(text.openTimeout, 'Probe timed out.');
-  assert.equal(text.replyTimeout, 'Probe timed out.');
-  assert.equal(text.closed, 'Probe stopped.');
-  assert.equal(text.busyOpening, 'Probe is busy.');
-  assert.equal(sessionText('Probe', { openTimeout: 'Probe open timed out.' }).openTimeout, 'Probe open timed out.');
-  assert.equal(sessionText('Probe').consentRead, 'Explicit confirmation is required for Probe reads.');
-});
+// ----- composition root -----
 
 test('the registry gives a session navigator.hid, unless the caller brings its own hidApi', () => {
   const channel = () => ({ usagePage: 0xff05, usage: 1, children: [], inputReports: [], outputReports: [], featureReports: [{ reportId: 9, items: [{ reportSize: 8, reportCount: 8 }] }] });
@@ -664,7 +660,7 @@ test('the registry gives a session navigator.hid, unless the caller brings its o
   Object.defineProperty(globalThis.navigator, 'hid', { value: browserHid, configurable: true });
   try {
     const device = new Incott();
-    const session = registry.createMouseSession(device, { confirmRead: true });
+    const session = registry.createMouseSession(device);
     const ended = [];
     session.addEventListener('disconnect', event => ended.push(event.detail));
     browserHid.dispatchEvent(unplug(device));
@@ -672,7 +668,7 @@ test('the registry gives a session navigator.hid, unless the caller brings its o
 
     const own = new EventTarget();
     const other = new Incott();
-    const mine = registry.createMouseSession(other, { confirmRead: true, hidApi: own });
+    const mine = registry.createMouseSession(other, { hidApi: own });
     const mineEnded = [];
     mine.addEventListener('disconnect', event => mineEnded.push(event.detail));
     browserHid.dispatchEvent(unplug(other));

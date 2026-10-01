@@ -13,7 +13,7 @@ const { matchSteelSeriesAdapter } = await vite.ssrLoadModule('/lib/protocols/ste
 const { canApplyHardwareCommand, canDispatchHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const consent = { confirm: true };
 const pairs = (...values) => values.map(x => ({ x, y: x }));
-const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { confirmRead: true, timeoutMs: 100, ...options });
+const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { timeoutMs: 100, ...options });
 const frame = (...bytes) => { const result = new Uint8Array(64); result.set(bytes); return result; };
 const config = () => ({ table: { count: 3, active: 1, codes: [8, 18, 36, 245, 0] }, reactive: Uint8Array.from([0, 0, 11, 22, 33]), pollingCode: 1, brightness: 60, buttons: Uint8Array.from([1, 2, 3, 4, 5, 48, 49, 50].flatMap(code => [code, 0, 0, 0, 0])) });
 const groupCommand = value => ({ kind: 'settingGroup', groupId: codec.AEROX3_BRIGHTNESS_GROUP, values: { brightness: value } });
@@ -93,12 +93,6 @@ test('Aerox discovery rejects bootloader, adjacent identity, sync, report and Ri
   }
   d.collections = [aeroxChannel(), aeroxChannel()]; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
   d.collections = [aeroxChannel()]; d.vendorId = 0x1039; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
-});
-
-test('Aerox read consent fails before opening or sending', async () => {
-  const d = new AeroxDevice(), s = createSteelSeriesAerox3Session(d);
-  try { await assert.rejects(s.connect(), /confirmation/); assert.equal(d.openCalls, 0); assert.equal(d.sent.length, 0); }
-  finally { await s.disconnect(); }
 });
 
 test('Aerox connect verifies firmware and two complete independent snapshots without writes', async () => {

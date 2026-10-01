@@ -22,7 +22,7 @@ class Mouse extends EventTarget {
     assert.ok(p);const bytes=new Uint8Array(75);bytes.set([165,q[1],0,p.length,...p],7);return new DataView(bytes.buffer,7,63);}
   get writes(){return this.sends.filter(q=>q[2]===2);}
 }
-const create=d=>createPulsarVSession(d,{confirmRead:true,timeoutMs:200,commandIntervalMs:0});
+const create=d=>createPulsarVSession(d,{timeoutMs:200,commandIntervalMs:0});
 const edit=s=>s.setDpiColor(1,{r:1,g:2,b:3},{confirm:true});
 test('Pulsar color healthy write uses one SET and independent complete readback',async()=>{
   const d=new Mouse(),s=create(d);try{await s.connect();const next=await edit(s);assert.equal(next.writeMode,'experimental-device');assert.deepEqual(next.dpiColors.colors[0],{r:1,g:2,b:3});

@@ -248,7 +248,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
         if (kind !== 'connect') throw new Error(l('请重新读取设备。', 'Read the device again.'));
         await closeRetainedMouseSessions(closingSessions);
         if (!alive.current || token !== generation.current) return;
-        const current = createMouseSession(device, { confirmRead: true });
+        const current = createMouseSession(device);
         current.addEventListener('disconnect', event => handleDisconnect(current, event), { once: true });
         session.current = current;
         sessionIdentity.current = crypto.randomUUID();

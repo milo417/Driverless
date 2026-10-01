@@ -22,7 +22,7 @@ const frame = (...data) => { const out = new Uint8Array(64); out.set(data); retu
 const command = (button, actionId) => ({ kind: 'buttonAction', button, actionId });
 const consent = { confirm: true };
 const device = () => { const d = new AeroxDevice(); d.buttonBytes = original(); return d; };
-const session = d => createMouseSession(d, { confirmRead: true, timeoutMs: 100, hidApi: new EventTarget() });
+const session = d => createMouseSession(d, { timeoutMs: 100, hidApi: new EventTarget() });
 
 function readWindows(d) {
   const set = d.sent.findIndex(row => row[0] === 0x2a), save = d.sent.findIndex(row => row[0] === 0x11);

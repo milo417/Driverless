@@ -61,7 +61,7 @@ function mchoseSettings() {
 
 test('MCHOSE: a DPI stage edit rejected before its write keeps the code of the rejection', async () => {
   const device = new MchoseReceiver();
-  const session = createMchoseSession(device, { confirmRead: true, pollDelayMs: 0, settleAfterWriteMs: 0, sleepSettleMs: 0, timeoutMs: 120 });
+  const session = createMchoseSession(device, { pollDelayMs: 0, settleAfterWriteMs: 0, sleepSettleMs: 0, timeoutMs: 120 });
   try {
     await session.connect();
     // The fresh read before the write never settles.
@@ -75,7 +75,7 @@ test('MCHOSE: a DPI stage edit rejected before its write keeps the code of the r
 
 test('CompX: a readback that cannot be fully decoded leaves the write unconfirmed', async () => {
   const device = new CompxClassicDevice();
-  const session = createCompxSession(device, { confirmRead: true, timeoutMs: 100 });
+  const session = createCompxSession(device, { timeoutMs: 100 });
   try {
     await session.connect();
     // After the binding write the battery reads 101 %, so the readback is read-only.

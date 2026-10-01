@@ -57,15 +57,15 @@ class Device extends EventTarget {
     return new DataView(backing.buffer,3,bytes.length+Number(this.prefix));
   }
 }
-const session=(d,options={})=>createIncottSession(d,{confirmRead:true,timeoutMs:25,...options});
+const session=(d,options={})=>createIncottSession(d,{timeoutMs:25,...options});
 async function connected(device=new Device()){const s=session(device);return {device,s,state:await s.connect()};}
 
 test('Incott requires two exact shared PIDs, unique FF05:1 and eight-byte feature 9',()=>{
   for(const pid of [0x622c,0x522c]){const d=new Device();d.productId=pid;assert.equal(matchIncottAdapter(d).discovery,'protocol-handshake');assert.equal(matchRuntimeAdapter(d).adapterId,'incott-gseries-config');}
   for(const mutate of [d=>d.vendorId=0x1234,d=>d.productId=0x622d,d=>d.collections[0].usage=4,d=>d.collections[0].usagePage=0xff04,d=>d.collections[0].featureReports[0].reportId=8,d=>d.collections[0].featureReports[0].items[0].reportCount=9,d=>d.collections.push(channel()),d=>d.collections[0].featureReports.push(d.collections[0].featureReports[0]),d=>d.collections[0].featureReports[0].items[0].reportSize=NaN]){const d=new Device();mutate(d);assert.equal(matchIncottAdapter(d),null);}
 });
-test('read consent, ownership and validation send nothing on rejection',async()=>{
-  const d=new Device(),blocked=createIncottSession(d);await assert.rejects(blocked.connect(),/confirmation/);assert.equal(d.sends.length,0);assert.equal(d.opened,false);
+test('ownership and validation send nothing on rejection',async()=>{
+  const d=new Device();
   const {s}=await connected(d);const competing=session(d);await assert.rejects(competing.connect(),/already open/);assert.equal(d.opened,true);
   const count=d.sends.length;
   for(const call of [()=>s.setDpi(1000),()=>s.setDpiStage(0,800,yes),()=>s.setDpiStage(7,800,yes),()=>s.setDpiStage(1,801,yes),()=>s.setDpi(NaN,yes),()=>s.setDpi(32050,yes),()=>s.setPollingRate(333,yes),()=>s.setActiveDpiStage(0,yes),()=>s.setDpiTable([],yes),()=>s.setDpiTable(Array(6).fill({x:800,y:800,extra:0}),yes)])await assert.rejects(call);
@@ -122,10 +122,10 @@ test('GET8F resolves every shared endpoint model',async()=>{
 test('unknown sensor hides DPI only; unknown model retains a read-only endpoint',async()=>{
   const d=new Device();d.identity[4]=0xf2;const {s,state}=await connected(d);try{
     assert.equal(state.dpi,undefined);assert.equal(state.pollingRate.current,1000);assert.equal(d.sends.some(b=>b[0]===0x82),false);
-    assert.equal((await s.setPollingRate(500,yes)).pollingRate.current,500);await assert.rejects(()=>s.setDpi(800,yes),/unavailable/);
+    assert.equal((await s.setPollingRate(500,yes)).pollingRate.current,500);await assert.rejects(()=>s.setDpi(800,yes),{code:'unavailable'});
   }finally{await s.disconnect();}
   const unknown=new Device();unknown.identity[2]=42;const x=await connected(unknown);assert.equal(x.state.writeMode,'read-only');const count=unknown.sends.length;
-  await assert.rejects(()=>x.s.setPollingRate(500,yes),/supported Incott identity/);assert.equal(unknown.sends.length,count);await x.s.disconnect();
+  await assert.rejects(()=>x.s.setPollingRate(500,yes),{code:'read-only'});assert.equal(unknown.sends.length,count);await x.s.disconnect();
 });
 for(const [index,vector] of oracle.vectors.filter(row=>row.method!=='setResolution').entries())test(`Incott active/rate SET matches original vendor oracle ${index+1}`,async()=>{
   const d=new Device();if(vector.method==='setDif')d.count=vector.args[1];
@@ -171,7 +171,7 @@ test('bad sensor values, split RGB disagreement and changing snapshots cannot au
   for(const fault of ['range','color','drift']){
     const d=new Device();let sweeps=0;
     d.transform=(reply,b)=>{if(b[0]===0x82){if(fault==='range'){reply[2]=255;reply[3]=255;}if(fault==='color'&&b[2]===2)reply[4]++;if(fault==='drift'&&b[1]===0&&b[2]===1&&++sweeps===2)reply[2]++;}return reply;};
-    const {s,state}=await connected(d);assert.equal(state.dpi,undefined);await assert.rejects(()=>s.setDpi(800,yes),/unavailable/);assert.equal((await s.setPollingRate(500,yes)).pollingRate.current,500);await s.disconnect();
+    const {s,state}=await connected(d);assert.equal(state.dpi,undefined);await assert.rejects(()=>s.setDpi(800,yes),{code:'unavailable'});assert.equal((await s.setPollingRate(500,yes)).pollingRate.current,500);await s.disconnect();
   }
 });
 test('displayed stage/profile and queued target changes reject before any SET',async()=>{
@@ -210,7 +210,7 @@ test('receiver online loss and identity changes are checked around every sweep',
 test('wired and non-8K receiver paths reject rates above their admitted 1K ceiling',async()=>{
   for(const link of ['wired','receiver']){
     const d=new Device();if(link==='receiver'){d.productId=0x522c;d.identity[3]=1;}
-    const s=createMouseSession(d,{confirmRead:true,timeoutMs:25}),state=await s.connect();
+    const s=createMouseSession(d,{timeoutMs:25}),state=await s.connect();
     assert.equal(state.adapterId,'incott-gseries-config');assert.deepEqual(state.pollingRate.options,[1000,500,250,125]);
     const before=d.sends.length;await assert.rejects(()=>s.setPollingRate(8000,yes),/unsupported on this connection/);assert.equal(d.sends.length,before);await s.disconnect();
   }

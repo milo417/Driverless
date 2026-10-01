@@ -48,17 +48,8 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
   private buttons?:KsnakeButtons;private firmware?:string;
   private battery?:{percent:number;charging:boolean};
   constructor(device:HidTransport,private readonly match:KsnakeAdapterMatch,options:KsnakeSessionOptions){
-    const timeoutMs=options.timeoutMs??1200,settle=options.settleAfterWriteMs??250;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||!Number.isInteger(settle)||settle<0||settle>1000)throw new Error('Invalid K-snake timing options.');
-    super(device,options,{label:'K-snake',timeoutMs,input:'construct',text:{
-      timeout:'K-snake operation timed out.',
-      busy:'K-snake device is already open or opening.',
-      identityChanged:'K-snake identity or descriptor changed.',
-      notConnected:'Connect K-snake X11 first.',
-      concurrent:'A K-snake read is already pending.',
-      disconnected:'K-snake X11 disconnected.',
-    }});
-    this.settle=settle;
+    super(device,options,{label:'K-snake',timeoutMs:options.timeoutMs??1200,input:'construct'});
+    this.settle=options.settleAfterWriteMs??250;
   }
   protected identityHolds():boolean{
     const current=matchKsnakeAdapter(this.device);
@@ -199,5 +190,5 @@ class Session extends HidSession<DeviceRuntimeState,KsnakeConfig> implements Mou
 export function createKsnakeSession(device:HidDevice,options:KsnakeSessionOptions={}):MouseSession {
   const match=matchKsnakeAdapter(device),output=requireTransport(device,['output','input']);
   if(!match||!output)throw new DeviceError('unsupported','No K-snake X11 configuration interface matches this device.');
-  return new Session(output,match,{...options});
+  return new Session(output,match,options);
 }

@@ -65,16 +65,8 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
     write:(request,revalidate)=>this.writeDpiOperation(request,revalidate),
   });
   constructor(device:HidTransport,private readonly match:MchoseAdapterMatch,options:MchoseSessionOptions){
-    const timeoutMs=options.timeoutMs??1800,pollDelay=options.pollDelayMs??90,settle=options.settleAfterWriteMs??400,sleepSettle=options.sleepSettleMs??1100;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||[pollDelay,settle,sleepSettle].some(value=>!Number.isInteger(value)||value<0||value>3000))throw new Error('Invalid MCHOSE timing options.');
-    super(device,options,{label:'MCHOSE',timeoutMs,text:{
-      timeout:'MCHOSE operation timed out.',
-      busy:'MCHOSE endpoint is already open or opening.',
-      identityChanged:'MCHOSE identity or configuration channel changed.',
-      notConnected:'Connect MCHOSE first.',
-      disconnected:'MCHOSE disconnected.',
-    }});
-    this.pollDelay=pollDelay;this.settle=settle;this.sleepSettle=sleepSettle;
+    super(device,options,{label:'MCHOSE',timeoutMs:options.timeoutMs??1800});
+    this.pollDelay=options.pollDelayMs??90;this.settle=options.settleAfterWriteMs??400;this.sleepSettle=options.sleepSettleMs??1100;
   }
   protected identityHolds():boolean{
     const current=matchMchoseAdapter(this.device);
@@ -288,7 +280,7 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
     try{
       const offer=revalidate(),slot=dpiSlotForOffer(this.dpiOperations.describe(),offer);
       if(!slot)throw this.stale('The selected MCHOSE DPI stage is unavailable.');
-      const state=await this.set({setting:'dpi'},'dpi',dpiRequestValue(request),{confirm:true},slot.stage,progress);
+      const state=await this.set({setting:'dpiStage',item:slot.stage},'dpi',dpiRequestValue(request),{confirm:true},slot.stage,progress);
       return {kind:'confirmed',state,mutation:progress.phase==='preflight'?'noop':'issued'};
     }catch(error){
       const reason=messageOf(error);
@@ -359,6 +351,5 @@ class Session extends HidSession<DeviceRuntimeState,MchoseSettingsBody> implemen
 export function createMchoseSession(device:HidDevice,options:MchoseSessionOptions={}):MouseSession {
   const match=matchMchoseAdapter(device),feature=requireTransport(device,['feature','input']);
   if(!match||!feature)throw new DeviceError('unsupported','No MCHOSE M HUB feature configuration interface matches this device.');
-  // A copy: the session reads confirmRead as it was when the session was created.
-  return new Session(feature,match,{...options});
+  return new Session(feature,match,options);
 }

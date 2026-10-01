@@ -39,7 +39,7 @@ class Device extends EventTarget {
     this.word=frame[0]|frame[1]<<8;
   }
 }
-const session=(device,options={})=>createZaunkoenigSession(device,{confirmRead:true,timeoutMs:80,...options});
+const session=(device,options={})=>createZaunkoenigSession(device,{timeoutMs:80,...options});
 const never=()=>assert.fail('Rendering must not write');
 const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'performance',onApply:never,onApplyCommand:never,...props})));
 

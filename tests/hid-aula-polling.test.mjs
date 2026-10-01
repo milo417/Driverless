@@ -10,7 +10,7 @@ after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/aula-codec.ts'),{createAulaSession}=await vite.ssrLoadModule('/lib/protocols/aula-session.ts');
 const fixture=JSON.parse(await readFile(new URL('./fixtures/aula-native-polling.json',import.meta.url),'utf8'));
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
-const open=async(d)=>{const s=createAulaSession(d,{confirmRead:true,timeoutMs:35});await s.connect();d.sends=[];return s;};
+const open=async(d)=>{const s=createAulaSession(d,{timeoutMs:35});await s.connect();d.sends=[];return s;};
 for(const vector of fixture.vectors)test(`AULA actual UI two-command oracle ${vector.rate} Hz`,()=>{
   assert.equal(hex(codec.encodeAulaSetting('sensor-mode',vector.rate>=1000?1:0)),vector.frames[0].hex);
   assert.equal(hex(codec.encodeAulaSetting('polling-rate',vector.rate)),vector.frames[1].hex);
@@ -36,7 +36,7 @@ for(const fault of ['ignored-mode','neighbor','profile','lost-rate'])test(`AULA 
   }finally{await s.disconnect();}
 });
 test('AULA failed rate or sensor-mode GET leaves independent settings writable',async()=>{
-  for(const address of [0,180]){const d=new AulaMemoryDevice();d.failedPages.add(address);const s=await open(d);try{const state=await s.read();assert.equal(state.pollingRate,undefined);assert.equal(state.motionSync.current,true);await s.setMotionSync(false,yes);assert.equal(d.writes().length,1);await assert.rejects(s.setPollingRate(1000,yes),/Refresh/);d.failedPages.clear();assert.ok((await s.read()).pollingRate);}finally{await s.disconnect();}}
+  for(const address of [0,180]){const d=new AulaMemoryDevice();d.failedPages.add(address);const s=await open(d);try{const state=await s.read();assert.equal(state.pollingRate,undefined);assert.equal(state.motionSync.current,true);await s.setMotionSync(false,yes);assert.equal(d.writes().length,1);await assert.rejects(s.setPollingRate(1000,yes),{code:'unavailable'});d.failedPages.clear();assert.ok((await s.read()).pollingRate);}finally{await s.disconnect();}}
 });
 test('AULA second SET readback failure retains the applied first change without retries',async()=>{
   const d=new AulaMemoryDevice();d.productId=64310;d.mid=4;d.type=3;const s=await open(d);

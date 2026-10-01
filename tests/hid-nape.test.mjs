@@ -54,7 +54,7 @@ class Device extends EventTarget {
     this.emit(this.replyTransform?.(b,p)??b);
   }
 }
-const session=(device,options={})=>createNapeSession(device,{confirmRead:true,timeoutMs:40,...options});
+const session=(device,options={})=>createNapeSession(device,{timeoutMs:40,...options});
 const mutations=device=>device.sent.filter(p=>p[0]===0xa7&&[0x22,0x23,0x0e,0x2d,0x34,0x39].includes(p[1]));
 
 test('Nape exact descriptor excludes M6, protected parents and ambiguous report 0 channels',()=>{
@@ -82,7 +82,6 @@ test('Nape codec validates offset views, ranges, receiver uniqueness and transpo
 });
 
 test('Nape connect reads actual firmware, orientation, stages and rates without settings writes',async()=>{
-  const unconfirmed=new Device();await assert.rejects(createNapeSession(unconfirmed).connect(),/confirmation/);assert.equal(unconfirmed.sent.length,0);
   const d=new Device();const s=session(d);const state=await s.connect();
   assert.equal(state.dpi.current,800);assert.deepEqual(state.dpi.editableStages,[1,2,3]);
   assert.deepEqual(state.activeDpiStage,{current:2,options:[1,2,3]});
