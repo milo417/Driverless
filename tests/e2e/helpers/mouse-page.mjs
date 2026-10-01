@@ -158,9 +158,8 @@ export const noWebHidScript = `Object.defineProperty(navigator, 'hid', { configu
 export function catalogFixture(records) {
   return {
     devices: records, sources: [],
-    stats: { devices: records.length, sources: 0, upstreamVerified: 0, mouseLabValidated: 0 },
+    stats: { devices: records.length, sources: 0, upstreamVerified: 0 },
     pagination: { offset: 0, limit: 200, total: records.length, hasMore: false },
-    hardwareControlAvailable: true,
   };
 }
 

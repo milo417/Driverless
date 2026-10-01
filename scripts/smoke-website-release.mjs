@@ -42,9 +42,8 @@ const catalog = createServer((req, res) => {
       mouseLabStatus: 'experimental',
     }],
     sources: [{ id: 'website-smoke' }],
-    stats: { devices: 1, sources: 1, upstreamVerified: 1, mouseLabValidated: 0 },
+    stats: { devices: 1, sources: 1, upstreamVerified: 1 },
     pagination: { offset: 0, limit: 40, total: 1, hasMore: false },
-    hardwareControlAvailable: false,
   }));
 });
 

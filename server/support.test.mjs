@@ -29,16 +29,15 @@ async function setup() {
   return {DB,env,call};
 }
 
-test('descriptor lookup is consented, non-persistent and never authorizes a catalog device',async()=>{
+test('descriptor lookup is consented and non-persistent',async()=>{
   const {DB,call}=await setup();
   try {
     const unknown=await(await call('/support/match','POST',lookup())).json();
     assert.equal(unknown.status,'unknown');assert.equal(unknown.knownDescriptor,false);
-    assert.equal(unknown.hardwareControlAvailable,false);assert.equal(unknown.candidates.length,0);
+    assert.equal(unknown.candidates.length,0);
     await importCompatibility(DB,catalog());
     const matched=await(await call('/support/match','POST',lookup())).json();
     assert.equal(matched.status,'catalog-candidate');assert.equal(matched.candidates.length,2);
-    assert.ok(matched.candidates.every(candidate=>candidate.match==='vid-pid-only'&&candidate.supportStatus==='catalog-only'&&!candidate.hardwareControlAvailable));
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM devices')).rows[0].count,0);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count,0);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM feature_evidence')).rows[0].count,0);
@@ -84,7 +83,7 @@ test('matching a VID/PID never collapses distinct descriptor report layouts',asy
     const b=await(await call('/reports','POST',second)).json();
     assert.notEqual(a.fingerprint,b.fingerprint);assert.equal(a.support.knownDescriptor,true);
     assert.equal(a.support.status,'reported');assert.equal(a.support.registryStatus,'new');
-    assert.equal(a.support.candidates.length,2);assert.equal(a.support.hardwareControlAvailable,false);
+    assert.equal(a.support.candidates.length,2);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM devices')).rows[0].count,2);
     const match=await(await call('/support/match','POST',lookup(first.device))).json();
     assert.equal(match.fingerprint,a.fingerprint);assert.equal(match.reportsCount,1);
@@ -179,13 +178,12 @@ test('feature evidence is idempotent, private by default, and cannot promote sup
     const {fingerprint}=await(await call('/reports','POST',submitted)).json();
     const path='/admin/devices/'+fingerprint+'/evidence';
     const record=evidence();assert.equal((await call(path,'POST',record)).status,401);
-    const response=await call(path,'POST',record,true);assert.equal(response.status,201);
-    assert.equal((await response.json()).hardwareControlAvailable,false);
+    assert.equal((await call(path,'POST',record,true)).status,201);
     const duplicate=await call(path,'POST',record,true);assert.equal(duplicate.status,200);assert.equal((await duplicate.json()).duplicate,true);
     assert.equal((await call(path,'POST',{...record,outcome:'fail'},true)).status,409);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM feature_evidence')).rows[0].count,1);
     const lookupResponse=await(await call('/support/match','POST',lookup(submitted.device))).json();
-    assert.equal(lookupResponse.registryStatus,'new');assert.equal(lookupResponse.hardwareControlAvailable,false);
+    assert.equal(lookupResponse.registryStatus,'new');
     assert.equal(lookupResponse.evidence[0].kind,'offline-fixture');assert.equal(lookupResponse.evidence[0].count,1);
     assert.ok(!JSON.stringify(lookupResponse).includes('Private'));
     const queue=await(await call('/admin/research-queue','GET',undefined,true)).text();assert.ok(!queue.includes('Private'));

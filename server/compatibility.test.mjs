@@ -22,14 +22,12 @@ test('catalog import is idempotent, separately attributed, and never creates rep
     const catalog = await listCompatibility(DB);
     assert.equal(catalog.devices.length,2);
     assert.equal(catalog.stats.upstreamVerified,1);
-    assert.equal(catalog.stats.mouseLabValidated,0);
     assert.equal(catalog.sources[0].license.status,'not-declared');
     assert.equal(catalog.sources[0].commit,fixture.commit);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM devices')).rows[0].count,0);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count,0);
     const publicResponse = await handleApi(new Request('https://example.test/api/v1/compatibility'),{DB});
     assert.equal(publicResponse.status,200);
-    assert.equal((await publicResponse.json()).hardwareControlAvailable,false);
   } finally { await DB.close(); }
 });
 

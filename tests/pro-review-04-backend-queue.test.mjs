@@ -39,7 +39,6 @@ test('review04: research queue deduplicates VID/PID lookups and batches connecti
     for (const device of queue.devices) {
       assert.deepEqual(device.connections.map(row => ({ ...row })), [{ connection: 'wired', reports: 1 }]);
       assert.equal(device.candidates.length, 1);
-      assert.equal(device.hardwareControlAvailable, false);
     }
     assert.doesNotMatch(JSON.stringify(queue), /Private/);
     console.log('review04 queue queries=' + probe.queries.length + ' maximumInFlight=' + probe.maximum());
@@ -64,7 +63,6 @@ test('review04: shared catalog candidates never share descriptor evidence or pri
     assert.equal(first.privateContext.featureEvidence[0].notes, 'Only descriptor A');
     assert.equal(second.privateContext.reports[0].notes, 'Only descriptor B');
     assert.equal(first.privateContext.reports[0].notes, 'Private note');
-    assert.ok(queue.devices.every(device => device.hardwareControlAvailable === false));
   } finally { await DB.close(); }
 });
 

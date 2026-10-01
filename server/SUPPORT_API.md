@@ -47,9 +47,8 @@ The response contains:
 | `candidates` | Up to 40 catalog entries with exact VID/PID matches |
 | `candidatesTruncated` | More catalog candidates exist |
 | `evidence` | Up to 200 aggregate feature/protocol/outcome/type/connection groups |
-| `hardwareControlAvailable` | Always `false`; the database grants no device access |
 
-Catalog candidates use `match: "vid-pid-only"` and `supportStatus: "catalog-only"`. Their upstream verification status describes the source's claim. Runtime adapters independently check collection formats, internal identities and supported operations. Neither catalog imports nor admin review can enable a runtime adapter.
+Catalog candidates match on VID/PID only. Their upstream verification status describes the source's claim. Runtime adapters independently check collection formats, internal identities and supported operations. Neither catalog imports nor admin review can enable a runtime adapter.
 
 ## Admin research queue
 

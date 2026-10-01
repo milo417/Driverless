@@ -110,9 +110,8 @@ test("server-renders device rows through the configured VPS backend", async () =
           identityKind: "usb-product", sourceUrl: "https://example.test/catalog",
           upstreamStatus: "not-stated", upstreamVerified: null, mouseLabStatus: "catalog-only",
         }],
-        stats: { devices: 1, sources: 1, upstreamVerified: 0, mouseLabValidated: 0 },
+        stats: { devices: 1, sources: 1, upstreamVerified: 0 },
         pagination: { offset: 0, limit: 40, total: 1, hasMore: false },
-        hardwareControlAvailable: false,
       });
     },
   };
@@ -217,7 +216,7 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const request = new Request(input, init);
     requests.push(request);
     const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
-    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
+    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false} });
   }};
   const response = await render('/support?query=Finalmouse');
   assert.equal(response.status, 200);
@@ -235,7 +234,6 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   assert.deepEqual(hydrated.initialCatalog.devices[0].identifiers, [{vendorId:0x373E,productId:0x006B}]);
   assert.equal(hydrated.initialCatalog.stats.devices, 589);
   assert.deepEqual(hydrated.initialCatalog.pagination, {offset:0,limit:40,total:1,hasMore:false});
-  assert.equal(hydrated.initialCatalog.hardwareControlAvailable, false);
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
   for (const request of requests) {
     const url = new URL(request.url);

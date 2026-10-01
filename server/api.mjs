@@ -47,7 +47,7 @@ async function limit(db,request,env,scope,max,seconds) {
 async function listDevices(db,admin=false) {
   const {rows}=await db.query(`SELECT ${PUBLIC_COLUMNS}${admin?', descriptor_json, evidence':''} FROM devices ORDER BY last_seen DESC LIMIT 200`);
   const {rows:[stats]}=await db.query("SELECT COUNT(*) AS devices, COALESCE(SUM(reports_count),0) AS reports, COALESCE(SUM(CASE WHEN status='new' THEN 1 ELSE 0 END),0) AS pending, COALESCE(SUM(CASE WHEN status='validated' THEN 1 ELSE 0 END),0) AS validated FROM devices");
-  return {devices:rows,stats,limit:200,hardwareControlAvailable:false};
+  return {devices:rows,stats,limit:200};
 }
 export async function handleApi(request,env) {
   const url=new URL(request.url);const path=url.pathname.replace(/\/$/,'');const db=env.DB;
@@ -57,7 +57,7 @@ export async function handleApi(request,env) {
     if(!['GET','HEAD'].includes(request.method)) checkOrigin(request,env);
     if(path==='/api/v1/health' && request.method==='GET') {
       await db.query('SELECT COUNT(*) AS count FROM devices');
-      return json({ok:true,version:'0.1.0',storage:env.STORAGE_LABEL,mode:'read-only-hid'});
+      return json({ok:true});
     }
     if(path==='/api/v1/devices' && request.method==='GET') return json(await listDevices(db));
     if(path==='/api/v1/protocol-captures' && request.method==='POST') {

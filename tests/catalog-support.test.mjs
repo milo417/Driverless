@@ -147,7 +147,7 @@ test('multiple USB IDs preserve partial coverage and deduplicate identities', ()
 });
 test('catalog rows show scoped feature coverage and keep USB identifiers in the connection selector', async () => {
   const devices = [record(0x361d,0x0100,{id:'ulx',model:'ULX',identityKind:'receiver-or-accessory',identifiers:[{vendorId:0x361d,productId:0x0100},{vendorId:0x361d,productId:0x0101}]}),record(0x046d,0xc084,{id:'g102',model:'G102'}),record(0x258a,0x0027,{id:'readonly',model:'Read only fixture'}),record(0x33e4,0x5618,{id:'supported',model:'Supported fixture'}),record(0x1532,0xffff,{id:'unknown',model:'Unadapted'})];
-  const h = await mount('components/compatibility-catalog.tsx','CompatibilityCatalog',{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length,mouseLabValidated:0},pagination:{offset:0,limit:40,total:devices.length,hasMore:false},hardwareControlAvailable:false}}, {
+  const h = await mount('components/compatibility-catalog.tsx','CompatibilityCatalog',{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length},pagination:{offset:0,limit:40,total:devices.length,hasMore:false}}}, {
     '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
     '@/lib/hid': {api(){throw new Error('No network expected');}},
     '@/lib/protocols/adapter-metadata': {adapterFunctions},
@@ -233,7 +233,7 @@ test('USB, connection and function filters cannot combine capabilities from two 
   assert.equal(read.length,1);assert.equal(read[0].status,'supported');assert.equal(read[0].support.matches.length,1);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'0001:0002',status:'not-adapted'}).length,1);
 });
-const paged=(offset,records=sourceRecords,extra={})=>({devices:records.slice(offset,offset+200),sources:[{id:'fixture',commit:'stable'}],stats:{devices:records.length,sources:1,upstreamVerified:0,mouseLabValidated:0},pagination:{offset,limit:200,total:records.length,hasMore:offset+200<records.length},hardwareControlAvailable:false,...extra});
+const paged=(offset,records=sourceRecords,extra={})=>({devices:records.slice(offset,offset+200),sources:[{id:'fixture',commit:'stable'}],stats:{devices:records.length,sources:1,upstreamVerified:0},pagination:{offset,limit:200,total:records.length,hasMore:offset+200<records.length},...extra});
 test('loader obtains every unfiltered source page before returning a complete snapshot',async()=>{
   const requests=[];
   const full=await loadCompleteCatalog(async params=>{requests.push(params.toString());assert.deepEqual([...params.keys()].sort(),['limit','offset']);return paged(Number(params.get('offset')));});

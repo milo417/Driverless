@@ -52,7 +52,7 @@ test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback'
     const descriptor={vendorId:winning.device.vendorId,productId:winning.device.productId,collections:winning.device.collections};
     const lookup={schemaVersion:1,consentVersion:'support-lookup-v1',consent:true,device:descriptor};
     const matched=await(await call('/support/match','POST',lookup)).json();
-    assert.equal(matched.knownDescriptor,true);assert.equal(matched.reportsCount,5);assert.equal(matched.hardwareControlAvailable,false);
+    assert.equal(matched.knownDescriptor,true);assert.equal(matched.reportsCount,5);
     const evidence={schemaVersion:1,id:crypto.randomUUID(),protocol:'test-protocol',adapterVersion:'0.1.0',feature:'battery',
       outcome:'pass',kind:'offline-fixture',connection:'receiver',firmware:'Private evidence firmware',notes:'Private evidence note',testedAt:'2026-09-01T00:00:00.000Z'};
     const evidencePath=path+'/evidence';

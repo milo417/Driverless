@@ -13,9 +13,8 @@ export interface CompatibilityData {
   sources?: Array<Record<string, unknown>>;
   sourcePagination?: {offset: number; limit: number; total: number; hasMore: boolean};
   catalogRevision?: string;
-  stats: {devices: number; sources: number; upstreamVerified: number; mouseLabValidated: number};
+  stats: {devices: number; sources: number; upstreamVerified: number};
   pagination: {offset: number; limit: number; total: number; hasMore: boolean};
-  hardwareControlAvailable: boolean;
 }
 export type SupportStatus = 'supported' | 'experimental-support' | 'read-only' | 'not-adapted';
 export type CatalogFeature = AdapterFeature;

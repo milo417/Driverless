@@ -123,9 +123,8 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
   return {
     devices: rows.map(row => ({ ...JSON.parse(row.record_json), sourceId: row.source_id })),
     sources: sources.rows.map(row => ({ ...JSON.parse(row.metadata_json), importedAt: row.imported_at })),
-    stats: { devices: stats.devices, sources: before?.total ?? sources.rows.length, upstreamVerified: stats.upstream_verified, mouseLabValidated: 0 },
+    stats: { devices: stats.devices, sources: before?.total ?? sources.rows.length, upstreamVerified: stats.upstream_verified },
     ...(before ? {catalogRevision: before.revision, sourcePagination: {offset: sourceOffset, limit: sourceLimit, total: before.total, hasMore: sourceOffset + sources.rows.length < before.total}} : {}),
     pagination: { offset, limit, total: total.count, hasMore: offset + rows.length < total.count },
-    hardwareControlAvailable: false,
   };
 }

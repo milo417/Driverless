@@ -15,7 +15,7 @@ const fixture=(id,count=1)=>({schemaVersion:1,id,repository:'https://example.tes
 const page=(values={})=>new URLSearchParams({limit:'1',sources:'page',sourceLimit:'2',...values});
 // A two-page catalog from a server without source pages: 201 devices, one source.
 const records=Array.from({length:201},(_,id)=>({id:String(id),sourceId:'a'}));
-const response=offset=>({devices:records.slice(offset,offset+200),sources:[{id:'a',commit:'one'}],stats:{devices:201,sources:1,upstreamVerified:0,mouseLabValidated:0},pagination:{offset,limit:200,total:201,hasMore:offset===0},hardwareControlAvailable:false});
+const response=offset=>({devices:records.slice(offset,offset+200),sources:[{id:'a',commit:'one'}],stats:{devices:201,sources:1,upstreamVerified:0},pagination:{offset,limit:200,total:201,hasMore:offset===0}});
 
 test('B04-010: optional source pages bound metadata while legacy stays complete',async()=>{
  const DB=await openTestDatabase();try {
@@ -37,7 +37,6 @@ test('B04-010: optional source pages bound metadata while legacy stays complete'
   assert.equal(larger.sources.length,2);assert.equal(larger.stats.sources,36);
   assert.ok(Buffer.byteLength(JSON.stringify(larger))<size+200);
   console.log(JSON.stringify({smallSources:12,largeSources:36,smallResponseBytes:size,largeResponseBytes:Buffer.byteLength(JSON.stringify(larger))}));
-  assert.equal(first.hardwareControlAvailable,false);
  }finally{await DB.close();}
 });
 
@@ -94,6 +93,6 @@ test('B04-010: opt-in falls back to an older server without hiding source change
 });
 
 test('B04-010: partial sources require a valid revision and matching global count',async()=>{
- const base={devices:[],sources:[],stats:{devices:0,sources:2,upstreamVerified:0,mouseLabValidated:0},pagination:{offset:0,limit:200,total:0,hasMore:false},sourcePagination:{offset:0,limit:1,total:2,hasMore:true},hardwareControlAvailable:false};
+ const base={devices:[],sources:[],stats:{devices:0,sources:2,upstreamVerified:0},pagination:{offset:0,limit:200,total:0,hasMore:false},sourcePagination:{offset:0,limit:1,total:2,hasMore:true}};
  for(const extra of [{},{catalogRevision:'invalid'},{catalogRevision:`sha256:${'a'.repeat(64)}`,sourcePagination:{...base.sourcePagination,total:1}}])await assert.rejects(loadCompleteCatalog(async()=>({...base,...extra}),{sources:'page'}),/Invalid catalog source snapshot/);
 });

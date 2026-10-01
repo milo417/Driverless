@@ -62,7 +62,7 @@ DATABASE_URL=… node server/import-compatibility.mjs data/upstream/openmouse-ca
 
 查询接口：`GET /api/v1/compatibility`（`/api/compatibility` 是别名）。支持 `query`、`brand`、`protocol`、`vendorId`、`productId`、`verified`、`offset`、`limit`。VID/PID 可用十进制或 `0x` 十六进制。`verified` 只筛选上游声明。每页默认 50、上限 200，排序和总数用于稳定分页。
 
-返回 `devices`、`sources`、`stats`、`pagination` 和 `hardwareControlAvailable: false`；每条记录保留 `mouseLabStatus: "catalog-only"`。只有设备标识匹配还不能证明固件协议兼容，因此该接口不启用任何设备写入。
+返回 `devices`、`sources`、`stats` 和 `pagination`；每条记录保留 `mouseLabStatus: "catalog-only"`。只有设备标识匹配还不能证明固件协议兼容，因此该接口不启用任何设备写入。
 
 ## 本地数据库与测试
 

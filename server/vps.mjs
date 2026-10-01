@@ -21,8 +21,7 @@ const listenHost=process.env.HOST||'127.0.0.1';
 const originSecret=readOriginSecret(process.env.ORIGIN_SHARED_SECRET,localDevelopment && LOOPBACK.includes(listenHost));
 const websiteOrigin=validateWebsiteOrigin(process.env.WEBSITE_ORIGIN);
 const DB=await openPostgres(process.env.DATABASE_URL);
-const storage='vps-postgres';
-const env={DB,ADMIN_TOKEN:process.env.ADMIN_TOKEN,RATE_LIMIT_SALT:process.env.RATE_LIMIT_SALT||process.env.ADMIN_TOKEN,PUBLIC_ORIGIN:origin.origin,STORAGE_LABEL:storage};
+const env={DB,ADMIN_TOKEN:process.env.ADMIN_TOKEN,RATE_LIMIT_SALT:process.env.RATE_LIMIT_SALT||process.env.ADMIN_TOKEN,PUBLIC_ORIGIN:origin.origin};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json; charset=utf-8'};
 const securityHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'hid=(self), camera=(), microphone=(), geolocation=()','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
 const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,res)=>{
@@ -65,7 +64,7 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
 });
 server.listen(Number(process.env.PORT||3000),listenHost,()=>{
   const address=server.address();
-  console.log(`Driverless listening on port ${address.port}; storage=${storage}`);
+  console.log(`Driverless listening on port ${address.port}`);
   process.send?.({type:'ready',port:address.port});
 });
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(async()=>{await DB.close();process.exit(0);}));

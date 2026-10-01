@@ -11,8 +11,7 @@ export async function protocolCandidates(db,device) {
     candidates:rows.slice(0,candidateLimit).map(row=>{
       const item=JSON.parse(row.record_json);
       return {sourceId:row.source_id,id:item.id,brand:item.brand,model:item.model,protocol:item.protocol,
-        sourceUrl:item.sourceUrl,upstreamStatus:item.upstreamStatus,match:'vid-pid-only',
-        supportStatus:'catalog-only',hardwareControlAvailable:false};
+        sourceUrl:item.sourceUrl,upstreamStatus:item.upstreamStatus};
     }),
     candidatesTruncated:rows.length>candidateLimit,
   };
@@ -23,7 +22,7 @@ export async function evidenceSummary(db,fingerprint) {
     FROM feature_evidence WHERE fingerprint=$1 GROUP BY protocol,adapter_version,feature,outcome,kind,connection
     ORDER BY protocol,adapter_version,feature,outcome,kind,connection LIMIT 200`,[fingerprint]);
   return rows.map(row=>({protocol:row.protocol,adapterVersion:row.adapter_version,feature:row.feature,
-    outcome:row.outcome,kind:row.kind,connection:row.connection,count:row.count,hardwareControlAvailable:false}));
+    outcome:row.outcome,kind:row.kind,connection:row.connection,count:row.count}));
 }
 
 export async function matchSupport(db,device) {
@@ -34,8 +33,7 @@ export async function matchSupport(db,device) {
   ]);
   return {fingerprint,status:known?'reported':catalog.candidates.length?'catalog-candidate':'unknown',
     knownDescriptor:!!known,registryStatus:known?.status??null,reportsCount:known?.reports_count??0,
-    ...catalog,evidence,hardwareControlAvailable:false,
-    reason:'目录条目与审核记录仅用于研究。硬件操作必须由本地适配器通过描述符、协议身份和操作能力检查。'};
+    ...catalog,evidence};
 }
 
 export async function recordFeatureEvidence(db,fingerprint,evidence) {
@@ -50,7 +48,7 @@ export async function recordFeatureEvidence(db,fingerprint,evidence) {
     evidence.sourceUrl??null,evidence.notes,evidence.testedAt,now,contentHash]);
   const {rows:[saved]}=await db.query('SELECT content_hash FROM feature_evidence WHERE id=$1',[evidence.id]);
   if(saved.content_hash!==contentHash) throw fail('证据编号已用于其他内容。',409);
-  return {ok:true,id:evidence.id,fingerprint,duplicate:rowCount===0,hardwareControlAvailable:false};
+  return {ok:true,id:evidence.id,fingerprint,duplicate:rowCount===0};
 }
 
 const integerParam=(params,name,fallback,max)=>{
@@ -95,7 +93,7 @@ export async function researchQueue(db,params) {
     ]);
     const result={fingerprint:row.fingerprint,vendorId:row.vendor_id,productId:row.product_id,descriptor,
       status:row.status,reportsCount:row.reports_count,firstSeen:row.first_seen,lastSeen:row.last_seen,
-      connections:connectionsByFingerprint.get(row.fingerprint)||[],...catalog,evidence,hardwareControlAvailable:false};
+      connections:connectionsByFingerprint.get(row.fingerprint)||[],...catalog,evidence};
     if(includePrivate) {
       const [reports,tests]=await Promise.all([
         db.query('SELECT product_name,model,connection,firmware,notes,created_at FROM reports WHERE fingerprint=$1 ORDER BY created_at DESC,id DESC LIMIT 20',[row.fingerprint]),
@@ -113,5 +111,5 @@ export async function researchQueue(db,params) {
   }
   return {schemaVersion:1,exportedAt:new Date().toISOString(),privacy:{privateContextIncluded:includePrivate,
     excludes:['serialNumbers','rawInputReports','pointerMovement','keystrokes','ipAddresses']},
-    devices,pagination:{offset,limit,total:total.count,hasMore:offset+devices.length<total.count},hardwareControlAvailable:false};
+    devices,pagination:{offset,limit,total:total.count,hasMore:offset+devices.length<total.count}};
 }
