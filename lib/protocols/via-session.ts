@@ -131,9 +131,6 @@ class KeyboardSession extends EventTarget implements ViaSession {
   ) {
     super();
     this.timeout = options.timeoutMs ?? 1500;
-    if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) {
-      throw new Error('Invalid VIA communication timeout.');
-    }
     this.hidApi = options.hidApi ?? (typeof navigator === 'undefined'
       ? undefined
       : (navigator as Navigator & { hid?: HidApi }).hid);

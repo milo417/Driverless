@@ -27,7 +27,6 @@ class Session extends EventTarget implements MouseSession {
   private tail:Promise<unknown>=Promise.resolve();
   constructor(private readonly device:FeatureDevice,private readonly candidate:GloriousV2ProInfoCandidate,options:MouseSessionOptions){
     super();this.timeout=options.timeoutMs??1800;
-    if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid Glorious information timeout.');
     this.descriptor=JSON.stringify(device.collections);
     this.hidApi=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
     this.hidApi?.addEventListener('disconnect',this.onUnplug);
