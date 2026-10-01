@@ -208,14 +208,13 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
   }
 
   async function saveKey() {
-    if (busy || lock.current || draft === null || currentCode === undefined || draft === currentCode || !KEYCODE_OPTIONS.some(option => option.value === draft)) return;
+    if (busy || lock.current || draft === null || currentCode === undefined || draft === currentCode) return;
     if (demo) {
       const next = structuredClone(demoMap); next[layer][selected.row][selected.col] = draft; setDemoMap(next); setDraft(null); return;
     }
     const current = session.current;
     if (!current || !state) return;
     const change = {layer, row:selected.row, col:selected.col, before:currentCode, after:draft};
-    if (state.keymap[change.layer]?.[change.row]?.[change.col] !== change.before) return;
     const submitted = {model:state.model, sessionId:sessionId.current, layer:change.layer, row:change.row, col:change.col, before:change.before, target:change.after};
     latestDraft.current = submitted;
     lock.current = true; writing.current = true; const token = ++generation.current; setOperation('write'); setError('');
