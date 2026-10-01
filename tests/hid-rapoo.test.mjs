@@ -243,3 +243,14 @@ test('a Rapoo value this build cannot read costs the settings, not the device',a
   assert.equal(rate.writes().length,0);
   await client.disconnect();
 });
+
+test('a device that stops decoding after display refuses the edit as stale and keeps the session',async()=>{
+  const device=new Device();const client=session(device);let disconnects=0;client.addEventListener('disconnect',()=>disconnects++);
+  try{
+    assert.equal((await client.connect()).writeMode,'experimental-device');
+    device.memory[0x1098]=6; // an active stage the table does not have: the fresh read no longer decodes
+    await assert.rejects(client.setPollingRate(500,yes),{code:'stale',keepSession:true});
+    assert.equal(device.writes().length,0);assert.equal(disconnects,0);assert.equal(device.opened,true);
+    assert.equal((await client.read()).writeMode,'read-only');
+  }finally{await client.disconnect();}
+});

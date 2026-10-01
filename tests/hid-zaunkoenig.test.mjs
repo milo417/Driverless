@@ -208,3 +208,14 @@ test('a Zaunkoenig value this build cannot read costs the settings, not the devi
     assert.ok(state.featureIssues.some(issue=>/lift-off code 0/.test(issue.message)));
   }
 });
+
+test('a device that stops decoding after display refuses the edit as stale and keeps the session',async()=>{
+  const d=new Device();const s=session(d);let disconnects=0;s.addEventListener('disconnect',()=>disconnects++);
+  try{
+    assert.equal((await s.connect()).writeMode,'experimental-device');
+    d.word=0xa3f4; // M3K, CPI index 500 -> 25050 > 20000: the fresh read no longer decodes
+    await assert.rejects(s.setDpi(1600,confirm),{code:'stale',keepSession:true});
+    assert.equal(d.sends.length,0);assert.equal(disconnects,0);assert.equal(d.opened,true);
+    assert.equal((await s.read()).writeMode,'read-only');
+  }finally{await s.disconnect();}
+});

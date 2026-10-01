@@ -561,6 +561,20 @@ test('with no shown state a write queues behind the connect ahead of it, and sen
   assert.deepEqual(fresh.writes(), []);
 });
 
+test('a write requested after the identity changed ends the session in the queue and sends nothing', async () => {
+  const { device, session } = await connected();
+  const ended = [];
+  session.addEventListener('disconnect', event => ended.push(event.detail));
+  session.identity = false;
+  const failure = await session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+  }).catch(error => error);
+  assert.equal(failure.code, 'identity-changed');
+  assert.equal(failure.terminal, true);
+  assert.deepEqual(ended, [failure]);
+  assert.deepEqual(device.writes(), []);
+});
+
 test('a prepare() that ends the session rejects with that terminal failure, not a kept one', async () => {
   const { session } = await connected({}, { endOnIdentityChange: true });
   session.identity = false;
