@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({root, configFile:false, appType:'custom', resolve:{alias:{'@':root}}, optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false, ws:false}});
 after(() => vite.close());
 const {HardwareMacrosControl} = await vite.ssrLoadModule('/components/mouse-controls/hardware-macros.tsx');
-const render = (state = macroFixture(), props = {}) => renderToStaticMarkup(React.createElement(HardwareMacrosControl, {state, enabled:true, cache:new Map(), onApply() {throw Error('Rendering must not write');}, ...props}));
+const render = (state = macroFixture(), props = {}) => renderToStaticMarkup(React.createElement(HardwareMacrosControl, {state, enabled:true, cache:new Map(), sessionId:'session', onApply() {throw Error('Rendering must not write');}, ...props}));
 const list = html => html.split('class="hc-macro-slots"')[1].split('</div>')[0];
 const editor = html => html.split('class="hc-macro-content"')[1];
 

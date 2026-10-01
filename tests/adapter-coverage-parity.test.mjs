@@ -33,7 +33,7 @@ test('candidate discovery remains descriptor-only with no support promotion',()=
       const d=device(row),match=matchRuntimeAdapter(d);
       assert.equal(match?.adapterId,id);assert.equal(match.connection,row.connection);assert.equal(match.hardwareVerified,false);
       assert.equal(matchRuntimeAdapter({...d,collections:[]}),null);
-      assert.equal(catalogSupport({identityKind:'protocol-reply',identifiers:[d]}).matches.length,0);
+      assert.equal(catalogSupport({identityKind:'protocol-identity',identifiers:[d]}).matches.length,0);
       assert.equal(catalogSupport({identityKind:'usb-product',identifiers:[d]}).matches[0],row);
     }
   }

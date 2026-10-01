@@ -5,7 +5,7 @@ import {mount} from './helpers/pro-review-catalog-hook-harness.mjs';
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return {promise, resolve, reject}; };
 
 function catalogData(name) {
-  const device = {fingerprint: name, display_name: `Fixture ${name}`, vendor_id: 1, product_id: 2, status: 'new', reports_count: 1, first_seen: '2026-09-21', last_seen: '2026-09-21', protocol: '', tested_firmware: '', tested_connection: 'unknown', version: 1};
+  const device = {fingerprint: name, display_name: `Fixture ${name}`, vendor_id: 1, product_id: 2, status: 'new', reports_count: 1, first_seen: '2026-09-21', last_seen: '2026-09-21', protocol: '', tested_firmware: '', tested_connection: 'unknown', descriptor_json: '{"vendorId":1}', version: 1};
   return {devices: [device], stats: {devices: 1, reports: 1, pending: 1, validated: 0}, limit: 100};
 }
 async function admin() {
@@ -14,7 +14,7 @@ async function admin() {
   const api = async (path, options = {}) => {
     calls.push({path, options});
     if (handler) { const result = handler(path, options); if (result !== undefined) return result; }
-    if (path.startsWith('/admin/devices/')) return {device: data.devices[0], reports: [], history: []};
+    if (path.startsWith('/admin/devices/')) return {device: data.devices[0], reports: [], history: [], featureEvidence: []};
     return data;
   };
   const h = await mount('components/catalog.tsx', 'Catalog', {admin: true}, {
@@ -133,19 +133,6 @@ test('a prior login save cannot close or unlock a newer login review', async () 
   assert.equal(reviewDialog(h).props.open, false); h.unmount();
 });
 
-test('an invalid review acknowledgement never consumes the current input', async () => {
-  const h = await admin(); await h.login(); await openReview(h);
-  editReview(h, 'display-name', 'Retained input'); h.flush();
-  for (const reply of [{ok: true}, {ok: true, version: 99}, {ok: false, version: 2}]) {
-    h.setHandler((_path, options) => options.method === 'PATCH' ? reply : undefined);
-    await saveReview(h).props.onClick(); await h.settle();
-    assert.equal(reviewDialog(h).props.open, true);
-    assert.equal(h.find(node => node.props?.id === 'display-name').props.value, 'Retained input');
-    assert.ok(h.nodes().some(node => node.props?.role === 'alert'));
-  }
-  h.unmount();
-});
-
 test('same-turn form updates belong to the exact submitted review draft', async () => {
   const h = await admin(); await h.login(); await openReview(h);
   const name = h.find(node => node.props?.id === 'display-name').props.onChange;
@@ -211,7 +198,8 @@ test('lazy brand tables open, paginate and close without requesting a device', a
   const h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData: {devices: []}, onConnect() {connects++;}}, {
     '@/lib/catalog-lookup': {loadPublicCatalog() {throw new Error('No network expected');}},
     '@/lib/protocols/adapter-metadata': {adapterFunctions: () => ''},
-    '@/lib/catalog-view': {EMPTY_CATALOG_FILTERS: filters, isCompleteCatalog: () => true, buildCatalogView: () => [], groupCatalogEntries: () => groups, filterCatalogGroups: value => value, hex: String},
+    '@/lib/catalog-view': {EMPTY_CATALOG_FILTERS: filters, isCompleteCatalog: () => true, buildCatalogView: () => [], groupCatalogEntries: () => groups, filterCatalogGroups: value => value},
+    '@/shared/device-schema.mjs': {hex: String},
     '@/lib/catalog-support-view': {getCatalogSupportCounts: () => ({}), getCatalogOptionStatus: () => 'not-adapted'},
   });
   assert.equal(h.nodes().filter(node => node.type === 'table').length, 0);

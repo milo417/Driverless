@@ -3,10 +3,8 @@ import type { DeviceRuntimeState } from '@/lib/hid';
 import { confirmSettingDraft, rememberSettingDraft, reviewSettingDraft, settingDraftHasConflict, settingDraftScope, type SettingDraftCache } from '@/lib/protocols/setting-drafts';
 import { useControlText } from './primitives';
 
-export function useSettingDraft<T>(cache: SettingDraftCache | undefined, key: string, state: DeviceRuntimeState | null, sessionId: string, baseline: T) {
-  const [local] = useState<SettingDraftCache>(() => new Map());
+export function useSettingDraft<T>(store: SettingDraftCache, key: string, state: DeviceRuntimeState | null, sessionId: string, baseline: T) {
   const [, redraw] = useState(0);
-  const store = cache ?? local;
   const scope = state ? settingDraftScope(state, sessionId) : JSON.stringify([sessionId, null]);
   const retained = store.get(key);
   const refresh = () => redraw(version => version + 1);

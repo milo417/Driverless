@@ -16,6 +16,7 @@ const codec = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.t
 const { createMouseSession } = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const { canApplyHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const vector = JSON.parse(readFileSync(new URL('./fixtures/steelseries-aerox-reactive.json', import.meta.url), 'utf8'));
 const consent = { confirm: true };
 const edit = () => ({ ...vector.edit });
@@ -212,7 +213,7 @@ test('real unified group renders native labels, all five controls and busy/stale
   const d = new AeroxDevice(), s = session(d);
   try {
     const state = await s.connect(), sent = d.sent.length;
-    const render = extra => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, initialTab: 'lighting', onApply: () => assert.fail('SSR wrote'), onApplyCommand: () => assert.fail('SSR wrote'), ...extra })));
+    const render = extra => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state, connected: true, initialTab: 'lighting', onApply: () => assert.fail('SSR wrote'), onApplyCommand: () => assert.fail('SSR wrote'), ...extra })));
     const html = render({});
     for (const label of ['自定义反应式灯效', '随机颜色', '原生颜色分量 1', '原生颜色分量 2', '原生颜色分量 3']) assert.ok(html.includes(label));
     assert.match(html, /max="255"/); assert.doesNotMatch(html, /type="color"/);

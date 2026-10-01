@@ -36,7 +36,7 @@ The `MouseSession` setters (`setDpi`, `setPollingRate`, `setSettingGroup`, `setM
 
 [components/hardware-session.tsx](components/hardware-session.tsx) runs one session per selected interface:
 
-1. When an adapter matched, it calls `createMouseSession(device)` and `connect()`, and shows the returned state.
+1. The device panel mounts it only for an interface a driver matched, and passes that adapter in. It calls `createMouseSession(device)` and `connect()`, and shows the returned state.
 2. A user action produces a write request. [control-actions.ts](lib/protocols/control-actions.ts), [dpi-operations.ts](lib/protocols/dpi-operations.ts) and [hardware-commands.ts](lib/protocols/hardware-commands.ts) check it against the current state before anything is dispatched: the value must differ from the current one, fit the range or options the device published, and the session must implement that setter.
 3. `run('write', ...)` takes the single operation lock and a generation token, then calls the session setter. Sessions that report progress emit `checking`, `sending` and `verifying` through [write-progress.ts](lib/protocols/write-progress.ts); these are labels only and never confirm a write.
 4. The session writes, reads the setting back independently and resolves with the new state, or rejects. Only a resolved readback replaces the state on screen.

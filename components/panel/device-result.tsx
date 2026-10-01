@@ -5,7 +5,8 @@ import { ArrowRight, CheckCircle2, CircleAlert, RefreshCw, Unplug, Upload, Usb }
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
 import { catalogListingsFor, loadPublicCatalog, type CatalogListing } from '@/lib/catalog-lookup';
-import { hex, type CompatibilityRecord, type SupportStatus } from '@/lib/catalog-view';
+import type { CompatibilityRecord, SupportStatus } from '@/lib/catalog-view';
+import { hex } from '@/shared/device-schema.mjs';
 import { catalogSupport } from '@/lib/protocols/adapter-metadata';
 import type { DeviceSnapshot, HidDevice, RuntimeAdapterMatch } from '@/lib/hid';
 import './connect-flow.css';

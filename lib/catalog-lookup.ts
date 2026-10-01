@@ -1,6 +1,7 @@
 import { api } from './hid';
 import { getCatalogOptionStatus } from './catalog-support-view';
-import { EMPTY_CATALOG_FILTERS, buildCatalogView, filterCatalogGroups, groupCatalogEntries, hex, loadCompleteCatalog, type CompatibilityData, type CompatibilityRecord, type SupportStatus } from './catalog-view';
+import { hex } from '../shared/device-schema.mjs';
+import { EMPTY_CATALOG_FILTERS, buildCatalogView, filterCatalogGroups, groupCatalogEntries, loadCompleteCatalog, type CompatibilityData, type CompatibilityRecord, type SupportStatus } from './catalog-view';
 
 let publicCatalog: Promise<CompatibilityData> | null = null;
 

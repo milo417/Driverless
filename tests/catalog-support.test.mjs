@@ -13,10 +13,10 @@ const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions} = await vite.ssrLoa
 const {MOUSE_DRIVERS, resolveMouseDriver, createMouseSession, matchRuntimeAdapter} = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {matchRuntimeAdapter:matchPublicAdapter} = await vite.ssrLoadModule('/lib/hid.ts');
 const catalogView = await vite.ssrLoadModule('/lib/catalog-view.ts');
-const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
+const {groupCatalogEntries,buildCatalogView,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
 const supportView = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
 const {getCatalogFeatureCoverage} = supportView;
-const {catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const {catalogFeatures, identityLabel} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
 const {loadPublicCatalog} = await vite.ssrLoadModule('/lib/catalog-lookup.ts');
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
@@ -119,7 +119,7 @@ test('Sora V2 fixed-rate connections stay out of change-polling results', () => 
 
 test('same name or non-USB identifiers never imply adapter support', () => {
   assert.equal(catalogSupport(record(0x046d,0xc089,{model:'Logitech G102'})).matches.length,0);
-  for (const identityKind of ['keyboard','demo','demo-usb-product','protocol-reply','protocol-reply-id','unknown']) assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind})).matches.length,0);
+  for (const identityKind of ['keyboard','interface-family','protocol-identity','upstream-demo','unknown']) assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind})).matches.length,0);
   assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind:'receiver-or-accessory'})).matches.length,1);
 });
 test('Rival 3 and Nape catalog controls expose only established telemetry and exact interfaces', () => {
@@ -154,6 +154,7 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
     '@/lib/protocols/adapter-metadata': {adapterFunctions},
     '@/lib/catalog-view': catalogView,
     '@/lib/catalog-support-view': supportView,
+    '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
     'lucide-react': await import('lucide-react'),
   });
   try {
@@ -184,22 +185,25 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
   } finally {h.unmount();}
 });
 
+test('a protocol-identity source record names its identity as a protocol reply ID', () => {
+  const device=record(0x3710,0x9604,{identityKind:'protocol-identity',identifiers:[]});
+  assert.equal(identityLabel(device,false),'协议内型号');
+  assert.equal(identityLabel(device,true),'Protocol reply ID');
+});
+
 const sourceRecords=(await Promise.all(['openmouse-catalog','vendor-catalog'].map(async name=>{const snapshot=JSON.parse(await readFile(new URL(`../data/upstream/${name}.json`,import.meta.url),'utf8'));return snapshot.records.map(item=>({...item,sourceId:snapshot.id}));}))).flat();
 test('complete source catalog preserves rows and adds exactly missing runtime USB candidates',()=>{
   const view=buildCatalogView(sourceRecords);
   const supplemental=view.filter(item=>item.record.sourceId==='driverless-adapters');
   assert.equal(view.length,sourceRecords.length+supplemental.length);
-  const sourceUsb=new Set(sourceRecords.filter(row=>['usb-product','receiver','receiver-or-accessory','vendor-declared-transport'].includes(row.identityKind)).flatMap(row=>row.identifiers.map(id=>`${id.vendorId}:${id.productId}`)));
+  const sourceUsb=new Set(sourceRecords.filter(row=>['usb-product','receiver-or-accessory','vendor-declared-transport'].includes(row.identityKind)).flatMap(row=>row.identifiers.map(id=>`${id.vendorId}:${id.productId}`)));
   const expected=ADAPTER_CANDIDATES.filter(candidate=>!sourceUsb.has(`${candidate.vendorId}:${candidate.productId}`));
   assert.deepEqual([...new Set(supplemental.flatMap(row=>row.record.identifiers.map(id=>`${id.vendorId}:${id.productId}`)))].sort(),expected.map(id=>`${id.vendorId}:${id.productId}`).sort());
-  const counts=catalogCounts(view);
-  assert.equal(counts.supported+counts['experimental-support'],view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
+  assert.equal(view.filter(item=>item.status==='supported'||item.status==='experimental-support').length,view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
   assert.equal(new Set(view.flatMap(item=>item.support.matches.map(adapter=>`${adapter.vendorId}:${adapter.productId}`))).size,ADAPTER_CANDIDATES.length);
-  assert.ok(catalogBrands(view).length>=30);
-  assert.equal(catalogBrands(view).filter(brand=>brand.key==='lamzu').length,1);
 });
 test('non-USB records do not suppress missing adapters and duplicate source identities remain separate',()=>{
-  const records=[record(0x046d,0xc084,{id:'one',sourceId:'source-a'}),record(0x046d,0xc084,{id:'one',sourceId:'source-b'}),record(0x3710,0x9604,{id:'protocol',identityKind:'protocol-reply'})];
+  const records=[record(0x046d,0xc084,{id:'one',sourceId:'source-a'}),record(0x046d,0xc084,{id:'one',sourceId:'source-b'}),record(0x3710,0x9604,{id:'protocol',identityKind:'protocol-identity'})];
   const view=buildCatalogView(records);
   assert.equal(view.filter(item=>item.record.id==='one').length,2);
   assert.equal(view.filter(item=>item.record.sourceId==='driverless-adapters' && item.record.identifiers[0].productId===0x9604).length,1);

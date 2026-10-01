@@ -11,7 +11,7 @@ export function MouseDeviceLayout({model, children}: {model: string; children: R
   const {locale} = useI18n();
   const picture = resolveDeviceImage(model);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  if (!picture || !picture.src.startsWith('/') || picture.src === failedSrc) return <>{children}</>;
+  if (!picture || picture.src === failedSrc) return <>{children}</>;
   return <div className="mouse-device-layout">
     <div className="mouse-device-layout__settings">{children}</div>
     <aside className="mouse-device-picture" aria-label={locale === 'en' ? 'Mouse image' : '鼠标图片'}>

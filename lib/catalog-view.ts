@@ -1,3 +1,4 @@
+import { hex } from '../shared/device-schema.mjs';
 import { getCatalogOptionStatus } from './catalog-support-view';
 import { ADAPTER_CANDIDATES, catalogSupport, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
 
@@ -23,7 +24,6 @@ export type CatalogFilters = {
   source: 'all' | 'verified' | 'unverified' | 'unmarked' | 'local';
 };
 export const EMPTY_CATALOG_FILTERS: CatalogFilters = {query:'',brand:'all',status:'all',connection:'all',feature:'all',source:'all'};
-export const hex = (value:number) => value.toString(16).padStart(4,'0').toUpperCase();
 export const recordKey = (record:CompatibilityRecord) => JSON.stringify([record.sourceId || 'catalog', record.id]);
 const usbKey = (id:{vendorId:number;productId:number}) => `${id.vendorId}:${id.productId}`;
 const brandKey = (brand:string) => brand.trim().toLowerCase();
@@ -77,7 +77,7 @@ export function buildCatalogView(records:readonly CompatibilityRecord[], include
   return entries.sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.record.model.localeCompare(b.record.model,'en') || recordKey(a.record).localeCompare(recordKey(b.record),'en'));
 }
 
-const usbIdentityKinds = new Set(['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport']);
+const usbIdentityKinds = new Set(['usb-product', 'receiver-or-accessory', 'vendor-declared-transport']);
 const connectionOrder:Record<CatalogConnection,number> = {wired:0,receiver:1,wireless:2,bluetooth:3,unknown:4};
 const normalizedLabel = (value:string) => value.trim().replace(/\s+/g,' ').normalize('NFKC').toLowerCase();
 function displayName(brand:string, model:string) {
@@ -141,7 +141,8 @@ export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGrou
   }
   return [...groups.values()].sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.name.localeCompare(b.name,'en') || a.key.localeCompare(b.key,'en'));
 }
-const usbQuery = (query:string) => query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
+/** The vendor and product hex digits of a `VID:PID` query, or null for any other query. */
+export const usbQuery = (query:string) => query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
 function filterGroupOptions(options:readonly CatalogOption[], filters:CatalogFilters):CatalogOption[] {
   return options.flatMap(option=>{
     if(filters.connection!=='all' && option.connection!==filters.connection) return [];
@@ -179,16 +180,6 @@ export function filterCatalogGroups(groups:readonly CatalogGroup[], filters:Cata
     if (filters.status!=='all' && filters.status!=='available' && filters.status!==status) return [];
     return [{...scoped,options}];
   });
-}
-export function catalogCounts(entries:readonly CatalogEntry[]) {
-  const counts:Record<SupportStatus,number>={'supported':0,'experimental-support':0,'read-only':0,'not-adapted':0};
-  entries.forEach(item=>counts[item.status]++);
-  return counts;
-}
-export function catalogBrands(entries:readonly CatalogEntry[]) {
-  const brands=new Map<string,{key:string;name:string;count:number}>();
-  for(const item of entries){const group=brands.get(item.brandKey) || {key:item.brandKey,name:item.brand,count:0};group.count++;brands.set(item.brandKey,group);}
-  return [...brands.values()].sort((a,b)=>a.key.localeCompare(b.key,'en'));
 }
 export function filterCatalog(entries:readonly CatalogEntry[], filters:CatalogFilters):CatalogEntry[] {
   const query=filters.query.trim().toLowerCase();

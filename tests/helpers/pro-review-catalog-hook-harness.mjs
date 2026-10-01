@@ -46,7 +46,7 @@ export async function mount(path, exportName, props, mocks = {}) {
   const compiled = {exports: {}};
   const ui = new Proxy({}, {get: (_target, name) => String(name)});
   vm.runInNewContext(code, {
-    module: compiled, exports: compiled.exports, console, Error, Event, EventTarget, CustomEvent, structuredClone,
+    module: compiled, exports: compiled.exports, console, Error, Event, EventTarget, CustomEvent, structuredClone, crypto,
     setTimeout, clearTimeout, window: {isSecureContext: true},
     require(id) {
       if (Object.hasOwn(mocks, id)) return mocks[id];

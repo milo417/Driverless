@@ -7,6 +7,7 @@ import {performHardwareCommand} from '../../lib/protocols/hardware-commands';
 import {performHardwareWrite} from '../../lib/protocols/control-actions';
 import type {DeviceRuntimeState,MouseSession} from '../../lib/protocols/runtime';
 import {CorsairR01Device,corsairR01Api} from './corsair-r01-device';
+import {hardwareControlsProps} from './hardware-controls-props';
 
 export const CORSAIR_R01_CASES=['normal','sparse','uninitialized','sniper','ignored','busy','read-only'] as const;
 export function createCorsairR01Fixture(caseName:string){
@@ -22,6 +23,7 @@ export function createCorsairR01Fixture(caseName:string){
 
 export function CorsairR01Fixture({caseName='normal'}:{caseName?:string}){
   const [fixture]=useState(()=>createCorsairR01Fixture(caseName));
+  const [controls]=useState(hardwareControlsProps);
   const {device,session}=fixture;
   const [state,setState]=useState<DeviceRuntimeState|null>(null);
   const [working,setWorking]=useState(false),[stale,setStale]=useState(false),[error,setError]=useState('');
@@ -49,7 +51,7 @@ export function CorsairR01Fixture({caseName='normal'}:{caseName?:string}){
     <button disabled={!state||busy||readOnly} onClick={()=>{device.stages[3].rgb[1]++;setTrace(JSON.stringify(observe(),null,2));}}>模拟外部配置变化</button>
     <button disabled={!state||busy||readOnly} onClick={()=>void execute(current=>current.read(),true)}>重新读取模拟设备</button>
     {error&&<p role="alert">{error}</p>}
-    <HardwareControls state={state&&readOnly?{...state,writeMode:'read-only'}:state} connected={!!state} readbackStale={stale} busy={busy} initialTab="performance" dpiSessionId={`corsair-r01-${caseName}`}
+    <HardwareControls {...controls} state={state&&readOnly?{...state,writeMode:'read-only'}:state} connected={!!state} readbackStale={stale} busy={busy} initialTab="performance" dpiSessionId={`corsair-r01-${caseName}`}
       onApply={(kind,value,stage)=>execute(current=>performHardwareWrite(current,kind,value,stage))}
       onApplyCommand={command=>execute(current=>performHardwareCommand(current,command))}/>
     <details open><summary>独立传输记录</summary><pre data-testid="corsair-trace">{trace}</pre></details>

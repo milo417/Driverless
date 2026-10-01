@@ -29,12 +29,6 @@ const statistics = [
   {key:'validated', label:'已审核记录', icon:CheckCircle2, note:'已完成资料审核'},
 ] as const;
 
-function descriptorText(value?:string) {
-  if (!value) return '暂无描述结构';
-  try { return JSON.stringify(JSON.parse(value), null, 2); }
-  catch { return value; }
-}
-
 export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:number}) {
   const { t, locale } = useI18n();
   const en=locale==='en';
@@ -81,32 +75,28 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
   const isCurrentAuth = useCallback((session:number) => alive.current && session === authRevision.current, []);
   const readCatalog = useCallback(() => api<CatalogData>(admin?'/admin/devices':'/devices', {headers:token?{Authorization:`Bearer ${token}`}:{}}), [admin,token]);
 
-  const refresh = useCallback(async () => {
-    if (!alive.current) return;
-    if (admin && !token) { setLoading(false); return; }
+  /** Reads the catalog; a newer read, a logout or an unmount discards the answer. */
+  const load = useCallback(() => {
     const session = authRevision.current, request = ++catalogRequest.current;
     const current = () => isCurrentAuth(session) && request === catalogRequest.current;
-    setLoading(true);
-    setError('');
-    try {
-      const result = await readCatalog();
-      if (current()) setData(result);
-    } catch (e) { if (current()) setError((e as Error).message); }
-    finally { if (current()) setLoading(false); }
-  }, [admin,token,readCatalog,isCurrentAuth]);
-  useEffect(() => {
-    if (admin && !token) return;
-    const session = authRevision.current, request = ++catalogRequest.current;
-    const current = () => isCurrentAuth(session) && request === catalogRequest.current;
-    readCatalog().then(result => {
+    return readCatalog().then(result => {
       if (current()) { setData(result); setError(''); }
     }).catch((cause:Error) => {
       if (current()) setError(cause.message);
     }).finally(() => {
       if (current()) setLoading(false);
     });
+  }, [readCatalog,isCurrentAuth]);
+  const refresh = useCallback(() => {
+    setLoading(true);
+    setError('');
+    return load();
+  }, [load]);
+  useEffect(() => {
+    if (admin && !token) return;
+    void load();
     return () => { catalogRequest.current += 1; };
-  }, [admin,token,readCatalog,revision,isCurrentAuth]);
+  }, [admin,token,load,revision]);
 
   async function login(event:FormEvent) {
     event.preventDefault();
@@ -160,12 +150,12 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
     if (!admin) return;
     setDetailBusy(true);
     try {
-      const detail = await api<{device:DeviceRecord;reports:Report[];history:Audit[];featureEvidence?:FeatureEvidence[]}>(`/admin/devices/${device.fingerprint}`, {headers:{Authorization:`Bearer ${token}`}});
+      const detail = await api<{device:DeviceRecord;reports:Report[];history:Audit[];featureEvidence:FeatureEvidence[]}>(`/admin/devices/${device.fingerprint}`, {headers:{Authorization:`Bearer ${token}`}});
       if (!isCurrentAuth(session) || request !== detailRequest.current) return;
       setSelected(detail.device);
       setReports(detail.reports);
       setHistory(detail.history);
-      setFeatureEvidence(detail.featureEvidence||[]);
+      setFeatureEvidence(detail.featureEvidence);
       replaceEdit({status:detail.device.status,displayName:detail.device.display_name,protocol:detail.device.protocol,testedFirmware:detail.device.tested_firmware,testedConnection:detail.device.tested_connection,evidence:detail.device.evidence||''});
       setDetailLoaded(true);
     } catch (e) { if (isCurrentAuth(session) && request === detailRequest.current) setDetailError((e as Error).message); }
@@ -182,11 +172,8 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
     setDetailNotice('');
     setNotice('');
     try {
-      const result = await api<{ok:boolean;version:number}>(`/admin/devices/${selected.fingerprint}`, {method:'PATCH',headers:{Authorization:`Bearer ${token}`},body:JSON.stringify({...submitted,version:selected.version})});
+      const result = await api<{ok:true;version:number}>(`/admin/devices/${selected.fingerprint}`, {method:'PATCH',headers:{Authorization:`Bearer ${token}`},body:JSON.stringify({...submitted,version:selected.version})});
       if (!isCurrentAuth(session) || request !== detailRequest.current) return;
-      if (result?.ok !== true || !Number.isSafeInteger(result.version) || result.version !== selected.version + 1) {
-        throw new Error(en ? 'Save acknowledgement is unconfirmed. Your input is retained; check the record before retrying.' : '保存回复尚未确认，输入已保留。请核对记录后再重试。');
-      }
       // Only the submitted draft can be consumed by this acknowledgement.
       if (editRef.current === submitted) {
         closeDetail();
@@ -315,7 +302,7 @@ export function Catalog({admin=false, revision=0}:{admin?:boolean;revision?:numb
               </div>
               <div className="field"><Label htmlFor="evidence">{t("测试证据与分析记录")}</Label><Textarea id="evidence" rows={4} maxLength={3000} value={edit.evidence} onChange={event=>updateEdit({evidence:event.target.value})} placeholder={t("记录复现步骤、测试结果与已知限制。")} aria-describedby="evidence-hint"/><p className="field-hint" id="evidence-hint">{t("标记已审核记录需填写协议、实测固件、连接方式，以及至少 30 字的证据。请勿填写个人信息或密钥。")}</p></div>
               <details className="payload-details"><summary>{t("最近上报")}{reports.length}</summary><div className="report-list">{reports.length?reports.map(report=><article key={report.id}><strong>{report.model||report.product_name||t("未填写型号")}</strong><span>{t(CONNECTIONS[report.connection])} {t("固件")}{report.firmware||t("未知")} / {date(report.created_at)}</span>{report.notes&&<p>{report.notes}</p>}<code>{report.id}</code></article>):<p>{t("暂无上报记录")}</p>}</div></details>
-              <details className="payload-details"><summary>{t("HID 描述结构")}</summary><pre>{t(descriptorText(selected?.descriptor_json))}</pre></details>
+              <details className="payload-details"><summary>{t("HID 描述结构")}</summary><pre>{selected?.descriptor_json && JSON.stringify(JSON.parse(selected.descriptor_json), null, 2)}</pre></details>
               <details className="payload-details"><summary>{en?'Per-feature evidence':'逐项功能证据'} / {featureEvidence.length}</summary><p className="field-hint">{en?'Source analysis, mock fixtures and physical observations are tracked separately. An evidence record does not enable hardware access or automatically change review status.':'源码分析、模拟测试和实机观察分别记录。添加证据不会开启硬件权限，也不会自动变更审核阶段。'}</p><div className="report-list">{featureEvidence.length?featureEvidence.map(item=><article key={item.id}><strong>{item.feature} / {en?item.outcome:{pass:'通过',fail:'失败',inconclusive:'无法判断'}[item.outcome]}</strong><span>{item.protocol} / {item.adapter_version} / {t(CONNECTIONS[item.connection])}</span><span>{en?item.kind:{'source-only':'仅源码分析','offline-fixture':'离线模拟测试','hardware-observation':'实机观察','hardware-capture':'实机抓包记录'}[item.kind]} / {date(item.tested_at)}</span><span>{en?'Firmware':'固件'}: {item.firmware}</span>{item.notes&&<p>{item.notes}</p>}</article>):<p>{en?'No per-feature evidence has been recorded.':'尚未录入逐项功能证据。'}</p>}</div></details>
               <details className="payload-details"><summary>{t("审核历史")}{history.length}</summary><div className="report-list">{history.length?history.map(item=><article key={item.id}><strong>{t(STATUSES[item.from_status])} → {t(STATUSES[item.to_status])}</strong><span>{date(item.created_at)}</span><p>{item.evidence}</p></article>):<p>{t("暂无审核记录")}</p>}</div></details>
             </> : <>

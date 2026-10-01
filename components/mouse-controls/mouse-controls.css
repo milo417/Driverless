@@ -102,7 +102,6 @@
 .mc-save-notice { min-height:24px; color:#666; font-size:14px; padding-bottom:8px; }
 .mc-readonly-heading { border-top:1px solid var(--border); padding-top:24px; }
 .mc-readonly-heading>p { margin-top:8px; max-width:760px; color:#666; }
-.mc-device-label { margin-top:16px; font-weight:500; }
 .mc-support-list { margin-top:24px; }
 .mc-support-list>div { display:grid; grid-template-columns:220px minmax(0,1fr); gap:32px; padding:16px 0; border-top:1px solid var(--border); }
 .mc-support-list dt { font-weight:500; }

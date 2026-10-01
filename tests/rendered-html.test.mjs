@@ -51,6 +51,7 @@ async function expandedCatalog(data) {
       '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
       '@/lib/catalog-lookup': {loadPublicCatalog(){throw new Error('No network expected');}},
       '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
+      '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
       '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
       '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
       'lucide-react': await import('lucide-react'),
@@ -199,10 +200,23 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   assert.match(keyboardDemoHtml, /aria-label="选择键盘层"/);
   assert.match(keyboardDemoHtml, /应用到演示/);
 
-  for (const path of ['/docs', '/docs/how-it-works', '/docs/data-and-hosting', '/docs/settings', '/docs/keyboard', '/docs/compatibility', '/docs/privacy', '/docs/contributing', '/docs/about']) {
+  const docTitles = {
+    '/docs': '使用文档 / Driverless',
+    '/docs/how-it-works': '工作原理 / How it works / Driverless',
+    '/docs/data-and-hosting': '数据与托管 / Data and hosting / Driverless',
+    '/docs/settings': '设置说明 / Mouse settings / Driverless',
+    '/docs/keyboard': 'VIA 键盘 / VIA keyboards / Driverless',
+    '/docs/compatibility': '兼容性与硬件 / Compatibility / Driverless',
+    '/docs/privacy': '隐私说明 / Privacy / Driverless',
+    '/docs/contributing': '参与适配 / Contributing / Driverless',
+    '/docs/about': '关于与来源 / About and sources / Driverless',
+  };
+  for (const [path, title] of Object.entries(docTitles)) {
     const page = await render(path);
     assert.equal(page.status, 200, path);
-    assert.match(await page.text(), /<article\b/, path);
+    const html = await page.text();
+    assert.match(html, /<article\b/, path);
+    assert.ok(html.includes(`<title>${title}</title>`), path);
   }
   const missing = await render('/docs/no-such-chapter');
   assert.equal(missing.status, 404);

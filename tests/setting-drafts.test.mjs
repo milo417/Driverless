@@ -10,6 +10,7 @@ const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: []
 after(() => vite.close());
 const drafts = await vite.ssrLoadModule('/lib/protocols/setting-drafts.ts');
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const label = zh => ({zh,en:zh});
 const state = {
   adapterId:'fixture',model:'Settings mouse',protocolVersion:'fixture',hardwareVerified:false,writeMode:'experimental-device',settingsTarget:'internal-target',telemetry:{activeProfile:0},
@@ -24,7 +25,7 @@ const entries = [
   ['color:1','#ff0000','#ABCDEF'], ['mapping:4','4','5'],
 ];
 const seeded = () => {const cache=new Map();for(const [key,before,value] of entries) drafts.rememberSettingDraft(cache,key,drafts.settingDraftScope(state,'one'),before,value);return cache;};
-const render = (next,cache,tab='performance',session='one') => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state:next,connected:true,initialTab:tab,settingDraftCache:cache,dpiSessionId:session,onApply(){throw Error('Render cannot write');},onApplyCommand(){throw Error('Render cannot write');}})));
+const render = (next,cache,tab='performance',session='one') => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state:next,connected:true,initialTab:tab,settingDraftCache:cache,dpiSessionId:session,onApply(){throw Error('Render cannot write');},onApplyCommand(){throw Error('Render cannot write');}})));
 const button = (html,text) => (html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)??[]).find(item=>item.includes(text));
 
 test('numeric, group, color and legacy mapping drafts retain values and freeze after target changes',()=>{

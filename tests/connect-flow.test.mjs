@@ -9,7 +9,6 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const flow = await vite.ssrLoadModule('/lib/connect-flow.ts');
-const { CatalogDeviceMismatchError } = await vite.ssrLoadModule('/lib/catalog-connection.ts');
 const { catalogListingsFor } = await vite.ssrLoadModule('/lib/catalog-lookup.ts');
 
 const han = /\p{Script=Han}/u;
@@ -52,7 +51,6 @@ test('a closed or empty supported-devices chooser offers every HID device next',
   // The other choosers keep their own next step.
   assert.equal(flow.chooserErrorNotice(closed, 'all', false).action, 'guide');
   assert.equal(flow.chooserErrorNotice(closed, 'catalog', true).action, 'catalog');
-  assert.equal(flow.chooserErrorNotice(new CatalogDeviceMismatchError(), 'catalog', true).action, 'catalog');
   assert.equal(flow.chooserErrorNotice(Object.assign(new Error('x'), { name: 'SecurityError' }), 'supported', false).action, 'guide');
   assert.equal(flow.emptyChoiceNotice('restore', false).action, 'guide');
   assert.equal(flow.emptyChoiceNotice('catalog', true).action, 'catalog');
@@ -63,7 +61,7 @@ test('every connect notice exists in Chinese and English', () => {
   const notices = [flow.NO_WEBHID_NOTICE, flow.CATALOG_MATCH_NOTICE,
     ...['supported', 'all', 'restore', 'catalog'].flatMap(mode => [false, true].flatMap(hasDevice => [
       flow.emptyChoiceNotice(mode, hasDevice),
-      ...[error('NotFoundError'), error('NotAllowedError'), error('SecurityError'), new Error('other'), new CatalogDeviceMismatchError()].map(cause => flow.chooserErrorNotice(cause, mode, hasDevice)),
+      ...[error('NotFoundError'), error('NotAllowedError'), error('SecurityError'), new Error('other')].map(cause => flow.chooserErrorNotice(cause, mode, hasDevice)),
     ]))];
   for (const notice of notices) {
     assert.match(notice.zh, han, notice.en);
