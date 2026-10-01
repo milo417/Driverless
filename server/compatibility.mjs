@@ -73,15 +73,8 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
   const limit = numericParam(params,'limit',50,200);
   const offset = numericParam(params,'offset',0,1000000);
   if (limit < 1) throw invalid('limit 至少为 1。');
-  const sourceMode = params.get('sources') ?? 'all';
-  if (!['all','page'].includes(sourceMode)) throw invalid('sources 参数无效。');
-  const pagedSources = sourceMode === 'page';
-  const sourceLimit = numericParam(params,'sourceLimit',50,200);
-  const sourceOffset = numericParam(params,'sourceOffset',0,1000000);
-  if (sourceLimit < 1) throw invalid('sourceLimit 至少为 1。');
   const expectedRevision = params.get('catalogRevision');
   if (expectedRevision !== null && !/^sha256:[a-f0-9]{64}$/.test(expectedRevision)) throw invalid('catalogRevision 参数无效。');
-  if (!pagedSources && ['sourceLimit','sourceOffset','catalogRevision'].some(key => params.has(key))) throw invalid('来源分页参数需要 sources=page。');
   const conditions = [], values = [];
   const parameter = value => { values.push(value); return `$${values.length}`; };
   for (const column of ['brand','protocol']) {
@@ -108,23 +101,20 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
     conditions.push(`EXISTS (SELECT 1 FROM compatibility_identifiers i WHERE ${usb.join(' AND ')})`);
   }
   const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
-  // Only compact identities are scanned; full metadata is paged on opt-in.
-  const before = pagedSources ? await sourceState(db) : null;
+  // Every page carries the catalog revision. A page asked for under an older
+  // revision, or one that an import changed while it was read, is refused.
+  const before = await sourceState(db);
   if (expectedRevision !== null && before.revision !== expectedRevision) throw changed();
-  const [{rows},{rows:[total]},sources,{rows:[stats]}] = await Promise.all([
+  const [{rows},{rows:[total]},{rows:[stats]}] = await Promise.all([
     db.query(`SELECT d.source_id,d.record_json FROM compatibility_devices d${where} ORDER BY lower(d.brand),lower(d.model),d.source_id,d.record_id LIMIT $${values.length+1} OFFSET $${values.length+2}`, [...values,limit,offset]),
     db.query(`SELECT COUNT(*) AS count FROM compatibility_devices d${where}`, values),
-    pagedSources
-      ? db.query('SELECT metadata_json,imported_at FROM compatibility_sources ORDER BY id LIMIT $1 OFFSET $2', [sourceLimit,sourceOffset])
-      : db.query('SELECT metadata_json,imported_at FROM compatibility_sources ORDER BY id'),
     db.query("SELECT COUNT(*) AS devices, COALESCE(SUM(CASE WHEN upstream_status='verified' THEN 1 ELSE 0 END),0) AS upstream_verified FROM compatibility_devices"),
   ]);
-  if (before && (await sourceState(db)).revision !== before.revision) throw changed();
+  if ((await sourceState(db)).revision !== before.revision) throw changed();
   return {
     devices: rows.map(row => ({ ...JSON.parse(row.record_json), sourceId: row.source_id })),
-    sources: sources.rows.map(row => ({ ...JSON.parse(row.metadata_json), importedAt: row.imported_at })),
-    stats: { devices: stats.devices, sources: before?.total ?? sources.rows.length, upstreamVerified: stats.upstream_verified },
-    ...(before ? {catalogRevision: before.revision, sourcePagination: {offset: sourceOffset, limit: sourceLimit, total: before.total, hasMore: sourceOffset + sources.rows.length < before.total}} : {}),
+    stats: { devices: stats.devices, sources: before.total, upstreamVerified: stats.upstream_verified },
+    catalogRevision: before.revision,
     pagination: { offset, limit, total: total.count, hasMore: offset + rows.length < total.count },
   };
 }

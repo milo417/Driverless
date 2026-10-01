@@ -49,7 +49,7 @@ async function expandedCatalog(data) {
   try {
     h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData:data}, {
       '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
-      '@/lib/hid': {api(){throw new Error('No network expected');}},
+      '@/lib/catalog-lookup': {loadPublicCatalog(){throw new Error('No network expected');}},
       '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
       '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
       '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
@@ -122,7 +122,7 @@ test("server-renders device rows through the configured VPS backend", async () =
   // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
-    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40&sources=page&sourceLimit=1");
+    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
     assert.equal(request.headers.get("x-mouselab-origin-token"), env.ORIGIN_SHARED_SECRET);
   }
   const html = await response.text();
@@ -239,8 +239,6 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const url = new URL(request.url);
     assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
     assert.equal(url.searchParams.get('limit'), '40');
-    assert.equal(url.searchParams.get('sources'), 'page');
-    assert.equal(url.searchParams.get('sourceLimit'), '1');
     assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
 
@@ -259,8 +257,6 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   for (const request of requests) {
     const url = new URL(request.url);
     assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
-    assert.equal(url.searchParams.get('sources'), 'page');
-    assert.equal(url.searchParams.get('sourceLimit'), '1');
     assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
 });

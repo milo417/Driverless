@@ -58,11 +58,11 @@ node server/vps.mjs
 DATABASE_URL=… node server/import-compatibility.mjs data/upstream/openmouse-catalog.json
 ```
 
-该 CLI 从本地文件读取 schemaVersion 1 快照，校验全部记录后在同一事务替换对应来源。相同文件重复导入返回 `unchanged: true`；其他来源和用户上报不受影响。输入文件限制为 20 MB、10,000 条记录，单条记录限制为 128 KB。Git 来源必须包含可追溯的仓库 URL、40 位 commit 和许可证信息；厂商公开网页快照使用 `sourceKind: "vendor-public-snapshot"`、真实 `sourceUrls` 和 `revision: "sha256:…"`，Git 字段必须为 null，不能伪造仓库或 commit。内部旧列 `commit_hash` 保存 Git commit 或 SHA-256 revision，API 原样区分这两种来源。CLI 不提供远程文件抓取或未经认证的导入 HTTP 端点。每次发布在迁移之后导入两份快照；`npm run dev:local` 启动时也做同样的导入。
+该 CLI 从本地文件读取 schemaVersion 1 快照，校验全部记录后在同一事务替换对应来源。相同文件重复导入返回 `unchanged: true`；其他来源和用户上报不受影响。输入文件限制为 20 MB、10,000 条记录，单条记录限制为 128 KB。Git 来源必须包含可追溯的仓库 URL、40 位 commit 和许可证信息；厂商公开网页快照使用 `sourceKind: "vendor-public-snapshot"`、真实 `sourceUrls` 和 `revision: "sha256:…"`，Git 字段必须为 null，不能伪造仓库或 commit。内部旧列 `commit_hash` 保存 Git commit 或 SHA-256 revision，`metadata_json` 原样保存来源元数据。CLI 不提供远程文件抓取或未经认证的导入 HTTP 端点。每次发布在迁移之后导入两份快照；`npm run dev:local` 启动时也做同样的导入。
 
-查询接口：`GET /api/v1/compatibility`（`/api/compatibility` 是别名）。支持 `query`、`brand`、`protocol`、`vendorId`、`productId`、`verified`、`offset`、`limit`。VID/PID 可用十进制或 `0x` 十六进制。`verified` 只筛选上游声明。每页默认 50、上限 200，排序和总数用于稳定分页。
+查询接口：`GET /api/v1/compatibility`。支持 `query`、`brand`、`protocol`、`vendorId`、`productId`、`verified`、`offset`、`limit` 和 `catalogRevision`。VID/PID 可用十进制或 `0x` 十六进制。`verified` 只筛选上游声明。每页默认 50、上限 200，排序和总数用于稳定分页。
 
-返回 `devices`、`sources`、`stats` 和 `pagination`；每条记录保留 `mouseLabStatus: "catalog-only"`。只有设备标识匹配还不能证明固件协议兼容，因此该接口不启用任何设备写入。
+返回 `devices`、`stats`、`pagination` 和 `catalogRevision`（全部来源的 SHA-256 摘要）；带上第一页的 `catalogRevision` 请求后续页时，目录若已重新导入则返回 409。每条记录保留 `mouseLabStatus: "catalog-only"`。只有设备标识匹配还不能证明固件协议兼容，因此该接口不启用任何设备写入。
 
 ## 本地数据库与测试
 

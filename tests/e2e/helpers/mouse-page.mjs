@@ -157,7 +157,7 @@ export const noWebHidScript = `Object.defineProperty(navigator, 'hid', { configu
 // support tab and the result card load from /api/v1/compatibility.
 export function catalogFixture(records) {
   return {
-    devices: records, sources: [],
+    devices: records,
     stats: { devices: records.length, sources: 0, upstreamVerified: 0 },
     pagination: { offset: 0, limit: 200, total: records.length, hasMore: false },
   };

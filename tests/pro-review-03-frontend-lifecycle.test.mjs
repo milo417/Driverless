@@ -209,7 +209,7 @@ test('lazy brand tables open, paginate and close without requesting a device', a
   const groups = Array.from({length: 13}, (_, i) => ({key: `g${i}`, name: `Mouse ${i}`, brand: 'Fixture', brandKey: 'fixture', entries: [], options: [{key: `o${i}`, connection: 'wired', identifier: {vendorId: 1, productId: i}, matches: [], entries: [], status: 'not-adapted'}]}));
   let connects = 0;
   const h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData: {devices: []}, onConnect() {connects++;}}, {
-    '@/lib/hid': {api() {throw new Error('No network expected');}},
+    '@/lib/catalog-lookup': {loadPublicCatalog() {throw new Error('No network expected');}},
     '@/lib/protocols/adapter-metadata': {adapterFunctions: () => ''},
     '@/lib/catalog-view': {EMPTY_CATALOG_FILTERS: filters, isCompleteCatalog: () => true, buildCatalogView: () => [], groupCatalogEntries: () => groups, filterCatalogGroups: value => value, hex: String},
     '@/lib/catalog-support-view': {getCatalogSupportCounts: () => ({}), getCatalogOptionStatus: () => 'not-adapted'},

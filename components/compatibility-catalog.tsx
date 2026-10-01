@@ -4,10 +4,10 @@ import { useI18n } from "@/lib/i18n";
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Search, SlidersHorizontal, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, LoaderCircle, Check, Minus, Circle, CircleDashed, Eye } from 'lucide-react';
-import { api } from '@/lib/hid';
 import { adapterFunctions } from '@/lib/protocols/adapter-metadata';
-import { buildCatalogView, EMPTY_CATALOG_FILTERS, filterCatalogGroups, groupCatalogEntries, hex, isCompleteCatalog, loadCompleteCatalog, recordKey, type CatalogFilters, type CompatibilityRecord, type CompatibilityData, type SupportStatus, type CatalogGroup, type CatalogOption, type CatalogFeature } from '@/lib/catalog-view';
+import { buildCatalogView, EMPTY_CATALOG_FILTERS, filterCatalogGroups, groupCatalogEntries, hex, isCompleteCatalog, recordKey, type CatalogFilters, type CompatibilityRecord, type CompatibilityData, type SupportStatus, type CatalogGroup, type CatalogOption, type CatalogFeature } from '@/lib/catalog-view';
 import { getCatalogFeatureCoverage, getCatalogOptionStatus, getCatalogSupportCounts } from '@/lib/catalog-support-view';
+import { loadPublicCatalog } from '@/lib/catalog-lookup';
 import type { CatalogConnectTarget } from '@/lib/catalog-connection';
 import './compatibility-catalog.css';
 export type { CompatibilityRecord, CompatibilityData } from '@/lib/catalog-view';
@@ -104,7 +104,7 @@ export function CompatibilityCatalog({
   useEffect(() => {
     if (isCompleteCatalog(initialData) && retry === 0) return;
     let current = true;
-    loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`), {sources:'page'})
+    loadPublicCatalog()
       .then(result => { if (current) { setData(result); setOffsets({}); setExpandedKey(null); } })
       .catch(() => { if (current) setError(true); })
       .finally(() => { if (current) setBusy(false); });

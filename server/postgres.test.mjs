@@ -48,7 +48,7 @@ test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback'
     assert.equal((await importCompatibility(DB,vendor)).unchanged,true);
     const combined=await listCompatibility(DB);
     assert.equal(combined.stats.devices,2);
-    assert.equal(combined.sources.find(source=>source.id==='vendor-fixture').commit,null);
+    assert.equal(JSON.parse((await DB.query('SELECT metadata_json FROM compatibility_sources WHERE id=$1',['vendor-fixture'])).rows[0].metadata_json).commit,null);
     const descriptor={vendorId:winning.device.vendorId,productId:winning.device.productId,collections:winning.device.collections};
     const lookup={schemaVersion:1,consentVersion:'support-lookup-v1',consent:true,device:descriptor};
     const matched=await(await call('/support/match','POST',lookup)).json();

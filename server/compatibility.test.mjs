@@ -13,6 +13,11 @@ export const catalogFixture = () => ({
   ],
 });
 
+// The source metadata an import stored, which the catalog API does not return.
+async function storedSource(DB, id) {
+  return JSON.parse((await DB.query('SELECT metadata_json FROM compatibility_sources WHERE id=$1', [id])).rows[0].metadata_json);
+}
+
 test('catalog import is idempotent, separately attributed, and never creates reports', async () => {
   const DB = await openTestDatabase();
   try {
@@ -22,8 +27,9 @@ test('catalog import is idempotent, separately attributed, and never creates rep
     const catalog = await listCompatibility(DB);
     assert.equal(catalog.devices.length,2);
     assert.equal(catalog.stats.upstreamVerified,1);
-    assert.equal(catalog.sources[0].license.status,'not-declared');
-    assert.equal(catalog.sources[0].commit,fixture.commit);
+    const source = await storedSource(DB,fixture.id);
+    assert.equal(source.license.status,'not-declared');
+    assert.equal(source.commit,fixture.commit);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM devices')).rows[0].count,0);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count,0);
     const publicResponse = await handleApi(new Request('https://example.test/api/v1/compatibility'),{DB});
@@ -68,10 +74,10 @@ test('vendor snapshots carry a content revision without fabricating a Git reposi
   try {
     const fixture={...catalogFixture(),id:'vendor-source',sourceKind:'vendor-public-snapshot',repository:null,commit:null,revision:`sha256:${'b'.repeat(64)}`,sourceUrls:['https://vendor.example/driver']};
     assert.equal((await importCompatibility(DB,fixture)).commit,null);
-    const catalog=await listCompatibility(DB);
-    assert.equal(catalog.sources[0].repository,null);
-    assert.equal(catalog.sources[0].commit,null);
-    assert.equal(catalog.sources[0].revision,fixture.revision);
+    const source=await storedSource(DB,fixture.id);
+    assert.equal(source.repository,null);
+    assert.equal(source.commit,null);
+    assert.equal(source.revision,fixture.revision);
     assert.equal((await importCompatibility(DB,fixture)).unchanged,true);
     await assert.rejects(importCompatibility(DB,{...fixture,revision:undefined}));
     await assert.rejects(importCompatibility(DB,{...fixture,commit:'c'.repeat(40)}));

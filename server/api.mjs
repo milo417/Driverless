@@ -71,7 +71,7 @@ export async function handleApi(request,env) {
       if(saved?.content_hash!==contentHash) throw fail('录制编号已用于不同内容，请保留原始文件。',409);
       return json({ok:true,captureId:capture.captureId,fingerprint,contentHash,duplicate:!rowCount},rowCount?201:200);
     }
-    if(['/api/v1/compatibility','/api/compatibility'].includes(path) && request.method==='GET') return json(await listCompatibility(db,url.searchParams));
+    if(path==='/api/v1/compatibility' && request.method==='GET') return json(await listCompatibility(db,url.searchParams));
     if(path==='/api/v1/support/match'&&request.method==='POST') {
       await limit(db,request,env,'support-lookup',60,300);
       const lookup=await parseBody(request,supportLookupSchema);
