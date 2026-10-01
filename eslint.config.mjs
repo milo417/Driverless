@@ -15,8 +15,10 @@ const eslintConfig = defineConfig([
     // Downloaded vendor artifacts, isolated browser fixtures and generated bundles.
     ".mouselab-local/**",
     ".playwright-cli/**",
-    "output/playwright/**",
+    "output/**",
+    "outputs/**",
     "dist-vps/**",
+    "dist-website/**",
     ".sites-runtime/**",
     ".wrangler/**",
     "data/upstream/raw/**",
