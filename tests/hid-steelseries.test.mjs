@@ -213,3 +213,14 @@ test('a SteelSeries value this build cannot read costs the settings, not the dev
   await s.disconnect();
  }
 });
+
+test('a device that stops decoding after display refuses the edit as stale and ends the session',async()=>{
+ const d=new Device();const s=session(d);const ended=[];s.addEventListener('disconnect',event=>ended.push(event.detail));
+ try{
+  assert.equal((await s.connect()).writeMode,'experimental-device');
+  d.slots[0]=7; // an unreviewed DPI code in an enabled stage: the fresh read no longer decodes
+  const refusal=await s.setDpi(1600,{confirm:true}).then(()=>assert.fail('the edit was accepted'),error=>error);
+  assert.equal(refusal.code,'stale');
+  assert.equal(mutations(d).length,0);assert.equal(ended.length,1);assert.equal(ended[0],refusal);assert.equal(d.opened,false);
+ }finally{await s.disconnect();}
+});
