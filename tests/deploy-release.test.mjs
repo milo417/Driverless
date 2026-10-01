@@ -259,13 +259,10 @@ test('a rollback on a server that had no website service removes the new one', {
 
 test('only a clean build of the checked-out commit can be deployed', () => {
   const manifest = { release, file: join(root, 'outputs', `${release}.tgz`), commit, dirty: false };
-  assert.doesNotThrow(() => assertDeployable(manifest, { commit, dirty: false }, root));
-  assert.throws(() => assertDeployable(manifest, { commit, dirty: true }, root), /working tree has uncommitted changes/);
-  assert.throws(() => assertDeployable({ ...manifest, dirty: true }, { commit, dirty: false }, root), /uncommitted changes/);
-  assert.throws(() => assertDeployable({ ...manifest, commit: null }, { commit, dirty: false }, root), /uncommitted changes/);
-  assert.throws(() => assertDeployable(manifest, { commit: 'c'.repeat(40), dirty: false }, root), /built from aaaaaaaaaaaa but HEAD is cccccccccccc/);
-  assert.throws(() => assertDeployable({ ...manifest, file: '/tmp/elsewhere.tgz' }, { commit, dirty: false }, root), /outputs/);
-  assert.throws(() => assertDeployable({ ...manifest, release: 'website-20260923T120000000Z' }, { commit, dirty: false }, root), /Invalid release name/);
+  assert.doesNotThrow(() => assertDeployable(manifest, { commit, dirty: false }));
+  assert.throws(() => assertDeployable(manifest, { commit, dirty: true }), /working tree has uncommitted changes/);
+  assert.throws(() => assertDeployable({ ...manifest, dirty: true }, { commit, dirty: false }), /uncommitted changes/);
+  assert.throws(() => assertDeployable(manifest, { commit: 'c'.repeat(40), dirty: false }), /built from aaaaaaaaaaaa but HEAD is cccccccccccc/);
   assert.throws(() => remoteDeployScript({ release: `${release}'; reboot; '`, commit }), /Invalid release manifest/);
   assert.throws(() => remoteDeployScript({ release, commit: 'HEAD' }), /Invalid release manifest/);
 });

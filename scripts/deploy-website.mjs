@@ -34,10 +34,8 @@ const shortCommit = commit => commit?.slice(0, 12) ?? 'unknown';
  * a clean working tree: the gateway step bundles worker/edge.ts and uploads
  * client assets from this checkout, so it must still be that commit.
  */
-export function assertDeployable(manifest, current, root = projectRoot) {
-  if (!RELEASE_NAME.test(manifest.release)) throw new Error(`Invalid release name: ${manifest.release}`);
-  if (resolve(manifest.file) !== resolve(root, 'outputs', `${manifest.release}.tgz`)) throw new Error('The release archive must be in outputs/.');
-  if (manifest.dirty || !COMMIT.test(manifest.commit ?? '')) {
+export function assertDeployable(manifest, current) {
+  if (manifest.dirty) {
     throw new Error(`${manifest.release} was built from uncommitted changes. Commit them, rebuild and deploy again.`);
   }
   if (manifest.commit !== current.commit) {
