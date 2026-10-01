@@ -92,6 +92,8 @@ test('a matched adapter waits for actual readback before showing settings', () =
   assert.doesNotMatch(main, /实验性|审阅修改|适配器|logitech-hidpp|回读证据|type="number"[^>]*value="\d/);
   assert.match(html, /<details class="hs-technical">/);
   assert.match(html, /logitech-hidpp20-wired/);
+  assert.match(html, /查询本身不会创建上报/);
+  assert.match(html, /disabled=""[^>]*>[\s\S]*?查询候选型号/);
 });
 
 test('write progress exposes real phases without treating a sent write or readback start as success', () => {
