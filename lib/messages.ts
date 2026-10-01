@@ -122,7 +122,6 @@ export const english: Record<string, string> = {
   "待分析": "Pending analysis",
   "等待协议资料与测试": "Awaiting protocol research and testing",
   "验证完成": "Validated",
-  "暂无描述结构": "No descriptor available",
   "审核已保存。": "Review saved.",
   "已导出设备记录，最多 1,000 条，不含原始上报。": "Exported up to 1,000 device records. Raw reports are excluded.",
   "查看上报、记录协议与审核设备。": "Review reports, document protocols and verify devices.",
