@@ -197,4 +197,4 @@ GitHub 专用 Cloudflare 与 SSH secrets 尚未完成实跑验权，因此不能
 
 限制：PostgreSQL 不能以 root 运行（CI 与开发机都是普通用户）；二进制只覆盖 macOS、Linux 常见架构和 Windows x64。
 
-Cloudflare 网关的开发入口 `npm run dev:edge` 使用远程 `BACKEND` binding 时可以调用真实 VPC 服务，测试提交前应确认调用目标。当前公开入口是 `worker/edge.ts`，HTML 由 VPS SSR 生成，生产数据源是 VPS PostgreSQL，没有使用 Supabase 或 D1。
+Cloudflare 网关的开发入口 `npx wrangler dev`（与发布同一套打包）使用远程 `BACKEND` binding 时可以调用真实 VPC 服务，测试提交前应确认调用目标。当前公开入口是 `worker/edge.ts`，HTML 由 VPS SSR 生成，生产数据源是 VPS PostgreSQL，没有使用 Supabase 或 D1。

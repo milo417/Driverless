@@ -14,7 +14,6 @@
     "db:migrate": "node server/migrate.mjs",
     "test:api": "npm run build:vps && node --test server/*.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "dev:edge": "vite --config vite.edge.config.ts",
     "build:edge": "npm run build:website",
     "deploy:edge": "npm run deploy:website",
     "check:types": "tsc --noEmit --incremental false",
@@ -61,7 +60,6 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.37.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
