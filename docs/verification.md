@@ -213,7 +213,7 @@ TypeScript、VPS 客户端构建、SSR fixture 构建、定向 ESLint 和 `git d
 
 最终 `npm run verify` 完整通过，包含 TypeScript、VPS 静态客户端、SSR 预览构建、全部应用测试、研究快照一致性检查和 Cloudflare 生产构建。应用测试共 142 项：141 项通过，1 项真实 PostgreSQL 集成因未设置 `TEST_DATABASE_URL` 跳过，0 失败。最终复核修复了 HID 打开失败后的会话所有权释放，以及源站鉴权开启时 Docker 健康检查缺失鉴权头；均包含在最终回归中。
 
-定向 ESLint 通过。本地 `npm run dev` 启动冒烟检查通过：`/app` 与健康检查 HTTP 200，目录 589 条，管理员密钥文件权限 `0600`。研究快照校验生成 1,218 个候选，与已提交输入一致。
+定向 ESLint 通过。本地 `npm run dev:local` 启动冒烟检查通过：`/app` 与健康检查 HTTP 200，目录 589 条，管理员密钥文件权限 `0600`。研究快照校验生成 1,218 个候选，与已提交输入一致。
 
 新增验证覆盖：
 
