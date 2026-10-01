@@ -80,7 +80,7 @@ export function buildCatalogView(records:readonly CompatibilityRecord[], include
   return entries.sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.record.model.localeCompare(b.record.model,'en') || recordKey(a.record).localeCompare(recordKey(b.record),'en'));
 }
 
-const usbIdentityKinds = new Set(['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport']);
+const usbIdentityKinds = new Set(['usb-product', 'receiver-or-accessory', 'vendor-declared-transport']);
 const connectionOrder:Record<CatalogConnection,number> = {wired:0,receiver:1,wireless:2,bluetooth:3,unknown:4};
 const normalizedLabel = (value:string) => value.trim().replace(/\s+/g,' ').normalize('NFKC').toLowerCase();
 function displayName(brand:string, model:string) {

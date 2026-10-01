@@ -13,14 +13,11 @@ import type { CatalogConnectTarget } from '@/lib/catalog-connection';
 import './compatibility-catalog.css';
 export type { CompatibilityRecord, CompatibilityData } from '@/lib/catalog-view';
 
-function identityLabel(device: CompatibilityRecord, en: boolean) {
+export function identityLabel(device: CompatibilityRecord, en: boolean) {
   const labels: Record<string, [string, string]> = {
     'usb-product': ['USB 标识', 'USB identity'],
-    keyboard: ['键盘', 'Keyboard'], demo: ['演示编号', 'Demo ID'],
-    'demo-usb-product': ['演示编号', 'Demo ID'],
-    'protocol-reply': ['协议内型号', 'Protocol reply ID'],
-    'protocol-reply-id': ['协议内型号', 'Protocol reply ID'],
-    receiver: ['接收器', 'Receiver'],
+    keyboard: ['键盘', 'Keyboard'],
+    'protocol-identity': ['协议内型号', 'Protocol reply ID'],
     'receiver-or-accessory': ['接收器或附件', 'Receiver or accessory'],
     'vendor-declared-transport': ['厂商连接声明', 'Vendor transport declaration'],
   };

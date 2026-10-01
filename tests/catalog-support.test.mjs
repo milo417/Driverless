@@ -16,7 +16,7 @@ const catalogView = await vite.ssrLoadModule('/lib/catalog-view.ts');
 const {groupCatalogEntries,buildCatalogView,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
 const supportView = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
 const {getCatalogFeatureCoverage} = supportView;
-const {catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const {catalogFeatures, identityLabel} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
@@ -182,6 +182,12 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
   assert.equal((collapsedHtml.match(/<details class="compatibility-brand-group" open/g)||[]).length,0);
   assert.match(html,/个型号与配件 · \d+ 个品牌/);assert.match(html,/可调节/);assert.match(html,/依型号或连接方式而异/);assert.doesNotMatch(g102,/需连接确认/);assert.doesNotMatch(html,/已有真机验证记录/);
   } finally {h.unmount();}
+});
+
+test('a protocol-identity source record names its identity as a protocol reply ID', () => {
+  const device=record(0x3710,0x9604,{identityKind:'protocol-identity',identifiers:[]});
+  assert.equal(identityLabel(device,false),'协议内型号');
+  assert.equal(identityLabel(device,true),'Protocol reply ID');
 });
 
 const sourceRecords=(await Promise.all(['openmouse-catalog','vendor-catalog'].map(async name=>{const snapshot=JSON.parse(await readFile(new URL(`../data/upstream/${name}.json`,import.meta.url),'utf8'));return snapshot.records.map(item=>({...item,sourceId:snapshot.id}));}))).flat();
