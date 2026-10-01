@@ -298,7 +298,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
 
   // Step 3: the settings when a driver took the device, otherwise the result card.
   let body: ReactNode;
-  if (demo) body = <MouseControls key={`controls-${submissionId}`} demo={true} connected={true} deviceName={snapshot.productName} deviceTools={deviceTools}/>;
+  if (demo) body = <MouseControls key={`controls-${submissionId}`} deviceTools={deviceTools}/>;
   else if (catalogSelectionUnresolved) body = <>
     <p className="device-session__description">{l('这里保留的是先前设备的资料。重新选择设备后再读取设置。', 'These are your previous device’s details. Select a device to resume reading its settings.')}</p>
     <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>

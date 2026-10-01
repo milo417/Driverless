@@ -5,7 +5,7 @@ import { Check, Download, ExternalLink, RotateCcw } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import {
   CAPABILITY_DESCRIPTIONS, CAPABILITY_GROUPS, MOUSE_PROFILES,
-  cloneMouseConfig, createDemoConfig, createUnverifiedCapabilities, diffMouseConfig, getProfileCapabilities, validateMouseConfig,
+  cloneMouseConfig, createDemoConfig, diffMouseConfig, getProfileCapabilities, validateMouseConfig,
   type CapabilityGroup, type MouseConfig, type MouseProfileId,
 } from '@/lib/mouse-config';
 import { ButtonMapping } from './button-mapping';
@@ -17,33 +17,26 @@ import './mouse-controls.css';
 import './hardware-settings.css';
 
 type ControlTab = 'performance' | 'buttons' | 'macros' | 'lighting' | 'power' | 'config';
-export type MouseControlsProps = {
-  demo: boolean;
-  connected?: boolean;
-  deviceName?: string;
-  /** Initial selection; key this component by device identity when switching devices. */
-  profileId?: MouseProfileId;
-  deviceTools?: ReactNode;
-};
+export type MouseControlsProps = { deviceTools?: ReactNode };
 
 const groupTab: Record<CapabilityGroup, ControlTab> = { dpi: 'performance', pollingRate: 'performance', lod: 'performance', motionSync: 'performance', angleSnapping: 'performance', debounce: 'performance', buttons: 'buttons', macros: 'macros', lighting: 'lighting', power: 'power' };
 
-/** Local configuration sandbox. This component never opens a device or sends HID reports. */
-export function MouseControls({ demo, connected = false, deviceName, profileId, deviceTools }: MouseControlsProps) {
+/** The configuration demo: a local sandbox that never opens a device or sends HID reports. */
+export function MouseControls({ deviceTools }: MouseControlsProps) {
   const { locale } = useI18n();
   const l = useControlText();
   const prefix = useId();
-  const [selectedProfile, setSelectedProfile] = useState<MouseProfileId>(profileId || 'demo');
+  const [selectedProfile, setSelectedProfile] = useState<MouseProfileId>('demo');
   const [config, setConfig] = useState<MouseConfig>(createDemoConfig);
   const [baseline, setBaseline] = useState<MouseConfig>(createDemoConfig);
   const [tab, setTab] = useState<ControlTab>('performance');
   const [notice, setNotice] = useState<'applied' | 'undone' | 'defaults' | 'macro-deleted' | ''>('');
   const tabButtons = useRef<Partial<Record<ControlTab, HTMLButtonElement | null>>>({});
-  const capabilities = useMemo(() => demo ? getProfileCapabilities(selectedProfile) : selectedProfile === 'demo' ? createUnverifiedCapabilities() : getProfileCapabilities(selectedProfile), [demo, selectedProfile]);
+  const capabilities = useMemo(() => getProfileCapabilities(selectedProfile), [selectedProfile]);
   const profile = MOUSE_PROFILES.find(item => item.id === selectedProfile);
-  const editable = demo && selectedProfile === 'demo' && capabilities.mode === 'demo';
+  const editable = selectedProfile === 'demo';
   const changes = useMemo(() => editable ? diffMouseConfig(baseline, config) : [], [editable, baseline, config]);
-  const issues = useMemo(() => editable ? validateMouseConfig(config, capabilities, baseline) : [], [editable, config, capabilities, baseline]);
+  const issues = useMemo(() => editable ? validateMouseConfig(config, capabilities) : [], [editable, config, capabilities]);
   const tabs: { id: ControlTab; label: string }[] = [{ id: 'performance', label: l('性能', 'Performance') }, { id: 'buttons', label: l('按键', 'Buttons') }, { id: 'macros', label: l('宏', 'Macros') }, { id: 'lighting', label: l('灯光', 'Lighting') }, { id: 'power', label: l('电源', 'Power') }, { id: 'config', label: l('其他设置', 'Other settings') }];
   const applyPatch = (patch: Partial<MouseConfig>) => { if (editable) { setConfig(previous => ({ ...previous, ...patch })); setNotice(''); } };
   const notices = {
@@ -53,7 +46,7 @@ export function MouseControls({ demo, connected = false, deviceName, profileId, 
     'macro-deleted': l('宏已删除。引用它的按键已恢复演示默认操作。', 'Macro deleted. Buttons that used it have returned to their demo default actions.'),
   };
   function applyDemo() {
-    if (!editable || !changes.length || validateMouseConfig(config, capabilities, baseline).length) return;
+    if (!editable || !changes.length || validateMouseConfig(config, capabilities).length) return;
     setBaseline(cloneMouseConfig(config)); setNotice('applied');
   }
   function deleteMacro(id: string) {
@@ -87,13 +80,12 @@ export function MouseControls({ demo, connected = false, deviceName, profileId, 
     if (path === 'dpi.activeStage' && typeof value === 'number') return l(`档位 ${value + 1}`, `Stage ${value + 1}`);
     return describeValue(value);
   }
-  return <section className="mouse-controls hardware-controls mc-demo" data-navigation="tabs" aria-label={l('鼠标设置', 'Mouse settings')}>
-    {demo && <div className="mc-context"><ChoiceField label={l('演示内容', 'Demo content')} value={selectedProfile} options={MOUSE_PROFILES.map(item => ({ value: item.id, label: item.name[locale] }))} onChange={next => { setSelectedProfile(next); setNotice(''); }}/></div>}
+  return <section className="mouse-controls hardware-controls mc-demo" aria-label={l('鼠标设置', 'Mouse settings')}>
+    <div className="mc-context"><ChoiceField label={l('演示内容', 'Demo content')} value={selectedProfile} options={MOUSE_PROFILES.map(item => ({ value: item.id, label: item.name[locale] }))} onChange={next => { setSelectedProfile(next); setNotice(''); }}/></div>
     {!editable ? <div className="mc-readonly">
-      <div className="mc-readonly-heading"><p>{demo ? l('这是待验证设备的能力清单。切换到「完整功能演示」可试用所有控件。', 'This is a checklist for an unverified device. Choose Full feature demo to try the controls.') : connected ? l('已连接设备，但尚未验证控制协议。这里不展示未经读取的设置值。', 'The device is connected, but its control protocol is unverified. No unread settings are presented as device values.') : l('设备已断开。连接与协议验证完成前，设置保持只读。', 'The device is disconnected. Settings remain read-only until connection and protocol verification are complete.')}</p></div>
-      {deviceName && !demo && <p className="mc-device-label">{deviceName}</p>}
-      <dl className="mc-support-list">{CAPABILITY_GROUPS.map(group => <div key={group}><dt>{CAPABILITY_DESCRIPTIONS[group].label[locale]}</dt><dd><span>{capabilities[group].access === 'unsupported' ? l('不支持', 'Unsupported') : capabilities[group].access === 'read-only' ? l('只读', 'Read-only') : l('待实机验证', 'Hardware verification needed')}</span><p>{capabilities[group].reason?.[locale] && capabilities[group].reason?.[locale] !== profile?.note[locale] ? capabilities[group].reason?.[locale] : CAPABILITY_DESCRIPTIONS[group].description[locale]}</p></dd></div>)}</dl>
-      {profile && selectedProfile !== 'demo' && profile.sources.length > 0 && <div className="mc-sources"><span>{l('已有资料', 'Available sources')}</span>{profile.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={14}/></a>)}</div>}
+      <div className="mc-readonly-heading"><p>{l('这是待验证设备的能力清单。切换到「完整功能演示」可试用所有控件。', 'This is a checklist for an unverified device. Choose Full feature demo to try the controls.')}</p></div>
+      <dl className="mc-support-list">{CAPABILITY_GROUPS.map(group => <div key={group}><dt>{CAPABILITY_DESCRIPTIONS[group].label[locale]}</dt><dd><span>{l('待实机验证', 'Hardware verification needed')}</span><p>{capabilities[group].reason?.[locale] && capabilities[group].reason?.[locale] !== profile?.note[locale] ? capabilities[group].reason?.[locale] : CAPABILITY_DESCRIPTIONS[group].description[locale]}</p></dd></div>)}</dl>
+      {profile && profile.sources.length > 0 && <div className="mc-sources"><span>{l('已有资料', 'Available sources')}</span>{profile.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={14}/></a>)}</div>}
     </div> : <>
       <div className="mc-tabs" role="tablist" aria-orientation="vertical" aria-label={l('设置分类', 'Settings categories')}>{tabs.map((item, index) => <button key={item.id} ref={element => { tabButtons.current[item.id] = element; }} type="button" id={`${prefix}-tab-${item.id}`} role="tab" aria-controls={`${prefix}-panel-${item.id}`} aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => {
         let next = index;

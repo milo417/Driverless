@@ -88,12 +88,11 @@ WebHID 暴露设备的 HID 集合和报告，不给出统一的 DPI/宏命令。
 `lib/mouse-config.ts` 是独立的纯 TypeScript 模型，没有浏览器 HID、网络请求、硬件命令或第三方驱动导入。
 
 - `MouseConfig`：DPI 多档、回报率、LOD、Motion Sync、直线修正、去抖、按键绑定、宏事件、灯光、休眠和低电量阈值。
-- `MouseCapabilities`：每组分别为 `unsupported`、`unverified`、`read-only` 或 `editable`，并提供范围/选项。未知设备的范围为空，不复用演示范围。
+- `MouseCapabilities`：每组为 `unverified` 或 `editable`，并提供范围/选项。未知设备的范围为空，不复用演示范围。
 - `DEMO_CAPABILITIES` / `createDemoConfig()`：刻意构造的完整示例集合，不是某只鼠标的能力或读回。每份草稿相互独立，所有变化只作用于本地预览。
 - `MOUSE_PROFILES` / `getProfileCapabilities()`：识别 KO-ONE 与 ULX Sakura 的研究对象、附上来源；它们没有参数默认值，也没有解锁适配器。
-- `validateMouseConfig()`：检查范围与步进、离散档位、宏完整按下/释放、事件容量、引用完整性、主点击保留，并拒绝对未开放能力的编辑。只读基线保持原样时不会根据虚构的范围判错。
+- `validateMouseConfig()`：检查演示草稿的范围与步进、离散档位、宏完整按下/释放、事件容量、引用完整性和主点击保留。
 - `diffMouseConfig()`：按实际值变化输出字段路径；对象字段顺序不造成假修改，恢复原值后不再有差异。
-- `canWriteToDevice()`：必须同时处于设备模式、存在已验证适配器并启用设备写入。所有随本次发布的 profile 都不具备该权限；验证通过也不代表可以发报文。
 
 OpenMouse 只用于功能/设备资料研究。本次没有移植其驱动、编码器或 UI。既有目录快照仍固定在 `eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf`；公开可读不能自动当作已获代码再分发授权，已有来源记录见 [upstream-data.md](upstream-data.md)。
 
@@ -105,4 +104,4 @@ OpenMouse 只用于功能/设备资料研究。本次没有移植其驱动、编
 4. 只有明确了范围、目标设备与协议后，逐项修改并回读确认，再断连/重连确认持久化；失败保持原基线，不显示“已保存到鼠标”。
 5. 硬件写入和固件升级分开评估。本轮不包含固件升级器，也不运行模拟验证之外的报文。
 
-模型检查使用 `node --test tests/mouse-config.test.mjs`，覆盖错误步进、连接受限回报率、只读编辑拒绝、差异恢复、主点击保留、宏引用/成对事件与坏 JSON。它们是配置模型测试，不是硬件适配证明。
+模型检查使用 `node --test tests/mouse-config.test.mjs`，覆盖错误步进、连接受限回报率、差异恢复、主点击保留、宏引用/成对事件与格式错误的宏。它们是配置模型测试，不是硬件适配证明。
