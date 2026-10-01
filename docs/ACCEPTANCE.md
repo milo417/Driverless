@@ -9,7 +9,7 @@ npm ci
 npm run dev:local
 ```
 
-使用 Node.js 22.13+ 和桌面 Chrome / Edge，打开终端显示的 localhost 地址，默认 `http://127.0.0.1:4173`。启动时使用 `.mouselab-local/postgres` 里的本地 PostgreSQL（`embedded-postgres`，首次启动时创建，不需要 Docker），从两份本地来源目录导入 594 条公开资料（OpenMouse 345、厂商目录 249）。`/app?demo=1` 仅演示；真实鼠标从 `/app` 的选择入口授权。VIA 键盘使用 `/keyboard`，无设备预览为 `/keyboard?demo=1`。
+使用 Node.js 22.13+ 和桌面 Chrome / Edge，打开终端显示的 localhost 地址，默认 `http://127.0.0.1:4173`。启动时使用 `.mouselab-local/postgres` 里的本地 PostgreSQL（`embedded-postgres`，首次启动时创建，不需要 Docker），从两份本地来源目录导入 594 条公开资料（OpenMouse 345、厂商目录 249）。`/mouse?demo=1` 仅演示；真实鼠标从 `/mouse` 的选择入口授权。VIA 键盘使用 `/keyboard`，无设备预览为 `/keyboard?demo=1`。
 
 管理员入口 `/admin`，使用本机 `.mouselab-local/admin-token.txt` 的临时值。它每次启动轮换，不会写入交付包。生产仍按 [原部署说明](../DEPLOY.md) 配置自己的域名、数据库和密钥。
 
