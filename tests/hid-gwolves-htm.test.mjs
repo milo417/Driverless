@@ -49,7 +49,7 @@ test('HTM current and stored profile reads have literal native command bytes',()
 });
 test('HTM report normalization uses exact lengths, IDs and DataView bounds',()=>{
   for(const prefix of [false,true]){
-    assert.equal(codec.decodeHtmActiveProfile(view([99,3,4,5,6],5,prefix)),3);
+    assert.equal(codec.readHtmActiveProfile(view([99,3,4,5,6],5,prefix)).profile,3);
     const decoded=codec.decodeHtmProfile(view(profile(),6,prefix));assert.equal(decoded.bytes.length,500);assert.equal(decoded.bytes[0],100);
   }
   for(const length of [0,4,7,518,520,521]){
@@ -57,8 +57,6 @@ test('HTM report normalization uses exact lengths, IDs and DataView bounds',()=>
     assert.throws(()=>codec.decodeHtmProfile(view(bytes,6)));
   }
   assert.throws(()=>codec.decodeHtmProfile(view([4,...profile()],6)));
-  for(const value of [0,4,255])assert.throws(()=>codec.decodeHtmActiveProfile(view([0,value,0,0,0],5)));
-  assert.throws(()=>codec.decodeHtmActiveProfile(view([6,0,2,0,0,0],5)));
 });
 test('3360 zero code, separated high bytes and independent axes match the reviewed table',()=>{
   const data=profile(),before=data.slice(),decoded=codec.decodeHtmProfile(view(data,6));
@@ -149,7 +147,7 @@ test('HTM report id and length stay fatal',()=>{
   // A reply of the wrong length or from the wrong report is not the one that was asked for.
   assert.throws(()=>codec.readHtmActiveProfile(view([0,2,0,0],5)),/Invalid HTM Feature response length or report ID\./);
   assert.throws(()=>codec.readHtmActiveProfile(view([6,0,2,0,0,0],5)),/Invalid HTM Feature response length or report ID\./);
-  // The strict decoder keeps its exact message so existing callers are unaffected.
-  for(const value of [0,4,255])assert.throws(()=>codec.decodeHtmActiveProfile(view([0,value,0,0,0],5)),/HTM returned an unknown active profile\./);
+  // A profile outside 1-3 is not a framing fault: it is reported with no profile assumed.
+  for(const value of [0,4,255])assert.equal(codec.readHtmActiveProfile(view([0,value,0,0,0],5)).profile,null);
   assert.equal(codec.readHtmActiveProfile(view([0,255,0,0,0],5)).raw,255);
 });

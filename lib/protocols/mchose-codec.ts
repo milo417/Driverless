@@ -288,7 +288,6 @@ export function patchMchoseSettings(current:MchoseSettingsBody, changes:{dpi?:{s
 }
 
 export const MCHOSE_ADVANCED_SOURCE = 'https://www.mchose.com.cn/assets/purify.es-DezlYTby.js';
-export const MCHOSE_ADVANCED_SOURCE_SHA256 = '434a52291521372186b8f78808999ef00f85efd7c1f1169f1a53ac3a60d25ed6';
 
 export interface MchosePerformanceChange {
   lodIndex?:number;

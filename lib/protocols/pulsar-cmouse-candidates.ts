@@ -2,11 +2,8 @@ import type { HidDevice, HidReport } from '../hid';
 
 // Facts inspected from the official Bibimbap cMouse 1.3.12 source, 2026-09-09.
 export const PULSAR_C_SOURCE = 'https://bbb.pulsar.gg/cMouse/js/app.7df3eacb.js';
-export const PULSAR_C_SOURCE_SHA256 = 'bcd4de344d48a5d6358fcfe05b2533d8a926c9f7ff5ee01b72c267d9042a4c94';
 export const PULSAR_C_CONFIG_SOURCE = 'https://bbb.pulsar.gg/cMouse/cfg.json';
-export const PULSAR_C_CONFIG_SHA256 = 'dc85f446e4a3450d741c448ea59bc1eaf5cca61ba5f056924af33644053d9e11';
 export const PULSAR_C_SENSOR_SOURCE = 'https://bbb.pulsar.gg/cMouse/sensor.json';
-export const PULSAR_C_SENSOR_SHA256 = '72c4b019ad255c2ca0f5b66599e43df1798b9299d380dc108eff81245185cdb6';
 export type PulsarCSensor = 'pulsar x1' | '3950' | '3955';
 export interface PulsarCCandidate {readonly vendorId:0x3710;readonly productId:number;readonly model:string;readonly connection:'wired'|'receiver'|'unknown'}
 export const PULSAR_C_CANDIDATES:readonly PulsarCCandidate[]=Object.freeze([

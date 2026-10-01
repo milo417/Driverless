@@ -7,11 +7,14 @@ import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {
-  AEROX3, AEROX3_BRIGHTNESS_GROUP, aeroxCommand, aeroxDpi, aeroxInput, aeroxPolling, aeroxReply,
+  AEROX3, AEROX3_BRIGHTNESS_GROUP, aeroxCommand, aeroxInput, aeroxReply,
   encodeAeroxActiveStage, encodeAeroxBrightness, encodeAeroxDpi,
   encodeAeroxPolling, encodeAeroxTable, readAeroxTable, sameAeroxConfig, verifyAeroxAck,
   verifyAeroxFirmware, verifyAeroxSlot, type AeroxConfig, type AeroxEdit,
 } from './steelseries-aerox-codec';
+// GG's Aerox and Rival 3 DPI and polling maps agree; their frames and stage selectors differ.
+import { STEELSERIES_POLLING } from './steelseries-candidates';
+import { steelSeriesDpi } from './steelseries-codec';
 
 function exactReport(reports: HidReport[], bytes: number): boolean {
   return Array.isArray(reports) && reports.length === 1 && reports[0]?.reportId === 0 &&
@@ -98,7 +101,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
       buttonActions: aeroxButtonCapabilities(config.buttons),
     };
     if (table) {
-      const stages = table.codes.slice(0, table.count).map(aeroxDpi);
+      const stages = table.codes.slice(0, table.count).map(steelSeriesDpi);
       const stageIds = stages.map((_, index) => index + 1);
       const current = stages[table.active];
       state.dpi = { current, min: 200, max: 8500, step: 100, editableStages: stageIds };
@@ -111,8 +114,8 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
       message: `Aerox ${issue.field} at byte ${issue.offset}: ${issue.reason}`,
     })));
     if (config.pollingCode >= 1 && config.pollingCode <= 4) {
-      const hz = aeroxPolling[config.pollingCode - 1];
-      state.pollingRate = { current: hz, options: [...aeroxPolling] };
+      const hz = STEELSERIES_POLLING[config.pollingCode - 1];
+      state.pollingRate = { current: hz, options: [...STEELSERIES_POLLING] };
       state.telemetry!.pollingRateHz = hz;
     } else state.featureIssues!.push({ feature: 'polling-rate', message: 'Aerox returned an unsupported polling code. DPI remains independently readable.' });
     if (config.brightness <= 100) state.settingGroups!.push({

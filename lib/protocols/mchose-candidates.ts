@@ -2,7 +2,6 @@
  * independently by GET06/GET67. No firmware-version allowlist is used. */
 export const MCHOSE_MODEL_SOURCE='https://www.mchose.com.cn/assets/purify.es-DfJclCKp.js';
 export const MCHOSE_PROTOCOL_SOURCE='https://github.com/OpenMouse-Project/mouse-protocol/blob/afe443cbdd1f85fc629b998a4b06141078b91077/docs/mchose-protocol.md';
-export const MCHOSE_SOURCE_SHA256='ec61056f775349abd7e650466836c714d026d36ef314ef6b70b0de5d563e70b7';
 export interface MchoseModel {model:string;mouseProductIds:readonly number[];dpiMax:number;wiredMaxRate:number;links:readonly {vendorId:number;productId:number;maxRate:number}[];lod:readonly number[]}
 export const MCHOSE_VENDOR_IDS=[0x3837,0x5253] as const;
 const commonLinks=[{vendorId:0x5253,productId:0x1021,maxRate:1000},{vendorId:0x5253,productId:0x1020,maxRate:8000}];

@@ -117,7 +117,6 @@ test('a value this build cannot express is reported, not thrown away',()=>{
   assert.equal(codec.readPulsarCRate(Uint8Array.from([1,84])).hz,1000);
   const rate=codec.readPulsarCRate(Uint8Array.from([0x18,(0x55-0x18)&255]));
   assert.equal(rate.hz,null);assert.equal(rate.code,0x18);assert.match(rate.issue,/3000/);
-  assert.throws(()=>codec.decodePulsarCRate(Uint8Array.from([0x18,(0x55-0x18)&255])),/Unknown Pulsar polling-rate encoding\./);
   assert.throws(()=>codec.readPulsarCRate(Uint8Array.from([1,1])),/scalar checksum/,'the scalar checksum stays fatal');
   assert.match(codec.readPulsarCRate(Uint8Array.from([0,85])).issue,/divides to no frequency/,'code 0 must not be printed as Infinity Hz');
   // The strict wrapper's three messages are a shared contract and are unchanged.

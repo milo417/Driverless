@@ -1,7 +1,6 @@
 import type { HidDevice, HidReport } from '../hid';
 
 export const RAPOO_SOURCE = 'https://hub.rapoo.com/assets/index-BUVEkzlC.js';
-export const RAPOO_SOURCE_SHA256 = '774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e';
 export const RAPOO_DECLARATIONS_SOURCE = 'https://hub.rapoo.com/enc.data';
 export const RAPOO_DPI_SOURCE = 'https://hub.rapoo.com/assets/useDPI-sKWMo2oA.js';
 export const RAPOO_POLLING_SOURCE = 'https://hub.rapoo.com/assets/MousePerformanceUtil-DjjAGkM4.js';

@@ -1,5 +1,4 @@
 import {STEELSERIES_DPI_CODES, STEELSERIES_POLLING} from './steelseries-candidates';
-export const STEELSERIES_REPORT_BYTES = 32;
 /** A value in an already-framed Rival 3 reply that this build cannot interpret. */
 export interface SteelSeriesReadIssue {
   field:'stage-count' | 'active-stage' | 'dpi-code' | 'polling-code';
@@ -82,11 +81,6 @@ export function readSteelSeriesPolling(bytes:Uint8Array):{code:number | null; is
   if (bytes[0] < 1 || bytes[0] > 4) return {code:null, issue:{field:'polling-code', raw:[bytes[0]],
     reason:`polling code ${bytes[0]} is not one of the four the firmware names; the raw code is preserved and no rate is assumed`}};
   return {code:bytes[0]};
-}
-export function decodeSteelSeriesPolling(bytes:Uint8Array):number {
-  const reading = readSteelSeriesPolling(bytes);
-  if (reading.code === null) throw new Error('Invalid SteelSeries polling reply.'); // value: the polling code enum is a value, split out of the length check in readSteelSeriesPolling
-  return reading.code;
 }
 export function steelSeriesDpi(code:number):number {
   const i = STEELSERIES_DPI_CODES.indexOf(code); if (i < 0) throw new Error('Unknown SteelSeries DPI code.'); return 200 + i * 100;

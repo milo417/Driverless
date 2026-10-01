@@ -73,15 +73,6 @@ export function incottStateReadRequest(kind: IncottReadKind): Uint8Array<ArrayBu
   }
 }
 
-/** Windows HidD_*Feature uses report ID + body, so this is nine bytes. */
-export function incottWindowsFeatureBuffer(body: Uint8Array): Uint8Array<ArrayBuffer> {
-  const checked = payload(body);
-  const frame = new Uint8Array(INCOTT_PAYLOAD_BYTES + 1);
-  frame[0] = INCOTT_FEATURE_REPORT_ID;
-  frame.set(checked, 1);
-  return frame;
-}
-
 /**
  * WebHID receiveFeatureReport exposes OS data and may retain the report ID.
  * Accept an exact body or exact ID-9-prefixed frame, never arbitrary padding.

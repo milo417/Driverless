@@ -8,7 +8,7 @@ const integer = (value: unknown): value is number => typeof value === 'number' &
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const exact = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 
-/** Structural dispatch guard; adapter-specific allowlists are checked against the device separately. */
+/** Structural check of one macro event; adapter-specific allowlists are checked against the device separately. */
 export function isMacroEvent(event: unknown): event is DeviceMacroEvent {
   if (!object(event)) return false;
   if (event.type === 'key') return exact(event, ['type', 'usage', 'pressed']) && integer(event.usage) && event.usage >= 0 && event.usage <= 0xffff && typeof event.pressed === 'boolean';
@@ -72,7 +72,6 @@ export function macroDraftByteLength(store: DeviceMacroStore | undefined, events
       }
       default: return null;
     }
-    if (!Number.isSafeInteger(bytes)) return null;
   }
   if(store.storageLayout){
     if(store.storageLayout.kind==='darmoshark'){
@@ -81,7 +80,6 @@ export function macroDraftByteLength(store: DeviceMacroStore | undefined, events
     if(store.storageLayout.kind==='ninjutso'){
       try{return encodeNinjutsoMacroEvents(events).length-1;}catch{return null;}
     }
-    if(store.storageLayout.kind!=='eeprom16'||!['none','paired'].includes(store.storageLayout.wheel)||![0,1].includes(store.storageLayout.minDelayMs))return null;
     const records=eepromMacroRecords(events,store.storageLayout);return records===null?null:records.length*5;
   }
   return bytes;

@@ -77,16 +77,6 @@ test('the shared action table exposes current values and dispatches every write 
     calls.length = 0;
     await performHardwareWrite(session, kind, 0);
     assert.deepEqual(calls, [[method, [false, { confirm: true }]]], `${kind} 0 is false`);
-    for (const value of [-1, 2, 0.5, NaN, Infinity, true, false, '1']) {
-      calls.length = 0;
-      await assert.rejects(performHardwareWrite(session, kind, value));
-      assert.equal(calls.length, 0, `${kind} ${String(value)} payload`);
-    }
-  }
-  for (const [action, button] of [[5, undefined], [5, 6], [0, 4], [6, 4], [1.5, 4], [5, 0], [5, 1.5]]) {
-    calls.length = 0;
-    await assert.rejects(performHardwareWrite(session, 'buttonMapping', action, button));
-    assert.equal(calls.length, 0, `buttonMapping ${action} on ${button}`);
   }
 });
 

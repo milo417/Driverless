@@ -6,7 +6,6 @@ export const ASUS_POLLING_RATES=Object.freeze([125,250,500,1000]);
 export const ASUS_DEBOUNCE_MS=Object.freeze([12,16,20,24,28,32]);
 export type AsusRead='profile'|'settings';
 export interface AsusProfile {profile:number;activeStage:number|null;primary:[number,number,number];secondary:[number,number,number]}
-export interface AsusSettings {raw:Uint8Array<ArrayBuffer>;stages:number[];rate:number;angleSnapping?:boolean;debounceMs?:number}
 /** A value in an already-framed ASUS reply that this build cannot express. */
 export interface AsusReadIssue {field:'profile' | 'active-stage' | 'dpi' | 'polling-rate'; offset:number; raw:number[]; reason:string}
 export interface AsusProfileReading extends AsusProfile {issues:AsusReadIssue[]}
@@ -59,12 +58,6 @@ export function readAsusProfile(raw:Uint8Array,candidate:AsusCandidate):AsusProf
   return {profile:raw[10],activeStage:stage>candidate.dpiCount?null:stage||null,
     primary:[raw[15],raw[14],raw[13]],secondary:[raw[6],raw[5],raw[4]],issues};
 }
-/** Strict contract for the write path, expressed on the tolerant reader. Message unchanged. */
-export function decodeAsusProfile(raw:Uint8Array,candidate:AsusCandidate):AsusProfile {
-  const reading=readAsusProfile(raw,candidate);
-  if(reading.issues.length)throw new Error('Unsupported ASUS profile or active DPI stage.');
-  return {profile:reading.profile,activeStage:reading.activeStage,primary:reading.primary,secondary:reading.secondary};
-}
 export function validAsusDpi(value:number,candidate:AsusCandidate):boolean{return Number.isInteger(value)&&value>=100&&value<=candidate.dpiMax&&value%100===0;}
 /**
  * Tolerant read of the 0x12/0x04 reply.
@@ -101,14 +94,6 @@ export function readAsusSettings(raw:Uint8Array,candidate:AsusCandidate):AsusSet
   return {raw:Uint8Array.from(raw),stages:unreadable.length?null:stages,rate:ASUS_POLLING_RATES[rateIndex],
     ...(snapping<=1?{angleSnapping:snapping===1}:{}),
     ...(response>=2&&response<=7?{debounceMs:ASUS_DEBOUNCE_MS[response-2]}:{}),issues};
-}
-/** Strict contract for the write path, expressed on the tolerant reader. Message unchanged. */
-export function decodeAsusSettings(raw:Uint8Array,candidate:AsusCandidate):AsusSettings {
-  const reading=readAsusSettings(raw,candidate);
-  if(reading.issues.length)throw new Error('ASUS returned unsupported DPI or polling fields.');
-  return {raw:reading.raw,stages:reading.stages as number[],rate:reading.rate as number,
-    ...(reading.angleSnapping===undefined?{}:{angleSnapping:reading.angleSnapping}),
-    ...(reading.debounceMs===undefined?{}:{debounceMs:reading.debounceMs})};
 }
 /** Write one reviewed field. No whole-report defaults or unrelated values are sent. */
 function setting(field:number,value:number):Uint8Array<ArrayBuffer>{const packet=new Uint8Array(64);packet.set([0x51,0x31,field,0,value&255,value>>>8]);return packet;}

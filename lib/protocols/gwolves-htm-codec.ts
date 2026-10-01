@@ -46,12 +46,6 @@ export function readHtmActiveProfile(view:DataView):{profile:number|null; raw:nu
     issue:{feature:'profile', message:`HTM active profile ${profile} is not one of the three the vendor's own reader accepts; the raw byte is preserved, no profile is assumed and no stored profile is read.`}};
   return {profile, raw:profile};
 }
-/** Strict contract, expressed on the tolerant reader; the message is unchanged. */
-export function decodeHtmActiveProfile(view:DataView):number {
-  const reading=readHtmActiveProfile(view);
-  if(reading.profile===null)throw new Error('HTM returned an unknown active profile.');
-  return reading.profile;
-}
 
 export function encodeHtmProfileRead(profile:number):Uint8Array<ArrayBuffer> {
   if(!Number.isInteger(profile)||profile<1||profile>3)throw new Error('Invalid HTM stored profile.');

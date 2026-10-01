@@ -1,7 +1,6 @@
 import type { HidDevice, HidReport } from '../hid';
 
 export const DARMOSHARK_SOURCE = 'https://www.darmoshark.cc/main.c13d27c0c38ce98a.js';
-export const DARMOSHARK_SOURCE_SHA256 = '6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b';
 export const DARMOSHARK_DPI_SOURCE = 'https://www.darmoshark.cc/475.99a4c1e9f092f747.js';
 export const DARMOSHARK_SENSOR_SOURCE = 'https://www.darmoshark.cc/589.0581abc1e2cf1dd9.js';
 export interface DarmosharkCandidate {

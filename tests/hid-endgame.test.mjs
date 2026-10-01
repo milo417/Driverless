@@ -31,7 +31,7 @@ class Device extends EventTarget {
   }
 }
 const session = (d, options = {}) => createEndgameSession(d, {timeoutMs:50, ...options});
-const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.decodeEndgameConfig(p, candidate);};
+const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.readEndgameConfig(p, candidate);};
 
 test('source-listed Endgame PIDs require unique FF01:2 A0/A1 feature sizes', () => {
   for (const candidate of ENDGAME_CANDIDATES) {const d = new Device(); d.productId = candidate.productId; assert.equal(matchEndgameAdapter(d).hardwareVerified, false);}
@@ -42,7 +42,6 @@ test('XM2 8K 3367:1966 exposes only the independently compared wired configurati
   assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear XM2 8K');
   const candidate=ENDGAME_CANDIDATES.find(row=>row.productId===0x1966);
   assert.equal(candidate.family,'op1-8k');assert.equal(candidate.dpiMin,50);assert.equal(candidate.dpiMax,26000);
-  assert.equal(candidate.sourceSha256,'580a47db784a535dc72d051c7f4c2cb8c9907898fd08061d3c0ce54e2b3c7dfe');
   assert.deepEqual([...candidate.pollingRates],[1000,2000,4000,8000]);
   const s=session(d);try{
     const initial=await s.connect();assert.equal(initial.hardwareVerified,false);assert.equal(initial.connection,'wired');assert.equal(initial.dpi,undefined);
@@ -67,7 +66,7 @@ test('Purple Frost 3367:1976 has its own 50-step DPI range and A7 LOD encoding',
   const d=new Device();d.productId=0x1976;d.bytes[9]=0xa7;
   const candidate=ENDGAME_CANDIDATES.find(row=>row.productId===0x1976);
   assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear OP1 8K Purple Frost Limited Edition');
-  assert.equal(candidate.family,'op1-8k-pfle');assert.equal(candidate.sourceSha256,'b387001b6fb5e6655a7a4cf36c157e7028b222a9b03677848179c7fef7bcd1ed');
+  assert.equal(candidate.family,'op1-8k-pfle');
   assert.equal(validEndgameDpi(candidate,30000),true);assert.equal(validEndgameDpi(candidate,10),false);assert.equal(validEndgameDpi(candidate,10010),false);
   const s=session(d);try{
     let state=await s.connect();assert.deepEqual(state.liftOffDistance,{current:0.7,options:[0.7,1,2]});assert.deepEqual(state.settingGroups.map(group=>group.id),['endgame-dpi-1-axes','endgame-dpi-2-axes','endgame-dpi-3-axes']);
@@ -159,7 +158,7 @@ test('tuning with unknown smoothing isolates only that field and rejects ignored
 });
 test('OP1 8K v2 3367:1978 retains its piecewise range and the independently matched v2 configuration layout',async()=>{
   const d=new Device();d.productId=0x1978;d.bytes[11]=0;const candidate=ENDGAME_CANDIDATES.find(row=>row.productId===0x1978);
-  assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear OP1 8K v2');assert.equal(candidate.family,'xm2-8k-v2');assert.equal(candidate.sourceSha256,'05612cdc3c970f5f9ffd3e15587ffe932fdf3aefe5b52a5bcb61bfabee723742');
+  assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear OP1 8K v2');assert.equal(candidate.family,'xm2-8k-v2');
   for(const value of [10,9990,10000,10050,30000])assert.equal(validEndgameDpi(candidate,value),true);
   for(const value of [0,10010,10049,30050])assert.equal(validEndgameDpi(candidate,value),false);
   const s=session(d);try{

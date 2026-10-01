@@ -195,15 +195,3 @@ export const ERROR_TEXT: Record<DeviceErrorCode, Entry> = {
 export function formatDeviceError(data: DeviceErrorData, locale: Locale): string {
   return ERROR_TEXT[data.code][locale](data);
 }
-
-export interface DeviceErrorDescription {
-  /** The user-facing sentence. */
-  summary: string;
-  /** The English diagnostic, for the technical details. */
-  detail: string;
-  mayHaveChanged: boolean;
-}
-
-export function describeDeviceError(data: DeviceErrorData, locale: Locale): DeviceErrorDescription {
-  return { summary: formatDeviceError(data, locale), detail: data.message, mayHaveChanged: data.mayHaveChanged };
-}

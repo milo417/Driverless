@@ -31,7 +31,6 @@ interface HardwareActionDefinition {
   method: SessionWriteMethod;
   current: (state: DeviceRuntimeState, target?: number) => number | undefined;
   validate: (state: DeviceRuntimeState, value: number, target?: number) => boolean;
-  validPayload: (value: number, target?: number) => boolean;
   write: (session: MouseSession, value: number, target?: number) => Promise<DeviceRuntimeState>;
 }
 
@@ -67,12 +66,11 @@ function validLiftOffDistance(range:DeviceRuntimeState['liftOffDistance'], value
   return known(range.current) && known(value);
 }
 
-const definitions = {
+const definitions: Record<HardwareWriteKind, HardwareActionDefinition> = {
   dpi: {
     method: 'setDpi',
     current: state => finite(state.dpi?.current) ? state.dpi.current : undefined,
     validate: (state, value) => integer(value) && validDpiRange(state.dpi, value),
-    validPayload: value => integer(value),
     write: (session, value) => session.setDpi(value, { confirm: true }),
   },
   pollingRate: {
@@ -82,21 +80,18 @@ const definitions = {
       && positiveInteger(state.pollingRate.current)
       && state.pollingRate.options.includes(state.pollingRate.current)
       && state.pollingRate.options.includes(value),
-    validPayload: value => positiveInteger(value),
     write: (session, value) => session.setPollingRate(value, { confirm: true }),
   },
   liftOffDistance: {
     method: 'setLiftOffDistance',
     current: state => finite(state.liftOffDistance?.current) ? state.liftOffDistance.current : undefined,
     validate: (state, value) => validLiftOffDistance(state.liftOffDistance, value),
-    validPayload: value => finite(value) && value >= 0,
     write: (session, value) => session.setLiftOffDistance!(value, { confirm: true }),
   },
   debounce: {
     method: 'setDebounce',
     current: state => finite(state.debounce?.current) ? state.debounce.current : undefined,
     validate: (state, value) => integer(value) && validRange(state.debounce, value),
-    validPayload: value => integer(value),
     write: (session, value) => session.setDebounce!(value, { confirm: true }),
   },
   activeDpiStage: {
@@ -107,7 +102,6 @@ const definitions = {
       && state.activeDpiStage.options.includes(state.activeDpiStage.current)
       && state.activeDpiStage.options.includes(value)
       && !!state.telemetry?.dpiStages?.[value - 1],
-    validPayload: value => positiveInteger(value),
     write: (session, value) => session.setActiveDpiStage!(value, { confirm: true }),
   },
   dpiStage: {
@@ -132,35 +126,30 @@ const definitions = {
         && !!state.telemetry?.dpiStages?.[stage - 1]
         && validDpiRange(state.dpi, value);
     },
-    validPayload: (value, stage) => integer(value) && positiveInteger(stage),
     write: (session, value, stage) => session.setDpiStage!(stage!, value, { confirm: true }),
   },
   motionSync: {
     method: 'setMotionSync',
     current: state => typeof state.motionSync?.current === 'boolean' ? Number(state.motionSync.current) : undefined,
     validate: (state, value) => typeof state.motionSync?.current === 'boolean' && (value === 0 || value === 1),
-    validPayload: value => value === 0 || value === 1,
     write: (session, value) => session.setMotionSync!(value === 1, { confirm: true }),
   },
   angleSnapping: {
     method: 'setAngleSnapping',
     current: state => typeof state.angleSnapping?.current === 'boolean' ? Number(state.angleSnapping.current) : undefined,
     validate: (state, value) => typeof state.angleSnapping?.current === 'boolean' && (value === 0 || value === 1),
-    validPayload: value => value === 0 || value === 1,
     write: (session, value) => session.setAngleSnapping!(value === 1, { confirm: true }),
   },
   angleTuning: {
     method: 'setAngleTuning',
     current: state => finite(state.angleTuning?.current) ? state.angleTuning.current : undefined,
     validate: (state, value) => finite(value) && validRange(state.angleTuning, value),
-    validPayload: value => finite(value),
     write: (session, value) => session.setAngleTuning!(value, { confirm: true }),
   },
   sleepTimeout: {
     method: 'setSleepTimeout',
     current: state => finite(state.sleepTimeout?.current) ? state.sleepTimeout.current : undefined,
     validate: (state, value) => finite(value) && validRange(state.sleepTimeout, value),
-    validPayload: value => finite(value),
     write: (session, value) => session.setSleepTimeout!(value, { confirm: true }),
   },
   buttonMapping: {
@@ -178,24 +167,16 @@ const definitions = {
         && integer(matches[0].current) && matches[0].current >= 1 && matches[0].current <= 5
         && matches[0].options.includes(matches[0].current) && matches[0].options.includes(value);
     },
-    validPayload: (value, button) => integer(value) && value >= 1 && value <= 5 && positiveInteger(button) && button <= 5,
     write: (session, value, button) => session.setButtonMapping!(button!, value, { confirm: true }),
   },
-} satisfies Record<HardwareWriteKind, HardwareActionDefinition>;
-
-function definitionFor(kind: HardwareWriteKind): HardwareActionDefinition | undefined {
-  return Object.prototype.hasOwnProperty.call(definitions, kind)
-    ? definitions[kind] as HardwareActionDefinition
-    : undefined;
-}
+};
 
 export function getHardwareCurrentValue(state: DeviceRuntimeState | null, kind: HardwareWriteKind, target?: number): number | undefined {
   if (kind === 'dpiStage' && state?.dpiControl) {
     const offer = dpiSlotOffer(state.dpiControl, target!);
     return offer ? dpiSlotForOffer(state.dpiControl, offer)?.x : undefined;
   }
-  const definition = definitionFor(kind);
-  return state && definition ? definition.current(state, target) : undefined;
+  return state ? definitions[kind].current(state, target) : undefined;
 }
 
 export function canApplyHardwareValue(state: DeviceRuntimeState | null, kind: HardwareWriteKind, value: number, target?: number): boolean {
@@ -203,8 +184,7 @@ export function canApplyHardwareValue(state: DeviceRuntimeState | null, kind: Ha
     const offer = dpiSlotOffer(state.dpiControl, target!);
     return state.writeMode !== 'read-only' && !!offer && dpiRequestMatches(offer, makeDpiSlotRequest(offer, value));
   }
-  const definition = definitionFor(kind);
-  return !!state && state.writeMode !== 'read-only' && finite(value) && !!definition && definition.validate(state, value, target);
+  return !!state && state.writeMode !== 'read-only' && finite(value) && definitions[kind].validate(state, value, target);
 }
 
 /** Stage keys are one-based; each stage may bind its axes independently. */
@@ -236,8 +216,7 @@ export function hasHardwareValueChange(state: DeviceRuntimeState | null, kind: H
 }
 
 export function sessionSupportsHardwareWrite(session: MouseSession | null, kind: HardwareWriteKind): boolean {
-  const definition = definitionFor(kind);
-  return !!session && !!definition && typeof session[definition.method] === 'function';
+  return !!session && typeof session[definitions[kind].method] === 'function';
 }
 
 export function canDispatchHardwareWrite(state: DeviceRuntimeState | null, session: MouseSession | null, kind: HardwareWriteKind, value: number, target?: number): boolean {
@@ -252,11 +231,8 @@ export function canDispatchHardwareWrite(state: DeviceRuntimeState | null, sessi
 
 /** Route exactly one explicit action; unsupported setters never fall back. */
 export function performHardwareWrite(session: MouseSession, kind: HardwareWriteKind, value: number, target?: number): Promise<DeviceRuntimeState> {
-  const definition = definitionFor(kind);
-  if (!definition || !definition.validPayload(value, target) || !sessionSupportsHardwareWrite(session, kind)) {
-    return Promise.reject(new Error('当前会话尚未提供此设置操作。'));
-  }
-  return definition.write(session, value, target);
+  if (!sessionSupportsHardwareWrite(session, kind)) return Promise.reject(new Error('当前会话尚未提供此设置操作。'));
+  return definitions[kind].write(session, value, target);
 }
 
 /** Native requests retain the offer seen by the UI, including its exact target

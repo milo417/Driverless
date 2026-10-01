@@ -5,7 +5,6 @@ import {SCYROX_BUTTON_ACTIONS, SCYROX_KEYBOARD_USAGES, encodeScyroxButtonRecord,
 // Independently verified against Scyrox n6/oy/u6/ay and the Macro UI. Its
 // five-byte action/delay records match the VGN serializer, but binding limits
 // and the six physical-button slots are Scyrox-specific.
-export const SCYROX_MACRO_BASE = 768, SCYROX_MACRO_BYTES = 384, SCYROX_MACRO_SLOTS = 6;
 const integer = (value:number,min:number,max:number) => Number.isInteger(value) && value>=min && value<=max;
 const knownUsages = new Set(SCYROX_KEYBOARD_USAGES.map(row=>row.usage));
 export function scyroxMacroSnapshot(raw:Uint8Array):Uint8Array {

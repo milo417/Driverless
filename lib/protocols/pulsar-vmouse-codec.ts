@@ -110,11 +110,6 @@ export function readPulsarVBoolean(payload: Uint8Array, what = 'flag'): {value: 
     reason: `${what} byte ${payload[0]} is neither of the two states this build has evidence for; the raw byte is preserved and the flag is not assumed false`}};
   return {value: payload[0] === 1};
 }
-export function decodePulsarVBoolean(payload: Uint8Array): boolean {
-  const reading = readPulsarVBoolean(payload);
-  if (reading.value === null) throw new Error('Invalid Pulsar boolean response.');
-  return reading.value;
-}
 export function decodePulsarVPid(payload: Uint8Array): number {
   if (payload.length !== 2) {
     throw new Error('Invalid Pulsar mouse PID.');
@@ -183,13 +178,6 @@ export function readPulsarVDpi(payload: Uint8Array, stage: number): {value: Puls
   }
   return {value: { x, y, bound: payload[1] === 1 }};
 }
-/** Strict contract for every write path, expressed on the tolerant reader. Messages unchanged. */
-export function decodePulsarVDpi(payload: Uint8Array, stage: number): PulsarVDpiStage {
-  const reading = readPulsarVDpi(payload, stage);
-  if (reading.issue?.field === 'dpi-binding') throw new Error('Pulsar DPI stage echo or binding mismatch.'); // value: the binding flag is a value, split out of the stage echo in readPulsarVDpi
-  if (reading.value === null) throw new Error('Invalid Pulsar DPI values.'); // value: the 50-42000 range is the vendor's writeDpiValue rule, not a read rule
-  return reading.value;
-}
 /**
  * The vendor's readReportRate ends `const t = e[4], n = qo[t]; return void 0 === n ? null :
  * {rateVal: t, hz: n}` - an unlisted code is null, not an error. Degrading here matches what
@@ -202,11 +190,6 @@ export function readPulsarVPolling(payload: Uint8Array): {value: number | null; 
     reason: `polling code ${payload[0]} is not in the reviewed table; the raw code is preserved and no rate is assumed`}};
   return {value: rates[payload[0]]};
 }
-export function decodePulsarVPolling(payload: Uint8Array): number {
-  const reading = readPulsarVPolling(payload);
-  if (reading.value === null) throw new Error('Unknown Pulsar polling rate.');
-  return reading.value;
-}
 /**
  * 255 is the vendor's own "not ready" sentinel (`255 === t ? {isReady: !1, levelPercent: 0}`)
  * and keeps meaning that. Any other out-of-range code degrades instead of costing the read.
@@ -218,12 +201,6 @@ export function readPulsarVBattery(payload: Uint8Array): {value: number | null; 
   if (payload[0] > 20 && payload[0] !== 255) return {value: null, issue: {field: 'battery', raw: [...payload],
     reason: `battery code ${payload[0]} is above the 20 steps this build has evidence for; the raw code is preserved and no percentage is assumed`}};
   return {value: payload[0] === 255 ? null : payload[0] * 5};
-}
-export function decodePulsarVBattery(payload: Uint8Array): number | null {
-  if (payload.length !== 1 || (payload[0] > 20 && payload[0] !== 255)) {
-    throw new Error('Invalid Pulsar battery level.');
-  }
-  return payload[0] === 255 ? null : payload[0] * 5;
 }
 export function decodePulsarVFirmware(payload: Uint8Array): string {
   if (payload.length !== 2 || payload.every(byte => byte === 0) || payload.every(byte => byte === 255)) {

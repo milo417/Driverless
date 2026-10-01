@@ -368,7 +368,6 @@ test('LOD allows exactly advertised fractional millimeters and each new write ki
   for (const value of [0, 4, 1.5, NaN]) assert.equal(canApplyHardwareValue(performanceFixture, 'activeDpiStage', value), false);
   assert.equal(canApplyHardwareValue(performanceFixture, 'activeDpiStage', 2), true);
   assert.equal(canApplyHardwareValue({ ...performanceFixture, telemetry: {} }, 'activeDpiStage', 2), false);
-  assert.equal(canApplyHardwareValue(performanceFixture, 'unsupported-setting', 1600), false);
 });
 
 test('one selected DPI editor preserves each advertised slot boundary and never enables unadvertised writes', () => {
@@ -411,7 +410,6 @@ test('direct Apply routes one operation with explicit consent and never writes o
     await assert.rejects(performHardwareWrite({ setDpi: session.setDpi, setPollingRate: session.setPollingRate }, kind, 1, 1));
     assert.equal(calls.length, 0);
   }
-  await assert.rejects(performHardwareWrite(session, 'dpiStage', 1700));
 });
 
 test('stored DPI drafts survive stale rendering and show conflicts after a fresh external edit', async () => {

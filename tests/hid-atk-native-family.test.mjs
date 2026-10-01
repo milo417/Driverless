@@ -19,7 +19,7 @@ for(const sensor of Object.keys(oracle.ranges))test(`native ${sensor} complete s
   for(const row of rows){
     const encoded=codec.encodeEepromDpi(row.x,row.y,sensor);
     assert.deepEqual([...encoded],row.frame.slice(5,9));
-    assert.deepEqual(codec.decodeEepromDpi(encoded,sensor),{x:row.x,y:row.y});
+    assert.deepEqual(codec.readEepromDpi(encoded,sensor),{x:row.x,y:row.y,issues:[]});
     const bytes=Uint8Array.from(row.frame.slice(5,13));
     assert.deepEqual([...codec.encodeEepromConfigWrite(12,bytes)],row.frame);
   }
@@ -29,7 +29,7 @@ test('nonlinear layouts and doubled flags are distinct from classic 3395',()=>{
   const se=codec.encodeEepromDpi(800,18000,'PAW3395SE'),s15=codec.encodeEepromDpi(800,16000,'PAW3315');
   assert.equal(se[0],18);assert.equal(s15[0],19);assert.equal(se[2],0x20);assert.equal(s15[2],0x20);
   assert.throws(()=>codec.encodeEepromDpi(11550,200,'PAW3395SE'));
-  for(const sensor of ['PAW3395SE','PAW3311','PAW3315'])assert.throws(()=>codec.decodeEepromDpi(Uint8Array.of(0,0,0,85),sensor));
+  for(const sensor of ['PAW3395SE','PAW3311','PAW3315']){const reading=codec.readEepromDpi(Uint8Array.of(0,0,0,85),sensor);assert.deepEqual([reading.x,reading.y],[null,null]);}
 });
 for(const row of oracle.identities)test(`${row.model} exact native identity reuses EEPROM DPI, stage and rate`,async()=>{
   const d=new Device(row),s=createMouseSession(d,{timeoutMs:100});
