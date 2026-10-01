@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { parseModule, registeredSessionFiles } from '../scripts/session-errors-scan.mjs';
+import { registeredSessionModules } from '../scripts/io-trace-diff.mjs';
 
 // Every MOUSE_DRIVERS module runs on the shared session core
 // (lib/protocols/core/session.ts). This check keeps every device call in a
@@ -46,7 +46,7 @@ function insideBoundedIo(node) {
 
 /** Every device call in one session file outside the core's bounds, as `line: reason`. */
 export function structureProblems(text, file = 'session.ts') {
-  const { source } = parseModule(text, file, root);
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const problems = [];
   const report = (node, reason) => problems.push(`${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}: ${reason}`);
   const visit = node => {
@@ -58,7 +58,8 @@ export function structureProblems(text, file = 'session.ts') {
   return problems;
 }
 
-const files = registeredSessionFiles(root);
+const registry = readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8');
+const files = registeredSessionModules(registry).map(module => `lib/protocols/${module}.ts`);
 
 test('the scan covers every MOUSE_DRIVERS module, HID++ included', () => {
   assert.ok(files.length > 1);
