@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   # Runs once: the type check, the VPS release build with its smoke checks, and
-  # the gateway upload dry run. The test shards need only the two Vite builds.
+  # the gateway upload dry run. The test shards need only the SSR website build.
   build:
     name: Types, release build and gateway
     runs-on: ubuntu-24.04
@@ -82,8 +82,6 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build the VPS client
-        run: npx vite build --config vite.vps.config.ts
       - name: Build the SSR website
         run: npx vite build --config vite.ssr.config.ts
       - name: Run assigned product tests

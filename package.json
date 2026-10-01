@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "node scripts/dev-local.mjs",
     "build": "npm run build:website",
-    "build:vps": "vite build --config vite.vps.config.ts",
     "test": "node scripts/verify.mjs",
     "db:migrate": "node server/migrate.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
