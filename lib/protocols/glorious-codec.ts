@@ -60,13 +60,9 @@ export function readGloriousEternalResearchBlock(block:Uint8Array) {
     pollingHz:pollingUsable ? POLLING[block[2] - 1] : undefined, issues, runtimeEligible:false as const};
 }
 /**
- * Strict entry: signature and every message unchanged, built on the tolerant reader.
- *
- * One literal per branch rather than `throw new Error(issues[0].strictMessage)`:
- * scripts/decode-throw-scan.mjs can only record a computed message's source text, so the
- * property read froze all three as one opaque baseline entry. `field` is annotated with the
- * branches this function covers, so widening GloriousReadIssue['field'] stops compiling
- * here, and tests/hid-glorious.test.mjs pins each literal to the issue's own strictMessage.
+ * Strict entry built on the tolerant reader: throws on the first issue, one message per
+ * field. `field` is annotated with the branches this function covers, so widening
+ * GloriousReadIssue['field'] stops compiling here.
  */
 export function decodeGloriousEternalResearchBlock(block:Uint8Array) {
   const reading = readGloriousEternalResearchBlock(block);

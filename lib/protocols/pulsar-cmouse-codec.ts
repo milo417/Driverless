@@ -101,12 +101,8 @@ export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
 /** Which of the three value conditions rejected an axis. Never a framing condition. */
 export type PulsarCAxisIssueCode = 'range' | 'gap' | 'step';
 /**
- * The strict rejection for each of the three codes, one literal per branch rather than a
- * table indexed by the code: scripts/decode-throw-scan.mjs can only record a computed
- * message's source text, so a lookup froze all three as one opaque baseline entry and a
- * fourth code would have moved nothing. Both strict entries call this, so the scan keys each
- * literal by its call site. `satisfies` closes the chain: widening PulsarCAxisIssueCode
- * without a branch here stops compiling.
+ * The strict rejection for each of the three codes. `satisfies` closes the chain:
+ * widening PulsarCAxisIssueCode without a branch here stops compiling.
  */
 function rejectPulsarCAxis(code:PulsarCAxisIssueCode):never {
   if(code==='range')throw new Error('Unsupported Pulsar DPI.');
