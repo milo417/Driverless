@@ -13,7 +13,6 @@ function acquiredClient(client) {
   const check = () => { if (connectionError) throw connectionError; };
   return {
     get error() { return connectionError; },
-    check,
     async query(...args) {
       check();
       const result = await client.query(...args);
