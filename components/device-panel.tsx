@@ -14,8 +14,7 @@ import { hidDeviceIncludes } from '@/lib/protocols/hid-feature-group';
 import { requestCatalogDevices, type CatalogConnectTarget } from '@/lib/catalog-connection';
 import { MOUSE_CHOOSER_FILTERS } from '@/lib/chooser-filters';
 import { CATALOG_MATCH_NOTICE, NO_WEBHID_NOTICE, chooserErrorNotice, connectSteps, emptyChoiceNotice, type ChooserMode, type ConnectStepId, type PanelNotice } from '@/lib/connect-flow';
-import { hex } from '@/lib/catalog-view';
-import { DEMO_DEVICE } from '@/shared/device-schema.mjs';
+import { DEMO_DEVICE, hex } from '@/shared/device-schema.mjs';
 
 const subscribeToEnvironment = () => () => {};
 const readHidSupport = () => !!getHid() && window.isSecureContext;

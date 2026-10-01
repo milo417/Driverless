@@ -222,7 +222,7 @@ function Compatibility({ l }: { l: Localize }) {
     <Section id="adapter-scope" title={l('各品牌支持什么', 'Support by brand')}>
       <p>{l('以下是当前已接入的品牌与型号范围。表中列出主要功能；同名鼠标的有线、接收器和不同版本可能有所区别。点击品牌查看具体型号与连接方式。', 'These brands and model families currently have drivers. The table lists their main features; wired, receiver and hardware variants can differ. Select a brand to find exact models and connections.')}</p>
       <Table label={l('品牌与支持功能', 'Brands and supported features')} headers={[l('品牌与型号', 'Brand and models'), l('支持功能', 'Supported features')]}>
-        {SUPPORT_OVERVIEW.map(row => <tr key={row.brand}><th scope="row"><a href={`/support?query=${encodeURIComponent(row.brand === 'ATK / VXE' ? 'ATK' : row.brand)}`}>{row.brand}</a><br/><span className="docs-model-list">{l(row.models.zh,row.models.en)}</span></th><td>{l(row.features.zh,row.features.en)}</td></tr>)}
+        {SUPPORT_OVERVIEW.map(row => <tr key={row.brand}><th scope="row"><a href={`/support?query=${encodeURIComponent(row.query)}`}>{row.brand}</a><br/><span className="docs-model-list">{l(row.models.zh,row.models.en)}</span></th><td>{l(row.features.zh,row.features.en)}</td></tr>)}
         <tr><th scope="row"><a href="/docs/keyboard">VIA {l('键盘', 'keyboards')}</a></th><td>{l('支持 VIA 9–13：读取键位层，查看和修改单个键位。需要导入对应键盘的定义文件。', 'VIA 9–13: read keymap layers and view or change individual keys. Import the definition file for your keyboard.')}</td></tr>
       </Table>
       <p>{l('共享平台不代表所有型号都已接入。Redragon、Microsoft、moddoMOUSE 等仍只有研究或离线模块，暂不列为网站支持。', 'A shared platform does not mean every model has a driver. Redragon, Microsoft and moddoMOUSE currently have research or offline modules only and are not listed as website support.')}</p>

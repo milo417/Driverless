@@ -1,3 +1,4 @@
+import { hex } from '../shared/device-schema.mjs';
 import { getCatalogOptionStatus } from './catalog-support-view';
 import { ADAPTER_CANDIDATES, catalogSupport, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
 
@@ -26,7 +27,6 @@ export type CatalogFilters = {
   source: 'all' | 'verified' | 'unverified' | 'unmarked' | 'local';
 };
 export const EMPTY_CATALOG_FILTERS: CatalogFilters = {query:'',brand:'all',status:'all',connection:'all',feature:'all',source:'all'};
-export const hex = (value:number) => value.toString(16).padStart(4,'0').toUpperCase();
 export const recordKey = (record:CompatibilityRecord) => JSON.stringify([record.sourceId || 'catalog', record.id]);
 const usbKey = (id:{vendorId:number;productId:number}) => `${id.vendorId}:${id.productId}`;
 const brandKey = (brand:string) => brand.trim().toLowerCase();
@@ -144,7 +144,8 @@ export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGrou
   }
   return [...groups.values()].sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.name.localeCompare(b.name,'en') || a.key.localeCompare(b.key,'en'));
 }
-const usbQuery = (query:string) => query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
+/** The vendor and product hex digits of a `VID:PID` query, or null for any other query. */
+export const usbQuery = (query:string) => query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
 function filterGroupOptions(options:readonly CatalogOption[], filters:CatalogFilters):CatalogOption[] {
   return options.flatMap(option=>{
     if(filters.connection!=='all' && option.connection!==filters.connection) return [];

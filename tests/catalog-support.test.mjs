@@ -153,6 +153,7 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
     '@/lib/protocols/adapter-metadata': {adapterFunctions},
     '@/lib/catalog-view': catalogView,
     '@/lib/catalog-support-view': supportView,
+    '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
     'lucide-react': await import('lucide-react'),
   });
   try {

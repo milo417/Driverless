@@ -51,6 +51,7 @@ async function expandedCatalog(data) {
       '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
       '@/lib/hid': {api(){throw new Error('No network expected');}},
       '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
+      '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
       '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
       '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
       'lucide-react': await import('lucide-react'),

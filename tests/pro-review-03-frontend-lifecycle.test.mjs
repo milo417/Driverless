@@ -211,7 +211,8 @@ test('lazy brand tables open, paginate and close without requesting a device', a
   const h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData: {devices: []}, onConnect() {connects++;}}, {
     '@/lib/hid': {api() {throw new Error('No network expected');}},
     '@/lib/protocols/adapter-metadata': {adapterFunctions: () => ''},
-    '@/lib/catalog-view': {EMPTY_CATALOG_FILTERS: filters, isCompleteCatalog: () => true, buildCatalogView: () => [], groupCatalogEntries: () => groups, filterCatalogGroups: value => value, hex: String},
+    '@/lib/catalog-view': {EMPTY_CATALOG_FILTERS: filters, isCompleteCatalog: () => true, buildCatalogView: () => [], groupCatalogEntries: () => groups, filterCatalogGroups: value => value},
+    '@/shared/device-schema.mjs': {hex: String},
     '@/lib/catalog-support-view': {getCatalogSupportCounts: () => ({}), getCatalogOptionStatus: () => 'not-adapted'},
   });
   assert.equal(h.nodes().filter(node => node.type === 'table').length, 0);

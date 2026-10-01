@@ -1,7 +1,9 @@
 // User-facing overview. Exact connection and firmware limits live in the device catalog.
+// `query` is what the brand link searches the catalog for.
 export const SUPPORT_OVERVIEW = [
   {
     "brand": "Logitech",
+    "query": "Logitech",
     "models": {
       "zh": "G102 / G103 / G203、PRO 系列及对应接收器",
       "en": "G102 / G103 / G203, PRO models and matching receivers"
@@ -13,6 +15,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "CRDRAKO",
+    "query": "CRDRAKO",
     "models": {
       "zh": "KO-ONE",
       "en": "KO-ONE"
@@ -24,6 +27,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "LAMZU",
+    "query": "LAMZU",
     "models": {
       "zh": "Maya / Maya X / TACHI / INCA / PARO / THORN / Atlantis 指定版本",
       "en": "Maya / Maya X / TACHI / INCA / PARO / THORN / Atlantis (select versions)"
@@ -35,6 +39,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "WLMOUSE",
+    "query": "WLMOUSE",
     "models": {
       "zh": "BEAST / MINI / MAX / STRIDER / YING / SWORD X 指定版本",
       "en": "BEAST / MINI / MAX / STRIDER / YING / SWORD X (select versions)"
@@ -46,6 +51,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Razer",
+    "query": "Razer",
     "models": {
       "zh": "41 个已列出的型号或版本，含 Viper V4 Pro",
       "en": "41 listed models or variants, including Viper V4 Pro"
@@ -57,6 +63,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Finalmouse",
+    "query": "Finalmouse",
     "models": {
       "zh": "ULX / SLX",
       "en": "ULX / SLX"
@@ -68,6 +75,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Pulsar",
+    "query": "Pulsar",
     "models": {
       "zh": "eS Xlite 与目录列出的 cMouse 系列",
       "en": "eS Xlite and listed cMouse models"
@@ -79,6 +87,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "ATK / VXE",
+    "query": "ATK",
     "models": {
       "zh": "F1 / X1 / Z1 / U2 / Y9 / A9 / MAD / R2 / V3 / X3 等指定版本",
       "en": "F1 / X1 / Z1 / U2 / Y9 / A9 / MAD / R2 / V3 / X3 (select versions)"
@@ -90,6 +99,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "VGN",
+    "query": "VGN",
     "models": {
       "zh": "Dragonfly F2 Master",
       "en": "Dragonfly F2 Master"
@@ -101,6 +111,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Ninjutso",
+    "query": "Ninjutso",
     "models": {
       "zh": "Sora V2",
       "en": "Sora V2"
@@ -112,6 +123,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "MCHOSE",
+    "query": "MCHOSE",
     "models": {
       "zh": "M7 / L7 / A7 指定版本、A7X Ultra、A7 Ultra(RE)、K7 Ultra、AX5 V2",
       "en": "M7 / L7 / A7 (select versions) / A7X Ultra / A7 Ultra(RE) / K7 Ultra / AX5 V2"
@@ -123,6 +135,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Darmoshark",
+    "query": "Darmoshark",
     "models": {
       "zh": "目录列出的 16 个有线型号",
       "en": "16 wired models listed in the catalog"
@@ -134,6 +147,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Endgame Gear",
+    "query": "Endgame Gear",
     "models": {
       "zh": "OP1 / OP1 RGB / OP1 8K 系列、XM1r、XM2 8K 系列",
       "en": "OP1 / OP1 RGB / OP1 8K series / XM1r / XM2 8K series"
@@ -145,6 +159,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Incott",
+    "query": "Incott",
     "models": {
       "zh": "Ghero / G23 / G24 / G29 / G23V2 / FM23（6 款）",
       "en": "Ghero / G23 / G24 / G29 / G23V2 / FM23 (6 models)"
@@ -156,6 +171,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Pwnage",
+    "query": "Pwnage",
     "models": {
       "zh": "StormBreaker V2 / Max CF / Trinity / StormBreaker V3（4 款）",
       "en": "StormBreaker V2 / Max CF / Trinity / StormBreaker V3 (4 models)"
@@ -167,6 +183,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "AULA",
+    "query": "AULA",
     "models": {
       "zh": "V1 / V1 Pro / V3 / V3 Pro / V3 SE（5 款）",
       "en": "V1 / V1 Pro / V3 / V3 Pro / V3 SE (5 models)"
@@ -178,6 +195,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Valkyrie",
+    "query": "Valkyrie",
     "models": {
       "zh": "M5 / M5 Lite / M5 Pro 指定有线版本",
       "en": "M5 / M5 Lite / M5 Pro (select wired versions)"
@@ -189,6 +207,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Scyrox",
+    "query": "Scyrox",
     "models": {
       "zh": "V6 / V8 与目录列出的 PAW3955 版本",
       "en": "V6 / V8 and the listed PAW3955 variant"
@@ -200,6 +219,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "G-Wolves",
+    "query": "G-Wolves",
     "models": {
       "zh": "HTX Ultra / GW_056、旧 EEPROM 版本、HTM",
       "en": "HTX Ultra / GW_056, legacy EEPROM models and HTM"
@@ -211,6 +231,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "SteelSeries",
+    "query": "SteelSeries",
     "models": {
       "zh": "Rival 3 有线 / Aerox 3 有线",
       "en": "Rival 3 wired / Aerox 3 wired"
@@ -222,6 +243,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Keychron",
+    "query": "Keychron",
     "models": {
       "zh": "M6 / Nape Pro 轨迹球",
       "en": "M6 / Nape Pro trackball"
@@ -233,6 +255,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "ASUS",
+    "query": "ASUS",
     "models": {
       "zh": "ROG Keris / Gladius II Origin / Gladius II Origin PNK LTD 有线",
       "en": "ROG Keris / Gladius II Origin / Gladius II Origin PNK LTD wired"
@@ -244,6 +267,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Rapoo",
+    "query": "Rapoo",
     "models": {
       "zh": "VT0 / VT3S / VT3 指定有线版本",
       "en": "VT0 / VT3S / VT3 (select wired versions)"
@@ -255,6 +279,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "ROCCAT",
+    "query": "ROCCAT",
     "models": {
       "zh": "Kone EMP",
       "en": "Kone EMP"
@@ -266,6 +291,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Corsair",
+    "query": "Corsair",
     "models": {
       "zh": "NIGHTSWORD RGB",
       "en": "NIGHTSWORD RGB"
@@ -277,6 +303,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Glorious",
+    "query": "Glorious",
     "models": {
       "zh": "Model O Eternal",
       "en": "Model O Eternal"
@@ -288,6 +315,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "K-snake",
+    "query": "K-snake",
     "models": {
       "zh": "X11 有线 / 接收器",
       "en": "X11 wired / receiver"
@@ -299,6 +327,7 @@ export const SUPPORT_OVERVIEW = [
   },
   {
     "brand": "Zaunkoenig",
+    "query": "Zaunkoenig",
     "models": {
       "zh": "M2K / M3K",
       "en": "M2K / M3K"
