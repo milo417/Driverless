@@ -1,6 +1,6 @@
 import { hex } from '../shared/device-schema.mjs';
 import { getCatalogOptionStatus } from './catalog-support-view';
-import { ADAPTER_CANDIDATES, catalogSupport, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
+import { ADAPTER_CANDIDATES, catalogSupport, USB_IDENTITY_KINDS, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
 
 export interface CompatibilityRecord {
   id: string; sourceId?: string; brand: string; model: string; protocol: string;
@@ -77,7 +77,6 @@ export function buildCatalogView(records:readonly CompatibilityRecord[], include
   return entries.sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.record.model.localeCompare(b.record.model,'en') || recordKey(a.record).localeCompare(recordKey(b.record),'en'));
 }
 
-const usbIdentityKinds = new Set(['usb-product', 'receiver-or-accessory', 'vendor-declared-transport']);
 const connectionOrder:Record<CatalogConnection,number> = {wired:0,receiver:1,wireless:2,bluetooth:3,unknown:4};
 const normalizedLabel = (value:string) => value.trim().replace(/\s+/g,' ').normalize('NFKC').toLowerCase();
 function displayName(brand:string, model:string) {
@@ -88,7 +87,7 @@ function displayName(brand:string, model:string) {
   return model.toLowerCase().startsWith(prefix.toLowerCase()) && !remainder.startsWith('/') ? remainder : model.trim();
 }
 function hasUsbIdentity(item:CatalogEntry, vendorId:number, productId:number) {
-  return usbIdentityKinds.has(item.record.identityKind) && item.record.identifiers.some(identifier=>identifier.vendorId===vendorId && identifier.productId===productId);
+  return USB_IDENTITY_KINDS.has(item.record.identityKind) && item.record.identifiers.some(identifier=>identifier.vendorId===vendorId && identifier.productId===productId);
 }
 function productIdentity(item:CatalogEntry) {
   const brand=item.brand.trim(), brandId=item.brandKey, model=normalizedLabel(item.record.model);
@@ -111,7 +110,7 @@ function optionConnection(item:CatalogEntry, identifier:{vendorId:number;product
 }
 function optionIdentity(item:CatalogEntry, identifier:{vendorId:number;productId:number} | null, connection:CatalogConnection) {
   const originalIds=identifier ? usbKey(identifier) : item.record.identifiers.map(usbKey).sort().join(',');
-  const identity=usbIdentityKinds.has(item.record.identityKind) ? 'usb-endpoint' : item.record.identityKind;
+  const identity=USB_IDENTITY_KINDS.has(item.record.identityKind) ? 'usb-endpoint' : item.record.identityKind;
   return JSON.stringify([identity,connection,identity==='usb-endpoint' ? originalIds : `non-usb:${originalIds}`]);
 }
 export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGroup[] {
@@ -124,7 +123,7 @@ export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGrou
   for(const group of groups.values()) {
     const options=new Map<string,CatalogOption>();
     for(const item of group.entries) {
-      const identifiers=usbIdentityKinds.has(item.record.identityKind) && item.identifiers.length ? item.identifiers : [null];
+      const identifiers=USB_IDENTITY_KINDS.has(item.record.identityKind) && item.identifiers.length ? item.identifiers : [null];
       for(const identifier of identifiers) {
         const connection=optionConnection(item,identifier), localKey=optionIdentity(item,identifier,connection);
         const key=`${group.key}:${localKey}`;
