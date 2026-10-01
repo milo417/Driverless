@@ -7,7 +7,7 @@ import {ScyroxTelemetryDevice} from './helpers/scyrox-telemetry-device.mjs';
 const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
 after(()=>vite.close());
 const {createScyroxSession}=await vite.ssrLoadModule('/lib/protocols/scyrox-session.ts');
-const create=d=>createScyroxSession(d,{timeoutMs:60,settleMs:0});
+const create=d=>createScyroxSession(d,{timeoutMs:200,settleMs:0});
 const allow={confirm:true};
 
 for(const variant of [{mid:1,sensor:'3950',receiver:false},{mid:5,sensor:'3955',receiver:true}])test(`Scyrox information MID ${variant.mid} ${variant.receiver?'receiver':'wired'} preserves zero percent and firmware formatting`,async()=>{

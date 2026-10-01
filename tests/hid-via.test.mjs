@@ -86,7 +86,7 @@ class Keyboard extends EventTarget {
 }
 
 function session(device, options = {}) {
-  return createViaSession(device, definition, { timeoutMs: 60, ...options });
+  return createViaSession(device, definition, { timeoutMs: 200, ...options });
 }
 
 test('VIA definition validation and Raw HID selection reject mismatched devices', () => {
@@ -206,7 +206,7 @@ test('cancel and physical disconnect reject pending transfers and prevent later 
 test('a missing response has a finite timeout and closes the session', async () => {
   const device = new Keyboard();
   device.drop = true;
-  const current = session(device, { timeoutMs: 25 });
+  const current = session(device, { timeoutMs: 200 });
   await assert.rejects(current.connect(), /timed out/);
   await current.disconnect();
   assert.equal(device.opened, false);

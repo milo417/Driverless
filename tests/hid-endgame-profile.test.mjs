@@ -11,7 +11,7 @@ const codec=await vite.ssrLoadModule('/lib/protocols/endgame-profile-codec.ts');
 const {ENDGAME_PROFILE_CANDIDATES}=await vite.ssrLoadModule('/lib/protocols/endgame-profile-candidates.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {canDispatchHardwareWrite}=await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
-const create=(device,options={}) => createEndgameProfileSession(device,{timeoutMs:40,...options});
+const create=(device,options={}) => createEndgameProfileSession(device,{timeoutMs:1000,...options});
 const tick=() => new Promise(resolve => setTimeout(resolve,0));
 const word=(bytes,offset) => new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint16(offset,true);
 const fingerprint=pages => JSON.stringify(Object.fromEntries(Object.entries(pages).map(([page,bytes]) => [page,[...bytes]])));

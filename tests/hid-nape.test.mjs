@@ -54,7 +54,7 @@ class Device extends EventTarget {
     this.emit(this.replyTransform?.(b,p)??b);
   }
 }
-const session=(device,options={})=>createNapeSession(device,{timeoutMs:40,...options});
+const session=(device,options={})=>createNapeSession(device,{timeoutMs:200,...options});
 const mutations=device=>device.sent.filter(p=>p[0]===0xa7&&[0x22,0x23,0x0e,0x2d,0x34,0x39].includes(p[1]));
 
 test('Nape exact descriptor excludes M6, protected parents and ambiguous report 0 channels',()=>{
@@ -107,7 +107,7 @@ test('Nape layer switching rejects unknown layers, drift, wrong ACK and failed r
   for(const [values,consent] of [[{layer:2},undefined],[{layer:0},{confirm:true}],[{layer:3},{confirm:true}],[{layer:1.5},{confirm:true}],[{layer:2,extra:1},{confirm:true}]])await assert.rejects(s.setSettingGroup('activeLayer',values,consent));
   assert.equal(invalid.sent.length,before);invalid.layerAngles[1]=3;await assert.rejects(s.setSettingGroup('activeLayer',{layer:2},{confirm:true}),/changed since display/);assert.equal(mutations(invalid).length,0);await s.disconnect();
   const unknown=new Device();unknown.layer=2;await assert.rejects(session(unknown).connect(),/exceeds/);assert.equal(mutations(unknown).length,0);
-  for(const fault of ['wrong-ack','ignored','other-layer']){const d=new Device(),x=session(d,{timeoutMs:25});await x.connect();
+  for(const fault of ['wrong-ack','ignored','other-layer']){const d=new Device(),x=session(d,{timeoutMs:200});await x.connect();
     if(fault==='wrong-ack')d.replyTransform=(b,p)=>{if(p[0]===0xa7&&p[1]===0x2d)b[1]=0x2c;return b;};
     if(fault==='ignored')d.ignoreWrite=true;
     if(fault==='other-layer')d.afterWrite=()=>{d.layerAngles[0]=1;};

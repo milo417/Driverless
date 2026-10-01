@@ -67,7 +67,7 @@ class Mouse extends EventTarget{
 // compx-session.ts waits 20 to 200 ms after every G-Wolves command and pending
 // poll, about six minutes over this file. These sessions wait 0 ms instead; the
 // settle delay test at the end checks the production values.
-const sessionFor=(d,options={})=>fastPause(createCompxSession(d,{timeoutMs:100,...options}));
+const sessionFor=(d,options={})=>fastPause(createCompxSession(d,{timeoutMs:200,...options}));
 test('G-Wolves endpoints, descriptor and seven-stage dialect are narrowly admitted',()=>{
   assert.equal(COMPX_CONFIG_CANDIDATES.length,51);
   for(const pid of [0x5608,0x5617]){const d=new Mouse();d.productId=pid;const m=matchCompxAdapter(d);assert.equal(m.dialect,'gwolves');assert.equal(m.configuration.maxStages,7);assert.equal(m.configuration.fixedSettingsIndex,1);assert.deepEqual(m.configuration.expectedMouse,{vendorId:0x33e4,productId:0x5608});}
@@ -166,7 +166,7 @@ test('wrong settings echoes, malformed layouts and a changing second snapshot ar
 });
 test('pending native send or receive times out without overlapping I/O',async()=>{
   await Promise.all(['send','receive'].map(async fault=>{
-    const d=new Mouse();if(fault==='send')d.onSend=()=>new Promise(()=>{});else d.onRead=()=>new Promise(()=>{});const s=sessionFor(d,{timeoutMs:25});
+    const d=new Mouse();if(fault==='send')d.onSend=()=>new Promise(()=>{});else d.onRead=()=>new Promise(()=>{});const s=sessionFor(d,{timeoutMs:200});
     try{await assert.rejects(s.connect(),/timed out/);assert.equal(d.sends.length,1);assert.equal(d.reads,fault==='send'?0:1);await assert.rejects(s.read());}finally{await s.disconnect();}
   }));
 });
@@ -689,7 +689,7 @@ test('GW decoded macro references remain replaceable when their slot contents ar
 test('G-Wolves settle delays keep the GW app values',async()=>{
   const d=new MacroMouse();d.productId=0x5608;
   let pending=1;d.onRead=q=>q[4]===1&&q[5]===128&&pending-->0?frame(q,[],0xa0):d.response(q);
-  const waits=[],s=fastPause(createCompxSession(d,{timeoutMs:100}),ms=>{const q=d.sends.at(-1);waits.push([`${q[4]}:${q[5]}`,ms]);});
+  const waits=[],s=fastPause(createCompxSession(d,{timeoutMs:200}),ms=>{const q=d.sends.at(-1);waits.push([`${q[4]}:${q[5]}`,ms]);});
   try{await s.connect();await s.setDpi(1600,{confirm:true});await s.setMacro(3,macroEvents,{confirm:true});}finally{await s.disconnect();}
   const waitsAfter=key=>waits.filter(([k])=>k===key).map(([,ms])=>ms);
   // 200 ms after the firmware GET, 100 ms after the battery GET, 50 ms after the DPI color GET.

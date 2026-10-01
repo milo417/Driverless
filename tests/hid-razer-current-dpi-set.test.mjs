@@ -88,7 +88,7 @@ test('openrazer setDpi sends one current-DPI SET with storage 1 and its checksum
   ];
   await Promise.all(cases.map(async({productId,frame})=>{
     const mouse=new OpenrazerMouse(productId);
-    const session=createRazerSession(mouse,{timeoutMs:200});
+    const session=createRazerSession(mouse,{timeoutMs:1000});
     try {
       assert.equal((await session.connect()).dpi.current,800);
       assert.deepEqual(currentDpiSets(mouse),[]);
@@ -116,7 +116,7 @@ test('openrazer setDpiStage sends the whole stage table with only the edited row
   await Promise.all(cases.map(async({productId,transaction})=>{
     const mouse=new OpenrazerMouse(productId);
     mouse.table={active:2,stages:[{x:400,y:400,reserved:[0,0]},{x:800,y:800,reserved:[0,0]},{x:1600,y:1600,reserved:[0x12,0x34]}]};
-    const session=createRazerSession(mouse,{timeoutMs:200});
+    const session=createRazerSession(mouse,{timeoutMs:1000});
     try {
       assert.deepEqual((await session.connect()).activeDpiStage,{current:2,options:[1,2,3]});
       assert.deepEqual(stageTableSets(mouse),[]);

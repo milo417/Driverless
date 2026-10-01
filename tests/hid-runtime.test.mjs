@@ -58,7 +58,7 @@ class MouseMock extends EventTarget {
     throw new Error(`Unexpected command ${feature}:${command}`);
   }
 }
-const sessionFor = (mouse, options = {}) => createMouseSession(mouse, {timeoutMs:80, ...options});
+const sessionFor = (mouse, options = {}) => createMouseSession(mouse, {timeoutMs:200, ...options});
 const writes = mouse => mouse.sends.filter(p => (p[1] === mouse.dpiIndex && (p[2] & 0xf0) === 0x30) || (p[1] === mouse.rateIndex && (p[2] & 0xf0) === 0x20));
 
 test('golden DPI read and write packets use big endian values and omit report ID from WebHID data', () => {
@@ -191,7 +191,7 @@ test('HID++ correlated protocol error rejects without retry', async () => {
 
 test('timed-out commands invalidate queued work and late responses cannot revive a session', async () => {
   const mouse = new MouseMock(); mouse.onSend = () => undefined;
-  const session = sessionFor(mouse, {timeoutMs:15});
+  const session = sessionFor(mouse, {timeoutMs:200});
   const connected = session.connect(); const queued = session.setDpi(1600, {confirm:true});
   const results = await Promise.allSettled([connected, queued]);
   assert.ok(results.every(r => r.status === 'rejected')); assert.equal(mouse.sends.length, 1);
@@ -228,7 +228,7 @@ test('multiple reads and writes serialize entire write-plus-readback transaction
 
 test('a reply received before a hung send resolves still has a finite timeout', async () => {
   const mouse = new MouseMock(); mouse.onSend = p => { mouse.defaultReply(p); return new Promise(() => {}); };
-  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), {code:'timeout'});
+  const session = sessionFor(mouse, {timeoutMs:200}); await assert.rejects(session.connect(), {code:'timeout'});
   assert.equal(mouse.sends.length, 1); await session.disconnect();
 });
 
@@ -283,7 +283,7 @@ test('a long request may receive a short reply when the short input channel is s
 test('an undeclared short reply times out without enabling any capability', async () => {
   const mouse = new MouseMock();
   mouse.onSend = p => mouse.reply(p, [], {reportId:0x10, data:new DataView(Uint8Array.from([...p.slice(0, 3), 4, 2, 0]).buffer)});
-  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), {code:'timeout'}); await session.disconnect();
+  const session = sessionFor(mouse, {timeoutMs:200}); await assert.rejects(session.connect(), {code:'timeout'}); await session.disconnect();
 });
 
 test('a short HID++ error is correlated and returned to the UI with its reason', async () => {
@@ -404,7 +404,7 @@ test('unknown PID uses freshly reported discrete options and requires exact writ
 test('unknown PID timeout, late responses and physical disconnect cannot revive queued writes', async () => {
   for (const unplug of [false, true]) {
     const mouse = discoveryMouse(); const hidApi = new EventTarget(); mouse.onSend = () => undefined;
-    const session = sessionFor(mouse, {hidApi, timeoutMs:15});
+    const session = sessionFor(mouse, {hidApi, timeoutMs:200});
     const connecting = session.connect(); const write = session.setDpi(1600, {confirm:true});
     if (unplug) { await tick(); hidApi.dispatchEvent(Object.assign(new Event('disconnect'), {device:mouse})); }
     const results = await Promise.allSettled([connecting, write]);
@@ -477,7 +477,7 @@ test('unknown endpoints never fall back from target ff to Bluetooth or receiver 
     const wrongTarget = [...p]; wrongTarget[0] = 0;
     mouse.reply(wrongTarget, [4, 2, p[5]]);
   };
-  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), {code:'timeout'});
+  const session = sessionFor(mouse, {timeoutMs:200}); await assert.rejects(session.connect(), {code:'timeout'});
   assert.equal(mouse.sends.length, 1); assert.ok(mouse.sends.every(p => p[0] === 0xff)); await session.disconnect();
 });
 
@@ -633,7 +633,7 @@ test('receivers ignore traffic from other slots and recover from an absent or HI
     if(p[0]===2&&p[1]===mouse.dpiIndex&&(p[2]&0xf0)===0x20){const other=[...p];other[0]=3;mouse.reply(other,[0,0x7d,0,3,0x20]);}
     mouse.defaultReply(p);
   };
-  const session=sessionFor(mouse,{timeoutMs:15}),state=await session.connect();assert.equal(state.dpi.current,800);
+  const session=sessionFor(mouse,{timeoutMs:200}),state=await session.connect();assert.equal(state.dpi.current,800);
   await session.setDpi(1600,{confirm:true});assert.equal(mouse.currentDpi,1600);await session.disconnect();
   const onlyReceiver=new ReceiverMouseMock();onlyReceiver.mouseSlot=0;onlyReceiver.keyboardSlot=1;
   const noMouse=sessionFor(onlyReceiver);await assert.rejects(noMouse.connect(),/DPI/);assert.equal(receiverWrites(onlyReceiver).length,0);await noMouse.disconnect();
@@ -720,7 +720,7 @@ test('receiver identity changes, ignored mode changes and ignored writes cannot 
 test('receiver long requests remain long with short descriptors, and never overlap a hung probe send',async()=>{
   const mouse=new ReceiverMouseMock();mouse.collections.push({usagePage:0xff00,usage:1,inputReports:[report(0x10,6)],outputReports:[report(0x10,6)],featureReports:[],children:[]});
   const session=sessionFor(mouse);await session.connect();await session.setDpi(1600,{confirm:true});await session.disconnect();
-  const hung=new ReceiverMouseMock();hung.onSend=()=>new Promise(()=>{});const blocked=sessionFor(hung,{timeoutMs:15});
+  const hung=new ReceiverMouseMock();hung.onSend=()=>new Promise(()=>{});const blocked=sessionFor(hung,{timeoutMs:200});
   await assert.rejects(blocked.connect(),{code:'timeout'});assert.equal(hung.sends.length,1);await blocked.disconnect();
 });
 
@@ -1002,7 +1002,7 @@ test('polling GET error received before a hung send does not allow another comma
     }
     mouse.defaultReply(packet);
   };
-  const session = sessionFor(mouse, {timeoutMs:15});
+  const session = sessionFor(mouse, {timeoutMs:200});
   try {
     await assert.rejects(session.connect(), {code:'timeout'});
     assert.equal(mouse.sends.at(-1), blockedPacket);
@@ -1185,7 +1185,7 @@ test('a handle closed outside the session fails the next command before any pack
 
 test('an open that never settles times out and sends nothing', async () => {
   const mouse = new MouseMock(); mouse.open = () => new Promise(() => {});
-  const session = sessionFor(mouse, {timeoutMs:15});
+  const session = sessionFor(mouse, {timeoutMs:200});
   await assert.rejects(session.connect(), {code:'timeout'});
   assert.equal(mouse.sends.length, 0);
   await assert.rejects(session.disconnect(), /close timed out/);

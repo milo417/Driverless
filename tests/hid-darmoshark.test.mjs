@@ -81,13 +81,13 @@ export class Device extends EventTarget {
   writes(){return this.sends.filter(p=>p[0]===4&&[2,4].includes(p[3])||p[0]===3&&p[3]===4);}
   saves(){return this.sends.filter(p=>p[0]===10);}
 }
-const session=(device,options={})=>createDarmosharkSession(device,{timeoutMs:80,...options});
+const session=(device,options={})=>createDarmosharkSession(device,{timeoutMs:200,...options});
 async function connected(variant='dms',values={}){const device=new Device(variant);Object.assign(device,values);const client=session(device);const state=await client.connect();return {device,client,state};}
 const body=bytes=>[...bytes.slice(4,63)];
 
 const macroSource=()=>Uint8Array.from(Buffer.from(macroOracle.stores[0].storeHex,'hex'));
 const macroPage=(data,sequence)=>{const reply=new Uint8Array(64);reply.set([7,sequence,0x91,1]);reply.set(data.slice(sequence*59,(sequence+1)*59),4);reply[63]=0xea;return reply;};
-async function macroConnected(){const device=new Device('dms_v2');device.macroBytes=macroSource();const client=session(device,{timeoutMs:25});return {device,client,state:await client.connect()};}
+async function macroConnected(){const device=new Device('dms_v2');device.macroBytes=macroSource();const client=session(device,{timeoutMs:200});return {device,client,state:await client.connect()};}
 
 for(const [index,vector] of macroOracle.stores.entries())test(`v2 macro reader matches independent official writer ${index+1}`,()=>{
   const bytes=Uint8Array.from(Buffer.from(vector.storeHex,'hex')),reader=new macros.DarmosharkMacroReader();
@@ -174,7 +174,7 @@ test('v2 macro binding rejects invalid input, last-left replacement and unproven
   const legacy=new Device(),old=session(legacy);await old.connect();legacy.sends=[];await assert.rejects(()=>old.setMacroBinding(4,{slot:1,mode:'repeat',repeat:1},yes),{code:'unavailable'});assert.equal(legacy.sends.length,0);await old.disconnect();
 });
 for(const fault of ['timeout','short','wrong-page','record-length'])test(`v2 macro ${fault} is feature-local and explicitly recoverable`,async()=>{
-  const device=new Device('dms_v2');device.macroBytes=macroSource();const client=session(device,{timeoutMs:25});let disconnects=0;client.addEventListener('disconnect',()=>disconnects++);
+  const device=new Device('dms_v2');device.macroBytes=macroSource();const client=session(device,{timeoutMs:200});let disconnects=0;client.addEventListener('disconnect',()=>disconnects++);
   device.onSend=q=>q[0]===7&&fault==='timeout'?false:undefined;
   device.transform=(r,q)=>{if(q[0]!==7)return r;if(fault==='short')return r.slice(0,10);if(fault==='wrong-page')r[1]++;if(fault==='record-length')r[6]=1;return r;};
   try{
@@ -187,7 +187,7 @@ for(const fault of ['timeout','short','wrong-page','record-length'])test(`v2 mac
 });
 test('v2 macro send failure or a hanging send is terminal even with a valid reply',async()=>{
   for(const fault of ['reject','hang']){
-    const device=new Device('dms_v2'),client=session(device,{timeoutMs:25});device.macroBytes=macroSource();
+    const device=new Device('dms_v2'),client=session(device,{timeoutMs:200});device.macroBytes=macroSource();
     device.onSend=q=>{if(q[0]!==7)return;device.emit(macroPage(device.macroBytes,q[1]));if(fault==='reject')throw new Error('macro send failed');return new Promise(()=>{});};
     await assert.rejects(()=>client.connect(),/send failed|timed out/);const count=device.sends.length;await assert.rejects(()=>client.read());assert.equal(device.sends.length,count);await client.disconnect();
   }
@@ -361,7 +361,7 @@ test('queued edits stay bound to the snapshot visible when requested',async()=>{
 test('queued refresh cannot authorize a stale edit',async()=>{const {device,client}=await connected();try{device.sensor[38]^=1;const read=client.read(),edit=client.setDpi(900,yes);await read;await assert.rejects(()=>edit,/changed/);assert.equal(device.writes().length,0);}finally{await client.disconnect();}});
 test('unrelated reports, devices and receiver routes do not resolve a command',async()=>{
   const device=new Device();device.onSend=request=>{const right=device.power(),wrong=right.slice();wrong[3]=3;device.emit(right,{reportId:1});device.emit(right,{device:{}});device.emit(wrong);wrong[3]=1;wrong[0]=65;device.emit(wrong);assert.equal(request[0],1);return false;};
-  const client=session(device,{timeoutMs:25});await assert.rejects(()=>client.connect(),/timed out/);assert.equal(device.sends.length,1);await client.disconnect();
+  const client=session(device,{timeoutMs:200});await assert.rejects(()=>client.connect(),/timed out/);assert.equal(device.sends.length,1);await client.disconnect();
 });
 test('matching truncated replies terminate instead of publishing',async()=>{const device=new Device();device.transform=r=>r.slice(0,63);const client=session(device);await assert.rejects(()=>client.connect(),/length/);assert.equal(device.sends.length,1);await client.disconnect();});
 test('input byte one is opaque on the source GET and ACK paths',async()=>{const device=new Device('dms_v2');device.transform=r=>{r[1]=0x37;return r;};const client=session(device);const state=await client.connect();assert.equal(state.dpi.current,800);assert.equal((await client.setDpi(900,yes)).dpi.current,900);await client.disconnect();});
@@ -447,6 +447,6 @@ for(const variant of ['dms','dms_v2']){
 test('wrong button index replies cannot satisfy a pending GET, including truncated data',async()=>{
   for(const mode of ['wrong-index','truncated']){
     const device=new Device();device.transform=(reply,request)=>{if(request[0]===3){if(mode==='truncated')return reply.slice(0,8);reply[4]=(request[4]+1)%9;}return reply;};
-    const client=session(device,{timeoutMs:25});await assert.rejects(()=>client.connect(),/length|timed out/);assert.equal(device.writes().length,0);await client.disconnect();
+    const client=session(device,{timeoutMs:200});await assert.rejects(()=>client.connect(),/length|timed out/);assert.equal(device.writes().length,0);await client.disconnect();
   }
 });

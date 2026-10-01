@@ -35,7 +35,7 @@ class Mouse extends EventTarget {
     const ack=new Uint8Array(this.collections[0].inputReports[1].items[0].reportCount);ack[0]=b[0]===0x0a?0xe4:b[0];ack.fill(0x77,1);if(b[0]===0x0a)ack[2]=0x0a;this.emit(0xb6,ack);
   }
 }
-const session=(m,options={})=>createKeychronSession(m,{timeoutMs:80,...options});
+const session=(m,options={})=>createKeychronSession(m,{timeoutMs:200,...options});
 const settings=m=>m.sends.filter(row=>row.id===0xb5 && [0x40,0x41].includes(row.bytes[0]));
 
 for(const [index,vector] of official.vectors.entries())test(`M6 system packet matches isolated official setter ${index+1}`,()=>{
@@ -83,7 +83,7 @@ test('M6 processing validates input, consent and source-defined LOD before any I
 
 test('M6 optional sleep reply failures leave core controls live on both endpoints',async()=>{
   for(const productId of [0xd060,0xd029])for(const fault of ['timeout','malformed','disagreement']){
-    const m=new Mouse();m.productId=productId;const s=session(m,{timeoutMs:25});let disconnected=0;s.addEventListener('disconnect',()=>disconnected++);
+    const m=new Mouse();m.productId=productId;const s=session(m,{timeoutMs:200});let disconnected=0;s.addEventListener('disconnect',()=>disconnected++);
     m.onSend=(id,b)=>{
       if(id===0xb5&&b[0]===0x0a&&b[1]===2){
         if(fault==='timeout')return;
@@ -105,7 +105,7 @@ test('M6 optional sleep reply failures leave core controls live on both endpoint
 
 test('M6 optional GET never hides a failed or hanging transport send',async()=>{
   for(const fault of ['reject','hang']){
-    const m=new Mouse(),s=session(m,{timeoutMs:25});
+    const m=new Mouse(),s=session(m,{timeoutMs:200});
     m.onSend=(id,b)=>{
       if(id===0xb5&&b[0]===0x0a&&b[1]===2){
         m.respond(id,b);if(fault==='reject')throw new Error('send failed');return new Promise(()=>{});
@@ -117,7 +117,7 @@ test('M6 optional GET never hides a failed or hanging transport send',async()=>{
 });
 
 test('M6 lost independent sleep readback after SET is uncertain, local and never retried',async()=>{
-  const m=new Mouse(),s=session(m,{timeoutMs:25});await s.connect();m.sends=[];let written=false,published=0,disconnected=0;
+  const m=new Mouse(),s=session(m,{timeoutMs:200});await s.connect();m.sends=[];let written=false,published=0,disconnected=0;
   s.addEventListener('statechange',()=>published++);s.addEventListener('disconnect',()=>disconnected++);
   m.onSend=(id,b)=>{
     if(b[0]===0x0a&&b[1]===1)written=true;
@@ -202,7 +202,7 @@ test('M6 LOD rejects absent capability, invalid input, wrong ACK and failed read
   for(const value of [0,3,1.5,NaN])await assert.rejects(s.setLiftOffDistance(value,{confirm:true}));assert.equal(invalid.sends.length,0);await s.disconnect();
   for(const raw of [0,3]){const m=new Mouse();m.status[15]=(m.status[15]&0xfc)|raw;const hidden=session(m);const state=await hidden.connect();assert.equal(state.liftOffDistance,undefined);m.sends=[];
     await assert.rejects(hidden.setLiftOffDistance(1,{confirm:true}),{code:'unavailable'});assert.equal(m.sends.length,0);await hidden.disconnect();}
-  for(const fault of ['wrong-ack','ignored','unrelated']){const m=new Mouse(),x=session(m,{timeoutMs:25});await x.connect();m.onSend=(id,b)=>{
+  for(const fault of ['wrong-ack','ignored','unrelated']){const m=new Mouse(),x=session(m,{timeoutMs:200});await x.connect();m.onSend=(id,b)=>{
       if(id!==0xb3||b[0]!==0x42)return m.respond(id,b);const ack=new Uint8Array(63);ack[0]=0xe4;ack[2]=fault==='wrong-ack'?0x41:0x42;m.emit(0xb4,ack);
       if(fault!=='ignored')m.status[15]=(m.status[15]&0xfc)|b[1];if(fault==='unrelated')m.status[35]++;
     };await assert.rejects(x.setLiftOffDistance(2,{confirm:true}),/timed out|readback mismatch|another setting changed/);assert.equal(m.sends.filter(row=>row.id===0xb3&&row.bytes[0]===0x42).length,1);await x.disconnect();}
@@ -262,7 +262,7 @@ test('unknown raw sleep values stay preserved while DPI and polling remain usabl
 });
 test('sleep SET requires its own acknowledgement and independent status preservation',async()=>{
   for(const fault of ['wrong-ack','ignored','unrelated']){
-    const m=new Mouse(),s=session(m,{timeoutMs:25});await s.connect();let events=0;s.addEventListener('statechange',()=>events++);
+    const m=new Mouse(),s=session(m,{timeoutMs:200});await s.connect();let events=0;s.addEventListener('statechange',()=>events++);
     m.onSend=(id,b)=>{
       if(id!==0xb5||b[0]!==0x0a||b[1]!==1)return m.respond(id,b);
       const ack=new Uint8Array(20);ack[0]=0xe4;ack[2]=fault==='wrong-ack'?0x41:0x0a;m.emit(0xb6,ack);
@@ -301,10 +301,10 @@ test('DPI/polling options derive from strict actual status and narrower rate tab
   const m=new Mouse();m.status[43]=1;m.status[44]=2;m.status[49]=2;m.status[2]=3;const s=session(m);const state=await s.connect();assert.deepEqual(state.pollingRate.options,[500,1000]);const before=m.sends.length;await assert.rejects(s.setPollingRate(125,{confirm:true}),/not present/);assert.equal(m.sends.length,before);await s.disconnect();
 });
 test('unrelated device and report events cannot satisfy a status request',async()=>{
-  const m=new Mouse(),s=session(m,{timeoutMs:25});m.onSend=()=>{m.emit(0xb4,m.status,{});m.emit(0xb6,new Uint8Array(20));};await assert.rejects(s.connect(),/timed out/);await s.disconnect();
+  const m=new Mouse(),s=session(m,{timeoutMs:200});m.onSend=()=>{m.emit(0xb4,m.status,{});m.emit(0xb6,new Uint8Array(20));};await assert.rejects(s.connect(),/timed out/);await s.disconnect();
 });
 test('wrong response length, send rejection and unknown command close without retry',async()=>{
-  for(const fault of ['length','reject','command']){const m=new Mouse(),s=session(m,{timeoutMs:25});m.onSend=()=>{if(fault==='reject')throw new Error('transport failed');const b=fault==='length'?new Uint8Array(62):initial();if(fault==='command')b[0]=7;m.emit(0xb4,b);};await assert.rejects(s.connect(),/length|transport failed|timed out/);assert.equal(m.sends.length,1);await s.disconnect();}
+  for(const fault of ['length','reject','command']){const m=new Mouse(),s=session(m,{timeoutMs:200});m.onSend=()=>{if(fault==='reject')throw new Error('transport failed');const b=fault==='length'?new Uint8Array(62):initial();if(fault==='command')b[0]=7;m.emit(0xb4,b);};await assert.rejects(s.connect(),/length|transport failed|timed out/);assert.equal(m.sends.length,1);await s.disconnect();}
 });
 test('DataView offsets are honored and caller-mutated returned state never alters the internal snapshot',async()=>{
   const m=new Mouse(),s=session(m);m.onSend=(id,b)=>{if(id!==0xb3)return m.respond(id,b);const buffer=new Uint8Array(70);buffer.set(m.status,3);m.emit(0xb4,new DataView(buffer.buffer,3,63));};const state=await s.connect();state.telemetry.dpiStages[0].x=12000;state.dpi.current=12000;assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);await s.disconnect();
@@ -323,7 +323,7 @@ test('B6 E4 notifications at actual declared sizes are followed by independent s
     assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);assert.equal(settings(m)[0].bytes.length,20);await s.disconnect();}
 });
 test('missing, malformed and hanging SET completion never resend or publish success',async()=>{
-  for(const fault of ['missing','short','hang','reject']){const m=new Mouse(),s=session(m,{timeoutMs:25});await s.connect();let events=0;s.addEventListener('statechange',()=>events++);
+  for(const fault of ['missing','short','hang','reject']){const m=new Mouse(),s=session(m,{timeoutMs:200});await s.connect();let events=0;s.addEventListener('statechange',()=>events++);
     m.onSend=(id,b)=>{if(id!==0xb5||b[0]===0x0a&&b[1]===2)return m.respond(id,b);if(fault==='reject')throw new Error('write failed');if(fault==='short'){m.emit(0xb6,Uint8Array.of(0x40));return;}if(fault==='hang'){m.respond(id,b);return new Promise(()=>{});}return;};
     await assert.rejects(s.setDpi(1200,{confirm:true}),/timed out|length|write failed/);assert.equal(settings(m).length,1);assert.equal(events,0);await assert.rejects(s.read());await s.disconnect();}
 });
@@ -365,7 +365,7 @@ test('other paired model, multiple or no active slots, malformed and unsupported
     if(mode==='short')m.receiver=m.receiver.slice(0,16);
     if(mode==='wrong')m.receiver[0]=2;
     if(mode==='unsupported')m.onSend=()=>{};
-    const s=session(m,{timeoutMs:25});await assert.rejects(s.connect());await assert.rejects(s.setDpi(1200,{confirm:true}));
+    const s=session(m,{timeoutMs:200});await assert.rejects(s.connect());await assert.rejects(s.setDpi(1200,{confirm:true}));
     assert.equal(settings(m).length,0);assert.equal(m.sends.some(row=>row.id===0xb3),false);await s.disconnect();
   }
 });

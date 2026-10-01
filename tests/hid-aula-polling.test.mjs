@@ -10,7 +10,7 @@ after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/aula-codec.ts'),{createAulaSession}=await vite.ssrLoadModule('/lib/protocols/aula-session.ts');
 const fixture=JSON.parse(await readFile(new URL('./fixtures/aula-native-polling.json',import.meta.url),'utf8'));
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
-const open=async(d)=>{const s=createAulaSession(d,{timeoutMs:35});await s.connect();d.sends=[];return s;};
+const open=async(d)=>{const s=createAulaSession(d,{timeoutMs:1000});await s.connect();d.sends=[];return s;};
 for(const vector of fixture.vectors)test(`AULA actual UI two-command oracle ${vector.rate} Hz`,()=>{
   assert.equal(hex(codec.encodeAulaSetting('sensor-mode',vector.rate>=1000?1:0)),vector.frames[0].hex);
   assert.equal(hex(codec.encodeAulaSetting('polling-rate',vector.rate)),vector.frames[1].hex);

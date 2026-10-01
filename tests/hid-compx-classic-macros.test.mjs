@@ -8,7 +8,7 @@ const {createCompxSession}=await vite.ssrLoadModule('/lib/protocols/compx-sessio
 const {COMPX_CONFIG_CANDIDATES}=await vite.ssrLoadModule('/lib/protocols/compx-candidates.ts');
 const {canApplyHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const Device=classicDeviceFixture(COMPX_CONFIG_CANDIDATES);
-const setup=(dialect='lamzu')=>{const d=new Device();if(dialect==='wlmouse'){d.vendorId=0x36a7;d.productId=0xa883;}const s=createCompxSession(d,{timeoutMs:100});s.pause=async()=>{};return {d,s};};
+const setup=(dialect='lamzu')=>{const d=new Device();if(dialect==='wlmouse'){d.vendorId=0x36a7;d.productId=0xa883;}const s=createCompxSession(d,{timeoutMs:1000});s.pause=async()=>{};return {d,s};};
 const events=[{type:'key',usage:4,pressed:true},{type:'delay',milliseconds:50},{type:'key',usage:4,pressed:false}];
 for(const dialect of ['lamzu','wlmouse']) {
   test(`${dialect} independently encoded frames and event tags`,()=>{

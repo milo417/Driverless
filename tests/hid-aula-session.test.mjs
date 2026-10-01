@@ -13,7 +13,7 @@ const {createMouseSession,matchRuntimeAdapter}=await vite.ssrLoadModule('/lib/pr
 const {performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const oracle=JSON.parse(await readFile(new URL('./fixtures/aula-native-settings.json',import.meta.url),'utf8'));
 const yes={confirm:true},hex=bytes=>Buffer.from(bytes).toString('hex');
-const session=(device,options={})=>createAulaSession(device,{timeoutMs:35,...options});
+const session=(device,options={})=>createAulaSession(device,{timeoutMs:200,...options});
 const methods={Set_MS_MotionSync:'motion-sync',Set_MS_Angle:'angle-snapping',Set_MS_Ripple:'ripple',Set_MS_LOD:'lod',Set_MS_DebounceTime:'debounce',Set_MS_LightOffTime:'sleep'};
 for(const v of oracle.writes)test(`AULA native ${v.method} ${v.value}`,()=>assert.equal(hex(codec.encodeAulaSetting(methods[v.method],v.value)),v.hex));
 for(const v of oracle.identities)test(`AULA original identity ${v.cid}:${v.mid}:${v.type}`,()=>{

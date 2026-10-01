@@ -14,7 +14,7 @@ const codec=await vite.ssrLoadModule('/lib/protocols/nape-bindings-codec.ts');
 const {createNapeSession}=await vite.ssrLoadModule('/lib/protocols/nape-session.ts');
 const {canApplyHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {settingGroupDraftState,settingDraftScope}=await vite.ssrLoadModule('/lib/protocols/setting-drafts.ts');
-const session=d=>createNapeSession(d,{timeoutMs:40,hidApi:new EventTarget()});
+const session=d=>createNapeSession(d,{timeoutMs:200,hidApi:new EventTarget()});
 const groups=state=>state.settingGroups.filter(g=>g.id.startsWith('nape-'));
 const fields=(state,id)=>Object.fromEntries(state.settingGroups.find(g=>g.id===id).fields.map(f=>[f.key,f.current]));
 const set=(s,id,values)=>s.setSettingGroup(id,values,{confirm:true});

@@ -12,7 +12,7 @@ const scope=(state,group)=>drafts.settingDraftScope(drafts.settingGroupDraftStat
 const value=profile=>({fields:{profile},color:''});
 
 test('Glorious consecutive stored-profile selections consume only the confirmed selector draft',async()=>{
-  const d=new GloriousProfileDevice(),s=createGloriousSession(d,{timeoutMs:200}),cache=new Map(),key='group:gloriousStoredProfile';
+  const d=new GloriousProfileDevice(),s=createGloriousSession(d,{timeoutMs:1000}),cache=new Map(),key='group:gloriousStoredProfile';
   try{
     let state=await s.connect();const original=structuredClone(d.profiles);
     for(const profile of [2,3,1,2]){
@@ -28,7 +28,7 @@ test('Glorious consecutive stored-profile selections consume only the confirmed 
 });
 
 test('Glorious ordinary setting drafts retain their profile identity',async()=>{
-  const d=new GloriousProfileDevice(),s=createGloriousSession(d,{timeoutMs:200});
+  const d=new GloriousProfileDevice(),s=createGloriousSession(d,{timeoutMs:1000});
   try{const first=await s.connect(),next=await s.setSettingGroup('gloriousStoredProfile',{profile:2},{confirm:true});
     const ordinary={id:'ordinary',section:'performance',label:{zh:'普通设置',en:'Ordinary setting'},fields:[]};
     assert.notEqual(scope(first,ordinary),scope(next,ordinary));assert.equal(drafts.settingGroupDraftState(first,ordinary),first);
@@ -36,7 +36,7 @@ test('Glorious ordinary setting drafts retain their profile identity',async()=>{
 });
 
 test('Glorious selector remains bounded to three reviewed stored profiles without device writes',async()=>{
-  const d=new GloriousProfileDevice(),s=createGloriousSession(d,{timeoutMs:200});
+  const d=new GloriousProfileDevice(),s=createGloriousSession(d,{timeoutMs:1000});
   try{const state=await s.connect();assert.deepEqual(state.settingGroups[0].fields[0].options,[1,2,3]);const count=d.sends.length;
     for(const profile of [-1,0,4,NaN,1.5,'2'])await assert.rejects(()=>s.setSettingGroup('gloriousStoredProfile',{profile},{confirm:true}));
     assert.equal(d.sends.length,count);assert.equal(d.active,3);

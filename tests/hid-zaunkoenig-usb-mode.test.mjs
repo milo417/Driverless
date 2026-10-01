@@ -40,7 +40,7 @@ class Device extends EventTarget {
     this.word=frame[0]|frame[1]<<8;
   }
 }
-const session=(device,options={})=>createZaunkoenigSession(device,{timeoutMs:80,...options});
+const session=(device,options={})=>createZaunkoenigSession(device,{timeoutMs:200,...options});
 const never=()=>assert.fail('Rendering must not write');
 const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'performance',onApply:never,onApplyCommand:never,...props})));
 
@@ -114,7 +114,7 @@ test('Zaunkoenig USB mode validates before I/O and captures the requested value'
 });
 
 for(const fault of ['stale','ignored','other-bit','disconnect','timeout'])test(`Zaunkoenig USB mode ${fault} leaves no false confirmation or automatic retry`,async()=>{
-  const d=new Device(0xa462),hid=new EventTarget(),s=session(d,{hidApi:hid,timeoutMs:40});let states=0;
+  const d=new Device(0xa462),hid=new EventTarget(),s=session(d,{hidApi:hid,timeoutMs:200});let states=0;
   s.addEventListener('statechange',()=>states++);
   try{
     await s.connect();

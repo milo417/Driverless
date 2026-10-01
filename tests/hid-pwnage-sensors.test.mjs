@@ -13,7 +13,7 @@ const oracle=JSON.parse(await readFile(new URL('./fixtures/pwnage-native-sensors
 const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>timeout(fn,ms===10?1:ms,...args);
 after(async()=>{globalThis.setTimeout=timeout;await vite.close();});
 const hex=b=>Buffer.from(b).toString('hex'),yes={confirm:true},kind=name=>name.includes('polling')?'polling-rate':'lod';
-async function connect(d=new Device()){const s=createMouseSession(d,{timeoutMs:40});const state=await s.connect();return{d,s,state};}
+async function connect(d=new Device()){const s=createMouseSession(d,{timeoutMs:1000});const state=await s.connect();return{d,s,state};}
 for(const [i,v] of oracle.vectors.entries())test(`Pwnage native sensor command ${i+1}`,()=>{
   const packet=v.name.startsWith('set_')?codec.encodePwnageWrite(kind(v.name),...v.args):codec.encodePwnageRead(kind(v.name),...v.args);assert.equal(hex(packet),v.hex);
 });

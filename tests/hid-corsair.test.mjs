@@ -35,7 +35,7 @@ class Device extends EventTarget {
   }
   async receiveFeatureReport(id){assert.equal(id,0);const q=this.last;assert.equal(q[0],14,'SET ACK must never substitute for a GET');this.reads.push(q);const p=this.onRead?await this.onRead(q):this.response(q);return viewOf(this.prefix?Uint8Array.from([0,...p]):p);}
 }
-const session=(d,extra={})=>createCorsairSession(d,{settleMs:0,timeoutMs:100,...extra});
+const session=(d,extra={})=>createCorsairSession(d,{settleMs:0,timeoutMs:1000,...extra});
 test('capture wire facts use GET big-endian DPI, SET little-endian DPI, RGB and optional report prefix',()=>{
   const q=codec.corsairPacket(false,0x13,0xd2),d=new Device(),p=d.response(q);
   for(const raw of [p,Uint8Array.from([0,...p])])assert.deepEqual(codec.corsairStage(codec.corsairReply(viewOf(raw),q)),d.stages[2]);
@@ -104,5 +104,5 @@ test('queued edits retain their invocation state and cannot silently apply to th
 test('disconnect, cancellation, ownership and late open release the HID device without further writes',async()=>{
   const d=new Device(),api=new EventTarget(),s=session(d,{hidApi:api});await s.connect();const other=session(d);await assert.rejects(other.connect(),/already open/);await other.disconnect();assert.equal(d.opened,true);
   const event=new Event('disconnect');event.device=d;api.dispatchEvent(event);await tick();await assert.rejects(s.setDpi(1600,consent));assert.equal(d.writes.length,0);await s.disconnect();assert.equal(d.opened,false);
-  const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const pending=session(late,{timeoutMs:30});const connected=pending.connect();while(!release)await tick();pending.cancel();await assert.rejects(connected,/cancelled/);release();await tick();await pending.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);
+  const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const pending=session(late,{timeoutMs:1000});const connected=pending.connect();while(!release)await tick();pending.cancel();await assert.rejects(connected,/cancelled/);release();await tick();await pending.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);
 });

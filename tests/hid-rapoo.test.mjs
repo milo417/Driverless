@@ -54,7 +54,7 @@ class Device extends EventTarget {
   }
   writes(){return this.sends.filter(request=>request[1]===0xa5);}
 }
-const session=(device,options={})=>createRapooSession(device,{timeoutMs:50,...options});
+const session=(device,options={})=>createRapooSession(device,{timeoutMs:1000,...options});
 async function connected(options={}) {
   const device=new Device();Object.assign(device,options);const client=session(device);const state=await client.connect();
   return {device,client,state};

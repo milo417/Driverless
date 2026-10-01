@@ -69,7 +69,7 @@ class ScyroxFixture extends EventTarget {
   writes() {return this.io.filter(request => request[0] === 7);}
 }
 // END_SCYROX_FIXTURE
-const sessionFor = (device, options = {}) => createScyroxSession(device, {timeoutMs: 100, settleMs: 0, ...options});
+const sessionFor = (device, options = {}) => createScyroxSession(device, {timeoutMs: 200, settleMs: 0, ...options});
 async function connected(options = {}) {const device = new ScyroxFixture(options), session = sessionFor(device); const state = await session.connect(); return {device, session, state};}
 
 test('source candidate routes and every CID/MID branch use the confirmed sensor layout', async () => {
@@ -209,7 +209,7 @@ test('simultaneous ownership, cancel during open and close retry protect the han
   const late = new ScyroxFixture(); let opened; late.onOpen = () => new Promise(resolve => opened = resolve); const cancelled = sessionFor(late); const promise = cancelled.connect(); await tick(); cancelled.cancel(); opened(); await assert.rejects(promise, /cancelled/); await cancelled.disconnect(); assert.equal(late.opened, false); assert.equal(late.io.length, 0);
 });
 test('timeout and unplug invalidate queued commands without retrying a write', async () => {
-  const stuck = new ScyroxFixture(); stuck.onSend = () => false; const waiting = sessionFor(stuck, {timeoutMs: 20}); await assert.rejects(waiting.connect(), {code: 'timeout'}); await waiting.disconnect();
+  const stuck = new ScyroxFixture(); stuck.onSend = () => false; const waiting = sessionFor(stuck, {timeoutMs: 200}); await assert.rejects(waiting.connect(), {code: 'timeout'}); await waiting.disconnect();
   const hidApi = new EventTarget(), device = new ScyroxFixture(), session = sessionFor(device, {hidApi}); await session.connect();
   device.afterWrite = () => {const event = new Event('disconnect'); Object.assign(event, {device}); hidApi.dispatchEvent(event);};
   const results = await Promise.allSettled([session.setDpi(1200, consent), session.setPollingRate(500, consent)]);

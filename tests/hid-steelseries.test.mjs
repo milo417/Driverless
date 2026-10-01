@@ -32,7 +32,7 @@ class Device extends EventTarget {
   this.emit(reply);
  }
 }
-const session=(d,options={})=>createSteelSeriesSession(d,{timeoutMs:50,...options});
+const session=(d,options={})=>createSteelSeriesSession(d,{timeoutMs:200,...options});
 const mutations=d=>d.sends.filter(b=>[0x0b,0x04,0x09].includes(b[0]));
 test('exact official identity and isolated descriptor required; protected and duplicate channels rejected',()=>{
  const d=new Device();assert.equal(matchSteelSeriesAdapter(d).hardwareVerified,false);

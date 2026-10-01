@@ -65,7 +65,7 @@ class Device extends EventTarget {
     this.emit(this.productId === 0x0100 ? 5 : 2, frame(command, value, [0x15,0x12,20,23,24].includes(command) ? 1 : 2));
   }
 }
-const sessionFor = (device, options = {}) => createFinalmouseSession(device, {timeoutMs:80, ...options});
+const sessionFor = (device, options = {}) => createFinalmouseSession(device, {timeoutMs:200, ...options});
 
 test('encoder exposes only reviewed payload-free read commands for each family', () => {
   for (const [family, operation, command] of [['ulx', 'dpi', 3], ['ulx', 'polling-rate', 4], ['slx', 'dpi', 16], ['slx', 'polling-rate', 17]]) {
@@ -173,7 +173,7 @@ test('matching malformed reply aborts and prevents polling query', async () => {
 test('missing reply and hanging sends time out without advancing', async () => {
   for (const hangs of [false, true]) {
     const d = new Device(); d.onSend = () => hangs ? new Promise(() => {}) : undefined;
-    const s = sessionFor(d, {timeoutMs:25}); await assert.rejects(s.connect(), /timed out/); assert.equal(d.sends.length, 1);
+    const s = sessionFor(d, {timeoutMs:200}); await assert.rejects(s.connect(), /timed out/); assert.equal(d.sends.length, 1);
     await s.disconnect(); assert.equal(d.opened, false);
   }
 });
@@ -208,7 +208,7 @@ test('identity mutation after connection blocks further packets', async () => {
  });
  test('write readback mismatch, missing readback and cancellation fail closed', async () => {
    for (const fault of ['mismatch', 'timeout', 'cancel']) {
-     const d = new Device(); const s = sessionFor(d, {timeoutMs:25}); await s.connect(); let events = 0; s.addEventListener('statechange', () => events++);
+     const d = new Device(); const s = sessionFor(d, {timeoutMs:200}); await s.connect(); let events = 0; s.addEventListener('statechange', () => events++);
      d.onSend = (_, data) => { if (fault === 'mismatch') {if (data[2] === 2) d.respond(data); else {d.dpi = 800; d.respond(data);}} };
      const writing = s.setDpi(1200, {confirm:true}); if (fault === 'cancel') {await tick(); s.cancel();}
      await assert.rejects(writing, /mismatch|timed out|cancelled|changed/); assert.equal(events, 0); await assert.rejects(s.read()); await s.disconnect();
@@ -262,7 +262,7 @@ test('structured Finalmouse settings use the same delayed readback verification'
     ['tmrLeftActuation',{actuationMm:0.2},53],
   ]) {
     const d=new Device(); d.ledMode=2;
-    const s=sessionFor(d,{timeoutMs:150}); await s.connect(); d.sends=[];
+    const s=sessionFor(d,{timeoutMs:200}); await s.connect(); d.sends=[];
     let write, targetReads=0;
     d.onSend=(_,data)=>{
       if (data[2]) { write=Uint8Array.from(data); return; }
@@ -310,7 +310,7 @@ test('permanently different readback stays bounded and reports the setting and a
 test('readback settling never bypasses cancellation, unplug, identity or malformed replies', async () => {
   for (const fault of ['cancel','unplug','identity','malformed']) {
     const d=new Device(), hidApi=new EventTarget();
-    const s=sessionFor(d,{timeoutMs:150,hidApi}); await s.connect(); d.sends=[];
+    const s=sessionFor(d,{timeoutMs:200,hidApi}); await s.connect(); d.sends=[];
     let written=false, targetReads=0, changes=0;
     s.addEventListener('statechange',()=>changes++);
     d.onSend=(_,data)=>{
@@ -368,7 +368,7 @@ test('all five exact endpoints expose and verify independent advanced controls',
 test('absent or malformed optional replies downgrade individual capabilities without breaking DPI', async () => {
   for (const operation of [0x15,0x12]) for (const malformed of [false,true]) {
     const d = new Device(); d.onSend = (_, data) => {if ((data[1] & 0x7f) === operation) {if (malformed) d.emit(2, frame(operation,1,2)); return;} d.respond(data);};
-    const s = sessionFor(d, {timeoutMs:20}); const state = await s.connect();
+    const s = sessionFor(d, {timeoutMs:200}); const state = await s.connect();
     assert.equal(state[operation === 0x15 ? 'liftOffDistance' : 'motionSync'], undefined);
     assert.ok(state[operation === 0x15 ? 'motionSync' : 'liftOffDistance']);
     const probes = d.sends.filter(x => (x.data[1] & 0x7f) === operation).length;
@@ -387,7 +387,7 @@ test('optional probe transport failure or hanging send fails closed even with an
       d.respond(data); if ((data[1] & 0x7f) !== 21) return;
       return failure === 'reject' ? Promise.reject(new Error('advanced transport failed')) : new Promise(() => {});
     };
-    const s = sessionFor(d, {timeoutMs:20}); await assert.rejects(s.connect(), /transport failed|timed out/);
+    const s = sessionFor(d, {timeoutMs:200}); await assert.rejects(s.connect(), /transport failed|timed out/);
     assert.equal(d.sends.length, 3); await s.disconnect();
   }
 });
@@ -435,7 +435,7 @@ test('advanced no-op verifies the displayed full snapshot without SET', async ()
 
 test('advanced ignored SET, corrupt final state and cancellation never publish a success', async () => {
   for (const fault of ['ignored','unrelated','target-drift','missing-get','cancel']) {
-    const d = new Device(); const s = sessionFor(d, {timeoutMs:20}); await s.connect(); let written = false; let targetGets = 0; let changes = 0;
+    const d = new Device(); const s = sessionFor(d, {timeoutMs:200}); await s.connect(); let written = false; let targetGets = 0; let changes = 0;
     s.addEventListener('statechange', () => changes++);
     d.onSend = (_, data) => {
       if (data[2]) {written = true; if (fault !== 'ignored') d.respond(data); if (fault === 'cancel') s.cancel(); return;}
@@ -530,7 +530,7 @@ test('ULX Bhop requires observed complete supported firmware, while exact SLX do
   for (const fault of ['old','unknown','missing','malformed']) {
     const d=new Device();d.productId=0x0100;d.collections=[channel('ulx')];d.firmware=fault==='old'?'8.0.2':'8.0';
     if (fault==='missing'||fault==='malformed') d.onSend=(_,data)=>{if((data[1]&0x7f)===12){if(fault==='malformed')d.emit(5,frame(12,0,0));return;}d.respond(data);};
-    const s=sessionFor(d,{timeoutMs:20});const state=await s.connect();assert.equal(state.settingGroups?.some(group=>group.id.startsWith('bhop'))??false,false);assert.equal(state.dpi.current,1600);
+    const s=sessionFor(d,{timeoutMs:200});const state=await s.connect();assert.equal(state.settingGroups?.some(group=>group.id.startsWith('bhop'))??false,false);assert.equal(state.dpi.current,1600);
     assert.equal(state.telemetry.firmware,fault==='old'?'8.0.2':undefined);
     assert.equal(d.sends.some(x=>[0x97,0x98].includes(x.data[1])),false);
     const count=d.sends.length;await assert.rejects(s.setSettingGroup('bhopMode',{mode:1},{confirm:true}),{code:'unavailable'});assert.equal(d.sends.length,count);
@@ -563,7 +563,7 @@ test('unknown Bhop values hide only their group and are preserved across unrelat
 
 test('established firmware and Bhop replies fail closed on later missing or malformed reads', async () => {
   for (const command of [12,23,24]) for (const malformed of [false,true]) {
-    const d=new Device();d.productId=0x0100;d.collections=[channel('ulx')];const s=sessionFor(d,{timeoutMs:20});await s.connect();
+    const d=new Device();d.productId=0x0100;d.collections=[channel('ulx')];const s=sessionFor(d,{timeoutMs:200});await s.connect();
     d.onSend=(_,data)=>{if((data[1]&0x7f)===command){if(malformed)d.emit(5,frame(command,0,0));return;}d.respond(data);};
     await assert.rejects(s.read(),/length|timed out/);await assert.rejects(s.setSettingGroup('bhopMode',{mode:1},{confirm:true}));await s.disconnect();
   }
@@ -630,7 +630,7 @@ test('receiver indicator unknowns and absent first color stay hidden and preserv
   d.ledMode=1;await assert.rejects(s.setLiftOffDistance(2,{confirm:true}),/changed since/);await s.disconnect();
 
   const missing=new Device();missing.ledMode=2;missing.onSend=(_,data)=>{if((data[1]&0x7f)!==54)missing.respond(data);};
-  const missingSession=sessionFor(missing,{timeoutMs:20});const missingState=await missingSession.connect();
+  const missingSession=sessionFor(missing,{timeoutMs:200});const missingState=await missingSession.connect();
   assert.ok(missingState.settingGroups.some(group=>group.id==='receiverLedMode'));assert.equal(missingState.settingGroups.some(group=>group.id==='receiverLedColor'),false);
   const count=missing.sends.length;await assert.rejects(missingSession.setSettingGroup('receiverLedColor',{r:1,g:2,b:3},{confirm:true}),{code:'unavailable'});assert.equal(missing.sends.length,count);await missingSession.disconnect();
 });

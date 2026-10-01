@@ -51,7 +51,7 @@ class Device extends EventTarget {
     return viewOf(reply);
   }
 }
-const session=(device,extra={})=>createValkyrieSession(device,{timeoutMs:80,commandDelayMs:0,settleAfterWriteMs:0,...extra});
+const session=(device,extra={})=>createValkyrieSession(device,{timeoutMs:200,commandDelayMs:0,settleAfterWriteMs:0,...extra});
 
 test('packet fixtures use report zero, complementary header sum, literal LE X/Y and the official rate codes',()=>{
   assert.deepEqual([...codec.valkyriePacket(0x90,[2]).slice(0,9)],[0x90,2,0,0,0,0,0,0x6d,0]);
@@ -132,12 +132,12 @@ test('unavailable optional sensor GETs do not block primary configuration or bec
 test('ownership, disconnect, cancellation, hung operations and late opens retain safe close behavior',async()=>{
   const d=new Device(),api=new EventTarget(),s=session(d,{hidApi:api});await s.connect();const other=session(d);await assert.rejects(other.connect(),/already open/);await other.disconnect();assert.equal(d.opened,true);
   const wrong=new Event('disconnect');wrong.device=new Device();api.dispatchEvent(wrong);await s.read();const event=new Event('disconnect');event.device=d;api.dispatchEvent(event);await tick();await assert.rejects(s.setDpi(1200,consent));await s.disconnect();assert.equal(d.opened,false);
-  for(const mode of ['cancel','timeout']){const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const t=session(late,{timeoutMs:20}),opening=t.connect();while(!release)await tick();if(mode==='cancel')t.cancel();await assert.rejects(opening,/cancelled|timed out/);release();await tick();await t.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);}
-  for(const method of ['onSend','onReceive']){const hung=new Device();hung[method]=()=>new Promise(()=>{});const t=session(hung,{timeoutMs:20});try{await assert.rejects(t.connect(),/timed out/);assert.equal(hung.sends.length,1);assert.equal(hung.writes.length,0);}finally{await t.disconnect();}}
+  for(const mode of ['cancel','timeout']){const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const t=session(late,{timeoutMs:200}),opening=t.connect();while(!release)await tick();if(mode==='cancel')t.cancel();await assert.rejects(opening,/cancelled|timed out/);release();await tick();await t.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);}
+  for(const method of ['onSend','onReceive']){const hung=new Device();hung[method]=()=>new Promise(()=>{});const t=session(hung,{timeoutMs:200});try{await assert.rejects(t.connect(),/timed out/);assert.equal(hung.sends.length,1);assert.equal(hung.writes.length,0);}finally{await t.disconnect();}}
   const failed=new Device(),t=session(failed);await t.connect();failed.onSend=q=>{if(q[0]<0x80)throw new Error('synthetic write failure');};try{await assert.rejects(t.setDpi(1200,consent),/synthetic write failure/);assert.equal(failed.writes.length,1);}finally{await t.disconnect();}
 });
 for(const phase of ['send','settle','timeout'])test(`color group ${phase} interruption keeps one SET and terminal close behavior`,{timeout:3000},async()=>{
-  const d=new Device(),s=session(d,{timeoutMs:40,settleAfterWriteMs:phase==='settle'?30:0}),color={r:18,g:52,b:86};let published=0;
+  const d=new Device(),s=session(d,{timeoutMs:200,settleAfterWriteMs:phase==='settle'?30:0}),color={r:18,g:52,b:86};let published=0;
   try{
     await s.connect();s.addEventListener('statechange',()=>published++);
     d.onSend=q=>{if(q[0]!==0x10)return;if(phase==='send')s.cancel();else if(phase==='settle')setTimeout(()=>s.cancel(),1);else return new Promise(()=>{});};

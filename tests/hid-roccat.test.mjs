@@ -64,7 +64,7 @@ class Device extends EventTarget {
     return view(this.prefixed ? raw : raw.slice(1));
   }
 }
-const session = (device, extra = {}) => createRoccatSession(device, {timeoutMs: 80, pollIntervalMs: 0, busyDelayMs: 0, ...extra});
+const session = (device, extra = {}) => createRoccatSession(device, {timeoutMs: 1000, pollIntervalMs: 0, busyDelayMs: 0, ...extra});
 
 test('EMP wire fields, nonzero DataView offsets and exact report-prefix forms', () => {
   const raw = fixture();

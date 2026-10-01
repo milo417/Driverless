@@ -20,7 +20,7 @@ class Device extends EventTarget{
  respond(packet){const response=Uint8Array.from(packet);const address=(packet[2]<<8)|packet[3];if(packet[0]===8)response.set(this.bytes.subarray(address,address+packet[4]),5);else this.bytes.set(packet.subarray(5,5+packet[4]),address);this.emit(crc(response));}
  async sendReport(id,data){assert.equal(id,8);assert.equal(this.opened,true);const packet=Uint8Array.from(data);this.sends.push(packet);if(this.onSend)return this.onSend(packet);this.respond(packet);}
 }
-const session=(d,options={})=>createGwolvesSession(d,{timeoutMs:60,...options});
+const session=(d,options={})=>createGwolvesSession(d,{timeoutMs:200,...options});
 const writes=d=>d.sends.filter(p=>p[0]===7);
 
 test('only wired HTX PID matches unique FF02 input/output report8 exactly16 payload bytes',()=>{

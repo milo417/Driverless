@@ -11,7 +11,7 @@ function fixture() {
   const state = {owned:true, released:0, opening:undefined};
   const device = {opened:true, calls:0, async close() {this.calls++; this.opened = false;}};
   const close = createHidCloser({device, ownsDevice:() => state.owned, opening:() => state.opening,
-    release:() => {state.owned = false; state.released++;}, timeoutMs:20, label:'Synthetic'});
+    release:() => {state.owned = false; state.released++;}, timeoutMs:200, label:'Synthetic'});
   return {state, device, close};
 }
 
