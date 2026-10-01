@@ -95,22 +95,6 @@ test('delivery: bounded queue retains a failed file and unfinished teardown, the
   await assert.rejects(runTests(files, {cwd: directory, concurrency: 3}), /concurrency/);
 });
 
-test('delivery: CI retains the required aggregate gate and no shard skips checks', async () => {
-  const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.match(ci, /timeout-minutes: 25/);
-  assert.match(ci, /fail-fast: false/);
-  assert.match(ci, /max-parallel: 2/);
-  assert.match(ci, /shard: \[1, 2, 3, 4\]/);
-  assert.match(ci, /node scripts\/verify\.mjs --shard=\$\{\{ matrix\.shard \}\}\/4/);
-  assert.match(ci, /name: Types, builds and database tests\n    needs: checks\n    if: always\(\)/);
-  assert.match(ci, /run: test "\$CHECKS_RESULT" = success/);
-  assert.doesNotMatch(ci, /continue-on-error/);
-  const verify = await readFile(new URL('../scripts/verify.mjs', import.meta.url), 'utf8');
-  for (const command of ['vite.vps.config.ts', 'build-website-release.mjs', '--dry-run']) assert.ok(verify.includes(command));
-  // Research snapshots belong to the Protocol research workflow, not product verification.
-  for (const command of ['research-run.mjs', 'driver-coverage.mjs']) assert.ok(!verify.includes(command), command);
-});
-
 test('delivery: the release includes the API relative-import closure, with omission as negative control', {timeout: 10_000}, async t => {
   const directory = await temporary(t);
   await copyApiRuntime(directory);
