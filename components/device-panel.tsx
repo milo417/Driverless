@@ -313,9 +313,9 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     onReconnect={() => connect()}
   >{deviceTools}</DeviceResult>;
   // Not keyed on `disconnected`: after an unplug the session stays mounted and says whether a write was cut off.
-  else body = device && active ? <HardwareSession
+  else body = adapter && active ? <HardwareSession
     key={`hardware-${submissionId}-${sessionEpoch}-${selected}`}
-    device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch}
+    device={device} adapter={adapter} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch}
     onStatusChange={handleHardwareStatus} onReconnect={() => connect()} deviceTools={deviceTools}
   /> : <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>;
 

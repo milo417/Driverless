@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareSession, type HardwareSessionPhase } from '../../components/hardware-session';
-import { snapshotDevice } from '../../lib/hid';
+import { matchRuntimeAdapter, snapshotDevice } from '../../lib/hid';
 import { AeroxDevice } from '../helpers/steelseries-aerox-device.mjs';
 import vectors from './steelseries-aerox-buttons.json';
 
@@ -29,6 +29,9 @@ window.fetch = (input, init) => {
   return fetchAsset(input, init);
 };
 const snapshot = snapshotDevice(device);
+const match = matchRuntimeAdapter(device);
+if (!match) throw new Error('No driver recognizes the synthetic Aerox 3.');
+const adapter = match;
 Object.assign(window, { steelseriesR03: {
   snapshot: () => ({ ...structuredClone(observations), scenario, source: 'production HardwareSession and registry, synthetic transport only',
     raw: { ...device.snapshot(), buttons: [...device.buttonBytes], reactive: [...device.reactiveBytes] },
@@ -58,7 +61,7 @@ function App() {
       <button id="r03-external-change" onClick={() => { device.reactiveBytes[4] ^= 1; }}>模拟外部颜色分量变化</button>
       <button id="r03-repair-values" onClick={() => { device.reactiveBytes[0] = 0; device.reactiveBytes[1] = 0; }}>恢复模拟开关值</button>
     </div>
-    {mounted && <HardwareSession device={device} snapshot={snapshot} connected={true} reportedSupport={null} onStatusChange={onStatusChange}/>}
+    {mounted && <HardwareSession device={device} adapter={adapter} snapshot={snapshot} connected={true} reportedSupport={null} onStatusChange={onStatusChange}/>}
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

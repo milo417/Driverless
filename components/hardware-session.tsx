@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Battery, CheckCircle2, Download, ExternalLink, Info, LoaderCircle, RefreshCw, Search, Unplug, Usb } from 'lucide-react';
+import { Battery, CheckCircle2, Download, ExternalLink, LoaderCircle, RefreshCw, Search, Unplug, Usb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useI18n } from '@/lib/i18n';
-import { api, createMouseSession, downloadJson, matchRuntimeAdapter, type DeviceRuntimeState, type DeviceSnapshot, type HidDevice, type MouseSession } from '@/lib/hid';
+import { api, createMouseSession, downloadJson, type DeviceRuntimeState, type DeviceSnapshot, type HidDevice, type MouseSession, type RuntimeAdapterMatch } from '@/lib/hid';
 import { HardwareControls } from '@/components/mouse-controls/hardware-controls';
 import { MacroDraftDownloads } from '@/components/mouse-controls/hardware-macros';
 import { canDispatchDpiOperation, canDispatchHardwareWrite, performDpiOperation, performHardwareWrite, type HardwareWriteKind } from '@/lib/protocols/control-actions';
@@ -134,8 +134,10 @@ export function ReadOnlyTelemetry({ telemetry, readOnly = true }: {
  */
 const WRITE_CUT_OFF: unique symbol = Symbol('write cut off');
 
-export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, onReconnect, deviceTools }: {
+export function HardwareSession({ device, adapter, snapshot, connected, reportedSupport, onStatusChange, onReconnect, deviceTools }: {
   device: HidDevice;
+  /** The driver that recognized `device`. */
+  adapter: RuntimeAdapterMatch;
   snapshot: DeviceSnapshot;
   /** False once the device is unplugged. The session stays mounted so its disconnect notice survives. */
   connected: boolean;
@@ -148,7 +150,6 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const { locale, t } = useI18n();
   const l = useCallback((zh: string, en: string) => locale === 'en' ? en : zh, [locale]);
   const id = useId();
-  const adapter = useMemo(() => matchRuntimeAdapter(device), [device]);
   const session = useRef<MouseSession | null>(null);
   const macroDraftCache = useMemo(() => retainedMacroDraftsFor(device), [device]);
   const dpiDraftStore = useMemo(() => retainedDpiDraftsFor(device), [device]);
@@ -177,7 +178,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   const lookupRequest = useRef(0);
   const lookupLock = useRef(false);
   const support = reportedSupport || lookup;
-  const available = connected && !sessionClosed && !!adapter;
+  const available = connected && !sessionClosed;
   const busy = operation !== null;
   const readbackStale = !!state && (!available || !!error || operation === 'connect');
   const showError = useCallback((message: string, cause?: unknown) => {
@@ -189,8 +190,8 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     // This is the initial selection phase. Callback/dependency refreshes must
     // not replace the ready, applying, or failed phase of an existing session.
     if (!connected || initialRead.current) return;
-    onStatusChange(adapter ? 'usb-selected' : 'unsupported');
-  }, [adapter, connected, onStatusChange]);
+    onStatusChange('usb-selected');
+  }, [connected, onStatusChange]);
 
   useEffect(() => {
     alive.current = true;
@@ -230,7 +231,7 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   }, [l, locale, closingSessions, onStatusChange, showError]);
 
   const run = useCallback(async (kind: Operation, action: (current: MouseSession) => Promise<DeviceRuntimeState>, onAccepted?: (next: DeviceRuntimeState) => void) => {
-    if (!adapter || !connected || operationLock.current || (sessionClosed && kind !== 'connect')) return;
+    if (!connected || operationLock.current || (sessionClosed && kind !== 'connect')) return;
     operationLock.current = true;
     activeOperation.current = kind;
     const token = ++generation.current;
@@ -292,18 +293,18 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
         setWritePhase(null);
       }
     }
-  }, [adapter, connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange, showError]);
+  }, [connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange, showError]);
 
   useEffect(() => {
     // The parent only mounts this after Connect / Restore chose an authorized
     // interface. Never enumerate or probe other devices to populate the UI.
-    if (initialRead.current || !adapter || !connected) return;
+    if (initialRead.current || !connected) return;
     const timer = setTimeout(() => {
       initialRead.current = true;
       void run('connect', current => current.connect());
     }, 0);
     return () => clearTimeout(timer);
-  }, [adapter, connected, run]);
+  }, [connected, run]);
 
   async function closeSession() {
     if (activeOperation.current === 'close') return;
@@ -407,14 +408,13 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
     {(busy || unplugged || sessionClosed || error || shownNotice) && <div className="hs-statusbar" aria-live="polite" data-disconnected={unplugged || undefined}>
       <p className={error && !unplugged ? 'hs-error hs-error-visible' : undefined} role={error && !unplugged || unplugged && shownNotice ? 'alert' : 'status'}>{statusText}</p>
-      {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
+      {connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
       {unplugged && onReconnect && <button type="button" className="mc-button mc-button-primary" onClick={onReconnect}><Usb size={15}/>{l('重新连接', 'Reconnect')}</button>}
     </div>}
     {/* A new connection is a new HID device with no drafts: offer unsaved macros for download now. */}
     {unplugged && <MacroDraftDownloads cache={macroDraftCache}/>}
-    {connected && !adapter && <div className="hs-unsupported" role="status"><Info size={18}/><div><h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4><p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p></div></div>}
     {available && state && !readbackStale && <div className="hs-devicebar">
-      <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter?.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter?.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
+      <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
       <button type="button" className="device-text-action" disabled={busy} onClick={() => void run('read', current => current.read())}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
     </div>}
     {readbackStale && !unplugged && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
@@ -422,17 +422,15 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
 <details className="hs-technical">
       <summary>{l('会话、回读与导出', 'Session, readback and export')}</summary>
       <div className="hs-technical-body">
-        {adapter && <>
-          <dl className="hs-identity"><div><dt>{l('适配器', 'Adapter')}</dt><dd><code>{adapter.adapterId}</code></dd></div><div><dt>{l('连接方式', 'Connection')}</dt><dd>{(state?.connection ?? adapter.connection) === 'receiver' ? l('接收器', 'Receiver') : (state?.connection ?? adapter.connection) === 'wired' ? l('有线', 'Wired') : l('未知', 'Unknown')}</dd></div><div><dt>{l('读写范围', 'Control scope')}</dt><dd>{(state?.writeMode ?? adapter.writeMode) === 'read-only' ? l('只读', 'Read only') : (state?.writeMode ?? adapter.writeMode) === 'experimental-device' ? l('设备当前配置', 'Current device configuration') : l('当前活动会话', 'Active session')}</dd></div></dl>
-          <div className="hs-toolbar"><Button variant="outline" disabled={!connected || busy} onClick={readSettings}><RefreshCw/>{l('重新读取设置', 'Read settings again')}</Button>{(state || busy) && <Button variant="outline" onClick={() => void closeSession()} disabled={operation === 'close'}><Unplug/>{busy ? l('取消并关闭', 'Cancel and close') : l('关闭会话', 'Close session')}</Button>}</div>
-          {errorDetail && <p className="hs-error-detail"><span>{l('技术信息', 'Technical details')}</span><code>{errorDetail}</code></p>}
-        </>}
+        <dl className="hs-identity"><div><dt>{l('适配器', 'Adapter')}</dt><dd><code>{adapter.adapterId}</code></dd></div><div><dt>{l('连接方式', 'Connection')}</dt><dd>{(state?.connection ?? adapter.connection) === 'receiver' ? l('接收器', 'Receiver') : (state?.connection ?? adapter.connection) === 'wired' ? l('有线', 'Wired') : l('未知', 'Unknown')}</dd></div><div><dt>{l('读写范围', 'Control scope')}</dt><dd>{(state?.writeMode ?? adapter.writeMode) === 'read-only' ? l('只读', 'Read only') : (state?.writeMode ?? adapter.writeMode) === 'experimental-device' ? l('设备当前配置', 'Current device configuration') : l('当前活动会话', 'Active session')}</dd></div></dl>
+        <div className="hs-toolbar"><Button variant="outline" disabled={!connected || busy} onClick={readSettings}><RefreshCw/>{l('重新读取设置', 'Read settings again')}</Button>{(state || busy) && <Button variant="outline" onClick={() => void closeSession()} disabled={operation === 'close'}><Unplug/>{busy ? l('取消并关闭', 'Cancel and close') : l('关闭会话', 'Close session')}</Button>}</div>
+        {errorDetail && <p className="hs-error-detail"><span>{l('技术信息', 'Technical details')}</span><code>{errorDetail}</code></p>}
         {state && available && !readbackStale && <div className="hs-readback" aria-label={l('设备回读值', 'Device readback values')}>
           <p className="hs-readback-caption"><CheckCircle2 size={15}/>{l('本次设备响应', 'Current device response')}<span>{state.protocolVersion}</span></p>
           {state.telemetry && <ReadOnlyTelemetry telemetry={state.telemetry} readOnly={state.writeMode === 'read-only'}/>}
           <Button variant="outline" disabled={busy} onClick={() => downloadJson({ schemaVersion: 1, evidenceKind: 'user-readback-unreviewed', observedAt: new Date().toISOString(), device: { vendorId: snapshot.vendorId, productId: snapshot.productId, collections: snapshot.collections }, state }, 'driverless-readback.json')}><Download/>{l('导出本次回读证据', 'Export this readback')}</Button>
         </div>}
-        {!!adapter?.evidence.length && <details className="hs-evidence"><summary>{l('协议来源与适配范围', 'Protocol sources and scope')}</summary><p>{l('来源资料与当前设备的实机验证分别记录。', 'Source evidence and validation of this device are recorded separately.')}</p>{adapter.evidence.map((source, index) => { const url = sourceLink(source); return url ? <a key={source} href={url} target="_blank" rel="noreferrer">{l('协议来源', 'Protocol source')} {index + 1}<ExternalLink size={13}/></a> : <p key={source}>{source}</p>; })}</details>}
+        {!!adapter.evidence.length && <details className="hs-evidence"><summary>{l('协议来源与适配范围', 'Protocol sources and scope')}</summary><p>{l('来源资料与当前设备的实机验证分别记录。', 'Source evidence and validation of this device are recorded separately.')}</p>{adapter.evidence.map((source, index) => { const url = sourceLink(source); return url ? <a key={source} href={url} target="_blank" rel="noreferrer">{l('协议来源', 'Protocol source')} {index + 1}<ExternalLink size={13}/></a> : <p key={source}>{source}</p>; })}</details>}
     <details className="hs-pairing"><summary>{l('接收器对码与连接帮助', 'Receiver pairing and connection help')}</summary><p>{l('浏览器授权只允许网站访问 HID 接口，不会把鼠标与接收器配对。本版本没有经过实机验证的对码适配器，因此对码命令保持关闭。', 'Browser permission grants access to a HID interface. It does not pair a mouse with its receiver. This version has no hardware-verified pairing adapter, so pairing commands remain disabled.')}</p><ol><li>{l('确认鼠标与接收器属于相同品牌、型号和无线代际。', 'Confirm the mouse and receiver share the correct brand, model and wireless generation.')}</li><li>{l('优先使用厂商官方配对工具，或用 USB 数据线接入鼠标。', 'Use the manufacturer’s official pairing tool, or connect the mouse with a USB data cable.')}</li><li>{l('完成后关闭厂商工具，回到本页重新选择设备。共用 VID:PID 的接收器仍需核验内部型号。', 'Close the vendor tool afterward and select the device again here. Receivers with shared VID:PID values still require internal model verification.')}</li></ol><div className="hs-pairing-tools"><a href="https://support.logi.com/hc/en-us/articles/4410826049303-Using-the-Device-Pairing-Tool-in-G-HUB" target="_blank" rel="noreferrer">Logitech LIGHTSPEED / G HUB<ExternalLink size={13}/></a><a href="https://logiwebconnect.com/" target="_blank" rel="noreferrer">Logitech Bolt / Web Connect<ExternalLink size={13}/></a><a href="https://bbb.pulsar.gg/" target="_blank" rel="noreferrer">Pulsar Bibimbap<ExternalLink size={13}/></a></div><p>{l('Bolt 工具不适用于 LIGHTSPEED；Bibimbap 仅适用于官网明确列出的型号。请先在对应官网核对兼容性。', 'The Bolt tool does not support LIGHTSPEED. Bibimbap is limited to models explicitly listed by its official site. Verify compatibility there first.')}</p></details>
 
     <section className="hs-support" aria-labelledby={`${id}-support-title`}>

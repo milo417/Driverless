@@ -13,13 +13,12 @@ const { HardwareSession, ReadOnlyTelemetry, observeHardwareWriteProgress } = awa
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { canApplyHardwareValue, performHardwareWrite } = await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
-const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
+const { matchRuntimeAdapter, snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
 const { closeRetainedMouseSessions, retainedMouseSessionsFor } = await vite.ssrLoadModule('/lib/protocols/session-cleanup.ts');
 const { retainedMacroDraftsFor } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
 const reports = [{ reportId: 0x11, items: [{ reportSize: 8, reportCount: 19 }] }];
 const knownDevice = { vendorId: 0x046d, productId: 0xc084, productName: 'G203', collections: [{ usagePage: 0xff00, usage: 0x02, children: [], inputReports: reports, outputReports: reports, featureReports: [] }] };
-const unknownDevice = { ...knownDevice, vendorId: 0x1234, productId: 0x4321 };
-const render = (device, extra = {}) => renderToStaticMarkup(React.createElement(HardwareSession, { device, snapshot: snapshotDevice(device), connected: true, reportedSupport: null, onStatusChange() {}, ...extra }));
+const render = (device, extra = {}) => renderToStaticMarkup(React.createElement(HardwareSession, { device, adapter: matchRuntimeAdapter(device), snapshot: snapshotDevice(device), connected: true, reportedSupport: null, onStatusChange() {}, ...extra }));
 const renderControls = (state = null, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, onApply() { throw new Error('SSR must not write'); }, ...extra })));
 const mainContent = html => html.split('<details class="hs-technical">')[0];
 const inputs = html => html.match(/<(?:input|select)\b[^>]*>/g) || [];
@@ -92,23 +91,6 @@ test('a matched adapter waits for actual readback before showing settings', () =
   assert.doesNotMatch(main, /实验性|审阅修改|适配器|logitech-hidpp|回读证据|type="number"[^>]*value="\d/);
   assert.match(html, /<details class="hs-technical">/);
   assert.match(html, /logitech-hidpp20-wired/);
-});
-
-test('unknown and descriptor-mismatched interfaces explain the failure without fabricated settings', () => {
-  const gwolvesReceiver = { ...unknownDevice, vendorId: 0x33e4, productId: 0x5617, productName: 'G-Wolves HTX Ultra 8K Receiver-N' };
-  for (const device of [unknownDevice, gwolvesReceiver, { ...knownDevice, collections: [{ ...knownDevice.collections[0], usagePage: 1 }] }]) {
-    const html = render(device);
-    const main = mainContent(html);
-    assert.equal((main.match(/role="tab"/g) || []).length, 0);
-    assert.equal(inputs(main).length, 0);
-    assert.match(main, /role="status"/);
-    assert.match(main, /当前接口没有可用的设置适配器/);
-    assert.match(main, /USB 设备已选择，但 Driverless 无法读取此接口的设置/);
-    assert.ok(main.indexOf('当前接口没有可用的设置适配器') < main.indexOf('data-hardware-controls="true"'));
-    assert.doesNotMatch(main, /实验性|连接并读取设置|待实机验证/);
-    assert.match(html, /查询本身不会创建上报/);
-    assert.match(html, /disabled=""[^>]*>[\s\S]*?查询候选型号/);
-  }
 });
 
 test('write progress exposes real phases without treating a sent write or readback start as success', () => {
@@ -265,7 +247,7 @@ test('report evidence remains in technical details and rejects executable source
     { id: 'test-1', sourceId: 'test', brand: 'Example', model: 'Mouse One', protocol: 'unverified', sourceUrl: 'https://example.com/evidence', upstreamStatus: 'unknown' },
     { id: 'test-2', sourceId: 'test', brand: 'Example', model: 'Mouse Two', protocol: 'unverified', sourceUrl: 'javascript:alert(1)', upstreamStatus: 'unknown' },
   ] };
-  const html = render(unknownDevice, { reportedSupport: support });
+  const html = render(knownDevice, { reportedSupport: support });
   assert.match(html, /Example Mouse One/);
   assert.match(html, /href="https:\/\/example.com\/evidence"/);
   assert.match(html, /目录线索，未授权控制/);
