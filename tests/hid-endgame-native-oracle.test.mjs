@@ -11,7 +11,8 @@ const oracle=JSON.parse(await readFile(new URL('./fixtures/endgame-op1-native-pa
 const candidate=ENDGAME_CANDIDATES[0];
 for(const [index,vector] of oracle.vectors.entries())test(`Endgame native byte-copy oracle ${index+1}: ${vector.operation}`,()=>{
   const payload=new Uint8Array(1040);payload[0]=1;payload.set(Buffer.from(oracle.baselineHex,'hex'),15);
-  const config=codec.decodeEndgameConfig(payload,candidate);
+  const config=codec.readEndgameConfig(payload,candidate);
+  assert.deepEqual(config.issues,[]);
   let actual;
   if(vector.operation==='dpi')actual=codec.encodeEndgameDpiStage(config,candidate,vector.stage,vector.value);
   else if(vector.operation==='lod')actual=codec.encodeEndgameLiftOffDistance(config,candidate,vector.value);

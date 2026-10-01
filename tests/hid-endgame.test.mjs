@@ -31,7 +31,7 @@ class Device extends EventTarget {
   }
 }
 const session = (d, options = {}) => createEndgameSession(d, {confirmRead:true, timeoutMs:50, ...options});
-const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.decodeEndgameConfig(p, candidate);};
+const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.readEndgameConfig(p, candidate);};
 
 test('source-listed Endgame PIDs require unique FF01:2 A0/A1 feature sizes', () => {
   for (const candidate of ENDGAME_CANDIDATES) {const d = new Device(); d.productId = candidate.productId; assert.equal(matchEndgameAdapter(d).hardwareVerified, false);}

@@ -83,11 +83,6 @@ export function readSteelSeriesPolling(bytes:Uint8Array):{code:number | null; is
     reason:`polling code ${bytes[0]} is not one of the four the firmware names; the raw code is preserved and no rate is assumed`}};
   return {code:bytes[0]};
 }
-export function decodeSteelSeriesPolling(bytes:Uint8Array):number {
-  const reading = readSteelSeriesPolling(bytes);
-  if (reading.code === null) throw new Error('Invalid SteelSeries polling reply.'); // value: the polling code enum is a value, split out of the length check in readSteelSeriesPolling
-  return reading.code;
-}
 export function steelSeriesDpi(code:number):number {
   const i = STEELSERIES_DPI_CODES.indexOf(code); if (i < 0) throw new Error('Unknown SteelSeries DPI code.'); return 200 + i * 100;
 }

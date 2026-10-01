@@ -47,7 +47,7 @@ test('codec verifies every DPI mapping and rejects guessed values and malformed 
  assert.deepEqual(Array.from(frame.slice(0,9)),[0x0b,0,3,2,8,36,36,0,0]);
  for(let i=0;i<32;i++)if(i!==5)assert.equal(table[i],expected.table[i]);
  for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[2]=0,t=>t[3]=4,t=>t[4]=7,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.decodeSteelSeriesTable(x));}
- assert.throws(()=>c.steelSeriesInput(new DataView(new ArrayBuffer(33))));assert.throws(()=>c.decodeSteelSeriesPolling(new Uint8Array(32)));
+ assert.throws(()=>c.steelSeriesInput(new DataView(new ArrayBuffer(33))));assert.equal(c.readSteelSeriesPolling(new Uint8Array(32)).code,null);
  // The tolerant readers still reject framing, echo and padding.
  for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.readSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
  assert.throws(()=>c.readSteelSeriesTable(table.slice(0,31)),/Invalid SteelSeries DPI table reply\./);

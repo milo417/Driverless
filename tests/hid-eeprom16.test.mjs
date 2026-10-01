@@ -65,7 +65,7 @@ test('native and Ultra DPI boundary vectors are source-derived',()=>{
   }
   for(const [value,record] of [[10,[0,0,0,85]],[10000,[231,231,204,187]],[10050,[0,0,34,51]],[30000,[143,143,102,209]],[30100,[100,100,51,90]],[42000,[219,219,51,108]]]){
     assert.deepEqual([...codec.encodeEepromDpi(value,value,'PAW3950Ultra')],record);
-    assert.deepEqual(codec.decodeEepromDpi(Uint8Array.from(record),'PAW3950Ultra'),{x:value,y:value});
+    assert.deepEqual(codec.readEepromDpi(Uint8Array.from(record),'PAW3950Ultra'),{x:value,y:value,issues:[]});
   }
   for(const value of [0,10001,30050,42001])assert.throws(()=>codec.encodeEepromDpi(value,value,'PAW3950Ultra'));
   const values=codec.eepromDpiValues('PAW3950Ultra');assert.equal(values.length,1520);assert.equal(new Set(values).size,values.length);
@@ -75,7 +75,7 @@ test('scalar and rate vectors reject corruption',()=>{
   assert.throws(()=>codec.decodeEepromRate(3));assert.throws(()=>codec.encodeEepromRate(750));
   assert.equal(codec.decodeEepromScalar(Uint8Array.of(0xff,0x56)),255);
   assert.throws(()=>codec.decodeEepromScalar(Uint8Array.of(1,2)));
-  assert.throws(()=>codec.decodeEepromDpi(Uint8Array.of(15,15,0,0),'vgn'));
+  assert.throws(()=>codec.readEepromDpi(Uint8Array.of(15,15,0,0),'vgn'),/checksum/);
 });
 test('response validation respects DataView bounds and exact command/address/count/checksum',()=>{
   const q=codec.encodeEepromRead(12,8);const valid=reply(q,[1,2,3,4,5,6,7,8]);const b=new Uint8Array(30);b.set(valid,7);

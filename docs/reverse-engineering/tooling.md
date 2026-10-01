@@ -80,7 +80,7 @@ Its existing weekly schedule and optional manual refresh fetch only the public O
 
 ## Decode throw guard
 
-A decoder must refuse a reply that is not the one it asked for (wrong length, checksum, echo, unknown device identity) and must not refuse a whole device over one value it does not recognise (out-of-range DPI, unknown enum code, unknown flag bit). The second kind returns issues from a tolerant `read*` function, and the strict `decode*` wrapper is built on that reader (`lib/protocols/gwolves-codec.ts`, `eeprom16-codec.ts`, `hidpp-extended-codec.ts`). `scripts/decode-throw-scan.mjs` freezes the remaining value throws so that number only moves on purpose:
+A decoder must refuse a reply that is not the one it asked for (wrong length, checksum, echo, unknown device identity) and must not refuse a whole device over one value it does not recognise (out-of-range DPI, unknown enum code, unknown flag bit). The second kind returns issues from a tolerant `read*` function, and the strict `decode*` wrapper is built on that reader (`lib/protocols/gwolves-codec.ts`, `hidpp-extended-codec.ts`). `scripts/decode-throw-scan.mjs` freezes the remaining value throws so that number only moves on purpose:
 
 ```sh
 npm run decode:scan          # regenerate tests/fixtures/decode-value-throws.baseline.json

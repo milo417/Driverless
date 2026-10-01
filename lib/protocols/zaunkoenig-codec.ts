@@ -89,11 +89,6 @@ export function readZaunkoenigConfig(view:DataView,candidate:ZaunkoenigCandidate
   if ((view.byteLength-1)%2) throw new Error('Malformed Zaunkoenig configuration word alignment.');
   return readZaunkoenigWord(view.getUint16(1,true),candidate);
 }
-export function decodeZaunkoenigConfig(view:DataView,candidate:ZaunkoenigCandidate):ZaunkoenigConfig {
-  featureView(view,3,2);
-  if ((view.byteLength-1)%2) throw new Error('Malformed Zaunkoenig configuration word alignment.');
-  return decodeZaunkoenigWord(view.getUint16(1,true),candidate);
-}
 export function zaunkoenigPollingOptions(config:ZaunkoenigConfig):number[] {
   return config.highSpeedUsb ? [...ZAUNKOENIG_POLLING_RATES] : [1000];
 }

@@ -46,7 +46,7 @@ for(const candidate of ENDGAME_CANDIDATES.slice(0,1))test(`${candidate.model}: i
 });
 
 test('axes codec retains both native little-endian words and rejects unsupported stages or values',()=>{
-  const d=new Device(),payload=new Uint8Array(1040);payload[0]=1;payload.set(d.bytes,15);const config=codec.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
+  const d=new Device(),payload=new Uint8Array(1040);payload[0]=1;payload.set(d.bytes,15);const config=codec.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
   const packet=codec.encodeEndgameDpiAxes(config,ENDGAME_CANDIDATES[0],1,1250,26000);
   assert.deepEqual([...packet.expected.slice(35,40)],[1,0xe2,0x04,0x90,0x65]);
   assert.deepEqual(packet.expected,expectedAxes(d.bytes,1,1250,26000));assert.deepEqual(config.bytes,d.bytes);
@@ -55,7 +55,7 @@ test('axes codec retains both native little-endian words and rejects unsupported
 
 test('fourth-stage split uses its own axes and preserves the different third-stage pair',()=>{
   const d=new Device();d.bytes[14]=4;const payload=new Uint8Array(1040);payload[0]=1;payload.set(d.bytes,15);
-  const config=codec.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
+  const config=codec.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
   const next=codec.encodeEndgameDpiAxes(config,ENDGAME_CANDIDATES[0],4,1600,3200);
   assert.equal(next.expected[50],1);assert.equal(next.expected[45],0);assert.deepEqual(next.expected,expectedAxes(d.bytes,4,1600,3200));
 });

@@ -51,7 +51,7 @@ const session=(device,extra={})=>createAsusSession(device,{confirmRead:true,time
 
 test('wire fixtures keep all 64 bytes under report zero and use two/four-stage field offsets',()=>{
   for(const candidate of ASUS_WIRED_CANDIDATES){
-    const d=new Device(candidate),raw=d.settings,parsed=codec.decodeAsusSettings(raw,candidate);assert.equal(parsed.rate,1000);assert.deepEqual(parsed.stages,candidate.dpiCount===2?[400,800]:[400,800,1600,3200]);
+    const d=new Device(candidate),raw=d.settings,parsed=codec.readAsusSettings(raw,candidate);assert.equal(parsed.rate,1000);assert.deepEqual(parsed.stages,candidate.dpiCount===2?[400,800]:[400,800,1600,3200]);
     assert.deepEqual([...codec.asusDpiPacket(2,1200,candidate).slice(0,7)],[81,49,1,0,11,0,0]);
     assert.deepEqual([...codec.asusRatePacket(250,candidate).slice(0,6)],[81,49,candidate.dpiCount,0,1,0]);
     assert.deepEqual([...codec.asusReadPacket('settings').slice(0,5)],[18,4,0,0,0]);assert.deepEqual([...codec.asusSavePacket().slice(0,4)],[80,3,0,0]);
@@ -147,9 +147,9 @@ test('ASUS snapping codec preserves the two- and four-preset wire differences an
     for(const enabled of [false,true]){
       const packet=codec.asusAngleSnappingPacket(enabled,c),expected=new Uint8Array(64);expected.set([81,49,field,0,Number(enabled),0]);
       assert.deepEqual(packet,expected);new DataView(d.settings.buffer).setUint16(offset,Number(enabled),true);
-      assert.equal(codec.decodeAsusSettings(d.settings,c).angleSnapping,enabled);
+      assert.equal(codec.readAsusSettings(d.settings,c).angleSnapping,enabled);
     }
-    for(const raw of [2,256,65535]){new DataView(d.settings.buffer).setUint16(offset,raw,true);assert.equal(codec.decodeAsusSettings(d.settings,c).angleSnapping,undefined);}
+    for(const raw of [2,256,65535]){new DataView(d.settings.buffer).setUint16(offset,raw,true);assert.equal(codec.readAsusSettings(d.settings,c).angleSnapping,undefined);}
     for(const value of [0,1,'true',null,undefined])assert.throws(()=>codec.asusAngleSnappingPacket(value,c));
   }
 });
@@ -177,8 +177,8 @@ test('ASUS debounce uses source enum codes rather than milliseconds on the wire'
   const pairs=[[12,2],[16,3],[20,4],[24,5],[28,6],[32,7]];
   for(const c of ASUS_WIRED_CANDIDATES){const d=new Device(c),{field,offset}=debounceLayouts[c.productId];
     for(const [ms,code]of pairs){const expected=new Uint8Array(64);expected.set([81,49,field,0,code,0]);assert.deepEqual(codec.asusDebouncePacket(ms,c),expected);
-      new DataView(d.settings.buffer).setUint16(offset,code,true);assert.equal(codec.decodeAsusSettings(d.settings,c).debounceMs,ms);}
-    for(const raw of [0,1,8,256,65535]){new DataView(d.settings.buffer).setUint16(offset,raw,true);assert.equal(codec.decodeAsusSettings(d.settings,c).debounceMs,undefined);}
+      new DataView(d.settings.buffer).setUint16(offset,code,true);assert.equal(codec.readAsusSettings(d.settings,c).debounceMs,ms);}
+    for(const raw of [0,1,8,256,65535]){new DataView(d.settings.buffer).setUint16(offset,raw,true);assert.equal(codec.readAsusSettings(d.settings,c).debounceMs,undefined);}
     for(const ms of [0,4,8,13,33,NaN,Infinity,'12',null])assert.throws(()=>codec.asusDebouncePacket(ms,c));
   }
 });
@@ -219,7 +219,6 @@ test('an ASUS value this build cannot read is reported, not thrown away',()=>{
   assert.equal(dpiReading.stages,null,'the table is withheld whole, never shortened');
   assert.deepEqual([...dpiReading.raw],[...dpi],'the record is preserved verbatim');
   assert.equal(dpiReading.rate,1000,'an unreadable DPI never costs the polling rate');
-  assert.throws(()=>codec.decodeAsusSettings(dpi,candidate),/ASUS returned unsupported DPI or polling fields\./);
 
   // A polling code outside the four this build reads.
   const rate=Uint8Array.from(d.settings);rate[4+candidate.dpiCount*2]=4;
@@ -227,20 +226,17 @@ test('an ASUS value this build cannot read is reported, not thrown away',()=>{
   assert.equal(rateReading.issues[0].field,'polling-rate');
   assert.equal(rateReading.rate,undefined,'no rate is substituted for an unknown code');
   assert.deepEqual(rateReading.stages,candidate.dpiCount===2?[400,800]:[400,800,1600,3200],'an unreadable rate never costs the DPI table');
-  assert.throws(()=>codec.decodeAsusSettings(rate,candidate),/ASUS returned unsupported DPI or polling fields\./);
 
   // Profile bank and active stage, both from the 0x12/0x00 reply.
   d.profile=3;const bank=d.profileReply();d.profile=1;
   const bankReading=codec.readAsusProfile(bank,candidate);
   assert.equal(bankReading.issues[0].field,'profile');
   assert.equal(bankReading.profile,3,'the raw byte is preserved');
-  assert.throws(()=>codec.decodeAsusProfile(bank,candidate),/Unsupported ASUS profile or active DPI stage\./);
 
   d.active=9;const stage=d.profileReply();d.active=2;
   const stageReading=codec.readAsusProfile(stage,candidate);
   assert.equal(stageReading.issues[0].field,'active-stage');
   assert.equal(stageReading.activeStage,null,'an out-of-range stage is never used as an index');
-  assert.throws(()=>codec.decodeAsusProfile(stage,candidate),/Unsupported ASUS profile or active DPI stage\./);
 
   // Framing stays fatal on both replies.
   assert.throws(()=>codec.readAsusSettings(d.settings.slice(0,63),candidate),/Invalid ASUS settings reply\./);

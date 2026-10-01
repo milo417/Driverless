@@ -86,10 +86,6 @@ export function readPulsarCRate(bytes:Uint8Array):PulsarCRateReading {
   const computed=Number.isFinite(value)?`computes ${value} Hz, which is not`:'divides to no frequency and is not';
   return {code,hz:null,issue:`report-rate code 0x${code.toString(16)} ${computed} one of the seven rates the reviewed vendor table names`};
 }
-export function decodePulsarCRate(bytes:Uint8Array):number {
-  const reading=readPulsarCRate(bytes);
-  if(reading.hz===null)throw new Error('Unknown Pulsar polling-rate encoding.');return reading.hz;
-}
 export function pulsarCDpiValues(identity:PulsarCIdentity):number[] {
   const values:number[]=[];
   if(identity.sensor==='pulsar x1'){

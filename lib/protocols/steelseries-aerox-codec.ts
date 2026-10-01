@@ -85,15 +85,6 @@ export function readAeroxTable(bytes: Uint8Array): AeroxTableReading {
   }
   return { table: issues.length ? null : table, raw, issues };
 }
-/** Strict contract for the write path, expressed on the tolerant reader. Messages and their order are unchanged. */
-export function decodeAeroxTable(bytes: Uint8Array): AeroxTable {
-  const reading = readAeroxTable(bytes);
-  const field: 'stage-layout' | 'dpi-code' | undefined = reading.issues[0]?.field;
-  if (field === 'stage-layout') throw new Error('Invalid Aerox DPI count or active stage.');
-  if (field === 'dpi-code') throw new Error('Unknown SteelSeries DPI code.');
-  field satisfies undefined;
-  return reading.table as AeroxTable;
-}
 export function verifyAeroxSlot(bytes: Uint8Array, table: AeroxTable, index: number): void {
   const data = aeroxReply(bytes, 0xac, 2);
   if (data[0] !== Number(index < table.count) || data[1] !== table.codes[index]) throw new Error('Aerox slot read disagrees with the complete DPI table.');

@@ -192,15 +192,6 @@ export function readEepromDpi(bytes:Uint8Array,format:EepromDpiFormat):EepromDpi
   const x = axis('X',bytes[0],bytes[2]&15), y = axis('Y',bytes[1],bytes[2]>>4);
   return {x,y,issues};
 }
-/** Strict contract for every write path, expressed on the tolerant reader. */
-export function decodeEepromDpi(bytes:Uint8Array,format:EepromDpiFormat):{x:number;y:number} {
-  const reading = readEepromDpi(bytes,format);
-  if (reading.x === null || reading.y === null) throw new Error(
-    reading.issues.some(issue => issue.includes('not in the')) ? 'Unknown native EEPROM DPI code.'
-      : reading.issues.some(issue => issue.includes('mode bit set')) ? 'Unknown EEPROM DPI mode.'
-      : 'Invalid decoded EEPROM DPI.');
-  return {x:reading.x,y:reading.y};
-}
 export interface EepromSystemReading {
   count:number; active:number; rate:number | null;
   /** False when count/active cannot index the stage table. Callers must not use them. */
@@ -226,11 +217,4 @@ export function readEepromSystem(system:Uint8Array):EepromSystemReading {
   const code = decodeEepromScalar(system); const rate = readEepromRate(code);
   if (rate === null) issues.push(`polling rate code ${code} is not in the reviewed table`);
   return {count,active,rate,stagesUsable,issues};
-}
-/** Strict contract, expressed on the tolerant reader; message order is unchanged. */
-export function decodeEepromSystem(system:Uint8Array):{count:number;active:number;rate:number} {
-  const reading = readEepromSystem(system);
-  if (!reading.stagesUsable) throw new Error('Invalid EEPROM active DPI stage or stage count.');
-  if (reading.rate === null) throw new Error('Unknown EEPROM polling rate code.');
-  return {count:reading.count,active:reading.active,rate:reading.rate};
 }

@@ -49,10 +49,8 @@ test('Aerox firmware gate includes the build suffix and validates reply padding'
 });
 
 test('Aerox complete table is zero-based and preserves opaque disabled codes', () => {
-  assert.deepEqual(codec.decodeAeroxTable(frame(0xad, 3, 1, 8, 18, 36, 245, 0)), config().table);
-  for (const bytes of [frame(0xad, 0, 0), frame(0xad, 6, 0), frame(0xad, 3, 3, 8, 18, 36), frame(0xad, 3, 1, 8, 255, 36), frame(0x1b, 3, 1, 8, 18, 36)]) assert.throws(() => codec.decodeAeroxTable(bytes));
-  const padding = frame(0xad, 3, 1, 8, 18, 36); padding[63] = 1;
-  assert.throws(() => codec.decodeAeroxTable(padding));
+  assert.deepEqual(codec.readAeroxTable(frame(0xad, 3, 1, 8, 18, 36, 245, 0)).table, config().table);
+  for (const bytes of [frame(0xad, 0, 0), frame(0xad, 6, 0), frame(0xad, 3, 3, 8, 18, 36), frame(0xad, 3, 1, 8, 255, 36)]) assert.equal(codec.readAeroxTable(bytes).table, null);
   codec.verifyAeroxSlot(frame(0xac, 0, 245), config().table, 3);
   assert.throws(() => codec.verifyAeroxSlot(frame(0xac, 1, 245), config().table, 3));
 });
@@ -262,12 +260,10 @@ test('an Aerox table value this build cannot read is reported, not thrown away',
   assert.deepEqual(code.raw, [3, 1, 8, 255, 36, 245, 0], 'the payload is preserved verbatim');
   assert.deepEqual(code.issues.map(issue => [issue.field, issue.offset]), [['dpi-code', 4]]);
   assert.match(code.issues[0].reason, /0xff/);
-  assert.throws(() => codec.decodeAeroxTable(frame(0xad, 3, 1, 8, 255, 36, 245, 0)), /Unknown SteelSeries DPI code\./);
 
   const layout = codec.readAeroxTable(frame(0xad, 6, 1, 8, 18, 36, 245, 0));
   assert.equal(layout.table, null);
   assert.equal(layout.issues[0].field, 'stage-layout');
-  assert.throws(() => codec.decodeAeroxTable(frame(0xad, 6, 1, 8, 18, 36, 245, 0)), /Invalid Aerox DPI count or active stage\./);
   assert.equal(codec.readAeroxTable(frame(0xad, 3, 3, 8, 18, 36, 245, 0)).issues[0].field, 'stage-layout', 'active >= count');
 
   // A disabled slot beyond count is opaque and never judged.
