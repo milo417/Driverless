@@ -15,9 +15,10 @@ test('VPS API authentication, reporting, body limits and stored rows',{timeout:1
   const exited=once(child,'exit');let diagnostic='';child.stderr.on('data',d=>diagnostic+=d.toString());
   try{
     await Promise.race([once(child.stdout,'data'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('startup timeout')),5000);t.unref();})]);
-    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);
+    const framingDenied=response=>{assert.ok(response.headers.get('content-security-policy').includes("frame-ancestors 'none'"));assert.equal(response.headers.get('x-frame-options'),'DENY');};
+    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);framingDenied(health);
     // Without WEBSITE_ORIGIN the API serves no pages.
-    for(const path of ['/','/mouse','/assets/index.js']) assert.equal((await fetch(origin+path)).status,404);
+    for(const path of ['/','/mouse','/assets/index.js']){const response=await fetch(origin+path);assert.equal(response.status,404);framingDenied(response);}
     assert.equal((await fetch(origin+'/api/v1/admin/devices')).status,401);
     assert.equal((await fetch(origin+'/api/v1/admin/devices',{headers:{Authorization:`Bearer ${token}`}})).status,200);
     const fixture={schemaVersion:1,consentVersion:'device-report-v1',consent:true,submissionId:crypto.randomUUID(),device:{vendorId:1000,productId:1001,productName:'HTTP test',collections:[{path:'0',usagePage:65280,usage:1,input:[],output:[],feature:[]}]},context:{model:'',connection:'unknown',firmware:'',notes:''}};
