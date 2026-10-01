@@ -24,13 +24,6 @@ export interface FinalmouseDeviceState {
   telemetry:{dpiX:number; dpiY:number; pollingRateHz:number; firmware?:string};
 }
 export interface FinalmouseSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
-export class FinalmouseReadbackError extends DeviceError {
-  readonly code = 'FINALMOUSE_READBACK_MISMATCH';
-  constructor(readonly setting:FinalmouseRead, readonly expected:unknown, readonly observed:unknown) {
-    super('FINALMOUSE_READBACK_MISMATCH', `Finalmouse setting readback mismatch. Setting: ${setting}; expected: ${JSON.stringify(expected)}; observed: ${JSON.stringify(observed)}.`);
-    this.name = 'FinalmouseReadbackError';
-  }
-}
 export interface FinalmouseSession extends EventTarget {
   connect():Promise<FinalmouseDeviceState>; read():Promise<FinalmouseDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState>;
@@ -169,7 +162,10 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     let observed = await read();
     while (!matches(observed, expected)) {
       const remaining = deadline - Date.now();
-      if (remaining <= 0) throw new FinalmouseReadbackError(operation, expected, observed);
+      if (remaining <= 0) throw this.fail('readback-mismatch', `Finalmouse setting readback mismatch. Setting: ${operation}; expected: ${JSON.stringify(expected)}; observed: ${JSON.stringify(observed)}.`, {
+        setting: operation === 'dpi' ? 'dpi' : operation === 'polling-rate' ? 'pollingRate' : undefined,
+        ...(typeof expected === 'number' && typeof observed === 'number' ? {expected, observed} : {}),
+      });
       // A receiver can still report the old value after accepting a SET. Retry
       // only valid GET replies, never the write. Parsing/transport/identity errors
       // remain fatal, and the caller still verifies a complete final snapshot.

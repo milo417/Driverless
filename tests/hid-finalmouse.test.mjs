@@ -290,7 +290,7 @@ test('structured Finalmouse settings use the same delayed readback verification'
 test('permanently different readback stays bounded and reports the setting and actual values', async () => {
   for (const [setter,setting,target,observed,command] of [
     ['setDpi','dpi',1200,1600,16],
-    ['setPollingRate','polling-rate',1000,4000,17],
+    ['setPollingRate','pollingRate',1000,4000,17],
   ]) {
   const d=new Device(); const s=sessionFor(d,{timeoutMs:70}); await s.connect(); d.sends=[];
   let written=false, changes=0, targetReads=0;
@@ -301,7 +301,7 @@ test('permanently different readback stays bounded and reports the setting and a
     d.respond(data);
   };
   await assert.rejects(s[setter](target,{confirm:true}),error=>{
-    assert.equal(error.code,'FINALMOUSE_READBACK_MISMATCH');
+    assert.equal(error.code,'readback-mismatch');
     assert.equal(error.setting,setting); assert.equal(error.expected,target); assert.equal(error.observed,observed);
     assert.match(error.message,/setting readback mismatch/); return true;
   });
@@ -448,7 +448,12 @@ test('advanced ignored SET, corrupt final state and cancellation never publish a
       if (written && fault === 'unrelated') d.motion = 1;
       d.respond(data);
     };
-    await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), /mismatch|differs|timed out|cancelled/);
+    await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), error => {
+      assert.match(error.message, /mismatch|differs|timed out|cancelled/);
+      // Lift-off has no numbered readback text, so the error names no setting but keeps both numbers.
+      if (fault === 'ignored') assert.deepEqual([error.code, error.setting, error.expected, error.observed], ['readback-mismatch', undefined, 2, 1]);
+      return true;
+    });
     assert.equal(changes,0); assert.equal(d.sends.filter(x => x.data[2]).length,1); await assert.rejects(s.read()); await s.disconnect();
   }
 });
@@ -698,6 +703,11 @@ test('TMR independent readback rejects ignored writes and unrelated calibration 
       const command=data[1]&0x7f;if(data[2]&&command===53){wrote=true;if(fault!=='ignored'){d.actuation.rightUm=data[3]|data[4]<<8;d.actuation.leftUm=data[5]|data[6]<<8;}return;}
       if(wrote&&fault==='msp-drift')d.msp.rightUm=710;d.respond(data);
     };
-    await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),/mismatch|differs/);await assert.rejects(s.read());await s.disconnect();
+    await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),error=>{
+      assert.match(error.message,/mismatch|differs/);
+      // An actuation readback is not a number, so the error carries neither a setting nor values.
+      if(fault==='ignored')assert.deepEqual([error.code,error.setting,error.expected,error.observed],['readback-mismatch',undefined,undefined,undefined]);
+      return true;
+    });await assert.rejects(s.read());await s.disconnect();
   }
 });
