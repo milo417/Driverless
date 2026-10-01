@@ -5,6 +5,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
+import { mount } from './helpers/pro-review-catalog-hook-harness.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
@@ -94,6 +95,39 @@ test('a matched adapter waits for actual readback before showing settings', () =
   assert.match(html, /logitech-hidpp20-wired/);
   assert.match(html, /查询本身不会创建上报/);
   assert.match(html, /disabled=""[^>]*>[\s\S]*?查询候选型号/);
+});
+
+test('a session that ends with a device error shows its sentence and keeps the diagnostic', async () => {
+  const { DeviceError } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
+  const real = ['control-actions', 'dpi-operations', 'dpi-drafts', 'button-drafts', 'setting-drafts', 'hardware-commands', 'macro-drafts', 'session-cleanup', 'core/device-error', 'core/error-text', 'write-progress'];
+  const mocks = Object.fromEntries(await Promise.all(real.map(async name => [`@/lib/protocols/${name}`, await vite.ssrLoadModule(`/lib/protocols/${name}.ts`)])));
+  const sessions = [];
+  class Session extends EventTarget {
+    async connect() { return { adapterId: 'logitech-hidpp20-wired', protocolVersion: 'HID++ 4.2', connection: 'wired', writeMode: 'experimental-volatile' }; }
+    cancel() {}
+    async disconnect() {}
+  }
+  mocks['@/lib/hid'] = { api() { throw new Error('No network expected'); }, downloadJson() {}, createMouseSession: () => { const session = new Session(); sessions.push(session); return session; } };
+  const phases = [];
+  const adapter = { adapterId: 'logitech-hidpp20-wired', connection: 'wired', writeMode: 'experimental-volatile', evidence: [] };
+  const h = await mount('components/hardware-session.tsx', 'HardwareSession', {
+    device: {}, adapter, snapshot: { vendorId: 0x046d, productId: 0xc084, collections: [] }, connected: true, reportedSupport: null, onStatusChange: phase => phases.push(phase),
+  }, mocks);
+  await new Promise(resolve => setTimeout(resolve, 0));
+  await h.settle();
+  assert.equal(sessions.length, 1);
+  assert.equal(phases.at(-1), 'ready');
+
+  sessions[0].dispatchEvent(new CustomEvent('disconnect', { detail: new DeviceError('timeout', 'HID++ feature 0x8100 read timed out.') }));
+  h.flush();
+  const text = node => typeof node === 'string' ? node : Array.isArray(node) ? node.map(text).join('') : node?.props ? text(node.props.children) : '';
+  const elements = node => Array.isArray(node) ? node.flatMap(elements) : node?.props ? [node, ...elements(node.props.children)] : [];
+  assert.equal(text(h.find(node => node.props?.role === 'alert')), 'The device did not respond in time, so the session closed. Quit other mouse drivers, then reconnect.');
+  const deviceTools = h.find(node => node.type === 'HardwareControls').props.deviceTools;
+  const detail = elements(deviceTools).find(node => node.props.className === 'hs-error-detail');
+  assert.equal(text(detail), 'Technical detailsHID++ feature 0x8100 read timed out.');
+  assert.equal(phases.at(-1), 'failed');
+  h.unmount();
 });
 
 test('write progress exposes real phases without treating a sent write or readback start as success', () => {
