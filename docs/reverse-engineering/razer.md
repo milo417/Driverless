@@ -42,7 +42,7 @@ Status 1 causes bounded response polling without resending the request. Status 4
 
 ## Implementation and validation
 
-`lib/protocols/razer-codec.ts` encodes only the four reviewed reads and decodes their replies. `lib/protocols/razer-session.ts` handles explicit read consent, exclusive device ownership, serialized snapshots, finite timeouts, cancellation and disconnects. Both settings methods reject without device I/O.
+`lib/protocols/razer-codec.ts` encodes only the four reviewed reads and decodes their replies. `lib/protocols/razer-session.ts` handles exclusive device ownership, serialized snapshots, finite timeouts, cancellation and disconnects. Both settings methods reject without device I/O.
 
 ```sh
 node --test tests/hid-razer.test.mjs

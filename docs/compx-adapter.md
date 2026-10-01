@@ -45,7 +45,7 @@ DPI 响应中，profile 和档位数量后是各档 X/Y 的大端 16 位值，�
 
 ## 接入约定
 
-调用 `matchCompxAdapter(device)` 仅检查描述符，不打开设备。`createCompxSession(device, {confirmRead:true})` 创建会话；`connect()` 才执行实验读取。`confirmRead:true` 必须来自用户明确点击实验读取入口，禁止页面加载或后台枚举时自动设置。`read()` 刷新，`disconnect()` 释放自身打开的设备。拔线、取消、超时和错误回复终止会话，必须重新创建，避免旧响应污染新请求。
+调用 `matchCompxAdapter(device)` 仅检查描述符，不打开设备。`createCompxSession(device)` 创建会话；`connect()` 才执行实验读取，只由用户明确点击实验读取入口触发，页面加载或后台枚举时不调用。`read()` 刷新，`disconnect()` 释放自身打开的设备。拔线、取消、超时和错误回复终止会话，必须重新创建，避免旧响应污染新请求。
 
 同一 HID 对象通过 WeakMap 保持单一会话所有权。取消后尚未完成的打开仍保留占用，直到其完成并关闭；旧会话不能关闭后来取得所有权的会话。断开事件以 `CustomEvent.detail` 提供具体错误，界面可区分超时、目标不匹配和主动取消。
 
