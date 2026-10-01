@@ -7,25 +7,10 @@ import { I18nProvider, useI18n } from '@/lib/i18n';
 import { SiteHeader, SiteFooter } from './site-header';
 import { DocsDiagram } from './docs-diagram';
 import { SUPPORT_OVERVIEW } from '@/lib/support-overview';
+import { DOC_CHAPTERS, type DocSlug } from '@/lib/docs-chapters';
 import './docs.css';
 
-const docSlugs = ['how-it-works', 'data-and-hosting', 'settings', 'keyboard', 'compatibility', 'privacy', 'contributing', 'about'] as const;
-export const validDocSlugs: readonly string[] = docSlugs;
-type DocSlug = '' | typeof docSlugs[number];
-type Text = { zh: string; en: string };
 type Localize = (zh: string, en: string) => string;
-
-const chapters: { slug: DocSlug; title: Text; intro: Text }[] = [
-  { slug: '', title: { zh: '开始使用', en: 'Getting started' }, intro: { zh: '查询设备支持、连接鼠标，或使用 VIA 键盘工作台。', en: 'Check device support, connect a mouse or use the VIA keyboard workspace.' } },
-  { slug: 'how-it-works', title: { zh: '工作原理', en: 'How it works' }, intro: { zh: '网页怎样读取参数、确认修改，并与设备通信。', en: 'How the page reads settings, confirms changes and communicates with a device.' } },
-  { slug: 'data-and-hosting', title: { zh: '数据与托管', en: 'Data and hosting' }, intro: { zh: '网站托管在哪里，哪些数据会发送，以及一份上报如何帮助其他用户。', en: 'Where the site is hosted, what gets sent, and how a report helps other users.' } },
-  { slug: 'settings', title: { zh: '设置说明', en: 'Mouse settings' }, intro: { zh: '了解真实设备的控件、草稿与应用方式，也可用演示体验更多选项。可用功能和范围以连接后的面板为准。', en: 'Learn how hardware controls, drafts and applying changes work, or explore more options in the demo. Available features and ranges follow the connected device’s panel.' } },
-  { slug: 'keyboard', title: { zh: 'VIA 键盘', en: 'VIA keyboards' }, intro: { zh: '导入定义、读取键位层，并确认单键修改。', en: 'Import a definition, read keymap layers and confirm a single-key edit.' } },
-  { slug: 'compatibility', title: { zh: '兼容性与硬件', en: 'Compatibility and hardware' }, intro: { zh: '功能相似的鼠标，也可能需要不同的控制方式。', en: 'Mice with similar features can still require different controls.' } },
-  { slug: 'privacy', title: { zh: '隐私说明', en: 'Privacy' }, intro: { zh: '连接、演示和提交资料分别会发生什么。', en: 'What happens when you connect, try the demo or submit a report.' } },
-  { slug: 'contributing', title: { zh: '参与适配', en: 'Contributing' }, intro: { zh: '提供准确的型号、连接信息和验证结果，帮助下一位使用者。', en: 'Help the next user with accurate device details and test results.' } },
-  { slug: 'about', title: { zh: '关于与来源', en: 'About and sources' }, intro: { zh: 'Driverless 的范围、参考资料与图片来源。', en: 'The project’s scope, references and product image credits.' } },
-];
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section className="docs-section" aria-labelledby={`docs-${id}`}><h2 id={`docs-${id}`}>{title}</h2>{children}</section>;
@@ -368,10 +353,10 @@ function About({ l }: { l: Localize }) {
 function DocumentationContent({ slug = '' }: { slug?: string }) {
   const { locale } = useI18n();
   const l: Localize = (zh, en) => locale === 'zh' ? zh : en;
-  const index = chapters.findIndex(chapter => chapter.slug === slug);
-  const chapter = chapters[index];
-  const previous = chapters[index - 1];
-  const next = chapters[index + 1];
+  const index = DOC_CHAPTERS.findIndex(chapter => chapter.slug === slug);
+  const chapter = DOC_CHAPTERS[index];
+  const previous = DOC_CHAPTERS[index - 1];
+  const next = DOC_CHAPTERS[index + 1];
   const href = (doc: { slug: DocSlug }) => doc.slug ? `/docs/${doc.slug}` : '/docs';
   const contents: Record<DocSlug, ReactNode> = {
     '': <GettingStarted l={l}/>, 'how-it-works': <HowItWorks l={l}/>, 'data-and-hosting': <DataAndHosting l={l}/>, settings: <Settings l={l}/>, keyboard: <Keyboard l={l}/>, compatibility: <Compatibility l={l}/>, privacy: <Privacy l={l}/>, contributing: <Contributing l={l}/>, about: <About l={l}/>,
@@ -380,16 +365,16 @@ function DocumentationContent({ slug = '' }: { slug?: string }) {
     <a className="docs-skip" href="#docs-main">{l('跳到正文', 'Skip to content')}</a>
     <SiteHeader active="docs"/>
     <div className="docs-layout">
-      <aside className="docs-sidebar"><nav aria-label={l('文档章节', 'Documentation chapters')}>{chapters.map(item => <a key={item.slug} href={href(item)} aria-current={item.slug === slug ? 'page' : undefined}>{item.title[locale]}</a>)}</nav></aside>
+      <aside className="docs-sidebar"><nav aria-label={l('文档章节', 'Documentation chapters')}>{DOC_CHAPTERS.map(item => <a key={item.slug} href={href(item)} aria-current={item.slug === slug ? 'page' : undefined}>{item.title[locale]}</a>)}</nav></aside>
       <main className="docs-main" id="docs-main" tabIndex={-1}>
-        {chapter ? <article>
+        <article>
           <header className="docs-heading"><h1>{chapter.title[locale]}</h1><p>{chapter.intro[locale]}</p></header>
           <div className="docs-prose">{contents[chapter.slug]}</div>
           <nav className="docs-pagination" aria-label={l('相邻章节', 'Adjacent chapters')}>
             {previous && <a href={href(previous)} aria-label={l(`上一章：${previous.title.zh}`, `Previous: ${previous.title.en}`)}><ArrowLeft size={16}/>{previous.title[locale]}</a>}
             {next && <a href={href(next)} aria-label={l(`下一章：${next.title.zh}`, `Next: ${next.title.en}`)}>{next.title[locale]}<ArrowRight size={16}/></a>}
           </nav>
-        </article> : <article><header className="docs-heading"><h1>{l('没有找到这篇文档', 'Documentation not found')}</h1><p>{l('这个地址没有对应章节。', 'There is no chapter at this address.')}</p></header><a className="site-text-link" href="/docs">{l('返回开始使用', 'Back to getting started')}<ArrowRight size={16}/></a></article>}
+        </article>
       </main>
     </div>
     <SiteFooter/>
