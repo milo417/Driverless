@@ -198,7 +198,6 @@ export const english: Record<string, string> = {
   "关闭": "Close",
   "保存审核": "Save review",
   "键盘": "Keyboard",
-  "演示编号": "Demo ID",
   "协议内型号": "Protocol model ID",
   "接收器": "Receiver",
   "厂商连接声明": "Vendor-declared connection",
