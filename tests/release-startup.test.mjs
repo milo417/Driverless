@@ -56,7 +56,7 @@ test('a database prepared by the deploy steps serves the catalogs and keeps supp
       // A redeploy of the same snapshot changes nothing.
       assert.match(await releaseStep(['server/import-compatibility.mjs', `data/upstream/${catalog}`], database.url), /"unchanged":true/);
     }
-    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: origin, ORIGIN_SHARED_SECRET: '', API_ONLY: '0' });
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: origin, ORIGIN_SHARED_SECRET: '' });
     const catalog = await (await fetch(api.base + '/api/v1/compatibility')).json();
     assert.equal(catalog.stats.devices, expectedSeedRecords);
     assert.equal(catalog.stats.sources, 2);
@@ -70,7 +70,7 @@ test('a database prepared by the deploy steps serves the catalogs and keeps supp
     assert.equal((await response.json()).support.knownDescriptor, true);
     await api.stop();
 
-    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: origin, ORIGIN_SHARED_SECRET: '', API_ONLY: '0' });
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: origin, ORIGIN_SHARED_SECRET: '' });
     const publicData = await (await fetch(api.base + '/api/v1/devices')).json();
     assert.equal(publicData.stats.reports, 1);
     assert.ok(!JSON.stringify(publicData).includes('Private fixture'));
@@ -80,7 +80,7 @@ test('a database prepared by the deploy steps serves the catalogs and keeps supp
     assert.equal((await (await fetch(api.base + '/api/v1/compatibility')).json()).stats.devices, expectedSeedRecords);
     await api.stop();
 
-    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, API_ONLY: '1' });
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret });
     assert.equal((await fetch(api.base + '/api/v1/health')).status, 401);
     assert.equal((await fetch(api.base + '/api/v1/health', { headers: { 'x-mouselab-origin-token': originSecret } })).status, 200);
   } finally {
@@ -108,7 +108,7 @@ test('the release check passes only when website, API and the rendered catalog a
   let api;
   const quick = { attempts: 2, delayMs: 20 };
   try {
-    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, API_ONLY: '1', WEBSITE_ORIGIN: healthy.origin });
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, WEBSITE_ORIGIN: healthy.origin });
     const lines = [];
     assert.equal(await checkRelease({ secret: originSecret, apiOrigin: api.base, websiteOrigin: healthy.origin, ...quick, log: line => lines.push(line) }), true);
     assert.deepEqual(lines, ['[release-check] ok: website renders', '[release-check] ok: API is healthy', '[release-check] ok: support catalog is served through the API ingress']);
@@ -120,7 +120,7 @@ test('the release check passes only when website, API and the rendered catalog a
     assert.ok(!wrongSecret.join('\n').includes(guess));
     await api.stop();
 
-    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, API_ONLY: '1', WEBSITE_ORIGIN: noCatalog.origin });
+    api = await startApi({ DATABASE_URL: database.url, PUBLIC_ORIGIN: 'https://driverless.test', ORIGIN_SHARED_SECRET: originSecret, WEBSITE_ORIGIN: noCatalog.origin });
     const missingCatalog = [];
     assert.equal(await checkRelease({ secret: originSecret, apiOrigin: api.base, websiteOrigin: noCatalog.origin, ...quick, log: line => missingCatalog.push(line) }), false);
     assert.equal(missingCatalog.at(-1), '[release-check] FAILED: support catalog is served through the API ingress (2 attempts)');

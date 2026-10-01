@@ -49,7 +49,7 @@ async function expandedCatalog(data) {
   try {
     h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData:data}, {
       '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
-      '@/lib/hid': {api(){throw new Error('No network expected');}},
+      '@/lib/catalog-lookup': {loadPublicCatalog(){throw new Error('No network expected');}},
       '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
       '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
       '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
@@ -110,9 +110,8 @@ test("server-renders device rows through the configured VPS backend", async () =
           identityKind: "usb-product", sourceUrl: "https://example.test/catalog",
           upstreamStatus: "not-stated", upstreamVerified: null, mouseLabStatus: "catalog-only",
         }],
-        stats: { devices: 1, sources: 1, upstreamVerified: 0, mouseLabValidated: 0 },
+        stats: { devices: 1, sources: 1, upstreamVerified: 0 },
         pagination: { offset: 0, limit: 40, total: 1, hasMore: false },
-        hardwareControlAvailable: false,
       });
     },
   };
@@ -123,7 +122,7 @@ test("server-renders device rows through the configured VPS backend", async () =
   // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
-    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40&sources=page&sourceLimit=1");
+    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
     assert.equal(request.headers.get("x-mouselab-origin-token"), env.ORIGIN_SHARED_SECRET);
   }
   const html = await response.text();
@@ -217,7 +216,7 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const request = new Request(input, init);
     requests.push(request);
     const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
-    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
+    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false} });
   }};
   const response = await render('/support?query=Finalmouse');
   assert.equal(response.status, 200);
@@ -235,14 +234,11 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   assert.deepEqual(hydrated.initialCatalog.devices[0].identifiers, [{vendorId:0x373E,productId:0x006B}]);
   assert.equal(hydrated.initialCatalog.stats.devices, 589);
   assert.deepEqual(hydrated.initialCatalog.pagination, {offset:0,limit:40,total:1,hasMore:false});
-  assert.equal(hydrated.initialCatalog.hardwareControlAvailable, false);
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
   for (const request of requests) {
     const url = new URL(request.url);
     assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
     assert.equal(url.searchParams.get('limit'), '40');
-    assert.equal(url.searchParams.get('sources'), 'page');
-    assert.equal(url.searchParams.get('sourceLimit'), '1');
     assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
 
@@ -261,8 +257,6 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   for (const request of requests) {
     const url = new URL(request.url);
     assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
-    assert.equal(url.searchParams.get('sources'), 'page');
-    assert.equal(url.searchParams.get('sourceLimit'), '1');
     assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
 });

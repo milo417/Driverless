@@ -47,9 +47,8 @@ The response contains:
 | `candidates` | Up to 40 catalog entries with exact VID/PID matches |
 | `candidatesTruncated` | More catalog candidates exist |
 | `evidence` | Up to 200 aggregate feature/protocol/outcome/type/connection groups |
-| `hardwareControlAvailable` | Always `false`; the database grants no device access |
 
-Catalog candidates use `match: "vid-pid-only"` and `supportStatus: "catalog-only"`. Their upstream verification status describes the source's claim. Runtime adapters independently check collection formats, internal identities and supported operations. Neither catalog imports nor admin review can enable a runtime adapter.
+Catalog candidates match on VID/PID only. Their upstream verification status describes the source's claim. Runtime adapters independently check collection formats, internal identities and supported operations. Neither catalog imports nor admin review can enable a runtime adapter.
 
 ## Admin research queue
 
@@ -94,15 +93,13 @@ Outcomes: `pass`, `fail`, `inconclusive`. Evidence kinds: `source-only`, `offlin
 
 These records are admin-entered assertions, not cryptographic proof or automated hardware verification. Recording an `offline-fixture` pass cannot promote a device to hardware-validated support. Existing device review and optimistic versioning remain separate. Admin device detail now includes `featureEvidence`.
 
-## Catalog source pagination
+## Catalog revision
 
-Both `GET /api/v1/compatibility` and `/api/compatibility` retain the legacy default: `sources` contains all source metadata and `stats.sources` is the global count. Legacy response size still grows with the source count. No default truncation is applied.
+`GET /api/v1/compatibility` returns `devices`, `stats`, `pagination` and `catalogRevision`. `stats.sources` is the global source count; device filters and offsets do not change it. Imports store each source's metadata, which the API does not return.
 
-Use `sources=page` to opt in to independent metadata pagination. `sourceLimit` is an integer from 1 to 200 (default 50); `sourceOffset` is an integer from 0 to 1000000 (default 0). The added `sourcePagination` reports `{offset, limit, total, hasMore}`. Sources are ordered by ID, including sources with zero device records. Device filters and device offsets do not filter or advance the source page. `stats.sources` and `sourcePagination.total` remain global counts.
+`catalogRevision` is a SHA-256 digest of sorted source IDs, content hashes and import timestamps. Pass it as `catalogRevision` on later pages: a changed revision returns 409, including a change during page construction. Source imports update metadata and records atomically; direct SQL edits which bypass import hashes are outside this revision contract. Every request reads the source identities before and after its page queries, so this is not constant-cost database access.
 
-Paged responses also include `catalogRevision`, a SHA-256 digest of sorted source IDs, content hashes and import timestamps. Pass that token as `catalogRevision` on later pages. Changed revisions return 409, including changes during page construction. Source imports update metadata and records atomically; direct SQL edits which bypass import hashes are outside this revision contract. The revision queries still scan lightweight source identities, so this is not constant-cost database access. Full metadata reads, JSON parsing and transport are limited to the requested source page; individual metadata sizes are not newly capped by this change.
-
-The support SSR page and browser loader opt in with `sourceLimit=1`, since rendering uses per-record attribution. `loadCompleteCatalog(fetchPage, {sources:'page'})` collects all devices, compares global statistics and revisions, and retains the first explicit partial source page. Device completeness does not assert metadata completeness. Consumers needing all metadata must page `sourceOffset` independently using one pinned revision. The old one-argument loader preserves its request contract. An older server which ignores opt-in parameters falls back to the legacy full-source identity comparison and retains legacy costs; mixed response modes are rejected during loading.
+`loadCompleteCatalog(fetchPage)` sends the first page's revision with every later page and rejects a page whose revision, offset or records do not continue the first one. The Device support tab and the device result card share one such load per page (`loadPublicCatalog` in `lib/catalog-lookup.ts`).
 
 ## Storage and verification
 

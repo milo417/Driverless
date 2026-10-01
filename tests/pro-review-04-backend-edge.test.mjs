@@ -38,8 +38,8 @@ test('review04: scheme-relative page paths cannot change the authenticated backe
 
 test('review04: legacy redirects remain on the configured public origin for double-slash paths', async () => {
   const { env, calls } = fixture();
-  env.LEGACY_PUBLIC_ORIGIN = 'https://legacy.test';
-  const response = await worker.fetch(new Request(env.LEGACY_PUBLIC_ORIGIN + '//attacker.invalid/path?q=1'), env, ctx);
+  env.LEGACY_PUBLIC_ORIGINS = 'https://legacy.test';
+  const response = await worker.fetch(new Request(env.LEGACY_PUBLIC_ORIGINS + '//attacker.invalid/path?q=1'), env, ctx);
   assert.equal(response.status, 308);
   assert.equal(new URL(response.headers.get('location')).origin, origin);
   assert.equal(new URL(response.headers.get('location')).search, '?q=1');
@@ -76,7 +76,7 @@ test('review04: a valid capture larger than 64 KiB reaches the API through the W
     assert.equal((await call('/api/v1/protocol-captures')).status, 201);
     assert.equal((await call('/api/v1/protocol-captures/')).status, 200);
     assert.equal((await call('/api/v1/reports')).status, 413);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM protocol_captures').first()).count, 1);
+    assert.equal((await DB.query('SELECT COUNT(*) AS count FROM protocol_captures')).rows[0].count, 1);
   } finally { await DB.close(); }
 });
 

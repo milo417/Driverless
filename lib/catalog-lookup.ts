@@ -5,12 +5,13 @@ import { EMPTY_CATALOG_FILTERS, buildCatalogView, filterCatalogGroups, groupCata
 let publicCatalog: Promise<CompatibilityData> | null = null;
 
 /**
- * The whole public device catalog, loaded once per page. The requests are the
- * same the Device support tab makes and carry nothing about a connected
- * device; matching happens in this browser. A failed load is retried next time.
+ * The whole public device catalog, loaded once per page for both the Device
+ * support tab and the device result card. The requests carry nothing about a
+ * connected device; matching happens in this browser. A failed load is
+ * retried next time.
  */
 export function loadPublicCatalog(): Promise<CompatibilityData> {
-  publicCatalog ??= loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`), { sources: 'page' })
+  publicCatalog ??= loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`))
     .catch(error => { publicCatalog = null; throw error; });
   return publicCatalog;
 }

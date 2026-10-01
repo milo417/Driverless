@@ -131,7 +131,7 @@ async function assertUntouched(box) {
 async function ledgerCount(database) {
   const DB = await database.open().catch(() => null);
   if (!DB) return 0;
-  try { return (await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count; }
+  try { return (await DB.query('SELECT COUNT(*) AS count FROM _mouselab_migrations')).rows[0].count; }
   finally { await DB.close(); }
 }
 

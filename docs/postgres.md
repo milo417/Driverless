@@ -12,7 +12,6 @@ PUBLIC_ORIGIN=https://your-frontend.example
 ADMIN_TOKEN=CHANGE_ME_TO_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
 RATE_LIMIT_SALT=CHANGE_ME_TO_A_SEPARATE_RANDOM_SECRET
 ORIGIN_SHARED_SECRET=CHANGE_ME_TO_A_SEPARATE_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
-API_ONLY=1
 HOST=127.0.0.1
 PORT=3000
 ```
@@ -22,7 +21,7 @@ node server/migrate.mjs   # 发布时先执行，见下文
 node server/vps.mjs
 ```
 
-`DATABASE_URL` 是必填项，缺少时 API 拒绝启动。`API_ONLY=1` 不读取前端构建目录；设置 `WEBSITE_ORIGIN`（生产写在 systemd 单元里）时，非 API 路径转发到同机 SSR。PostgreSQL 连接池上限默认为 8，每条语句超时 15 秒。
+`DATABASE_URL` 是必填项，缺少时 API 拒绝启动。设置 `WEBSITE_ORIGIN`（生产写在 systemd 单元里）时，非 API 路径转发到同机 SSR；未设置时返回 404。PostgreSQL 连接池上限默认为 8，每条语句超时 15 秒。
 
 `ORIGIN_SHARED_SECRET` 默认必须存在：缺少密钥、少于 32 字符或仍是 `REPLACE_` 示例值都会让 API 拒绝启动。之后包括健康检查在内的所有 API 请求和页面请求都必须包含匹配的 `x-mouselab-origin-token`。Worker 从服务端 Secret 添加这个头，浏览器无法获得该密钥。Worker 覆盖浏览器传来的同名头，并用 Cloudflare 的客户端地址写入 `x-mouselab-client-ip`。VPS 仅在密钥验证成功后信任这个地址；忽略客户端的 `cf-connecting-ip`、`x-forwarded-for`。管理员接口仍然另外检查 `Authorization: Bearer ADMIN_TOKEN`，写请求仍然检查精确 `Origin`。反向代理与隧道不应记录认证头。只有本机开发可以不设密钥：`PUBLIC_ORIGIN` 是 `localhost` / `127.0.0.1`，并且 `HOST` 也是回环地址（未设置时默认 `127.0.0.1`）。
 
@@ -58,11 +57,11 @@ node server/vps.mjs
 DATABASE_URL=… node server/import-compatibility.mjs data/upstream/openmouse-catalog.json
 ```
 
-该 CLI 从本地文件读取 schemaVersion 1 快照，校验全部记录后在同一事务替换对应来源。相同文件重复导入返回 `unchanged: true`；其他来源和用户上报不受影响。输入文件限制为 20 MB、10,000 条记录，单条记录限制为 128 KB。Git 来源必须包含可追溯的仓库 URL、40 位 commit 和许可证信息；厂商公开网页快照使用 `sourceKind: "vendor-public-snapshot"`、真实 `sourceUrls` 和 `revision: "sha256:…"`，Git 字段必须为 null，不能伪造仓库或 commit。内部旧列 `commit_hash` 保存 Git commit 或 SHA-256 revision，API 原样区分这两种来源。CLI 不提供远程文件抓取或未经认证的导入 HTTP 端点。每次发布在迁移之后导入两份快照；`npm run dev:local` 启动时也做同样的导入。
+该 CLI 从本地文件读取 schemaVersion 1 快照，校验全部记录后在同一事务替换对应来源。相同文件重复导入返回 `unchanged: true`；其他来源和用户上报不受影响。输入文件限制为 20 MB、10,000 条记录，单条记录限制为 128 KB。Git 来源必须包含可追溯的仓库 URL、40 位 commit 和许可证信息；厂商公开网页快照使用 `sourceKind: "vendor-public-snapshot"`、真实 `sourceUrls` 和 `revision: "sha256:…"`，Git 字段必须为 null，不能伪造仓库或 commit。内部旧列 `commit_hash` 保存 Git commit 或 SHA-256 revision，`metadata_json` 原样保存来源元数据。CLI 不提供远程文件抓取或未经认证的导入 HTTP 端点。每次发布在迁移之后导入两份快照；`npm run dev:local` 启动时也做同样的导入。
 
-查询接口：`GET /api/v1/compatibility`（`/api/compatibility` 是别名）。支持 `query`、`brand`、`protocol`、`vendorId`、`productId`、`verified`、`offset`、`limit`。VID/PID 可用十进制或 `0x` 十六进制。`verified` 只筛选上游声明。每页默认 50、上限 200，排序和总数用于稳定分页。
+查询接口：`GET /api/v1/compatibility`。支持 `query`、`brand`、`protocol`、`vendorId`、`productId`、`verified`、`offset`、`limit` 和 `catalogRevision`。VID/PID 可用十进制或 `0x` 十六进制。`verified` 只筛选上游声明。每页默认 50、上限 200，排序和总数用于稳定分页。
 
-返回 `devices`、`sources`、`stats`、`pagination` 和 `hardwareControlAvailable: false`；每条记录保留 `mouseLabStatus: "catalog-only"`。只有设备标识匹配还不能证明固件协议兼容，因此该接口不启用任何设备写入。
+返回 `devices`、`stats`、`pagination` 和 `catalogRevision`（全部来源的 SHA-256 摘要）；带上第一页的 `catalogRevision` 请求后续页时，目录若已重新导入则返回 409。每条记录保留 `mouseLabStatus: "catalog-only"`。只有设备标识匹配还不能证明固件协议兼容，因此该接口不启用任何设备写入。
 
 ## 本地数据库与测试
 

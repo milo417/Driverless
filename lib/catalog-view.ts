@@ -10,12 +10,9 @@ export interface CompatibilityRecord {
 }
 export interface CompatibilityData {
   devices: CompatibilityRecord[];
-  sources?: Array<Record<string, unknown>>;
-  sourcePagination?: {offset: number; limit: number; total: number; hasMore: boolean};
-  catalogRevision?: string;
-  stats: {devices: number; sources: number; upstreamVerified: number; mouseLabValidated: number};
+  catalogRevision: string;
+  stats: {devices: number; sources: number; upstreamVerified: number};
   pagination: {offset: number; limit: number; total: number; hasMore: boolean};
-  hardwareControlAvailable: boolean;
 }
 export type SupportStatus = 'supported' | 'experimental-support' | 'read-only' | 'not-adapted';
 export type CatalogFeature = AdapterFeature;
@@ -229,29 +226,20 @@ export function filterCatalog(entries:readonly CatalogEntry[], filters:CatalogFi
 export function isCompleteCatalog(data:CompatibilityData | null):data is CompatibilityData {
   return !!data && data.pagination.offset===0 && !data.pagination.hasMore && data.devices.length===data.pagination.total && data.pagination.total===data.stats.devices;
 }
-function snapshotIdentity(data:CompatibilityData) {
-  if (data.sourcePagination && (!/^sha256:[a-f0-9]{64}$/.test(data.catalogRevision || '') || data.sourcePagination.total !== data.stats.sources)) throw new Error('Invalid catalog source snapshot');
-  if (data.catalogRevision) return JSON.stringify({total:data.pagination.total,stats:data.stats,revision:data.catalogRevision});
-  return JSON.stringify({total:data.pagination.total,stats:data.stats,sources:(data.sources || []).map(source=>({id:source.id,commit:source.commit,revision:source.revision,importedAt:source.importedAt})).sort((a,b)=>String(a.id).localeCompare(String(b.id)))});
-}
-export async function loadCompleteCatalog(fetchPage:(params:URLSearchParams)=>Promise<CompatibilityData>, options:{sources?:'page'}={}):Promise<CompatibilityData> {
-  const paramsFor=(offset:number, revision?:string)=>{
-    const params=new URLSearchParams({limit:'200',offset:String(offset)});
-    if(options.sources==='page') {
-      params.set('sources','page');params.set('sourceLimit','1');
-      if(revision) params.set('catalogRevision',revision);
-    }
-    return params;
-  };
-  const first=await fetchPage(paramsFor(0));
+/**
+ * Every page of the unfiltered catalog. Pages after the first ask for the first
+ * page's revision, which the API refuses (409) once an import changed it.
+ */
+export async function loadCompleteCatalog(fetchPage:(params:URLSearchParams)=>Promise<CompatibilityData>):Promise<CompatibilityData> {
+  const first=await fetchPage(new URLSearchParams({limit:'200',offset:'0'}));
   const total=first.pagination.total;
   if(!Number.isSafeInteger(total) || total<0 || total>10000 || first.pagination.offset!==0 || first.pagination.limit<1) throw new Error('Invalid catalog pagination');
-  const devices=[...first.devices], snapshot=snapshotIdentity(first);
+  const devices=[...first.devices];
   let page=first;
   while(page.pagination.hasMore) {
     if(!page.devices.length || devices.length>=total) throw new Error('Incomplete catalog page');
-    page=await fetchPage(paramsFor(devices.length,first.catalogRevision));
-    if(page.pagination.offset!==devices.length || snapshotIdentity(page)!==snapshot) throw new Error('Catalog changed while loading');
+    page=await fetchPage(new URLSearchParams({limit:'200',offset:String(devices.length),catalogRevision:first.catalogRevision}));
+    if(page.pagination.offset!==devices.length || page.catalogRevision!==first.catalogRevision) throw new Error('Catalog changed while loading');
     devices.push(...page.devices);
   }
   if(devices.length!==total || new Set(devices.map(recordKey)).size!==total || total!==first.stats.devices) throw new Error('Incomplete catalog snapshot');

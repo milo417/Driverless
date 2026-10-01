@@ -5,11 +5,7 @@ import { KeyboardWorkbench } from '../components/keyboard-workbench';
 import { Landing } from '../components/site/landing';
 import { Documentation, validDocSlugs } from '../components/site/documentation';
 import '../app/globals.css';
-let path = location.pathname.replace(/\/$/, '') || '/';
-if (path === '/app' || path === '/devices') {
-  path = path === '/app' ? '/mouse' : '/support';
-  history.replaceState(history.state, '', path + location.search + location.hash);
-}
+const path = location.pathname.replace(/\/$/, '') || '/';
 const params = new URLSearchParams(location.search);
 const slug = path.startsWith('/docs/') ? path.slice(6) : undefined;
 const content = path === '/' ? <Landing/>

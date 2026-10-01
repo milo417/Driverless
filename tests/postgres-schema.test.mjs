@@ -15,18 +15,18 @@ import { listMigrations, MIGRATIONS_DIRECTORY } from '../server/postgres.mjs';
 // explicit migration step that deploys run before a release starts.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const insertDevice = "INSERT INTO devices (fingerprint,vendor_id,product_id,display_name,descriptor_json,first_seen,last_seen) VALUES (?,?,?,'Fixture','{}','first','last')";
+const insertDevice = "INSERT INTO devices (fingerprint,vendor_id,product_id,display_name,descriptor_json,first_seen,last_seen) VALUES ($1,$2,$3,'Fixture','{}','first','last')";
 // Each statement binds (id, fingerprint).
 const childRows = {
-  reports: "INSERT INTO reports VALUES (?,?,'Product','Model','wired','1','Note','device-report-v1','first')",
-  review_events: "INSERT INTO review_events VALUES (?,?,'new','analyzing','Evidence','first')",
-  feature_evidence: "INSERT INTO feature_evidence VALUES (?,?,'fixture','1','dpi','pass','offline-fixture','wired','1',NULL,'Note','first','first','hash')",
+  reports: "INSERT INTO reports VALUES ($1,$2,'Product','Model','wired','1','Note','device-report-v1','first')",
+  review_events: "INSERT INTO review_events VALUES ($1,$2,'new','analyzing','Evidence','first')",
+  feature_evidence: "INSERT INTO feature_evidence VALUES ($1,$2,'fixture','1','dpi','pass','offline-fixture','wired','1',NULL,'Note','first','first','hash')",
 };
 const CHECK_VIOLATION = '23514';
 const FOREIGN_KEY_VIOLATION = '23503';
 
 async function count(DB, table) {
-  return (await DB.prepare(`SELECT COUNT(*) AS count FROM ${table}`).first()).count;
+  return (await DB.query(`SELECT COUNT(*) AS count FROM ${table}`)).rows[0].count;
 }
 
 // A copy of the real migrations plus extra fixture files, as a migration directory.
@@ -54,11 +54,11 @@ test('devices enforce USB ID ranges on direct inserts and updates', async () => 
   const DB = await openTestDatabase();
   try {
     for (const [vendorId, productId] of [[0, 0], [65535, 65535], [0, 65535], [65535, 0]]) {
-      await DB.prepare(insertDevice).bind(`${vendorId}:${productId}`, vendorId, productId).run();
+      await DB.query(insertDevice, [`${vendorId}:${productId}`, vendorId, productId]);
     }
     for (const [vendorId, productId] of [[-1, 0], [65536, 0], [0, -1], [0, 65536]]) {
-      await assert.rejects(DB.prepare(insertDevice).bind('bad', vendorId, productId).run(), { code: CHECK_VIOLATION });
-      await assert.rejects(DB.prepare('UPDATE devices SET vendor_id=?,product_id=? WHERE fingerprint=?').bind(vendorId, productId, '0:0').run(), { code: CHECK_VIOLATION });
+      await assert.rejects(DB.query(insertDevice, ['bad', vendorId, productId]), { code: CHECK_VIOLATION });
+      await assert.rejects(DB.query('UPDATE devices SET vendor_id=$1,product_id=$2 WHERE fingerprint=$3', [vendorId, productId, '0:0']), { code: CHECK_VIOLATION });
     }
     assert.equal(await count(DB, 'devices'), 4);
   } finally { await DB.close(); }
@@ -69,10 +69,10 @@ test('a device with reports, reviews or evidence cannot be deleted', async () =>
   try {
     for (const [table, sql] of Object.entries(childRows)) {
       const fingerprint = `device-with-${table}`;
-      await DB.prepare(insertDevice).bind(fingerprint, 1, 2).run();
-      await DB.prepare(sql).bind(`${table}-row`, fingerprint).run();
-      await assert.rejects(DB.prepare('DELETE FROM devices WHERE fingerprint=?').bind(fingerprint).run(), { code: FOREIGN_KEY_VIOLATION });
-      await assert.rejects(DB.prepare(sql).bind(`${table}-orphan`, 'missing-device').run(), { code: FOREIGN_KEY_VIOLATION });
+      await DB.query(insertDevice, [fingerprint, 1, 2]);
+      await DB.query(sql, [`${table}-row`, fingerprint]);
+      await assert.rejects(DB.query('DELETE FROM devices WHERE fingerprint=$1', [fingerprint]), { code: FOREIGN_KEY_VIOLATION });
+      await assert.rejects(DB.query(sql, [`${table}-orphan`, 'missing-device']), { code: FOREIGN_KEY_VIOLATION });
     }
     assert.equal(await count(DB, 'devices'), 3);
   } finally { await DB.close(); }
@@ -133,19 +133,19 @@ test('a failing migration rolls back every pending migration, rows and ledger; a
   try {
     await database.migrate();
     DB = await database.open();
-    await DB.prepare(insertDevice).bind('legacy', 1, 2).run();
-    await DB.prepare('UPDATE devices SET reports_count=-1').run();
+    await DB.query(insertDevice, ['legacy', 1, 2]);
+    await DB.query('UPDATE devices SET reports_count=-1');
     for (let attempt = 0; attempt < 2; attempt++) {
       await assert.rejects(database.migrate({ directory }), { code: CHECK_VIOLATION });
       assert.equal(await count(DB, '_mouselab_migrations'), 4);
-      assert.equal((await DB.prepare("SELECT to_regclass('fixture_audit') AS name").first()).name, null);
-      assert.equal((await DB.prepare('SELECT reports_count FROM devices').first()).reports_count, -1);
+      assert.equal((await DB.query("SELECT to_regclass('fixture_audit') AS name")).rows[0].name, null);
+      assert.equal((await DB.query('SELECT reports_count FROM devices')).rows[0].reports_count, -1);
     }
     await assert.rejects(database.open({ directory }), /missing migrations: 0005_fixture_audit\.sql, 0006_fixture_check\.sql/);
-    await DB.prepare('UPDATE devices SET reports_count=0').run();
+    await DB.query('UPDATE devices SET reports_count=0');
     assert.deepEqual((await database.migrate({ directory })).applied, ['0005_fixture_audit.sql', '0006_fixture_check.sql']);
     assert.equal(await count(DB, 'fixture_audit'), 1);
-    await assert.rejects(DB.prepare('UPDATE devices SET reports_count=-1').run(), { code: CHECK_VIOLATION });
+    await assert.rejects(DB.query('UPDATE devices SET reports_count=-1'), { code: CHECK_VIOLATION });
   } finally {
     await DB?.close();
     await database.drop();

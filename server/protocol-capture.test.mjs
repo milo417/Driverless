@@ -12,7 +12,7 @@ test('captures are private, idempotent, conflict checked and never promote devic
  assert.equal((await call('/protocol-captures')).status,404);assert.equal((await call('/admin/protocol-captures')).status,401);
  const admin={Authorization:`Bearer ${token}`},list=await(await call('/admin/protocol-captures',undefined,admin)).json();assert.equal(list.captures.length,1);assert.doesNotMatch(JSON.stringify(list),/DPI 800/);
  const detail=await(await call('/admin/protocol-captures/'+body.capture.captureId,undefined,admin)).json();assert.equal(detail.frames[0].hex,'0102');
- assert.equal((await DB.prepare('SELECT COUNT(*) AS n FROM devices').first()).n,0);
+ assert.equal((await DB.query('SELECT COUNT(*) AS n FROM devices')).rows[0].n,0);
  }finally{await DB.close();}
 });
 test('consent, strict metadata, stopped capture, origin and body limits are enforced',async()=>{

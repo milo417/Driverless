@@ -10,7 +10,6 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
-    "binding": "ASSETS",
     "directory": "dist-website/client"
   },
   "r2_buckets": [
@@ -22,8 +21,7 @@
   "vars": {
     "PUBLIC_ORIGIN": "https://driverless.click",
     "BACKEND_ORIGIN": "http://mouselab-api.internal",
-    "LEGACY_PUBLIC_ORIGIN": "https://mouselab.litheria.workers.dev",
-    "LEGACY_PUBLIC_ORIGINS": "https://mouselab.preludia.net"
+    "LEGACY_PUBLIC_ORIGINS": "https://mouselab.litheria.workers.dev,https://mouselab.preludia.net"
   },
   "observability": {
     "enabled": true,

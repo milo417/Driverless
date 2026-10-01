@@ -6,35 +6,6 @@ const MIGRATION_LOCK = "SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-m
 const CREATE_LEDGER = 'CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)';
 const UNDEFINED_TABLE = '42P01';
 
-// server/api.mjs writes `?` parameters and, inside db.batch(), `changes()`:
-// the row count of the previous statement in the same transaction, so a
-// follow-up write happens only when the first one changed a row. Both become
-// numbered PostgreSQL parameters here. (One data-modifying CTE would not do:
-// its reports_count subquery cannot see a report inserted by the same query.)
-// Tokens inside SQL strings and comments are left alone, and values are never
-// interpolated into statement text.
-export function postgresStatement(sql, values = [], previousChanges = 0) {
-  let output = '', offset = 0, index = 0;
-  const parameters = [...values];
-  while (offset < sql.length) {
-    const rest = sql.slice(offset);
-    const quoted = rest.match(/^(?:'(?:[^']|'')*'|"(?:[^"]|"")*"|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)/);
-    if (quoted) { output += quoted[0]; offset += quoted[0].length; continue; }
-    if (rest.startsWith('changes()')) {
-      parameters.push(previousChanges);
-      output += `$${parameters.length}`;
-      offset += 9;
-      continue;
-    }
-    if (sql[offset] === '?') { output += `$${++index}`; offset++; continue; }
-    output += sql[offset++];
-  }
-  if (index !== values.length) throw new Error('SQL parameter count does not match bound values.');
-  return { text: output, values: parameters };
-}
-
-const resultMeta = result => ({ success: true, meta: { changes: result.rowCount ?? 0 } });
-
 function acquiredClient(client) {
   let connectionError;
   const onError = error => { connectionError ??= error; };
@@ -42,7 +13,6 @@ function acquiredClient(client) {
   const check = () => { if (connectionError) throw connectionError; };
   return {
     get error() { return connectionError; },
-    check,
     async query(...args) {
       check();
       const result = await client.query(...args);
@@ -150,38 +120,31 @@ export async function openPostgres(connectionString, { schema, max = 8, director
   return databaseApi(pool);
 }
 
+/**
+ * `query(text, values)` is pg's Pool.query. `transaction(work)` runs
+ * `work(client)` in one serializable transaction and returns what it returns;
+ * `client.query` takes pg's arguments and fails once the connection reported
+ * an error. A serialization failure or deadlock reruns `work` on a fresh
+ * connection, at most four attempts in all.
+ */
 function databaseApi(pool) {
-  const prepare = (sql, values = []) => ({
-    bind(...parameters) { return prepare(sql, parameters); },
-    async first() { return (await pool.query(postgresStatement(sql, values))).rows[0] ?? null; },
-    async all() { return { results: (await pool.query(postgresStatement(sql, values))).rows, success: true }; },
-    async run() { return resultMeta(await pool.query(postgresStatement(sql, values))); },
-    async execute(transaction, previousChanges) {
-      return resultMeta(await transaction.query(postgresStatement(sql, values, previousChanges)));
-    },
-  });
   return {
-    prepare,
-    async batch(statements) {
-      // Serializable batches give each write a single-writer view: two
+    query: (text, values) => pool.query(text, values),
+    async transaction(work) {
+      // Serializable transactions give each write a single-writer view: two
       // submissions with the same id cannot create an orphan device, and
       // concurrent reports cannot leave reports_count behind the actual count.
       for (let attempt = 0; attempt < 4; attempt++) {
-        const transaction = await pool.connect();
-        const acquired = acquiredClient(transaction);
+        const client = await pool.connect();
+        const acquired = acquiredClient(client);
         let releaseError;
         try {
           await acquired.query('BEGIN ISOLATION LEVEL SERIALIZABLE');
-          const results = [];
-          for (const statement of statements) {
-            acquired.check();
-            results.push(await statement.execute(transaction, results.at(-1)?.meta.changes ?? 0));
-            acquired.check();
-          }
+          const result = await work(acquired);
           await acquired.query('COMMIT');
-          return results;
+          return result;
         } catch (error) {
-          try { await transaction.query('ROLLBACK'); }
+          try { await client.query('ROLLBACK'); }
           catch (rollbackError) {
             // Do not reuse or retry a connection whose transaction state is unknown.
             releaseError = rollbackError;

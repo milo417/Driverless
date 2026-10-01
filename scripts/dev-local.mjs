@@ -67,7 +67,6 @@ const api = spawn(process.execPath, ['server/vps.mjs'], {
     ...process.env,
     // Local development must never inherit production database/origin access.
     DATABASE_URL: database.url,
-    API_ONLY: '0',
     ORIGIN_SHARED_SECRET: '',
     HOST: host,
     PORT: '0',

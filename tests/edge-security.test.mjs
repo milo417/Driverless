@@ -87,9 +87,8 @@ test('private backups require a strong token, enforce actual stream length and r
 
 test('legacy page origins redirect to the canonical domain while API and backups remain compatible', async () => {
   const {env,calls}=fixture();
-  env.LEGACY_PUBLIC_ORIGIN='https://legacy.workers.dev';
-  env.LEGACY_PUBLIC_ORIGINS='https://old.example';
-  for(const legacy of [env.LEGACY_PUBLIC_ORIGIN,env.LEGACY_PUBLIC_ORIGINS]) {
+  env.LEGACY_PUBLIC_ORIGINS='https://legacy.workers.dev,https://old.example';
+  for(const legacy of ['https://legacy.workers.dev','https://old.example']) {
     const response=await worker.fetch(new Request(legacy+'/devices?brand=ATK'),env,ctx);
     assert.equal(response.status,308);
     assert.equal(response.headers.get('location'),origin+'/devices?brand=ATK');

@@ -61,7 +61,7 @@ try {
   services.push(website);
   const websiteOrigin = `http://127.0.0.1:${await website.ready}`;
   const api = startService('server/vps.mjs', {
-    ...databaseEnv, HOST: '127.0.0.1', PORT: String(apiPort), PUBLIC_ORIGIN: publicOrigin, API_ONLY: '1',
+    ...databaseEnv, HOST: '127.0.0.1', PORT: String(apiPort), PUBLIC_ORIGIN: publicOrigin,
     ADMIN_TOKEN: 'release-smoke-admin-token-000000000000000000001', RATE_LIMIT_SALT: 'release-smoke-rate-limit-salt',
     ORIGIN_SHARED_SECRET: secret, WEBSITE_ORIGIN: websiteOrigin,
   });

@@ -81,3 +81,4 @@ export const DEMO_DEVICE = {
   vendorId:65535, productId:1, productName:'Driverless 演示设备（虚构）',
   collections:[{path:'0',usagePage:65280,usage:1,input:[{id:1,items:[{size:8,count:64}]}],output:[],feature:[{id:5,items:[{size:8,count:64}]}]}],
 };
+export const isDemoDevice = device => device.vendorId===DEMO_DEVICE.vendorId && device.productId===DEMO_DEVICE.productId;
