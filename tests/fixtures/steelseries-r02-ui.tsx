@@ -26,9 +26,7 @@ window.fetch = (input, init) => {
   return fetchAsset(input, init);
 };
 const snapshot = snapshotDevice(device);
-const match = matchRuntimeAdapter(device);
-if (!match) throw new Error('No driver recognizes the synthetic Aerox 3.');
-const adapter = match;
+const adapter = matchRuntimeAdapter(device)!;
 Object.assign(window, { steelseriesR02: {
   snapshot: () => ({ ...structuredClone(observations), scenario, source: 'production HardwareSession and registry with synthetic transport',
     raw: { ...device.snapshot(), buttons: [...device.buttonBytes] }, sent: device.sent.map(frame => [...frame]),
