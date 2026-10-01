@@ -90,6 +90,32 @@ test('delivery: the queue records a failed file, then runs the remaining files',
   assert.ok(result.rows.every(row => row.completedAt && row.startedAt));
 });
 
+/** The lines of one job in a workflow file: from `  name:` to the next job at the same indent. */
+function workflowJob(source, name) {
+  const lines = source.split('\n');
+  const start = lines.indexOf(`  ${name}:`);
+  assert.notEqual(start, -1, `ci.yml has no ${name} job`);
+  const end = lines.findIndex((line, index) => index > start && /^ {2}\S/.test(line));
+  return lines.slice(start, end === -1 ? undefined : end).join('\n');
+}
+
+test('delivery: the required CI check passes only when the build and every test shard pass', async () => {
+  const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(ci, /continue-on-error/);
+  // Branch protection requires this check by name.
+  const gate = workflowJob(ci, 'verify');
+  assert.match(gate, /\n    name: Types, builds and database tests\n/);
+  assert.match(gate, /\n    needs: \[build, checks\]\n/);
+  assert.match(gate, /\n    if: always\(\)\n/);
+  assert.match(gate, /run: test "\$BUILD_RESULT" = success && test "\$CHECKS_RESULT" = success/);
+  const build = workflowJob(ci, 'build');
+  for (const command of ['npm run check:types', 'npm run build:website', 'wrangler deploy --config wrangler.jsonc --dry-run']) assert.ok(build.includes(command), command);
+  const shards = workflowJob(ci, 'checks');
+  const list = shards.match(/shard: \[([\d, ]+)\]/)[1].split(',').map(Number);
+  assert.deepEqual(list, Array.from({length: list.length}, (_, i) => i + 1));
+  assert.ok(shards.includes(`node scripts/verify.mjs --tests-only --shard=\${{ matrix.shard }}/${list.length}`));
+});
+
 test('delivery: the release includes the API relative-import closure, with omission as negative control', {timeout: 10_000}, async t => {
   const directory = await temporary(t);
   await copyApiRuntime(directory);
