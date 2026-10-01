@@ -95,9 +95,9 @@ export interface DeviceErrorInit {
 }
 
 /**
- * An error a session can explain. The message is the English diagnostic, kept
- * byte for byte from before the shared core because tests pin it; the user
- * sees the catalog text for the code (error-text.ts).
+ * An error a session can explain. The message is the English diagnostic, shown
+ * only under the technical details; the user sees the catalog text for the
+ * code (error-text.ts).
  */
 export class DeviceError extends Error {
   readonly code: DeviceErrorCode | LegacyCode;
