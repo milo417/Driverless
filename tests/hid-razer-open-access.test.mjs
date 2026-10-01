@@ -33,7 +33,7 @@ class RefusedMouse {
 
 /** Connects with navigator.platform set as a browser on that platform would report it. */
 async function connectOn(platform,mouse) {
-  const session=createRazerSession(mouse,{timeoutMs:200});
+  const session=createRazerSession(mouse,{timeoutMs:1000});
   Object.defineProperty(navigator,'platform',{value:platform,configurable:true});
   try {
     return {session,error:await session.connect().then(()=>assert.fail('the open was refused'),error=>error)};

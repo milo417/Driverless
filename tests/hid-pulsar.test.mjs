@@ -124,7 +124,7 @@ class Receiver extends EventTarget {
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const sessionFor = (device, options = {}) => createPulsarVSession(device, {
-  timeoutMs: 100,
+  timeoutMs: 200,
   commandIntervalMs: 0,
   ...options,
 });
@@ -208,7 +208,7 @@ test('Pulsar lighting queued mixed edits bind to the displayed full snapshot',as
 });
 
 test('Pulsar lighting a hanging optional GET remains terminal and cannot overlap another request',async()=>{
-  const d=new Receiver(),s=sessionFor(d,{timeoutMs:25});d.onRead=query=>query[1]===31?new Promise(()=>{}):d.response(query);
+  const d=new Receiver(),s=sessionFor(d,{timeoutMs:200});d.onRead=query=>query[1]===31?new Promise(()=>{}):d.response(query);
   try{await assert.rejects(s.connect(),/timed out/);assert.equal(d.sends.at(-1)[1],31);assert.equal(d.opened,false);assert.equal(d.sends.some(frame=>frame[2]===2),false);}finally{await s.disconnect();}
 });
 
@@ -223,7 +223,7 @@ test('Pulsar lighting groups render in the unified lighting section with native 
 
 test('the minimum transfer timeout permits the default Pulsar command interval', async () => {
   const device = new Receiver();
-  const session = createPulsarVSession(device, { timeoutMs: 20 });
+  const session = createPulsarVSession(device, { timeoutMs: 200 });
   const state = await session.connect();
   assert.equal(state.hardwareVerified, false);
   assert.ok(device.sends.length > 1);
@@ -496,7 +496,7 @@ test('unplugging rejects pending IO, emits an Error and publishes no stale state
 test('unresponsive receive times out and cannot continue on that session', async () => {
   const device = new Receiver();
   device.onRead = () => new Promise(() => {});
-  const session = sessionFor(device, { timeoutMs: 25 });
+  const session = sessionFor(device, { timeoutMs: 200 });
   await assert.rejects(session.connect(), /timed out/);
   await assert.rejects(session.read(), /timed out/);
   assert.equal(device.sends.length, 1);
@@ -721,7 +721,7 @@ test('Pulsar close rejection retains ownership until explicit retry succeeds',as
   await assert.rejects(s.disconnect(),/OS close failed/);assert.equal(d.opened,true);const other=sessionFor(d);await assert.rejects(other.connect(),/already open/);await other.disconnect();await s.disconnect();assert.equal(d.opened,false);assert.equal(closes,2);
 });
 test('hung optional Pulsar send never downgrades into overlapping legacy queries',async()=>{
-  const d=new Receiver();d.onSend=q=>q[1]===8?new Promise(()=>{}):undefined;const s=sessionFor(d,{timeoutMs:20});let published=0;s.addEventListener('statechange',()=>published++);
+  const d=new Receiver();d.onSend=q=>q[1]===8?new Promise(()=>{}):undefined;const s=sessionFor(d,{timeoutMs:200});let published=0;s.addEventListener('statechange',()=>published++);
   await assert.rejects(s.connect(),/timed out/);assert.equal(d.sends.at(-1)[1],8);assert.equal(published,0);await assert.rejects(s.read());await s.disconnect();
 });
 

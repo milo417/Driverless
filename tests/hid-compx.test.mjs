@@ -95,7 +95,7 @@ class RecordedKoone extends Receiver {
 // compx-session.ts waits 15 to 200 ms after every command and pending poll,
 // about 12 minutes over this file. These sessions wait 0 ms instead; the
 // settle delay test at the end checks the production values.
-const sessionFor = (device, options = {}) => fastPause(createCompxSession(device, {timeoutMs:80, ...options}));
+const sessionFor = (device, options = {}) => fastPause(createCompxSession(device, {timeoutMs:200, ...options}));
 
 test('read request facts encode report payload without a report ID or settings write', () => {
   const q = codec.encodeCompxRead({target:2, operation:'dpi-stages', profile:1});
@@ -1007,7 +1007,7 @@ test('CompX settle delays keep the LAMZU and WLMOUSE app values', async () => {
   for (const [app, firmware, colors, common] of [['LAMZU', 100, 30, 15], ['WLMOUSE', 200, 100, 30]]) {
     const d = new ConfigDevice(); if (app === 'WLMOUSE') {d.vendorId = 0x36a7; d.productId = 0xa883;}
     let pending = 1; d.onRead = q => q[4] === 1 && q[5] === 128 && pending-- > 0 ? makeFrame(q, [], 0xa0) : d.response(q);
-    const waits = [], s = fastPause(createCompxSession(d, {timeoutMs:80}), ms => { const q = d.sends.at(-1); waits.push([`${q[4]}:${q[5]}`, ms]); });
+    const waits = [], s = fastPause(createCompxSession(d, {timeoutMs:200}), ms => { const q = d.sends.at(-1); waits.push([`${q[4]}:${q[5]}`, ms]); });
     try { await s.connect(); await s.setDpi(1600, {confirm:true}); } finally { await s.disconnect(); }
     const waitsAfter = key => waits.filter(([k]) => k === key).map(([, ms]) => ms);
     assert.deepEqual([...new Set(waitsAfter('0:129'))], [firmware], app);

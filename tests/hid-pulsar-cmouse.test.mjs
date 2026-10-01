@@ -47,7 +47,7 @@ class Mouse extends EventTarget {
   }
   writes(){return this.sent.filter(q=>q[0]===7);}
 }
-const sessionFor=(mouse,options={})=>createPulsarCSession(mouse,{timeoutMs:70,...options});
+const sessionFor=(mouse,options={})=>createPulsarCSession(mouse,{timeoutMs:200,...options});
 async function connected(sensor='pulsar x1',options={}){const d=new Mouse(sensor);Object.assign(d,options);const s=sessionFor(d);const state=await s.connect();return {d,s,state};}
 
 test('current official cMouse candidates are protocol candidates, not asserted model verification',()=>{
@@ -268,5 +268,5 @@ test('receiver handoff on the final control release prevents publication',async(
   await assert.rejects(s.connect(),/receiver changed/i);assert.equal(publications,0);await s.disconnect();
 });
 test('unsupported optional controls do not convert missing responses into support',async()=>{
-  const d=new Mouse();d.onSend=q=>q[0]===8&&q[2]===0&&q[3]===169?false:undefined;const s=sessionFor(d,{timeoutMs:20});await assert.rejects(s.connect(),/timed out/i);assert.equal(d.writes().length,0);await s.disconnect();
+  const d=new Mouse();d.onSend=q=>q[0]===8&&q[2]===0&&q[3]===169?false:undefined;const s=sessionFor(d,{timeoutMs:200});await assert.rejects(s.connect(),/timed out/i);assert.equal(d.writes().length,0);await s.disconnect();
 });

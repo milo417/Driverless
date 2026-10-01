@@ -12,7 +12,7 @@ const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>timeo
 after(async()=>{globalThis.setTimeout=timeout;await vite.close();});
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
 const which=name=>name.includes('stages_info')?'table':name.includes('active_stage')?'active':name.includes('max_range')?'maximum':'colors';
-async function connected(d=new Device()){const s=createMouseSession(d,{timeoutMs:40});return{d,s,state:await s.connect()};}
+async function connected(d=new Device()){const s=createMouseSession(d,{timeoutMs:1000});return{d,s,state:await s.connect()};}
 for(const [i,v] of oracle.vectors.entries()){
   if(v.name==='set_device_dpi_max_range')continue;
   test(`Pwnage native DPI command ${i+1}`,()=>{

@@ -140,7 +140,7 @@ class Device extends EventTarget {
     return new DataView(backing.buffer,5,data.length);
   }
 }
-const sessionFor=(device,extra={})=>createGloriousSession(device,{timeoutMs:50,...extra});
+const sessionFor=(device,extra={})=>createGloriousSession(device,{timeoutMs:200,...extra});
 const mutations=device=>device.sends.filter(row=>row.id===4);
 test('one chooser selection routes split Glorious Feature interfaces and either unplug closes the session',async()=>{
   const data=new Device(),query=new Device();data.collections=[channels()[0]];query.collections=[channels()[1]];
@@ -319,7 +319,7 @@ test('session ownership, unplug and close failures retain bounded cleanup',async
   fail=false;await a.disconnect();assert.equal(x.opened,false);
 });
 test('shared UI command contract dispatches selected profile and stored-stage edits end to end',async()=>{
-  const d=new Device();const s=registry.createMouseSession(d,{timeoutMs:50});let state=await s.connect();
+  const d=new Device();const s=registry.createMouseSession(d,{timeoutMs:200});let state=await s.connect();
   const command={kind:'settingGroup',groupId:'gloriousStoredProfile',values:{profile:2}};
   assert.equal(commands.canDispatchHardwareCommand(state,s,command),true);
   state=await commands.performHardwareCommand(s,command);

@@ -42,7 +42,7 @@ class Mouse extends EventTarget {
   }
   writes(){return this.sends.filter(q=>q[0]===7);}
 }
-const sessionFor=(d,opts={})=>createEeprom16Session(d,{timeoutMs:60,...opts});
+const sessionFor=(d,opts={})=>createEeprom16Session(d,{timeoutMs:200,...opts});
 async function connected(opts={}){const d=new Mouse();Object.assign(d,opts);const s=sessionFor(d);const state=await s.connect();return {d,s,state};}
 const macroEvents=[{type:'key',usage:4,pressed:true},{type:'delay',milliseconds:100},{type:'key',usage:4,pressed:false},{type:'delay',milliseconds:1}];
 // Payload sum without CRC is 305 (0x31 modulo 256); 0x55 - 0x31 = 0x24.

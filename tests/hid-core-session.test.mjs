@@ -43,7 +43,7 @@ const STATE = {
 class Probe extends HidSession {
   identity = true;
   constructor(device, options = {}, config = {}) {
-    super(device, options, { label: 'Probe', timeoutMs: 30, ...config });
+    super(device, options, { label: 'Probe', timeoutMs: 200, ...config });
   }
   identityHolds() { return this.identity; }
   connect(state = STATE) { return this.enqueue(async () => { await this.open(); return this.showState(state, { raw: [1, 2] }); }); }

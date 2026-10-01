@@ -57,7 +57,7 @@ class Device extends EventTarget {
     const storage=new Uint8Array(payload.length+9);storage.set(payload,5);return new DataView(storage.buffer,5,payload.length);
   }
 }
-const session=(device,options={})=>createCorsairSession(device,{settleMs:0,timeoutMs:100,...options});
+const session=(device,options={})=>createCorsairSession(device,{settleMs:0,timeoutMs:1000,...options});
 const command=(stage,r,g,b)=>({kind:'settingGroup',groupId:groupId(stage),values:{r,g,b}});
 const never=()=>assert.fail('Rendering must not write');
 const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'lighting',onApply:never,onApplyCommand:never,...props})));

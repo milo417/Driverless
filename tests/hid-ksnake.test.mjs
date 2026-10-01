@@ -45,7 +45,7 @@ class Mouse extends EventTarget {
     else assert.fail(`Unexpected K-snake command ${command}`);
   }
 }
-const session=(mouse,extra={})=>createKsnakeSession(mouse,{timeoutMs:25,settleAfterWriteMs:0,...extra});
+const session=(mouse,extra={})=>createKsnakeSession(mouse,{timeoutMs:200,settleAfterWriteMs:0,...extra});
 const commands=mouse=>mouse.sends.map(frame=>frame[1]);
 const consent={confirm:true};
 

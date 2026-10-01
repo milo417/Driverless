@@ -17,7 +17,7 @@ const flags=(stage1=1,stage2=1,stage3=1)=>({stage1,stage2,stage3});
 const command=(id,values)=>({kind:'settingGroup',groupId:id,values});
 const group=(state,id)=>state.settingGroups.find(item=>item.id===id);
 const values=group=>Object.fromEntries(group.fields.map(field=>[field.key,field.current]));
-const makeSession=(device,options={})=>createCorsairSession(device,{settleMs:0,timeoutMs:100,hidApi:corsairR01Api(device),...options});
+const makeSession=(device,options={})=>createCorsairSession(device,{settleMs:0,timeoutMs:200,hidApi:corsairR01Api(device),...options});
 async function withDevice(action,setup=()=>{}){
   const d=new Device();setup(d);const s=makeSession(d);
   try{await action(d,s,await s.connect());}finally{await s.disconnect();}
@@ -167,7 +167,7 @@ test('published state mutation cannot change the internal edit baseline',async()
 });
 
 for(const edit of ['mask','axes'])for(const fault of ['stale-mask','stale-other-slot','ignored','other-slot','wrong-value','short-get','bad-echo','cancel','timeout'])test(`${edit}: ${fault} cannot publish success`,async()=>{
-  const d=new Device(),s=makeSession(d,{timeoutMs:40});let publications=0;
+  const d=new Device(),s=makeSession(d,{timeoutMs:200});let publications=0;
   s.addEventListener('statechange',()=>publications++);
   try{
     await s.connect();

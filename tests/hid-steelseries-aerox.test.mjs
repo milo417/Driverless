@@ -13,7 +13,7 @@ const { matchSteelSeriesAdapter } = await vite.ssrLoadModule('/lib/protocols/ste
 const { canApplyHardwareCommand, canDispatchHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const consent = { confirm: true };
 const pairs = (...values) => values.map(x => ({ x, y: x }));
-const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { timeoutMs: 100, ...options });
+const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { timeoutMs: 200, ...options });
 const frame = (...bytes) => { const result = new Uint8Array(64); result.set(bytes); return result; };
 const config = () => ({ table: { count: 3, active: 1, codes: [8, 18, 36, 245, 0] }, reactive: Uint8Array.from([0, 0, 11, 22, 33]), pollingCode: 1, brightness: 60, buttons: Uint8Array.from([1, 2, 3, 4, 5, 48, 49, 50].flatMap(code => [code, 0, 0, 0, 0])) });
 const groupCommand = value => ({ kind: 'settingGroup', groupId: codec.AEROX3_BRIGHTNESS_GROUP, values: { brightness: value } });

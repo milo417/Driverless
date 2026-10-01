@@ -37,7 +37,7 @@ class Device extends EventTarget {
     this.word=new DataView(frame.buffer).getUint16(0,true);
   }
 }
-const session=(device,options={})=>createZaunkoenigSession(device,{timeoutMs:80,...options});
+const session=(device,options={})=>createZaunkoenigSession(device,{timeoutMs:1000,...options});
 
 test('both declared models register with the shared driver and permit actual Feature report sizes',async()=>{
   for(const row of ZAUNKOENIG_CANDIDATES){

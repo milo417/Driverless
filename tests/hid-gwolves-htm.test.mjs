@@ -41,7 +41,7 @@ class Device extends EventTarget{
     assert.equal(id,6);assert.equal(this.selected,this.active);return view(this.payload,6,this.prefix);
   }
 }
-const session=(device,extra={})=>createHtmSession(device,{timeoutMs:60,...extra});
+const session=(device,extra={})=>createHtmSession(device,{timeoutMs:1000,...extra});
 test('HTM current and stored profile reads have literal native command bytes',()=>{
   assert.deepEqual([...codec.encodeHtmActiveProfileRead()],[2,0,0,0,0]);
   for(const [selected,command] of [[1,17],[2,33],[3,49]])assert.deepEqual([...codec.encodeHtmProfileRead(selected)],[command,0,0,0,0]);

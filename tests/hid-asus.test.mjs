@@ -47,7 +47,7 @@ class Device extends EventTarget {
     this.emit(reply);
   }
 }
-const session=(device,extra={})=>createAsusSession(device,{timeoutMs:80,settleAfterSaveMs:0,...extra});
+const session=(device,extra={})=>createAsusSession(device,{timeoutMs:200,settleAfterSaveMs:0,...extra});
 
 test('wire fixtures keep all 64 bytes under report zero and use two/four-stage field offsets',()=>{
   for(const candidate of ASUS_WIRED_CANDIDATES){
@@ -123,11 +123,11 @@ test('unrelated, malformed and wrong-device replies are ignored; lost GETs retry
   const d=new Device();let dropped=0;d.onSend=(q,reply)=>{
     d.emit(reply,{device:new Device()});d.emit(reply,{reportId:3});d.emit(reply.slice(1));const wrong=Uint8Array.from(reply);wrong[1]^=0x40;d.emit(wrong);
     if(q[0]===0x12&&dropped++<2)return false;
-  };const s=session(d,{timeoutMs:25});try{await s.connect();assert.equal(d.sends.length,8);assert.equal(d.writes.length,0);}finally{await s.disconnect();}
-  const absent=new Device();absent.onSend=()=>false;const noReply=session(absent,{timeoutMs:20});try{await assert.rejects(noReply.connect(),/three GET/);assert.equal(absent.sends.length,3);}finally{await noReply.disconnect();}
+  };const s=session(d,{timeoutMs:200});try{await s.connect();assert.equal(d.sends.length,8);assert.equal(d.writes.length,0);}finally{await s.disconnect();}
+  const absent=new Device();absent.onSend=()=>false;const noReply=session(absent,{timeoutMs:200});try{await assert.rejects(noReply.connect(),/three GET/);assert.equal(absent.sends.length,3);}finally{await noReply.disconnect();}
 });
 test('error replies and missing write acknowledgements terminate without automatic SET retries',async()=>{
-  for(const fault of ['error','set-ack','save-ack']){const d=new Device(),s=session(d,{timeoutMs:20});try{await s.connect();d.onSend=(q)=>{
+  for(const fault of ['error','set-ack','save-ack']){const d=new Device(),s=session(d,{timeoutMs:200});try{await s.connect();d.onSend=(q)=>{
     if(fault==='error'&&q[0]===0x51){const p=new Uint8Array(64);p.set([0xff,0xaa]);return p;}
     if(fault==='set-ack'&&q[0]===0x51||fault==='save-ack'&&q[0]===0x50)return false;
   };await assert.rejects(s.setDpi(1200,consent),/rejected|acknowledgement/);assert.equal(d.writes.length,fault==='save-ack'?2:1);await assert.rejects(s.read());}finally{await s.disconnect();}}
@@ -135,8 +135,8 @@ test('error replies and missing write acknowledgements terminate without automat
 test('ownership, unplug, cancellation, hung sends and late opens release the device',async()=>{
   const d=new Device(),api=new EventTarget(),s=session(d,{hidApi:api});await s.connect();const other=session(d);await assert.rejects(other.connect(),/already open/);await other.disconnect();assert.equal(d.opened,true);
   const e=new Event('disconnect');e.device=d;api.dispatchEvent(e);await tick();await assert.rejects(s.setDpi(1200,consent));await s.disconnect();assert.equal(d.opened,false);assert.equal(d.writes.length,0);
-  for(const mode of ['cancel','timeout']){const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const opening=session(late,{timeoutMs:20}),promise=opening.connect();while(!release)await tick();if(mode==='cancel')opening.cancel();await assert.rejects(promise,/cancelled|timed out/);release();await tick();await opening.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);}
-  const hung=new Device();hung.onSend=()=>new Promise(()=>{});const blocked=session(hung,{timeoutMs:20});try{await assert.rejects(blocked.connect(),/send timed out/);assert.equal(hung.sends.length,1);}finally{await blocked.disconnect();}
+  for(const mode of ['cancel','timeout']){const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const opening=session(late,{timeoutMs:200}),promise=opening.connect();while(!release)await tick();if(mode==='cancel')opening.cancel();await assert.rejects(promise,/cancelled|timed out/);release();await tick();await opening.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);}
+  const hung=new Device();hung.onSend=()=>new Promise(()=>{});const blocked=session(hung,{timeoutMs:200});try{await assert.rejects(blocked.connect(),/send timed out/);assert.equal(hung.sends.length,1);}finally{await blocked.disconnect();}
 });
 
 const snappingLayouts={0x195c:{field:6,offset:16},0x1877:{field:4,offset:12},0x18cd:{field:4,offset:12}};

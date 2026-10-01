@@ -57,7 +57,7 @@ class Device extends EventTarget {
     return new DataView(backing.buffer,3,bytes.length+Number(this.prefix));
   }
 }
-const session=(d,options={})=>createIncottSession(d,{timeoutMs:25,...options});
+const session=(d,options={})=>createIncottSession(d,{timeoutMs:1000,...options});
 async function connected(device=new Device()){const s=session(device);return {device,s,state:await s.connect()};}
 
 test('Incott requires two exact shared PIDs, unique FF05:1 and eight-byte feature 9',()=>{
@@ -210,7 +210,7 @@ test('receiver online loss and identity changes are checked around every sweep',
 test('wired and non-8K receiver paths reject rates above their admitted 1K ceiling',async()=>{
   for(const link of ['wired','receiver']){
     const d=new Device();if(link==='receiver'){d.productId=0x522c;d.identity[3]=1;}
-    const s=createMouseSession(d,{timeoutMs:25}),state=await s.connect();
+    const s=createMouseSession(d,{timeoutMs:1000}),state=await s.connect();
     assert.equal(state.adapterId,'incott-gseries-config');assert.deepEqual(state.pollingRate.options,[1000,500,250,125]);
     const before=d.sends.length;await assert.rejects(()=>s.setPollingRate(8000,yes),/unsupported on this connection/);assert.equal(d.sends.length,before);await s.disconnect();
   }

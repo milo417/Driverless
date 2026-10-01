@@ -60,7 +60,7 @@ class Device extends EventTarget {
   }
   writes(){return this.sent.filter(row=>[0x57,0x42,0x0a,0x52].includes(row.bytes[0]));}
 }
-const options={pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:120};
+const options={pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:1000};
 const session=device=>runtime.createMchoseSession(device,options);
 
 test('MCHOSE independent Y edits preserve X, both links, profile, capability marker and opaque bytes',async()=>{

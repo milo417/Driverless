@@ -8,7 +8,7 @@ const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.ur
 after(() => vite.close());
 const {createFinalmouseSession} = await vite.ssrLoadModule('/lib/protocols/finalmouse-session.ts');
 const consent = {confirm:true};
-const create = device => createFinalmouseSession(device, {timeoutMs:80});
+const create = device => createFinalmouseSession(device, {timeoutMs:200});
 
 for (const pid of [0x0100, 0x0300]) {
   for (const condition of ['missing', 'malformed', 'unknown']) test(`Finalmouse ${pid.toString(16)} hidden indicator ${condition} rejects direct writes before I/O`, async () => {

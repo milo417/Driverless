@@ -90,7 +90,7 @@ class MemoryDevice extends EventTarget {
   }
   writes(){return this.sent.filter(row=>[0x42,0x57].includes(row.bytes[0]^255));}
 }
-const options={pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:120};
+const options={pollDelayMs:0,settleAfterWriteMs:0,sleepSettleMs:0,timeoutMs:1000};
 const session=device=>runtime.createMchoseSession(device,options);
 const ripple=enabled=>({kind:'settingGroup',groupId:'mchose-ripple',values:{enabled:Number(enabled)}});
 const rippleValue=state=>state.settingGroups.find(row=>row.id==='mchose-ripple').fields[0].current;

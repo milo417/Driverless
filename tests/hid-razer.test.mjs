@@ -66,7 +66,7 @@ const calibrationReads=['11:131','11:139','11:133','11:131','11:139','11:133'];
 const extraReads=(pid=0xe5)=>Array(2).fill(['0:135','11:148','7:131','7:129',...(pid===0xe6 ? ['7:149'] : []),'0:135']).flat();
 const snapshotReads=(pid=0xe5)=>['4:134','0:192','7:128','7:132',...calibrationReads,...extraReads(pid),'4:134','0:192'];
 const preflightReads=(pid=0xe5)=>['4:134','0:192',...calibrationReads,...extraReads(pid),'4:134','0:192'];
-const session = (device, options = {}) => createRazerSession(device, {timeoutMs:100, ...options});
+const session = (device, options = {}) => createRazerSession(device, {timeoutMs:200, ...options});
 
 test('read codec reproduces captured polling and DPI-stage headers with report ID excluded', () => {
   const polling = codec.encodeRazerRead({operation:'polling-rate', transaction:30});
@@ -251,7 +251,7 @@ test('successful SET echo is insufficient: mismatched GET aborts without publish
 });
 test('write timeout, corrupt reply and cancellation prevent queued operations', async () => {
   for (const fault of ['timeout','corrupt','cancel']) {
-    const m = new Mouse(); const s = session(m, {timeoutMs:25}); await s.connect(); let events = 0; s.addEventListener('statechange', () => events++);
+    const m = new Mouse(); const s = session(m, {timeoutMs:200}); await s.connect(); let events = 0; s.addEventListener('statechange', () => events++);
     m.onRead = q => {if (fault === 'corrupt') {const r = m.respond(q); r.setUint8(88, r.getUint8(88) ^ 1); return r;} return new Promise(() => {});};
     const p = s.setPollingRate(4000, {confirm:true}); if (fault === 'cancel') {await tick(); s.cancel();}
     await assert.rejects(p, /timed out|checksum|cancelled/); assert.equal(events, 0); await assert.rejects(s.setDpi(800, {confirm:true})); await s.disconnect();

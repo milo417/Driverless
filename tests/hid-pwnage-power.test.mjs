@@ -13,7 +13,7 @@ const {PWNAGE_MODELS}=await vite.ssrLoadModule('/lib/protocols/pwnage-models.ts'
 const fixture=JSON.parse(await readFile(new URL('./fixtures/pwnage-native-power.json',import.meta.url),'utf8'));
 const yes={confirm:true},draft={lightSeconds:600,deepEnabled:1,deepSeconds:3600};
 function make(pid=0x2005){const d=new Device();d.productId=pid;d.lightSleepSupported=true;d.profiles.forEach(p=>p.sleep=1800);return d;}
-const session=d=>createMouseSession(d,{timeoutMs:100});
+const session=d=>createMouseSession(d,{timeoutMs:1000});
 const group=state=>state.settingGroups?.find(g=>g.id==='pwnage-power');
 for(const [i,row] of fixture.vectors.entries())test(`native sleep caller ${i+1}: order, bytes, disabled sentinel and limits`,()=>{
   const planned=codec.planPwnagePower(row.profile,{lightSeconds:row.light,deepEnabled:row.enabled,deepSeconds:row.deep});

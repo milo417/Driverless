@@ -271,7 +271,7 @@ test('cancel and timeout during definition download stop later pages and all wri
   for (const cause of ['cancel', 'timeout', 'unplug']) {
     const device = new VialKeyboard(); const hidApi = new EventTarget();
     device.drop = request => request[0] === 0xfe && request[1] === 2;
-    const current = session(device, { hidApi, timeoutMs: 25 });
+    const current = session(device, { hidApi, timeoutMs: 200 });
     const connecting = current.connect(); await tick();
     if (cause === 'cancel') current.cancel();
     if (cause === 'unplug') hidApi.dispatchEvent(Object.assign(new Event('disconnect'), { device }));

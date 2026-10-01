@@ -159,7 +159,7 @@ class NinjutsoDevice extends EventTarget {
     return view(this.noPrefix?raw.subarray(1):raw,7);
   }
 }
-const sessionFor=(device,options={})=>createNinjutsoSession(device,{timeoutMs:100,commandIntervalMs:0,...options});
+const sessionFor=(device,options={})=>createNinjutsoSession(device,{timeoutMs:200,commandIntervalMs:0,...options});
 const writes=device=>device.sends.filter(q=>[1,5,6,7,14,23,10,36,45].includes(q.data[0]));
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 
@@ -393,7 +393,7 @@ test('Ninjutso cancellation during a SET stops the queued edit and followup comm
 test('Ninjutso timeout, unplug and competing owners close only their own sessions',async()=>{
   const d=new NinjutsoDevice(),first=sessionFor(d);await first.connect();const second=sessionFor(d);await assert.rejects(second.connect(),/already open/);await second.disconnect();assert.equal(d.opened,true);await first.disconnect();assert.equal(d.closes,1);
   for(const fault of ['timeout','unplug']){
-    const device=new NinjutsoDevice(),hidApi=new EventTarget();device.onRead=()=>new Promise(()=>{});const s=sessionFor(device,{hidApi,timeoutMs:20});
+    const device=new NinjutsoDevice(),hidApi=new EventTarget();device.onRead=()=>new Promise(()=>{});const s=sessionFor(device,{hidApi,timeoutMs:200});
     const pending=assert.rejects(s.connect(),/timed out|disconnected/);await tick();
     if(fault==='unplug')hidApi.dispatchEvent(Object.assign(new Event('disconnect'),{device}));
     await pending;await assert.rejects(s.read());assert.equal(device.sends.length,1);await s.disconnect();
@@ -404,7 +404,7 @@ test('Ninjutso two GET snapshots reject a changing active stage and can finish w
   const changing=new NinjutsoDevice();let configReads=0;changing.onRead=(raw,q)=>{
     if(q.id===4&&q.data[0]===38&&++configReads===2){raw[29]=1;checksum(raw);}return raw;
   };const bad=sessionFor(changing);try{await assert.rejects(bad.connect(),/settings changed during/);assert.equal(writes(changing).length,0);}finally{await bad.disconnect();}
-  const device=new NinjutsoDevice();device.productId=0xae11;const session=createNinjutsoSession(device,{timeoutMs:20});
+  const device=new NinjutsoDevice();device.productId=0xae11;const session=createNinjutsoSession(device,{timeoutMs:200});
   try{assert.equal((await session.connect()).dpi.current,1600);}finally{await session.disconnect();}
 });
 

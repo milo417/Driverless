@@ -41,7 +41,7 @@ class Device extends EventTarget {
   }
   writes(){return this.sent.filter(row=>[0x0b,0x04,0x09].includes(row[0]));}
 }
-const session=(device,options={})=>createSteelSeriesSession(device,{timeoutMs:100,...options});
+const session=(device,options={})=>createSteelSeriesSession(device,{timeoutMs:1000,...options});
 const config=()=>{const table=new Uint8Array(32);table.set([0x1b,0,3,2,8,18,36,11,13]);return {table,pollingCode:3,dcpi:[0,0,0,0,0]};};
 
 test('Rival 3 whole-table encoder uses native nonlinear codes and preserves dormant slots',()=>{

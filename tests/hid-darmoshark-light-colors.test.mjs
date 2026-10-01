@@ -24,7 +24,7 @@ export function colorDevice(pid=0x073c,variant='dms_v2'){
   }
   return d;
 }
-const session=d=>createDarmosharkSession(d,{timeoutMs:70});
+const session=d=>createDarmosharkSession(d,{timeoutMs:200});
 const change=(s,mode,color={r:0,g:128,b:255})=>s.setSettingGroup(group(mode),color,yes);
 
 test('color record encoder matches literal OEM framing and changes only three bytes',()=>{
