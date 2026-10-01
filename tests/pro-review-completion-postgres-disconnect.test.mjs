@@ -12,8 +12,7 @@ function fixture(t, fail) {
   const clients = [], releases = [], queries = [];
   let ended = 0;
   class Client extends EventEmitter {
-    async query(input) {
-      const text = typeof input === 'string' ? input : input.text;
+    async query(text) {
       queries.push(text);
       await fail?.(this, text, clients.length);
       if (text === 'SELECT name FROM _mouselab_migrations') return {rowCount: ledger.length, rows: ledger};
@@ -108,8 +107,7 @@ for (const phase of ['migration', 'transaction']) test(`PG asynchronous ${phase}
     const released=[];let index=0,ended=0;
     class Client extends EventEmitter {
       constructor(){super();this.index=index++;}
-      async query(input){
-        const text=typeof input==='string'?input:input.text;
+      async query(text){
         if((${JSON.stringify(phase)}==='migration'&&text.includes('advisory'))||text==='SELECT crash'){
           return new Promise((_resolve,reject)=>setImmediate(()=>{reject(primary);this.emit('error',socket);}));
         }

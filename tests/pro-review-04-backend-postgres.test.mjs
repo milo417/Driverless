@@ -17,8 +17,7 @@ function poolFixture(t, { connectError, migrationError, rollbackError, transacti
       events.push(['connect', index]);
       if (connectError) throw connectError;
       return {
-        async query(input) {
-          const text = typeof input === 'string' ? input : input.text;
+        async query(text) {
           events.push(['query', index, text]);
           if (index === 0 && text.startsWith('CREATE TABLE') && migrationError) throw migrationError;
           if (text === 'ROLLBACK' && rollbackError) throw rollbackError;
