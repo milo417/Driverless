@@ -17,6 +17,7 @@ const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCa
 const supportView = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
 const {getCatalogFeatureCoverage} = supportView;
 const {catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const {loadPublicCatalog} = await vite.ssrLoadModule('/lib/catalog-lookup.ts');
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
@@ -249,7 +250,6 @@ test('loader rejects failed, duplicate, incomplete or cross-revision pages',asyn
   await assert.rejects(loadCompleteCatalog(async params=>{const offset=Number(params.get('offset'));const result=paged(offset);if(offset===400)result.devices=[];return result;}),/Incomplete catalog snapshot/);
 });
 test('the public catalog downloads once for the support tab and the device result card, and retries after a failure',async()=>{
-  const {loadPublicCatalog}=await vite.ssrLoadModule('/lib/catalog-lookup.ts');
   const original=globalThis.fetch,requests=[];let outage=true;
   globalThis.fetch=async url=>{
     requests.push(String(url));
