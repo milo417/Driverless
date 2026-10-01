@@ -13,7 +13,7 @@ const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions} = await vite.ssrLoa
 const {MOUSE_DRIVERS, resolveMouseDriver, createMouseSession, matchRuntimeAdapter} = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {matchRuntimeAdapter:matchPublicAdapter} = await vite.ssrLoadModule('/lib/hid.ts');
 const catalogView = await vite.ssrLoadModule('/lib/catalog-view.ts');
-const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
+const {groupCatalogEntries,buildCatalogView,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
 const supportView = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
 const {getCatalogFeatureCoverage} = supportView;
 const {catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
@@ -191,11 +191,8 @@ test('complete source catalog preserves rows and adds exactly missing runtime US
   const sourceUsb=new Set(sourceRecords.filter(row=>['usb-product','receiver','receiver-or-accessory','vendor-declared-transport'].includes(row.identityKind)).flatMap(row=>row.identifiers.map(id=>`${id.vendorId}:${id.productId}`)));
   const expected=ADAPTER_CANDIDATES.filter(candidate=>!sourceUsb.has(`${candidate.vendorId}:${candidate.productId}`));
   assert.deepEqual([...new Set(supplemental.flatMap(row=>row.record.identifiers.map(id=>`${id.vendorId}:${id.productId}`)))].sort(),expected.map(id=>`${id.vendorId}:${id.productId}`).sort());
-  const counts=catalogCounts(view);
-  assert.equal(counts.supported+counts['experimental-support'],view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
+  assert.equal(view.filter(item=>item.status==='supported'||item.status==='experimental-support').length,view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
   assert.equal(new Set(view.flatMap(item=>item.support.matches.map(adapter=>`${adapter.vendorId}:${adapter.productId}`))).size,ADAPTER_CANDIDATES.length);
-  assert.ok(catalogBrands(view).length>=30);
-  assert.equal(catalogBrands(view).filter(brand=>brand.key==='lamzu').length,1);
 });
 test('non-USB records do not suppress missing adapters and duplicate source identities remain separate',()=>{
   const records=[record(0x046d,0xc084,{id:'one',sourceId:'source-a'}),record(0x046d,0xc084,{id:'one',sourceId:'source-b'}),record(0x3710,0x9604,{id:'protocol',identityKind:'protocol-reply'})];

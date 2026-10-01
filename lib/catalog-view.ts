@@ -183,16 +183,6 @@ export function filterCatalogGroups(groups:readonly CatalogGroup[], filters:Cata
     return [{...scoped,options}];
   });
 }
-export function catalogCounts(entries:readonly CatalogEntry[]) {
-  const counts:Record<SupportStatus,number>={'supported':0,'experimental-support':0,'read-only':0,'not-adapted':0};
-  entries.forEach(item=>counts[item.status]++);
-  return counts;
-}
-export function catalogBrands(entries:readonly CatalogEntry[]) {
-  const brands=new Map<string,{key:string;name:string;count:number}>();
-  for(const item of entries){const group=brands.get(item.brandKey) || {key:item.brandKey,name:item.brand,count:0};group.count++;brands.set(item.brandKey,group);}
-  return [...brands.values()].sort((a,b)=>a.key.localeCompare(b.key,'en'));
-}
 export function filterCatalog(entries:readonly CatalogEntry[], filters:CatalogFilters):CatalogEntry[] {
   const query=filters.query.trim().toLowerCase();
   const usb=usbQuery(query);
