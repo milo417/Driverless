@@ -1,4 +1,4 @@
-import { submissionSchema, reviewSchema, supportLookupSchema, featureEvidenceSchema, canonicalDevice, sha256, hex } from '../shared/device-schema.mjs';
+import { submissionSchema, reviewSchema, supportLookupSchema, featureEvidenceSchema, canonicalDevice, isDemoDevice, sha256, hex } from '../shared/device-schema.mjs';
 import { listCompatibility } from './compatibility.mjs';
 import {matchSupport,recordFeatureEvidence,researchQueue} from './support.mjs';
 import { captureSubmissionSchema, CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
@@ -7,6 +7,7 @@ const json = (data,status=200,headers={}) => new Response(JSON.stringify(data),{
 const fail = (message,status=400) => Object.assign(new Error(message),{status});
 const uuid = () => crypto.randomUUID();
 const PUBLIC_COLUMNS = 'fingerprint, vendor_id, product_id, display_name, status, reports_count, first_seen, last_seen, protocol, tested_firmware, tested_connection, version';
+const REPORT_BY_ID = 'SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=$1';
 const reportMatches=(saved,report)=>saved.product_name===report.device.productName&&saved.model===report.context.model&&saved.connection===report.context.connection&&saved.firmware===report.context.firmware&&saved.notes===report.context.notes&&saved.consent_version===report.consentVersion;
 
 async function parseBody(request,schema,maxBytes=65536) {
@@ -62,7 +63,7 @@ export async function handleApi(request,env) {
     if(path==='/api/v1/protocol-captures' && request.method==='POST') {
       await limit(db,request,env,'protocol-captures',10,3600);
       const {capture,consentVersion}=await parseBody(request,captureSubmissionSchema,CAPTURE_MAX_BODY);
-      if(capture.device.vendorId===65535&&capture.device.productId===1) throw fail('演示设备不能提交真实录制。');
+      if(isDemoDevice(capture.device)) throw fail('演示设备不能提交真实录制。');
       const payload=JSON.stringify(capture),contentHash=await sha256(payload);
       const fingerprint=await sha256(canonicalDevice(capture.device));
       const {rowCount}=await db.query('INSERT INTO protocol_captures (id,fingerprint,content_hash,payload_json,source_origin,frame_count,consent_version,created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(id) DO NOTHING',[capture.captureId,fingerprint,contentHash,payload,capture.sourceOrigin,capture.frames.length,consentVersion,new Date().toISOString()]);
@@ -74,15 +75,15 @@ export async function handleApi(request,env) {
     if(path==='/api/v1/support/match'&&request.method==='POST') {
       await limit(db,request,env,'support-lookup',60,300);
       const lookup=await parseBody(request,supportLookupSchema);
-      if(lookup.device.vendorId===65535&&lookup.device.productId===1) throw fail('演示设备不能查询真实支持状态。');
+      if(isDemoDevice(lookup.device)) throw fail('演示设备不能查询真实支持状态。');
       return json(await matchSupport(db,lookup.device));
     }
     if(path==='/api/v1/reports' && request.method==='POST') {
       await limit(db,request,env,'reports',20,3600);
       const report=await parseBody(request,submissionSchema);
-      if(report.device.vendorId===65535 && report.device.productId===1) throw fail('演示设备不能提交到真实数据库。');
+      if(isDemoDevice(report.device)) throw fail('演示设备不能提交到真实数据库。');
       const fingerprint=await sha256(canonicalDevice(report.device));
-      const {rows:[existing]}=await db.query('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=$1',[report.submissionId]);
+      const {rows:[existing]}=await db.query(REPORT_BY_ID,[report.submissionId]);
       if(existing) {
         if(existing.fingerprint!==fingerprint) throw fail('上报编号已用于其他设备。',409);
         if(!reportMatches(existing,report)) throw fail('上报编号已用于其他内容，请使用新的上报编号。',409);
@@ -97,7 +98,7 @@ export async function handleApi(request,env) {
         if(rowCount) await client.query('UPDATE devices SET reports_count=(SELECT COUNT(*) FROM reports WHERE fingerprint=$1), last_seen=$2 WHERE fingerprint=$3',[fingerprint,now,fingerprint]);
         return rowCount>0;
       });
-      const {rows:[saved]}=await db.query('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=$1',[report.submissionId]);
+      const {rows:[saved]}=await db.query(REPORT_BY_ID,[report.submissionId]);
       if(saved?.fingerprint!==fingerprint||!reportMatches(saved,report)) throw fail('上报编号冲突，请重新连接后重试。',409);
       const duplicate=!created;
       return json({ok:true,fingerprint,submissionId:report.submissionId,duplicate,support:await matchSupport(db,report.device)},duplicate?200:201);
