@@ -20,18 +20,19 @@ export const BASELINE_PATH = 'tests/fixtures/decode-value-throws.baseline.json';
 // a pattern over every protocol file would pull in sessions and candidate tables.
 export const CODEC_FILE = /(?:-codec|-current-dpi)\.ts$/;
 /**
- * A root is any exported function that is not an encoder. The old `^(decode|read)` prefix
- * rule missed whole read paths: ninjutso's inspectNinjutsoV2Configuration, corsair's
- * corsairReply/corsairIdentity/corsairStage, roccatProfile, roccatStatus, steelSeriesDpi
- * and the verifyAerox* trio are all reached from their sessions and all throw on values.
- * Encoders are still followed as callees when a decoder calls one — that is the Glorious
- * pattern this guard exists to freeze — they just do not start a scan of their own.
+ * A root is any exported function that is not an encoder, whatever its prefix: read paths
+ * such as ninjutso's inspectNinjutsoV2Configuration, corsair's corsairReply/corsairIdentity/
+ * corsairStage, roccatProfile, roccatStatus, steelSeriesDpi and the verifyAerox* trio are
+ * reached from their sessions and throw on values. Encoders are still followed as callees
+ * when a decoder calls one (the Glorious pattern this guard freezes); they just do not
+ * start a scan of their own.
  */
 export const DECODER_NAME = /^(?!encode)/;
 // Identity/framing vocabulary. A message matching it names a reply that is not the
 // one asked for, which is always fatal (DECODE_THROW_PROGRAM.md, question 1).
-// Each alternative names a framing or identity fact and nothing else: a fixed byte count, a reply that never arrived, a truncated or
-// incomplete record, a capacity trailer, a constant version prefix, a malformed frame.
+// Each alternative names a framing or identity fact and nothing else: a fixed byte
+// count, a reply that never arrived, a truncated or incomplete record, a capacity
+// trailer, a constant version prefix, a malformed frame.
 // `padding` is deliberately NOT here: razer's 'Unexpected Razer DPI table padding.' is
 // STAGE-EXTRA-WORD, which the audit graded a degradable value.
 export const IDENTITY_MESSAGE = /length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command|must contain exactly|did not answer|truncated|incomplete|oversized|capacity trailer|version prefix|information frame/i;
