@@ -103,8 +103,8 @@ test('valid vendor channel can coexist with protected keyboard collection withou
 test('DPI and rate writes use fresh limits, explicit confirmation and strict readback', async () => {
   const mouse = new MouseMock(); const session = sessionFor(mouse);
   await session.connect();
-  await assert.rejects(session.setDpi(1600), /确认/);
-  await assert.rejects(session.setPollingRate(500, {confirm:false}), /确认/);
+  await assert.rejects(session.setDpi(1600), {code:'consent-required'});
+  await assert.rejects(session.setPollingRate(500, {confirm:false}), {code:'consent-required'});
   await assert.rejects(session.setDpi(1601, {confirm:true}), /范围/);
   await assert.rejects(session.setDpi(NaN, {confirm:true}), /范围/);
   await assert.rejects(session.setPollingRate(8000, {confirm:true}), /选项/);
@@ -214,7 +214,7 @@ test('physical disconnect aborts the active request, unrelated devices do not', 
   assert.equal((await session.read()).dpi.current, 800);
   mouse.onSend = () => undefined; const read = session.read(); await tick();
   const removed = new Event('disconnect'); Object.assign(removed, {device:mouse}); hidApi.dispatchEvent(removed);
-  await assert.rejects(read, /拔出/); await session.disconnect();
+  await assert.rejects(read, {code:'disconnected'}); await session.disconnect();
 });
 
 test('multiple reads and writes serialize entire write-plus-readback transactions', async () => {
@@ -228,13 +228,13 @@ test('multiple reads and writes serialize entire write-plus-readback transaction
 
 test('a reply received before a hung send resolves still has a finite timeout', async () => {
   const mouse = new MouseMock(); mouse.onSend = p => { mouse.defaultReply(p); return new Promise(() => {}); };
-  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), /超时/);
+  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), {code:'timeout'});
   assert.equal(mouse.sends.length, 1); await session.disconnect();
 });
 
 test('already-open devices are not closed by a rejected second session', async () => {
   const mouse = new MouseMock(); mouse.opened = true;
-  const session = sessionFor(mouse); await assert.rejects(session.connect(), /其他会话/);
+  const session = sessionFor(mouse); await assert.rejects(session.connect(), {code:'busy-elsewhere'});
   await session.disconnect(); assert.equal(mouse.opened, true); assert.equal(mouse.closes, 0);
 });
 
@@ -283,7 +283,7 @@ test('a long request may receive a short reply when the short input channel is s
 test('an undeclared short reply times out without enabling any capability', async () => {
   const mouse = new MouseMock();
   mouse.onSend = p => mouse.reply(p, [], {reportId:0x10, data:new DataView(Uint8Array.from([...p.slice(0, 3), 4, 2, 0]).buffer)});
-  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), /超时/); await session.disconnect();
+  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), {code:'timeout'}); await session.disconnect();
 });
 
 test('a short HID++ error is correlated and returned to the UI with its reason', async () => {
@@ -291,7 +291,7 @@ test('a short HID++ error is correlated and returned to the UI with its reason',
   mouse.collections.push({...channel(), usage:1, inputReports:[report(0x10, 6)], outputReports:[]});
   mouse.onSend = p => mouse.reply(p, [], {reportId:0x10, data:new DataView(Uint8Array.from([0xff, 0xff, p[1], p[2], 9, 0]).buffer)});
   const session = sessionFor(mouse); let reason;
-  session.addEventListener('disconnect', event => { reason = event.detail.reason; });
+  session.addEventListener('disconnect', event => { reason = event.detail.message; });
   await assert.rejects(session.connect(), /0x09/); assert.match(reason, /0x09/); await session.disconnect();
 });
 
@@ -299,15 +299,15 @@ test('mutated short descriptor is rejected before any further packet', async () 
   const mouse = new MouseMock(); const session = sessionFor(mouse); await session.connect();
   const count = mouse.sends.length;
   mouse.collections.push({...channel(), usage:1, inputReports:[report(0x10, 6)], outputReports:[]});
-  await assert.rejects(session.read(), /描述/); assert.equal(mouse.sends.length, count); await session.disconnect();
+  await assert.rejects(session.read(), {code:'identity-changed'}); assert.equal(mouse.sends.length, count); await session.disconnect();
 });
 
 test('a cancelled pending open keeps ownership until it settles so a later session cannot be closed accidentally', async () => {
   const mouse = new MouseMock(); let completeOpen;
   mouse.open = () => new Promise(resolve => { completeOpen = () => { mouse.opened = true; resolve(); }; });
   const first = sessionFor(mouse); const open = first.connect(); await tick(); first.cancel();
-  await assert.rejects(open, /取消/);
-  const second = sessionFor(mouse); await assert.rejects(second.connect(), /正在打开或关闭/);
+  await assert.rejects(open, {code:'cancelled'});
+  const second = sessionFor(mouse); await assert.rejects(second.connect(), {code:'busy-elsewhere'});
   await second.disconnect(); completeOpen(); await tick(); assert.equal(mouse.opened, false);
   mouse.open = async () => { mouse.opened = true; };
   const third = sessionFor(mouse); assert.equal((await third.connect()).dpi.current, 800); await third.disconnect();
@@ -327,7 +327,7 @@ test('a cancelled open that later rejects releases its ownership without closing
   const mouse = new MouseMock(); let rejectOpen;
   mouse.open = () => new Promise((_, reject) => { rejectOpen = reject; });
   const first = sessionFor(mouse); const opening = first.connect(); await tick(); first.cancel();
-  await assert.rejects(opening, /取消/); await assert.rejects(first.disconnect(), /close timed out/); rejectOpen(new Error('OS denied')); await first.disconnect();
+  await assert.rejects(opening, {code:'cancelled'}); await assert.rejects(first.disconnect(), /close timed out/); rejectOpen(new Error('OS denied')); await first.disconnect();
   mouse.open = async () => { mouse.opened = true; };
   const second = sessionFor(mouse); assert.equal((await second.connect()).dpi.current, 800);
   await first.disconnect(); assert.equal(mouse.opened, true); assert.equal(mouse.closes, 0);
@@ -416,10 +416,10 @@ test('unknown PID timeout, late responses and physical disconnect cannot revive 
 
 test('unknown PID reentrant sessions and identity changes fail before further I/O', async () => {
   const mouse = discoveryMouse(); const session = sessionFor(mouse); await session.connect();
-  const duplicate = sessionFor(mouse); await assert.rejects(duplicate.connect(), /会话/); await duplicate.disconnect();
+  const duplicate = sessionFor(mouse); await assert.rejects(duplicate.connect(), {code:'busy-elsewhere'}); await duplicate.disconnect();
   assert.equal(mouse.opened, true);
   const before = mouse.sends.length; mouse.productId = 0xc089;
-  await assert.rejects(session.read(), /身份/); assert.equal(mouse.sends.length, before); await session.disconnect();
+  await assert.rejects(session.read(), {code:'identity-changed'}); assert.equal(mouse.sends.length, before); await session.disconnect();
   const next = sessionFor(mouse); assert.equal((await next.connect()).dpi.current, 800); await next.disconnect();
 });
 
@@ -477,7 +477,7 @@ test('unknown endpoints never fall back from target ff to Bluetooth or receiver 
     const wrongTarget = [...p]; wrongTarget[0] = 0;
     mouse.reply(wrongTarget, [4, 2, p[5]]);
   };
-  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), /超时/);
+  const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), {code:'timeout'});
   assert.equal(mouse.sends.length, 1); assert.ok(mouse.sends.every(p => p[0] === 0xff)); await session.disconnect();
 });
 
@@ -721,7 +721,7 @@ test('receiver long requests remain long with short descriptors, and never overl
   const mouse=new ReceiverMouseMock();mouse.collections.push({usagePage:0xff00,usage:1,inputReports:[report(0x10,6)],outputReports:[report(0x10,6)],featureReports:[],children:[]});
   const session=sessionFor(mouse);await session.connect();await session.setDpi(1600,{confirm:true});await session.disconnect();
   const hung=new ReceiverMouseMock();hung.onSend=()=>new Promise(()=>{});const blocked=sessionFor(hung,{timeoutMs:15});
-  await assert.rejects(blocked.connect(),/超时/);assert.equal(hung.sends.length,1);await blocked.disconnect();
+  await assert.rejects(blocked.connect(),{code:'timeout'});assert.equal(hung.sends.length,1);await blocked.disconnect();
 });
 
 test('2202 discovery prefers the extended feature and exposes separately reported X/Y limits without transport claims', async () => {
@@ -759,7 +759,7 @@ test('2202 LOD uses official 1/2/3 labels intersected with the actual list and p
   const session = sessionFor(mouse); const state = await session.connect();
   assert.deepEqual(state.liftOffDistance.options, [1, 3]);
   for (const value of [0, 2, 4, NaN, 1.5]) await assert.rejects(session.setLiftOffDistance(value, {confirm:true}));
-  await assert.rejects(session.setLiftOffDistance(1, {confirm:false}), /确认/);
+  await assert.rejects(session.setLiftOffDistance(1, {confirm:false}), {code:'consent-required'});
   assert.equal(extendedWrites(mouse).length, 0);
   const after = await session.setLiftOffDistance(1, {confirm:true});
   assert.equal(after.liftOffDistance.current, 1);
@@ -772,7 +772,7 @@ test('2202 disabled Y and LOD send native zero placeholders without querying dis
   const session = sessionFor(mouse); const state = await session.connect();
   assert.equal(state.settingGroups, undefined); assert.equal(state.liftOffDistance, undefined);
   assert.equal(state.telemetry.dpiY, 0);
-  await assert.rejects(session.setLiftOffDistance(1, {confirm:true}), /LOD/);
+  await assert.rejects(session.setLiftOffDistance(1, {confirm:true}), {code:'unavailable'});
   await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', {x:1600, y:1200}, {confirm:true}));
   assert.equal((await session.setDpi(1600, {confirm:true})).dpi.current, 1600);
   assert.deepEqual(extendedWrites(mouse)[0].slice(3, 9), [0, 6, 0x40, 0, 0, 0]);
@@ -864,9 +864,9 @@ test('2202 raw zero retains mouse identity and raw telemetry while withholding u
     const session = sessionFor(mouse); const state = await session.connect();
     assert.equal(state.dpi, undefined); assert.equal(state.settingGroups, undefined); assert.equal(state.liftOffDistance, undefined);
     assert.equal(state.telemetry.dpiX, mouse.currentDpi); assert.equal(state.telemetry.dpiY, mouse.y);
-    await assert.rejects(session.setDpi(1600, {confirm:true}), /零/);
-    await assert.rejects(session.setLiftOffDistance(1, {confirm:true}), /零/);
-    await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', {x:1600, y:1200}, {confirm:true}), /零/);
+    await assert.rejects(session.setDpi(1600, {confirm:true}), {code:'unavailable'});
+    await assert.rejects(session.setLiftOffDistance(1, {confirm:true}), {code:'unavailable'});
+    await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', {x:1600, y:1200}, {confirm:true}), {code:'unavailable'});
     assert.equal(extendedWrites(mouse).length, 0);
     assert.equal((await session.setPollingRate(500, {confirm:true})).pollingRate.current, 500);
     await session.disconnect();
@@ -919,7 +919,7 @@ test('2202 setting groups require complete known fields and explicit consent, wi
   const mouse = new ExtendedMouseMock(); const session = sessionFor(mouse); await session.connect();
   for (const values of [{x:1600}, {x:1600, y:1200, lod:1}, {x:1600, wrong:1200}]) await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', values, {confirm:true}));
   await assert.rejects(session.setSettingGroup('unknown', {x:1600, y:1200}, {confirm:true}));
-  await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', {x:1600, y:1200}, {confirm:false}), /确认/);
+  await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', {x:1600, y:1200}, {confirm:false}), {code:'consent-required'});
   await session.setDpi(800, {confirm:true}); await session.setSettingGroup('hidpp-2202-dpi', {x:800, y:1200}, {confirm:true}); await session.setLiftOffDistance(2, {confirm:true});
   assert.equal(extendedWrites(mouse).length, 0); await session.disconnect();
 });
@@ -966,7 +966,7 @@ test('polling GET failure clears cached capabilities and a later explicit read c
     mouse.onSend = packet => isPollingGet(mouse, packet) ? rejectHidppReply(mouse, packet) : mouse.defaultReply(packet);
     const missing = await session.read();
     assert.equal(missing.pollingRate, undefined); assert.equal(missing.featureIssues.length, 1);
-    await assert.rejects(session.setPollingRate(500, {confirm:true}), /选项/);
+    await assert.rejects(session.setPollingRate(500, {confirm:true}), {code:'unavailable'});
     assert.equal(writes(mouse).length, 0);
     mouse.onSend = undefined;
     const recovered = await session.read();
@@ -1004,7 +1004,7 @@ test('polling GET error received before a hung send does not allow another comma
   };
   const session = sessionFor(mouse, {timeoutMs:15});
   try {
-    await assert.rejects(session.connect(), /超时/);
+    await assert.rejects(session.connect(), {code:'timeout'});
     assert.equal(mouse.sends.at(-1), blockedPacket);
     await assert.rejects(session.read());
   } finally { await session.disconnect(); }
@@ -1160,7 +1160,7 @@ test('the configuration-source group rejects unknown modes, skips the current mo
   const plain = new MouseMock(); const direct = sessionFor(plain);
   try {
     await direct.connect();
-    await assert.rejects(direct.setSettingGroup('hidpp-profile-mode', {mode:2}, {confirm:true}), /无效/);
+    await assert.rejects(direct.setSettingGroup('hidpp-profile-mode', {mode:2}, {confirm:true}), {code:'unavailable'});
   } finally { await direct.disconnect(); }
   const mouse = new ReceiverMouseMock(); const session = sessionFor(mouse);
   try {
@@ -1179,14 +1179,14 @@ test('a handle closed outside the session fails the next command before any pack
   try {
     await session.connect(); const count = mouse.sends.length;
     mouse.opened = false;
-    await assert.rejects(session.read(), /未打开/); assert.equal(mouse.sends.length, count);
+    await assert.rejects(session.read(), {code:'not-connected'}); assert.equal(mouse.sends.length, count);
   } finally { await session.disconnect(); }
 });
 
-test('an open that never settles times out with its own message and sends nothing', async () => {
+test('an open that never settles times out and sends nothing', async () => {
   const mouse = new MouseMock(); mouse.open = () => new Promise(() => {});
   const session = sessionFor(mouse, {timeoutMs:15});
-  await assert.rejects(session.connect(), /打开 HID 设备超时/);
+  await assert.rejects(session.connect(), {code:'timeout'});
   assert.equal(mouse.sends.length, 0);
   await assert.rejects(session.disconnect(), /close timed out/);
 });

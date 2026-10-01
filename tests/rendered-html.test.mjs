@@ -49,8 +49,9 @@ async function expandedCatalog(data) {
   try {
     h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData:data}, {
       '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
-      '@/lib/hid': {api(){throw new Error('No network expected');}},
+      '@/lib/catalog-lookup': {loadPublicCatalog(){throw new Error('No network expected');}},
       '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
+      '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
       '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
       '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
       'lucide-react': await import('lucide-react'),
@@ -110,9 +111,8 @@ test("server-renders device rows through the configured VPS backend", async () =
           identityKind: "usb-product", sourceUrl: "https://example.test/catalog",
           upstreamStatus: "not-stated", upstreamVerified: null, mouseLabStatus: "catalog-only",
         }],
-        stats: { devices: 1, sources: 1, upstreamVerified: 0, mouseLabValidated: 0 },
+        stats: { devices: 1, sources: 1, upstreamVerified: 0 },
         pagination: { offset: 0, limit: 40, total: 1, hasMore: false },
-        hardwareControlAvailable: false,
       });
     },
   };
@@ -123,7 +123,7 @@ test("server-renders device rows through the configured VPS backend", async () =
   // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
-    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40&sources=page&sourceLimit=1");
+    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
     assert.equal(request.headers.get("x-mouselab-origin-token"), env.ORIGIN_SHARED_SECRET);
   }
   const html = await response.text();
@@ -200,10 +200,23 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   assert.match(keyboardDemoHtml, /aria-label="选择键盘层"/);
   assert.match(keyboardDemoHtml, /应用到演示/);
 
-  for (const path of ['/docs', '/docs/how-it-works', '/docs/data-and-hosting', '/docs/settings', '/docs/keyboard', '/docs/compatibility', '/docs/privacy', '/docs/contributing', '/docs/about']) {
+  const docTitles = {
+    '/docs': '使用文档 / Driverless',
+    '/docs/how-it-works': '工作原理 / How it works / Driverless',
+    '/docs/data-and-hosting': '数据与托管 / Data and hosting / Driverless',
+    '/docs/settings': '设置说明 / Mouse settings / Driverless',
+    '/docs/keyboard': 'VIA 键盘 / VIA keyboards / Driverless',
+    '/docs/compatibility': '兼容性与硬件 / Compatibility / Driverless',
+    '/docs/privacy': '隐私说明 / Privacy / Driverless',
+    '/docs/contributing': '参与适配 / Contributing / Driverless',
+    '/docs/about': '关于与来源 / About and sources / Driverless',
+  };
+  for (const [path, title] of Object.entries(docTitles)) {
     const page = await render(path);
     assert.equal(page.status, 200, path);
-    assert.match(await page.text(), /<article\b/, path);
+    const html = await page.text();
+    assert.match(html, /<article\b/, path);
+    assert.ok(html.includes(`<title>${title}</title>`), path);
   }
   const missing = await render('/docs/no-such-chapter');
   assert.equal(missing.status, 404);
@@ -217,7 +230,7 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
     const request = new Request(input, init);
     requests.push(request);
     const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
-    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false}, hardwareControlAvailable: false });
+    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false} });
   }};
   const response = await render('/support?query=Finalmouse');
   assert.equal(response.status, 200);
@@ -235,14 +248,11 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   assert.deepEqual(hydrated.initialCatalog.devices[0].identifiers, [{vendorId:0x373E,productId:0x006B}]);
   assert.equal(hydrated.initialCatalog.stats.devices, 589);
   assert.deepEqual(hydrated.initialCatalog.pagination, {offset:0,limit:40,total:1,hasMore:false});
-  assert.equal(hydrated.initialCatalog.hardwareControlAvailable, false);
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
   for (const request of requests) {
     const url = new URL(request.url);
     assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
     assert.equal(url.searchParams.get('limit'), '40');
-    assert.equal(url.searchParams.get('sources'), 'page');
-    assert.equal(url.searchParams.get('sourceLimit'), '1');
     assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
 
@@ -261,8 +271,6 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   for (const request of requests) {
     const url = new URL(request.url);
     assert.equal(url.origin + url.pathname, 'http://mouselab-api.test/api/v1/compatibility');
-    assert.equal(url.searchParams.get('sources'), 'page');
-    assert.equal(url.searchParams.get('sourceLimit'), '1');
     assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
 });

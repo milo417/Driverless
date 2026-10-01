@@ -68,21 +68,8 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
   private information?: {batteryPercent?: number; charging?: boolean; firmware?: string};
   private informationIssues: NonNullable<DeviceRuntimeState['featureIssues']> = [];
   constructor(device: HidTransport, private readonly match: ScyroxAdapterMatch, options: ScyroxSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800, settleMs = options.settleMs ?? 20;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000 || !Number.isInteger(settleMs) || settleMs < 0 || settleMs > 1000) throw new Error('Invalid Scyrox timing options.');
-    super(device, options, {label: 'Scyrox', timeoutMs, input: 'construct', readOnlyBeforeQueue: false, text: {
-      consentRead: 'Confirm access before reading Scyrox settings.',
-      consentWrite: 'Confirm the Scyrox setting change.',
-      identityChanged: 'Scyrox USB identity or configuration channel changed.',
-      busy: 'Scyrox is already open or opening.',
-      notConnected: 'Connect Scyrox before reading settings.',
-      timeout: 'Scyrox operation timed out.',
-      replyTimeout: 'Scyrox did not answer the configuration query.',
-      concurrent: 'Connect Scyrox before reading settings.',
-      disconnected: 'Scyrox disconnected.',
-      closed: 'Scyrox session closed.',
-    }});
-    this.settle = settleMs;
+    super(device, options, {label: 'Scyrox', timeoutMs: options.timeoutMs ?? 1800, input: 'construct'});
+    this.settle = options.settleMs ?? 20;
   }
   protected identityHolds(): boolean {
     const current = matchScyroxAdapter(this.device);
@@ -99,7 +86,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     return {value: decodeEepromResponse(input.data, request)};
   }
   private query(request: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
-    this.check(); if (!this.owned || !this.device.opened) throw this.fail('not-connected', 'Connect Scyrox before reading settings.');
+    this.check(); this.requireOpen();
     return this.request({
       send: () => this.device.sendReport!(8, request),
       accept: input => this.reply(input, request),
@@ -368,7 +355,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
         }
         if(scyroxSnapshotKey(intermediate)!==scyroxSnapshotKey(expected))throw this.fail('readback-mismatch','Scyrox button readback differs from the requested change.');return this.publish(intermediate);
       };
-    },{consentText:'Confirm the Scyrox button change.'});
+    });
   }
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     const action=SCYROX_BUTTON_ACTIONS.find(row=>row.id===actionId);if(action)return this.editButton('buttonAction',button,action.type,action.value,undefined,consent);
@@ -385,7 +372,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
       if(!canApplyHardwareCommand(this.state,command))throw this.fail('invalid-value','This Scyrox macro edit is outside the displayed supported values.',{keepSession:true,setting:target.setting});
       const shown=scyroxSnapshotKey(this.shown),model=this.model,request=structuredClone(command);
       return ()=>this.applyMacroEdit(shown,model,request);
-    },{consentText:'Confirm the Scyrox macro change.'});
+    });
   }
   private async applyMacroEdit(shown:string,model:ScyroxModel,command:HardwareCommand):Promise<DeviceRuntimeState>{
     if(this.refreshRequired||!this.shown||scyroxSnapshotKey(this.shown)!==shown)throw this.fail('stale','Refresh Scyrox settings before applying this queued edit.',STALE);

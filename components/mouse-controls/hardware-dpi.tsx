@@ -50,7 +50,7 @@ export function DpiControls({ state, enabled, fresh, onApply, onApplyDpi, store,
   const kind = stage === undefined ? 'dpi' : 'dpiStage';
   const draft = source ? getDraft(source) : undefined;
   const value = Number(draft?.raw);
-  const canEdit = writable && (slotEditable || !native && !!state.dpi && (!row || selected === active)) && (!native || !!onApplyDpi && offer?.availability.kind === 'ready');
+  const canEdit = writable && (slotEditable || !native && !!state.dpi && (!row || selected === active)) && (!native || offer?.availability.kind === 'ready');
   const valid = !!draft?.raw.trim() && (native ? !!offer && dpiDomainContains(offer.rule.domain, value) : canApplyHardwareValue(state, kind, value, stage));
   const changed = native ? !!offer && dpiSlotHasChange(native, offer, value) : hasHardwareValueChange(state, kind, value, stage);
   const label = axes === 'xy' ? l('X / Y 轴', 'X / Y axes') : l('X 轴', 'X axis');
@@ -58,7 +58,7 @@ export function DpiControls({ state, enabled, fresh, onApply, onApplyDpi, store,
   async function apply(source: DpiDraftSource) {
     if (!canEdit || !valid || !changed || draft?.conflict) return;
     const submission = captureDpiSubmission(store, source);
-    const next = native ? offer && await onApplyDpi?.(makeDpiSlotRequest(offer, value)) : await onApply(kind, value, stage);
+    const next = native ? offer && await onApplyDpi(makeDpiSlotRequest(offer, value)) : await onApply(kind, value, stage);
     if (next) store.dispatch({ type: 'confirm', submission, source: dpiScalarSource(next, sessionId, stage) });
   }
 

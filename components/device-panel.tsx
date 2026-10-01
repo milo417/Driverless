@@ -14,8 +14,7 @@ import { hidDeviceIncludes } from '@/lib/protocols/hid-feature-group';
 import { requestCatalogDevices, type CatalogConnectTarget } from '@/lib/catalog-connection';
 import { MOUSE_CHOOSER_FILTERS } from '@/lib/chooser-filters';
 import { CATALOG_MATCH_NOTICE, NO_WEBHID_NOTICE, chooserErrorNotice, connectSteps, emptyChoiceNotice, type ChooserMode, type ConnectStepId, type PanelNotice } from '@/lib/connect-flow';
-import { hex } from '@/lib/catalog-view';
-import { DEMO_DEVICE } from '@/shared/device-schema.mjs';
+import { DEMO_DEVICE, hex } from '@/shared/device-schema.mjs';
 
 const subscribeToEnvironment = () => () => {};
 const readHidSupport = () => !!getHid() && window.isSecureContext;
@@ -298,7 +297,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
 
   // Step 3: the settings when a driver took the device, otherwise the result card.
   let body: ReactNode;
-  if (demo) body = <MouseControls key={`controls-${submissionId}`} demo={true} connected={true} deviceName={snapshot.productName} deviceTools={deviceTools}/>;
+  if (demo) body = <MouseControls key={`controls-${submissionId}`} deviceTools={deviceTools}/>;
   else if (catalogSelectionUnresolved) body = <>
     <p className="device-session__description">{l('这里保留的是先前设备的资料。重新选择设备后再读取设置。', 'These are your previous device’s details. Select a device to resume reading its settings.')}</p>
     <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>
@@ -313,9 +312,9 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     onReconnect={() => connect()}
   >{deviceTools}</DeviceResult>;
   // Not keyed on `disconnected`: after an unplug the session stays mounted and says whether a write was cut off.
-  else body = device && active ? <HardwareSession
+  else body = adapter && active ? <HardwareSession
     key={`hardware-${submissionId}-${sessionEpoch}-${selected}`}
-    device={device} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch}
+    device={device} adapter={adapter} snapshot={snapshot} connected={!disconnected} reportedSupport={supportMatch}
     onStatusChange={handleHardwareStatus} onReconnect={() => connect()} deviceTools={deviceTools}
   /> : <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>;
 

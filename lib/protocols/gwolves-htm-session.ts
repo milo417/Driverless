@@ -49,16 +49,7 @@ export function groupHtmChooserSelection(devices:readonly HidDevice[]):HidDevice
 
 class Session extends HidSession implements MouseSession {
   constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
-    const timeoutMs=options.timeoutMs??1800;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid HTM timeout.');
-    super(device,options,{label:'HTM',timeoutMs,text:{
-      timeout:'HTM read timed out. Reconnect before retrying.',
-      busy:'HTM configuration interfaces are already open or opening.',
-      consentRead:'Explicit confirmation is required for experimental HTM reads.',
-      identityChanged:'HTM identity or descriptor changed.',
-      disconnected:'HTM configuration interface disconnected.',
-      notConnected:'Connect HTM before reading settings.',
-    }});
+    super(device,options,{label:'HTM',timeoutMs:options.timeoutMs??1800});
   }
   protected identityHolds():boolean{
     const match=matchHtmAdapter(this.device);
@@ -104,5 +95,5 @@ class Session extends HidSession implements MouseSession {
 export function createHtmSession(device:HidDevice,options:MouseSessionOptions={}):MouseSession {
   const match=matchHtmAdapter(device),feature=requireTransport(device,['feature']);
   if(!match||!feature)throw new DeviceError('unsupported','No reviewed HTM readback interface matches this device.');
-  return new Session(feature,match,{...options});
+  return new Session(feature,match,options);
 }

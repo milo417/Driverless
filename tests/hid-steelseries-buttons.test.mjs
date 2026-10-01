@@ -16,13 +16,14 @@ const codec = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.t
 const { createMouseSession } = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const { canApplyHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/steelseries-aerox-buttons.json', import.meta.url), 'utf8'));
 const original = () => Uint8Array.from(fixture.records.flat());
 const frame = (...data) => { const out = new Uint8Array(64); out.set(data); return out; };
 const command = (button, actionId) => ({ kind: 'buttonAction', button, actionId });
 const consent = { confirm: true };
 const device = () => { const d = new AeroxDevice(); d.buttonBytes = original(); return d; };
-const session = d => createMouseSession(d, { confirmRead: true, timeoutMs: 100, hidApi: new EventTarget() });
+const session = d => createMouseSession(d, { timeoutMs: 100, hidApi: new EventTarget() });
 
 function readWindows(d) {
   const set = d.sent.findIndex(row => row[0] === 0x2a), save = d.sent.findIndex(row => row[0] === 0x11);
@@ -184,7 +185,7 @@ test('shared buttons render six source-defined targets, preserve opaque current 
   const d = device(), s = session(d);
   try {
     const state = await s.connect(), sent = d.sent.length;
-    const render = busy => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, busy, initialTab: 'buttons', onApply: () => assert.fail('SSR wrote'), onApplyCommand: () => assert.fail('SSR wrote') })));
+    const render = busy => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state, connected: true, busy, initialTab: 'buttons', onApply: () => assert.fail('SSR wrote'), onApplyCommand: () => assert.fail('SSR wrote') })));
     const html = render(false);
     assert.match(html, /实体键 6/); assert.doesNotMatch(html, /实体键 7/); assert.match(html, /raw:51/);
     const locked = render(true); const selects = locked.match(/<select\b[^>]*>/g) ?? []; assert.equal(selects.length, 6);

@@ -34,10 +34,8 @@ const shortCommit = commit => commit?.slice(0, 12) ?? 'unknown';
  * a clean working tree: the gateway step bundles worker/edge.ts and uploads
  * client assets from this checkout, so it must still be that commit.
  */
-export function assertDeployable(manifest, current, root = projectRoot) {
-  if (!RELEASE_NAME.test(manifest.release)) throw new Error(`Invalid release name: ${manifest.release}`);
-  if (resolve(manifest.file) !== resolve(root, 'outputs', `${manifest.release}.tgz`)) throw new Error('The release archive must be in outputs/.');
-  if (manifest.dirty || !COMMIT.test(manifest.commit ?? '')) {
+export function assertDeployable(manifest, current) {
+  if (manifest.dirty) {
     throw new Error(`${manifest.release} was built from uncommitted changes. Commit them, rebuild and deploy again.`);
   }
   if (manifest.commit !== current.commit) {
@@ -174,9 +172,11 @@ async function main() {
   const manifest = await readLatestManifest();
   assertDeployable(manifest, sourceRevision());
   const host = sshHost();
+  // Built before scp: it refuses a release name or commit unsafe in the server's paths and shell.
+  const script = remoteDeployScript(manifest);
   console.log(`Deploying ${manifest.release} (commit ${manifest.commit}) to ${host}`);
   run('scp', ['-o', 'BatchMode=yes', '-q', manifest.file, `${host}:${PRODUCTION_PATHS.archives}/${manifest.release}.tgz`]);
-  run('ssh', ['-o', 'BatchMode=yes', host, 'bash -s'], remoteDeployScript(manifest));
+  run('ssh', ['-o', 'BatchMode=yes', host, 'bash -s'], script);
   console.log('VPS release is live. Publish the matching gateway next: npm run deploy:gateway');
 }
 

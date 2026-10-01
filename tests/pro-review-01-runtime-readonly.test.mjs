@@ -65,7 +65,7 @@ class Ninja extends EventTarget {
   }
   writes() {return this.sends.filter(q => [1, 5, 6, 7, 10, 14, 23, 36].includes(q.data[0]));}
 }
-const ninjaSession = device => createNinjutsoSession(device, {confirmRead: true, commandIntervalMs: 0, timeoutMs: 200});
+const ninjaSession = device => createNinjutsoSession(device, {commandIntervalMs: 0, timeoutMs: 200});
 const ninjaEdits = [
   ['dpi', s => s.setDpi(1200, consent)],
   ['dpi-slot', s => s.setDpiStage(1, 1200, consent)],
@@ -128,7 +128,7 @@ class Mchose extends EventTarget {
   }
   writes() {return this.sent.filter(row => [0x57, 0x42, 0x0a, 0x52].includes(row.bytes[0]));}
 }
-const mchoseSession = device => createMchoseSession(device, {confirmRead: true, timeoutMs: 200,
+const mchoseSession = device => createMchoseSession(device, {timeoutMs: 200,
   pollDelayMs: 0, settleAfterWriteMs: 0, sleepSettleMs: 0});
 const mchoseEdits = [
   ['dpi', s => s.setDpi(1200, consent)],

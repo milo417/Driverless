@@ -23,14 +23,7 @@ export interface FinalmouseDeviceState {
   settingGroups?:DeviceSettingGroup[];
   telemetry:{dpiX:number; dpiY:number; pollingRateHz:number; firmware?:string};
 }
-export interface FinalmouseSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
-export class FinalmouseReadbackError extends DeviceError {
-  readonly code = 'FINALMOUSE_READBACK_MISMATCH';
-  constructor(readonly setting:FinalmouseRead, readonly expected:unknown, readonly observed:unknown) {
-    super('FINALMOUSE_READBACK_MISMATCH', `Finalmouse setting readback mismatch. Setting: ${setting}; expected: ${JSON.stringify(expected)}; observed: ${JSON.stringify(observed)}.`);
-    this.name = 'FinalmouseReadbackError';
-  }
-}
+export interface FinalmouseSessionOptions { hidApi?:HidHost; timeoutMs?:number }
 export interface FinalmouseSession extends EventTarget {
   connect():Promise<FinalmouseDeviceState>; read():Promise<FinalmouseDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState>;
@@ -94,14 +87,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private eightKhzObserved = false;
 
   constructor(device:HidTransport, private readonly match:FinalmouseAdapterMatch, options:FinalmouseSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Finalmouse timeout.');
-    super(device, options, {label:'Finalmouse', timeoutMs, input:'construct', text:{
-      consentRead:'Explicit confirmation is required for experimental Finalmouse reads.',
-      identityChanged:'Finalmouse HID identity changed.',
-      openTimeout:'Finalmouse open timed out.',
-      concurrent:'Finalmouse connection is not ready.',
-    }});
+    super(device, options, {label:'Finalmouse', timeoutMs:options.timeoutMs ?? 1800, input:'construct'});
   }
 
   protected identityHolds():boolean {
@@ -122,7 +108,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private query(operation:NumericAdvancedRead, optional:true):Promise<number|undefined>;
   private query(operation:FinalmouseRead, optional=false):Promise<Reply|undefined> {
     this.check();
-    if (!this.device.opened) throw this.fail('not-connected','Finalmouse connection is not ready.');
+    this.requireOpen();
     return this.request<Reply|undefined>({
       send:() => this.device.sendReport!(this.match.outputReportId, encodeFinalmouseRead(this.match.family, operation)),
       accept:input => this.reply(input, operation, optional),
@@ -156,7 +142,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private writeActuation(values:Pick<FinalmouseActuation,'leftUm'|'rightUm'>):Promise<void> { return this.writeFrame(encodeFinalmouseActuationWrite(values)); }
   private async writeFrame(frame:Uint8Array<ArrayBuffer>):Promise<void> {
     this.check();
-    if (!this.device.opened) throw this.fail('not-connected','Finalmouse connection is not ready.');
+    this.requireOpen();
     await this.io(() => this.device.sendReport!(this.match.outputReportId, frame), {timeoutText:'Finalmouse write timed out.'});
     // No SET acknowledgement contract exists in XPanel. Drain notifications while
     // no query is pending; this guard alone does not establish that radio settings
@@ -169,7 +155,10 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     let observed = await read();
     while (!matches(observed, expected)) {
       const remaining = deadline - Date.now();
-      if (remaining <= 0) throw new FinalmouseReadbackError(operation, expected, observed);
+      if (remaining <= 0) throw this.fail('readback-mismatch', `Finalmouse setting readback mismatch. Setting: ${operation}; expected: ${JSON.stringify(expected)}; observed: ${JSON.stringify(observed)}.`, {
+        setting: operation === 'dpi' ? 'dpi' : operation === 'polling-rate' ? 'pollingRate' : undefined,
+        ...(typeof expected === 'number' && typeof observed === 'number' ? {expected, observed} : {}),
+      });
       // A receiver can still report the old value after accepting a SET. Retry
       // only valid GET replies, never the write. Parsing/transport/identity errors
       // remain fatal, and the caller still verifies a complete final snapshot.
@@ -286,7 +275,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private setValue(target:WriteTarget, operation:FinalmouseSetting, value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
     return this.writeSetting(target, consent, () => {
       encodeFinalmouseWrite(operation, value);
-      if (!this.state || !this.shown) throw this.failure ?? this.fail('not-connected','Connect the Finalmouse device first.',{keepSession:true, setting:target.setting});
+      if (!this.state || !this.shown) throw this.fail('not-connected','Connect the Finalmouse device first.',{keepSession:true, setting:target.setting});
       if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) throw this.fail('unsupported','Finalmouse polling rate requires firmware evidence and compatible MotionSync settings.',{keepSession:true, setting:'pollingRate'});
       if (operation === 'lift-off-distance' && !this.state.liftOffDistance) throw this.fail('unavailable','Finalmouse lift-off distance is unavailable in the displayed settings.',{keepSession:true, setting:'liftOffDistance'});
       if (operation === 'motion-sync' && !this.state.motionSync) throw this.fail('unavailable','Finalmouse MotionSync is unavailable in the displayed settings.',{keepSession:true, setting:'motionSync'});

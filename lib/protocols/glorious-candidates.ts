@@ -4,7 +4,6 @@
 export const GLORIOUS_ETERNAL_RESEARCH_CANDIDATE = {
   model:'Glorious Model O Eternal', vendorId:0x3794, productId:0xa000,
   runtimeEligible:false, hardwareVerified:false,
-  sourceSha256:'70e924a2caab1885ec47649b13182a33edfc0ad31a6d821da03bf558a0b93d44',
   sourceUrl:'https://gloriouscore.nyc3.digitaloceanspaces.com/CORE2/app/GloriousCORE_2.1.21_Setup.zip',
   endpoints:{
     profileData:{usagePage:0xff01, usage:1, reportId:4, nativeBytes:520},

@@ -40,7 +40,7 @@ export function buildAllResearchReport(inventory, familyResults, researchResults
       });
     }
     const classification = row.classification ?? 'unknown';
-    const hasUsb = ['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport'].includes(row.identityKind) && row.identifiers?.length > 0;
+    const hasUsb = ['usb-product', 'receiver-or-accessory', 'vendor-declared-transport'].includes(row.identityKind) && row.identifiers?.length > 0;
     const missing = classification === 'non-mouse' ? ['outside-mouse-protocol-scope'] : classification === 'unknown' ? ['model-classification-needed'] : [
       ...(!hasUsb ? ['exact-usb-and-connection-needed'] : []),
       ...(!row.declaredConnection ? ['connection-not-established'] : []),

@@ -1,16 +1,18 @@
 import { api } from './hid';
 import { getCatalogOptionStatus } from './catalog-support-view';
-import { EMPTY_CATALOG_FILTERS, buildCatalogView, filterCatalogGroups, groupCatalogEntries, hex, loadCompleteCatalog, type CompatibilityData, type CompatibilityRecord, type SupportStatus } from './catalog-view';
+import { hex } from '../shared/device-schema.mjs';
+import { EMPTY_CATALOG_FILTERS, buildCatalogView, filterCatalogGroups, groupCatalogEntries, loadCompleteCatalog, type CompatibilityData, type CompatibilityRecord, type SupportStatus } from './catalog-view';
 
 let publicCatalog: Promise<CompatibilityData> | null = null;
 
 /**
- * The whole public device catalog, loaded once per page. The requests are the
- * same the Device support tab makes and carry nothing about a connected
- * device; matching happens in this browser. A failed load is retried next time.
+ * The whole public device catalog, loaded once per page for both the Device
+ * support tab and the device result card. The requests carry nothing about a
+ * connected device; matching happens in this browser. A failed load is
+ * retried next time.
  */
 export function loadPublicCatalog(): Promise<CompatibilityData> {
-  publicCatalog ??= loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`), { sources: 'page' })
+  publicCatalog ??= loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`))
     .catch(error => { publicCatalog = null; throw error; });
   return publicCatalog;
 }

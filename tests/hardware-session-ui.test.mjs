@@ -5,21 +5,23 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
+import { mount } from './helpers/pro-review-catalog-hook-harness.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { HardwareSession, ReadOnlyTelemetry, performHardwareWrite, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
-const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { HardwareSession, ReadOnlyTelemetry, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
+const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { canApplyHardwareValue, performHardwareWrite } = await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
-const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
+const { matchRuntimeAdapter, snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
 const { closeRetainedMouseSessions, retainedMouseSessionsFor } = await vite.ssrLoadModule('/lib/protocols/session-cleanup.ts');
 const { retainedMacroDraftsFor } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const reports = [{ reportId: 0x11, items: [{ reportSize: 8, reportCount: 19 }] }];
 const knownDevice = { vendorId: 0x046d, productId: 0xc084, productName: 'G203', collections: [{ usagePage: 0xff00, usage: 0x02, children: [], inputReports: reports, outputReports: reports, featureReports: [] }] };
-const unknownDevice = { ...knownDevice, vendorId: 0x1234, productId: 0x4321 };
-const render = (device, extra = {}) => renderToStaticMarkup(React.createElement(HardwareSession, { device, snapshot: snapshotDevice(device), connected: true, reportedSupport: null, onStatusChange() {}, ...extra }));
-const renderControls = (state = null, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, connected: true, onApply() { throw new Error('SSR must not write'); }, ...extra })));
+const render = (device, extra = {}) => renderToStaticMarkup(React.createElement(HardwareSession, { device, adapter: matchRuntimeAdapter(device), snapshot: snapshotDevice(device), connected: true, reportedSupport: null, onStatusChange() {}, ...extra }));
+const renderControls = (state = null, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state, connected: true, ...extra })));
 const mainContent = html => html.split('<details class="hs-technical">')[0];
 const inputs = html => html.match(/<(?:input|select)\b[^>]*>/g) || [];
 const buttons = html => html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) || [];
@@ -91,23 +93,41 @@ test('a matched adapter waits for actual readback before showing settings', () =
   assert.doesNotMatch(main, /实验性|审阅修改|适配器|logitech-hidpp|回读证据|type="number"[^>]*value="\d/);
   assert.match(html, /<details class="hs-technical">/);
   assert.match(html, /logitech-hidpp20-wired/);
+  assert.match(html, /查询本身不会创建上报/);
+  assert.match(html, /disabled=""[^>]*>[\s\S]*?查询候选型号/);
 });
 
-test('unknown and descriptor-mismatched interfaces explain the failure without fabricated settings', () => {
-  const gwolvesReceiver = { ...unknownDevice, vendorId: 0x33e4, productId: 0x5617, productName: 'G-Wolves HTX Ultra 8K Receiver-N' };
-  for (const device of [unknownDevice, gwolvesReceiver, { ...knownDevice, collections: [{ ...knownDevice.collections[0], usagePage: 1 }] }]) {
-    const html = render(device);
-    const main = mainContent(html);
-    assert.equal((main.match(/role="tab"/g) || []).length, 0);
-    assert.equal(inputs(main).length, 0);
-    assert.match(main, /role="status"/);
-    assert.match(main, /当前接口没有可用的设置适配器/);
-    assert.match(main, /USB 设备已选择，但 Driverless 无法读取此接口的设置/);
-    assert.ok(main.indexOf('当前接口没有可用的设置适配器') < main.indexOf('data-hardware-controls="true"'));
-    assert.doesNotMatch(main, /实验性|连接并读取设置|待实机验证/);
-    assert.match(html, /查询本身不会创建上报/);
-    assert.match(html, /disabled=""[^>]*>[\s\S]*?查询候选型号/);
+test('a session that ends with a device error shows its sentence and keeps the diagnostic', async () => {
+  const { DeviceError } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
+  const real = ['control-actions', 'dpi-operations', 'dpi-drafts', 'button-drafts', 'setting-drafts', 'hardware-commands', 'macro-drafts', 'session-cleanup', 'core/device-error', 'core/error-text', 'write-progress'];
+  const mocks = Object.fromEntries(await Promise.all(real.map(async name => [`@/lib/protocols/${name}`, await vite.ssrLoadModule(`/lib/protocols/${name}.ts`)])));
+  const sessions = [];
+  class Session extends EventTarget {
+    async connect() { return { adapterId: 'logitech-hidpp20-wired', protocolVersion: 'HID++ 4.2', connection: 'wired', writeMode: 'experimental-volatile' }; }
+    cancel() {}
+    async disconnect() {}
   }
+  mocks['@/lib/hid'] = { api() { throw new Error('No network expected'); }, downloadJson() {}, createMouseSession: () => { const session = new Session(); sessions.push(session); return session; } };
+  const phases = [];
+  const adapter = { adapterId: 'logitech-hidpp20-wired', connection: 'wired', writeMode: 'experimental-volatile', evidence: [] };
+  const h = await mount('components/hardware-session.tsx', 'HardwareSession', {
+    device: {}, adapter, snapshot: { vendorId: 0x046d, productId: 0xc084, collections: [] }, connected: true, reportedSupport: null, onStatusChange: phase => phases.push(phase),
+  }, mocks);
+  await new Promise(resolve => setTimeout(resolve, 0));
+  await h.settle();
+  assert.equal(sessions.length, 1);
+  assert.equal(phases.at(-1), 'ready');
+
+  sessions[0].dispatchEvent(new CustomEvent('disconnect', { detail: new DeviceError('timeout', 'HID++ feature 0x8100 read timed out.') }));
+  h.flush();
+  const text = node => typeof node === 'string' ? node : Array.isArray(node) ? node.map(text).join('') : node?.props ? text(node.props.children) : '';
+  const elements = node => Array.isArray(node) ? node.flatMap(elements) : node?.props ? [node, ...elements(node.props.children)] : [];
+  assert.equal(text(h.find(node => node.props?.role === 'alert')), 'The device did not respond in time, so the session closed. Quit other mouse drivers, then reconnect.');
+  const deviceTools = h.find(node => node.type === 'HardwareControls').props.deviceTools;
+  const detail = elements(deviceTools).find(node => node.props.className === 'hs-error-detail');
+  assert.equal(text(detail), 'Technical detailsHID++ feature 0x8100 read timed out.');
+  assert.equal(phases.at(-1), 'failed');
+  h.unmount();
 });
 
 test('write progress exposes real phases without treating a sent write or readback start as success', () => {
@@ -193,7 +213,7 @@ test('disconnected and busy controls are disabled, and disconnection removes cur
 
 test('a failed readback retains explicitly stale settings without enabling another write', () => {
   for (const connected of [false, true]) {
-    const html = renderControls(fixture, { connected, readbackStale: true, navigation: 'sidebar' });
+    const html = renderControls(fixture, { connected, readbackStale: true });
     assert.match(html, /aria-label="上次读取的设置"/);
     assert.match(html, /data-readback-stale="true"/);
     assert.equal((html.match(/role="tab"/g) || []).length, 3);
@@ -264,7 +284,7 @@ test('report evidence remains in technical details and rejects executable source
     { id: 'test-1', sourceId: 'test', brand: 'Example', model: 'Mouse One', protocol: 'unverified', sourceUrl: 'https://example.com/evidence', upstreamStatus: 'unknown' },
     { id: 'test-2', sourceId: 'test', brand: 'Example', model: 'Mouse Two', protocol: 'unverified', sourceUrl: 'javascript:alert(1)', upstreamStatus: 'unknown' },
   ] };
-  const html = render(unknownDevice, { reportedSupport: support });
+  const html = render(knownDevice, { reportedSupport: support });
   assert.match(html, /Example Mouse One/);
   assert.match(html, /href="https:\/\/example.com\/evidence"/);
   assert.match(html, /目录线索，未授权控制/);
@@ -368,7 +388,6 @@ test('LOD allows exactly advertised fractional millimeters and each new write ki
   for (const value of [0, 4, 1.5, NaN]) assert.equal(canApplyHardwareValue(performanceFixture, 'activeDpiStage', value), false);
   assert.equal(canApplyHardwareValue(performanceFixture, 'activeDpiStage', 2), true);
   assert.equal(canApplyHardwareValue({ ...performanceFixture, telemetry: {} }, 'activeDpiStage', 2), false);
-  assert.equal(canApplyHardwareValue(performanceFixture, 'unsupported-setting', 1600), false);
 });
 
 test('one selected DPI editor preserves each advertised slot boundary and never enables unadvertised writes', () => {
@@ -411,13 +430,12 @@ test('direct Apply routes one operation with explicit consent and never writes o
     await assert.rejects(performHardwareWrite({ setDpi: session.setDpi, setPollingRate: session.setPollingRate }, kind, 1, 1));
     assert.equal(calls.length, 0);
   }
-  await assert.rejects(performHardwareWrite(session, 'dpiStage', 1700));
 });
 
 test('stored DPI drafts survive stale rendering and show conflicts after a fresh external edit', async () => {
   const { createDpiDraftStore, dpiScalarSource } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
   const selected = atStage(performanceFixture, 1);
-  const store = createDpiDraftStore(), src = dpiScalarSource(selected, 'local', 1);
+  const store = createDpiDraftStore(), src = dpiScalarSource(selected, 'session', 1);
   store.dispatch({ type: 'edit', source: src, raw: '600' });
   const stale = renderControls(selected, { dpiDraftStore: store, readbackStale: true, connected: false });
   assert.match(inputs(stale).find(input => input.includes('档位 1 DPI')), /disabled=""[^>]*value="600"/);

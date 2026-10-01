@@ -32,7 +32,7 @@ class Device extends EventTarget {
   this.emit(reply);
  }
 }
-const session=(d,options={})=>createSteelSeriesSession(d,{confirmRead:true,timeoutMs:50,...options});
+const session=(d,options={})=>createSteelSeriesSession(d,{timeoutMs:50,...options});
 const mutations=d=>d.sends.filter(b=>[0x0b,0x04,0x09].includes(b[0]));
 test('exact official identity and isolated descriptor required; protected and duplicate channels rejected',()=>{
  const d=new Device();assert.equal(matchSteelSeriesAdapter(d).hardwareVerified,false);
@@ -47,7 +47,7 @@ test('codec verifies every DPI mapping and rejects guessed values and malformed 
  assert.deepEqual(Array.from(frame.slice(0,9)),[0x0b,0,3,2,8,36,36,0,0]);
  for(let i=0;i<32;i++)if(i!==5)assert.equal(table[i],expected.table[i]);
  for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[2]=0,t=>t[3]=4,t=>t[4]=7,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.decodeSteelSeriesTable(x));}
- assert.throws(()=>c.steelSeriesInput(new DataView(new ArrayBuffer(33))));assert.throws(()=>c.decodeSteelSeriesPolling(new Uint8Array(32)));
+ assert.throws(()=>c.steelSeriesInput(new DataView(new ArrayBuffer(33))));assert.equal(c.readSteelSeriesPolling(new Uint8Array(32)).code,null);
  // The tolerant readers still reject framing, echo and padding.
  for(const change of [t=>t[0]=0,t=>t[1]=1,t=>t[31]=1]){const x=table.slice();change(x);assert.throws(()=>c.readSteelSeriesTable(x),/Invalid SteelSeries DPI table reply\./);}
  assert.throws(()=>c.readSteelSeriesTable(table.slice(0,31)),/Invalid SteelSeries DPI table reply\./);
@@ -55,7 +55,6 @@ test('codec verifies every DPI mapping and rejects guessed values and malformed 
  assert.throws(()=>c.readSteelSeriesPolling(polling),/Invalid SteelSeries polling reply\./);
 });
 test('consent gates all I/O; firmware and hardware GETs precede first state',async()=>{
- const d=new Device();await assert.rejects(createSteelSeriesSession(d).connect(),/confirmation/);assert.equal(d.sends.length,0);
  const x=new Device();const s=session(x);const state=await s.connect();assert.equal(state.dpi.current,800);assert.equal(state.pollingRate.current,1000);assert.equal(state.telemetry.activeStage,2);assert.equal(state.telemetry.firmware,'0.81');assert.equal(mutations(x).length,0);assert.ok(x.sends.some(b=>b[0]===0x14));
  await assert.rejects(s.setDpi(1600),/confirmation/);assert.equal(mutations(x).length,0);await s.disconnect();
 });
@@ -213,4 +212,15 @@ test('a SteelSeries value this build cannot read costs the settings, not the dev
   assert.equal(mutations(poll).length,0);
   await s.disconnect();
  }
+});
+
+test('a device that stops decoding after display refuses the edit as stale and ends the session',async()=>{
+ const d=new Device();const s=session(d);const ended=[];s.addEventListener('disconnect',event=>ended.push(event.detail));
+ try{
+  assert.equal((await s.connect()).writeMode,'experimental-device');
+  d.slots[0]=7; // an unreviewed DPI code in an enabled stage: the fresh read no longer decodes
+  const refusal=await s.setDpi(1600,{confirm:true}).then(()=>assert.fail('the edit was accepted'),error=>error);
+  assert.equal(refusal.code,'stale');
+  assert.equal(mutations(d).length,0);assert.equal(ended.length,1);assert.equal(ended[0],refusal);assert.equal(d.opened,false);
+ }finally{await s.disconnect();}
 });

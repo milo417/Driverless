@@ -121,26 +121,6 @@ export function readEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate
     ...(candidate.family === 'xm2-8k-v2' && [0,1].includes(bytes[OFFSET.forceMaxSensorFps]) ? {forceMaxSensorFps:bytes[OFFSET.forceMaxSensorFps] === 1} : {}),
     ...(liftOffDistance === undefined ? {} : {liftOffDistance,liftOffDistanceOptions:lodOptions})};
 }
-/**
- * Strict contract for every write path, expressed on the tolerant reader. The message and
- * the order in which the three conditions are reported are unchanged, so existing callers
- * and their tests see exactly what they saw before.
- *
- * One literal message per branch, never a lookup table: scripts/decode-throw-scan.mjs can
- * only record the source text of a computed message, so `ISSUE_MESSAGE[field]` froze all
- * three of these as one opaque baseline entry and a fourth would have moved nothing. The
- * annotation on `field` plus the trailing `satisfies undefined` are the exhaustiveness check
- * the table used to provide: widening EndgameReadIssue['field'] or deleting a branch stops compiling.
- */
-export function decodeEndgameConfig(payload:Uint8Array, candidate:EndgameCandidate):EndgameConfig {
-  const config = readEndgameConfig(payload, candidate);
-  const field:'stage-count' | 'polling-divider' | 'dpi-stage' | undefined = config.issues[0]?.field;
-  if (field === 'stage-count') throw new Error('Invalid Endgame enabled DPI stage count.');
-  if (field === 'polling-divider') throw new Error('Invalid Endgame polling divider.');
-  if (field === 'dpi-stage') throw new Error('Invalid Endgame enabled DPI stage.');
-  field satisfies undefined; // every branch above is required: deleting one stops compiling here
-  return config;
-}
 
 function writePacket(config:Uint8Array):Uint8Array<ArrayBuffer> {
   if (!(config instanceof Uint8Array) || config.length !== ENDGAME_CONFIG_BYTES) throw new Error('Endgame configuration body must contain 1024 bytes.');

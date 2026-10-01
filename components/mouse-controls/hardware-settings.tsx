@@ -7,7 +7,7 @@ import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceSettingGroup } fr
 import { canApplyHardwareValue, type HardwareWriteKind } from '@/lib/protocols/control-actions';
 import { canApplyHardwareCommand, hasHardwareCommandChange, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { ChoiceButtons, ChoiceField, NumberField, SettingRow, SettingSection, useControlText } from './primitives';
-import { captureDpiSubmission, createDpiDraftStore, dpiDraftKey, dpiTableSource, type DpiDraftStore, type DpiDraftSource } from '@/lib/protocols/dpi-drafts';
+import { captureDpiSubmission, dpiDraftKey, dpiTableSource, type DpiDraftStore, type DpiDraftSource } from '@/lib/protocols/dpi-drafts';
 import { DpiDraftConflict, useDpiDrafts } from './dpi-draft-ui';
 import { DpiStagePicker } from './dpi-stage-picker';
 import { buttonDraftHasConflict, buttonDraftScope, buttonDraftValues, confirmButtonDraftWrite, rememberButtonDraft, reviewButtonDraft, type ButtonDraftCache, type ButtonDraftValues } from '@/lib/protocols/button-drafts';
@@ -30,8 +30,8 @@ function groupColorKeys(group: DeviceSettingGroup): string[] | null {
 
 const fieldsToHex = (values: Record<string, number>, keys: string[]) => `#${keys.map(key => values[key].toString(16).padStart(2, '0')).join('')}`;
 
-export function SettingGroupControl({ state, group, enabled, onApply, disabledReason, settingDraftCache, sessionId = 'local' }: {
-  state: DeviceRuntimeState; group: DeviceSettingGroup; enabled: boolean; onApply?: ApplyCommand; disabledReason?: string; settingDraftCache?: SettingDraftCache; sessionId?: string;
+export function SettingGroupControl({ state, group, enabled, onApply, disabledReason, settingDraftCache, sessionId }: {
+  state: DeviceRuntimeState; group: DeviceSettingGroup; enabled: boolean; onApply: ApplyCommand; disabledReason?: string; settingDraftCache: SettingDraftCache; sessionId: string;
 }) {
   const l = useControlText();
   const prefix = useId();
@@ -45,13 +45,13 @@ export function SettingGroupControl({ state, group, enabled, onApply, disabledRe
   const validHex = /^#[\da-f]{6}$/i.test(colorHex);
   const values = colorKeys ? { ...fieldValues, ...Object.fromEntries(colorKeys.map((key, index) => [key, validHex ? parseInt(colorHex.slice(1 + index * 2, 3 + index * 2), 16) : NaN])) } : fieldValues;
   const command: HardwareCommand = { kind: 'settingGroup', groupId: group.id, values };
-  const editable = enabled && !!onApply && state.writeMode !== 'read-only';
+  const editable = enabled && state.writeMode !== 'read-only';
   const valid = canApplyHardwareCommand(state, command);
   const presets = group.presets?.filter(preset => canApplyHardwareCommand(state, { kind: 'settingGroup', groupId: group.id, values: preset.values }));
   const selectedPreset = presets?.find(preset => group.fields.every(field => preset.values[field.key] === values[field.key]))?.id ?? '';
   async function apply() {
     if (!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)) return;
-    const next = await onApply?.(command);
+    const next = await onApply(command);
     if (next) draft.confirm(settingGroupDraftState(next, group), canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command));
   }
   const immediateField = group.fields.length === 1 && group.fields[0].kind === 'boolean' && !colorKeys && !group.presets?.length ? group.fields[0] : undefined;
@@ -63,7 +63,7 @@ export function SettingGroupControl({ state, group, enabled, onApply, disabledRe
     const toggle = async () => {
       if (!canToggle) return;
       setImmediatePending(true);
-      try { await onApply?.(immediateCommand); } finally { setImmediatePending(false); }
+      try { await onApply(immediateCommand); } finally { setImmediatePending(false); }
     };
     return <section className="mc-section hc-immediate-toggle" aria-busy={immediatePending || undefined}>
       <div className="hc-immediate-toggle__copy"><h3>{l(group.label.zh, group.label.en)}</h3>{group.description && <p>{l(group.description.zh, group.description.en)}</p>}{disabledReason && <p className="mc-muted" role="status">{disabledReason}</p>}</div>
@@ -89,11 +89,11 @@ export function SettingGroupControl({ state, group, enabled, onApply, disabledRe
   </SettingSection>;
 }
 
-export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraftChange, draftStore, sessionId = 'local', fresh = true }: {
-  state: DeviceRuntimeState; enabled: boolean; onApply?: ApplyCommand;
+export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraftChange, store, sessionId, fresh }: {
+  state: DeviceRuntimeState; enabled: boolean; onApply: ApplyCommand;
   onApplyValue: (kind: HardwareWriteKind, value: number, stage?: number) => void;
-  onDraftChange?: (dirty: boolean) => void;
-  draftStore?: DpiDraftStore; sessionId?: string; fresh?: boolean;
+  onDraftChange: (dirty: boolean) => void;
+  store: DpiDraftStore; sessionId: string; fresh: boolean;
 }) {
   const l = useControlText();
   const prefix = useId();
@@ -101,8 +101,6 @@ export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraft
   const current = state.telemetry!.dpiStages!;
   const active = state.activeDpiStage?.current ?? state.telemetry?.activeStage;
   const [picked, setPicked] = useState<number>();
-  const [localStore] = useState(createDpiDraftStore);
-  const store = draftStore ?? localStore;
   const { countSource, rows, sources } = useMemo(() => {
     const countSource = dpiTableSource(state, sessionId, 'count');
     const rows = Array.from({ length: state.dpiTable!.maxStages }, (_, index) => ({ x: dpiTableSource(state, sessionId, { stage: index + 1, axis: 'x' }), y: dpiTableSource(state, sessionId, { stage: index + 1, axis: 'y' }) }));
@@ -114,14 +112,14 @@ export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraft
   const stages = visibleRows.map(row => ({ x: Number(getDraft(row.x).raw), y: Number(getDraft(row.y).raw) }));
   const selected = picked !== undefined && picked <= stages.length ? picked : active !== undefined && active <= stages.length ? active : 1;
   const [linked, setLinked] = useState(range.axes === 'linked' || current.every(stage => stage.x === stage.y));
-  const editable = enabled && !!onApply && state.writeMode !== 'read-only';
+  const editable = enabled && state.writeMode !== 'read-only';
   const command: HardwareCommand = { kind: 'dpiTable', stages };
   const valid = canApplyHardwareCommand(state, command) && visibleRows.every(row => getDraft(row.x).raw.trim() && getDraft(row.y).raw.trim());
   const changed = hasHardwareCommandChange(state, command);
   const submittedSources = [countSource, ...visibleRows.flatMap(row => [row.x, row.y])];
   const dirty = submittedSources.some(source => getDraft(source).dirty);
   const conflicts = submittedSources.filter(source => getDraft(source).conflict);
-  useEffect(() => { onDraftChange?.(dirty); }, [dirty, onDraftChange]);
+  useEffect(() => { onDraftChange(dirty); }, [dirty, onDraftChange]);
 
   function update(index: number, axis: 'x' | 'y', raw: string) {
     store.dispatch({ type: 'edit', source: rows[index][axis], raw });
@@ -139,7 +137,7 @@ export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraft
   async function apply() {
     if (!editable || !valid || !changed || conflicts.length) return;
     const submissions = submittedSources.map(source => captureDpiSubmission(store, source));
-    const next = await onApply?.(command);
+    const next = await onApply(command);
     if (next) submittedSources.forEach((source, index) => {
       const after = source.field === 'table:count' ? dpiTableSource(next, sessionId, 'count')
         : dpiTableSource(next, sessionId, { stage: Number(source.field.split(':')[1]), axis: source.field.endsWith(':x') ? 'x' : 'y' });
@@ -183,7 +181,7 @@ export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraft
   </SettingSection>;
 }
 
-function DpiColorControl({ state, stage, enabled, onApply, settingDraftCache, sessionId = 'local' }: { state: DeviceRuntimeState; stage: number; enabled: boolean; onApply?: ApplyCommand; settingDraftCache?: SettingDraftCache; sessionId?: string }) {
+function DpiColorControl({ state, stage, enabled, onApply, settingDraftCache, sessionId }: { state: DeviceRuntimeState; stage: number; enabled: boolean; onApply: ApplyCommand; settingDraftCache: SettingDraftCache; sessionId: string }) {
   const l = useControlText();
   const id = useId();
   const current = state.dpiColors!.colors[stage - 1];
@@ -192,24 +190,24 @@ function DpiColorControl({ state, stage, enabled, onApply, settingDraftCache, se
   const hex = draft.value, setHex = draft.edit;
   const color = { r: parseInt(hex.slice(1, 3), 16), g: parseInt(hex.slice(3, 5), 16), b: parseInt(hex.slice(5, 7), 16) };
   const command: HardwareCommand = { kind: 'dpiColor', stage, color };
-  const editable = enabled && !!onApply && state.writeMode !== 'read-only';
+  const editable = enabled && state.writeMode !== 'read-only';
   const valid = /^#[\da-f]{6}$/i.test(hex) && canApplyHardwareCommand(state, command);
   async function apply() {
     if (!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)) return;
-    const next = await onApply?.(command);
+    const next = await onApply(command);
     if (next) draft.confirm(next, canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command));
   }
   return <div><div className="hc-color-row"><label htmlFor={id}>{l(`档位 ${stage}`, `Stage ${stage}`)}</label><input id={id} type="color" value={valid ? hex : toHex(current)} disabled={!editable} onChange={event => setHex(event.target.value)}/><input className="hc-color-hex" type="text" aria-label={l(`档位 ${stage} 颜色`, `Stage ${stage} color`)} value={hex} maxLength={7} spellCheck={false} disabled={!editable} aria-invalid={!valid || undefined} onChange={event => setHex(event.target.value)}/><button type="button" className="mc-button" disabled={!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)} onClick={() => void apply()}><Check size={16}/>{l('应用', 'Apply')}</button></div><SettingDraftReview draft={draft} state={state} enabled={editable}/></div>;
 }
 
-export function DpiColorsControl({ state, enabled, onApply, settingDraftCache, sessionId }: { state: DeviceRuntimeState; enabled: boolean; onApply?: ApplyCommand; settingDraftCache?: SettingDraftCache; sessionId?: string }) {
+export function DpiColorsControl({ state, enabled, onApply, settingDraftCache, sessionId }: { state: DeviceRuntimeState; enabled: boolean; onApply: ApplyCommand; settingDraftCache: SettingDraftCache; sessionId: string }) {
   const l = useControlText();
   return <SettingSection title={l('DPI 指示颜色', 'DPI indicator colors')} description={l('每档单独保存颜色，新增档位时使用已保存的颜色。', 'Colors are saved per stage and used when that stage is enabled.')}>
     <div className="hc-color-list">{state.dpiColors!.colors.map((color, index) => <DpiColorControl key={index} state={state} stage={index + 1} enabled={enabled} onApply={onApply} settingDraftCache={settingDraftCache} sessionId={sessionId}/>)}</div>
   </SettingSection>;
 }
 
-function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId }: { state: DeviceRuntimeState; button: NonNullable<DeviceRuntimeState['buttonActions']>['buttons'][number]; enabled: boolean; onApply?: ApplyCommand; cache: ButtonDraftCache; sessionId: string }) {
+function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId }: { state: DeviceRuntimeState; button: NonNullable<DeviceRuntimeState['buttonActions']>['buttons'][number]; enabled: boolean; onApply: ApplyCommand; cache: ButtonDraftCache; sessionId: string }) {
   const l = useControlText();
   const id = useId();
   const [, renderDraft] = useState(0);
@@ -232,14 +230,14 @@ function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId
   const macroSlots = state.macros?.slots.filter(slot => !button.macroSlots || button.macroSlots.includes(slot.id)) ?? [];
   const macroSlotOptions = macroSlots.map(slot => ({value: slot.id, label: l(`宏 ${slot.id}`, `Macro ${slot.id}`) + (slot.byteLength === 0 ? l(' · 空', ' · Empty') : slot.events === undefined ? l(' · 未读取', ' · Unread') : ''), disabled: !slot.events?.length || slot.byteLength === 0}));
   const command: HardwareCommand = parameterDefinition ? { kind: 'buttonParameters', button: button.id, actionId: value, values: parameterValues } : editingMacro ? { kind: 'macroBinding', button: button.id, binding: macroBinding } : editingKeyboard ? { kind: 'keyboardBinding', button: button.id, binding } : { kind: 'buttonAction', button: button.id, actionId: value };
-  const editable = enabled && !!onApply && state.writeMode !== 'read-only';
+  const editable = enabled && state.writeMode !== 'read-only';
   const valid = canApplyHardwareCommand(state, command);
   const canSave = editable && !conflict && valid && hasHardwareCommandChange(state, command);
   const targetLabel = [state.model, state.telemetry?.activeProfile === undefined ? undefined : l(`配置 ${state.telemetry.activeProfile}`, `Profile ${state.telemetry.activeProfile}`)].filter(Boolean).join(' · ');
   async function apply() {
     if (!canSave || !retained) return;
     const captured = structuredClone(command);
-    const next = await onApply?.(captured);
+    const next = await onApply(captured);
     if (next && confirmButtonDraftWrite(cache, button.id, retained, captured, next, sessionId)) renderDraft(version => version + 1);
   }
   const names = [l('左键', 'Left button'), l('右键', 'Right button'), l('中键', 'Middle button'), l('侧后键', 'Rear side button'), l('侧前键', 'Front side button'), l('DPI 键', 'DPI button')];
@@ -289,7 +287,7 @@ function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId
   </div></SettingRow>;
 }
 
-export function ButtonActionsControl({ state, enabled, onApply, cache, sessionId = 'local' }: { state: DeviceRuntimeState; enabled: boolean; onApply?: ApplyCommand; cache: ButtonDraftCache; sessionId?: string }) {
+export function ButtonActionsControl({ state, enabled, onApply, cache, sessionId }: { state: DeviceRuntimeState; enabled: boolean; onApply: ApplyCommand; cache: ButtonDraftCache; sessionId: string }) {
   const l = useControlText();
   return <SettingSection title={l('按键映射', 'Button mapping')} description={l('逐键应用。更改左键前，先把其他按键设为左键。', 'Apply each button separately. Assign left click to another button before changing the last one.')}>
     {state.buttonActions!.buttons.map(button => <ButtonActionControl key={button.id} state={state} button={button} enabled={enabled} onApply={onApply} cache={cache} sessionId={sessionId}/>)}

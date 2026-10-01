@@ -65,7 +65,7 @@ class Device extends EventTarget {
     this.emit(this.productId === 0x0100 ? 5 : 2, frame(command, value, [0x15,0x12,20,23,24].includes(command) ? 1 : 2));
   }
 }
-const sessionFor = (device, options = {}) => createFinalmouseSession(device, {confirmRead:true, timeoutMs:80, ...options});
+const sessionFor = (device, options = {}) => createFinalmouseSession(device, {timeoutMs:80, ...options});
 
 test('encoder exposes only reviewed payload-free read commands for each family', () => {
   for (const [family, operation, command] of [['ulx', 'dpi', 3], ['ulx', 'polling-rate', 4], ['slx', 'dpi', 16], ['slx', 'polling-rate', 17]]) {
@@ -117,11 +117,6 @@ test('input and output channels split across collections do not authorize probes
   assert.equal(matchFinalmouseAdapter(d), null);
   const repeated = channel(); repeated.children.push(repeated); d.collections = [repeated];
   assert.equal(matchFinalmouseAdapter(d), null);
-});
-
-test('experimental read confirmation is required before opening or sending', async () => {
-  const d = new Device(); const s = createFinalmouseSession(d, {timeoutMs:80});
-  await assert.rejects(s.connect(), /confirmation/); assert.equal(d.opens, 0); assert.equal(d.sends.length, 0); await s.disconnect();
 });
 
 test('SLX publishes real readback only and refreshes without inventing firmware or edit limits', async () => {
@@ -192,7 +187,7 @@ test('cancel rejects pending read and late response cannot publish or send again
 
 test('identity mutation after connection blocks further packets', async () => {
   const d = new Device(); const s = sessionFor(d); await s.connect(); const before = d.sends.length; d.productId = 0x0310;
-  await assert.rejects(s.read(), /identity changed/); assert.equal(d.sends.length, before); await s.disconnect();
+  await assert.rejects(s.read(), {code:'identity-changed'}); assert.equal(d.sends.length, before); await s.disconnect();
 });
 
  test('write vectors use 10/11 and uint16LE independently of legacy reads', () => {
@@ -290,7 +285,7 @@ test('structured Finalmouse settings use the same delayed readback verification'
 test('permanently different readback stays bounded and reports the setting and actual values', async () => {
   for (const [setter,setting,target,observed,command] of [
     ['setDpi','dpi',1200,1600,16],
-    ['setPollingRate','polling-rate',1000,4000,17],
+    ['setPollingRate','pollingRate',1000,4000,17],
   ]) {
   const d=new Device(); const s=sessionFor(d,{timeoutMs:70}); await s.connect(); d.sends=[];
   let written=false, changes=0, targetReads=0;
@@ -301,7 +296,7 @@ test('permanently different readback stays bounded and reports the setting and a
     d.respond(data);
   };
   await assert.rejects(s[setter](target,{confirm:true}),error=>{
-    assert.equal(error.code,'FINALMOUSE_READBACK_MISMATCH');
+    assert.equal(error.code,'readback-mismatch');
     assert.equal(error.setting,setting); assert.equal(error.expected,target); assert.equal(error.observed,observed);
     assert.match(error.message,/setting readback mismatch/); return true;
   });
@@ -331,7 +326,7 @@ test('readback settling never bypasses cancellation, unplug, identity or malform
       }
       d.respond(data);
     };
-    await assert.rejects(s.setDpi(1200,{confirm:true}),/cancelled|disconnected|identity changed|length/);
+    await assert.rejects(s.setDpi(1200,{confirm:true}),error=>['cancelled','disconnected','identity-changed'].includes(error.code)||/length/.test(error.message));
     assert.equal(targetReads,1); assert.equal(changes,0);
     assert.equal(d.sends.filter(send=>send.data[2]).length,1);
     await s.disconnect();
@@ -381,7 +376,7 @@ test('absent or malformed optional replies downgrade individual capabilities wit
     assert.equal((await s.setDpi(1200, {confirm:true})).dpi.current, 1200);
     assert.equal(d.sends.filter(x => (x.data[1] & 0x7f) === operation).length, probes);
     const count = d.sends.length;
-    await assert.rejects(operation === 0x15 ? s.setLiftOffDistance(2, {confirm:true}) : s.setMotionSync(true, {confirm:true}), /unavailable/);
+    await assert.rejects(operation === 0x15 ? s.setLiftOffDistance(2, {confirm:true}) : s.setMotionSync(true, {confirm:true}), {code:'unavailable'});
     assert.equal(d.sends.length, count); await s.disconnect();
   }
 });
@@ -409,7 +404,7 @@ test('unknown advanced raw values remain hidden and preserved across other setti
 
 test('advanced invalid values, missing consent, and incompatible 8 kHz emit no I/O', async () => {
   const d = new Device(); d.rate = 8000; const s = sessionFor(d); const state = await s.connect(); assert.equal(state.motionSync, undefined); const count = d.sends.length;
-  await assert.rejects(s.setMotionSync(true, {confirm:true}), /unavailable/);
+  await assert.rejects(s.setMotionSync(true, {confirm:true}), {code:'unavailable'});
   await assert.rejects(s.setLiftOffDistance(2), /confirmation/);
   await assert.rejects(s.setMotionSync(false), /confirmation/);
   for (const value of [0,3,1.5,NaN, true]) await assert.rejects(s.setLiftOffDistance(value, {confirm:true}));
@@ -448,7 +443,12 @@ test('advanced ignored SET, corrupt final state and cancellation never publish a
       if (written && fault === 'unrelated') d.motion = 1;
       d.respond(data);
     };
-    await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), /mismatch|differs|timed out|cancelled/);
+    await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), error => {
+      assert.match(error.message, /mismatch|differs|timed out|cancelled/);
+      // Lift-off has no numbered readback text, so the error names no setting but keeps both numbers.
+      if (fault === 'ignored') assert.deepEqual([error.code, error.setting, error.expected, error.observed], ['readback-mismatch', undefined, 2, 1]);
+      return true;
+    });
     assert.equal(changes,0); assert.equal(d.sends.filter(x => x.data[2]).length,1); await assert.rejects(s.read()); await s.disconnect();
   }
 });
@@ -533,7 +533,7 @@ test('ULX Bhop requires observed complete supported firmware, while exact SLX do
     const s=sessionFor(d,{timeoutMs:20});const state=await s.connect();assert.equal(state.settingGroups?.some(group=>group.id.startsWith('bhop'))??false,false);assert.equal(state.dpi.current,1600);
     assert.equal(state.telemetry.firmware,fault==='old'?'8.0.2':undefined);
     assert.equal(d.sends.some(x=>[0x97,0x98].includes(x.data[1])),false);
-    const count=d.sends.length;await assert.rejects(s.setSettingGroup('bhopMode',{mode:1},{confirm:true}),/unavailable/);assert.equal(d.sends.length,count);
+    const count=d.sends.length;await assert.rejects(s.setSettingGroup('bhopMode',{mode:1},{confirm:true}),{code:'unavailable'});assert.equal(d.sends.length,count);
     assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);await s.disconnect();
   }
   const d=new Device();d.firmware='unrecognized';const s=sessionFor(d);assert.equal((await s.connect()).settingGroups.filter(group=>group.id.startsWith('bhop')).length,2);
@@ -632,7 +632,7 @@ test('receiver indicator unknowns and absent first color stay hidden and preserv
   const missing=new Device();missing.ledMode=2;missing.onSend=(_,data)=>{if((data[1]&0x7f)!==54)missing.respond(data);};
   const missingSession=sessionFor(missing,{timeoutMs:20});const missingState=await missingSession.connect();
   assert.ok(missingState.settingGroups.some(group=>group.id==='receiverLedMode'));assert.equal(missingState.settingGroups.some(group=>group.id==='receiverLedColor'),false);
-  const count=missing.sends.length;await assert.rejects(missingSession.setSettingGroup('receiverLedColor',{r:1,g:2,b:3},{confirm:true}),/unavailable/);assert.equal(missing.sends.length,count);await missingSession.disconnect();
+  const count=missing.sends.length;await assert.rejects(missingSession.setSettingGroup('receiverLedColor',{r:1,g:2,b:3},{confirm:true}),{code:'unavailable'});assert.equal(missing.sends.length,count);await missingSession.disconnect();
 });
 
 test('SLX TMR codecs preserve side order, calibration and hysteresis', () => {
@@ -678,7 +678,7 @@ test('per-side TMR actuation uses current MSP and preserves the other threshold 
 test('missing calibration or an unknown TMR value hides only the dependent control', async () => {
   const d=new Device();d.msp.leftUm=0;d.actuation.rightUm=900;const s=sessionFor(d);const state=await s.connect();
   assert.ok(state.settingGroups.some(group=>group.id==='tmrClickMode'));assert.equal(state.settingGroups.some(group=>group.id==='tmrLeftActuation'),false);assert.equal(state.settingGroups.some(group=>group.id==='tmrRightActuation'),false);
-  const before=d.sends.length;await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),/unavailable/);assert.equal(d.sends.length,before);
+  const before=d.sends.length;await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),{code:'unavailable'});assert.equal(d.sends.length,before);
   assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);assert.equal(d.msp.leftUm,0);assert.equal(d.actuation.rightUm,900);await s.disconnect();
 });
 
@@ -698,6 +698,11 @@ test('TMR independent readback rejects ignored writes and unrelated calibration 
       const command=data[1]&0x7f;if(data[2]&&command===53){wrote=true;if(fault!=='ignored'){d.actuation.rightUm=data[3]|data[4]<<8;d.actuation.leftUm=data[5]|data[6]<<8;}return;}
       if(wrote&&fault==='msp-drift')d.msp.rightUm=710;d.respond(data);
     };
-    await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),/mismatch|differs/);await assert.rejects(s.read());await s.disconnect();
+    await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),error=>{
+      assert.match(error.message,/mismatch|differs/);
+      // An actuation readback is not a number, so the error carries neither a setting nor values.
+      if(fault==='ignored')assert.deepEqual([error.code,error.setting,error.expected,error.observed],['readback-mismatch',undefined,undefined,undefined]);
+      return true;
+    });await assert.rejects(s.read());await s.disconnect();
   }
 });

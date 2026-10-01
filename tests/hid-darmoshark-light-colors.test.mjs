@@ -14,6 +14,7 @@ const codec=await vite.ssrLoadModule('/lib/protocols/darmoshark-light-codec.ts')
 const {createDarmosharkSession}=await vite.ssrLoadModule('/lib/protocols/darmoshark-session.ts');
 const commands=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const evidence=JSON.parse(await readFile(new URL('./fixtures/darmoshark-model-definitions.json',import.meta.url),'utf8'));
 const yes={confirm:true},group=mode=>`darmoshark-light-color-${mode}`,writes=d=>d.sends.filter(q=>q[0]===5&&q[3]===4);
 export function colorDevice(pid=0x073c,variant='dms_v2'){
@@ -23,7 +24,7 @@ export function colorDevice(pid=0x073c,variant='dms_v2'){
   }
   return d;
 }
-const session=d=>createDarmosharkSession(d,{confirmRead:true,timeoutMs:70});
+const session=d=>createDarmosharkSession(d,{timeoutMs:70});
 const change=(s,mode,color={r:0,g:128,b:255})=>s.setSettingGroup(group(mode),color,yes);
 
 test('color record encoder matches literal OEM framing and changes only three bytes',()=>{
@@ -119,7 +120,7 @@ test('unified lighting controls expose only the two stored colors with RGB byte 
   const d=colorDevice(),s=session(d);
   try{const state=await s.connect();const groups=state.settingGroups.filter(g=>g.id.startsWith('darmoshark-light-color-'));assert.equal(groups.length,2);
     for(const g of groups){assert.deepEqual(g.color,{r:'r',g:'g',b:'b'});assert.ok(g.fields.every(f=>f.min===0&&f.max===255&&f.step===1));}
-    const html=renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'lighting',onApply(){},onApplyCommand(){}}));
+    const html=renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'lighting',onApply(){},onApplyCommand(){}}));
     assert.match(html,/常亮颜色色值/);assert.match(html,/呼吸颜色色值/);assert.match(html,/value="#141e28"/);
   }finally{await s.disconnect();}
 });

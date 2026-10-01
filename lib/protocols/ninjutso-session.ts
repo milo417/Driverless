@@ -55,8 +55,8 @@ export function matchNinjutsoAdapter(device:HidDevice):NinjutsoAdapterMatch|null
     evidence:[SOURCE,'https://www.ninjaforce.co/_nuxt/C1GOt8qE.js','https://www.ninjaforce.co/_nuxt/DnKJfvde.js']};
 }
 interface Snapshot {state:DeviceRuntimeState; raw:Uint8Array; macros:NinjutsoMacroSlot[]; mousePid:number; endpointFirmware:string; maximum:26000|30000}
-function readOnlyError(snapshot:Snapshot|undefined):DeviceError|undefined {
-  if(snapshot?.state.writeMode!=='read-only')return;
+function readOnlyError(snapshot:Snapshot):DeviceError|undefined {
+  if(snapshot.state.writeMode!=='read-only')return;
   return new DeviceError('read-only',`This Ninjutso device is read-only: ${(snapshot.state.featureIssues??[]).map(issue=>issue.message).join('; ')}`);
 }
 function configurationSettings(raw:Uint8Array):number[] {
@@ -74,16 +74,8 @@ function sameSnapshot(a:Snapshot,b:Snapshot):boolean {
 class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession {
   private readonly interval:number;
   constructor(device:HidTransport,private readonly match:NinjutsoAdapterMatch,options:NinjutsoSessionOptions) {
-    const timeoutMs=options.timeoutMs??1800,interval=options.commandIntervalMs??90;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000||!Number.isInteger(interval)||interval<0||interval>1000)throw new Error('Invalid Ninjutso communication timing.');
-    super(device,options,{label:'Ninjutso',timeoutMs,text:{
-      timeout:'Ninjutso communication timed out. Reconnect to retry.',
-      consentRead:'Confirm the experimental Ninjutso connection before reading.',
-      identityChanged:'Ninjutso HID identity or descriptor changed.',
-      notConnected:'Connect Ninjutso first.',
-      consentWrite:'Confirm this Ninjutso write.',
-    }});
-    this.interval=interval;
+    super(device,options,{label:'Ninjutso',timeoutMs:options.timeoutMs??1800});
+    this.interval=options.commandIntervalMs??90;
   }
   protected identityHolds():boolean {
     const match=matchNinjutsoAdapter(this.device);
@@ -287,8 +279,6 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
     return this.writeSetting(target,consent,()=>{
       if(kind==='lod'?!Number.isFinite(value):!Number.isInteger(value))throw this.fail('invalid-value','Invalid Ninjutso setting value.',{keepSession:true,setting:target.setting});
       const shown=this.shown;
-      // A field this build could not read is a field it cannot preserve across a write.
-      const blocked=readOnlyError(shown);if(blocked)throw blocked;
       if(!shown)throw this.fail('stale','Read the Ninjutso configuration before writing.',{keepSession:true,setting:target.setting});
       const targetStage=kind==='dpi'?shown.state.activeDpiStage?.current:kind==='dpi-stage'?requestedStage:undefined;
       if(kind==='dpi'||kind==='dpi-stage'){
@@ -364,7 +354,6 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   private changeButton(setting:SettingKey,button:number,actionId:string,record:Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting,item:button},consent,()=>{
       const shown=this.shown,row=shown?.state.buttonActions?.buttons.find(row=>row.id===button);
-      const blocked=readOnlyError(shown);if(blocked)throw blocked;
       if(!shown||!Number.isInteger(button)||!row?.options.includes(actionId)||actionId.startsWith('custom-'))throw this.fail('unavailable','This Ninjutso button action is unavailable.',{keepSession:true,setting});
       const displayed=structuredClone(shown),desired=record.slice();
       return async()=>{
@@ -398,7 +387,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
         if(!sameSnapshot(expected,after))throw this.fail('readback-mismatch','Ninjutso button readback did not match. Reconnect to inspect the device.');
         return this.show(after);
       };
-    },{consentText:'Confirm this Ninjutso button write.'});
+    });
   }
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}){
     const action=NINJUTSO_BUTTON_ACTIONS.find(row=>row.id===actionId);
@@ -407,7 +396,8 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   }
   setButtonMapping(button:number,action:number,consent?:{confirm:true}){
     if(!Number.isInteger(action)||action<1||action>7)return Promise.reject(this.fail('invalid-value','Unsupported Ninjutso mouse button action.',{keepSession:true,setting:'buttonMapping'}));
-    return this.setButtonAction(button,NINJUTSO_BUTTON_ACTIONS[action-1].id,consent);
+    const mapped=NINJUTSO_BUTTON_ACTIONS[action-1];
+    return this.changeButton('buttonMapping',button,mapped.id,Uint8Array.from(mapped.record),consent);
   }
   setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}){
     let record:Uint8Array<ArrayBuffer>;try{record=encodeNinjutsoKeyboard(binding);}catch(error){return Promise.reject(error);}
@@ -421,7 +411,6 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
   private changeMacro(slot:number,events:DeviceMacroEvent[]|undefined,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     return this.writeSetting({setting:'macro',item:slot},consent,()=>{
       const shown=this.shown,current=shown?.state.macros?.slots.find(row=>row.id===slot),deleting=events===undefined;
-      const blocked=readOnlyError(shown);if(blocked)throw blocked;
       if(!shown||!Number.isInteger(slot)||!current?.editable||(deleting&&current.deletable===false))throw this.fail('unavailable','This Ninjutso macro operation is unavailable.',{keepSession:true,setting:'macro'});
       if(!deleting&&(!Array.isArray(events)||!events.length))throw this.fail('invalid-value','Use Delete to remove a Ninjutso macro.',{keepSession:true,setting:'macro'});
       const data=encodeNinjutsoMacroEvents(deleting?[]:events!);
@@ -459,7 +448,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
         if(!sameSnapshot(expected,after))throw this.fail('readback-mismatch','Ninjutso macro readback did not match. Reconnect to inspect the device.');
         return this.show(after);
       };
-    },{consentText:'Confirm this Ninjutso macro write.'});
+    });
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}){
     if(!Array.isArray(events))return Promise.reject(this.fail('invalid-value','Ninjutso macro events must be an array.',{keepSession:true,setting:'macro'}));
@@ -470,5 +459,5 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState,Snapshot> implements
 export function createNinjutsoSession(device:HidDevice,options:NinjutsoSessionOptions={}):MouseSession {
   const match=matchNinjutsoAdapter(device),feature=requireTransport(device,['feature']);
   if(!match||!feature)throw new DeviceError('unsupported','No matching Ninjutso Sora V2 configuration channel.');
-  return new NinjutsoSession(feature,match,{...options});
+  return new NinjutsoSession(feature,match,options);
 }

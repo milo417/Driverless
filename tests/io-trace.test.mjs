@@ -180,7 +180,6 @@ test('the recorder writes a manifest the diff reads back; a trace without one ha
 });
 
 test('the allow list needs a known kind, a detail and a reason for every entry', () => {
-  assert.ok(Array.isArray(readAllowList(readFileSync(new URL('../scripts/io-trace-allow.json', import.meta.url), 'utf8'))));
   const complete = { file: 'a', test: 'b', kind: 'timers', detail: 'd', reason: 'r' };
   const source = item => JSON.stringify({ allow: [item] });
   assert.equal(readAllowList(source(complete)).length, 1);

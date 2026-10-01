@@ -16,7 +16,7 @@ function fixture(overrides={}) {
   const field={key:'x',label:{zh:'X 轴 DPI',en:'X-axis DPI'},kind:'number',current:800,min:50,max:26000,step:50,options,...overrides};
   const group={id:'axes',label:{zh:'轴参数',en:'Axes'},section:'performance',fields:[field]};
   const state={adapterId:'fixture',model:'Memory fixture',protocolVersion:'fixture',writeMode:'experimental-device',hardwareVerified:false,settingGroups:[group]};
-  const html=renderToStaticMarkup(React.createElement(SettingGroupControl,{state,group,enabled:true,onApply:()=>{throw new Error('Rendering must not write.');}}));
+  const html=renderToStaticMarkup(React.createElement(SettingGroupControl,{state,group,enabled:true,settingDraftCache:new Map(),sessionId:'session',onApply:()=>{throw new Error('Rendering must not write.');}}));
   return {html,state};
 }
 test('large bounded numeric option sets render one number input without a button per value',()=>{
@@ -37,7 +37,7 @@ test('short numeric choices retain labeled buttons',()=>{
 test('single boolean groups apply from one compact switch without draft actions',()=>{
   const group={id:'rippleControl',label:{zh:'Ripple Control',en:'Ripple Control'},description:{zh:'点击即应用',en:'Applies immediately'},section:'performance',fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean',current:0,options:[0,1]}]};
   const state={adapterId:'fixture',model:'Memory fixture',protocolVersion:'fixture',writeMode:'experimental-device',hardwareVerified:false,settingGroups:[group]};
-  const html=renderToStaticMarkup(React.createElement(SettingGroupControl,{state,group,enabled:true,onApply:()=>{throw new Error('Rendering must not write.');}}));
+  const html=renderToStaticMarkup(React.createElement(SettingGroupControl,{state,group,enabled:true,settingDraftCache:new Map(),sessionId:'session',onApply:()=>{throw new Error('Rendering must not write.');}}));
   assert.match(html,/class="mc-section hc-immediate-toggle"/);assert.match(html,/role="switch"/);assert.doesNotMatch(html,/checked=""/);
   assert.doesNotMatch(html,/<button|保存|Save|取消修改|Discard changes|hc-setting-draft-review/);
 });

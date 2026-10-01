@@ -9,7 +9,7 @@ after(() => vite.close());
 const {createScyroxSession} = await vite.ssrLoadModule('/lib/protocols/scyrox-session.ts');
 const codec = await vite.ssrLoadModule('/lib/protocols/scyrox-codec.ts');
 const {canApplyHardwareCommand} = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
-const consent = {confirm: true}, client = device => createScyroxSession(device, {confirmRead: true, timeoutMs: 100, settleMs: 0});
+const consent = {confirm: true}, client = device => createScyroxSession(device, {timeoutMs: 100, settleMs: 0});
 const group = (state, stage) => state.settingGroups?.find(row => row.id === `dpiColor:${stage}`);
 const color = (state, stage) => Object.fromEntries(group(state, stage).fields.map(field => [field.key, field.current]));
 

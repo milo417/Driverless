@@ -4,11 +4,9 @@
 // copied from it. A calls detail ends with a digest of the device's whole
 // stream, so a calls entry does not allow a second change on that device.
 //
-// The case every entry in scripts/io-trace-allow.json covers today: a test
-// calls disconnect() after the session already ended (mid-write, or in
-// connect() for AULA), and the head
-// schedules one extra close deadline after the close. An entry for that gap
-// must not also excuse another timer change in the same test.
+// The fixture: a test calls disconnect() after the session already ended, and
+// the head schedules one extra close deadline after the close. An entry for
+// that gap must not also excuse another timer change in the same test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { diffTraces, passes } from '../scripts/io-trace-diff.mjs';

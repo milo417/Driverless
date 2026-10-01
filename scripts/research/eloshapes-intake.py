@@ -163,7 +163,7 @@ def main() -> None:
         aliases = plan.get("similarLabelLeads", {}).get(row["model"], [])
         row["similarLabelRuntimeLeads"] = [compact_candidate(x) for x in candidates if any(normalized(x["model"]) == normalized(alias) for alias in aliases)]
         row["similarLabelsAreVerifiedAliases"] = False
-        usb = {(i["vendorId"], i["productId"]) for x in source_rows if x["identityKind"] in ("usb-product", "receiver", "receiver-or-accessory", "vendor-declared-transport") for i in x["identifiers"]}
+        usb = {(i["vendorId"], i["productId"]) for x in source_rows if x["identityKind"] in ("usb-product", "receiver-or-accessory", "vendor-declared-transport") for i in x["identifiers"]}
         row["catalogUsbRuntimeOverlaps"] = [compact_candidate(x) for x in candidates if (x["vendorId"], x["productId"]) in usb]
         row["runtimeConclusion"] = "exact-label-candidate-recheck-feature-scope" if row["exactLabelRuntimeCandidates"] else "catalog-usb-overlap-requires-model-identity-check" if row["catalogUsbRuntimeOverlaps"] else "similar-runtime-label-requires-variant-and-brand-identity-check" if row["similarLabelRuntimeLeads"] else "no-exact-label-or-catalog-usb-runtime-candidate"
         row["driverLeads"] = []

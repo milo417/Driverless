@@ -24,7 +24,7 @@ export interface GwolvesDeviceState {
   telemetry:{dpiX:number; dpiY:number; dpiStages?:{x:number; y:number}[]; activeStage:number; pollingRateHz?:number};
   featureIssues?:{feature:'dpi' | 'polling-rate'; kind:'limitation'; label:{zh:string; en:string}; message:string}[];
 }
-export interface GwolvesSessionOptions {hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean}
+export interface GwolvesSessionOptions {hidApi?:HidHost; timeoutMs?:number}
 export interface GwolvesSession extends EventTarget {
   connect():Promise<GwolvesDeviceState>; read():Promise<GwolvesDeviceState>;
   /** Scalar controls edit X only; {x,y} explicitly sets both axes. */
@@ -60,15 +60,7 @@ export function matchGwolvesAdapter(device:HidDevice):GwolvesAdapterMatch | null
 }
 class Session extends HidSession<GwolvesDeviceState,Uint8Array> implements GwolvesSession {
   constructor(device:HidTransport,private readonly match:GwolvesAdapterMatch,options:GwolvesSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid G-Wolves timeout.');
-    super(device,options,{label:'G-Wolves',timeoutMs,input:'construct',text:{
-      consentRead:'Explicit confirmation is required for experimental G-Wolves reads.',
-      identityChanged:'G-Wolves identity or descriptor changed.',
-      timeout:'G-Wolves communication timed out. Reconnect before retrying.',
-      openTimeout:'G-Wolves open timed out.',
-      concurrent:'G-Wolves transaction is already pending.',
-    }});
+    super(device,options,{label:'G-Wolves',timeoutMs:options.timeoutMs ?? 1800,input:'construct'});
   }
   protected identityHolds():boolean {
     return matchGwolvesAdapter(this.device)?.productId === this.match.productId;
@@ -144,10 +136,7 @@ class Session extends HidSession<GwolvesDeviceState,Uint8Array> implements Gwolv
   private setValue(target:WriteTarget,operation:'dpi' | 'polling',value:GWolvesDpiValue,consent?:{confirm:true},stage?:number):Promise<GwolvesDeviceState> {
     return this.writeSetting(target,consent,() => {
       if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value)) throw this.fail('invalid-value','Unsupported G-Wolves setting value.',{keepSession:true,setting:target.setting});
-      if (!this.state) throw this.failure ?? this.fail('not-connected','Connect the G-Wolves device first.',{keepSession:true});
-      // Refused before any I/O: a write re-emits the whole record, so a field this
-      // decoder never read would be replaced by a guess.
-      if (this.state.writeMode === 'read-only') throw this.fail('read-only','This G-Wolves record is read-only: a stored field was not decoded, so writes are refused.',{keepSession:true});
+      if (!this.state) throw this.fail('not-connected','Connect the G-Wolves device first.',{keepSession:true});
       if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage))) throw this.fail('unavailable','G-Wolves DPI stage is not enabled.',{keepSession:true,setting:'dpiStage'});
       // Capture explicit axes before queuing so caller mutation cannot change a SET.
       const captured = typeof value === 'number' ? value : {x:value.x,y:value.y};
@@ -178,5 +167,5 @@ class Session extends HidSession<GwolvesDeviceState,Uint8Array> implements Gwolv
 export function createGwolvesSession(device:HidDevice,options:GwolvesSessionOptions = {}):GwolvesSession {
   const match = matchGwolvesAdapter(device); const output = requireTransport(device,['output','input']);
   if (!match || !output) throw new DeviceError('unsupported','No reviewed G-Wolves configuration adapter matches this HID device.');
-  return new Session(output,match,{...options});
+  return new Session(output,match,options);
 }

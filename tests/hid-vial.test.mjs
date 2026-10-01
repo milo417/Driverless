@@ -103,7 +103,7 @@ class VialKeyboard extends EventTarget {
 }
 
 function session(device, options = {}) {
-  return createVialSession(device, { confirmRead: true, timeoutMs: 250, ...options });
+  return createVialSession(device, { timeoutMs: 250, ...options });
 }
 
 test('Vial encodes little-endian definition pages and decodes full-payload replies', () => {
@@ -244,7 +244,7 @@ test('Vial unlock-in-progress never reads or writes matrix keys', async () => {
 
 test('VIA and Vial sessions share endpoint ownership and descriptor validation', async () => {
   const device = new VialKeyboard(); const current = session(device); await current.connect();
-  const other = createViaSession(device, { ...definition, vendorId: device.vendorId, productId: device.productId }, { confirmRead: true });
+  const other = createViaSession(device, { ...definition, vendorId: device.vendorId, productId: device.productId });
   await assert.rejects(other.connect(), /already open/);
   assert.equal(device.opened, true);
   await other.disconnect();

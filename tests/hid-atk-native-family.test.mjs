@@ -19,7 +19,7 @@ for(const sensor of Object.keys(oracle.ranges))test(`native ${sensor} complete s
   for(const row of rows){
     const encoded=codec.encodeEepromDpi(row.x,row.y,sensor);
     assert.deepEqual([...encoded],row.frame.slice(5,9));
-    assert.deepEqual(codec.decodeEepromDpi(encoded,sensor),{x:row.x,y:row.y});
+    assert.deepEqual(codec.readEepromDpi(encoded,sensor),{x:row.x,y:row.y,issues:[]});
     const bytes=Uint8Array.from(row.frame.slice(5,13));
     assert.deepEqual([...codec.encodeEepromConfigWrite(12,bytes)],row.frame);
   }
@@ -29,10 +29,10 @@ test('nonlinear layouts and doubled flags are distinct from classic 3395',()=>{
   const se=codec.encodeEepromDpi(800,18000,'PAW3395SE'),s15=codec.encodeEepromDpi(800,16000,'PAW3315');
   assert.equal(se[0],18);assert.equal(s15[0],19);assert.equal(se[2],0x20);assert.equal(s15[2],0x20);
   assert.throws(()=>codec.encodeEepromDpi(11550,200,'PAW3395SE'));
-  for(const sensor of ['PAW3395SE','PAW3311','PAW3315'])assert.throws(()=>codec.decodeEepromDpi(Uint8Array.of(0,0,0,85),sensor));
+  for(const sensor of ['PAW3395SE','PAW3311','PAW3315']){const reading=codec.readEepromDpi(Uint8Array.of(0,0,0,85),sensor);assert.deepEqual([reading.x,reading.y],[null,null]);}
 });
 for(const row of oracle.identities)test(`${row.model} exact native identity reuses EEPROM DPI, stage and rate`,async()=>{
-  const d=new Device(row),s=createMouseSession(d,{confirmRead:true,timeoutMs:100});
+  const d=new Device(row),s=createMouseSession(d,{timeoutMs:100});
   try{
     assert.equal(matchRuntimeAdapter(d).adapterId,'atk-eeprom-config');
     const state=await s.connect();assert.equal(state.model,row.model);assert.equal(state.hardwareVerified,false);assert.equal(state.dpi.max,oracle.ranges[row.sensor].max);
@@ -46,7 +46,7 @@ for(const row of oracle.identities)test(`${row.model} exact native identity reus
   }finally{await s.disconnect();}
 });
 test('new native entries retain exact endpoint and CID/MID boundaries',async()=>{
-  const row=oracle.identities[0],d=new Device(row);d.mid=250;const s=createMouseSession(d,{confirmRead:true,timeoutMs:100});
+  const row=oracle.identities[0],d=new Device(row);d.mid=250;const s=createMouseSession(d,{timeoutMs:100});
   await assert.rejects(s.connect(),/internal model/);assert.equal(d.writes().length,0);await s.disconnect();
   const other=new Device(row);other.collections[0].usagePage=0xff05;assert.equal(matchRuntimeAdapter(other),null);
   assert.equal(native.ATK_NATIVE_IDENTITIES.some(x=>/^VXE R1/i.test(x.model)),false);

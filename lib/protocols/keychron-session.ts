@@ -13,7 +13,7 @@ export interface KeychronM6Match {
   adapterId:'keychron-m6-config';vendorId:number;productId:number;model:string;connection:'wired'|'receiver';
   writeMode:'experimental-device';hardwareVerified:false;evidence:string[];settingsOutputBytes:number;settingsInputBytes:number;
 }
-export interface KeychronM6Options {confirmRead?:boolean;timeoutMs?:number;hidApi?:HidHost}
+export interface KeychronM6Options {timeoutMs?:number;hidApi?:HidHost}
 export interface KeychronM6Session extends EventTarget {
   connect():Promise<DeviceRuntimeState>;read():Promise<DeviceRuntimeState>;
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
@@ -89,19 +89,7 @@ function operationTarget(operation:KeychronM6Operation,value:number,stage?:numbe
 class Session extends HidSession<DeviceRuntimeState,KeychronM6Status> implements KeychronM6Session {
   private sleepReadIssue?:string;
   constructor(device:HidTransport,private readonly match:KeychronM6Match,options:KeychronM6Options) {
-    const timeoutMs=options.timeoutMs??1500;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Keychron timeout.');
-    super(device,options,{label:'Keychron',timeoutMs,input:'construct',text:{
-      consentRead:'Explicit confirmation is required for Keychron M6 reads.',
-      identityChanged:'Keychron M6 descriptor or identity changed.',
-      ownershipChanged:'Keychron ownership changed.',
-      busy:'Keychron device is already open or opening.',
-      notConnected:'Connect Keychron M6 first.',
-      timeout:'Keychron communication timed out.',
-      openTimeout:'Keychron open timed out.',
-      concurrent:'Connect Keychron M6 first.',
-      disconnected:'Keychron M6 disconnected.',
-    }});
+    super(device,options,{label:'Keychron',timeoutMs:options.timeoutMs??1500,input:'construct'});
   }
   protected identityHolds():boolean {
     const current=matchKeychronAdapter(this.device);

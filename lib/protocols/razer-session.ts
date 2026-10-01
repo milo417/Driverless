@@ -48,7 +48,7 @@ export interface RazerDeviceState {
   /** A null stage, or an absent dpiX/dpiY, was read but not decoded. */
   telemetry:{smartTracking?:SmartTrackingState; v4Settings?:V4Settings; sleepTimeoutSeconds?:number; dpiX?:number; dpiY?:number; dpiStages?:RazerDpiStage[]; activeStage?:number; pollingRateHz?:number; batteryPercent?:number; charging?:boolean; chargingStatus?:number; chargingStatusName?:string};
 }
-export interface RazerSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
+export interface RazerSessionOptions { hidApi?:HidHost; timeoutMs?:number }
 export interface RazerSession extends EventTarget {
   connect():Promise<RazerDeviceState>; read():Promise<RazerDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<RazerDeviceState>;
@@ -82,12 +82,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
   private transaction = 0;
 
   constructor(device:HidTransport, private readonly match:RazerAdapterMatch, options:RazerSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 20 || timeoutMs > 10000) throw new Error('Invalid Razer timeout.');
-    super(device, {...options}, {label:'Razer', timeoutMs, text:{
-      consentRead:'Explicit confirmation is required for experimental Razer reads.',
-      readOnly:'Razer settings are read-only because a field could not be decoded. Read settings again before applying.',
-    }});
+    super(device, options, {label:'Razer', timeoutMs:options.timeoutMs ?? 1800});
   }
 
   protected identityHolds():boolean {

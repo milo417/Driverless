@@ -50,7 +50,6 @@ export const FINALMOUSE_DEVICES:Record<number, readonly [string, 'wired' | 'rece
   0x0311:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
 };
 
-export const RAZER_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = Object.freeze(Object.fromEntries(RAZER_BROWSER_CANDIDATES.map(row => [row.productId, row.connection])));
 export const PULSAR_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = {0x9604:'wired', 0x5602:'receiver'};
 export type AdapterFeature = 'dpi' | 'polling' | 'lod' | 'debounce' | 'motion-sync' | 'angle-snapping' | 'sleep' | 'buttons' | 'macros' | 'lighting' | 'battery' | 'firmware' | 'angle-tuning' | 'ripple';
 export type AdapterCandidate = {
@@ -174,10 +173,12 @@ export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
   ...KSNAKE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'ksnake-x11-config','experimental-device')),
 ];
 
+/** Catalog identity kinds whose identifiers are USB vendor and product IDs. Protocol reply IDs, keyboard and demo identities are not. */
+export const USB_IDENTITY_KINDS: ReadonlySet<string> = new Set(['usb-product', 'receiver-or-accessory', 'vendor-declared-transport']);
+
 type CatalogIdentity = {identityKind:string; identifiers:readonly {vendorId:number; productId:number}[]};
 export function catalogSupport(record:CatalogIdentity) {
-  // Protocol reply IDs, keyboard and demo identities must never match USB support.
-  const usbIdentity = ['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport'].includes(record.identityKind);
+  const usbIdentity = USB_IDENTITY_KINDS.has(record.identityKind);
   const identifiers = [...new Map(record.identifiers.map(id => [`${id.vendorId}:${id.productId}`, id])).values()];
   const matches = usbIdentity ? identifiers.flatMap(id => {
     const match = ADAPTER_CANDIDATES.find(item => item.vendorId === id.vendorId && item.productId === id.productId);

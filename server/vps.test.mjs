@@ -6,20 +6,19 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTestDatabase } from '../tests/helpers/test-database.mjs';
 
-test('VPS production static routes, API authentication, reporting and stored rows',{timeout:15000},async()=>{
+test('VPS API authentication, reporting, body limits and stored rows',{timeout:15000},async()=>{
   const probe=createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');const port=probe.address().port;await new Promise(r=>probe.close(r));
   const database=await createTestDatabase();await database.migrate();
   const token='integration-test-only-admin-token-00000000000000';
   const origin=`http://localhost:${port}`;
-  const child=spawn(process.execPath,['server/vps.mjs'],{cwd:resolve(import.meta.dirname,'..'),env:{...process.env,DATABASE_URL:database.url,ORIGIN_SHARED_SECRET:'',API_ONLY:'',PORT:String(port),PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token},stdio:['ignore','pipe','pipe']});
+  const child=spawn(process.execPath,['server/vps.mjs'],{cwd:resolve(import.meta.dirname,'..'),env:{...process.env,DATABASE_URL:database.url,ORIGIN_SHARED_SECRET:'',PORT:String(port),PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token},stdio:['ignore','pipe','pipe']});
   const exited=once(child,'exit');let diagnostic='';child.stderr.on('data',d=>diagnostic+=d.toString());
   try{
     await Promise.race([once(child.stdout,'data'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('startup timeout')),5000);t.unref();})]);
-    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);assert.equal((await health.json()).storage,'vps-postgres');
-    const page=await fetch(origin);assert.equal(page.status,200);const html=await page.text();assert.ok(html.includes('Driverless'));assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
-    for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)){assert.equal((await fetch(origin+match[1])).status,200);}
-    assert.equal((await fetch(origin+'/admin')).status,200);
-    assert.equal((await fetch(origin+'/.env')).status,404);
+    const framingDenied=response=>{assert.ok(response.headers.get('content-security-policy').includes("frame-ancestors 'none'"));assert.equal(response.headers.get('x-frame-options'),'DENY');};
+    const health=await fetch(`${origin}/api/v1/health`);assert.equal(health.status,200);framingDenied(health);assert.deepEqual(await health.json(),{ok:true});
+    // Without WEBSITE_ORIGIN the API serves no pages.
+    for(const path of ['/','/mouse','/assets/index.js']){const response=await fetch(origin+path);assert.equal(response.status,404);framingDenied(response);}
     assert.equal((await fetch(origin+'/api/v1/admin/devices')).status,401);
     assert.equal((await fetch(origin+'/api/v1/admin/devices',{headers:{Authorization:`Bearer ${token}`}})).status,200);
     const fixture={schemaVersion:1,consentVersion:'device-report-v1',consent:true,submissionId:crypto.randomUUID(),device:{vendorId:1000,productId:1001,productName:'HTTP test',collections:[{path:'0',usagePage:65280,usage:1,input:[],output:[],feature:[]}]},context:{model:'',connection:'unknown',firmware:'',notes:''}};
@@ -30,17 +29,17 @@ test('VPS production static routes, API authentication, reporting and stored row
     assert.equal((await fetch(origin+'/api/v1/reports',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:captureBody})).status,413);
     assert.equal((await fetch(origin+'/api/v1/protocol-captures',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:' '.repeat(786433)})).status,413);
     const stored=await database.open();
-    try{assert.equal((await stored.prepare('SELECT COUNT(*) AS n FROM reports').first()).n,1);assert.equal((await stored.prepare('SELECT COUNT(*) AS n FROM protocol_captures').first()).n,1);}
+    try{assert.equal((await stored.query('SELECT COUNT(*) AS n FROM reports')).rows[0].n,1);assert.equal((await stored.query('SELECT COUNT(*) AS n FROM protocol_captures')).rows[0].n,1);}
     finally{await stored.close();}
   }finally{if(child.exitCode===null)child.kill('SIGTERM');await exited;await database.drop();}
 });
 
-test('API-only origin authenticates the edge, preserves admin auth and trusts only its client IP',{timeout:15000},async()=>{
+test('the origin authenticates the edge, preserves admin auth and trusts only its client IP',{timeout:15000},async()=>{
   const database=await createTestDatabase();await database.migrate();
   const token='integration-test-only-admin-token-00000000000000';
   const originToken='integration-test-only-origin-token-000000000000';
   const origin='https://mouselab.test';
-  const child=fork(resolve(import.meta.dirname,'vps.mjs'),[],{env:{...process.env,DATABASE_URL:database.url,PORT:'0',HOST:'127.0.0.1',PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token,API_ONLY:'1',ORIGIN_SHARED_SECRET:originToken},stdio:['ignore','pipe','pipe','ipc']});
+  const child=fork(resolve(import.meta.dirname,'vps.mjs'),[],{env:{...process.env,DATABASE_URL:database.url,PORT:'0',HOST:'127.0.0.1',PUBLIC_ORIGIN:origin,ADMIN_TOKEN:token,ORIGIN_SHARED_SECRET:originToken},stdio:['ignore','pipe','pipe','ipc']});
   const exited=once(child,'exit');let diagnostic='';child.stderr.on('data',data=>diagnostic+=data.toString());
   try {
     const [ready]=await Promise.race([once(child,'message'),exited.then(()=>{throw Error(diagnostic)}),new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('startup timeout')),5000);timer.unref();})]);
@@ -67,7 +66,7 @@ test('API-only origin authenticates the edge, preserves admin auth and trusts on
 // Starts server/vps.mjs with a complete configuration plus overrides and
 // resolves when it exits, which a refused configuration does at startup.
 async function refusedStartup(overrides) {
-  const env={...process.env,PORT:'0',HOST:'127.0.0.1',ADMIN_TOKEN:'integration-test-only-admin-token-00000000000000',API_ONLY:'1',...overrides};
+  const env={...process.env,PORT:'0',HOST:'127.0.0.1',ADMIN_TOKEN:'integration-test-only-admin-token-00000000000000',...overrides};
   const child=fork(resolve(import.meta.dirname,'vps.mjs'),[],{env,stdio:['ignore','ignore','pipe','ipc']});
   let diagnostics='';
   child.stderr.on('data',chunk=>{diagnostics+=chunk;});

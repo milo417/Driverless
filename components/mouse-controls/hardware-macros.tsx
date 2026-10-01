@@ -34,7 +34,7 @@ function EventFields({ event, store, index, enabled, onChange }: { event: Device
 
 }
 
-function MacroSlotEditor({ state, slot, enabled, onApply, cache, scope }: { state: DeviceRuntimeState; slot: MacroSlot; enabled: boolean; onApply?: ApplyCommand; cache: MacroDraftCache; scope: string }) {
+function MacroSlotEditor({ state, slot, enabled, onApply, cache, scope }: { state: DeviceRuntimeState; slot: MacroSlot; enabled: boolean; onApply: ApplyCommand; cache: MacroDraftCache; scope: string }) {
   const l = useControlText();
   const store = state.macros!;
   const [events, setEvents] = useState<DeviceMacroEvent[]>(() => (cache.get(slot.id)?.events ?? slot.events)?.map(event => ({ ...event })) ?? []);
@@ -58,7 +58,7 @@ function MacroSlotEditor({ state, slot, enabled, onApply, cache, scope }: { stat
   }
   const [page, setPage] = useState(0);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const editable = enabled && !!onApply && state.writeMode !== 'read-only' && slot.editable && Array.isArray(slot.events);
+  const editable = enabled && state.writeMode !== 'read-only' && slot.editable && Array.isArray(slot.events);
   const bytes = macroDraftByteLength(store, events);
   const dirty = JSON.stringify(events) !== JSON.stringify(slot.events);
   const command: HardwareCommand = { kind: 'macro', slot: slot.id, events };
@@ -118,13 +118,13 @@ function MacroSlotEditor({ state, slot, enabled, onApply, cache, scope }: { stat
     <div className="hc-macro-save-actions">
       {slot.byteLength > 0 && <button type="button" className="mc-button" disabled={!canDelete} onClick={() => setConfirmDelete(true)}><Trash2 size={16}/>{l('删除宏', 'Delete macro')}</button>}
       {dirty && slot.events !== undefined && <button type="button" className="mc-button" disabled={!editable} onClick={discard}>{l('取消修改', 'Discard changes')}</button>}
-      <button type="button" className="mc-button mc-button-primary" disabled={!canSave} onClick={() => { if (canSave) onApply?.(command); }}><Check size={16}/>{slot.byteLength > 0 ? l('替换设备上的宏', 'Replace stored macro') : l('保存宏', 'Save macro')}</button>
+      <button type="button" className="mc-button mc-button-primary" disabled={!canSave} onClick={() => { if (canSave) onApply(command); }}><Check size={16}/>{slot.byteLength > 0 ? l('替换设备上的宏', 'Replace stored macro') : l('保存宏', 'Save macro')}</button>
     </div>
-    {confirmDelete && <div className="hc-macro-delete-confirm" role="group" aria-label={l('确认删除宏', 'Confirm macro deletion')}><p>{l(`删除设备上的宏 ${slot.id}？`, `Delete macro ${slot.id} from the device?`)} {slot.references === undefined ? l('相关按键绑定也会被清除。', 'Its button bindings will also be cleared.') : slot.references>0 ? l(`同时清除 ${slot.references} 处按键绑定。`, `${slot.references} button binding records will also be cleared.`) : ''}</p><div><button type="button" className="mc-button" disabled={!enabled} onClick={() => setConfirmDelete(false)}>{l('取消', 'Cancel')}</button><button type="button" className="mc-button" disabled={!canDelete} onClick={() => { if (canDelete) { setConfirmDelete(false); onApply?.(deletion); } }}>{l('确认删除', 'Confirm deletion')}</button></div></div>}
+    {confirmDelete && <div className="hc-macro-delete-confirm" role="group" aria-label={l('确认删除宏', 'Confirm macro deletion')}><p>{l(`删除设备上的宏 ${slot.id}？`, `Delete macro ${slot.id} from the device?`)} {slot.references === undefined ? l('相关按键绑定也会被清除。', 'Its button bindings will also be cleared.') : slot.references>0 ? l(`同时清除 ${slot.references} 处按键绑定。`, `${slot.references} button binding records will also be cleared.`) : ''}</p><div><button type="button" className="mc-button" disabled={!enabled} onClick={() => setConfirmDelete(false)}>{l('取消', 'Cancel')}</button><button type="button" className="mc-button" disabled={!canDelete} onClick={() => { if (canDelete) { setConfirmDelete(false); onApply(deletion); } }}>{l('确认删除', 'Confirm deletion')}</button></div></div>}
   </div>;
 }
 
-export function HardwareMacrosControl({state, enabled, onApply, cache, sessionId = 'local'}:{state:DeviceRuntimeState; enabled:boolean; onApply?:ApplyCommand; cache:MacroDraftCache; sessionId?:string}) {
+export function HardwareMacrosControl({state, enabled, onApply, cache, sessionId}:{state:DeviceRuntimeState; enabled:boolean; onApply:ApplyCommand; cache:MacroDraftCache; sessionId:string}) {
   const l = useControlText();
   const store = state.macros!;
   const scope = macroDraftScope(state, sessionId);

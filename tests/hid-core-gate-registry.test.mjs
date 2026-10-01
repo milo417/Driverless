@@ -9,13 +9,11 @@
 //   read-only after checking  the state turns read-only when the 'checking'
 //                             phase fires, after writeSetting()'s own check, so
 //                             only sending() can refuse (offered setters only).
-// Each call must be refused, emit no 'sending' write phase and send no write
-// frame (tests/helpers/write-frames.mjs). A refusal is a DeviceError that says
-// nothing was sent, or a family's plain Error that has no code yet; anything
-// else, such as a TypeError, is a crash and fails the test unless it is listed
-// in CRASHES. The read-only and capability refusals must also make no device
-// call at all, except for the drivers listed below that read the device before
-// they refuse.
+// Each call must be refused with a code (a DeviceError's, or the result of the
+// DPI operation port), emit no 'sending' write phase and send no write frame
+// (tests/helpers/write-frames.mjs). The read-only and capability refusals must
+// also make no device call at all: writeSetting() refuses both before the
+// family's prepare() and before the queue.
 //
 // When the connected state offers the setter, one more call with that state
 // shows the refusals are the gate's doing: the same arguments reach 'sending'
@@ -99,11 +97,19 @@ function dpiRequest(session, stage, value) {
   return makeDpiSlotRequest(offer, value);
 }
 
+/** A DPI operation result other than 'confirmed', thrown so a call records it like a setter's rejection. */
+class PortRefusal extends Error {
+  constructor(result) {
+    super(`${result.kind}: ${result.reason}`);
+    this.kind = result.kind;
+  }
+}
+
 /** Calls a setter with consent; the DPI operation's request carries its own. */
 async function invoke(session, setter, args) {
   if (setter !== DPI_OPERATION) return session[setter](...args, yes);
   const result = await session.dpiOperations.execute(dpiRequest(session, ...args));
-  if (result.kind !== 'confirmed') throw new Error(`${result.kind}: ${result.reason}`);
+  if (result.kind !== 'confirmed') throw new PortRefusal(result);
   return result.state;
 }
 
@@ -311,50 +317,6 @@ const NOT_WRITES = {
   'glorious setSettingGroup': 'selects which stored profile to read: glorious-session.ts enqueues stableProfile(profile) and publishes it, sending only the report-5 read selector',
 };
 
-/** Drivers that read the device before refusing a read-only state. */
-const READS_BEFORE_READ_ONLY = {
-  scyrox: 'readOnlyBeforeQueue: false (core/session.ts): Scyrox refuses read-only inside the queue, after its fresh read, as it did before the core',
-};
-
-/**
- * Drivers that read the device before refusing a state without the setter's
- * capability, for at least one setter. Their write bodies read a fresh
- * snapshot in the queue, and the gate checks the capability in sending(),
- * after those reads (design section 2). Design step 7 asks for no device call;
- * only a family whose own validation refuses first meets that, so every
- * driver not listed here must make none.
- */
-const READS_BEFORE_CAPABILITY = new Set([
-  'asus', 'aula', 'compx', 'corsair', 'darmoshark', 'endgame', 'endgame-profile', 'finalmouse', 'glorious', 'gwolves',
-  'hidpp', 'incott', 'keychron-m6', 'keychron-nape', 'koone', 'ksnake', 'mchose', 'ninjutso', 'pulsar', 'pulsar-cmouse',
-  'pwnage', 'rapoo', 'razer', 'roccat', 'scyrox', 'steelseries', 'steelseries-aerox3', 'valkyrie', 'zaunkoenig',
-]);
-
-/**
- * Capability refusals that are crashes in the family: its validation, which
- * runs before the gate, reads the missing capability. Nothing is sent, but the
- * refusal is a TypeError, not a checked refusal.
- */
-const CRASHES = {
-  'compx setDpiStage': 'reads state.dpi.editableStages.includes() (compx-session.ts), and a state with dpi but no editable stages has none',
-  'finalmouse setPollingRate': 'reads state.pollingRate.options (finalmouse-session.ts) before the gate',
-  'gwolves setDpiStage': 'reads state.dpi.editableStages.includes() (gwolves-session.ts), and a state with dpi but no editable stages has none',
-  'pulsar setActiveDpiStage': 'reads state.activeDpiStage!.options (pulsar-vmouse-session.ts) before the gate',
-  'pulsar-cmouse setActiveDpiStage': 'reads state.activeDpiStage!.options (pulsar-cmouse-session.ts) before the gate',
-  'pulsar-cmouse setPollingRate': 'reads state.pollingRate!.options (pulsar-cmouse-session.ts) before the gate',
-};
-
-/**
- * Setters whose write names another SettingKey than the controls use for them.
- * The capability case removes the one the write names, so the gate is still
- * tested; the setter's own key is tried too, as a todo that shows the gap.
- */
-const OTHER_TARGET = {
-  'mchose setDpiStage': { setting: 'dpi', reason: 'writes through dpiOperations with target {setting:"dpi"} (mchose-session.ts), so removing dpiStage leaves the write open' },
-  'mchose dpiOperations.execute': { setting: 'dpi', reason: 'writeDpiOperation writes with target {setting:"dpi"} (mchose-session.ts), so removing dpiStage leaves the write open' },
-  'ninjutso setButtonMapping': { setting: 'buttonAction', reason: 'calls setButtonAction, whose write names buttonAction (ninjutso-session.ts), so removing buttonMappings leaves the write open' },
-};
-
 // ----- one call, observed -----
 
 /** Records every device call and classifies each outgoing frame; reset() starts a new call. */
@@ -380,7 +342,7 @@ async function connect(driver, family) {
   const { device, options } = await stub(load);
   assert.equal(resolveMouseDriver(device)?.driver, driver, `the ${driver.id} stub must be routed to ${driver.id}`);
   const io = observe(device, writeFrameClassifier(family));
-  const session = driver.create(device, { confirmRead: true, timeoutMs: SESSION_TIMEOUT, hidApi: new EventTarget(), ...options });
+  const session = driver.create(device, { timeoutMs: SESSION_TIMEOUT, hidApi: new EventTarget(), ...options });
   const state = await session.connect();
   const phases = [];
   session.addEventListener('writephasechange', event => phases.push(event.detail));
@@ -403,18 +365,19 @@ async function call(connection, setter, args) {
 }
 
 /**
- * How a call was refused: 'request' for a coded DeviceError, a decision the
- * gate or the family made on purpose (read-only, unavailable, stale,
- * invalid-value, unsupported, ...); 'uncoded' for a family's plain Error that
- * has no code yet; 'crash' for anything else, such as a TypeError. That no
- * frame was written is asserted separately.
+ * The code of a refusal: a coded DeviceError, a decision the gate or the family
+ * made on purpose (read-only, unavailable, stale, invalid-value, unsupported,
+ * ...). The DPI operation port answers with a result instead: 'port rejected',
+ * 'port conflict', or 'port uncertain' when it cannot tell whether a write
+ * left. An 'unclassified' or 'internal' error, or anything that is not a
+ * DeviceError, such as a TypeError, is no decision and gives undefined. That
+ * no frame was written is asserted separately.
  */
 const NOT_A_DECISION = new Set(['unclassified', 'internal']);
-function refusalKind(error) {
+function refusalCode(error) {
+  if (error instanceof PortRefusal) return `port ${error.kind}`;
   const data = deviceErrorData(error);
-  if (data && !NOT_A_DECISION.has(data.code)) return 'request';
-  const original = data?.code === 'unclassified' ? error.cause : error;
-  return original?.constructor === Error ? 'uncoded' : 'crash';
+  return data && !NOT_A_DECISION.has(data.code) ? data.code : undefined;
 }
 
 const describeError = error => `${error.code ?? error.name}: ${error.message}${error.cause ? ` (cause ${error.cause.name}: ${error.cause.message})` : ''}`;
@@ -441,9 +404,8 @@ test('every setter and the DPI operation port of the MouseSession contract have 
 
 test('every exception names a registered driver', () => {
   const ids = new Set(MOUSE_DRIVERS.map(driver => driver.id));
-  const named = [...Object.keys(UNOFFERED), ...Object.keys(NOT_WRITES), ...Object.keys(CRASHES), ...Object.keys(OTHER_TARGET)].map(name => name.split(' ')[0]);
-  for (const id of [...named, ...Object.keys(READS_BEFORE_READ_ONLY), ...READS_BEFORE_CAPABILITY]) {
-    assert.ok(ids.has(id), `${id} is not a registered driver`);
+  for (const name of [...Object.keys(UNOFFERED), ...Object.keys(NOT_WRITES)]) {
+    assert.ok(ids.has(name.split(' ')[0]), `${name} does not name a registered driver`);
   }
 });
 
@@ -458,46 +420,35 @@ async function callWith(driver, family, setter, args, prepare) {
   }
 }
 
-/** Asserts the call was refused without a write, and returns how it was refused, for the diagnostics. */
+/** Asserts the call was refused with a code and without a write, and returns the code, for the diagnostics. */
 function assertRefused(name, label, args, result) {
   const context = `${name}(${JSON.stringify(args)}) ${label}: ${summarize(result)}`;
   assert.equal(result.writes, 0, `${context}; a write frame left the session`);
   assert.equal(result.sending, false, `${context}; 'sending' was emitted`);
   if (NOT_WRITES[name]) return 'not a write';
   assert.ok(result.error, `${context}; the call was not refused`);
-  const kind = refusalKind(result.error);
-  if (CRASHES[name] && label === 'without capability') {
-    assert.equal(kind, 'crash', `${name} is listed in CRASHES but ${context}; remove the entry`);
-    return 'listed crash';
-  }
-  assert.notEqual(kind, 'crash', `${context}; the family crashed instead of refusing`);
-  return kind === 'request' ? result.error.code : kind;
+  const code = refusalCode(result.error);
+  assert.ok(code, `${context}; the refusal has no code`);
+  return code;
 }
 
-/** The read-only and capability cases; returns whether the capability refusal read the device. */
+/** The read-only and capability cases: each is a coded refusal that makes no device call. */
 async function checkRefusals(t, driver, family, setter, args) {
   const name = `${driver.id} ${setter}`;
-  const setting = OTHER_TARGET[name]?.setting ?? settingOf(setter);
-  const readOnlyResult = await callWith(driver, family, setter, args, (session, state) => showPinned(session, readOnly(state)));
-  const readOnlyKind = assertRefused(name, 'read-only', args, readOnlyResult);
-  if (!READS_BEFORE_READ_ONLY[driver.id] && !NOT_WRITES[name]) {
-    assert.equal(readOnlyResult.calls, 0, `${name} read-only: ${summarize(readOnlyResult)}; a read-only refusal made device calls`);
+  const cases = [
+    ['read-only', state => readOnly(state)],
+    ['without capability', state => withoutCapability(state, settingOf(setter))],
+  ];
+  const codes = [];
+  for (const [label, prepare] of cases) {
+    const result = await callWith(driver, family, setter, args, (session, state) => showPinned(session, prepare(state)));
+    const code = assertRefused(name, label, args, result);
+    codes.push(`${label}: ${code}`);
+    if (NOT_WRITES[name]) continue;
+    assert.equal(result.calls, 0, `${name} ${label}: ${summarize(result)}; the refusal made device calls`);
+    assert.notEqual(code, 'port uncertain', `${name} ${label}: ${summarize(result)}; a refusal before any call is not uncertain`);
   }
-  const capabilityResult = await callWith(driver, family, setter, args, (session, state) => showPinned(session, withoutCapability(state, setting)));
-  const capabilityKind = assertRefused(name, 'without capability', args, capabilityResult);
-  if (!READS_BEFORE_CAPABILITY.has(driver.id) && !NOT_WRITES[name]) {
-    assert.equal(capabilityResult.calls, 0, `${name} without capability: ${summarize(capabilityResult)}; add ${driver.id} to READS_BEFORE_CAPABILITY, or refuse before reading`);
-  }
-  t.diagnostic(`read-only: ${readOnlyKind}; without capability: ${capabilityKind} after ${capabilityResult.calls} device calls`);
-  return capabilityResult.calls > 0;
-}
-
-async function checkOwnKeyTodo(t, driver, family, setter, args) {
-  const { reason } = OTHER_TARGET[`${driver.id} ${setter}`];
-  await t.test(`without its own ${settingOf(setter)} capability`, { todo: reason }, async () => {
-    const result = await callWith(driver, family, setter, args, (session, state) => showPinned(session, withoutCapability(state, settingOf(setter))));
-    assertRefused(`${driver.id} ${setter}`, 'without its own capability', args, result);
-  });
+  t.diagnostic(codes.join('; '));
 }
 
 async function checkReadOnlyAtChecking(t, driver, family, setter, args) {
@@ -518,13 +469,11 @@ async function checkSetter(t, driver, family, setter, args, offered) {
   if (offered) assert.ok(!UNOFFERED[name], `${name} is offered by the stub state; remove it from UNOFFERED`);
   else assert.ok(UNOFFERED[name], `${name} is not offered by the stub state; offer it in tests/helpers/driver-stubs.mjs or list it in UNOFFERED with the reason`);
   t.diagnostic(offered ? `offered ${JSON.stringify(args)}` : `not offered: ${UNOFFERED[name]}`);
-  const readsBeforeRefusal = await checkRefusals(t, driver, family, setter, args);
-  if (OTHER_TARGET[name]) await checkOwnKeyTodo(t, driver, family, setter, args);
+  await checkRefusals(t, driver, family, setter, args);
   if (offered && !NOT_WRITES[name]) {
     await checkReadOnlyAtChecking(t, driver, family, setter, args);
     await checkReachesSending(driver, family, setter, args);
   }
-  return readsBeforeRefusal;
 }
 
 async function checkDriver(t, driver) {
@@ -534,15 +483,8 @@ async function checkDriver(t, driver) {
   const offered = Object.fromEntries(setters.map(setter => [setter, offeredArgs(setter, probe.state, probe.session)]));
   await probe.session.disconnect();
   assert.ok(setters.length, `${driver.id} exposes no setter`);
-  const readers = [];
   for (const setter of setters) {
-    await t.test(setter, async t => {
-      if (await checkSetter(t, driver, family, setter, offered[setter] ?? UNOFFERED_ARGS[setter], !!offered[setter])) readers.push(setter);
-    });
-  }
-  if (READS_BEFORE_CAPABILITY.has(driver.id)) {
-    assert.ok(readers.length, `${driver.id} now refuses every missing capability before reading; remove it from READS_BEFORE_CAPABILITY`);
-    t.diagnostic(`reads before refusing a missing capability: ${readers.join(', ')}`);
+    await t.test(setter, t => checkSetter(t, driver, family, setter, offered[setter] ?? UNOFFERED_ARGS[setter], !!offered[setter]));
   }
 }
 

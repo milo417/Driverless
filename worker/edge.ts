@@ -2,14 +2,13 @@ import { timingSafeEqual } from 'node:crypto';
 
 interface StoredObject {body: ReadableStream; size: number; httpEtag: string;}
 export interface EdgeEnv {
-  ASSETS: Fetcher;
-  BACKEND?: Fetcher;
+  BACKEND: Fetcher;
   FILES: {
     put(key: string, value: ArrayBuffer | ReadableStream, options?: {httpMetadata?: {contentType: string}}): Promise<unknown>;
     get(key: string): Promise<StoredObject | null>;
   };
   PUBLIC_ORIGIN: string;
-  LEGACY_PUBLIC_ORIGIN?: string;
+  /** Comma-separated origins whose pages redirect to PUBLIC_ORIGIN. */
   LEGACY_PUBLIC_ORIGINS?: string;
   BACKEND_ORIGIN: string;
   ORIGIN_SHARED_SECRET: string;
@@ -83,7 +82,7 @@ export async function proxyApi(request: Request, env: EdgeEnv) {
   try {
     const maximum = input.pathname.replace(/\/$/, '') === '/api/v1/protocol-captures' ? CAPTURE_BODY_LIMIT : API_BODY_LIMIT;
     const body = writes ? await boundedBody(request, maximum) : undefined;
-    const response = await (env.BACKEND ? env.BACKEND.fetch.bind(env.BACKEND) : fetch)(target, {method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
+    const response = await env.BACKEND.fetch(target, {method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
     const output = new Headers(response.headers);
     output.set('Cache-Control', 'no-store');
     output.delete('set-cookie');
@@ -96,7 +95,7 @@ export async function proxyApi(request: Request, env: EdgeEnv) {
 /** Pages are rendered on the VPS; the edge only forwards the response. */
 export async function proxyWebsite(request: Request, env: EdgeEnv) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', {status: 405, headers: {Allow: 'GET, HEAD'}});
-  if (!env.BACKEND || !env.ORIGIN_SHARED_SECRET || env.ORIGIN_SHARED_SECRET.length < 32) return json({error: 'Website origin is not configured'}, 503);
+  if (!env.ORIGIN_SHARED_SECRET || env.ORIGIN_SHARED_SECRET.length < 32) return json({error: 'Website origin is not configured'}, 503);
   const incoming = new URL(request.url);
   const target = targetAtOrigin(incoming, env.BACKEND_ORIGIN);
   if (!target) return json({error: 'Website origin is not configured'}, 503);
@@ -143,7 +142,7 @@ const edge = {
   async fetch(request: Request, env: EdgeEnv, ctx: {waitUntil(p: Promise<unknown>): void; passThroughOnException(): void}) {
     const url = new URL(request.url);
     const path = url.pathname;
-    if ([env.LEGACY_PUBLIC_ORIGIN, ...(env.LEGACY_PUBLIC_ORIGINS || "").split(",")].includes(url.origin) && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
+    if ((env.LEGACY_PUBLIC_ORIGINS ?? '').split(',').includes(url.origin) && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
       const target = targetAtOrigin(url, env.PUBLIC_ORIGIN);
       return target ? Response.redirect(target, 308) : json({error: 'Website origin is not configured'}, 503);
     }

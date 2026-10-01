@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { requestCatalogDevices, CatalogDeviceMismatchError } = await vite.ssrLoadModule('/lib/catalog-connection.ts');
+const { requestCatalogDevices } = await vite.ssrLoadModule('/lib/catalog-connection.ts');
 const target = { name: 'Catalog model', identifiers: [{ vendorId: 0x373e, productId: 0x006b }] };
 const actual = { vendorId: 0x373e, productId: 0x006b, productName: 'Actual shared receiver', collections: [] };
 
@@ -18,7 +18,7 @@ test('catalog selection requests only the target USB IDs within the original cli
     calls += 1;
     assert.deepEqual(options, { filters: [{ vendorId: 0x373e, productId: 0x006b }] });
     return Promise.resolve([actual]);
-  } }, { ...target, identifiers: [...target.identifiers, ...target.identifiers] });
+  } }, target);
   clicking = false;
   assert.equal(calls, 1);
   const result = await selection;
@@ -43,15 +43,8 @@ test('an empty selection and browser cancellation do not supply a replacement de
   await assert.rejects(requestCatalogDevices({ requestDevice: async () => { throw cancelled; } }, target), error => error === cancelled);
 });
 
-test('a mismatched device cannot be selected for the requested catalog product', async () => {
+test('the chooser selection is returned as the browser gave it, for the matcher to judge', async () => {
   const other = { ...actual, vendorId: 0x1234 };
-  await assert.rejects(requestCatalogDevices({ requestDevice: async () => [other] }, target), CatalogDeviceMismatchError);
   const result = await requestCatalogDevices({ requestDevice: async () => [other, actual] }, target);
-  assert.deepEqual(result.devices, [actual]);
-});
-
-test('invalid USB IDs cannot accidentally widen the chooser', async () => {
-  for (const identifiers of [[{ vendorId: '14142', productId: 107 }], [{ vendorId: 0x373e, productId: -1 }], [{ vendorId: 0x373e, productId: 0x10000 }], [{ vendorId: 0x373e, productId: 1.5 }], [{ vendorId: NaN, productId: 107 }]]) {
-    await assert.rejects(requestCatalogDevices({ requestDevice() { assert.fail('Invalid IDs must not open a chooser'); } }, { ...target, identifiers }), /Invalid catalog USB identifier/);
-  }
+  assert.deepEqual(result.devices, [other, actual]);
 });

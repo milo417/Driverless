@@ -30,8 +30,8 @@ class Device extends EventTarget {
     return new DataView(data.buffer);
   }
 }
-const session = (d, options = {}) => createEndgameSession(d, {confirmRead:true, timeoutMs:50, ...options});
-const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.decodeEndgameConfig(p, candidate);};
+const session = (d, options = {}) => createEndgameSession(d, {timeoutMs:50, ...options});
+const parsed = (d, candidate = ENDGAME_CANDIDATES[0]) => {const p = new Uint8Array(1040); p[0] = 1; p.set(d.bytes, 15); return c.readEndgameConfig(p, candidate);};
 
 test('source-listed Endgame PIDs require unique FF01:2 A0/A1 feature sizes', () => {
   for (const candidate of ENDGAME_CANDIDATES) {const d = new Device(); d.productId = candidate.productId; assert.equal(matchEndgameAdapter(d).hardwareVerified, false);}
@@ -42,7 +42,6 @@ test('XM2 8K 3367:1966 exposes only the independently compared wired configurati
   assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear XM2 8K');
   const candidate=ENDGAME_CANDIDATES.find(row=>row.productId===0x1966);
   assert.equal(candidate.family,'op1-8k');assert.equal(candidate.dpiMin,50);assert.equal(candidate.dpiMax,26000);
-  assert.equal(candidate.sourceSha256,'580a47db784a535dc72d051c7f4c2cb8c9907898fd08061d3c0ce54e2b3c7dfe');
   assert.deepEqual([...candidate.pollingRates],[1000,2000,4000,8000]);
   const s=session(d);try{
     const initial=await s.connect();assert.equal(initial.hardwareVerified,false);assert.equal(initial.connection,'wired');assert.equal(initial.dpi,undefined);
@@ -67,7 +66,7 @@ test('Purple Frost 3367:1976 has its own 50-step DPI range and A7 LOD encoding',
   const d=new Device();d.productId=0x1976;d.bytes[9]=0xa7;
   const candidate=ENDGAME_CANDIDATES.find(row=>row.productId===0x1976);
   assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear OP1 8K Purple Frost Limited Edition');
-  assert.equal(candidate.family,'op1-8k-pfle');assert.equal(candidate.sourceSha256,'b387001b6fb5e6655a7a4cf36c157e7028b222a9b03677848179c7fef7bcd1ed');
+  assert.equal(candidate.family,'op1-8k-pfle');
   assert.equal(validEndgameDpi(candidate,30000),true);assert.equal(validEndgameDpi(candidate,10),false);assert.equal(validEndgameDpi(candidate,10010),false);
   const s=session(d);try{
     let state=await s.connect();assert.deepEqual(state.liftOffDistance,{current:0.7,options:[0.7,1,2]});assert.deepEqual(state.settingGroups.map(group=>group.id),['endgame-dpi-1-axes','endgame-dpi-2-axes','endgame-dpi-3-axes']);
@@ -159,7 +158,7 @@ test('tuning with unknown smoothing isolates only that field and rejects ignored
 });
 test('OP1 8K v2 3367:1978 retains its piecewise range and the independently matched v2 configuration layout',async()=>{
   const d=new Device();d.productId=0x1978;d.bytes[11]=0;const candidate=ENDGAME_CANDIDATES.find(row=>row.productId===0x1978);
-  assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear OP1 8K v2');assert.equal(candidate.family,'xm2-8k-v2');assert.equal(candidate.sourceSha256,'05612cdc3c970f5f9ffd3e15587ffe932fdf3aefe5b52a5bcb61bfabee723742');
+  assert.equal(matchEndgameAdapter(d)?.model,'Endgame Gear OP1 8K v2');assert.equal(candidate.family,'xm2-8k-v2');
   for(const value of [10,9990,10000,10050,30000])assert.equal(validEndgameDpi(candidate,value),true);
   for(const value of [0,10010,10049,30050])assert.equal(validEndgameDpi(candidate,value),false);
   const s=session(d);try{
@@ -186,8 +185,7 @@ test('v2 uses native piecewise 10/50 DPI range and source-specific polling', () 
   assert.equal(c.encodeEndgamePolling(parsed(d,v2),v2,8000).expected[5],1); assert.throws(() => c.encodeEndgamePolling(parsed(d),op1,125));
   d.bytes[111] = 1; assert.throws(() => c.encodeEndgamePolling(parsed(d,v2),v2,1000));
 });
-test('read consent sends nothing; state exposes real stages without active/current DPI', async () => {
-  const blocked = new Device(); await assert.rejects(createEndgameSession(blocked).connect(),/confirmation/); assert.equal(blocked.sends.length,0);
+test('state exposes real stages without active/current DPI', async () => {
   const d = new Device(); d.prefix = true; const s = session(d); const state = await s.connect();
   assert.equal(state.dpi,undefined); assert.equal(state.activeStage,undefined); assert.deepEqual(state.telemetry.dpiStages[1],{x:800,y:850}); assert.equal(state.dpiStageControls.stages.length,3);
   await assert.rejects(s.setDpi(800,{confirm:true}),/specific DPI stage/); await assert.rejects(s.setDpiStage(2,1600),/confirmation/); assert.equal(d.sends.length,2);
@@ -272,7 +270,8 @@ test('Endgame displayed Motion Sync and Glass Mode reject polling before I/O wit
     else{d.productId=0x1980;d.bytes[111]=1;}
     const s=session(d);try {
       await s.connect();const sends=d.sends.length;
-      await assert.rejects(s.setPollingRate(mode==='motion-sync'?8000:2000,{confirm:true}),/Motion Sync|Glass Mode/);
+      // Glass Mode publishes no polling control, so the gate refuses it; Motion Sync hides only 8000 Hz.
+      await assert.rejects(s.setPollingRate(mode==='motion-sync'?8000:2000,{confirm:true}),mode==='glass'?{code:'unavailable'}:/Motion Sync/);
       assert.equal(d.sends.length,sends);assert.equal(d.opened,true);
       await s.read();
       const state=await s.setDpiStage(1,800,{confirm:true});assert.equal(state.dpiStageControls.stages[0].value,800);

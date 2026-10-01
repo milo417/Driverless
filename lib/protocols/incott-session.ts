@@ -97,14 +97,7 @@ function plan(before:Snapshot,change:Change):Write[] {
 class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSession {
   private issues=new Map<Issue,string>();
   constructor(device:HidTransport,private match:RuntimeAdapterMatch,options:MouseSessionOptions){
-    const timeoutMs=options.timeoutMs??1800;
-    if(!Number.isInteger(timeoutMs)||timeoutMs<20||timeoutMs>10000)throw new Error('Invalid Incott timeout.');
-    super(device,options,{label:'Incott',timeoutMs,text:{
-      timeout:'Incott transport timed out. Reconnect to inspect the result.',
-      busy:'Incott device is already open.',
-      identityChanged:'Incott identity or descriptor changed.',
-      closed:'Incott session disconnected.',
-    }});
+    super(device,options,{label:'Incott',timeoutMs:options.timeoutMs??1800});
   }
   protected identityHolds():boolean{
     return matchIncottAdapter(this.device)?.productId===this.match.productId;
@@ -193,8 +186,6 @@ class Session extends HidSession<DeviceRuntimeState,Snapshot> implements MouseSe
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.issues.clear();return this.publish(await this.stable());});}
   private change(target:WriteTarget,change:Change,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    // Checked before consent, as before the shared core.
-    try{this.check();}catch(error){return Promise.reject(error);}
     return this.writeSetting(target,consent,()=>{
       if(!this.shown||this.refreshRequired)throw this.fail('stale','Refresh Incott settings before editing.',{keepSession:true});
       const shown=structuredClone(this.shown),request=structuredClone(change);plan(shown,request);

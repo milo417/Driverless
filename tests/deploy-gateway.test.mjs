@@ -21,13 +21,13 @@ before(async () => { workspace = await mkdtemp(join(tmpdir(), 'driverless-gatewa
 after(() => rm(workspace, { recursive: true, force: true }));
 
 test('the gateway uploads only from a clean checkout of the release with its recorded client assets', () => {
-  assert.doesNotThrow(() => assertLocalBuildMatches(manifest, cleanCheckout, root));
+  assert.doesNotThrow(() => assertLocalBuildMatches(manifest, cleanCheckout));
   // An edit made after the build would be bundled into the Worker.
-  assert.throws(() => assertLocalBuildMatches(manifest, { ...cleanCheckout, current: { commit, dirty: true } }, root), /working tree has uncommitted changes/);
-  assert.throws(() => assertLocalBuildMatches(manifest, { ...cleanCheckout, current: { commit: 'b'.repeat(40), dirty: false } }, root), /HEAD is bbbbbbbbbbbb/);
+  assert.throws(() => assertLocalBuildMatches(manifest, { ...cleanCheckout, current: { commit, dirty: true } }), /working tree has uncommitted changes/);
+  assert.throws(() => assertLocalBuildMatches(manifest, { ...cleanCheckout, current: { commit: 'b'.repeat(40), dirty: false } }), /HEAD is bbbbbbbbbbbb/);
   // dist-website/client rebuilt after the release, or a release built before digests existed.
-  assert.throws(() => assertLocalBuildMatches(manifest, { ...cleanCheckout, clientAssets: 'd'.repeat(64) }, root), /not the build recorded in release-20260923T120000000Z/);
-  assert.throws(() => assertLocalBuildMatches({ ...manifest, clientAssets: undefined }, cleanCheckout, root), /not the build recorded/);
+  assert.throws(() => assertLocalBuildMatches(manifest, { ...cleanCheckout, clientAssets: 'd'.repeat(64) }), /not the build recorded in release-20260923T120000000Z/);
+  assert.throws(() => assertLocalBuildMatches({ ...manifest, clientAssets: undefined }, cleanCheckout), /not the build recorded/);
 });
 
 test('the gateway refuses when the VPS runs another commit', () => {

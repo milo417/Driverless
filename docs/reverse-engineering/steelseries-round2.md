@@ -57,7 +57,7 @@ The older alternate Rival 3 PID `184C`, bootloader `1825`, other firmware replie
 
 ## Session safety and verification
 
-Each operation uses a per-device owner and serialized queue. Reads need explicit experimental-read confirmation; writes need explicit confirmation. Timeout, unplug, unexpected input, malformed data, cancellation or descriptor change invalidate the session and prevent queued follow-up writes. Late `open()` completion retains ownership until cleanup closes the handle.
+Each operation uses a per-device owner and serialized queue. Writes need explicit confirmation. Timeout, unplug, unexpected input, malformed data, cancellation or descriptor change invalidate the session and prevent queued follow-up writes. Late `open()` completion retains ownership until cleanup closes the handle.
 
 A displayed state is based on two matching complete hardware snapshots. A write captures that displayed snapshot at invocation, before it enters the queue, then obtains two fresh complete snapshots. Any changed slot, active index, count, DCPI or polling value rejects the write and terminates this session; reconnect and read settings before editing again. A no-op performs no settings mutation or save request.
 

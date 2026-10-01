@@ -11,8 +11,9 @@ after(()=>vite.close());
 const c=await vite.ssrLoadModule('/lib/protocols/darmoshark-light-codec.ts');
 const {createDarmosharkSession}=await vite.ssrLoadModule('/lib/protocols/darmoshark-session.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const {canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
-const yes={confirm:true},session=d=>createDarmosharkSession(d,{confirmRead:true,timeoutMs:50}),writes=d=>d.sends.filter(q=>q[0]===5&&q[3]===5);
+const yes={confirm:true},session=d=>createDarmosharkSession(d,{timeoutMs:50}),writes=d=>d.sends.filter(q=>q[0]===5&&q[3]===5);
 const change=(s,mode)=>s.setSettingGroup('darmoshark-light-mode',{mode},yes);
 const admitted=DARMOSHARK_BATCH_MODELS.filter(([pid])=>![0x072d,0x0722].includes(pid));
 test('lighting admission matches fourteen exact source definitions and never creates more models',()=>{
@@ -102,5 +103,5 @@ test('queued lighting or profile edits cannot reuse the preceding result as thei
 });
 test('unavailable lighting gets its own unified notice without enabling a control',async()=>{
   const d=new DarmosharkBatchDevice(0x073c),s=session(d);d.onReply=(r,q)=>q[0]===5?r.slice(0,8):r;
-  try{const state=await s.connect();const html=renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'lighting',onApply(){},onApplyCommand(){}}));assert.match(html,/data-feature-issue="lighting"/);assert.match(html,/灯光读取失败/);assert.doesNotMatch(html,/鼠标灯效/);}finally{await s.disconnect();}
+  try{const state=await s.connect();const html=renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'lighting',onApply(){},onApplyCommand(){}}));assert.match(html,/data-feature-issue="lighting"/);assert.match(html,/灯光读取失败/);assert.doesNotMatch(html,/鼠标灯效/);}finally{await s.disconnect();}
 });

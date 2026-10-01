@@ -19,6 +19,7 @@ const codec = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-codec.ts');
 const { matchPulsarVAdapter, createPulsarVSession } = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 
 function channel() {
   return {
@@ -123,7 +124,6 @@ class Receiver extends EventTarget {
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const sessionFor = (device, options = {}) => createPulsarVSession(device, {
-  confirmRead: true,
   timeoutMs: 100,
   commandIntervalMs: 0,
   ...options,
@@ -215,7 +215,7 @@ test('Pulsar lighting a hanging optional GET remains terminal and cannot overlap
 test('Pulsar lighting groups render in the unified lighting section with native bounds and busy locking',async()=>{
   const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;const s=sessionFor(d);try{
     const state=await s.connect(),count=d.sends.length,neverWrite=()=>assert.fail('Render must not write');
-    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'lighting',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
+    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'lighting',onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
     const html=render({});assert.match(html,/鼠标灯光/);assert.match(html,/接收器指示灯/);assert.match(html,/aria-label="灯光亮度"[^>]*min="1" max="10" step="1"[^>]*value="7"/);
     const busy=render({busy:true});const fields=(busy.match(/<input\b[^>]*>/g)||[]).filter(tag=>/aria-label="(?:鼠标灯光开关|接收器指示灯开关|灯光亮度)"/.test(tag));assert.equal(fields.length,3);assert.ok(fields.every(tag=>tag.includes('disabled=""')));assert.equal(d.sends.length,count);
   }finally{await s.disconnect();}
@@ -223,7 +223,7 @@ test('Pulsar lighting groups render in the unified lighting section with native 
 
 test('the minimum transfer timeout permits the default Pulsar command interval', async () => {
   const device = new Receiver();
-  const session = createPulsarVSession(device, { confirmRead: true, timeoutMs: 20 });
+  const session = createPulsarVSession(device, { timeoutMs: 20 });
   const state = await session.connect();
   assert.equal(state.hardwareVerified, false);
   assert.ok(device.sends.length > 1);
@@ -235,7 +235,7 @@ test('cancel and unplug interrupt the Pulsar interval before another command is 
   for (const action of ['cancel', 'unplug']) {
     const device = new Receiver();
     const hidApi = new EventTarget();
-    const session = createPulsarVSession(device, { confirmRead: true, hidApi });
+    const session = createPulsarVSession(device, { hidApi });
     const pending = session.connect();
     while (!device.reads) await tick();
     assert.equal(device.sends.length, 1);
@@ -335,15 +335,6 @@ test('only eS Xlite identities and one precise vendor feature collection match',
     assert.throws(() => sessionFor(device));
     assert.equal(device.opens, 0);
   }
-});
-
-test('explicit experimental-read confirmation is required before opening', async () => {
-  const device = new Receiver();
-  const session = createPulsarVSession(device);
-  await assert.rejects(session.connect(), /confirmation/);
-  assert.equal(device.opens, 0);
-  assert.equal(device.sends.length, 0);
-  await session.disconnect();
 });
 
 test('Pulsar readback exposes only returned telemetry and rechecks identity and selection', async () => {

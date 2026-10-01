@@ -42,7 +42,7 @@ class Mouse extends EventTarget {
   }
   writes(){return this.sends.filter(q=>q[0]===7);}
 }
-const sessionFor=(d,opts={})=>createEeprom16Session(d,{confirmRead:true,timeoutMs:60,...opts});
+const sessionFor=(d,opts={})=>createEeprom16Session(d,{timeoutMs:60,...opts});
 async function connected(opts={}){const d=new Mouse();Object.assign(d,opts);const s=sessionFor(d);const state=await s.connect();return {d,s,state};}
 const macroEvents=[{type:'key',usage:4,pressed:true},{type:'delay',milliseconds:100},{type:'key',usage:4,pressed:false},{type:'delay',milliseconds:1}];
 // Payload sum without CRC is 305 (0x31 modulo 256); 0x55 - 0x31 = 0x24.
@@ -65,7 +65,7 @@ test('native and Ultra DPI boundary vectors are source-derived',()=>{
   }
   for(const [value,record] of [[10,[0,0,0,85]],[10000,[231,231,204,187]],[10050,[0,0,34,51]],[30000,[143,143,102,209]],[30100,[100,100,51,90]],[42000,[219,219,51,108]]]){
     assert.deepEqual([...codec.encodeEepromDpi(value,value,'PAW3950Ultra')],record);
-    assert.deepEqual(codec.decodeEepromDpi(Uint8Array.from(record),'PAW3950Ultra'),{x:value,y:value});
+    assert.deepEqual(codec.readEepromDpi(Uint8Array.from(record),'PAW3950Ultra'),{x:value,y:value,issues:[]});
   }
   for(const value of [0,10001,30050,42001])assert.throws(()=>codec.encodeEepromDpi(value,value,'PAW3950Ultra'));
   const values=codec.eepromDpiValues('PAW3950Ultra');assert.equal(values.length,1520);assert.equal(new Set(values).size,values.length);
@@ -75,7 +75,7 @@ test('scalar and rate vectors reject corruption',()=>{
   assert.throws(()=>codec.decodeEepromRate(3));assert.throws(()=>codec.encodeEepromRate(750));
   assert.equal(codec.decodeEepromScalar(Uint8Array.of(0xff,0x56)),255);
   assert.throws(()=>codec.decodeEepromScalar(Uint8Array.of(1,2)));
-  assert.throws(()=>codec.decodeEepromDpi(Uint8Array.of(15,15,0,0),'vgn'));
+  assert.throws(()=>codec.readEepromDpi(Uint8Array.of(15,15,0,0),'vgn'),/checksum/);
 });
 test('response validation respects DataView bounds and exact command/address/count/checksum',()=>{
   const q=codec.encodeEepromRead(12,8);const valid=reply(q,[1,2,3,4,5,6,7,8]);const b=new Uint8Array(30);b.set(valid,7);
@@ -114,7 +114,7 @@ test('values outside displayed capabilities reject without I/O and retain usable
       ()=>s.setPollingRate(2000,consent),
       ()=>s.setActiveDpiStage(4,consent),
     ]) {
-      const n=d.sends.length;await assert.rejects(operation(),/display|support|stage|enabled/i);assert.equal(d.sends.length,n);assert.equal(d.writes().length,0);
+      const n=d.sends.length;await assert.rejects(operation(),error=>['invalid-value','unavailable'].includes(error.code));assert.equal(d.sends.length,n);assert.equal(d.writes().length,0);
     }
     assert.equal((await s.read()).dpi.current,800);
   }finally{await s.disconnect();}
@@ -241,7 +241,7 @@ test('unsupported scalar values hide individual capabilities without inventing s
 test('ATK mismatched or disabled coupled sleep hides the sleep control',async()=>{
   for(const [address,value] of [[181,0],[183,12]]){
     const d=new Mouse();Object.assign(d,atkOptions);d.memory.set(scalar(value),address);const s=sessionFor(d);
-    try{const state=await s.connect();assert.equal(state.sleepTimeout,undefined);await assert.rejects(s.setSleepTimeout(2,consent),/support/i);assert.equal(d.writes().length,0);}finally{await s.disconnect();}
+    try{const state=await s.connect();assert.equal(state.sleepTimeout,undefined);await assert.rejects(s.setSleepTimeout(2,consent),{code:'unavailable'});assert.equal(d.writes().length,0);}finally{await s.disconnect();}
   }
 });
 test('invalid and unconfirmed controls produce no I/O and retain session',async()=>{
@@ -293,8 +293,8 @@ for(const [cid,mid] of [[250,250],[109,250],[250,28]])test(`unknown VGN identity
   try {
     for(const key of ['liftOffDistance','debounce','motionSync','angleSnapping','sleepTimeout','settingGroups'])assert.equal(state[key],undefined);
     const sends=d.sends.length;
-    await assert.rejects(s.setSettingGroup('rippleControl',{enabled:1},consent),/not supported/i);
-    for(const run of [()=>s.setLiftOffDistance(2,consent),()=>s.setDebounce(4,consent),()=>s.setMotionSync(true,consent),()=>s.setAngleSnapping(true,consent),()=>s.setSleepTimeout(2,consent)])await assert.rejects(run(),/not supported/i);
+    await assert.rejects(s.setSettingGroup('rippleControl',{enabled:1},consent),{code:'unavailable'});
+    for(const run of [()=>s.setLiftOffDistance(2,consent),()=>s.setDebounce(4,consent),()=>s.setMotionSync(true,consent),()=>s.setAngleSnapping(true,consent),()=>s.setSleepTimeout(2,consent)])await assert.rejects(run(),{code:'unavailable'});
     assert.equal(d.sends.length,sends);assert.equal(d.writes().length,0);assert.equal(d.opened,true);
     // This fix gates only the newly introduced controls; existing native DPI
     // admission remains unchanged and still verifies its separate readback.

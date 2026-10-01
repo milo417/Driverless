@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareSession, type HardwareSessionPhase } from '../../components/hardware-session';
-import { snapshotDevice } from '../../lib/hid';
+import { matchRuntimeAdapter, snapshotDevice } from '../../lib/hid';
 import { AeroxDevice } from '../helpers/steelseries-aerox-device.mjs';
 import vectors from './steelseries-aerox-buttons.json';
 
@@ -26,6 +26,7 @@ window.fetch = (input, init) => {
   return fetchAsset(input, init);
 };
 const snapshot = snapshotDevice(device);
+const adapter = matchRuntimeAdapter(device)!;
 Object.assign(window, { steelseriesR02: {
   snapshot: () => ({ ...structuredClone(observations), scenario, source: 'production HardwareSession and registry with synthetic transport',
     raw: { ...device.snapshot(), buttons: [...device.buttonBytes] }, sent: device.sent.map(frame => [...frame]),
@@ -52,7 +53,7 @@ function App() {
       }}/>模拟忽略按键 SET</label>
       <button id="r02-external-change" onClick={() => { device.buttonBytes[39] ^= 1; }}>模拟外部按键参数变化</button>
     </div>
-    {mounted && <HardwareSession device={device} snapshot={snapshot} connected={true} reportedSupport={null} onStatusChange={onStatusChange}/>} 
+    {mounted && <HardwareSession device={device} adapter={adapter} snapshot={snapshot} connected={true} reportedSupport={null} onStatusChange={onStatusChange}/>} 
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

@@ -12,13 +12,14 @@ const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: []
 after(() => vite.close());
 const { retainedMacroDraftsFor, macroDraftScope, macroDraftHasConflict, rememberMacroDraft, reviewMacroDraft, confirmMacroDraftWrite, exportMacroDrafts } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const { ninjutsoMacroStore, encodeNinjutsoMacroEvents } = await vite.ssrLoadModule('/lib/protocols/ninjutso-macros.ts');
 const delay = milliseconds => [{ type: 'delay', milliseconds }];
 const neverWrite = () => { throw new Error('Draft restoration and rendering cannot write hardware'); };
-const render = (state, cache, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { state, macroDraftCache: cache, connected: true, initialTab: 'macros', onApply: neverWrite, onApplyCommand: neverWrite, ...extra })));
+const render = (state, cache, extra = {}) => visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state, macroDraftCache: cache, connected: true, initialTab: 'macros', onApply: neverWrite, onApplyCommand: neverWrite, ...extra })));
 const saveButton = html => (html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? []).find(button => /替换设备上的宏|保存宏/.test(button));
 const deleteButton = html => (html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? []).find(button => /删除宏/.test(button));
-const rememberForState = (cache, state, slot, events, sessionId = 'local') => {
+const rememberForState = (cache, state, slot, events, sessionId = 'session') => {
   const current = state.macros.slots.find(row => row.id === slot).events;
   rememberMacroDraft(cache, slot, current, events, current, macroDraftScope(state, sessionId));
 };
@@ -110,7 +111,7 @@ test('a remounted editor restores drafts, requires review when its source change
   assert.match(html, /value="234567"/); assert.match(html, /设备上的宏已改变/);
   assert.match(saveButton(html), /disabled=""/); assert.match(html, /已核对，继续使用草稿/);
   assert.deepEqual(cache.get(1).events, delay(234567)); assert.deepEqual(cache.get(2).events, delay(500));
-  reviewMacroDraft(cache, 1, changed.macros.slots[0].events, macroDraftScope(changed, 'local'));
+  reviewMacroDraft(cache, 1, changed.macros.slots[0].events, macroDraftScope(changed, 'session'));
   html = render(changed, cache); assert.doesNotMatch(html, /设备上的宏已改变/); assert.doesNotMatch(saveButton(html), /disabled=""/);
 });
 

@@ -10,17 +10,17 @@
 | `Deploy frontend manually` | 仅 `workflow_dispatch` | 对所选版本先执行完整 CI，再迁移数据库、发布并验证 VPS 上的 API 与网站，最后经 `deploy-gateway.mjs` 核对后部署同一提交的 Cloudflare 静态资源与网关 Worker |
 | `Protocol research` | 相关 PR、手动运行或每周调度；没有 push 触发 | 先核对已提交派生快照，再对 `research/protocols` 做类型检查并运行全部 `research/tests`（`npm run test:research`）；公开来源刷新保持独立 |
 
-`CI` 调用与本地相同的 `node scripts/verify.mjs --shard=N/4`。排序后的全部 `server/*.test.mjs` 和 `tests/*.test.mjs` 以索引取模分片，每个文件恰好进入一片，`research/tests` 不在其中；4 片最多并行 2 片，每片最多并行 2 个文件。每片都保留类型检查、VPS 客户端、SSR 运行包和 Wrangler dry-run，25 分钟上限不变。`fail-fast: false` 保留其他片的独立诊断；最终 `Types, builds and database tests` 只有全部片成功才成功，取消、跳过和失败均不得放行手动部署。同一 PR 的新推送会取消旧运行；`main` 推送和部署调用的运行不会被取消。
+`CI` 分成一个构建任务和 4 个测试分片。构建任务只跑一次：类型检查、`npm run build:website`（VPS 发布包及其冒烟检查）和 Wrangler dry-run。每个分片先用 Vite 构建 SSR 网站（测试只需要这份产物），再运行 `node scripts/verify.mjs --tests-only --shard=N/4`。排序后的全部 `server/*.test.mjs` 和 `tests/*.test.mjs` 以索引取模分片，每个文件恰好进入一片，`research/tests` 不在其中；4 片最多并行 2 片，每片最多并行 2 个文件，每个任务上限 25 分钟。`fail-fast: false` 保留其他片的独立诊断；最终 `Types, builds and database tests` 只有构建任务和全部分片都成功才成功，取消、跳过和失败均不得放行手动部署。本地 `npm test`（即 `node scripts/verify.mjs`）用一条命令跑完同样的检查：类型检查、VPS 客户端与发布包构建、全部测试文件（每次 2 个），最后 Wrangler dry-run。同一 PR 的新推送会取消旧运行；`main` 推送和部署调用的运行不会被取消。
 
-文件期限包含加载、执行和清理，默认 300 秒。已实测较慢的 `tests/hid-razer.test.mjs` 和 `tests/hid-gwolves-new.test.mjs` 使用 900 秒；采用完整相对路径匹配，不扩大到其他 HID 测试。`tests/hid-compx.test.mjs` 和 `tests/hid-koone.test.mjs` 在测试里让厂商 settle 等待按 0 毫秒执行（仍是可被取消打断的定时器，调度记录的仍是生产毫秒数），生产等待值由各文件的 settle delay 测试逐项断言。`runTests` 显式传入的 `timeoutMs` 优先于专属值和默认值，未传入时才自动选择；零、负数或非法值被拒绝。TAP 和逐文件 JSON 状态在 `outputs/verify-tests/`，每行 `files[].timeoutMs` 记录实际预算；顶层 `timeoutMs` 为显式覆盖值，自动选择时为 `null`，`defaultTimeoutMs` 为 300000。启动与结束日志也输出实际预算。CI 使用 `always()` 保留已产生的结果 7 天。Nape DOM 测试的默认诊断目录也在此上传范围内，可通过 `NAPE_DOM_OUTPUT_DIR` 覆盖。
+文件期限包含加载、执行和清理，默认 300 秒。已实测较慢的 `tests/hid-razer.test.mjs` 使用 900 秒；采用完整相对路径匹配，不扩大到其他 HID 测试。`tests/hid-compx.test.mjs`、`tests/hid-gwolves-new.test.mjs` 和 `tests/hid-koone.test.mjs` 在测试里让厂商 settle 等待按 0 毫秒执行（仍是可被取消打断的定时器，调度记录的仍是生产毫秒数），生产等待值由各文件的 settle delay 测试逐项断言。TAP 和逐文件 JSON 状态在 `outputs/verify-tests/`，每行 `files[].timeoutMs` 记录实际预算，`defaultTimeoutMs` 为 300000。启动与结束日志也输出实际预算。CI 使用 `always()` 保留已产生的结果 7 天。Nape DOM 测试的默认诊断目录也在此上传范围内，可通过 `NAPE_DOM_OUTPUT_DIR` 覆盖。
 
-POSIX 进程组先 TERM、1 秒后 KILL；本地 Windows 只保证直属子进程终止，未验证 Windows 进程树清理。超时仍返回非零，进程未结束不能仅凭最后一个 `ok` 判为通过；`queued/running` 只表示未完成。900 秒专属预算只代表时限选择，完整通过仍须正常退出和最终 TAP 统计；远端分片吞吐及 25 分钟 job 总预算以对应提交的 CI 结果验收。不可改动生产 USB 等待、跳过测试或删除时序断言来压缩耗时。
+每个测试文件在自己的进程组里运行，超时或取消时整组先 TERM、1 秒后 KILL。超时仍返回非零，进程未结束不能仅凭最后一个 `ok` 判为通过；`queued/running` 只表示未完成。900 秒专属预算只代表时限选择，完整通过仍须正常退出和最终 TAP 统计；远端分片吞吐及 25 分钟 job 总预算以对应提交的 CI 结果验收。不可改动生产 USB 等待、跳过测试或删除时序断言来压缩耗时。
 
 派生快照必须在共享源码合并后重建。`driver-coverage` 的传递输入哈希改变也会触发失配；不要只看设备计数。按 README 的生成/复查命令更新两份 ledger；`Protocol research` 工作流只检查、不重建，也不跳过依赖缺失的证据测试。
 
 CI 使用临时 PostgreSQL 18 service，`TEST_DATABASE_URL` 指向该 runner 的数据库。文件里的数据库密码只用于这次临时容器，不是 VPS 密码。每个测试数据库是一个隔离 schema，用完删除；CI 不连接生产 PostgreSQL、R2 或 VPS。没有 `TEST_DATABASE_URL` 的环境（本机）由测试自己启动临时 PostgreSQL（`embedded-postgres`），同样全部运行。发布包构建里的冒烟检查总是使用这种临时 PostgreSQL。
 
-`npm run build:website` 生成欧洲 VPS 使用的发布包（API 与 SSR 网站，同一提交）和客户端资源；`npm run build:edge` 是该构建的兼容别名。Cloudflare Worker 本身只负责静态资源、公开入口和经 VPC/Tunnel 到 VPS 的代理，不在 Cloudflare 执行 SSR。
+`npm run build:website` 生成欧洲 VPS 使用的发布包（API 与 SSR 网站，同一提交）和客户端资源。Cloudflare Worker 本身只负责静态资源、公开入口和经 VPC/Tunnel 到 VPS 的代理，不在 Cloudflare 执行 SSR。
 
 两个官方 GitHub Actions 固定到已核实的 v6 提交哈希；Node.js 项目运行时固定为 22。GitHub token 只有 `contents: read`；checkout 不持久化凭证。PR 测试不继承 Cloudflare 或 SSH 密钥。没有自动部署 push 触发器，也没有 `pull_request_target`。
 

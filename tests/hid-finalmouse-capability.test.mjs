@@ -8,7 +8,7 @@ const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.ur
 after(() => vite.close());
 const {createFinalmouseSession} = await vite.ssrLoadModule('/lib/protocols/finalmouse-session.ts');
 const consent = {confirm:true};
-const create = device => createFinalmouseSession(device, {confirmRead:true, timeoutMs:80});
+const create = device => createFinalmouseSession(device, {timeoutMs:80});
 
 for (const pid of [0x0100, 0x0300]) {
   for (const condition of ['missing', 'malformed', 'unknown']) test(`Finalmouse ${pid.toString(16)} hidden indicator ${condition} rejects direct writes before I/O`, async () => {
@@ -18,7 +18,7 @@ for (const pid of [0x0100, 0x0300]) {
       const state = await session.connect();
       assert.equal(state.settingGroups?.some(group => group.id === 'receiverLedMode'), false);
       const count = device.io.length;
-      await assert.rejects(session.setSettingGroup('receiverLedMode', {mode:0}, consent), /unavailable/i);
+      await assert.rejects(session.setSettingGroup('receiverLedMode', {mode:0}, consent), {code:'unavailable'});
       assert.equal(device.io.length, count);
       assert.equal(device.writes().length, 0);
       const next = await session.setDpi(1200, consent);

@@ -93,7 +93,7 @@ function LandingContent() {
       <section className="home-brand-support" aria-labelledby="home-brands-title">
         <h2 id="home-brands-title">{en ? 'Find your mouse.' : '找到你的鼠标。'}</h2>
         <p>{en ? 'Choose a brand to browse models and their supported features.' : '选择品牌，查看支持型号和可调节的功能。'}</p>
-        <ul>{SUPPORT_OVERVIEW.map(row => <li key={row.brand}><a href={`/support?query=${encodeURIComponent(row.brand === 'ATK / VXE' ? 'ATK' : row.brand)}`}>{row.brand}</a></li>)}</ul>
+        <ul>{SUPPORT_OVERVIEW.map(row => <li key={row.brand}><a href={`/support?query=${encodeURIComponent(row.query)}`}>{row.brand}</a></li>)}</ul>
         <a className="site-text-link" href="/docs/compatibility">{en ? 'Features by brand' : '查看各品牌功能说明'}<ArrowRight size={16}/></a>
       </section>
     </main>

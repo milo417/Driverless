@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "dfdb0d221840dbde0a32fe13f4d60d773ac2edf8b180ffbd9b6037d5dcce526f",
+  "inputDigest": "8299269a442d91cdca722ef408655ebe045bd8de2fcf4bea6519a2b2cb381e17",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1542,7 +1542,7 @@
     },
     {
       "path": "lib/protocols/adapter-metadata.ts",
-      "sha256": "d71b7be425567ffb154d767bcba73a759c045720fe9b80d5c06070597d8d2f59"
+      "sha256": "a8549d23ed1ea93c4bb6c90c463daa15d8d9465d29a046a76737f7db5f74119e"
     },
     {
       "path": "lib/protocols/asus-candidates.ts",
@@ -1570,27 +1570,27 @@
     },
     {
       "path": "lib/protocols/darmoshark-candidates.ts",
-      "sha256": "4cdb0e6001d5970ea4efb33d328f4703fc3990b115cb045924676103e49248e2"
+      "sha256": "375d557a0222703bba1a86e90d019c2e850c62f264724d7752a680c478ab7cd4"
     },
     {
       "path": "lib/protocols/eeprom16-codec.ts",
-      "sha256": "538f30f735a9c9419a63512ff5b51e98d55637242c990e89617395c57b66c7bf"
+      "sha256": "00118ea88476265e15bbdd91fe436c80c52d29f10b0d5161431dcc926b608737"
     },
     {
       "path": "lib/protocols/endgame-candidates.ts",
-      "sha256": "9abd97e7d66bb176c00d7ad96e162dde7a0289ea8cef8482a505b08f52b12c71"
+      "sha256": "c06294975367af05233e9809264231ae8743f958606d5e14ed31441bcca4d4b6"
     },
     {
       "path": "lib/protocols/endgame-profile-candidates.ts",
-      "sha256": "d9e20c6adef8142678c949180b92103f1282fb75fe700461b24b1562323c4f39"
+      "sha256": "698c9ea1b5e8ef3fa233748ffb3861975e02f3ad03d41bf9fef4225e7c749a1f"
     },
     {
       "path": "lib/protocols/glorious-candidates.ts",
-      "sha256": "2c9a80c0b4a842a27972232b05489691847d6de0c45771647839847bd5c8a092"
+      "sha256": "b81fa1dcdb98d94e453d2c067b61c3889c56065d6877e6e2e4ee9bcf510ec651"
     },
     {
       "path": "lib/protocols/gwolves-candidates.ts",
-      "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
+      "sha256": "9872b2d74816ccc7b8fc3999a9c8d2c72b97a4f1c1e8d615d18b92b5beba9f61"
     },
     {
       "path": "lib/protocols/gwolves-htm-candidates.ts",
@@ -1602,7 +1602,7 @@
     },
     {
       "path": "lib/protocols/incott-codec.ts",
-      "sha256": "e4d90292e7dc4b0447974adeeddd1a0bca752665e412f4e11effd29c1cae97ff"
+      "sha256": "134e12a41cc4a82a2c8f6a1e50dcc9a1477f58375d0f39b564dbc0cf9a591f23"
     },
     {
       "path": "lib/protocols/keychron-candidates.ts",
@@ -1614,7 +1614,7 @@
     },
     {
       "path": "lib/protocols/mchose-candidates.ts",
-      "sha256": "abd0ccaccb2351d34dbdea31bf2488d5e1ce5262819b9578beb60be4022a4854"
+      "sha256": "32828a5c6fe096579bf3ebb144d26d4e140164d9fd6b41c8304819144954a2b3"
     },
     {
       "path": "lib/protocols/nape-candidates.ts",
@@ -1622,7 +1622,7 @@
     },
     {
       "path": "lib/protocols/pulsar-cmouse-candidates.ts",
-      "sha256": "0d04a1d1827a9d30a81164c549bfbeaafdbe0aa1707daca7929b3650ff68304a"
+      "sha256": "bab9ea69a345406d9baf24ec94ac281cc7f33bda041a058478543cddbc675073"
     },
     {
       "path": "lib/protocols/pwnage-models.ts",
@@ -1630,7 +1630,7 @@
     },
     {
       "path": "lib/protocols/rapoo-candidates.ts",
-      "sha256": "2231bea954627e858b40a8f82a2af769d6e658d72054363e7253fba97df74b6a"
+      "sha256": "a25c7653471a51ce9caaf2ae914983f7e20fcbf6e8521a34133ceaca7adb2f06"
     },
     {
       "path": "lib/protocols/razer-candidates.ts",
@@ -1646,19 +1646,19 @@
     },
     {
       "path": "lib/protocols/scyrox-candidates.ts",
-      "sha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836"
+      "sha256": "09a1a8c7d8e380968a01423f487efda0a01f3f130072c20b7e42ae482187856e"
     },
     {
       "path": "lib/protocols/steelseries-aerox-codec.ts",
-      "sha256": "81211da0a19fcf0972bdd0e9c70d2e0a2605863049ddadec5dc97dcde1b5cd4b"
+      "sha256": "72f533ef56134eccde462d1eef52fda7fe2e5bbc7b4be55f74e386f5d7c0b6dc"
     },
     {
       "path": "lib/protocols/steelseries-candidates.ts",
-      "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
+      "sha256": "b047382986c982a369753721b5eddeb5f475cae90452417033e0cc2628b228bd"
     },
     {
       "path": "lib/protocols/steelseries-codec.ts",
-      "sha256": "43da49eddf69b394876fad5eeaef530797a73c72800593d5273b803ac3186dc0"
+      "sha256": "fc591fc05906c01347d63650df50abec724333a5be4b88814c95efc5e66162da"
     },
     {
       "path": "lib/protocols/valkyrie-candidates.ts",
@@ -1670,7 +1670,7 @@
     },
     {
       "path": "lib/protocols/zaunkoenig-candidates.ts",
-      "sha256": "bcae1640f234198ab64ba3107ff45c77b756afca33390e65b38dd6dde13b9406"
+      "sha256": "5173fc5706e57fb056ff69b95f171f2e5d06ea1c22ac9446a59569831f1bb515"
     },
     {
       "path": "research/protocol-extraction/openmouse/current-driver-reviews.json",

@@ -35,7 +35,7 @@ Current/stored scalar DPI edits preserve an independently configured Y axis; sta
 
 ## Session behavior and limits
 
-Read access requires the shared experimental-read confirmation. The session acquires and releases device control with command 3, identifies the attached mouse with command 1, reads the profile with command 14, and reads settings with command 8. A status-1 profile reply represents a fixed profile; it does not invent a profile number. Missing/invalid optional controls remain absent while the core controls stay usable when their reads are valid.
+The session acquires and releases device control with command 3, identifies the attached mouse with command 1, reads the profile with command 14, and reads settings with command 8. A status-1 profile reply represents a fixed profile; it does not invent a profile number. Missing/invalid optional controls remain absent while the core controls stay usable when their reads are valid.
 
 Every published configuration is based on two consistent complete snapshots, with identity, profile and receiver address checked around each. An edit captures the displayed snapshot when requested, rereads it before command 7, changes one source-defined field, and reads back the entire retained snapshot. Its ACK is insufficient for success. The adapter preserves the other observed bytes, including disabled DPI records and unknown core bytes. It does not retry writes. Timeout, malformed response, unplug, drift or readback mismatch terminates the session. A late successful open is still closed.
 

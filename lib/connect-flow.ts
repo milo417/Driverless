@@ -1,5 +1,3 @@
-import { CatalogDeviceMismatchError } from './catalog-connection';
-
 /**
  * The connect panel walks a first-time user through three steps:
  * choose a device, let Driverless recognize it, then either its settings or,
@@ -79,9 +77,6 @@ export function emptyChoiceNotice(mode: ChooserMode, hasDevice: boolean): PanelN
 /** What to say when opening the chooser or reading its choice failed. */
 export function chooserErrorNotice(error: unknown, mode: ChooserMode, hasDevice: boolean): PanelNotice {
   const name = error instanceof Error ? error.name : '';
-  if (error instanceof CatalogDeviceMismatchError) {
-    return { zh: '所选设备与该产品的 USB 编号不匹配。当前设备资料未改变，请返回目录重新选择。', en: 'The selected device does not match this product’s USB IDs. Your current device details are unchanged; return to the catalog to try again.', action: 'catalog' };
-  }
   // The browser reports a closed chooser as NotFoundError.
   if (name === 'NotFoundError') {
     if (mode === 'supported') return notListed(hasDevice);

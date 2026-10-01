@@ -18,7 +18,7 @@ function seeded(options = {}) {
   device.memory.set([6, 3, 2, 74], 108);
   return device;
 }
-const create = device => createScyroxSession(device, {confirmRead:true, timeoutMs:100, settleMs:0});
+const create = device => createScyroxSession(device, {timeoutMs:100, settleMs:0});
 
 for (const row of [{mid:1, sensor:'3950', receiver:false}, {mid:5, sensor:'3955', receiver:true}]) test(`Scyrox MID ${row.mid} ${row.receiver ? 'receiver' : 'wired'} unchanged macro keeps binding and emits no SET`, async () => {
   const device = seeded(row), session = create(device);

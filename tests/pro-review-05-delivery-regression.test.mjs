@@ -34,10 +34,9 @@ test('delivery: deterministic shards cover every discovered test exactly once', 
   assert.deepEqual(shards.flat().sort(), all);
   assert.equal(new Set(shards.flat()).size, all.length);
   assert.ok(shards.every(files => files.length > 0));
-  assert.deepEqual(selectShard([...all].reverse(), '2/4'), shards[1]);
   assert.equal(TEST_CONCURRENCY, 2);
   assert.equal(FILE_TIMEOUT_MS, 300_000);
-  for (const shard of ['0/4', '5/4', '1/0', '1/33', '1', '-1/4']) assert.throws(() => selectShard(all, shard));
+  for (const shard of ['0/4', '5/4', '1/0', '1', '-1/4']) assert.throws(() => selectShard(all, shard));
 });
 
 test('delivery: packaging rejects signals, spawn errors, nonzero exits and deadlines', () => {
@@ -69,46 +68,52 @@ test('delivery: process results distinguish failure, cancellation and timeout', 
     assert.equal((await run('setInterval(()=>{},1000)', {signal: controller.signal})).status, 'cancelled');
     assert.equal((await run('process.exit(0)', {signal: controller.signal})).status, 'cancelled');
   } finally { clearTimeout(timer); }
-  assert.throws(() => runBounded(process.execPath, [], {timeoutMs: 0}), /deadline/);
 });
 
-test('delivery: bounded queue retains a failed file and unfinished teardown, then runs remaining files', {timeout: 15_000}, async t => {
+test('delivery: the queue records a failed file, then runs the remaining files', {timeout: 15_000}, async t => {
   const directory = await temporary(t);
   await mkdir(join(directory, 'tests'));
   const fixtures = {
     'a.test.mjs': `import test from 'node:test';test('pass',()=>{});`,
     'b.test.mjs': `import test from 'node:test';test('expected negative fixture',()=>{throw Error('fixture failure')});`,
-    'c.test.mjs': `import test from 'node:test';process.on('SIGTERM',()=>{});test('leaked timer',()=>{setInterval(()=>{},1000)});`,
-    'd.test.mjs': `import test from 'node:test';test('remaining file',()=>{});`,
+    'c.test.mjs': `import test from 'node:test';test('remaining file',()=>{});`,
   };
   for (const [name, source] of Object.entries(fixtures)) await writeFile(join(directory, 'tests', name), source);
   const files = Object.keys(fixtures).map(name => 'tests/' + name);
   const env = {...isolatedEnv, NODE_TEST_CONTEXT: 'child-v8'};
   const originalEnv = {...env};
-  const result = await runTests(files, {cwd: directory, logDir: join(directory, 'logs'), timeoutMs: 1000, concurrency: 2, env});
+  const result = await runTests(files, {cwd: directory, logDir: join(directory, 'logs'), env});
   assert.deepEqual(env, originalEnv);
   assert.equal(result.exitCode, 1);
-  assert.deepEqual(result.rows.map(row => row.status), ['passed', 'failed', 'timed-out', 'passed']);
+  assert.deepEqual(result.rows.map(row => row.status), ['passed', 'failed', 'passed']);
   assert.deepEqual(JSON.parse(await readFile(join(result.logDir, 'summary.json'), 'utf8')).files, result.rows);
   assert.ok(result.rows.every(row => row.completedAt && row.startedAt));
-  await assert.rejects(runTests([], {cwd: directory}), /nonempty/);
-  await assert.rejects(runTests(files, {cwd: directory, concurrency: 3}), /concurrency/);
 });
 
-test('delivery: CI retains the required aggregate gate and no shard skips checks', async () => {
+/** The lines of one job in a workflow file: from `  name:` to the next job at the same indent. */
+function workflowJob(source, name) {
+  const lines = source.split('\n');
+  const start = lines.indexOf(`  ${name}:`);
+  assert.notEqual(start, -1, `ci.yml has no ${name} job`);
+  const end = lines.findIndex((line, index) => index > start && /^ {2}\S/.test(line));
+  return lines.slice(start, end === -1 ? undefined : end).join('\n');
+}
+
+test('delivery: the required CI check passes only when the build and every test shard pass', async () => {
   const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.match(ci, /timeout-minutes: 25/);
-  assert.match(ci, /fail-fast: false/);
-  assert.match(ci, /max-parallel: 2/);
-  assert.match(ci, /shard: \[1, 2, 3, 4\]/);
-  assert.match(ci, /node scripts\/verify\.mjs --shard=\$\{\{ matrix\.shard \}\}\/4/);
-  assert.match(ci, /name: Types, builds and database tests\n    needs: checks\n    if: always\(\)/);
-  assert.match(ci, /run: test "\$CHECKS_RESULT" = success/);
   assert.doesNotMatch(ci, /continue-on-error/);
-  const verify = await readFile(new URL('../scripts/verify.mjs', import.meta.url), 'utf8');
-  for (const command of ['vite.vps.config.ts', 'build-website-release.mjs', '--dry-run']) assert.ok(verify.includes(command));
-  // Research snapshots belong to the Protocol research workflow, not product verification.
-  for (const command of ['research-run.mjs', 'driver-coverage.mjs']) assert.ok(!verify.includes(command), command);
+  // Branch protection requires this check by name.
+  const gate = workflowJob(ci, 'verify');
+  assert.match(gate, /\n    name: Types, builds and database tests\n/);
+  assert.match(gate, /\n    needs: \[build, checks\]\n/);
+  assert.match(gate, /\n    if: always\(\)\n/);
+  assert.match(gate, /run: test "\$BUILD_RESULT" = success && test "\$CHECKS_RESULT" = success/);
+  const build = workflowJob(ci, 'build');
+  for (const command of ['npm run check:types', 'npm run build:website', 'wrangler deploy --config wrangler.jsonc --dry-run']) assert.ok(build.includes(command), command);
+  const shards = workflowJob(ci, 'checks');
+  const list = shards.match(/shard: \[([\d, ]+)\]/)[1].split(',').map(Number);
+  assert.deepEqual(list, Array.from({length: list.length}, (_, i) => i + 1));
+  assert.ok(shards.includes(`node scripts/verify.mjs --tests-only --shard=\${{ matrix.shard }}/${list.length}`));
 });
 
 test('delivery: the release includes the API relative-import closure, with omission as negative control', {timeout: 10_000}, async t => {

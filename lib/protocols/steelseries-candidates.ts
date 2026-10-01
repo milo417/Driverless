@@ -2,8 +2,6 @@
 export const STEELSERIES_CANDIDATE = Object.freeze({
   vendorId:0x1038, productId:0x1824, model:'SteelSeries Rival 3',
   sourceUrl:'https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe',
-  sourceSha256:'a7c2865262a8f3237212d5edf2e4a7152127a82b56488805580ed6f759c97e53',
-  firmwareSha256:'1e99964eea4b933a1e6673b9e9f9f25e44106785244f8560ac605574b5052883',
   firmwareMinor:0x51, firmwareMajor:0,
 });
 // TrueMove Core sensor encodings cross-checked against the official native resource.

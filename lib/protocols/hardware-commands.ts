@@ -1,6 +1,6 @@
 import type { DeviceRuntimeState, MouseSession } from './runtime';
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceSettingGroup } from './settings-types';
-import { canDeleteMacro, canReplaceMacro, hasMacroDraftChange, isMacroEvent, validMacroBinding } from './macro-actions';
+import { canDeleteMacro, canReplaceMacro, hasMacroDraftChange, validMacroBinding } from './macro-actions';
 
 export type HardwareCommand =
   | { kind: 'settingGroup'; groupId: string; values: Record<string, number> }
@@ -177,47 +177,19 @@ export function canDispatchHardwareCommand(state: DeviceRuntimeState | null, ses
   return command.kind === 'settingGroup' ? typeof session.setSettingGroup === 'function' : command.kind === 'dpiColor' ? typeof session.setDpiColor === 'function' : command.kind === 'buttonAction' ? typeof session.setButtonAction === 'function' : typeof session.setDpiTable === 'function';
 }
 
-/** Adapters re-read and validate their allowlisted settings before writing to hardware. */
+/** Call the one setter the command names. Adapters re-read and validate their allowlisted settings before writing to hardware. */
 export function performHardwareCommand(session: MouseSession, command: HardwareCommand): Promise<DeviceRuntimeState> {
-  if (command?.kind === 'buttonParameters' && integer(command.button) && command.button >= 1 && command.button <= 32
-    && typeof command.actionId === 'string' && command.actionId.length > 0 && command.actionId.length <= 100
-    && record(command.values) && Object.keys(command.values).length > 0 && Object.values(command.values).every(finite)
-    && typeof session.setButtonParameters === 'function') {
-    return session.setButtonParameters(command.button, command.actionId, { ...command.values }, { confirm: true });
+  const consent = { confirm: true } as const;
+  const unsupported = () => Promise.reject(new Error('当前会话尚未提供此设置操作。'));
+  switch (command.kind) {
+    case 'settingGroup': return session.setSettingGroup ? session.setSettingGroup(command.groupId, command.values, consent) : unsupported();
+    case 'dpiTable': return session.setDpiTable ? session.setDpiTable(command.stages, consent) : unsupported();
+    case 'dpiColor': return session.setDpiColor ? session.setDpiColor(command.stage, command.color, consent) : unsupported();
+    case 'buttonAction': return session.setButtonAction ? session.setButtonAction(command.button, command.actionId, consent) : unsupported();
+    case 'keyboardBinding': return session.setKeyboardBinding ? session.setKeyboardBinding(command.button, command.binding, consent) : unsupported();
+    case 'buttonParameters': return session.setButtonParameters ? session.setButtonParameters(command.button, command.actionId, command.values, consent) : unsupported();
+    case 'macro': return session.setMacro ? session.setMacro(command.slot, command.events, consent) : unsupported();
+    case 'deleteMacro': return session.deleteMacro ? session.deleteMacro(command.slot, consent) : unsupported();
+    case 'macroBinding': return session.setMacroBinding ? session.setMacroBinding(command.button, command.binding, consent) : unsupported();
   }
-  if (command?.kind === 'macro' && integer(command.slot) && command.slot >= 1 && command.slot <= 0xffff
-    && Array.isArray(command.events) && command.events.length > 0 && command.events.every(isMacroEvent) && typeof session.setMacro === 'function') {
-    return session.setMacro(command.slot, command.events.map(event => ({ ...event })), { confirm: true });
-  }
-  if (command?.kind === 'deleteMacro' && integer(command.slot) && command.slot >= 1 && command.slot <= 0xffff && typeof session.deleteMacro === 'function') {
-    return session.deleteMacro(command.slot, { confirm: true });
-  }
-  if (command?.kind === 'macroBinding' && integer(command.button) && command.button >= 1 && command.button <= 32
-    && record(command.binding) && integer(command.binding.slot) && command.binding.slot >= 1 && command.binding.slot <= 0xffff
-    && ['repeat', 'hold', 'toggle'].includes(command.binding.mode) && integer(command.binding.repeat) && command.binding.repeat >= 1
-    && typeof session.setMacroBinding === 'function') {
-    return session.setMacroBinding(command.button, { slot: command.binding.slot, mode: command.binding.mode, repeat: command.binding.repeat }, { confirm: true });
-  }
-  if (command?.kind === 'keyboardBinding' && integer(command.button) && command.button >= 1 && command.button <= 32
-    && validKeyboardBinding(command.binding) && typeof session.setKeyboardBinding === 'function') {
-    return session.setKeyboardBinding(command.button, { usage: command.binding.usage, modifiers: command.binding.modifiers }, { confirm: true });
-  }
-  if (command?.kind === 'buttonAction' && integer(command.button) && command.button >= 1 && command.button <= 32
-    && typeof command.actionId === 'string' && command.actionId.length > 0 && command.actionId.length <= 100 && typeof session.setButtonAction === 'function') {
-    return session.setButtonAction(command.button, command.actionId, { confirm: true });
-  }
-  if (command?.kind === 'dpiColor' && integer(command.stage) && command.stage >= 1 && command.stage <= 32 && validColor(command.color) && typeof session.setDpiColor === 'function') {
-    return session.setDpiColor(command.stage, { r: command.color.r, g: command.color.g, b: command.color.b }, { confirm: true });
-  }
-  if (command?.kind === 'settingGroup' && typeof command.groupId === 'string' && command.groupId.length > 0
-    && record(command.values) && Object.keys(command.values).length > 0 && Object.values(command.values).every(finite)
-    && typeof session.setSettingGroup === 'function') {
-    return session.setSettingGroup(command.groupId, { ...command.values }, { confirm: true });
-  }
-  if (command?.kind === 'dpiTable' && Array.isArray(command.stages) && command.stages.length >= 1 && command.stages.length <= 32
-    && command.stages.every(stage => !!stage && integer(stage.x) && stage.x > 0 && integer(stage.y) && stage.y > 0)
-    && typeof session.setDpiTable === 'function') {
-    return session.setDpiTable(command.stages.map(stage => ({ x: stage.x, y: stage.y })), { confirm: true });
-  }
-  return Promise.reject(new Error('当前会话尚未提供此设置操作，或设置内容无效。'));
 }

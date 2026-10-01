@@ -113,8 +113,7 @@ export function readRapooSettings(snapshot:RapooSnapshot,candidate:RapooCandidat
   else if (!Number.isInteger(activeStage)||activeStage<0||activeStage>stageCount-1) issues.push({field:'active-stage',raw:[snapshot.settings[24],snapshot.settings[22]],
     reason:`active stage ${activeStage} does not index the ${stageCount} enabled stages; the raw byte is preserved and is not used as an index`});
   // A reverse lookup over the table, not a call into the encoder: a decoder that reaches
-  // for an encoder inherits its write-side rules, which is the whole point of the guard in
-  // scripts/decode-throw-scan.mjs.
+  // for an encoder inherits its write-side rules.
   const pollingRate=RAPOO_POLLING_RATES.find(rate=>RAPOO_POLLING_CODES[rate as keyof typeof RAPOO_POLLING_CODES]===snapshot.settings[0]);
   if (pollingRate===undefined) issues.push({field:'polling-code',raw:[snapshot.settings[0]],
     reason:`polling code ${snapshot.settings[0]} is not in the reviewed table; the raw code is preserved and no rate is assumed`});

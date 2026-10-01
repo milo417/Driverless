@@ -13,7 +13,7 @@ import type { MacroDraftCache } from '@/lib/protocols/macro-drafts';
 import { HardwareMacrosControl, MacroDraftDownloads } from './hardware-macros';
 import { DpiControls } from './hardware-dpi';
 import { DpiDraftArchive } from './dpi-draft-ui';
-import { createDpiDraftStore, type DpiDraftStore } from '@/lib/protocols/dpi-drafts';
+import type { DpiDraftStore } from '@/lib/protocols/dpi-drafts';
 import type { DpiOperationRequest } from '@/lib/protocols/dpi-operations';
 import type { ButtonDraftCache } from '@/lib/protocols/button-drafts';
 import { useSettingDraft, SettingDraftReview } from './setting-draft-ui';
@@ -21,8 +21,6 @@ import type { SettingDraftCache } from '@/lib/protocols/setting-drafts';
 import './mouse-controls.css';
 
 export type HardwareControlTab = 'performance' | 'buttons' | 'macros' | 'lighting' | 'power' | 'config';
-export { canApplyHardwareValue } from '@/lib/protocols/control-actions';
-export type { HardwareWriteKind } from '@/lib/protocols/control-actions';
 
 function Unavailable({ children }: { children?: ReactNode }) {
   const l = useControlText();
@@ -118,40 +116,33 @@ function PollingControl({ state, enabled, onApply }: { state: DeviceRuntimeState
   }}/> : <Unavailable/>;
 }
 
+/** The drafts and session id come from the caller, keyed per device, so drafts outlive a reconnect. */
 export interface HardwareControlsProps {
-  buttonDraftCache?: ButtonDraftCache;
-  settingDraftCache?: SettingDraftCache;
+  buttonDraftCache: ButtonDraftCache;
+  settingDraftCache: SettingDraftCache;
+  macroDraftCache: MacroDraftCache;
+  dpiDraftStore: DpiDraftStore;
+  dpiSessionId: string;
   state: DeviceRuntimeState | null;
   connected: boolean;
   readbackStale?: boolean;
   busy?: boolean;
   onApply: (kind: HardwareWriteKind, value: number, stage?: number) => void | Promise<DeviceRuntimeState | undefined>;
-  onApplyDpi?: (request: DpiOperationRequest) => Promise<DeviceRuntimeState | undefined>;
-  dpiDraftStore?: DpiDraftStore;
-  dpiSessionId?: string;
-  onApplyCommand?: (command: HardwareCommand) => void | Promise<DeviceRuntimeState | undefined>;
+  onApplyDpi: (request: DpiOperationRequest) => Promise<DeviceRuntimeState | undefined>;
+  onApplyCommand: (command: HardwareCommand) => void | Promise<DeviceRuntimeState | undefined>;
   initialTab?: HardwareControlTab;
-  navigation?: 'tabs' | 'sidebar';
-  macroDraftCache?: MacroDraftCache;
   deviceTools?: ReactNode;
 }
 
 /** Settings and navigation come from the connected device's reported capabilities. */
 export function HardwareControls(props: HardwareControlsProps) {
-  const [localStore] = useState(createDpiDraftStore);
-  const [localButtonDrafts] = useState<ButtonDraftCache>(() => new Map());
-  const [localSettingDrafts] = useState<SettingDraftCache>(() => new Map());
-  const store = props.dpiDraftStore ?? localStore;
   const actual = props.connected || props.readbackStale ? props.state : null;
-  const sessionId = props.dpiSessionId ?? 'local';
-  return <><HardwareControlsBody key={props.state?.settingsTarget} {...props} buttonDraftCache={props.buttonDraftCache ?? localButtonDrafts} settingDraftCache={props.settingDraftCache ?? localSettingDrafts} dpiDraftStore={store}/><DpiDraftArchive store={store} state={actual} sessionId={sessionId}/></>;
+  return <><HardwareControlsBody key={props.state?.settingsTarget} {...props}/><DpiDraftArchive store={props.dpiDraftStore} state={actual} sessionId={props.dpiSessionId}/></>;
 }
 
-function HardwareControlsBody({ state, connected, readbackStale = false, busy = false, onApply, onApplyCommand, initialTab = 'performance', navigation = 'tabs', macroDraftCache, buttonDraftCache, settingDraftCache, dpiDraftStore, dpiSessionId = 'local', onApplyDpi, deviceTools }: HardwareControlsProps) {
+function HardwareControlsBody({ state, connected, readbackStale = false, busy = false, onApply, onApplyCommand, initialTab = 'performance', macroDraftCache, buttonDraftCache, settingDraftCache, dpiDraftStore, dpiSessionId, onApplyDpi, deviceTools }: HardwareControlsProps) {
   const l = useControlText();
   const prefix = useId();
-  const [defaultMacroDraftCache] = useState<MacroDraftCache>(() => new Map());
-  const drafts = macroDraftCache ?? defaultMacroDraftCache;
   const [tab, setTab] = useState<HardwareControlTab>(initialTab);
   const [dpiDraftDirty, setDpiDraftDirty] = useState(false);
   const tabButtons = useRef<Partial<Record<HardwareControlTab, HTMLButtonElement | null>>>({});
@@ -183,13 +174,13 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
     return <SettingGroupControl key={group.id} state={actual!} group={group} settingDraftCache={settingDraftCache} sessionId={dpiSessionId} enabled={enabled && !blockedByDraft} onApply={onApplyCommand} disabledReason={blockedByDraft ? l('DPI 修改尚未保存，请先应用或取消修改。', 'Apply or discard the unsaved DPI changes first.') : undefined}/>;
   })}</div>;
 
-  if (!actual) return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-navigation={navigation} data-empty="true"><p className="hc-controls-empty">{l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.')}</p><MacroDraftDownloads cache={drafts}/>{deviceTools && <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>}</div>;
+  if (!actual) return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-empty="true"><p className="hc-controls-empty">{l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.')}</p><MacroDraftDownloads cache={macroDraftCache}/>{deviceTools && <details className="device-tools-only"><summary>{l('其他设置', 'Other settings')}</summary>{deviceTools}</details>}</div>;
 
-  return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-navigation={navigation} data-readback-stale={readbackStale || undefined} aria-label={readbackStale ? l('上次读取的设置', 'Last read settings') : undefined}>
-    <div className="mc-tabs" role="tablist" aria-orientation={navigation === 'sidebar' ? 'vertical' : 'horizontal'} aria-label={l('设置分类', 'Settings categories')}>{tabs.map((item, index) => <button key={item.id} ref={element => { tabButtons.current[item.id] = element; }} type="button" id={`${prefix}-tab-${item.id}`} role="tab" aria-controls={`${prefix}-panel-${item.id}`} aria-selected={selected === item.id} tabIndex={selected === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => {
+  return <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-readback-stale={readbackStale || undefined} aria-label={readbackStale ? l('上次读取的设置', 'Last read settings') : undefined}>
+    <div className="mc-tabs" role="tablist" aria-orientation="horizontal" aria-label={l('设置分类', 'Settings categories')}>{tabs.map((item, index) => <button key={item.id} ref={element => { tabButtons.current[item.id] = element; }} type="button" id={`${prefix}-tab-${item.id}`} role="tab" aria-controls={`${prefix}-panel-${item.id}`} aria-selected={selected === item.id} tabIndex={selected === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={event => {
       let next = index;
-      if (event.key === 'ArrowRight' || navigation === 'sidebar' && event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft' || navigation === 'sidebar' && event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
       else if (event.key === 'Home') next = 0;
       else if (event.key === 'End') next = tabs.length - 1;
       else return;
@@ -200,20 +191,20 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
       {featureNotices(item.id)}
       {item.id === 'performance' && <>
         {featureNotices('dpi')}{featureNotices('polling-rate')}{featureNotices('sensor')}
-        {hasDpi && (!actual.dpiControl && actual.dpiTable && telemetry?.dpiStages?.length ? <DpiTableControl state={actual} enabled={enabled} onApply={onApplyCommand} onApplyValue={onApply} onDraftChange={setDpiDraftDirty} draftStore={dpiDraftStore} sessionId={dpiSessionId} fresh={!readbackStale}/> : <DpiControls state={actual} enabled={enabled} fresh={!readbackStale} onApply={onApply} onApplyDpi={onApplyDpi} store={dpiDraftStore!} sessionId={dpiSessionId}/>)}
+        {hasDpi && (!actual.dpiControl && actual.dpiTable && telemetry?.dpiStages?.length ? <DpiTableControl state={actual} enabled={enabled} onApply={onApplyCommand} onApplyValue={onApply} onDraftChange={setDpiDraftDirty} store={dpiDraftStore} sessionId={dpiSessionId} fresh={!readbackStale}/> : <DpiControls state={actual} enabled={enabled} fresh={!readbackStale} onApply={onApply} onApplyDpi={onApplyDpi} store={dpiDraftStore} sessionId={dpiSessionId}/>)}
         {hasSensor && <div className="mc-sensor-grid">
           {(actual.pollingRate || telemetry?.pollingRateHz !== undefined) && <SettingRow title={l('回报率', 'Polling rate')} description={l('每秒向电脑发送的数据次数。', 'Reports sent to the computer each second.')}><PollingControl key={pollingKey} state={actual} enabled={enabled} onApply={value => onApply('pollingRate', value)}/></SettingRow>}
-          {actual.liftOffDistance && <SettingRow title={l('抬升高度 / LOD', 'Lift-off distance / LOD')}><SensorControl state={actual} enabled={enabled} kind="liftOffDistance" onApply={onApply} settingDraftCache={settingDraftCache!} sessionId={dpiSessionId}/></SettingRow>}
+          {actual.liftOffDistance && <SettingRow title={l('抬升高度 / LOD', 'Lift-off distance / LOD')}><SensorControl state={actual} enabled={enabled} kind="liftOffDistance" onApply={onApply} settingDraftCache={settingDraftCache} sessionId={dpiSessionId}/></SettingRow>}
           {actual.motionSync && <SettingRow title="Motion Sync" description={l('协调传感器采样与数据上报。', 'Coordinates sensor samples with reports.')}><ToggleControl state={actual} enabled={enabled} kind="motionSync" onApply={onApply}/></SettingRow>}
           {actual.angleSnapping && <SettingRow title={l('直线修正', 'Angle snapping')} description={l('将接近直线的移动修正为直线。', 'Adjusts nearly straight movement toward a straight line.')}><ToggleControl state={actual} enabled={enabled} kind="angleSnapping" onApply={onApply}/></SettingRow>}
-          {actual.angleTuning && <SettingRow title={l('角度调整', 'Angle tuning')}><SensorControl state={actual} enabled={enabled} kind="angleTuning" onApply={onApply} settingDraftCache={settingDraftCache!} sessionId={dpiSessionId}/></SettingRow>}
-          {actual.debounce && <SettingRow title={l('按键去抖', 'Click debounce')}><SensorControl state={actual} enabled={enabled} kind="debounce" onApply={onApply} settingDraftCache={settingDraftCache!} sessionId={dpiSessionId}/></SettingRow>}
+          {actual.angleTuning && <SettingRow title={l('角度调整', 'Angle tuning')}><SensorControl state={actual} enabled={enabled} kind="angleTuning" onApply={onApply} settingDraftCache={settingDraftCache} sessionId={dpiSessionId}/></SettingRow>}
+          {actual.debounce && <SettingRow title={l('按键去抖', 'Click debounce')}><SensorControl state={actual} enabled={enabled} kind="debounce" onApply={onApply} settingDraftCache={settingDraftCache} sessionId={dpiSessionId}/></SettingRow>}
         </div>}
         {sectionGroups('performance')}
       </>}
       {item.id === 'buttons' && <>
-        {actual.buttonActions ? <ButtonActionsControl state={actual} enabled={enabled} onApply={onApplyCommand} cache={buttonDraftCache!} sessionId={dpiSessionId}/> : actual.buttonMappings && <SettingSection title={l('按键映射', 'Button mapping')} description={l('逐个选择动作并应用。请保留一个左键；更改左键前，先把其他按键设为左键。', 'Choose and apply each action. Keep one left-click action; assign it to another button before changing the last one.')}>
-          {[l('左键', 'Left button'), l('右键', 'Right button'), l('中键', 'Middle button'), l('侧后键', 'Rear side button'), l('侧前键', 'Front side button')].map((name,index) => <SettingRow key={index} title={name}><ButtonMappingControl state={actual} enabled={enabled} button={index + 1} name={name} onApply={onApply} settingDraftCache={settingDraftCache!} sessionId={dpiSessionId}/></SettingRow>)}
+        {actual.buttonActions ? <ButtonActionsControl state={actual} enabled={enabled} onApply={onApplyCommand} cache={buttonDraftCache} sessionId={dpiSessionId}/> : actual.buttonMappings && <SettingSection title={l('按键映射', 'Button mapping')} description={l('逐个选择动作并应用。请保留一个左键；更改左键前，先把其他按键设为左键。', 'Choose and apply each action. Keep one left-click action; assign it to another button before changing the last one.')}>
+          {[l('左键', 'Left button'), l('右键', 'Right button'), l('中键', 'Middle button'), l('侧后键', 'Rear side button'), l('侧前键', 'Front side button')].map((name,index) => <SettingRow key={index} title={name}><ButtonMappingControl state={actual} enabled={enabled} button={index + 1} name={name} onApply={onApply} settingDraftCache={settingDraftCache} sessionId={dpiSessionId}/></SettingRow>)}
         </SettingSection>}
         {sectionGroups('buttons')}
       </>}
@@ -221,11 +212,11 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
         {actual.dpiColors?.colors.length ? <DpiColorsControl state={actual} enabled={enabled} onApply={onApplyCommand} settingDraftCache={settingDraftCache} sessionId={dpiSessionId}/> : null}
         {sectionGroups('lighting')}
       </>}
-      {item.id === 'macros' && actual.macros && <HardwareMacrosControl state={actual} enabled={enabled} onApply={onApplyCommand} cache={drafts} sessionId={dpiSessionId}/>}
+      {item.id === 'macros' && actual.macros && <HardwareMacrosControl state={actual} enabled={enabled} onApply={onApplyCommand} cache={macroDraftCache} sessionId={dpiSessionId}/>}
       {item.id === 'power' && <>
         {(telemetry?.batteryPercent != null || hasScalarSleep) && <SettingSection title={l('电源管理', 'Power management')}>
           {telemetry?.batteryPercent != null && <SettingRow title={l('当前电量', 'Current battery')}><p className="hc-read-value">{telemetry.batteryPercent}%{telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</p></SettingRow>}
-          {hasScalarSleep && <SettingRow title={l('自动休眠', 'Automatic sleep')} description={l('鼠标持续闲置后进入休眠。', 'Sleep after the mouse has been idle.')}><SensorControl state={actual} enabled={enabled} kind="sleepTimeout" onApply={onApply} settingDraftCache={settingDraftCache!} sessionId={dpiSessionId}/></SettingRow>}
+          {hasScalarSleep && <SettingRow title={l('自动休眠', 'Automatic sleep')} description={l('鼠标持续闲置后进入休眠。', 'Sleep after the mouse has been idle.')}><SensorControl state={actual} enabled={enabled} kind="sleepTimeout" onApply={onApply} settingDraftCache={settingDraftCache} sessionId={dpiSessionId}/></SettingRow>}
         </SettingSection>}
         {sectionGroups('power')}
       </>}
@@ -234,6 +225,6 @@ function HardwareControlsBody({ state, connected, readbackStale = false, busy = 
       </SettingSection>{deviceTools}</>}
     </div>)}
     </MouseDeviceLayout>
-    {!actual.macros?.slots.length && <MacroDraftDownloads cache={drafts}/>}
+    {!actual.macros?.slots.length && <MacroDraftDownloads cache={macroDraftCache}/>}
   </div>;
 }

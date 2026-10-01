@@ -16,8 +16,8 @@ const projectRoot = resolve(import.meta.dirname, '..');
 const shortCommit = commit => commit?.slice(0, 12) ?? 'unknown';
 
 /** The Worker is bundled from this checkout: it must be the release's clean build. */
-export function assertLocalBuildMatches(manifest, { current, clientAssets }, root = projectRoot) {
-  assertDeployable(manifest, current, root);
+export function assertLocalBuildMatches(manifest, { current, clientAssets }) {
+  assertDeployable(manifest, current);
   if (clientAssets !== manifest.clientAssets) {
     throw new Error(`dist-website/client is not the build recorded in ${manifest.release}. Rebuild and deploy the release again.`);
   }

@@ -69,7 +69,7 @@ class ScyroxFixture extends EventTarget {
   writes() {return this.io.filter(request => request[0] === 7);}
 }
 // END_SCYROX_FIXTURE
-const sessionFor = (device, options = {}) => createScyroxSession(device, {confirmRead: true, timeoutMs: 100, settleMs: 0, ...options});
+const sessionFor = (device, options = {}) => createScyroxSession(device, {timeoutMs: 100, settleMs: 0, ...options});
 async function connected(options = {}) {const device = new ScyroxFixture(options), session = sessionFor(device); const state = await session.connect(); return {device, session, state};}
 
 test('source candidate routes and every CID/MID branch use the confirmed sensor layout', async () => {
@@ -203,14 +203,13 @@ test('read instability and profile movement fail before a state is published', a
     const session = sessionFor(device); await assert.rejects(session.connect(), /changed/i); assert.equal(device.writes().length, 0); await session.disconnect();
   }
 });
-test('read consent, simultaneous ownership, cancel during open and close retry protect the handle', async () => {
-  const denied = new ScyroxFixture(), noConsent = sessionFor(denied, {confirmRead: false}); await assert.rejects(noConsent.connect(), /Confirm/); assert.equal(denied.opens, 0); await noConsent.disconnect();
+test('simultaneous ownership, cancel during open and close retry protect the handle', async () => {
   const {device, session} = await connected(); const duplicate = sessionFor(device); await assert.rejects(duplicate.connect(), /already/); assert.equal(device.closes, 0); await duplicate.disconnect(); assert.equal((await session.read()).dpi.current, 800);
   device.failClose = 1; await assert.rejects(session.disconnect(), /close/i); await session.disconnect(); assert.equal(device.opened, false);
   const late = new ScyroxFixture(); let opened; late.onOpen = () => new Promise(resolve => opened = resolve); const cancelled = sessionFor(late); const promise = cancelled.connect(); await tick(); cancelled.cancel(); opened(); await assert.rejects(promise, /cancelled/); await cancelled.disconnect(); assert.equal(late.opened, false); assert.equal(late.io.length, 0);
 });
 test('timeout and unplug invalidate queued commands without retrying a write', async () => {
-  const stuck = new ScyroxFixture(); stuck.onSend = () => false; const waiting = sessionFor(stuck, {timeoutMs: 20}); await assert.rejects(waiting.connect(), /answer/i); await waiting.disconnect();
+  const stuck = new ScyroxFixture(); stuck.onSend = () => false; const waiting = sessionFor(stuck, {timeoutMs: 20}); await assert.rejects(waiting.connect(), {code: 'timeout'}); await waiting.disconnect();
   const hidApi = new EventTarget(), device = new ScyroxFixture(), session = sessionFor(device, {hidApi}); await session.connect();
   device.afterWrite = () => {const event = new Event('disconnect'); Object.assign(event, {device}); hidApi.dispatchEvent(event);};
   const results = await Promise.allSettled([session.setDpi(1200, consent), session.setPollingRate(500, consent)]);
@@ -452,12 +451,12 @@ test('a Scyrox value this build cannot read costs the settings, not the device',
     // The DPI stages arrived in the same read and are unaffected.
     assert.equal(state.dpi.current, 800); // the fixture stores active stage 2
     assert.equal(state.telemetry.dpiStages.length, 3);
-    // The withheld control refuses before the queue; the stage edit reaches the read-only
-    // gate inside the queue, after its fresh read. Either way no byte of storage changes.
-    const stored = unknownRate.memory.slice();
-    await assert.rejects(session.setPollingRate(1000, consent), /outside the displayed/);
-    await assert.rejects(session.setDpiStage(1, 800, consent), /read-only/);
+    // Both edits are refused before the queue, so the device is not even read.
+    const stored = unknownRate.memory.slice(), calls = unknownRate.io.length;
+    await assert.rejects(session.setPollingRate(1000, consent), {code: 'read-only'});
+    await assert.rejects(session.setDpiStage(1, 800, consent), {code: 'read-only'});
     assert.deepEqual(unknownRate.memory, stored);
+    assert.equal(unknownRate.io.length, calls);
   }
 
   const badCount = new ScyroxFixture(); badCount.memory.set([9, 76], 2);
@@ -471,10 +470,11 @@ test('a Scyrox value this build cannot read costs the settings, not the device',
     assert.equal(state.telemetry.dpiStages, undefined);
     assert.ok(state.featureIssues.some(issue => /stage count 9/.test(issue.message)));
     assert.equal(state.pollingRate.current, 1000);
-    const stored = badCount.memory.slice();
-    await assert.rejects(session.setActiveDpiStage(1, consent), /outside the displayed/);
-    await assert.rejects(session.setMotionSync(true, consent), /read-only/);
+    const stored = badCount.memory.slice(), calls = badCount.io.length;
+    await assert.rejects(session.setActiveDpiStage(1, consent), {code: 'read-only'});
+    await assert.rejects(session.setMotionSync(true, consent), {code: 'read-only'});
     assert.deepEqual(badCount.memory, stored);
+    assert.equal(badCount.io.length, calls);
   }
 
   // Stage 2's record is [15, 19, 0, 51] at address 16; set its mode bit and re-sum.

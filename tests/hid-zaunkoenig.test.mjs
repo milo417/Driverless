@@ -37,7 +37,7 @@ class Device extends EventTarget {
     this.word=new DataView(frame.buffer).getUint16(0,true);
   }
 }
-const session=(device,options={})=>createZaunkoenigSession(device,{confirmRead:true,timeoutMs:80,...options});
+const session=(device,options={})=>createZaunkoenigSession(device,{timeoutMs:80,...options});
 
 test('both declared models register with the shared driver and permit actual Feature report sizes',async()=>{
   for(const row of ZAUNKOENIG_CANDIDATES){
@@ -45,7 +45,7 @@ test('both declared models register with the shared driver and permit actual Fea
     assert.equal(matchZaunkoenigAdapter(device).model,row.model);
     assert.equal(resolveMouseDriver(device).driver.id,'zaunkoenig');
     assert.ok(ADAPTER_CANDIDATES.some(entry=>entry.vendorId===row.vendorId&&entry.productId===row.productId&&entry.adapterId==='zaunkoenig-m2k-m3k-config'));
-    const connected=createMouseSession(device,{confirmRead:true});const state=await connected.connect();
+    const connected=createMouseSession(device);const state=await connected.connect();
     assert.equal(state.model,row.model);assert.equal(state.dpi.current,800);assert.equal(state.hardwareVerified,false);
     assert.equal(state.dpi.step,row.dpiStep);assert.equal(state.dpi.max,row.dpiMax);
     assert.deepEqual(device.gets,[2,3,3]);assert.equal(device.sends.length,0);await connected.disconnect();
@@ -95,8 +95,7 @@ test('configuration masks preserve every unrelated bit and encode the model-spec
   assert.equal(codec.patchZaunkoenigConfig(decoded,row,{kind:'swap-buttons',value:false}).word,0x620f);
 });
 
-test('consent and firmware checks prevent premature I/O or settings publication',async()=>{
-  const unconfirmed=new Device();const pending=createZaunkoenigSession(unconfirmed);await assert.rejects(pending.connect(),/confirmation/);assert.equal(unconfirmed.opens,0);assert.equal(unconfirmed.gets.length,0);
+test('firmware checks prevent premature I/O or settings publication',async()=>{
   const old=new Device();old.version='parawizard new v0.7.9';const rejected=session(old);let states=0;rejected.addEventListener('statechange',()=>states++);
   await assert.rejects(rejected.connect(),/firmware/);assert.equal(states,0);assert.deepEqual(old.gets,[2]);assert.equal(old.sends.length,0);await rejected.disconnect();assert.equal(old.opened,false);
   for(const version of ['unrelated v0.8','parawizard new v0.80'])assert.throws(()=>codec.decodeZaunkoenigVersion(versionView(version)),/firmware/);
@@ -208,4 +207,15 @@ test('a Zaunkoenig value this build cannot read costs the settings, not the devi
     assert.equal(state.liftOffDistance,undefined);
     assert.ok(state.featureIssues.some(issue=>/lift-off code 0/.test(issue.message)));
   }
+});
+
+test('a device that stops decoding after display refuses the edit as stale and keeps the session',async()=>{
+  const d=new Device();const s=session(d);let disconnects=0;s.addEventListener('disconnect',()=>disconnects++);
+  try{
+    assert.equal((await s.connect()).writeMode,'experimental-device');
+    d.word=0xa3f4; // M3K, CPI index 500 -> 25050 > 20000: the fresh read no longer decodes
+    await assert.rejects(s.setDpi(1600,confirm),{code:'stale',keepSession:true});
+    assert.equal(d.sends.length,0);assert.equal(disconnects,0);assert.equal(d.opened,true);
+    assert.equal((await s.read()).writeMode,'read-only');
+  }finally{await s.disconnect();}
 });

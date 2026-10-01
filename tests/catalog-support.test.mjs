@@ -3,7 +3,6 @@ import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import {mount} from './helpers/pro-review-catalog-hook-harness.mjs';
-import {LOCAL_ADAPTERS} from '../scripts/driver-coverage.mjs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createServer} from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -13,10 +12,11 @@ const {ADAPTER_CANDIDATES, catalogSupport, adapterFunctions} = await vite.ssrLoa
 const {MOUSE_DRIVERS, resolveMouseDriver, createMouseSession, matchRuntimeAdapter} = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const {matchRuntimeAdapter:matchPublicAdapter} = await vite.ssrLoadModule('/lib/hid.ts');
 const catalogView = await vite.ssrLoadModule('/lib/catalog-view.ts');
-const {groupCatalogEntries,buildCatalogView,catalogCounts,catalogBrands,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
+const {groupCatalogEntries,buildCatalogView,filterCatalog,loadCompleteCatalog,EMPTY_CATALOG_FILTERS} = catalogView;
 const supportView = await vite.ssrLoadModule('/lib/catalog-support-view.ts');
 const {getCatalogFeatureCoverage} = supportView;
-const {catalogFeatures} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const {catalogFeatures, identityLabel} = await vite.ssrLoadModule('/components/compatibility-catalog.tsx');
+const {loadPublicCatalog} = await vite.ssrLoadModule('/lib/catalog-lookup.ts');
 const report = (reportId, reportCount) => ({reportId, items:[{reportSize:8, reportCount}]});
 function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
@@ -61,8 +61,6 @@ function descriptor(adapter) {
 const record = (vendorId, productId, extra = {}) => ({id:'fixture',brand:'Fixture',model:'Fixture mouse',protocol:'source',identifiers:[{vendorId,productId}],identityKind:'usb-product',sourceUrl:'https://example.com/source',upstreamStatus:'verified',upstreamVerified:true,mouseLabStatus:'not-validated',...extra});
 test('all catalog adapter candidates match the runtime without expanding descriptor acceptance', () => {
   assert.ok(ADAPTER_CANDIDATES.length>19);
-  const identity = a => `${a.adapterId}:${a.vendorId}:${a.productId}`;
-  assert.deepEqual(ADAPTER_CANDIDATES.map(identity).sort(),LOCAL_ADAPTERS.map(identity).sort());
   assert.equal(new Set(ADAPTER_CANDIDATES.map(a => `${a.vendorId}:${a.productId}`)).size,ADAPTER_CANDIDATES.length);
   for (const adapter of ADAPTER_CANDIDATES) {
     const device = descriptor(adapter);
@@ -94,7 +92,7 @@ test('every model uses its registered driver factory without sending I/O during 
     const resolved = resolveMouseDriver(device);
     assert.ok(resolved?.driver.adapterIds.includes(adapter.adapterId));
     assert.equal(resolved.match.adapterId, adapter.adapterId);
-    const session = createMouseSession(device, {confirmRead:true, timeoutMs:100});
+    const session = createMouseSession(device, {timeoutMs:100});
     for (const action of ['connect','read','setDpi','setPollingRate','cancel','disconnect']) assert.equal(typeof session[action], 'function');
     await session.disconnect();
   }
@@ -118,7 +116,7 @@ test('Sora V2 fixed-rate connections stay out of change-polling results', () => 
 
 test('same name or non-USB identifiers never imply adapter support', () => {
   assert.equal(catalogSupport(record(0x046d,0xc089,{model:'Logitech G102'})).matches.length,0);
-  for (const identityKind of ['keyboard','demo','demo-usb-product','protocol-reply','protocol-reply-id','unknown']) assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind})).matches.length,0);
+  for (const identityKind of ['keyboard','interface-family','protocol-identity','upstream-demo','unknown']) assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind})).matches.length,0);
   assert.equal(catalogSupport(record(0x361d,0x0100,{identityKind:'receiver-or-accessory'})).matches.length,1);
 });
 test('Rival 3 and Nape catalog controls expose only established telemetry and exact interfaces', () => {
@@ -147,12 +145,13 @@ test('multiple USB IDs preserve partial coverage and deduplicate identities', ()
 });
 test('catalog rows show scoped feature coverage and keep USB identifiers in the connection selector', async () => {
   const devices = [record(0x361d,0x0100,{id:'ulx',model:'ULX',identityKind:'receiver-or-accessory',identifiers:[{vendorId:0x361d,productId:0x0100},{vendorId:0x361d,productId:0x0101}]}),record(0x046d,0xc084,{id:'g102',model:'G102'}),record(0x258a,0x0027,{id:'readonly',model:'Read only fixture'}),record(0x33e4,0x5618,{id:'supported',model:'Supported fixture'}),record(0x1532,0xffff,{id:'unknown',model:'Unadapted'})];
-  const h = await mount('components/compatibility-catalog.tsx','CompatibilityCatalog',{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length,mouseLabValidated:0},pagination:{offset:0,limit:40,total:devices.length,hasMore:false},hardwareControlAvailable:false}}, {
+  const h = await mount('components/compatibility-catalog.tsx','CompatibilityCatalog',{onConnect:()=>{},initialData:{devices,stats:{devices:devices.length,sources:1,upstreamVerified:devices.length},pagination:{offset:0,limit:40,total:devices.length,hasMore:false}}}, {
     '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
-    '@/lib/hid': {api(){throw new Error('No network expected');}},
+    '@/lib/catalog-lookup': {loadPublicCatalog(){throw new Error('No network expected');}},
     '@/lib/protocols/adapter-metadata': {adapterFunctions},
     '@/lib/catalog-view': catalogView,
     '@/lib/catalog-support-view': supportView,
+    '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
     'lucide-react': await import('lucide-react'),
   });
   try {
@@ -183,22 +182,25 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
   } finally {h.unmount();}
 });
 
+test('a protocol-identity source record names its identity as a protocol reply ID', () => {
+  const device=record(0x3710,0x9604,{identityKind:'protocol-identity',identifiers:[]});
+  assert.equal(identityLabel(device,false),'协议内型号');
+  assert.equal(identityLabel(device,true),'Protocol reply ID');
+});
+
 const sourceRecords=(await Promise.all(['openmouse-catalog','vendor-catalog'].map(async name=>{const snapshot=JSON.parse(await readFile(new URL(`../data/upstream/${name}.json`,import.meta.url),'utf8'));return snapshot.records.map(item=>({...item,sourceId:snapshot.id}));}))).flat();
 test('complete source catalog preserves rows and adds exactly missing runtime USB candidates',()=>{
   const view=buildCatalogView(sourceRecords);
   const supplemental=view.filter(item=>item.record.sourceId==='driverless-adapters');
   assert.equal(view.length,sourceRecords.length+supplemental.length);
-  const sourceUsb=new Set(sourceRecords.filter(row=>['usb-product','receiver','receiver-or-accessory','vendor-declared-transport'].includes(row.identityKind)).flatMap(row=>row.identifiers.map(id=>`${id.vendorId}:${id.productId}`)));
+  const sourceUsb=new Set(sourceRecords.filter(row=>['usb-product','receiver-or-accessory','vendor-declared-transport'].includes(row.identityKind)).flatMap(row=>row.identifiers.map(id=>`${id.vendorId}:${id.productId}`)));
   const expected=ADAPTER_CANDIDATES.filter(candidate=>!sourceUsb.has(`${candidate.vendorId}:${candidate.productId}`));
   assert.deepEqual([...new Set(supplemental.flatMap(row=>row.record.identifiers.map(id=>`${id.vendorId}:${id.productId}`)))].sort(),expected.map(id=>`${id.vendorId}:${id.productId}`).sort());
-  const counts=catalogCounts(view);
-  assert.equal(counts.supported+counts['experimental-support'],view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
+  assert.equal(view.filter(item=>item.status==='supported'||item.status==='experimental-support').length,view.filter(item=>item.support.matches.some(adapter=>adapter.writeMode!=='read-only')).length);
   assert.equal(new Set(view.flatMap(item=>item.support.matches.map(adapter=>`${adapter.vendorId}:${adapter.productId}`))).size,ADAPTER_CANDIDATES.length);
-  assert.ok(catalogBrands(view).length>=30);
-  assert.equal(catalogBrands(view).filter(brand=>brand.key==='lamzu').length,1);
 });
 test('non-USB records do not suppress missing adapters and duplicate source identities remain separate',()=>{
-  const records=[record(0x046d,0xc084,{id:'one',sourceId:'source-a'}),record(0x046d,0xc084,{id:'one',sourceId:'source-b'}),record(0x3710,0x9604,{id:'protocol',identityKind:'protocol-reply'})];
+  const records=[record(0x046d,0xc084,{id:'one',sourceId:'source-a'}),record(0x046d,0xc084,{id:'one',sourceId:'source-b'}),record(0x3710,0x9604,{id:'protocol',identityKind:'protocol-identity'})];
   const view=buildCatalogView(records);
   assert.equal(view.filter(item=>item.record.id==='one').length,2);
   assert.equal(view.filter(item=>item.record.sourceId==='driverless-adapters' && item.record.identifiers[0].productId===0x9604).length,1);
@@ -233,18 +235,54 @@ test('USB, connection and function filters cannot combine capabilities from two 
   assert.equal(read.length,1);assert.equal(read[0].status,'supported');assert.equal(read[0].support.matches.length,1);
   assert.equal(filterCatalog(view,{...EMPTY_CATALOG_FILTERS,query:'0001:0002',status:'not-adapted'}).length,1);
 });
-const paged=(offset,records=sourceRecords,extra={})=>({devices:records.slice(offset,offset+200),sources:[{id:'fixture',commit:'stable'}],stats:{devices:records.length,sources:1,upstreamVerified:0,mouseLabValidated:0},pagination:{offset,limit:200,total:records.length,hasMore:offset+200<records.length},hardwareControlAvailable:false,...extra});
+const revision=`sha256:${'a'.repeat(64)}`;
+const paged=(offset,records=sourceRecords,extra={})=>({devices:records.slice(offset,offset+200),catalogRevision:revision,stats:{devices:records.length,sources:1,upstreamVerified:0},pagination:{offset,limit:200,total:records.length,hasMore:offset+200<records.length},...extra});
 test('loader obtains every unfiltered source page before returning a complete snapshot',async()=>{
   const requests=[];
-  const full=await loadCompleteCatalog(async params=>{requests.push(params.toString());assert.deepEqual([...params.keys()].sort(),['limit','offset']);return paged(Number(params.get('offset')));});
-  assert.deepEqual(requests,['limit=200&offset=0','limit=200&offset=200','limit=200&offset=400']);
+  const full=await loadCompleteCatalog(async params=>{requests.push(params.toString());return paged(Number(params.get('offset')));});
+  const pinned=new URLSearchParams({catalogRevision:revision});
+  assert.deepEqual(requests,['limit=200&offset=0',`limit=200&offset=200&${pinned}`,`limit=200&offset=400&${pinned}`]);
   assert.equal(full.devices.length,594);assert.equal(full.pagination.hasMore,false);
 });
 test('loader rejects failed, duplicate, incomplete or cross-revision pages',async()=>{
   await assert.rejects(loadCompleteCatalog(async params=>{const offset=Number(params.get('offset'));if(offset===400)throw new Error('fixture failure');return paged(offset);}),/fixture failure/);
   await assert.rejects(loadCompleteCatalog(async params=>{const offset=Number(params.get('offset'));const result=paged(offset);if(offset===200)result.devices[0]=sourceRecords[0];return result;}),/Incomplete catalog snapshot/);
-  await assert.rejects(loadCompleteCatalog(async params=>{const offset=Number(params.get('offset'));return paged(offset,sourceRecords,offset===200?{sources:[{id:'fixture',commit:'changed'}]}:{});}),/Catalog changed/);
+  await assert.rejects(loadCompleteCatalog(async params=>{const offset=Number(params.get('offset'));return paged(offset,sourceRecords,offset===200?{catalogRevision:`sha256:${'b'.repeat(64)}`}:{});}),/Catalog changed/);
   await assert.rejects(loadCompleteCatalog(async params=>{const offset=Number(params.get('offset'));const result=paged(offset);if(offset===400)result.devices=[];return result;}),/Incomplete catalog snapshot/);
+});
+test('the public catalog downloads once for the support tab and the device result card, and retries after a failure',async()=>{
+  const original=globalThis.fetch,requests=[];let outage=true;
+  globalThis.fetch=async url=>{
+    requests.push(String(url));
+    if(outage)return Response.json({error:'fixture outage'},{status:503});
+    return Response.json(paged(Number(new URL(url,'http://fixture.test').searchParams.get('offset'))));
+  };
+  try {
+    await assert.rejects(loadPublicCatalog(),/fixture outage/);
+    outage=false;requests.length=0;
+    const [tab,card]=await Promise.all([loadPublicCatalog(),loadPublicCatalog()]);
+    assert.equal(tab,card);assert.equal(await loadPublicCatalog(),tab);
+    assert.equal(tab.devices.length,sourceRecords.length);
+    assert.deepEqual(requests.map(url=>new URL(url,'http://fixture.test').searchParams.get('offset')),['0','200','400']);
+  } finally {globalThis.fetch=original;}
+});
+test('the Device support tab renders the shared public catalog',async()=>{
+  let loads=0;
+  const devices=[record(0x1234,0x5678,{id:'shared',brand:'Sharedfixture',model:'Shared fixture mouse'})];
+  const h=await mount('components/compatibility-catalog.tsx','CompatibilityCatalog',{onConnect:()=>{},initialData:null},{
+    '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
+    '@/lib/catalog-lookup': {loadPublicCatalog(){loads++;return Promise.resolve(paged(0,devices));}},
+    '@/lib/protocols/adapter-metadata': {adapterFunctions},
+    '@/lib/catalog-view': catalogView,
+    '@/lib/catalog-support-view': supportView,
+    '@/shared/device-schema.mjs': await import('../shared/device-schema.mjs'),
+    'lucide-react': await import('lucide-react'),
+  });
+  try {
+    await h.settle();
+    assert.equal(loads,1);
+    assert.match(renderToStaticMarkup(h.flush()),/<span class="compatibility-brand-name">Sharedfixture<\/span>/);
+  } finally {h.unmount();}
 });
 
 test('unspecified wireless is never inferred to mean Bluetooth',()=>{

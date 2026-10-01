@@ -66,6 +66,7 @@ export const featureEvidenceSchema=z.object({
   if(Date.parse(value.testedAt)>Date.now()+300000) ctx.addIssue({code:'custom',message:'测试时间不能在未来。'});
   if(value.kind==='source-only'&&!value.sourceUrl) ctx.addIssue({code:'custom',message:'源码证据需要公开 HTTPS 来源链接。'});
 });
+/** A 16-bit USB or HID number as four uppercase hex digits. @param {number} v @returns {string} */
 export function hex(v) { return v.toString(16).padStart(4,'0').toUpperCase(); }
 export function canonicalDevice(device) {
   const reports = (arr) => arr.map(r=>({id:r.id,items:r.items.map(i=>({size:i.size,count:i.count}))})).sort((a,b)=>a.id-b.id);
@@ -81,3 +82,4 @@ export const DEMO_DEVICE = {
   vendorId:65535, productId:1, productName:'Driverless 演示设备（虚构）',
   collections:[{path:'0',usagePage:65280,usage:1,input:[{id:1,items:[{size:8,count:64}]}],output:[],feature:[{id:5,items:[{size:8,count:64}]}]}],
 };
+export const isDemoDevice = device => device.vendorId===DEMO_DEVICE.vendorId && device.productId===DEMO_DEVICE.productId;

@@ -220,16 +220,9 @@ export function readNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Fo
   };
 }
 /**
- * Strict entry: signature and every message unchanged, built on the tolerant reader.
- *
- * One literal message per field, never `issues[0].strictMessage`:
- * scripts/decode-throw-scan.mjs can only record a computed message's source text, so that
- * property read froze all four as one opaque baseline entry and a fifth would have moved
- * nothing. The `battery` and `charging` literals repeat what `batteryPercent` and
- * `charging` throw, and tests/hid-ninjutso.test.mjs asserts each of the four against the
- * issue's own strictMessage, so the two copies cannot drift apart. The annotation on
- * `field` is the exhaustiveness check: widen NinjutsoReadIssue['field'] without adding a
- * branch here and this assignment stops compiling.
+ * Strict entry built on the tolerant reader: throws on the first issue, one message per
+ * field. The annotation on `field` is the exhaustiveness check: widen
+ * NinjutsoReadIssue['field'] without adding a branch here and this assignment stops compiling.
  */
 export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
   const reading = readNinjutsoV2Configuration(view, format);

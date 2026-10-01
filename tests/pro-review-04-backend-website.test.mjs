@@ -69,6 +69,19 @@ test('review04: static HEAD finishes without falling through into SSR', { timeou
   assert.equal(messages.filter(message => message.type === 'render' && message.path === '/fixture.txt').length, 0);
 });
 
+test('review04: only GET and HEAD reach the renderer', { timeout: 8000 }, async (t) => {
+  const { origin, headers, messages } = await rendererFixture(t);
+  for (const method of ['POST', 'PUT', 'DELETE']) {
+    const response = await fetch(origin + '/support', { method, headers, body: 'not an action' });
+    assert.equal(response.status, 405, method);
+    assert.equal(response.headers.get('allow'), 'GET, HEAD');
+    await response.body?.cancel();
+  }
+  // A subsequent completed render supplies a deterministic HTTP/IPC barrier.
+  await (await fetch(origin + '/barrier', { headers })).text();
+  assert.deepEqual(messages.filter(message => message.type === 'render').map(message => message.path), ['/barrier']);
+});
+
 test('review04: disconnected HTTP consumers cancel the renderer response stream', { timeout: 8000 }, async (t) => {
   const { origin, headers, waitFor } = await rendererFixture(t);
   const response = await fetch(origin + '/stream', { headers });

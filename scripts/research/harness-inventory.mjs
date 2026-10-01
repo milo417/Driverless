@@ -31,7 +31,7 @@ function requiredRows(document, field, name) {
 function classify(record, sourceKind) {
   if (/keyboard/i.test(record.identityKind ?? '') || record.capabilities?.deviceType === 'keyboard') return 'non-mouse';
   if (sourceKind === 'live-observation' || sourceKind === 'static-list') return 'unknown';
-  return ['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport', 'protocol-identity', 'discovery-model'].includes(record.identityKind) ? 'mouse-candidate' : 'unknown';
+  return ['usb-product', 'receiver-or-accessory', 'vendor-declared-transport', 'protocol-identity', 'discovery-model'].includes(record.identityKind) ? 'mouse-candidate' : 'unknown';
 }
 function sourceDetails(record, document, relative, rowIndex) {
   return {

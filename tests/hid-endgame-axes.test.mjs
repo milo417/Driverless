@@ -14,6 +14,7 @@ const {ENDGAME_CANDIDATES}=await vite.ssrLoadModule('/lib/protocols/endgame-cand
 const {createEndgameSession}=await vite.ssrLoadModule('/lib/protocols/endgame-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const channel=()=>({usagePage:0xff01,usage:2,children:[],inputReports:[],outputReports:[],featureReports:[{reportId:0xa0,items:[{reportSize:8,reportCount:1040}]},{reportId:0xa1,items:[{reportSize:8,reportCount:63}]}]});
 class Device extends EventTarget {
   vendorId=0x3367;productId=0x1964;collections=[channel()];opened=false;sends=[];
@@ -23,7 +24,7 @@ class Device extends EventTarget {
   async sendFeatureReport(id,bytes){this.sends.push({id,bytes:Uint8Array.from(bytes)});if(id===0xa0)this.bytes=bytes.slice(15,1039);}
   async receiveFeatureReport(id){const bytes=new Uint8Array(id===0xa0?1040:63);bytes[0]=1;if(id===0xa0)bytes.set(this.bytes,15);return new DataView(bytes.buffer);}
 }
-const session=d=>createEndgameSession(d,{confirmRead:true,timeoutMs:80});
+const session=d=>createEndgameSession(d,{timeoutMs:80});
 const groupId=stage=>`endgame-dpi-${stage}-axes`;
 const command=(stage,x,y)=>({kind:'settingGroup',groupId:groupId(stage),values:{x,y}});
 function expectedAxes(bytes,stage,x,y){const result=bytes.slice(),offset=35+(stage-1)*5,view=new DataView(result.buffer);result[offset]=Number(x!==y);view.setUint16(offset+1,x,true);view.setUint16(offset+3,y,true);return result;}
@@ -46,7 +47,7 @@ for(const candidate of ENDGAME_CANDIDATES.slice(0,1))test(`${candidate.model}: i
 });
 
 test('axes codec retains both native little-endian words and rejects unsupported stages or values',()=>{
-  const d=new Device(),payload=new Uint8Array(1040);payload[0]=1;payload.set(d.bytes,15);const config=codec.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
+  const d=new Device(),payload=new Uint8Array(1040);payload[0]=1;payload.set(d.bytes,15);const config=codec.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
   const packet=codec.encodeEndgameDpiAxes(config,ENDGAME_CANDIDATES[0],1,1250,26000);
   assert.deepEqual([...packet.expected.slice(35,40)],[1,0xe2,0x04,0x90,0x65]);
   assert.deepEqual(packet.expected,expectedAxes(d.bytes,1,1250,26000));assert.deepEqual(config.bytes,d.bytes);
@@ -55,7 +56,7 @@ test('axes codec retains both native little-endian words and rejects unsupported
 
 test('fourth-stage split uses its own axes and preserves the different third-stage pair',()=>{
   const d=new Device();d.bytes[14]=4;const payload=new Uint8Array(1040);payload[0]=1;payload.set(d.bytes,15);
-  const config=codec.decodeEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
+  const config=codec.readEndgameConfig(payload,ENDGAME_CANDIDATES[0]);
   const next=codec.encodeEndgameDpiAxes(config,ENDGAME_CANDIDATES[0],4,1600,3200);
   assert.equal(next.expected[50],1);assert.equal(next.expected[45],0);assert.deepEqual(next.expected,expectedAxes(d.bytes,4,1600,3200));
 });
@@ -73,7 +74,7 @@ test('unknown/disabled groups, missing consent and model-specific steps reject b
 test('native axes groups render in the unified controls without inventing a running DPI stage',async()=>{
   const d=new Device(0x1980),s=session(d);try{
     const state=await s.connect(),sends=d.sends.length,neverWrite=()=>assert.fail('Rendering must not write');
-    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
+    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
     const html=render({});assert.match(html,/存储档位 2 独立轴/);assert.match(html,/aria-label="档位 2 X"[^>]*value="800"/);assert.match(html,/aria-label="档位 2 Y"[^>]*value="850"/);
     assert.doesNotMatch(html,/存储档位 4 独立轴/);assert.equal(state.activeDpiStage,undefined);
     const locked=render({busy:true});const axes=(locked.match(/<input\b[^>]*>/g)||[]).filter(tag=>/aria-label="档位 [123] [XY]"/.test(tag));assert.equal(axes.length,6);assert.ok(axes.every(tag=>tag.includes('disabled=""')));assert.equal(d.sends.length,sends);

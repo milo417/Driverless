@@ -17,7 +17,7 @@ const flags=(stage1=1,stage2=1,stage3=1)=>({stage1,stage2,stage3});
 const command=(id,values)=>({kind:'settingGroup',groupId:id,values});
 const group=(state,id)=>state.settingGroups.find(item=>item.id===id);
 const values=group=>Object.fromEntries(group.fields.map(field=>[field.key,field.current]));
-const makeSession=(device,options={})=>createCorsairSession(device,{confirmRead:true,settleMs:0,timeoutMs:100,hidApi:corsairR01Api(device),...options});
+const makeSession=(device,options={})=>createCorsairSession(device,{settleMs:0,timeoutMs:100,hidApi:corsairR01Api(device),...options});
 async function withDevice(action,setup=()=>{}){
   const d=new Device();setup(d);const s=makeSession(d);
   try{await action(d,s,await s.connect());}finally{await s.disconnect();}

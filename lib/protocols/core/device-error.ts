@@ -48,25 +48,9 @@ export const ERROR_CATEGORY = {
 
 export type DeviceErrorCode = keyof typeof ERROR_CATEGORY;
 
-/** Codes that errors from before the shared core still carry. */
-export const LEGACY_CODES = {
-  FINALMOUSE_READBACK_MISMATCH: 'readback-mismatch',
-} as const satisfies Record<string, DeviceErrorCode>;
-export type LegacyCode = keyof typeof LEGACY_CODES;
-
-/** Older errors name settings in kebab case, e.g. Finalmouse's 'polling-rate'. */
-export type LegacySetting = `${string}-${string}`;
-
-/**
- * The legacy setting names the UI reads. Only polling rate: the other
- * Finalmouse names (lift-off-distance, motion-sync, ...) stay unmapped, so
- * their errors get the generic text instead of a number without its unit.
- */
-const LEGACY_SETTINGS = { 'polling-rate': 'pollingRate' } as const satisfies Record<LegacySetting, SettingKey>;
-
 export type ErrorParams = Record<string, string | number | boolean | null>;
 
-/** The part of an error the UI reads. Structured-clone safe, so it survives a native bridge. */
+/** The part of an error the UI reads. Structured-clone safe. */
 export interface DeviceErrorData {
   code: DeviceErrorCode;
   category: DeviceErrorCategory;
@@ -95,18 +79,17 @@ export interface DeviceErrorInit {
 }
 
 /**
- * An error a session can explain. The message is the English diagnostic, kept
- * byte for byte from before the shared core because tests pin it; the user
- * sees the catalog text for the code (error-text.ts).
+ * An error a session can explain. The message is the English diagnostic, shown
+ * only under the technical details; the user sees the catalog text for the
+ * code (error-text.ts).
  */
 export class DeviceError extends Error {
-  readonly code: DeviceErrorCode | LegacyCode;
+  readonly code: DeviceErrorCode;
   readonly category: DeviceErrorCategory;
-  readonly setting?: SettingKey | LegacySetting;
+  readonly setting?: SettingKey;
   readonly params?: ErrorParams;
-  /** New errors carry numbers or strings. A legacy subclass may carry other values, which deviceErrorData() drops. */
-  readonly expected?: unknown;
-  readonly observed?: unknown;
+  readonly expected?: number | string;
+  readonly observed?: number | string;
   /**
    * The session stays open. Set at the throw site, and by the session core for
    * an error thrown by a write's prepare(), which runs outside the queue.
@@ -118,11 +101,11 @@ export class DeviceError extends Error {
   /** Set by the session core: this error ended the session. */
   terminal = false;
 
-  constructor(code: DeviceErrorCode | LegacyCode, message: string, init: DeviceErrorInit = {}) {
+  constructor(code: DeviceErrorCode, message: string, init: DeviceErrorInit = {}) {
     super(message, init.cause === undefined ? undefined : { cause: init.cause });
     this.name = 'DeviceError';
     this.code = code;
-    this.category = ERROR_CATEGORY[normalizeCode(code)!];
+    this.category = ERROR_CATEGORY[code];
     this.setting = init.setting;
     this.params = init.params;
     this.expected = init.expected;
@@ -133,16 +116,11 @@ export class DeviceError extends Error {
 }
 
 function normalizeCode(code: unknown): DeviceErrorCode | undefined {
-  if (typeof code !== 'string') return undefined;
-  if (Object.hasOwn(ERROR_CATEGORY, code)) return code as DeviceErrorCode;
-  if (Object.hasOwn(LEGACY_CODES, code)) return LEGACY_CODES[code as LegacyCode];
-  return undefined;
+  return typeof code === 'string' && Object.hasOwn(ERROR_CATEGORY, code) ? code as DeviceErrorCode : undefined;
 }
 
 function normalizeSetting(setting: unknown): SettingKey | undefined {
-  if (typeof setting !== 'string') return undefined;
-  if (Object.hasOwn(LEGACY_SETTINGS, setting)) return LEGACY_SETTINGS[setting as keyof typeof LEGACY_SETTINGS];
-  return (SETTING_KEYS as readonly string[]).includes(setting) ? setting as SettingKey : undefined;
+  return typeof setting === 'string' && (SETTING_KEYS as readonly string[]).includes(setting) ? setting as SettingKey : undefined;
 }
 
 const isScalar = (value: unknown): value is number | string => typeof value === 'number' || typeof value === 'string';
@@ -157,10 +135,8 @@ function cloneParams(params: unknown): ErrorParams | undefined {
 }
 
 /**
- * Reads an error by its fields rather than its class, so an error that crossed
- * a native bridge or came from an older session still works. Only a string
- * code from the catalog or LEGACY_CODES counts; a DOMException's numeric code
- * never matches.
+ * Reads an error by its fields rather than its class. Only a string code from
+ * the catalog counts; a DOMException's numeric code never matches.
  */
 export function deviceErrorData(value: unknown): DeviceErrorData | undefined {
   if (!value || typeof value !== 'object') return undefined;
@@ -172,7 +148,7 @@ export function deviceErrorData(value: unknown): DeviceErrorData | undefined {
     code,
     category,
     message: typeof source.message === 'string' ? source.message : '',
-    // A write-category code means a frame left the session, even on an error from before the core that has no flag.
+    // A write-category code means a frame left the session.
     mayHaveChanged: source.mayHaveChanged === true || category === 'write',
     terminal: source.terminal === true,
   };

@@ -10,7 +10,7 @@ const {createScyroxSession} = await vite.ssrLoadModule('/lib/protocols/scyrox-se
 const codec = await vite.ssrLoadModule('/lib/protocols/scyrox-codec.ts');
 const {canApplyHardwareCommand} = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const consent = {confirm: true};
-const client = device => createScyroxSession(device, {confirmRead: true, timeoutMs: 100, settleMs: 0});
+const client = device => createScyroxSession(device, {timeoutMs: 100, settleMs: 0});
 const group = (state, id) => state.settingGroups?.find(value => value.id === id);
 const address = frame => frame[2] * 256 + frame[3];
 

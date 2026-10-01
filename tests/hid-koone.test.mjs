@@ -107,7 +107,7 @@ class Receiver extends EventTarget {
 // koone-session.ts waits 20 to 100 ms after every command and pending poll,
 // about 12 minutes over this file. These sessions wait 0 ms instead; the
 // settle delay test at the end checks the production values.
-const create = (d,opts={}) => fastPause(createKooneSession(d,{confirmRead:true,...opts}));
+const create = (d,opts={}) => fastPause(createKooneSession(d,opts));
 
 test('receiver and wired modes have distinct routes; unrelated interfaces stay outside',()=>{
   const d=new Receiver();assert.equal(registry.matchRuntimeAdapter(d).adapterId,'koone-receiver-config');
@@ -162,7 +162,7 @@ test('FIX-06 sensor 1 retains existing high DPI as read-only telemetry',async()=
 
 test('wired profile 1 replays captured target-2 reads and enables only the verified variant',async()=>{
   const d=new Receiver();d.productId=0x006a;d.data=structuredClone(wiredCapture.baseline);
-  const s=fastPause(registry.createMouseSession(d,{confirmRead:true}));
+  const s=fastPause(registry.createMouseSession(d));
   d.receiveFeatureReport=async id=>{
     assert.equal(id,0);
     const sent=d.sends.at(-1),record=[...wiredCapture.frames,...performanceCapture.frames.filter(f=>['debounce-ms','lift-off-distance'].includes(f.label)),...extendedReadCapture.frames,...buttonCapture.frames].find(f=>f.request.every((byte,index)=>byte===sent[index]));
@@ -227,7 +227,7 @@ test('a session cannot inherit another USB connection identity or accept the wro
     const d=new Receiver();d.productId=0x006a;const s=create(d);
     try{
       await s.connect();const sends=d.sends.length;
-      if(fault==='identity'){d.productId=0x006b;await assert.rejects(s.read(),/identity changed/);assert.equal(d.sends.length,sends);}
+      if(fault==='identity'){d.productId=0x006b;await assert.rejects(s.read(),{code:'identity-changed'});assert.equal(d.sends.length,sends);}
       else{d.alterReply=r=>{r[2]=0;return r;};await assert.rejects(s.read(),/target or command mismatch/);}
     }finally{await s.disconnect();}
   }
@@ -283,9 +283,9 @@ test('legacy profile 0 and a different model id cannot enable writes',async()=>{
     const s=create(d);try{
       const state=await s.connect();assert.equal(state.writeMode,'read-only');assert.equal(state.dpi,undefined);assert.equal(state.activeDpiStage,undefined);
       if(variant==='legacy')assert.equal(state.telemetry.activeStage,3);
-      await assert.rejects(s.setDpi(1700,{confirm:true}),/supported KO-ONE configuration/);
-      await assert.rejects(s.setDpiStage(1,450,{confirm:true}),/supported KO-ONE configuration/);
-      await assert.rejects(s.setActiveDpiStage(4,{confirm:true}),/supported KO-ONE configuration/);
+      await assert.rejects(s.setDpi(1700,{confirm:true}),{code:'read-only'});
+      await assert.rejects(s.setDpiStage(1,450,{confirm:true}),{code:'read-only'});
+      await assert.rejects(s.setActiveDpiStage(4,{confirm:true}),{code:'read-only'});
       assert.ok(d.sends.every(q=>q[5]>=128));
     }finally{await s.disconnect();}
   }
@@ -294,7 +294,7 @@ test('legacy profile 0 and a different model id cannot enable writes',async()=>{
 test('invalid values and missing consent never send a command',async()=>{
   const d=new Receiver(),s=create(d);try{
     for(const value of [0,49,51,30050,NaN])await assert.rejects(s.setDpi(value,{confirm:true}),/Invalid/);
-    await assert.rejects(s.setDpi(1700),/Confirm/);await assert.rejects(s.setPollingRate(300,{confirm:true}),/Invalid/);
+    await assert.rejects(s.setDpi(1700),{code:'consent-required'});await assert.rejects(s.setPollingRate(300,{confirm:true}),/Invalid/);
     assert.equal(d.sends.length,0);
   }finally{await s.disconnect();}
 });
@@ -513,7 +513,7 @@ for(const [field,kind,payload,setter,value] of [
     if(kind==='sleepTimeout')assert.equal(state.telemetry.sleepTimeoutSeconds,59);
     assert.deepEqual(state.telemetry.koonePerformanceReads[kind],{status:0xa1,declaredLength:payload.length,payload});
     assert.ok(state.featureIssues.some(issue=>issue.message.includes(kind)&&issue.message.includes(payload.join(','))));
-    const sends=d.sends.length;await assert.rejects(s[setter](value,{confirm:true}),/unavailable/);
+    const sends=d.sends.length;await assert.rejects(s[setter](value,{confirm:true}),{code:'unavailable'});
     assert.equal(d.sends.length,sends);assert.ok(d.sends.every(q=>q[5]>=128));
     if(kind==='debounce') {
       const after=await s.setMotionSync(true,{confirm:true});
@@ -581,7 +581,7 @@ test('sleep disabled sentinels remain read-only and never become guessed write v
   for(const sentinel of [0,0xff00,0xffff]){
     const d=new Receiver();d.productId=0x006a;d.data.sleep=[1,sentinel>>8,sentinel&255];const s=create(d);try{
       const state=await s.connect();assert.equal(state.telemetry.sleepTimeoutSeconds,null);assert.equal(state.sleepTimeout,undefined);
-      const count=d.sends.length;await assert.rejects(s.setSleepTimeout(5,{confirm:true}),/unavailable/);assert.equal(d.sends.length,count);await s.read();
+      const count=d.sends.length;await assert.rejects(s.setSleepTimeout(5,{confirm:true}),{code:'unavailable'});assert.equal(d.sends.length,count);await s.read();
     }finally{await s.disconnect();}
   }
 });
@@ -634,7 +634,7 @@ test('unknown button actions remain in telemetry but cannot be edited or erase b
   const d=new Receiver();d.productId=0x006a;d.data=structuredClone(buttonCapture.baseline);d.data.buttons[4][3]=9;
   const s=create(d);try{
     const state=await s.connect();assert.equal(state.telemetry.buttonAssignments[3].type,9);assert.equal(state.buttonMappings.buttons.length,4);assert.equal(state.dpi.current,1600);
-    const count=d.sends.length;await assert.rejects(s.setButtonMapping(4,5,{confirm:true}),/unavailable/);assert.equal(d.sends.length,count);
+    const count=d.sends.length;await assert.rejects(s.setButtonMapping(4,5,{confirm:true}),{code:'unavailable'});assert.equal(d.sends.length,count);
   }finally{await s.disconnect();}
 });
 
@@ -668,7 +668,7 @@ test('left action can move only after another basic button already preserves it'
     assert.deepEqual(duplicated.buttonMappings.buttons[0].options,[1,2,3,4,5]);
     const moved=await s.setButtonMapping(1,2,{confirm:true});
     assert.deepEqual(moved.buttonMappings.buttons[3].options,[1]);
-    const count=d.sends.length;await assert.rejects(s.setButtonMapping(4,5,{confirm:true}),/unavailable/);assert.equal(d.sends.length,count);
+    const count=d.sends.length;await assert.rejects(s.setButtonMapping(4,5,{confirm:true}),{code:'unavailable'});assert.equal(d.sends.length,count);
   }finally{await s.disconnect();}
 });
 
@@ -681,8 +681,8 @@ test('no known left action permits only a basic-button repair or a no-op',async(
       assert.deepEqual(before.buttonMappings.buttons.find(row=>row.id===4).options,[4,1]);
       if(variant==='unknown')assert.equal(before.buttonMappings.buttons.some(row=>row.id===1),false);
       const count=d.sends.length;
-      await assert.rejects(s.setButtonMapping(4,5,{confirm:true}),/unavailable/);
-      if(variant==='unknown')await assert.rejects(s.setButtonMapping(1,1,{confirm:true}),/unavailable/);
+      await assert.rejects(s.setButtonMapping(4,5,{confirm:true}),{code:'unavailable'});
+      if(variant==='unknown')await assert.rejects(s.setButtonMapping(1,1,{confirm:true}),{code:'unavailable'});
       assert.equal(d.sends.length,count);
       await s.setButtonMapping(4,4,{confirm:true});
       assert.equal(d.sends.filter(q=>q[5]<128).length,0);
@@ -921,8 +921,10 @@ test('named and keyboard actions retain wired model and profile identity scope a
       const state=await s.connect(),sends=d.sends.length;
       if(variant!=='wired'){
         assert.equal(state.buttonActions,undefined);
-        await assert.rejects(s.setButtonAction(4,'media.mute',{confirm:true}),/unavailable/);
-        await assert.rejects(s.setKeyboardBinding(4,{usage:4,modifiers:1},{confirm:true}),/unavailable/);
+        // The gate refuses a read-only state first, and otherwise the missing button actions.
+        const refused={code:state.writeMode==='read-only'?'read-only':'unavailable'};
+        await assert.rejects(s.setButtonAction(4,'media.mute',{confirm:true}),refused);
+        await assert.rejects(s.setKeyboardBinding(4,{usage:4,modifiers:1},{confirm:true}),refused);
       }else{
         for(const [button,id,consent] of [[4,'media.mute',undefined],[1,'mouse.disabled',{confirm:true}],[0,'mouse.left',{confirm:true}],[6,'mouse.left',{confirm:true}],[4,'polling.cycle',{confirm:true}],[4,'keyboard.combo',{confirm:true}]])await assert.rejects(s.setButtonAction(button,id,consent));
         for(const [button,binding,consent] of [[4,{usage:4,modifiers:0},undefined],[1,{usage:4,modifiers:0},{confirm:true}],[5,{usage:4,modifiers:3},{confirm:true}],[5,{usage:224,modifiers:1},{confirm:true}],[48,{usage:4,modifiers:1},{confirm:true}],[4,null,{confirm:true}]])await assert.rejects(s.setKeyboardBinding(button,binding,consent));
@@ -942,7 +944,7 @@ test('unknown fixed and unsupported keyboard assignments remain raw and cannot b
     const state=await s.connect(),sends=d.sends.length;
     assert.deepEqual(state.buttonActions.buttons.map(row=>row.id),[1]);assert.equal(state.dpi.current,1600);
     assert.deepEqual(state.telemetry.buttonAssignments.slice(1).map(row=>[row.type,...row.data]),[[4,3,4],[4,1,224],[7,5,1,144,3,32],[13,3]]);
-    for(const id of [2,3,4,5]){await assert.rejects(s.setButtonAction(id,'mouse.left',{confirm:true}),/unavailable/);await assert.rejects(s.setKeyboardBinding(id,{usage:4,modifiers:1},{confirm:true}),/unavailable/);}
+    for(const id of [2,3,4,5]){await assert.rejects(s.setButtonAction(id,'mouse.left',{confirm:true}),{code:'unavailable'});await assert.rejects(s.setKeyboardBinding(id,{usage:4,modifiers:1},{confirm:true}),{code:'unavailable'});}
     assert.equal(d.sends.length,sends);
   }finally{await s.disconnect();}
 });
@@ -1310,7 +1312,7 @@ test('write progress follows KO-ONE preflight, SET acknowledgement and full read
 
 test('KO-ONE settle delays keep the vendor app values',async()=>{
   const d=macroReceiver();let pending=1;d.alterReply=(reply,q)=>{if(q[4]===1&&q[5]===128&&pending-->0)reply[0]=0xa0;return reply;};
-  const waits=[],s=fastPause(createKooneSession(d,{confirmRead:true}),ms=>{const q=d.sends.at(-1);waits.push([`${q[4]}:${q[5]}`,ms]);});
+  const waits=[],s=fastPause(createKooneSession(d),ms=>{const q=d.sends.at(-1);waits.push([`${q[4]}:${q[5]}`,ms]);});
   try{await s.connect();await s.setDpi(1700,{confirm:true});}finally{await s.disconnect();}
   const waitsAfter=key=>waits.filter(([k])=>k===key).map(([,ms])=>ms);
   // 100 ms after the firmware, battery and DPI color GETs, and after every SET.

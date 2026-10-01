@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Compare two I/O traces written by tests/helpers/io-trace.mjs.
 //
-//   node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>]
+//   node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>] [--allow <file>]
 //
 // For every test recorded on both sides, device by device:
 // - the device events (session created, with the device's vendorId:productId,
@@ -21,10 +21,6 @@
 // call or timer on any device leaves no such pairing, and neither does a
 // stream that moved to a device with other ids.
 //
-// Both sides must come from the same recorder: a base recorded before the
-// create event carried the device's ids cannot be compared with a head that
-// has them (record the base again).
-//
 // It also fails, and no allow entry can excuse it (lost-io, no-coverage), when:
 // - a test recorded device calls on the base and none on the head
 //   (the trace hook stopped attaching, so the comparison proves nothing);
@@ -32,8 +28,9 @@
 //   at all on the head (the file crashed, or every call in it was lost);
 // - a registered family recorded no device calls on either side.
 //
-// Any other difference must match an entry in scripts/io-trace-allow.json,
-// and an entry allows that one difference only:
+// Any other difference must match an entry in the --allow file, a JSON
+// {"allow": [...]} written for this one comparison and kept with its evidence,
+// not in the repository. An entry allows that one difference only:
 //   {"file": "tests/x.test.mjs", "test": "test name", "kind": "timers",
 //    "detail": "device 0: timer ms after device event 4 (incott device 0 close): base [], head [100]",
 //    "reason": "why this is expected"}
@@ -72,7 +69,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
-const ALLOW_FILE = join(repoRoot, 'scripts/io-trace-allow.json');
 const ALLOW_FIELDS = ['file', 'test', 'kind', 'detail', 'reason'];
 const ALLOW_KINDS = new Set(['calls', 'timers', 'missing-in-head']);
 /** Written next to the traces by io-trace-record.mjs: {family, files}. */
@@ -80,20 +76,23 @@ export const MANIFEST_NAME = 'io-trace-manifest.json';
 
 function usage(message) {
   console.error(message);
-  console.error('usage: node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>]');
+  console.error('usage: node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>] [--allow <file>]');
   process.exit(2);
 }
 
 function parseArgs(argv) {
   const positional = [];
   let family;
+  let allow;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--family') family = argv[++i];
+    else if (argv[i] === '--allow') allow = argv[++i];
     else positional.push(argv[i]);
   }
   if (positional.length !== 2) usage('expected a base directory and a head directory');
   if (argv.includes('--family') && !family) usage('--family needs a name');
-  return { base: positional[0], head: positional[1], family };
+  if (argv.includes('--allow') && !allow) usage('--allow needs a file');
+  return { base: positional[0], head: positional[1], family, allow };
 }
 
 // ----- registered families -----
@@ -175,27 +174,6 @@ export function splitEvents(events) {
   }
   for (const gap of gaps) gap.sort((a, b) => (a ?? -1) - (b ?? -1));
   return { device, gaps };
-}
-
-/**
- * Whether the recorder that wrote this trace put the device's ids in its create
- * events: true or false, or undefined when the trace created no device.
- */
-function recordsDeviceIds(tests) {
-  for (const entry of tests.values()) {
-    const create = entry.events.find(event => event.k === 'create');
-    if (create) return create.hid !== undefined;
-  }
-  return undefined;
-}
-
-/** Every create event would differ, so the diff refuses to compare such traces at all. */
-function requireSameRecorder(base, head) {
-  const baseIds = recordsDeviceIds(base);
-  const headIds = recordsDeviceIds(head);
-  if (baseIds === undefined || headIds === undefined || baseIds === headIds) return;
-  const older = baseIds ? 'head' : 'base';
-  throw new Error(`the ${older} trace has no device ids in its create events; record it again with this checkout's recorder`);
 }
 
 // ----- comparing one test -----
@@ -325,7 +303,7 @@ function describeRenumbering(moved) {
 
 export function readAllowList(source) {
   const parsed = JSON.parse(source);
-  if (!Array.isArray(parsed.allow)) throw new Error('io-trace-allow.json needs an "allow" array');
+  if (!Array.isArray(parsed.allow)) throw new Error('the allow file needs an "allow" array');
   for (const entry of parsed.allow) {
     const complete = ALLOW_FIELDS.every(key => typeof entry[key] === 'string' && entry[key].trim());
     if (!complete) throw new Error(`allow entry needs ${ALLOW_FIELDS.join(', ')}: ${JSON.stringify(entry)}`);
@@ -399,7 +377,6 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
   if (recordedFamily && recordedFamily !== family) {
     throw new Error(`the head was recorded with --family ${recordedFamily}; diff it with --family ${recordedFamily}`);
   }
-  requireSameRecorder(base, head);
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
   const report = emptyReport();
@@ -506,7 +483,7 @@ function main() {
     headManifest: readManifest(options.head),
     family: options.family,
     families,
-    allow: readAllowList(readFileSync(ALLOW_FILE, 'utf8')),
+    allow: options.allow ? readAllowList(readFileSync(options.allow, 'utf8')) : [],
   });
   console.log(formatReport(report, options));
   process.exit(passes(report) ? 0 : 1);

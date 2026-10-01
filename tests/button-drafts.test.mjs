@@ -8,6 +8,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const drafts = await vite.ssrLoadModule('/lib/protocols/button-drafts.ts');
 const label = zh => ({ zh, en: zh });
 const state = {
@@ -33,7 +34,7 @@ function seeded() {
   state.buttonActions.buttons.slice(1).forEach((button, index) => drafts.rememberButtonDraft(cache, button, drafts.buttonDraftScope(state, 'session-1'), edits[index](drafts.buttonDraftValues(button))));
   return cache;
 }
-const render = (next, cache, session = 'session-1') => renderToStaticMarkup(React.createElement(HardwareControls, { state: next, connected: true, initialTab: 'buttons', buttonDraftCache: cache, dpiSessionId: session, onApply() { throw Error('No scalar IO'); }, onApplyCommand() { throw Error('Rendering must not write'); } }));
+const render = (next, cache, session = 'session-1') => renderToStaticMarkup(React.createElement(HardwareControls, { ...hardwareControlsProps(), state: next, connected: true, initialTab: 'buttons', buttonDraftCache: cache, dpiSessionId: session, onApply() { throw Error('No scalar IO'); }, onApplyCommand() { throw Error('Rendering must not write'); } }));
 const applyButtons = html => (html.match(/<button\b[^>]*aria-label="应用[^\"]*"[^>]*>/g) ?? []).slice(1);
 
 test('all four button drafts retain their inputs and block same-record profile, session and target changes', () => {

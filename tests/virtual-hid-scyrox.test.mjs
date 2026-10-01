@@ -17,7 +17,7 @@ const config = bytes => Buffer.from(bytes).toString('hex');
 async function connected({receiver = false} = {}) {
   const device = new ScyroxVirtualDevice({...seed, ...(receiver ? {productId: 0xf5f4, transport: 5} : {})}, {delayMs: 0});
   const hid = installScyroxVirtualHid(device, {});
-  const session = createScyroxSession(device, {confirmRead: true, timeoutMs: 300, settleMs: 0, hidApi: hid});
+  const session = createScyroxSession(device, {timeoutMs: 300, settleMs: 0, hidApi: hid});
   await session.connect();
   return {device, hid, session};
 }
@@ -99,7 +99,7 @@ test('stale configuration and profile/pairing changes stop writes before mutatio
 test('expanded independent oracle verifies media and keyboard data before binding the physical button',async()=>{
   const bytes=Buffer.from(seed.configHex,'hex');bytes.set([1,1,0,83, 1,2,0,82, 1,4,0,80, 1,8,0,76, 1,16,0,68, 6,5,64,10],96);
   const device=new ScyroxVirtualDevice({...seed,configHex:bytes.toString('hex'),shortcutsHex:'a5'.repeat(192)},{delayMs:0});
-  const hid=installScyroxVirtualHid(device,{}),session=createScyroxSession(device,{confirmRead:true,timeoutMs:300,settleMs:0,hidApi:hid});
+  const hid=installScyroxVirtualHid(device,{}),session=createScyroxSession(device,{timeoutMs:300,settleMs:0,hidApi:hid});
   const initial=await session.connect(),expected=device.memory();assert.equal(initial.buttonActions.buttons[4].current,'mouse.forward');
   const media=await session.setButtonAction(5,'media.play-pause',allow);expected.set([2,130,205,0,66,205,0,245],384);expected.set([5,0,0,80],112);
   assert.deepEqual(device.memory(),expected);assert.equal(media.buttonActions.buttons[4].current,'media.play-pause');
@@ -114,7 +114,7 @@ test('expanded independent oracle verifies media and keyboard data before bindin
 test('independent Scyrox oracle persists literal macro bytes, matching button slots, and delete clearing',async()=>{
   const configBytes=Buffer.from(seed.configHex,'hex');configBytes.set([1,1,0,83,1,2,0,82,1,4,0,80,1,8,0,76,1,16,0,68,2,1,0,82],96);
   const device=new ScyroxVirtualDevice({...seed,configHex:configBytes.toString('hex')},{delayMs:0});
-  const hid=installScyroxVirtualHid(device,{}),session=createScyroxSession(device,{confirmRead:true,timeoutMs:300,settleMs:0,hidApi:hid});
+  const hid=installScyroxVirtualHid(device,{}),session=createScyroxSession(device,{timeoutMs:300,settleMs:0,hidApi:hid});
   try{
     await session.connect();const before=device.memory(),events=[{type:'key',usage:4,pressed:true},{type:'delay',milliseconds:250},{type:'key',usage:4,pressed:false},{type:'delay',milliseconds:0}];
     let state=await session.setMacro(4,events,allow);assert.deepEqual(state.macros.slots[3].events,events);

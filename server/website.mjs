@@ -21,19 +21,8 @@ if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
 
 process.env.NODE_ENV ??= 'production';
 
-const entry = (await import(pathToFileURL(entryPath).href)).default;
-const render = typeof entry === 'function'
-  ? entry
-  : entry && typeof entry.fetch === 'function'
-    ? (request) => entry.fetch(request, undefined, executionContext)
-    : null;
-
-if (!render) throw new Error('The website build does not export a Fetch handler.');
-
-const executionContext = {
-  waitUntil(promise) { Promise.resolve(promise).catch(() => {}); },
-  passThroughOnException() {},
-};
+const render = (await import(pathToFileURL(entryPath).href)).default;
+if (typeof render !== 'function') throw new Error('The website build does not export a Fetch handler.');
 
 const hopByHopHeaders = new Set([
   'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
@@ -73,12 +62,12 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
     }
     if (isRestrictedPublicPath(url.pathname)) return sendText(res, 404, 'Not found');
 
-    if (!['GET', 'HEAD', 'POST'].includes(req.method ?? 'GET')) {
-      res.setHeader('Allow', 'GET, HEAD, POST');
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.setHeader('Allow', 'GET, HEAD');
       return sendText(res, 405, 'Method not allowed');
     }
 
-    if ((req.method === 'GET' || req.method === 'HEAD') && await serveStatic(url.pathname, req, res)) return;
+    if (await serveStatic(url.pathname, req, res)) return;
 
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers)) {
@@ -88,18 +77,10 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
     }
     const abort = new AbortController();
     req.once('aborted', () => abort.abort());
-    const method = req.method ?? 'GET';
-    const request = new Request(url, {
-      method,
-      headers,
-      signal: abort.signal,
-      ...(!['GET', 'HEAD'].includes(method)
-        ? { body: Readable.toWeb(req), duplex: 'half' }
-        : {}),
-    });
+    const request = new Request(url, { method: req.method, headers, signal: abort.signal });
     const response = await render(request);
     const staticPath = response.headers.get('x-vinext-static-file');
-    if (staticPath && ['GET', 'HEAD'].includes(method)) {
+    if (staticPath) {
       response.body?.cancel().catch(() => {});
       if (await serveStatic(decodeStaticPath(staticPath), req, res, response.status)) return;
       return sendText(res, 404, 'Not found');
@@ -204,8 +185,6 @@ async function sendResponse(res, req, response) {
     if (hopByHopHeaders.has(name) || name === 'x-vinext-static-file') continue;
     res.setHeader(name, value);
   }
-  const cookies = response.headers.getSetCookie?.() ?? [];
-  if (cookies.length) res.setHeader('Set-Cookie', cookies);
   res.setHeader('X-Driverless-Renderer', 'vps');
   res.writeHead(response.status);
   if (req.method === 'HEAD' || !response.body) {

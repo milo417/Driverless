@@ -1,5 +1,6 @@
+import { hex } from '../shared/device-schema.mjs';
 import { getCatalogOptionStatus } from './catalog-support-view';
-import { ADAPTER_CANDIDATES, catalogSupport, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
+import { ADAPTER_CANDIDATES, catalogSupport, USB_IDENTITY_KINDS, type AdapterCandidate, type AdapterFeature } from './protocols/adapter-metadata';
 
 export interface CompatibilityRecord {
   id: string; sourceId?: string; brand: string; model: string; protocol: string;
@@ -10,12 +11,9 @@ export interface CompatibilityRecord {
 }
 export interface CompatibilityData {
   devices: CompatibilityRecord[];
-  sources?: Array<Record<string, unknown>>;
-  sourcePagination?: {offset: number; limit: number; total: number; hasMore: boolean};
-  catalogRevision?: string;
-  stats: {devices: number; sources: number; upstreamVerified: number; mouseLabValidated: number};
+  catalogRevision: string;
+  stats: {devices: number; sources: number; upstreamVerified: number};
   pagination: {offset: number; limit: number; total: number; hasMore: boolean};
-  hardwareControlAvailable: boolean;
 }
 export type SupportStatus = 'supported' | 'experimental-support' | 'read-only' | 'not-adapted';
 export type CatalogFeature = AdapterFeature;
@@ -26,7 +24,6 @@ export type CatalogFilters = {
   source: 'all' | 'verified' | 'unverified' | 'unmarked' | 'local';
 };
 export const EMPTY_CATALOG_FILTERS: CatalogFilters = {query:'',brand:'all',status:'all',connection:'all',feature:'all',source:'all'};
-export const hex = (value:number) => value.toString(16).padStart(4,'0').toUpperCase();
 export const recordKey = (record:CompatibilityRecord) => JSON.stringify([record.sourceId || 'catalog', record.id]);
 const usbKey = (id:{vendorId:number;productId:number}) => `${id.vendorId}:${id.productId}`;
 const brandKey = (brand:string) => brand.trim().toLowerCase();
@@ -80,7 +77,6 @@ export function buildCatalogView(records:readonly CompatibilityRecord[], include
   return entries.sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.record.model.localeCompare(b.record.model,'en') || recordKey(a.record).localeCompare(recordKey(b.record),'en'));
 }
 
-const usbIdentityKinds = new Set(['usb-product', 'receiver', 'receiver-or-accessory', 'vendor-declared-transport']);
 const connectionOrder:Record<CatalogConnection,number> = {wired:0,receiver:1,wireless:2,bluetooth:3,unknown:4};
 const normalizedLabel = (value:string) => value.trim().replace(/\s+/g,' ').normalize('NFKC').toLowerCase();
 function displayName(brand:string, model:string) {
@@ -91,7 +87,7 @@ function displayName(brand:string, model:string) {
   return model.toLowerCase().startsWith(prefix.toLowerCase()) && !remainder.startsWith('/') ? remainder : model.trim();
 }
 function hasUsbIdentity(item:CatalogEntry, vendorId:number, productId:number) {
-  return usbIdentityKinds.has(item.record.identityKind) && item.record.identifiers.some(identifier=>identifier.vendorId===vendorId && identifier.productId===productId);
+  return USB_IDENTITY_KINDS.has(item.record.identityKind) && item.record.identifiers.some(identifier=>identifier.vendorId===vendorId && identifier.productId===productId);
 }
 function productIdentity(item:CatalogEntry) {
   const brand=item.brand.trim(), brandId=item.brandKey, model=normalizedLabel(item.record.model);
@@ -114,7 +110,7 @@ function optionConnection(item:CatalogEntry, identifier:{vendorId:number;product
 }
 function optionIdentity(item:CatalogEntry, identifier:{vendorId:number;productId:number} | null, connection:CatalogConnection) {
   const originalIds=identifier ? usbKey(identifier) : item.record.identifiers.map(usbKey).sort().join(',');
-  const identity=usbIdentityKinds.has(item.record.identityKind) ? 'usb-endpoint' : item.record.identityKind;
+  const identity=USB_IDENTITY_KINDS.has(item.record.identityKind) ? 'usb-endpoint' : item.record.identityKind;
   return JSON.stringify([identity,connection,identity==='usb-endpoint' ? originalIds : `non-usb:${originalIds}`]);
 }
 export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGroup[] {
@@ -127,7 +123,7 @@ export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGrou
   for(const group of groups.values()) {
     const options=new Map<string,CatalogOption>();
     for(const item of group.entries) {
-      const identifiers=usbIdentityKinds.has(item.record.identityKind) && item.identifiers.length ? item.identifiers : [null];
+      const identifiers=USB_IDENTITY_KINDS.has(item.record.identityKind) && item.identifiers.length ? item.identifiers : [null];
       for(const identifier of identifiers) {
         const connection=optionConnection(item,identifier), localKey=optionIdentity(item,identifier,connection);
         const key=`${group.key}:${localKey}`;
@@ -144,7 +140,8 @@ export function groupCatalogEntries(entries:readonly CatalogEntry[]):CatalogGrou
   }
   return [...groups.values()].sort((a,b)=>a.brandKey.localeCompare(b.brandKey,'en') || a.name.localeCompare(b.name,'en') || a.key.localeCompare(b.key,'en'));
 }
-const usbQuery = (query:string) => query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
+/** The vendor and product hex digits of a `VID:PID` query, or null for any other query. */
+export const usbQuery = (query:string) => query.trim().match(/^(?:0x)?([0-9a-f]{4})\s*[:/]\s*(?:0x)?([0-9a-f]{4})$/i);
 function filterGroupOptions(options:readonly CatalogOption[], filters:CatalogFilters):CatalogOption[] {
   return options.flatMap(option=>{
     if(filters.connection!=='all' && option.connection!==filters.connection) return [];
@@ -183,16 +180,6 @@ export function filterCatalogGroups(groups:readonly CatalogGroup[], filters:Cata
     return [{...scoped,options}];
   });
 }
-export function catalogCounts(entries:readonly CatalogEntry[]) {
-  const counts:Record<SupportStatus,number>={'supported':0,'experimental-support':0,'read-only':0,'not-adapted':0};
-  entries.forEach(item=>counts[item.status]++);
-  return counts;
-}
-export function catalogBrands(entries:readonly CatalogEntry[]) {
-  const brands=new Map<string,{key:string;name:string;count:number}>();
-  for(const item of entries){const group=brands.get(item.brandKey) || {key:item.brandKey,name:item.brand,count:0};group.count++;brands.set(item.brandKey,group);}
-  return [...brands.values()].sort((a,b)=>a.key.localeCompare(b.key,'en'));
-}
 export function filterCatalog(entries:readonly CatalogEntry[], filters:CatalogFilters):CatalogEntry[] {
   const query=filters.query.trim().toLowerCase();
   const usb=usbQuery(query);
@@ -229,29 +216,20 @@ export function filterCatalog(entries:readonly CatalogEntry[], filters:CatalogFi
 export function isCompleteCatalog(data:CompatibilityData | null):data is CompatibilityData {
   return !!data && data.pagination.offset===0 && !data.pagination.hasMore && data.devices.length===data.pagination.total && data.pagination.total===data.stats.devices;
 }
-function snapshotIdentity(data:CompatibilityData) {
-  if (data.sourcePagination && (!/^sha256:[a-f0-9]{64}$/.test(data.catalogRevision || '') || data.sourcePagination.total !== data.stats.sources)) throw new Error('Invalid catalog source snapshot');
-  if (data.catalogRevision) return JSON.stringify({total:data.pagination.total,stats:data.stats,revision:data.catalogRevision});
-  return JSON.stringify({total:data.pagination.total,stats:data.stats,sources:(data.sources || []).map(source=>({id:source.id,commit:source.commit,revision:source.revision,importedAt:source.importedAt})).sort((a,b)=>String(a.id).localeCompare(String(b.id)))});
-}
-export async function loadCompleteCatalog(fetchPage:(params:URLSearchParams)=>Promise<CompatibilityData>, options:{sources?:'page'}={}):Promise<CompatibilityData> {
-  const paramsFor=(offset:number, revision?:string)=>{
-    const params=new URLSearchParams({limit:'200',offset:String(offset)});
-    if(options.sources==='page') {
-      params.set('sources','page');params.set('sourceLimit','1');
-      if(revision) params.set('catalogRevision',revision);
-    }
-    return params;
-  };
-  const first=await fetchPage(paramsFor(0));
+/**
+ * Every page of the unfiltered catalog. Pages after the first ask for the first
+ * page's revision, which the API refuses (409) once an import changed it.
+ */
+export async function loadCompleteCatalog(fetchPage:(params:URLSearchParams)=>Promise<CompatibilityData>):Promise<CompatibilityData> {
+  const first=await fetchPage(new URLSearchParams({limit:'200',offset:'0'}));
   const total=first.pagination.total;
   if(!Number.isSafeInteger(total) || total<0 || total>10000 || first.pagination.offset!==0 || first.pagination.limit<1) throw new Error('Invalid catalog pagination');
-  const devices=[...first.devices], snapshot=snapshotIdentity(first);
+  const devices=[...first.devices];
   let page=first;
   while(page.pagination.hasMore) {
     if(!page.devices.length || devices.length>=total) throw new Error('Incomplete catalog page');
-    page=await fetchPage(paramsFor(devices.length,first.catalogRevision));
-    if(page.pagination.offset!==devices.length || snapshotIdentity(page)!==snapshot) throw new Error('Catalog changed while loading');
+    page=await fetchPage(new URLSearchParams({limit:'200',offset:String(devices.length),catalogRevision:first.catalogRevision}));
+    if(page.pagination.offset!==devices.length || page.catalogRevision!==first.catalogRevision) throw new Error('Catalog changed while loading');
     devices.push(...page.devices);
   }
   if(devices.length!==total || new Set(devices.map(recordKey)).size!==total || total!==first.stats.devices) throw new Error('Incomplete catalog snapshot');

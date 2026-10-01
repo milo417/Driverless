@@ -6,7 +6,7 @@ import { createServer } from "vite";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const vite = await createServer({ appType: "custom", configFile: false, root, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } });
 after(() => vite.close());
-const { DEMO_CAPABILITIES, createDemoConfig, createUnverifiedCapabilities, getProfileCapabilities, validateMouseConfig, diffMouseConfig } = await vite.ssrLoadModule("/lib/mouse-config.ts");
+const { DEMO_CAPABILITIES, createDemoConfig, getProfileCapabilities, validateMouseConfig, diffMouseConfig } = await vite.ssrLoadModule("/lib/mouse-config.ts");
 const copyCaps = () => structuredClone(DEMO_CAPABILITIES);
 const issueAt = (issues, path, code) => issues.some((issue) => issue.path === path && (!code || issue.code === code));
 
@@ -38,18 +38,6 @@ test("a connection-specific polling list rejects rates that the sensor may theor
   caps.pollingRate.options = [125, 250, 500, 1000];
   config.pollingRate = 8000;
   assert.ok(issueAt(validateMouseConfig(config, caps), "pollingRate", "option"));
-});
-
-test("unknown read-only values remain displayable but any edit to those capabilities is rejected", () => {
-  const baseline = createDemoConfig(); const next = structuredClone(baseline); const caps = createUnverifiedCapabilities();
-  assert.deepEqual(validateMouseConfig(next, caps, baseline), []);
-  next.dpi.stages[1] = 1200;
-  next.motionSync = true;
-  const issues = validateMouseConfig(next, caps, baseline);
-  assert.deepEqual(issues.map((issue) => issue.group).sort(), ["dpi", "motionSync"]);
-  assert.ok(issues.every((issue) => issue.code === "unavailable"));
-  caps.motionSync.access = "unsupported";
-  assert.ok(issueAt(validateMouseConfig(next, caps, baseline), "motionSync", "unavailable"));
 });
 
 test("dirty changes have stable paths, ignore key order, and clear when the user restores a value", () => {
@@ -90,18 +78,7 @@ test("macro drafts require paired inputs, bounded delays and valid button refere
   assert.ok(issueAt(validateMouseConfig(config, DEMO_CAPABILITIES), "buttons.back", "reference"));
 });
 
-test("deleting a macro cannot leave a dangling reference in a locked button mapping", () => {
-  const baseline = createDemoConfig();
-  baseline.macros = [{ id: "one", name: "Example", repeat: 1, events: [{ type: "key-down", key: "K" }, { type: "key-up", key: "K" }] }];
-  baseline.buttons.back = { type: "macro", macroId: "one" };
-  const caps = copyCaps(); caps.buttons.access = "read-only";
-  const config = structuredClone(baseline); config.macros = [];
-  assert.ok(issueAt(validateMouseConfig(config, caps, baseline), "buttons.back", "reference"));
-});
-
-test("invalid saved JSON produces an actionable validation issue instead of crashing", () => {
-  assert.ok(validateMouseConfig(null, DEMO_CAPABILITIES).length);
-  assert.ok(validateMouseConfig({ dpi: {}, macros: null }, DEMO_CAPABILITIES).length);
+test("a malformed macro entry produces a structure issue instead of crashing", () => {
   const config = createDemoConfig(); config.macros = [null];
   assert.ok(issueAt(validateMouseConfig(config, DEMO_CAPABILITIES), "macros.0", "structure"));
 });

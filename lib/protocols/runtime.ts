@@ -68,7 +68,7 @@ export interface DeviceRuntimeState {
     sleepTimeoutSeconds?: number | null;
   };
 }
-export interface MouseSessionOptions { hidApi?:HidHost; timeoutMs?:number; confirmRead?:boolean }
+export interface MouseSessionOptions { hidApi?:HidHost; timeoutMs?:number }
 export interface MouseSession extends EventTarget {
   dpiOperations?:DpiOperationPort;
   connect():Promise<DeviceRuntimeState>;
@@ -146,26 +146,11 @@ class HidppSession extends HidSession implements MouseSession {
   private readonly shortOutput:boolean;
 
   constructor(device:HidTransport, private readonly match:RuntimeAdapterMatch, options:MouseSessionOptions) {
-    const timeoutMs = options.timeoutMs ?? 1800;
-    if (!Number.isFinite(timeoutMs) || timeoutMs < 10 || timeoutMs > 10000) throw new Error('Invalid HID timeout.');
     // An error in the queue does not end the session by itself: the try/catch
     // blocks below end it, so a rejected setting value keeps the session open.
     super(device, options, {
-      label:'HID++', timeoutMs, input:'construct', openBeforeDeadline:true,
-      readConsent:false, queueErrors:'keep', endOnIdentityChange:true,
-      disconnectDetail:error => ({reason:error.message, error}),
-      text:{
-        consentWrite:'每次写入都需要明确确认。',
-        identityChanged:'设备身份或 HID 描述已改变。',
-        busy:'此设备已由其他会话打开，请先断开旧会话。',
-        busyOpening:'此设备仍有会话正在打开或关闭，请稍后重试。',
-        timeout:'HID 通信超时。会话已关闭，请退出其他鼠标驱动后重连。',
-        openTimeout:'打开 HID 设备超时。',
-        concurrent:'Concurrent HID command blocked.',
-        cancelled:'HID 会话已取消，请重新连接。',
-        closed:'HID 会话已断开。',
-        disconnected:'设备已拔出，请重新连接。',
-      },
+      label:'HID++', timeoutMs:options.timeoutMs ?? 1800, input:'construct', openBeforeDeadline:true,
+      queueErrors:'keep', endOnIdentityChange:true,
     });
     this.receiver=!!hidppReceiverCandidate(device);this.routed=this.receiver||!!hidppUsbRoutingCandidate(device);
     this.shortInput = hasShortChannel(device, 'inputReports'); this.shortOutput = hasShortChannel(device, 'outputReports');
@@ -201,7 +186,7 @@ class HidppSession extends HidSession implements MouseSession {
 
   private async command(feature:number, command:number, parameters:readonly number[] = [], options:{target?:number;recoverable?:boolean;optionalReply?:boolean}={}):Promise<Uint8Array> {
     this.check();
-    if (!this.device.opened) throw this.fail('not-connected','设备未打开。');
+    this.requireOpen();
     this.softwareId = this.softwareId % 15 + 1;
     if (this.softwareId === 1 || this.softwareId === 8) this.softwareId++;
     const packet = encodeHidpp(feature, command, this.softwareId, parameters);

@@ -13,7 +13,7 @@ const { matchSteelSeriesAdapter } = await vite.ssrLoadModule('/lib/protocols/ste
 const { canApplyHardwareCommand, canDispatchHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const consent = { confirm: true };
 const pairs = (...values) => values.map(x => ({ x, y: x }));
-const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { confirmRead: true, timeoutMs: 100, ...options });
+const session = (device, options = {}) => createSteelSeriesAerox3Session(device, { timeoutMs: 100, ...options });
 const frame = (...bytes) => { const result = new Uint8Array(64); result.set(bytes); return result; };
 const config = () => ({ table: { count: 3, active: 1, codes: [8, 18, 36, 245, 0] }, reactive: Uint8Array.from([0, 0, 11, 22, 33]), pollingCode: 1, brightness: 60, buttons: Uint8Array.from([1, 2, 3, 4, 5, 48, 49, 50].flatMap(code => [code, 0, 0, 0, 0])) });
 const groupCommand = value => ({ kind: 'settingGroup', groupId: codec.AEROX3_BRIGHTNESS_GROUP, values: { brightness: value } });
@@ -49,10 +49,8 @@ test('Aerox firmware gate includes the build suffix and validates reply padding'
 });
 
 test('Aerox complete table is zero-based and preserves opaque disabled codes', () => {
-  assert.deepEqual(codec.decodeAeroxTable(frame(0xad, 3, 1, 8, 18, 36, 245, 0)), config().table);
-  for (const bytes of [frame(0xad, 0, 0), frame(0xad, 6, 0), frame(0xad, 3, 3, 8, 18, 36), frame(0xad, 3, 1, 8, 255, 36), frame(0x1b, 3, 1, 8, 18, 36)]) assert.throws(() => codec.decodeAeroxTable(bytes));
-  const padding = frame(0xad, 3, 1, 8, 18, 36); padding[63] = 1;
-  assert.throws(() => codec.decodeAeroxTable(padding));
+  assert.deepEqual(codec.readAeroxTable(frame(0xad, 3, 1, 8, 18, 36, 245, 0)).table, config().table);
+  for (const bytes of [frame(0xad, 0, 0), frame(0xad, 6, 0), frame(0xad, 3, 3, 8, 18, 36), frame(0xad, 3, 1, 8, 255, 36)]) assert.equal(codec.readAeroxTable(bytes).table, null);
   codec.verifyAeroxSlot(frame(0xac, 0, 245), config().table, 3);
   assert.throws(() => codec.verifyAeroxSlot(frame(0xac, 1, 245), config().table, 3));
 });
@@ -93,12 +91,6 @@ test('Aerox discovery rejects bootloader, adjacent identity, sync, report and Ri
   }
   d.collections = [aeroxChannel(), aeroxChannel()]; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
   d.collections = [aeroxChannel()]; d.vendorId = 0x1039; assert.equal(matchSteelSeriesAerox3Adapter(d), null);
-});
-
-test('Aerox read consent fails before opening or sending', async () => {
-  const d = new AeroxDevice(), s = createSteelSeriesAerox3Session(d);
-  try { await assert.rejects(s.connect(), /confirmation/); assert.equal(d.openCalls, 0); assert.equal(d.sent.length, 0); }
-  finally { await s.disconnect(); }
 });
 
 test('Aerox connect verifies firmware and two complete independent snapshots without writes', async () => {
@@ -262,12 +254,10 @@ test('an Aerox table value this build cannot read is reported, not thrown away',
   assert.deepEqual(code.raw, [3, 1, 8, 255, 36, 245, 0], 'the payload is preserved verbatim');
   assert.deepEqual(code.issues.map(issue => [issue.field, issue.offset]), [['dpi-code', 4]]);
   assert.match(code.issues[0].reason, /0xff/);
-  assert.throws(() => codec.decodeAeroxTable(frame(0xad, 3, 1, 8, 255, 36, 245, 0)), /Unknown SteelSeries DPI code\./);
 
   const layout = codec.readAeroxTable(frame(0xad, 6, 1, 8, 18, 36, 245, 0));
   assert.equal(layout.table, null);
   assert.equal(layout.issues[0].field, 'stage-layout');
-  assert.throws(() => codec.decodeAeroxTable(frame(0xad, 6, 1, 8, 18, 36, 245, 0)), /Invalid Aerox DPI count or active stage\./);
   assert.equal(codec.readAeroxTable(frame(0xad, 3, 3, 8, 18, 36, 245, 0)).issues[0].field, 'stage-layout', 'active >= count');
 
   // A disabled slot beyond count is opaque and never judged.

@@ -12,6 +12,7 @@ after(()=>vite.close());
 const {createCorsairSession}=await vite.ssrLoadModule('/lib/protocols/corsair-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const {hardwareControlsProps}=await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
 const descriptor=()=>({usagePage:0xffc2,usage:4,inputReports:[],outputReports:[],children:[],featureReports:[{reportId:0,items:[{reportSize:8,reportCount:64}]}]});
 const consent={confirm:true};
 const groupId=stage=>`corsair-dpi-${stage}-color`;
@@ -56,10 +57,10 @@ class Device extends EventTarget {
     const storage=new Uint8Array(payload.length+9);storage.set(payload,5);return new DataView(storage.buffer,5,payload.length);
   }
 }
-const session=(device,options={})=>createCorsairSession(device,{confirmRead:true,settleMs:0,timeoutMs:100,...options});
+const session=(device,options={})=>createCorsairSession(device,{settleMs:0,timeoutMs:100,...options});
 const command=(stage,r,g,b)=>({kind:'settingGroup',groupId:groupId(stage),values:{r,g,b}});
 const never=()=>assert.fail('Rendering must not write');
-const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,initialTab:'lighting',onApply:never,onApplyCommand:never,...props})));
+const render=(state,props={})=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{...hardwareControlsProps(),state,connected:true,initialTab:'lighting',onApply:never,onApplyCommand:never,...props})));
 
 test('NIGHTSWORD exposes color editors only for enabled numbered slots, including sparse masks',async()=>{
   for(const mask of [15,11,1]){

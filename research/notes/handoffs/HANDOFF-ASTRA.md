@@ -114,7 +114,7 @@
 ```sh
 cd /Users/milo/Projects/Repos/Driverless/.mouselab-local/work-review/final/Driverless
 # 当前 4185 已在运行；需要重启时先确认端口及现有进程。
-MOUSELAB_DEV_PORT=4185 npm run dev:local
+MOUSELAB_DEV_PORT=4185 npm run dev
 
 npm run check:types
 node --test tests/hid-compx.test.mjs
@@ -123,7 +123,7 @@ npm run research:check
 npm run verify
 ```
 
-主仓保留本机依赖；审阅副本通过 `node_modules` 链接复用。ZIP 不包含依赖或运行数据；解包后按 lockfile 使用 `npm ci`。本地启动器使用独立的本机 PostgreSQL（`.mouselab-local/postgres`，`embedded-postgres`），并替换继承的生产数据库/服务配置，不与线上同步。`dev:edge` 的远程 `BACKEND` binding 可能访问真实后端，不能当作离线测试入口。
+主仓保留本机依赖；审阅副本通过 `node_modules` 链接复用。ZIP 不包含依赖或运行数据；解包后按 lockfile 使用 `npm ci`。本地启动器使用独立的本机 PostgreSQL（`.mouselab-local/postgres`，`embedded-postgres`），并替换继承的生产数据库/服务配置，不与线上同步。`npx wrangler dev` 的远程 `BACKEND` binding 可能访问真实后端，不能当作离线测试入口。
 
 最近完整验证：273 项测试，272 通过，0 失败，1 项真实 PostgreSQL 集成因未配置 `TEST_DATABASE_URL` 跳过；类型、VPS、SSR、研究快照、覆盖账本和生产构建通过。其后的目录/UI 调整又通过 18 项 catalog/SSR 检查及生产构建。发布前又在独立临时 PostgreSQL 数据库补跑真实集成，2/2 通过、无跳过，并已删除临时数据库。最新验证见 `docs/verification.md` 和发布记录。
 

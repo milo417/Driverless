@@ -185,7 +185,7 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
         if (!devices.length) return;
         const matches = devices.filter(device => via ? matchViaDevice(device, via) : matchVialDevice(device));
         if (matches.length !== 1) throw new Error(l('所选接口与键盘协议不匹配。请重新选择。', 'The selected interface does not match this keyboard protocol. Choose again.'));
-        const current = via ? createViaSession(matches[0], via, {confirmRead:true, hidApi:hid}) : createVialSession(matches[0], {confirmRead:true, hidApi:hid});
+        const current = via ? createViaSession(matches[0], via, {hidApi:hid}) : createVialSession(matches[0], {hidApi:hid});
         current.addEventListener('disconnect', (event:Event) => disconnected(current, event), {once:true}); session.current = current; sessionId.current++; setVisibleSessionId(sessionId.current);
       }
       const current = session.current;
@@ -208,14 +208,13 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
   }
 
   async function saveKey() {
-    if (busy || lock.current || draft === null || currentCode === undefined || draft === currentCode || !KEYCODE_OPTIONS.some(option => option.value === draft)) return;
+    if (busy || lock.current || draft === null || currentCode === undefined || draft === currentCode) return;
     if (demo) {
       const next = structuredClone(demoMap); next[layer][selected.row][selected.col] = draft; setDemoMap(next); setDraft(null); return;
     }
     const current = session.current;
     if (!current || !state) return;
     const change = {layer, row:selected.row, col:selected.col, before:currentCode, after:draft};
-    if (state.keymap[change.layer]?.[change.row]?.[change.col] !== change.before) return;
     const submitted = {model:state.model, sessionId:sessionId.current, layer:change.layer, row:change.row, col:change.col, before:change.before, target:change.after};
     latestDraft.current = submitted;
     lock.current = true; writing.current = true; const token = ++generation.current; setOperation('write'); setError('');

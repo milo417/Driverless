@@ -1,5 +1,5 @@
 import { STEELSERIES_POLLING } from './steelseries-candidates';
-import { steelSeriesDpi, steelSeriesDpiCode } from './steelseries-codec';
+import { steelSeriesDpiCode } from './steelseries-codec';
 import { STEELSERIES_DPI_CODES } from './steelseries-candidates';
 
 export const AEROX3 = Object.freeze({
@@ -23,10 +23,6 @@ export interface AeroxConfig {
   pollingCode: number; brightness: number; buttons: Uint8Array; reactive: Uint8Array;
 }
 export interface AeroxEdit { frame: Uint8Array<ArrayBuffer>; expected: AeroxConfig }
-
-// GG's Aerox and Rival 3 maps agree; their frames and stage selectors differ.
-export { steelSeriesDpi as aeroxDpi, steelSeriesDpiCode as aeroxDpiCode };
-export const aeroxPolling = STEELSERIES_POLLING;
 
 export function aeroxCommand(command: number, ...parameters: number[]): Uint8Array<ArrayBuffer> {
   const bytes = [command, ...parameters];
@@ -84,15 +80,6 @@ export function readAeroxTable(bytes: Uint8Array): AeroxTableReading {
       reason: `stage ${index + 1} code 0x${table.codes[index].toString(16)} is not one of the 84 codes this build reads; the raw code is preserved and the table is withheld whole` });
   }
   return { table: issues.length ? null : table, raw, issues };
-}
-/** Strict contract for the write path, expressed on the tolerant reader. Messages and their order are unchanged. */
-export function decodeAeroxTable(bytes: Uint8Array): AeroxTable {
-  const reading = readAeroxTable(bytes);
-  const field: 'stage-layout' | 'dpi-code' | undefined = reading.issues[0]?.field;
-  if (field === 'stage-layout') throw new Error('Invalid Aerox DPI count or active stage.');
-  if (field === 'dpi-code') throw new Error('Unknown SteelSeries DPI code.');
-  field satisfies undefined;
-  return reading.table as AeroxTable;
 }
 export function verifyAeroxSlot(bytes: Uint8Array, table: AeroxTable, index: number): void {
   const data = aeroxReply(bytes, 0xac, 2);
