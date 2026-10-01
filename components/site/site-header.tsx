@@ -1,6 +1,5 @@
 "use client";
 /* Full-document links also work in the standalone Vite preview; workspace tabs preserve local state through the supplied handler. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 /* eslint-disable @next/next/no-img-element -- Tiny local SVG brand assets are also used by the standalone Vite preview. */
 import type { MouseEvent } from 'react';
 import { useI18n } from '@/lib/i18n';

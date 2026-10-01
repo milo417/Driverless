@@ -41,8 +41,8 @@ for (const method of source.methods) {
 }
 
 test('synthetic: reject unsupported families, retail leads, keyboard and prototype names', () => {
-  for (const module of ['Mouse Assistant', 'VM500', 'KG828U', 'constructor', '__proto__', '', null, 1]) {
-    assert.throws(() => parse(module, vector()), hasCode('unsupported-module'));
+  for (const name of ['Mouse Assistant', 'VM500', 'KG828U', 'constructor', '__proto__', '', null, 1]) {
+    assert.throws(() => parse(name, vector()), hasCode('unsupported-module'));
   }
 });
 

@@ -34,6 +34,20 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
+  {
+    // Browser test fixtures mutate their simulated device and test bridge from inside components on purpose.
+    files: ["tests/fixtures/**/*.tsx", "tests/helpers/**/*.tsx"],
+    rules: {
+      "react-hooks/immutability": "off",
+      "react-hooks/globals": "off",
+    },
+  },
+  {
+    rules: {
+      // Site pages link to each other with plain <a> and full page loads.
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
