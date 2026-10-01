@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-html-link-for-pages -- Shared with the standalone Vite entry. */
 import { useI18n } from "@/lib/i18n";
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';

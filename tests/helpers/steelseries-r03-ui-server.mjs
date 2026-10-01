@@ -32,8 +32,8 @@ if (process.argv[3] === 'smoke') {
   try {
     const response = await fetch(url), html = await response.text();
     if (response.status !== 200 || !html.includes('steelseries-r03-ui.tsx')) throw new Error('Fixture HTML did not load.');
-    const module = await vite.transformRequest('/tests/fixtures/steelseries-r03-ui.tsx');
-    if (!module?.code.includes('HardwareSession')) throw new Error('Fixture module did not transform.');
+    const transformed = await vite.transformRequest('/tests/fixtures/steelseries-r03-ui.tsx');
+    if (!transformed?.code.includes('HardwareSession')) throw new Error('Fixture module did not transform.');
     writeFileSync(`${out}/ui-server-${run}-smoke.json`, JSON.stringify({ inputs, httpStatus: response.status, moduleTransformed: true, browserLaunched: false, uiInteractions: 0, exit_code: 0 }, null, 2) + '\n', { flag: 'wx' });
     console.log('Fixture HTTP and module smoke passed; no browser interactions.');
   } catch (error) {

@@ -127,12 +127,12 @@ function parseArgs(argv) {
 
 function sessionFileOf(family) {
   const modules = registeredSessionModules(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
-  const module = modules.find(name => familyOfModule(name) === family);
-  if (!module) {
+  const sessionModule = modules.find(name => familyOfModule(name) === family);
+  if (!sessionModule) {
     console.error(`unknown family ${family}; registered: ${modules.map(familyOfModule).join(', ')}`);
     process.exit(2);
   }
-  return `lib/protocols/${module}.ts`;
+  return `lib/protocols/${sessionModule}.ts`;
 }
 
 function main() {

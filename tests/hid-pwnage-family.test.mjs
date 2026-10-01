@@ -17,7 +17,7 @@ test('shared family has exact native filters and unchanged common module referen
   for(const [index,row] of PWNAGE_MODELS.entries()){
     const source=oracle.models[index];assert.equal(row.model,'Pwnage '+source.title);assert.equal(row.wired,source.wired);assert.equal(row.receiver,source.receiver);assert.ok(source.sameTransport);
   }
-  for(const list of Object.values(oracle.modules))for(const module of oracle.common)assert.ok(list.includes(module));
+  for(const list of Object.values(oracle.modules))for(const name of oracle.common)assert.ok(list.includes(name));
 });
 test('angle and ripple frames equal independently executed native UI handlers',()=>{
   for(const row of oracle.vectors){
