@@ -28,10 +28,10 @@ test('generic Link-KM accessory names require their exact USB identities',()=>{
   const fixtures=buildCatalogView([
     record('m6','M6',0xd060),
     record('m6-wrong','Keychron Link-KM Type C',0xd028),
-    record('m6-non-usb','Keychron Link-KM Type C',0xd029,'protocol-reply'),
+    record('m6-non-usb','Keychron Link-KM Type C',0xd029,'protocol-identity'),
     record('nape','Nape Pro',0x0440),
     record('nape-wrong','Keychron Link-KM',0xd025),
-    record('nape-non-usb','Keychron Link-KM',0xd026,'protocol-reply'),
+    record('nape-non-usb','Keychron Link-KM',0xd026,'protocol-identity'),
   ],false);
   const result=groupCatalogEntries(fixtures);
   assert.equal(result.find(item=>item.name==='M6').entries.length,1);
@@ -60,7 +60,7 @@ test('options deduplicate source evidence and never expand filtered support',()=
   assert.equal(narrowed.key,complete.key);assert.equal(narrowed.options.length,1);
   assert.equal(narrowed.options[0].identifier.productId,0x00e6);
   assert.ok(narrowed.options[0].matches.every(match=>match.vendorId===0x1532&&match.productId===0x00e6&&match.connection==='receiver'));
-  const nonUsb=buildCatalogView([record('reply',0x1532,0x00e6,{identityKind:'protocol-reply'})],false);
+  const nonUsb=buildCatalogView([record('reply',0x1532,0x00e6,{identityKind:'protocol-identity'})],false);
   const option=groupCatalogEntries(nonUsb)[0].options[0];
   assert.equal(option.identifier,null);assert.equal(option.matches.length,0);assert.equal(option.status,'not-adapted');
 });
