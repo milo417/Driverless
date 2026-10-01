@@ -14,9 +14,9 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const failureDir = join(root, 'outputs/e2e');
 
 // Builds the page bundle with the vite config `npm run dev:local` uses, then
-// serves it with vite preview: static files plus the SPA
-// fallback that turns /mouse into the app. No API server and no database; the
-// scenarios here never call /api.
+// serves it with vite preview: static files plus the SPA fallback that turns
+// /mouse into the app. No API server and no database; the scenarios here never
+// call /api.
 export async function startApp() {
   const config = { configFile: join(root, 'vite.vps.config.ts'), root: join(root, 'vps'), logLevel: 'error' };
   const outDir = await mkdtemp(join(tmpdir(), 'driverless-e2e-page-'));
