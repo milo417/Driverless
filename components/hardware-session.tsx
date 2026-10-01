@@ -70,7 +70,6 @@ export function hardwareSessionErrorMessage(cause: unknown, locale: 'zh' | 'en')
   const data = deviceErrorData(cause);
   if (data) return formatDeviceError(data, locale);
   const message = cause instanceof Error ? cause.message : typeof cause === 'string' ? cause : '';
-  if (message === 'Finalmouse setting readback mismatch.') return en ? 'The device returned a different setting value. Read again to confirm.' : '设备返回的设置值与目标不一致，请重新读取确认。';
   return message || (en ? 'The operation did not finish. Please retry.' : '操作未完成，请重试。');
 }
 

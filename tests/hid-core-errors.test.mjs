@@ -100,7 +100,6 @@ test('the UI shows the catalog sentence for a device error and keeps the old pat
   assert.equal(hardwareSessionErrorMessage(finalmouseMismatch('dpi', 1200, 800), 'en'), 'DPI readback is unconfirmed: requested 1200, device returned 800. Read again to check the current value.');
   assert.equal(hardwareSessionErrorMessage(new Error('Transport closed'), 'zh'), 'Transport closed');
   assert.equal(hardwareSessionErrorDetail(new Error('Transport closed')), '');
-  assert.equal(hardwareSessionErrorMessage(new Error('Finalmouse setting readback mismatch.'), 'en'), 'The device returned a different setting value. Read again to confirm.');
   assert.equal(hardwareSessionErrorMessage(new DOMException('Lost.', 'NetworkError'), 'en'), 'Lost.');
   assert.equal(hardwareSessionErrorMessage(undefined, 'en'), 'The operation did not finish. Please retry.');
 });
