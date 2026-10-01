@@ -10,12 +10,9 @@ export const TEST_CONCURRENCY = 2;
 // Measured slow files only; protocol timing stays unchanged.
 const FILE_TIMEOUTS = new Map([
   ['tests/hid-razer.test.mjs', 900_000],
-  ['tests/hid-gwolves-new.test.mjs', 900_000],
 ]);
-export function testTimeoutMs(file, override) {
-  const value = override === undefined ? FILE_TIMEOUTS.get(file) ?? FILE_TIMEOUT_MS : override;
-  if (!Number.isInteger(value) || value < 1 || value > 2_147_483_647) throw new Error('Invalid process deadline.');
-  return value;
+export function testTimeoutMs(file) {
+  return FILE_TIMEOUTS.get(file) ?? FILE_TIMEOUT_MS;
 }
 
 export function discoverTestFiles(cwd = root) {
@@ -26,29 +23,25 @@ export function discoverTestFiles(cwd = root) {
 
 export function selectShard(files, shard = '1/1') {
   const match = /^([1-9]\d*)\/([1-9]\d*)$/.exec(shard);
-  if (!match) throw new Error('Shard must be INDEX/COUNT, with 1 <= INDEX <= COUNT <= 32.');
+  if (!match) throw new Error('Shard must be INDEX/COUNT, with 1 <= INDEX <= COUNT.');
   const [, index, count] = match.map(Number);
-  if (index > count || count > 32) throw new Error('Invalid shard range.');
-  return [...new Set(files)].sort().filter((_, offset) => offset % count === index - 1);
+  if (index > count) throw new Error('Invalid shard range.');
+  return files.filter((_, offset) => offset % count === index - 1);
 }
 
 // A file deadline includes module loading and teardown. A passing last subtest
-// is not enough: the child must exit normally. POSIX descendants share a group
+// is not enough: the child must exit normally. Descendants share a process group
 // so Vite/esbuild, HTTP servers and leaked test children cannot escape cleanup.
 export function runBounded(command, args, {cwd = root, env = process.env, timeoutMs = FILE_TIMEOUT_MS,
   graceMs = 1_000, stdio = 'inherit', signal} = {}) {
-  for (const value of [timeoutMs, graceMs]) {
-    if (!Number.isInteger(value) || value < 1 || value > 2_147_483_647) throw new Error('Invalid process deadline.');
-  }
   const started = performance.now();
   if (signal?.aborted) return Promise.resolve({status: 'cancelled', exitCode: 130, childExitCode: null, signal: null, durationMs: 0});
   return new Promise(resolveResult => {
-    const grouped = process.platform !== 'win32';
-    const child = spawn(command, args, {cwd, env, stdio, detached: grouped});
+    const child = spawn(command, args, {cwd, env, stdio, detached: true});
     let timedOut = false, cancelled = false, error = null, killTimer;
     const send = value => {
       if (!child.pid) return;
-      try { if (grouped) process.kill(-child.pid, value); else child.kill(value); }
+      try { process.kill(-child.pid, value); }
       catch (cause) { if (cause.code !== 'ESRCH') error ??= cause.message; }
     };
     const terminate = () => {
@@ -63,7 +56,7 @@ export function runBounded(command, args, {cwd = root, env = process.env, timeou
     child.once('close', (code, childSignal) => {
       // A leader may exit on TERM while its descendants ignore TERM. Clean the
       // group even on ordinary exit; these are scoped verification processes.
-      if (grouped) send('SIGKILL');
+      send('SIGKILL');
       clearTimeout(deadline);
       clearTimeout(killTimer);
       signal?.removeEventListener('abort', onAbort);
@@ -85,11 +78,8 @@ function logTail(file) {
   } finally { closeSync(fd); }
 }
 
-export async function runTests(files, {cwd = root, logDir, concurrency = TEST_CONCURRENCY,
-  timeoutMs, signal, env = process.env} = {}) {
-  if (!files.length || new Set(files).size !== files.length) throw new Error('Test selection must be nonempty and unique.');
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > TEST_CONCURRENCY) throw new Error('Test concurrency must be 1 or 2.');
-  const rows = files.map(file => ({file, status: 'queued', timeoutMs: testTimeoutMs(file, timeoutMs)}));
+export async function runTests(files, {cwd = root, logDir, signal, env = process.env} = {}) {
+  const rows = files.map(file => ({file, status: 'queued', timeoutMs: testTimeoutMs(file)}));
   if (!logDir) {
     const parent = join(cwd, 'outputs/verify-tests');
     mkdirSync(parent, {recursive: true});
@@ -99,7 +89,7 @@ export async function runTests(files, {cwd = root, logDir, concurrency = TEST_CO
   // Fresh CLI runners must not inherit node:test worker context.
   const childEnv = {...env};
   delete childEnv.NODE_TEST_CONTEXT;
-  const summary = () => writeFileSync(join(logDir, 'summary.json'), JSON.stringify({concurrency, defaultTimeoutMs: FILE_TIMEOUT_MS, timeoutMs: timeoutMs ?? null, files: rows}, null, 2) + '\n');
+  const summary = () => writeFileSync(join(logDir, 'summary.json'), JSON.stringify({concurrency: TEST_CONCURRENCY, defaultTimeoutMs: FILE_TIMEOUT_MS, files: rows}, null, 2) + '\n');
   summary();
   let next = 0;
   async function worker() {
@@ -126,28 +116,22 @@ export async function runTests(files, {cwd = root, logDir, concurrency = TEST_CO
       if (row.exitCode !== 0) console.error(tail.slice(-8_192));
     }
   }
-  await Promise.all(Array.from({length: Math.min(concurrency, rows.length)}, worker));
+  await Promise.all(Array.from({length: Math.min(TEST_CONCURRENCY, rows.length)}, worker));
   summary();
   console.log(`[verify] Test logs and file outcomes: ${logDir}`);
   return {rows, logDir, exitCode: rows.every(row => row.status === 'passed') ? 0 : signal?.aborted ? 130 : 1};
 }
 
 async function main(args) {
-  let testsOnly = false, listOnly = false, shard = '1/1';
-  const requested = [];
+  let testsOnly = false, shard = '1/1';
   for (const arg of args) {
     if (arg === '--tests-only') testsOnly = true;
-    else if (arg === '--list-tests') listOnly = true;
     else if (arg.startsWith('--shard=')) shard = arg.slice('--shard='.length);
-    else if (/^(?:server|tests)\/[^/]+\.test\.mjs$/.test(arg)) requested.push(arg);
     else throw new Error(`Unknown argument: ${arg}`);
   }
   const all = discoverTestFiles();
-  if (requested.length && !testsOnly && !listOnly) throw new Error('Selected files require --tests-only; this is not full verification.');
-  if (requested.some(file => !all.includes(file))) throw new Error('Selected test is not a discovered repository test file.');
-  const files = selectShard(requested.length ? requested : all, shard);
+  const files = selectShard(all, shard);
   if (!files.length) throw new Error('The selected test shard is empty.');
-  if (listOnly) { console.log(files.join('\n')); return; }
   const controller = new AbortController();
   const interrupt = () => controller.abort();
   process.once('SIGINT', interrupt);
@@ -170,7 +154,7 @@ async function main(args) {
     const result = await runTests(files, {env, signal: controller.signal});
     if (result.exitCode) { process.exitCode = result.exitCode; return; }
     if (!testsOnly) await step('Cloudflare gateway upload', 'node_modules/wrangler/bin/wrangler.js', 'deploy', '--config', 'wrangler.jsonc', '--dry-run', '--experimental-provision=false');
-    console.log(`[verify] ${testsOnly ? 'Selected tests' : `Verification shard ${shard}`} complete. Physical-device testing is still required.`);
+    console.log(`[verify] ${testsOnly ? 'Test' : 'Verification'} shard ${shard} complete. Physical-device testing is still required.`);
   } finally {
     process.off('SIGINT', interrupt);
     process.off('SIGTERM', interrupt);

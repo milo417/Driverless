@@ -57,7 +57,7 @@ node server/vps.mjs
 DATABASE_URL=… node server/import-compatibility.mjs data/upstream/openmouse-catalog.json
 ```
 
-该 CLI 从本地文件读取 schemaVersion 1 快照，校验全部记录后在同一事务替换对应来源。相同文件重复导入返回 `unchanged: true`；其他来源和用户上报不受影响。输入文件限制为 20 MB、10,000 条记录，单条记录限制为 128 KB。Git 来源必须包含可追溯的仓库 URL、40 位 commit 和许可证信息；厂商公开网页快照使用 `sourceKind: "vendor-public-snapshot"`、真实 `sourceUrls` 和 `revision: "sha256:…"`，Git 字段必须为 null，不能伪造仓库或 commit。内部旧列 `commit_hash` 保存 Git commit 或 SHA-256 revision，`metadata_json` 原样保存来源元数据。CLI 不提供远程文件抓取或未经认证的导入 HTTP 端点。每次发布在迁移之后导入两份快照；`npm run dev:local` 启动时也做同样的导入。
+该 CLI 从本地文件读取 schemaVersion 1 快照，校验全部记录后在同一事务替换对应来源。相同文件重复导入返回 `unchanged: true`；其他来源和用户上报不受影响。输入文件限制为 20 MB、10,000 条记录，单条记录限制为 128 KB。Git 来源必须包含可追溯的仓库 URL、40 位 commit 和许可证信息；厂商公开网页快照使用 `sourceKind: "vendor-public-snapshot"`、真实 `sourceUrls` 和 `revision: "sha256:…"`，Git 字段必须为 null，不能伪造仓库或 commit。内部旧列 `commit_hash` 保存 Git commit 或 SHA-256 revision，`metadata_json` 原样保存来源元数据。CLI 不提供远程文件抓取或未经认证的导入 HTTP 端点。每次发布在迁移之后导入两份快照；`npm run dev` 启动时也做同样的导入。
 
 查询接口：`GET /api/v1/compatibility`。支持 `query`、`brand`、`protocol`、`vendorId`、`productId`、`verified`、`offset`、`limit` 和 `catalogRevision`。VID/PID 可用十进制或 `0x` 十六进制。`verified` 只筛选上游声明。每页默认 50、上限 200，排序和总数用于稳定分页。
 
@@ -65,7 +65,7 @@ DATABASE_URL=… node server/import-compatibility.mjs data/upstream/openmouse-ca
 
 ## 本地数据库与测试
 
-`npm run dev:local` 在 `.mouselab-local/postgres` 运行本机 PostgreSQL 18（npm 开发依赖 `embedded-postgres`，不需要 Docker），启动时迁移并导入目录。选择它而不是 PGlite 或 Docker 的原因见 [部署说明](../DEPLOY.md) 第 8 节。
+`npm run dev` 在 `.mouselab-local/postgres` 运行本机 PostgreSQL 18（npm 开发依赖 `embedded-postgres`，不需要 Docker），启动时迁移并导入目录。选择它而不是 PGlite 或 Docker 的原因见 [部署说明](../DEPLOY.md) 第 8 节。
 
 ```sh
 node --test server/*.test.mjs tests/*.test.mjs

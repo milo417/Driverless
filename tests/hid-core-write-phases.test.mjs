@@ -82,16 +82,6 @@ const FAMILY_FILES = {
 
 /** The tests replayed from the files verify gives a longer deadline. */
 const SLOW_TESTS = {
-  'tests/hid-gwolves-new.test.mjs': [
-    'color and mapping ACKs cannot hide ignored writes, receiver swaps or unrelated changes',
-    'GW macro failures stop after ignored allocation/chunks, stale references, unrelated mutation or receiver changes',
-    'G-Wolves wired and receiver read truthful settings index and apply reviewed controls',
-    'receiver lighting retains mouse identity between its two writes and rejects a wrong transport selector',
-    'finite actions obey stale snapshot and post-ACK preservation even for known variable-length types',
-    'GW queued keyboard edits capture parameters and reject stale, ignored or corrupt readback',
-    'structured groups preserve all other fields; signed angle and seconds cover both boundaries',
-    'GW firmware-gated macros create, replace, bind and delete with all fourteen references preserved or repaired',
-  ],
   'tests/hid-razer.test.mjs': [
     'an unusable optional table reply cannot suppress independently readable current DPI and polling',
     'queued family stage controls cannot reuse an older displayed snapshot',

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
+import {fastPause} from './helpers/vendor-waits.mjs';
 const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
 after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
@@ -63,7 +64,10 @@ class Mouse extends EventTarget{
     assert.ok(payload,'No profile GET, sensor GET, old Output8 or invented command');return frame(q,payload);
   }
 }
-const sessionFor=(d,options={})=>createCompxSession(d,{timeoutMs:100,...options});
+// compx-session.ts waits 20 to 200 ms after every G-Wolves command and pending
+// poll, about six minutes over this file. These sessions wait 0 ms instead; the
+// settle delay test at the end checks the production values.
+const sessionFor=(d,options={})=>fastPause(createCompxSession(d,{timeoutMs:100,...options}));
 test('G-Wolves endpoints, descriptor and seven-stage dialect are narrowly admitted',()=>{
   assert.equal(COMPX_CONFIG_CANDIDATES.length,51);
   for(const pid of [0x5608,0x5617]){const d=new Mouse();d.productId=pid;const m=matchCompxAdapter(d);assert.equal(m.dialect,'gwolves');assert.equal(m.configuration.maxStages,7);assert.equal(m.configuration.fixedSettingsIndex,1);assert.deepEqual(m.configuration.expectedMouse,{vendorId:0x33e4,productId:0x5608});}
@@ -680,4 +684,27 @@ test('GW decoded macro references remain replaceable when their slot contents ar
     assert.equal(after.buttonActions.buttons.find(row=>row.id===4).current,'mouse.back');assert.equal(d.writes.length,1);assert.deepEqual(d.writes.map(q=>[q[4],q[5]]),[[3,0]]);
     assert.deepEqual([...d.macroSlots],contents);assert.deepEqual(d.nativeBindings.filter(row=>row.id!==4||row.mode!==0),bindings.filter(row=>row.id!==4||row.mode!==0));
   }finally{await s.disconnect();}
+});
+
+test('G-Wolves settle delays keep the GW app values',async()=>{
+  const d=new MacroMouse();d.productId=0x5608;
+  let pending=1;d.onRead=q=>q[4]===1&&q[5]===128&&pending-->0?frame(q,[],0xa0):d.response(q);
+  const waits=[],s=fastPause(createCompxSession(d,{timeoutMs:100}),ms=>{const q=d.sends.at(-1);waits.push([`${q[4]}:${q[5]}`,ms]);});
+  try{await s.connect();await s.setDpi(1600,{confirm:true});await s.setMacro(3,macroEvents,{confirm:true});}finally{await s.disconnect();}
+  const waitsAfter=key=>waits.filter(([k])=>k===key).map(([,ms])=>ms);
+  // 200 ms after the firmware GET, 100 ms after the battery GET, 50 ms after the DPI color GET.
+  assert.deepEqual([...new Set(waitsAfter('0:129'))],[200]);
+  assert.deepEqual([...new Set(waitsAfter('0:131'))],[100]);
+  assert.deepEqual([...new Set(waitsAfter('2:129'))],[50]);
+  // The DPI table waits 100 ms after its GET, then 20 ms once it is ready.
+  const table=waitsAfter('1:129');assert.ok(table.length>=4);assert.deepEqual(table,table.map((_,i)=>i%2?20:100));
+  // A DPI SET waits 20 ms after sending and again after its ready ACK.
+  assert.deepEqual(waitsAfter('1:1'),[20,20]);
+  // Macro chunk reads wait 50 ms; the allocation and the chunk write wait 20 ms.
+  assert.ok(waitsAfter('4:131').length>0);assert.deepEqual([...new Set(waitsAfter('4:131'))],[50]);
+  assert.deepEqual(waitsAfter('4:1'),[20]);assert.deepEqual(waitsAfter('4:3'),[20]);
+  // The one pending polling-rate reply cost one more 20 ms wait before the poll.
+  assert.equal(waitsAfter('1:128').length,d.sends.filter(q=>q[4]===1&&q[5]===128).length+1);
+  const rest=waits.filter(([k])=>!['0:129','0:131','2:129','1:129','4:131'].includes(k));
+  assert.ok(rest.length>=50);assert.deepEqual([...new Set(rest.map(([,ms])=>ms))],[20]);
 });

@@ -7,16 +7,11 @@
   },
   "scripts": {
     "dev": "node scripts/dev-local.mjs",
-    "dev:local": "node scripts/dev-local.mjs",
     "build": "npm run build:website",
     "build:vps": "vite build --config vite.vps.config.ts",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "test": "node scripts/verify.mjs",
     "db:migrate": "node server/migrate.mjs",
-    "test:api": "npm run build:vps && node --test server/*.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "dev:edge": "vite --config vite.edge.config.ts",
-    "build:edge": "npm run build:website",
-    "deploy:edge": "npm run deploy:website",
     "check:types": "tsc --noEmit --incremental false",
     "check:types:research": "tsc -p research/protocols/tsconfig.json --noEmit --incremental false",
     "verify": "node scripts/verify.mjs",
@@ -30,7 +25,6 @@
     "decode:scan:check": "node scripts/decode-throw-scan.mjs --check",
     "test:research": "node scripts/research-tests.mjs",
     "test:drivers": "node --test research/tests/driver-*.test.mjs",
-    "test:hid": "node --test tests/hid-*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
     "driver:pipeline": "node scripts/driver-pipeline.mjs",
     "driver:pipeline:check": "node scripts/driver-pipeline.mjs --check",
@@ -61,7 +55,6 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.37.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",

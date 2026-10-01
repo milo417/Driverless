@@ -1,8 +1,7 @@
 // Derives the headline support counts from the code the product ships and
-// keeps the generated block in README.md in step with them.
+// rewrites the generated block in README.md to match them.
 //
-//   node scripts/product-facts.mjs          rewrite the README block
-//   node scripts/product-facts.mjs --check  fail when the README block is stale
+//   node scripts/product-facts.mjs
 import { build } from 'esbuild';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -12,8 +11,8 @@ const README_PATH = 'README.md';
 const REGISTRY_PATH = 'lib/protocols/registry.ts';
 const ADAPTER_METADATA_PATH = 'lib/protocols/adapter-metadata.ts';
 const CATALOG_PATHS = ['data/upstream/openmouse-catalog.json', 'data/upstream/vendor-catalog.json'];
-export const START_MARKER = '<!-- product-facts:start -->';
-export const END_MARKER = '<!-- product-facts:end -->';
+const START_MARKER = '<!-- product-facts:start -->';
+const END_MARKER = '<!-- product-facts:end -->';
 
 // Bundles one TypeScript module with its imports and loads it. Matchers and
 // metadata only; nothing here opens a device.
@@ -29,7 +28,7 @@ async function readJson(relativePath) {
 }
 
 /** Loads the inputs the counts are derived from. */
-export async function loadProductSources() {
+async function loadProductSources() {
   const {MOUSE_DRIVERS} = await importTypeScript(REGISTRY_PATH);
   const {ADAPTER_CANDIDATES} = await importTypeScript(ADAPTER_METADATA_PATH);
   const catalogs = await Promise.all(CATALOG_PATHS.map(readJson));
@@ -41,7 +40,7 @@ function hex4(value) {
 }
 
 /** One USB interface identity; the same VID:PID listed twice counts once. */
-export function usbIdentity(candidate) {
+function usbIdentity(candidate) {
   return `${hex4(candidate.vendorId)}:${hex4(candidate.productId)}`;
 }
 
@@ -57,7 +56,7 @@ function driverBreakdown(drivers, candidates) {
 }
 
 /** Headline counts. An identity is writable when any adapter row for it allows writes. */
-export function countProductFacts({drivers, candidates, catalogs}) {
+function countProductFacts({drivers, candidates, catalogs}) {
   const identities = uniqueIdentities(candidates);
   const writable = uniqueIdentities(candidates.filter(candidate => candidate.writeMode !== 'read-only'));
   return {
@@ -77,7 +76,7 @@ function driverRow(driver) {
 }
 
 /** The README block, markers included. Chinese to match the README. */
-export function renderFactsBlock(facts) {
+function renderFactsBlock(facts) {
   return [
     START_MARKER,
     '<!-- 由 scripts/product-facts.mjs 从代码生成，请勿手改。更新：node scripts/product-facts.mjs -->',
@@ -101,7 +100,7 @@ export function renderFactsBlock(facts) {
 }
 
 /** Replaces the marked block; the markers must appear exactly once, in order. */
-export function replaceFactsBlock(markdown, block) {
+function replaceFactsBlock(markdown, block) {
   const start = markdown.indexOf(START_MARKER);
   const end = markdown.indexOf(END_MARKER);
   const markersValid = start !== -1 && end > start
@@ -111,23 +110,13 @@ export function replaceFactsBlock(markdown, block) {
   return markdown.slice(0, start) + block + markdown.slice(end + END_MARKER.length);
 }
 
-/** Returns the README text as it should be, plus whether it already is. */
-export async function expectedReadme() {
+async function main() {
   const facts = countProductFacts(await loadProductSources());
   const current = await readFile(new URL(README_PATH, ROOT), 'utf8');
   const expected = replaceFactsBlock(current, renderFactsBlock(facts));
-  return {facts, current, expected, stale:current !== expected};
-}
-
-async function main(args) {
-  const check = args.includes('--check');
-  const {facts, expected, stale} = await expectedReadme();
   const summary = `${facts.mouseDrivers} drivers, ${facts.usbCandidates} USB candidates, ${facts.catalogRecords} catalog records`;
-  if (check && stale) throw new Error(`${README_PATH} product facts are stale. Run node scripts/product-facts.mjs`);
-  if (!check && stale) await writeFile(new URL(README_PATH, ROOT), expected);
-  console.log(`${check || !stale ? 'Product facts are current' : 'Updated README product facts'}: ${summary}`);
+  if (current !== expected) await writeFile(new URL(README_PATH, ROOT), expected);
+  console.log(`${current === expected ? 'Product facts are current' : 'Updated README product facts'}: ${summary}`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
-}
+main().catch(error => { console.error(error.message); process.exitCode = 1; });

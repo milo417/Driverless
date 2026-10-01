@@ -13,7 +13,7 @@ import { renderScyroxVirtualHook } from '../../../scripts/research/build-virtual
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const failureDir = join(root, 'outputs/e2e');
 
-// Builds the page bundle with the vite config `npm run dev:local` uses, then
+// Builds the page bundle with the vite config `npm run dev` uses, then
 // serves it with vite preview: static files plus the SPA fallback that turns
 // /mouse into the app. No API server and no database; the scenarios here never
 // call /api.

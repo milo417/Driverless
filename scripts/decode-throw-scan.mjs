@@ -5,37 +5,35 @@ import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { stableJson } from './research-core.mjs';
 
-// Static guard for FIX_SPEC BLOCKED-02 step 3: every throw inside a decode- or read-prefixed
-// function of a codec the registry can reach is classified, and the VALUE throws
-// (out-of-range DPI, unknown enum code, unknown flag bit) are frozen in a baseline.
+// Static guard: every throw inside a non-encoder exported function or exported-class
+// method of a codec the registry can reach, and in the same-file helpers they call, is
+// classified, and the VALUE throws (out-of-range DPI, unknown enum code, unknown flag
+// bit) are frozen in a baseline.
 // A new value throw changes the baseline and fails `--check`; a removed one does
 // too, so the baseline shrinks only through a deliberate regeneration that the PR
 // diff shows. Identity and framing throws (echo, length, checksum, unknown device)
 // are the correct behaviour and stay free to change.
 // Throws inside a try whose catch only records an issue are frozen in a separate `caught`
 // list (see buildBaseline): gwolves-codec's strict decoder rethrows exactly those messages.
-export const SCAN_VERSION = 'decode-throw-scan-v2';
 export const REGISTRY_PATH = 'lib/protocols/registry.ts';
 export const BASELINE_PATH = 'tests/fixtures/decode-value-throws.baseline.json';
-// Critic finding 4: the scan saw only `*-codec.ts`, so razer-current-dpi.ts — queue #3,
-// 13 throws, named in this guard's own pending block — was never looked at. Read-path
-// modules that are not named `-codec` are listed here explicitly rather than by widening
-// the pattern to every protocol file, which would pull in sessions and candidate tables.
+// Codec files, plus read-path modules not named `-codec` (razer-current-dpi.ts) by name:
+// a pattern over every protocol file would pull in sessions and candidate tables.
 export const CODEC_FILE = /(?:-codec|-current-dpi)\.ts$/;
 /**
- * A root is any exported function that is not an encoder. The old `^(decode|read)` prefix
- * rule missed whole read paths: ninjutso's inspectNinjutsoV2Configuration, corsair's
- * corsairReply/corsairIdentity/corsairStage, roccatProfile, roccatStatus, steelSeriesDpi
- * and the verifyAerox* trio are all reached from their sessions and all throw on values.
- * Encoders are still followed as callees when a decoder calls one — that is the Glorious
- * pattern this guard exists to freeze — they just do not start a scan of their own.
+ * A root is any exported function that is not an encoder, whatever its prefix: read paths
+ * such as ninjutso's inspectNinjutsoV2Configuration, corsair's corsairReply/corsairIdentity/
+ * corsairStage, roccatProfile, roccatStatus, steelSeriesDpi and the verifyAerox* trio are
+ * reached from their sessions and throw on values. Encoders are still followed as callees
+ * when a decoder calls one (the Glorious pattern this guard freezes); they just do not
+ * start a scan of their own.
  */
 export const DECODER_NAME = /^(?!encode)/;
 // Identity/framing vocabulary. A message matching it names a reply that is not the
 // one asked for, which is always fatal (DECODE_THROW_PROGRAM.md, question 1).
-// Critic finding 10 added the last seven alternatives. Each names a framing or identity
-// fact and nothing else: a fixed byte count, a reply that never arrived, a truncated or
-// incomplete record, a capacity trailer, a constant version prefix, a malformed frame.
+// Each alternative names a framing or identity fact and nothing else: a fixed byte
+// count, a reply that never arrived, a truncated or incomplete record, a capacity
+// trailer, a constant version prefix, a malformed frame.
 // `padding` is deliberately NOT here: razer's 'Unexpected Razer DPI table padding.' is
 // STAGE-EXTRA-WORD, which the audit graded a degradable value.
 export const IDENTITY_MESSAGE = /length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command|must contain exactly|did not answer|truncated|incomplete|oversized|capacity trailer|version prefix|information frame/i;
@@ -117,10 +115,10 @@ function topLevelFunctions(source) {
     else if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) {
       if (ts.isIdentifier(declaration.name) && functionLike(declaration.initializer)) register(declaration.name.text, declaration, declaration.initializer.body, hasExport(statement));
     }
-    // Critic finding 4: hidpp-extended's decodeExtendedRangeWords is private and reached
-    // only through ExtendedDpiRangeDecoder.add, so five throws including 'Invalid extended
-    // DPI bounds.' were invisible. A method of an exported class is registered under
-    // `Class.method` and is a root unless its own name is an encoder's.
+    // A method of an exported class is registered under `Class.method` and is a root
+    // unless its own name is an encoder's, so a private helper reached only through a
+    // method (hidpp-extended's decodeExtendedRangeWords, through
+    // ExtendedDpiRangeDecoder.add) is scanned.
     else if (ts.isClassDeclaration(statement) && statement.name && hasExport(statement)) {
       for (const member of statement.members) {
         if ((ts.isMethodDeclaration(member) || ts.isConstructorDeclaration(member) || ts.isGetAccessorDeclaration(member) || ts.isSetAccessorDeclaration(member)) && member.body) {
@@ -393,8 +391,8 @@ export function buildBaseline({throws, calls = []}) {
   const shape = ({file, function:name, message}) => ({file, function:name, message});
   const order = (a, b) => a.file.localeCompare(b.file, 'en') || a.function.localeCompare(b.function, 'en') || a.message.localeCompare(b.message, 'en');
   const value = throws.filter(entry => entry.classification === 'value').map(shape).sort(order);
-  // Critic finding 6: `// identity` / `// framing` turned any value throw green with
-  // nothing in the diff. Every annotation is frozen too, so adding one is reviewable.
+  // `// identity` or `// framing` turns a value throw green, so every annotation is
+  // frozen too and adding one shows in the baseline diff.
   const annotated = throws.filter(entry => entry.classification === 'comment').map(shape).sort(order);
   // A throw inside a try whose catch only records an issue is classified `caught`, on the
   // reasoning that it never escapes. It does: gwolves-codec's decodeGWolvesProfile rethrows
@@ -406,15 +404,7 @@ export function buildBaseline({throws, calls = []}) {
   // Opaque messages freeze only their local dependency context.
   const opaque = throws.filter(entry => entry.contextHash).map(entry => ({...shape(entry), contextHash:entry.contextHash})).sort(order);
   const callSites = calls.map(shape).sort(order);
-  const byFile = {};
-  for (const entry of value) byFile[entry.file] = (byFile[entry.file] ?? 0) + 1;
-  // Critic finding 9: not every frozen entry is "a value problem in a device reply". Some
-  // validate the request object this build is about to send, and some are encoder throws a
-  // write-reply decoder reaches. Both belong in the freeze — a new one is still a change —
-  // but the headline number must not be read as a count of device-reply value checks.
-  const requestShape = value.filter(entry => /(^|\u2192 )(specification|finalmouseCommand)/.test(entry.function)).length;
-  const encoderViaDecoder = value.filter(entry => /\u2192 encode/i.test(entry.function) || /^encode/i.test(entry.function)).length;
-  return {schemaVersion:4, scanVersion:SCAN_VERSION, registry:REGISTRY_PATH, allowlist:IDENTITY_MESSAGE.source, annotation:IDENTITY_COMMENT.source, counts:{files:Object.keys(byFile).length, value:value.length, requestShape, encoderViaDecoder, deviceReply:value.length - requestShape - encoderViaDecoder, caught:caught.length, opaque:opaque.length, callSites:callSites.length}, byFile, value, annotated, caught, opaque, callSites};
+  return {value, annotated, caught, opaque, callSites};
 }
 
 const key = entry => `${entry.file} ${entry.function} ${JSON.stringify(entry.message)}${entry.contextHash ? ` context:${entry.contextHash}` : ''}`;
@@ -465,9 +455,7 @@ async function main(args) {
   if (check) {
     let current = null;
     try { current = JSON.parse(await readFile(out, 'utf8')); } catch { /* a missing baseline is reported below */ }
-    // Critic finding 7: comparing file text made a CRLF checkout or a missing trailing
-    // newline fail with "0 new, 0 removed", which misdirects. The frozen lists are
-    // compared structurally; formatting drift is reported as what it is.
+    // The frozen lists are compared structurally, so formatting and line endings do not matter.
     const delta = diffBaseline(baseline, current);
     const {added, removed, annotated, unannotated, caughtAdded, caughtRemoved} = delta;
     const drifted = Object.values(delta).some(entries => entries.length);
@@ -484,11 +472,8 @@ async function main(args) {
       }
       throw new Error(`Decode value-throw baseline is stale: ${out} (${added.length} new, ${removed.length} removed, ${annotated.length} newly annotated, ${unannotated.length} un-annotated, ${caughtAdded.length} newly caught, ${caughtRemoved.length} no longer caught). Regenerate deliberately with \`npm run decode:scan\` and review the diff.`);
     }
-    if (await readFile(out, 'utf8') !== contents) {
-      throw new Error(`Decode value-throw baseline has the same contents but different formatting or metadata: ${out}. Regenerate with \`npm run decode:scan\`; check line endings (this file must be LF).`);
-    }
   } else { await mkdir(path.dirname(out), {recursive:true}); await writeFile(out, contents); }
-  console.log(JSON.stringify({check, ...summarize(scan), value:baseline.counts.value}));
+  console.log(JSON.stringify({check, ...summarize(scan)}));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });

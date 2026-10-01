@@ -1,48 +1,5 @@
 {
-  "allowlist": "length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command|must contain exactly|did not answer|truncated|incomplete|oversized|capacity trailer|version prefix|information frame",
   "annotated": [],
-  "annotation": "\\/\\/\\s*(identity|framing)\\b",
-  "byFile": {
-    "lib/protocols/asus-codec.ts": 5,
-    "lib/protocols/aula-codec.ts": 1,
-    "lib/protocols/compx-codec.ts": 67,
-    "lib/protocols/corsair-codec.ts": 1,
-    "lib/protocols/darmoshark-button-codec.ts": 3,
-    "lib/protocols/darmoshark-codec.ts": 46,
-    "lib/protocols/darmoshark-light-codec.ts": 6,
-    "lib/protocols/darmoshark-macro-codec.ts": 8,
-    "lib/protocols/eeprom16-codec.ts": 4,
-    "lib/protocols/endgame-codec.ts": 2,
-    "lib/protocols/endgame-profile-codec.ts": 18,
-    "lib/protocols/finalmouse-codec.ts": 7,
-    "lib/protocols/glorious-codec.ts": 14,
-    "lib/protocols/gwolves-codec.ts": 3,
-    "lib/protocols/hidpp-codec.ts": 9,
-    "lib/protocols/hidpp-extended-codec.ts": 10,
-    "lib/protocols/incott-codec.ts": 14,
-    "lib/protocols/keychron-codec.ts": 4,
-    "lib/protocols/ksnake-codec.ts": 4,
-    "lib/protocols/mchose-codec.ts": 7,
-    "lib/protocols/nape-bindings-codec.ts": 2,
-    "lib/protocols/nape-codec.ts": 11,
-    "lib/protocols/ninjutso-codec.ts": 17,
-    "lib/protocols/pulsar-cmouse-codec.ts": 3,
-    "lib/protocols/pulsar-vmouse-codec.ts": 7,
-    "lib/protocols/pwnage-button-codec.ts": 4,
-    "lib/protocols/pwnage-codec.ts": 2,
-    "lib/protocols/pwnage-dpi-codec.ts": 19,
-    "lib/protocols/pwnage-power-codec.ts": 6,
-    "lib/protocols/rapoo-codec.ts": 26,
-    "lib/protocols/razer-codec.ts": 23,
-    "lib/protocols/razer-current-dpi.ts": 3,
-    "lib/protocols/roccat-codec.ts": 11,
-    "lib/protocols/scyrox-button-codec.ts": 1,
-    "lib/protocols/scyrox-codec.ts": 2,
-    "lib/protocols/steelseries-aerox-codec.ts": 5,
-    "lib/protocols/steelseries-codec.ts": 5,
-    "lib/protocols/valkyrie-codec.ts": 21,
-    "lib/protocols/zaunkoenig-codec.ts": 13
-  },
   "callSites": [
     {
       "file": "lib/protocols/compx-codec.ts",
@@ -761,6 +718,11 @@
     },
     {
       "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigConfig",
+      "message": "decodeZaunkoenigWord: decodeZaunkoenigWord(view.getUint16(1, true), candidate)"
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
       "function": "patchZaunkoenigConfig",
       "message": "decodeZaunkoenigWord: decodeZaunkoenigWord((current.word & ~mask) | value, candidate)"
     },
@@ -932,16 +894,6 @@
       "message": "Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
     }
   ],
-  "counts": {
-    "callSites": 145,
-    "caught": 32,
-    "deviceReply": 324,
-    "encoderViaDecoder": 54,
-    "files": 39,
-    "opaque": 45,
-    "requestShape": 36,
-    "value": 414
-  },
   "opaque": [
     {
       "contextHash": "b7c5614251e9f225ff12cb87eb184d1d1e47b8307d03f2094b4227c25695a0ea",
@@ -1214,9 +1166,6 @@
       "message": "Zaunkoenig DPI must be ${candidate.dpiStep}–${candidate.dpiMax} in steps of ${candidate.dpiStep}."
     }
   ],
-  "registry": "lib/protocols/registry.ts",
-  "scanVersion": "decode-throw-scan-v2",
-  "schemaVersion": 4,
   "value": [
     {
       "file": "lib/protocols/asus-codec.ts",
@@ -1242,6 +1191,16 @@
       "file": "lib/protocols/asus-codec.ts",
       "function": "asusRatePacket",
       "message": "Unsupported ASUS polling rate."
+    },
+    {
+      "file": "lib/protocols/asus-codec.ts",
+      "function": "decodeAsusProfile",
+      "message": "Unsupported ASUS profile or active DPI stage."
+    },
+    {
+      "file": "lib/protocols/asus-codec.ts",
+      "function": "decodeAsusSettings",
+      "message": "ASUS returned unsupported DPI or polling fields."
     },
     {
       "file": "lib/protocols/aula-codec.ts",
@@ -1905,6 +1864,11 @@
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
+      "function": "decodeEepromDpi",
+      "message": "Unknown native EEPROM DPI code. | Unknown EEPROM DPI mode. | Invalid decoded EEPROM DPI."
+    },
+    {
+      "file": "lib/protocols/eeprom16-codec.ts",
       "function": "decodeEepromProfileResponse",
       "message": "Expected the current-profile query."
     },
@@ -1920,8 +1884,33 @@
     },
     {
       "file": "lib/protocols/eeprom16-codec.ts",
+      "function": "decodeEepromSystem",
+      "message": "Invalid EEPROM active DPI stage or stage count."
+    },
+    {
+      "file": "lib/protocols/eeprom16-codec.ts",
+      "function": "decodeEepromSystem",
+      "message": "Unknown EEPROM polling rate code."
+    },
+    {
+      "file": "lib/protocols/eeprom16-codec.ts",
       "function": "updateEepromScalar",
       "message": "Invalid EEPROM scalar."
+    },
+    {
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "decodeEndgameConfig",
+      "message": "Invalid Endgame enabled DPI stage count."
+    },
+    {
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "decodeEndgameConfig",
+      "message": "Invalid Endgame enabled DPI stage."
+    },
+    {
+      "file": "lib/protocols/endgame-codec.ts",
+      "function": "decodeEndgameConfig",
+      "message": "Invalid Endgame polling divider."
     },
     {
       "file": "lib/protocols/endgame-codec.ts",
@@ -2142,6 +2131,11 @@
       "file": "lib/protocols/gwolves-codec.ts",
       "function": "readGWolvesProfile",
       "message": "Invalid G-Wolves DPI stage selection."
+    },
+    {
+      "file": "lib/protocols/gwolves-htm-codec.ts",
+      "function": "decodeHtmActiveProfile",
+      "message": "HTM returned an unknown active profile."
     },
     {
       "file": "lib/protocols/hidpp-codec.ts",
@@ -2549,6 +2543,31 @@
       "message": "Unsupported Pulsar DPI."
     },
     {
+      "file": "lib/protocols/pulsar-cmouse-codec.ts",
+      "function": "decodePulsarCRate",
+      "message": "Unknown Pulsar polling-rate encoding."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVBattery",
+      "message": "Invalid Pulsar battery level."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVBoolean",
+      "message": "Invalid Pulsar boolean response."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVDpi",
+      "message": "Invalid Pulsar DPI values."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVDpi",
+      "message": "Pulsar DPI stage echo or binding mismatch."
+    },
+    {
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
       "function": "decodePulsarVFirmware",
       "message": "Invalid Pulsar firmware version."
@@ -2557,6 +2576,11 @@
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
       "function": "decodePulsarVPid",
       "message": "Invalid Pulsar mouse PID."
+    },
+    {
+      "file": "lib/protocols/pulsar-vmouse-codec.ts",
+      "function": "decodePulsarVPolling",
+      "message": "Unknown Pulsar polling rate."
     },
     {
       "file": "lib/protocols/pulsar-vmouse-codec.ts",
@@ -3080,6 +3104,16 @@
     },
     {
       "file": "lib/protocols/steelseries-aerox-codec.ts",
+      "function": "decodeAeroxTable",
+      "message": "Invalid Aerox DPI count or active stage."
+    },
+    {
+      "file": "lib/protocols/steelseries-aerox-codec.ts",
+      "function": "decodeAeroxTable",
+      "message": "Unknown SteelSeries DPI code."
+    },
+    {
+      "file": "lib/protocols/steelseries-aerox-codec.ts",
       "function": "verifyAeroxAck",
       "message": "Aerox returned a nonzero setting status."
     },
@@ -3092,6 +3126,11 @@
       "file": "lib/protocols/steelseries-aerox-codec.ts",
       "function": "verifyAeroxSlot",
       "message": "Aerox slot read disagrees with the complete DPI table."
+    },
+    {
+      "file": "lib/protocols/steelseries-codec.ts",
+      "function": "decodeSteelSeriesPolling",
+      "message": "Invalid SteelSeries polling reply."
     },
     {
       "file": "lib/protocols/steelseries-codec.ts",
@@ -3222,6 +3261,16 @@
       "file": "lib/protocols/valkyrie-codec.ts",
       "function": "valkyrieRatePacket → valkyriePacket(8, [RATE_CODES[index]])",
       "message": "Invalid Valkyrie command."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigConfig → decodeZaunkoenigWord(view.getUint16(1, true), candidate)",
+      "message": "Unknown Zaunkoenig lift-off distance for this model."
+    },
+    {
+      "file": "lib/protocols/zaunkoenig-codec.ts",
+      "function": "decodeZaunkoenigConfig → decodeZaunkoenigWord(view.getUint16(1, true), candidate)",
+      "message": "Zaunkoenig DPI exceeds the connected model range."
     },
     {
       "file": "lib/protocols/zaunkoenig-codec.ts",
