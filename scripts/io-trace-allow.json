@@ -16,13 +16,6 @@
       "reason": "One extra 40 ms close deadline (hid-close.ts, the test's timeoutMs) after the close, no device call. The test unplugs the device inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by the unplug has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     },
     {
-      "file": "tests/hid-corsair-colors.test.mjs",
-      "test": "NIGHTSWORD color cancel cannot confirm an unverified change",
-      "kind": "timers",
-      "detail": "device 0: timer ms after device event 91 (corsair device 0 close): base [], head [40]",
-      "reason": "One extra 40 ms close deadline (hid-close.ts, the test's timeoutMs) after the close, no device call. The test cancels inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
-    },
-    {
       "file": "tests/hid-corsair-dpi-settings.test.mjs",
       "test": "mask: cancel cannot publish success",
       "kind": "timers",
@@ -35,13 +28,6 @@
       "kind": "timers",
       "detail": "device 0: timer ms after device event 91 (corsair device 0 close): base [], head [40]",
       "reason": "One extra 40 ms close deadline (hid-close.ts, the test's timeoutMs) after the close, no device call. The test cancels inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
-    },
-    {
-      "file": "tests/hid-endgame-axes.test.mjs",
-      "test": "independent axes cancel never reports success",
-      "kind": "timers",
-      "detail": "device 0: timer ms after device event 11 (endgame device 0 close): base [], head [80]",
-      "reason": "One extra 80 ms close deadline (hid-close.ts, the test's timeoutMs) after the close, no device call. The test cancels inside sendFeatureReport and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     },
     {
       "file": "tests/hid-glorious.test.mjs",
@@ -100,25 +86,11 @@
       "reason": "One extra 150 ms close deadline (hid-close.ts) after the close in the unplug round (device 1), no device call. The unplug event ends the session during the readback GET and the test calls disconnect() after the rejection. The rejection now also passes through writeSetting() and verifying(), so disconnect() arrives after the close started by the unplug has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     },
     {
-      "file": "tests/hid-finalmouse.test.mjs",
-      "test": "Bhop independent readback detects ignored SET, drift and cancellation without success events",
-      "kind": "timers",
-      "detail": "device 4: timer ms after device event 47 (finalmouse device 4 close): base [], head [20]",
-      "reason": "One extra 20 ms close deadline (hid-close.ts) after the close in the cancel round, no device call. The test cancels inside the SET sendReport and calls disconnect() after the rejection. The rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
-    },
-    {
       "file": "tests/hid-steelseries-buttons.test.mjs",
       "test": "cancellation immediately after remap does not issue save",
       "kind": "timers",
       "detail": "device 0: timer ms after device event 48 (steelseries-aerox device 0 close): base [], head [100]",
       "reason": "One extra 100 ms close deadline (hid-close.ts) after the Aerox close, no device call. The test cancels inside the remap reply and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by cancel() has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
-    },
-    {
-      "file": "tests/hid-scyrox-settings-batch.test.mjs",
-      "test": "Scyrox angle unplug stops without false publication or repeated writes",
-      "kind": "timers",
-      "detail": "device 0: timer ms after device event 310 (scyrox device 0 close): base [], head [100]",
-      "reason": "One extra 100 ms close deadline (hid-close.ts) after the close, no device call. The test unplugs the device inside the write and calls disconnect() in finally. The write rejection now also passes through writeSetting() and sending(), so disconnect() arrives after the close started by the unplug has finished instead of joining it; that second close() finds the device closed and released and returns without I/O. Bytes and device call order are identical."
     },
     {
       "file": "tests/hid-aula-session.test.mjs",

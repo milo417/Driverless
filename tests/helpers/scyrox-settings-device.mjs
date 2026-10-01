@@ -1,8 +1,4 @@
 // Synthetic EEPROM device, independent of production codecs.
-export const SCYROX_SETTINGS_CASES = [
-  ...[1, 10, 11, 2, 12, 13].map(mid => ({mid, sensor: '3950'})),
-  ...[5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19].map(mid => ({mid, sensor: '3955'})),
-];
 const finish = bytes => {
   bytes[15] = (85 - 8 - bytes.slice(0, 15).reduce((sum, value) => sum + value, 0)) & 255;
   return bytes;

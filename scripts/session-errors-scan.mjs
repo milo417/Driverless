@@ -9,9 +9,8 @@
 // have no code and reach the UI as 'unclassified':
 //
 // - plain: a built-in error, such as new Error(...), Error(...) or new TypeError(...).
-// - class: a class that extends a built-in error instead of DeviceError. The structure test
-//   keeps such classes out of session files, so each one is a codec's, such as
-//   PwnageReadUnavailable.
+// - class: a class that extends a built-in error instead of DeviceError, such as the
+//   codec class PwnageReadUnavailable.
 //
 // The ratchet: every file is at zero plain errors, and has to stay there. The only plain
 // errors the scan skips are the option checks a constructor runs before super(), because

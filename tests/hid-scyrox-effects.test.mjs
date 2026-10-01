@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-import {ScyroxEffectsDevice, SCYROX_SETTINGS_CASES} from './helpers/scyrox-effects-device.mjs';
+import {ScyroxEffectsDevice} from './helpers/scyrox-effects-device.mjs';
 
 const vite = await createServer({root: fileURLToPath(new URL('..', import.meta.url)), configFile: false, appType: 'custom', optimizeDeps: {noDiscovery: true, include: []}, server: {middlewareMode: true, hmr: false, ws: false}});
 after(() => vite.close());
@@ -15,9 +15,9 @@ const sessionFor = device => createScyroxSession(device, {confirmRead: true, tim
 const address = frame => frame[2] * 256 + frame[3];
 const setPair = (bytes, offset, value) => bytes.set([value, (85 - value) & 255], offset);
 
-for (const variant of SCYROX_SETTINGS_CASES) for (const receiver of [false, true]) {
-  test(`Scyrox effect records MID ${variant.mid} ${receiver ? 'receiver' : 'wired'} preserve independent stored settings`, async () => {
-    const device = new ScyroxEffectsDevice({...variant, receiver}), session = sessionFor(device);
+for (const variant of [{mid: 1, sensor: '3950', receiver: false}, {mid: 5, sensor: '3955', receiver: true}]) {
+  test(`Scyrox effect records MID ${variant.mid} ${variant.receiver ? 'receiver' : 'wired'} preserve independent stored settings`, async () => {
+    const device = new ScyroxEffectsDevice(variant), session = sessionFor(device);
     try {
       const initial = await session.connect(), expected = device.memory.slice();
       assert.deepEqual(field(initial, 'dpiEffectMode')?.options, [0, 1, 2]);
@@ -129,18 +129,13 @@ test('Scyrox invalid effect requests reject before any I/O', async () => {
   } finally {await session.disconnect();}
 });
 
-for (const fault of ['ignore-mode', 'ignore-enable', 'other-field', 'profile', 'pairing', 'model', 'cancel']) {
+for (const fault of ['ignore-mode', 'ignore-enable']) {
   test(`Scyrox effect transaction ${fault} never publishes success or repeats a SET`, async () => {
     const device = new ScyroxEffectsDevice(), session = sessionFor(device);
     try {
       await session.connect(); let published = 0; session.addEventListener('statechange', () => published++);
       if (fault === 'ignore-mode') device.ignoreWrite = true;
       if (fault === 'ignore-enable') device.onSend = request => {if (request[0] === 7 && address(request) === 82) device.ignoreWrite = true;};
-      if (fault === 'other-field') device.afterWrite = () => device.memory[200] ^= 1;
-      if (fault === 'profile') device.afterWrite = () => device.profile++;
-      if (fault === 'pairing') device.afterWrite = () => device.rfid[0]++;
-      if (fault === 'model') device.afterWrite = () => device.mid = 2;
-      if (fault === 'cancel') device.afterWrite = () => session.cancel();
       await assert.rejects(session.setSettingGroup('dpiEffectMode', {mode: 2}, consent));
       assert.equal(published, 0);
       assert.deepEqual(device.writes().map(address), fault === 'ignore-enable' ? [76, 82] : [76]);

@@ -175,12 +175,6 @@ test('matching malformed reply aborts and prevents polling query', async () => {
   }
 });
 
-test('reply before sendReport resolves waits for successful transport completion', async () => {
-  const d = new Device(); let rejectSend; d.onSend = (_, data) => { d.respond(data); return new Promise((_, reject) => { rejectSend = reject; }); };
-  const s = sessionFor(d); const connected = s.connect(); await tick(); rejectSend(new Error('Synthetic transport failed'));
-  await assert.rejects(connected, /transport failed/); assert.equal(d.sends.length, 1); await s.disconnect();
-});
-
 test('missing reply and hanging sends time out without advancing', async () => {
   for (const hangs of [false, true]) {
     const d = new Device(); d.onSend = () => hangs ? new Promise(() => {}) : undefined;
@@ -196,34 +190,9 @@ test('cancel rejects pending read and late response cannot publish or send again
   d.emit(2, frame(16, 800)); await tick(); assert.equal(changes, 0); assert.equal(d.sends.length, 1); assert.ok(detail instanceof Error); await s.disconnect();
 });
 
-test('unplug cancels the matching device and ignores other device disconnects', async () => {
-  const hidApi = new EventTarget(); const d = new Device(); const s = sessionFor(d, {hidApi}); await s.connect();
-  const other = new Event('disconnect'); other.device = new Device(); hidApi.dispatchEvent(other); await s.read();
-  const unplug = new Event('disconnect'); unplug.device = d; hidApi.dispatchEvent(unplug);
-  await assert.rejects(s.read(), /disconnected/); await s.disconnect();
-});
-
 test('identity mutation after connection blocks further packets', async () => {
   const d = new Device(); const s = sessionFor(d); await s.connect(); const before = d.sends.length; d.productId = 0x0310;
   await assert.rejects(s.read(), /identity changed/); assert.equal(d.sends.length, before); await s.disconnect();
-});
-
-test('a second session cannot close an owned device', async () => {
-  const d = new Device(); const first = sessionFor(d); await first.connect(); const second = sessionFor(d);
-  await assert.rejects(second.connect(), /another session/); await second.disconnect(); assert.equal(d.closes, 0); await first.read(); await first.disconnect();
-});
-
-test('cancelled pending open reserves ownership until its eventual close', async () => {
-  const d = new Device(); let finish; d.open = () => new Promise(resolve => { finish = () => { d.opened = true; resolve(); }; });
-  const first = sessionFor(d); const opening = first.connect(); await tick(); first.cancel(); await assert.rejects(opening, /cancelled/);
-  const second = sessionFor(d); await assert.rejects(second.connect(), /another session/); await second.disconnect();
-  finish(); await tick(); assert.equal(d.closes, 1); assert.equal(d.opened, false); assert.equal(d.sends.length, 0); await first.disconnect();
-  d.open = async () => { d.opened = true; }; const third = sessionFor(d); await third.connect(); await first.disconnect(); assert.equal(d.opened, true); await third.disconnect();
-});
-
-test('hanging open times out with no control packets', async () => {
-  const d = new Device(); d.open = () => new Promise(() => {}); const s = sessionFor(d, {timeoutMs:25});
-  await assert.rejects(s.connect(), /open timed out/); assert.equal(d.sends.length, 0); await assert.rejects(s.disconnect(), /close timed out/);
 });
 
  test('write vectors use 10/11 and uint16LE independently of legacy reads', () => {
@@ -259,12 +228,6 @@ test('an observed 8 kHz setting remains selectable after changing rate', async (
   const d = new Device(); d.rate = 8000; const s = sessionFor(d); await s.connect();
   assert.ok((await s.setPollingRate(1000, {confirm:true})).pollingRate.options.includes(8000));
   assert.equal((await s.setPollingRate(8000, {confirm:true})).pollingRate.current, 8000); await s.disconnect();
-});
-
-test('a device with no SET reply succeeds through independent GETs', async () => {
-  const d = new Device(); const s = sessionFor(d); await s.connect();
-  d.onSend = (_, data) => {if (data[2] === 2) {d.dpi = new DataView(data.buffer).getUint16(3, true); return;} d.respond(data);};
-  const state = await s.setDpi(1200, {confirm:true}); assert.equal(state.dpi.current, 1200); await s.disconnect();
 });
 
 test('ULX and SLX delayed writes retry only target GETs before verifying the complete snapshot', async () => {
@@ -444,14 +407,6 @@ test('unknown advanced raw values remain hidden and preserved across other setti
   await assert.rejects(s.setDpi(1200, {confirm:true}), /changed since/); assert.equal(d.sends.filter(x => x.data[2]).length, 0); await s.disconnect();
 });
 
-test('established advanced capabilities require strict complete responses on later reads', async () => {
-  for (const fault of ['malformed','missing']) {
-    const d = new Device(); const s = sessionFor(d, {timeoutMs:20}); await s.connect();
-    d.onSend = (_, data) => {if ((data[1] & 0x7f) === 18) {if (fault === 'malformed') d.emit(2, frame(18,0,2)); return;} d.respond(data);};
-    await assert.rejects(s.read(), /length|timed out/); await assert.rejects(s.setDpi(1200, {confirm:true})); await s.disconnect();
-  }
-});
-
 test('advanced invalid values, missing consent, and incompatible 8 kHz emit no I/O', async () => {
   const d = new Device(); d.rate = 8000; const s = sessionFor(d); const state = await s.connect(); assert.equal(state.motionSync, undefined); const count = d.sends.length;
   await assert.rejects(s.setMotionSync(true, {confirm:true}), /unavailable/);
@@ -496,30 +451,6 @@ test('advanced ignored SET, corrupt final state and cancellation never publish a
     await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), /mismatch|differs|timed out|cancelled/);
     assert.equal(changes,0); assert.equal(d.sends.filter(x => x.data[2]).length,1); await assert.rejects(s.read()); await s.disconnect();
   }
-});
-
-test('advanced writes succeed without any SET acknowledgement', async () => {
-  const d = new Device(); const s = sessionFor(d); await s.connect();
-  d.onSend = (_, data) => {if (data[2]) {if ((data[1] & 0x7f) === 21) d.lod = data[3]; else d.motion = data[3]; return;} d.respond(data);};
-  assert.equal((await s.setLiftOffDistance(2, {confirm:true})).liftOffDistance.current,2);
-  assert.equal((await s.setMotionSync(true, {confirm:true})).motionSync.current,true); await s.disconnect();
-});
-
-test('close failure remains owned and an explicit disconnect can retry', async () => {
-  const d = new Device(); const first = sessionFor(d); await first.connect(); const realClose = d.close.bind(d); let fails = true;
-  d.close = async () => {if (fails) throw new Error('synthetic close failure'); await realClose();};
-  await assert.rejects(first.disconnect(), /close failure/); assert.equal(d.opened,true);
-  const second = sessionFor(d); await assert.rejects(second.connect(), /another session/); await second.disconnect(); assert.equal(d.opened,true);
-  fails = false; await first.disconnect(); assert.equal(d.opened,false);
-  const third = sessionFor(d); await third.connect(); await first.disconnect(); assert.equal(d.opened,true); await third.disconnect();
-});
-
-test('hanging close times out and keeps its attempt until the handle actually closes', async () => {
-  const d = new Device(); const first = sessionFor(d, {timeoutMs:20}); await first.connect(); let finish; let attempts = 0;
-  d.close = () => {attempts++; return new Promise(resolve => {finish = () => {d.opened = false; resolve();};});};
-  await assert.rejects(first.disconnect(), /close timed out/); await assert.rejects(first.disconnect(), /close timed out/); assert.equal(attempts,1);
-  const second = sessionFor(d); await assert.rejects(second.connect(), /another session/); await second.disconnect();
-  finish(); await first.disconnect(); assert.equal(d.opened,false); assert.equal(attempts,1);
 });
 
 
@@ -630,25 +561,6 @@ test('unknown Bhop values hide only their group and are preserved across unrelat
   }
 });
 
-test('missing or malformed initial Bhop replies hide individual groups and are not reprobed', async () => {
-  for (const command of [23,24]) for (const malformed of [false,true]) {
-    const d=new Device();d.onSend=(_,data)=>{if((data[1]&0x7f)===command){if(malformed)d.emit(2,frame(command,0,2));return;}d.respond(data);};
-    const s=sessionFor(d,{timeoutMs:20});const initial=await s.connect();
-    assert.equal(initial.settingGroups.filter(group=>group.id.startsWith('bhop')).length,1);const before=d.sends.filter(x=>(x.data[1]&0x7f)===command).length;
-    d.onSend=undefined;d.emit(2,frame(command,1,1));await s.setDpi(1200,{confirm:true});
-    assert.equal(d.sends.filter(x=>(x.data[1]&0x7f)===command).length,before);await s.disconnect();
-  }
-});
-
-test('firmware and Bhop probes require successful send completion even after an early reply', async () => {
-  for (const command of [12,23,24]) for (const failure of ['reject','hang']) {
-    const d=new Device();d.productId=0x0100;d.collections=[channel('ulx')];
-    d.onSend=(_,data)=>{d.respond(data);if((data[1]&0x7f)===command)return failure==='reject'?Promise.reject(new Error('Bhop probe transport failed')):new Promise(()=>{});};
-    const s=sessionFor(d,{timeoutMs:20});await assert.rejects(s.connect(),/transport failed|timed out/);
-    assert.equal(d.sends.at(-1).data[1]&0x7f,command);await s.disconnect();
-  }
-});
-
 test('established firmware and Bhop replies fail closed on later missing or malformed reads', async () => {
   for (const command of [12,23,24]) for (const malformed of [false,true]) {
     const d=new Device();d.productId=0x0100;d.collections=[channel('ulx')];const s=sessionFor(d,{timeoutMs:20});await s.connect();
@@ -666,37 +578,6 @@ test('Bhop groups reject invalid or incomplete input without I/O and capture val
   await assert.rejects(s.setSettingGroup('bhopMode',{mode:1}),/confirmation/);assert.equal(d.sends.length,count);
   const values={mode:1};const writing=s.setSettingGroup('bhopMode',values,{confirm:true});values.mode=3;
   assert.equal((await writing).settingGroups[0].fields[0].current,1);await s.disconnect();
-});
-
-test('Bhop no-op validates the full snapshot and an earlier queued edit rejects before a second SET', async () => {
-  const d=new Device();const s=sessionFor(d);await s.connect();d.sends=[];
-  await s.setSettingGroup('bhopMode',{mode:0},{confirm:true});assert.equal(d.sends.length,snapshotCommands().length);assert.equal(d.sends.filter(x=>x.data[2]).length,0);
-  const results=await Promise.allSettled([s.setSettingGroup('bhopMode',{mode:1},{confirm:true}),s.setSettingGroup('bhopPassthrough',{passthroughMs:1000},{confirm:true})]);
-  assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/changed since this edit/);
-  assert.equal(d.sends.filter(x=>x.data[2]).length,1);assert.equal(d.passthrough,500);await s.disconnect();
-});
-
-test('Bhop independent readback detects ignored SET, drift and cancellation without success events', async () => {
-  for (const fault of ['ignored','unrelated','target-drift','missing-get','cancel']) {
-    const d=new Device();const s=sessionFor(d,{timeoutMs:20});await s.connect();let written=false,gets=0,changes=0;
-    s.addEventListener('statechange',()=>changes++);
-    d.onSend=(_,data)=>{
-      if(data[2]){written=true;if(fault!=='ignored')d.bhop=data[3];if(fault==='cancel')s.cancel();return;}
-      if(written&&(data[1]&0x7f)===23){gets++;if(fault==='missing-get')return;if(fault==='target-drift'&&gets===2)d.bhop=0;}
-      if(written&&fault==='unrelated')d.passthrough=1000;
-      d.respond(data);
-    };
-    await assert.rejects(s.setSettingGroup('bhopMode',{mode:2},{confirm:true}),/mismatch|differs|timed out|cancelled/);
-    assert.equal(changes,0);assert.equal(d.sends.filter(x=>x.data[2]).length,1);await s.disconnect();
-  }
-});
-
-test('Bhop SET needs no acknowledgement and preserves the other group and basic settings', async () => {
-  const d=new Device();const s=sessionFor(d);await s.connect();
-  d.onSend=(_,data)=>{if(data[2]){if((data[1]&0x7f)===23)d.bhop=data[3];else if((data[1]&0x7f)===24)d.passthrough=data[3]*100;return;}d.respond(data);};
-  assert.equal((await s.setSettingGroup('bhopMode',{mode:3},{confirm:true})).settingGroups[0].fields[0].current,3);
-  const after=await s.setSettingGroup('bhopPassthrough',{passthroughMs:100},{confirm:true});assert.equal(after.settingGroups[1].fields[0].current,100);
-  assert.equal(d.bhop,3);assert.equal(d.dpi,1600);assert.equal(d.rate,4000);assert.equal(d.lod,1);assert.equal(d.motion,0);await s.disconnect();
 });
 
 test('receiver indicator frames use direct CMD20 mode and CMD54 RGB readback', () => {

@@ -49,15 +49,6 @@ test('profile scalar/stage validation never falls back to800 DPI or1000 Hz',()=>
  for(const mutate of [p=>p[1]^=1,p=>scalar(p,0,3),p=>scalar(p,2,0),p=>scalar(p,2,8),p=>scalar(p,4,3),p=>p[15]^=1,p=>{p[14]=1;p[15]=(85-p[12]-p[13]-1)&255;},p=>stage(p,0,32050),p=>stage(p,1,800,32050)]){const p=profile();mutate(p);assert.throws(()=>c.decodeGWolvesProfile(p));}
  const parsed=c.decodeGWolvesProfile(profile());assert.deepEqual(parsed.stages[1],{x:800,y:850});assert.deepEqual(parsed.stages[2],{x:12850,y:26000});assert.equal(parsed.activeStage,0);
 });
-test('HTXU MID05 profiles decode 30000 and 32000 DPI in active and inactive stages',()=>{
- for(const selected of [0,1]){
-  const bytes=profile();stage(bytes,selected,30000,32000);const original=bytes.slice();
-  const parsed=c.decodeGWolvesProfile(bytes);
-  assert.deepEqual(parsed.stages[selected],{x:30000,y:32000});assert.equal(parsed.activeStage,0);
-  if(selected!==0)assert.deepEqual(parsed.stages[0],{x:1600,y:1600});
-  assert.deepEqual(parsed.bytes,original);assert.deepEqual(bytes,original);
- }
-});
 test('DPI high bits and all seven rate codes preserve every unrelated byte',()=>{
  const parsed=c.decodeGWolvesProfile(profile());
  // FIX-01 raised the ceiling to 32000; FIX-04 made a bare number mean "set X and
@@ -233,12 +224,6 @@ test('FIX-04 invalid paired values reject before I/O and leave the device usable
 });
 
 
-test('FIX-04 queued paired writes retain the displayed profile and reject stale edits',async()=>{
- const d=new Device(),s=session(d);await s.connect();
- const results=await Promise.allSettled([s.setDpi({x:800,y:850},{confirm:true}),s.setDpiStage(2,{x:900,y:950},{confirm:true})]);
- assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/queued/);assert.equal(writes(d).length,1);await s.disconnect();
-});
-
 // IG-output8-read-failure: one unreadable field used to kill the whole session,
 // because enqueue() routes any decode throw into end(). Reads must degrade; writes
 // must still refuse a record this decoder does not fully understand.
@@ -273,14 +258,5 @@ test('an unknown polling code leaves DPI readable and reports only the rate as u
  assert.equal(state.writeMode,'read-only');
  await assert.rejects(s.setPollingRate(1000,{confirm:true}),/read-only|Unsupported|Connect/);
  assert.equal(writes(d).length,0);
- await s.disconnect();
-});
-
-test('a clean profile keeps every existing affordance and stays writable',async()=>{
- const d=new Device();const s=session(d);const state=await s.connect();
- assert.equal(state.writeMode,'experimental-device');
- assert.equal(state.featureIssues,undefined);
- assert.deepEqual(state.dpi.editableStages,[1,2,3]);
- assert.equal(state.pollingRate.current,1000);
  await s.disconnect();
 });

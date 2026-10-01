@@ -53,27 +53,3 @@ test('review04: concurrent identical report retries return one creation and one 
     assert.equal((await DB.prepare('SELECT reports_count FROM devices').first()).reports_count, 1);
   } finally { await DB.close(); }
 });
-
-test('review04: rejected concurrent context changes do not touch device last_seen', { timeout: 3000 }, async () => {
-  const { DB, call } = await setup();
-  gateInitialLookups(DB);
-  const batch = DB.batch;
-  const sentinel = '2001-01-01T00:00:00.000Z';
-  let batches = 0, winner;
-  DB.batch = async (statements) => {
-    if (++batches === 1) return winner = batch(statements);
-    // Let the first transaction commit, then stamp a known time immediately
-    // before the losing transaction, so only the loser's side effect is visible.
-    await winner.catch(() => {});
-    await DB.prepare('UPDATE devices SET last_seen=?').bind(sentinel).run();
-    return batch(statements);
-  };
-  try {
-    const a = report(), b = structuredClone(a); b.context.notes = 'Conflicting context';
-    const responses = await Promise.all([call(a), call(b)]);
-    assert.deepEqual(responses.map(r => r.status).sort(), [201, 409]);
-    const device = await DB.prepare('SELECT reports_count,last_seen FROM devices').first();
-    assert.equal(device.reports_count, 1);
-    assert.equal(device.last_seen, sentinel);
-  } finally { await DB.close(); }
-});

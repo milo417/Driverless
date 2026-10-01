@@ -379,10 +379,6 @@ export function analyzeSource(text, file = 'codec.ts') {
 
 export function scanSource(text, file = 'codec.ts') {return analyzeSource(text, file).throws;}
 
-export function readerValueThrows(scan, file, reader) {
-  return scan.throws.filter(entry => entry.file === file && entry.classification === 'value' && entry.readerRoots.includes(reader));
-}
-
 export async function scanDecodeThrows(root = process.cwd(), registry = REGISTRY_PATH) {
   const files = await reachableCodecFiles(root, registry); const throws = [], calls = [];
   for (const file of files) {

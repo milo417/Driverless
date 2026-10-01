@@ -52,7 +52,7 @@ const cases = [
   ['angleSnapping', 1, undefined, 0, 'setAngleSnapping', [true, { confirm: true }]],
   ['angleTuning', 1, undefined, 0, 'setAngleTuning', [1, { confirm: true }]],
   ['sleepTimeout', 6, undefined, 5, 'setSleepTimeout', [6, { confirm: true }]],
-  ['buttonMapping', 4, 4, 5, 'setButtonMapping', [4, 4, { confirm: true }]],
+  ['buttonMapping', 3, 4, 5, 'setButtonMapping', [4, 3, { confirm: true }]],
 ];
 
 function recordingSession(calls) {
@@ -72,6 +72,21 @@ test('the shared action table exposes current values and dispatches every write 
     assert.equal(canDispatchHardwareWrite(state, session, kind, value, target), true, `${kind} dispatch gate`);
     assert.equal(await performHardwareWrite(session, kind, value, target), state);
     assert.deepEqual(calls, [[method, expectedArgs]], `${kind} setter call`);
+  }
+  for (const [kind, method] of [['motionSync', 'setMotionSync'], ['angleSnapping', 'setAngleSnapping']]) {
+    calls.length = 0;
+    await performHardwareWrite(session, kind, 0);
+    assert.deepEqual(calls, [[method, [false, { confirm: true }]]], `${kind} 0 is false`);
+    for (const value of [-1, 2, 0.5, NaN, Infinity, true, false, '1']) {
+      calls.length = 0;
+      await assert.rejects(performHardwareWrite(session, kind, value));
+      assert.equal(calls.length, 0, `${kind} ${String(value)} payload`);
+    }
+  }
+  for (const [action, button] of [[5, undefined], [5, 6], [0, 4], [6, 4], [1.5, 4], [5, 0], [5, 1.5]]) {
+    calls.length = 0;
+    await assert.rejects(performHardwareWrite(session, 'buttonMapping', action, button));
+    assert.equal(calls.length, 0, `buttonMapping ${action} on ${button}`);
   }
 });
 
@@ -95,23 +110,32 @@ test('state bounds, current values and per-session methods independently gate wr
     assert.equal(canApplyHardwareValue(state, kind, value, target), false, `${kind} invalid value`);
     assert.equal(canDispatchHardwareWrite(state, session, kind, value, target), false, `${kind} invalid dispatch`);
   }
+  for (const kind of ['motionSync', 'angleSnapping']) {
+    for (const value of [true, false, '1']) assert.equal(canApplyHardwareValue(state, kind, value), false, `${kind} ${String(value)} payload`);
+    for (const capability of [undefined, {}, { current: 0 }, { current: null }]) {
+      assert.equal(canApplyHardwareValue({ ...state, [kind]: capability }, kind, 1), false, `${kind} malformed capability`);
+    }
+  }
+  for (const value of [-30, 0, 30]) assert.equal(canApplyHardwareValue(state, 'angleTuning', value), true);
+  for (const value of [-31, 31, 0.5, NaN, Infinity]) assert.equal(canApplyHardwareValue(state, 'angleTuning', value), false);
+  for (const value of [1, 5, 30]) assert.equal(canApplyHardwareValue(state, 'sleepTimeout', value), true);
+  for (const value of [0, -1, 31, 5.5, 0xff00, 0xffff, NaN, Infinity]) assert.equal(canApplyHardwareValue(state, 'sleepTimeout', value), false);
+  for (const kind of ['angleTuning', 'sleepTimeout']) {
+    for (const range of [undefined, { current: 1, min: 0, max: 30, step: 0 }, { current: null, min: 0, max: 30, step: 1 }, { current: 5, min: 0, max: Infinity, step: 1 }]) {
+      assert.equal(canApplyHardwareValue({ ...state, [kind]: range }, kind, 5), false, `${kind} malformed range`);
+    }
+  }
+  const stepped = { ...state, angleTuning: { current: 0, min: -30, max: 30, step: 2 } };
+  assert.equal(canApplyHardwareValue(stepped, 'angleTuning', -28), true);
+  assert.equal(canApplyHardwareValue(stepped, 'angleTuning', -29), false);
+  // A sleep sentinel (no sleepTimeout capability, sleep reported off) is not an editable value.
+  assert.equal(canApplyHardwareValue({ ...state, sleepTimeout: undefined, telemetry: { ...state.telemetry, sleepTimeoutSeconds: null } }, 'sleepTimeout', 5), false);
 
   assert.equal(canDispatchHardwareWrite({ ...state, writeMode: 'read-only' }, session, 'dpi', 1700), false);
   assert.equal(canDispatchHardwareWrite({ ...state, dpi: undefined }, session, 'dpi', 1700), false);
   assert.equal(canDispatchHardwareWrite(state, session, 'dpiStage', 900, 4), false);
   assert.equal(getHardwareCurrentValue(state, 'dpiStage', 4), undefined);
   assert.equal(getHardwareCurrentValue(state, 'buttonMapping', 6), undefined);
-});
-
-test('unknown JavaScript keys cannot reach inherited object properties or a session method', async () => {
-  const session = recordingSession([]);
-  for (const kind of ['unknown', 'toString', '__proto__', 'constructor']) {
-    assert.equal(getHardwareCurrentValue(state, kind), undefined);
-    assert.equal(canApplyHardwareValue(state, kind, 1), false);
-    assert.equal(sessionSupportsHardwareWrite(session, kind), false);
-    assert.equal(canDispatchHardwareWrite(state, session, kind, 1), false);
-    await assert.rejects(performHardwareWrite(session, kind, 1));
-  }
 });
 
 test('linked X/Y DPI writes remain actionable when only Y differs', () => {

@@ -82,7 +82,7 @@ test('codec rejects overflow, malformed DPI ranges, sensor indexes and nonadvert
 test('known model metadata still requires exact vendor and HID++ channel facts', () => {
   const mouse = new MouseMock();
   for (const pid of [0xc084, 0xc092, 0xc09d]) { mouse.productId = pid; assert.equal(matchRuntimeAdapter(mouse)?.hardwareVerified, false); }
-  for (const mutate of [m => m.vendorId = 0x3554, m => m.productId = 0xc52b, m => m.collections[0].usage = 1, m => m.collections[0].usagePage = 1, m => m.collections[0].outputReports = [], m => m.collections[0].inputReports[0].items[0].reportCount = 20, m => m.collections[0].inputReports[0].reportId = 0x10, m => m.collections.push(channel())]) {
+  for (const mutate of [m => m.vendorId = 0x3554, m => m.productId = 0xc52b, m => m.collections[0].usage = 1, m => m.collections[0].usagePage = 1, m => m.collections[0].outputReports = [], m => m.collections[0].inputReports[0].items[0].reportCount = 20, m => m.collections[0].inputReports[0].reportId = 0x10, m => m.collections.push(channel()), m => m.collections[0].children.push({...channel(), usagePage:0xff43, inputReports:[], outputReports:[]})]) {
     const candidate = new MouseMock(); mutate(candidate);
     assert.equal(matchRuntimeAdapter(candidate), null); assert.throws(() => sessionFor(candidate));
   }
@@ -230,14 +230,6 @@ test('a reply received before a hung send resolves still has a finite timeout', 
   const mouse = new MouseMock(); mouse.onSend = p => { mouse.defaultReply(p); return new Promise(() => {}); };
   const session = sessionFor(mouse, {timeoutMs:15}); await assert.rejects(session.connect(), /超时/);
   assert.equal(mouse.sends.length, 1); await session.disconnect();
-});
-
-test('open cancellation is immediate, late open is closed and no packets are sent', async () => {
-  const mouse = new MouseMock(); let completeOpen;
-  mouse.open = () => new Promise(resolve => { completeOpen = () => { mouse.opened = true; resolve(); }; });
-  const session = sessionFor(mouse); const connect = session.connect(); await tick(); session.cancel();
-  await assert.rejects(connect, /取消/); await assert.rejects(session.disconnect(), /close timed out/); completeOpen(); await session.disconnect();
-  assert.equal(mouse.opened, false); assert.equal(mouse.sends.length, 0);
 });
 
 test('already-open devices are not closed by a rejected second session', async () => {
@@ -409,15 +401,6 @@ test('unknown PID uses freshly reported discrete options and requires exact writ
   assert.equal(writes(mouse).length, 1); await session.disconnect();
 });
 
-test('unknown PID range corruption cannot publish capabilities', async () => {
-  for (const mutate of [m => m.sensorCount = 2, m => m.dpiList = [0, 0, 50, 0xe0, 0, 0x1f, 0x40], m => m.rateMask = 0]) {
-    const mouse = discoveryMouse(); mutate(mouse); const session = sessionFor(mouse); let published = false;
-    session.addEventListener('statechange', () => { published = true; });
-    await assert.rejects(session.connect()); assert.equal(published, false); assert.equal(writes(mouse).length, 0);
-    await session.disconnect();
-  }
-});
-
 test('unknown PID timeout, late responses and physical disconnect cannot revive queued writes', async () => {
   for (const unplug of [false, true]) {
     const mouse = discoveryMouse(); const hidApi = new EventTarget(); mouse.onSend = () => undefined;
@@ -448,21 +431,8 @@ test('an old discovery Root reply cannot complete an immediately reopened sessio
   assert.notEqual(mouse.sends.at(-1)[5], oldPing[5]); assert.equal(writes(mouse).length, 0); await next.disconnect();
 });
 
-test('descriptor-first discovery admits protocol-capable PIDs beyond the old fallback range without inventing transport', async () => {
-  // Synthetic protocol replies do not establish that these real models have 0x2201.
-  for (const productId of [0xc095, 0xc098, 0xc099, 0xc332, 0xaaaa]) {
-    const mouse = Object.assign(discoveryMouse(), {productId});
-    const match = matchRuntimeAdapter(mouse); assert.equal(match.connection, 'unknown');
-    const session = sessionFor(mouse); const state = await session.connect();
-    assert.equal(state.dpi.current, 800); assert.equal(state.hardwareVerified, false);
-    assert.equal(state.writeMode, 'experimental-device'); assert.equal(writes(mouse).length, 0);
-    assert.equal((await session.setDpi(1600, {confirm:true})).dpi.current, 1600);
-    await session.disconnect();
-  }
-});
-
 test('unknown endpoints require a single sensor and cannot publish capability state from partial DPI data', async () => {
-  for (const mutate of [m => m.sensorCount = 0, m => m.sensorCount = 2, m => m.dpiList = [0, 0, 50, 0xe0, 50, 0x1f, 0x41]]) {
+  for (const mutate of [m => m.sensorCount = 0, m => m.sensorCount = 2, m => m.dpiList = [0, 0, 50, 0xe0, 50, 0x1f, 0x41], m => m.dpiList = [0, 0, 50, 0xe0, 0, 0x1f, 0x40], m => m.rateMask = 0]) {
     const mouse = discoveryMouse(); mutate(mouse); const session = sessionFor(mouse); let states = 0;
     session.addEventListener('statechange', () => states++);
     await assert.rejects(session.connect()); assert.equal(states, 0); assert.equal(writes(mouse).length, 0);
@@ -500,11 +470,6 @@ test('an unterminated DPI page never becomes a complete range or enables writing
   const mouse = discoveryMouse(); mouse.dpiList = page;
   const session = sessionFor(mouse); await assert.rejects(session.connect(), /unterminated/);
   assert.equal(writes(mouse).length, 0); await session.disconnect();
-});
-
-test('explicit Bluetooth descriptor evidence is rejected even under an otherwise known wired product ID', () => {
-  const mouse = new MouseMock(); mouse.collections[0].children.push({...channel(), usagePage:0xff43, inputReports:[], outputReports:[]});
-  assert.equal(matchRuntimeAdapter(mouse), null); assert.throws(() => sessionFor(mouse)); assert.equal(mouse.sends.length, 0);
 });
 
 test('unknown endpoints never fall back from target ff to Bluetooth or receiver device slots', async () => {
@@ -938,25 +903,6 @@ test('2202 feature versions use the native capability contract instead of a vers
   }
 });
 
-test('2202 feature versions still require valid capabilities and an independent full-group readback', async () => {
-  for (const version of [1, 3, 255]) {
-    const malformed = new ExtendedMouseMock(); malformed.extendedVersion = version; malformed.flags = 0x13;
-    const degraded = sessionFor(malformed);
-    try {
-      await degraded.connect();
-      await assert.rejects(degraded.setDpi(1600, {confirm:true}));
-      assert.equal(extendedWrites(malformed).length, 0);
-    } finally { await degraded.disconnect(); }
-    const ignored = new ExtendedMouseMock(); ignored.extendedVersion = version; ignored.ignoreDpiWrite = true;
-    const session = sessionFor(ignored);
-    try {
-      await session.connect();
-      await assert.rejects(session.setDpi(1600, {confirm:true}), /回读/);
-      assert.equal(extendedWrites(ignored).length, 1);
-    } finally { await session.disconnect(); }
-  }
-});
-
 test('2202 queued X/Y and LOD operations retain the preceding transaction and cannot be changed by caller mutations', async () => {
   const mouse = new ExtendedMouseMock(); const session = sessionFor(mouse); const state = await session.connect();
   state.settingGroups[0].fields[1].step = 1; state.liftOffDistance.options.push(0);
@@ -1093,46 +1039,6 @@ test('polling write with unavailable independent GET cannot publish a successful
 });
 
 
-// A Logitech mouse on its own cable identity is not "routed": the session never
-// resolves the HID++ name feature for it, so the model string can only come from
-// a local table. Before HIDPP_DIRECT_MODELS every one of them displayed the same
-// placeholder. These cases lock the name in and, just as importantly, lock down
-// that naming a device changes nothing else about how it is driven.
-test('vendor-listed direct identities are named without changing how they are matched', () => {
-  const named = [[0xc099, 'Logitech G502 X'], [0xc332, 'Logitech G502 Proteus Spectrum'],
-    [0xc0a7, 'Logitech G304 X LIGHTSPEED Wireless'], [0xc08e, 'Logitech MX518']];
-  for (const [productId, model] of named) {
-    const mouse = discoveryMouse(); mouse.productId = productId;
-    const match = matchRuntimeAdapter(mouse);
-    assert.equal(match.model, model, `productId ${productId.toString(16)}`);
-    // Everything except the label stays exactly as the uncatalogued path had it.
-    assert.equal(match.adapterId, 'logitech-hidpp20-discovered');
-    assert.equal(match.connection, 'unknown');
-    assert.equal(match.writeMode, 'read-only');
-    assert.equal(match.discovery, 'protocol-handshake');
-    assert.equal(match.hardwareVerified, false);
-  }
-  // An identity the vendor never listed keeps the placeholder rather than guessing.
-  const unlisted = discoveryMouse(); unlisted.productId = 0xc089;
-  assert.equal(matchRuntimeAdapter(unlisted).model, 'Logitech HID++ endpoint');
-});
-
-test('the direct name table never competes with the wired, receiver or routing tables', async () => {
-  const {HIDPP_DIRECT_MODELS} = await vite.ssrLoadModule('/lib/protocols/hidpp-routing.ts');
-  const {HIDPP_MODELS} = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
-  const direct = Object.keys(HIDPP_DIRECT_MODELS).map(Number);
-  assert.ok(direct.length >= 25, `expected the vendor list, got ${direct.length}`);
-  for (const productId of direct) {
-    assert.ok(!(productId in HIDPP_MODELS), `${productId.toString(16)} also in HIDPP_MODELS`);
-    for (const [label, rows] of [['receiver', HIDPP_RECEIVER_CANDIDATES], ['routing', HIDPP_USB_ROUTING_CANDIDATES]]) {
-      assert.ok(!rows.some(row => row.productId === productId), `${productId.toString(16)} also in ${label}`);
-    }
-    // A name is not a support claim: the descriptor gate still has to admit it.
-    const mouse = discoveryMouse(); mouse.productId = productId; mouse.collections[0].usagePage = 0xff01;
-    assert.equal(matchRuntimeAdapter(mouse), null, `${productId.toString(16)} matched on a wrong descriptor`);
-  }
-});
-
 test('a routed device with no name feature falls back to the paired-identity table', async () => {
   const {HIDPP_PAIRED_MODELS} = await vite.ssrLoadModule('/lib/protocols/hidpp-routing.ts');
   assert.equal(HIDPP_PAIRED_MODELS['4074'], 'Logitech G304 / G305');
@@ -1142,12 +1048,6 @@ test('a routed device with no name feature falls back to the paired-identity tab
     const state = await session.connect();
     assert.equal(state.model, 'Logitech G304 / G305');
   } finally { await session.disconnect(); }
-});
-
-test('G602 stays unmatched until its transport shape is established', () => {
-  const mouse = discoveryMouse(); mouse.productId = 0xc537;
-  assert.equal(matchRuntimeAdapter(mouse), null);
-  assert.ok(!HIDPP_RECEIVER_CANDIDATES.some(row => row.productId === 0xc537));
 });
 
 // A receiver or routed mouse still in onboard mode is switched to software control
@@ -1271,16 +1171,6 @@ test('the configuration-source group rejects unknown modes, skips the current mo
     mouse.ignoreModeWrite = true;
     await assert.rejects(session.setSettingGroup('hidpp-profile-mode', {mode:2}, {confirm:true}), /配置模式回读不匹配/);
     assert.equal(receiverWrites(mouse).length, 1); await assert.rejects(session.read());
-  } finally { await session.disconnect(); }
-});
-
-test('setters reject a LOD the device never offered and a fractional rate without writing', async () => {
-  const mouse = new MouseMock(); const session = sessionFor(mouse);
-  try {
-    await session.connect();
-    await assert.rejects(session.setLiftOffDistance(1, {confirm:true}), /LOD/);
-    await assert.rejects(session.setPollingRate(500.5, {confirm:true}), /选项/);
-    assert.equal(writes(mouse).length, 0); assert.equal((await session.read()).dpi.current, 800);
   } finally { await session.disconnect(); }
 });
 

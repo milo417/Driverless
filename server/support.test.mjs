@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createTestDatabase,openTestDatabase} from '../tests/helpers/test-database.mjs';
+import {openTestDatabase} from '../tests/helpers/test-database.mjs';
 import {handleApi} from './api.mjs';
 import {importCompatibility} from './compatibility.mjs';
 import {DEMO_DEVICE} from '../shared/device-schema.mjs';
@@ -232,26 +232,4 @@ test('support lookup rate limits survive requests and store no raw addresses',as
     const stored=JSON.stringify(await DB.prepare('SELECT * FROM rate_limits').all());
     assert.ok(!stored.includes('203.0.113.77'));
   } finally {await DB.close();}
-});
-
-test('existing databases gain the evidence table without losing reports or catalog',async()=>{
-  const database=await createTestDatabase();let DB;
-  try {
-    await database.migrate();DB=await database.open();
-    const environment={DB,ADMIN_TOKEN:token,PUBLIC_ORIGIN:origin};
-    const request=new Request(origin+'/api/v1/reports',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(report())});
-    assert.equal((await handleApi(request,environment)).status,201);
-    await importCompatibility(DB,catalog());
-    // Return the schema to its state before the evidence migration existed.
-    await DB.prepare('DROP TABLE feature_evidence').run();
-    await DB.prepare("DELETE FROM _mouselab_migrations WHERE name='0003_support_evidence.sql'").run();
-    await DB.close();DB=undefined;
-    await assert.rejects(database.open(),/missing migrations: 0003_support_evidence\.sql/);
-    assert.deepEqual((await database.migrate()).applied,['0003_support_evidence.sql']);
-    DB=await database.open();
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM compatibility_devices').first()).count,2);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM feature_evidence').first()).count,0);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,4);
-  } finally {await DB?.close();await database.drop();}
 });

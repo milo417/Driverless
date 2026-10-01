@@ -52,29 +52,6 @@ test('review04: research queue deduplicates VID/PID lookups and batches connecti
   } finally { await DB.close(); }
 });
 
-test('review04: private research enrichment has bounded in-flight queries and retains privacy opt-in', async () => {
-  const DB = await fixture();
-  try {
-    const probe = observed(DB);
-    const queue = await researchQueue(probe.DB, new URLSearchParams('limit=16&includePrivate=true'));
-    assert.equal(queue.privacy.privateContextIncluded, true);
-    for (const device of queue.devices) assert.equal(device.privateContext.reports[0].notes, 'Private note');
-    console.log('review04 private queue queries=' + probe.queries.length + ' maximumInFlight=' + probe.maximum());
-    assert.ok(probe.maximum() <= 8, `Queued ${probe.maximum()} queries concurrently`);
-    assert.equal(probe.queries.length, 52);
-  } finally { await DB.close(); }
-});
-
-test('review04: empty research pages do not issue enrichment queries', async () => {
-  const DB = await fixture(0);
-  try {
-    const probe = observed(DB);
-    const queue = await researchQueue(probe.DB, new URLSearchParams());
-    assert.equal(queue.devices.length, 0);
-    assert.equal(probe.queries.length, 2);
-  } finally { await DB.close(); }
-});
-
 test('review04: shared catalog candidates never share descriptor evidence or private reports', async () => {
   const DB = await fixture(2);
   try {

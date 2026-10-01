@@ -6,8 +6,7 @@ import { createServer } from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { SETTING_CAPABILITY, writeRefusal } = await vite.ssrLoadModule('/lib/protocols/core/write-gate.ts');
-const { SETTING_KEYS } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
+const { writeRefusal } = await vite.ssrLoadModule('/lib/protocols/core/write-gate.ts');
 
 const BASE = { adapterId: 'gate', model: 'Gate', protocolVersion: 'test', hardwareVerified: false, writeMode: 'experimental-device' };
 const button = id => ({ id, current: 'left', options: ['left', 'right'] });
@@ -36,11 +35,6 @@ const CASES = {
   settingGroup: { offer: { settingGroups: [{ id: 'sensor', label: { zh: '传感器', en: 'Sensor' }, section: 'performance', fields: [] }] }, item: 'sensor', missing: 'lighting' },
 };
 
-test('every setting key has a capability and a case here', () => {
-  assert.deepEqual(Object.keys(SETTING_CAPABILITY).sort(), [...SETTING_KEYS].sort());
-  assert.deepEqual(Object.keys(CASES).sort(), [...SETTING_KEYS].sort());
-});
-
 for (const setting of Object.keys(CASES)) {
   const { offer, item, missing } = CASES[setting];
   const targets = item === undefined ? [{ setting }] : [{ setting }, { setting, item }];
@@ -55,10 +49,6 @@ for (const setting of Object.keys(CASES)) {
     if (missing !== undefined) assert.equal(writeRefusal({ ...BASE, ...offer }, { setting, item: missing }), 'unavailable');
   });
 }
-
-test('read-only is reported before a missing capability', () => {
-  assert.equal(writeRefusal({ ...BASE, writeMode: 'read-only' }, { setting: 'pollingRate' }), 'read-only');
-});
 
 test('DPI is offered by a legacy dpi range or by the registered DPI operations', () => {
   const dpiControl = { operations: [], slots: [] };

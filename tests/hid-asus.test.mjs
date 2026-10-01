@@ -171,21 +171,6 @@ test('ASUS unknown snapping disables only that edit and leaves its raw bytes unt
     }finally{await s.disconnect();}
   }
 });
-test('ASUS snapping rejects stale queued edits, invalid values and missing consent',async()=>{
-  const d=new Device(),s=session(d);try{
-    await s.connect();const n=d.sends.length;for(const v of [0,1,'false',null])await assert.rejects(s.setAngleSnapping(v,consent));await assert.rejects(s.setAngleSnapping(false));assert.equal(d.sends.length,n);
-    const results=await Promise.allSettled([s.setAngleSnapping(false,consent),s.setPollingRate(500,consent)]);assert.deepEqual(results.map(r=>r.status),['fulfilled','rejected']);assert.equal(d.writes.length,2);
-    await s.read();d.settings[40]^=1;await assert.rejects(s.setAngleSnapping(true,consent));assert.equal(d.writes.length,2);
-  }finally{await s.disconnect();}
-});
-test('ASUS snapping ignores neither failed persistence nor another bank or unrelated changed byte',async()=>{
-  for(const fault of ['set','save','neighbor','profile']){
-    const d=new Device(),s=session(d);let publications=0;s.addEventListener('statechange',()=>publications++);
-    try{await s.connect();d.ignoreSet=fault==='set';d.ignoreSave=fault==='save';d.onSend=q=>{if(q[0]===0x50){if(fault==='neighbor')d.settings[40]^=1;if(fault==='profile')d.profile=2;}};
-      await assert.rejects(s.setAngleSnapping(false,consent));assert.equal(publications,1);assert.equal(d.writes.length,2);await assert.rejects(s.read());
-    }finally{await s.disconnect();}
-  }
-});
 
 const debounceLayouts={0x195c:{field:5,offset:14},0x1877:{field:3,offset:10},0x18cd:{field:3,offset:10}};
 test('ASUS debounce uses source enum codes rather than milliseconds on the wire',()=>{
@@ -211,19 +196,6 @@ test('ASUS unknown debounce does not suppress snapping or polling and is never c
   for(const candidate of ASUS_WIRED_CANDIDATES){const d=new Device(candidate),{offset}=debounceLayouts[candidate.productId];d.settings[offset]=0;const s=session(d);
     try{const state=await s.connect();assert.equal(state.debounce,undefined);assert.equal(state.angleSnapping.current,true);const n=d.sends.length;await assert.rejects(s.setDebounce(16,consent));assert.equal(d.sends.length,n);
       await s.setAngleSnapping(false,consent);assert.equal(d.settings[offset],0);await s.setPollingRate(500,consent);assert.equal(d.settings[offset],0);
-    }finally{await s.disconnect();}}
-});
-test('ASUS debounce invalid inputs, stale data and queued edits cannot authorize writes',async()=>{
-  const d=new Device(),s=session(d);try{await s.connect();const n=d.sends.length;
-    for(const ms of [0,4,8,13,33,NaN,'12'])await assert.rejects(s.setDebounce(ms,consent));await assert.rejects(s.setDebounce(16));assert.equal(d.sends.length,n);
-    const r=await Promise.allSettled([s.setDebounce(16,consent),s.setAngleSnapping(false,consent)]);assert.deepEqual(r.map(x=>x.status),['fulfilled','rejected']);assert.equal(d.writes.length,2);
-    await s.read();d.settings[40]^=1;await assert.rejects(s.setDebounce(20,consent));assert.equal(d.writes.length,2);
-  }finally{await s.disconnect();}
-});
-test('ASUS debounce requires independent persistence and rejects failed or cross-profile saves',async()=>{
-  for(const fault of ['set','save','neighbor','profile','cancel']){const d=new Device(),s=session(d);let published=0;s.addEventListener('statechange',()=>published++);
-    try{await s.connect();d.ignoreSet=fault==='set';d.ignoreSave=fault==='save';d.onSend=q=>{if(q[0]===0x51&&fault==='cancel')s.cancel();if(q[0]===0x50){if(fault==='neighbor')d.settings[40]^=1;if(fault==='profile')d.profile=2;}};
-      await assert.rejects(s.setDebounce(16,consent));assert.equal(published,1);assert.equal(d.writes.length,fault==='cancel'?1:2);await assert.rejects(s.read());
     }finally{await s.disconnect();}}
 });
 

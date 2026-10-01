@@ -16,7 +16,7 @@ Driverless 是免费的公益项目：浏览、连接、使用已开放的功能
 
 ## 支持范围
 
-下表由 [`scripts/product-facts.mjs`](scripts/product-facts.mjs) 从代码生成，测试会在代码与表格不一致时失败。
+下表由 [`scripts/product-facts.mjs`](scripts/product-facts.mjs) 从代码生成，`node scripts/product-facts.mjs --check` 会在代码与表格不一致时失败。
 
 <!-- product-facts:start -->
 <!-- 由 scripts/product-facts.mjs 从代码生成，请勿手改。更新：node scripts/product-facts.mjs -->

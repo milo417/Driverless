@@ -63,14 +63,6 @@ test('starting another user capture replaces the imported draft, leaving only on
   assert.equal(store.load().draft.capture.frames.length,0);
 });
 
-test('unchanged checkpoints do not repeatedly write storage, while status changes do',()=>{
-  const memory=storage(),store=createCaptureDraftStore(()=>memory),value=fixture({stopReason:'active'});
-  value.frames[0].status='pending';
-  store.save(value,'checkpoint');store.save(value,'checkpoint');assert.equal(memory.writes,1);
-  value.frames[0].status='ok';store.save(value,'checkpoint');assert.equal(memory.writes,2);
-  store.save(value,'navigation');assert.equal(memory.writes,3);
-});
-
 test('clear removes only this draft and cannot resurrect a cached checkpoint',()=>{
   const memory=storage(),store=createCaptureDraftStore(()=>memory),value=fixture({stopReason:'active'});
   memory.setItem('unrelated-tab-data','keep');store.save(value,'checkpoint');
@@ -88,15 +80,6 @@ test('malformed, oversized, foreign-version and permission-bearing wrappers are 
     assert.equal(result.active,false);assert.equal(result.consent,false);
     assert.equal(memory.getItem(CAPTURE_DRAFT_KEY),null);
   }
-});
-
-test('storage bounds count UTF-8 bytes rather than JavaScript character count',()=>{
-  const memory=storage(),raw='界'.repeat(Math.ceil(CAPTURE_DRAFT_MAX_BYTES/3)+1);
-  assert.ok(raw.length<CAPTURE_DRAFT_MAX_BYTES);memory.setItem(CAPTURE_DRAFT_KEY,raw);
-  assert.equal(createCaptureDraftStore(()=>memory).load().error,'invalid');
-  const value=fixture();value.frames[0].label=raw;
-  assert.equal(createCaptureDraftStore(()=>memory).save(value).error,'oversize');
-  assert.equal(memory.getItem(CAPTURE_DRAFT_KEY),null);
 });
 
 test('invalid capture contents and normal input reports never become persisted drafts',()=>{
@@ -131,9 +114,7 @@ test('denied storage getters and individual read/write/clear failures do not thr
   assert.equal(createCaptureDraftStore(()=>memory).load().error,'read');
   memory.removeItem=()=>{throw new Error('Clear denied');};
   assert.equal(createCaptureDraftStore(()=>memory).clear().error,'clear');
-});
-
-test('invalid drafts remain unavailable even if corrupt-entry cleanup fails',()=>{
-  const memory=storage();memory.setItem(CAPTURE_DRAFT_KEY,'broken');memory.removeItem=()=>{throw new Error('Denied');};
-  const result=createCaptureDraftStore(()=>memory).load();assert.equal(result.error,'invalid');assert.equal(result.draft,null);
+  // An invalid draft stays unavailable even when removing the corrupt entry fails.
+  const corrupt=storage();corrupt.setItem(CAPTURE_DRAFT_KEY,'broken');corrupt.removeItem=()=>{throw new Error('Denied');};
+  const invalid=createCaptureDraftStore(()=>corrupt).load();assert.equal(invalid.error,'invalid');assert.equal(invalid.draft,null);
 });

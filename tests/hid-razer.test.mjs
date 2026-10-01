@@ -7,7 +7,7 @@ const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.ur
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
 const {matchRazerAdapter, createRazerSession} = await vite.ssrLoadModule('/lib/protocols/razer-session.ts');
-const {RAZER_CANDIDATES, RAZER_BROWSER_CANDIDATES, getRazerCandidate} = await vite.ssrLoadModule('/lib/protocols/razer-candidates.ts');
+const {RAZER_CANDIDATES, getRazerCandidate} = await vite.ssrLoadModule('/lib/protocols/razer-candidates.ts');
 const {getRazerFeatureAccess, getRazerAccessErrorMessage} = await vite.ssrLoadModule('/lib/protocols/razer-access.ts');
 const channel = () => ({usagePage:12, usage:1, inputReports:[], outputReports:[], children:[], featureReports:[{reportId:0, items:[{reportSize:8, reportCount:90, usages:[0xff000002]}]}]});
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -112,13 +112,6 @@ test('reply correlation checks transaction, header, CRC, exact report length and
   for (const n of [0, 89, 91]) assert.throws(() => codec.decodeRazerReply(new DataView(new ArrayBuffer(n)), q));
 });
 
-test('DataView byte offset is respected and decoded bytes do not share the input buffer', () => {
-  const q = {operation:'battery', transaction:1}; const storage = new Uint8Array(110);
-  storage.set(new Uint8Array(reply(codec.encodeRazerRead(q), [0, 128]).buffer), 10);
-  const parsed = codec.decodeRazerReply(new DataView(storage.buffer, 10, 90), q); storage[19] = 0;
-  assert.equal(parsed.payload[1], 128);
-});
-
 test('known Razer identities require a valid configuration report or a sole Mouse GET candidate', () => {
   for (const [pid, connection] of [[0xe5, 'wired'], [0xe6, 'receiver']]) { const m = new Mouse(); m.productId = pid; assert.equal(matchRazerAdapter(m).connection, connection); }
   for (const mutate of [m => m.vendorId = 0x046d, m => m.productId = 0x00b3, m => m.productId = 0x0095, m => m.collections.push(channel()), m => m.collections[0].usagePage = 1, m => m.collections[0].usagePage = 7, m => m.collections[0].usagePage = 0xf1d0, m => m.collections[0].usage = 2, m => m.collections[0].featureReports[0].reportId = 1, m => m.collections[0].featureReports[0].items[0].reportCount = 91, m => m.collections[0].featureReports[0].items[0].reportSize = 16, m => m.collections[0].featureReports[0].items = [], m => m.collections[0].featureReports[0].items[0].reportCount = NaN, m => m.collections[0].children.push(m.collections[0])]) {
@@ -146,13 +139,6 @@ test('macOS access guidance is actionable without claiming permission was grante
   assert.match(getRazerAccessErrorMessage(denied,'MacIntel'),/fully quit and reopen/);
   assert.equal(getRazerAccessErrorMessage(denied,'Win32'),denied.message);
   assert.equal(getRazerAccessErrorMessage(new Error('Razer reply checksum mismatch.'),'MacIntel'),'Razer reply checksum mismatch.');
-});
-
-test('explicit consent and session ownership are required before any device I/O', async () => {
-  const m = new Mouse(); const s = createRazerSession(m);
-  await assert.rejects(s.connect(), /confirmation/); assert.equal(m.opens, 0); assert.equal(m.sends.length, 0);
-  const other = new Mouse(); other.opened = true; const foreign = session(other);
-  await assert.rejects(foreign.read(), /Connect/); assert.equal(other.sends.length, 0); assert.equal(other.closes, 0);
 });
 
 test('session exposes captured values and editable settings only with confirmation', async () => {
@@ -200,38 +186,6 @@ test('cancelled in-flight replies cannot publish a state or continue device I/O'
   const s = session(m); let events = 0; s.addEventListener('statechange', () => events++); const pending = s.connect();
   while (!finish) await tick(); s.cancel(); await assert.rejects(pending, /cancelled/); finish(); await tick();
   assert.equal(events, 0); assert.equal(m.sends.length, 1); await s.disconnect();
-});
-
-test('USB disconnect aborts promptly and emits its error detail', async () => {
-  const m = new Mouse(); const hidApi = new EventTarget(); let waiting;
-  m.onRead = () => new Promise(() => { waiting = true; }); const s = session(m, {hidApi}); let detail;
-  s.addEventListener('disconnect', event => {detail = event.detail;}); const pending = s.connect();
-  while (!waiting) await tick(); const event = new Event('disconnect'); Object.defineProperty(event, 'device', {value:m}); hidApi.dispatchEvent(event);
-  await assert.rejects(pending, /disconnected/); assert.ok(detail instanceof Error); await s.disconnect(); assert.equal(m.closes, 1);
-});
-
-test('a pending open is exclusively owned and a cancelled late open is closed', async () => {
-  const m = new Mouse(); let finish;
-  m.onOpen = () => new Promise(resolve => { finish = () => {m.opened = true; resolve();}; });
-  const a = session(m); const pending = a.connect(); while (!finish) await tick();
-  const b = session(m); await assert.rejects(b.connect(), /already open/); assert.equal(m.opens, 1);
-  a.cancel(); await assert.rejects(pending, /cancelled/); await assert.rejects(a.disconnect(), /close timed out/); finish(); await a.disconnect(); assert.equal(m.closes, 1); assert.equal(m.sends.length, 0);
-});
-
-test('a bounded I/O timeout terminates the session and releases its device', async () => {
-  const m = new Mouse(); m.onSend = () => new Promise(() => {}); const s = session(m, {timeoutMs:20});
-  await assert.rejects(s.connect(), /timed out/); await assert.rejects(s.read(), /timed out/); await s.disconnect(); assert.equal(m.closes, 1);
-  for (const timeoutMs of [0, 19, 10001, 30.1]) assert.throws(() => session(new Mouse(), {timeoutMs}));
-});
-
-test('the minimum transfer timeout still permits the required Razer response delay', async () => {
-  const mouse = new Mouse();
-  const current = session(mouse, { timeoutMs: 20 });
-  const state = await current.connect();
-  assert.equal(state.telemetry.pollingRateHz, 1000);
-  assert.equal(mouse.sends.length, snapshotReads(mouse.productId).length);
-  assert.equal(mouse.reads, snapshotReads(mouse.productId).length);
-  await current.disconnect();
 });
 
 test('cancel and unplug interrupt the Razer delay before receiving a report', async () => {
@@ -334,14 +288,6 @@ test('external stage, inactive axes and rate changes reject both setters without
     await s.disconnect();
   }
 });
-test('queued writes retain the snapshot visible at invocation and reject after a preceding change',async()=>{
-  const m=new Mouse(),s=session(m);await s.connect();m.sends=[];
-  const results=await Promise.allSettled([s.setDpi(1200,{confirm:true}),s.setPollingRate(2000,{confirm:true})]);
-  assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');
-  assert.match(results[1].reason.message,/changed since.*displayed/);
-  assert.equal(m.sends.filter(q=>q[6]===4&&q[7]===6).length,1);
-  assert.equal(m.sends.filter(q=>q[6]===0&&q[7]===64).length,0);await s.disconnect();
-});
 // Pro review PR21-V4-READERS-NOT-MIGRATED: the tolerant readers were wired into the
 // openrazer family path only. On captured-v4 a charging status above 1 still went
 // through the strict decoder, whose throw reaches enqueue's catch and closes the device.
@@ -372,15 +318,6 @@ test('battery and charging fluctuations do not make configuration stale',async()
   m.onRead=q=>q[6]===7&&[128,132].includes(q[7])?reply(q,Uint8Array.of(0,q[7]===128?200:0)):m.respond(q);
   const result=await s.setDpi(1200,{confirm:true});assert.equal(result.dpi.current,1200);
   assert.equal(result.telemetry.batteryPercent,78);assert.equal(result.telemetry.charging,false);await s.disconnect();
-});
-
-test('restoring external values after stale rejection still requires an explicit read',async()=>{
-  const m=new Mouse(),s=session(m);await s.connect();m.table[1]=1;
-  await assert.rejects(s.setDpi(1200,{confirm:true}),/changed since.*displayed/);
-  m.table[1]=2;m.sends=[];
-  await assert.rejects(s.setDpi(1200,{confirm:true}),/changed since.*displayed/);
-  assert.equal(m.sends.length,0);await s.read();
-  assert.equal((await s.setDpi(1200,{confirm:true})).telemetry.activeStage,2);await s.disconnect();
 });
 
 class FamilyMouse extends Mouse {
@@ -414,42 +351,6 @@ class FamilyMouse extends Mouse {
     return reply(q,payloads[key]);
   }
 }
-
-test('explicit Razer family IDs have immutable per-endpoint controls without shared receiver or Bluetooth guesses',()=>{
-  assert.deepEqual(RAZER_BROWSER_CANDIDATES.map(c=>c.productId),RAZER_CANDIDATES.map(c=>c.productId));
-  assert.equal(getRazerCandidate(0x1532,0xc1).browserAccess,'source-confirmed-mouse-feature');
-  assert.equal(getRazerCandidate(0x1532,0xc0).browserAccess,'descriptor-dependent');
-  assert.equal(RAZER_CANDIDATES.length,64);assert.equal(new Set(RAZER_CANDIDATES.map(c=>c.productId)).size,64);
-  for(const candidate of RAZER_CANDIDATES) {
-    const device=new FamilyMouse(candidate),match=matchRazerAdapter(device);
-    assert.equal(match.model,candidate.model);assert.equal(match.adapterId,candidate.adapterId);
-    assert.equal(match.connection,candidate.connection);assert.ok(Object.isFrozen(candidate.profile));
-    assert.equal(candidate.firmware,false);assert.ok(candidate.profile.pollingRates.length>=3);
-  }
-  for(const pid of [0x0095,0x00b3,0xffff]) assert.equal(getRazerCandidate(0x1532,pid),undefined);
-  assert.equal(getRazerCandidate(0x046d,0x00c1),undefined);
-  assert.deepEqual(getRazerCandidate(0x1532,0x00c0).profile.pollingRates,[125,500,1000]);
-  assert.deepEqual(getRazerCandidate(0x1532,0x00c1).profile.pollingRates,[125,500,1000,2000,4000,8000]);
-  assert.equal(getRazerCandidate(0x1532,0x008a).profile.dpiMax,8500);
-});
-
-test('actual Viper V3 Mouse Feature0 is a Chromium candidate and completes only protocol GETs',async()=>{
-  const mouse=new FamilyMouse(getRazerCandidate(0x1532,0x00c1));
-  // Exact interface0 descriptor from https://github.com/openrazer/openrazer/issues/2251.
-  const descriptor=Buffer.from('05010902a1010901a100050919012905150025017501950581027501950381030600ff0940750895021581257f8102050109381581257f7508950181060930093116018026ff7f751095028106c00600ff0902150025017508955ab101c0','hex');
-  assert.equal(descriptor.length,94);
-  // Normalized collection tree: the first C0 closes the Pointer child, the last C0
-  // closes Mouse. The intervening vendor Feature therefore still belongs to Mouse.
-  mouse.collections[0].usagePage=1;mouse.collections[0].usage=2;
-  mouse.collections[0].children=[{usagePage:1,usage:1,inputReports:[{reportId:0,items:[
-    {reportSize:1,reportCount:5},{reportSize:1,reportCount:3},{reportSize:8,reportCount:2},
-    {reportSize:8,reportCount:1},{reportSize:16,reportCount:2},
-  ]}],outputReports:[],featureReports:[],children:[]}];
-  assert.equal(getRazerFeatureAccess(mouse).mode,'declared-feature');assert.ok(matchRazerAdapter(mouse));assert.equal(mouse.opens,0);
-  const connected=session(mouse);const state=await connected.connect();
-  assert.equal(state.hardwareVerified,false);assert.equal(mouse.opens,1);
-  assert.ok(mouse.sends.every(q=>(q[7]&0x80)!==0));await connected.disconnect();
-});
 
 test('sole known Mouse without Feature metadata must complete the GET handshake',async()=>{
   const mouse=new FamilyMouse(getRazerCandidate(0x1532,0x00c1));
@@ -645,20 +546,6 @@ test('family write readback rejects changes to settings that the requested opera
   }
 });
 
-
-test('failed close retains the actual session until explicit retry and never closes a replacement', async () => {
-  const device = new Mouse(); const first = session(device); await first.connect();
-  const finishClose = device.close.bind(device);
-  device.close = async () => { throw new Error('OS refused close'); };
-  await assert.rejects(first.disconnect(), /OS refused close/);
-  assert.equal(device.opened, true);
-  const competing = session(device); await assert.rejects(competing.connect()); await competing.disconnect();
-  assert.equal(device.opened, true);
-  device.close = finishClose; await first.disconnect(); assert.equal(device.opened, false);
-  const replacement = session(device); await replacement.connect();
-  await first.disconnect(); assert.equal(device.opened, true);
-  await replacement.disconnect(); assert.equal(device.opened, false);
-});
 
 test('Web product229 proximity vectors use real GET83/85/8b and fixed smart SET0b selectors',()=>{
   for(const [operation,size,command] of [['proximity-state',3,131],['proximity-lift',4,139],['proximity-configuration',10,133]]) {

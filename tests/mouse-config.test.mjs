@@ -6,24 +6,9 @@ import { createServer } from "vite";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const vite = await createServer({ appType: "custom", configFile: false, root, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true } });
 after(() => vite.close());
-const { DEMO_CAPABILITIES, MOUSE_PROFILES, createDemoConfig, createUnverifiedCapabilities, getProfileCapabilities, validateMouseConfig, diffMouseConfig, canWriteToDevice } = await vite.ssrLoadModule("/lib/mouse-config.ts");
+const { DEMO_CAPABILITIES, createDemoConfig, createUnverifiedCapabilities, getProfileCapabilities, validateMouseConfig, diffMouseConfig } = await vite.ssrLoadModule("/lib/mouse-config.ts");
 const copyCaps = () => structuredClone(DEMO_CAPABILITIES);
 const issueAt = (issues, path, code) => issues.some((issue) => issue.path === path && (!code || issue.code === code));
-
-test("the editable demo stays local, and every named hardware profile starts without values or write permission", () => {
-  assert.deepEqual(validateMouseConfig(createDemoConfig(), DEMO_CAPABILITIES), []);
-  assert.equal(canWriteToDevice(DEMO_CAPABILITIES), false);
-  // Flipping a preview flag cannot promote a demo into a hardware adapter.
-  assert.equal(canWriteToDevice({ ...DEMO_CAPABILITIES, writeToDevice: true, verifiedAdapter: true }), false);
-  for (const profile of MOUSE_PROFILES.filter((item) => item.id !== "demo")) {
-    const caps = getProfileCapabilities(profile.id);
-    assert.equal(canWriteToDevice(caps), false);
-    assert.equal(caps.dpi.access, "unverified");
-    assert.equal(caps.dpi.maxStages, 0);
-    assert.deepEqual(caps.pollingRate.options, []);
-  }
-  assert.equal(canWriteToDevice({ ...createUnverifiedCapabilities(), writeToDevice: true }), false);
-});
 
 test("demo drafts are isolated from one another and do not mutate capability definitions", () => {
   const first = createDemoConfig(); const second = createDemoConfig();

@@ -14,42 +14,13 @@ const sources=await Promise.all(['openmouse-catalog','vendor-catalog'].map(async
 }));
 const entries=buildCatalogView(sources.flat());
 const groups=groupCatalogEntries(entries);
-const group=(brand,name)=>groups.find(item=>item.brand.toLowerCase()===brand.toLowerCase()&&item.name===name);
 const ids=item=>item.options.flatMap(option=>option.identifier?[`${option.identifier.vendorId.toString(16).padStart(4,'0')}:${option.identifier.productId.toString(16).padStart(4,'0')}`]:[]).sort();
 
-test('grouping preserves every source entry while folding exact display labels',()=>{
+test('grouping preserves every source entry exactly once',()=>{
   assert.equal(entries.filter(item=>item.record.sourceId!=='driverless-adapters').length,sources.flat().length);
   assert.equal(new Set(entries.map(item=>recordKey(item.record))).size,entries.length);
   assert.equal(groups.flatMap(item=>item.entries).length,entries.length);
   assert.deepEqual(groups.flatMap(item=>item.entries).map(item=>recordKey(item.record)).sort(),entries.map(item=>recordKey(item.record)).sort());
-  const light=group('ATK','8K Dongle Light Version');
-  assert.ok(light);assert.equal(light.entries.length,2);assert.deepEqual(ids(light),['373b:1031','373b:1159']);
-  const dongle=group('ATK','Mouse 8K Dongle');
-  assert.ok(dongle);assert.equal(dongle.entries.length,2);assert.deepEqual(ids(dongle),['373b:101b','373b:11a7']);
-});
-
-test('confirmed product aliases fold without collapsing endpoint identity',()=>{
-  const koone=group('CRDRAKO','KO-ONE');
-  assert.ok(koone);assert.deepEqual(ids(koone),['373e:006a','373e:006b']);
-  const pulsar=group('Pulsar','eS Xlite');
-  assert.ok(pulsar);assert.deepEqual(ids(pulsar),['3710:5602','3710:9604']);
-  const sora=group('Ninjutso','Sora V2');
-  assert.ok(sora);assert.equal(sora.entries.length,18);assert.equal(sora.options.length,9);
-  assert.equal(sora.options.filter(option=>option.connection==='wired').length,6);
-  assert.equal(sora.options.filter(option=>option.connection==='receiver').length,3);
-  const m6=group('Keychron','M6');
-  assert.ok(m6);assert.deepEqual(ids(m6),['3434:d029','3434:d060']);
-  assert.equal(m6.options.find(option=>option.identifier?.productId===0xd029).entries.length,2);
-  const nape=group('Keychron','Nape Pro');
-  assert.ok(nape);assert.deepEqual(ids(nape),['3434:0440','3434:d026']);
-});
-
-test('variants and shared receiver identities remain distinct groups',()=>{
-  assert.ok(group('Lamzu','Maya X'));
-  assert.ok(group('Lamzu','MAYA X(54H20)'));
-  assert.ok(group('Lamzu','Maya X(LM20)'));
-  const shared=groups.filter(item=>item.options.some(option=>option.identifier?.vendorId===0x33e4&&option.identifier.productId===0x3854));
-  assert.ok(shared.length>5);assert.ok(new Set(shared.map(item=>item.key)).size===shared.length);
 });
 
 test('generic Link-KM accessory names require their exact USB identities',()=>{

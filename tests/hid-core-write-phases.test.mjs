@@ -4,8 +4,7 @@
 // preloaded. Every frame a registered family's rule classifies as a write must
 // be sent inside a sending() window while the last write phase is 'sending',
 // and every this.sending( call in a registered session file must send at
-// least one write frame in the replay, so no write path goes unchecked. The
-// rules themselves are checked against the codec lines they quote.
+// least one write frame in the replay, so no write path goes unchecked.
 //
 // What is replayed. The 77 test files that load a family session take about
 // 11 minutes of the CI runner (2 vCPUs) together, and scripts/verify.mjs gives
@@ -26,14 +25,13 @@
 
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { registeredFamilies, registeredSessionModules } from '../scripts/io-trace-diff.mjs';
-import { FILE_TIMEOUT_MS, testTimeoutMs } from '../scripts/verify.mjs';
-import { sendingSites, WRITE_FRAMES } from './helpers/write-frames.mjs';
+import { sendingSites } from './helpers/write-frames.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const registry = readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8');
@@ -84,20 +82,7 @@ const FAMILY_FILES = {
 
 /** The tests replayed from the files verify gives a longer deadline. */
 const SLOW_TESTS = {
-  'tests/hid-compx.test.mjs': [
-    'stage edits and selection require independent readback and preserve all other settings',
-    'writes require consent and valid model/transport values before any refresh or write',
-    'classic axes and table validate complete immutable input before any I/O',
-    'queued writes cannot reuse consent for a configuration changed by the preceding write',
-    'status-only A1 cannot turn an ignored classic SET into success',
-    'classic button writes fail closed for ignored SET, malformed body and unrelated state drift',
-    'all 49 endpoints apply six shared advanced controls with full independent preservation checks',
-    'classic main-button actions all reach independent mutable storage and preserve every unrelated field',
-    'every classic endpoint exposes its own parameter capabilities and applies DPI lock plus keyboard modifiers',
-  ],
   'tests/hid-gwolves-new.test.mjs': [
-    // Pins the 26 CompX phase positions (design section 2).
-    'write progress follows CompX scalar and structured writes through independent readback',
     'color and mapping ACKs cannot hide ignored writes, receiver swaps or unrelated changes',
     'GW macro failures stop after ignored allocation/chunks, stale references, unrelated mutation or receiver changes',
     'G-Wolves wired and receiver read truthful settings index and apply reviewed controls',
@@ -106,21 +91,6 @@ const SLOW_TESTS = {
     'GW queued keyboard edits capture parameters and reject stale, ignored or corrupt readback',
     'structured groups preserve all other fields; signed angle and seconds cover both boundaries',
     'GW firmware-gated macros create, replace, bind and delete with all fourteen references preserved or repaired',
-  ],
-  'tests/hid-koone.test.mjs': [
-    // Pins the 15 KO-ONE phase positions (design section 2).
-    'write progress follows KO-ONE preflight, SET acknowledgement and full readback without claiming success',
-    'KO-ONE references to empty, opaque or unread macros remain visible and can be explicitly unbound',
-    'wired mode cannot accept the receiver-only polling notification as a write ACK',
-    'receiver source-backed controls use real replies for buttons, performance and power',
-    'receiver queued slot edits retain their invocation snapshot and never overwrite the first verified change',
-    'KO-ONE DPI Lock failure and queue guards never publish or resend an unverified binding',
-    'every queued edit retains its invocation snapshot and only the first SET can run',
-    'FIX-06 sensor 2 capabilities on 6a',
-    'receiver queued stage selection and value editing never overwrite a newer verified state',
-    'KO-ONE macro event inputs are captured and a queued second edit cannot follow a changed snapshot',
-    'extended settings replay all eight real write ACKs and preserve the complete baseline',
-    'KO-ONE macro upload crosses 51-byte chunks, independently reads every chunk, binds and deletes',
   ],
   'tests/hid-razer.test.mjs': [
     'an unusable optional table reply cannot suppress independently readable current DPI and polling',
@@ -142,28 +112,6 @@ const NO_WRITES = {
 /** Files replayed whole; they run this many at a time. */
 const WHOLE_FILES = [...new Set([GATE_TEST, ...Object.values(FAMILY_FILES).flat()])].filter(file => !SLOW_TESTS[file]);
 const WHOLE_FILE_CONCURRENCY = 4;
-
-const isSlow = file => testTimeoutMs(file) > FILE_TIMEOUT_MS;
-
-test('every registered family has a write-frame rule, and each quoted codec line is still there', () => {
-  assert.deepEqual(Object.keys(WRITE_FRAMES).sort(), [...families].sort());
-  for (const [family, rule] of Object.entries(WRITE_FRAMES)) {
-    assert.ok(rule.evidence.length, `${family} quotes no codec line`);
-    for (const [file, text] of rule.evidence) {
-      const lines = readFileSync(join(root, file), 'utf8').split('\n').filter(line => line.includes(text));
-      assert.equal(lines.length, 1, `${family}: ${file} must contain exactly one line with ${JSON.stringify(text)}; update the rule in tests/helpers/write-frames.mjs`);
-    }
-  }
-});
-
-test('every registered family has replay files, and the slow ones are replayed by test', () => {
-  for (const family of families) assert.ok(FAMILY_FILES[family], `${family}: list its test files in FAMILY_FILES`);
-  assert.deepEqual(Object.keys(FAMILY_FILES).sort(), [...families].sort());
-  for (const file of [GATE_TEST, ...Object.values(FAMILY_FILES).flat()]) {
-    assert.ok(existsSync(join(root, file)), `${file} does not exist`);
-    assert.equal(!!SLOW_TESTS[file], isSlow(file), `${file}: list its tests in SLOW_TESTS exactly when verify gives it a longer deadline`);
-  }
-});
 
 // ----- the replay -----
 

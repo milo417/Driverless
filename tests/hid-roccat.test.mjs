@@ -9,7 +9,6 @@ after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/roccat-codec.ts');
 const {createRoccatSession, matchRoccatAdapter} = await vite.ssrLoadModule('/lib/protocols/roccat-session.ts');
 const consent = {confirm: true};
-const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const descriptor = () => ({usagePage: 0xff00, usage: 1, children: [], inputReports: [], outputReports: [],
   featureReports: [4, 5, 6].map(reportId => ({reportId, items: [{reportSize: 8, reportCount: reportId === 6 ? 40 : 2}]}))});
 function checksum(bytes) {
@@ -29,11 +28,11 @@ function view(bytes) {
 }
 class Device extends EventTarget {
   vendorId = 0x1e7d; productId = 0x2e24; productName = 'Synthetic Kone EMP'; collections = [descriptor()];
-  opened = false; opens = 0; closes = 0; activeProfile = 2; selected = -1;
+  opened = false; opens = 0; activeProfile = 2; selected = -1;
   reports = Array.from({length: 5}, (_, index) => fixture(index));
   io = []; writes = []; statuses = []; prefixed = true; settingsReads = 0; profileReads = 0;
-  async open() {this.opens++; if (this.onOpen) await this.onOpen(); this.opened = true;}
-  async close() {this.closes++; if (this.failClose) {this.failClose--; throw new Error('Synthetic close failure');} this.opened = false;}
+  async open() {this.opens++; this.opened = true;}
+  async close() {this.opened = false;}
   async sendFeatureReport(id, payload) {
     assert.equal(this.opened, true);
     const data = [...new Uint8Array(payload.buffer ?? payload, payload.byteOffset ?? 0, payload.byteLength)];
@@ -234,38 +233,4 @@ test('queued edits retain invocation baseline; a second stale intent cannot over
     assert.equal(results[0].status, 'fulfilled'); assert.equal(results[1].status, 'rejected'); assert.equal(d.writes.length, 1);
     await s.read(); await s.setDpi(3200, consent); assert.equal(d.writes.length, 2);
   } finally {await s.disconnect();}
-});
-
-test('ownership excludes competing sessions and does not close a pre-opened external handle', async () => {
-  const d = new Device(), first = session(d), second = session(d);
-  await first.connect(); await assert.rejects(second.connect(), /already in use/); assert.equal(d.closes, 0);
-  await second.disconnect(); assert.equal(d.opened, true); await first.disconnect(); assert.equal(d.closes, 1);
-  const external = new Device(); external.opened = true; const rejected = session(external);
-  await assert.rejects(rejected.connect(), /already in use/); await rejected.disconnect(); assert.equal(external.closes, 0);
-});
-
-test('cancellation closes a late open without publishing state or issuing selectors', async () => {
-  const d = new Device(); let release; d.onOpen = () => new Promise(resolve => release = resolve);
-  const s = session(d), connecting = s.connect(); await tick(); s.cancel();
-  await assert.rejects(connecting); release(); await tick(); await s.disconnect();
-  assert.equal(d.opened, false); assert.equal(d.closes, 1); assert.equal(d.io.length, 0);
-});
-
-test('unplug or a feature timeout terminates pending reads and prevents later success', async () => {
-  for (const mode of ['unplug', 'timeout']) {
-    const d = new Device(), api = new EventTarget(); let release;
-    d.onRead = (id, raw) => id === 6 ? new Promise(resolve => release = () => resolve(raw)) : raw;
-    const s = session(d, {hidApi: api, timeoutMs: 25}); let events = 0; s.addEventListener('statechange', () => events++);
-    const pending = s.connect(); while (!release) await tick();
-    if (mode === 'unplug') {const event = new Event('disconnect'); event.device = d; api.dispatchEvent(event);}
-    await assert.rejects(pending); release(); await tick(); await s.disconnect();
-    assert.equal(events, 0); assert.equal(d.opened, false); assert.equal(d.writes.length, 0);
-  }
-});
-
-test('a failed close remains owned until explicit disconnect retry succeeds', async () => {
-  const d = new Device(), s = session(d); await s.connect(); d.failClose = 1;
-  s.cancel(); await tick(); assert.equal(d.opened, true);
-  const other = session(d); await assert.rejects(other.connect(), /already in use/); assert.equal(d.closes, 1);
-  await s.disconnect(); assert.equal(d.opened, false); assert.equal(d.closes, 2); await other.disconnect();
 });

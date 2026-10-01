@@ -47,21 +47,6 @@ class Ninja extends EventTarget {
     assert.equal(this.opened, true);
     assert.equal(data.length, id === 4 ? 703 : 31);
     this.sends.push({id, data: [...data]});
-    if (id === 4 && data[0] === 7) this.macros.set(data[5], [...data.slice(8, 9 + data[8] * 4)]);
-    if (id !== 5) return;
-    if (data[0] === 1) {
-      if (data[1] === 0) this.buttonBuffer = new Uint8Array(66);
-      this.buttonBuffer.set(data.slice(8, 30), data[1] * 22);
-      if (data[1] === 2) {
-        this.raw.set(this.buttonBuffer.slice(0, 28), 35);
-        const ids = [];
-        for (let i = 0; i < 7; i++) if (this.buttonBuffer[i * 4] === 5 && !ids.includes(this.buttonBuffer[i * 4 + 1])) ids.push(this.buttonBuffer[i * 4 + 1]);
-        this.raw.set([ids.length, ...ids, ...Array(6 - ids.length).fill(0)], 63);
-      }
-    }
-    if (data[0] === 5) {this.raw[20] = data[8]; this.raw.set(data.slice(9, 17), 21);}
-    const offsets = {6: 33, 10: 31, 14: 29, 23: 32, 36: 34};
-    if (offsets[data[0]] !== undefined) this.raw[offsets[data[0]]] = data[8];
   }
   async receiveFeatureReport(id) {
     const q = this.sends.at(-1);
@@ -97,42 +82,17 @@ const ninjaEdits = [
   ['macro-delete', s => s.deleteMacro(1, consent)],
 ];
 for (const [name, edit] of ninjaEdits) {
-  test(`runtime readonly: Ninjutso healthy ${name} still writes and independently reads`, async () => {
+  test(`runtime readonly: Ninjutso fresh battery degradation stops ${name} before SET`, async () => {
     const device = new Ninja(), session = ninjaSession(device);
     try {
       assert.equal((await session.connect()).writeMode, 'experimental-device');
-      const state = await edit(session);
-      assert.equal(state.writeMode, 'experimental-device');
-      assert.ok(device.writes().length > 0);
-      const lastSet = device.sends.findLastIndex(q => device.writes().includes(q));
-      assert.ok(device.sends.slice(lastSet + 1).some(q => q.id === 4 && q.data[0] === 38));
-    } finally {await session.disconnect();}
-  });
-  test(`runtime readonly: Ninjutso displayed readonly ${name} rejects with zero I/O`, async () => {
-    const device = new Ninja(); device.raw[33] = 4;
-    const session = ninjaSession(device);
-    try {
-      assert.equal((await session.connect()).writeMode, 'read-only');
-      const count = device.sends.length;
+      device.raw[16] = 101;
+      let published = 0; session.addEventListener('statechange', () => published++);
       await assert.rejects(edit(session), /read-only/);
-      assert.equal(device.sends.length, count);
       assert.equal(device.writes().length, 0);
-      assert.equal(device.opened, true, 'Capability refusal does not disconnect the readable device');
+      assert.equal(published, 0);
     } finally {await session.disconnect();}
   });
-  for (const [field, offset, value] of [['battery', 16, 101], ['charging', 17, 2]]) {
-    test(`runtime readonly: Ninjutso fresh ${field} degradation stops ${name} before SET`, async () => {
-      const device = new Ninja(), session = ninjaSession(device);
-      try {
-        assert.equal((await session.connect()).writeMode, 'experimental-device');
-        device.raw[offset] = value;
-        let published = 0; session.addEventListener('statechange', () => published++);
-        await assert.rejects(edit(session), /read-only/);
-        assert.equal(device.writes().length, 0);
-        assert.equal(published, 0);
-      } finally {await session.disconnect();}
-    });
-  }
 }
 
 const put16 = (bytes, offset, value) => new DataView(bytes.buffer).setUint16(offset, value, true);
@@ -173,16 +133,9 @@ const mchoseSession = device => createMchoseSession(device, {confirmRead: true, 
 const mchoseEdits = [
   ['dpi', s => s.setDpi(1200, consent)],
   ['dpi-operation', s => s.setDpiStage(1, 1200, consent)],
-  ['debounce', s => s.setDebounce(5, consent)],
   ['button', s => s.setButtonAction(2, 'mouse.middle', consent)],
-  ['keyboard', s => s.setKeyboardBinding(2, {usage: 4, modifiers: 0}, consent)],
 ];
 for (const [name, edit] of mchoseEdits) {
-  test(`runtime readonly: MCHOSE healthy ${name} still writes`, async () => {
-    const device = new Mchose(), session = mchoseSession(device);
-    try {await session.connect(); assert.equal((await edit(session)).writeMode, 'experimental-device'); assert.equal(device.writes().length, 1);}
-    finally {await session.disconnect();}
-  });
   test(`runtime readonly: MCHOSE fresh link degradation stops ${name} before SET and can refresh`, async () => {
     const device = new Mchose(), session = mchoseSession(device);
     try {

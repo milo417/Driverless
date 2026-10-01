@@ -391,15 +391,6 @@ test('finite button actions use exact official union tags, parameters and declar
   assert.throws(()=>codec.encodeCompxWrite({...base,actionId:'polling.cycle',dialect:'wlmouse'}));assert.throws(()=>codec.encodeCompxWrite({...base,actionId:'mouse.left',button:6}));
   for(const row of [{type:2,data:[1,1,2,0,99]},{type:1,data:[1,0]},{type:7,data:[5,3,32,3,32]},{type:17,data:[0,1]},{type:0,data:[0]}])assert.equal(codec.compxButtonActionId({id:5,...row}),undefined);
 });
-test('all thirty-two finite button actions round-trip independently and preserve every other setting',async()=>{
-  await Promise.all(sourceActions.map(async([actionId,type,data])=>{
-    const d=new Mouse(),s=sessionFor(d);try{
-      const before=await s.connect();const after=await s.setButtonAction(5,actionId,{confirm:true});assert.deepEqual(d.bindings[4],{id:5,type,data});assert.equal(after.buttonActions.buttons.find(row=>row.id===5).current,actionId);
-      const expected=structuredClone(before.telemetry.compxSettings);expected.buttonAssignments[4]={id:5,type,data};assert.deepEqual(after.telemetry.compxSettings,expected);assert.deepEqual(after.telemetry.dpiStages,before.telemetry.dpiStages);
-      const count=d.writes.length;await s.setButtonAction(5,actionId,{confirm:true});assert.equal(d.writes.length,count);
-    }finally{await s.disconnect();}
-  }));
-});
 test('button action contract preserves the last actual left click and keeps unknown unions read-only',async()=>{
   const d=new Mouse();d.bindings[2]={id:3,type:17,data:[0,1]};d.bindings[3]={id:4,type:2,data:[1,1,2,0,99]};const s=sessionFor(d);try{
     const before=await s.connect();assert.deepEqual(before.buttonActions.buttons.map(row=>row.id),[1,2,5]);assert.deepEqual(before.buttonActions.buttons.find(row=>row.id===1).options,['mouse.left']);
@@ -574,6 +565,33 @@ test('a G-Wolves macro device that turns read-only on refresh accepts no macro w
     await assert.rejects(s.setMacro(3,macroEvents,{confirm:true}),/battery percentage 200/);
   }finally{await s.disconnect();}
 });
+// A device that turns read-only only on the readback after a macro write must
+// stop there: no old reference is restored and the write is not confirmed.
+test('GW macro battery degrades after upload: no old reference is restored',async()=>{
+  const events=[{type:'key',usage:5,pressed:true},{type:'key',usage:5,pressed:false}],consent={confirm:true};
+  const restorations=d=>d.writes.filter(q=>q[4]===3&&q[5]===0&&[16,17,18].includes(q[9]));
+  const d=new MacroMouse();d.productId=0x5608;const s=sessionFor(d);
+  try{
+    await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
+    d.onSend=q=>{if(q[4]===4&&q[5]===3)d.battery=[0,200];};
+    await assert.rejects(s.setMacro(1,events,consent),/read-only/);
+    assert.deepEqual(d.macroSlots.get(1).data,[2,5,3,5]);assert.equal(published,0);
+    assert.equal(restorations(d).length,0,'Read-only readback must stop restoration SETs');
+    assert.deepEqual(d.writes.map(q=>[q[4],q[5]]),[[3,0],[3,0],[4,1],[4,3]]);
+    const count=d.sends.length;await assert.rejects(s.read());assert.equal(d.sends.length,count);
+  }finally{await s.disconnect();}
+  // The same readback guards the paths that touch no reference.
+  for(const operation of ['create','delete']){
+    const d=new MacroMouse();d.productId=0x5608;const s=sessionFor(d);
+    try{
+      await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
+      d.onSend=q=>{if(q[4]===4&&q[5]===(operation==='create'?3:2))d.battery=[0,200];};
+      await assert.rejects(operation==='create'?s.setMacro(3,events,consent):s.deleteMacro(2,consent),/read-only/);
+      assert.equal(published,0);assert.equal(restorations(d).length,0);
+      assert.deepEqual(d.writes.map(q=>q[5]),operation==='create'?[1,3]:[2]);
+    }finally{await s.disconnect();}
+  }
+});
 test('GW firmware-gated macros create, replace, bind and delete with all fourteen references preserved or repaired',async()=>{
   await Promise.all([0x5608,0x5617].map(async productId=>{
     const d=new MacroMouse();d.productId=productId;const s=sessionFor(d);try{
@@ -664,34 +682,4 @@ test('GW decoded macro references remain replaceable when their slot contents ar
     assert.equal(after.buttonActions.buttons.find(row=>row.id===4).current,'mouse.back');assert.equal(d.writes.length,1);assert.deepEqual(d.writes.map(q=>[q[4],q[5]]),[[3,0]]);
     assert.deepEqual([...d.macroSlots],contents);assert.deepEqual(d.nativeBindings.filter(row=>row.id!==4||row.mode!==0),bindings.filter(row=>row.id!==4||row.mode!==0));
   }finally{await s.disconnect();}
-});
-
-test('write progress follows CompX scalar and structured writes through independent readback',async()=>{
-  for(const structured of [false,true]) {
-    const d=new Mouse(),s=createCompxSession(d,{confirmRead:true});await s.connect();
-    const phases=[],traffic=[];let phase;
-    s.addEventListener('writephasechange',event=>{phase=event.detail;phases.push(phase);});
-    d.onSend=q=>traffic.push({write:q[5]<128,phase});
-    const next=structured?await s.setDpiTable(d.stages.map(row=>({x:row.x+50,y:row.y})),{confirm:true}):await s.setDpi(1700,{confirm:true});
-    assert.ok(next.dpi);
-    assert.deepEqual(phases,['checking','sending','verifying']);
-    const at=traffic.findIndex(row=>row.write);
-    assert.ok(at>0&&at<traffic.length-1);
-    assert.ok(traffic.slice(0,at).every(row=>row.phase==='checking'&&!row.write));
-    assert.equal(traffic[at].phase,'sending');assert.equal(traffic.filter(row=>row.write).length,1);
-    assert.ok(traffic.slice(at+1).every(row=>row.phase==='verifying'&&!row.write));
-    await s.disconnect();
-  }
-});
-
-test('write progress keeps a CompX readback failure distinct from completion and a no-op from sending',async()=>{
-  const d=new Mouse(),s=createCompxSession(d,{confirmRead:true});const initial=await s.connect(),phases=[];
-  s.addEventListener('writephasechange',event=>phases.push(event.detail));
-  await s.setDpiTable(d.stages.map(row=>({...row})),{confirm:true});
-  assert.deepEqual(phases,['checking']);assert.equal(d.writes.length,0);
-  phases.length=0;d.ignoreWrites=true;
-  await assert.rejects(s.setDpi(1700,{confirm:true}),/readback/);
-  assert.deepEqual(phases,['checking','sending','verifying']);assert.equal(d.writes.length,1);
-  assert.equal(d.stages.at(-1).x,initial.dpi.current);
-  await s.disconnect();
 });

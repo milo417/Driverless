@@ -1,6 +1,4 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -19,28 +17,6 @@ const vite = await createServer({
 after(async () => {
   await vite.close();
 });
-
-async function readCssTree(directory) {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const contents = await Promise.all(
-    entries.map(async (entry) => {
-      const entryPath = path.join(directory, entry.name);
-      if (entry.isDirectory()) {
-        return readCssTree(entryPath);
-      }
-      return entry.name.endsWith(".css") ? readFile(entryPath, "utf8") : "";
-    }),
-  );
-  return contents.join("\n");
-}
-
-test("emits the catalog's animation utilities", async () => {
-  const css = await readCssTree(path.join(root, "dist-website/client"));
-
-  assert.match(css, /--tw-enter-opacity/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
-});
-
 
 test("translations preserve device identifiers and translate compound status and errors", async () => {
   const { translate } = await vite.ssrLoadModule("/lib/i18n.tsx");

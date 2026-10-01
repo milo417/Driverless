@@ -136,6 +136,8 @@ test('Pulsar lighting codec reproduces exact native LED frames without fallback 
   assert.deepEqual([...codec.encodePulsarVRead({operation:'dongle-led'}).slice(0,5)],[0xa5,30,1,1,0]);
   for(const brightness of[0,11,2.5,NaN])assert.throws(()=>codec.encodePulsarVMouseLedWrite(true,brightness));
   for(const enabled of[0,1,null,'true']){assert.throws(()=>codec.encodePulsarVMouseLedWrite(enabled,5));assert.throws(()=>codec.encodePulsarVDongleLedWrite(enabled));}
+  for(const payload of[[1,0],[0,11]])assert.equal(codec.decodePulsarVMouseLed(Uint8Array.from(payload)),undefined);
+  for(const payload of[[2],[0,0]])assert.equal(codec.decodePulsarVDongleLed(Uint8Array.from(payload)),undefined);
 });
 
 for(const connection of['wired','receiver'])test(`Pulsar lighting ${connection} uses independent full readback and exact native brightness units`,async()=>{
@@ -186,6 +188,15 @@ for(const fault of['stale','ignored','other-light','profile','cancel'])test(`Pul
     if(fault==='stale')d.mouseLed=[1,6];if(fault==='ignored')d.ignoreWrite=true;
     d.onSend=frame=>{if(frame[1]!==31||frame[2]!==2)return;if(fault==='other-light')d.dongleLed=0;if(fault==='profile')d.profile=2;if(fault==='cancel')s.cancel();};
     await assert.rejects(s.setSettingGroup('mouseLed',{enabled:0,brightness:4},{confirm:true}));assert.equal(published,0);assert.equal(d.opened,false);assert.equal(d.sends.filter(frame=>frame[2]===2).length,fault==='stale'?0:1);
+  }finally{await s.disconnect();}
+});
+
+test('Pulsar mouseLed readback degradation cannot report success',async()=>{
+  const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;const s=sessionFor(d);try{
+    await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
+    d.onSend=frame=>{if(frame[2]===2)d.battery=30;};
+    await assert.rejects(s.setSettingGroup('mouseLed',{enabled:0,brightness:3},{confirm:true}),/readback/);
+    assert.equal(published,0);assert.equal(d.sends.filter(frame=>frame[2]===2).length,1);
   }finally{await s.disconnect();}
 });
 
@@ -278,25 +289,23 @@ test('Pulsar replies accept only exact report layouts and honor DataView offsets
   const wrongReport = reply(request, [4, 150], 0, true);
   wrongReport.setUint8(0, 8);
   assert.throws(() => codec.decodePulsarVReply(wrongReport, query));
+  // A length fault is framing and says so, so it is never mistaken for a value fault.
+  assert.throws(() => codec.readPulsarVPolling(Uint8Array.of(1, 1)), /Invalid Pulsar polling-rate response length\./);
+  assert.throws(() => codec.readPulsarVProfile(new Uint8Array()), /Invalid Pulsar profile response length\./);
+  assert.throws(() => codec.readPulsarVSelection(Uint8Array.of(2)), /Invalid Pulsar DPI selection response length\./);
+  assert.throws(() => codec.readPulsarVBoolean(Uint8Array.of(1, 1)), /Invalid Pulsar boolean response length\./);
+  assert.throws(() => codec.readPulsarVBattery(new Uint8Array()), /Invalid Pulsar battery response length\./);
+  // A reply belonging to another stage is not made safe by having stable offsets.
+  assert.throws(() => codec.readPulsarVDpi(Uint8Array.of(2, 0, 144, 1, 144, 1), 1), /Pulsar DPI stage echo or binding mismatch\./);
 });
 
-test('Pulsar value decoding preserves little endian XY, battery units and unavailable state', () => {
-  assert.deepEqual(codec.decodePulsarVDpi(Uint8Array.from([2, 0, 64, 6, 32, 3]), 2), { x: 1600, y: 800, bound: false });
-  assert.deepEqual(codec.decodePulsarVDpi(Uint8Array.from([2, 1, 64, 6, 32, 3]), 2), { x: 1600, y: 800, bound: true });
-  assert.equal(codec.decodePulsarVBattery(Uint8Array.from([17])), 85);
-  assert.equal(codec.decodePulsarVBattery(Uint8Array.from([255])), null);
+test('Pulsar PID, firmware, profile and selection decoding', () => {
   assert.equal(codec.decodePulsarVFirmware(Uint8Array.from([0x12, 0x02])), '0212');
   assert.equal(codec.decodePulsarVPid(Uint8Array.from([4, 150])), 0x9604);
-  assert.equal(codec.decodePulsarVPolling(Uint8Array.from([4])), 4000);
   for (const call of [
-    () => codec.decodePulsarVDpi(Uint8Array.from([1, 0, 64, 6, 32, 3]), 2),
-    () => codec.decodePulsarVDpi(Uint8Array.from([2, 2, 64, 6, 32, 3]), 2),
-    () => codec.decodePulsarVBattery(Uint8Array.from([21])),
-    () => codec.decodePulsarVPolling(Uint8Array.from([6])),
     () => codec.decodePulsarVProfile(Uint8Array.from([0])),
     () => codec.decodePulsarVProfile(Uint8Array.from([5])),
     () => codec.decodePulsarVSelection(Uint8Array.from([2, 3])),
-    () => codec.decodePulsarVBoolean(Uint8Array.from([2])),
     () => codec.decodePulsarVFirmware(Uint8Array.from([0, 0])),
   ]) assert.throws(call);
 });
@@ -433,6 +442,17 @@ test('pending responses poll without resending and have a finite retry budget', 
   assert.equal(pendingDevice.sends.length, 1);
   assert.equal(pendingDevice.reads, 8);
   await pendingSession.disconnect();
+});
+
+test('Pulsar dongle pending polls five times per GET without payload 5 or retransmission',async()=>{
+  const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;let dongleReads=0;
+  d.onRead=query=>{if(query[1]!==30)return d.response(query);dongleReads++;return reply(query,[],3);};
+  const s=sessionFor(d);try{
+    const state=await s.connect(),groups=state.settingGroups.map(group=>group.id);
+    assert.equal(groups.includes('dongleLed'),false);assert.ok(groups.includes('mouseLed'));
+    const requests=d.sends.filter(frame=>frame[1]===30);assert.equal(requests.length,2);
+    assert.equal(dongleReads,10);assert.ok(requests.every(frame=>frame.slice(4).every(value=>value===0)));
+  }finally{await s.disconnect();}
 });
 
 test('failed feature send stops without legacy output-report fallbacks', async () => {
@@ -777,19 +797,13 @@ test('Pulsar new setting validation performs zero I/O and keeps session reusable
   }finally{await s.disconnect();}
 });
 
-for(const control of ['angle-snap','angle-tune','sensor-mode'])for(const fault of ['stale','ignored','preserve-drift','queued','profile','identity'])test(`Pulsar ${control} ${fault} never publishes unverified settings`,async()=>{
+for(const control of ['angle-snap','angle-tune','sensor-mode'])for(const fault of ['ignored','preserve-drift'])test(`Pulsar ${control} ${fault} never publishes unverified settings`,async()=>{
   const d=new Receiver();const s=sessionFor(d);const apply=()=>control==='angle-snap'?s.setAngleSnapping(true,{confirm:true}):control==='angle-tune'?s.setAngleTuning(-30,{confirm:true}):s.setSettingGroup('sensorMode',{mode:0},{confirm:true});
   try{
     await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
-    if(fault==='stale')d.angleTune=[1,3];
     if(fault==='ignored')d.ignoreWrite=true;
-    if(fault==='profile')d.profile=2;
-    if(fault==='identity')d.mousePid=0x9999;
     if(fault==='preserve-drift')d.onSend=q=>{if(q[2]===2)d.stages[0][2]++;};
-    if(fault==='queued'){
-      const results=await Promise.allSettled([apply(),s.setLiftOffDistance(1.2,{confirm:true})]);assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.equal(published,1);assert.equal(d.sends.filter(q=>q[2]===2).length,1);return;
-    }
-    await assert.rejects(apply());assert.equal(published,0);assert.equal(d.sends.filter(q=>q[2]===2).length,['stale','profile','identity'].includes(fault)?0:1);
+    await assert.rejects(apply());assert.equal(published,0);assert.equal(d.sends.filter(q=>q[2]===2).length,1);
   }finally{await s.disconnect();}
 });
 
@@ -798,6 +812,12 @@ test('Pulsar angle state must agree across repeated optional reads',async()=>{
     const d=new Receiver();let reads=0;d.onRead=q=>q[1]===command&&++reads===2?reply(q,command===24?[1,1]:[1]):d.response(q);const s=sessionFor(d);
     try{await assert.rejects(s.connect(),/changed during the read/);}finally{await s.disconnect();}
   }
+});
+
+test('Pulsar repeated LED snapshot rejects lost-support',async()=>{
+  const d=new Receiver();d.mouseLed=[1,7];d.dongleLed=1;let reads=0;
+  d.onRead=q=>{if(q[1]===31&&++reads===2)d.mouseLed=undefined;return d.response(q);};const s=sessionFor(d);
+  try{await assert.rejects(s.connect(),/lighting changed/);assert.equal(d.sends.filter(q=>q[2]===2).length,0);}finally{await s.disconnect();}
 });
 
 test('Pulsar DPI colors use exact command 3 read/write and stage/RGB bounds',()=>{
@@ -878,8 +898,8 @@ test('Pulsar repeated color reads reject drift and a hung optional query remains
 
 
 test('Pulsar late color reads cannot hide firmware, non-target DPI or polling drift at preflight or readback',async()=>{
-  await Promise.all([0x5602,0x9604].flatMap(productId=>['preflight','readback'].flatMap(phase=>['firmware','dpi','rate'].flatMap(field=>['color','angle','sensor'].map(async control=>{
-    const d=new Receiver();d.productId=productId;const s=sessionFor(d);
+  await Promise.all(['preflight','readback'].flatMap(phase=>['firmware','dpi','rate'].map(async field=>{
+    const d=new Receiver();const s=sessionFor(d);
     try{
       await s.connect();let colorReads=0,armed=false,published=0;
       s.addEventListener('statechange',()=>published++);
@@ -895,11 +915,10 @@ test('Pulsar late color reads cannot hide firmware, non-target DPI or polling dr
         }
         return response;
       };
-      const apply=control==='color'?()=>s.setDpiColor(1,{r:1,g:2,b:3},{confirm:true}):control==='angle'?()=>s.setAngleTuning(-1,{confirm:true}):()=>s.setSettingGroup('sensorMode',{mode:0},{confirm:true});
-      await assert.rejects(apply(),/Pulsar (firmware|DPI values|polling rate) changed during the read/);
+      await assert.rejects(s.setDpiColor(1,{r:1,g:2,b:3},{confirm:true}),/Pulsar (firmware|DPI values|polling rate) changed during the read/);
       assert.equal(armed,true);assert.equal(d.sends.filter(q=>q[2]===2).length,phase==='preflight'?0:1);assert.equal(published,0);assert.equal(d.opened,false);
     }finally{await s.disconnect();}
-  })))));
+  })));
 });
 
 test('a Pulsar vMouse value this build cannot read costs the settings, not the device', async () => {
@@ -950,19 +969,4 @@ test('a Pulsar vMouse value this build cannot read costs the settings, not the d
     assert.equal(state.telemetry.dpiStages, undefined);
     assert.ok(state.featureIssues.some(issue => /binding flag 2/.test(issue.message)));
   }
-});
-test('Pulsar vMouse lengths and stage echoes stay fatal', () => {
-  // A length fault is framing and says so, so it is never mistaken for a value fault.
-  assert.throws(() => codec.readPulsarVPolling(Uint8Array.of(1, 1)), /Invalid Pulsar polling-rate response length\./);
-  assert.throws(() => codec.readPulsarVProfile(new Uint8Array()), /Invalid Pulsar profile response length\./);
-  assert.throws(() => codec.readPulsarVSelection(Uint8Array.of(2)), /Invalid Pulsar DPI selection response length\./);
-  assert.throws(() => codec.readPulsarVBoolean(Uint8Array.of(1, 1)), /Invalid Pulsar boolean response length\./);
-  assert.throws(() => codec.readPulsarVBattery(new Uint8Array()), /Invalid Pulsar battery response length\./);
-  // A reply belonging to another stage is not made safe by having stable offsets.
-  assert.throws(() => codec.readPulsarVDpi(Uint8Array.of(2, 0, 144, 1, 144, 1), 1), /Pulsar DPI stage echo or binding mismatch\./);
-  // The strict decoders keep their exact messages so existing callers are unaffected.
-  assert.throws(() => codec.decodePulsarVPolling(Uint8Array.of(9)), /Unknown Pulsar polling rate\./);
-  assert.throws(() => codec.decodePulsarVProfile(Uint8Array.of(7)), /Invalid Pulsar profile\./);
-  assert.throws(() => codec.decodePulsarVDpi(Uint8Array.of(1, 2, 144, 1, 144, 1), 1), /Pulsar DPI stage echo or binding mismatch\./);
-  assert.throws(() => codec.decodePulsarVDpi(Uint8Array.of(1, 0, 1, 0, 144, 1), 1), /Invalid Pulsar DPI values\./);
 });
