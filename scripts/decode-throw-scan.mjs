@@ -5,9 +5,10 @@ import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { stableJson } from './research-core.mjs';
 
-// Static guard for FIX_SPEC BLOCKED-02 step 3: every throw inside a decode- or read-prefixed
-// function of a codec the registry can reach is classified, and the VALUE throws
-// (out-of-range DPI, unknown enum code, unknown flag bit) are frozen in a baseline.
+// Static guard: every throw inside a non-encoder exported function or exported-class
+// method of a codec the registry can reach, and in the same-file helpers they call, is
+// classified, and the VALUE throws (out-of-range DPI, unknown enum code, unknown flag
+// bit) are frozen in a baseline.
 // A new value throw changes the baseline and fails `--check`; a removed one does
 // too, so the baseline shrinks only through a deliberate regeneration that the PR
 // diff shows. Identity and framing throws (echo, length, checksum, unknown device)
