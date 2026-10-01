@@ -1,49 +1,5 @@
 {
-  "allowlist": "length|checksum|mismatch|echo|identity|unknown .* (sensor|device|model|connection|protocol)|reply|malformed|rejected the command|packet|record checksum|not .* bytes|did not return|unexpected .* command|must contain exactly|did not answer|truncated|incomplete|oversized|capacity trailer|version prefix|information frame",
   "annotated": [],
-  "annotation": "\\/\\/\\s*(identity|framing)\\b",
-  "byFile": {
-    "lib/protocols/asus-codec.ts": 7,
-    "lib/protocols/aula-codec.ts": 1,
-    "lib/protocols/compx-codec.ts": 67,
-    "lib/protocols/corsair-codec.ts": 1,
-    "lib/protocols/darmoshark-button-codec.ts": 3,
-    "lib/protocols/darmoshark-codec.ts": 46,
-    "lib/protocols/darmoshark-light-codec.ts": 6,
-    "lib/protocols/darmoshark-macro-codec.ts": 8,
-    "lib/protocols/eeprom16-codec.ts": 7,
-    "lib/protocols/endgame-codec.ts": 5,
-    "lib/protocols/endgame-profile-codec.ts": 18,
-    "lib/protocols/finalmouse-codec.ts": 7,
-    "lib/protocols/glorious-codec.ts": 14,
-    "lib/protocols/gwolves-codec.ts": 3,
-    "lib/protocols/gwolves-htm-codec.ts": 1,
-    "lib/protocols/hidpp-codec.ts": 9,
-    "lib/protocols/hidpp-extended-codec.ts": 10,
-    "lib/protocols/incott-codec.ts": 14,
-    "lib/protocols/keychron-codec.ts": 4,
-    "lib/protocols/ksnake-codec.ts": 4,
-    "lib/protocols/mchose-codec.ts": 7,
-    "lib/protocols/nape-bindings-codec.ts": 2,
-    "lib/protocols/nape-codec.ts": 11,
-    "lib/protocols/ninjutso-codec.ts": 17,
-    "lib/protocols/pulsar-cmouse-codec.ts": 4,
-    "lib/protocols/pulsar-vmouse-codec.ts": 12,
-    "lib/protocols/pwnage-button-codec.ts": 4,
-    "lib/protocols/pwnage-codec.ts": 2,
-    "lib/protocols/pwnage-dpi-codec.ts": 19,
-    "lib/protocols/pwnage-power-codec.ts": 6,
-    "lib/protocols/rapoo-codec.ts": 26,
-    "lib/protocols/razer-codec.ts": 23,
-    "lib/protocols/razer-current-dpi.ts": 3,
-    "lib/protocols/roccat-codec.ts": 11,
-    "lib/protocols/scyrox-button-codec.ts": 1,
-    "lib/protocols/scyrox-codec.ts": 2,
-    "lib/protocols/steelseries-aerox-codec.ts": 7,
-    "lib/protocols/steelseries-codec.ts": 6,
-    "lib/protocols/valkyrie-codec.ts": 21,
-    "lib/protocols/zaunkoenig-codec.ts": 15
-  },
   "callSites": [
     {
       "file": "lib/protocols/compx-codec.ts",
@@ -938,16 +894,6 @@
       "message": "Unsupported Scyrox DPI sensor mode. | Scyrox DPI is outside the model range."
     }
   ],
-  "counts": {
-    "callSites": 146,
-    "caught": 32,
-    "deviceReply": 344,
-    "encoderViaDecoder": 54,
-    "files": 40,
-    "opaque": 45,
-    "requestShape": 36,
-    "value": 434
-  },
   "opaque": [
     {
       "contextHash": "b7c5614251e9f225ff12cb87eb184d1d1e47b8307d03f2094b4227c25695a0ea",
@@ -1220,9 +1166,6 @@
       "message": "Zaunkoenig DPI must be ${candidate.dpiStep}–${candidate.dpiMax} in steps of ${candidate.dpiStep}."
     }
   ],
-  "registry": "lib/protocols/registry.ts",
-  "scanVersion": "decode-throw-scan-v2",
-  "schemaVersion": 4,
   "value": [
     {
       "file": "lib/protocols/asus-codec.ts",
