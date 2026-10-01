@@ -20,7 +20,7 @@
 
 运行 `node --test tests/catalog-support.test.mjs tests/catalog-grouping.test.mjs tests/catalog-connection.test.mjs tests/hardware-session-ui.test.mjs tests/ui-components.test.mjs`：**63 项通过，0 失败，0 跳过**。
 
-相关文件 ESLint、`npm run check:types`、`npm run build:website` 和改动范围的空白检查通过。协议代码和厂商来源数据未在本轮修改。
+相关文件 ESLint、`npm run check:types`、`npm run build:edge` 和改动范围的空白检查通过。协议代码和厂商来源数据未在本轮修改。
 
 ## 浏览器观察
 
