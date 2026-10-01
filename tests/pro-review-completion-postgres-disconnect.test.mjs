@@ -41,14 +41,14 @@ test('PG acquired migration handles socket errors and retains the primary query 
   assert.equal(f.clients[0].listenerCount('error'), 0);
 });
 
-test('PG acquired batch discards a broken connection without retrying its 40001 query', async t => {
+test('PG acquired transaction discards a broken connection without retrying its 40001 query', async t => {
   const primary = error('40001'), socket = error('ECONNRESET');
   const f = fixture(t, (client, text) => {
     if (text === 'SELECT broken') {client.emit('error', socket); throw primary;}
   });
   const db = await openPostgres('unused-fixture');
   try {
-    await assert.rejects(db.batch([db.prepare('SELECT broken')]), cause => cause === primary);
+    await assert.rejects(db.transaction(client => client.query('SELECT broken')), cause => cause === primary);
     assert.equal(f.clients.length, 2);
     assert.equal(f.releases[1].reason, socket);
     assert.ok(f.clients.every(client => client.listenerCount('error') === 0));
@@ -60,7 +60,7 @@ test('PG error-only event cannot produce a successful commit', async t => {
   const db = await openPostgres('unused-fixture');
   try {
     const before = f.queries.filter(q => q === 'COMMIT').length;
-    await assert.rejects(db.batch([{async execute(client) {client.emit('error', socket); return {meta: {changes: 1}};}}]), cause => cause === socket);
+    await assert.rejects(db.transaction(async () => {f.clients.at(-1).emit('error', socket);}), cause => cause === socket);
     assert.equal(f.queries.filter(q => q === 'COMMIT').length, before);
     assert.equal(f.releases[1].reason, socket);
   } finally {await db.close();}
@@ -74,7 +74,7 @@ test('PG acquired listeners are removed after each healthy use and preserve unre
   });
   const db = await openPostgres('unused-fixture');
   try {
-    for (let i = 0; i < 12; i++) await db.batch([db.prepare('SELECT 1')]);
+    for (let i = 0; i < 12; i++) await db.transaction(client => client.query('SELECT 1'));
     assert.equal(f.releases.length, 13);
     for (const {client, reason} of f.releases) {
       assert.equal(reason, undefined);
@@ -88,7 +88,7 @@ test('PG healthy 40P01 retries stay bounded at four attempts', async t => {
   const f = fixture(t, (_client, text) => {if (text === 'SELECT retry') throw primary;});
   const db = await openPostgres('unused-fixture');
   try {
-    await assert.rejects(db.batch([db.prepare('SELECT retry')]), cause => cause === primary);
+    await assert.rejects(db.transaction(client => client.query('SELECT retry')), cause => cause === primary);
     assert.equal(f.clients.length, 5);
     assert.equal(f.queries.filter(q => q === 'ROLLBACK').length, 4);
     assert.ok(f.releases.every(({reason}) => reason === undefined));
@@ -96,7 +96,7 @@ test('PG healthy 40P01 retries stay bounded at four attempts', async t => {
   } finally {await db.close();}
 });
 
-for (const phase of ['migration', 'batch']) test(`PG asynchronous ${phase} disconnect does not crash Node`, {timeout: 30000}, () => {
+for (const phase of ['migration', 'transaction']) test(`PG asynchronous ${phase} disconnect does not crash Node`, {timeout: 30000}, () => {
   const code = `
     import assert from 'node:assert/strict';
     import {EventEmitter} from 'node:events';
@@ -124,7 +124,7 @@ for (const phase of ['migration', 'batch']) test(`PG asynchronous ${phase} disco
       await assert.rejects(migratePostgres('unused-fixture'),e=>e===primary);
     }else{
       const db=await openPostgres('unused-fixture');
-      try{await assert.rejects(db.batch([db.prepare('SELECT crash')]),e=>e===primary);}finally{await db.close();}
+      try{await assert.rejects(db.transaction(client=>client.query('SELECT crash')),e=>e===primary);}finally{await db.close();}
     }
     assert.equal(released.at(-1),socket);assert.equal(ended,1);console.log('disconnect handled');
   `;

@@ -25,8 +25,8 @@ test('catalog import is idempotent, separately attributed, and never creates rep
     assert.equal(catalog.stats.mouseLabValidated,0);
     assert.equal(catalog.sources[0].license.status,'not-declared');
     assert.equal(catalog.sources[0].commit,fixture.commit);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM devices').first()).count,0);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,0);
+    assert.equal((await DB.query('SELECT COUNT(*) AS count FROM devices')).rows[0].count,0);
+    assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count,0);
     const publicResponse = await handleApi(new Request('https://example.test/api/v1/compatibility'),{DB});
     assert.equal(publicResponse.status,200);
     assert.equal((await publicResponse.json()).hardwareControlAvailable,false);

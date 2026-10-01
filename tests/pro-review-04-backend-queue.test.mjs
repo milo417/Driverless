@@ -11,8 +11,8 @@ async function fixture(count = 16) {
   for (let index = 0; index < count; index++) {
     const descriptor = { vendorId: 1234, productId: 5678, collections: [{ path: '0', usagePage: 65535, usage: 1, input: [], output: [], feature: [{ id: 0, items: [{ size: 8, count: index + 1 }] }] }] };
     const json = canonicalDevice(descriptor), fingerprint = await sha256(json), date = `2026-09-01T00:00:${String(index).padStart(2, '0')}.000Z`;
-    await DB.prepare('INSERT INTO devices (fingerprint,vendor_id,product_id,display_name,descriptor_json,reports_count,first_seen,last_seen) VALUES (?,?,?,?,?,1,?,?)').bind(fingerprint,1234,5678,'Synthetic',json,date,date).run();
-    await DB.prepare('INSERT INTO reports (id,fingerprint,product_name,model,connection,firmware,notes,consent_version,created_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(crypto.randomUUID(),fingerprint,'Private product','Private model','wired','Private firmware','Private note','device-report-v1',date).run();
+    await DB.query('INSERT INTO devices (fingerprint,vendor_id,product_id,display_name,descriptor_json,reports_count,first_seen,last_seen) VALUES ($1,$2,$3,$4,$5,1,$6,$7)', [fingerprint,1234,5678,'Synthetic',json,date,date]);
+    await DB.query('INSERT INTO reports (id,fingerprint,product_name,model,connection,firmware,notes,consent_version,created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)', [crypto.randomUUID(),fingerprint,'Private product','Private model','wired','Private firmware','Private note','device-report-v1',date]);
   }
   await importCompatibility(DB, { schemaVersion:1,id:'review04',repository:'https://example.test/catalog',commit:'a'.repeat(40),fetchedAt:'2026-09-01T00:00:00.000Z',license:{status:'fixture'},records:[{id:'one',brand:'Synthetic',model:'Shared USB identity',protocol:'fixture',identifiers:[{vendorId:1234,productId:5678}],sourceUrl:'https://example.test/catalog',upstreamStatus:'not-stated',upstreamVerified:null,mouseLabStatus:'catalog-only'}] });
   return DB;
@@ -21,15 +21,12 @@ async function fixture(count = 16) {
 function observed(DB) {
   const queries = [];
   let active = 0, maximum = 0;
-  const wrap = (sql, statement) => ({
-    bind(...args) { return wrap(sql, statement.bind(...args)); },
-    ...Object.fromEntries(['first', 'all', 'run'].map(method => [method, async () => {
-      queries.push(sql); maximum = Math.max(maximum, ++active);
-      try { await setImmediate(); return await statement[method](); }
-      finally { active--; }
-    }])),
-  });
-  return { DB: { prepare: sql => wrap(sql, DB.prepare(sql)) }, queries, maximum: () => maximum };
+  const query = async (sql, values) => {
+    queries.push(sql); maximum = Math.max(maximum, ++active);
+    try { await setImmediate(); return await DB.query(sql, values); }
+    finally { active--; }
+  };
+  return { DB: { query }, queries, maximum: () => maximum };
 }
 
 test('review04: research queue deduplicates VID/PID lookups and batches connection totals', async () => {
@@ -58,7 +55,7 @@ test('review04: shared catalog candidates never share descriptor evidence or pri
     const initial = await researchQueue(DB, new URLSearchParams());
     const [a, b] = initial.devices;
     await recordFeatureEvidence(DB, a.fingerprint, { schemaVersion:1,id:crypto.randomUUID(),protocol:'fixture',adapterVersion:'1',feature:'battery',outcome:'pass',kind:'offline-fixture',connection:'wired',firmware:'unknown',notes:'Only descriptor A',testedAt:'2026-09-01T00:00:00.000Z' });
-    await DB.prepare('UPDATE reports SET notes=? WHERE fingerprint=?').bind('Only descriptor B', b.fingerprint).run();
+    await DB.query('UPDATE reports SET notes=$1 WHERE fingerprint=$2', ['Only descriptor B', b.fingerprint]);
     const queue = await researchQueue(DB, new URLSearchParams('includePrivate=true'));
     const first = queue.devices.find(device => device.fingerprint === a.fingerprint);
     const second = queue.devices.find(device => device.fingerprint === b.fingerprint);
@@ -76,8 +73,8 @@ test('review04: candidate memoization does not outlive an individual research re
   try {
     const first = await researchQueue(DB, new URLSearchParams());
     assert.ok(first.devices.every(device => device.candidates.length === 1));
-    await DB.prepare('DELETE FROM compatibility_identifiers').run();
-    await DB.prepare('DELETE FROM compatibility_devices').run();
+    await DB.query('DELETE FROM compatibility_identifiers');
+    await DB.query('DELETE FROM compatibility_devices');
     const second = await researchQueue(DB, new URLSearchParams());
     assert.ok(second.devices.every(device => device.candidates.length === 0));
   } finally { await DB.close(); }

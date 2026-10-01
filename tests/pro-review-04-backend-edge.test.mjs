@@ -76,7 +76,7 @@ test('review04: a valid capture larger than 64 KiB reaches the API through the W
     assert.equal((await call('/api/v1/protocol-captures')).status, 201);
     assert.equal((await call('/api/v1/protocol-captures/')).status, 200);
     assert.equal((await call('/api/v1/reports')).status, 413);
-    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM protocol_captures').first()).count, 1);
+    assert.equal((await DB.query('SELECT COUNT(*) AS count FROM protocol_captures')).rows[0].count, 1);
   } finally { await DB.close(); }
 });
 

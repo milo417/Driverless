@@ -1,17 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { postgresStatement } from './postgres.mjs';
 import { createTestDatabase } from '../tests/helpers/test-database.mjs';
 import { handleApi } from './api.mjs';
 import { importCompatibility, listCompatibility } from './compatibility.mjs';
 import { DEMO_DEVICE } from '../shared/device-schema.mjs';
-
-test('PostgreSQL binding preserves SQL literals/comments and binds changes count', () => {
-  const result = postgresStatement("SELECT '?' AS literal, ? AS value /* ? */ -- ?\n WHERE changes()=1", ["';DROP TABLE devices;--"], 2);
-  assert.equal(result.text,"SELECT '?' AS literal, $1 AS value /* ? */ -- ?\n WHERE $2=1");
-  assert.deepEqual(result.values,["';DROP TABLE devices;--",2]);
-  assert.throws(() => postgresStatement('SELECT ?,?', [1]), /parameter count/);
-});
 
 // Runs on a throwaway local PostgreSQL server (embedded-postgres, a real server
 // process) or, in CI, on TEST_DATABASE_URL. Either way the concurrent requests
@@ -49,7 +41,7 @@ test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback'
     assert.equal((await importCompatibility(DB,catalog)).unchanged,false);
     assert.equal((await importCompatibility(DB,catalog)).unchanged,true);
     assert.equal((await listCompatibility(DB,new URLSearchParams('vendorId=4660'))).devices.length,1);
-    await assert.rejects(DB.batch([DB.prepare('DELETE FROM compatibility_devices'),DB.prepare('INSERT INTO nonexistent_table VALUES (?)').bind(1)]));
+    await assert.rejects(DB.transaction(async client => { await client.query('DELETE FROM compatibility_devices'); await client.query('INSERT INTO nonexistent_table VALUES ($1)', [1]); }));
     assert.equal((await listCompatibility(DB)).stats.devices,1);
     const vendor={...catalog,id:'vendor-fixture',sourceKind:'vendor-public-snapshot',repository:null,commit:null,revision:`sha256:${'b'.repeat(64)}`,sourceUrls:['https://vendor.example/driver']};
     assert.equal((await importCompatibility(DB,vendor)).unchanged,false);
@@ -78,7 +70,7 @@ test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback'
     const privateQueue=await(await call('/admin/research-queue?includePrivate=true','GET',undefined,true)).json();
     assert.equal(privateQueue.devices[0].privateContext.featureEvidence[0].notes,'Private evidence note');
     const reopened = await database.open();
-    try { assert.equal((await reopened.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,4); }
+    try { assert.equal((await reopened.query('SELECT COUNT(*) AS count FROM _mouselab_migrations')).rows[0].count,4); }
     finally { await reopened.close(); }
   } finally {
     await DB.close();

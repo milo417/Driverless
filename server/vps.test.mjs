@@ -30,7 +30,7 @@ test('VPS production static routes, API authentication, reporting and stored row
     assert.equal((await fetch(origin+'/api/v1/reports',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:captureBody})).status,413);
     assert.equal((await fetch(origin+'/api/v1/protocol-captures',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:' '.repeat(786433)})).status,413);
     const stored=await database.open();
-    try{assert.equal((await stored.prepare('SELECT COUNT(*) AS n FROM reports').first()).n,1);assert.equal((await stored.prepare('SELECT COUNT(*) AS n FROM protocol_captures').first()).n,1);}
+    try{assert.equal((await stored.query('SELECT COUNT(*) AS n FROM reports')).rows[0].n,1);assert.equal((await stored.query('SELECT COUNT(*) AS n FROM protocol_captures')).rows[0].n,1);}
     finally{await stored.close();}
   }finally{if(child.exitCode===null)child.kill('SIGTERM');await exited;await database.drop();}
 });

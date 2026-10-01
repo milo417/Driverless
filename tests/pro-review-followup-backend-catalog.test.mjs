@@ -67,7 +67,7 @@ test('B04-010: filtered pages retain global source count and unseen-source chang
 test('B04-010: revision fencing rejects an import during page construction',async()=>{
  const DB=await openTestDatabase();try {
   await importCompatibility(DB,fixture('a'));let changed=false;
-  const wrapped={prepare(sql){const prepare=(args=[])=>({bind(...values){return prepare(values);},async all(){const result=await DB.prepare(sql).bind(...args).all();if(sql.includes('SELECT d.source_id,d.record_json')&&!changed){changed=true;await importCompatibility(DB,{...fixture('a'),commit:'b'.repeat(40)});}return result;},first(){return DB.prepare(sql).bind(...args).first();}});return prepare();}};
+  const wrapped={async query(sql,values){const result=await DB.query(sql,values);if(sql.includes('SELECT d.source_id,d.record_json')&&!changed){changed=true;await importCompatibility(DB,{...fixture('a'),commit:'b'.repeat(40)});}return result;}};
   await assert.rejects(listCompatibility(wrapped,page()),{status:409});
  }finally{await DB.close();}
 });

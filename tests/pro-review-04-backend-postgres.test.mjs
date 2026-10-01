@@ -55,12 +55,12 @@ test('review04: migration rollback failure preserves the original error, discard
   assert.ok(events.find(([event, , error]) => event === 'release' && error));
 });
 
-test('review04: failed batch rollback discards the client and does not retry or replace the statement error', async (t) => {
+test('review04: failed transaction rollback discards the client and does not retry or replace the statement error', async (t) => {
   const original = Object.assign(new Error('injected serialization failure'), { code: '40001' });
   const events = poolFixture(t, { transactionError: original, rollbackError: new Error('injected rollback loss') });
   const DB = await openPostgres('postgresql://unused.invalid/fixture');
   try {
-    await assert.rejects(DB.batch([DB.prepare('SELECT broken')]), error => error === original);
+    await assert.rejects(DB.transaction(client => client.query('SELECT broken')), error => error === original);
     assert.equal(events.filter(([event]) => event === 'connect').length, 2);
     assert.ok(events.find(([event, index, error]) => event === 'release' && index === 1 && error));
   } finally { await DB.close(); }
@@ -71,7 +71,7 @@ test('review04: serializable transaction retries remain bounded after successful
   const events = poolFixture(t, { transactionError: original });
   const DB = await openPostgres('postgresql://unused.invalid/fixture');
   try {
-    await assert.rejects(DB.batch([DB.prepare('SELECT broken')]), error => error === original);
+    await assert.rejects(DB.transaction(client => client.query('SELECT broken')), error => error === original);
     assert.equal(events.filter(([event]) => event === 'connect').length, 5);
     assert.equal(events.filter(([event, , text]) => event === 'query' && text === 'ROLLBACK').length, 4);
   } finally { await DB.close(); }
