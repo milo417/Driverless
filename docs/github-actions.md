@@ -12,9 +12,9 @@
 
 `CI` 分成一个构建任务和 4 个测试分片。构建任务只跑一次：类型检查、`npm run build:website`（VPS 发布包及其冒烟检查）和 Wrangler dry-run。每个分片先用 Vite 构建 VPS 客户端和 SSR 网站（测试只需要这两份产物），再运行 `node scripts/verify.mjs --tests-only --shard=N/4`。排序后的全部 `server/*.test.mjs` 和 `tests/*.test.mjs` 以索引取模分片，每个文件恰好进入一片，`research/tests` 不在其中；4 片最多并行 2 片，每片最多并行 2 个文件，每个任务上限 25 分钟。`fail-fast: false` 保留其他片的独立诊断；最终 `Types, builds and database tests` 只有构建任务和全部分片都成功才成功，取消、跳过和失败均不得放行手动部署。本地 `npm test`（即 `node scripts/verify.mjs`）在一个进程里依次跑完同样的检查。同一 PR 的新推送会取消旧运行；`main` 推送和部署调用的运行不会被取消。
 
-文件期限包含加载、执行和清理，默认 300 秒。已实测较慢的 `tests/hid-razer.test.mjs` 和 `tests/hid-gwolves-new.test.mjs` 使用 900 秒；采用完整相对路径匹配，不扩大到其他 HID 测试。`tests/hid-compx.test.mjs` 和 `tests/hid-koone.test.mjs` 在测试里让厂商 settle 等待按 0 毫秒执行（仍是可被取消打断的定时器，调度记录的仍是生产毫秒数），生产等待值由各文件的 settle delay 测试逐项断言。`runTests` 显式传入的 `timeoutMs` 优先于专属值和默认值，未传入时才自动选择；零、负数或非法值被拒绝。TAP 和逐文件 JSON 状态在 `outputs/verify-tests/`，每行 `files[].timeoutMs` 记录实际预算；顶层 `timeoutMs` 为显式覆盖值，自动选择时为 `null`，`defaultTimeoutMs` 为 300000。启动与结束日志也输出实际预算。CI 使用 `always()` 保留已产生的结果 7 天。Nape DOM 测试的默认诊断目录也在此上传范围内，可通过 `NAPE_DOM_OUTPUT_DIR` 覆盖。
+文件期限包含加载、执行和清理，默认 300 秒。已实测较慢的 `tests/hid-razer.test.mjs` 和 `tests/hid-gwolves-new.test.mjs` 使用 900 秒；采用完整相对路径匹配，不扩大到其他 HID 测试。`tests/hid-compx.test.mjs` 和 `tests/hid-koone.test.mjs` 在测试里让厂商 settle 等待按 0 毫秒执行（仍是可被取消打断的定时器，调度记录的仍是生产毫秒数），生产等待值由各文件的 settle delay 测试逐项断言。TAP 和逐文件 JSON 状态在 `outputs/verify-tests/`，每行 `files[].timeoutMs` 记录实际预算，`defaultTimeoutMs` 为 300000。启动与结束日志也输出实际预算。CI 使用 `always()` 保留已产生的结果 7 天。Nape DOM 测试的默认诊断目录也在此上传范围内，可通过 `NAPE_DOM_OUTPUT_DIR` 覆盖。
 
-POSIX 进程组先 TERM、1 秒后 KILL；本地 Windows 只保证直属子进程终止，未验证 Windows 进程树清理。超时仍返回非零，进程未结束不能仅凭最后一个 `ok` 判为通过；`queued/running` 只表示未完成。900 秒专属预算只代表时限选择，完整通过仍须正常退出和最终 TAP 统计；远端分片吞吐及 25 分钟 job 总预算以对应提交的 CI 结果验收。不可改动生产 USB 等待、跳过测试或删除时序断言来压缩耗时。
+每个测试文件在自己的进程组里运行，超时或取消时整组先 TERM、1 秒后 KILL。超时仍返回非零，进程未结束不能仅凭最后一个 `ok` 判为通过；`queued/running` 只表示未完成。900 秒专属预算只代表时限选择，完整通过仍须正常退出和最终 TAP 统计；远端分片吞吐及 25 分钟 job 总预算以对应提交的 CI 结果验收。不可改动生产 USB 等待、跳过测试或删除时序断言来压缩耗时。
 
 派生快照必须在共享源码合并后重建。`driver-coverage` 的传递输入哈希改变也会触发失配；不要只看设备计数。按 README 的生成/复查命令更新两份 ledger；`Protocol research` 工作流只检查、不重建，也不跳过依赖缺失的证据测试。
 
