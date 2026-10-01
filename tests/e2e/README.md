@@ -57,7 +57,7 @@ npm run test:e2e -- "while a write is in flight"
    leaves no test to run in a file, node runs `after` straight away, and a
    Chrome started later would keep the run from ever ending.
 2. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
-   `npm run dev:local` and the VPS use, into a temporary folder, and serves it
+   `npm run dev:local` uses, into a temporary folder, and serves it
    with `vite preview` on a random `127.0.0.1` port. The single-page fallback
    turns `/mouse` into the app. There is no API server and no database. The
    one API call these scenarios make, the result card loading the public

@@ -12,7 +12,6 @@ PUBLIC_ORIGIN=https://your-frontend.example
 ADMIN_TOKEN=CHANGE_ME_TO_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
 RATE_LIMIT_SALT=CHANGE_ME_TO_A_SEPARATE_RANDOM_SECRET
 ORIGIN_SHARED_SECRET=CHANGE_ME_TO_A_SEPARATE_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
-API_ONLY=1
 HOST=127.0.0.1
 PORT=3000
 ```
@@ -22,7 +21,7 @@ node server/migrate.mjs   # 发布时先执行，见下文
 node server/vps.mjs
 ```
 
-`DATABASE_URL` 是必填项，缺少时 API 拒绝启动。`API_ONLY=1` 不读取前端构建目录；设置 `WEBSITE_ORIGIN`（生产写在 systemd 单元里）时，非 API 路径转发到同机 SSR。PostgreSQL 连接池上限默认为 8，每条语句超时 15 秒。
+`DATABASE_URL` 是必填项，缺少时 API 拒绝启动。设置 `WEBSITE_ORIGIN`（生产写在 systemd 单元里）时，非 API 路径转发到同机 SSR；未设置时返回 404。PostgreSQL 连接池上限默认为 8，每条语句超时 15 秒。
 
 `ORIGIN_SHARED_SECRET` 默认必须存在：缺少密钥、少于 32 字符或仍是 `REPLACE_` 示例值都会让 API 拒绝启动。之后包括健康检查在内的所有 API 请求和页面请求都必须包含匹配的 `x-mouselab-origin-token`。Worker 从服务端 Secret 添加这个头，浏览器无法获得该密钥。Worker 覆盖浏览器传来的同名头，并用 Cloudflare 的客户端地址写入 `x-mouselab-client-ip`。VPS 仅在密钥验证成功后信任这个地址；忽略客户端的 `cf-connecting-ip`、`x-forwarded-for`。管理员接口仍然另外检查 `Authorization: Bearer ADMIN_TOKEN`，写请求仍然检查精确 `Origin`。反向代理与隧道不应记录认证头。只有本机开发可以不设密钥：`PUBLIC_ORIGIN` 是 `localhost` / `127.0.0.1`，并且 `HOST` 也是回环地址（未设置时默认 `127.0.0.1`）。
 
