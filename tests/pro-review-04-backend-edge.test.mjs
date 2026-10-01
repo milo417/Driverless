@@ -38,8 +38,8 @@ test('review04: scheme-relative page paths cannot change the authenticated backe
 
 test('review04: legacy redirects remain on the configured public origin for double-slash paths', async () => {
   const { env, calls } = fixture();
-  env.LEGACY_PUBLIC_ORIGIN = 'https://legacy.test';
-  const response = await worker.fetch(new Request(env.LEGACY_PUBLIC_ORIGIN + '//attacker.invalid/path?q=1'), env, ctx);
+  env.LEGACY_PUBLIC_ORIGINS = 'https://legacy.test';
+  const response = await worker.fetch(new Request(env.LEGACY_PUBLIC_ORIGINS + '//attacker.invalid/path?q=1'), env, ctx);
   assert.equal(response.status, 308);
   assert.equal(new URL(response.headers.get('location')).origin, origin);
   assert.equal(new URL(response.headers.get('location')).search, '?q=1');
