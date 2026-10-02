@@ -333,15 +333,16 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     }
   }
 
-  private async readSnapshot(): Promise<Snapshot> {
-    const first = await this.readPass(),
-      second = await this.readPass();
-    if (!sameSnapshot(first, second))
-      throw this.fail(
-        'changed-during-read',
-        'Finalmouse settings changed during the complete snapshot read. Reconnect to refresh.'
-      );
-    return second;
+  private readSnapshot(): Promise<Snapshot> {
+    return this.readStable(
+      () => this.readPass(),
+      sameSnapshot,
+      () =>
+        this.fail(
+          'changed-during-read',
+          'Finalmouse settings changed during the complete snapshot read. Reconnect to refresh.'
+        )
+    );
   }
 
   private async readPass(): Promise<Snapshot> {
