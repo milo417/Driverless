@@ -457,7 +457,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
             <Button
               className="connect-button"
               onClick={() => connect()}
-              disabled={busy || supported === false}
+              disabled={busy || supported !== true}
             >
               {busy ? <LoaderCircle className="animate-spin" /> : <Usb />}
               {busy ? t('正在连接') : t('连接鼠标')}
@@ -472,7 +472,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
               notice?.action !== 'show-all' && (
                 <p className="device-welcome__all">
                   {l('列表里没有你的鼠标？', 'Mouse not in the list?')}
-                  <button type="button" onClick={() => connect('all')} disabled={busy}>
+                  <button type="button" onClick={() => connect('all')} disabled={busy || supported !== true}>
                     {l('显示全部 HID 设备', 'Show all HID devices')}
                   </button>
                 </p>

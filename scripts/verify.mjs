@@ -239,7 +239,6 @@ async function main(args) {
         '--incremental',
         'false'
       );
-      await step('VPS client', 'node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vps.config.ts');
       await step('VPS SSR runtime', 'scripts/build-website-release.mjs');
     }
     console.log(
