@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import { listMigrations, migratePostgres, openPostgres } from '../server/postgres.mjs';
+import { listMigrations, migratePostgres, openPostgres, RETRY_DELAYS_MS } from '../server/postgres.mjs';
 
 // Startup checks this ledger; the fixture reports every migration as applied.
 const ledger = (await listMigrations()).map(name => ({ name }));
@@ -71,7 +71,9 @@ test('review04: serializable transaction retries remain bounded after successful
   const DB = await openPostgres('postgresql://unused.invalid/fixture');
   try {
     await assert.rejects(DB.transaction(client => client.query('SELECT broken')), error => error === original);
-    assert.equal(events.filter(([event]) => event === 'connect').length, 5);
-    assert.equal(events.filter(([event, , text]) => event === 'query' && text === 'ROLLBACK').length, 4);
+    // One connection checks the schema at open, then one per attempt.
+    const attempts = RETRY_DELAYS_MS.length + 1;
+    assert.equal(events.filter(([event]) => event === 'connect').length, attempts + 1);
+    assert.equal(events.filter(([event, , text]) => event === 'query' && text === 'ROLLBACK').length, attempts);
   } finally { await DB.close(); }
 });
