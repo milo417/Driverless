@@ -1,3 +1,4 @@
+import { sameBytes as same } from './bytes';
 import type { DeviceRuntimeState } from './runtime';
 import type {
   DeviceKeyboardBinding,
@@ -18,7 +19,6 @@ export const eepromMacroLayout = (family: EepromFamily): EepromMacroLayout => ({
 const integer = (value: number, min: number, max: number) =>
   Number.isInteger(value) && value >= min && value <= max;
 const sum = (bytes: Uint8Array) => bytes.reduce((total, byte) => total + byte, 0) & 255;
-const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((v, i) => v === b[i]);
 export const EEPROM_BUTTON_ACTIONS = [
   ['mouse.left', '左键', 'Left click', 1, 1],
   ['mouse.right', '右键', 'Right click', 1, 2],

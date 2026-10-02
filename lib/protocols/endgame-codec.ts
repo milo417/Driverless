@@ -1,3 +1,4 @@
+import { sameBytes } from './bytes';
 import { validEndgameDpi, type EndgameCandidate } from './endgame-candidates';
 
 export const ENDGAME_REPORT = { command: 0xa1, config: 0xa0 } as const;
@@ -324,5 +325,5 @@ export function encodeEndgameSensorTuning(
 }
 
 export function sameEndgameConfig(actual: Uint8Array, expected: Uint8Array): boolean {
-  return actual.length === expected.length && actual.every((byte, index) => byte === expected[index]);
+  return sameBytes(actual, expected);
 }
