@@ -148,10 +148,36 @@ export class CDP {
   call(method, params = {}, sessionId) {
     return new Promise((resolveCall, reject) => {
       const id = ++this.sequence;
+      const startedAt = performance.now();
+      const timeoutMs = this.timeoutMs;
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(new Error(`CDP timeout: ${method}`));
-      }, this.timeoutMs);
+        const details = {
+          id,
+          method: typeof method === 'string' ? method : undefined,
+          elapsedMs: Math.round(performance.now() - startedAt),
+          pendingCount: this.pending.size
+        };
+        if (Number.isFinite(timeoutMs)) details.timeoutMs = timeoutMs;
+        // Only bounded command metadata belongs in the failure log. Never
+        // include arbitrary parameters, page expressions, input text or session IDs.
+        try {
+          const readyState = this.ws.readyState;
+          if ([0, 1, 2, 3].includes(readyState)) details.readyState = readyState;
+          if (method === 'Input.dispatchMouseEvent') {
+            const type = Object.getOwnPropertyDescriptor(params, 'type')?.value;
+            if (['mousePressed', 'mouseReleased', 'mouseMoved', 'mouseWheel'].includes(type))
+              details.type = type;
+            for (const coordinate of ['x', 'y']) {
+              const value = Object.getOwnPropertyDescriptor(params, coordinate)?.value;
+              if (Number.isFinite(value)) details[coordinate] = value;
+            }
+          }
+        } catch {
+          // Diagnostic access must not replace the original timeout rejection.
+        }
+        reject(new Error(`CDP timeout: ${method}; ${JSON.stringify(details)}`));
+      }, timeoutMs);
       this.pending.set(id, { method, resolve: resolveCall, reject, timer });
       this.ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
     });
