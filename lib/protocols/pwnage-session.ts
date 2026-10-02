@@ -54,6 +54,12 @@ import {
 } from './pwnage-button-codec';
 import type { DeviceKeyboardBinding } from './settings-types';
 
+function isReadUnavailable(error: unknown): boolean {
+  return (
+    error instanceof PwnageReadUnavailable || (error instanceof Error && error.name === 'NotSupportedError')
+  );
+}
+
 type Snapshot = {
   profile: number;
   dpi?: PwnageDpiSnapshot;
@@ -189,22 +195,12 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
             await this.command(encodePwnageDpiRead('maximum'), decodePwnageDpiReply)
           );
         } catch (error) {
-          if (
-            this.failure ||
-            (!(error instanceof PwnageReadUnavailable) &&
-              !(error instanceof Error && error.name === 'NotSupportedError'))
-          )
-            throw error;
+          if (this.failure || !isReadUnavailable(error)) throw error;
           this.dpiRangeIssue = String(error);
         }
       return dpi;
     } catch (error) {
-      if (
-        this.failure ||
-        (!(error instanceof PwnageReadUnavailable) &&
-          !(error instanceof Error && error.name === 'NotSupportedError'))
-      )
-        throw error;
+      if (this.failure || !isReadUnavailable(error)) throw error;
       this.dpiIssue = String(error);
       return;
     }
@@ -221,12 +217,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         );
       return rows.sort((a, b) => a.id - b.id);
     } catch (error) {
-      if (
-        this.failure ||
-        (!(error instanceof PwnageReadUnavailable) &&
-          !(error instanceof Error && error.name === 'NotSupportedError'))
-      )
-        throw error;
+      if (this.failure || !isReadUnavailable(error)) throw error;
       this.buttonIssue = String(error);
       return;
     }
@@ -242,11 +233,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       try {
         result[kind] = decodePwnageValue(kind, await this.command(encodePwnageRead(kind, profile)));
       } catch (error) {
-        if (
-          !(error instanceof PwnageReadUnavailable) &&
-          !(error instanceof Error && error.name === 'NotSupportedError')
-        )
-          throw error;
+        if (!isReadUnavailable(error)) throw error;
         this.issues.set(kind, String(error));
       }
     }
@@ -584,12 +571,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     try {
       light = decodePwnagePowerValue('light', await this.command(encodePwnagePowerRead('light', profile)));
     } catch (error) {
-      if (
-        this.failure ||
-        (!(error instanceof PwnageReadUnavailable) &&
-          !(error instanceof Error && error.name === 'NotSupportedError'))
-      )
-        throw error;
+      if (this.failure || !isReadUnavailable(error)) throw error;
       this.powerUnavailable = true;
       this.powerIssue = String(error);
       return;
@@ -599,12 +581,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     try {
       power.deep = decodePwnagePowerValue('deep', await this.command(encodePwnagePowerRead('deep', profile)));
     } catch (error) {
-      if (
-        this.failure ||
-        (!(error instanceof PwnageReadUnavailable) &&
-          !(error instanceof Error && error.name === 'NotSupportedError'))
-      )
-        throw error;
+      if (this.failure || !isReadUnavailable(error)) throw error;
       this.powerIssue = String(error);
     }
     return power;
