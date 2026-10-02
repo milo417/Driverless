@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { captureSchema, CAPTURE_MAX_BODY } from '../../shared/protocol-capture-schema.mjs';
+import { CAPTURE_MAX_BODY } from '../../shared/http-body-limits.mjs';
+import { captureSchema } from '../../shared/protocol-capture-schema.mjs';
 
 // Offline verifier for the already observed wired KO-ONE FW/profile contract.
 // No HID, browser or network access. Output proves byte consistency, not UI events.

@@ -1,25 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { EventEmitter } from 'node:events';
-import ts from 'typescript';
+import { loadEdgeWorker } from './helpers/edge-worker.mjs';
 import { openTestDatabase } from './helpers/test-database.mjs';
 import { handleApi } from '../server/api.mjs';
 import { proxyWebsitePage } from '../server/website-proxy.mjs';
-import { CAPTURE_MAX_BODY, captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
+import { captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
+import { API_MAX_BODY, CAPTURE_MAX_BODY } from '../shared/http-body-limits.mjs';
 
 // Run the checked-out Worker with a local Fetcher; no Cloudflare or remote traffic.
-const source = await readFile(new URL('../worker/edge.ts', import.meta.url), 'utf8');
-const output = ts.transpileModule(source, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 }
-}).outputText;
-const {
-  default: worker,
-  proxyApi,
-  proxyWebsite
-} = await import(
-  `data:text/javascript;base64,${Buffer.from(output + '\n//# sourceURL=review04-worker-edge.mjs\n').toString('base64')}`
-);
+const { default: worker, proxyApi, proxyWebsite } = await loadEdgeWorker();
 const origin = 'https://driverless.test';
 const secret = 'review04-origin-secret-local-fixture-only-0000';
 const ctx = { waitUntil() {}, passThroughOnException() {} };
@@ -159,6 +149,20 @@ test('review04: a valid capture larger than 64 KiB reaches the API through the W
   try {
     assert.equal((await call('/api/v1/protocol-captures')).status, 201);
     assert.equal((await call('/api/v1/protocol-captures/')).status, 200);
+    const exactBody = payload + ' '.repeat(CAPTURE_MAX_BODY - Buffer.byteLength(payload));
+    assert.equal(
+      (
+        await proxyApi(
+          new Request(origin + '/api/v1/protocol-captures/', {
+            method: 'POST',
+            headers: { Origin: origin, 'Content-Type': 'application/json' },
+            body: exactBody
+          }),
+          env
+        )
+      ).status,
+      200
+    );
     assert.equal((await call('/api/v1/reports')).status, 413);
     assert.equal((await DB.query('SELECT COUNT(*) AS count FROM protocol_captures')).rows[0].count, 1);
   } finally {
@@ -168,15 +172,22 @@ test('review04: a valid capture larger than 64 KiB reaches the API through the W
 
 test('review04: capture-specific body cap still rejects overflow before contacting the backend', async () => {
   const { env, calls } = fixture();
-  const response = await proxyApi(
-    new Request(origin + '/api/v1/protocol-captures', {
-      method: 'POST',
-      headers: { Origin: origin },
-      body: 'x'.repeat(CAPTURE_MAX_BODY + 1)
-    }),
-    env
-  );
-  assert.equal(response.status, 413);
+  for (const [path, maximum] of [
+    ['/api/v1/reports', API_MAX_BODY],
+    ['/api/v1/protocol-captures', CAPTURE_MAX_BODY],
+    ['/api/v1/protocol-captures/', CAPTURE_MAX_BODY],
+    ['/api/v1/unknown', API_MAX_BODY]
+  ]) {
+    const response = await proxyApi(
+      new Request(origin + path, {
+        method: 'POST',
+        headers: { Origin: origin },
+        body: 'x'.repeat(maximum + 1)
+      }),
+      env
+    );
+    assert.equal(response.status, 413);
+  }
   assert.equal(calls.length, 0);
 });
 

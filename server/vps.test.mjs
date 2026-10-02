@@ -2,9 +2,30 @@ import { spawn, fork } from 'node:child_process';
 import { resolve } from 'node:path';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
+import { request as httpRequest } from 'node:http';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTestDatabase } from '../tests/helpers/test-database.mjs';
+import { API_MAX_BODY, CAPTURE_MAX_BODY } from '../shared/http-body-limits.mjs';
+
+function chunkedPost(url, headers, chunks) {
+  return new Promise((resolve, reject) => {
+    const request = httpRequest(url, {
+      method: 'POST',
+      headers: { ...headers, 'Transfer-Encoding': 'chunked' }
+    });
+    request.on('error', reject);
+    request.setTimeout(3000, () => request.destroy(new Error('HTTP upload timeout')));
+    request.on('response', response => {
+      let body = '';
+      response.on('error', reject);
+      response.on('data', chunk => (body += chunk));
+      response.on('end', () => resolve({ status: response.statusCode, body }));
+    });
+    for (const chunk of chunks) request.write(chunk);
+    request.end();
+  });
+}
 
 test('VPS API authentication, reporting, body limits and stored rows', { timeout: 15000 }, async () => {
   const probe = createServer();
@@ -148,6 +169,62 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       ).status,
       413
     );
+    const headers = { 'Content-Type': 'application/json', Origin: origin };
+    const reportBody = JSON.stringify(fixture);
+    // Real chunked HTTP has no declared size. Both limits accept their exact
+    // boundary, including the capture route's existing trailing-slash alias.
+    assert.equal(
+      (
+        await chunkedPost(origin + '/api/v1/reports', headers, [
+          reportBody,
+          ' '.repeat(API_MAX_BODY - Buffer.byteLength(reportBody))
+        ])
+      ).status,
+      200
+    );
+    assert.equal(
+      (
+        await chunkedPost(origin + '/api/v1/protocol-captures/', headers, [
+          captureBody,
+          ' '.repeat(CAPTURE_MAX_BODY - Buffer.byteLength(captureBody))
+        ])
+      ).status,
+      200
+    );
+    for (const [path, maximum] of [
+      ['/api/v1/reports', API_MAX_BODY],
+      ['/api/v1/protocol-captures/', CAPTURE_MAX_BODY],
+      ['/api/v1/unknown', API_MAX_BODY]
+    ]) {
+      const response = await chunkedPost(origin + path, headers, [' '.repeat(maximum), ' ']);
+      assert.equal(response.status, 413);
+      assert.equal(JSON.parse(response.body).error, `上报内容超过 ${maximum / 1024} KB。`);
+    }
+    assert.equal((await chunkedPost(origin + '/api/v1/unknown', headers, ['{}'])).status, 404);
+    assert.equal(
+      (await chunkedPost(origin + '/api/v1/reports', { ...headers, Origin: 'https://attacker.test' }, ['{}']))
+        .status,
+      403
+    );
+    assert.equal(
+      (await chunkedPost(origin + '/api/v1/reports', { ...headers, 'Content-Type': 'text/plain' }, ['{}']))
+        .status,
+      415
+    );
+    // A client that disconnects halfway through JSON cannot persist a report
+    // or prevent the same server process from handling the next request.
+    await new Promise(resolve => {
+      const request = httpRequest(origin + '/api/v1/reports', { method: 'POST', headers });
+      request.on('error', () => {});
+      request.on('close', resolve);
+      request.on('socket', socket => {
+        socket.once('connect', () => {
+          request.write('{"schemaVersion":');
+          setImmediate(() => request.destroy());
+        });
+      });
+    });
+    assert.equal((await fetch(origin + '/api/v1/health')).status, 200);
     const stored = await database.open();
     try {
       assert.equal((await stored.query('SELECT COUNT(*) AS n FROM reports')).rows[0].n, 1);

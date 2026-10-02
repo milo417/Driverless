@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { descriptorSchema } from './device-schema.mjs';
 import { vendorReportIds } from '../lib/protocol-capture.mjs';
 
-export const CAPTURE_MAX_BODY = 786432;
 const note = z
   .string()
   .max(120)
