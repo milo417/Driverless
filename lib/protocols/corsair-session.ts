@@ -102,10 +102,6 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
   protected identityHolds(): boolean {
     return matchCorsairAdapter(this.device) !== null;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async query(field: number, subcommand = 0): Promise<Uint8Array<ArrayBuffer>> {
     this.connected();
     const request = corsairPacket(false, field, subcommand);

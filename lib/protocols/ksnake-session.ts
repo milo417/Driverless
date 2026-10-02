@@ -127,10 +127,6 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
     this.buttons = undefined;
     super.end(error);
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private exchange(operation: KsnakeRead): Promise<DataView> {
     this.connected();
     return this.request({

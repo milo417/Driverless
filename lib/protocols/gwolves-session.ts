@@ -143,10 +143,6 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
   protected identityHolds(): boolean {
     return matchGwolvesAdapter(this.device)?.productId === this.match.productId;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   /** The reply to `frame`, or undefined when the input report is an unrelated notification. */
   private reply(input: InputReport, frame: Uint8Array): { value: Uint8Array } | undefined {
     if (input.reportId !== GWOLVES_REPORT_ID) return undefined;

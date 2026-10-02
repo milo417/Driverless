@@ -170,6 +170,12 @@ export abstract class HidSession<
     if (!this.ownsDevice || !this.device.opened) throw this.fail('not-connected', this.text.notConnected);
   }
 
+  /** Checks the live session identity and then requires its owned device to be open. */
+  protected connected(): void {
+    this.check();
+    this.requireOpen();
+  }
+
   // ----- lifecycle -----
 
   /** Claims the device and opens it within the timeout. Razer passes its own open, to map access errors. */

@@ -96,10 +96,6 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
   protected identityHolds(): boolean {
     return valkyrieCandidate(this.device) === this.candidate;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   /** A vendor delay. A 0 ms delay schedules no timer, only the check. */
   private async delay(milliseconds: number): Promise<void> {
     if (milliseconds === 0) {

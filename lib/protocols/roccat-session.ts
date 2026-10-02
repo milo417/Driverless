@@ -115,10 +115,6 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
   protected identityHolds(): boolean {
     return matchRoccatAdapter(this.device) !== null;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async feature(id: number): Promise<Uint8Array<ArrayBuffer>> {
     this.connected();
     return roccatFeature(

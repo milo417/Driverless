@@ -80,10 +80,6 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
   protected identityHolds(): boolean {
     return asusWiredCandidate(this.device) === this.candidate;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private exchange(request: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
     this.connected();
     // The device may reply before sendReport resolves; the request settles once both have happened.

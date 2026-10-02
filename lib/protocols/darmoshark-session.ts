@@ -166,10 +166,6 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       JSON.stringify(getDarmosharkTransport(this.device)) === this.descriptor
     );
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   /** Decodes a reply. An optional read that cannot be decoded is a gap; any other one ends the session. */
   private decode(
     input: InputReport,

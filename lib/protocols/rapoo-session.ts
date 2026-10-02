@@ -68,10 +68,6 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
       JSON.stringify(getRapooTransport(this.device)) === this.descriptor
     );
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async command(payload: Uint8Array): Promise<DataView> {
     this.connected();
     await this.io(() => this.device.sendReport!(RAPOO_OUTPUT_REPORT_ID, payload as Uint8Array<ArrayBuffer>));
