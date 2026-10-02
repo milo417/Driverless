@@ -3,9 +3,122 @@ import assert from 'node:assert/strict';
 import { openTestDatabase } from '../tests/helpers/test-database.mjs';
 import { handleApi } from './api.mjs';
 import { canonicalDevice, sha256, DEMO_DEVICE } from '../shared/device-schema.mjs';
+import { API_MAX_BODY, CAPTURE_MAX_BODY } from '../shared/http-body-limits.mjs';
 
 const ADMIN_TOKEN = 'test-only-admin-credential-000000000000000000000';
 const origin = 'https://mouselab.test';
+
+test('API body limits precede dispatch, origin checks and database side effects', async () => {
+  let databaseReads = 0;
+  const env = {
+    get DB() {
+      databaseReads++;
+      throw new Error('Body rejection must precede database access');
+    }
+  };
+  for (const [path, method, maximum, declared] of [
+    ['/reports', 'POST', API_MAX_BODY, false],
+    ['/protocol-captures/', 'POST', CAPTURE_MAX_BODY, false],
+    ['/unknown', 'POST', API_MAX_BODY, false],
+    ['/reports', 'OPTIONS', API_MAX_BODY, false],
+    ['/admin/devices', 'PATCH', API_MAX_BODY, false],
+    ['/reports', 'POST', API_MAX_BODY, true]
+  ]) {
+    let cancelled = false;
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(declared ? 1 : maximum + 1));
+      },
+      cancel() {
+        cancelled = true;
+        throw new Error('Cancellation failure must not mask 413');
+      }
+    });
+    const request = new Request(origin + '/api/v1' + path, {
+      method,
+      duplex: 'half',
+      // Deliberately no Origin and a wrong content type: size rejection is first.
+      headers: {
+        'Content-Type': 'text/plain',
+        ...(declared ? { 'Content-Length': String(maximum + 1) } : {})
+      },
+      body
+    });
+    const response = await handleApi(request, env);
+    assert.equal(response.status, 413);
+    assert.deepEqual(await response.json(), { error: `上报内容超过 ${maximum / 1024} KB。` });
+    assert.equal(cancelled, true);
+    assert.equal(body.locked, false);
+  }
+  assert.equal(databaseReads, 0);
+});
+
+test('a failing upload releases its reader without database or rate-limit effects', async t => {
+  t.mock.method(console, 'error', () => {});
+  let databaseReads = 0;
+  let reads = 0;
+  const body = new ReadableStream({
+    pull(controller) {
+      reads++;
+      if (reads === 1) controller.enqueue(new TextEncoder().encode('{'));
+      else throw new Error('private transport failure');
+    }
+  });
+  const response = await handleApi(
+    new Request(origin + '/api/v1/reports', {
+      method: 'POST',
+      duplex: 'half',
+      headers: { Origin: origin, 'Content-Type': 'application/json' },
+      body
+    }),
+    {
+      get DB() {
+        databaseReads++;
+        throw new Error('Must not access DB');
+      }
+    }
+  );
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: '服务暂时不可用，已保留你的输入，请稍后重试。' });
+  assert.equal(databaseReads, 0);
+  assert.equal(reads, 2);
+  assert.equal(body.locked, false);
+});
+
+test('missing Fetch body and an empty byte stream retain their distinct JSON errors', async () => {
+  const env = {
+    PUBLIC_ORIGIN: origin,
+    DB: {
+      async query() {
+        return { rows: [{ count: 1 }] };
+      }
+    }
+  };
+  for (const [body, error] of [
+    [undefined, '缺少请求内容。'],
+    [
+      new ReadableStream({
+        start(controller) {
+          controller.close();
+        }
+      }),
+      'JSON 格式无效。'
+    ]
+  ]) {
+    const response = await handleApi(
+      new Request(origin + '/api/v1/reports', {
+        method: 'POST',
+        duplex: 'half',
+        headers: { Origin: origin, 'Content-Type': 'application/json' },
+        body
+      }),
+      env
+    );
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { error });
+  }
+});
+
 test('concurrent conflicting IDs do not create orphan devices', async () => {
   const { DB, call } = await setup();
   try {

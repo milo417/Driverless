@@ -1,9 +1,9 @@
 import { createServer } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
+import { Readable } from 'node:stream';
 import { handleApi } from './api.mjs';
 import { openPostgres } from './postgres.mjs';
 import { proxyWebsitePage, validateWebsiteOrigin } from './website-proxy.mjs';
-import { apiBodyLimit } from '../shared/http-body-limits.mjs';
 import { securityHeaders } from './security-headers.mjs';
 
 if (!process.env.ADMIN_TOKEN || process.env.ADMIN_TOKEN.length < 32)
@@ -57,18 +57,6 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
         res.end(JSON.stringify({ error: 'Origin authentication required.' }));
         return;
       }
-      const chunks = [];
-      let size = 0;
-      const maxBody = apiBodyLimit(url.pathname);
-      for await (const chunk of req) {
-        size += chunk.length;
-        if (size > maxBody) {
-          res.writeHead(413, { 'Content-Type': 'application/json', ...securityHeaders });
-          res.end(JSON.stringify({ error: `上报内容超过 ${maxBody / 1024} KB。` }));
-          return;
-        }
-        chunks.push(chunk);
-      }
       const headers = new Headers();
       for (const [name, value] of Object.entries(req.headers)) {
         if (value && name !== 'host') headers.set(name, Array.isArray(value) ? value.join(', ') : value);
@@ -82,12 +70,18 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
         ? req.headers['x-mouselab-client-ip'] || req.socket.remoteAddress
         : req.socket.remoteAddress;
       headers.set('x-mouselab-client-ip', String(address).slice(0, 128).split(',')[0].trim());
-      const request = new Request(url, {
+      const request = {
+        url: url.href,
         method: req.method,
         headers,
-        ...(!['GET', 'HEAD'].includes(req.method) ? { body: Buffer.concat(chunks) } : {})
-      });
+        // Cancelling the API reader must stop reading without destroying the
+        // HTTP socket before its rejection response has been sent.
+        body: Readable.toWeb(Readable.from(req.iterator({ destroyOnReturn: false }), { objectMode: false }))
+      };
       const response = await handleApi(request, env);
+      // Parsed HTTP framing does not prove the byte stream was consumed. A
+      // cancelled upload's unread bytes make its socket unsafe for reuse.
+      if (!req.readableEnded) res.setHeader('Connection', 'close');
       res.writeHead(response.status, { ...securityHeaders, ...Object.fromEntries(response.headers) });
       res.end(Buffer.from(await response.arrayBuffer()));
       return;
