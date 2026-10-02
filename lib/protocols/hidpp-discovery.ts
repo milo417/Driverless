@@ -1,4 +1,5 @@
 import type { HidCollection, HidDevice, HidReport } from '../hid';
+import { reportBytes } from './core/descriptor';
 
 // Protocol facts only; these sources do not establish hardware verification.
 export const HIDPP_DISCOVERY_SOURCE =
@@ -21,25 +22,6 @@ export function isHidppDiscoveryIdentity(device: HidDevice): boolean {
   if ((pid >= 0xb012 && pid <= 0xb0ff) || (pid >= 0xb317 && pid <= 0xb3ff)) return false;
   const collections = collectionsOf(device);
   return !!collections && !collections.some(collection => collection.usagePage === 0xff43);
-}
-
-function reportBytes(report: HidReport): number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 1024
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
 }
 
 function collectionsOf(device: HidDevice): HidCollection[] | null {
