@@ -1,21 +1,20 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import ts from 'typescript';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
 import { openTestDatabase } from './helpers/test-database.mjs';
 import { importCompatibility, listCompatibility } from '../server/compatibility.mjs';
 import { handleApi } from '../server/api.mjs';
 
-// Loader logic is real; unrelated adapter imports are not needed here.
-const source =
-  readFileSync(new URL('../lib/catalog-view.ts', import.meta.url), 'utf8').replace(/^import .*$/gm, '') +
-  '\n';
-const compiled = ts.transpileModule('const ADAPTER_CANDIDATES=[];\n' + source, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 }
-}).outputText;
-const { loadCompleteCatalog } = await import(
-  `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`
-);
+const vite = await createServer({
+  root: fileURLToPath(new URL('..', import.meta.url)),
+  configFile: false,
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, hmr: false, ws: false }
+});
+after(() => vite.close());
+const { loadCompleteCatalog } = await vite.ssrLoadModule('/lib/catalog-view.ts');
 const fixture = (id, count = 1) => ({
   schemaVersion: 1,
   id,
