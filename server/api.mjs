@@ -14,6 +14,11 @@ import { captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
 import { apiBodyLimit } from '../shared/http-body-limits.mjs';
 import { secretMatches } from '../shared/secret-matches.mjs';
 
+/** @typedef {Pick<Request, 'url' | 'method' | 'headers' | 'body'>} ApiRequest */
+/** @typedef {{ DB?: import('./postgres.mjs').Database, PUBLIC_ORIGIN?: string, ADMIN_TOKEN?: string, RATE_LIMIT_SALT?: string }} ApiEnvironment */
+/** @typedef {{fingerprint: string, product_name: string, model: string, connection: string, firmware: string, notes: string, consent_version: string}} SavedReport */
+
+/** @param {unknown} data @param {number} [status] @param {Record<string, string>} [headers] */
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
@@ -24,12 +29,14 @@ const json = (data, status = 200, headers = {}) =>
       ...headers
     }
   });
+/** @param {string} message @param {number} [status] */
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 const uuid = () => crypto.randomUUID();
 const PUBLIC_COLUMNS =
   'fingerprint, vendor_id, product_id, display_name, status, reports_count, first_seen, last_seen, protocol, tested_firmware, tested_connection, version';
 const REPORT_BY_ID =
   'SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=$1';
+/** @param {SavedReport} saved @param {import('zod').output<typeof submissionSchema>} report */
 const reportMatches = (saved, report) =>
   saved.product_name === report.device.productName &&
   saved.model === report.context.model &&
@@ -38,6 +45,7 @@ const reportMatches = (saved, report) =>
   saved.notes === report.context.notes &&
   saved.consent_version === report.consentVersion;
 
+/** @param {ApiRequest} request */
 async function readBodyBytes(request) {
   const maxBytes = apiBodyLimit(new URL(request.url).pathname);
   const reader = request.body?.getReader();
@@ -65,10 +73,18 @@ async function readBodyBytes(request) {
   }
 }
 
+/**
+ * @template {import('zod').ZodType<unknown>} Schema
+ * @param {ApiRequest} request
+ * @param {Uint8Array | null} bytes
+ * @param {Schema} schema
+ * @returns {import('zod').output<Schema>}
+ */
 function parseBody(request, bytes, schema) {
   if (!request.headers.get('content-type')?.includes('application/json'))
     throw fail('请发送 JSON 数据。', 415);
   if (bytes === null) throw fail('缺少请求内容。');
+  /** @type {unknown} */
   let data;
   try {
     data = JSON.parse(new TextDecoder().decode(bytes));
@@ -86,18 +102,21 @@ function parseBody(request, bytes, schema) {
     );
   return parsed.data;
 }
+/** @param {ApiRequest} request @param {ApiEnvironment} env */
 function checkOrigin(request, env) {
   const origin = request.headers.get('origin');
   const allowed = env.PUBLIC_ORIGIN || new URL(request.url).origin;
   if (!origin || origin !== allowed) throw fail('请求来源未获允许。', 403);
   if (request.headers.get('sec-fetch-site') === 'cross-site') throw fail('拒绝跨站请求。', 403);
 }
+/** @param {ApiRequest} request @param {ApiEnvironment} env */
 function isAdmin(request, env) {
   if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 32)
     throw fail('管理员密钥尚未配置，请设置 ADMIN_TOKEN（至少 32 位）。', 503);
   const token = (request.headers.get('authorization') || '').replace(/^Bearer /, '');
   return secretMatches(token, env.ADMIN_TOKEN);
 }
+/** @param {import('./postgres.mjs').Database} db @param {ApiRequest} request @param {ApiEnvironment} env @param {string} scope @param {number} max @param {number} seconds */
 async function limit(db, request, env, scope, max, seconds) {
   const bucket = Math.floor(Date.now() / 1000 / seconds);
   const address =
@@ -106,6 +125,7 @@ async function limit(db, request, env, scope, max, seconds) {
     `${env.RATE_LIMIT_SALT || env.ADMIN_TOKEN || 'mouselab-rate'}:${address}:${scope}:${bucket}`
   );
   const now = Math.floor(Date.now() / 1000);
+  /** @type {import('pg').QueryResult<{count: number}>} */
   const {
     rows: [result]
   } = await db.query(
@@ -116,6 +136,7 @@ async function limit(db, request, env, scope, max, seconds) {
   // Only rotating digests are stored, never raw IPs. Expired windows are removed.
   await db.query('DELETE FROM rate_limits WHERE expires_at < $1', [now]);
 }
+/** @param {import('./postgres.mjs').Database} db @param {boolean} [admin] */
 async function listDevices(db, admin = false) {
   const { rows } = await db.query(
     `SELECT ${PUBLIC_COLUMNS}${admin ? ', descriptor_json, evidence' : ''} FROM devices ORDER BY last_seen DESC LIMIT 200`
@@ -128,7 +149,8 @@ async function listDevices(db, admin = false) {
   return { devices: rows, stats, limit: 200 };
 }
 /**
- * @param {Pick<Request, 'url' | 'method' | 'headers' | 'body'>} request
+ * @param {ApiRequest} request
+ * @param {ApiEnvironment} env
  * Fetch Requests and Node ingress use the same read-only request fields. Node
  * supplies the incoming stream even for GET/HEAD, which may carry HTTP bytes.
  */
@@ -166,6 +188,7 @@ export async function handleApi(request, env) {
           new Date().toISOString()
         ]
       );
+      /** @type {import('pg').QueryResult<{content_hash: string}>} */
       const {
         rows: [saved]
       } = await db.query('SELECT content_hash FROM protocol_captures WHERE id=$1', [capture.captureId]);
@@ -188,6 +211,7 @@ export async function handleApi(request, env) {
       const report = parseBody(request, bodyBytes, submissionSchema);
       if (isDemoDevice(report.device)) throw fail('演示设备不能提交到真实数据库。');
       const fingerprint = await sha256(canonicalDevice(report.device));
+      /** @type {import('pg').QueryResult<SavedReport>} */
       const {
         rows: [existing]
       } = await db.query(REPORT_BY_ID, [report.submissionId]);
@@ -240,8 +264,10 @@ export async function handleApi(request, env) {
             'UPDATE devices SET reports_count=(SELECT COUNT(*) FROM reports WHERE fingerprint=$1), last_seen=$2 WHERE fingerprint=$3',
             [fingerprint, now, fingerprint]
           );
-        return rowCount > 0;
+        // INSERT/UPDATE command tags have a numeric row count (pg also models DDL null).
+        return /** @type {number} */ (rowCount) > 0;
       });
+      /** @type {import('pg').QueryResult<SavedReport>} */
       const {
         rows: [saved]
       } = await db.query(REPORT_BY_ID, [report.submissionId]);
@@ -270,6 +296,7 @@ export async function handleApi(request, env) {
       }
       const captureDetail = path.match(/^\/api\/v1\/admin\/protocol-captures\/([a-f0-9-]{36})$/);
       if (captureDetail && request.method === 'GET') {
+        /** @type {import('pg').QueryResult<{payload_json: string}>} */
         const {
           rows: [row]
         } = await db.query('SELECT payload_json FROM protocol_captures WHERE id=$1', [captureDetail[1]]);
@@ -310,6 +337,7 @@ export async function handleApi(request, env) {
       }
       if (detail && request.method === 'PATCH') {
         const review = parseBody(request, bodyBytes, reviewSchema);
+        /** @type {import('pg').QueryResult<{version: number, status: string}>} */
         const {
           rows: [old]
         } = await db.query('SELECT version,status FROM devices WHERE fingerprint=$1', [detail[1]]);
@@ -336,7 +364,8 @@ export async function handleApi(request, env) {
               'INSERT INTO review_events (id,fingerprint,from_status,to_status,evidence,created_at) VALUES ($1,$2,$3,$4,$5,$6)',
               [eventId, detail[1], old.status, review.status, review.evidence, now]
             );
-          return rowCount > 0;
+          // INSERT/UPDATE command tags have a numeric row count (pg also models DDL null).
+          return /** @type {number} */ (rowCount) > 0;
         });
         if (!updated) throw fail('记录已更新，请刷新后重试。', 409);
         return json({ ok: true, version: review.version + 1 });
@@ -349,7 +378,8 @@ export async function handleApi(request, env) {
       }
     }
     return json({ error: '接口不存在。' }, 404);
-  } catch (error) {
+  } catch (cause) {
+    const error = /** @type {Error & {status?: number}} */ (cause);
     if (!error.status) console.error('Driverless API failure', error.name, error.message);
     return json(
       { error: error.status ? error.message : '服务暂时不可用，已保留你的输入，请稍后重试。' },

@@ -1,3 +1,4 @@
+import { sameBytes as equal } from './bytes';
 import { scyroxRuntimeState } from './scyrox-state';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -145,8 +146,6 @@ export function matchScyroxAdapter(device: HidDevice): ScyroxAdapterMatch | null
     evidence: [SCYROX_SOURCE, SCYROX_CONFIG_SOURCE, SCYROX_SENSOR_SOURCE]
   };
 }
-const equal = (a: Uint8Array, b: Uint8Array): boolean =>
-  a.length === b.length && a.every((value, index) => value === b[index]);
 type EditKind =
   | 'dpi'
   | 'stage'

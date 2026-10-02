@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
+/** @param {number} max */
 const int = max => z.number().int().min(0).max(max);
+/** @param {number} max */
 const shortText = max =>
   z
     .string()
@@ -23,7 +25,7 @@ export const collectionSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
-    for (const kind of ['input', 'output', 'feature']) {
+    for (const kind of /** @type {const} */ (['input', 'output', 'feature'])) {
       const ids = new Set();
       for (const entry of value[kind]) {
         if (ids.has(entry.id)) ctx.addIssue({ code: 'custom', message: '同一集合中的报告编号不能重复。' });
@@ -38,6 +40,10 @@ const descriptorFields = {
   productId: int(65535),
   collections: z.array(collectionSchema).min(1).max(64)
 };
+/**
+ * @param {{ collections: import('zod').output<typeof collectionSchema>[] }} value
+ * @param {import('zod').RefinementCtx} ctx
+ */
 const uniquePaths = (value, ctx) => {
   if (new Set(value.collections.map(collection => collection.path)).size !== value.collections.length)
     ctx.addIssue({ code: 'custom', message: 'HID 集合路径不能重复。' });
@@ -105,7 +111,7 @@ export const reviewSchema = z
       });
     }
   });
-export const EVIDENCE_FEATURES = [
+export const EVIDENCE_FEATURES = /** @type {const} */ ([
   'identity',
   'battery',
   'dpi',
@@ -117,7 +123,7 @@ export const EVIDENCE_FEATURES = [
   'sleep',
   'lighting',
   'pairing'
-];
+]);
 export const featureEvidenceSchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -152,7 +158,9 @@ export const featureEvidenceSchema = z
 export function hex(v) {
   return v.toString(16).padStart(4, '0').toUpperCase();
 }
+/** @param {import('zod').output<typeof descriptorSchema>} device */
 export function canonicalDevice(device) {
+  /** @param {import('zod').output<typeof collectionSchema>['input']} arr */
   const reports = arr =>
     arr
       .map(r => ({ id: r.id, items: r.items.map(i => ({ size: i.size, count: i.count })) }))
@@ -172,6 +180,7 @@ export function canonicalDevice(device) {
       .sort((a, b) => a.path.localeCompare(b.path))
   });
 }
+/** @param {string} input */
 export async function sha256(input) {
   const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input)));
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
@@ -191,5 +200,6 @@ export const DEMO_DEVICE = {
     }
   ]
 };
+/** @param {Pick<import('zod').output<typeof descriptorSchema>, 'vendorId' | 'productId'>} device */
 export const isDemoDevice = device =>
   device.vendorId === DEMO_DEVICE.vendorId && device.productId === DEMO_DEVICE.productId;

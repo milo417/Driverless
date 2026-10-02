@@ -74,6 +74,87 @@ test('the live status sits on the furthest step reached', () => {
   );
 });
 
+test('connection statuses and spinners follow reading, writes and terminal settings states', () => {
+  const input = {
+    busy: false,
+    chosen: true,
+    retained: false,
+    recognized: true,
+    identificationOnly: false,
+    disconnected: false
+  };
+  const cases = [
+    [null, 'USB 已选择', 'USB selected', 'active', '', true],
+    ['reading', '正在读取设置', 'Reading settings', 'active', '', true],
+    ['ready', '设置读取成功', 'Settings ready', 'done', 'connected', false],
+    ['applying', '正在应用设置', 'Applying settings', 'active', '', true],
+    ['checking', '检查当前设置', 'Checking current settings', 'active', '', true],
+    ['sending', '发送修改', 'Sending changes', 'active', '', true],
+    ['verifying', '回读确认', 'Verifying readback', 'active', '', true],
+    ['failed', '设置操作未完成', 'Settings operation failed', 'problem', 'failed', false],
+    ['closing', '正在关闭设置会话', 'Closing settings session', 'active', '', true],
+    ['closed', '设置会话已关闭', 'Settings session closed', 'problem', '', false]
+  ];
+  for (const [phase, zh, en, state, tone, working] of cases) {
+    for (const locale of ['zh', 'en']) {
+      const view = flow.connectView({ ...input, phase }, locale);
+      assert.equal(view.stage, 'settings', `${phase}/${locale}`);
+      assert.equal(view.steps[2].state, state);
+      assert.equal(view.statusText, locale === 'en' ? en : zh);
+      assert.equal(view.statusTone, tone);
+      assert.equal(view.working, working);
+    }
+  }
+});
+
+test('disconnect, retained details and identification take priority over an earlier session phase', () => {
+  const input = {
+    busy: false,
+    chosen: true,
+    retained: false,
+    recognized: true,
+    identificationOnly: false,
+    disconnected: false,
+    phase: 'ready'
+  };
+  const cases = [
+    [{ disconnected: true }, '已断开', 'Disconnected', 'settings', 'problem', 'failed', false],
+    [
+      { retained: true, busy: true },
+      '请在浏览器窗口中选择',
+      'Pick a device in the browser window',
+      'settings',
+      'upcoming',
+      'connected',
+      true
+    ],
+    [{ retained: true }, '资料已保留', 'Details retained', 'settings', 'upcoming', 'connected', false],
+    [{ identificationOnly: true }, '已识别', 'Identified', 'result', 'active', '', false],
+    [
+      { recognized: false, phase: null },
+      '当前接口未适配',
+      'Interface not adapted',
+      'result',
+      'active',
+      'unsupported',
+      false
+    ]
+  ];
+  for (const [changes, zh, en, stage, state, tone, working] of cases) {
+    for (const locale of ['zh', 'en']) {
+      const view = flow.connectView({ ...input, ...changes }, locale);
+      assert.equal(view.statusText, locale === 'en' ? en : zh);
+      assert.equal(view.stage, stage);
+      assert.equal(view.steps[2].state, state);
+      assert.equal(view.statusTone, tone);
+      assert.equal(view.working, working);
+    }
+  }
+  const disconnected = flow.connectView({ ...input, retained: true, busy: true, disconnected: true }, 'en');
+  assert.equal(disconnected.statusText, 'Disconnected');
+  assert.equal(disconnected.working, false);
+});
+
 test('a closed or empty supported-devices chooser offers every HID device next', () => {
   const closed = Object.assign(new Error('No device selected.'), { name: 'NotFoundError' });
   for (const hasDevice of [false, true]) {

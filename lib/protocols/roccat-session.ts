@@ -1,3 +1,4 @@
+import { sameBytes as same } from './bytes';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -100,9 +101,6 @@ export function matchRoccatAdapter(device: HidDevice): RuntimeAdapterMatch | nul
       }
     : null;
 }
-
-const same = (a: Uint8Array, b: Uint8Array) =>
-  a.length === b.length && a.every((value, index) => value === b[index]);
 
 class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffer>> implements MouseSession {
   private readonly interval: number;
