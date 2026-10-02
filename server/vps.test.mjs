@@ -30,6 +30,55 @@ function chunkedPost(url, headers, chunks, method = 'POST', agent) {
   });
 }
 
+// A rejected upload succeeds only after the complete HTTP response and socket
+// closure were observed. Only a later EPIPE from its upload writer is allowed;
+// its cause is retained, and every error before completion still fails.
+function closedUploadResponse(url, headers, agent, send) {
+  let timer;
+  return new Promise((resolve, reject) => {
+    let result;
+    let closed = false;
+    const request = httpRequest(url, { method: 'POST', agent, headers });
+    request.on('error', error => {
+      if (!result || error.code !== 'EPIPE' || error.syscall !== 'write') reject(error);
+      else {
+        result.uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
+        console.info('Upload writer stopped after complete rejection:', result.uploadErrors.at(-1));
+      }
+    });
+    timer = setTimeout(() => {
+      const error = new Error('Size rejection must close without draining');
+      reject(error);
+      request.destroy(error);
+    }, 3000);
+    request.on('socket', socket =>
+      socket.once('close', () => {
+        closed = true;
+        if (result) resolve(result);
+      })
+    );
+    request.on('response', response => {
+      let body = '';
+      response.on('error', reject);
+      response.on('data', chunk => (body += chunk));
+      response.on('end', () => {
+        if (!response.complete) {
+          reject(new Error('Incomplete size-rejection response'));
+          return;
+        }
+        result = {
+          status: response.statusCode,
+          body,
+          connection: response.headers.connection,
+          uploadErrors: []
+        };
+        if (closed) resolve(result);
+      });
+    });
+    send(request);
+  }).finally(() => clearTimeout(timer));
+}
+
 test('VPS API authentication, reporting, body limits and stored rows', { timeout: 15000 }, async () => {
   const agent = new Agent({ keepAlive: true, maxSockets: 1 });
   const probe = createServer();
@@ -163,16 +212,24 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       ).status,
       413
     );
-    assert.equal(
-      (
-        await fetch(origin + '/api/v1/protocol-captures', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Origin: origin },
-          body: ' '.repeat(786433)
-        })
-      ).status,
-      413
+    // Undici can fail its concurrent upload writer before parsing an early
+    // rejection. Probe the HTTP contract directly, including the full JSON.
+    const oversized = await closedUploadResponse(
+      origin + '/api/v1/protocol-captures',
+      {
+        'Content-Type': 'application/json',
+        Origin: origin,
+        'Content-Length': String(CAPTURE_MAX_BODY + 1)
+      },
+      agent,
+      request => request.end(' '.repeat(CAPTURE_MAX_BODY + 1))
     );
+    assert.equal(oversized.status, 413);
+    assert.deepEqual(JSON.parse(oversized.body), { error: '上报内容超过 768 KB。' });
+    assert.equal(oversized.connection, 'close');
+    const afterOversized = await chunkedPost(origin + '/api/v1/health', {}, [], 'GET', agent);
+    assert.equal(afterOversized.status, 200);
+    assert.equal(afterOversized.reusedSocket, false);
     const headers = { 'Content-Type': 'application/json', Origin: origin };
     const reportBody = JSON.stringify(fixture);
     // Real chunked HTTP has no declared size. Both limits accept their exact
@@ -228,44 +285,28 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
     assert.equal((await reusableHealth()).reusedSocket, true);
     // Do not finish the upload: size rejection must respond without draining a
     // declared oversized body or waiting for an already overflowing stream.
-    for (const declared of [true, false]) {
-      const response = await new Promise((resolve, reject) => {
-        let result;
-        let closed = false;
-        const request = httpRequest(origin + '/api/v1/reports', {
-          method: 'POST',
-          agent,
-          headers: {
+    for (const [path, maximum] of [
+      ['/api/v1/reports', API_MAX_BODY],
+      ['/api/v1/protocol-captures', CAPTURE_MAX_BODY]
+    ]) {
+      for (const declared of [true, false]) {
+        const response = await closedUploadResponse(
+          origin + path,
+          {
             ...headers,
-            ...(declared
-              ? { 'Content-Length': String(API_MAX_BODY + 1) }
-              : { 'Transfer-Encoding': 'chunked' })
-          }
-        });
-        request.on('error', reject);
-        request.on('socket', socket =>
-          socket.once('close', () => {
-            closed = true;
-            if (result) resolve(result);
-          })
+            ...(declared ? { 'Content-Length': String(maximum + 1) } : { 'Transfer-Encoding': 'chunked' })
+          },
+          agent,
+          request => request.write(declared ? ' ' : ' '.repeat(maximum + 1))
         );
-        request.setTimeout(3000, () => request.destroy(new Error('Size rejection must not drain')));
-        request.on('response', response => {
-          let body = '';
-          response.on('error', reject);
-          response.on('data', chunk => (body += chunk));
-          response.on('end', () => {
-            result = { status: response.statusCode, body, connection: response.headers.connection };
-            if (closed) resolve(result);
-          });
-        });
-        request.write(declared ? ' ' : ' '.repeat(API_MAX_BODY + 1));
-      });
-      assert.equal(response.status, 413);
-      assert.deepEqual(JSON.parse(response.body), { error: '上报内容超过 64 KB。' });
-      assert.equal(response.connection, 'close');
-      assert.equal((await reusableHealth()).status, 200);
-      assert.equal((await reusableHealth()).reusedSocket, true);
+        assert.equal(response.status, 413);
+        assert.deepEqual(JSON.parse(response.body), { error: `上报内容超过 ${maximum / 1024} KB。` });
+        assert.equal(response.connection, 'close');
+        const health = await reusableHealth();
+        assert.equal(health.status, 200);
+        assert.equal(health.reusedSocket, false);
+        assert.equal((await reusableHealth()).reusedSocket, true);
+      }
     }
     const empty = await chunkedPost(origin + '/api/v1/reports', headers, []);
     assert.equal(empty.status, 400);

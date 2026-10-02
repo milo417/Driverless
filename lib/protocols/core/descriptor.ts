@@ -19,3 +19,25 @@ export function reportBytes(report: HidReport): number {
   }
   return bits % 8 ? -1 : bits / 8;
 }
+
+/**
+ * Byte capacity of a family-shaped report, with reportCount bounded to 4096 per item.
+ * Callers retain their own report/items shape and length checks. Item fields stay live reads.
+ */
+export function reportItemBytes(report: HidReport): number {
+  let bits = 0;
+  for (const item of report.items) {
+    if (
+      !item ||
+      !Number.isInteger(item.reportSize) ||
+      !Number.isInteger(item.reportCount) ||
+      item.reportSize < 1 ||
+      item.reportSize > 32 ||
+      item.reportCount < 1 ||
+      item.reportCount > 4096
+    )
+      return -1;
+    bits += item.reportSize * item.reportCount;
+  }
+  return bits % 8 ? -1 : bits / 8;
+}
