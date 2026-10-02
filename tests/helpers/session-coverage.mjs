@@ -38,11 +38,15 @@ if (outDir && wanted.length) {
       for (const script of coverage.result) {
         const file = scripts.get(script.scriptId);
         if (!file) continue;
-        session.post('Debugger.getScriptSource', { scriptId: script.scriptId }, (sourceError, { scriptSource }) => {
-          if (sourceError) throw sourceError;
-          const record = { file, source: scriptSource, functions: script.functions };
-          writeFileSync(join(outDir, `${process.pid}-${script.scriptId}.json`), JSON.stringify(record));
-        });
+        session.post(
+          'Debugger.getScriptSource',
+          { scriptId: script.scriptId },
+          (sourceError, { scriptSource }) => {
+            if (sourceError) throw sourceError;
+            const record = { file, source: scriptSource, functions: script.functions };
+            writeFileSync(join(outDir, `${process.pid}-${script.scriptId}.json`), JSON.stringify(record));
+          }
+        );
       }
     });
   });

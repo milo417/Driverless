@@ -50,115 +50,121 @@ const NAPE_BINDING_WRITES = new Set([0x05, 0x15]);
 
 export const WRITE_FRAMES = {
   valkyrie: {
-    isWrite: frame => feature(frame) && frame.bytes[0] < 0x80,
+    isWrite: frame => feature(frame) && frame.bytes[0] < 0x80
   },
   scyrox: {
-    isWrite: eepromWrite,
+    isWrite: eepromWrite
   },
   darmoshark: {
     // Reads use subcommand (byte 3) 0, 1 or 3; so do the save (command 10) and
     // the profile switch (command 2). Every other write uses subcommand 2, 4 or 5.
-    isWrite: frame => output(frame) && ([2, 10].includes(frame.bytes[0]) || [2, 4, 5].includes(frame.bytes[3])),
+    isWrite: frame =>
+      output(frame) && ([2, 10].includes(frame.bytes[0]) || [2, 4, 5].includes(frame.bytes[3]))
   },
   incott: {
-    isWrite: frame => feature(frame) && frame.bytes[0] < 0x80,
+    isWrite: frame => feature(frame) && frame.bytes[0] < 0x80
   },
   pwnage: {
-    isWrite: frame => feature(frame) && (frame.bytes[5] & 0x80) === 0,
+    isWrite: frame => feature(frame) && (frame.bytes[5] & 0x80) === 0
   },
   aula: {
-    isWrite: eepromWrite,
+    isWrite: eepromWrite
   },
   koone: {
-    isWrite: compxWrite,
+    isWrite: compxWrite
   },
   hidpp: {
     // Feature indices are assigned by the device, so a frame names its feature
     // only through the index the ROOT getFeature reply returned.
-    classifier: hidppClassifier,
+    classifier: hidppClassifier
   },
   compx: {
-    isWrite: compxWrite,
+    isWrite: compxWrite
   },
   finalmouse: {
     // Reads and writes both set bit 7 on the command; a read carries no payload.
-    isWrite: frame => output(frame) && frame.bytes[2] > 0,
+    isWrite: frame => output(frame) && frame.bytes[2] > 0
   },
   razer: {
     // Byte 7 is the command id; every read id has bit 7 set.
-    isWrite: frame => feature(frame) && frame.bytes[7] < 0x80,
+    isWrite: frame => feature(frame) && frame.bytes[7] < 0x80
   },
   'pulsar-vmouse': {
     // Byte 2 is the direction: 1 reads, 2 writes.
-    isWrite: frame => feature(frame) && frame.bytes[2] === 2,
+    isWrite: frame => feature(frame) && frame.bytes[2] === 2
   },
   'pulsar-cmouse': {
-    isWrite: eepromWrite,
+    isWrite: eepromWrite
   },
   mchose: {
     // Frames are inverted on the wire; only the identity and settings commands read.
-    isWrite: frame => feature(frame) && !MCHOSE_READS.has(frame.bytes[0] ^ 0xff),
+    isWrite: frame => feature(frame) && !MCHOSE_READS.has(frame.bytes[0] ^ 0xff)
   },
   corsair: {
-    isWrite: frame => feature(frame) && frame.bytes[0] === 7,
+    isWrite: frame => feature(frame) && frame.bytes[0] === 7
   },
   rapoo: {
-    isWrite: frame => output(frame) && frame.bytes[1] === 0xa5,
+    isWrite: frame => output(frame) && frame.bytes[1] === 0xa5
   },
   asus: {
     // 0x12 reads; 0x51 sets a field and 0x50 saves.
-    isWrite: frame => output(frame) && frame.bytes[0] !== 0x12,
+    isWrite: frame => output(frame) && frame.bytes[0] !== 0x12
   },
   roccat: {
     // Report 4 selects the profile the next read returns; report 6 stores settings.
-    isWrite: frame => feature(frame) && frame.reportId === 6,
+    isWrite: frame => feature(frame) && frame.reportId === 6
   },
   ninjutso: {
-    isWrite: frame => feature(frame) && !NINJUTSO_READS.has(frame.bytes[0]),
+    isWrite: frame => feature(frame) && !NINJUTSO_READS.has(frame.bytes[0])
   },
   eeprom16: {
-    isWrite: eepromWrite,
+    isWrite: eepromWrite
   },
   endgame: {
     // Report 0xa1 carries the configuration query; report 0xa0 stores the configuration.
-    isWrite: frame => feature(frame) && frame.reportId === 0xa0,
+    isWrite: frame => feature(frame) && frame.reportId === 0xa0
   },
   'endgame-profile': {
     // Command 52 saves a page; 17 and 19 initialise and 51 reads.
-    isWrite: frame => feature(frame) && frame.bytes[1] === 52,
+    isWrite: frame => feature(frame) && frame.bytes[1] === 52
   },
   keychron: {
     // Status (6), receiver (3) and sleep GET (0x0a 2) read; 0x40-0x42 and sleep SET (0x0a 1) write.
-    isWrite: frame => output(frame) && (KEYCHRON_WRITES.has(frame.bytes[0]) || frame.bytes[0] === 0x0a && frame.bytes[1] === 1),
+    isWrite: frame =>
+      output(frame) &&
+      (KEYCHRON_WRITES.has(frame.bytes[0]) || (frame.bytes[0] === 0x0a && frame.bytes[1] === 1))
   },
   gwolves: {
-    isWrite: eepromWrite,
+    isWrite: eepromWrite
   },
   'gwolves-htm': {
     // Read-only adapter: its only sends are the report-5 profile selectors and its codec has no write
     // encoder, so any other send would be a write.
-    isWrite: frame => !(feature(frame) && frame.reportId === 5),
+    isWrite: frame => !(feature(frame) && frame.reportId === 5)
   },
   steelseries: {
-    isWrite: frame => output(frame) && STEELSERIES_WRITES.has(frame.bytes[0]),
+    isWrite: frame => output(frame) && STEELSERIES_WRITES.has(frame.bytes[0])
   },
   'steelseries-aerox': {
-    isWrite: frame => output(frame) && frame.bytes[0] < 0x80,
+    isWrite: frame => output(frame) && frame.bytes[0] < 0x80
   },
   nape: {
-    isWrite: frame => output(frame) && (NAPE_BINDING_WRITES.has(frame.bytes[0]) || frame.bytes[0] === NAPE_USER && NAPE_USER_WRITES.has(frame.bytes[1])),
+    isWrite: frame =>
+      output(frame) &&
+      (NAPE_BINDING_WRITES.has(frame.bytes[0]) ||
+        (frame.bytes[0] === NAPE_USER && NAPE_USER_WRITES.has(frame.bytes[1])))
   },
   glorious: {
     // Report 5 selects the stored profile the next read returns; report 4 stores it.
-    isWrite: frame => feature(frame) && frame.reportId === 4,
+    isWrite: frame => feature(frame) && frame.reportId === 4
   },
   ksnake: {
-    isWrite: frame => output(frame) && KSNAKE_WRITES.has(frame.bytes[1]),
+    isWrite: frame => output(frame) && KSNAKE_WRITES.has(frame.bytes[1])
   },
   zaunkoenig: {
     // Reads are receiveFeatureReport only; the one send stores the configuration word.
-    isWrite: feature,
-  },
+    isWrite: feature
+  }
 };
 
 // ----- HID++ -----
@@ -169,7 +175,7 @@ const HIDPP_SETTERS = new Map([
   [0x2202, 0x60], // extended DPI: setDpiForSensor
   [0x8060, 0x20], // report rate: setReportRate
   [0x8061, 0x30], // extended report rate: setReportRate
-  [0x8100, 0x10], // onboard profiles: setMode
+  [0x8100, 0x10] // onboard profiles: setMode
 ]);
 
 /**
@@ -194,7 +200,7 @@ function hidppClassifier() {
       if (!isRootLookup(bytes)) return;
       const id = asked.get(`${bytes[0]}:${bytes[2] & 0x0f}`);
       if (id !== undefined && bytes[3]) features.set(key(bytes, bytes[3]), id);
-    },
+    }
   };
 }
 
@@ -216,7 +222,8 @@ export function writeFrameClassifier(family) {
 /** The bytes of a BufferSource, copied. */
 export function frameBytes(data) {
   if (data instanceof ArrayBuffer) return new Uint8Array(data.slice(0));
-  if (ArrayBuffer.isView(data)) return new Uint8Array(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength));
+  if (ArrayBuffer.isView(data))
+    return new Uint8Array(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength));
   return Uint8Array.from(data ?? []);
 }
 
@@ -242,7 +249,11 @@ export function sendingSites(source, file) {
  * which is still a call of this.sending.
  */
 function markSendingCalls(code, file) {
-  return code.replace(SENDING_CALL, (call, index) => `(globalThis.__sendingSite?.(${JSON.stringify(siteAt(code, index, file))}),this).sending(`);
+  return code.replace(
+    SENDING_CALL,
+    (call, index) =>
+      `(globalThis.__sendingSite?.(${JSON.stringify(siteAt(code, index, file))}),this).sending(`
+  );
 }
 
 /** The site named by the marked call that runs next; set just before that call. */
@@ -270,7 +281,9 @@ function trackSending(HidSession, recordOf) {
     if (!record) return sending.call(this, send);
     return sending.call(this, () => {
       record.open.push(site);
-      const close = () => { record.open.splice(record.open.indexOf(site), 1); };
+      const close = () => {
+        record.open.splice(record.open.indexOf(site), 1);
+      };
       try {
         const result = send();
         Promise.resolve(result).then(close, close);
@@ -288,7 +301,9 @@ const followed = new WeakSet();
 function followPhases(session, record) {
   if (followed.has(session)) return;
   followed.add(session);
-  session.addEventListener('writephasechange', event => { record.phase = event.detail; });
+  session.addEventListener('writephasechange', event => {
+    record.phase = event.detail;
+  });
 }
 
 // ----- the replay recorder -----
@@ -299,7 +314,11 @@ const hex = bytes => Buffer.from(bytes).toString('hex');
 function protocolStack(skip) {
   const holder = {};
   Error.captureStackTrace(holder, skip);
-  return holder.stack.split('\n').filter(line => line.includes('/lib/protocols/')).slice(0, 4).map(line => line.trim());
+  return holder.stack
+    .split('\n')
+    .filter(line => line.includes('/lib/protocols/'))
+    .slice(0, 4)
+    .map(line => line.trim());
 }
 
 /**
@@ -334,27 +353,44 @@ export function recordWritePhases(dir) {
         if (classifier.isWrite(frame)) checkWrite(record, frame, watched);
         return original.apply(this, arguments);
       };
-      Object.defineProperty(device, method, { value: watched, configurable: true, writable: true, enumerable: false });
+      Object.defineProperty(device, method, {
+        value: watched,
+        configurable: true,
+        writable: true,
+        enumerable: false
+      });
     }
-    device.addEventListener?.('inputreport', event => classifier.see({ reportId: event.reportId, bytes: frameBytes(event.data) }));
+    device.addEventListener?.('inputreport', event =>
+      classifier.see({ reportId: event.reportId, bytes: frameBytes(event.data) })
+    );
   }
 
   /** A write frame is legal only inside a sending() window whose last phase is 'sending'. */
   function checkWrite(record, frame, watched) {
     const totals = familyTotals(record.family);
     totals.writes++;
-    const inWindow = record.open.length > 0, phase = record.phase ?? 'none';
+    const inWindow = record.open.length > 0,
+      phase = record.phase ?? 'none';
     if (inWindow) {
       const site = record.open.at(-1);
       totals.sites[site] = (totals.sites[site] ?? 0) + 1;
     }
     if (inWindow && phase === 'sending') return;
-    totals.violations.push({ inWindow, phase, method: frame.method, reportId: frame.reportId, bytes: hex(frame.bytes), stack: protocolStack(watched) });
+    totals.violations.push({
+      inWindow,
+      phase,
+      method: frame.method,
+      reportId: frame.reportId,
+      bytes: hex(frame.bytes),
+      stack: protocolStack(watched)
+    });
   }
 
   globalThis.__ioTrace = watch;
   globalThis.__writePhaseCore = HidSession => trackSending(HidSession, device => records.get(device));
-  globalThis.__sendingSite = site => { nextSite = site; };
+  globalThis.__sendingSite = site => {
+    nextSite = site;
+  };
   serveViteWithPlugins();
   process.on('exit', () => {
     mkdirSync(dir, { recursive: true });
@@ -374,31 +410,34 @@ export function writePhasePlugin() {
     enforce: 'pre',
     transform(code, id) {
       const file = relative(process.cwd(), id.split('?')[0]);
-      if (file === 'lib/protocols/core/session.ts') return { code: `${code}\nglobalThis.__writePhaseCore?.(HidSession);\n`, map: null };
+      if (file === 'lib/protocols/core/session.ts')
+        return { code: `${code}\nglobalThis.__writePhaseCore?.(HidSession);\n`, map: null };
       if (!file.startsWith('lib/protocols/') || !code.includes('this.sending(')) return null;
       return { code: markSendingCalls(code, file), map: null };
-    },
+    }
   };
 }
 
 function serveViteWithPlugins() {
   const testsDir = pathToFileURL(resolve('tests')).href + '/';
   const transform = new URL('./io-trace-transform.mjs', import.meta.url).href;
-  const shim = realUrl => [
-    `import * as real from ${JSON.stringify(realUrl)};`,
-    `import { ioTracePlugin } from ${JSON.stringify(transform)};`,
-    `import { writePhasePlugin } from ${JSON.stringify(import.meta.url)};`,
-    `export * from ${JSON.stringify(realUrl)};`,
-    // writePhasePlugin first, so the sites it names are read from the files as written.
-    'export function createServer(config = {}) {',
-    '  return real.createServer({ ...config, plugins: [...(config.plugins ?? []), writePhasePlugin(), ioTracePlugin()] });',
-    '}',
-  ].join('\n');
+  const shim = realUrl =>
+    [
+      `import * as real from ${JSON.stringify(realUrl)};`,
+      `import { ioTracePlugin } from ${JSON.stringify(transform)};`,
+      `import { writePhasePlugin } from ${JSON.stringify(import.meta.url)};`,
+      `export * from ${JSON.stringify(realUrl)};`,
+      // writePhasePlugin first, so the sites it names are read from the files as written.
+      'export function createServer(config = {}) {',
+      '  return real.createServer({ ...config, plugins: [...(config.plugins ?? []), writePhasePlugin(), ioTracePlugin()] });',
+      '}'
+    ].join('\n');
   registerHooks({
     resolve(specifier, context, nextResolve) {
-      if (specifier !== 'vite' || !context.parentURL?.startsWith(testsDir)) return nextResolve(specifier, context);
+      if (specifier !== 'vite' || !context.parentURL?.startsWith(testsDir))
+        return nextResolve(specifier, context);
       const real = nextResolve(specifier, context);
       return { url: `data:text/javascript,${encodeURIComponent(shim(real.url))}`, shortCircuit: true };
-    },
+    }
   });
 }

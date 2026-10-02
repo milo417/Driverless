@@ -1,14 +1,37 @@
 import type { HardwareWriteKind } from '../control-actions';
 
 /** One vocabulary for the write gate, the errors and the UI: the scalar controls plus the structured commands. */
-export type SettingKey = HardwareWriteKind
-  | 'dpiTable' | 'dpiColor' | 'buttonAction' | 'keyboardBinding' | 'buttonParameters'
-  | 'macro' | 'macroBinding' | 'settingGroup';
+export type SettingKey =
+  | HardwareWriteKind
+  | 'dpiTable'
+  | 'dpiColor'
+  | 'buttonAction'
+  | 'keyboardBinding'
+  | 'buttonParameters'
+  | 'macro'
+  | 'macroBinding'
+  | 'settingGroup';
 
 export const SETTING_KEYS: readonly SettingKey[] = [
-  'dpi', 'pollingRate', 'liftOffDistance', 'debounce', 'activeDpiStage', 'dpiStage', 'motionSync', 'angleSnapping',
-  'angleTuning', 'sleepTimeout', 'buttonMapping', 'dpiTable', 'dpiColor', 'buttonAction', 'keyboardBinding',
-  'buttonParameters', 'macro', 'macroBinding', 'settingGroup',
+  'dpi',
+  'pollingRate',
+  'liftOffDistance',
+  'debounce',
+  'activeDpiStage',
+  'dpiStage',
+  'motionSync',
+  'angleSnapping',
+  'angleTuning',
+  'sleepTimeout',
+  'buttonMapping',
+  'dpiTable',
+  'dpiColor',
+  'buttonAction',
+  'keyboardBinding',
+  'buttonParameters',
+  'macro',
+  'macroBinding',
+  'settingGroup'
 ];
 
 export type DeviceErrorCategory = 'request' | 'link' | 'device' | 'write' | 'internal';
@@ -19,31 +42,31 @@ export const ERROR_CATEGORY = {
   'consent-required': 'request',
   'not-connected': 'request',
   'invalid-value': 'request',
-  'unavailable': 'request',
+  unavailable: 'request',
   'read-only': 'request',
-  'stale': 'request',
+  stale: 'request',
   'rule-violation': 'request',
   // link
   'busy-elsewhere': 'link',
   'access-denied': 'link',
   'identity-changed': 'link',
-  'disconnected': 'link',
-  'cancelled': 'link',
-  'timeout': 'link',
-  'transport': 'link',
+  disconnected: 'link',
+  cancelled: 'link',
+  timeout: 'link',
+  transport: 'link',
   'close-failed': 'link',
   // device
   'device-not-ready': 'device',
   'device-rejected': 'device',
-  'protocol': 'device',
-  'unsupported': 'device',
+  protocol: 'device',
+  unsupported: 'device',
   'changed-during-read': 'device',
   // write: a frame left the session
   'write-unconfirmed': 'write',
   'readback-mismatch': 'write',
   // internal
-  'internal': 'internal',
-  'unclassified': 'internal',
+  internal: 'internal',
+  unclassified: 'internal'
 } as const satisfies Record<string, DeviceErrorCategory>;
 
 export type DeviceErrorCode = keyof typeof ERROR_CATEGORY;
@@ -116,14 +139,19 @@ export class DeviceError extends Error {
 }
 
 function normalizeCode(code: unknown): DeviceErrorCode | undefined {
-  return typeof code === 'string' && Object.hasOwn(ERROR_CATEGORY, code) ? code as DeviceErrorCode : undefined;
+  return typeof code === 'string' && Object.hasOwn(ERROR_CATEGORY, code)
+    ? (code as DeviceErrorCode)
+    : undefined;
 }
 
 function normalizeSetting(setting: unknown): SettingKey | undefined {
-  return typeof setting === 'string' && (SETTING_KEYS as readonly string[]).includes(setting) ? setting as SettingKey : undefined;
+  return typeof setting === 'string' && (SETTING_KEYS as readonly string[]).includes(setting)
+    ? (setting as SettingKey)
+    : undefined;
 }
 
-const isScalar = (value: unknown): value is number | string => typeof value === 'number' || typeof value === 'string';
+const isScalar = (value: unknown): value is number | string =>
+  typeof value === 'number' || typeof value === 'string';
 
 function cloneParams(params: unknown): ErrorParams | undefined {
   if (!params || typeof params !== 'object' || Array.isArray(params)) return undefined;
@@ -150,7 +178,7 @@ export function deviceErrorData(value: unknown): DeviceErrorData | undefined {
     message: typeof source.message === 'string' ? source.message : '',
     // A write-category code means a frame left the session.
     mayHaveChanged: source.mayHaveChanged === true || category === 'write',
-    terminal: source.terminal === true,
+    terminal: source.terminal === true
   };
   const setting = normalizeSetting(source.setting);
   if (setting) data.setting = setting;

@@ -77,7 +77,7 @@ const FAMILY_FILES = {
   steelseries: ['tests/hid-steelseries.test.mjs'],
   'steelseries-aerox': ['tests/hid-steelseries-aerox.test.mjs'],
   valkyrie: ['tests/hid-valkyrie.test.mjs'],
-  zaunkoenig: ['tests/hid-zaunkoenig.test.mjs'],
+  zaunkoenig: ['tests/hid-zaunkoenig.test.mjs']
 };
 
 /** The tests replayed from the files verify gives a longer deadline. */
@@ -90,17 +90,19 @@ const SLOW_TESTS = {
     'smart height validation and caller snapshot prevent extra fields, blind mode changes and queued stale writes',
     'family write readback rejects changes to settings that the requested operation must preserve',
     'V4 optional availability changes require refresh before SET and recover on a normal read',
-    'V4 independent axes and stage count preserve active stage and all power/calibration settings',
-  ],
+    'V4 independent axes and stage count preserve active stage and all power/calibration settings'
+  ]
 };
 
 /** Families whose replay can carry no write frame, with the reason. */
 const NO_WRITES = {
-  'gwolves-htm': 'read-only adapter: its setters reject before any I/O and its codec has no write encoder',
+  'gwolves-htm': 'read-only adapter: its setters reject before any I/O and its codec has no write encoder'
 };
 
 /** Files replayed whole; they run this many at a time. */
-const WHOLE_FILES = [...new Set([GATE_TEST, ...Object.values(FAMILY_FILES).flat()])].filter(file => !SLOW_TESTS[file]);
+const WHOLE_FILES = [...new Set([GATE_TEST, ...Object.values(FAMILY_FILES).flat()])].filter(
+  file => !SLOW_TESTS[file]
+);
 const WHOLE_FILE_CONCURRENCY = 4;
 
 // ----- the replay -----
@@ -116,12 +118,21 @@ function run(out, files, args) {
   delete env.NODE_TEST_CONTEXT;
   const started = performance.now();
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['--import', preload, '--test', ...args, ...files], { cwd: root, env });
+    const child = spawn(process.execPath, ['--import', preload, '--test', ...args, ...files], {
+      cwd: root,
+      env
+    });
     let output = '';
-    child.stdout.on('data', chunk => { output += chunk; });
-    child.stderr.on('data', chunk => { output += chunk; });
+    child.stdout.on('data', chunk => {
+      output += chunk;
+    });
+    child.stderr.on('data', chunk => {
+      output += chunk;
+    });
     child.on('error', reject);
-    child.on('close', status => resolve({ files, status, output, seconds: Math.round((performance.now() - started) / 1000) }));
+    child.on('close', status =>
+      resolve({ files, status, output, seconds: Math.round((performance.now() - started) / 1000) })
+    );
   });
 }
 
@@ -129,10 +140,17 @@ function run(out, files, args) {
 async function replay() {
   const out = mkdtempSync(join(tmpdir(), 'write-phases-'));
   try {
-    const slow = Object.entries(SLOW_TESTS).map(([file, names]) => run(out, [file], [
-      '--test-reporter=tap', ...names.map(name => `--test-name-pattern=^${escapeRegExp(name)}$`),
-    ]).then(result => ({ ...result, names })));
-    const whole = run(out, WHOLE_FILES, ['--test-reporter=dot', `--test-concurrency=${WHOLE_FILE_CONCURRENCY}`]);
+    const slow = Object.entries(SLOW_TESTS).map(([file, names]) =>
+      run(
+        out,
+        [file],
+        ['--test-reporter=tap', ...names.map(name => `--test-name-pattern=^${escapeRegExp(name)}$`)]
+      ).then(result => ({ ...result, names }))
+    );
+    const whole = run(out, WHOLE_FILES, [
+      '--test-reporter=dot',
+      `--test-concurrency=${WHOLE_FILE_CONCURRENCY}`
+    ]);
     const runs = await Promise.all([...slow, whole]);
     const reports = readdirSync(out).map(name => JSON.parse(readFileSync(join(out, name), 'utf8')));
     return { runs, reports };
@@ -143,20 +161,25 @@ async function replay() {
 
 /** Write frames and violations of one family across the reports. */
 function familyTotals(reports, family) {
-  const rows = reports.flatMap(report => report.families[family] ? [{ file: report.file, ...report.families[family] }] : []);
+  const rows = reports.flatMap(report =>
+    report.families[family] ? [{ file: report.file, ...report.families[family] }] : []
+  );
   return {
     writes: rows.reduce((sum, row) => sum + row.writes, 0),
-    violations: rows.flatMap(row => row.violations.map(violation => ({ file: row.file, ...violation }))),
+    violations: rows.flatMap(row => row.violations.map(violation => ({ file: row.file, ...violation })))
   };
 }
 
 /** The sending() call sites through which the replay sent a write frame. */
 function reachedSites(reports) {
-  return new Set(reports.flatMap(report => Object.values(report.families).flatMap(totals => Object.keys(totals.sites))));
+  return new Set(
+    reports.flatMap(report => Object.values(report.families).flatMap(totals => Object.keys(totals.sites)))
+  );
 }
 
-const describe = violation => `${violation.file}: ${violation.method}(${violation.reportId}) ${violation.bytes} `
-  + `${violation.inWindow ? 'inside' : 'outside'} sending(), last phase ${violation.phase}\n    ${violation.stack.join('\n    ')}`;
+const describe = violation =>
+  `${violation.file}: ${violation.method}(${violation.reportId}) ${violation.bytes} ` +
+  `${violation.inWindow ? 'inside' : 'outside'} sending(), last phase ${violation.phase}\n    ${violation.stack.join('\n    ')}`;
 
 /** The SLOW_TESTS names that did not run as a top-level test of their file. */
 function missingTests({ names, output }) {
@@ -169,7 +192,11 @@ test('every write frame of every registered family is sent inside sending(), and
   for (const result of runs) t.diagnostic(`${result.seconds} s: ${result.files.join(', ')}`);
   // A write frame outside sending() is reported first, even when it also made a replayed test fail.
   for (const family of families) {
-    assert.deepEqual(familyTotals(reports, family).violations.map(describe), [], `${family}: write frames outside sending()`);
+    assert.deepEqual(
+      familyTotals(reports, family).violations.map(describe),
+      [],
+      `${family}: write frames outside sending()`
+    );
   }
   for (const family of families) {
     if (NO_WRITES[family]) {
@@ -178,17 +205,38 @@ test('every write frame of every registered family is sent inside sending(), and
       continue;
     }
     for (const file of FAMILY_FILES[family]) {
-      const { writes } = familyTotals(reports.filter(report => report.file === file), family);
-      assert.ok(writes > 0, `${family}: ${file} sent no write frame of this family, so its replay proves nothing`);
+      const { writes } = familyTotals(
+        reports.filter(report => report.file === file),
+        family
+      );
+      assert.ok(
+        writes > 0,
+        `${family}: ${file} sent no write frame of this family, so its replay proves nothing`
+      );
     }
   }
   const reached = reachedSites(reports);
   const unreached = SENDING_SITES.filter(site => !reached.has(site));
-  t.diagnostic(`${SENDING_SITES.length - unreached.length} of ${SENDING_SITES.length} sending() calls sent a write frame`);
-  assert.deepEqual(unreached, [], `these sending() calls sent no write frame in the replay; add a test file that reaches them to FAMILY_FILES:\n  ${unreached.join('\n  ')}`);
+  t.diagnostic(
+    `${SENDING_SITES.length - unreached.length} of ${SENDING_SITES.length} sending() calls sent a write frame`
+  );
+  assert.deepEqual(
+    unreached,
+    [],
+    `these sending() calls sent no write frame in the replay; add a test file that reaches them to FAMILY_FILES:\n  ${unreached.join('\n  ')}`
+  );
   for (const result of runs) {
     const tail = result.output.slice(-8000);
-    assert.equal(result.status, 0, `the replayed tests must pass under the recorder (${result.files.join(', ')}):\n${tail}`);
-    if (result.names) assert.deepEqual(missingTests(result), [], `${result.files[0]}: these SLOW_TESTS names match no test; update SLOW_TESTS`);
+    assert.equal(
+      result.status,
+      0,
+      `the replayed tests must pass under the recorder (${result.files.join(', ')}):\n${tail}`
+    );
+    if (result.names)
+      assert.deepEqual(
+        missingTests(result),
+        [],
+        `${result.files[0]}: these SLOW_TESTS names match no test; update SLOW_TESTS`
+      );
   }
 });

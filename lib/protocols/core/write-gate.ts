@@ -2,7 +2,10 @@ import type { DeviceRuntimeState } from '../runtime';
 import type { SettingKey } from './device-error';
 
 /** What a write changes: the setting, and for per-item settings the stage, button, macro slot or group id. */
-export interface WriteTarget { setting: SettingKey; item?: number | string }
+export interface WriteTarget {
+  setting: SettingKey;
+  item?: number | string;
+}
 
 export type WriteRefusal = 'not-connected' | 'read-only' | 'unavailable';
 
@@ -48,7 +51,8 @@ export const SETTING_CAPABILITY: Record<SettingKey, Capability> = {
   angleSnapping: state => !!state.angleSnapping,
   angleTuning: state => !!state.angleTuning,
   sleepTimeout: state => !!state.sleepTimeout,
-  buttonMapping: (state, item) => !!state.buttonMappings && hasItem(idsOf(state.buttonMappings.buttons), item),
+  buttonMapping: (state, item) =>
+    !!state.buttonMappings && hasItem(idsOf(state.buttonMappings.buttons), item),
   dpiTable: state => !!state.dpiTable,
   dpiColor: (state, item) => !!state.dpiColors && hasStageNumber(item, state.dpiColors.colors.length),
   buttonAction: (state, item) => !!state.buttonActions && hasItem(buttonIds(state), item),
@@ -56,11 +60,14 @@ export const SETTING_CAPABILITY: Record<SettingKey, Capability> = {
   buttonParameters: (state, item) => !!state.buttonActions?.parameters && hasItem(buttonIds(state), item),
   macro: (state, item) => !!state.macros && hasItem(idsOf(state.macros.slots), item),
   macroBinding: (state, item) => !!state.buttonActions?.macro && hasItem(buttonIds(state), item),
-  settingGroup: (state, item) => !!state.settingGroups && hasItem(idsOf(state.settingGroups), item),
+  settingGroup: (state, item) => !!state.settingGroups && hasItem(idsOf(state.settingGroups), item)
 };
 
 /** Why a write must not send anything, or undefined when it may. */
-export function writeRefusal(state: DeviceRuntimeState | undefined, target: WriteTarget): WriteRefusal | undefined {
+export function writeRefusal(
+  state: DeviceRuntimeState | undefined,
+  target: WriteTarget
+): WriteRefusal | undefined {
   if (!state) return 'not-connected';
   if (state.writeMode === 'read-only') return 'read-only';
   if (!SETTING_CAPABILITY[target.setting](state, target.item)) return 'unavailable';

@@ -38,15 +38,15 @@ The response is the support object directly, not `{ "support": ... }`. Lookup do
 
 The response contains:
 
-| Field | Meaning |
-| --- | --- |
-| `fingerprint` | Exact canonical descriptor identity |
-| `status` | `unknown`, `catalog-candidate` or `reported` |
-| `knownDescriptor` | Exact descriptor is already in the support database |
-| `registryStatus` | Existing reviewer stage, or `null` |
-| `candidates` | Up to 40 catalog entries with exact VID/PID matches |
-| `candidatesTruncated` | More catalog candidates exist |
-| `evidence` | Up to 200 aggregate feature/protocol/outcome/type/connection groups |
+| Field                 | Meaning                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| `fingerprint`         | Exact canonical descriptor identity                                 |
+| `status`              | `unknown`, `catalog-candidate` or `reported`                        |
+| `knownDescriptor`     | Exact descriptor is already in the support database                 |
+| `registryStatus`      | Existing reviewer stage, or `null`                                  |
+| `candidates`          | Up to 40 catalog entries with exact VID/PID matches                 |
+| `candidatesTruncated` | More catalog candidates exist                                       |
+| `evidence`            | Up to 200 aggregate feature/protocol/outcome/type/connection groups |
 
 Catalog candidates match on VID/PID only. Their upstream verification status describes the source's claim. Runtime adapters independently check collection formats, internal identities and supported operations. Neither catalog imports nor admin review can enable a runtime adapter.
 
@@ -56,12 +56,12 @@ Catalog candidates match on VID/PID only. Their upstream verification status des
 
 Parameters:
 
-| Parameter | Default | Accepted values |
-| --- | --- | --- |
-| `limit` | `25` | Integer `1..100` |
-| `offset` | `0` | Integer `0..1000000` |
-| `status` | All | `new`, `analyzing`, `testing`, `validated` |
-| `includePrivate` | `false` | `true` or `false` |
+| Parameter        | Default | Accepted values                            |
+| ---------------- | ------- | ------------------------------------------ |
+| `limit`          | `25`    | Integer `1..100`                           |
+| `offset`         | `0`     | Integer `0..1000000`                       |
+| `status`         | All     | `new`, `analyzing`, `testing`, `validated` |
+| `includePrivate` | `false` | `true` or `false`                          |
 
 The default export omits device product names, user-entered model names, firmware strings, notes, report UUIDs and narrative review evidence. It is suitable for offline research ingestion. It still requires authentication because descriptors and counts are operational data.
 

@@ -1,4 +1,4 @@
-import {FinalmouseSnapshotDevice} from './finalmouse-snapshot-device.mjs';
+import { FinalmouseSnapshotDevice } from './finalmouse-snapshot-device.mjs';
 
 export class FinalmouseIndicatorDevice extends FinalmouseSnapshotDevice {
   indicatorReply = 'known';
@@ -15,7 +15,10 @@ export class FinalmouseIndicatorDevice extends FinalmouseSnapshotDevice {
       }
       this.beforeIndicatorRead?.();
       if (this.indicatorReply === 'missing') return false;
-      if (this.indicatorReply === 'malformed') {this.emit(20, [1, 0]); return false;}
+      if (this.indicatorReply === 'malformed') {
+        this.emit(20, [1, 0]);
+        return false;
+      }
     };
   }
 }

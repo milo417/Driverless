@@ -11,7 +11,7 @@ const SOURCE = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.css']);
 const SKIP = new Set(['node_modules', '.git', 'dist', '.next', 'coverage']);
 
 async function walk(dir, hit) {
-  for (const entry of await readdir(dir, {withFileTypes: true})) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (SKIP.has(entry.name)) continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) await walk(full, hit);
@@ -24,7 +24,11 @@ test('every bitmap the site ships is WebP', async () => {
   await walk(join(root, 'public'), async file => {
     if (BITMAP.has(extname(file).toLowerCase())) offenders.push(relative(root, file));
   });
-  assert.deepEqual(offenders, [], `public/ must contain WebP only; convert with\n  cwebp -q 92 -m 6 -alpha_q 100 -metadata none <in> -o <out>\noffenders:\n${offenders.join('\n')}`);
+  assert.deepEqual(
+    offenders,
+    [],
+    `public/ must contain WebP only; convert with\n  cwebp -q 92 -m 6 -alpha_q 100 -metadata none <in> -o <out>\noffenders:\n${offenders.join('\n')}`
+  );
 });
 
 test('no component or stylesheet points at a non-WebP bitmap', async () => {
@@ -33,7 +37,9 @@ test('no component or stylesheet points at a non-WebP bitmap', async () => {
     await walk(join(root, dir), async file => {
       if (!SOURCE.has(extname(file).toLowerCase())) return;
       const text = await readFile(file, 'utf8');
-      for (const match of text.matchAll(/["'`(]([^"'`()\s]*\/images\/[^"'`()\s]+?\.(?:png|jpe?g|gif|bmp|avif))["'`)]/gi)) {
+      for (const match of text.matchAll(
+        /["'`(]([^"'`()\s]*\/images\/[^"'`()\s]+?\.(?:png|jpe?g|gif|bmp|avif))["'`)]/gi
+      )) {
         offenders.push(`${relative(root, file)} -> ${match[1]}`);
       }
     });

@@ -2,9 +2,24 @@
   "evidenceKind": "synthetic literal vectors from statically reviewed normal firmware paths; not a USB capture",
   "model": "Aerox 3 wired 1038:1836",
   "firmware": "1.0.22 +1922679c",
-  "sourceRanges": {"commandEntry": [19344, 19356], "get": [9796, 9852], "set": [9852, 9904], "mouseAction": [12374, 12454], "physicalLoop": [12676, 13008]},
+  "sourceRanges": {
+    "commandEntry": [19344, 19356],
+    "get": [9796, 9852],
+    "set": [9852, 9904],
+    "mouseAction": [12374, 12454],
+    "physicalLoop": [12676, 13008]
+  },
   "layout": "AA then 6 physical records plus 2 wheel records, each function byte plus 4 opaque parameter bytes; zero pad to 64",
-  "records": [[1,101,102,103,104],[2,11,12,13,14],[81,224,4,5,6],[4,21,22,23,24],[5,31,32,33,34],[48,41,42,43,44],[49,51,52,53,54],[50,61,62,63,64]],
-  "edit": {"button": 3, "actionId": "mouse:forward", "function": 5, "changedPayloadOffset": 10},
+  "records": [
+    [1, 101, 102, 103, 104],
+    [2, 11, 12, 13, 14],
+    [81, 224, 4, 5, 6],
+    [4, 21, 22, 23, 24],
+    [5, 31, 32, 33, 34],
+    [48, 41, 42, 43, 44],
+    [49, 51, 52, 53, 54],
+    [50, 61, 62, 63, 64]
+  ],
+  "edit": { "button": 3, "actionId": "mouse:forward", "function": 5, "changedPayloadOffset": 10 },
   "originalFullHashReverified": false
 }

@@ -14,11 +14,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -28,11 +24,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -42,11 +34,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -56,11 +44,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -70,11 +54,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -84,11 +64,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -98,11 +74,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -112,11 +84,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -126,11 +94,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -140,11 +104,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -154,11 +114,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -168,11 +124,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -182,11 +134,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -196,11 +144,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -210,11 +154,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -224,11 +164,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -238,11 +174,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -252,11 +184,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -266,11 +194,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -280,11 +204,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -294,11 +214,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -308,11 +224,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -322,11 +234,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -336,11 +244,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -350,11 +254,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -364,11 +264,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -378,11 +274,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -392,11 +284,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -406,11 +294,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -420,11 +304,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -434,11 +314,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -448,11 +324,7 @@
     {
       "input": {
         "lod": 1,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -462,11 +334,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -476,11 +344,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -490,11 +354,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -504,11 +364,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -518,11 +374,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -532,11 +384,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -546,11 +394,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -560,11 +404,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 0,
         "fps20k": 0
       },
@@ -574,11 +414,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -588,11 +424,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -602,11 +434,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -616,11 +444,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -630,11 +454,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -644,11 +464,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -658,11 +474,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -672,11 +484,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 1,
         "fps20k": 0
       },
@@ -686,11 +494,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -700,11 +504,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -714,11 +514,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -728,11 +524,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -742,11 +534,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -756,11 +544,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -770,11 +554,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -784,11 +564,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 0,
         "fps20k": 1
       },
@@ -798,11 +574,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          2
-        ],
+        "sensor": [2, 2, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -812,11 +584,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          2
-        ],
+        "sensor": [1, 2, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -826,11 +594,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          2
-        ],
+        "sensor": [2, 1, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -840,11 +604,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          2
-        ],
+        "sensor": [1, 1, 2],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -854,11 +614,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          2,
-          1
-        ],
+        "sensor": [2, 2, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -868,11 +624,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          2,
-          1
-        ],
+        "sensor": [1, 2, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -882,11 +634,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          2,
-          1,
-          1
-        ],
+        "sensor": [2, 1, 1],
         "scrollDir": 1,
         "fps20k": 1
       },
@@ -896,11 +644,7 @@
     {
       "input": {
         "lod": 2,
-        "sensor": [
-          1,
-          1,
-          1
-        ],
+        "sensor": [1, 1, 1],
         "scrollDir": 1,
         "fps20k": 1
       },

@@ -15,25 +15,39 @@ const ts = require('typescript');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const DEVICE_CALLS = new Set(['sendFeatureReport', 'sendReport', 'receiveFeatureReport']);
 
-const isThisCall = (node, method) => ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
-  && node.expression.expression.kind === ts.SyntaxKind.ThisKeyword && node.expression.name.text === method;
+const isThisCall = (node, method) =>
+  ts.isCallExpression(node) &&
+  ts.isPropertyAccessExpression(node.expression) &&
+  node.expression.expression.kind === ts.SyntaxKind.ThisKeyword &&
+  node.expression.name.text === method;
 
 /** The name of a device report call such as `this.device.sendReport!(...)`, or undefined. */
 function deviceCall(node) {
   if (!ts.isCallExpression(node)) return undefined;
   let callee = node.expression;
   while (ts.isNonNullExpression(callee)) callee = callee.expression;
-  return ts.isPropertyAccessExpression(callee) && DEVICE_CALLS.has(callee.name.text) ? callee.name.text : undefined;
+  return ts.isPropertyAccessExpression(callee) && DEVICE_CALLS.has(callee.name.text)
+    ? callee.name.text
+    : undefined;
 }
 
 /** The function `this.io(fn)` bounds, or the `send` of an object passed to `this.request({...})`. */
 function isBoundedIo(fn) {
   const parent = fn.parent;
   if (isThisCall(parent, 'io') && parent.arguments[0] === fn) return true;
-  const sendOwner = ts.isPropertyAssignment(parent) && parent.name.getText() === 'send' ? parent
-    : ts.isMethodDeclaration(fn) && fn.name.getText() === 'send' ? fn : undefined;
+  const sendOwner =
+    ts.isPropertyAssignment(parent) && parent.name.getText() === 'send'
+      ? parent
+      : ts.isMethodDeclaration(fn) && fn.name.getText() === 'send'
+        ? fn
+        : undefined;
   const literal = sendOwner?.parent;
-  return !!literal && ts.isObjectLiteralExpression(literal) && isThisCall(literal.parent, 'request') && literal.parent.arguments[0] === literal;
+  return (
+    !!literal &&
+    ts.isObjectLiteralExpression(literal) &&
+    isThisCall(literal.parent, 'request') &&
+    literal.parent.arguments[0] === literal
+  );
 }
 
 /** A device call is bounded when the nearest function around it is an io() op or a request send(). */
@@ -48,7 +62,8 @@ function insideBoundedIo(node) {
 export function structureProblems(text, file = 'session.ts') {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const problems = [];
-  const report = (node, reason) => problems.push(`${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}: ${reason}`);
+  const report = (node, reason) =>
+    problems.push(`${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}: ${reason}`);
   const visit = node => {
     const call = deviceCall(node);
     if (call && !insideBoundedIo(node)) report(node, `${call}() outside this.io() or a request send()`);
@@ -79,7 +94,7 @@ test('the structure checks find each pattern they forbid', () => {
     'class S { async read() { return this.device.receiveFeatureReport!(0); } }',
     'class S { async write(f) { await this.sending(() => this.device.sendFeatureReport!(0, f)); } }',
     'class S { send(f) { return this.request({ accept: () => undefined, onTimeout: () => this.device.sendReport!(0, f) }); } }',
-    'class S { send(f) { return this.other({ send: () => this.device.sendReport!(0, f) }); } }',
+    'class S { send(f) { return this.other({ send: () => this.device.sendReport!(0, f) }); } }'
   ];
   for (const text of bad) assert.equal(structureProblems(text).length, 1, text);
 });
@@ -91,7 +106,7 @@ test('the structure checks accept the shapes the core provides', () => {
     'class S { ask(f) { return this.request({ send: () => this.device.sendReport!(0, f), accept: i => ({ value: i }) }); } }',
     'class S { ask(f) { return this.request({ send: async () => { await this.device.sendReport!(0, f); this.check(); }, accept: i => ({ value: i }) }); } }',
     'class S { ask(f) { return this.request({ send() { return this.device.sendReport!(0, f); }, accept: i => ({ value: i }) }); } }',
-    "const ok = typeof device.receiveFeatureReport === 'function';",
+    "const ok = typeof device.receiveFeatureReport === 'function';"
   ];
   for (const text of good) assert.deepEqual(structureProblems(text), [], text);
 });

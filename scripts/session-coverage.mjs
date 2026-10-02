@@ -30,7 +30,8 @@ const SNIPPET_LENGTH = 110;
 export function unrunCharacters(record) {
   const unrun = new Uint8Array(record.source.length);
   // Parents before children: a nested range overrides the one around it.
-  const ranges = record.functions.flatMap(fn => fn.ranges)
+  const ranges = record.functions
+    .flatMap(fn => fn.ranges)
     .sort((a, b) => a.startOffset - b.startOffset || b.endOffset - a.endOffset);
   for (const range of ranges) unrun.fill(range.count === 0 ? 1 : 0, range.startOffset, range.endOffset);
   return unrun;
@@ -40,7 +41,8 @@ export function unrunCharacters(record) {
 export function mergeUnrun(records) {
   const merged = unrunCharacters(records[0]);
   for (const record of records.slice(1)) {
-    if (record.source !== records[0].source) throw new Error(`${record.file} was transformed differently in two test processes`);
+    if (record.source !== records[0].source)
+      throw new Error(`${record.file} was transformed differently in two test processes`);
     const unrun = unrunCharacters(record);
     for (let i = 0; i < merged.length; i++) merged[i] &= unrun[i];
   }
@@ -75,7 +77,11 @@ function position(starts, offset) {
 }
 
 function inlineSourceMap(source) {
-  const matches = [...source.matchAll(/\/\/# sourceMappingURL=data:application\/json;(?:charset=utf-8;)?base64,([A-Za-z0-9+/=]+)/g)];
+  const matches = [
+    ...source.matchAll(
+      /\/\/# sourceMappingURL=data:application\/json;(?:charset=utf-8;)?base64,([A-Za-z0-9+/=]+)/g
+    )
+  ];
   if (!matches.length) throw new Error('the module has no inline source map');
   return new SourceMap(JSON.parse(Buffer.from(matches.at(-1)[1], 'base64').toString('utf8')));
 }
@@ -144,15 +150,20 @@ function main() {
     cwd: repoRoot,
     env: { ...process.env, SESSION_COVERAGE_DIR: outDir, SESSION_COVERAGE_FILES: file },
     encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024,
+    maxBuffer: 256 * 1024 * 1024
   });
-  const summary = (run.stdout.match(/^# (tests|pass|fail) \d+$/gm) ?? []).map(line => line.slice(2)).join(', ');
-  const records = readdirSync(outDir).filter(name => name.endsWith('.json'))
+  const summary = (run.stdout.match(/^# (tests|pass|fail) \d+$/gm) ?? [])
+    .map(line => line.slice(2))
+    .join(', ');
+  const records = readdirSync(outDir)
+    .filter(name => name.endsWith('.json'))
     .map(name => JSON.parse(readFileSync(join(outDir, name), 'utf8')));
   if (!keep) rmSync(outDir, { recursive: true, force: true });
   if (run.status !== 0) {
     console.error(run.stdout.slice(-4000), run.stderr.slice(-4000));
-    console.error(`session-coverage: the tests failed (${summary}); coverage of a failing run is not reported`);
+    console.error(
+      `session-coverage: the tests failed (${summary}); coverage of a failing run is not reported`
+    );
     process.exit(1);
   }
   if (!records.length) {
@@ -160,7 +171,11 @@ function main() {
     process.exit(1);
   }
   const unrun = mergeUnrun(records);
-  const spans = mapSpans(records[0], unrunSpans(records[0].source, unrun), readFileSync(join(repoRoot, file), 'utf8'));
+  const spans = mapSpans(
+    records[0],
+    unrunSpans(records[0].source, unrun),
+    readFileSync(join(repoRoot, file), 'utf8')
+  );
   console.log(`${file}: ${tests.length} test files (${summary}), ${records.length} processes loaded it`);
   console.log(`never run: ${spans.length} spans`);
   for (const span of spans) {

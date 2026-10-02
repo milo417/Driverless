@@ -8,24 +8,24 @@ Driverless includes shadcn-style component scaffolding, React, Radix primitives,
 
 The table lists all 14 declared direct runtime dependencies plus two declared development dependencies relevant to the server runtime. A declaration does not establish that every package is included in every generated bundle. Original available license files have been retained unchanged in `vendor/licenses/`. Exact versions, hashes and source package information from the 2026-09-07 review are also recorded in `research/artifacts/code-origin-audit.json`; that snapshot predates `xz-decompress` (documented below) and still lists 14 packages that have since been removed.
 
-| Package | Installed version | Declared license | Retained original notice |
-| --- | --- | --- | --- |
-| `@fontsource-variable/geist` | 5.3.0 | OFL-1.1 | [LICENSE](vendor/licenses/fontsource-variable-geist-LICENSE) |
-| `@fontsource-variable/geist-mono` | 5.3.0 | OFL-1.1 | [LICENSE](vendor/licenses/fontsource-variable-geist-mono-LICENSE) |
-| `class-variance-authority` | 0.7.1 | Apache-2.0 | [LICENSE](vendor/licenses/class-variance-authority-LICENSE) |
-| `clsx` | 2.1.1 | MIT | [License](vendor/licenses/clsx-license) |
-| `embla-carousel-react` | 8.6.0 | MIT | Package declaration only; see gap below |
-| `lucide-react` | 1.31.0 | ISC; bundled notice also covers Feather-derived icons under MIT | [Combined notice](vendor/licenses/lucide-react-LICENSE) |
-| `next` | 16.2.6 | MIT | [License](vendor/licenses/next-license.md) |
-| `pg` | 8.23.0 | MIT | [LICENSE](vendor/licenses/pg-LICENSE) |
-| `radix-ui` | 1.6.7 | MIT | [LICENSE](vendor/licenses/radix-ui-LICENSE) |
-| `react` | 19.2.6 | MIT | [LICENSE](vendor/licenses/react-LICENSE) |
-| `react-dom` | 19.2.6 | MIT | [LICENSE](vendor/licenses/react-dom-LICENSE) |
-| `tailwind-merge` | 3.6.0 | MIT | [LICENSE](vendor/licenses/tailwind-merge-LICENSE.md) |
-| `xz-decompress` | 0.2.3 | MIT; bundled xz-embedded declares public domain | [Bundled attribution](vendor/licenses/xz-decompress-NOTICE) |
-| `zod` | 3.25.76 | MIT | [LICENSE](vendor/licenses/zod-LICENSE) |
-| `vinext` | 0.0.50 | MIT | [LICENSE](vendor/licenses/vinext-LICENSE) |
-| `react-server-dom-webpack` | 19.2.6 | MIT | [LICENSE](vendor/licenses/react-server-dom-webpack-LICENSE) |
+| Package                           | Installed version | Declared license                                                | Retained original notice                                          |
+| --------------------------------- | ----------------- | --------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `@fontsource-variable/geist`      | 5.3.0             | OFL-1.1                                                         | [LICENSE](vendor/licenses/fontsource-variable-geist-LICENSE)      |
+| `@fontsource-variable/geist-mono` | 5.3.0             | OFL-1.1                                                         | [LICENSE](vendor/licenses/fontsource-variable-geist-mono-LICENSE) |
+| `class-variance-authority`        | 0.7.1             | Apache-2.0                                                      | [LICENSE](vendor/licenses/class-variance-authority-LICENSE)       |
+| `clsx`                            | 2.1.1             | MIT                                                             | [License](vendor/licenses/clsx-license)                           |
+| `embla-carousel-react`            | 8.6.0             | MIT                                                             | Package declaration only; see gap below                           |
+| `lucide-react`                    | 1.31.0            | ISC; bundled notice also covers Feather-derived icons under MIT | [Combined notice](vendor/licenses/lucide-react-LICENSE)           |
+| `next`                            | 16.2.6            | MIT                                                             | [License](vendor/licenses/next-license.md)                        |
+| `pg`                              | 8.23.0            | MIT                                                             | [LICENSE](vendor/licenses/pg-LICENSE)                             |
+| `radix-ui`                        | 1.6.7             | MIT                                                             | [LICENSE](vendor/licenses/radix-ui-LICENSE)                       |
+| `react`                           | 19.2.6            | MIT                                                             | [LICENSE](vendor/licenses/react-LICENSE)                          |
+| `react-dom`                       | 19.2.6            | MIT                                                             | [LICENSE](vendor/licenses/react-dom-LICENSE)                      |
+| `tailwind-merge`                  | 3.6.0             | MIT                                                             | [LICENSE](vendor/licenses/tailwind-merge-LICENSE.md)              |
+| `xz-decompress`                   | 0.2.3             | MIT; bundled xz-embedded declares public domain                 | [Bundled attribution](vendor/licenses/xz-decompress-NOTICE)       |
+| `zod`                             | 3.25.76           | MIT                                                             | [LICENSE](vendor/licenses/zod-LICENSE)                            |
+| `vinext`                          | 0.0.50            | MIT                                                             | [LICENSE](vendor/licenses/vinext-LICENSE)                         |
+| `react-server-dom-webpack`        | 19.2.6            | MIT                                                             | [LICENSE](vendor/licenses/react-server-dom-webpack-LICENSE)       |
 
 The installed `embla-carousel-react` package did not contain a matching license, copying or notice file in the inspected package tree. Its package manifest declares the license listed above. The corresponding official version-tag license page was unavailable during review, so the exact source notice has not been obtained. Do not replace this gap with an invented copyright notice. Obtain the relevant version's original notice before distributing a bundle that includes it.
 

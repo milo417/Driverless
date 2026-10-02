@@ -4,7 +4,11 @@ import { hidDeviceIncludes } from '../hid-feature-group';
 import type { DeviceRuntimeState, MouseSessionOptions } from '../runtime';
 import { emitWritePhase } from '../write-progress';
 import {
-  DeviceError, tagTransportRejection, toDeviceError, type DeviceErrorCode, type DeviceErrorInit,
+  DeviceError,
+  tagTransportRejection,
+  toDeviceError,
+  type DeviceErrorCode,
+  type DeviceErrorInit
 } from './device-error';
 import type { HidHost, HidTransport, InputReport } from './transport';
 import { writeRefusal, type WriteRefusal, type WriteTarget } from './write-gate';
@@ -31,7 +35,7 @@ function sessionText(label: string) {
     readOnly: `${label} settings are read-only. Read settings again before applying.`,
     unavailable: `${label} does not offer this setting in the current settings.`,
     /** An input report arrived with no request waiting, and the config says that ends the session. */
-    unexpectedInput: `Unexpected ${label} input report.`,
+    unexpectedInput: `Unexpected ${label} input report.`
   };
 }
 
@@ -88,13 +92,18 @@ interface PendingRequest {
   cancel: (error: DeviceError) => void;
 }
 
-interface Writing { target: WriteTarget; sent: boolean }
+interface Writing {
+  target: WriteTarget;
+  sent: boolean;
+}
 
 /** One owner per device object, across every family: a second session cannot open a device another one holds. */
 const OWNERS = new WeakMap<object, symbol>();
 
-export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeState, Shown = unknown>
-  extends EventTarget {
+export abstract class HidSession<
+  S extends DeviceRuntimeState = DeviceRuntimeState,
+  Shown = unknown
+> extends EventTarget {
   protected readonly device: HidTransport;
   protected readonly timeout: number;
   /** The last state shown to the UI; cleared when the session ends. */
@@ -131,8 +140,12 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   /** One line per family: re-run the matcher, or compare the descriptor or channel it was opened with. */
   protected abstract identityHolds(): boolean;
 
-  protected get failure(): DeviceError | undefined { return this.ended; }
-  protected get owned(): boolean { return this.ownsDevice; }
+  protected get failure(): DeviceError | undefined {
+    return this.ended;
+  }
+  protected get owned(): boolean {
+    return this.ownsDevice;
+  }
 
   protected fail(code: DeviceErrorCode, message: string, init?: DeviceErrorInit): DeviceError {
     return new DeviceError(code, message, init);
@@ -204,7 +217,7 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
         this.ownsDevice = false;
       },
       timeoutMs: this.timeout,
-      label: this.config.label,
+      label: this.config.label
     });
     return this.closer();
   }
@@ -218,7 +231,9 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
     try {
       await this.close();
     } catch (error) {
-      throw this.fail('close-failed', error instanceof Error ? error.message : String(error), { cause: error });
+      throw this.fail('close-failed', error instanceof Error ? error.message : String(error), {
+        cause: error
+      });
     }
   }
 
@@ -342,9 +357,12 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
         cancel: error => {
           clearTimeout(timer);
           reject(error);
-        },
+        }
       };
-      const timer = globalThis.setTimeout(() => this.requestTimedOut(spec, sent, resolve, reject), this.timeout);
+      const timer = globalThis.setTimeout(
+        () => this.requestTimedOut(spec, sent, resolve, reject),
+        this.timeout
+      );
       this.pending = pending;
       Promise.resolve()
         .then(() => {
@@ -360,7 +378,10 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   }
 
   private requestTimedOut<R>(
-    spec: RequestSpec<R>, sent: boolean, resolve: (value: R) => void, reject: (error: DeviceError) => void,
+    spec: RequestSpec<R>,
+    sent: boolean,
+    resolve: (value: R) => void,
+    reject: (error: DeviceError) => void
   ): void {
     const outcome = spec.onTimeout?.(sent) ?? 'end';
     if (outcome === 'end') {
@@ -419,8 +440,11 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
    * after sending() let a frame out, the error says the device may have
    * changed.
    */
-  protected writeSetting<R>(target: WriteTarget, consent: { confirm: true } | undefined,
-    prepare: () => () => Promise<R>): Promise<R> {
+  protected writeSetting<R>(
+    target: WriteTarget,
+    consent: { confirm: true } | undefined,
+    prepare: () => () => Promise<R>
+  ): Promise<R> {
     if (this.ended) return Promise.reject(this.ended);
     const refused = { keepSession: true, setting: target.setting };
     if (consent?.confirm !== true) {
@@ -455,10 +479,14 @@ export abstract class HidSession<S extends DeviceRuntimeState = DeviceRuntimeSta
   /** Wraps the code that lets a write frame out. The gate is checked here, against the last shown state. */
   protected async sending<T>(send: () => Promise<T>): Promise<T> {
     const writing = this.writing;
-    if (!writing) throw this.fail('internal', `${this.config.label} tried to send a write outside writeSetting().`);
+    if (!writing)
+      throw this.fail('internal', `${this.config.label} tried to send a write outside writeSetting().`);
     const refusal = writeRefusal(this.state, writing.target);
     if (refusal) {
-      throw this.fail(refusal, this.refusalText(refusal), { keepSession: true, setting: writing.target.setting });
+      throw this.fail(refusal, this.refusalText(refusal), {
+        keepSession: true,
+        setting: writing.target.setting
+      });
     }
     writing.sent = true;
     emitWritePhase(this, 'sending');
@@ -500,7 +528,11 @@ function prepareFailure(thrown: unknown): DeviceError {
 }
 
 /** Keeps the first value and the first error reply; an error wins over a value unless the first reply wins. */
-function nextReply<R>(current: Verdict<R> | undefined, next: Verdict<R>, firstReplyWins: boolean): Verdict<R> {
+function nextReply<R>(
+  current: Verdict<R> | undefined,
+  next: Verdict<R>,
+  firstReplyWins: boolean
+): Verdict<R> {
   if (!current) return next;
   if (firstReplyWins) return current;
   if ('error' in current) return current;

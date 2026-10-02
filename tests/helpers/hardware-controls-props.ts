@@ -1,7 +1,9 @@
 import type { HardwareControlsProps } from '../../components/mouse-controls/hardware-controls';
 import { createDpiDraftStore } from '../../lib/protocols/dpi-drafts';
 
-const neverWrite = () => { throw new Error('This render must not write.'); };
+const neverWrite = () => {
+  throw new Error('This render must not write.');
+};
 
 /**
  * What HardwareSession hands HardwareControls for one device: empty draft
@@ -17,6 +19,6 @@ export function hardwareControlsProps(): Omit<HardwareControlsProps, 'state' | '
     dpiSessionId: 'session',
     onApply: neverWrite,
     onApplyDpi: neverWrite,
-    onApplyCommand: neverWrite,
+    onApplyCommand: neverWrite
   };
 }

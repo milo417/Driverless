@@ -6,7 +6,10 @@ export type CatalogConnectTarget = {
 };
 
 /** A catalog name is a chooser hint, never a device identity or capability. */
-export async function requestCatalogDevices(hid: Pick<HidApi, 'requestDevice'>, target: CatalogConnectTarget): Promise<{ devices: HidDevice[]; identificationOnly: boolean }> {
+export async function requestCatalogDevices(
+  hid: Pick<HidApi, 'requestDevice'>,
+  target: CatalogConnectTarget
+): Promise<{ devices: HidDevice[]; identificationOnly: boolean }> {
   const filters = target.identifiers.map(({ vendorId, productId }) => ({ vendorId, productId }));
   // Keep requestDevice before the first await so the caller's click grants the
   // chooser its transient user activation. Never open the chooser from an effect.

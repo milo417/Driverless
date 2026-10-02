@@ -11,10 +11,25 @@ import { hardwareControlsProps } from '../helpers/hardware-controls-props';
 
 const device = new AeroxDevice();
 const session = createSteelSeriesAerox3Session(device, { hidApi: new EventTarget() as unknown as HidApi });
-const record = { ready: false, busy: false, stale: false, error: '', successes: 0, commands: [] as unknown[], state: null as DeviceRuntimeState | null };
+const record = {
+  ready: false,
+  busy: false,
+  stale: false,
+  error: '',
+  successes: 0,
+  commands: [] as unknown[],
+  state: null as DeviceRuntimeState | null
+};
 const bridge: Record<string, unknown> = {
-  snapshot: () => structuredClone({ ...record, fixtureKind, raw: device.snapshot(), sent: device.sent.map(frame => [...frame]), saveCalls: device.saveCalls }),
-  disconnect: () => session.disconnect(),
+  snapshot: () =>
+    structuredClone({
+      ...record,
+      fixtureKind,
+      raw: device.snapshot(),
+      sent: device.sent.map(frame => [...frame]),
+      saveCalls: device.saveCalls
+    }),
+  disconnect: () => session.disconnect()
 };
 Object.assign(window, { steelseriesUI: bridge });
 
@@ -30,34 +45,73 @@ function App() {
   useEffect(() => {
     const receive = (event: Event) => setState((event as CustomEvent<DeviceRuntimeState>).detail);
     session.addEventListener('statechange', receive);
-    session.connect().then(() => { record.ready = true; }).catch(error => setError(String(error)));
-    return () => { session.removeEventListener('statechange', receive); void session.disconnect(); };
+    session
+      .connect()
+      .then(() => {
+        record.ready = true;
+      })
+      .catch(error => setError(String(error)));
+    return () => {
+      session.removeEventListener('statechange', receive);
+      void session.disconnect();
+    };
   }, []);
   async function execute(operation: () => Promise<DeviceRuntimeState>, command: unknown, recovery = false) {
-    if (record.busy || record.stale && !recovery) return;
-    setBusy(true); setError(''); record.commands.push(command);
+    if (record.busy || (record.stale && !recovery)) return;
+    setBusy(true);
+    setError('');
+    record.commands.push(command);
     try {
       const next = await operation();
-      record.successes++; setState(next); setStale(false);
+      record.successes++;
+      setState(next);
+      setStale(false);
       return next;
-    } catch (error) { setError(String(error)); setStale(true); }
-    finally { setBusy(false); }
+    } catch (error) {
+      setError(String(error));
+      setStale(true);
+    } finally {
+      setBusy(false);
+    }
   }
   Object.assign(bridge, {
-    setBusy: forceBusy, setStale: forceStale,
+    setBusy: forceBusy,
+    setStale: forceStale,
     read: () => execute(() => session.read(), { kind: 'read' }, true),
-    setOptionalValues: (pollingCode: number, brightness: number) => { device.poll = pollingCode; device.brightness = brightness; },
-    ignoreNextSettings: (commands: number[]) => { device.ignoreSettings = new Set(commands); },
+    setOptionalValues: (pollingCode: number, brightness: number) => {
+      device.poll = pollingCode;
+      device.brightness = brightness;
+    },
+    ignoreNextSettings: (commands: number[]) => {
+      device.ignoreSettings = new Set(commands);
+    }
   });
-  return <main style={{ maxWidth: 1060, margin: '20px auto', padding: 24 }}>
-    <h1>SteelSeries Aerox 3: isolated UI verification</h1>
-    <p>{fixtureKind}</p>
-    <output id="fixture-status">{state ? 'ready' : 'connecting'}; {record.successes} completed actions</output>
-    {error && <p id="fixture-error" role="alert">{error}</p>}
-    <HardwareControls {...controls} state={state} connected={!!state} busy={busy || forcedBusy} readbackStale={stale || forcedStale}
-      initialTab="performance" dpiSessionId="steelseries-aerox-ui-only"
-      onApply={(kind, value, stage) => execute(() => performHardwareWrite(session, kind, value, stage), { kind, value, stage })}
-      onApplyCommand={command => execute(() => performHardwareCommand(session, command), command)} />
-  </main>;
+  return (
+    <main style={{ maxWidth: 1060, margin: '20px auto', padding: 24 }}>
+      <h1>SteelSeries Aerox 3: isolated UI verification</h1>
+      <p>{fixtureKind}</p>
+      <output id="fixture-status">
+        {state ? 'ready' : 'connecting'}; {record.successes} completed actions
+      </output>
+      {error && (
+        <p id="fixture-error" role="alert">
+          {error}
+        </p>
+      )}
+      <HardwareControls
+        {...controls}
+        state={state}
+        connected={!!state}
+        busy={busy || forcedBusy}
+        readbackStale={stale || forcedStale}
+        initialTab="performance"
+        dpiSessionId="steelseries-aerox-ui-only"
+        onApply={(kind, value, stage) =>
+          execute(() => performHardwareWrite(session, kind, value, stage), { kind, value, stage })
+        }
+        onApplyCommand={command => execute(() => performHardwareCommand(session, command), command)}
+      />
+    </main>
+  );
 }
 createRoot(document.getElementById('root')!).render(<App />);

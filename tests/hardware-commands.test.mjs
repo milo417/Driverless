@@ -4,27 +4,86 @@ import test, { after } from 'node:test';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({
+  optimizeDeps: { noDiscovery: true, include: [] },
+  appType: 'custom',
+  configFile: false,
+  root,
+  resolve: { alias: { '@': root } },
+  server: { middlewareMode: true, hmr: false, ws: false }
+});
 after(() => vite.close());
-const { canApplyHardwareCommand, canDispatchHardwareCommand, hasHardwareCommandChange, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
+const {
+  canApplyHardwareCommand,
+  canDispatchHardwareCommand,
+  hasHardwareCommandChange,
+  performHardwareCommand
+} = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const state = {
-  adapterId: 'fixture', model: 'Fixture mouse', protocolVersion: 'fixture', hardwareVerified: false, writeMode: 'experimental-device',
+  adapterId: 'fixture',
+  model: 'Fixture mouse',
+  protocolVersion: 'fixture',
+  hardwareVerified: false,
+  writeMode: 'experimental-device',
   dpiTable: { min: 100, max: 26000, step: 100, minStages: 1, maxStages: 7, axes: 'independent' },
-  dpiColors: { colors: [{ r: 255, g: 0, b: 0 }, { r: 0, g: 255, b: 0 }, { r: 0, g: 0, b: 255 }] },
+  dpiColors: {
+    colors: [
+      { r: 255, g: 0, b: 0 },
+      { r: 0, g: 255, b: 0 },
+      { r: 0, g: 0, b: 255 }
+    ]
+  },
   activeDpiStage: { current: 2, options: [1, 2, 3] },
-  telemetry: { activeStage: 2, dpiStages: [{ x: 400, y: 500 }, { x: 800, y: 900 }, { x: 1600, y: 1600 }] },
+  telemetry: {
+    activeStage: 2,
+    dpiStages: [
+      { x: 400, y: 500 },
+      { x: 800, y: 900 },
+      { x: 1600, y: 1600 }
+    ]
+  },
   settingGroups: [
-    { id: 'debounce', section: 'buttons', label: { zh: '去抖', en: 'Debounce' }, fields: [
-      { key: 'press', label: { zh: '按下', en: 'Press' }, kind: 'number', current: 2, min: 0, max: 50, step: 1 },
-      { key: 'release', label: { zh: '释放', en: 'Release' }, kind: 'number', current: 4, min: 0, max: 50, step: 1 },
-    ] },
-    { id: 'competitive', section: 'performance', label: { zh: '竞技', en: 'Competitive' }, fields: [
-      { key: 'enabled', label: { zh: '启用', en: 'Enabled' }, kind: 'boolean', current: 0 },
-    ] },
-  ],
+    {
+      id: 'debounce',
+      section: 'buttons',
+      label: { zh: '去抖', en: 'Debounce' },
+      fields: [
+        {
+          key: 'press',
+          label: { zh: '按下', en: 'Press' },
+          kind: 'number',
+          current: 2,
+          min: 0,
+          max: 50,
+          step: 1
+        },
+        {
+          key: 'release',
+          label: { zh: '释放', en: 'Release' },
+          kind: 'number',
+          current: 4,
+          min: 0,
+          max: 50,
+          step: 1
+        }
+      ]
+    },
+    {
+      id: 'competitive',
+      section: 'performance',
+      label: { zh: '竞技', en: 'Competitive' },
+      fields: [{ key: 'enabled', label: { zh: '启用', en: 'Enabled' }, kind: 'boolean', current: 0 }]
+    }
+  ]
 };
 const group = { kind: 'settingGroup', groupId: 'debounce', values: { press: 3, release: 4 } };
-const table = { kind: 'dpiTable', stages: [{ x: 400, y: 600 }, { x: 800, y: 900 }] };
+const table = {
+  kind: 'dpiTable',
+  stages: [
+    { x: 400, y: 600 },
+    { x: 800, y: 900 }
+  ]
+};
 const color = { kind: 'dpiColor', stage: 2, color: { r: 0, g: 128, b: 255 } };
 
 const parameterState = {
@@ -33,21 +92,42 @@ const parameterState = {
     actions: [
       { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
       { id: 'dpi.lock', label: { zh: 'DPI 锁定', en: 'DPI lock' }, category: 'dpi' },
-      { id: 'mouse.multi', label: { zh: '连击', en: 'Multiple clicks' } },
+      { id: 'mouse.multi', label: { zh: '连击', en: 'Multiple clicks' } }
     ],
     parameters: [
-      { actionId: 'dpi.lock', fields: [{ key: 'dpi', label: { zh: 'DPI', en: 'DPI' }, kind: 'number', min: 50, max: 26000, step: 50 }] },
-      { actionId: 'mouse.multi', fields: [
-        { key: 'count', label: { zh: '次数', en: 'Count' }, kind: 'number', min: 1, max: 255, step: 1 },
-        { key: 'interval', label: { zh: '间隔', en: 'Interval' }, kind: 'number', min: 1, max: 1000, step: 1, unit: 'ms' },
-      ] },
+      {
+        actionId: 'dpi.lock',
+        fields: [
+          { key: 'dpi', label: { zh: 'DPI', en: 'DPI' }, kind: 'number', min: 50, max: 26000, step: 50 }
+        ]
+      },
+      {
+        actionId: 'mouse.multi',
+        fields: [
+          { key: 'count', label: { zh: '次数', en: 'Count' }, kind: 'number', min: 1, max: 255, step: 1 },
+          {
+            key: 'interval',
+            label: { zh: '间隔', en: 'Interval' },
+            kind: 'number',
+            min: 1,
+            max: 1000,
+            step: 1,
+            unit: 'ms'
+          }
+        ]
+      }
     ],
     buttons: [
       { id: 1, current: 'mouse.left', options: ['mouse.left'] },
-      { id: 4, current: 'dpi.lock', options: ['mouse.left', 'dpi.lock', 'mouse.multi'], parameters: { dpi: 400 } },
-      { id: 5, current: 'mouse.left', options: ['mouse.left', 'dpi.lock'] },
-    ],
-  },
+      {
+        id: 4,
+        current: 'dpi.lock',
+        options: ['mouse.left', 'dpi.lock', 'mouse.multi'],
+        parameters: { dpi: 400 }
+      },
+      { id: 5, current: 'mouse.left', options: ['mouse.left', 'dpi.lock'] }
+    ]
+  }
 };
 
 test('parameterized actions validate their own complete fields, current readback and per-button permissions', () => {
@@ -55,49 +135,137 @@ test('parameterized actions validate their own complete fields, current readback
   assert.equal(canApplyHardwareCommand(parameterState, command), true);
   assert.equal(hasHardwareCommandChange(parameterState, command), true);
   assert.equal(hasHardwareCommandChange(parameterState, { ...command, values: { dpi: 400 } }), false);
-  assert.equal(hasHardwareCommandChange(parameterState, { ...command, button: 5, values: { dpi: 400 } }), true);
-  assert.equal(canApplyHardwareCommand(parameterState, { kind: 'buttonAction', button: 4, actionId: 'dpi.lock' }), false);
+  assert.equal(
+    hasHardwareCommandChange(parameterState, { ...command, button: 5, values: { dpi: 400 } }),
+    true
+  );
+  assert.equal(
+    canApplyHardwareCommand(parameterState, { kind: 'buttonAction', button: 4, actionId: 'dpi.lock' }),
+    false
+  );
   assert.equal(canApplyHardwareCommand(parameterState, { ...command, button: 1 }), false);
-  assert.equal(canApplyHardwareCommand(parameterState, { ...command, button: 5, actionId: 'mouse.multi', values: { count: 2, interval: 100 } }), false);
-  assert.equal(canApplyHardwareCommand(parameterState, { ...command, actionId: 'mouse.multi', values: { count: 2, interval: 100 } }), true);
-  for (const values of [{}, { dpi: 800, interval: 1 }, { dpi: 801 }, { dpi: 0 }, { dpi: 26050 }, { dpi: NaN }, { dpi: '800' }, null, [800], Object.create({ dpi: 800 })]) {
+  assert.equal(
+    canApplyHardwareCommand(parameterState, {
+      ...command,
+      button: 5,
+      actionId: 'mouse.multi',
+      values: { count: 2, interval: 100 }
+    }),
+    false
+  );
+  assert.equal(
+    canApplyHardwareCommand(parameterState, {
+      ...command,
+      actionId: 'mouse.multi',
+      values: { count: 2, interval: 100 }
+    }),
+    true
+  );
+  for (const values of [
+    {},
+    { dpi: 800, interval: 1 },
+    { dpi: 801 },
+    { dpi: 0 },
+    { dpi: 26050 },
+    { dpi: NaN },
+    { dpi: '800' },
+    null,
+    [800],
+    Object.create({ dpi: 800 })
+  ]) {
     assert.equal(canApplyHardwareCommand(parameterState, { ...command, values }), false);
   }
   for (const current of [undefined, { dpi: 801 }, { dpi: 400, unused: 1 }]) {
-    const buttons = parameterState.buttonActions.buttons.map(button => button.id === 4 ? { ...button, parameters: current } : button);
-    assert.equal(canApplyHardwareCommand({ ...parameterState, buttonActions: { ...parameterState.buttonActions, buttons } }, command), false);
+    const buttons = parameterState.buttonActions.buttons.map(button =>
+      button.id === 4 ? { ...button, parameters: current } : button
+    );
+    assert.equal(
+      canApplyHardwareCommand(
+        { ...parameterState, buttonActions: { ...parameterState.buttonActions, buttons } },
+        command
+      ),
+      false
+    );
   }
-  const duplicate = { ...parameterState, buttonActions: { ...parameterState.buttonActions, parameters: [...parameterState.buttonActions.parameters, parameterState.buttonActions.parameters[0]] } };
+  const duplicate = {
+    ...parameterState,
+    buttonActions: {
+      ...parameterState.buttonActions,
+      parameters: [...parameterState.buttonActions.parameters, parameterState.buttonActions.parameters[0]]
+    }
+  };
   assert.equal(canApplyHardwareCommand(duplicate, command), false);
-  const fields = [parameterState.buttonActions.parameters[0].fields[0], parameterState.buttonActions.parameters[0].fields[0]];
-  const invalid = { ...parameterState, buttonActions: { ...parameterState.buttonActions, parameters: [{ actionId: 'dpi.lock', fields }] } };
+  const fields = [
+    parameterState.buttonActions.parameters[0].fields[0],
+    parameterState.buttonActions.parameters[0].fields[0]
+  ];
+  const invalid = {
+    ...parameterState,
+    buttonActions: { ...parameterState.buttonActions, parameters: [{ actionId: 'dpi.lock', fields }] }
+  };
   assert.equal(canApplyHardwareCommand(invalid, command), false);
   for (const parameters of [null, {}, [null], [{ actionId: '' }]]) {
     const malformed = { ...parameterState, buttonActions: { ...parameterState.buttonActions, parameters } };
     assert.equal(canApplyHardwareCommand(malformed, command), false);
-    assert.equal(canApplyHardwareCommand(malformed, { kind: 'buttonAction', button: 4, actionId: 'mouse.left' }), false);
+    assert.equal(
+      canApplyHardwareCommand(malformed, { kind: 'buttonAction', button: 4, actionId: 'mouse.left' }),
+      false
+    );
   }
 });
 
 test('parameter dispatch calls its dedicated session method', async () => {
   const calls = [];
-  const session = { async setButtonParameters(...args) { calls.push(args); return parameterState; } };
+  const session = {
+    async setButtonParameters(...args) {
+      calls.push(args);
+      return parameterState;
+    }
+  };
   const command = { kind: 'buttonParameters', button: 4, actionId: 'dpi.lock', values: { dpi: 800 } };
   assert.equal(canDispatchHardwareCommand(parameterState, session, command), true);
   assert.equal(canDispatchHardwareCommand(parameterState, {}, command), false);
-  assert.equal(canDispatchHardwareCommand({ ...parameterState, writeMode: 'read-only' }, session, command), false);
+  assert.equal(
+    canDispatchHardwareCommand({ ...parameterState, writeMode: 'read-only' }, session, command),
+    false
+  );
   assert.equal(await performHardwareCommand(session, command), parameterState);
   assert.deepEqual(calls, [[4, 'dpi.lock', { dpi: 800 }, { confirm: true }]]);
-  await assert.rejects(performHardwareCommand({ setButtonAction() { throw new Error('No parameter-free fallback'); } }, command));
+  await assert.rejects(
+    performHardwareCommand(
+      {
+        setButtonAction() {
+          throw new Error('No parameter-free fallback');
+        }
+      },
+      command
+    )
+  );
 });
 
 test('complete setting groups preserve fields and accept only exact keys and device bounds', () => {
   assert.equal(canApplyHardwareCommand(state, group), true);
-  for (const values of [{ press: 3 }, { press: 3, release: 4, extra: 1 }, { press: 3.5, release: 4 }, { press: 51, release: 4 }, { press: NaN, release: 4 }, Object.create({ press: 3, release: 4 }), [3, 4], null]) {
+  for (const values of [
+    { press: 3 },
+    { press: 3, release: 4, extra: 1 },
+    { press: 3.5, release: 4 },
+    { press: 51, release: 4 },
+    { press: NaN, release: 4 },
+    Object.create({ press: 3, release: 4 }),
+    [3, 4],
+    null
+  ]) {
     assert.equal(canApplyHardwareCommand(state, { ...group, values }), false);
   }
-  for (const groupId of ['missing', '__proto__', 'constructor']) assert.equal(canApplyHardwareCommand(state, { ...group, groupId }), false);
-  assert.equal(canApplyHardwareCommand({ ...state, settingGroups: [...state.settingGroups, state.settingGroups[0]] }, group), false);
+  for (const groupId of ['missing', '__proto__', 'constructor'])
+    assert.equal(canApplyHardwareCommand(state, { ...group, groupId }), false);
+  assert.equal(
+    canApplyHardwareCommand(
+      { ...state, settingGroups: [...state.settingGroups, state.settingGroups[0]] },
+      group
+    ),
+    false
+  );
   const bad = structuredClone(state);
   bad.settingGroups[0].fields[0].current = 99;
   assert.equal(canApplyHardwareCommand(bad, group), false);
@@ -107,8 +275,24 @@ test('complete setting groups preserve fields and accept only exact keys and dev
 });
 
 test('booleans and discrete fields retain numeric zero without treating other values as truthy', () => {
-  for (const value of [0, 1]) assert.equal(canApplyHardwareCommand(state, { kind: 'settingGroup', groupId: 'competitive', values: { enabled: value } }), true);
-  for (const value of [-1, 2, true, false, '1', NaN]) assert.equal(canApplyHardwareCommand(state, { kind: 'settingGroup', groupId: 'competitive', values: { enabled: value } }), false);
+  for (const value of [0, 1])
+    assert.equal(
+      canApplyHardwareCommand(state, {
+        kind: 'settingGroup',
+        groupId: 'competitive',
+        values: { enabled: value }
+      }),
+      true
+    );
+  for (const value of [-1, 2, true, false, '1', NaN])
+    assert.equal(
+      canApplyHardwareCommand(state, {
+        kind: 'settingGroup',
+        groupId: 'competitive',
+        values: { enabled: value }
+      }),
+      false
+    );
   const discrete = structuredClone(state);
   discrete.settingGroups[0].fields[0].options = [0, 2, 4, 8];
   assert.equal(canApplyHardwareCommand(discrete, group), false);
@@ -117,37 +301,79 @@ test('booleans and discrete fields retain numeric zero without treating other va
 
 test('whole DPI tables allow independent axes and count changes while preserving the active stage', () => {
   assert.equal(canApplyHardwareCommand(state, table), true);
-  assert.equal(canApplyHardwareCommand(state, { ...table, stages: [...state.telemetry.dpiStages, { x: 3200, y: 6400 }] }), true);
-  for (const stages of [[], [{ x: 400, y: 400 }], [{ x: 450, y: 500 }, { x: 800, y: 800 }], [{ x: 400, y: 26001 }, { x: 800, y: 800 }], Array(8).fill({ x: 400, y: 400 }), [null, { x: 800, y: 800 }]]) assert.equal(canApplyHardwareCommand(state, { ...table, stages }), false);
-  assert.equal(canApplyHardwareCommand({ ...state, activeDpiStage: undefined, telemetry: { ...state.telemetry, activeStage: undefined } }, table), false);
+  assert.equal(
+    canApplyHardwareCommand(state, {
+      ...table,
+      stages: [...state.telemetry.dpiStages, { x: 3200, y: 6400 }]
+    }),
+    true
+  );
+  for (const stages of [
+    [],
+    [{ x: 400, y: 400 }],
+    [
+      { x: 450, y: 500 },
+      { x: 800, y: 800 }
+    ],
+    [
+      { x: 400, y: 26001 },
+      { x: 800, y: 800 }
+    ],
+    Array(8).fill({ x: 400, y: 400 }),
+    [null, { x: 800, y: 800 }]
+  ])
+    assert.equal(canApplyHardwareCommand(state, { ...table, stages }), false);
+  assert.equal(
+    canApplyHardwareCommand(
+      { ...state, activeDpiStage: undefined, telemetry: { ...state.telemetry, activeStage: undefined } },
+      table
+    ),
+    false
+  );
   assert.equal(canApplyHardwareCommand({ ...state, dpiTable: { ...state.dpiTable, step: 0 } }, table), false);
-  const linked = { ...state, dpiTable: { ...state.dpiTable, axes: 'linked' }, telemetry: { ...state.telemetry, dpiStages: state.telemetry.dpiStages.map(({ x }) => ({ x, y: x })) } };
+  const linked = {
+    ...state,
+    dpiTable: { ...state.dpiTable, axes: 'linked' },
+    telemetry: { ...state.telemetry, dpiStages: state.telemetry.dpiStages.map(({ x }) => ({ x, y: x })) }
+  };
   assert.equal(canApplyHardwareCommand(linked, table), false);
-  assert.equal(canApplyHardwareCommand(linked, { ...table, stages: table.stages.map(({ x }) => ({ x, y: x })) }), true);
+  assert.equal(
+    canApplyHardwareCommand(linked, { ...table, stages: table.stages.map(({ x }) => ({ x, y: x })) }),
+    true
+  );
 });
 
 test('a device may restrict a boolean choice until its prerequisite is satisfied', () => {
   const gated = structuredClone(state);
   const field = gated.settingGroups[1].fields[0];
-  const command = {kind:'settingGroup',groupId:'competitive',values:{enabled:0}};
-  field.current = 1; field.options = [1];
-  assert.equal(canApplyHardwareCommand(gated,command),false);
-  assert.equal(canDispatchHardwareCommand(gated,{setSettingGroup() {}},command),false);
-  assert.equal(canApplyHardwareCommand(gated,{...command,values:{enabled:1}}),true);
-  field.options = [0,1];
-  assert.equal(canDispatchHardwareCommand(gated,{setSettingGroup() {}},command),true);
-  for (const options of [[],[1,2],[0,true],[0,NaN]]) {
+  const command = { kind: 'settingGroup', groupId: 'competitive', values: { enabled: 0 } };
+  field.current = 1;
+  field.options = [1];
+  assert.equal(canApplyHardwareCommand(gated, command), false);
+  assert.equal(canDispatchHardwareCommand(gated, { setSettingGroup() {} }, command), false);
+  assert.equal(canApplyHardwareCommand(gated, { ...command, values: { enabled: 1 } }), true);
+  field.options = [0, 1];
+  assert.equal(canDispatchHardwareCommand(gated, { setSettingGroup() {} }, command), true);
+  for (const options of [[], [1, 2], [0, true], [0, NaN]]) {
     field.options = options;
-    assert.equal(canApplyHardwareCommand(gated,command),false);
+    assert.equal(canApplyHardwareCommand(gated, command), false);
   }
 });
 
 test('DPI colors require a known stored stage and integer RGB bytes', () => {
   assert.equal(canApplyHardwareCommand(state, color), true);
-  for (const stage of [0, 4, 1.5, NaN]) assert.equal(canApplyHardwareCommand(state, { ...color, stage }), false);
-  for (const value of [-1, 256, 0.5, NaN, '1']) assert.equal(canApplyHardwareCommand(state, { ...color, color: { r: value, g: 0, b: 0 } }), false);
+  for (const stage of [0, 4, 1.5, NaN])
+    assert.equal(canApplyHardwareCommand(state, { ...color, stage }), false);
+  for (const value of [-1, 256, 0.5, NaN, '1'])
+    assert.equal(canApplyHardwareCommand(state, { ...color, color: { r: value, g: 0, b: 0 } }), false);
   assert.equal(canApplyHardwareCommand({ ...state, dpiColors: undefined }, color), false);
-  assert.equal(canApplyHardwareCommand({ ...state, dpiColors: { colors: [{ r: 999, g: 0, b: 0 }, ...state.dpiColors.colors.slice(1)] } }, color), false);
+  assert.equal(
+    canApplyHardwareCommand(
+      { ...state, dpiColors: { colors: [{ r: 999, g: 0, b: 0 }, ...state.dpiColors.colors.slice(1)] } },
+      color
+    ),
+    false
+  );
 });
 
 test('unchanged, disconnected, read-only and unsupported operations cannot dispatch', async () => {
@@ -155,7 +381,7 @@ test('unchanged, disconnected, read-only and unsupported operations cannot dispa
   const unchanged = [
     { ...group, values: { press: 2, release: 4 } },
     { ...table, stages: structuredClone(state.telemetry.dpiStages) },
-    { ...color, color: { ...state.dpiColors.colors[1] } },
+    { ...color, color: { ...state.dpiColors.colors[1] } }
   ];
   for (const command of unchanged) assert.equal(hasHardwareCommandChange(state, command), false);
   for (const command of [group, table, color]) {
@@ -165,57 +391,127 @@ test('unchanged, disconnected, read-only and unsupported operations cannot dispa
     assert.equal(canDispatchHardwareCommand(state, {}, command), false);
     await assert.rejects(performHardwareCommand({}, command));
   }
-  for (const kind of ['setDpi', 'toString', '__proto__']) assert.equal(canApplyHardwareCommand(state, { kind }), false);
+  for (const kind of ['setDpi', 'toString', '__proto__'])
+    assert.equal(canApplyHardwareCommand(state, { kind }), false);
 });
 
 test('dispatch calls exactly one consented setter', async () => {
   const calls = [];
-  const session = Object.fromEntries(['setSettingGroup', 'setDpiTable', 'setDpiColor'].map(method => [method, async (...args) => { calls.push([method, ...args]); return state; }]));
-  const pending = [performHardwareCommand(session, group), performHardwareCommand(session, table), performHardwareCommand(session, color)];
+  const session = Object.fromEntries(
+    ['setSettingGroup', 'setDpiTable', 'setDpiColor'].map(method => [
+      method,
+      async (...args) => {
+        calls.push([method, ...args]);
+        return state;
+      }
+    ])
+  );
+  const pending = [
+    performHardwareCommand(session, group),
+    performHardwareCommand(session, table),
+    performHardwareCommand(session, color)
+  ];
   assert.deepEqual(await Promise.all(pending), [state, state, state]);
   assert.deepEqual(calls, [
     ['setSettingGroup', 'debounce', group.values, { confirm: true }],
     ['setDpiTable', table.stages, { confirm: true }],
-    ['setDpiColor', 2, color.color, { confirm: true }],
+    ['setDpiColor', 2, color.color, { confirm: true }]
   ]);
 });
 
 test('semantic button actions require an exact button, known action and per-button permission', async () => {
-  const mapped = { ...state, buttonActions: {
-    actions: [
-      { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
-      { id: 'mouse.disabled', label: { zh: '禁用', en: 'Disabled' } },
-      { id: 'dpi.cycle', label: { zh: '循环 DPI', en: 'Cycle DPI' } },
-    ],
-    buttons: [{ id: 1, current: 'mouse.left', options: ['mouse.left'] }, { id: 4, current: 'dpi.cycle', options: ['mouse.left', 'mouse.disabled', 'dpi.cycle'] }],
-  } };
+  const mapped = {
+    ...state,
+    buttonActions: {
+      actions: [
+        { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
+        { id: 'mouse.disabled', label: { zh: '禁用', en: 'Disabled' } },
+        { id: 'dpi.cycle', label: { zh: '循环 DPI', en: 'Cycle DPI' } }
+      ],
+      buttons: [
+        { id: 1, current: 'mouse.left', options: ['mouse.left'] },
+        { id: 4, current: 'dpi.cycle', options: ['mouse.left', 'mouse.disabled', 'dpi.cycle'] }
+      ]
+    }
+  };
   const command = { kind: 'buttonAction', button: 4, actionId: 'mouse.disabled' };
   assert.equal(canApplyHardwareCommand(mapped, command), true);
   assert.equal(canApplyHardwareCommand(mapped, { ...command, button: 1 }), false);
-  for (const actionId of ['unknown', '__proto__', 'constructor', 1]) assert.equal(canApplyHardwareCommand(mapped, { ...command, actionId }), false);
-  for (const button of [0, 2, 33, 4.5, NaN]) assert.equal(canApplyHardwareCommand(mapped, { ...command, button }), false);
-  assert.equal(canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, buttons: [mapped.buttonActions.buttons[1], mapped.buttonActions.buttons[1]] } }, command), false);
-  assert.equal(canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, actions: [...mapped.buttonActions.actions, mapped.buttonActions.actions[0]] } }, command), false);
+  for (const actionId of ['unknown', '__proto__', 'constructor', 1])
+    assert.equal(canApplyHardwareCommand(mapped, { ...command, actionId }), false);
+  for (const button of [0, 2, 33, 4.5, NaN])
+    assert.equal(canApplyHardwareCommand(mapped, { ...command, button }), false);
+  assert.equal(
+    canApplyHardwareCommand(
+      {
+        ...mapped,
+        buttonActions: {
+          ...mapped.buttonActions,
+          buttons: [mapped.buttonActions.buttons[1], mapped.buttonActions.buttons[1]]
+        }
+      },
+      command
+    ),
+    false
+  );
+  assert.equal(
+    canApplyHardwareCommand(
+      {
+        ...mapped,
+        buttonActions: {
+          ...mapped.buttonActions,
+          actions: [...mapped.buttonActions.actions, mapped.buttonActions.actions[0]]
+        }
+      },
+      command
+    ),
+    false
+  );
   const calls = [];
-  const session = { async setButtonAction(...args) { calls.push(args); return mapped; } };
+  const session = {
+    async setButtonAction(...args) {
+      calls.push(args);
+      return mapped;
+    }
+  };
   assert.equal(canDispatchHardwareCommand(mapped, session, command), true);
   assert.equal(canDispatchHardwareCommand(mapped, session, { ...command, actionId: 'dpi.cycle' }), false);
   assert.equal(await performHardwareCommand(session, command), mapped);
   assert.deepEqual(calls, [[4, 'mouse.disabled', { confirm: true }]]);
-  await assert.rejects(performHardwareCommand({ setButtonMapping() { throw new Error('No fallback'); } }, command));
+  await assert.rejects(
+    performHardwareCommand(
+      {
+        setButtonMapping() {
+          throw new Error('No fallback');
+        }
+      },
+      command
+    )
+  );
 });
 
 test('opaque current button records can be explicitly replaced without authorizing an opaque SET', async () => {
   const calls = [];
-  const session = { async setButtonAction(...args) { calls.push(args); return state; } };
+  const session = {
+    async setButtonAction(...args) {
+      calls.push(args);
+      return state;
+    }
+  };
   for (const current of ['custom-09020d00', 'custom-060355', 'unknown.6.0.251.84']) {
-    const mapped = { ...state, buttonActions: {
-      actions: [
-        { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
-        { id: 'mouse.back', label: { zh: '后退', en: 'Back' } },
-      ],
-      buttons: [{ id: 1, current: 'mouse.left', options: ['mouse.left'] }, { id: 4, current, options: ['mouse.left', 'mouse.back'] }],
-    } };
+    const mapped = {
+      ...state,
+      buttonActions: {
+        actions: [
+          { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
+          { id: 'mouse.back', label: { zh: '后退', en: 'Back' } }
+        ],
+        buttons: [
+          { id: 1, current: 'mouse.left', options: ['mouse.left'] },
+          { id: 4, current, options: ['mouse.left', 'mouse.back'] }
+        ]
+      }
+    };
     const command = { kind: 'buttonAction', button: 4, actionId: 'mouse.back' };
     assert.equal(canApplyHardwareCommand(mapped, command), true);
     assert.equal(hasHardwareCommandChange(mapped, command), true);
@@ -224,12 +520,24 @@ test('opaque current button records can be explicitly replaced without authorizi
     assert.equal(canApplyHardwareCommand(mapped, { ...command, actionId: 'custom-invented' }), false);
     assert.equal(canApplyHardwareCommand(mapped, { ...command, button: 1 }), false);
     assert.equal(canApplyHardwareCommand({ ...mapped, writeMode: 'read-only' }, command), false);
-    assert.equal(canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, buttons: [{ id: 4, current, options: [] }] } }, command), false);
+    assert.equal(
+      canApplyHardwareCommand(
+        { ...mapped, buttonActions: { ...mapped.buttonActions, buttons: [{ id: 4, current, options: [] }] } },
+        command
+      ),
+      false
+    );
     const preserved = structuredClone(mapped);
     await performHardwareCommand(session, command);
     assert.deepEqual(mapped, preserved);
     assert.deepEqual(calls.at(-1), [4, 'mouse.back', { confirm: true }]);
-    const applied = { ...mapped, buttonActions: { ...mapped.buttonActions, buttons: [{ id: 4, current: 'mouse.back', options: ['mouse.left', 'mouse.back'] }] } };
+    const applied = {
+      ...mapped,
+      buttonActions: {
+        ...mapped.buttonActions,
+        buttons: [{ id: 4, current: 'mouse.back', options: ['mouse.left', 'mouse.back'] }]
+      }
+    };
     assert.equal(hasHardwareCommandChange(applied, command), false);
     assert.equal(canDispatchHardwareCommand(applied, session, command), false);
   }
@@ -246,7 +554,11 @@ test('opaque current records permit only complete advertised keyboard and parame
   assert.equal(canApplyHardwareCommand(mapped, { ...parameters, values: {} }), false);
   mapped.buttonActions.actions.push({ id: 'keyboard.combo', label: { zh: '键盘', en: 'Keyboard' } });
   mapped.buttonActions.buttons[1].options.push('keyboard.combo');
-  mapped.buttonActions.keyboard = { actionId: 'keyboard.combo', modifierMask: 15, usages: [{ usage: 6, label: { zh: 'C', en: 'C' } }] };
+  mapped.buttonActions.keyboard = {
+    actionId: 'keyboard.combo',
+    modifierMask: 15,
+    usages: [{ usage: 6, label: { zh: 'C', en: 'C' } }]
+  };
   const keyboard = { kind: 'keyboardBinding', button: 4, binding: { usage: 6, modifiers: 1 } };
   assert.equal(canApplyHardwareCommand(mapped, keyboard), true);
   assert.equal(hasHardwareCommandChange(mapped, keyboard), true);
@@ -255,50 +567,160 @@ test('opaque current records permit only complete advertised keyboard and parame
   assert.equal(canApplyHardwareCommand(mapped, { ...keyboard, button: 1 }), false);
 });
 
-
 test('keyboard bindings validate the advertised key set, modifier mask and per-button permissions', async () => {
-  const mapped = { ...state, buttonActions: {
-    actions: [
-      { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
-      { id: 'keyboard.combo', label: { zh: '键盘组合', en: 'Keyboard shortcut' }, category: 'keyboard' },
-      { id: 'media.play', label: { zh: '播放', en: 'Play' }, category: 'media' },
-    ],
-    keyboard: { actionId: 'keyboard.combo', modifierMask: 15, usages: [{ usage: 4, label: { zh: 'A', en: 'A' } }, { usage: 6, label: { zh: 'C', en: 'C' } }] },
-    buttons: [
-      { id: 1, current: 'mouse.left', options: ['mouse.left'] },
-      { id: 4, current: 'keyboard.combo', options: ['mouse.left', 'keyboard.combo', 'media.play'], keyboard: { usage: 4, modifiers: 1 } },
-    ],
-  } };
+  const mapped = {
+    ...state,
+    buttonActions: {
+      actions: [
+        { id: 'mouse.left', label: { zh: '左键', en: 'Left click' } },
+        { id: 'keyboard.combo', label: { zh: '键盘组合', en: 'Keyboard shortcut' }, category: 'keyboard' },
+        { id: 'media.play', label: { zh: '播放', en: 'Play' }, category: 'media' }
+      ],
+      keyboard: {
+        actionId: 'keyboard.combo',
+        modifierMask: 15,
+        usages: [
+          { usage: 4, label: { zh: 'A', en: 'A' } },
+          { usage: 6, label: { zh: 'C', en: 'C' } }
+        ]
+      },
+      buttons: [
+        { id: 1, current: 'mouse.left', options: ['mouse.left'] },
+        {
+          id: 4,
+          current: 'keyboard.combo',
+          options: ['mouse.left', 'keyboard.combo', 'media.play'],
+          keyboard: { usage: 4, modifiers: 1 }
+        }
+      ]
+    }
+  };
   const command = { kind: 'keyboardBinding', button: 4, binding: { usage: 6, modifiers: 3 } };
-  const session = { async setKeyboardBinding() { return mapped; } };
+  const session = {
+    async setKeyboardBinding() {
+      return mapped;
+    }
+  };
   assert.equal(canDispatchHardwareCommand(mapped, session, command), true);
-  const modifierOnly = { ...mapped, buttonActions: { ...mapped.buttonActions, keyboard: { ...mapped.buttonActions.keyboard, usages: [{ usage: 0, label: { zh: '仅修饰键', en: 'Modifier only' } }] } } };
+  const modifierOnly = {
+    ...mapped,
+    buttonActions: {
+      ...mapped.buttonActions,
+      keyboard: {
+        ...mapped.buttonActions.keyboard,
+        usages: [{ usage: 0, label: { zh: '仅修饰键', en: 'Modifier only' } }]
+      }
+    }
+  };
   // Keep a valid existing key while the destination key set adds modifier-only usage.
   modifierOnly.buttonActions.keyboard.usages.push(...mapped.buttonActions.keyboard.usages);
-  assert.equal(canApplyHardwareCommand(modifierOnly, { ...command, binding: { usage: 0, modifiers: 0 } }), false);
-  assert.equal(canApplyHardwareCommand(modifierOnly, { ...command, binding: { usage: 0, modifiers: 1 } }), true);
-  const restricted = { ...mapped, buttonActions: { ...mapped.buttonActions, keyboard: { ...mapped.buttonActions.keyboard, modifierOptions: [0, 1, 2, 4, 8] } } };
+  assert.equal(
+    canApplyHardwareCommand(modifierOnly, { ...command, binding: { usage: 0, modifiers: 0 } }),
+    false
+  );
+  assert.equal(
+    canApplyHardwareCommand(modifierOnly, { ...command, binding: { usage: 0, modifiers: 1 } }),
+    true
+  );
+  const restricted = {
+    ...mapped,
+    buttonActions: {
+      ...mapped.buttonActions,
+      keyboard: { ...mapped.buttonActions.keyboard, modifierOptions: [0, 1, 2, 4, 8] }
+    }
+  };
   assert.equal(canApplyHardwareCommand(restricted, command), false);
-  assert.equal(canApplyHardwareCommand(restricted, { ...command, binding: { usage: 6, modifiers: 4 } }), true);
-  for (const modifierOptions of [[], [0, 1, 1], [0, 16], [0, -1], [0, 1.5]]) assert.equal(canApplyHardwareCommand({ ...restricted, buttonActions: { ...restricted.buttonActions, keyboard: { ...restricted.buttonActions.keyboard, modifierOptions } } }, { ...command, binding: { usage: 6, modifiers: 0 } }), false);
+  assert.equal(
+    canApplyHardwareCommand(restricted, { ...command, binding: { usage: 6, modifiers: 4 } }),
+    true
+  );
+  for (const modifierOptions of [[], [0, 1, 1], [0, 16], [0, -1], [0, 1.5]])
+    assert.equal(
+      canApplyHardwareCommand(
+        {
+          ...restricted,
+          buttonActions: {
+            ...restricted.buttonActions,
+            keyboard: { ...restricted.buttonActions.keyboard, modifierOptions }
+          }
+        },
+        { ...command, binding: { usage: 6, modifiers: 0 } }
+      ),
+      false
+    );
   assert.equal(canApplyHardwareCommand(mapped, { ...command, button: 1 }), false);
-  assert.equal(canApplyHardwareCommand(mapped, { kind: 'buttonAction', button: 4, actionId: 'keyboard.combo' }), false);
-  assert.equal(canApplyHardwareCommand(mapped, { kind: 'buttonAction', button: 4, actionId: 'media.play' }), true);
+  assert.equal(
+    canApplyHardwareCommand(mapped, { kind: 'buttonAction', button: 4, actionId: 'keyboard.combo' }),
+    false
+  );
+  assert.equal(
+    canApplyHardwareCommand(mapped, { kind: 'buttonAction', button: 4, actionId: 'media.play' }),
+    true
+  );
   assert.equal(hasHardwareCommandChange(mapped, { ...command, binding: { usage: 4, modifiers: 1 } }), false);
-  for (const binding of [null, [], {}, { usage: 4 }, { usage: 4, modifiers: 1, extra: 2 }, { usage: 5, modifiers: 0 }, { usage: 6, modifiers: 16 }, { usage: 4, modifiers: 1.5 }, { usage: 4, modifiers: -1 }, { usage: '4', modifiers: 1 }, Object.create({ usage: 4, modifiers: 1 })]) {
+  for (const binding of [
+    null,
+    [],
+    {},
+    { usage: 4 },
+    { usage: 4, modifiers: 1, extra: 2 },
+    { usage: 5, modifiers: 0 },
+    { usage: 6, modifiers: 16 },
+    { usage: 4, modifiers: 1.5 },
+    { usage: 4, modifiers: -1 },
+    { usage: '4', modifiers: 1 },
+    Object.create({ usage: 4, modifiers: 1 })
+  ]) {
     assert.equal(canApplyHardwareCommand(mapped, { ...command, binding }), false);
   }
-  for (const keyboard of [undefined, { ...mapped.buttonActions.keyboard, modifierMask: 256 }, { ...mapped.buttonActions.keyboard, modifierMask: -1 }, { ...mapped.buttonActions.keyboard, usages: [] }, { ...mapped.buttonActions.keyboard, usages: [mapped.buttonActions.keyboard.usages[0], mapped.buttonActions.keyboard.usages[0]] }]) {
-    assert.equal(canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, keyboard } }, command), false);
+  for (const keyboard of [
+    undefined,
+    { ...mapped.buttonActions.keyboard, modifierMask: 256 },
+    { ...mapped.buttonActions.keyboard, modifierMask: -1 },
+    { ...mapped.buttonActions.keyboard, usages: [] },
+    {
+      ...mapped.buttonActions.keyboard,
+      usages: [mapped.buttonActions.keyboard.usages[0], mapped.buttonActions.keyboard.usages[0]]
+    }
+  ]) {
+    assert.equal(
+      canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, keyboard } }, command),
+      false
+    );
   }
   for (const keyboard of [undefined, { usage: 255, modifiers: 1 }, { usage: 4, modifiers: 128 }]) {
-    const buttons = mapped.buttonActions.buttons.map(button => button.id === 4 ? { ...button, keyboard } : button);
-    assert.equal(canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, buttons } }, command), false);
+    const buttons = mapped.buttonActions.buttons.map(button =>
+      button.id === 4 ? { ...button, keyboard } : button
+    );
+    assert.equal(
+      canApplyHardwareCommand({ ...mapped, buttonActions: { ...mapped.buttonActions, buttons } }, command),
+      false
+    );
   }
   assert.equal(canDispatchHardwareCommand(mapped, {}, command), false);
   assert.equal(canDispatchHardwareCommand({ ...mapped, writeMode: 'read-only' }, session, command), false);
   const calls = [];
-  assert.equal(await performHardwareCommand({ async setKeyboardBinding(...args) { calls.push(args); return mapped; } }, command), mapped);
+  assert.equal(
+    await performHardwareCommand(
+      {
+        async setKeyboardBinding(...args) {
+          calls.push(args);
+          return mapped;
+        }
+      },
+      command
+    ),
+    mapped
+  );
   assert.deepEqual(calls, [[4, { usage: 6, modifiers: 3 }, { confirm: true }]]);
-  await assert.rejects(performHardwareCommand({ setButtonAction() { throw new Error('No parameter-free fallback'); } }, command));
+  await assert.rejects(
+    performHardwareCommand(
+      {
+        setButtonAction() {
+          throw new Error('No parameter-free fallback');
+        }
+      },
+      command
+    )
+  );
 });

@@ -15,9 +15,14 @@ async function rendererFixture(t) {
   await mkdir(join(directory, 'dist-website/server'), { recursive: true });
   await mkdir(join(directory, 'dist-website/client'), { recursive: true });
   await writeFile(join(directory, 'package.json'), '{"type":"module"}');
-  await writeFile(join(directory, 'server/website.mjs'), await readFile(new URL('../server/website.mjs', import.meta.url)));
+  await writeFile(
+    join(directory, 'server/website.mjs'),
+    await readFile(new URL('../server/website.mjs', import.meta.url))
+  );
   await writeFile(join(directory, 'dist-website/client/fixture.txt'), 'local static fixture');
-  await writeFile(join(directory, 'dist-website/server/index.js'), `
+  await writeFile(
+    join(directory, 'dist-website/server/index.js'),
+    `
     export default function render(request) {
       const path = new URL(request.url).pathname;
       process.send?.({type:'render', path});
@@ -31,18 +36,35 @@ async function rendererFixture(t) {
         cancel() { clearInterval(timer); process.send?.({type:'cancelled'}); }
       }));
     }
-  `);
-  const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', PUBLIC_ORIGIN: 'https://review04.test', ORIGIN_SHARED_SECRET: secret };
+  `
+  );
+  const env = {
+    ...process.env,
+    HOST: '127.0.0.1',
+    PORT: '0',
+    PUBLIC_ORIGIN: 'https://review04.test',
+    ORIGIN_SHARED_SECRET: secret
+  };
   for (const key of ['DATABASE_URL', 'TEST_DATABASE_URL', 'NODE_OPTIONS']) delete env[key];
-  const child = fork(join(directory, 'server/website.mjs'), [], { cwd: directory, env, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
-  const messages = [], errors = [];
+  const child = fork(join(directory, 'server/website.mjs'), [], {
+    cwd: directory,
+    env,
+    stdio: ['ignore', 'pipe', 'pipe', 'ipc']
+  });
+  const messages = [],
+    errors = [];
   child.on('message', message => messages.push(message));
   child.stderr.on('data', chunk => errors.push(chunk.toString()));
   const exited = once(child, 'exit');
   t.after(async () => {
     if (child.exitCode === null) child.kill('SIGTERM');
     const timer = setTimeout(() => child.kill('SIGKILL'), 1500);
-    try { await exited; } finally { clearTimeout(timer); await rm(directory, { recursive: true, force: true }); }
+    try {
+      await exited;
+    } finally {
+      clearTimeout(timer);
+      await rm(directory, { recursive: true, force: true });
+    }
   });
   const waitFor = async (type, maximum = 2000) => {
     const until = Date.now() + maximum;
@@ -55,10 +77,15 @@ async function rendererFixture(t) {
     throw new Error('Missing renderer event: ' + type + '; ' + errors.join(''));
   };
   const ready = await waitFor('ready');
-  return { origin: `http://127.0.0.1:${ready.port}`, messages, waitFor, headers: { 'x-mouselab-origin-token': secret } };
+  return {
+    origin: `http://127.0.0.1:${ready.port}`,
+    messages,
+    waitFor,
+    headers: { 'x-mouselab-origin-token': secret }
+  };
 }
 
-test('review04: static HEAD finishes without falling through into SSR', { timeout: 8000 }, async (t) => {
+test('review04: static HEAD finishes without falling through into SSR', { timeout: 8000 }, async t => {
   const { origin, headers, messages } = await rendererFixture(t);
   const response = await fetch(origin + '/fixture.txt', { method: 'HEAD', headers });
   assert.equal(response.status, 200);
@@ -66,10 +93,13 @@ test('review04: static HEAD finishes without falling through into SSR', { timeou
   assert.equal(await response.text(), '');
   // A subsequent completed render supplies a deterministic HTTP/IPC barrier.
   await (await fetch(origin + '/barrier', { headers })).text();
-  assert.equal(messages.filter(message => message.type === 'render' && message.path === '/fixture.txt').length, 0);
+  assert.equal(
+    messages.filter(message => message.type === 'render' && message.path === '/fixture.txt').length,
+    0
+  );
 });
 
-test('review04: only GET and HEAD reach the renderer', { timeout: 8000 }, async (t) => {
+test('review04: only GET and HEAD reach the renderer', { timeout: 8000 }, async t => {
   const { origin, headers, messages } = await rendererFixture(t);
   for (const method of ['POST', 'PUT', 'DELETE']) {
     const response = await fetch(origin + '/support', { method, headers, body: 'not an action' });
@@ -79,14 +109,21 @@ test('review04: only GET and HEAD reach the renderer', { timeout: 8000 }, async 
   }
   // A subsequent completed render supplies a deterministic HTTP/IPC barrier.
   await (await fetch(origin + '/barrier', { headers })).text();
-  assert.deepEqual(messages.filter(message => message.type === 'render').map(message => message.path), ['/barrier']);
+  assert.deepEqual(
+    messages.filter(message => message.type === 'render').map(message => message.path),
+    ['/barrier']
+  );
 });
 
-test('review04: disconnected HTTP consumers cancel the renderer response stream', { timeout: 8000 }, async (t) => {
-  const { origin, headers, waitFor } = await rendererFixture(t);
-  const response = await fetch(origin + '/stream', { headers });
-  const reader = response.body.getReader();
-  assert.equal((await reader.read()).done, false);
-  await reader.cancel();
-  assert.equal((await waitFor('cancelled')).type, 'cancelled');
-});
+test(
+  'review04: disconnected HTTP consumers cancel the renderer response stream',
+  { timeout: 8000 },
+  async t => {
+    const { origin, headers, waitFor } = await rendererFixture(t);
+    const response = await fetch(origin + '/stream', { headers });
+    const reader = response.body.getReader();
+    assert.equal((await reader.read()).done, false);
+    await reader.cancel();
+    assert.equal((await waitFor('cancelled')).type, 'cancelled');
+  }
+);

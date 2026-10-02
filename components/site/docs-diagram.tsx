@@ -1,6 +1,11 @@
 type DiagramKind = 'how-it-works' | 'setting-write' | 'hosting' | 'contribution-flow' | 'support';
 
-export function DocsDiagram({ kind, language, alt, caption }: {
+export function DocsDiagram({
+  kind,
+  language,
+  alt,
+  caption
+}: {
   kind: DiagramKind;
   language: string;
   alt: string;

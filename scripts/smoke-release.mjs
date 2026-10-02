@@ -17,16 +17,28 @@ const publicOrigin = 'http://127.0.0.1';
 const CATALOGS = ['openmouse-catalog.json', 'vendor-catalog.json'];
 
 async function runStep(args, env) {
-  const child = spawn(process.execPath, args, { cwd: releaseRoot, env, stdio: ['ignore', 'inherit', 'inherit'] });
+  const child = spawn(process.execPath, args, {
+    cwd: releaseRoot,
+    env,
+    stdio: ['ignore', 'inherit', 'inherit']
+  });
   const [code, signal] = await once(child, 'exit');
-  if (code !== 0) throw new Error(`Release step failed: node ${args.join(' ')} (${signal ?? `exit ${code}`})`);
+  if (code !== 0)
+    throw new Error(`Release step failed: node ${args.join(' ')} (${signal ?? `exit ${code}`})`);
 }
 
 function startService(entry, env) {
-  const child = fork(resolve(releaseRoot, entry), [], { cwd: releaseRoot, env, stdio: ['ignore', 'ignore', 'inherit', 'ipc'] });
+  const child = fork(resolve(releaseRoot, entry), [], {
+    cwd: releaseRoot,
+    env,
+    stdio: ['ignore', 'ignore', 'inherit', 'ipc']
+  });
   const ready = new Promise((resolveReady, reject) => {
     const timer = setTimeout(() => reject(new Error(`${entry} did not become ready.`)), 20_000);
-    child.once('exit', code => { clearTimeout(timer); reject(new Error(`${entry} exited before ready (${code}).`)); });
+    child.once('exit', code => {
+      clearTimeout(timer);
+      reject(new Error(`${entry} exited before ready (${code}).`));
+    });
     child.on('message', message => {
       if (message?.type !== 'ready') return;
       clearTimeout(timer);
@@ -51,26 +63,39 @@ try {
   const baseEnv = { PATH: process.env.PATH, NODE_ENV: 'production' };
   const databaseEnv = { ...baseEnv, DATABASE_URL: database.url };
   await runStep(['server/migrate.mjs'], databaseEnv);
-  for (const catalog of CATALOGS) await runStep(['server/import-compatibility.mjs', `data/upstream/${catalog}`], databaseEnv);
+  for (const catalog of CATALOGS)
+    await runStep(['server/import-compatibility.mjs', `data/upstream/${catalog}`], databaseEnv);
 
   const apiPort = await freeLoopbackPort();
   const apiOrigin = `http://127.0.0.1:${apiPort}`;
   const website = startService('server/website.mjs', {
-    ...baseEnv, HOST: '127.0.0.1', PORT: '0', PUBLIC_ORIGIN: publicOrigin, ORIGIN_SHARED_SECRET: secret, BACKEND_ORIGIN: apiOrigin,
+    ...baseEnv,
+    HOST: '127.0.0.1',
+    PORT: '0',
+    PUBLIC_ORIGIN: publicOrigin,
+    ORIGIN_SHARED_SECRET: secret,
+    BACKEND_ORIGIN: apiOrigin
   });
   services.push(website);
   const websiteOrigin = `http://127.0.0.1:${await website.ready}`;
   const api = startService('server/vps.mjs', {
-    ...databaseEnv, HOST: '127.0.0.1', PORT: String(apiPort), PUBLIC_ORIGIN: publicOrigin,
-    ADMIN_TOKEN: 'release-smoke-admin-token-000000000000000000001', RATE_LIMIT_SALT: 'release-smoke-rate-limit-salt',
-    ORIGIN_SHARED_SECRET: secret, WEBSITE_ORIGIN: websiteOrigin,
+    ...databaseEnv,
+    HOST: '127.0.0.1',
+    PORT: String(apiPort),
+    PUBLIC_ORIGIN: publicOrigin,
+    ADMIN_TOKEN: 'release-smoke-admin-token-000000000000000000001',
+    RATE_LIMIT_SALT: 'release-smoke-rate-limit-salt',
+    ORIGIN_SHARED_SECRET: secret,
+    WEBSITE_ORIGIN: websiteOrigin
   });
   services.push(api);
   await api.ready;
 
   const { checkRelease } = await import(pathToFileURL(resolve(releaseRoot, 'server/release-check.mjs')).href);
   if (!(await checkRelease({ secret, apiOrigin, websiteOrigin }))) throw new Error('Release check failed.');
-  console.log('Release smoke passed: migrations, catalog import, API and website from one release directory.');
+  console.log(
+    'Release smoke passed: migrations, catalog import, API and website from one release directory.'
+  );
 } finally {
   await Promise.all(services.map(stopService));
   await database.stop();

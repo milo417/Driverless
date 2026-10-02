@@ -1,6 +1,8 @@
 /** Remove complete hidden div subtrees from React SSR output for visible-UI assertions. */
 export function visibleMarkup(html) {
-  let depth = 0, start = 0, result = '';
+  let depth = 0,
+    start = 0,
+    result = '';
   for (const match of html.matchAll(/<\/?div\b[^>]*>/g)) {
     const closing = match[0].startsWith('</');
     if (depth) {

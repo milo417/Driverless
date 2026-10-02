@@ -5,12 +5,16 @@ export interface RoccatSettings {
   profile: number;
   enabledMask: number;
   active: number;
-  stages: {x: number; y: number}[];
+  stages: { x: number; y: number }[];
   pollingRate: number;
 }
 
 /** Native source includes report IDs; normalize the two unambiguous WebHID lengths. */
-export function roccatFeature(value: DataView, reportId: number, payloadBytes: number): Uint8Array<ArrayBuffer> {
+export function roccatFeature(
+  value: DataView,
+  reportId: number,
+  payloadBytes: number
+): Uint8Array<ArrayBuffer> {
   if (!(value instanceof DataView)) throw new Error('ROCCAT returned no feature data.');
   const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
   if (bytes.length === payloadBytes + 1 && bytes[0] === reportId) return Uint8Array.from(bytes);
@@ -39,34 +43,43 @@ export function roccatSettingsChecksum(bytes: Uint8Array): number {
 }
 
 export function decodeRoccatSettings(bytes: Uint8Array, profile?: number): RoccatSettings {
-  if (bytes.length !== ROCCAT_SETTINGS_LENGTH || bytes[0] !== 6 || bytes[1] !== 0x29 || bytes[2] > 4
-    || (profile !== undefined && bytes[2] !== profile)
-    || roccatSettingsChecksum(bytes) !== (bytes[39] | bytes[40] << 8)) {
+  if (
+    bytes.length !== ROCCAT_SETTINGS_LENGTH ||
+    bytes[0] !== 6 ||
+    bytes[1] !== 0x29 ||
+    bytes[2] > 4 ||
+    (profile !== undefined && bytes[2] !== profile) ||
+    roccatSettingsChecksum(bytes) !== (bytes[39] | (bytes[40] << 8))
+  ) {
     throw new Error('ROCCAT settings header, profile or checksum is invalid.');
   }
-  const enabledMask = bytes[6], active = bytes[17];
-  if (!enabledMask || (enabledMask & ~0x1f) || active > 4 || !(enabledMask & (1 << active)) || bytes[18] > 3) {
+  const enabledMask = bytes[6],
+    active = bytes[17];
+  if (!enabledMask || enabledMask & ~0x1f || active > 4 || !(enabledMask & (1 << active)) || bytes[18] > 3) {
     throw new Error('ROCCAT DPI selection or polling rate is invalid.');
   }
-  const stages = Array.from({length: 5}, (_, index) => {
-    if ((enabledMask & (1 << index)) && (bytes[7 + index] > 119 || bytes[12 + index] > 119)) {
+  const stages = Array.from({ length: 5 }, (_, index) => {
+    if (enabledMask & (1 << index) && (bytes[7 + index] > 119 || bytes[12 + index] > 119)) {
       throw new Error('ROCCAT enabled DPI stage is outside the Kone EMP range.');
     }
-    return {x: (bytes[7 + index] + 1) * 100, y: (bytes[12 + index] + 1) * 100};
+    return { x: (bytes[7 + index] + 1) * 100, y: (bytes[12 + index] + 1) * 100 };
   });
-  return {profile: bytes[2], enabledMask, active, stages, pollingRate: ROCCAT_POLLING_RATES[bytes[18]]};
+  return { profile: bytes[2], enabledMask, active, stages, pollingRate: ROCCAT_POLLING_RATES[bytes[18]] };
 }
 
 export function validRoccatDpi(value: number): boolean {
   return Number.isInteger(value) && value >= 100 && value <= 12000 && value % 100 === 0;
 }
 
-export type RoccatChange = {field: 'dpi'; stage: number; value: number}
-  | {field: 'active'; stage: number} | {field: 'polling'; value: number};
+export type RoccatChange =
+  | { field: 'dpi'; stage: number; value: number }
+  | { field: 'active'; stage: number }
+  | { field: 'polling'; value: number };
 
 /** Stage numbers are one-based; only the selected bytes and checksum are changed. */
 export function patchRoccatSettings(original: Uint8Array, change: RoccatChange): Uint8Array<ArrayBuffer> {
-  if (!change || !['dpi', 'active', 'polling'].includes(change.field)) throw new Error('Unknown ROCCAT setting change.');
+  if (!change || !['dpi', 'active', 'polling'].includes(change.field))
+    throw new Error('Unknown ROCCAT setting change.');
   const decoded = decodeRoccatSettings(original);
   const bytes = Uint8Array.from(original);
   if (change.field === 'polling') {
@@ -74,8 +87,13 @@ export function patchRoccatSettings(original: Uint8Array, change: RoccatChange):
     if (index < 0) throw new Error('Unsupported ROCCAT polling rate.');
     bytes[18] = index;
   } else {
-    if (!Number.isInteger(change.stage) || change.stage < 1 || change.stage > 5
-      || !(decoded.enabledMask & (1 << (change.stage - 1)))) throw new Error('ROCCAT DPI stage is disabled or invalid.');
+    if (
+      !Number.isInteger(change.stage) ||
+      change.stage < 1 ||
+      change.stage > 5 ||
+      !(decoded.enabledMask & (1 << (change.stage - 1)))
+    )
+      throw new Error('ROCCAT DPI stage is disabled or invalid.');
     const index = change.stage - 1;
     if (change.field === 'active') bytes[17] = index;
     else {
@@ -86,6 +104,7 @@ export function patchRoccatSettings(original: Uint8Array, change: RoccatChange):
     }
   }
   const checksum = roccatSettingsChecksum(bytes);
-  bytes[39] = checksum & 255; bytes[40] = checksum >> 8;
+  bytes[39] = checksum & 255;
+  bytes[40] = checksum >> 8;
   return bytes;
 }

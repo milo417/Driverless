@@ -87,9 +87,18 @@ export interface DeviceMacroStore {
   delay: { min: number; max: number };
   repeat: { min: number; max: number };
   /** Variable-length encodings use byte costs; native layouts use their encoder. */
-  storageCost?: { key: number; modifier: number; mouse: number; wheel: number; delay: { max: number; bytes: number }[] };
+  storageCost?: {
+    key: number;
+    modifier: number;
+    mouse: number;
+    wheel: number;
+    delay: { max: number; bytes: number }[];
+  };
   /** Native events with embedded timing use explicit action/delay pairs in the editor. */
-  storageLayout?: { kind:'eeprom16'; wheel:'none'|'paired'; minDelayMs:0|1 } | { kind:'ninjutso' } | { kind:'darmoshark' };
+  storageLayout?:
+    | { kind: 'eeprom16'; wheel: 'none' | 'paired'; minDelayMs: 0 | 1 }
+    | { kind: 'ninjutso' }
+    | { kind: 'darmoshark' };
   /** Included only when independently read from the device. */
   capacity?: { totalBytes: number; freeBytes: number };
 }

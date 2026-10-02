@@ -25,8 +25,14 @@ const render = (await import(pathToFileURL(entryPath).href)).default;
 if (typeof render !== 'function') throw new Error('The website build does not export a Fetch handler.');
 
 const hopByHopHeaders = new Set([
-  'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
-  'te', 'trailer', 'transfer-encoding', 'upgrade',
+  'connection',
+  'keep-alive',
+  'proxy-authenticate',
+  'proxy-authorization',
+  'te',
+  'trailer',
+  'transfer-encoding',
+  'upgrade'
 ]);
 const privateHeaders = new Set(['x-mouselab-origin-token']);
 const contentTypes = {
@@ -43,7 +49,7 @@ const contentTypes = {
   '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json',
   '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
+  '.woff2': 'font/woff2'
 };
 
 const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, async (req, res) => {
@@ -72,7 +78,7 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers)) {
       if (!value || hopByHopHeaders.has(name) || privateHeaders.has(name)) continue;
-      if (Array.isArray(value)) value.forEach((item) => headers.append(name, item));
+      if (Array.isArray(value)) value.forEach(item => headers.append(name, item));
       else headers.set(name, value);
     }
     const abort = new AbortController();
@@ -107,7 +113,8 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 
 function parsePort(value) {
   const parsed = Number(value);
-  if (!Number.isInteger(parsed) || parsed < 0 || parsed > 65_535) throw new Error('PORT must be an integer from 0 through 65535.');
+  if (!Number.isInteger(parsed) || parsed < 0 || parsed > 65_535)
+    throw new Error('PORT must be an integer from 0 through 65535.');
   return parsed;
 }
 
@@ -133,14 +140,20 @@ function hasValidOriginSecret(value) {
 }
 
 function decodeStaticPath(value) {
-  try { return decodeURIComponent(value); }
-  catch { return value; }
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
 function resolveStaticPath(pathname) {
   let decoded;
-  try { decoded = decodeURIComponent(pathname); }
-  catch { return null; }
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
   if (decoded.includes('\0') || decoded.includes('\\')) return null;
   if (isRestrictedPublicPath(decoded)) return null;
   const filename = resolve(clientRoot, `.${decoded}`);
@@ -150,22 +163,30 @@ function resolveStaticPath(pathname) {
 
 function isRestrictedPublicPath(pathname) {
   let decoded;
-  try { decoded = decodeURIComponent(pathname); }
-  catch { return false; }
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return false;
+  }
   const segments = decoded.split('/').filter(Boolean);
   const name = segments.at(-1) ?? '';
-  return segments.some((segment) => segment.startsWith('.'))
-    || segments.includes('research')
-    || /^(?:wrangler|vite\.config|next\.config|tsconfig)(?:\.|$)/i.test(name)
-    || /\.(?:dot|map|tgz|tar\.gz|zip)$/i.test(name);
+  return (
+    segments.some(segment => segment.startsWith('.')) ||
+    segments.includes('research') ||
+    /^(?:wrangler|vite\.config|next\.config|tsconfig)(?:\.|$)/i.test(name) ||
+    /\.(?:dot|map|tgz|tar\.gz|zip)$/i.test(name)
+  );
 }
 
 async function serveStatic(pathname, req, res, statusCode = 200) {
   const filename = resolveStaticPath(pathname);
   if (!filename) return false;
   let details;
-  try { details = await stat(filename); }
-  catch { return false; }
+  try {
+    details = await stat(filename);
+  } catch {
+    return false;
+  }
   if (!details.isFile()) return false;
   res.writeHead(statusCode, {
     'Cache-Control': pathname.startsWith('/assets/')
@@ -173,9 +194,12 @@ async function serveStatic(pathname, req, res, statusCode = 200) {
       : 'public, max-age=0, must-revalidate',
     'Content-Length': details.size,
     'Content-Type': contentTypes[extname(filename).toLowerCase()] ?? 'application/octet-stream',
-    'X-Content-Type-Options': 'nosniff',
+    'X-Content-Type-Options': 'nosniff'
   });
-  if (req.method === 'HEAD') { res.end(); return true; }
+  if (req.method === 'HEAD') {
+    res.end();
+    return true;
+  }
   await pipeline(createReadStream(filename), res);
   return true;
 }
@@ -201,7 +225,7 @@ function sendJson(res, status, value) {
     'Cache-Control': 'no-store',
     'Content-Type': 'application/json; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
-    'X-Driverless-Renderer': 'vps',
+    'X-Driverless-Renderer': 'vps'
   });
   res.end(JSON.stringify(value));
 }
@@ -211,7 +235,7 @@ function sendText(res, status, value) {
     'Cache-Control': 'no-store',
     'Content-Type': 'text/plain; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
-    'X-Driverless-Renderer': 'vps',
+    'X-Driverless-Renderer': 'vps'
   });
   res.end(value);
 }

@@ -24,7 +24,7 @@ async function choosePort() {
     try {
       probe.listen(port, host);
       await once(probe, 'listening');
-      await new Promise((resolveClose) => probe.close(resolveClose));
+      await new Promise(resolveClose => probe.close(resolveClose));
       return port;
     } catch (error) {
       if (error.code !== 'EADDRINUSE' || process.env.MOUSELAB_DEV_PORT) throw error;
@@ -49,9 +49,14 @@ async function prepareDatabase(url) {
   const localDb = await openPostgres(url);
   try {
     for (const filename of ['openmouse-catalog.json', 'vendor-catalog.json']) {
-      await importCompatibility(localDb, JSON.parse(await readFile(resolve(root, 'data/upstream', filename), 'utf8')));
+      await importCompatibility(
+        localDb,
+        JSON.parse(await readFile(resolve(root, 'data/upstream', filename), 'utf8'))
+      );
     }
-  } finally { await localDb.close(); }
+  } finally {
+    await localDb.close();
+  }
 }
 
 const database = await startLocalPostgres({ dataDir: databaseDirectory });
@@ -72,9 +77,9 @@ const api = spawn(process.execPath, ['server/vps.mjs'], {
     PORT: '0',
     PUBLIC_ORIGIN: origin,
     ADMIN_TOKEN: adminToken,
-    RATE_LIMIT_SALT: randomBytes(32).toString('hex'),
+    RATE_LIMIT_SALT: randomBytes(32).toString('hex')
   },
-  stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
+  stdio: ['ignore', 'ignore', 'inherit', 'ipc']
 });
 
 let vite;
@@ -95,14 +100,16 @@ async function stop(code = 0) {
   process.exit(code);
 }
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => void stop());
-api.on('exit', (code) => { if (!stopping) void stop(code || 1); });
+api.on('exit', code => {
+  if (!stopping) void stop(code || 1);
+});
 
 try {
   const ready = await new Promise((resolveReady, reject) => {
     const timeout = setTimeout(() => reject(new Error('Local API startup timed out.')), 10000);
     api.once('error', reject);
     api.once('exit', () => reject(new Error('Local API stopped before it was ready.')));
-    api.once('message', (message) => {
+    api.once('message', message => {
       clearTimeout(timeout);
       if (message?.type === 'ready') resolveReady(message);
       else reject(new Error('Unexpected local API startup response.'));
@@ -114,8 +121,8 @@ try {
       host,
       port,
       strictPort: true,
-      proxy: { '/api': { target: `http://${host}:${ready.port}` } },
-    },
+      proxy: { '/api': { target: `http://${host}:${ready.port}` } }
+    }
   });
   await vite.listen();
   console.log(`Driverless local: ${origin}`);

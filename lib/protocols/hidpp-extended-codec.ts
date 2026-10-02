@@ -6,24 +6,34 @@ export const HIDPP_EXTENDED_MAX_PAGES = 64;
 const MAX_VALUES = 4096;
 
 export interface ExtendedDpiCapabilities {
-  lodCount:number; flags:number; independentY:boolean; lod:boolean; tuning:boolean;
+  lodCount: number;
+  flags: number;
+  independentY: boolean;
+  lod: boolean;
+  tuning: boolean;
   /** Flag bits the vendor contract does not define. Present bits withhold writes, never reads. */
-  unknownFlags:number;
+  unknownFlags: number;
 }
-export interface ExtendedDpiParameters { x:number; defaultX:number; y:number; defaultY:number; lod:number }
+export interface ExtendedDpiParameters {
+  x: number;
+  defaultX: number;
+  y: number;
+  defaultY: number;
+  lod: number;
+}
 export interface ExtendedDpiSnapshot {
-  count:number;
-  capabilities:ExtendedDpiCapabilities;
+  count: number;
+  capabilities: ExtendedDpiCapabilities;
   /** Fields read but not decoded. A non-empty list makes the snapshot read-only. */
-  issues?:string[];
-  x:DpiLimits;
-  y?:DpiLimits;
-  lodOptions:number[];
-  parameters:ExtendedDpiParameters;
+  issues?: string[];
+  x: DpiLimits;
+  y?: DpiLimits;
+  lodOptions: number[];
+  parameters: ExtendedDpiParameters;
 }
 
-const hex = (data:Uint8Array) => [...data].map(byte => byte.toString(16).padStart(2,'0')).join(' ');
-export function decodeExtendedCapabilities(data:Uint8Array, sensor = 0):ExtendedDpiCapabilities {
+const hex = (data: Uint8Array) => [...data].map(byte => byte.toString(16).padStart(2, '0')).join(' ');
+export function decodeExtendedCapabilities(data: Uint8Array, sensor = 0): ExtendedDpiCapabilities {
   // Name the byte that failed. Without it a field report of this error carries no
   // information at all, and the reply is the only evidence a user can supply.
   // Vendor contract, Fn1: byte0 echoes the sensor, byte1 is the LOD option count,
@@ -35,24 +45,46 @@ export function decodeExtendedCapabilities(data:Uint8Array, sensor = 0):Extended
   // unknown bit cannot shift a later offset. Both facts are proven against
   // lghub_agent.exe 7a3813b9…31768ae2 in the 03-logitech-razer hidpp2202-boundaries-v3
   // stage, findings CAP-COUNT, CAP-LAYOUT and CAP-APPLICABILITY.
-  const reason = data.length < 3 ? `reply is ${data.length} bytes, expected at least 3`
-    : data[0] !== sensor ? `sensor echo is ${data[0]}, expected ${sensor}`
-    : '';
+  const reason =
+    data.length < 3
+      ? `reply is ${data.length} bytes, expected at least 3`
+      : data[0] !== sensor
+        ? `sensor echo is ${data[0]}, expected ${sensor}`
+        : '';
   if (reason) throw new Error(`Invalid extended DPI capabilities: ${reason}. Reply bytes: ${hex(data)}`);
-  return {lodCount:data[1], flags:data[2], independentY:!!(data[2] & 1), lod:!!(data[2] & 2),
-    tuning:!!(data[2] & 4), unknownFlags:data[2] & 0xf0};
+  return {
+    lodCount: data[1],
+    flags: data[2],
+    independentY: !!(data[2] & 1),
+    lod: !!(data[2] & 2),
+    tuning: !!(data[2] & 4),
+    unknownFlags: data[2] & 0xf0
+  };
 }
 
 /** A byte can finish on the following page: each long reply has 13 stream bytes. */
 export class ExtendedDpiRangeDecoder {
-  private bytes:number[] = [];
+  private bytes: number[] = [];
   private nextPage = 0;
   private finished = false;
 
-  constructor(private axis:0 | 1, private sensor = 0) {}
+  constructor(
+    private axis: 0 | 1,
+    private sensor = 0
+  ) {}
 
-  add(data:Uint8Array, page:number):DpiLimits | undefined {
-    if (this.finished || page !== this.nextPage || page >= HIDPP_EXTENDED_MAX_PAGES || data.length < 4 || data.length > 16 || data[0] !== this.sensor || data[1] !== this.axis || data[2] !== page) throw new Error('Invalid extended DPI range page.');
+  add(data: Uint8Array, page: number): DpiLimits | undefined {
+    if (
+      this.finished ||
+      page !== this.nextPage ||
+      page >= HIDPP_EXTENDED_MAX_PAGES ||
+      data.length < 4 ||
+      data.length > 16 ||
+      data[0] !== this.sensor ||
+      data[1] !== this.axis ||
+      data[2] !== page
+    )
+      throw new Error('Invalid extended DPI range page.');
     this.nextPage++;
     this.bytes.push(...data.slice(3));
     for (let i = 0; i + 1 < this.bytes.length; i += 2) {
@@ -66,78 +98,112 @@ export class ExtendedDpiRangeDecoder {
   }
 }
 
-function decodeExtendedRangeWords(bytes:readonly number[]):DpiLimits {
-  const tokens:number[] = [];
+function decodeExtendedRangeWords(bytes: readonly number[]): DpiLimits {
+  const tokens: number[] = [];
   for (let i = 0; i < bytes.length; i += 2) tokens.push(bytes[i] * 256 + bytes[i + 1]);
   if (!tokens.length) throw new Error('Empty extended DPI ranges.');
-  const marker = (word:number) => word >> 8 === 0xe0;
+  const marker = (word: number) => word >> 8 === 0xe0;
   const bounds = tokens.filter(word => !marker(word));
-  if (!bounds.length || bounds.some((value, i) => value < 1 || (i > 0 && value <= bounds[i - 1]))) throw new Error('Invalid extended DPI bounds.');
-  if (!tokens.some(marker)) return {min:bounds[0], max:bounds.at(-1)!, step:1, values:bounds};
+  if (!bounds.length || bounds.some((value, i) => value < 1 || (i > 0 && value <= bounds[i - 1])))
+    throw new Error('Invalid extended DPI bounds.');
+  if (!tokens.some(marker)) return { min: bounds[0], max: bounds.at(-1)!, step: 1, values: bounds };
   // Native constructs each range from two consecutive bounds and one E0xx step.
-  if (tokens.length !== bounds.length * 2 - 1 || tokens.some((word, i) => marker(word) !== !!(i % 2))) throw new Error('Incomplete extended DPI range.');
-  const ranges:{min:number;max:number;step:number}[] = [];
+  if (tokens.length !== bounds.length * 2 - 1 || tokens.some((word, i) => marker(word) !== !!(i % 2)))
+    throw new Error('Incomplete extended DPI range.');
+  const ranges: { min: number; max: number; step: number }[] = [];
   for (let i = 0; i + 2 < tokens.length; i += 2) {
-    const min = tokens[i], step = tokens[i + 1] & 255, max = tokens[i + 2];
+    const min = tokens[i],
+      step = tokens[i + 1] & 255,
+      max = tokens[i + 2];
     if (!step || (max - min) % step) throw new Error('Invalid extended DPI step.');
-    ranges.push({min, max, step});
+    ranges.push({ min, max, step });
   }
   if (ranges.length === 1) return ranges[0];
-  const values:number[] = [];
+  const values: number[] = [];
   for (const range of ranges) {
-    if (values.length + (range.max - range.min) / range.step + 1 > MAX_VALUES) throw new Error('Extended DPI option limit exceeded.');
-    for (let value = range.min; value <= range.max; value += range.step) if (value !== values.at(-1)) values.push(value);
+    if (values.length + (range.max - range.min) / range.step + 1 > MAX_VALUES)
+      throw new Error('Extended DPI option limit exceeded.');
+    for (let value = range.min; value <= range.max; value += range.step)
+      if (value !== values.at(-1)) values.push(value);
   }
-  return {min:values[0], max:values.at(-1)!, step:1, values};
+  return { min: values[0], max: values.at(-1)!, step: 1, values };
 }
 
 /** Marks a failure the caller may treat as a local gap. Identity failures never carry it. */
 export const EXTENDED_DPI_DEGRADABLE = Symbol.for('driverless.extendedDpiDegradable');
-const degradable = (message:string) => Object.assign(new Error(message), {[EXTENDED_DPI_DEGRADABLE]:true});
-export function isExtendedDpiDegradable(error:unknown):boolean {
-  return !!error && typeof error === 'object' && (error as Record<symbol,unknown>)[EXTENDED_DPI_DEGRADABLE] === true;
+const degradable = (message: string) =>
+  Object.assign(new Error(message), { [EXTENDED_DPI_DEGRADABLE]: true });
+export function isExtendedDpiDegradable(error: unknown): boolean {
+  return (
+    !!error &&
+    typeof error === 'object' &&
+    (error as Record<symbol, unknown>)[EXTENDED_DPI_DEGRADABLE] === true
+  );
 }
-export function decodeExtendedLodOptions(data:Uint8Array, count:number, sensor = 0):number[] {
+export function decodeExtendedLodOptions(data: Uint8Array, count: number, sensor = 0): number[] {
   // A wrong sensor echo or a truncated reply is an identity/framing failure: this
   // reply is not the one that was asked for, so it stays fatal and is never degraded.
-  if (data.length < 1 || data[0] !== sensor) throw new Error(`Invalid extended LOD list: sensor echo is ${data[0]}, expected ${sensor}.`);
-  if (!Number.isInteger(count) || count < 1 || data.length < count + 1) throw new Error('Invalid extended LOD list: reply is shorter than the reported option count.');
+  if (data.length < 1 || data[0] !== sensor)
+    throw new Error(`Invalid extended LOD list: sensor echo is ${data[0]}, expected ${sensor}.`);
+  if (!Number.isInteger(count) || count < 1 || data.length < count + 1)
+    throw new Error('Invalid extended LOD list: reply is shorter than the reported option count.');
   // The remaining two are value problems inside an optional feature. The vendor's Fn4
   // enforces neither, so refusing the whole device over them has no support; they make
   // LOD unavailable and withhold writes instead.
-  if (count > 4) throw degradable(`Unsupported extended LOD option count ${count}: this build reads at most 4.`);
+  if (count > 4)
+    throw degradable(`Unsupported extended LOD option count ${count}: this build reads at most 4.`);
   const options = Array.from(data.slice(1, count + 1));
-  if (options.some(value => value > 3) || new Set(options).size !== options.length) throw degradable('Invalid extended LOD options.');
+  if (options.some(value => value > 3) || new Set(options).size !== options.length)
+    throw degradable('Invalid extended LOD options.');
   return options;
 }
 
-export function decodeExtendedParameters(data:Uint8Array, sensor = 0):ExtendedDpiParameters {
-  if (data.length < 10 || data[0] !== sensor || data[9] > 3) throw new Error('Invalid extended DPI readback.');
-  const word = (offset:number) => data[offset] * 256 + data[offset + 1];
-  return {x:word(1), defaultX:word(3), y:word(5), defaultY:word(7), lod:data[9]};
+export function decodeExtendedParameters(data: Uint8Array, sensor = 0): ExtendedDpiParameters {
+  if (data.length < 10 || data[0] !== sensor || data[9] > 3)
+    throw new Error('Invalid extended DPI readback.');
+  const word = (offset: number) => data[offset] * 256 + data[offset + 1];
+  return { x: word(1), defaultX: word(3), y: word(5), defaultY: word(7), lod: data[9] };
 }
 
-export function validateExtendedParameters(snapshot:ExtendedDpiSnapshot):void {
-  const {parameters:p, capabilities:c, x, y} = snapshot;
+export function validateExtendedParameters(snapshot: ExtendedDpiSnapshot): void {
+  const { parameters: p, capabilities: c, x, y } = snapshot;
   // Zero is observable but its enabled-axis write semantics are not established.
-  const reported = (value:number, limits:DpiLimits) => value === 0 || validDpi(value, limits);
+  const reported = (value: number, limits: DpiLimits) => value === 0 || validDpi(value, limits);
   // The LOD membership test is skipped when the option list itself could not be read:
   // there is nothing to test against, and that gap already forces the snapshot read-only.
   const lodUnknown = !!snapshot.issues?.length && !snapshot.lodOptions.length;
-  if (!reported(p.x, x) || !reported(p.defaultX, x) || (c.independentY && (!y || !reported(p.y, y) || !reported(p.defaultY, y))) || (c.lod && !lodUnknown && p.lod !== 0 && !snapshot.lodOptions.includes(p.lod))) throw new Error('Extended DPI readback is outside the reported options.');
+  if (
+    !reported(p.x, x) ||
+    !reported(p.defaultX, x) ||
+    (c.independentY && (!y || !reported(p.y, y) || !reported(p.defaultY, y))) ||
+    (c.lod && !lodUnknown && p.lod !== 0 && !snapshot.lodOptions.includes(p.lod))
+  )
+    throw new Error('Extended DPI readback is outside the reported options.');
 }
 
-export function extendedDpiWritable(snapshot:ExtendedDpiSnapshot):boolean {
-  const {parameters:p, capabilities:c} = snapshot;
+export function extendedDpiWritable(snapshot: ExtendedDpiSnapshot): boolean {
+  const { parameters: p, capabilities: c } = snapshot;
   // A write re-sends the whole parameter group, so anything this build did not read
   // would be replaced by a guess. Undefined flag bits and undecoded fields both stop it.
   if (c.unknownFlags || snapshot.issues?.length) return false;
   return p.x !== 0 && (!c.independentY || p.y !== 0) && (!c.lod || p.lod !== 0);
 }
 
-export function encodeExtendedParameters(parameters:ExtendedDpiParameters, capabilities:ExtendedDpiCapabilities):number[] {
-  const {x, y, lod} = parameters;
-  if (![x, y, lod].every(Number.isInteger) || x < 1 || x > 0xffff || y < 0 || y > 0xffff || lod < 0 || lod > 3) throw new Error('Invalid extended DPI write parameters.');
+export function encodeExtendedParameters(
+  parameters: ExtendedDpiParameters,
+  capabilities: ExtendedDpiCapabilities
+): number[] {
+  const { x, y, lod } = parameters;
+  if (
+    ![x, y, lod].every(Number.isInteger) ||
+    x < 1 ||
+    x > 0xffff ||
+    y < 0 ||
+    y > 0xffff ||
+    lod < 0 ||
+    lod > 3
+  )
+    throw new Error('Invalid extended DPI write parameters.');
   const targetY = capabilities.independentY ? y : 0;
   const targetLod = capabilities.lod ? lod : 0;
   return [0, x >> 8, x & 255, targetY >> 8, targetY & 255, targetLod];

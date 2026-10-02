@@ -22,14 +22,21 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MANIFEST_NAME, familyOfModule, registeredFamilies, registeredSessionModules } from './io-trace-diff.mjs';
+import {
+  MANIFEST_NAME,
+  familyOfModule,
+  registeredFamilies,
+  registeredSessionModules
+} from './io-trace-diff.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const preload = join(repoRoot, 'tests/helpers/io-trace.mjs');
 
 function usage(message) {
   console.error(message);
-  console.error('usage: node scripts/io-trace-record.mjs <out-dir> [--root <checkout>] [--family <name>] [--list]');
+  console.error(
+    'usage: node scripts/io-trace-record.mjs <out-dir> [--root <checkout>] [--family <name>] [--list]'
+  );
   process.exit(2);
 }
 
@@ -62,8 +69,9 @@ function familyNeedles(module) {
 
 /** A test is selected when it loads a registered session module, the registry or lib/hid.ts. */
 export function selectTests(root, family) {
-  const modules = registeredSessionModules(readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8'))
-    .filter(module => !family || familyOfModule(module) === family);
+  const modules = registeredSessionModules(
+    readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8')
+  ).filter(module => !family || familyOfModule(module) === family);
   const needles = modules.flatMap(familyNeedles);
   if (!family) needles.push(...ENTRY_POINTS);
   return readdirSync(join(root, 'tests'))
@@ -104,7 +112,7 @@ function main() {
   const run = spawnSync(process.execPath, ['--import', preload, '--test', ...files], {
     cwd: options.root,
     env: { ...process.env, IO_TRACE_DIR: options.out },
-    stdio: 'inherit',
+    stdio: 'inherit'
   });
   process.exit(run.status ?? 1);
 }

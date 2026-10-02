@@ -10,7 +10,7 @@ export const VIAL_COMMANDS = {
   keyboardId: 0x00,
   definitionSize: 0x01,
   definitionPage: 0x02,
-  unlockStatus: 0x05,
+  unlockStatus: 0x05
 } as const;
 
 export interface VialIdentity {
@@ -53,11 +53,15 @@ function uint32LE(reply: Uint8Array): number {
 export function decodeVialIdentity(reply: Uint8Array): VialIdentity {
   const protocolVersion = uint32LE(reply);
   if (!(VIAL_SUPPORTED_VERSIONS as readonly number[]).includes(protocolVersion)) {
-    throw new Error(`Vial protocol ${protocolVersion} has not been reviewed. Choose a supported Vial keyboard.`);
+    throw new Error(
+      `Vial protocol ${protocolVersion} has not been reviewed. Choose a supported Vial keyboard.`
+    );
   }
   // Display the little-endian uint64 UID exactly, without Number precision loss.
-  const keyboardId = Array.from(reply.slice(4, 12)).reverse()
-    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const keyboardId = Array.from(reply.slice(4, 12))
+    .reverse()
+    .map(byte => byte.toString(16).padStart(2, '0'))
+    .join('');
   return { protocolVersion, keyboardId };
 }
 
@@ -82,8 +86,12 @@ export function decodeVialSecurity(reply: Uint8Array, matrix: ViaDefinition['mat
       ended = true;
       continue;
     }
-    if (ended || row >= matrix.rows || col >= matrix.cols
-      || unlockKeys.some(key => key.row === row && key.col === col)) {
+    if (
+      ended ||
+      row >= matrix.rows ||
+      col >= matrix.cols ||
+      unlockKeys.some(key => key.row === row && key.col === col)
+    ) {
       throw new Error('Vial returned invalid physical unlock keys.');
     }
     unlockKeys.push({ row, col });
@@ -91,7 +99,10 @@ export function decodeVialSecurity(reply: Uint8Array, matrix: ViaDefinition['mat
   return { unlocked: reply[0] === 1, unlockInProgress: reply[1] === 1, unlockKeys };
 }
 
-export function parseVialDefinition(input: unknown, usb: { vendorId: number; productId: number }): {
+export function parseVialDefinition(
+  input: unknown,
+  usb: { vendorId: number; productId: number }
+): {
   definition: ViaDefinition;
   source: Record<string, unknown>;
 } {
@@ -102,8 +113,12 @@ export function parseVialDefinition(input: unknown, usb: { vendorId: number; pro
   // The definition came from this device. USB IDs in Vial JSON are optional;
   // unlike a manually imported VIA file, they are not a device selector.
   const definition = parseViaDefinition({ ...source, vendorId: usb.vendorId, productId: usb.productId });
-  if (!source.layouts || typeof source.layouts !== 'object' || Array.isArray(source.layouts)
-    || !Array.isArray((source.layouts as Record<string, unknown>).keymap)) {
+  if (
+    !source.layouts ||
+    typeof source.layouts !== 'object' ||
+    Array.isArray(source.layouts) ||
+    !Array.isArray((source.layouts as Record<string, unknown>).keymap)
+  ) {
     throw new Error('The Vial definition has no physical key layout.');
   }
   return { definition, source: structuredClone(source) };

@@ -1,23 +1,36 @@
-import {createHash} from 'node:crypto';
-import {z} from 'zod';
-import {CAPTURE_MAX_BODY, captureSchema} from '../../../shared/protocol-capture-schema.mjs';
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { CAPTURE_MAX_BODY, captureSchema } from '../../../shared/protocol-capture-schema.mjs';
 
-const attributionText = max => z.string().trim().min(1).max(max)
-  .refine(value => !/[\u0000-\u001f\u007f]/.test(value), 'Attribution contains control characters');
+const attributionText = max =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(max)
+    .refine(value => !/[\u0000-\u001f\u007f]/.test(value), 'Attribution contains control characters');
 
 // Attribution is supplied separately from the capture and bound to its original
 // bytes. A valid hash proves file identity, not physical provenance or coverage.
-export const captureReplayEvidenceSchema = z.object({
-  format: z.literal('driverless-capture-replay-evidence'),
-  version: z.literal(1),
-  sourceSha256: z.string().regex(/^[0-9a-f]{64}$/i).transform(value => value.toLowerCase()),
-  captureId: z.string().uuid().transform(value => value.toLowerCase()),
-  model: attributionText(120),
-  firmware: attributionText(160),
-  connection: z.enum(['wired', 'receiver', 'bluetooth', 'unknown']),
-  scope: z.array(attributionText(240)).min(1).max(32),
-  provenanceReference: attributionText(2048),
-}).strict();
+export const captureReplayEvidenceSchema = z
+  .object({
+    format: z.literal('driverless-capture-replay-evidence'),
+    version: z.literal(1),
+    sourceSha256: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/i)
+      .transform(value => value.toLowerCase()),
+    captureId: z
+      .string()
+      .uuid()
+      .transform(value => value.toLowerCase()),
+    model: attributionText(120),
+    firmware: attributionText(160),
+    connection: z.enum(['wired', 'receiver', 'bluetooth', 'unknown']),
+    scope: z.array(attributionText(240)).min(1).max(32),
+    provenanceReference: attributionText(2048)
+  })
+  .strict();
 
 function replayError(code, message) {
   const error = new Error(message);
@@ -48,8 +61,8 @@ function parseSource(source) {
     throw replayError('CAPTURE_TOO_LARGE', `Capture exceeds ${CAPTURE_MAX_BODY} bytes`);
   }
   const hash = createHash('sha256').update(bytes).digest('hex');
-  const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
-  return {capture:captureSchema.parse(JSON.parse(text)), hash};
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  return { capture: captureSchema.parse(JSON.parse(text)), hash };
 }
 
 function validateTrajectory(capture) {
@@ -65,10 +78,12 @@ function validateTrajectory(capture) {
     if (frame.status === 'pending') {
       throw replayError('PENDING_FRAME', `Frame ${frame.sequence} never completed in the capture`);
     }
-    if ((frame.status === 'ok' && frame.errorName !== undefined) ||
-        (frame.status === 'error' && !frame.errorName) ||
-        (frame.operation === 'inputreport' && frame.status !== 'ok') ||
-        (frame.operation === 'receiveFeatureReport' && frame.status === 'error' && frame.hex !== '')) {
+    if (
+      (frame.status === 'ok' && frame.errorName !== undefined) ||
+      (frame.status === 'error' && !frame.errorName) ||
+      (frame.operation === 'inputreport' && frame.status !== 'ok') ||
+      (frame.operation === 'receiveFeatureReport' && frame.status === 'error' && frame.hex !== '')
+    ) {
       throw replayError('AMBIGUOUS_FRAME', `Frame ${frame.sequence} has inconsistent result evidence`);
     }
   }
@@ -81,32 +96,41 @@ function restoreCollections(capture) {
     if (source.path.split('.').some(part => String(Number(part)) !== part)) {
       throw replayError('INCOMPLETE_DESCRIPTOR', 'Collection paths must use canonical integer indices');
     }
-    const reports = kind => source[kind].map(report => {
-      const proof = kind === 'feature' && capture.vendorFeatureUsages?.find(item =>
-        item.path === source.path && item.reportId === report.id);
-      return {
-        reportId:report.id,
-        items:report.items.map((item, i) => ({
-          reportSize:item.size, reportCount:item.count,
-          ...(proof ? {usages:[...proof.itemUsages[i]]} : {}),
-        })),
-      };
-    });
+    const reports = kind =>
+      source[kind].map(report => {
+        const proof =
+          kind === 'feature' &&
+          capture.vendorFeatureUsages?.find(item => item.path === source.path && item.reportId === report.id);
+        return {
+          reportId: report.id,
+          items: report.items.map((item, i) => ({
+            reportSize: item.size,
+            reportCount: item.count,
+            ...(proof ? { usages: [...proof.itemUsages[i]] } : {})
+          }))
+        };
+      });
     nodes.set(source.path, {
-      usagePage:source.usagePage, usage:source.usage,
-      inputReports:reports('input'), outputReports:reports('output'),
-      featureReports:reports('feature'), children:[],
+      usagePage: source.usagePage,
+      usage: source.usage,
+      inputReports: reports('input'),
+      outputReports: reports('output'),
+      featureReports: reports('feature'),
+      children: []
     });
     const parts = source.path.split('.');
     const index = Number(parts.pop());
     const parent = parts.join('.');
     if (!groups.has(parent)) groups.set(parent, []);
-    groups.get(parent).push({path:source.path, index});
+    groups.get(parent).push({ path: source.path, index });
   }
   for (const [parent, children] of groups) {
     children.sort((a, b) => a.index - b.index);
     if ((parent && !nodes.has(parent)) || children.some((child, i) => child.index !== i)) {
-      throw replayError('INCOMPLETE_DESCRIPTOR', 'Collection paths do not describe a complete ordered HID tree');
+      throw replayError(
+        'INCOMPLETE_DESCRIPTOR',
+        'Collection paths do not describe a complete ordered HID tree'
+      );
     }
     if (parent) nodes.get(parent).children = children.map(child => nodes.get(child.path));
   }
@@ -123,29 +147,35 @@ function restoreCollections(capture) {
  * Open/close are local lifecycle controls; the source schema does not record them.
  * No method accesses navigator.hid, imports vendor code, or infers new responses.
  */
-export function createCaptureReplay({captureSource, evidenceManifest}) {
-  const {capture, hash} = parseSource(captureSource);
+export function createCaptureReplay({ captureSource, evidenceManifest }) {
+  const { capture, hash } = parseSource(captureSource);
   const evidence = captureReplayEvidenceSchema.parse(evidenceManifest);
   if (evidence.sourceSha256 !== hash || evidence.captureId !== capture.captureId) {
-    throw replayError('SOURCE_MISMATCH', 'Evidence manifest does not match the original capture bytes and ID');
+    throw replayError(
+      'SOURCE_MISMATCH',
+      'Evidence manifest does not match the original capture bytes and ID'
+    );
   }
   validateTrajectory(capture);
   const collections = restoreCollections(capture);
   freezeTree(capture);
   const metadata = freezeTree({
-    mode:'captured-trajectory-replay',
-    hardwareVerified:false,
-    fullFunctionalityVerified:false,
-    sourceSha256:hash,
-    captureId:capture.captureId,
-    sourceOrigin:capture.sourceOrigin,
-    recordedStopReason:capture.stopReason,
-    frameCount:capture.frames.length,
-    attribution:evidence,
-    coverage:'Only the exact ordered frames in this capture. Unknown requests and concurrent calls are rejected.',
-    timing:'Manual ordered input delivery; captured timestamps are retained as evidence, not reproduced latency.',
-    concurrency:'The capture has no complete call-span evidence. Replay requires serial calls and does not assert the original calls were serial.',
-    provenance:'The external attribution is not independently authenticated by this offline replay.',
+    mode: 'captured-trajectory-replay',
+    hardwareVerified: false,
+    fullFunctionalityVerified: false,
+    sourceSha256: hash,
+    captureId: capture.captureId,
+    sourceOrigin: capture.sourceOrigin,
+    recordedStopReason: capture.stopReason,
+    frameCount: capture.frames.length,
+    attribution: evidence,
+    coverage:
+      'Only the exact ordered frames in this capture. Unknown requests and concurrent calls are rejected.',
+    timing:
+      'Manual ordered input delivery; captured timestamps are retained as evidence, not reproduced latency.',
+    concurrency:
+      'The capture has no complete call-span evidence. Replay requires serial calls and does not assert the original calls were serial.',
+    provenance: 'The external attribution is not independently authenticated by this offline replay.'
   });
 
   let cursor = 0;
@@ -160,7 +190,10 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
 
   function fail(error) {
     if (failure === null) {
-      failure = error instanceof Error ? error : replayError('NON_ERROR_THROW', 'Replay failed with a non-Error thrown value');
+      failure =
+        error instanceof Error
+          ? error
+          : replayError('NON_ERROR_THROW', 'Replay failed with a non-Error thrown value');
       if (failure !== error) failure.cause = error;
     }
     opened = false;
@@ -170,20 +203,27 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
 
   function enter(operation, needsOpen = true) {
     if (failure) throw failure;
-    if (pending) throw fail(replayError('CONCURRENT_CALL', `Cannot ${operation} while ${pending.operation} is unsettled`));
+    if (pending)
+      throw fail(
+        replayError('CONCURRENT_CALL', `Cannot ${operation} while ${pending.operation} is unsettled`)
+      );
     if (ended || (needsOpen && !opened)) {
       throw fail(replayError('INVALID_STATE', `Cannot ${operation} on a closed replay device`));
     }
-    const token = {operation};
+    const token = { operation };
     pending = token;
     return token;
   }
 
   function record(frame) {
     transcript.push({
-      sequence:frame.sequence, operation:frame.operation, reportId:frame.reportId,
-      status:frame.status, hex:frame.hex, capturedElapsedMs:frame.elapsedMs,
-      ...(frame.errorName ? {errorName:frame.errorName} : {}),
+      sequence: frame.sequence,
+      operation: frame.operation,
+      reportId: frame.reportId,
+      status: frame.status,
+      hex: frame.hex,
+      capturedElapsedMs: frame.elapsedMs,
+      ...(frame.errorName ? { errorName: frame.errorName } : {})
     });
   }
 
@@ -193,16 +233,23 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
     if (!Number.isInteger(reportId) || reportId < 0 || reportId > 255) {
       throw replayError('INVALID_REPORT_ID', 'Report ID must be an integer from 0 to 255');
     }
-    if (frame.operation !== operation || frame.reportId !== reportId ||
-        (hex !== undefined && frame.hex !== hex)) {
-      throw replayError('REQUEST_MISMATCH',
-        `Frame ${cursor} requires ${frame.operation} report ${frame.reportId} with the exact captured payload`);
+    if (
+      frame.operation !== operation ||
+      frame.reportId !== reportId ||
+      (hex !== undefined && frame.hex !== hex)
+    ) {
+      throw replayError(
+        'REQUEST_MISMATCH',
+        `Frame ${cursor} requires ${frame.operation} report ${frame.reportId} with the exact captured payload`
+      );
     }
     return frame;
   }
 
   function capturedError(frame) {
-    const error = new Error(`Recorded ${frame.operation} failure at capture frame ${frame.sequence}; original message was not recorded`);
+    const error = new Error(
+      `Recorded ${frame.operation} failure at capture frame ${frame.sequence}; original message was not recorded`
+    );
     error.name = frame.errorName;
     error.captureSequence = frame.sequence;
     error.recordedFailure = true;
@@ -213,7 +260,8 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
     let token;
     let frame;
     try {
-      if (receiver !== device) throw replayError('INVALID_RECEIVER', 'HID methods must be called on their replay device');
+      if (receiver !== device)
+        throw replayError('INVALID_RECEIVER', 'HID methods must be called on their replay device');
       token = enter(operation);
       const receives = operation === 'receiveFeatureReport';
       if (args.length !== (receives ? 1 : 2)) {
@@ -225,19 +273,21 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
       if (token && pending === token) pending = null;
       return Promise.reject(fail(error));
     }
-    return Promise.resolve().then(() => {
-      if (failure) throw failure;
-      if (!opened) throw fail(replayError('INVALID_STATE', 'Replay closed before the operation completed'));
-      cursor++;
-      record(frame);
-      if (frame.status === 'error') throw capturedError(frame);
-      if (operation === 'receiveFeatureReport') {
-        const bytes = Uint8Array.from(Buffer.from(frame.hex, 'hex'));
-        return new DataView(bytes.buffer);
-      }
-    }).finally(() => {
-      if (pending === token) pending = null;
-    });
+    return Promise.resolve()
+      .then(() => {
+        if (failure) throw failure;
+        if (!opened) throw fail(replayError('INVALID_STATE', 'Replay closed before the operation completed'));
+        cursor++;
+        record(frame);
+        if (frame.status === 'error') throw capturedError(frame);
+        if (operation === 'receiveFeatureReport') {
+          const bytes = Uint8Array.from(Buffer.from(frame.hex, 'hex'));
+          return new DataView(bytes.buffer);
+        }
+      })
+      .finally(() => {
+        if (pending === token) pending = null;
+      });
   }
 
   function validListener(listener) {
@@ -245,12 +295,16 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
   }
 
   function callListener(listener, event) {
-    const result = typeof listener === 'function' ? listener.call(device, event) : listener.handleEvent(event);
+    const result =
+      typeof listener === 'function' ? listener.call(device, event) : listener.handleEvent(event);
     if (result && typeof result.then === 'function') {
       // Do not leave a rejected async callback unobserved after rejecting this
       // unsupported event execution pattern.
       Promise.resolve(result).catch(() => {});
-      throw replayError('ASYNC_LISTENER', 'Async input listeners are not supported by ordered capture replay');
+      throw replayError(
+        'ASYNC_LISTENER',
+        'Async input listeners are not supported by ordered capture replay'
+      );
     }
   }
 
@@ -271,109 +325,150 @@ export function createCaptureReplay({captureSource, evidenceManifest}) {
       if (token && pending === token) pending = null;
       return Promise.reject(fail(error));
     }
-    return Promise.resolve().then(() => {
-      if (failure) throw failure;
-      const bytes = Uint8Array.from(Buffer.from(frame.hex, 'hex'));
-      const event = Object.freeze({
-        type:'inputreport', device, target:device, currentTarget:device,
-        reportId:frame.reportId, data:new DataView(bytes.buffer),
-      });
-      cursor++;
-      record(frame);
-      try {
-        if (inputHandler) callListener(inputHandler, event);
-        for (const [listener, options] of [...listeners]) {
-          if (!listeners.has(listener)) continue;
-          if (options.once) listeners.delete(listener);
-          callListener(listener, event);
-        }
+    return Promise.resolve()
+      .then(() => {
         if (failure) throw failure;
-      } catch (error) {
-        throw fail(error);
-      }
-      return {...transcript[transcript.length - 1]};
-    }).finally(() => {
-      if (pending === token) pending = null;
-    });
+        const bytes = Uint8Array.from(Buffer.from(frame.hex, 'hex'));
+        const event = Object.freeze({
+          type: 'inputreport',
+          device,
+          target: device,
+          currentTarget: device,
+          reportId: frame.reportId,
+          data: new DataView(bytes.buffer)
+        });
+        cursor++;
+        record(frame);
+        try {
+          if (inputHandler) callListener(inputHandler, event);
+          for (const [listener, options] of [...listeners]) {
+            if (!listeners.has(listener)) continue;
+            if (options.once) listeners.delete(listener);
+            callListener(listener, event);
+          }
+          if (failure) throw failure;
+        } catch (error) {
+          throw fail(error);
+        }
+        return { ...transcript[transcript.length - 1] };
+      })
+      .finally(() => {
+        if (pending === token) pending = null;
+      });
   }
 
   Object.defineProperties(device, {
-    vendorId:{enumerable:true, value:capture.device.vendorId},
-    productId:{enumerable:true, value:capture.device.productId},
-    productName:{enumerable:true, value:evidence.model},
-    collections:{enumerable:true, value:collections},
-    opened:{enumerable:true, get:() => opened},
-    oninputreport:{enumerable:true, get:() => inputHandler, set:listener => {
-      if (listener !== null && typeof listener !== 'function') {
-        throw replayError('INVALID_LISTENER', 'oninputreport must be a function or null');
+    vendorId: { enumerable: true, value: capture.device.vendorId },
+    productId: { enumerable: true, value: capture.device.productId },
+    productName: { enumerable: true, value: evidence.model },
+    collections: { enumerable: true, value: collections },
+    opened: { enumerable: true, get: () => opened },
+    oninputreport: {
+      enumerable: true,
+      get: () => inputHandler,
+      set: listener => {
+        if (listener !== null && typeof listener !== 'function') {
+          throw replayError('INVALID_LISTENER', 'oninputreport must be a function or null');
+        }
+        inputHandler = listener;
       }
-      inputHandler = listener;
-    }},
+    }
   });
   Object.assign(device, {
     open(...args) {
       let token;
       try {
-        if (this !== device) throw replayError('INVALID_RECEIVER', 'open must be called on its replay device');
+        if (this !== device)
+          throw replayError('INVALID_RECEIVER', 'open must be called on its replay device');
         token = enter('open', false);
         if (args.length) throw replayError('INVALID_ARGUMENTS', 'open accepts no arguments');
       } catch (error) {
         if (token && pending === token) pending = null;
         return Promise.reject(fail(error));
       }
-      return Promise.resolve().then(() => {
-        if (failure) throw failure;
-        opened = true;
-      }).finally(() => { if (pending === token) pending = null; });
+      return Promise.resolve()
+        .then(() => {
+          if (failure) throw failure;
+          opened = true;
+        })
+        .finally(() => {
+          if (pending === token) pending = null;
+        });
     },
     close(...args) {
-      if (this !== device) return Promise.reject(fail(replayError('INVALID_RECEIVER', 'close must be called on its replay device')));
-      if (args.length) return Promise.reject(fail(replayError('INVALID_ARGUMENTS', 'close accepts no arguments')));
-      if (pending) fail(replayError('CLOSED_DURING_OPERATION', `Replay closed while ${pending.operation} was unsettled`));
+      if (this !== device)
+        return Promise.reject(
+          fail(replayError('INVALID_RECEIVER', 'close must be called on its replay device'))
+        );
+      if (args.length)
+        return Promise.reject(fail(replayError('INVALID_ARGUMENTS', 'close accepts no arguments')));
+      if (pending)
+        fail(
+          replayError('CLOSED_DURING_OPERATION', `Replay closed while ${pending.operation} was unsettled`)
+        );
       opened = false;
       ended = true;
       listeners.clear();
       inputHandler = null;
       return Promise.resolve();
     },
-    sendFeatureReport(...args) { return invoke('sendFeatureReport', args, this); },
-    receiveFeatureReport(...args) { return invoke('receiveFeatureReport', args, this); },
-    sendReport(...args) { return invoke('sendReport', args, this); },
+    sendFeatureReport(...args) {
+      return invoke('sendFeatureReport', args, this);
+    },
+    receiveFeatureReport(...args) {
+      return invoke('receiveFeatureReport', args, this);
+    },
+    sendReport(...args) {
+      return invoke('sendReport', args, this);
+    },
     addEventListener(type, listener, options) {
       if (type !== 'inputreport' || !validListener(listener)) {
         throw replayError('INVALID_LISTENER', 'Only inputreport listeners are supported');
       }
-      if (options !== undefined && (typeof options !== 'object' || options === null ||
+      if (
+        options !== undefined &&
+        (typeof options !== 'object' ||
+          options === null ||
           Object.keys(options).some(key => key !== 'once') ||
-          (options.once !== undefined && typeof options.once !== 'boolean'))) {
-        throw replayError('UNSUPPORTED_LISTENER_OPTIONS', 'Only the once option is supported for inputreport');
+          (options.once !== undefined && typeof options.once !== 'boolean'))
+      ) {
+        throw replayError(
+          'UNSUPPORTED_LISTENER_OPTIONS',
+          'Only the once option is supported for inputreport'
+        );
       }
-      if (!listeners.has(listener)) listeners.set(listener, {once:options?.once === true});
+      if (!listeners.has(listener)) listeners.set(listener, { once: options?.once === true });
     },
     removeEventListener(type, listener) {
-      if (type !== 'inputreport') throw replayError('INVALID_LISTENER', 'Only inputreport listeners are supported');
+      if (type !== 'inputreport')
+        throw replayError('INVALID_LISTENER', 'Only inputreport listeners are supported');
       listeners.delete(listener);
-    },
+    }
   });
 
   const replay = Object.freeze({
     dispatchNextInputReport,
     get state() {
       return freezeTree({
-        cursor, remaining:capture.frames.length - cursor,
-        complete:cursor === capture.frames.length && !failure && !pending,
-        opened, closed:ended, pending:pending?.operation ?? null,
-        failure:failure ? {name:failure.name, code:failure.code ?? null, message:failure.message} : null,
+        cursor,
+        remaining: capture.frames.length - cursor,
+        complete: cursor === capture.frames.length && !failure && !pending,
+        opened,
+        closed: ended,
+        pending: pending?.operation ?? null,
+        failure: failure ? { name: failure.name, code: failure.code ?? null, message: failure.message } : null
       });
     },
-    get transcript() { return freezeTree(transcript.map(frame => ({...frame}))); },
+    get transcript() {
+      return freezeTree(transcript.map(frame => ({ ...frame })));
+    },
     assertComplete() {
       if (failure) throw failure;
       if (pending || cursor !== capture.frames.length) {
         throw replayError('TRACE_INCOMPLETE', `${capture.frames.length - cursor} captured frames remain`);
       }
       return true;
-    },
+    }
   });
-  return Object.freeze({device, replay, metadata});
+  return Object.freeze({ device, replay, metadata });
 }

@@ -12,17 +12,17 @@
 
 ## 1. 生产资源与请求路径
 
-| 部分 | 当前配置 |
-| --- | --- |
-| Cloudflare Worker | `mouselab`（`worker/edge.ts`），HTTPS 入口、客户端静态资源和同源网关；不在 Cloudflare 执行 SSR |
-| 私有后端连接 | Worker `BACKEND` VPC Service binding，服务 `mouselab-api` |
-| 隧道 | CX23 上的 `cloudflared`，向 Cloudflare 建立出站连接 |
-| VPS | SSH 别名 `CX23`，`hel1-dc2` / `eu-central`，服务器 `2.29.35.88` |
-| 发布目录 | `/opt/mouselab/current` → `/opt/mouselab/releases/release-<时间>`，API 与 SSR 来自同一个目录 |
-| API 入口 | `mouselab-api`：Node.js 22 运行 `server/vps.mjs`，监听 `127.0.0.1:3000`；处理 API，并把页面请求送到同机 SSR |
-| 网站 SSR | `mouselab-website`：Node.js 22 运行 `server/website.mjs`，监听 `127.0.0.1:3001` |
-| 数据库 | VPS 上的 PostgreSQL 18，应用专用数据库/角色 |
-| 文件存储 | 私有 R2 桶 `mouselab-files`，Worker binding `FILES` |
+| 部分              | 当前配置                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| Cloudflare Worker | `mouselab`（`worker/edge.ts`），HTTPS 入口、客户端静态资源和同源网关；不在 Cloudflare 执行 SSR              |
+| 私有后端连接      | Worker `BACKEND` VPC Service binding，服务 `mouselab-api`                                                   |
+| 隧道              | CX23 上的 `cloudflared`，向 Cloudflare 建立出站连接                                                         |
+| VPS               | SSH 别名 `CX23`，`hel1-dc2` / `eu-central`，服务器 `2.29.35.88`                                             |
+| 发布目录          | `/opt/mouselab/current` → `/opt/mouselab/releases/release-<时间>`，API 与 SSR 来自同一个目录                |
+| API 入口          | `mouselab-api`：Node.js 22 运行 `server/vps.mjs`，监听 `127.0.0.1:3000`；处理 API，并把页面请求送到同机 SSR |
+| 网站 SSR          | `mouselab-website`：Node.js 22 运行 `server/website.mjs`，监听 `127.0.0.1:3001`                             |
+| 数据库            | VPS 上的 PostgreSQL 18，应用专用数据库/角色                                                                 |
+| 文件存储          | 私有 R2 桶 `mouselab-files`，Worker binding `FILES`                                                         |
 
 ```text
 浏览器

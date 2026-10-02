@@ -10,17 +10,17 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 export const RESEARCH_TEST_DIRECTORY = 'research/tests';
 
 export function discoverResearchTests(extension, cwd = root) {
-  return readdirSync(join(cwd, RESEARCH_TEST_DIRECTORY), {withFileTypes: true})
+  return readdirSync(join(cwd, RESEARCH_TEST_DIRECTORY), { withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name.endsWith(extension))
     .map(entry => `${RESEARCH_TEST_DIRECTORY}/${entry.name}`)
     .sort();
 }
 
-async function runPythonTests(files, {env, signal}) {
+async function runPythonTests(files, { env, signal }) {
   let failures = 0;
   for (const file of files) {
     console.log(`[research-tests] START ${file}`);
-    const result = await runBounded('python3', [file], {env, signal});
+    const result = await runBounded('python3', [file], { env, signal });
     console.log(`[research-tests] ${result.status.toUpperCase()} ${file} (${result.durationMs}ms)`);
     if (result.exitCode !== 0) failures++;
   }
@@ -32,7 +32,10 @@ async function main() {
   const interrupt = () => controller.abort();
   process.once('SIGINT', interrupt);
   process.once('SIGTERM', interrupt);
-  const options = {env: {...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_WRITE_LOGS: 'false'}, signal: controller.signal};
+  const options = {
+    env: { ...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_WRITE_LOGS: 'false' },
+    signal: controller.signal
+  };
   try {
     const node = await runTests(discoverResearchTests('.test.mjs'), options);
     const pythonFailures = await runPythonTests(discoverResearchTests('.test.py'), options);
@@ -44,5 +47,8 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+  main().catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
 }

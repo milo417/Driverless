@@ -7,5 +7,5 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)) } },
   server: { host: '127.0.0.1' },
-  build: { outDir: '../dist-vps', emptyOutDir: true },
+  build: { outDir: '../dist-vps', emptyOutDir: true }
 });

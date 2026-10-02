@@ -4,9 +4,7 @@
   "account_id": "6696965ac96896c1bc2b55ee53132bbf",
   "main": "worker/edge.ts",
   "compatibility_date": "2026-09-05",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
   "assets": {

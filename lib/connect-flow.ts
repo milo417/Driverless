@@ -26,13 +26,20 @@ export interface ConnectFlowInput {
 export function connectSteps(input: ConnectFlowInput): [ConnectStep, ConnectStep, ConnectStep] {
   const chosen = input.chosen && !input.retained && !input.choosing;
   const choose: ConnectStep = { id: 'choose', state: chosen ? 'done' : 'active' };
-  const recognize: ConnectStep = { id: 'recognize', state: !chosen ? 'upcoming' : input.recognized ? 'done' : 'attention' };
+  const recognize: ConnectStep = {
+    id: 'recognize',
+    state: !chosen ? 'upcoming' : input.recognized ? 'done' : 'attention'
+  };
   if (chosen && (!input.recognized || input.identificationOnly)) {
     return [choose, recognize, { id: 'result', state: input.disconnected ? 'problem' : 'active' }];
   }
-  const settings: ConnectStepState = !chosen ? 'upcoming'
-    : input.disconnected || input.settings === 'failed' ? 'problem'
-      : input.settings === 'ready' ? 'done' : 'active';
+  const settings: ConnectStepState = !chosen
+    ? 'upcoming'
+    : input.disconnected || input.settings === 'failed'
+      ? 'problem'
+      : input.settings === 'ready'
+        ? 'done'
+        : 'active';
   return [choose, recognize, { id: 'settings', state: settings }];
 }
 
@@ -49,29 +56,45 @@ export type PanelNotice = { zh: string; en: string; action?: 'show-all' | 'catal
 
 /** The supported-devices chooser closed without a choice: the mouse may simply not be listed. */
 function notListed(hasDevice: boolean): PanelNotice {
-  return hasDevice ? {
-    zh: '已取消选择，当前设备没有改变。如果列表里没有你要的鼠标，可以显示全部 HID 设备。',
-    en: 'Selection cancelled. The current device is unchanged. If the mouse you wanted was not in the list, show all HID devices.',
-    action: 'show-all',
-  } : {
-    zh: '未选择设备。如果列表里没有你的鼠标，说明 Driverless 暂时无法设置它；可以显示全部 HID 设备来识别它并贡献资料。',
-    en: 'No device chosen. If your mouse was not in the list, Driverless cannot configure it yet. Show all HID devices to identify it and share its details.',
-    action: 'show-all',
-  };
+  return hasDevice
+    ? {
+        zh: '已取消选择，当前设备没有改变。如果列表里没有你要的鼠标，可以显示全部 HID 设备。',
+        en: 'Selection cancelled. The current device is unchanged. If the mouse you wanted was not in the list, show all HID devices.',
+        action: 'show-all'
+      }
+    : {
+        zh: '未选择设备。如果列表里没有你的鼠标，说明 Driverless 暂时无法设置它；可以显示全部 HID 设备来识别它并贡献资料。',
+        en: 'No device chosen. If your mouse was not in the list, Driverless cannot configure it yet. Show all HID devices to identify it and share its details.',
+        action: 'show-all'
+      };
 }
 
 export const NO_WEBHID_NOTICE: PanelNotice = {
   zh: '请在桌面 Chrome 或 Edge 中打开页面，再连接 USB 接收器或数据线。',
   en: 'Open this page in desktop Chrome or Edge, then connect a USB receiver or cable.',
-  action: 'guide',
+  action: 'guide'
 };
 
 /** What to say when the chooser returned no device. `hasDevice`: a device is already on the page. */
 export function emptyChoiceNotice(mode: ChooserMode, hasDevice: boolean): PanelNotice {
   if (mode === 'supported') return notListed(hasDevice);
-  if (mode === 'restore') return { zh: '没有已授权的设备。点击「连接鼠标」选择设备。', en: 'No authorized devices found. Choose Connect mouse to select one.', action: 'guide' };
-  if (mode === 'catalog') return { zh: '未选择设备，当前设备资料和目录筛选已保留。', en: 'No device was selected. Your device details and catalog filters are unchanged.', action: 'catalog' };
-  return { zh: '未选择设备。可以重新连接，或查看使用指南。', en: 'No device selected. Try again or check the guide.', action: 'guide' };
+  if (mode === 'restore')
+    return {
+      zh: '没有已授权的设备。点击「连接鼠标」选择设备。',
+      en: 'No authorized devices found. Choose Connect mouse to select one.',
+      action: 'guide'
+    };
+  if (mode === 'catalog')
+    return {
+      zh: '未选择设备，当前设备资料和目录筛选已保留。',
+      en: 'No device was selected. Your device details and catalog filters are unchanged.',
+      action: 'catalog'
+    };
+  return {
+    zh: '未选择设备。可以重新连接，或查看使用指南。',
+    en: 'No device selected. Try again or check the guide.',
+    action: 'guide'
+  };
 }
 
 /** What to say when opening the chooser or reading its choice failed. */
@@ -80,13 +103,30 @@ export function chooserErrorNotice(error: unknown, mode: ChooserMode, hasDevice:
   // The browser reports a closed chooser as NotFoundError.
   if (name === 'NotFoundError') {
     if (mode === 'supported') return notListed(hasDevice);
-    if (mode === 'catalog') return { zh: '已取消选择，当前设备资料和目录筛选已保留。', en: 'Selection cancelled. Your device details and catalog filters are unchanged.', action: 'catalog' };
-    return { zh: '已取消选择，设备信息没有改变。', en: 'Selection cancelled. Your device details are unchanged.', action: 'guide' };
+    if (mode === 'catalog')
+      return {
+        zh: '已取消选择，当前设备资料和目录筛选已保留。',
+        en: 'Selection cancelled. Your device details and catalog filters are unchanged.',
+        action: 'catalog'
+      };
+    return {
+      zh: '已取消选择，设备信息没有改变。',
+      en: 'Selection cancelled. Your device details are unchanged.',
+      action: 'guide'
+    };
   }
   if (name === 'NotAllowedError' || name === 'SecurityError') {
-    return { zh: '浏览器未允许访问设备。请检查本站的 HID 设备权限后重试。', en: 'The browser did not allow device access. Check this site’s HID device permissions, then try again.', action: 'guide' };
+    return {
+      zh: '浏览器未允许访问设备。请检查本站的 HID 设备权限后重试。',
+      en: 'The browser did not allow device access. Check this site’s HID device permissions, then try again.',
+      action: 'guide'
+    };
   }
-  return { zh: '连接未完成，请检查设备连接后重试。', en: 'Connection did not finish. Check the device connection and try again.', action: 'guide' };
+  return {
+    zh: '连接未完成，请检查设备连接后重试。',
+    en: 'Connection did not finish. Check the device connection and try again.',
+    action: 'guide'
+  };
 }
 
 /**
@@ -96,5 +136,5 @@ export function chooserErrorNotice(error: unknown, mode: ChooserMode, hasDevice:
 export const CATALOG_MATCH_NOTICE: PanelNotice = {
   zh: '已按所选 USB 编号连接。设备名称和可用设置以实际识别为准，共享接收器可能配对其他型号。',
   en: 'Connected using the selected USB IDs. The device name and available settings come from actual device identification; a shared receiver may be paired with a different model.',
-  action: 'catalog',
+  action: 'catalog'
 };

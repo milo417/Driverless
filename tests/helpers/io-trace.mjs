@@ -129,7 +129,12 @@ function wrapDeviceMethods(device, family) {
       trace.events.push(event);
       return original.apply(this, args);
     };
-    Object.defineProperty(device, method, { value: traced, configurable: true, writable: true, enumerable: false });
+    Object.defineProperty(device, method, {
+      value: traced,
+      configurable: true,
+      writable: true,
+      enumerable: false
+    });
   }
 }
 
@@ -197,7 +202,7 @@ function viteShim(realUrl) {
     `export * from ${JSON.stringify(realUrl)};`,
     'export function createServer(config = {}) {',
     '  return real.createServer({ ...config, plugins: [...(config.plugins ?? []), ioTracePlugin()] });',
-    '}',
+    '}'
   ].join('\n');
 }
 
@@ -210,7 +215,7 @@ function nodeTestShim() {
     'export { test };',
     'export const it = wrapRunner(real.it), describe = wrapRunner(real.describe), suite = wrapRunner(real.suite);',
     'export const only = wrapRunner(real.only), skip = wrapRunner(real.skip), todo = wrapRunner(real.todo);',
-    'export const { after, afterEach, assert, before, beforeEach, mock, run, snapshot } = real;',
+    'export const { after, afterEach, assert, before, beforeEach, mock, run, snapshot } = real;'
   ].join('\n');
 }
 
@@ -225,7 +230,7 @@ registerHooks({
       return { url: asModule(viteShim(real.url)), shortCircuit: true };
     }
     return nextResolve(specifier, context);
-  },
+  }
 });
 
 // ----- protocol timers and clock -----
@@ -277,8 +282,12 @@ function recordingSetTimeout(inner) {
 Object.defineProperty(globalThis, 'setTimeout', {
   configurable: true,
   enumerable: true,
-  get() { return recordingSetTimeout(installedSetTimeout); },
-  set(value) { installedSetTimeout = timerInners.get(value) ?? value; },
+  get() {
+    return recordingSetTimeout(installedSetTimeout);
+  },
+  set(value) {
+    installedSetTimeout = timerInners.get(value) ?? value;
+  }
 });
 
 const realNow = Date.now;
@@ -328,7 +337,7 @@ Object.defineProperty(webCrypto, 'getRandomValues', {
     realGetRandomValues(array); // keeps the real type and size checks
     new Uint8Array(array.buffer, array.byteOffset, array.byteLength).set(randomBytes(array.byteLength));
     return array;
-  },
+  }
 });
 
 Object.defineProperty(webCrypto, 'randomUUID', {
@@ -340,7 +349,7 @@ Object.defineProperty(webCrypto, 'randomUUID', {
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
     const text = Buffer.from(bytes).toString('hex');
     return `${text.slice(0, 8)}-${text.slice(8, 12)}-${text.slice(12, 16)}-${text.slice(16, 20)}-${text.slice(20)}`;
-  },
+  }
 });
 
 // ----- output -----
@@ -351,7 +360,9 @@ function outputName(file) {
 
 process.on('exit', () => {
   if (!testFile || !traces.size) return;
-  const lines = [...traces].map(([test, trace]) => JSON.stringify({ file: testFile, test, events: trace.events }));
+  const lines = [...traces].map(([test, trace]) =>
+    JSON.stringify({ file: testFile, test, events: trace.events })
+  );
   mkdirSync(outputDir, { recursive: true });
   writeFileSync(resolve(outputDir, outputName(testFile)), `${lines.join('\n')}\n`);
 });

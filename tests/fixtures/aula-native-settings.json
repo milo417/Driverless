@@ -202,9 +202,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V1 Mouse",
-        "img": [
-          "V1/black"
-        ]
+        "img": ["V1/black"]
       },
       "frames": [
         {
@@ -221,9 +219,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V1 Dongle Mouse",
-        "img": [
-          "V1/black"
-        ]
+        "img": ["V1/black"]
       },
       "frames": [
         {
@@ -240,9 +236,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V1 Pro Mouse",
-        "img": [
-          "V1/black"
-        ]
+        "img": ["V1/black"]
       },
       "frames": [
         {
@@ -259,9 +253,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V1 Pro Dongle Mouse",
-        "img": [
-          "V1/black"
-        ]
+        "img": ["V1/black"]
       },
       "frames": [
         {
@@ -278,9 +270,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V3 Mouse",
-        "img": [
-          "V3/white"
-        ]
+        "img": ["V3/white"]
       },
       "frames": [
         {
@@ -297,9 +287,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V3 Dongle Mouse",
-        "img": [
-          "V3/white"
-        ]
+        "img": ["V3/white"]
       },
       "frames": [
         {
@@ -316,9 +304,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V3 Pro Mouse",
-        "img": [
-          "V3/white"
-        ]
+        "img": ["V3/white"]
       },
       "frames": [
         {
@@ -335,9 +321,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V3 Pro Dongle Mouse",
-        "img": [
-          "V3/white"
-        ]
+        "img": ["V3/white"]
       },
       "frames": [
         {
@@ -354,9 +338,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V3 SE",
-        "img": [
-          "V3/white"
-        ]
+        "img": ["V3/white"]
       },
       "frames": [
         {
@@ -373,9 +355,7 @@
         "usage": 2,
         "usagePage": 65282,
         "customName": "AULA V3 SE",
-        "img": [
-          "V3/white"
-        ]
+        "img": ["V3/white"]
       },
       "frames": [
         {

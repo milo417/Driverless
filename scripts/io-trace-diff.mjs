@@ -76,7 +76,9 @@ export const MANIFEST_NAME = 'io-trace-manifest.json';
 
 function usage(message) {
   console.error(message);
-  console.error('usage: node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>] [--allow <file>]');
+  console.error(
+    'usage: node scripts/io-trace-diff.mjs <base-dir> <head-dir> [--family <name>] [--allow <file>]'
+  );
   process.exit(2);
 }
 
@@ -107,7 +109,7 @@ export function registeredSessionModules(registrySource) {
   for (const match of registrySource.matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/([\w-]+)'/g)) {
     if (/\bcreate\w*Session\b/.test(match[1])) modules.push(match[2]);
   }
-  const drivers = registrySource.match(/^\s*driver\('/gm)?.length ?? 0;
+  const drivers = registrySource.match(/^\s*driver\(\s*'/gm)?.length ?? 0;
   if (modules.length !== drivers) {
     throw new Error(`registry.ts lists ${drivers} drivers but ${modules.length} session imports were found`);
   }
@@ -126,7 +128,9 @@ const testKey = ({ file, test }) => `${file}\u0000${test}`;
 
 export function readTrace(dir) {
   const tests = new Map();
-  for (const name of readdirSync(dir).filter(name => name.endsWith('.jsonl')).sort()) {
+  for (const name of readdirSync(dir)
+    .filter(name => name.endsWith('.jsonl'))
+    .sort()) {
     for (const line of readFileSync(join(dir, name), 'utf8').split('\n')) {
       if (!line) continue;
       const entry = JSON.parse(line);
@@ -222,12 +226,17 @@ function compareDevice(label, baseEvents, headEvents) {
   const index = firstDeviceDifference(before.device, after.device);
   if (index >= 0) {
     // Past this index the events no longer line up, so the digests cover every event and timer on the device.
-    return [{ kind: 'calls', detail: [
-      `${label}: device event ${index} differs (base ${before.device.length} events, head ${after.device.length})`,
-      `  base: ${describeEvent(before.device[index])}`,
-      `  head: ${describeEvent(after.device[index])}`,
-      `  whole stream digest: base ${streamDigest(baseEvents)}, head ${streamDigest(headEvents)}`,
-    ].join('\n') }];
+    return [
+      {
+        kind: 'calls',
+        detail: [
+          `${label}: device event ${index} differs (base ${before.device.length} events, head ${after.device.length})`,
+          `  base: ${describeEvent(before.device[index])}`,
+          `  head: ${describeEvent(after.device[index])}`,
+          `  whole stream digest: base ${streamDigest(baseEvents)}, head ${streamDigest(headEvents)}`
+        ].join('\n')
+      }
+    ];
   }
   const differences = [];
   for (let gap = 0; gap < before.gaps.length; gap++) {
@@ -244,7 +253,9 @@ export function compareTest(base, head) {
   const baseCalls = base.events.filter(isCall).length;
   const headCalls = head.events.filter(isCall).length;
   if (baseCalls > 0 && headCalls === 0) {
-    return [{ kind: 'lost-io', fatal: true, detail: `${baseCalls} device calls on the base, none on the head` }];
+    return [
+      { kind: 'lost-io', fatal: true, detail: `${baseCalls} device calls on the base, none on the head` }
+    ];
   }
   const before = eventsByDevice(base.events);
   const after = eventsByDevice(head.events);
@@ -315,9 +326,12 @@ export function readAllowList(source) {
 /** The entry that names exactly this difference: same test, kind and detail. */
 function allowedBy(allow, difference) {
   if (difference.fatal) return undefined;
-  return allow.find(entry => testKey(entry) === testKey(difference)
-    && entry.kind === difference.kind
-    && entry.detail === difference.detail);
+  return allow.find(
+    entry =>
+      testKey(entry) === testKey(difference) &&
+      entry.kind === difference.kind &&
+      entry.detail === difference.detail
+  );
 }
 
 /**
@@ -363,8 +377,16 @@ function missingInHead(baseEntry, headFiles) {
 
 function emptyReport() {
   return {
-    compared: 0, withCalls: 0, newInHead: 0, notRecorded: 0,
-    baseEvents: 0, headEvents: 0, differences: [], renumbered: [], coverage: [], stale: [],
+    compared: 0,
+    withCalls: 0,
+    newInHead: 0,
+    notRecorded: 0,
+    baseEvents: 0,
+    headEvents: 0,
+    differences: [],
+    renumbered: [],
+    coverage: [],
+    stale: []
   };
 }
 
@@ -375,7 +397,9 @@ function emptyReport() {
 export function diffTraces({ base, head, headManifest, family, families, allow }) {
   const recordedFamily = headManifest?.family;
   if (recordedFamily && recordedFamily !== family) {
-    throw new Error(`the head was recorded with --family ${recordedFamily}; diff it with --family ${recordedFamily}`);
+    throw new Error(
+      `the head was recorded with --family ${recordedFamily}; diff it with --family ${recordedFamily}`
+    );
   }
   const selected = entry => !family || familiesIn(entry).has(family);
   const headFiles = new Set([...head.values()].map(entry => entry.file));
@@ -414,7 +438,13 @@ export function diffTraces({ base, head, headManifest, family, families, allow }
     report.coverage.push(counts);
     if (!counts.base || !counts.head) {
       const detail = `recorded ${counts.base} device calls on the base and ${counts.head} on the head`;
-      report.differences.push({ file: '(all)', test: `family ${name}`, kind: 'no-coverage', fatal: true, detail });
+      report.differences.push({
+        file: '(all)',
+        test: `family ${name}`,
+        kind: 'no-coverage',
+        fatal: true,
+        detail
+      });
     }
   }
   for (const difference of report.differences) difference.allowedBy = allowedBy(allow, difference);
@@ -446,21 +476,21 @@ export function formatReport(report, options) {
     `io-trace-diff: base ${options.base}, head ${options.head}, family ${options.family ?? 'all'}`,
     `families: ${report.coverage.length} checked, ${covered} with device calls on both sides`,
     `tests compared: ${report.compared} (${report.withCalls} with device calls)`,
-    `new on head only: ${report.newInHead}`,
+    `new on head only: ${report.newInHead}`
   ];
   if (report.notRecorded) {
     lines.push(`skipped: ${report.notRecorded} base tests from files outside the head's --family selection`);
   }
   lines.push(
     `events compared: base ${report.baseEvents}, head ${report.headEvents}`,
-    `renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`,
+    `renumbered: ${report.renumbered.length} tests with identical device streams under other numbers`
   );
   for (const { file, test, moved } of report.renumbered) {
     lines.push(`  ${file} :: ${test}`, `    ${describeRenumbering(moved)}`);
   }
   lines.push(
     `differences: ${report.differences.length} (${allowed} allowed, ${failing} not allowed)`,
-    `stale allow entries: ${report.stale.length}`,
+    `stale allow entries: ${report.stale.length}`
   );
   for (const difference of report.differences) {
     lines.push(...describeItem(`[${difference.kind}] ${statusOf(difference)}`, difference));
@@ -483,7 +513,7 @@ function main() {
     headManifest: readManifest(options.head),
     family: options.family,
     families,
-    allow: options.allow ? readAllowList(readFileSync(options.allow, 'utf8')) : [],
+    allow: options.allow ? readAllowList(readFileSync(options.allow, 'utf8')) : []
   });
   console.log(formatReport(report, options));
   process.exit(passes(report) ? 0 : 1);

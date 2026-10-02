@@ -20,36 +20,57 @@ const timer = (ms, src = 'steelseries-session.ts') => ({ k: 'timer', d: 0, ms, s
 const traces = (events, test = TEST) => new Map([[`${FILE}\u0000${test}`, { file: FILE, test, events }]]);
 
 /** Open, one SET with a vendor wait, then close. */
-const BASE = [create, timer(100, 'session.ts'), call('open'), call('sendReport', { id: 0, x: '0e02' }), timer(10), call('close')];
+const BASE = [
+  create,
+  timer(100, 'session.ts'),
+  call('open'),
+  call('sendReport', { id: 0, x: '0e02' }),
+  timer(10),
+  call('close')
+];
 const EXTRA_CLOSE_DEADLINE = [...BASE, timer(100, 'hid-close.ts')];
 const CLOSE_GAP = 'device 0: timer ms after device event 3 (steelseries device 0 close): base [], head [100]';
 
-const entry = (detail, test = TEST) => ({ file: FILE, test, kind: 'timers', detail, reason: 'one extra close deadline' });
+const entry = (detail, test = TEST) => ({
+  file: FILE,
+  test,
+  kind: 'timers',
+  detail,
+  reason: 'one extra close deadline'
+});
 
 function diff(base, head, allow, family) {
   return diffTraces({ base: traces(base), head: traces(head), family, families: ['steelseries'], allow });
 }
 
 test('a second timer change in the same test is not allowed by that entry', () => {
-  const slower = EXTRA_CLOSE_DEADLINE.map(event => event.ms === 10 ? timer(11) : event);
+  const slower = EXTRA_CLOSE_DEADLINE.map(event => (event.ms === 10 ? timer(11) : event));
   const report = diff(BASE, slower, [entry(CLOSE_GAP)]);
-  assert.deepEqual(report.differences.map(difference => [difference.detail, Boolean(difference.allowedBy)]), [
-    ['device 0: timer ms after device event 2 (steelseries device 0 sendReport report 0 0e02): base [10], head [11]', false],
-    [CLOSE_GAP, true],
-  ]);
+  assert.deepEqual(
+    report.differences.map(difference => [difference.detail, Boolean(difference.allowedBy)]),
+    [
+      [
+        'device 0: timer ms after device event 2 (steelseries device 0 sendReport report 0 0e02): base [10], head [11]',
+        false
+      ],
+      [CLOSE_GAP, true]
+    ]
+  );
   assert.equal(passes(report), false);
 });
 
 /** Open, five SETs each followed by a vendor wait of `ms`, then close. */
 const fiveWrites = ms => [
-  create, call('open'),
+  create,
+  call('open'),
   ...[0, 1, 2, 3, 4].flatMap(i => [call('sendReport', { id: 0, x: `0${i}` }), timer(ms)]),
-  call('close'),
+  call('close')
 ];
 
 test('a calls entry does not allow another byte or delay change on the same device', () => {
-  const setByte = (events, from, to) => events.map(event => event.x === from ? { ...event, x: to } : event);
-  const setDelay = (events, from, to) => events.map(event => event.ms === from ? { ...event, ms: to } : event);
+  const setByte = (events, from, to) => events.map(event => (event.x === from ? { ...event, x: to } : event));
+  const setDelay = (events, from, to) =>
+    events.map(event => (event.ms === from ? { ...event, ms: to } : event));
   // The first write (device event 2) changes, and an entry allows that difference.
   const base = fiveWrites(10);
   const head = setByte(base, '00', '10');
@@ -60,7 +81,7 @@ test('a calls entry does not allow another byte or delay change on the same devi
   const secondChange = {
     'a later byte': setByte(head, '03', '13'),
     'a later delay': setDelay(head, 10, 5),
-    'a delay before the first difference': [create, timer(100, 'session.ts'), ...head.slice(1)],
+    'a delay before the first difference': [create, timer(100, 'session.ts'), ...head.slice(1)]
   };
   for (const [name, changed] of Object.entries(secondChange)) {
     const report = diff(base, changed, allow);

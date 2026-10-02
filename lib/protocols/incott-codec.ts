@@ -14,21 +14,36 @@ export type IncottLink = 'wired' | 'receiver';
 export type IncottReadKind = 'identity' | 'stages' | 'rate' | 'online' | 'profile';
 
 export const INCOTT_MODEL_NAMES: Readonly<Record<number, string>> = Object.freeze({
-  1: 'Ghero', 2: 'G23', 3: 'G24', 6: 'G29', 8: 'G23V2', 14: 'G23V2', 9: 'FM23',
+  1: 'Ghero',
+  2: 'G23',
+  3: 'G24',
+  6: 'G29',
+  8: 'G23V2',
+  14: 'G23V2',
+  9: 'FM23'
 });
 const RATE_VALUES = Object.freeze([1000, 500, 250, 125, 8000, 4000, 2000]);
 
 function payload(raw: Uint8Array, command?: number): Uint8Array<ArrayBuffer> {
-  if (!(raw instanceof Uint8Array) || raw.byteLength !== INCOTT_PAYLOAD_BYTES ||
-      (command !== undefined && raw[0] !== command)) {
+  if (
+    !(raw instanceof Uint8Array) ||
+    raw.byteLength !== INCOTT_PAYLOAD_BYTES ||
+    (command !== undefined && raw[0] !== command)
+  ) {
     throw new Error('Invalid Incott eight-byte payload or reply command.');
   }
   return Uint8Array.from(raw);
 }
 
 function stageAndAxis(stage: number, axis: number): void {
-  if (!Number.isInteger(stage) || stage < 0 || stage >= INCOTT_STAGE_COUNT ||
-      !Number.isInteger(axis) || axis < 0 || axis > 2) {
+  if (
+    !Number.isInteger(stage) ||
+    stage < 0 ||
+    stage >= INCOTT_STAGE_COUNT ||
+    !Number.isInteger(axis) ||
+    axis < 0 ||
+    axis > 2
+  ) {
     throw new Error('Incott stage must be 0..5 and axis must be 0, 1 or 2.');
   }
 }
@@ -64,12 +79,18 @@ export function incottDpiReadRequest(stage: number, axis: IncottAxis): Uint8Arra
 
 export function incottStateReadRequest(kind: IncottReadKind): Uint8Array<ArrayBuffer> {
   switch (kind) {
-    case 'identity': return Uint8Array.of(0x8f, 0, 0, 0, 0, 0, 0, 0);
-    case 'stages': return Uint8Array.of(0x83, 0, 0, 0, 0, 0, 0, 0);
-    case 'rate': return Uint8Array.of(0x81, 0, 0, 0, 0, 0, 0, 0);
-    case 'online': return Uint8Array.of(0x8e, 1, 0, 0, 0, 0, 0, 0);
-    case 'profile': return Uint8Array.of(0x86, 9, 0, 0, 0, 0, 0, 0);
-    default: throw new Error('Unconfirmed Incott query.');
+    case 'identity':
+      return Uint8Array.of(0x8f, 0, 0, 0, 0, 0, 0, 0);
+    case 'stages':
+      return Uint8Array.of(0x83, 0, 0, 0, 0, 0, 0, 0);
+    case 'rate':
+      return Uint8Array.of(0x81, 0, 0, 0, 0, 0, 0, 0);
+    case 'online':
+      return Uint8Array.of(0x8e, 1, 0, 0, 0, 0, 0, 0);
+    case 'profile':
+      return Uint8Array.of(0x86, 9, 0, 0, 0, 0, 0, 0);
+    default:
+      throw new Error('Unconfirmed Incott query.');
   }
 }
 
@@ -81,7 +102,12 @@ export function incottStateReadRequest(kind: IncottReadKind): Uint8Array<ArrayBu
  * The two selector-bearing state queries echo their selector in body byte 1.
  */
 export function incottFeatureReply(view: DataView, request: Uint8Array): Uint8Array<ArrayBuffer> | null {
-  if (!(view instanceof DataView) || !(request instanceof Uint8Array) || request.byteLength !== INCOTT_PAYLOAD_BYTES) return null;
+  if (
+    !(view instanceof DataView) ||
+    !(request instanceof Uint8Array) ||
+    request.byteLength !== INCOTT_PAYLOAD_BYTES
+  )
+    return null;
   const offset = view.byteLength === 9 && view.getUint8(0) === INCOTT_FEATURE_REPORT_ID ? 1 : 0;
   if (view.byteLength !== INCOTT_PAYLOAD_BYTES + offset || view.getUint8(offset) !== request[0]) return null;
   const body = new Uint8Array(view.buffer, view.byteOffset + offset, INCOTT_PAYLOAD_BYTES);
@@ -100,8 +126,8 @@ export interface IncottDpiReading {
 /** Reply bytes 1 and 7 retain the stage and axis echoes checked at correlation time. */
 export function decodeIncottDpiReply(body: Uint8Array, sensor: IncottSensor): IncottDpiReading {
   const raw = payload(body, 0x82);
-  const rawCpi = raw[2] | raw[3] << 8;
-  return {raw, rawCpi, dpi: incottRawToDpi(rawCpi, sensor), rgb: [raw[4], raw[5], raw[6]]};
+  const rawCpi = raw[2] | (raw[3] << 8);
+  return { raw, rawCpi, dpi: incottRawToDpi(rawCpi, sensor), rgb: [raw[4], raw[5], raw[6]] };
 }
 
 /** Caller must use a source GET already correlated to the selected stage/axis. */
@@ -110,7 +136,7 @@ export function incottDpiWriteRequest(
   axis: IncottAxis,
   dpi: number,
   sensor: IncottSensor,
-  sourceReply: Uint8Array,
+  sourceReply: Uint8Array
 ): Uint8Array<ArrayBuffer> {
   stageAndAxis(stage, axis);
   const before = decodeIncottDpiReply(sourceReply, sensor);
@@ -130,20 +156,30 @@ export interface IncottIdentity {
 
 export function decodeIncottIdentity(body: Uint8Array, link: IncottLink): IncottIdentity {
   const raw = payload(body, 0x8f);
-  if (raw[1] !== 1 || (link !== 'wired' && link !== 'receiver')) throw new Error('Invalid Incott identity or link.');
+  if (raw[1] !== 1 || (link !== 'wired' && link !== 'receiver'))
+    throw new Error('Invalid Incott identity or link.');
   const sensorTag = raw[link === 'receiver' ? 5 : 4];
   return {
-    raw, modelId: raw[2], model: INCOTT_MODEL_NAMES[raw[2]] ?? null,
+    raw,
+    modelId: raw[2],
+    model: INCOTT_MODEL_NAMES[raw[2]] ?? null,
     sensor: sensorTag === 0xf0 ? 0x3395 : sensorTag === 0xf1 ? 0x3950 : null,
-    sensorTag, is8kReceiver: link === 'receiver' && raw[3] === 2, link,
+    sensorTag,
+    is8kReceiver: link === 'receiver' && raw[3] === 2,
+    link
   };
 }
 
 /** Only count and active have confirmed meaning; the full body remains available. */
-export function decodeIncottStageState(body: Uint8Array): {raw: Uint8Array<ArrayBuffer>; count: number; active: number} {
+export function decodeIncottStageState(body: Uint8Array): {
+  raw: Uint8Array<ArrayBuffer>;
+  count: number;
+  active: number;
+} {
   const raw = payload(body, 0x83);
-  if (raw[1] < 1 || raw[1] > INCOTT_STAGE_COUNT || raw[2] >= raw[1]) throw new Error('Invalid Incott stage state.');
-  return {raw, count: raw[1], active: raw[2]};
+  if (raw[1] < 1 || raw[1] > INCOTT_STAGE_COUNT || raw[2] >= raw[1])
+    throw new Error('Invalid Incott stage state.');
+  return { raw, count: raw[1], active: raw[2] };
 }
 
 export function decodeIncottRate(body: Uint8Array): number {

@@ -3,16 +3,53 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const [run, ...tests] = process.argv.slice(2);
-if (!/^[a-z0-9-]+$/.test(run ?? '') || !tests.length || tests.some(path => !/^tests\/hid-steelseries[\w-]*\.test\.mjs$/.test(path))) throw new Error('Use an unused run name and explicit SteelSeries test files.');
+if (
+  !/^[a-z0-9-]+$/.test(run ?? '') ||
+  !tests.length ||
+  tests.some(path => !/^tests\/hid-steelseries[\w-]*\.test\.mjs$/.test(path))
+)
+  throw new Error('Use an unused run name and explicit SteelSeries test files.');
 const out = 'output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/steelseries/r02';
-const paths = ['tests/helpers/steelseries-r02-tests.mjs', 'lib/protocols/steelseries-aerox-buttons.ts', 'tests/fixtures/steelseries-aerox-buttons.json', 'lib/protocols/steelseries-candidates.ts', 'lib/protocols/steelseries-codec.ts', 'lib/protocols/steelseries-session.ts', 'lib/protocols/registry.ts', 'lib/protocols/steelseries-aerox-codec.ts', 'lib/protocols/steelseries-aerox-session.ts', 'tests/helpers/steelseries-aerox-device.mjs', ...tests];
+const paths = [
+  'tests/helpers/steelseries-r02-tests.mjs',
+  'lib/protocols/steelseries-aerox-buttons.ts',
+  'tests/fixtures/steelseries-aerox-buttons.json',
+  'lib/protocols/steelseries-candidates.ts',
+  'lib/protocols/steelseries-codec.ts',
+  'lib/protocols/steelseries-session.ts',
+  'lib/protocols/registry.ts',
+  'lib/protocols/steelseries-aerox-codec.ts',
+  'lib/protocols/steelseries-aerox-session.ts',
+  'tests/helpers/steelseries-aerox-device.mjs',
+  ...tests
+];
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 const inputs = [...new Set(paths)].map(path => ({ path, sha256: hash(path) }));
 const args = ['--test', '--test-concurrency=1', ...tests];
 const start = new Date().toISOString();
-const result = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 180000, maxBuffer: 4 * 1024 * 1024 });
-const report = { command: [process.execPath, ...args], recordingCommand: [process.execPath, ...process.argv.slice(1)], start, end: new Date().toISOString(), inputs, inputsUnchanged: inputs.every(row => hash(row.path) === row.sha256), exit_code: result.status, signal: result.signal, error: result.error?.message ?? null, scope: 'Explicit SteelSeries tests, one child test execution at a time; no physical HID, browser or full-project tests.' };
-writeFileSync(`${out}/${run}.log`, (result.stdout ?? '') + '\nSTDERR\n' + (result.stderr ?? ''), { flag: 'wx' });
+const result = spawnSync(process.execPath, args, {
+  encoding: 'utf8',
+  timeout: 180000,
+  maxBuffer: 4 * 1024 * 1024
+});
+const report = {
+  command: [process.execPath, ...args],
+  recordingCommand: [process.execPath, ...process.argv.slice(1)],
+  start,
+  end: new Date().toISOString(),
+  inputs,
+  inputsUnchanged: inputs.every(row => hash(row.path) === row.sha256),
+  exit_code: result.status,
+  signal: result.signal,
+  error: result.error?.message ?? null,
+  scope:
+    'Explicit SteelSeries tests, one child test execution at a time; no physical HID, browser or full-project tests.'
+};
+writeFileSync(`${out}/${run}.log`, (result.stdout ?? '') + '\nSTDERR\n' + (result.stderr ?? ''), {
+  flag: 'wx'
+});
 writeFileSync(`${out}/${run}.json`, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-console.log(result.stdout ?? ''); console.error(result.stderr ?? ''); console.log(JSON.stringify(report));
+console.log(result.stdout ?? '');
+console.error(result.stderr ?? '');
+console.log(JSON.stringify(report));
 process.exitCode = result.status ?? 1;
