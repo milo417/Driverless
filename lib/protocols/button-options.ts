@@ -3,7 +3,7 @@ export function buttonActionRow<T extends { current: string }>(
   row: T,
   leftCount: number,
   actions: readonly { id: string }[]
-) {
+): Omit<T, 'options'> & { options: string[] } {
   return {
     ...row,
     options:
