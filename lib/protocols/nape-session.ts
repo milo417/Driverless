@@ -2,6 +2,7 @@ import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState } from './runtime';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
+import { reportBytes as descriptorBytes } from './core/descriptor';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import {
   NAPE_BINDING_COMMAND,
@@ -86,31 +87,9 @@ export interface NapeSession extends EventTarget {
 }
 
 function reportBytes(report: HidReport): number {
-  if (
-    !report ||
-    !Number.isInteger(report.reportId) ||
-    report.reportId < 0 ||
-    report.reportId > 0xff ||
-    !Array.isArray(report.items) ||
-    !report.items.length ||
-    report.items.length > 64
-  )
+  if (!report || !Number.isInteger(report.reportId) || report.reportId < 0 || report.reportId > 0xff)
     return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 1024
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
+  return descriptorBytes(report);
 }
 
 export function matchNapeAdapter(device: HidDevice): NapeAdapterMatch | null {

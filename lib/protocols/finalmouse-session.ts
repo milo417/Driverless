@@ -1,8 +1,9 @@
 import { FINALMOUSE_DEVICES } from './adapter-metadata';
-import type { HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice } from '../hid';
 import type { DeviceSettingGroup } from './settings-types';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
+import { reportBytes } from './core/descriptor';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {
@@ -128,25 +129,6 @@ const sameSnapshot = (a: Snapshot, b: Snapshot) =>
   JSON.stringify(a['mouse-firmware']?.raw) === JSON.stringify(b['mouse-firmware']?.raw);
 
 const SOURCE = 'https://xpanel.finalmouse.com/_app/immutable/chunks/';
-
-function reportBytes(report: HidReport): number {
-  if (!Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 1024
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
 
 export function matchFinalmouseAdapter(device: HidDevice): FinalmouseAdapterMatch | null {
   if (
