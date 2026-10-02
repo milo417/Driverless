@@ -532,7 +532,7 @@ export function Catalog({ admin = false, revision = 0 }: { admin?: boolean; revi
                 : '研究队列包含结构指纹、USB 编号、连接方式计数和公开来源候选。默认排除用户提供的设备名、型号文本、固件字符串和备注。每次最多导出 100 个设备，目录匹配不会开启硬件控制。'}
             </p>
             <pre>
-              node scripts/research-run.mjs --queue driverless-research-queue.json --out .private-research
+              node scripts/research/run.mjs --queue driverless-research-queue.json --out .private-research
             </pre>
             <p className="field-hint">
               {en

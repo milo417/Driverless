@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "3830d9f41f0310c476956cf31a06121b969a4dd4edea66e744de58c3092a7698",
+  "inputDigest": "aaebef5db81c725fc7b32c4e2c6a9f539540fd016be0e011f595a833ebb675a4",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1566,7 +1566,7 @@
     },
     {
       "path": "lib/protocols/core/descriptor.ts",
-      "sha256": "1af12f5e10338998cd17db41cf1081b6b44dbf9862471dd0f2232dc07e7df5f9"
+      "sha256": "ebbb40b8a11063f4480ede1ea75e80f3978ec494cedf5d120f6d71309d23f6f5"
     },
     {
       "path": "lib/protocols/corsair-codec.ts",
@@ -1590,7 +1590,7 @@
     },
     {
       "path": "lib/protocols/glorious-candidates.ts",
-      "sha256": "24dc9be430ab49be0e6e12aa1817c50643a6352ed882605f6e4c2463988ffa7c"
+      "sha256": "a0fcef476a8a5e18864a42982d9f243f7fb4653c8419c533bbf32b851ce0568c"
     },
     {
       "path": "lib/protocols/gwolves-candidates.ts",

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { allowedEvidenceUrl, buildResearch, candidateIdentity, normalizeCatalog, normalizeLiveObservation, renderReport, stableJson, validateQueue } from '../../scripts/research-core.mjs';
-import { allowedRemoteUrl, collectSupported, fetchPublicText, parseSupportedFacts, publicAddress } from '../../scripts/research-collect.mjs';
+import { allowedEvidenceUrl, buildResearch, candidateIdentity, normalizeCatalog, normalizeLiveObservation, renderReport, stableJson, validateQueue } from '../../scripts/research/core.mjs';
+import { allowedRemoteUrl, collectSupported, fetchPublicText, parseSupportedFacts, publicAddress } from '../../scripts/research/collect.mjs';
 
 const commit = 'a'.repeat(40);
 const sourceUrl = `https://github.com/example/mice/blob/${commit}/devices.json`;

@@ -10,8 +10,8 @@ The [component harness](reverse-engineering/component-harness.md) adds an offlin
 
 ```sh
 node --test research/tests/research-*.test.mjs
-node scripts/research-run.mjs
-node scripts/research-run.mjs --check
+node scripts/research/run.mjs
+node scripts/research/run.mjs --check
 ```
 
 The committed inputs produce byte-for-byte deterministic `research/generated/candidates.json` and `research/generated/REPORT.md`. No generated timestamp is inserted. Input file hashes and a combined digest make changes auditable. Run `--check` in CI to reject stale output.
@@ -19,8 +19,8 @@ The committed inputs produce byte-for-byte deterministic `research/generated/can
 To refresh only the public OpenMouse static source list:
 
 ```sh
-node scripts/research-collect.mjs --out research/collected/openmouse-supported.json
-node scripts/research-run.mjs --supported research/collected/openmouse-supported.json --out research/latest
+node scripts/research/collect.mjs --out research/collected/openmouse-supported.json
+node scripts/research/run.mjs --supported research/collected/openmouse-supported.json --out research/latest
 ```
 
 This explicitly separate output does not overwrite the committed snapshot. Review the source revision and diff before replacing an input. The collector only accepts two exact types of HTTPS URL: the OpenMouse `control-panel` commit endpoint and its commit-pinned `src/supported-mice.ts`. DNS results must be public, redirects are rejected, responses are limited to 1 MiB and requests expire after 15 seconds. No GitHub token, cookies or bearer headers are sent. Failures are fatal; the previous offline snapshot remains intact.
@@ -55,7 +55,7 @@ Priority rewards exact USB declarations, known protocol families, upstream test 
 The backend's authenticated `GET /api/v1/admin/research-queue` exports privacy-filtered aggregate records. Save an export locally, then run:
 
 ```sh
-node scripts/research-run.mjs --queue /private/queue.json --out /private/research-result
+node scripts/research/run.mjs --queue /private/queue.json --out /private/research-result
 ```
 
 Only exports with `privacy.privateContextIncluded: false` are accepted. Input private narratives, notes and product names are never copied into artifacts. Output can include descriptor fingerprints and aggregate report counts. Treat queue-derived artifacts as internal data and do not commit them or upload them to public CI. Keep any admin token in the normal authenticated download flow, never in command-line arguments or research files.

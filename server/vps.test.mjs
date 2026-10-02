@@ -30,6 +30,59 @@ function chunkedPost(url, headers, chunks, method = 'POST', agent) {
   });
 }
 
+// A rejected upload succeeds only after response end and socket closure. The
+// HTTP parser can finish before buffered body data reaches its listeners, so
+// a write EPIPE is allowed only after parser completion; all other errors fail.
+function closedUploadResponse(url, headers, agent, send) {
+  let timer;
+  return new Promise((resolve, reject) => {
+    let result;
+    let closed = false;
+    let observedResponse;
+    const uploadErrors = [];
+    const request = httpRequest(url, { method: 'POST', agent, headers });
+    request.on('error', error => {
+      if (observedResponse?.complete !== true || error.code !== 'EPIPE' || error.syscall !== 'write')
+        reject(error);
+      else {
+        uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
+        console.info('Upload writer stopped after HTTP parser completion:', uploadErrors.at(-1));
+      }
+    });
+    timer = setTimeout(() => {
+      const error = new Error('Size rejection must close without draining');
+      reject(error);
+      request.destroy(error);
+    }, 3000);
+    request.on('socket', socket =>
+      socket.once('close', () => {
+        closed = true;
+        if (result) resolve(result);
+      })
+    );
+    request.on('response', response => {
+      observedResponse = response;
+      let body = '';
+      response.on('error', reject);
+      response.on('data', chunk => (body += chunk));
+      response.on('end', () => {
+        if (!response.complete) {
+          reject(new Error('Incomplete size-rejection response'));
+          return;
+        }
+        result = {
+          status: response.statusCode,
+          body,
+          connection: response.headers.connection,
+          uploadErrors
+        };
+        if (closed) resolve(result);
+      });
+    });
+    send(request);
+  }).finally(() => clearTimeout(timer));
+}
+
 test('VPS API authentication, reporting, body limits and stored rows', { timeout: 15000 }, async () => {
   const agent = new Agent({ keepAlive: true, maxSockets: 1 });
   const probe = createServer();
@@ -49,7 +102,8 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       ORIGIN_SHARED_SECRET: '',
       PORT: String(port),
       PUBLIC_ORIGIN: origin,
-      ADMIN_TOKEN: token
+      ADMIN_TOKEN: token,
+      RATE_LIMIT_SALT: 'integration-test-only-rate-salt'
     },
     stdio: ['ignore', 'pipe', 'pipe']
   });
@@ -163,16 +217,24 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       ).status,
       413
     );
-    assert.equal(
-      (
-        await fetch(origin + '/api/v1/protocol-captures', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Origin: origin },
-          body: ' '.repeat(786433)
-        })
-      ).status,
-      413
+    // Undici can fail its concurrent upload writer before parsing an early
+    // rejection. Probe the HTTP contract directly, including the full JSON.
+    const oversized = await closedUploadResponse(
+      origin + '/api/v1/protocol-captures',
+      {
+        'Content-Type': 'application/json',
+        Origin: origin,
+        'Content-Length': String(CAPTURE_MAX_BODY + 1)
+      },
+      agent,
+      request => request.end(' '.repeat(CAPTURE_MAX_BODY + 1))
     );
+    assert.equal(oversized.status, 413);
+    assert.deepEqual(JSON.parse(oversized.body), { error: '上报内容超过 768 KB。' });
+    assert.equal(oversized.connection, 'close');
+    const afterOversized = await chunkedPost(origin + '/api/v1/health', {}, [], 'GET', agent);
+    assert.equal(afterOversized.status, 200);
+    assert.equal(afterOversized.reusedSocket, false);
     const headers = { 'Content-Type': 'application/json', Origin: origin };
     const reportBody = JSON.stringify(fixture);
     // Real chunked HTTP has no declared size. Both limits accept their exact
@@ -228,44 +290,28 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
     assert.equal((await reusableHealth()).reusedSocket, true);
     // Do not finish the upload: size rejection must respond without draining a
     // declared oversized body or waiting for an already overflowing stream.
-    for (const declared of [true, false]) {
-      const response = await new Promise((resolve, reject) => {
-        let result;
-        let closed = false;
-        const request = httpRequest(origin + '/api/v1/reports', {
-          method: 'POST',
-          agent,
-          headers: {
+    for (const [path, maximum] of [
+      ['/api/v1/reports', API_MAX_BODY],
+      ['/api/v1/protocol-captures', CAPTURE_MAX_BODY]
+    ]) {
+      for (const declared of [true, false]) {
+        const response = await closedUploadResponse(
+          origin + path,
+          {
             ...headers,
-            ...(declared
-              ? { 'Content-Length': String(API_MAX_BODY + 1) }
-              : { 'Transfer-Encoding': 'chunked' })
-          }
-        });
-        request.on('error', reject);
-        request.on('socket', socket =>
-          socket.once('close', () => {
-            closed = true;
-            if (result) resolve(result);
-          })
+            ...(declared ? { 'Content-Length': String(maximum + 1) } : { 'Transfer-Encoding': 'chunked' })
+          },
+          agent,
+          request => request.write(declared ? ' ' : ' '.repeat(maximum + 1))
         );
-        request.setTimeout(3000, () => request.destroy(new Error('Size rejection must not drain')));
-        request.on('response', response => {
-          let body = '';
-          response.on('error', reject);
-          response.on('data', chunk => (body += chunk));
-          response.on('end', () => {
-            result = { status: response.statusCode, body, connection: response.headers.connection };
-            if (closed) resolve(result);
-          });
-        });
-        request.write(declared ? ' ' : ' '.repeat(API_MAX_BODY + 1));
-      });
-      assert.equal(response.status, 413);
-      assert.deepEqual(JSON.parse(response.body), { error: '上报内容超过 64 KB。' });
-      assert.equal(response.connection, 'close');
-      assert.equal((await reusableHealth()).status, 200);
-      assert.equal((await reusableHealth()).reusedSocket, true);
+        assert.equal(response.status, 413);
+        assert.deepEqual(JSON.parse(response.body), { error: `上报内容超过 ${maximum / 1024} KB。` });
+        assert.equal(response.connection, 'close');
+        const health = await reusableHealth();
+        assert.equal(health.status, 200);
+        assert.equal(health.reusedSocket, false);
+        assert.equal((await reusableHealth()).reusedSocket, true);
+      }
     }
     const empty = await chunkedPost(origin + '/api/v1/reports', headers, []);
     assert.equal(empty.status, 400);
@@ -326,6 +372,7 @@ test(
         HOST: '127.0.0.1',
         PUBLIC_ORIGIN: origin,
         ADMIN_TOKEN: token,
+        RATE_LIMIT_SALT: 'integration-test-only-rate-salt',
         ORIGIN_SHARED_SECRET: originToken
       },
       stdio: ['ignore', 'pipe', 'pipe', 'ipc']
@@ -420,6 +467,7 @@ async function refusedStartup(overrides) {
     PORT: '0',
     HOST: '127.0.0.1',
     ADMIN_TOKEN: 'integration-test-only-admin-token-00000000000000',
+    RATE_LIMIT_SALT: 'integration-test-only-rate-salt',
     ...overrides
   };
   const child = fork(resolve(import.meta.dirname, 'vps.mjs'), [], {
@@ -430,10 +478,49 @@ async function refusedStartup(overrides) {
   child.stderr.on('data', chunk => {
     diagnostics += chunk;
   });
-  child.on('message', () => child.kill('SIGTERM'));
+  let started = false;
+  child.on('message', () => {
+    started = true;
+    child.kill('SIGTERM');
+  });
   const [code] = await once(child, 'exit');
-  return { code, diagnostics };
+  return { code, diagnostics, started };
 }
+
+test(
+  'VPS requires a rate-limit salt before connecting to PostgreSQL or listening',
+  { timeout: 15000 },
+  async () => {
+    let connections = 0;
+    const databaseProbe = createServer(socket => {
+      connections++;
+      socket.destroy();
+    });
+    databaseProbe.listen(0, '127.0.0.1');
+    await once(databaseProbe, 'listening');
+    const databaseUrl = `postgresql://fixture:fixture@127.0.0.1:${databaseProbe.address().port}/fixture`;
+    try {
+      for (const [salt, message] of [
+        [undefined, /Set RATE_LIMIT_SALT/],
+        ['', /Set RATE_LIMIT_SALT/],
+        ['REPLACE_fixture', /Replace example secrets/]
+      ]) {
+        const result = await refusedStartup({
+          DATABASE_URL: databaseUrl,
+          PUBLIC_ORIGIN: 'http://127.0.0.1',
+          ORIGIN_SHARED_SECRET: '',
+          RATE_LIMIT_SALT: salt
+        });
+        assert.notEqual(result.code, 0);
+        assert.match(result.diagnostics, message);
+        assert.equal(result.started, false);
+      }
+      assert.equal(connections, 0);
+    } finally {
+      await new Promise(resolve => databaseProbe.close(resolve));
+    }
+  }
+);
 
 test('a public origin never runs without the Worker shared secret', { timeout: 15000 }, async () => {
   const database = await createTestDatabase();
@@ -474,7 +561,9 @@ test(
       assert.notEqual(exposed.code, 0);
       assert.match(exposed.diagnostics, /Set ORIGIN_SHARED_SECRET/);
       // The same configuration on 127.0.0.1 starts, then stops on SIGTERM.
-      assert.equal((await refusedStartup({ ...local, HOST: '127.0.0.1' })).code, 0);
+      const started = await refusedStartup({ ...local, HOST: '127.0.0.1', RATE_LIMIT_SALT: 'x' });
+      assert.equal(started.code, 0);
+      assert.equal(started.started, true);
     } finally {
       await database.drop();
     }
