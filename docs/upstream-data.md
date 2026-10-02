@@ -63,13 +63,13 @@ OpenMouse 当前快照包含 30 个品牌名称字段、279 个不同型号标�
 
 ```sh
 # 重建本次固定快照。只请求一个公开源码归档。
-node scripts/import-openmouse-catalog.mjs --commit eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf
+node scripts/research/import-openmouse-catalog.mjs --commit eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf
 
 # 获取 main 当前提交，再导入。用于人工检查后的更新。
-node scripts/import-openmouse-catalog.mjs
+node scripts/research/import-openmouse-catalog.mjs
 
 # 从已经获取的同版本源码重建，不发网络请求。
-node scripts/import-openmouse-catalog.mjs \
+node scripts/research/import-openmouse-catalog.mjs \
   --commit eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf \
   --source /path/to/mouse-protocol-eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf
 ```
@@ -129,7 +129,7 @@ node scripts/import-openmouse-catalog.mjs \
 同批研究还从六个厂商公开网页包或 JSON 中提取了 249 条传输身份候选。原始研究结果在 `data/vendor-device-candidates.json`，详细方法见 [vendor-sources.md](vendor-sources.md)。
 
 ```sh
-node scripts/import-vendor-catalog.mjs
+node scripts/research/import-vendor-catalog.mjs
 ```
 
 该命令只读取已保存的研究 JSON，不访问网络，也不运行厂商 JavaScript。输出 `data/upstream/vendor-catalog.json`，可使用同一个 compatibility 数据库导入入口。它使用独立来源 `vendor-public-catalog`，避免覆盖 OpenMouse 的目录记录。
