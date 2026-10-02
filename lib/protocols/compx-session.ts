@@ -1,3 +1,4 @@
+import { hasValidCollectionUsage } from './core/descriptor';
 import { buttonActionRow, basicButtonRow } from './button-options';
 import {
   CLASSIC_MACRO_MAX_BYTES,
@@ -298,15 +299,7 @@ export function matchCompxAdapter(device: HidDevice): CompxAdapterMatch | null {
   while (pending.length) {
     const { collection, depth, protectedParent } = pending.shift()!;
     if (++visited > 64 || depth > 8 || !collection || !Array.isArray(collection.featureReports)) return null;
-    if (
-      !Number.isInteger(collection.usagePage) ||
-      collection.usagePage < 0 ||
-      collection.usagePage > 65535 ||
-      !Number.isInteger(collection.usage) ||
-      collection.usage < 0 ||
-      collection.usage > 65535
-    )
-      return null;
+    if (!hasValidCollectionUsage(collection)) return null;
     for (const report of collection.featureReports) {
       if (!report) return null;
       if (report.reportId !== 0) continue;
