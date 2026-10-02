@@ -1,8 +1,16 @@
 // Small, offline component runner. Components own capabilities; the runner owns order and events.
 export function orderComponents(components) {
-  const byId = new Map(), ordered = [], visiting = new Set(), visited = new Set();
+  const byId = new Map(),
+    ordered = [],
+    visiting = new Set(),
+    visited = new Set();
   for (const component of components) {
-    if (!/^[a-z][a-z0-9-]*$/.test(component.id ?? '') || typeof component.run !== 'function' || byId.has(component.id)) throw new Error('Invalid or duplicate research component');
+    if (
+      !/^[a-z][a-z0-9-]*$/.test(component.id ?? '') ||
+      typeof component.run !== 'function' ||
+      byId.has(component.id)
+    )
+      throw new Error('Invalid or duplicate research component');
     byId.set(component.id, component);
   }
   function visit(id) {
@@ -12,14 +20,17 @@ export function orderComponents(components) {
     if (visiting.has(id)) throw new Error(`Research component dependency cycle: ${id}`);
     visiting.add(id);
     for (const dependency of component.requires ?? []) visit(dependency);
-    visiting.delete(id); visited.add(id); ordered.push(component);
+    visiting.delete(id);
+    visited.add(id);
+    ordered.push(component);
   }
   for (const id of byId.keys()) visit(id);
   return ordered;
 }
 
 export async function runComponents(components, { onEvent = async () => {} } = {}) {
-  const ordered = orderComponents(components), results = {};
+  const ordered = orderComponents(components),
+    results = {};
   let sequence = 0;
   const emit = async event => onEvent({ sequence: ++sequence, ...event });
   for (const component of ordered) {
@@ -37,7 +48,9 @@ export async function runComponents(components, { onEvent = async () => {} } = {
     await emit({ type: 'component/start', component: component.id });
     let result;
     try {
-      const value = await component.run(Object.fromEntries((component.requires ?? []).map(id => [id, structuredClone(results[id].value)])));
+      const value = await component.run(
+        Object.fromEntries((component.requires ?? []).map(id => [id, structuredClone(results[id].value)]))
+      );
       // Recorded results must be replayable data, not live resources or hidden closures.
       result = { status: 'passed', value: JSON.parse(JSON.stringify(value ?? null)) };
     } catch (error) {
@@ -54,6 +67,6 @@ export function summarizeChecks(results) {
   return {
     checksPassed: entries.length > 0 && entries.every(([, result]) => result.status === 'passed'),
     hasFailures: entries.some(([, result]) => result.status === 'failed' || result.status === 'blocked'),
-    incomplete: entries.filter(([, result]) => result.status !== 'passed').map(([id]) => id),
+    incomplete: entries.filter(([, result]) => result.status !== 'passed').map(([id]) => id)
   };
 }

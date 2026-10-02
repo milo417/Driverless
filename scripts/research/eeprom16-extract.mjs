@@ -7,7 +7,13 @@ import ts from 'typescript';
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 
 /** Sensor formats whose DPI encoding this project has actually decoded. */
-export const ADMITTED_SENSORS = Object.freeze(['PAW3395', 'PAW3395Ultra', 'PAW3950', 'PAW3950DM', 'PAW3950Ultra']);
+export const ADMITTED_SENSORS = Object.freeze([
+  'PAW3395',
+  'PAW3395Ultra',
+  'PAW3950',
+  'PAW3950DM',
+  'PAW3950Ultra'
+]);
 export const ADMITTED_VENDOR_IDS = Object.freeze([0x373b, 0x3554]);
 export const CONFIGURATION_USAGE_PAGE = 0xff04;
 export const CONFIGURATION_USAGE = 2;
@@ -36,21 +42,26 @@ export function readAppVersion(text) {
  * BITMOUSE, HOLTEK, HECHI, EVISION and WAIZOWL mouse groups; those are other
  * silicon platforms whose report formats this project has not reviewed.
  */
-export function extractAtkDevices(text, {fileName = 'atk.js'} = {}) {
+export function extractAtkDevices(text, { fileName = 'atk.js' } = {}) {
   const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
-  const property = (node, name) => node?.properties?.find(item => item.name?.getText(source) === name)?.initializer;
+  const property = (node, name) =>
+    node?.properties?.find(item => item.name?.getText(source) === name)?.initializer;
   const integer = node => (node && ts.isNumericLiteral(node) ? Number(node.text) : undefined);
   // Enum members are emitted as `<minifiedEnum>.MEMBER`; only the member is stable.
   const member = (node, name) => property(node, name)?.getText(source).split('.').at(-1);
   const sensors = new Set(ADMITTED_SENSORS);
 
-  const identities = [], receivers = [], anchors = [], groups = [];
+  const identities = [],
+    receivers = [],
+    anchors = [],
+    groups = [];
   const evidence = (id, start, end) => {
     anchors.push({
-      id, brand: 'atk',
+      id,
+      brand: 'atk',
       byteStart: Buffer.byteLength(text.slice(0, start)),
       byteEnd: Buffer.byteLength(text.slice(0, end)),
-      sha256: sha(text.slice(start, end)),
+      sha256: sha(text.slice(start, end))
     });
   };
 
@@ -59,27 +70,54 @@ export function extractAtkDevices(text, {fileName = 'atk.js'} = {}) {
     if (meta && member(meta, 'deviceType') === 'MOUSE' && member(meta, 'solutionProvider') === 'COMPX') {
       groups.push(node.getStart(source));
       const filters = property(node, 'filters');
-      if (filters && ts.isArrayLiteralExpression(filters)) for (const filter of filters.elements) {
-        const custom = property(filter, 'custom');
-        if (!custom) continue;
-        const name = property(custom, 'name')?.text;
-        const vendorId = integer(property(filter, 'vendorId'));
-        const productId = integer(property(filter, 'productId'));
-        const usagePage = integer(property(filter, 'usagePage'));
-        const usage = integer(property(filter, 'usage'));
-        if (!ADMITTED_VENDOR_IDS.includes(vendorId) || !Number.isInteger(productId)
-          || usagePage !== CONFIGURATION_USAGE_PAGE || usage !== CONFIGURATION_USAGE || !name) continue;
-        const receiver = property(filter, 'receiver')?.getText(source) === '!0';
-        const sensor = member(custom, 'sensor');
-        const identity = property(custom, 'mouseCidMid')?.text;
-        // R1 has live-settings/persistent-write differences even when its EEPROM
-        // framing matches. Its admission requires a separate implementation.
-        if (!receiver && (!sensors.has(sensor) || !/^\d+,\d+$/.test(identity ?? '') || /^VXE R1\b/i.test(name))) continue;
-        const id = `atk-filter-${vendorId.toString(16)}-${productId.toString(16)}-${identity ?? 'receiver'}`;
-        evidence(id, filter.getStart(source), filter.end);
-        if (receiver) receivers.push({vendorId, productId, model: `ATK / VXE ${name.trim()}`, connection: 'receiver', evidenceId: id});
-        else identities.push({vendorId, productId, model: name, sensor, cid: Number(identity.split(',')[0]), mid: Number(identity.split(',')[1]), evidenceId: id});
-      }
+      if (filters && ts.isArrayLiteralExpression(filters))
+        for (const filter of filters.elements) {
+          const custom = property(filter, 'custom');
+          if (!custom) continue;
+          const name = property(custom, 'name')?.text;
+          const vendorId = integer(property(filter, 'vendorId'));
+          const productId = integer(property(filter, 'productId'));
+          const usagePage = integer(property(filter, 'usagePage'));
+          const usage = integer(property(filter, 'usage'));
+          if (
+            !ADMITTED_VENDOR_IDS.includes(vendorId) ||
+            !Number.isInteger(productId) ||
+            usagePage !== CONFIGURATION_USAGE_PAGE ||
+            usage !== CONFIGURATION_USAGE ||
+            !name
+          )
+            continue;
+          const receiver = property(filter, 'receiver')?.getText(source) === '!0';
+          const sensor = member(custom, 'sensor');
+          const identity = property(custom, 'mouseCidMid')?.text;
+          // R1 has live-settings/persistent-write differences even when its EEPROM
+          // framing matches. Its admission requires a separate implementation.
+          if (
+            !receiver &&
+            (!sensors.has(sensor) || !/^\d+,\d+$/.test(identity ?? '') || /^VXE R1\b/i.test(name))
+          )
+            continue;
+          const id = `atk-filter-${vendorId.toString(16)}-${productId.toString(16)}-${identity ?? 'receiver'}`;
+          evidence(id, filter.getStart(source), filter.end);
+          if (receiver)
+            receivers.push({
+              vendorId,
+              productId,
+              model: `ATK / VXE ${name.trim()}`,
+              connection: 'receiver',
+              evidenceId: id
+            });
+          else
+            identities.push({
+              vendorId,
+              productId,
+              model: name,
+              sensor,
+              cid: Number(identity.split(',')[0]),
+              mid: Number(identity.split(',')[1]),
+              evidenceId: id
+            });
+        }
     }
     ts.forEachChild(node, visit);
   }
@@ -88,6 +126,9 @@ export function extractAtkDevices(text, {fileName = 'atk.js'} = {}) {
   // The defect this replaced was silent: a rebuilt bundle matched nothing and the
   // generator reported an empty table, which would have erased every candidate.
   if (!groups.length) throw new Error('No COMPX mouse group found; the vendor bundle shape changed.');
-  if (!identities.length) throw new Error('COMPX mouse groups found but no admitted identity; check the sensor and identity rules.');
-  return {identities, receivers, anchors, groupCount: groups.length};
+  if (!identities.length)
+    throw new Error(
+      'COMPX mouse groups found but no admitted identity; check the sensor and identity rules.'
+    );
+  return { identities, receivers, anchors, groupCount: groups.length };
 }
