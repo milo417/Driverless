@@ -2,6 +2,11 @@ import { readdir, readFile } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
 import pg from 'pg';
 
+/** @typedef {Error & { code?: string }} DatabaseError */
+/** PostgreSQL int8 remains text outside the safe integer range. @typedef {number | string} DatabaseCount */
+/** @typedef {{ schema?: string, max?: number, directory?: URL }} DatabaseOptions */
+/** @typedef {ReturnType<typeof databaseApi>} Database */
+
 export const MIGRATIONS_DIRECTORY = new URL('./migrations/postgres/', import.meta.url);
 const MIGRATION_LOCK = "SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))";
 const CREATE_LEDGER =
@@ -11,8 +16,11 @@ const RETRYABLE = new Set(['40001', '40P01']);
 /** Waits before each retry of a failed transaction, each scaled by 0.5 to 1.5: at most 1.2 s in all. */
 export const RETRY_DELAYS_MS = [20, 60, 180, 540];
 
+/** @param {import('pg').PoolClient} client */
 function acquiredClient(client) {
+  /** @type {Error | undefined} */
   let connectionError;
+  /** @param {Error} error */
   const onError = error => {
     connectionError ??= error;
   };
@@ -24,12 +32,18 @@ function acquiredClient(client) {
     get error() {
       return connectionError;
     },
+    /**
+     * @template {import('pg').QueryResultRow} [Row=Record<string, unknown>]
+     * @param {[string | import('pg').QueryConfig<unknown[]>, unknown[]?]} args
+     * @returns {Promise<import('pg').QueryResult<Row>>}
+     */
     async query(...args) {
       check();
       const result = await client.query(...args);
       check();
       return result;
     },
+    /** @param {Error | undefined} [error] */
     release(error) {
       // pg-pool restores its idle listener synchronously during release.
       try {
@@ -41,18 +55,22 @@ function acquiredClient(client) {
   };
 }
 
+/** @param {string | undefined} connectionString @param {DatabaseOptions} [options] */
 function createPool(connectionString, { schema, max = 8 } = {}) {
   if (!connectionString) throw new Error('DATABASE_URL is required for PostgreSQL.');
   if (schema && !/^[a-z][a-z0-9_]{0,62}$/.test(schema)) throw new Error('Invalid PostgreSQL schema.');
+  /** @type {import('pg').CustomTypesConfig} */
   const types = {
     getTypeParser(oid, format) {
       // COUNT/SUM return int8 in PostgreSQL. Preserve the existing numeric API
       // contract, but never silently round values larger than Number.MAX_SAFE_INTEGER.
       if (oid === 20 && format !== 'binary')
-        return value => {
-          const number = Number(value);
-          return Number.isSafeInteger(number) ? number : value;
-        };
+        return /** @type {ReturnType<import('pg').CustomTypesConfig['getTypeParser']>} */ (
+          /** @param {string} value */ value => {
+            const number = Number(value);
+            return Number.isSafeInteger(number) ? number : value;
+          }
+        );
       return pg.types.getTypeParser(oid, format);
     }
   };
@@ -65,20 +83,26 @@ function createPool(connectionString, { schema, max = 8 } = {}) {
     types,
     ...(schema ? { options: `-c search_path=${schema}` } : {})
   });
-  pool.on('error', error => console.error('PostgreSQL idle connection error', error.code));
+  pool.on('error', error =>
+    console.error('PostgreSQL idle connection error', /** @type {DatabaseError} */ (error).code)
+  );
   return pool;
 }
 
+/** @param {URL} [directory] */
 export async function listMigrations(directory = MIGRATIONS_DIRECTORY) {
   return (await readdir(directory)).filter(name => name.endsWith('.sql')).sort();
 }
 
+/** @param {ReturnType<typeof acquiredClient>} client */
 async function appliedMigrationNames(client) {
   try {
-    return (await client.query('SELECT name FROM _mouselab_migrations')).rows.map(row => row.name);
+    /** @type {import('pg').QueryResult<{ name: string }>} */
+    const result = await client.query('SELECT name FROM _mouselab_migrations');
+    return result.rows.map(row => row.name);
   } catch (error) {
     // A database that never ran the migration step has no ledger yet.
-    if (error.code === UNDEFINED_TABLE) return [];
+    if (/** @type {DatabaseError} */ (error).code === UNDEFINED_TABLE) return [];
     throw error;
   }
 }
@@ -86,6 +110,8 @@ async function appliedMigrationNames(client) {
 /**
  * Applies every pending migration in one transaction. The advisory lock
  * serializes concurrent migrators; any failure rolls back all of them.
+ * @param {string | undefined} connectionString
+ * @param {DatabaseOptions & { log?: (message: string) => void }} [options]
  */
 export async function migratePostgres(
   connectionString,
@@ -99,10 +125,12 @@ export async function migratePostgres(
   }
 }
 
+/** @param {import('pg').Pool} pool @param {{schema?: string, directory: URL, log: (message: string) => void}} options */
 async function applyMigrations(pool, { schema, directory, log }) {
   const names = await listMigrations(directory);
   const client = await pool.connect();
   const acquired = acquiredClient(client);
+  /** @type {Error | undefined} */
   let releaseError;
   try {
     await acquired.query('BEGIN');
@@ -128,7 +156,7 @@ async function applyMigrations(pool, { schema, directory, log }) {
     try {
       await client.query('ROLLBACK');
     } catch (rollbackError) {
-      releaseError = rollbackError;
+      releaseError = /** @type {Error} */ (rollbackError);
     }
     throw error;
   } finally {
@@ -139,6 +167,7 @@ async function applyMigrations(pool, { schema, directory, log }) {
 // Startup never changes the schema. It refuses to serve with code that expects
 // migrations the database does not have; extra newer migrations are allowed so
 // an application rollback can still start.
+/** @param {import('pg').Pool} pool @param {URL} directory */
 async function requireMigratedSchema(pool, directory) {
   const names = await listMigrations(directory);
   const client = await pool.connect();
@@ -156,6 +185,7 @@ async function requireMigratedSchema(pool, directory) {
   }
 }
 
+/** @param {string | undefined} connectionString @param {DatabaseOptions} [options] */
 export async function openPostgres(
   connectionString,
   { schema, max = 8, directory = MIGRATIONS_DIRECTORY } = {}
@@ -177,10 +207,18 @@ export async function openPostgres(
  * an error. A serialization failure or deadlock reruns `work` on a fresh
  * connection after a wait (RETRY_DELAYS_MS): retried at once, it meets the
  * same conflict while the other transaction is still open.
+ * @param {import('pg').Pool} pool
  */
 function databaseApi(pool) {
   return {
+    /**
+     * @template {import('pg').QueryResultRow} [Row=Record<string, unknown>]
+     * @param {string} text
+     * @param {unknown[]} [values]
+     * @returns {Promise<import('pg').QueryResult<Row>>}
+     */
     query: (text, values) => pool.query(text, values),
+    /** @template Result @param {(client: ReturnType<typeof acquiredClient>) => Promise<Result>} work */
     async transaction(work) {
       // Serializable transactions give each write a single-writer view: two
       // submissions with the same id cannot create an orphan device, and
@@ -188,6 +226,7 @@ function databaseApi(pool) {
       for (let attempt = 0; ; attempt++) {
         const client = await pool.connect();
         const acquired = acquiredClient(client);
+        /** @type {Error | undefined} */
         let releaseError;
         try {
           await acquired.query('BEGIN ISOLATION LEVEL SERIALIZABLE');
@@ -199,10 +238,15 @@ function databaseApi(pool) {
             await client.query('ROLLBACK');
           } catch (rollbackError) {
             // Do not reuse or retry a connection whose transaction state is unknown.
-            releaseError = rollbackError;
+            releaseError = /** @type {Error} */ (rollbackError);
             throw error;
           }
-          if (acquired.error || !RETRYABLE.has(error.code) || attempt === RETRY_DELAYS_MS.length) throw error;
+          if (
+            acquired.error ||
+            !RETRYABLE.has(/** @type {DatabaseError & {code: string}} */ (error).code) ||
+            attempt === RETRY_DELAYS_MS.length
+          )
+            throw error;
         } finally {
           acquired.release(releaseError);
         }

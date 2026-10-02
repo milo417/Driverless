@@ -65,6 +65,7 @@ const snapshot = z
       });
   });
 
+/** @param {import('./postgres.mjs').Database} db @param {unknown} input */
 export async function importCompatibility(db, input) {
   const data = snapshot.parse(input);
   const ids = new Set();
@@ -78,6 +79,7 @@ export async function importCompatibility(db, input) {
   }
   const { records, ...metadata } = data;
   const contentHash = await sha256(JSON.stringify(data));
+  /** @type {import('pg').QueryResult<{content_hash: string}>} */
   const {
     rows: [previous]
   } = await db.query('SELECT content_hash FROM compatibility_sources WHERE id=$1', [data.id]);
@@ -121,7 +123,9 @@ export async function importCompatibility(db, input) {
   };
 }
 
+/** @param {string} message */
 const invalid = message => Object.assign(new Error(message), { status: 400 });
+/** @template {number | null} Fallback @param {URLSearchParams} params @param {string} name @param {Fallback} fallback @param {number} maximum @returns {number | Fallback} */
 const numericParam = (params, name, fallback, maximum) => {
   const raw = params.get(name);
   if (raw === null) return fallback;
@@ -132,7 +136,9 @@ const numericParam = (params, name, fallback, maximum) => {
   return number;
 };
 
+/** @param {import('./postgres.mjs').Database} db */
 async function sourceState(db) {
+  /** @type {import('pg').QueryResult<{id: string, content_hash: string, imported_at: string}>} */
   const { rows } = await db.query(
     'SELECT id,content_hash,imported_at FROM compatibility_sources ORDER BY id'
   );
@@ -142,6 +148,7 @@ async function sourceState(db) {
 const changed = () =>
   Object.assign(new Error('Catalog changed while loading; 请重新加载目录。'), { status: 409 });
 
+/** @param {import('./postgres.mjs').Database} db @param {URLSearchParams} [params] */
 export async function listCompatibility(db, params = new URLSearchParams()) {
   const limit = numericParam(params, 'limit', 50, 200);
   const offset = numericParam(params, 'offset', 0, 1000000);
@@ -150,14 +157,16 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
   if (expectedRevision !== null && !/^sha256:[a-f0-9]{64}$/.test(expectedRevision))
     throw invalid('catalogRevision 参数无效。');
   const conditions = [],
+    /** @type {(number | string)[]} */
     values = [];
+  /** @param {number | string} value */
   const parameter = value => {
     values.push(value);
     return `$${values.length}`;
   };
   for (const column of ['brand', 'protocol']) {
     if (!params.has(column)) continue;
-    const value = params.get(column).trim();
+    const value = /** @type {string} */ (params.get(column)).trim();
     if (value.length > 240) throw invalid(`${column} 参数过长。`);
     conditions.push(`lower(d.${column})=lower(${parameter(value)})`);
   }
@@ -170,7 +179,8 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
     );
   }
   if (params.has('verified')) {
-    if (!['true', 'false'].includes(params.get('verified'))) throw invalid('verified 参数无效。');
+    if (!['true', 'false'].includes(/** @type {string} */ (params.get('verified'))))
+      throw invalid('verified 参数无效。');
     conditions.push(
       params.get('verified') === 'true' ? "d.upstream_status='verified'" : "d.upstream_status<>'verified'"
     );
@@ -188,6 +198,7 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
   // revision, or one that an import changed while it was read, is refused.
   const before = await sourceState(db);
   if (expectedRevision !== null && before.revision !== expectedRevision) throw changed();
+
   const [
     { rows },
     {
@@ -196,21 +207,32 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
     {
       rows: [stats]
     }
-  ] = await Promise.all([
-    db.query(
-      `SELECT d.source_id,d.record_json FROM compatibility_devices d${where} ORDER BY lower(d.brand),lower(d.model),d.source_id,d.record_id LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-      [...values, limit, offset]
-    ),
-    db.query(`SELECT COUNT(*) AS count FROM compatibility_devices d${where}`, values),
-    db.query(
-      "SELECT COUNT(*) AS devices, COALESCE(SUM(CASE WHEN upstream_status='verified' THEN 1 ELSE 0 END),0) AS upstream_verified FROM compatibility_devices"
-    )
-  ]);
+  ] =
+    await /** @type {Promise<[import('pg').QueryResult<{source_id: string, record_json: string}>, import('pg').QueryResult<{count: import('./postgres.mjs').DatabaseCount}>, import('pg').QueryResult<{devices: import('./postgres.mjs').DatabaseCount, upstream_verified: import('./postgres.mjs').DatabaseCount}>]>} */ (
+      Promise.all([
+        db.query(
+          `SELECT d.source_id,d.record_json FROM compatibility_devices d${where} ORDER BY lower(d.brand),lower(d.model),d.source_id,d.record_id LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+          [...values, limit, offset]
+        ),
+        db.query(`SELECT COUNT(*) AS count FROM compatibility_devices d${where}`, values),
+        db.query(
+          "SELECT COUNT(*) AS devices, COALESCE(SUM(CASE WHEN upstream_status='verified' THEN 1 ELSE 0 END),0) AS upstream_verified FROM compatibility_devices"
+        )
+      ])
+    );
   if ((await sourceState(db)).revision !== before.revision) throw changed();
   return {
-    devices: rows.map(row => ({ ...JSON.parse(row.record_json), sourceId: row.source_id })),
+    devices: rows.map(row => ({
+      .../** @type {import('zod').output<typeof record>} */ (JSON.parse(row.record_json)),
+      sourceId: row.source_id
+    })),
     stats: { devices: stats.devices, sources: before.total, upstreamVerified: stats.upstream_verified },
     catalogRevision: before.revision,
-    pagination: { offset, limit, total: total.count, hasMore: offset + rows.length < total.count }
+    pagination: {
+      offset,
+      limit,
+      total: total.count,
+      hasMore: offset + rows.length < /** @type {number} */ (total.count)
+    }
   };
 }

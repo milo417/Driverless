@@ -11,6 +11,21 @@ const DELAY_MS = 500;
 // Collapsed brand groups appear only when the page rendered catalog rows.
 const CATALOG_MARKER = 'compatibility-brand-group';
 
+/**
+ * @typedef {{name: string, url: string, accept: (body: string) => boolean}} ReleaseCheck
+ * @typedef {object} ReleaseCheckOptions
+ * @property {string} [secret]
+ * @property {string} [apiOrigin]
+ * @property {string} [websiteOrigin]
+ * @property {number} [attempts]
+ * @property {number} [delayMs]
+ * @property {(message: string) => void} [log]
+ */
+
+/**
+ * @param {{apiOrigin: string, websiteOrigin: string}} origins
+ * @returns {ReleaseCheck[]}
+ */
 export function releaseChecks({ apiOrigin, websiteOrigin }) {
   return [
     { name: 'website renders', url: `${websiteOrigin}/`, accept: body => body.includes('Driverless') },
@@ -27,6 +42,10 @@ export function releaseChecks({ apiOrigin, websiteOrigin }) {
   ];
 }
 
+/**
+ * @param {ReleaseCheck} check
+ * @param {{secret: string, attempts: number, delayMs: number}} options
+ */
 async function passes(check, { secret, attempts, delayMs }) {
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
@@ -43,6 +62,7 @@ async function passes(check, { secret, attempts, delayMs }) {
   return false;
 }
 
+/** @param {ReleaseCheckOptions} [options] */
 export async function checkRelease({
   secret = process.env.ORIGIN_SHARED_SECRET,
   apiOrigin = process.env.BACKEND_ORIGIN ?? 'http://127.0.0.1:3000',
