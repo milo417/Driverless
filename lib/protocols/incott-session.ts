@@ -1,3 +1,4 @@
+import { reportItemBytes } from './core/descriptor';
 import type { HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError, OptionalReadFailure } from './core/device-error';
@@ -63,21 +64,7 @@ function same(a: Snapshot, b: Snapshot, required?: Change['kind']): boolean {
 }
 function reportBytes(report: HidReport): number {
   if (!Array.isArray(report?.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 4096
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
+  return reportItemBytes(report);
 }
 export function matchIncottAdapter(device: HidDevice): RuntimeAdapterMatch | null {
   if (
