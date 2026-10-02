@@ -92,8 +92,8 @@ export interface DeviceErrorInit {
   expected?: number | string;
   observed?: number | string;
   /**
-   * The session stays open after this error. Default false: the session ends,
-   * as it does today for every error in the queue.
+   * Keeps an error from ending the queue. Default false. The write core
+   * already marks nonterminal errors thrown by synchronous prepare() as kept.
    */
   keepSession?: boolean;
   /** The next write must be preceded by a read. */

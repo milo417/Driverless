@@ -351,12 +351,10 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
               : !Number.isInteger(value) || value < 1 || value > 6
       )
         throw this.fail('invalid-value', 'Unsupported K-snake setting value.', {
-          keepSession: true,
           setting: target.setting
         });
       if (stage !== undefined && (!Number.isInteger(stage) || stage < 1 || stage > 6))
         throw this.fail('invalid-value', 'Invalid K-snake DPI stage.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       const displayed = this.shown ? ksnakeConfigurationKey(this.shown) : undefined;
@@ -427,12 +425,10 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
       const action = KSNAKE_BUTTON_ACTIONS.find(row => row.id === actionId);
       if (!action || !Number.isInteger(button) || button < 2 || button > 6)
         throw this.fail('unavailable', 'K-snake button action is not editable.', {
-          keepSession: true,
           setting: 'buttonAction'
         });
       if (this.buttons && !ksnakeButtonEditKeepsLeftClick(this.buttons, button, action.bytes))
         throw this.fail('rule-violation', 'Keep at least one K-snake left-click binding.', {
-          keepSession: true,
           setting: 'buttonAction',
           params: { rule: 'keep-left-click' }
         });

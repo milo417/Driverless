@@ -310,8 +310,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
     prepare: (snapshot: Snapshot, state: PulsarCState) => { address: number; data: Uint8Array }
   ): Promise<PulsarCState> {
     return this.writeSetting(edited, consent, () => {
-      if (!this.shown || !this.state)
-        throw this.fail('stale', 'Read the Pulsar device before writing.', { keepSession: true });
+      if (!this.shown || !this.state) throw this.fail('stale', 'Read the Pulsar device before writing.');
       const displayed = structuredClone(this.shown),
         state = structuredClone(this.state);
       const patch = prepare(displayed, state);

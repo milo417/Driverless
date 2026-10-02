@@ -185,8 +185,7 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
     consent?: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown)
-        throw this.fail('stale', 'Read the Endgame profile before writing.', { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read the Endgame profile before writing.');
       const displayed = structuredClone(this.shown),
         request = structuredClone(change);
       changeEndgameProfile(displayed, this.candidate, request);

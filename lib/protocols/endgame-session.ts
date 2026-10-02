@@ -438,7 +438,6 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
     return this.writeSetting({ setting: 'dpiStage', item: stage }, consent, () => {
       if (!this.state)
         throw this.fail('not-connected', 'Connect the Endgame device first.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       if (
@@ -446,12 +445,10 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
         !validEndgameDpi(this.candidate, value)
       )
         throw this.fail('invalid-value', 'Unsupported Endgame DPI stage, value or step.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       if (!this.shown)
         throw this.fail('stale', 'Read the Endgame configuration before writing.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       const displayed = structuredClone(this.shown);
@@ -463,17 +460,14 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => {
       if (!this.state)
         throw this.fail('not-connected', 'Connect the Endgame device first.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       if (!this.candidate.pollingRates.includes(value))
         throw this.fail('invalid-value', 'Unsupported Endgame polling rate.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       if (!this.shown)
         throw this.fail('stale', 'Read the Endgame configuration before writing.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       const displayed = structuredClone(this.shown);
@@ -492,7 +486,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
         throw this.fail(
           'unavailable',
           'This Endgame control is unavailable in the displayed configuration.',
-          { keepSession: true, setting: kind }
+          { setting: kind }
         );
       const displayed = structuredClone(this.shown);
       const build = (config: EndgameConfig) =>
@@ -520,7 +514,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
         throw this.fail(
           'unavailable',
           'This Endgame setting group is unavailable in the displayed configuration.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       const axes = /^endgame-dpi-([1-4])-axes$/.exec(id);
       if (axes) {
@@ -535,7 +529,6 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
           !validEndgameDpi(this.candidate, values.y)
         )
           throw this.fail('invalid-value', 'Invalid Endgame axis values.', {
-            keepSession: true,
             setting: 'settingGroup'
           });
         const displayed = structuredClone(this.shown),
@@ -546,7 +539,6 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
       }
       if (!['forceMaxSensorFps', 'cpiDownshift', 'smoothing'].includes(id))
         throw this.fail('invalid-value', 'Unknown Endgame setting group.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const key = id === 'forceMaxSensorFps' ? 'enabled' : 'mode';
@@ -561,7 +553,6 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
         values[key] > (id === 'forceMaxSensorFps' ? 1 : id === 'cpiDownshift' ? 3 : 2)
       )
         throw this.fail('invalid-value', 'Invalid Endgame setting group values.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const displayed = structuredClone(this.shown),

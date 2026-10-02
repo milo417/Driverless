@@ -987,38 +987,29 @@ class KooneSession extends HidSession implements MouseSession {
     return this.writeSetting(changeTarget(kind, value, stage), consent, () => {
       const valid = validChangeValue(kind, value, this.state?.dpi?.max ?? 30000);
       if (!valid || (kind === 'dpi-stage' && (!Number.isInteger(stage) || stage! < 1 || stage! > 6)))
-        throw this.fail('invalid-value', 'Invalid KO-ONE setting value.', { keepSession: true });
-      if (!this.state)
-        throw this.fail('read-only', 'Read a supported KO-ONE configuration before writing.', {
-          keepSession: true
-        });
+        throw this.fail('invalid-value', 'Invalid KO-ONE setting value.');
+      if (!this.state) throw this.fail('read-only', 'Read a supported KO-ONE configuration before writing.');
       if (kind === 'dpi-stage' && !this.state.dpi?.editableStages?.includes(stage!))
         throw this.fail('unavailable', 'This KO-ONE DPI stage cannot be edited.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       if (kind === 'stage' && !this.state.activeDpiStage?.options.includes(value))
         throw this.fail('unavailable', 'KO-ONE stage selection is unavailable.', {
-          keepSession: true,
           setting: 'activeDpiStage'
         });
       if (kind === 'lod' && !this.state.liftOffDistance?.options.includes(value))
         throw this.fail('unavailable', 'KO-ONE lift-off adjustment is unavailable.', {
-          keepSession: true,
           setting: 'liftOffDistance'
         });
       if (kind === 'debounce' && !this.state.debounce)
         throw this.fail('unavailable', 'KO-ONE debounce adjustment is unavailable.', {
-          keepSession: true,
           setting: 'debounce'
         });
       if (
         ['motionSync', 'angleSnapping', 'angleTuning', 'sleepTimeout'].includes(kind) &&
         !this.state[kind as 'motionSync' | 'angleSnapping' | 'angleTuning' | 'sleepTimeout']
       )
-        throw this.fail('unavailable', 'This KO-ONE performance adjustment is unavailable.', {
-          keepSession: true
-        });
+        throw this.fail('unavailable', 'This KO-ONE performance adjustment is unavailable.');
       return this.settingWriteBody(kind, value, stage);
     });
   }
@@ -1228,7 +1219,7 @@ class KooneSession extends HidSession implements MouseSession {
         throw this.fail(
           'read-only',
           'Read this KO-ONE macro completely with every profile reference before editing.',
-          { keepSession: true, setting: 'macro' }
+          { setting: 'macro' }
         );
       return this.macroWriteBody(slot, encodeKooneMacroEvents(events));
     });
@@ -1243,7 +1234,7 @@ class KooneSession extends HidSession implements MouseSession {
         throw this.fail(
           'rule-violation',
           'Read this KO-ONE macro completely and remove its button bindings before deleting.',
-          { keepSession: true, setting: 'macro', params: { rule: 'unbind-before-delete' } }
+          { setting: 'macro', params: { rule: 'unbind-before-delete' } }
         );
       return this.macroWriteBody(slot, undefined);
     });
@@ -1284,7 +1275,6 @@ class KooneSession extends HidSession implements MouseSession {
         action > 5
       )
         throw this.fail('invalid-value', 'Invalid KO-ONE button mapping.', {
-          keepSession: true,
           setting: 'buttonMapping'
         });
       if (
@@ -1292,7 +1282,6 @@ class KooneSession extends HidSession implements MouseSession {
         !this.state.buttonMappings?.buttons.find(row => row.id === button)?.options.includes(action)
       )
         throw this.fail('unavailable', 'This KO-ONE button mapping is unavailable.', {
-          keepSession: true,
           setting: 'buttonMapping'
         });
       const shown = structuredClone(this.state);
@@ -1342,7 +1331,7 @@ class KooneSession extends HidSession implements MouseSession {
         throw this.fail(
           'unavailable',
           'This KO-ONE button action is unavailable. Keep at least one left-click binding.',
-          { keepSession: true, setting }
+          { setting }
         );
       const shown = structuredClone(this.state);
       return async () => {
@@ -1438,7 +1427,6 @@ class KooneSession extends HidSession implements MouseSession {
     return this.writeSetting({ setting: 'dpiColor', item: stage }, consent, () => {
       if (!this.state?.dpiColors || !Number.isInteger(stage) || stage < 1 || stage > 6 || !validRgb(color))
         throw this.fail('unavailable', 'This KO-ONE DPI color is unavailable.', {
-          keepSession: true,
           setting: 'dpiColor'
         });
       const captured = { r: color.r, g: color.g, b: color.b };
@@ -1488,7 +1476,6 @@ class KooneSession extends HidSession implements MouseSession {
       const group = this.state?.settingGroups?.find(candidate => candidate.id === id);
       if (!this.state || !group || !['rippleControl', 'competitiveMode', 'wheelScroll'].includes(id))
         throw this.fail('unavailable', 'This KO-ONE setting group is unavailable.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       if (
@@ -1508,7 +1495,7 @@ class KooneSession extends HidSession implements MouseSession {
         throw this.fail(
           'invalid-value',
           'Invalid KO-ONE setting group. Supply exactly its complete fields.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       const captured = Object.fromEntries(group.fields.map(field => [field.key, values[field.key]]));
       const shown = structuredClone(this.state);

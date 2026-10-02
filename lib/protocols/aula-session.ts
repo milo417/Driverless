@@ -362,7 +362,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     return this.writeSetting(target, consent, () => {
       if (changes.some(({ setting, value }) => !validAulaSetting(setting, value)))
         throw this.fail('invalid-value', 'Unsupported AULA setting value.', {
-          keepSession: true,
           setting: target.setting
         });
       if (
@@ -372,7 +371,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         this.refreshRequired
       )
         throw this.fail('stale', 'Refresh the required AULA setting and profile before editing.', {
-          keepSession: true,
           setting: target.setting
         });
       const shown = structuredClone(this.shown);

@@ -685,24 +685,22 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
       encodeFinalmouseWrite(operation, value);
       if (!this.state || !this.shown)
         throw this.fail('not-connected', 'Connect the Finalmouse device first.', {
-          keepSession: true,
           setting: target.setting
         });
       if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value))
         throw this.fail(
           'unsupported',
           'Finalmouse polling rate requires firmware evidence and compatible MotionSync settings.',
-          { keepSession: true, setting: 'pollingRate' }
+          { setting: 'pollingRate' }
         );
       if (operation === 'lift-off-distance' && !this.state.liftOffDistance)
         throw this.fail(
           'unavailable',
           'Finalmouse lift-off distance is unavailable in the displayed settings.',
-          { keepSession: true, setting: 'liftOffDistance' }
+          { setting: 'liftOffDistance' }
         );
       if (operation === 'motion-sync' && !this.state.motionSync)
         throw this.fail('unavailable', 'Finalmouse MotionSync is unavailable in the displayed settings.', {
-          keepSession: true,
           setting: 'motionSync'
         });
       if (
@@ -712,7 +710,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         throw this.fail(
           'unavailable',
           'Finalmouse receiver indicator mode is unavailable in the displayed settings.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       const groupId =
         operation === 'bhop-mode'
@@ -722,7 +720,6 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
             : undefined;
       if (groupId && !this.state.settingGroups?.some(group => group.id === groupId))
         throw this.fail('unavailable', 'Finalmouse Bhop setting is unavailable in the displayed settings.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const displayed = structuredClone(this.shown);
@@ -833,7 +830,6 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         !['r', 'g', 'b'].every(key => Object.hasOwn(values, key))
       )
         throw this.fail('invalid-value', 'Invalid Finalmouse receiver color group.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const color: FinalmouseColor = { r: values.r, g: values.g, b: values.b };
@@ -847,7 +843,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         throw this.fail(
           'unavailable',
           'Finalmouse receiver custom color is unavailable in the displayed settings.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       const displayed = structuredClone(this.shown);
       return async () => {
@@ -890,7 +886,6 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         !['left', 'right'].every(key => Object.hasOwn(values, key))
       )
         throw this.fail('invalid-value', 'Invalid Finalmouse TMR-DS click-mode group.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const modes: FinalmouseClickModes = { left: values.left, right: values.right };
@@ -903,7 +898,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         throw this.fail(
           'unavailable',
           'Finalmouse TMR-DS click modes are unavailable in the displayed settings.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       const displayed = structuredClone(this.shown);
       return async () => {
@@ -948,7 +943,6 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         !Object.hasOwn(values, 'actuationMm')
       )
         throw this.fail('invalid-value', 'Invalid Finalmouse TMR-DS actuation group.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const millimeters = values.actuationMm;
@@ -960,7 +954,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         throw this.fail(
           'unavailable',
           'Finalmouse TMR-DS actuation is unavailable in the displayed settings.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       finalmouseActuationMmToUm(millimeters, this.shown['tmr-msp']![`${side}Um`]);
       const displayed = structuredClone(this.shown);

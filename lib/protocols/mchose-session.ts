@@ -576,14 +576,12 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
     return this.writeSetting(target, consent, () => {
       if (!this.model)
         throw this.fail('unsupported', 'The MCHOSE model has no confirmed setting ranges.', {
-          keepSession: true,
           setting: target.setting
         });
       if (this.issues.length)
         throw this.fail(
           'read-only',
-          `This MCHOSE device is read-only: ${this.issues.map(issue => issue.reason).join('; ')}`,
-          { keepSession: true }
+          `This MCHOSE device is read-only: ${this.issues.map(issue => issue.reason).join('; ')}`
         );
       const valid =
         operation === 'dpi'
@@ -608,12 +606,10 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
         (operation === 'stage' && value < 1)
       )
         throw this.fail('invalid-value', 'Unsupported MCHOSE setting value.', {
-          keepSession: true,
           setting: target.setting
         });
       if (operation === 'dpi-y' && (!this.shown || !this.yStageEditable(this.shown, requestedStage!)))
         throw this.fail('unavailable', 'The MCHOSE stored Y stage is unavailable.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       if (
@@ -621,7 +617,6 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
         (!this.shown || decodeMchoseAngle(this.shown.rotationValue) === undefined)
       )
         throw this.fail('unavailable', 'The current MCHOSE angle cannot be decoded.', {
-          keepSession: true,
           setting: 'angleTuning'
         });
       const displayed = this.shown ? mchoseSettingsKey(this.shown) : undefined;
@@ -843,28 +838,23 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
     return this.writeSetting(target, consent, () => {
       if (!this.model)
         throw this.fail('unsupported', 'The MCHOSE model has no confirmed button mapping.', {
-          keepSession: true,
           setting: target.setting
         });
       if (this.issues.length)
         throw this.fail(
           'read-only',
-          `This MCHOSE device is read-only: ${this.issues.map(issue => issue.reason).join('; ')}`,
-          { keepSession: true }
+          `This MCHOSE device is read-only: ${this.issues.map(issue => issue.reason).join('; ')}`
         );
       if (!Number.isInteger(button) || button < 1 || button > 6)
         throw this.fail('invalid-value', 'Invalid MCHOSE button.', {
-          keepSession: true,
           setting: target.setting
         });
       if (!this.shown || !mchoseButtonsHaveKnownLayout(this.shown))
         throw this.fail('stale', 'Refresh the MCHOSE button map before editing.', {
-          keepSession: true,
           setting: target.setting
         });
       if (!mchoseButtonEditKeepsLeftClick(this.shown, button, type, value))
         throw this.fail('rule-violation', 'Keep at least one MCHOSE left-click binding.', {
-          keepSession: true,
           setting: target.setting,
           params: { rule: 'keep-left-click' }
         });

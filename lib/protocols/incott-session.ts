@@ -455,7 +455,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown || this.refreshRequired)
-        throw this.fail('stale', 'Refresh Incott settings before editing.', { keepSession: true });
+        throw this.fail('stale', 'Refresh Incott settings before editing.');
       const shown = structuredClone(this.shown),
         request = structuredClone(change);
       plan(shown, request);

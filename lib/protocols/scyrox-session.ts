@@ -699,7 +699,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(editTarget(kind, value, stage), consent, () => {
       if (!this.shown || !this.state || !this.model || this.refreshRequired)
-        throw this.fail('stale', 'Refresh Scyrox settings before editing.', { keepSession: true });
+        throw this.fail('stale', 'Refresh Scyrox settings before editing.');
       const shown = scyroxSnapshotKey(this.shown),
         state = this.state,
         model = this.model;
@@ -729,10 +729,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
                             stage !== undefined &&
                             !!scyroxDpiColor(this.shown, stage)
                           : group?.fields[0].options?.includes(value);
-      if (!valid)
-        throw this.fail('invalid-value', 'Value is outside the displayed Scyrox control options.', {
-          keepSession: true
-        });
+      if (!valid) throw this.fail('invalid-value', 'Value is outside the displayed Scyrox control options.');
       return async () => {
         if (this.refreshRequired || !this.shown || scyroxSnapshotKey(this.shown) !== shown)
           throw this.fail('stale', 'Refresh Scyrox settings before applying this queued edit.', STALE);
@@ -1011,15 +1008,13 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       if (!this.shown || !this.model || this.refreshRequired)
-        throw this.fail('stale', 'Refresh Scyrox settings before editing.', { keepSession: true, setting });
+        throw this.fail('stale', 'Refresh Scyrox settings before editing.', { setting });
       if (!scyroxButtonRecord(this.shown.config, button)?.valid)
         throw this.fail('read-only', 'The Scyrox button record is not readable.', {
-          keepSession: true,
           setting
         });
       if (!scyroxButtonKeepsLeft(this.shown.config, button, type, value))
         throw this.fail('rule-violation', 'Keep at least one Scyrox left-click binding.', {
-          keepSession: true,
           setting,
           params: { rule: 'keep-left-click' }
         });
@@ -1157,14 +1152,13 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     return this.writeSetting(target, consent, () => {
       if (!this.shown || !this.state || !this.model || this.refreshRequired)
         throw this.fail('stale', 'Refresh Scyrox settings before editing.', {
-          keepSession: true,
           setting: target.setting
         });
       if (!canApplyHardwareCommand(this.state, command))
         throw this.fail(
           'invalid-value',
           'This Scyrox macro edit is outside the displayed supported values.',
-          { keepSession: true, setting: target.setting }
+          { setting: target.setting }
         );
       const shown = scyroxSnapshotKey(this.shown),
         model = this.model,

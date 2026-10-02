@@ -513,7 +513,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
   private editFamilyDpi(value: number, consent?: { confirm: true }): Promise<RazerDeviceState> {
     return this.writeSetting({ setting: 'dpi' }, consent, () => {
       if (!Number.isInteger(value) || value < 100 || value > this.match.candidate.profile.dpiMax)
-        throw this.fail('invalid-value', 'Invalid Razer DPI.', { keepSession: true, setting: 'dpi' });
+        throw this.fail('invalid-value', 'Invalid Razer DPI.', { setting: 'dpi' });
       const displayed = this.shown ? familyKey(this.shown) : undefined;
       return async () => {
         const current = await this.familyPreflight(displayed);
@@ -554,14 +554,13 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
         (stage !== undefined && (!Number.isInteger(stage) || stage < 1 || stage > table.stages.length))
       )
         throw this.fail('invalid-value', 'Razer DPI stage must exist in the displayed table.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       if (
         value !== undefined &&
         (!Number.isInteger(value) || value < 100 || value > this.match.candidate.profile.dpiMax)
       )
-        throw this.fail('invalid-value', 'Invalid Razer DPI.', { keepSession: true, setting: 'dpiStage' });
+        throw this.fail('invalid-value', 'Invalid Razer DPI.', { setting: 'dpiStage' });
       const displayed = familyKey(this.shown!);
       return async () => {
         const current = await this.familyPreflight(displayed);
@@ -970,7 +969,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
         throw this.fail(
           'invalid-value',
           `Razer DPI must be an integer from 100 to ${this.match.candidate.profile.dpiMax}.`,
-          { keepSession: true, setting: 'dpi' }
+          { setting: 'dpi' }
         );
       if (
         stage !== undefined &&
@@ -980,7 +979,6 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
           stage > this.state.telemetry.dpiStages.length)
       )
         throw this.fail('invalid-value', 'Razer DPI stage must exist in the displayed table.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       const displayed = this.state ? configurationKey(this.state) : undefined;
@@ -1023,7 +1021,6 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     return this.writeSetting({ setting: 'dpiTable' }, consent, () => {
       if (!this.smartTrackingEndpoint() || !this.state?.dpiTable)
         throw this.fail('unavailable', 'Razer independent DPI table editing is unavailable.', {
-          keepSession: true,
           setting: 'dpiTable'
         });
       if (
@@ -1038,7 +1035,6 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
         )
       )
         throw this.fail('invalid-value', 'Invalid Razer DPI table. Keep the active stage in the table.', {
-          keepSession: true,
           setting: 'dpiTable'
         });
       const detached = stages.map(({ x, y }) => ({ x, y }));
@@ -1059,12 +1055,10 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     return this.writeSetting({ setting: 'sleepTimeout' }, consent, () => {
       if (!this.smartTrackingEndpoint() || !this.state?.sleepTimeout)
         throw this.fail('unavailable', 'Razer sleep timeout is unavailable.', {
-          keepSession: true,
           setting: 'sleepTimeout'
         });
       if (!Number.isInteger(minutes) || minutes < 1 || minutes > 15)
         throw this.fail('invalid-value', 'Razer sleep timeout must be 1–15 minutes.', {
-          keepSession: true,
           setting: 'sleepTimeout'
         });
       const displayed = configurationKey(this.state);
@@ -1097,12 +1091,10 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => {
       if (!this.match.candidate.profile.pollingRates.includes(value))
         throw this.fail('invalid-value', 'Unsupported Razer polling rate.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       if (!this.state?.pollingRate)
         throw this.fail('unavailable', 'Razer polling rate is unavailable.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       if (this.match.candidate.profile.format === 'openrazer') return this.openrazerRateBody(value);
@@ -1162,7 +1154,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
         throw this.fail(
           'unavailable',
           'Razer setting group or smart height is unavailable for the current device state.',
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       if (
         !values ||
@@ -1181,7 +1173,6 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
         )
       )
         throw this.fail('invalid-value', 'Invalid Razer setting group or smart height setting.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const draft = Object.fromEntries(group.fields.map(field => [field.key, values[field.key]]));

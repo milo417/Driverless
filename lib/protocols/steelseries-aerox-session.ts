@@ -264,7 +264,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
     build: (config: AeroxConfig) => AeroxEdit
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown) throw this.fail('stale', 'Read Aerox settings before editing.', { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read Aerox settings before editing.');
       const snapshot = structuredClone(this.shown);
       const edit = build(snapshot);
       return () => this.write(snapshot, edit);
