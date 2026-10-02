@@ -67,6 +67,8 @@ PORT=3000
 
 以上是字段说明，不能原样用示例值启动。管理员与服务密钥至少 32 字符；数据库连接只在后端使用。`WEBSITE_ORIGIN=http://127.0.0.1:3001` 写在 `deployment/mouselab-api.service` 里，不放进环境文件。
 
+**发布前必须显式配置 `RATE_LIMIT_SALT`。** 缺少或空值会让 `server/vps.mjs` 在连接数据库和监听端口前拒绝启动，不再借用 `ADMIN_TOKEN`。使用独立随机值；该启动规则也适用于本机开发。更换盐值会改变限流摘要，正在使用的限流时间窗口会从新计数开始，因此不要在普通重启或发布时自动换盐。此要求属于 VPS 启动边界；直接调用 `handleApi` 的兼容回退暂时保留。
+
 **服务密钥默认必须存在。** `server/vps.mjs` 在缺少 `ORIGIN_SHARED_SECRET`、密钥短于 32 字符或仍是 `REPLACE_` 示例值时拒绝启动。只有本机开发可以不设：`PUBLIC_ORIGIN` 是 `localhost` / `127.0.0.1`，并且监听地址 `HOST` 也是回环地址。`HOST` 未设置时默认 `127.0.0.1`，不再默认监听所有网卡。启动时还会检查数据库：缺少 `DATABASE_URL`，或数据库少了本版本需要的迁移，API 都拒绝启动并提示先运行迁移。
 
 Worker 覆盖客户端伪造的服务认证头，再向 VPS 添加 `x-mouselab-origin-token`；VPS 校验后才信任 Worker 转发的客户端地址，页面请求同样需要该密钥。管理员 API 仍检查独立的 Bearer 管理密钥；写入 API 继续检查精确 Origin。R2 通过 Worker binding 访问，不向浏览器分发存储密钥。细节见 [PostgreSQL 与 API](docs/postgres.md)。
