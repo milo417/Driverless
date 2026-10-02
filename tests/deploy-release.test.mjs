@@ -147,7 +147,8 @@ async function sandbox(
       `DATABASE_URL='${database.url}'`,
       "PUBLIC_ORIGIN='https://driverless.test'",
       `ORIGIN_SHARED_SECRET='${secret}'`,
-      "ADMIN_TOKEN='deploy-test-admin-token-0000000000000000000001'"
+      "ADMIN_TOKEN='deploy-test-admin-token-0000000000000000000001'",
+      "RATE_LIMIT_SALT='deploy-test-rate-salt'"
     ].join('\n') + '\n'
   );
 
@@ -266,7 +267,7 @@ test(
       assert.equal(await readIfPresent(join(box.paths.systemd, 'mouselab-api.service.d/website.conf')), null);
       const websiteEnv = await readFile(join(box.paths.config, 'website.env'), 'utf8');
       assert.match(websiteEnv, /^BACKEND_ORIGIN="http:\/\/127\.0\.0\.1:3000"$/m);
-      assert.doesNotMatch(websiteEnv, /DATABASE_URL|ADMIN_TOKEN/);
+      assert.doesNotMatch(websiteEnv, /DATABASE_URL|ADMIN_TOKEN|RATE_LIMIT_SALT/);
       assert.equal(await readIfPresent(join(box.paths.archives, `${release}.tgz`)), null);
       assert.deepEqual(await rollbackBackups(box), []);
     } finally {

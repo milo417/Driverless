@@ -25,11 +25,12 @@ const originSecret = readOriginSecret(
   localDevelopment && LOOPBACK.includes(listenHost)
 );
 const websiteOrigin = validateWebsiteOrigin(process.env.WEBSITE_ORIGIN);
+if (!process.env.RATE_LIMIT_SALT) throw new Error('Set RATE_LIMIT_SALT to an explicit random salt.');
 const DB = await openPostgres(process.env.DATABASE_URL);
 const env = {
   DB,
   ADMIN_TOKEN: process.env.ADMIN_TOKEN,
-  RATE_LIMIT_SALT: process.env.RATE_LIMIT_SALT || process.env.ADMIN_TOKEN,
+  RATE_LIMIT_SALT: process.env.RATE_LIMIT_SALT,
   PUBLIC_ORIGIN: origin.origin
 };
 const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, async (req, res) => {
