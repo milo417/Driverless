@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CAPTURE_MAX_BODY, captureSchema } from '../../shared/protocol-capture-schema.mjs';
+import { CAPTURE_MAX_BODY } from '../../shared/http-body-limits.mjs';
+import { captureSchema } from '../../shared/protocol-capture-schema.mjs';
 
 /** Pure comparison: no device access, network requests, or send/reply pairing. */
 export function captureDiff(raw, sequences) {

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import { CAPTURE_MAX_BODY, captureSchema } from '../../../shared/protocol-capture-schema.mjs';
+import { CAPTURE_MAX_BODY } from '../../../shared/http-body-limits.mjs';
+import { captureSchema } from '../../../shared/protocol-capture-schema.mjs';
 
 const attributionText = max =>
   z
