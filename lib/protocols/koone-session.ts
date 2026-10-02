@@ -981,7 +981,7 @@ class KooneSession extends HidSession implements MouseSession {
   private change(
     kind: Change,
     value: number,
-    consent?: { confirm: true },
+    consent: { confirm: true },
     stage?: number
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(changeTarget(kind, value, stage), consent, () => {
@@ -1208,7 +1208,7 @@ class KooneSession extends HidSession implements MouseSession {
   setMacro(
     slot: number,
     events: DeviceMacroEvent[],
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       if (
@@ -1224,7 +1224,7 @@ class KooneSession extends HidSession implements MouseSession {
       return this.macroWriteBody(slot, encodeKooneMacroEvents(events));
     });
   }
-  deleteMacro(slot: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  deleteMacro(slot: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       if (
         !this.state ||
@@ -1242,7 +1242,7 @@ class KooneSession extends HidSession implements MouseSession {
   setMacroBinding(
     button: number,
     binding: DeviceMacroBinding,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (
       !validKooneMacroBinding(binding) ||
@@ -1264,7 +1264,7 @@ class KooneSession extends HidSession implements MouseSession {
     }
     return this.changeButton('macroBinding', button, 'macro.binding', frame, consent);
   }
-  setButtonMapping(button: number, action: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonMapping(button: number, action: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'buttonMapping', item: button }, consent, () => {
       if (
         !Number.isInteger(button) ||
@@ -1321,7 +1321,7 @@ class KooneSession extends HidSession implements MouseSession {
     button: number,
     actionId: string,
     frame: Uint8Array<ArrayBuffer>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       if (
@@ -1369,11 +1369,7 @@ class KooneSession extends HidSession implements MouseSession {
       };
     });
   }
-  setButtonAction(
-    button: number,
-    actionId: string,
-    consent?: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     let frame: Uint8Array<ArrayBuffer>;
     try {
       frame = encodeKooneButtonAction(button, actionId);
@@ -1386,7 +1382,7 @@ class KooneSession extends HidSession implements MouseSession {
     button: number,
     actionId: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (actionId !== 'dpi.lock')
       return Promise.reject(
@@ -1413,7 +1409,7 @@ class KooneSession extends HidSession implements MouseSession {
   setKeyboardBinding(
     button: number,
     binding: DeviceKeyboardBinding,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     let frame: Uint8Array<ArrayBuffer>;
     try {
@@ -1423,7 +1419,7 @@ class KooneSession extends HidSession implements MouseSession {
     }
     return this.changeButton('keyboardBinding', button, 'keyboard.combo', frame, consent);
   }
-  setDpiColor(stage: number, color: KooneRgb, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiColor(stage: number, color: KooneRgb, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'dpiColor', item: stage }, consent, () => {
       if (!this.state?.dpiColors || !Number.isInteger(stage) || stage < 1 || stage > 6 || !validRgb(color))
         throw this.fail('unavailable', 'This KO-ONE DPI color is unavailable.', {
@@ -1470,7 +1466,7 @@ class KooneSession extends HidSession implements MouseSession {
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const group = this.state?.settingGroups?.find(candidate => candidate.id === id);
@@ -1551,32 +1547,32 @@ class KooneSession extends HidSession implements MouseSession {
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }) {
+  setDpi(value: number, consent: { confirm: true }) {
     return this.change('dpi', value, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }) {
+  setPollingRate(value: number, consent: { confirm: true }) {
     return this.change('rate', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }) {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }) {
     return this.change('dpi-stage', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }) {
+  setActiveDpiStage(stage: number, consent: { confirm: true }) {
     return this.change('stage', stage, consent);
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }) {
+  setLiftOffDistance(value: number, consent: { confirm: true }) {
     return this.change('lod', value, consent);
   }
-  setDebounce(value: number, consent?: { confirm: true }) {
+  setDebounce(value: number, consent: { confirm: true }) {
     return this.change('debounce', value, consent);
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }) {
+  setMotionSync(value: boolean, consent: { confirm: true }) {
     return typeof value === 'boolean'
       ? this.change('motionSync', value ? 1 : 0, consent)
       : Promise.reject(
           this.fail('invalid-value', 'Invalid KO-ONE boolean.', { keepSession: true, setting: 'motionSync' })
         );
   }
-  setAngleSnapping(value: boolean, consent?: { confirm: true }) {
+  setAngleSnapping(value: boolean, consent: { confirm: true }) {
     return typeof value === 'boolean'
       ? this.change('angleSnapping', value ? 1 : 0, consent)
       : Promise.reject(
@@ -1586,10 +1582,10 @@ class KooneSession extends HidSession implements MouseSession {
           })
         );
   }
-  setAngleTuning(value: number, consent?: { confirm: true }) {
+  setAngleTuning(value: number, consent: { confirm: true }) {
     return this.change('angleTuning', value, consent);
   }
-  setSleepTimeout(value: number, consent?: { confirm: true }) {
+  setSleepTimeout(value: number, consent: { confirm: true }) {
     return this.change('sleepTimeout', value, consent);
   }
 }
