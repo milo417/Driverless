@@ -119,9 +119,12 @@ export function Catalog({ admin = false, revision = 0 }: { admin?: boolean; revi
   const [exportBusy, setExportBusy] = useState(false);
   const [queueBusy, setQueueBusy] = useState(false);
   const [selected, setSelected] = useState<DeviceRecord | null>(null);
-  const [reports, setReports] = useState<Report[]>([]);
-  const [history, setHistory] = useState<Audit[]>([]);
-  const [featureEvidence, setFeatureEvidence] = useState<FeatureEvidence[]>([]);
+  const [detailRecords, setDetailRecords] = useState<{
+    reports: Report[];
+    history: Audit[];
+    featureEvidence: FeatureEvidence[];
+  }>({ reports: [], history: [], featureEvidence: [] });
+  const { reports, history, featureEvidence } = detailRecords;
   const [detailBusy, setDetailBusy] = useState(false);
   const [detailLoaded, setDetailLoaded] = useState(false);
   const detailRequest = useRef(0);
@@ -239,9 +242,7 @@ export function Catalog({ admin = false, revision = 0 }: { admin?: boolean; revi
     setDraftToken('');
     setData(null);
     setSelected(null);
-    setReports([]);
-    setHistory([]);
-    setFeatureEvidence([]);
+    setDetailRecords({ reports: [], history: [], featureEvidence: [] });
     setNotice('');
     setError('');
     setDetailError('');
@@ -277,9 +278,7 @@ export function Catalog({ admin = false, revision = 0 }: { admin?: boolean; revi
     setSelected(device);
     setDetailError('');
     setDetailNotice('');
-    setReports([]);
-    setHistory([]);
-    setFeatureEvidence([]);
+    setDetailRecords({ reports: [], history: [], featureEvidence: [] });
     setDetailLoaded(!admin);
     replaceEdit({
       status: device.status,
@@ -300,9 +299,11 @@ export function Catalog({ admin = false, revision = 0 }: { admin?: boolean; revi
       }>(`/admin/devices/${device.fingerprint}`, { headers: { Authorization: `Bearer ${token}` } });
       if (!isCurrentAuth(session) || request !== detailRequest.current) return;
       setSelected(detail.device);
-      setReports(detail.reports);
-      setHistory(detail.history);
-      setFeatureEvidence(detail.featureEvidence);
+      setDetailRecords({
+        reports: detail.reports,
+        history: detail.history,
+        featureEvidence: detail.featureEvidence
+      });
       replaceEdit({
         status: detail.device.status,
         displayName: detail.device.display_name,
