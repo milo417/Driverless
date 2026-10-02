@@ -1,3 +1,4 @@
+import { hasValidCollectionUsage } from './core/descriptor';
 import { sameBytes as equal } from './bytes';
 import type {
   DeviceKeyboardBinding,
@@ -129,15 +130,7 @@ function hasChannel(device: HidDevice): boolean {
       !Array.isArray(c.outputReports)
     )
       return false;
-    if (
-      !Number.isInteger(c.usagePage) ||
-      c.usagePage < 0 ||
-      c.usagePage > 65535 ||
-      !Number.isInteger(c.usage) ||
-      c.usage < 0 ||
-      c.usage > 65535
-    )
-      return false;
+    if (!hasValidCollectionUsage(c)) return false;
     const ins = c.inputReports.filter(r => r?.reportId === 8);
     const outs = c.outputReports.filter(r => r?.reportId === 8);
     input += ins.length;
