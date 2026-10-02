@@ -1,26 +1,17 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import React, { act } from 'react';
 import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 import {
   ScyroxVirtualDevice,
   installScyroxVirtualHid
 } from '../scripts/research/virtual-hid/scyrox-buttons-device.mjs';
 import seed from '../shared/demo/scyrox-seed.json' with { type: 'json' };
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  resolve: { alias: { '@': root } },
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { createScyroxDemo } = await vite.ssrLoadModule('/lib/demo/scyrox.ts');
 const { createScyroxSession } = await vite.ssrLoadModule('/lib/protocols/scyrox-session.ts');
