@@ -586,7 +586,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     kind:
       'dpi' | 'dpi-stage' | 'active-stage' | 'rate' | 'motion-sync' | 'lod' | 'button-delay' | 'angle-tune',
     value: number,
-    consent?: { confirm: true },
+    consent: { confirm: true },
     requestedStage?: number
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
@@ -733,22 +733,22 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }) {
+  setDpi(value: number, consent: { confirm: true }) {
     return this.change({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }) {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }) {
     return this.change({ setting: 'dpiStage', item: stage }, 'dpi-stage', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }) {
+  setActiveDpiStage(stage: number, consent: { confirm: true }) {
     return this.change({ setting: 'activeDpiStage', item: stage }, 'active-stage', stage, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }) {
+  setPollingRate(value: number, consent: { confirm: true }) {
     return this.change({ setting: 'pollingRate' }, 'rate', value, consent);
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }) {
+  setLiftOffDistance(value: number, consent: { confirm: true }) {
     return this.change({ setting: 'liftOffDistance' }, 'lod', value, consent);
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }) {
+  setMotionSync(value: boolean, consent: { confirm: true }) {
     if (typeof value !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Ninjutso MotionSync requires a boolean.', {
@@ -758,10 +758,10 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       );
     return this.change({ setting: 'motionSync' }, 'motion-sync', Number(value), consent);
   }
-  setAngleTuning(value: number, consent?: { confirm: true }) {
+  setAngleTuning(value: number, consent: { confirm: true }) {
     return this.change({ setting: 'angleTuning' }, 'angle-tune', value, consent);
   }
-  setSettingGroup(id: string, values: Record<string, number>, consent?: { confirm: true }) {
+  setSettingGroup(id: string, values: Record<string, number>, consent: { confirm: true }) {
     if (
       id !== 'slamClick' ||
       !values ||
@@ -782,7 +782,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     button: number,
     actionId: string,
     record: Uint8Array<ArrayBuffer>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       const shown = this.shown,
@@ -858,7 +858,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       };
     });
   }
-  setButtonAction(button: number, actionId: string, consent?: { confirm: true }) {
+  setButtonAction(button: number, actionId: string, consent: { confirm: true }) {
     const action = NINJUTSO_BUTTON_ACTIONS.find(row => row.id === actionId);
     if (!action)
       return Promise.reject(
@@ -869,7 +869,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       );
     return this.changeButton('buttonAction', button, actionId, Uint8Array.from(action.record), consent);
   }
-  setButtonMapping(button: number, action: number, consent?: { confirm: true }) {
+  setButtonMapping(button: number, action: number, consent: { confirm: true }) {
     if (!Number.isInteger(action) || action < 1 || action > 7)
       return Promise.reject(
         this.fail('invalid-value', 'Unsupported Ninjutso mouse button action.', {
@@ -880,7 +880,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     const mapped = NINJUTSO_BUTTON_ACTIONS[action - 1];
     return this.changeButton('buttonMapping', button, mapped.id, Uint8Array.from(mapped.record), consent);
   }
-  setKeyboardBinding(button: number, binding: DeviceKeyboardBinding, consent?: { confirm: true }) {
+  setKeyboardBinding(button: number, binding: DeviceKeyboardBinding, consent: { confirm: true }) {
     let record: Uint8Array<ArrayBuffer>;
     try {
       record = encodeNinjutsoKeyboard(binding);
@@ -889,7 +889,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     }
     return this.changeButton('keyboardBinding', button, 'keyboard.combo', record, consent);
   }
-  setMacroBinding(button: number, binding: DeviceMacroBinding, consent?: { confirm: true }) {
+  setMacroBinding(button: number, binding: DeviceMacroBinding, consent: { confirm: true }) {
     let record: Uint8Array<ArrayBuffer>;
     try {
       record = encodeNinjutsoMacroBinding(binding);
@@ -908,7 +908,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
   private changeMacro(
     slot: number,
     events: DeviceMacroEvent[] | undefined,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       const shown = this.shown,
@@ -1007,7 +1007,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       };
     });
   }
-  setMacro(slot: number, events: DeviceMacroEvent[], consent?: { confirm: true }) {
+  setMacro(slot: number, events: DeviceMacroEvent[], consent: { confirm: true }) {
     if (!Array.isArray(events))
       return Promise.reject(
         this.fail('invalid-value', 'Ninjutso macro events must be an array.', {
@@ -1017,7 +1017,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       );
     return this.changeMacro(slot, events, consent);
   }
-  deleteMacro(slot: number, consent?: { confirm: true }) {
+  deleteMacro(slot: number, consent: { confirm: true }) {
     return this.changeMacro(slot, undefined, consent);
   }
 }

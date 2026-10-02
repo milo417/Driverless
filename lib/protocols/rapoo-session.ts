@@ -196,7 +196,7 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
   private change(
     target: WriteTarget,
     change: RapooChange,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read Rapoo settings before editing.');
@@ -236,19 +236,19 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'dpi' }, { kind: 'dpi', value }, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'dpiStage', item: stage }, { kind: 'dpi', stage, value }, consent);
   }
-  setDpiTable(stages: { x: number; y: number }[], consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'dpiTable' }, { kind: 'table', stages }, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'pollingRate' }, { kind: 'polling', value }, consent);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'activeDpiStage', item: stage }, { kind: 'stage', value: stage }, consent);
   }
 }

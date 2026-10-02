@@ -1,15 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+import { createProtocolTestServer } from './helpers/vite.mjs';
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const d = await vite.ssrLoadModule('/lib/protocols/setting-drafts.ts');
 const state = {

@@ -386,7 +386,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
   private mutate(
     target: WriteTarget,
     change: (expected: Snapshot) => Uint8Array<ArrayBuffer>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       // Every setter funnels through here. A field this build could not read is a field it
@@ -440,7 +440,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
   private setDpiValue(
     value: number,
     stage: number | undefined,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (
       !validValkyrieDpi(value, this.candidate) ||
@@ -480,13 +480,13 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setDpiValue(value, undefined, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setDpiValue(value, stage, consent);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     const dpi = this.shown?.dpi;
     if (
       !dpi ||
@@ -512,7 +512,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     let packet: Uint8Array<ArrayBuffer>;
     try {
       packet = valkyrieRatePacket(value, this.candidate);
@@ -528,7 +528,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     const index = this.candidate.lod.indexOf(value);
     if (index < 0 || this.shown?.lod === undefined)
       return Promise.reject(
@@ -555,7 +555,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
   private booleanSetting(
     key: 'angle' | 'motion',
     value: boolean,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (typeof value !== 'boolean' || this.shown?.[key] === undefined)
       return Promise.reject(
@@ -580,16 +580,16 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.booleanSetting('motion', value, consent);
   }
-  setAngleSnapping(value: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.booleanSetting('angle', value, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     const group = /^valkyrie-(axes|color)-([1-6])$/.exec(id);
     if (group) {

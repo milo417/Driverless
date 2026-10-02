@@ -337,7 +337,7 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
     target: WriteTarget,
     operation: 'dpi' | 'stage' | 'polling' | 'lod',
     value: number,
-    consent?: { confirm: true },
+    consent: { confirm: true },
     stage?: number
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
@@ -401,26 +401,22 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setConfig({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setConfig({ setting: 'dpiStage', item: stage }, 'dpi', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setConfig({ setting: 'activeDpiStage', item: stage }, 'stage', stage, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setConfig({ setting: 'pollingRate' }, 'polling', value, consent);
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.setConfig({ setting: 'liftOffDistance' }, 'lod', value, consent);
   }
-  setButtonAction(
-    button: number,
-    actionId: string,
-    consent?: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting: 'buttonAction', item: button }, consent, () => {
       const action = KSNAKE_BUTTON_ACTIONS.find(row => row.id === actionId);
       if (!action || !Number.isInteger(button) || button < 2 || button > 6)

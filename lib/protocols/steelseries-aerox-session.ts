@@ -299,33 +299,29 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
       });
     return this.publish(after);
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     // edit() has already refused a withheld table; the fallback stage only satisfies the type and encodeAeroxDpi rejects it.
     return this.edit({ setting: 'dpi' }, consent, config =>
       encodeAeroxDpi(config, (config.table?.active ?? -1) + 1, value)
     );
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'dpiStage', item: stage }, consent, config =>
       encodeAeroxDpi(config, stage, value)
     );
   }
-  setDpiTable(stages: { x: number; y: number }[], consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'dpiTable' }, consent, config => encodeAeroxTable(config, stages));
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'activeDpiStage', item: stage }, consent, config =>
       encodeAeroxActiveStage(config, stage)
     );
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'pollingRate' }, consent, config => encodeAeroxPolling(config, value));
   }
-  setButtonAction(
-    button: number,
-    actionId: string,
-    consent?: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'buttonAction', item: button }, consent, config =>
       encodeAeroxButton(config, button, actionId)
     );
@@ -333,7 +329,7 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.edit({ setting: 'settingGroup', item: id }, consent, config => {
       if (id === AEROX3_REACTIVE_GROUP) return encodeAeroxReactive(config, values);

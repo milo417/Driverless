@@ -33,7 +33,7 @@ The adapters below have bounded settings writes; the table covers the adapters d
 | `ksnake-x11-config`                       | X11 USB `a8a4:2255`, receiver `a8a5:2255`                                                                                                                                     | Current/stored DPI, active stage, connection-specific polling, LOD and finite button actions. [Implementation](../../docs/reverse-engineering/ksnake-x11-implementation-20260909.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `zaunkoenig-m2k-m3k-config`               | M2K `0483:a3cf`, M3K `0483:a462`                                                                                                                                              | DPI, polling, model-specific LOD, angle snapping and button swapping, preserving unrelated bits and verifying with an independent GET. [Implementation](../../docs/reverse-engineering/zaunkoenig.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
-`dpiStageControls` represents editable stored values without claiming an active stage. The UI must apply each actual stage ID, show no invented current stage and validate explicit `values` before falling back to a uniform `step`. Ordinary `dpi` controls refer to a device-reported current value. All setting operations require consent and independent readback. Stale edits require another explicit read, with reconnection where the driver has ended its session; failed verification never publishes an assumed setting or automatically retries a SET.
+`dpiStageControls` represents editable stored values without claiming an active stage. The UI must apply each actual stage ID, show no invented current stage and validate explicit `values` before falling back to a uniform `step`. Ordinary `dpi` controls refer to a device-reported current value. All setting operations require consent and independent readback. Family-specific TypeScript setters require an explicit `{ confirm: true }`, matching `MouseSession`. JavaScript callers still pass through the existing runtime consent checks; types do not replace the UI confirmation flow. Stale edits require another explicit read, with reconnection where the driver has ended its session; failed verification never publishes an assumed setting or automatically retries a SET.
 
 `liftOffDistance.current` is the last confirmed device setting and `options` lists the admitted public values. Without `levels`, these values and `setLiftOffDistance(value)` use source-supported manufacturer-nominal millimeters. With `levels`, they use firmware level codes mapped to confirmed names such as `ultra-low`, `low` or `medium`; no generic code-to-millimeter conversion is implied. Unknown codes do not authorize a LOD write and remain preserved during other setting changes. The shared selector keeps its draft separately from the “Device setting” readback label, updates that label only after a confirmed read, and clears current-device presentation on disconnect. Neither numeric labels nor readback measure the physical lift-off height.
 
@@ -134,7 +134,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     });
   }
 
-  private change(target: WriteTarget, change: Change, consent?: { confirm: true }) {
+  private change(target: WriteTarget, change: Change, consent: { confirm: true }) {
     return this.writeSetting(target, consent, () => {
       if (!this.shown || this.refreshRequired) throw this.fail('stale', 'Refresh Incott settings before editing.', { keepSession: true });
       const shown = structuredClone(this.shown), request = structuredClone(change);
@@ -156,7 +156,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       };
     });
   }
-  setPollingRate(value: number, consent?: { confirm: true }) {
+  setPollingRate(value: number, consent: { confirm: true }) {
     return this.change({ setting: 'pollingRate' }, { kind: 'rate', value }, consent);
   }
 }

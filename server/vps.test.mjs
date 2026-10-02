@@ -8,6 +8,30 @@ import test from 'node:test';
 import { createTestDatabase } from '../tests/helpers/test-database.mjs';
 import { API_MAX_BODY, CAPTURE_MAX_BODY } from '../shared/http-body-limits.mjs';
 
+function logUploadFailure(error, probe, request, response, chunkBytes) {
+  console.error('HTTP upload failure:', {
+    probe,
+    method: request.method,
+    path: request.path,
+    chunkBytes,
+    contentLength: request.getHeader('content-length'),
+    code: error.code,
+    syscall: error.syscall,
+    reusedSocket: request.reusedSocket,
+    requestFinished: request.writableFinished,
+    requestEnded: request.writableEnded,
+    requestDestroyed: request.destroyed,
+    response: response && {
+      status: response.statusCode,
+      complete: response.complete,
+      ended: response.readableEnded,
+      bufferedBytes: response.readableLength,
+      aborted: response.aborted,
+      destroyed: response.destroyed
+    }
+  });
+}
+
 function chunkedPost(url, headers, chunks, method = 'POST', agent) {
   return new Promise((resolve, reject) => {
     const request = httpRequest(url, {
@@ -15,11 +39,31 @@ function chunkedPost(url, headers, chunks, method = 'POST', agent) {
       agent,
       headers: { ...headers, 'Transfer-Encoding': 'chunked' }
     });
-    request.on('error', reject);
+    let observedResponse;
+    request.on('error', error => {
+      logUploadFailure(
+        error,
+        'chunkedPost request',
+        request,
+        observedResponse,
+        chunks.map(chunk => Buffer.byteLength(chunk))
+      );
+      reject(error);
+    });
     request.setTimeout(3000, () => request.destroy(new Error('HTTP upload timeout')));
     request.on('response', response => {
+      observedResponse = response;
       let body = '';
-      response.on('error', reject);
+      response.on('error', error => {
+        logUploadFailure(
+          error,
+          'chunkedPost response',
+          request,
+          response,
+          chunks.map(chunk => Buffer.byteLength(chunk))
+        );
+        reject(error);
+      });
       response.on('data', chunk => (body += chunk));
       response.on('end', () =>
         resolve({ status: response.statusCode, body, reusedSocket: request.reusedSocket })
@@ -33,7 +77,7 @@ function chunkedPost(url, headers, chunks, method = 'POST', agent) {
 // A rejected upload succeeds only after response end and socket closure. The
 // HTTP parser can finish before buffered body data reaches its listeners, so
 // a write EPIPE is allowed only after parser completion; all other errors fail.
-function closedUploadResponse(url, headers, agent, send) {
+function closedUploadResponse(url, headers, agent, send, chunkBytes) {
   let timer;
   return new Promise((resolve, reject) => {
     let result;
@@ -42,9 +86,10 @@ function closedUploadResponse(url, headers, agent, send) {
     const uploadErrors = [];
     const request = httpRequest(url, { method: 'POST', agent, headers });
     request.on('error', error => {
-      if (observedResponse?.complete !== true || error.code !== 'EPIPE' || error.syscall !== 'write')
+      if (observedResponse?.complete !== true || error.code !== 'EPIPE' || error.syscall !== 'write') {
+        logUploadFailure(error, 'closedUploadResponse request', request, observedResponse, chunkBytes);
         reject(error);
-      else {
+      } else {
         uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
         console.info('Upload writer stopped after HTTP parser completion:', uploadErrors.at(-1));
       }
@@ -63,7 +108,10 @@ function closedUploadResponse(url, headers, agent, send) {
     request.on('response', response => {
       observedResponse = response;
       let body = '';
-      response.on('error', reject);
+      response.on('error', error => {
+        logUploadFailure(error, 'closedUploadResponse response', request, response, chunkBytes);
+        reject(error);
+      });
       response.on('data', chunk => (body += chunk));
       response.on('end', () => {
         if (!response.complete) {
@@ -227,7 +275,8 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
         'Content-Length': String(CAPTURE_MAX_BODY + 1)
       },
       agent,
-      request => request.end(' '.repeat(CAPTURE_MAX_BODY + 1))
+      request => request.end(' '.repeat(CAPTURE_MAX_BODY + 1)),
+      [CAPTURE_MAX_BODY + 1]
     );
     assert.equal(oversized.status, 413);
     assert.deepEqual(JSON.parse(oversized.body), { error: '上报内容超过 768 KB。' });
@@ -302,7 +351,8 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
             ...(declared ? { 'Content-Length': String(maximum + 1) } : { 'Transfer-Encoding': 'chunked' })
           },
           agent,
-          request => request.write(declared ? ' ' : ' '.repeat(maximum + 1))
+          request => request.write(declared ? ' ' : ' '.repeat(maximum + 1)),
+          [declared ? 1 : maximum + 1]
         );
         assert.equal(response.status, 413);
         assert.deepEqual(JSON.parse(response.body), { error: `上报内容超过 ${maximum / 1024} KB。` });
