@@ -81,12 +81,12 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
     await this.sleep(20);
     return result;
   }
-  private async stableProfile(profile: number): Promise<GloriousEternalSnapshot> {
-    const first = await this.readProfile(profile),
-      second = await this.readProfile(profile);
-    if (!sameGloriousEternalSnapshot(first, second))
-      throw this.fail('changed-during-read', 'Glorious stored profile changed during the read.');
-    return second;
+  private stableProfile(profile: number): Promise<GloriousEternalSnapshot> {
+    return this.readStable(
+      () => this.readProfile(profile),
+      sameGloriousEternalSnapshot,
+      () => this.fail('changed-during-read', 'Glorious stored profile changed during the read.')
+    );
   }
   private publish(snapshot: GloriousEternalSnapshot): DeviceRuntimeState {
     this.connected();

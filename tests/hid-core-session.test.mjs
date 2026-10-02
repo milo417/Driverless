@@ -710,6 +710,62 @@ test('requireOpen refuses before connect and after the device closed underneath'
   assert.throws(() => session.requireOpen(), { code: 'not-connected' });
 });
 
+// ----- stable reads -----
+
+test('readStable waits for the first read before starting the second and returns the second snapshot', async () => {
+  const session = new Probe(new Device());
+  const first = { value: 1 };
+  const second = { value: 1 };
+  let finishFirst;
+  const pending = new Promise(resolve => {
+    finishFirst = resolve;
+  });
+  let reads = 0;
+  const result = session.readStable(
+    () => (++reads === 1 ? pending : Promise.resolve(second)),
+    (before, after) => {
+      assert.equal(before, first);
+      assert.equal(after, second);
+      return true;
+    },
+    () => assert.fail('matching reads must not construct a failure')
+  );
+  await tick();
+  assert.equal(reads, 1);
+  finishFirst(first);
+  assert.equal(await result, second);
+  assert.equal(reads, 2);
+});
+
+test('readStable propagates each original failure without retrying or replacing its error policy', async () => {
+  const session = new Probe(new Device());
+  for (const failureAt of ['first', 'second', 'compare', 'mismatch']) {
+    const error = new DeviceError('changed-during-read', failureAt, { keepSession: true, refresh: true });
+    let reads = 0;
+    let changes = 0;
+    await assert.rejects(
+      session.readStable(
+        async () => {
+          reads++;
+          if (failureAt === (reads === 1 ? 'first' : 'second')) throw error;
+          return reads;
+        },
+        () => {
+          if (failureAt === 'compare') throw error;
+          return false;
+        },
+        () => {
+          changes++;
+          return error;
+        }
+      ),
+      caught => caught === error && caught.keepSession && caught.refresh
+    );
+    assert.equal(reads, failureAt === 'first' ? 1 : 2);
+    assert.equal(changes, failureAt === 'mismatch' ? 1 : 0);
+  }
+});
+
 // ----- state -----
 
 test('showState stores and publishes clones and clears refreshRequired', async () => {

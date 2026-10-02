@@ -185,15 +185,13 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
     }
     return readGWolvesProfile(bytes);
   }
-  private async stableProfile(): Promise<GWolvesProfileReading> {
-    const before = await this.readProfile();
-    const after = await this.readProfile();
-    if (!sameGWolvesProfile(before.bytes, after.bytes))
-      throw this.fail(
-        'changed-during-read',
-        'G-Wolves profile changed during the read. Reconnect to refresh.'
-      );
-    return after;
+  private stableProfile(): Promise<GWolvesProfileReading> {
+    return this.readStable(
+      () => this.readProfile(),
+      (before, after) => sameGWolvesProfile(before.bytes, after.bytes),
+      () =>
+        this.fail('changed-during-read', 'G-Wolves profile changed during the read. Reconnect to refresh.')
+    );
   }
   private publish(profile: GWolvesProfileReading): GwolvesDeviceState {
     this.connected();

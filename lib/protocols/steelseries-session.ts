@@ -179,12 +179,12 @@ class Session extends HidSession<SteelSeriesDeviceState, SteelSeriesConfig> impl
       issues: [...reading.issues, ...(polling.issue ? [polling.issue] : [])]
     };
   }
-  private async stableConfig(): Promise<SteelSeriesConfig> {
-    const a = await this.readConfig();
-    const b = await this.readConfig();
-    if (!sameSteelSeriesConfig(a, b))
-      throw this.fail('changed-during-read', 'SteelSeries settings changed during read.');
-    return b;
+  private stableConfig(): Promise<SteelSeriesConfig> {
+    return this.readStable(
+      () => this.readConfig(),
+      sameSteelSeriesConfig,
+      () => this.fail('changed-during-read', 'SteelSeries settings changed during read.')
+    );
   }
   private publish(config: SteelSeriesConfig): SteelSeriesDeviceState {
     this.connected();

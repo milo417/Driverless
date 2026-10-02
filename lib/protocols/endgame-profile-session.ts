@@ -139,15 +139,13 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
       if (page !== 0) pages[page] = await this.page(page, base[1]);
     return decodeEndgameProfilePages(pages, this.candidate);
   }
-  private async stableSnapshot(): Promise<EndgameProfileSnapshot> {
-    const before = await this.readSnapshot(),
-      after = await this.readSnapshot();
-    if (!sameEndgameProfilePages(before.pages, after.pages))
-      throw this.fail(
-        'changed-during-read',
-        'Endgame profile changed during the read. Refresh before editing.'
-      );
-    return after;
+  private stableSnapshot(): Promise<EndgameProfileSnapshot> {
+    return this.readStable(
+      () => this.readSnapshot(),
+      (before, after) => sameEndgameProfilePages(before.pages, after.pages),
+      () =>
+        this.fail('changed-during-read', 'Endgame profile changed during the read. Refresh before editing.')
+    );
   }
   private publish(snapshot: EndgameProfileSnapshot): DeviceRuntimeState {
     this.check();

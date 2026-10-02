@@ -415,6 +415,18 @@ export abstract class HidSession<
     if (verdict) pending.settle(verdict);
   };
 
+  /** Read twice in order, compare both snapshots, and return the second. Never retry or mask a failure. */
+  protected async readStable<T>(
+    read: () => Promise<T>,
+    same: (first: T, second: T) => boolean,
+    changed: () => DeviceError
+  ): Promise<T> {
+    const first = await read();
+    const second = await read();
+    if (!same(first, second)) throw changed();
+    return second;
+  }
+
   // ----- state -----
 
   /** Publishes a state: stores clones, clears refreshRequired, dispatches 'statechange' and returns a clone. */

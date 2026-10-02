@@ -179,16 +179,16 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
       snap: await this.optional(4)
     };
   }
-  private async snapshot(): Promise<Snapshot> {
-    const first = await this.once(),
-      second = await this.once();
-    if (key(first) !== key(second))
-      throw this.fail(
-        'changed-during-read',
-        'Corsair settings changed during reading. Refresh before editing.',
-        { keepSession: true, refresh: true }
-      );
-    return second;
+  private snapshot(): Promise<Snapshot> {
+    return this.readStable(
+      () => this.once(),
+      (first, second) => key(first) === key(second),
+      () =>
+        this.fail('changed-during-read', 'Corsair settings changed during reading. Refresh before editing.', {
+          keepSession: true,
+          refresh: true
+        })
+    );
   }
   private publish(snapshot: Snapshot): DeviceRuntimeState {
     this.connected();

@@ -150,12 +150,12 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
       throw this.fail('changed-during-read', 'ROCCAT active profile changed during the read.');
     return settings;
   }
-  private async snapshot(): Promise<Uint8Array<ArrayBuffer>> {
-    const first = await this.once(),
-      second = await this.once();
-    if (!same(first, second))
-      throw this.fail('changed-during-read', 'ROCCAT settings changed during the read.');
-    return second;
+  private snapshot(): Promise<Uint8Array<ArrayBuffer>> {
+    return this.readStable(
+      () => this.once(),
+      same,
+      () => this.fail('changed-during-read', 'ROCCAT settings changed during the read.')
+    );
   }
   private toState(bytes: Uint8Array): DeviceRuntimeState {
     const settings = decodeRoccatSettings(bytes);
