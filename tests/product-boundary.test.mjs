@@ -5,9 +5,9 @@ import test from 'node:test';
 import ts from 'typescript';
 
 // Research code may import the product. The product must never import research
-// code: research/ holds protocol work that is not registered, reviewed or shipped.
+// code: research/ holds unshipped protocol work; scripts/research/ holds its tooling.
 const root = resolve(import.meta.dirname, '..');
-const RESEARCH = join(root, 'research');
+const RESEARCH_DIRECTORIES = [join(root, 'research'), join(root, 'scripts/research')];
 const PRODUCT_DIRECTORIES = ['app', 'components', 'server', 'worker', 'shared', 'types', 'lib'];
 const SOURCE_FILE = /\.(?:ts|tsx|mts|mjs|js|jsx)$/;
 const TEST_FILE = /\.test\.[a-z]+$/;
@@ -38,8 +38,10 @@ function resolveSpecifier(file, specifier) {
 }
 
 function isInsideResearch(path) {
-  const inside = relative(RESEARCH, path);
-  return inside === '' || (!inside.startsWith('..') && !isAbsolute(inside));
+  return RESEARCH_DIRECTORIES.some(directory => {
+    const inside = relative(directory, path);
+    return inside === '' || (!inside.startsWith('..') && !isAbsolute(inside));
+  });
 }
 
 function researchImports(file, text) {
