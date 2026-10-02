@@ -36,7 +36,7 @@ npm run test:e2e -- "while a write is in flight"
 - A pattern that matches nothing is not an error. The run passes and lists
   only the file names, so check the test count.
 - Without the runner: `node --test --test-name-pattern=unplugging
-  tests/e2e/mouse-page.test.mjs`. The options must come before the file
+tests/e2e/mouse-page.test.mjs`. The options must come before the file
   names, and `outputs/e2e/` is not emptied.
 - Needs Chrome or Chromium. The usual install paths and `PATH` are searched;
   set `CHROME_BIN` to use another one.
@@ -75,14 +75,14 @@ npm run test:e2e -- "while a write is in flight"
 
 `openMousePage(t, { ...setup, ... })` also takes:
 
-| Option | What it does |
-| --- | --- |
-| `deviceScript` | the virtual device, usually `virtualScyroxScript()` |
-| `scripts` | more scripts to install after it, such as `extraInterfaceScript` |
-| `locale` | `'zh'` for the Chinese page and zh-CN numbers; `'en'` by default |
-| `catalog` | answers every `/api/v1/compatibility` request with this response; build one with `catalogFixture(records)` |
-| `viewport` | `{ width, height }`, for example `{ width: 390, height: 844 }` |
-| `ready` | a page expression to wait for instead of an enabled Connect mouse button |
+| Option         | What it does                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `deviceScript` | the virtual device, usually `virtualScyroxScript()`                                                        |
+| `scripts`      | more scripts to install after it, such as `extraInterfaceScript`                                           |
+| `locale`       | `'zh'` for the Chinese page and zh-CN numbers; `'en'` by default                                           |
+| `catalog`      | answers every `/api/v1/compatibility` request with this response; build one with `catalogFixture(records)` |
+| `viewport`     | `{ width, height }`, for example `{ width: 390, height: 844 }`                                             |
+| `ready`        | a page expression to wait for instead of an enabled Connect mouse button                                   |
 
 `connectScyrox()` passes the same options on. Every page also records the
 options of each `navigator.hid.requestDevice()` call (`requestDeviceCalls`)
@@ -141,13 +141,13 @@ is a copy of the module, not a script that can be injected.
 
 Inside the page, `window.DriverlessVirtualHid` gives the test the device:
 
-| Expression | What it gives |
-| --- | --- |
-| `device.writes` | every SET frame (opcode 7) received, 16 bytes each |
-| `device.trace` | every open, close, frame sent, reply and injected fault, in order |
-| `snapshot()` | the device identity and the first 256 bytes of its configuration memory |
-| `inject({ kind, opcode, address, afterWrite })` | makes the next matching request misbehave |
-| `close()` | unplugs the device: fires the WebHID `disconnect` event |
+| Expression                                      | What it gives                                                           |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `device.writes`                                 | every SET frame (opcode 7) received, 16 bytes each                      |
+| `device.trace`                                  | every open, close, frame sent, reply and injected fault, in order       |
+| `snapshot()`                                    | the device identity and the first 256 bytes of its configuration memory |
+| `inject({ kind, opcode, address, afterWrite })` | makes the next matching request misbehave                               |
+| `close()`                                       | unplugs the device: fires the WebHID `disconnect` event                 |
 
 The model accepts SET frames only at the addresses it models (the scalar
 settings in `scalarAddresses`, the DPI stages, buttons, shortcuts and macros in

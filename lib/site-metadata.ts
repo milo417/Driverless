@@ -10,7 +10,11 @@ type Env = Record<string, string | undefined>;
 export function metadataBaseFor(env: Env): URL | undefined {
   if (env.NODE_ENV !== 'production' || !env.PUBLIC_ORIGIN) return undefined;
   let url: URL;
-  try { url = new URL(env.PUBLIC_ORIGIN); } catch { return undefined; }
+  try {
+    url = new URL(env.PUBLIC_ORIGIN);
+  } catch {
+    return undefined;
+  }
   const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
   return url.protocol === 'https:' && url.origin === env.PUBLIC_ORIGIN && !loopback ? url : undefined;
 }

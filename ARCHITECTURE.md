@@ -75,10 +75,10 @@ A protocol module counts as product code only when a driver in `registry.ts` (or
 
 ## Where to change what
 
-| Change | Files |
-| --- | --- |
-| Support a new USB identity of an existing family | the family's `*-candidates.ts`, then `node scripts/product-facts.mjs` and `npm run driver:coverage` |
-| Add a protocol family | `*-candidates.ts`, `*-codec.ts`, `*-session.ts`, an entry in `registry.ts`, the candidates and feature policy in `adapter-metadata.ts`, the descriptor scope in `scripts/driver-coverage.mjs`, tests with a synthetic device |
-| Add a new kind of control | a field in `DeviceRuntimeState`, a setter in `MouseSession`, a validator in `control-actions.ts` or `hardware-commands.ts`, and one generic component in `components/mouse-controls/` |
-| API or storage | `server/api.mjs`, `server/postgres.mjs`, a new file in `server/migrations/postgres/` (add-only, so the previous release keeps working), then `npm run db:migrate` locally |
-| Edge routing, R2 | `worker/edge.ts`, `wrangler.jsonc` |
+| Change                                           | Files                                                                                                                                                                                                                        |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Support a new USB identity of an existing family | the family's `*-candidates.ts`, then `node scripts/product-facts.mjs` and `npm run driver:coverage`                                                                                                                          |
+| Add a protocol family                            | `*-candidates.ts`, `*-codec.ts`, `*-session.ts`, an entry in `registry.ts`, the candidates and feature policy in `adapter-metadata.ts`, the descriptor scope in `scripts/driver-coverage.mjs`, tests with a synthetic device |
+| Add a new kind of control                        | a field in `DeviceRuntimeState`, a setter in `MouseSession`, a validator in `control-actions.ts` or `hardware-commands.ts`, and one generic component in `components/mouse-controls/`                                        |
+| API or storage                                   | `server/api.mjs`, `server/postgres.mjs`, a new file in `server/migrations/postgres/` (add-only, so the previous release keeps working), then `npm run db:migrate` locally                                                    |
+| Edge routing, R2                                 | `worker/edge.ts`, `wrangler.jsonc`                                                                                                                                                                                           |

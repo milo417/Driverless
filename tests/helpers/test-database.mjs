@@ -27,8 +27,11 @@ async function serverUrl() {
 async function withClient(connectionString, work) {
   const client = new pg.Client({ connectionString });
   await client.connect();
-  try { return await work(client); }
-  finally { await client.end(); }
+  try {
+    return await work(client);
+  } finally {
+    await client.end();
+  }
 }
 
 /**
@@ -47,7 +50,7 @@ export async function createTestDatabase() {
     url: url.href,
     migrate: options => migratePostgres(base, { schema, ...options }),
     open: options => openPostgres(base, { schema, ...options }),
-    drop: () => withClient(base, client => client.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`)),
+    drop: () => withClient(base, client => client.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`))
   };
 }
 
@@ -57,7 +60,16 @@ export async function openTestDatabase() {
   try {
     await database.migrate();
     const DB = await database.open();
-    return { ...DB, async close() { try { await DB.close(); } finally { await database.drop(); } } };
+    return {
+      ...DB,
+      async close() {
+        try {
+          await DB.close();
+        } finally {
+          await database.drop();
+        }
+      }
+    };
   } catch (error) {
     await database.drop();
     throw error;

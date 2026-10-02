@@ -33,7 +33,7 @@ export async function startLocalPostgres({ dataDir } = {}) {
     initdbFlags: ['--locale=C', '--encoding=UTF8'],
     postgresFlags: persistent ? LOOPBACK_ONLY : [...LOOPBACK_ONLY, ...THROWAWAY],
     onLog: message => keepTail(log, message),
-    onError: error => keepTail(log, String(error)),
+    onError: error => keepTail(log, String(error))
   });
   try {
     if (!(await exists(join(databaseDir, 'PG_VERSION')))) await server.initialise();
@@ -47,7 +47,7 @@ export async function startLocalPostgres({ dataDir } = {}) {
     async stop() {
       await server.stop();
       if (!persistent) await rm(dirname(databaseDir), { recursive: true, force: true });
-    },
+    }
   };
 }
 

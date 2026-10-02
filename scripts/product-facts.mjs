@@ -18,7 +18,14 @@ const END_MARKER = '<!-- product-facts:end -->';
 // metadata only; nothing here opens a device.
 async function importTypeScript(relativePath) {
   const entry = fileURLToPath(new URL(relativePath, ROOT));
-  const result = await build({entryPoints:[entry], bundle:true, write:false, platform:'node', format:'esm', logLevel:'silent'});
+  const result = await build({
+    entryPoints: [entry],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'esm',
+    logLevel: 'silent'
+  });
   const encoded = Buffer.from(result.outputFiles[0].text).toString('base64');
   return import(`data:text/javascript;base64,${encoded}`);
 }
@@ -29,10 +36,10 @@ async function readJson(relativePath) {
 
 /** Loads the inputs the counts are derived from. */
 async function loadProductSources() {
-  const {MOUSE_DRIVERS} = await importTypeScript(REGISTRY_PATH);
-  const {ADAPTER_CANDIDATES} = await importTypeScript(ADAPTER_METADATA_PATH);
+  const { MOUSE_DRIVERS } = await importTypeScript(REGISTRY_PATH);
+  const { ADAPTER_CANDIDATES } = await importTypeScript(ADAPTER_METADATA_PATH);
   const catalogs = await Promise.all(CATALOG_PATHS.map(readJson));
-  return {drivers:MOUSE_DRIVERS, candidates:ADAPTER_CANDIDATES, catalogs};
+  return { drivers: MOUSE_DRIVERS, candidates: ADAPTER_CANDIDATES, catalogs };
 }
 
 function hex4(value) {
@@ -51,22 +58,22 @@ function uniqueIdentities(candidates) {
 function driverBreakdown(drivers, candidates) {
   return drivers.map(driver => {
     const own = candidates.filter(candidate => driver.adapterIds.includes(candidate.adapterId));
-    return {id:driver.id, adapterIds:[...driver.adapterIds], usbCandidates:uniqueIdentities(own).size};
+    return { id: driver.id, adapterIds: [...driver.adapterIds], usbCandidates: uniqueIdentities(own).size };
   });
 }
 
 /** Headline counts. An identity is writable when any adapter row for it allows writes. */
-function countProductFacts({drivers, candidates, catalogs}) {
+function countProductFacts({ drivers, candidates, catalogs }) {
   const identities = uniqueIdentities(candidates);
   const writable = uniqueIdentities(candidates.filter(candidate => candidate.writeMode !== 'read-only'));
   return {
-    mouseDrivers:drivers.length,
-    adapters:new Set(drivers.flatMap(driver => driver.adapterIds)).size,
-    usbCandidates:identities.size,
-    writableUsbCandidates:writable.size,
-    readOnlyUsbCandidates:identities.size - writable.size,
-    catalogRecords:catalogs.reduce((sum, catalog) => sum + catalog.records.length, 0),
-    drivers:driverBreakdown(drivers, candidates),
+    mouseDrivers: drivers.length,
+    adapters: new Set(drivers.flatMap(driver => driver.adapterIds)).size,
+    usbCandidates: identities.size,
+    writableUsbCandidates: writable.size,
+    readOnlyUsbCandidates: identities.size - writable.size,
+    catalogRecords: catalogs.reduce((sum, catalog) => sum + catalog.records.length, 0),
+    drivers: driverBreakdown(drivers, candidates)
   };
 }
 
@@ -95,7 +102,7 @@ function renderFactsBlock(facts) {
     ...facts.drivers.map(driverRow),
     '',
     '</details>',
-    END_MARKER,
+    END_MARKER
   ].join('\n');
 }
 
@@ -103,10 +110,13 @@ function renderFactsBlock(facts) {
 function replaceFactsBlock(markdown, block) {
   const start = markdown.indexOf(START_MARKER);
   const end = markdown.indexOf(END_MARKER);
-  const markersValid = start !== -1 && end > start
-    && markdown.indexOf(START_MARKER, start + 1) === -1
-    && markdown.indexOf(END_MARKER, end + 1) === -1;
-  if (!markersValid) throw new Error(`${README_PATH} needs exactly one ${START_MARKER} ... ${END_MARKER} block.`);
+  const markersValid =
+    start !== -1 &&
+    end > start &&
+    markdown.indexOf(START_MARKER, start + 1) === -1 &&
+    markdown.indexOf(END_MARKER, end + 1) === -1;
+  if (!markersValid)
+    throw new Error(`${README_PATH} needs exactly one ${START_MARKER} ... ${END_MARKER} block.`);
   return markdown.slice(0, start) + block + markdown.slice(end + END_MARKER.length);
 }
 
@@ -116,7 +126,12 @@ async function main() {
   const expected = replaceFactsBlock(current, renderFactsBlock(facts));
   const summary = `${facts.mouseDrivers} drivers, ${facts.usbCandidates} USB candidates, ${facts.catalogRecords} catalog records`;
   if (current !== expected) await writeFile(new URL(README_PATH, ROOT), expected);
-  console.log(`${current === expected ? 'Product facts are current' : 'Updated README product facts'}: ${summary}`);
+  console.log(
+    `${current === expected ? 'Product facts are current' : 'Updated README product facts'}: ${summary}`
+  );
 }
 
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

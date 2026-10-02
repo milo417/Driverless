@@ -14,30 +14,30 @@ export default defineConfig({
     vinext({
       appDir: projectRoot,
       rscOutDir: `${outputRoot}server`,
-      ssrOutDir: `${outputRoot}server/ssr`,
-    }),
+      ssrOutDir: `${outputRoot}server/ssr`
+    })
   ],
   resolve: {
     alias: {
-      '@': projectRoot,
-    },
+      '@': projectRoot
+    }
   },
   environments: {
     client: {
       build: {
         outDir: `${outputRoot}client`,
-        emptyOutDir: true,
-      },
+        emptyOutDir: true
+      }
     },
     rsc: {
       build: {
-        emptyOutDir: true,
-      },
+        emptyOutDir: true
+      }
     },
     ssr: {
       build: {
-        emptyOutDir: true,
-      },
-    },
-  },
+        emptyOutDir: true
+      }
+    }
+  }
 });

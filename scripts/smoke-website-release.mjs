@@ -27,23 +27,27 @@ const catalog = createServer((req, res) => {
   }
   catalogQueries.push(url.searchParams.get('query'));
   res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({
-    devices: [{
-      id: 'website-smoke-model',
-      sourceId: 'website-smoke',
-      brand: 'Driverless',
-      model,
-      protocol: 'smoke',
-      identifiers: [{ vendorId: 0x1234, productId: 0x5678 }],
-      identityKind: 'usb-product',
-      sourceUrl: 'https://example.invalid/smoke',
-      upstreamStatus: 'likely',
-      upstreamVerified: true,
-      mouseLabStatus: 'experimental',
-    }],
-    stats: { devices: 1, sources: 1, upstreamVerified: 1 },
-    pagination: { offset: 0, limit: 40, total: 1, hasMore: false },
-  }));
+  res.end(
+    JSON.stringify({
+      devices: [
+        {
+          id: 'website-smoke-model',
+          sourceId: 'website-smoke',
+          brand: 'Driverless',
+          model,
+          protocol: 'smoke',
+          identifiers: [{ vendorId: 0x1234, productId: 0x5678 }],
+          identityKind: 'usb-product',
+          sourceUrl: 'https://example.invalid/smoke',
+          upstreamStatus: 'likely',
+          upstreamVerified: true,
+          mouseLabStatus: 'experimental'
+        }
+      ],
+      stats: { devices: 1, sources: 1, upstreamVerified: 1 },
+      pagination: { offset: 0, limit: 40, total: 1, hasMore: false }
+    })
+  );
 });
 
 await listen(catalog);
@@ -57,9 +61,9 @@ const website = fork(resolve(releaseRoot, 'server/website.mjs'), [], {
     NODE_ENV: 'production',
     ORIGIN_SHARED_SECRET: secret,
     PORT: '0',
-    PUBLIC_ORIGIN: 'http://127.0.0.1',
+    PUBLIC_ORIGIN: 'http://127.0.0.1'
   },
-  silent: true,
+  silent: true
 });
 // fork({silent:true}) pipes both streams. An unread stdout can block startup.
 website.stdout?.resume();
@@ -74,7 +78,7 @@ try {
   assert.deepEqual(await health.json(), { ok: true });
 
   const unauthorized = await request(`${origin}/`, {
-    headers: { 'x-mouselab-origin-token': 'caller-controlled-value' },
+    headers: { 'x-mouselab-origin-token': 'caller-controlled-value' }
   });
   assert.equal(unauthorized.status, 401);
   await unauthorized.body?.cancel();
@@ -87,7 +91,7 @@ try {
   assert.match(await home.text(), /Driverless/);
 
   const html = await request(`${origin}/support?query=Smoke`, {
-    headers: gatewayHeaders,
+    headers: gatewayHeaders
   });
   assert.equal(html.status, 200);
   assert.match(html.headers.get('content-type') ?? '', /^text\/html/);
@@ -97,7 +101,7 @@ try {
   assert.doesNotMatch(htmlBody, new RegExp(secret));
 
   const rsc = await request(`${origin}/support.rsc?query=Smoke`, {
-    headers: { RSC: '1', ...gatewayHeaders },
+    headers: { RSC: '1', ...gatewayHeaders }
   });
   assert.equal(rsc.status, 200);
   assert.match(rsc.headers.get('content-type') ?? '', /^text\/x-component/);
@@ -105,7 +109,14 @@ try {
   const rscBody = await rsc.text();
   assert.match(rscBody, new RegExp(model));
   assert.doesNotMatch(rscBody, new RegExp(secret));
-  for (const path of ['/.vite/manifest.json', '/.dev.vars', '/wrangler.jsonc', '/source.map', '/diagram.dot', '/research/private.js']) {
+  for (const path of [
+    '/.vite/manifest.json',
+    '/.dev.vars',
+    '/wrangler.jsonc',
+    '/source.map',
+    '/diagram.dot',
+    '/research/private.js'
+  ]) {
     const blocked = await request(`${origin}${path}`, { headers: gatewayHeaders });
     assert.equal(blocked.status, 404, path);
     await blocked.body?.cancel();
@@ -126,7 +137,7 @@ function listen(server) {
 }
 
 function close(server) {
-  return new Promise((resolvePromise) => {
+  return new Promise(resolvePromise => {
     server.close(resolvePromise);
     server.closeAllConnections();
   });
@@ -140,7 +151,10 @@ function readyPort(child) {
       child.off('exit', onExit);
       child.off('message', onMessage);
     };
-    const onError = error => { cleanup(); reject(error); };
+    const onError = error => {
+      cleanup();
+      reject(error);
+    };
     const onExit = code => onError(new Error(`Website runtime exited before ready (${code}).`));
     const onMessage = message => {
       if (message?.type !== 'ready') return;
@@ -160,9 +174,12 @@ function readyPort(child) {
 
 function stopChild(child) {
   if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
-  return new Promise((resolvePromise) => {
+  return new Promise(resolvePromise => {
     const killTimer = setTimeout(() => child.kill('SIGKILL'), 2_000);
-    child.once('exit', () => { clearTimeout(killTimer); resolvePromise(); });
+    child.once('exit', () => {
+      clearTimeout(killTimer);
+      resolvePromise();
+    });
     child.kill('SIGTERM');
   });
 }

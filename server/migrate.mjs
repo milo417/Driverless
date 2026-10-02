@@ -20,7 +20,8 @@ function describeDatabase(connectionString) {
 try {
   log(`Migrating ${describeDatabase(process.env.DATABASE_URL)}`);
   const { applied, total } = await migratePostgres(process.env.DATABASE_URL, { log });
-  if (applied.length) log(`Committed ${applied.length} migration(s): ${applied.join(', ')}. Schema has ${total} migrations.`);
+  if (applied.length)
+    log(`Committed ${applied.length} migration(s): ${applied.join(', ')}. Schema has ${total} migrations.`);
   else log(`Schema already current (${total} migrations). Nothing applied.`);
 } catch (error) {
   const code = error.code ? ` (${error.code})` : '';

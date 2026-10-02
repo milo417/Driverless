@@ -4,7 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ root, configFile: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({
+  root,
+  configFile: false,
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, hmr: false, ws: false }
+});
 after(() => vite.close());
 const { HidSession } = await vite.ssrLoadModule('/lib/protocols/core/session.ts');
 const { DeviceError, isTransportRejection } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
@@ -19,24 +25,66 @@ const unplug = device => Object.assign(new Event('disconnect'), { device });
 
 /** A scripted HID device: every call is logged, and tests replace methods where they need a fault. */
 class Device extends EventTarget {
-  vendorId = 0x1209; productId = 0x0001; productName = 'Core probe'; collections = [];
-  opened = false; calls = []; openGate;
-  async open() { this.calls.push('open'); if (this.openGate) await this.openGate; this.opened = true; }
-  async close() { this.calls.push('close'); this.opened = false; }
-  async sendReport(id, data) { this.calls.push(`out ${id} ${hex(data)}`); return this.onSend?.(id, data); }
-  async sendFeatureReport(id, data) { this.calls.push(`set ${id} ${hex(data)}`); }
-  async receiveFeatureReport(id) { this.calls.push(`get ${id}`); return new DataView(new ArrayBuffer(8)); }
-  input(reportId, bytes, device = this) {
-    this.dispatchEvent(Object.assign(new Event('inputreport'), { device, reportId, data: new DataView(Uint8Array.from(bytes).buffer) }));
+  vendorId = 0x1209;
+  productId = 0x0001;
+  productName = 'Core probe';
+  collections = [];
+  opened = false;
+  calls = [];
+  openGate;
+  async open() {
+    this.calls.push('open');
+    if (this.openGate) await this.openGate;
+    this.opened = true;
   }
-  count(call) { return this.calls.filter(entry => entry === call).length; }
-  writes() { return this.calls.filter(entry => entry.startsWith('set') || entry.startsWith('out')); }
+  async close() {
+    this.calls.push('close');
+    this.opened = false;
+  }
+  async sendReport(id, data) {
+    this.calls.push(`out ${id} ${hex(data)}`);
+    return this.onSend?.(id, data);
+  }
+  async sendFeatureReport(id, data) {
+    this.calls.push(`set ${id} ${hex(data)}`);
+  }
+  async receiveFeatureReport(id) {
+    this.calls.push(`get ${id}`);
+    return new DataView(new ArrayBuffer(8));
+  }
+  input(reportId, bytes, device = this) {
+    this.dispatchEvent(
+      Object.assign(new Event('inputreport'), {
+        device,
+        reportId,
+        data: new DataView(Uint8Array.from(bytes).buffer)
+      })
+    );
+  }
+  count(call) {
+    return this.calls.filter(entry => entry === call).length;
+  }
+  writes() {
+    return this.calls.filter(entry => entry.startsWith('set') || entry.startsWith('out'));
+  }
 }
 
 const STATE = {
-  adapterId: 'core-probe', model: 'Probe', protocolVersion: 'test', hardwareVerified: false, writeMode: 'experimental-device',
+  adapterId: 'core-probe',
+  model: 'Probe',
+  protocolVersion: 'test',
+  hardwareVerified: false,
+  writeMode: 'experimental-device',
   dpi: { current: 800, min: 100, max: 1600, step: 100 },
-  dpiStageControls: { min: 100, max: 1600, step: 100, stages: [{ stage: 1, value: 400 }, { stage: 2, value: 800 }] },
+  dpiStageControls: {
+    min: 100,
+    max: 1600,
+    step: 100,
+    stages: [
+      { stage: 1, value: 400 },
+      { stage: 2, value: 800 }
+    ]
+  }
 };
 
 /** The smallest family: identity is a flag the test flips, connect opens and shows STATE. */
@@ -45,9 +93,18 @@ class Probe extends HidSession {
   constructor(device, options = {}, config = {}) {
     super(device, options, { label: 'Probe', timeoutMs: 200, ...config });
   }
-  identityHolds() { return this.identity; }
-  connect(state = STATE) { return this.enqueue(async () => { await this.open(); return this.showState(state, { raw: [1, 2] }); }); }
-  run(work) { return this.enqueue(work); }
+  identityHolds() {
+    return this.identity;
+  }
+  connect(state = STATE) {
+    return this.enqueue(async () => {
+      await this.open();
+      return this.showState(state, { raw: [1, 2] });
+    });
+  }
+  run(work) {
+    return this.enqueue(work);
+  }
 }
 
 async function connected(options, config) {
@@ -68,22 +125,34 @@ function phases(session) {
 test('the queue runs work in order, and a plain error ends the session with its message and cause', async () => {
   const { device, session } = await connected();
   const order = [];
-  const first = session.run(async () => { await tick(); order.push(1); });
-  const second = session.run(async () => { order.push(2); });
+  const first = session.run(async () => {
+    await tick();
+    order.push(1);
+  });
+  const second = session.run(async () => {
+    order.push(2);
+  });
   await Promise.all([first, second]);
   assert.deepEqual(order, [1, 2]);
 
   const disconnects = [];
   session.addEventListener('disconnect', event => disconnects.push(event.detail));
   const bug = new Error('Probe family bug.');
-  const failure = await session.run(async () => { throw bug; }).catch(error => error);
+  const failure = await session
+    .run(async () => {
+      throw bug;
+    })
+    .catch(error => error);
   assert.ok(failure instanceof DeviceError);
   assert.equal(failure.code, 'unclassified');
   assert.equal(failure.message, 'Probe family bug.');
   assert.equal(failure.cause, bug);
   assert.equal(failure.terminal, true);
   assert.deepEqual(disconnects, [failure]);
-  await assert.rejects(session.run(async () => 'late'), error => error === failure);
+  await assert.rejects(
+    session.run(async () => 'late'),
+    error => error === failure
+  );
   await tick();
   assert.equal(device.opened, false);
   assert.equal(device.count('close'), 1);
@@ -92,12 +161,21 @@ test('the queue runs work in order, and a plain error ends the session with its 
 test('a kept error leaves the session open, and only refresh marks the next write as needing a read', async () => {
   const { session } = await connected();
   const kept = session.fail('stale', 'Refresh Probe settings before editing.', { keepSession: true });
-  await assert.rejects(session.run(async () => { throw kept; }), error => error === kept);
+  await assert.rejects(
+    session.run(async () => {
+      throw kept;
+    }),
+    error => error === kept
+  );
   assert.equal(kept.terminal, false);
   assert.equal(session.refreshRequired, false);
   assert.equal(session.failure, undefined);
 
-  await assert.rejects(session.run(async () => { throw session.fail('stale', 'Probe changed.', { keepSession: true, refresh: true }); }));
+  await assert.rejects(
+    session.run(async () => {
+      throw session.fail('stale', 'Probe changed.', { keepSession: true, refresh: true });
+    })
+  );
   assert.equal(session.refreshRequired, true);
   assert.equal(await session.run(async () => 'still open'), 'still open');
   session.showState(STATE);
@@ -106,7 +184,12 @@ test('a kept error leaves the session open, and only refresh marks the next writ
 
 test('queueErrors keep: a queue error never ends the session (HID++ ends it from its own catch)', async () => {
   const { session } = await connected({}, { queueErrors: 'keep' });
-  await assert.rejects(session.run(async () => { throw new Error('Probe probe failed.'); }), { code: 'unclassified', message: 'Probe probe failed.' });
+  await assert.rejects(
+    session.run(async () => {
+      throw new Error('Probe probe failed.');
+    }),
+    { code: 'unclassified', message: 'Probe probe failed.' }
+  );
   assert.equal(session.failure, undefined);
   assert.equal(await session.run(async () => 1), 1);
 });
@@ -115,46 +198,80 @@ test('queueErrors keep: a queue error never ends the session (HID++ ends it from
 
 test('io starts the device call in a microtask after a fresh check, so a late identity change sends nothing', async () => {
   const { device, session } = await connected();
-  await assert.rejects(session.run(async () => {
-    const call = session.io(() => device.sendFeatureReport(0, [1]));
-    assert.deepEqual(device.writes(), []);
-    session.identity = false;
-    return call;
-  }), { code: 'identity-changed', message: 'Probe device identity or descriptor changed.' });
+  await assert.rejects(
+    session.run(async () => {
+      const call = session.io(() => device.sendFeatureReport(0, [1]));
+      assert.deepEqual(device.writes(), []);
+      session.identity = false;
+      return call;
+    }),
+    { code: 'identity-changed', message: 'Probe device identity or descriptor changed.' }
+  );
   assert.deepEqual(device.writes(), []);
 });
 
 test('an io timeout ends the session before it rejects, so a local catch that calls check() sees the failure', async () => {
   const { session } = await connected();
   let caught;
-  await assert.rejects(session.run(async () => {
-    try {
-      await session.io(never);
-    } catch (error) {
-      caught = error;
-      assert.throws(() => session.check(), thrown => thrown === error);
-      throw error;
-    }
-  }), { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' });
+  await assert.rejects(
+    session.run(async () => {
+      try {
+        await session.io(never);
+      } catch (error) {
+        caught = error;
+        assert.throws(
+          () => session.check(),
+          thrown => thrown === error
+        );
+        throw error;
+      }
+    }),
+    { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' }
+  );
   assert.equal(caught.terminal, true);
   assert.equal(session.failure, caught);
 });
 
 test('io checks identity again after the call, unless checkAfterIo is false', async () => {
   const strict = await connected();
-  await assert.rejects(strict.session.run(() => strict.session.io(async () => { strict.session.identity = false; return 'read'; })), { code: 'identity-changed' });
+  await assert.rejects(
+    strict.session.run(() =>
+      strict.session.io(async () => {
+        strict.session.identity = false;
+        return 'read';
+      })
+    ),
+    { code: 'identity-changed' }
+  );
   const lenient = await connected({}, { checkAfterIo: false });
-  assert.equal(await lenient.session.run(() => lenient.session.io(async () => { lenient.session.identity = false; return 'read'; })), 'read');
+  assert.equal(
+    await lenient.session.run(() =>
+      lenient.session.io(async () => {
+        lenient.session.identity = false;
+        return 'read';
+      })
+    ),
+    'read'
+  );
 });
 
 test('a device rejection passes through io unchanged and tagged, and leaves the queue as a transport error', async () => {
   const { device, session } = await connected();
   const rejection = new DOMException('Feature reports are not supported.', 'NotSupportedError');
-  device.receiveFeatureReport = async () => { throw rejection; };
+  device.receiveFeatureReport = async () => {
+    throw rejection;
+  };
   let raw;
-  const failure = await session.run(async () => {
-    try { await session.io(() => device.receiveFeatureReport(9)); } catch (error) { raw = error; throw error; }
-  }).catch(error => error);
+  const failure = await session
+    .run(async () => {
+      try {
+        await session.io(() => device.receiveFeatureReport(9));
+      } catch (error) {
+        raw = error;
+        throw error;
+      }
+    })
+    .catch(error => error);
   assert.equal(raw, rejection);
   assert.equal(raw.name, 'NotSupportedError');
   assert.equal(isTransportRejection(raw), true);
@@ -187,7 +304,10 @@ test('sleep schedules exactly one timer through the setTimeout installed at call
     return real(callback, 0, ...args);
   };
   try {
-    await session.run(async () => { await session.sleep(200); await session.sleep(0); });
+    await session.run(async () => {
+      await session.sleep(200);
+      await session.sleep(0);
+    });
   } finally {
     globalThis.setTimeout = real;
   }
@@ -201,14 +321,20 @@ test('request registers before sending: a reply during send is kept, and it sett
   let finishSend;
   device.onSend = (_, data) => {
     device.input(8, [data[0], 0x42]);
-    return new Promise(resolve => { finishSend = resolve; });
+    return new Promise(resolve => {
+      finishSend = resolve;
+    });
   };
   let settled = false;
-  const reply = session.run(() => session.request({
-    send: () => device.sendReport(8, Uint8Array.of(0x10)),
-    accept: input => input.data.getUint8(0) === 0x10 ? { value: input.data.getUint8(1) } : undefined,
-  }));
-  void reply.then(() => { settled = true; });
+  const reply = session.run(() =>
+    session.request({
+      send: () => device.sendReport(8, Uint8Array.of(0x10)),
+      accept: input => (input.data.getUint8(0) === 0x10 ? { value: input.data.getUint8(1) } : undefined)
+    })
+  );
+  void reply.then(() => {
+    settled = true;
+  });
   await tick();
   assert.equal(settled, false);
   finishSend();
@@ -216,15 +342,23 @@ test('request registers before sending: a reply during send is kept, and it sett
 });
 
 test('an error reply wins over a value, unless the first reply wins (AULA)', async () => {
-  for (const [firstReplyWins, expected] of [[undefined, 'error'], [true, 'value']]) {
+  for (const [firstReplyWins, expected] of [
+    [undefined, 'error'],
+    [true, 'value']
+  ]) {
     const { device, session } = await connected({}, { input: 'construct' });
     const refused = session.fail('device-rejected', 'Probe refused the request.', { keepSession: true });
-    device.onSend = () => { device.input(8, [1]); device.input(8, [0xff]); };
-    const result = session.run(() => session.request({
-      send: () => device.sendReport(8, [1]),
-      accept: input => input.data.getUint8(0) === 0xff ? { error: refused } : { value: 'reply' },
-      firstReplyWins,
-    }));
+    device.onSend = () => {
+      device.input(8, [1]);
+      device.input(8, [0xff]);
+    };
+    const result = session.run(() =>
+      session.request({
+        send: () => device.sendReport(8, [1]),
+        accept: input => (input.data.getUint8(0) === 0xff ? { error: refused } : { value: 'reply' }),
+        firstReplyWins
+      })
+    );
     if (expected === 'error') await assert.rejects(result, error => error === refused);
     else assert.equal(await result, 'reply');
     assert.equal(session.failure, undefined);
@@ -233,30 +367,61 @@ test('an error reply wins over a value, unless the first reply wins (AULA)', asy
 
 test('a request timeout ends the session with the timeout text by default', async () => {
   const { session } = await connected({}, { input: 'construct' });
-  await assert.rejects(session.run(() => session.request({ send: async () => {}, accept: () => undefined })), { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' });
+  await assert.rejects(
+    session.run(() => session.request({ send: async () => {}, accept: () => undefined })),
+    { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' }
+  );
   assert.equal(session.failure.message, 'Probe communication timed out. Reconnect before trying again.');
 });
 
 test('onTimeout can end with its own error, resolve a value or reject a kept error, and learns whether send finished', async () => {
   const ended = await connected({}, { input: 'construct' });
   const own = ended.session.fail('timeout', 'Probe write acknowledgement timed out.');
-  await assert.rejects(ended.session.run(() => ended.session.request({ send: async () => {}, accept: () => undefined, onTimeout: () => ({ end: own }) })), error => error === own);
+  await assert.rejects(
+    ended.session.run(() =>
+      ended.session.request({
+        send: async () => {},
+        accept: () => undefined,
+        onTimeout: () => ({ end: own })
+      })
+    ),
+    error => error === own
+  );
   assert.equal(ended.session.failure, own);
 
   const valued = await connected({}, { input: 'construct' });
   const sentFlags = [];
-  const value = await valued.session.run(() => valued.session.request({
-    send: async () => {}, accept: () => ({ value: 'late' }), onTimeout: sent => { sentFlags.push(sent); return { value: 'optional-empty' }; },
-  }));
+  const value = await valued.session.run(() =>
+    valued.session.request({
+      send: async () => {},
+      accept: () => ({ value: 'late' }),
+      onTimeout: sent => {
+        sentFlags.push(sent);
+        return { value: 'optional-empty' };
+      }
+    })
+  );
   assert.equal(value, 'optional-empty');
   valued.device.input(8, [1]); // the late reply finds no request and is ignored
   assert.equal(valued.session.failure, undefined);
 
   const kept = await connected({}, { input: 'construct' });
-  const notAnswered = kept.session.fail('timeout', 'Probe did not return the requested configuration.', { keepSession: true });
-  await assert.rejects(kept.session.run(() => kept.session.request({
-    send: never, accept: () => undefined, onTimeout: sent => { sentFlags.push(sent); return { error: notAnswered }; },
-  })), error => error === notAnswered);
+  const notAnswered = kept.session.fail('timeout', 'Probe did not return the requested configuration.', {
+    keepSession: true
+  });
+  await assert.rejects(
+    kept.session.run(() =>
+      kept.session.request({
+        send: never,
+        accept: () => undefined,
+        onTimeout: sent => {
+          sentFlags.push(sent);
+          return { error: notAnswered };
+        }
+      })
+    ),
+    error => error === notAnswered
+  );
   assert.equal(kept.session.failure, undefined);
   assert.deepEqual(sentFlags, [true, false]);
 });
@@ -282,30 +447,54 @@ test('input from another device object is not read as the reply', async () => {
     device.input(8, [1], new Device());
     device.input(8, [2]);
   };
-  const reply = await session.run(() => session.request({ send: () => device.sendReport(8, [1]), accept: input => ({ value: input.data.getUint8(0) }) }));
+  const reply = await session.run(() =>
+    session.request({
+      send: () => device.sendReport(8, [1]),
+      accept: input => ({ value: input.data.getUint8(0) })
+    })
+  );
   assert.equal(reply, 2);
 });
 
 test('a reply the family cannot decode ends the session', async () => {
   const { device, session } = await connected({}, { input: 'construct' });
   device.onSend = () => device.input(8, [2]);
-  await assert.rejects(session.run(() => session.request({
-    send: () => device.sendReport(8, [1]),
-    accept: () => { throw new Error('Probe reply is malformed.'); },
-  })), { code: 'unclassified', message: 'Probe reply is malformed.' });
+  await assert.rejects(
+    session.run(() =>
+      session.request({
+        send: () => device.sendReport(8, [1]),
+        accept: () => {
+          throw new Error('Probe reply is malformed.');
+        }
+      })
+    ),
+    { code: 'unclassified', message: 'Probe reply is malformed.' }
+  );
   assert.equal(session.failure.message, 'Probe reply is malformed.');
 });
 
 test('a send the device rejects ends the session as a transport error', async () => {
   const { device, session } = await connected({}, { input: 'construct' });
-  device.sendReport = async () => { throw new DOMException('The device was lost.', 'NetworkError'); };
-  await assert.rejects(session.run(() => session.request({ send: () => device.sendReport(8, [1]), accept: () => undefined })), { code: 'transport', message: 'The device was lost.' });
+  device.sendReport = async () => {
+    throw new DOMException('The device was lost.', 'NetworkError');
+  };
+  await assert.rejects(
+    session.run(() => session.request({ send: () => device.sendReport(8, [1]), accept: () => undefined })),
+    { code: 'transport', message: 'The device was lost.' }
+  );
 });
 
 test('a second request while one is waiting is refused as a family bug', async () => {
   const { session } = await connected({}, { input: 'construct' });
-  const first = session.request({ send: async () => {}, accept: () => undefined, onTimeout: () => ({ value: 'done' }) });
-  assert.throws(() => session.request({ send: async () => {}, accept: () => undefined }), { code: 'internal', message: 'Concurrent Probe command blocked.' });
+  const first = session.request({
+    send: async () => {},
+    accept: () => undefined,
+    onTimeout: () => ({ value: 'done' })
+  });
+  assert.throws(() => session.request({ send: async () => {}, accept: () => undefined }), {
+    code: 'internal',
+    message: 'Concurrent Probe command blocked.'
+  });
   assert.equal(await first, 'done');
 });
 
@@ -314,11 +503,17 @@ test('a second request while one is waiting is refused as a family bug', async (
 test('open refuses a device that is already open, or owned by another session, before any I/O', async () => {
   const open = new Device();
   open.opened = true;
-  await assert.rejects(new Probe(open).connect(), { code: 'busy-elsewhere', message: 'Probe device is already open or opening in another session.' });
+  await assert.rejects(new Probe(open).connect(), {
+    code: 'busy-elsewhere',
+    message: 'Probe device is already open or opening in another session.'
+  });
   assert.deepEqual(open.calls, []);
 
   const { device, session } = await connected();
-  await assert.rejects(new Probe(device).connect(), { code: 'busy-elsewhere', message: 'Probe device is already open or opening in another session.' });
+  await assert.rejects(new Probe(device).connect(), {
+    code: 'busy-elsewhere',
+    message: 'Probe device is already open or opening in another session.'
+  });
   assert.equal(device.count('open'), 1);
   await session.disconnect();
   const next = new Probe(device);
@@ -330,29 +525,51 @@ test('open refuses a device that is already open, or owned by another session, b
 test('open uses the family open when given one, and times out with the timeout text', async () => {
   class Mapped extends Probe {
     connect() {
-      return this.enqueue(() => this.open(() => this.device.open().catch(error => { throw new Error(`Probe access was refused: ${error.message}`, { cause: error }); })));
+      return this.enqueue(() =>
+        this.open(() =>
+          this.device.open().catch(error => {
+            throw new Error(`Probe access was refused: ${error.message}`, { cause: error });
+          })
+        )
+      );
     }
   }
   const refused = new Device();
-  refused.open = async () => { refused.calls.push('open'); throw new DOMException('Access denied.', 'NotAllowedError'); };
-  await assert.rejects(new Mapped(refused).connect(), { code: 'transport', message: 'Probe access was refused: Access denied.' });
+  refused.open = async () => {
+    refused.calls.push('open');
+    throw new DOMException('Access denied.', 'NotAllowedError');
+  };
+  await assert.rejects(new Mapped(refused).connect(), {
+    code: 'transport',
+    message: 'Probe access was refused: Access denied.'
+  });
 
   const slow = new Device();
   slow.openGate = never();
-  await assert.rejects(new Probe(slow).connect(), { code: 'timeout', message: 'Probe communication timed out. Reconnect before trying again.' });
+  await assert.rejects(new Probe(slow).connect(), {
+    code: 'timeout',
+    message: 'Probe communication timed out. Reconnect before trying again.'
+  });
 });
 
 test('a family open that refuses with access-denied keeps that code through the queue and ends the session (Razer on macOS)', async () => {
   class Guarded extends Probe {
     connect() {
-      return this.enqueue(() => this.open(() => this.device.open().catch(error => {
-        throw this.fail('access-denied', `Probe could not open: ${error.message}`, { cause: error });
-      })));
+      return this.enqueue(() =>
+        this.open(() =>
+          this.device.open().catch(error => {
+            throw this.fail('access-denied', `Probe could not open: ${error.message}`, { cause: error });
+          })
+        )
+      );
     }
   }
   const refused = new Device();
   const denial = new DOMException('Failed to open the device.', 'NotAllowedError');
-  refused.open = async () => { refused.calls.push('open'); throw denial; };
+  refused.open = async () => {
+    refused.calls.push('open');
+    throw denial;
+  };
   const session = new Guarded(refused);
   const failure = await session.connect().catch(error => error);
   assert.ok(failure instanceof DeviceError);
@@ -369,7 +586,9 @@ test('an open that finishes after cancel is closed exactly once and releases the
   for (const config of [{}, { openBeforeDeadline: true }]) {
     const device = new Device();
     let release;
-    device.openGate = new Promise(resolve => { release = resolve; });
+    device.openGate = new Promise(resolve => {
+      release = resolve;
+    });
     const session = new Probe(device, {}, { timeoutMs: 1000, ...config });
     const connecting = session.connect();
     await tick();
@@ -389,7 +608,13 @@ test('an open that finishes after cancel is closed exactly once and releases the
 test('unplugging any member of a feature group ends the session; another device is ignored', async () => {
   const query = new Device();
   const reply = new Device();
-  const group = groupSelectedFeatureInterfaces([query, reply], new Map([[1, query], [2, reply]]));
+  const group = groupSelectedFeatureInterfaces(
+    [query, reply],
+    new Map([
+      [1, query],
+      [2, reply]
+    ])
+  );
   const hid = new EventTarget();
   const session = new Probe(group, { hidApi: hid });
   await session.connect();
@@ -404,8 +629,14 @@ test('end() runs once: it clears the state, rejects the waiting request, removes
   const device = new Device();
   const hid = new EventTarget();
   const removed = [];
-  device.removeEventListener = (type, listener) => { removed.push(`device ${type}`); EventTarget.prototype.removeEventListener.call(device, type, listener); };
-  hid.removeEventListener = (type, listener) => { removed.push(`hid ${type}`); EventTarget.prototype.removeEventListener.call(hid, type, listener); };
+  device.removeEventListener = (type, listener) => {
+    removed.push(`device ${type}`);
+    EventTarget.prototype.removeEventListener.call(device, type, listener);
+  };
+  hid.removeEventListener = (type, listener) => {
+    removed.push(`hid ${type}`);
+    EventTarget.prototype.removeEventListener.call(hid, type, listener);
+  };
   const session = new Probe(device, { hidApi: hid }, { input: 'construct' });
   await session.connect();
   const details = [];
@@ -441,8 +672,13 @@ test('disconnect() ends the session with a cancelled failure, dispatches that fa
 
 test('a close that fails rejects disconnect() as close-failed with the closer message', async () => {
   const { device, session } = await connected();
-  device.close = async () => { device.calls.push('close'); };
-  await assert.rejects(session.disconnect(), { code: 'close-failed', message: 'Probe device remained open after close.' });
+  device.close = async () => {
+    device.calls.push('close');
+  };
+  await assert.rejects(session.disconnect(), {
+    code: 'close-failed',
+    message: 'Probe device remained open after close.'
+  });
 });
 
 test('check() refuses a changed identity; with endOnIdentityChange (HID++) it also ends the session', async () => {
@@ -455,13 +691,19 @@ test('check() refuses a changed identity; with endOnIdentityChange (HID++) it al
   strict.session.identity = false;
   assert.throws(() => strict.session.check(), { code: 'identity-changed' });
   assert.equal(strict.session.failure.code, 'identity-changed');
-  assert.throws(() => strict.session.check(), error => error === strict.session.failure);
+  assert.throws(
+    () => strict.session.check(),
+    error => error === strict.session.failure
+  );
 });
 
 test('requireOpen refuses before connect and after the device closed underneath', async () => {
   const device = new Device();
   const session = new Probe(device);
-  assert.throws(() => session.requireOpen(), { code: 'not-connected', message: 'Connect the Probe device first.' });
+  assert.throws(() => session.requireOpen(), {
+    code: 'not-connected',
+    message: 'Connect the Probe device first.'
+  });
   await session.connect();
   session.requireOpen();
   device.opened = false;
@@ -496,31 +738,70 @@ test('writeSetting checks an ended session, then consent, then the gate, then pr
   let prepared = 0;
   const prepare = () => {
     prepared++;
-    return async () => { await session.sending(() => session.io(() => device.sendFeatureReport(1, [1]))); return 'written'; };
+    return async () => {
+      await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+      return 'written';
+    };
   };
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, undefined, prepare), { code: 'consent-required', keepSession: true, message: 'Explicit confirmation is required for Probe writes.' });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, { confirm: false }, prepare), { code: 'consent-required' });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, undefined, prepare), {
+    code: 'consent-required',
+    keepSession: true,
+    message: 'Explicit confirmation is required for Probe writes.'
+  });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, { confirm: false }, prepare), {
+    code: 'consent-required'
+  });
 
   // The gate runs on the shown state before prepare(): read-only first, then the setting and its item.
   session.showState({ ...STATE, writeMode: 'read-only' });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, prepare),
-    { code: 'read-only', keepSession: true, setting: 'dpi', message: 'Probe settings are read-only. Read settings again before applying.' });
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw new Error('Probe DPI must be a multiple of 100.'); }), { code: 'read-only' });
+  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, prepare), {
+    code: 'read-only',
+    keepSession: true,
+    setting: 'dpi',
+    message: 'Probe settings are read-only. Read settings again before applying.'
+  });
+  await assert.rejects(
+    session.writeSetting({ setting: 'dpi' }, yes, () => {
+      throw new Error('Probe DPI must be a multiple of 100.');
+    }),
+    { code: 'read-only' }
+  );
   session.showState(STATE);
   for (const target of [{ setting: 'pollingRate' }, { setting: 'dpiStage', item: 3 }]) {
-    await assert.rejects(session.writeSetting(target, yes, prepare),
-      { code: 'unavailable', keepSession: true, setting: target.setting, message: 'Probe does not offer this setting in the current settings.' });
+    await assert.rejects(session.writeSetting(target, yes, prepare), {
+      code: 'unavailable',
+      keepSession: true,
+      setting: target.setting,
+      message: 'Probe does not offer this setting in the current settings.'
+    });
   }
   assert.equal(prepared, 0);
 
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw new Error('Probe DPI must be a multiple of 100.'); }),
-    { code: 'unclassified', keepSession: true, message: 'Probe DPI must be a multiple of 100.' });
+  await assert.rejects(
+    session.writeSetting({ setting: 'dpi' }, yes, () => {
+      throw new Error('Probe DPI must be a multiple of 100.');
+    }),
+    { code: 'unclassified', keepSession: true, message: 'Probe DPI must be a multiple of 100.' }
+  );
   // A family's own validation error from prepare() is kept too, with its code, message and details.
   const range = { min: 100, max: 1600 };
-  const invalid = session.fail('invalid-value', 'Probe DPI is out of range.', { setting: 'dpi', params: range });
+  const invalid = session.fail('invalid-value', 'Probe DPI is out of range.', {
+    setting: 'dpi',
+    params: range
+  });
   assert.equal(invalid.keepSession, false);
-  await assert.rejects(session.writeSetting({ setting: 'dpi' }, yes, () => { throw invalid; }),
-    { code: 'invalid-value', message: 'Probe DPI is out of range.', setting: 'dpi', params: range, keepSession: true });
+  await assert.rejects(
+    session.writeSetting({ setting: 'dpi' }, yes, () => {
+      throw invalid;
+    }),
+    {
+      code: 'invalid-value',
+      message: 'Probe DPI is out of range.',
+      setting: 'dpi',
+      params: range,
+      keepSession: true
+    }
+  );
 
   assert.deepEqual(seen, []);
   assert.deepEqual(device.writes(), []);
@@ -529,7 +810,9 @@ test('writeSetting checks an ended session, then consent, then the gate, then pr
   // An ended session rejects with its terminal failure before consent, the gate or prepare().
   session.cancel();
   for (const consent of [undefined, yes]) {
-    const rejected = await session.writeSetting({ setting: 'pollingRate' }, consent, prepare).catch(error => error);
+    const rejected = await session
+      .writeSetting({ setting: 'pollingRate' }, consent, prepare)
+      .catch(error => error);
     assert.equal(rejected, session.failure);
     assert.equal(rejected.code, 'cancelled');
     assert.equal(rejected.terminal, true);
@@ -552,9 +835,11 @@ test('with no shown state a write queues behind the connect ahead of it, and sen
   const fresh = new Device();
   const unoffered = new Probe(fresh);
   const connectingAgain = unoffered.connect();
-  const refused = await unoffered.writeSetting({ setting: 'pollingRate' }, yes, () => async () => {
-    await unoffered.sending(() => unoffered.io(() => fresh.sendFeatureReport(1, [1])));
-  }).catch(error => error);
+  const refused = await unoffered
+    .writeSetting({ setting: 'pollingRate' }, yes, () => async () => {
+      await unoffered.sending(() => unoffered.io(() => fresh.sendFeatureReport(1, [1])));
+    })
+    .catch(error => error);
   await connectingAgain;
   assert.equal(refused.code, 'unavailable');
   assert.equal(refused.keepSession, true);
@@ -566,9 +851,11 @@ test('a write requested after the identity changed ends the session in the queue
   const ended = [];
   session.addEventListener('disconnect', event => ended.push(event.detail));
   session.identity = false;
-  const failure = await session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
-    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
-  }).catch(error => error);
+  const failure = await session
+    .writeSetting({ setting: 'dpi' }, yes, () => async () => {
+      await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+    })
+    .catch(error => error);
   assert.equal(failure.code, 'identity-changed');
   assert.equal(failure.terminal, true);
   assert.deepEqual(ended, [failure]);
@@ -578,10 +865,12 @@ test('a write requested after the identity changed ends the session in the queue
 test('a prepare() that ends the session rejects with that terminal failure, not a kept one', async () => {
   const { session } = await connected({}, { endOnIdentityChange: true });
   session.identity = false;
-  const rejected = await session.writeSetting({ setting: 'dpi' }, yes, () => {
-    session.check();
-    return async () => {};
-  }).catch(error => error);
+  const rejected = await session
+    .writeSetting({ setting: 'dpi' }, yes, () => {
+      session.check();
+      return async () => {};
+    })
+    .catch(error => error);
   assert.equal(rejected, session.failure);
   assert.equal(rejected.code, 'identity-changed');
   assert.equal(rejected.terminal, true);
@@ -605,19 +894,29 @@ test('a write emits checking, then every sending and verifying call in order, wi
 
 test('sending() is refused outside writeSetting', async () => {
   const { device, session } = await connected();
-  await assert.rejects(session.sending(() => device.sendFeatureReport(1, [1])), { code: 'internal' });
-  await session.writeSetting({ setting: 'dpiStage', item: 2 }, yes, () => () => session.sending(async () => {}));
+  await assert.rejects(
+    session.sending(() => device.sendFeatureReport(1, [1])),
+    { code: 'internal' }
+  );
+  await session.writeSetting(
+    { setting: 'dpiStage', item: 2 },
+    yes,
+    () => () => session.sending(async () => {})
+  );
 });
 
 test('sending() checks the state a read queued ahead of the write left behind', async () => {
   const { device, session } = await connected();
   const seen = phases(session);
-  const write = () => session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
-    await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
-  });
+  const write = () =>
+    session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+      await session.sending(() => session.io(() => device.sendFeatureReport(1, [1])));
+    });
 
   // Each write passes the pre-check when it is called; the read queued ahead of it then changes the state.
-  const readOnlyRead = session.run(async () => { session.showState({ ...STATE, writeMode: 'read-only' }); });
+  const readOnlyRead = session.run(async () => {
+    session.showState({ ...STATE, writeMode: 'read-only' });
+  });
   const readOnly = await write().catch(error => error);
   await readOnlyRead;
   assert.equal(readOnly.code, 'read-only');
@@ -627,7 +926,9 @@ test('sending() checks the state a read queued ahead of the write left behind', 
   assert.equal(readOnly.mayHaveChanged, false);
 
   session.showState(STATE);
-  const unofferingRead = session.run(async () => { session.showState({ ...STATE, dpi: undefined }); });
+  const unofferingRead = session.run(async () => {
+    session.showState({ ...STATE, dpi: undefined });
+  });
   const unavailable = await write().catch(error => error);
   await unofferingRead;
   assert.equal(unavailable.code, 'unavailable');
@@ -637,7 +938,9 @@ test('sending() checks the state a read queued ahead of the write left behind', 
   assert.equal(unavailable.mayHaveChanged, false);
 
   session.showState(STATE);
-  const clearingRead = session.run(async () => { session.state = undefined; });
+  const clearingRead = session.run(async () => {
+    session.state = undefined;
+  });
   const notConnected = await write().catch(error => error);
   await clearingRead;
   assert.equal(notConnected.code, 'not-connected');
@@ -652,14 +955,26 @@ test('sending() checks the state a read queued ahead of the write left behind', 
 
 test('an error after a frame was sent says the device may have changed; an error before it does not', async () => {
   const early = await connected();
-  const before = await early.session.writeSetting({ setting: 'dpi' }, yes, () => async () => { throw new Error('Probe encoder failed.'); }).catch(error => error);
+  const before = await early.session
+    .writeSetting({ setting: 'dpi' }, yes, () => async () => {
+      throw new Error('Probe encoder failed.');
+    })
+    .catch(error => error);
   assert.equal(before.mayHaveChanged, false);
 
   const late = await connected();
-  const after = await late.session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
-    await late.session.sending(() => late.session.io(() => late.device.sendFeatureReport(1, [1])));
-    throw late.session.fail('readback-mismatch', 'Probe readback differs.', { setting: 'dpi', expected: 800, observed: 400, keepSession: true, refresh: true });
-  }).catch(error => error);
+  const after = await late.session
+    .writeSetting({ setting: 'dpi' }, yes, () => async () => {
+      await late.session.sending(() => late.session.io(() => late.device.sendFeatureReport(1, [1])));
+      throw late.session.fail('readback-mismatch', 'Probe readback differs.', {
+        setting: 'dpi',
+        expected: 800,
+        observed: 400,
+        keepSession: true,
+        refresh: true
+      });
+    })
+    .catch(error => error);
   assert.equal(after.mayHaveChanged, true);
   assert.equal(late.session.refreshRequired, true);
   assert.equal(late.session.failure, undefined);
@@ -668,8 +983,19 @@ test('an error after a frame was sent says the device may have changed; an error
 // ----- composition root -----
 
 test('the registry gives a session navigator.hid, unless the caller brings its own hidApi', () => {
-  const channel = () => ({ usagePage: 0xff05, usage: 1, children: [], inputReports: [], outputReports: [], featureReports: [{ reportId: 9, items: [{ reportSize: 8, reportCount: 8 }] }] });
-  class Incott extends Device { vendorId = 0x093a; productId = 0x622c; collections = [channel()]; }
+  const channel = () => ({
+    usagePage: 0xff05,
+    usage: 1,
+    children: [],
+    inputReports: [],
+    outputReports: [],
+    featureReports: [{ reportId: 9, items: [{ reportSize: 8, reportCount: 8 }] }]
+  });
+  class Incott extends Device {
+    vendorId = 0x093a;
+    productId = 0x622c;
+    collections = [channel()];
+  }
   const browserHid = new EventTarget();
   Object.defineProperty(globalThis.navigator, 'hid', { value: browserHid, configurable: true });
   try {

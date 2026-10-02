@@ -18,7 +18,9 @@ globalThis.setTimeout = (callback, ms, ...args) => {
   waiting(ms);
   return realSetTimeout(callback, 0, ...args);
 };
-after(() => { globalThis.setTimeout = realSetTimeout; });
+after(() => {
+  globalThis.setTimeout = realSetTimeout;
+});
 
 /**
  * Makes `session.pause(ms)` wait 0 ms. `scheduled(ms)` receives the ms each
@@ -31,7 +33,11 @@ export function fastPause(session, scheduled = () => {}) {
     waiting = scheduled;
     // sleep() calls setTimeout before its first await, so the wait is scheduled
     // before pause() returns.
-    try { return pause.call(this, ms); } finally { waiting = outer; }
+    try {
+      return pause.call(this, ms);
+    } finally {
+      waiting = outer;
+    }
   };
   return session;
 }

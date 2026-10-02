@@ -24,7 +24,7 @@ export async function copyDependencyClosure(initialPackages, destinationRoot, pr
     await cp(packageDirectory, target, {
       recursive: true,
       dereference: true,
-      filter: source => !basename(source).endsWith('.map') && !basename(source).endsWith('.md'),
+      filter: source => !basename(source).endsWith('.map') && !basename(source).endsWith('.md')
     });
     copied.add(packageDirectory);
     const dependencyRequire = createRequire(join(packageDirectory, 'package.json'));
@@ -38,10 +38,14 @@ async function findPackageJson(packageName, resolver) {
   const paths = resolver.resolve.paths(packageName) ?? [];
   // Metadata belongs to the installed slot, independent of exports or aliases.
   for (const path of paths) {
-    try { return await realpath(join(path, packageName, 'package.json')); }
-    catch (error) {
+    try {
+      return await realpath(join(path, packageName, 'package.json'));
+    } catch (error) {
       if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
     }
   }
-  throw Object.assign(new Error(`Cannot find required package ${packageName} from ${paths[0] ?? 'this resolver'}.`), { code: 'MODULE_NOT_FOUND' });
+  throw Object.assign(
+    new Error(`Cannot find required package ${packageName} from ${paths[0] ?? 'this resolver'}.`),
+    { code: 'MODULE_NOT_FOUND' }
+  );
 }

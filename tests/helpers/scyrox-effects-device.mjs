@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {ScyroxSettingsDevice} from './scyrox-settings-device.mjs';
+import { ScyroxSettingsDevice } from './scyrox-settings-device.mjs';
 
 // Literal native/Web setting records, never production-encoded.
 export class ScyroxEffectsDevice extends ScyroxSettingsDevice {

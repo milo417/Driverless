@@ -23,7 +23,7 @@ export const PRODUCTION_PATHS = {
   config: '/etc/mouselab',
   logs: '/var/log/mouselab',
   archives: '/tmp',
-  lock: '/var/lock/mouselab-deploy',
+  lock: '/var/lock/mouselab-deploy'
 };
 
 export const sshHost = () => process.env.MOUSELAB_SSH_HOST || 'CX23';
@@ -36,13 +36,19 @@ const shortCommit = commit => commit?.slice(0, 12) ?? 'unknown';
  */
 export function assertDeployable(manifest, current) {
   if (manifest.dirty) {
-    throw new Error(`${manifest.release} was built from uncommitted changes. Commit them, rebuild and deploy again.`);
+    throw new Error(
+      `${manifest.release} was built from uncommitted changes. Commit them, rebuild and deploy again.`
+    );
   }
   if (manifest.commit !== current.commit) {
-    throw new Error(`${manifest.release} was built from ${shortCommit(manifest.commit)} but HEAD is ${shortCommit(current.commit)}. Rebuild before deploying.`);
+    throw new Error(
+      `${manifest.release} was built from ${shortCommit(manifest.commit)} but HEAD is ${shortCommit(current.commit)}. Rebuild before deploying.`
+    );
   }
   if (current.dirty) {
-    throw new Error('The working tree has uncommitted changes or untracked files. Commit or move them before deploying.');
+    throw new Error(
+      'The working tree has uncommitted changes or untracked files. Commit or move them before deploying.'
+    );
   }
 }
 
@@ -163,7 +169,10 @@ printf '%s\n' "$release"
 }
 
 function run(command, args, input) {
-  const result = spawnSync(command, args, { stdio: input ? ['pipe', 'inherit', 'inherit'] : 'inherit', ...(input ? { input } : {}) });
+  const result = spawnSync(command, args, {
+    stdio: input ? ['pipe', 'inherit', 'inherit'] : 'inherit',
+    ...(input ? { input } : {})
+  });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`${command} failed (${result.signal ?? `exit ${result.status}`})`);
 }
@@ -175,11 +184,20 @@ async function main() {
   // Built before scp: it refuses a release name or commit unsafe in the server's paths and shell.
   const script = remoteDeployScript(manifest);
   console.log(`Deploying ${manifest.release} (commit ${manifest.commit}) to ${host}`);
-  run('scp', ['-o', 'BatchMode=yes', '-q', manifest.file, `${host}:${PRODUCTION_PATHS.archives}/${manifest.release}.tgz`]);
+  run('scp', [
+    '-o',
+    'BatchMode=yes',
+    '-q',
+    manifest.file,
+    `${host}:${PRODUCTION_PATHS.archives}/${manifest.release}.tgz`
+  ]);
   run('ssh', ['-o', 'BatchMode=yes', host, 'bash -s'], script);
   console.log('VPS release is live. Publish the matching gateway next: npm run deploy:gateway');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+  main().catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
 }

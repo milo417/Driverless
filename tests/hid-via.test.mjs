@@ -8,13 +8,18 @@ const vite = await createServer({
   configFile: false,
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false },
+  server: { middlewareMode: true, hmr: false }
 });
 after(() => vite.close());
 
 const codec = await vite.ssrLoadModule('/lib/protocols/via-codec.ts');
 const { createViaSession, matchViaDevice } = await vite.ssrLoadModule('/lib/protocols/via-session.ts');
-const definition = { name: 'Synthetic test keypad', vendorId: 0x1209, productId: 0xabcd, matrix: { rows: 2, cols: 2 } };
+const definition = {
+  name: 'Synthetic test keypad',
+  vendorId: 0x1209,
+  productId: 0xabcd,
+  matrix: { rows: 2, cols: 2 }
+};
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 
 class Keyboard extends EventTarget {
@@ -24,18 +29,29 @@ class Keyboard extends EventTarget {
   opened = false;
   closes = 0;
   protocol = 13;
-  keymap = [[[0x0004, 0x0005], [0x0028, 0x0101]], [[0x0001, 0x0001], [0x0000, 0x0000]]];
+  keymap = [
+    [
+      [0x0004, 0x0005],
+      [0x0028, 0x0101]
+    ],
+    [
+      [0x0001, 0x0001],
+      [0x0000, 0x0000]
+    ]
+  ];
   sent = [];
   drop = false;
   rejectWrite = false;
-  collections = [{
-    usagePage: 0xff60,
-    usage: 0x61,
-    children: [],
-    featureReports: [],
-    inputReports: [{ reportId: 0, items: [{ reportSize: 8, reportCount: 32 }] }],
-    outputReports: [{ reportId: 0, items: [{ reportSize: 8, reportCount: 32 }] }],
-  }];
+  collections = [
+    {
+      usagePage: 0xff60,
+      usage: 0x61,
+      children: [],
+      featureReports: [],
+      inputReports: [{ reportId: 0, items: [{ reportSize: 8, reportCount: 32 }] }],
+      outputReports: [{ reportId: 0, items: [{ reportSize: 8, reportCount: 32 }] }]
+    }
+  ];
 
   async open() {
     this.opened = true;
@@ -47,7 +63,9 @@ class Keyboard extends EventTarget {
   }
 
   emit(bytes, reportId = 0) {
-    this.dispatchEvent(Object.assign(new Event('inputreport'), { reportId, data: new DataView(bytes.buffer) }));
+    this.dispatchEvent(
+      Object.assign(new Event('inputreport'), { reportId, data: new DataView(bytes.buffer) })
+    );
   }
 
   async sendReport(reportId, bytes) {
@@ -123,7 +141,10 @@ test('reviewed protocols read actual layers and every key without changing confi
     assert.deepEqual(state.keymap, device.keymap);
     assert.equal(state.hardwareVerified, false);
     assert.equal(state.writeMode, 'experimental-persistent');
-    assert.deepEqual(device.sent.map(report => report[0]), [1, 17, 4, 4, 4, 4, 4, 4, 4, 4]);
+    assert.deepEqual(
+      device.sent.map(report => report[0]),
+      [1, 17, 4, 4, 4, 4, 4, 4, 4, 4]
+    );
     await current.disconnect();
   }
 });
@@ -136,11 +157,14 @@ test('one confirmed key write checks its baseline, sends one edit and reads it b
   await assert.rejects(current.setKeycode(0, 0, 0, 0x29), /Confirm/);
   assert.equal(device.sent.length, before);
   const state = await current.setKeycode(0, 0, 0, 0x29, { confirm: true, expectedKeycode: 4 });
-  assert.deepEqual(device.sent.slice(before).map(report => report.slice(0, 6)), [
-    [4, 0, 0, 0, 0, 0],
-    [5, 0, 0, 0, 0, 0x29],
-    [4, 0, 0, 0, 0, 0],
-  ]);
+  assert.deepEqual(
+    device.sent.slice(before).map(report => report.slice(0, 6)),
+    [
+      [4, 0, 0, 0, 0, 0],
+      [5, 0, 0, 0, 0, 0x29],
+      [4, 0, 0, 0, 0, 0]
+    ]
+  );
   assert.equal(state.keymap[0][0][0], 0x29);
   assert.equal(state.keymap[0][0][1], 5);
   await current.disconnect();
@@ -159,7 +183,10 @@ test('stale confirmation never writes and a failed readback is never reported as
   const current = session(device);
   await current.connect();
   device.rejectWrite = true;
-  await assert.rejects(current.setKeycode(0, 0, 0, 8, { confirm: true, expectedKeycode: 4 }), /could not be verified/);
+  await assert.rejects(
+    current.setKeycode(0, 0, 0, 8, { confirm: true, expectedKeycode: 4 }),
+    /could not be verified/
+  );
   assert.equal(device.keymap[0][0][0], 4);
   await assert.rejects(current.read(), /could not be verified/);
   await current.disconnect();
@@ -216,12 +243,13 @@ test('a missing response has a finite timeout and closes the session', async () 
 test('cancelled late opens retain ownership until cleanup', async () => {
   const device = new Keyboard();
   let finishOpen;
-  device.open = () => new Promise(resolve => {
-    finishOpen = () => {
-      device.opened = true;
-      resolve();
-    };
-  });
+  device.open = () =>
+    new Promise(resolve => {
+      finishOpen = () => {
+        device.opened = true;
+        resolve();
+      };
+    });
   const first = session(device);
   const opening = first.connect();
   await tick();
@@ -248,16 +276,32 @@ test('reading without connecting never uses or closes another open session', asy
 });
 
 test('a failed VIA close remains owned until an explicit successful retry', async () => {
-  const device = new Keyboard(), first = session(device); await first.connect();
-  device.close = async () => { device.closes++; if (device.closes === 1) throw Error('OS refused close'); device.opened = false; };
+  const device = new Keyboard(),
+    first = session(device);
+  await first.connect();
+  device.close = async () => {
+    device.closes++;
+    if (device.closes === 1) throw Error('OS refused close');
+    device.opened = false;
+  };
   await assert.rejects(first.disconnect(), /OS refused close/);
-  assert.equal(device.opened, true); assert.equal(device.closes, 1);
-  const denied = session(device); await assert.rejects(denied.connect(), /already open/); await denied.disconnect();
-  assert.equal(device.opened, true); assert.equal(device.closes, 1);
-  await first.disconnect(); assert.equal(device.opened, false); assert.equal(device.closes, 2);
-  const replacement = session(device); await replacement.connect();
-  await first.disconnect(); assert.equal(device.opened, true); assert.equal(device.closes, 2);
-  await replacement.disconnect(); assert.equal(device.closes, 3);
+  assert.equal(device.opened, true);
+  assert.equal(device.closes, 1);
+  const denied = session(device);
+  await assert.rejects(denied.connect(), /already open/);
+  await denied.disconnect();
+  assert.equal(device.opened, true);
+  assert.equal(device.closes, 1);
+  await first.disconnect();
+  assert.equal(device.opened, false);
+  assert.equal(device.closes, 2);
+  const replacement = session(device);
+  await replacement.connect();
+  await first.disconnect();
+  assert.equal(device.opened, true);
+  assert.equal(device.closes, 2);
+  await replacement.disconnect();
+  assert.equal(device.closes, 3);
 });
 
 test('a queued key edit revalidates layer bounds after an earlier refresh', async () => {

@@ -21,7 +21,11 @@ const REFERENCE_LINK = /^\s{0,3}\[[^\]]+\]:\s*<?(\S+?)>?(?:\s+"[^"]*")?\s*$/gm;
 const EXTERNAL_TARGET = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 
 function listRepositoryFiles() {
-  const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], {cwd:ROOT, encoding:'utf8', maxBuffer:64 * 1024 * 1024});
+  const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024
+  });
   return output.split('\0').filter(Boolean);
 }
 
@@ -39,9 +43,7 @@ function directoriesOf(files) {
 
 /** Fenced code blocks and inline code spans are examples, not links. */
 function withoutCode(markdown) {
-  return markdown
-    .replace(/^([ \t]*)(```|~~~)[^\n]*\n[\s\S]*?^\1\2[^\n]*$/gm, '')
-    .replace(/`[^`\n]*`/g, '');
+  return markdown.replace(/^([ \t]*)(```|~~~)[^\n]*\n[\s\S]*?^\1\2[^\n]*$/gm, '').replace(/`[^`\n]*`/g, '');
 }
 
 /** Returns every link target written in the document, in order. */
@@ -69,11 +71,12 @@ export function findBrokenLinks(documents, repositoryFiles) {
   const files = new Set(repositoryFiles);
   const directories = directoriesOf(repositoryFiles);
   const broken = [];
-  for (const {path:documentPath, markdown} of documents) {
+  for (const { path: documentPath, markdown } of documents) {
     for (const target of extractLinkTargets(markdown)) {
       const resolved = resolveLinkTarget(documentPath, target);
       if (resolved === null) continue;
-      if (!files.has(resolved) && !directories.has(resolved)) broken.push({document:documentPath, target, resolved});
+      if (!files.has(resolved) && !directories.has(resolved))
+        broken.push({ document: documentPath, target, resolved });
     }
   }
   return broken;
@@ -95,13 +98,17 @@ export function documentPathsFor(requested, repositoryFiles) {
 export function checkRepositoryLinks(requested = []) {
   const repositoryFiles = listRepositoryFiles();
   const paths = documentPathsFor(requested.length ? requested : DEFAULT_TARGETS, repositoryFiles);
-  const documents = paths.map(file => ({path:file, markdown:readFileSync(path.join(ROOT, file), 'utf8')}));
-  return {checked:documents.length, broken:findBrokenLinks(documents, repositoryFiles)};
+  const documents = paths.map(file => ({
+    path: file,
+    markdown: readFileSync(path.join(ROOT, file), 'utf8')
+  }));
+  return { checked: documents.length, broken: findBrokenLinks(documents, repositoryFiles) };
 }
 
 function main() {
-  const {checked, broken} = checkRepositoryLinks(process.argv.slice(2));
-  for (const link of broken) console.error(`${link.document}: ${link.target} (not in the repository: ${link.resolved})`);
+  const { checked, broken } = checkRepositoryLinks(process.argv.slice(2));
+  for (const link of broken)
+    console.error(`${link.document}: ${link.target} (not in the repository: ${link.resolved})`);
   console.log(`Checked ${checked} documents, ${broken.length} broken relative links.`);
   if (broken.length) process.exitCode = 1;
 }

@@ -8,7 +8,7 @@ export const VIA_COMMANDS = {
   protocolVersion: 0x01,
   getKeycode: 0x04,
   setKeycode: 0x05,
-  layerCount: 0x11,
+  layerCount: 0x11
 } as const;
 
 export interface ViaDefinition {
@@ -26,9 +26,10 @@ function integer(value: unknown, min: number, max: number, label: string): numbe
 }
 
 function usbId(value: unknown, label: string): number {
-  const parsed = typeof value === 'string' && /^0x[0-9a-f]{1,4}$/i.test(value)
-    ? Number.parseInt(value.slice(2), 16)
-    : value;
+  const parsed =
+    typeof value === 'string' && /^0x[0-9a-f]{1,4}$/i.test(value)
+      ? Number.parseInt(value.slice(2), 16)
+      : value;
   return integer(parsed, 0, 0xffff, label);
 }
 
@@ -53,7 +54,7 @@ export function parseViaDefinition(input: unknown): ViaDefinition {
     name: value.name.trim(),
     vendorId: usbId(value.vendorId, 'vendor ID'),
     productId: usbId(value.productId, 'product ID'),
-    matrix: { rows, cols },
+    matrix: { rows, cols }
   };
 }
 
@@ -85,8 +86,8 @@ export function decodeViaReply(data: DataView, request: Uint8Array): Uint8Array 
   if (reply[0] === 0xff) {
     throw new Error('The keyboard did not handle this VIA command.');
   }
-  const echoLength = request[0] === VIA_COMMANDS.setKeycode ? 6
-    : request[0] === VIA_COMMANDS.getKeycode ? 4 : 1;
+  const echoLength =
+    request[0] === VIA_COMMANDS.setKeycode ? 6 : request[0] === VIA_COMMANDS.getKeycode ? 4 : 1;
   for (let index = 0; index < echoLength; index++) {
     if (reply[index] !== request[index]) {
       throw new Error('VIA replied to a different command or key position.');

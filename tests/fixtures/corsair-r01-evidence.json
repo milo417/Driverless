@@ -27,11 +27,7 @@
         "sub": []
       },
       "ProfilesStorageCapabilities": {
-        "availableOperations": [
-          "Delete",
-          "Duplicate",
-          "Edit"
-        ],
+        "availableOperations": ["Delete", "Duplicate", "Edit"],
         "size": 3,
         "type": "FixedSize"
       },
@@ -89,38 +85,15 @@
       "name": "disable-numbered-stage-2",
       "before": 15,
       "after": 11,
-      "prefix": [
-        7,
-        19,
-        5,
-        0,
-        11
-      ]
+      "prefix": [7, 19, 5, 0, 11]
     },
     {
       "kind": "source-derived-axes",
       "name": "stage-2-independent-axes",
       "x": 3200,
       "y": 3600,
-      "rgb": [
-        61,
-        78,
-        99
-      ],
-      "prefix": [
-        7,
-        19,
-        210,
-        0,
-        1,
-        128,
-        12,
-        16,
-        14,
-        61,
-        78,
-        99
-      ]
+      "rgb": [61, 78, 99],
+      "prefix": [7, 19, 210, 0, 1, 128, 12, 16, 14, 61, 78, 99]
     }
   ],
   "limitations": [

@@ -13,7 +13,7 @@ const SOURCE_FILE = /\.(?:ts|tsx|mts|mjs|js|jsx)$/;
 const TEST_FILE = /\.test\.[a-z]+$/;
 
 function sourceFiles(directory) {
-  return readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) return sourceFiles(path);
     return entry.isFile() && SOURCE_FILE.test(entry.name) && !TEST_FILE.test(entry.name) ? [path] : [];
@@ -50,7 +50,10 @@ function researchImports(file, text) {
 }
 
 test('no product file imports research code', () => {
-  const violations = productFiles().flatMap(file => researchImports(file, readFileSync(file, 'utf8'))
-    .map(specifier => `${relative(root, file)} imports ${specifier}`));
+  const violations = productFiles().flatMap(file =>
+    researchImports(file, readFileSync(file, 'utf8')).map(
+      specifier => `${relative(root, file)} imports ${specifier}`
+    )
+  );
   assert.deepEqual(violations, []);
 });

@@ -11,7 +11,7 @@ import {
   VIA_REPORT_ID,
   VIA_USAGE,
   VIA_USAGE_PAGE,
-  type ViaDefinition,
+  type ViaDefinition
 } from './via-codec';
 import {
   decodeVialDefinitionSize,
@@ -23,7 +23,7 @@ import {
   vialBootKeycode,
   VIAL_PREFIX,
   type VialIdentity,
-  type VialSecurity,
+  type VialSecurity
 } from './vial-codec';
 import { decompressVialDefinition } from './vial-definition';
 import { createHidCloser } from './hid-close';
@@ -57,7 +57,13 @@ export interface ViaWriteConfirmation {
 export interface ViaSession extends EventTarget {
   connect(): Promise<ViaState>;
   read(): Promise<ViaState>;
-  setKeycode(layer: number, row: number, col: number, keycode: number, confirmation: ViaWriteConfirmation): Promise<ViaState>;
+  setKeycode(
+    layer: number,
+    row: number,
+    col: number,
+    keycode: number,
+    confirmation: ViaWriteConfirmation
+  ): Promise<ViaState>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -78,10 +84,18 @@ interface PendingReply {
 const owners = new WeakMap<object, symbol>();
 
 function rawReport(report: HidReport): boolean {
-  return report.reportId === VIA_REPORT_ID
-    && report.items.length > 0
-    && report.items.every(item => Number.isInteger(item.reportSize) && Number.isInteger(item.reportCount) && item.reportSize > 0 && item.reportCount > 0)
-    && report.items.reduce((bits, item) => bits + item.reportSize * item.reportCount, 0) === VIA_REPORT_BYTES * 8;
+  return (
+    report.reportId === VIA_REPORT_ID &&
+    report.items.length > 0 &&
+    report.items.every(
+      item =>
+        Number.isInteger(item.reportSize) &&
+        Number.isInteger(item.reportCount) &&
+        item.reportSize > 0 &&
+        item.reportCount > 0
+    ) &&
+    report.items.reduce((bits, item) => bits + item.reportSize * item.reportCount, 0) === VIA_REPORT_BYTES * 8
+  );
 }
 
 export function matchVialDevice(device: HidDevice): boolean {
@@ -94,8 +108,12 @@ export function matchVialDevice(device: HidDevice): boolean {
       return false;
     }
     if (collection.usagePage === VIA_USAGE_PAGE && collection.usage === VIA_USAGE) {
-      if (collection.inputReports.length === 1 && collection.outputReports.length === 1
-        && rawReport(collection.inputReports[0]) && rawReport(collection.outputReports[0])) {
+      if (
+        collection.inputReports.length === 1 &&
+        collection.outputReports.length === 1 &&
+        rawReport(collection.inputReports[0]) &&
+        rawReport(collection.outputReports[0])
+      ) {
         matches++;
       }
     }
@@ -105,8 +123,11 @@ export function matchVialDevice(device: HidDevice): boolean {
 }
 
 export function matchViaDevice(device: HidDevice, definition: ViaDefinition): boolean {
-  return device.vendorId === definition.vendorId && device.productId === definition.productId
-    && matchVialDevice(device);
+  return (
+    device.vendorId === definition.vendorId &&
+    device.productId === definition.productId &&
+    matchVialDevice(device)
+  );
 }
 
 class KeyboardSession extends EventTarget implements ViaSession {
@@ -127,13 +148,13 @@ class KeyboardSession extends EventTarget implements ViaSession {
     private readonly device: RawHidDevice,
     private definition: ViaDefinition | undefined,
     options: ViaSessionOptions,
-    private readonly vial = false,
+    private readonly vial = false
   ) {
     super();
     this.timeout = options.timeoutMs ?? 1500;
-    this.hidApi = options.hidApi ?? (typeof navigator === 'undefined'
-      ? undefined
-      : (navigator as Navigator & { hid?: HidApi }).hid);
+    this.hidApi =
+      options.hidApi ??
+      (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { hid?: HidApi }).hid);
   }
 
   private input = (event: Event): void => {
@@ -141,14 +162,20 @@ class KeyboardSession extends EventTarget implements ViaSession {
     if (!this.pending || report.reportId !== VIA_REPORT_ID) {
       return;
     }
-    if (this.pending.request[0] !== VIAL_PREFIX && report.data.byteLength === VIA_REPORT_BYTES && report.data.getUint8(0) !== this.pending.request[0]
-      && report.data.getUint8(0) !== 0xff) {
+    if (
+      this.pending.request[0] !== VIAL_PREFIX &&
+      report.data.byteLength === VIA_REPORT_BYTES &&
+      report.data.getUint8(0) !== this.pending.request[0] &&
+      report.data.getUint8(0) !== 0xff
+    ) {
       return;
     }
     try {
-      this.pending.resolve(this.pending.request[0] === VIAL_PREFIX
-        ? decodeVialReply(report.data)
-        : decodeViaReply(report.data, this.pending.request));
+      this.pending.resolve(
+        this.pending.request[0] === VIAL_PREFIX
+          ? decodeVialReply(report.data)
+          : decodeViaReply(report.data, this.pending.request)
+      );
     } catch (error) {
       this.pending.reject(error as Error);
     }
@@ -164,7 +191,11 @@ class KeyboardSession extends EventTarget implements ViaSession {
     if (this.failure) {
       throw this.failure;
     }
-    if (this.vial ? !matchVialDevice(this.device) : !this.definition || !matchViaDevice(this.device, this.definition)) {
+    if (
+      this.vial
+        ? !matchVialDevice(this.device)
+        : !this.definition || !matchViaDevice(this.device, this.definition)
+    ) {
       throw new Error('The HID device no longer matches this VIA definition.');
     }
   }
@@ -184,11 +215,16 @@ class KeyboardSession extends EventTarget implements ViaSession {
   }
 
   private closeOwnedDevice(): Promise<void> {
-    this.closer ??= createHidCloser({ device: this.device,
+    this.closer ??= createHidCloser({
+      device: this.device,
       ownsDevice: () => owners.get(this.device) === this.token,
       opening: () => this.opening,
-      release: () => { if (owners.get(this.device) === this.token) owners.delete(this.device); },
-      timeoutMs: this.timeout, label: this.vial ? 'Vial' : 'VIA' });
+      release: () => {
+        if (owners.get(this.device) === this.token) owners.delete(this.device);
+      },
+      timeoutMs: this.timeout,
+      label: this.vial ? 'Vial' : 'VIA'
+    });
     return this.closer();
   }
 
@@ -215,27 +251,30 @@ class KeyboardSession extends EventTarget implements ViaSession {
 
   private async query(request: Uint8Array): Promise<Uint8Array> {
     try {
-      return await this.bounded(() => new Promise<Uint8Array>((resolve, reject) => {
-        let sent = false;
-        let response: Uint8Array | undefined;
-        const finish = () => {
-          if (sent && response) {
-            resolve(response);
-          }
-        };
-        this.pending = {
-          request,
-          resolve: value => {
-            response = value;
-            finish();
-          },
-          reject,
-        };
-        this.device.sendReport(VIA_REPORT_ID, new Uint8Array(request)).then(() => {
-          sent = true;
-          finish();
-        }, reject);
-      }));
+      return await this.bounded(
+        () =>
+          new Promise<Uint8Array>((resolve, reject) => {
+            let sent = false;
+            let response: Uint8Array | undefined;
+            const finish = () => {
+              if (sent && response) {
+                resolve(response);
+              }
+            };
+            this.pending = {
+              request,
+              resolve: value => {
+                response = value;
+                finish();
+              },
+              reject
+            };
+            this.device.sendReport(VIA_REPORT_ID, new Uint8Array(request)).then(() => {
+              sent = true;
+              finish();
+            }, reject);
+          })
+      );
     } finally {
       this.pending = undefined;
     }
@@ -264,8 +303,11 @@ class KeyboardSession extends EventTarget implements ViaSession {
 
   private async readVialIdentity(): Promise<VialIdentity> {
     const identity = decodeVialIdentity(await this.query(encodeVialQuery('keyboardId')));
-    if (this.vialIdentity && (identity.keyboardId !== this.vialIdentity.keyboardId
-      || identity.protocolVersion !== this.vialIdentity.protocolVersion)) {
+    if (
+      this.vialIdentity &&
+      (identity.keyboardId !== this.vialIdentity.keyboardId ||
+        identity.protocolVersion !== this.vialIdentity.protocolVersion)
+    ) {
       throw new Error('The Vial keyboard identity changed. Reconnect before editing.');
     }
     this.vialIdentity = identity;
@@ -290,9 +332,14 @@ class KeyboardSession extends EventTarget implements ViaSession {
   }
 
   private async readVialSecurity(): Promise<VialSecurity> {
-    const security = decodeVialSecurity(await this.query(encodeVialQuery('unlockStatus')), this.definition!.matrix);
+    const security = decodeVialSecurity(
+      await this.query(encodeVialQuery('unlockStatus')),
+      this.definition!.matrix
+    );
     if (security.unlockInProgress) {
-      throw new Error('Vial physical unlock is in progress. Complete it in Vial or replug the keyboard before editing.');
+      throw new Error(
+        'Vial physical unlock is in progress. Complete it in Vial or replug the keyboard before editing.'
+      );
     }
     return security;
   }
@@ -307,7 +354,7 @@ class KeyboardSession extends EventTarget implements ViaSession {
       if (!this.definition) {
         await this.loadVialDefinition();
       }
-      vial = { ...identity, ...await this.readVialSecurity() };
+      vial = { ...identity, ...(await this.readVialSecurity()) };
     }
     const protocolVersion = decodeViaVersion(await this.query(encodeViaQuery('protocolVersion')));
     if (this.vial && protocolVersion !== 9) {
@@ -337,7 +384,7 @@ class KeyboardSession extends EventTarget implements ViaSession {
       keymap,
       hardwareVerified: false,
       writeMode: 'experimental-persistent',
-      ...(vial ? { vial, definition: this.definitionSource } : {}),
+      ...(vial ? { vial, definition: this.definitionSource } : {})
     });
   }
 
@@ -364,14 +411,29 @@ class KeyboardSession extends EventTarget implements ViaSession {
     return this.enqueue(() => this.readState());
   }
 
-  async setKeycode(layer: number, row: number, col: number, keycode: number, confirmation: ViaWriteConfirmation): Promise<ViaState> {
-    if (confirmation?.confirm !== true || !Number.isInteger(confirmation.expectedKeycode)
-      || confirmation.expectedKeycode < 0 || confirmation.expectedKeycode > 0xffff) {
+  async setKeycode(
+    layer: number,
+    row: number,
+    col: number,
+    keycode: number,
+    confirmation: ViaWriteConfirmation
+  ): Promise<ViaState> {
+    if (
+      confirmation?.confirm !== true ||
+      !Number.isInteger(confirmation.expectedKeycode) ||
+      confirmation.expectedKeycode < 0 ||
+      confirmation.expectedKeycode > 0xffff
+    ) {
       throw new Error('Confirm this persistent key change with the previously displayed keycode.');
     }
     const request = encodeViaKeycode(layer, row, col, keycode);
     const expectedKeycode = confirmation.expectedKeycode;
-    if (!this.state || layer >= this.state.layerCount || row >= this.state.matrix.rows || col >= this.state.matrix.cols) {
+    if (
+      !this.state ||
+      layer >= this.state.layerCount ||
+      row >= this.state.matrix.rows ||
+      col >= this.state.matrix.cols
+    ) {
       throw new Error('Read the keyboard and choose a valid matrix position first.');
     }
     return this.enqueue(async () => {
@@ -414,22 +476,36 @@ class KeyboardSession extends EventTarget implements ViaSession {
   }
 }
 
-export function createViaSession(device: HidDevice, input: unknown, options: ViaSessionOptions = {}): ViaSession {
+export function createViaSession(
+  device: HidDevice,
+  input: unknown,
+  options: ViaSessionOptions = {}
+): ViaSession {
   const definition = parseViaDefinition(input);
   const raw = device as RawHidDevice;
-  if (!matchViaDevice(device, definition) || typeof raw.open !== 'function'
-    || typeof raw.close !== 'function' || typeof raw.sendReport !== 'function'
-    || typeof raw.addEventListener !== 'function') {
-    throw new Error('This device does not expose the reviewed VIA Raw HID interface for the selected definition.');
+  if (
+    !matchViaDevice(device, definition) ||
+    typeof raw.open !== 'function' ||
+    typeof raw.close !== 'function' ||
+    typeof raw.sendReport !== 'function' ||
+    typeof raw.addEventListener !== 'function'
+  ) {
+    throw new Error(
+      'This device does not expose the reviewed VIA Raw HID interface for the selected definition.'
+    );
   }
   return new KeyboardSession(raw, definition, options);
 }
 
 export function createVialSession(device: HidDevice, options: ViaSessionOptions = {}): ViaSession {
   const raw = device as RawHidDevice;
-  if (!matchVialDevice(device) || typeof raw.open !== 'function'
-    || typeof raw.close !== 'function' || typeof raw.sendReport !== 'function'
-    || typeof raw.addEventListener !== 'function') {
+  if (
+    !matchVialDevice(device) ||
+    typeof raw.open !== 'function' ||
+    typeof raw.close !== 'function' ||
+    typeof raw.sendReport !== 'function' ||
+    typeof raw.addEventListener !== 'function'
+  ) {
     throw new Error('This device does not expose the reviewed Vial Raw HID interface.');
   }
   return new KeyboardSession(raw, undefined, options, true);

@@ -8,17 +8,19 @@ export type NinjutsoV2Format = 'short-73' | 'long-703';
 export type NinjutsoV2ControlQuery =
   | { operation: 'profile' | 'status' | 'paired-mouse-pid' }
   | { operation: 'firmware'; target: 'device' | 'paired-mouse' };
-export type NinjutsoV2Query = NinjutsoV2ControlQuery | {
-  operation: 'configuration';
-  format: NinjutsoV2Format;
-  profile: number;
-};
+export type NinjutsoV2Query =
+  | NinjutsoV2ControlQuery
+  | {
+      operation: 'configuration';
+      format: NinjutsoV2Format;
+      profile: number;
+    };
 
 const OFFLINE = {
   offlineOnly: true,
   runtimeEligible: false,
   hardwareVerified: false,
-  correlationVerified: false,
+  correlationVerified: false
 } as const;
 
 function payloadSize(format: NinjutsoV2Format): number {
@@ -44,9 +46,18 @@ function specification(query: NinjutsoV2Query): {
   let size = 31;
   let keys = ['operation'];
   switch (query.operation) {
-    case 'profile': opcode = 13; parameter = 22; break;
-    case 'status': opcode = 21; parameter = 0; break;
-    case 'paired-mouse-pid': opcode = 40; parameter = 2; break;
+    case 'profile':
+      opcode = 13;
+      parameter = 22;
+      break;
+    case 'status':
+      opcode = 21;
+      parameter = 0;
+      break;
+    case 'paired-mouse-pid':
+      opcode = 40;
+      parameter = 2;
+      break;
     case 'firmware':
       opcode = 9;
       keys = ['operation', 'target'];
@@ -65,7 +76,8 @@ function specification(query: NinjutsoV2Query): {
       }
       profile = query.profile;
       break;
-    default: throw new Error('Unknown Ninjutso offline read operation.');
+    default:
+      throw new Error('Unknown Ninjutso offline read operation.');
   }
   if (Object.keys(query).some(key => !keys.includes(key))) {
     throw new Error('Unexpected Ninjutso offline read parameter.');
@@ -122,9 +134,12 @@ export function inspectNinjutsoV2ControlReply(view: DataView, query: NinjutsoV2C
       return { ...base, operation: 'profile' as const, profile: profileIndex(raw[9]) };
     case 'status':
       return {
-        ...base, operation: 'status' as const,
-        batteryPercent: batteryPercent(raw[9]), charging: charging(raw[10]),
-        onlineRaw: raw[12], online: raw[12] !== 0,
+        ...base,
+        operation: 'status' as const,
+        batteryPercent: batteryPercent(raw[9]),
+        charging: charging(raw[10]),
+        onlineRaw: raw[12],
+        online: raw[12] !== 0
       };
     case 'paired-mouse-pid':
       // The official readPaired checks R[1] === 0x28 before trusting R[9..10] (I06 in the
@@ -132,7 +147,7 @@ export function inspectNinjutsoV2ControlReply(view: DataView, query: NinjutsoV2C
       // when it happens to carry a legal PID. The other seven header bytes stay unchecked:
       // no reviewed source describes their echo rule.
       if (raw[1] !== 40) throw new Error('Unexpected Ninjutso paired-mouse reply command.');
-      return { ...base, operation: 'paired-mouse-pid' as const, productId: raw[9] | raw[10] << 8 };
+      return { ...base, operation: 'paired-mouse-pid' as const, productId: raw[9] | (raw[10] << 8) };
     case 'firmware':
       // Both checks are explicit in the official firmware getter. They still do
       // not prove whether the reply came from the mouse or receiver target.
@@ -140,9 +155,13 @@ export function inspectNinjutsoV2ControlReply(view: DataView, query: NinjutsoV2C
         throw new Error('Invalid Ninjutso firmware opcode or version prefix.');
       }
       return {
-        ...base, operation: 'firmware' as const,
+        ...base,
+        operation: 'firmware' as const,
         requestedTarget: query.target,
-        firmwareHex: Array.from(raw.slice(9, 13)).reverse().map(byte => byte.toString(16).padStart(2, '0')).join(''),
+        firmwareHex: Array.from(raw.slice(9, 13))
+          .reverse()
+          .map(byte => byte.toString(16).padStart(2, '0'))
+          .join('')
       };
   }
 }
@@ -152,16 +171,35 @@ export function inspectNinjutsoV2ControlReply(view: DataView, query: NinjutsoV2C
  * and unmasked sum. This is an offline observation, never a correlated HID reply.
  */
 /** A value in an already-framed Ninjutso reply that this build cannot interpret. */
-export interface NinjutsoReadIssue {field:'battery' | 'charging' | 'dpi-stages' | 'polling-rate'; offset:number; raw:number[]; reason:string; strictMessage:string}
+export interface NinjutsoReadIssue {
+  field: 'battery' | 'charging' | 'dpi-stages' | 'polling-rate';
+  offset: number;
+  raw: number[];
+  reason: string;
+  strictMessage: string;
+}
 /**
  * Runs one strict helper and turns its throw into an issue, so the tolerant and the strict
  * path can never disagree about what a field means.
  */
-function tolerant<T extends object>(issues:NinjutsoReadIssue[], field:NinjutsoReadIssue['field'], offset:number, value:number, read:() => T):Partial<T> {
-  try { return read(); }
-  catch (error) {
+function tolerant<T extends object>(
+  issues: NinjutsoReadIssue[],
+  field: NinjutsoReadIssue['field'],
+  offset: number,
+  value: number,
+  read: () => T
+): Partial<T> {
+  try {
+    return read();
+  } catch (error) {
     const strictMessage = error instanceof Error ? error.message : String(error);
-    issues.push({field, offset, raw:[value], strictMessage, reason:`byte ${offset} is ${value}: ${strictMessage}`});
+    issues.push({
+      field,
+      offset,
+      raw: [value],
+      strictMessage,
+      reason: `byte ${offset} is ${value}: ${strictMessage}`
+    });
     return {};
   }
 }
@@ -179,44 +217,67 @@ export function readNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Fo
   const raw = rawReport(view, 4, payloadSize(format) + 1);
   const endExclusive = raw.length - 3;
   const sum = raw.subarray(0, endExclusive).reduce((total, byte) => total + byte, 0);
-  const stored = raw[raw.length - 2] | raw[raw.length - 1] << 8;
+  const stored = raw[raw.length - 2] | (raw[raw.length - 1] << 8);
   if (sum !== stored) throw new Error('Ninjutso source checksum comparison failed.');
-  const issues:NinjutsoReadIssue[] = [];
+  const issues: NinjutsoReadIssue[] = [];
   const count = raw[20];
   const active = raw[29];
   const stagesUsable = count >= 1 && count <= 4 && active < count;
-  if (!stagesUsable) issues.push({field:'dpi-stages', offset:20, raw:[count, active],
-    strictMessage:'Invalid Ninjutso DPI stage count or selected stage.',
-    reason:`stage count ${count} with selected stage ${active} is outside the 1-4 and 0-${count - 1} this build reads; the raw bytes are preserved and the table is withheld whole`});
-  const dpiStages = stagesUsable ? Array.from({ length: count }, (_, index) => {
-    const offset = 21 + index * 2;
-    return ((raw[offset] | raw[offset + 1] << 8) + 1) * 50;
-  }) : [];
+  if (!stagesUsable)
+    issues.push({
+      field: 'dpi-stages',
+      offset: 20,
+      raw: [count, active],
+      strictMessage: 'Invalid Ninjutso DPI stage count or selected stage.',
+      reason: `stage count ${count} with selected stage ${active} is outside the 1-4 and 0-${count - 1} this build reads; the raw bytes are preserved and the table is withheld whole`
+    });
+  const dpiStages = stagesUsable
+    ? Array.from({ length: count }, (_, index) => {
+        const offset = 21 + index * 2;
+        return ((raw[offset] | (raw[offset + 1] << 8)) + 1) * 50;
+      })
+    : [];
   const rateCode = raw[33];
-  if (rateCode > 3) issues.push({field:'polling-rate', offset:33, raw:[rateCode],
-    strictMessage:'Unknown Ninjutso polling rate code.',
-    reason:`polling code ${rateCode} is not in this build's table; the raw code is preserved and no rate is assumed`});
+  if (rateCode > 3)
+    issues.push({
+      field: 'polling-rate',
+      offset: 33,
+      raw: [rateCode],
+      strictMessage: 'Unknown Ninjutso polling rate code.',
+      reason: `polling code ${rateCode} is not in this build's table; the raw code is preserved and no rate is assumed`
+    });
   return {
     ...OFFLINE,
     format,
     rawHeader: raw.slice(1, 9),
     sourceChecksumMatches: true as const,
     checksum: {
-      sum, stored, coveredStart: 0, coveredEndExclusive: endExclusive,
-      uncoveredOffset: endExclusive, uncoveredValue: raw[endExclusive],
+      sum,
+      stored,
+      coveredStart: 0,
+      coveredEndExclusive: endExclusive,
+      uncoveredOffset: endExclusive,
+      uncoveredValue: raw[endExclusive]
     },
     observations: {
-      ...tolerant(issues, 'battery', 16, raw[16], () => ({batteryPercent: batteryPercent(raw[16])})),
-      ...tolerant(issues, 'charging', 17, raw[17], () => ({charging: charging(raw[17])})),
-      fullChargeRaw: raw[18], onlineRaw: raw[19], online: raw[19] !== 0,
-      dpiStageCount: count, activeDpiStage: active, dpiStages,
-      activeDpi: stagesUsable ? dpiStages[active] : undefined, systemModeRaw: raw[30], lodRaw: raw[31],
-      motionSyncRaw: raw[32], pollingRateCode: rateCode,
+      ...tolerant(issues, 'battery', 16, raw[16], () => ({ batteryPercent: batteryPercent(raw[16]) })),
+      ...tolerant(issues, 'charging', 17, raw[17], () => ({ charging: charging(raw[17]) })),
+      fullChargeRaw: raw[18],
+      onlineRaw: raw[19],
+      online: raw[19] !== 0,
+      dpiStageCount: count,
+      activeDpiStage: active,
+      dpiStages,
+      activeDpi: stagesUsable ? dpiStages[active] : undefined,
+      systemModeRaw: raw[30],
+      lodRaw: raw[31],
+      motionSyncRaw: raw[32],
+      pollingRateCode: rateCode,
       // This decodes the table only. The source uses the field only for AE8C/AE8A.
       pollingRateFromCodeHz: [1000, 2000, 4000, 8000][rateCode],
-      buttonDelayRaw: raw[34],
+      buttonDelayRaw: raw[34]
     },
-    issues,
+    issues
   };
 }
 /**
@@ -226,7 +287,7 @@ export function readNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Fo
  */
 export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV2Format) {
   const reading = readNinjutsoV2Configuration(view, format);
-  const field:'battery' | 'charging' | 'dpi-stages' | 'polling-rate' | undefined = reading.issues[0]?.field;
+  const field: 'battery' | 'charging' | 'dpi-stages' | 'polling-rate' | undefined = reading.issues[0]?.field;
   if (field === 'dpi-stages') throw new Error('Invalid Ninjutso DPI stage count or selected stage.');
   if (field === 'polling-rate') throw new Error('Unknown Ninjutso polling rate code.');
   if (field === 'battery') throw new Error('Ninjutso battery byte is outside the percentage range.');
@@ -236,70 +297,125 @@ export function inspectNinjutsoV2Configuration(view: DataView, format: NinjutsoV
 }
 
 /** Source-derived setting vectors; transport success is not a device ACK. */
-export function encodeNinjutsoV2DpiWrite(profile:number, stages:readonly number[], maximum:26000|30000) {
-  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || ![26000,30000].includes(maximum)
-    || !Array.isArray(stages) || stages.length < 1 || stages.length > 4
-    || Array.from(stages).some(value => !Number.isInteger(value) || value < 50 || value > maximum || value % 50 !== 0)) throw new Error('Invalid Ninjutso DPI table.');
+export function encodeNinjutsoV2DpiWrite(profile: number, stages: readonly number[], maximum: 26000 | 30000) {
+  if (
+    !Number.isInteger(profile) ||
+    profile < 0 ||
+    profile > 2 ||
+    ![26000, 30000].includes(maximum) ||
+    !Array.isArray(stages) ||
+    stages.length < 1 ||
+    stages.length > 4 ||
+    Array.from(stages).some(
+      value => !Number.isInteger(value) || value < 50 || value > maximum || value % 50 !== 0
+    )
+  )
+    throw new Error('Invalid Ninjutso DPI table.');
   const data = new Uint8Array(31);
-  data.set([5,0,0,1,0,profile,22,0,stages.length]);
-  stages.forEach((value,index) => { const word=value/50-1; data[9+index*2]=word&255; data[10+index*2]=word>>8; });
-  return {reportId:5 as const,data};
+  data.set([5, 0, 0, 1, 0, profile, 22, 0, stages.length]);
+  stages.forEach((value, index) => {
+    const word = value / 50 - 1;
+    data[9 + index * 2] = word & 255;
+    data[10 + index * 2] = word >> 8;
+  });
+  return { reportId: 5 as const, data };
 }
 
-export function encodeNinjutsoV2PollingWrite(profile:number, rate:number) {
-  const index=[1000,2000,4000,8000].indexOf(rate);
-  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || index < 0) throw new Error('Invalid Ninjutso polling setting.');
+export function encodeNinjutsoV2PollingWrite(profile: number, rate: number) {
+  const index = [1000, 2000, 4000, 8000].indexOf(rate);
+  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || index < 0)
+    throw new Error('Invalid Ninjutso polling setting.');
   const data = new Uint8Array(31);
-  data.set([6,0,0,1,0,profile,22,0,index]);
-  return {reportId:5 as const,data};
+  data.set([6, 0, 0, 1, 0, profile, 22, 0, index]);
+  return { reportId: 5 as const, data };
 }
 
 /** The official performance UI passes a zero-based enabled-stage index. */
-export function encodeNinjutsoV2ActiveStageWrite(profile:number, stage:number) {
-  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || !Number.isInteger(stage) || stage < 0 || stage > 3) throw new Error('Invalid Ninjutso active DPI stage.');
+export function encodeNinjutsoV2ActiveStageWrite(profile: number, stage: number) {
+  if (
+    !Number.isInteger(profile) ||
+    profile < 0 ||
+    profile > 2 ||
+    !Number.isInteger(stage) ||
+    stage < 0 ||
+    stage > 3
+  )
+    throw new Error('Invalid Ninjutso active DPI stage.');
   const data = new Uint8Array(31);
-  data.set([14,0,0,1,0,profile,22,0,stage]);
-  return {reportId:5 as const,data};
+  data.set([14, 0, 0, 1, 0, profile, 22, 0, stage]);
+  return { reportId: 5 as const, data };
 }
 
 /** Official BiYPX5p0 P()/UI he() writes a strict boolean, preserving profile. */
-export function encodeNinjutsoV2MotionSyncWrite(profile:number, enabled:boolean) {
-  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || typeof enabled !== 'boolean') throw new Error('Invalid Ninjutso MotionSync setting.');
+export function encodeNinjutsoV2MotionSyncWrite(profile: number, enabled: boolean) {
+  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || typeof enabled !== 'boolean')
+    throw new Error('Invalid Ninjutso MotionSync setting.');
   const data = new Uint8Array(31);
-  data.set([23,0,0,1,0,profile,22,0,Number(enabled)]);
-  return {reportId:5 as const,data};
+  data.set([23, 0, 0, 1, 0, profile, 22, 0, Number(enabled)]);
+  return { reportId: 5 as const, data };
 }
 
 /** WebHID implementations may include or omit the report-ID prefix. */
-export function normalizeNinjutsoV2Reply(view:DataView, reportId:4|5, payloadBytes:number):DataView {
-  if ((reportId===5?payloadBytes!==31:reportId!==4||![73,703].includes(payloadBytes)) || !(view instanceof DataView) || ![payloadBytes,payloadBytes+1].includes(view.byteLength)) throw new Error('Invalid Ninjutso feature response length.');
-  const bytes=new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
-  const raw=new Uint8Array(payloadBytes+1);
-  if(bytes.length===payloadBytes) {raw[0]=reportId;raw.set(bytes,1);}
-  else {if(bytes[0]!==reportId)throw new Error('Ninjutso feature report ID mismatch.');raw.set(bytes);}
+export function normalizeNinjutsoV2Reply(view: DataView, reportId: 4 | 5, payloadBytes: number): DataView {
+  if (
+    (reportId === 5 ? payloadBytes !== 31 : reportId !== 4 || ![73, 703].includes(payloadBytes)) ||
+    !(view instanceof DataView) ||
+    ![payloadBytes, payloadBytes + 1].includes(view.byteLength)
+  )
+    throw new Error('Invalid Ninjutso feature response length.');
+  const bytes = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
+  const raw = new Uint8Array(payloadBytes + 1);
+  if (bytes.length === payloadBytes) {
+    raw[0] = reportId;
+    raw.set(bytes, 1);
+  } else {
+    if (bytes[0] !== reportId) throw new Error('Ninjutso feature report ID mismatch.');
+    raw.set(bytes);
+  }
   return new DataView(raw.buffer);
 }
 
 /** Firmware LOD levels are qualitative, never interpreted as millimeters. */
-export function encodeNinjutsoV2LodWrite(profile:number, level:number, ultraLow:boolean) {
-  if(!Number.isInteger(profile)||profile<0||profile>2||typeof ultraLow!=='boolean'||!(ultraLow?[0,1,2]:[1,2]).includes(level))throw new Error('Unsupported Ninjutso LOD level.');
-  const data=new Uint8Array(31);data.set([10,0,0,1,0,profile,22,0,level]);return {reportId:5 as const,data};
+export function encodeNinjutsoV2LodWrite(profile: number, level: number, ultraLow: boolean) {
+  if (
+    !Number.isInteger(profile) ||
+    profile < 0 ||
+    profile > 2 ||
+    typeof ultraLow !== 'boolean' ||
+    !(ultraLow ? [0, 1, 2] : [1, 2]).includes(level)
+  )
+    throw new Error('Unsupported Ninjutso LOD level.');
+  const data = new Uint8Array(31);
+  data.set([10, 0, 0, 1, 0, profile, 22, 0, level]);
+  return { reportId: 5 as const, data };
 }
 
 /** Slam-Click is an ordinal anti-mistrigger level, not a delay in milliseconds. */
-export function encodeNinjutsoV2ButtonDelayWrite(profile:number, level:number) {
-  if(!Number.isInteger(profile)||profile<0||profile>2||![0,1,2].includes(level))throw new Error('Invalid Ninjutso Slam-Click level.');
-  const data=new Uint8Array(31);data.set([36,0,0,1,0,profile,1,0,level]);return {reportId:5 as const,data};
+export function encodeNinjutsoV2ButtonDelayWrite(profile: number, level: number) {
+  if (!Number.isInteger(profile) || profile < 0 || profile > 2 || ![0, 1, 2].includes(level))
+    throw new Error('Invalid Ninjutso Slam-Click level.');
+  const data = new Uint8Array(31);
+  data.set([36, 0, 0, 1, 0, profile, 1, 0, level]);
+  return { reportId: 5 as const, data };
 }
-
 
 /** NinjaForce 1.0.8 desktop 3950 getter explicitly sign-extends body byte 26. */
-export function decodeNinjutsoV2Angle(raw:number):number|undefined {
-  if(!Number.isInteger(raw)||raw<0||raw>255)return undefined;
-  const degrees=raw>=128?raw-256:raw;
-  return degrees>=-30&&degrees<=30?degrees:undefined;
+export function decodeNinjutsoV2Angle(raw: number): number | undefined {
+  if (!Number.isInteger(raw) || raw < 0 || raw > 255) return undefined;
+  const degrees = raw >= 128 ? raw - 256 : raw;
+  return degrees >= -30 && degrees <= 30 ? degrees : undefined;
 }
-export function encodeNinjutsoV2AngleWrite(profile:number,degrees:number) {
-  if(!Number.isInteger(profile)||profile<0||profile>2||!Number.isInteger(degrees)||degrees < -30||degrees > 30)throw new Error('Invalid Ninjutso angle tuning value.');
-  const data=new Uint8Array(31);data.set([45,0,0,1,0,profile,22,0,degrees&255]);return {reportId:5 as const,data};
+export function encodeNinjutsoV2AngleWrite(profile: number, degrees: number) {
+  if (
+    !Number.isInteger(profile) ||
+    profile < 0 ||
+    profile > 2 ||
+    !Number.isInteger(degrees) ||
+    degrees < -30 ||
+    degrees > 30
+  )
+    throw new Error('Invalid Ninjutso angle tuning value.');
+  const data = new Uint8Array(31);
+  data.set([45, 0, 0, 1, 0, profile, 22, 0, degrees & 255]);
+  return { reportId: 5 as const, data };
 }

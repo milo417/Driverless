@@ -1,7 +1,16 @@
 import { api } from './hid';
 import { getCatalogOptionStatus } from './catalog-support-view';
 import { hex } from '../shared/device-schema.mjs';
-import { EMPTY_CATALOG_FILTERS, buildCatalogView, filterCatalogGroups, groupCatalogEntries, loadCompleteCatalog, type CompatibilityData, type CompatibilityRecord, type SupportStatus } from './catalog-view';
+import {
+  EMPTY_CATALOG_FILTERS,
+  buildCatalogView,
+  filterCatalogGroups,
+  groupCatalogEntries,
+  loadCompleteCatalog,
+  type CompatibilityData,
+  type CompatibilityRecord,
+  type SupportStatus
+} from './catalog-view';
 
 let publicCatalog: Promise<CompatibilityData> | null = null;
 
@@ -12,8 +21,12 @@ let publicCatalog: Promise<CompatibilityData> | null = null;
  * retried next time.
  */
 export function loadPublicCatalog(): Promise<CompatibilityData> {
-  publicCatalog ??= loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`))
-    .catch(error => { publicCatalog = null; throw error; });
+  publicCatalog ??= loadCompleteCatalog(params => api<CompatibilityData>(`/compatibility?${params}`)).catch(
+    error => {
+      publicCatalog = null;
+      throw error;
+    }
+  );
   return publicCatalog;
 }
 
@@ -24,11 +37,20 @@ export type CatalogListing = { name: string; status: SupportStatus };
  * Driverless's own driver candidates are included, so with no records at all
  * this still says whether a driver knows the USB ID.
  */
-export function catalogListingsFor(records: readonly CompatibilityRecord[], vendorId: number, productId: number): CatalogListing[] {
+export function catalogListingsFor(
+  records: readonly CompatibilityRecord[],
+  vendorId: number,
+  productId: number
+): CatalogListing[] {
   const query = `${hex(vendorId)}:${hex(productId)}`;
-  const groups = filterCatalogGroups(groupCatalogEntries(buildCatalogView(records)), { ...EMPTY_CATALOG_FILTERS, query });
+  const groups = filterCatalogGroups(groupCatalogEntries(buildCatalogView(records)), {
+    ...EMPTY_CATALOG_FILTERS,
+    query
+  });
   return groups.map(group => ({
-    name: group.name.toLowerCase().startsWith(group.brand.toLowerCase()) ? group.name : `${group.brand} ${group.name}`,
-    status: getCatalogOptionStatus(group.options),
+    name: group.name.toLowerCase().startsWith(group.brand.toLowerCase())
+      ? group.name
+      : `${group.brand} ${group.name}`,
+    status: getCatalogOptionStatus(group.options)
   }));
 }

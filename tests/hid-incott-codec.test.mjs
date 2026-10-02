@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
-import test, {after} from 'node:test';
-import {fileURLToPath} from 'node:url';
-import {createServer} from 'vite';
+import test, { after } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
 
-const vite = await createServer({root: fileURLToPath(new URL('..', import.meta.url)), configFile: false, appType: 'custom', optimizeDeps: {noDiscovery: true, include: []}, server: {middlewareMode: true, hmr: false}});
+const vite = await createServer({
+  root: fileURLToPath(new URL('..', import.meta.url)),
+  configFile: false,
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, hmr: false }
+});
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/incott-codec.ts');
 
@@ -31,7 +37,11 @@ const viewOf = bytes => {
 };
 
 test('Incott frozen GET82 vectors keep native report ID separate from WebHID send payload', () => {
-  for (const [stage, axis, native] of [[0, 0, GET_STAGE0_BOTH], [2, 1, GET_STAGE2_X], [5, 2, GET_STAGE5_Y]]) {
+  for (const [stage, axis, native] of [
+    [0, 0, GET_STAGE0_BOTH],
+    [2, 1, GET_STAGE2_X],
+    [5, 2, GET_STAGE5_Y]
+  ]) {
     const actual = codec.incottDpiReadRequest(stage, axis);
     assert.deepEqual(actual, bodyOf(native));
     assert.equal(actual.byteLength, 8);
@@ -49,11 +59,23 @@ test('Incott feature normalization respects DataView bounds and exact native fra
   assert.deepEqual(codec.incottFeatureReply(viewOf(bodyOf(REPLY_800)), request), normalized);
   new Uint8Array(framed.buffer).fill(0);
   assert.deepEqual(normalized, bodyOf(REPLY_800), 'normalization owns its bytes');
-  for (const bad of [[], [9], [...REPLY_800, 0], [8, ...bodyOf(REPLY_800)], [0, ...bodyOf(REPLY_800)], [9, ...REPLY_800]]) {
+  for (const bad of [
+    [],
+    [9],
+    [...REPLY_800, 0],
+    [8, ...bodyOf(REPLY_800)],
+    [0, ...bodyOf(REPLY_800)],
+    [9, ...REPLY_800]
+  ]) {
     assert.equal(codec.incottFeatureReply(viewOf(Uint8Array.from(bad)), request), null);
   }
-  assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), bodyOf(GET_STAGE5_Y)), null, 'wrong stage and axis');
-  const wrongAxis = bodyOf(GET_STAGE2_X); wrongAxis[2] = 2;
+  assert.equal(
+    codec.incottFeatureReply(viewOf(REPLY_800), bodyOf(GET_STAGE5_Y)),
+    null,
+    'wrong stage and axis'
+  );
+  const wrongAxis = bodyOf(GET_STAGE2_X);
+  wrongAxis[2] = 2;
   assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), wrongAxis), null, 'wrong axis on the same stage');
   assert.equal(codec.incottFeatureReply(viewOf(REPLY_800), codec.incottStateReadRequest('stages')), null);
   assert.equal(codec.incottFeatureReply(REPLY_800, request), null);
@@ -63,7 +85,7 @@ test('Incott feature normalization respects DataView bounds and exact native fra
 test('Incott selector-bearing state replies must echo their query selector', () => {
   for (const [kind, reply] of [
     ['online', Uint8Array.of(0x8e, 1, 0, 0, 0, 0, 1, 0)],
-    ['profile', Uint8Array.of(0x86, 9, 2, 0, 0, 0, 0, 0)],
+    ['profile', Uint8Array.of(0x86, 9, 2, 0, 0, 0, 0, 0)]
   ]) {
     const request = codec.incottStateReadRequest(kind);
     assert.deepEqual(codec.incottFeatureReply(viewOf(reply), request), reply);
@@ -86,7 +108,10 @@ test('Incott native DPI replies use LE16 at payload2 and preserve correlated sta
   offset.set(bodyOf(REPLY_800), 7);
   assert.equal(codec.decodeIncottDpiReply(offset.subarray(7, 15), 0x3395).dpi, 800);
   assert.throws(() => codec.decodeIncottDpiReply(REPLY_800, 0x3395), /eight-byte/);
-  assert.throws(() => codec.decodeIncottDpiReply(Uint8Array.of(0x81, 0, 15, 0, 0, 0, 0, 0), 0x3395), /command/);
+  assert.throws(
+    () => codec.decodeIncottDpiReply(Uint8Array.of(0x81, 0, 15, 0, 0, 0, 0, 0), 0x3395),
+    /command/
+  );
 });
 
 test('Incott frozen SET02 vectors preserve read RGB and select only the requested axis', () => {
@@ -94,7 +119,10 @@ test('Incott frozen SET02 vectors preserve read RGB and select only the requeste
   const x = codec.incottDpiWriteRequest(2, 1, 20000, 0x3395, before);
   assert.deepEqual(x, bodyOf(SET_STAGE2_X_20000));
   assert.deepEqual(windowsFeatureBuffer(x), SET_STAGE2_X_20000);
-  assert.deepEqual(codec.incottDpiWriteRequest(5, 2, 45000, 0x3950, bodyOf(REPLY_20000)), bodyOf(SET_STAGE5_Y_45000));
+  assert.deepEqual(
+    codec.incottDpiWriteRequest(5, 2, 45000, 0x3950, bodyOf(REPLY_20000)),
+    bodyOf(SET_STAGE5_Y_45000)
+  );
   assert.deepEqual(codec.incottDpiWriteRequest(0, 0, 50, 0x3395, before), bodyOf(SET_STAGE0_BOTH_50));
   assert.deepEqual(before, bodyOf(REPLY_800), 'source reading remains unchanged');
   before.fill(0);
@@ -103,12 +131,19 @@ test('Incott frozen SET02 vectors preserve read RGB and select only the requeste
 
 test('Incott sensor table boundaries reject rounding, unknown sensors and overflowing raw CPI', () => {
   // Independently calculated (DPI/50)-1 boundaries: 50=0000, 32000=027f, 45000=0383.
-  for (const [sensor, dpi, raw] of [[0x3395, 50, 0], [0x3395, 32000, 639], [0x3950, 50, 0], [0x3950, 45000, 899]]) {
+  for (const [sensor, dpi, raw] of [
+    [0x3395, 50, 0],
+    [0x3395, 32000, 639],
+    [0x3950, 50, 0],
+    [0x3950, 45000, 899]
+  ]) {
     assert.equal(codec.incottDpiToRaw(dpi, sensor), raw);
     assert.equal(codec.incottRawToDpi(raw, sensor), dpi);
   }
-  for (const dpi of [-50, 0, 49, 51, 800.5, 32050, NaN, Infinity]) assert.throws(() => codec.incottDpiToRaw(dpi, 0x3395));
-  for (const raw of [-1, 0.5, 640, 65535, NaN, Infinity]) assert.throws(() => codec.incottRawToDpi(raw, 0x3395));
+  for (const dpi of [-50, 0, 49, 51, 800.5, 32050, NaN, Infinity])
+    assert.throws(() => codec.incottDpiToRaw(dpi, 0x3395));
+  for (const raw of [-1, 0.5, 640, 65535, NaN, Infinity])
+    assert.throws(() => codec.incottRawToDpi(raw, 0x3395));
   assert.throws(() => codec.incottDpiToRaw(45050, 0x3950));
   assert.throws(() => codec.incottDpiToRaw(800, 0x3955), /sensor/);
   assert.throws(() => codec.incottRawToDpi(15, 0), /sensor/);
@@ -125,10 +160,11 @@ test('Incott all native-supported stage and axis selectors are bounded before pa
     assert.throws(() => codec.incottDpiReadRequest(0, axis));
     assert.throws(() => codec.incottDpiWriteRequest(0, axis, 800, 0x3395, bodyOf(REPLY_800)));
   }
-  for (let stage = 0; stage < 6; stage++) for (let axis = 0; axis < 3; axis++) {
-    assert.equal(codec.incottDpiReadRequest(stage, axis)[1], stage);
-    assert.equal(codec.incottDpiReadRequest(stage, axis)[2], axis);
-  }
+  for (let stage = 0; stage < 6; stage++)
+    for (let axis = 0; axis < 3; axis++) {
+      assert.equal(codec.incottDpiReadRequest(stage, axis)[1], stage);
+      assert.equal(codec.incottDpiReadRequest(stage, axis)[2], axis);
+    }
 });
 
 test('Incott GET8F uses link-specific sensor offsets without defaulting unknown identities', () => {
@@ -141,7 +177,14 @@ test('Incott GET8F uses link-specific sensor offsets without defaulting unknown 
   assert.equal(wired.is8kReceiver, false);
   assert.equal(wireless.sensor, 0x3950);
   assert.equal(wireless.is8kReceiver, true);
-  for (const [modelId, model] of [[1, 'Ghero'], [3, 'G24'], [6, 'G29'], [8, 'G23V2'], [14, 'G23V2'], [9, 'FM23']]) {
+  for (const [modelId, model] of [
+    [1, 'Ghero'],
+    [3, 'G24'],
+    [6, 'G29'],
+    [8, 'G23V2'],
+    [14, 'G23V2'],
+    [9, 'FM23']
+  ]) {
     const frame = Uint8Array.of(0x8f, 1, modelId, 0, 0xf0, 0, 0, 0);
     assert.equal(codec.decodeIncottIdentity(frame, 'wired').model, model);
   }
@@ -156,11 +199,14 @@ test('Incott GET8F uses link-specific sensor offsets without defaulting unknown 
 
 test('Incott state queries have literal selectors and do not offer generic SET commands', () => {
   const expected = {
-    identity: [0x8f, 0, 0, 0, 0, 0, 0, 0], stages: [0x83, 0, 0, 0, 0, 0, 0, 0],
-    rate: [0x81, 0, 0, 0, 0, 0, 0, 0], online: [0x8e, 1, 0, 0, 0, 0, 0, 0],
-    profile: [0x86, 9, 0, 0, 0, 0, 0, 0],
+    identity: [0x8f, 0, 0, 0, 0, 0, 0, 0],
+    stages: [0x83, 0, 0, 0, 0, 0, 0, 0],
+    rate: [0x81, 0, 0, 0, 0, 0, 0, 0],
+    online: [0x8e, 1, 0, 0, 0, 0, 0, 0],
+    profile: [0x86, 9, 0, 0, 0, 0, 0, 0]
   };
-  for (const [kind, frozen] of Object.entries(expected)) assert.deepEqual([...codec.incottStateReadRequest(kind)], frozen);
+  for (const [kind, frozen] of Object.entries(expected))
+    assert.deepEqual([...codec.incottStateReadRequest(kind)], frozen);
   assert.throws(() => codec.incottStateReadRequest('reset'));
 });
 
@@ -171,11 +217,25 @@ test('Incott GET83 validates count/active while retaining the three unknown nati
   assert.equal(result.active, 5);
   assert.deepEqual(result.raw, raw);
   assert.equal(codec.decodeIncottStageState(Uint8Array.of(0x83, 1, 0, 0, 0, 0, 0, 0)).active, 0);
-  for (const [count, active] of [[0, 0], [7, 0], [6, 6], [1, 1]]) assert.throws(() => codec.decodeIncottStageState(Uint8Array.of(0x83, count, active, 0, 0, 0, 0, 0)));
+  for (const [count, active] of [
+    [0, 0],
+    [7, 0],
+    [6, 6],
+    [1, 1]
+  ])
+    assert.throws(() => codec.decodeIncottStageState(Uint8Array.of(0x83, count, active, 0, 0, 0, 0, 0)));
 });
 
 test('Incott rate, online and profile decoding preserve the official index semantics', () => {
-  for (const [index, rate] of [[0, 1000], [1, 500], [2, 250], [3, 125], [4, 8000], [5, 4000], [6, 2000]]) {
+  for (const [index, rate] of [
+    [0, 1000],
+    [1, 500],
+    [2, 250],
+    [3, 125],
+    [4, 8000],
+    [5, 4000],
+    [6, 2000]
+  ]) {
     assert.equal(codec.decodeIncottRate(Uint8Array.of(0x81, index, 0, 0, 0, 0, 0, 0)), rate);
   }
   assert.throws(() => codec.decodeIncottRate(Uint8Array.of(0x81, 7, 0, 0, 0, 0, 0, 0)));
@@ -184,5 +244,10 @@ test('Incott rate, online and profile decoding preserve the official index seman
   assert.throws(() => codec.decodeIncottOnline(Uint8Array.of(0x8e, 0, 0, 0, 0, 0, 2, 0)));
   assert.equal(codec.decodeIncottProfile(Uint8Array.of(0x86, 9, 3, 0, 0, 0, 0xa5, 0xe7)), 3);
   assert.equal(codec.decodeIncottProfile(Uint8Array.of(0x86, 9, 0, 0, 0, 0, 0, 0)), 0);
-  for (const raw of [[0x86, 8, 3, 0, 0, 0, 0, 0], [0x86, 9, 4, 0, 0, 0, 0, 0], [0x86, 9, 3, 1, 0, 0, 0, 0]]) assert.throws(() => codec.decodeIncottProfile(Uint8Array.from(raw)));
+  for (const raw of [
+    [0x86, 8, 3, 0, 0, 0, 0, 0],
+    [0x86, 9, 4, 0, 0, 0, 0, 0],
+    [0x86, 9, 3, 1, 0, 0, 0, 0]
+  ])
+    assert.throws(() => codec.decodeIncottProfile(Uint8Array.from(raw)));
 });

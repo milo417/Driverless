@@ -8,10 +8,14 @@
   "ramOrder": ["0x20000629", "0x2000062e", "0x2000062b", "0x2000062c", "0x2000062d"],
   "rgbChannelNamesVerified": false,
   "initial": [0, 0, 11, 22, 33],
-  "edit": {"enabled": 1, "randomColor": 1, "component1": 0, "component2": 128, "component3": 255},
+  "edit": { "enabled": 1, "randomColor": 1, "component1": 0, "component2": 128, "component3": 255 },
   "expectedSetPrefix": [38, 1, 1, 0, 128, 255],
   "replyPrefix": [166, 1, 1, 0, 128, 255],
-  "sourceRanges": ["file[0x28b8,0x2934) GET/SET", "file[0xd94,0xf98) consumer", "file[0x8b4,0xb38) normal save/restore"],
+  "sourceRanges": [
+    "file[0x28b8,0x2934) GET/SET",
+    "file[0xd94,0xf98) consumer",
+    "file[0x8b4,0xb38) normal save/restore"
+  ],
   "forbiddenRuntimeCommands": [39, 167],
   "limits": "No default-mode observation, named RGB channel order, optical result or power-cycle persistence claim."
 }

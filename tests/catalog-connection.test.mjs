@@ -4,21 +4,38 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({ root, configFile: false, appType: 'custom', resolve: { alias: { '@': root } }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false } });
+const vite = await createServer({
+  root,
+  configFile: false,
+  appType: 'custom',
+  resolve: { alias: { '@': root } },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, hmr: false, ws: false }
+});
 after(() => vite.close());
 const { requestCatalogDevices } = await vite.ssrLoadModule('/lib/catalog-connection.ts');
 const target = { name: 'Catalog model', identifiers: [{ vendorId: 0x373e, productId: 0x006b }] };
-const actual = { vendorId: 0x373e, productId: 0x006b, productName: 'Actual shared receiver', collections: [] };
+const actual = {
+  vendorId: 0x373e,
+  productId: 0x006b,
+  productName: 'Actual shared receiver',
+  collections: []
+};
 
 test('catalog selection requests only the target USB IDs within the original click', async () => {
   let clicking = true;
   let calls = 0;
-  const selection = requestCatalogDevices({ requestDevice(options) {
-    assert.equal(clicking, true);
-    calls += 1;
-    assert.deepEqual(options, { filters: [{ vendorId: 0x373e, productId: 0x006b }] });
-    return Promise.resolve([actual]);
-  } }, target);
+  const selection = requestCatalogDevices(
+    {
+      requestDevice(options) {
+        assert.equal(clicking, true);
+        calls += 1;
+        assert.deepEqual(options, { filters: [{ vendorId: 0x373e, productId: 0x006b }] });
+        return Promise.resolve([actual]);
+      }
+    },
+    target
+  );
   clicking = false;
   assert.equal(calls, 1);
   const result = await selection;
@@ -28,10 +45,15 @@ test('catalog selection requests only the target USB IDs within the original cli
 });
 
 test('a target without USB IDs opens a generic chooser for identification only', async () => {
-  const result = await requestCatalogDevices({ requestDevice(options) {
-    assert.deepEqual(options, { filters: [] });
-    return Promise.resolve([actual]);
-  } }, { name: 'Model with no IDs', identifiers: [] });
+  const result = await requestCatalogDevices(
+    {
+      requestDevice(options) {
+        assert.deepEqual(options, { filters: [] });
+        return Promise.resolve([actual]);
+      }
+    },
+    { name: 'Model with no IDs', identifiers: [] }
+  );
   assert.equal(result.devices[0], actual);
   assert.equal(result.identificationOnly, true);
 });
@@ -40,7 +62,17 @@ test('an empty selection and browser cancellation do not supply a replacement de
   const result = await requestCatalogDevices({ requestDevice: async () => [] }, target);
   assert.deepEqual(result.devices, []);
   const cancelled = Object.assign(new Error('Cancelled'), { name: 'NotFoundError' });
-  await assert.rejects(requestCatalogDevices({ requestDevice: async () => { throw cancelled; } }, target), error => error === cancelled);
+  await assert.rejects(
+    requestCatalogDevices(
+      {
+        requestDevice: async () => {
+          throw cancelled;
+        }
+      },
+      target
+    ),
+    error => error === cancelled
+  );
 });
 
 test('the chooser selection is returned as the browser gave it, for the matcher to judge', async () => {

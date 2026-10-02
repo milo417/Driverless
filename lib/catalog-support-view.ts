@@ -20,20 +20,38 @@ export function getCatalogOptionStatus(options: readonly CatalogOption[]): Suppo
 }
 
 export function getCatalogSupportCounts(groups: readonly CatalogGroup[]): CatalogSupportCounts {
-  const counts: CatalogSupportCounts = { total: groups.length, adjustable: 0, readonly: 0, unadapted: 0, supported: 0, experimental: 0 };
+  const counts: CatalogSupportCounts = {
+    total: groups.length,
+    adjustable: 0,
+    readonly: 0,
+    unadapted: 0,
+    supported: 0,
+    experimental: 0
+  };
   for (const group of groups) {
     switch (getCatalogOptionStatus(group.options)) {
-      case 'supported': counts.adjustable++; break;
-      case 'experimental-support': counts.experimental++; break;
-      case 'read-only': counts.readonly++; break;
-      case 'not-adapted': counts.unadapted++; break;
+      case 'supported':
+        counts.adjustable++;
+        break;
+      case 'experimental-support':
+        counts.experimental++;
+        break;
+      case 'read-only':
+        counts.readonly++;
+        break;
+      case 'not-adapted':
+        counts.unadapted++;
+        break;
     }
   }
   counts.supported = counts.adjustable + counts.experimental + counts.readonly;
   return counts;
 }
 
-export function getCatalogFeatureCoverage(options: readonly CatalogOption[], feature: CatalogFeature): CatalogFeatureCoverage {
+export function getCatalogFeatureCoverage(
+  options: readonly CatalogOption[],
+  feature: CatalogFeature
+): CatalogFeatureCoverage {
   const states: CatalogFeatureCoverage[] = [];
   for (const option of options) {
     if (!option.matches.length) states.push('none');

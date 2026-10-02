@@ -6,14 +6,32 @@ import { DEMO_DEVICE } from '../shared/device-schema.mjs';
 
 const origin = 'https://review04.test';
 function report() {
-  return { schemaVersion: 1, consentVersion: 'device-report-v1', consent: true, submissionId: crypto.randomUUID(),
-    device: { ...structuredClone(DEMO_DEVICE), vendorId: 1234, productId: 5678, productName: 'Synthetic device' },
-    context: { model: '', connection: 'wired', firmware: '', notes: 'Synthetic report' } };
+  return {
+    schemaVersion: 1,
+    consentVersion: 'device-report-v1',
+    consent: true,
+    submissionId: crypto.randomUUID(),
+    device: {
+      ...structuredClone(DEMO_DEVICE),
+      vendorId: 1234,
+      productId: 5678,
+      productName: 'Synthetic device'
+    },
+    context: { model: '', connection: 'wired', firmware: '', notes: 'Synthetic report' }
+  };
 }
 async function setup() {
   const DB = await openTestDatabase();
   const env = { DB, PUBLIC_ORIGIN: origin };
-  const call = (body) => handleApi(new Request(origin + '/api/v1/reports', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env);
+  const call = body =>
+    handleApi(
+      new Request(origin + '/api/v1/reports', {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }),
+      env
+    );
   return { DB, call };
 }
 
@@ -21,26 +39,43 @@ async function setup() {
 // This makes the actual database race reproducible without sleep/timing luck.
 function gateInitialLookups(DB) {
   const query = DB.query;
-  let arrivals = 0, release;
-  const gate = new Promise(resolve => { release = resolve; });
+  let arrivals = 0,
+    release;
+  const gate = new Promise(resolve => {
+    release = resolve;
+  });
   DB.query = async (sql, values) => {
     const result = await query(sql, values);
-    if (sql.startsWith('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=')
-      && !result.rows.length && ++arrivals <= 2) { if (arrivals === 2) release(); await gate; }
+    if (
+      sql.startsWith(
+        'SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id='
+      ) &&
+      !result.rows.length &&
+      ++arrivals <= 2
+    ) {
+      if (arrivals === 2) release();
+      await gate;
+    }
     return result;
   };
 }
 
-test('review04: concurrent identical report retries return one creation and one duplicate', { timeout: 3000 }, async () => {
-  const { DB, call } = await setup();
-  gateInitialLookups(DB);
-  try {
-    const body = report();
-    const responses = await Promise.all([call(body), call(body)]);
-    assert.deepEqual(responses.map(r => r.status).sort(), [200, 201]);
-    const data = await Promise.all(responses.map(r => r.json()));
-    assert.deepEqual(data.map(r => r.duplicate).sort(), [false, true]);
-    assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count, 1);
-    assert.equal((await DB.query('SELECT reports_count FROM devices')).rows[0].reports_count, 1);
-  } finally { await DB.close(); }
-});
+test(
+  'review04: concurrent identical report retries return one creation and one duplicate',
+  { timeout: 3000 },
+  async () => {
+    const { DB, call } = await setup();
+    gateInitialLookups(DB);
+    try {
+      const body = report();
+      const responses = await Promise.all([call(body), call(body)]);
+      assert.deepEqual(responses.map(r => r.status).sort(), [200, 201]);
+      const data = await Promise.all(responses.map(r => r.json()));
+      assert.deepEqual(data.map(r => r.duplicate).sort(), [false, true]);
+      assert.equal((await DB.query('SELECT COUNT(*) AS count FROM reports')).rows[0].count, 1);
+      assert.equal((await DB.query('SELECT reports_count FROM devices')).rows[0].reports_count, 1);
+    } finally {
+      await DB.close();
+    }
+  }
+);

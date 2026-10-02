@@ -25,10 +25,25 @@
 }
 /* Hold the image still, then use 180ms moves for entry and exit. */
 @keyframes mouse-showcase-next {
-  0% { opacity: 0; transform: translateX(100%); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
-  6%, 88% { opacity: 1; transform: translateX(0); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
-  94%, 100% { opacity: 0; transform: translateX(-100%); }
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  6%,
+  88% {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mouse-showcase__mouse { animation: none; }
+  .mouse-showcase__mouse {
+    animation: none;
+  }
 }

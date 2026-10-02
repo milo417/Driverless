@@ -55,6 +55,6 @@ export function ioTracePlugin() {
       if (!/\/lib\/protocols\/.+\.ts$/.test(file) || file.endsWith('/registry.ts')) return null;
       const traced = injectTraceCalls(code, file);
       return traced === null ? null : { code: traced, map: null };
-    },
+    }
   };
 }

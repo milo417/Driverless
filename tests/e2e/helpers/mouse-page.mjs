@@ -21,28 +21,46 @@ export async function startApp() {
   const config = { configFile: join(root, 'vite.vps.config.ts'), root: join(root, 'vps'), logLevel: 'error' };
   const outDir = await mkdtemp(join(tmpdir(), 'driverless-e2e-page-'));
   await build({ ...config, build: { outDir, emptyOutDir: true } });
-  const server = await preview({ ...config, build: { outDir }, preview: { host: '127.0.0.1', port: 0, strictPort: true, open: false } });
+  const server = await preview({
+    ...config,
+    build: { outDir },
+    preview: { host: '127.0.0.1', port: 0, strictPort: true, open: false }
+  });
   return {
     url: `http://127.0.0.1:${server.httpServer.address().port}`,
-    async close() { await server.close(); await rm(outDir, { recursive: true, force: true }); },
+    async close() {
+      await server.close();
+      await rm(outDir, { recursive: true, force: true });
+    }
   };
 }
 
 export async function startBrowser() {
   const profileDir = await mkdtemp(join(tmpdir(), 'driverless-e2e-chrome-'));
   const chrome = await findChrome();
-  const { child, endpoint } = await launchChrome({ chrome, args: chromeArgs(profileDir, ['--window-size=1280,1000']) });
+  const { child, endpoint } = await launchChrome({
+    chrome,
+    args: chromeArgs(profileDir, ['--window-size=1280,1000'])
+  });
   let cdp;
-  try { cdp = await CDP.connect(endpoint); }
-  catch (error) { await stopChrome(child); throw error; }
+  try {
+    cdp = await CDP.connect(endpoint);
+  } catch (error) {
+    await stopChrome(child);
+    throw error;
+  }
   return {
     cdp,
     async close() {
-      try { await cdp.call('Browser.close'); } catch { /* already gone */ }
+      try {
+        await cdp.call('Browser.close');
+      } catch {
+        /* already gone */
+      }
       cdp.close();
       await stopChrome(child);
       await rm(profileDir, { recursive: true, force: true, maxRetries: 5 });
-    },
+    }
   };
 }
 
@@ -53,13 +71,16 @@ export async function startBrowser() {
 export function startAppAndBrowser() {
   const setup = {};
   let starting;
-  before(() => {
-    starting = (async () => {
-      setup.app = await startApp();
-      setup.browser = await startBrowser();
-    })();
-    return starting;
-  }, { timeout: 120000 }); // site build plus a cold Chrome start on a CI runner
+  before(
+    () => {
+      starting = (async () => {
+        setup.app = await startApp();
+        setup.browser = await startBrowser();
+      })();
+      return starting;
+    },
+    { timeout: 120000 }
+  ); // site build plus a cold Chrome start on a CI runner
   // When a name pattern leaves no test to run in the file, node runs `after`
   // without waiting for `before` to finish. Wait for it here, or Chrome and
   // the server outlive the file and the run never ends.
@@ -79,11 +100,18 @@ export function startAppAndBrowser() {
 // here also lets a test change the seed, for example the USB IDs. The script
 // replaces navigator.hid before any page script runs and exposes the device
 // model as window.DriverlessVirtualHid.
-const seed = JSON.parse(await readFile(join(root, 'research/artifacts/scyrox-virtual-seed-20260909.json'), 'utf8'));
-const deviceSource = await readFile(join(root, 'scripts/research/virtual-hid/scyrox-buttons-device.mjs'), 'utf8');
+const seed = JSON.parse(
+  await readFile(join(root, 'research/artifacts/scyrox-virtual-seed-20260909.json'), 'utf8')
+);
+const deviceSource = await readFile(
+  join(root, 'scripts/research/virtual-hid/scyrox-buttons-device.mjs'),
+  'utf8'
+);
 export function virtualScyroxScript(seedChanges = {}, { productName } = {}) {
   const script = renderScyroxVirtualHook(deviceSource, { ...seed, ...seedChanges });
-  return productName ? `${script}\nwindow.DriverlessVirtualHid.device.productName = ${JSON.stringify(productName)};\n` : script;
+  return productName
+    ? `${script}\nwindow.DriverlessVirtualHid.device.productName = ${JSON.stringify(productName)};\n`
+    : script;
 }
 
 // Page expressions. Each one is a string of JavaScript source, not a value:
@@ -159,7 +187,7 @@ export function catalogFixture(records) {
   return {
     devices: records,
     stats: { devices: records.length, sources: 0, upstreamVerified: 0 },
-    pagination: { offset: 0, limit: 200, total: records.length, hasMore: false },
+    pagination: { offset: 0, limit: 200, total: records.length, hasMore: false }
   };
 }
 
@@ -169,14 +197,20 @@ export function catalogFixture(records) {
 // /api/v1/compatibility are answered with it; otherwise they reach the preview
 // server, which has no API. The page closes after the test; a failed test
 // leaves a screenshot and the page text in outputs/e2e/.
-export async function openMousePage(t, { browser, app, deviceScript, scripts = [], locale = 'en', catalog, viewport, ready = 'connect' }) {
+export async function openMousePage(
+  t,
+  { browser, app, deviceScript, scripts = [], locale = 'en', catalog, viewport, ready = 'connect' }
+) {
   const { cdp } = browser;
   const { browserContextId } = await cdp.call('Target.createBrowserContext');
   const { targetId } = await cdp.call('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cdp.call('Target.attachToTarget', { targetId, flatten: true });
   const page = new MousePage(cdp, sessionId);
   t.after(async () => {
-    if (!t.passed) await page.saveFailure(t.name).catch(error => console.error('Could not save the failure screenshot:', error));
+    if (!t.passed)
+      await page
+        .saveFailure(t.name)
+        .catch(error => console.error('Could not save the failure screenshot:', error));
     await cdp.call('Target.disposeBrowserContext', { browserContextId });
   });
   await page.send('Runtime.enable');
@@ -185,13 +219,23 @@ export async function openMousePage(t, { browser, app, deviceScript, scripts = [
   if (viewport) await page.setViewport(viewport);
   // The app's language, and matching number formatting ("1,000 Hz") whatever the machine's locale.
   await page.send('Emulation.setLocaleOverride', { locale: locale === 'zh' ? 'zh-CN' : 'en-US' });
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('driverless-language', ${JSON.stringify(locale)});` });
-  for (const source of [deviceScript, ...scripts, recordRequestDevice].filter(Boolean)) await page.send('Page.addScriptToEvaluateOnNewDocument', { source });
+  await page.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `localStorage.setItem('driverless-language', ${JSON.stringify(locale)});`
+  });
+  for (const source of [deviceScript, ...scripts, recordRequestDevice].filter(Boolean))
+    await page.send('Page.addScriptToEvaluateOnNewDocument', { source });
   if (catalog) {
     const body = Buffer.from(JSON.stringify(catalog)).toString('base64');
     const stop = browser.cdp.onEvent(event => {
       if (event.sessionId !== sessionId || event.method !== 'Fetch.requestPaused') return;
-      page.send('Fetch.fulfillRequest', { requestId: event.params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }], body }).catch(() => {});
+      page
+        .send('Fetch.fulfillRequest', {
+          requestId: event.params.requestId,
+          responseCode: 200,
+          responseHeaders: [{ name: 'Content-Type', value: 'application/json' }],
+          body
+        })
+        .catch(() => {});
     });
     t.after(stop);
     await page.send('Fetch.enable', { patterns: [{ urlPattern: '*/api/v1/compatibility*' }] });
@@ -215,18 +259,33 @@ export async function connectScyrox(t, { browser, app, deviceScript = virtualScy
   const zh = options.locale === 'zh';
   await page.recordStatus();
   await page.click(button(zh ? '连接鼠标' : 'Connect mouse'));
-  await page.waitFor(`${status} === ${JSON.stringify(zh ? '设置读取成功' : 'Settings ready')}`, 'the settings to be read');
+  await page.waitFor(
+    `${status} === ${JSON.stringify(zh ? '设置读取成功' : 'Settings ready')}`,
+    'the settings to be read'
+  );
   return page;
 }
 
 class MousePage {
-  constructor(cdp, sessionId) { this.cdp = cdp; this.sessionId = sessionId; }
+  constructor(cdp, sessionId) {
+    this.cdp = cdp;
+    this.sessionId = sessionId;
+  }
 
-  send(method, params = {}) { return this.cdp.call(method, params, this.sessionId); }
+  send(method, params = {}) {
+    return this.cdp.call(method, params, this.sessionId);
+  }
 
   async evaluate(expression) {
-    const result = await this.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-    if (result.exceptionDetails) throw new Error(`Page error: ${result.exceptionDetails.exception?.description ?? result.exceptionDetails.text}`);
+    const result = await this.send('Runtime.evaluate', {
+      expression,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (result.exceptionDetails)
+      throw new Error(
+        `Page error: ${result.exceptionDetails.exception?.description ?? result.exceptionDetails.text}`
+      );
     return result.result.value;
   }
 
@@ -240,10 +299,16 @@ class MousePage {
     const deadline = Date.now() + timeoutMs;
     for (;;) {
       let value;
-      try { value = await this.evaluate(`(() => { const value = ${expression}; return value instanceof Node || value; })()`); }
-      catch (error) { throw new Error(`Failed while waiting for ${description}: ${error.message}`, { cause: error }); }
+      try {
+        value = await this.evaluate(
+          `(() => { const value = ${expression}; return value instanceof Node || value; })()`
+        );
+      } catch (error) {
+        throw new Error(`Failed while waiting for ${description}: ${error.message}`, { cause: error });
+      }
       if (value) return value;
-      if (Date.now() > deadline) throw new Error(`Timed out after ${timeoutMs} ms waiting for ${description}`);
+      if (Date.now() > deadline)
+        throw new Error(`Timed out after ${timeoutMs} ms waiting for ${description}`);
       await delay(20);
     }
   }
@@ -260,8 +325,18 @@ class MousePage {
       if (!el.contains(document.elementFromPoint(x, y))) throw new Error('Element is covered: ' + el.outerHTML.slice(0, 200));
       return { x, y };
     })()`);
-    await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...point });
-    await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...point });
+    await this.send('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      button: 'left',
+      clickCount: 1,
+      ...point
+    });
+    await this.send('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      button: 'left',
+      clickCount: 1,
+      ...point
+    });
   }
 
   // Replaces the text of an input the way typing does.
@@ -284,7 +359,9 @@ class MousePage {
       new MutationObserver(note).observe(document.body, { subtree: true, childList: true, characterData: true });
     })()`);
   }
-  statusHistory() { return this.evaluate('window.__statusHistory'); }
+  statusHistory() {
+    return this.evaluate('window.__statusHistory');
+  }
 
   // Emulates a window of this size: { width, height, mobile }.
   setViewport({ width, height, mobile = width < 700 }) {
@@ -301,25 +378,39 @@ class MousePage {
   // skip link, parked just above the window, would show up in the picture.
   async screenshot(path) {
     await this.evaluate('window.scrollTo(0, 0)');
-    const { data } = await this.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+    const { data } = await this.send('Page.captureScreenshot', {
+      format: 'png',
+      captureBeyondViewport: true
+    });
     await writeFile(path, Buffer.from(data, 'base64'));
   }
 
   // The URL of every request the page has made so far.
   requests() {
-    return this.cdp.events.filter(event => event.sessionId === this.sessionId && event.method === 'Network.requestWillBeSent').map(event => event.params.request.url);
+    return this.cdp.events
+      .filter(event => event.sessionId === this.sessionId && event.method === 'Network.requestWillBeSent')
+      .map(event => event.params.request.url);
   }
 
   // Uncaught exceptions the page has thrown so far.
   exceptions() {
-    return this.cdp.events.filter(event => event.sessionId === this.sessionId && event.method === 'Runtime.exceptionThrown')
-      .map(event => event.params.exceptionDetails.exception?.description ?? event.params.exceptionDetails.text);
+    return this.cdp.events
+      .filter(event => event.sessionId === this.sessionId && event.method === 'Runtime.exceptionThrown')
+      .map(
+        event => event.params.exceptionDetails.exception?.description ?? event.params.exceptionDetails.text
+      );
   }
 
   async saveFailure(name) {
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const slug = name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
     await mkdir(failureDir, { recursive: true });
-    const { data } = await this.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+    const { data } = await this.send('Page.captureScreenshot', {
+      format: 'png',
+      captureBeyondViewport: true
+    });
     await writeFile(join(failureDir, `${slug}.png`), Buffer.from(data, 'base64'));
     await writeFile(join(failureDir, `${slug}.txt`), await this.evaluate('document.body.innerText'));
     console.error(`Saved outputs/e2e/${slug}.png and .txt`);

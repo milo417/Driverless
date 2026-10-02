@@ -13,24 +13,61 @@ export const delay = ms => new Promise(resolveDelay => setTimeout(resolveDelay, 
 // usual install locations and PATH names are tried in order.
 export async function findChrome() {
   const explicit = process.env.CHROME_BIN;
-  const names = explicit ? [explicit] : process.platform === 'win32' ? ['chrome.exe', 'chromium.exe'] : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
-  const candidates = explicit && /[\\/\\\\]/.test(explicit) ? [resolve(explicit)] : [
-    ...(!explicit && process.platform === 'darwin' ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium'] : []),
-    ...(process.env.PATH || '').split(delimiter).filter(Boolean).flatMap(directory => names.map(name => join(directory, name))),
-  ];
+  const names = explicit
+    ? [explicit]
+    : process.platform === 'win32'
+      ? ['chrome.exe', 'chromium.exe']
+      : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
+  const candidates =
+    explicit && /[\\/\\\\]/.test(explicit)
+      ? [resolve(explicit)]
+      : [
+          ...(!explicit && process.platform === 'darwin'
+            ? [
+                '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+                '/Applications/Chromium.app/Contents/MacOS/Chromium'
+              ]
+            : []),
+          ...(process.env.PATH || '')
+            .split(delimiter)
+            .filter(Boolean)
+            .flatMap(directory => names.map(name => join(directory, name)))
+        ];
   for (const path of candidates) {
-    try { await access(path, constants.X_OK); return path; }
-    catch (error) { if (!['ENOENT', 'ENOTDIR', 'EACCES'].includes(error.code)) throw error; }
+    try {
+      await access(path, constants.X_OK);
+      return path;
+    } catch (error) {
+      if (!['ENOENT', 'ENOTDIR', 'EACCES'].includes(error.code)) throw error;
+    }
   }
-  throw new Error(explicit ? `CHROME_BIN is not executable: ${explicit}` : 'Chrome/Chromium is required for this browser test; set CHROME_BIN to an installed executable.');
+  throw new Error(
+    explicit
+      ? `CHROME_BIN is not executable: ${explicit}`
+      : 'Chrome/Chromium is required for this browser test; set CHROME_BIN to an installed executable.'
+  );
 }
 
 // Flags for a quiet, isolated headless Chrome that never talks to Google.
 export function chromeArgs(profileDir, extraArgs = []) {
-  return ['--headless', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profileDir}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-sync',
-    '--disable-breakpad', '--disable-crash-reporter', '--enable-logging=stderr', '--password-store=basic', '--use-mock-keychain',
-    ...extraArgs, 'about:blank'];
+  return [
+    '--headless',
+    '--remote-debugging-address=127.0.0.1',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profileDir}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-background-networking',
+    '--disable-component-update',
+    '--disable-sync',
+    '--disable-breakpad',
+    '--disable-crash-reporter',
+    '--enable-logging=stderr',
+    '--password-store=basic',
+    '--use-mock-keychain',
+    ...extraArgs,
+    'about:blank'
+  ];
 }
 
 // Starts Chrome and resolves once it prints its DevTools WebSocket endpoint.
@@ -40,7 +77,9 @@ export async function launchChrome({ chrome, args, cwd, env = process.env, start
   const logs = [];
   let spawnError;
   const child = spawn(chrome, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
-  child.on('error', error => { spawnError = error; });
+  child.on('error', error => {
+    spawnError = error;
+  });
   child.stdout.on('data', chunk => logs.push(chunk.toString()));
   child.stderr.on('data', chunk => logs.push(chunk.toString()));
   const deadline = Date.now() + startupTimeoutMs;
@@ -71,15 +110,19 @@ export async function stopChrome(child) {
 // returned by Target.attachToTarget with {flatten: true}. Events are kept in
 // `events` for tests that inspect console output or network requests.
 export class CDP {
-  sequence = 0; pending = new Map(); events = [];
+  sequence = 0;
+  pending = new Map();
+  events = [];
   constructor(ws, { timeoutMs = 8000 } = {}) {
-    this.ws = ws; this.timeoutMs = timeoutMs;
+    this.ws = ws;
+    this.timeoutMs = timeoutMs;
     ws.addEventListener('message', event => {
       const message = JSON.parse(event.data);
       if (message.id) {
         const task = this.pending.get(message.id);
         if (!task) return;
-        this.pending.delete(message.id); clearTimeout(task.timer);
+        this.pending.delete(message.id);
+        clearTimeout(task.timer);
         if (message.error) task.reject(new Error(`${task.method}: ${JSON.stringify(message.error)}`));
         else task.resolve(message.result);
       } else this.events.push(message);
@@ -87,31 +130,47 @@ export class CDP {
   }
   // Calls `listener` with every event from now on; returns a function that stops it.
   onEvent(listener) {
-    const handle = event => { const message = JSON.parse(event.data); if (!message.id) listener(message); };
+    const handle = event => {
+      const message = JSON.parse(event.data);
+      if (!message.id) listener(message);
+    };
     this.ws.addEventListener('message', handle);
     return () => this.ws.removeEventListener('message', handle);
   }
   static async connect(url, options) {
     const ws = new WebSocket(url);
-    await new Promise((resolveOpen, reject) => { ws.addEventListener('open', resolveOpen, { once: true }); ws.addEventListener('error', reject, { once: true }); });
+    await new Promise((resolveOpen, reject) => {
+      ws.addEventListener('open', resolveOpen, { once: true });
+      ws.addEventListener('error', reject, { once: true });
+    });
     return new CDP(ws, options);
   }
   call(method, params = {}, sessionId) {
     return new Promise((resolveCall, reject) => {
       const id = ++this.sequence;
-      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error(`CDP timeout: ${method}`)); }, this.timeoutMs);
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`CDP timeout: ${method}`));
+      }, this.timeoutMs);
       this.pending.set(id, { method, resolve: resolveCall, reject, timer });
       this.ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
     });
   }
   async evaluate(expression, sessionId) {
-    const result = await this.call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
+    const result = await this.call(
+      'Runtime.evaluate',
+      { expression, awaitPromise: true, returnByValue: true },
+      sessionId
+    );
     if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
     return result.result.value;
   }
   close() {
     this.ws.close();
-    for (const task of this.pending.values()) { clearTimeout(task.timer); task.reject(new Error('CDP closed')); }
+    for (const task of this.pending.values()) {
+      clearTimeout(task.timer);
+      task.reject(new Error('CDP closed'));
+    }
     this.pending.clear();
   }
 }

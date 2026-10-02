@@ -1,25 +1,33 @@
-import assert from "node:assert/strict";
-import test, { afterEach, beforeEach } from "node:test";
-import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import test, { afterEach, beforeEach } from 'node:test';
+import { fileURLToPath } from 'node:url';
 const env = {};
 const originalFetch = globalThis.fetch;
 const originalBackend = process.env.BACKEND_ORIGIN;
 const originalSecret = process.env.ORIGIN_SHARED_SECRET;
 
-const workerUrl = new URL("../dist-website/server/index.js", import.meta.url);
+const workerUrl = new URL('../dist-website/server/index.js', import.meta.url);
 const workerModule = import(workerUrl.href);
-const resetEnv = () => { for (const key of Object.keys(env)) delete env[key]; };
+const resetEnv = () => {
+  for (const key of Object.keys(env)) delete env[key];
+};
 beforeEach(resetEnv);
 afterEach(() => {
   resetEnv();
   globalThis.fetch = originalFetch;
-  for (const [key, value] of [['BACKEND_ORIGIN', originalBackend], ['ORIGIN_SHARED_SECRET', originalSecret]]) {
-    if (value === undefined) delete process.env[key]; else process.env[key] = value;
+  for (const [key, value] of [
+    ['BACKEND_ORIGIN', originalBackend],
+    ['ORIGIN_SHARED_SECRET', originalSecret]
+  ]) {
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
   }
 });
 
 function catalogProps(html) {
-  const chunks = [...html.matchAll(/self\.__VINEXT_RSC_CHUNKS__\.push\(("(?:\\.|[^"\\])*")\)/g)].map(match => JSON.parse(match[1])).join('');
+  const chunks = [...html.matchAll(/self\.__VINEXT_RSC_CHUNKS__\.push\(("(?:\\.|[^"\\])*")\)/g)]
+    .map(match => JSON.parse(match[1]))
+    .join('');
   const found = [];
   const visit = value => {
     if (!value || typeof value !== 'object') return;
@@ -40,29 +48,50 @@ function collapsedCatalog(html) {
   assert.doesNotMatch(markup, /<details class="compatibility-brand-group"[^>]*\bopen(?:="")?(?=\s|>)/);
 }
 async function expandedCatalog(data) {
-  const {createServer} = await import('vite');
-  const {renderToStaticMarkup} = await import('react-dom/server');
-  const {mount} = await import('./helpers/pro-review-catalog-hook-harness.mjs');
+  const { createServer } = await import('vite');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { mount } = await import('./helpers/pro-review-catalog-hook-harness.mjs');
   const root = fileURLToPath(new URL('..', import.meta.url));
-  const vite = await createServer({root, configFile:false, appType:'custom', resolve:{alias:{'@':root}}, optimizeDeps:{noDiscovery:true,include:[]}, server:{middlewareMode:true,hmr:false}});
+  const vite = await createServer({
+    root,
+    configFile: false,
+    appType: 'custom',
+    resolve: { alias: { '@': root } },
+    optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, hmr: false }
+  });
   let h;
   try {
-    h = await mount('components/compatibility-catalog.tsx', 'CompatibilityCatalog', {initialData:data}, {
-      '@/lib/i18n': {useI18n:()=>({locale:'zh',t:value=>value})},
-      '@/lib/catalog-lookup': {loadPublicCatalog(){throw new Error('No network expected');}},
-      '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
-      '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
-      '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
-      '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
-      'lucide-react': await import('lucide-react'),
-    });
+    h = await mount(
+      'components/compatibility-catalog.tsx',
+      'CompatibilityCatalog',
+      { initialData: data },
+      {
+        '@/lib/i18n': { useI18n: () => ({ locale: 'zh', t: value => value }) },
+        '@/lib/catalog-lookup': {
+          loadPublicCatalog() {
+            throw new Error('No network expected');
+          }
+        },
+        '@/lib/catalog-view': await vite.ssrLoadModule('/lib/catalog-view.ts'),
+        '@/shared/device-schema.mjs': await vite.ssrLoadModule('/shared/device-schema.mjs'),
+        '@/lib/catalog-support-view': await vite.ssrLoadModule('/lib/catalog-support-view.ts'),
+        '@/lib/protocols/adapter-metadata': await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts'),
+        'lucide-react': await import('lucide-react')
+      }
+    );
     collapsedCatalog(renderToStaticMarkup(h.flush()));
-    h.find(node=>node.type==='details'&&node.key==='fixture').props.onToggle({currentTarget:{open:true}});
+    h.find(node => node.type === 'details' && node.key === 'fixture').props.onToggle({
+      currentTarget: { open: true }
+    });
     return renderToStaticMarkup(h.flush());
-  } finally {h?.unmount();await vite.close();}
+  } finally {
+    h?.unmount();
+    await vite.close();
+  }
 }
 
-async function render(path = "/") {
+async function render(path = '/') {
   process.env.BACKEND_ORIGIN = env.BACKEND_ORIGIN || 'http://fixture-backend.test';
   process.env.ORIGIN_SHARED_SECRET = env.ORIGIN_SHARED_SECRET || '';
   globalThis.fetch = async (input, init) => {
@@ -70,61 +99,99 @@ async function render(path = "/") {
     throw new Error('No fixture backend');
   };
   const { default: handler } = await workerModule;
-  const request = new Request(new URL(path, 'http://localhost'), {headers: {accept: 'text/html'}});
+  const request = new Request(new URL(path, 'http://localhost'), { headers: { accept: 'text/html' } });
   return typeof handler === 'function' ? handler(request) : handler.fetch(request);
 }
 
-test("icons and canonical links point at the production site only in production", async () => {
+test('icons and canonical links point at the production site only in production', async () => {
   const saved = { NODE_ENV: process.env.NODE_ENV, PUBLIC_ORIGIN: process.env.PUBLIC_ORIGIN };
-  const metadataLinks = async path => [...(await (await render(path)).text()).matchAll(/<link\b[^>]*\brel="(?:icon|shortcut icon|canonical)"[^>]*>/g)].map(match => match[0].match(/href="([^"]*)"/)[1]);
+  const metadataLinks = async path =>
+    [
+      ...(await (await render(path)).text()).matchAll(
+        /<link\b[^>]*\brel="(?:icon|shortcut icon|canonical)"[^>]*>/g
+      )
+    ].map(match => match[0].match(/href="([^"]*)"/)[1]);
   try {
     // A local build: no origin, a loopback origin (npm run dev), or not production.
-    for (const env of [{}, { NODE_ENV: 'production' }, { NODE_ENV: 'production', PUBLIC_ORIGIN: 'http://127.0.0.1:4173' }, { NODE_ENV: 'development', PUBLIC_ORIGIN: 'https://driverless.click' }]) {
-      delete process.env.NODE_ENV; delete process.env.PUBLIC_ORIGIN; Object.assign(process.env, env);
+    for (const env of [
+      {},
+      { NODE_ENV: 'production' },
+      { NODE_ENV: 'production', PUBLIC_ORIGIN: 'http://127.0.0.1:4173' },
+      { NODE_ENV: 'development', PUBLIC_ORIGIN: 'https://driverless.click' }
+    ]) {
+      delete process.env.NODE_ENV;
+      delete process.env.PUBLIC_ORIGIN;
+      Object.assign(process.env, env);
       for (const path of ['/', '/docs']) {
         const response = await render(path);
-        assert.doesNotMatch(await response.text(), /driverless\.click/, `${path} with ${JSON.stringify(env)}`);
+        assert.doesNotMatch(
+          await response.text(),
+          /driverless\.click/,
+          `${path} with ${JSON.stringify(env)}`
+        );
       }
-      assert.deepEqual(await metadataLinks('/docs'), ['/favicon.svg?v=20260907-brand2', '/favicon.svg?v=20260907-brand2', '/docs']);
+      assert.deepEqual(await metadataLinks('/docs'), [
+        '/favicon.svg?v=20260907-brand2',
+        '/favicon.svg?v=20260907-brand2',
+        '/docs'
+      ]);
     }
     // The deploy sets NODE_ENV=production and the public HTTPS origin.
     Object.assign(process.env, { NODE_ENV: 'production', PUBLIC_ORIGIN: 'https://driverless.click' });
-    assert.deepEqual(await metadataLinks('/docs'), ['https://driverless.click/favicon.svg?v=20260907-brand2', 'https://driverless.click/favicon.svg?v=20260907-brand2', 'https://driverless.click/docs']);
+    assert.deepEqual(await metadataLinks('/docs'), [
+      'https://driverless.click/favicon.svg?v=20260907-brand2',
+      'https://driverless.click/favicon.svg?v=20260907-brand2',
+      'https://driverless.click/docs'
+    ]);
   } finally {
-    for (const [key, value] of Object.entries(saved)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   }
 });
 
-test("server-renders device rows through the configured VPS backend", async () => {
+test('server-renders device rows through the configured VPS backend', async () => {
   const requests = [];
   let backendData;
-  const fixtureModel = "SSR catalog fixture 8294";
-  env.BACKEND_ORIGIN = "http://mouselab-api.test";
-  env.ORIGIN_SHARED_SECRET = "fixture-only-origin-secret-32-characters";
+  const fixtureModel = 'SSR catalog fixture 8294';
+  env.BACKEND_ORIGIN = 'http://mouselab-api.test';
+  env.ORIGIN_SHARED_SECRET = 'fixture-only-origin-secret-32-characters';
   env.BACKEND = {
     async fetch(input, init) {
       requests.push(new Request(input, init));
-      return Response.json(backendData = {
-        devices: [{
-          id: "ssr-device", sourceId: "fixture-source", brand: "Fixture", model: fixtureModel,
-          protocol: "not-declared", identifiers: [{ vendorId: 4660, productId: 22136 }],
-          identityKind: "usb-product", sourceUrl: "https://example.test/catalog",
-          upstreamStatus: "not-stated", upstreamVerified: null, mouseLabStatus: "catalog-only",
-        }],
-        stats: { devices: 1, sources: 1, upstreamVerified: 0 },
-        pagination: { offset: 0, limit: 40, total: 1, hasMore: false },
-      });
-    },
+      return Response.json(
+        (backendData = {
+          devices: [
+            {
+              id: 'ssr-device',
+              sourceId: 'fixture-source',
+              brand: 'Fixture',
+              model: fixtureModel,
+              protocol: 'not-declared',
+              identifiers: [{ vendorId: 4660, productId: 22136 }],
+              identityKind: 'usb-product',
+              sourceUrl: 'https://example.test/catalog',
+              upstreamStatus: 'not-stated',
+              upstreamVerified: null,
+              mouseLabStatus: 'catalog-only'
+            }
+          ],
+          stats: { devices: 1, sources: 1, upstreamVerified: 0 },
+          pagination: { offset: 0, limit: 40, total: 1, hasMore: false }
+        })
+      );
+    }
   };
 
-  const response = await render("/support");
+  const response = await render('/support');
   assert.equal(response.status, 200);
   // The framework can render separate HTML/RSC passes. Every backend call
   // must still use the configured origin and server-only credential.
   assert.ok(requests.length > 0);
   for (const request of requests) {
-    assert.equal(request.url, "http://mouselab-api.test/api/v1/compatibility?limit=40");
-    assert.equal(request.headers.get("x-mouselab-origin-token"), env.ORIGIN_SHARED_SECRET);
+    assert.equal(request.url, 'http://mouselab-api.test/api/v1/compatibility?limit=40');
+    assert.equal(request.headers.get('x-mouselab-origin-token'), env.ORIGIN_SHARED_SECRET);
   }
   const html = await response.text();
   collapsedCatalog(html);
@@ -133,21 +200,30 @@ test("server-renders device rows through the configured VPS backend", async () =
   assert.equal(props.initialQuery, '');
   // Preserve row assertions after the actual TSX expansion handler runs.
   const expanded = await expandedCatalog(props.initialCatalog);
-  const renderedRows = [...expanded.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].map(match=>match[1]).join("");
-  const renderedText = renderedRows.replace(/<[^>]*>/g, "");
+  const renderedRows = [...expanded.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)]
+    .map(match => match[1])
+    .join('');
+  const renderedText = renderedRows.replace(/<[^>]*>/g, '');
   assert.ok(renderedText.includes(fixtureModel));
-  const fixtureRow = renderedRows.match(/<tr\b[^>]*class="compatibility-record"[^>]*>[\s\S]*?SSR catalog fixture 8294[\s\S]*?<\/tr>/)?.[0] || '';
+  const fixtureRow =
+    renderedRows.match(
+      /<tr\b[^>]*class="compatibility-record"[^>]*>[\s\S]*?SSR catalog fixture 8294[\s\S]*?<\/tr>/
+    )?.[0] || '';
   assert.match(fixtureRow.replace(/<[^>]*>/g, ''), /SSR catalog fixture 8294连接未注明/);
   assert.doesNotMatch(fixtureRow, /1234:5678/);
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
 });
 
-test("backend failure leaves a usable server-rendered device catalog shell", async () => {
-  env.BACKEND_ORIGIN = "http://mouselab-api.test";
-  env.ORIGIN_SHARED_SECRET = "fixture-only-origin-secret-32-characters";
-  env.BACKEND = { async fetch() { throw new Error("fixture-backend-unavailable"); } };
+test('backend failure leaves a usable server-rendered device catalog shell', async () => {
+  env.BACKEND_ORIGIN = 'http://mouselab-api.test';
+  env.ORIGIN_SHARED_SECRET = 'fixture-only-origin-secret-32-characters';
+  env.BACKEND = {
+    async fetch() {
+      throw new Error('fixture-backend-unavailable');
+    }
+  };
 
-  const response = await render("/support");
+  const response = await render('/support');
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /aria-label="设备支持目录"/);
@@ -177,7 +253,10 @@ test('home, demo and documentation have distinct server-rendered entry points', 
   const configPanelId = configTab.match(/aria-controls="([^"]+)"/)?.[1];
   assert.ok(configPanelId);
   const panels = demoMarkup.match(/<div\b[^>]*role="tabpanel"[^>]*>/g) || [];
-  assert.match(panels.find(panel => panel.includes(`id="${configPanelId}"`)) || '', /\bhidden(?:="")?(?=\s|>)/);
+  assert.match(
+    panels.find(panel => panel.includes(`id="${configPanelId}"`)) || '',
+    /\bhidden(?:="")?(?=\s|>)/
+  );
   // Restored demo exposes each DPI stage directly; hardware save controls are separate.
   assert.equal((demoMarkup.match(/aria-label="档位 [1-5] DPI"/g) || []).length, 5);
   assert.doesNotMatch(demoMarkup, /应用到演示/);
@@ -209,7 +288,7 @@ test('home, demo and documentation have distinct server-rendered entry points', 
     '/docs/compatibility': '兼容性与硬件 / Compatibility / Driverless',
     '/docs/privacy': '隐私说明 / Privacy / Driverless',
     '/docs/contributing': '参与适配 / Contributing / Driverless',
-    '/docs/about': '关于与来源 / About and sources / Driverless',
+    '/docs/about': '关于与来源 / About and sources / Driverless'
   };
   for (const [path, title] of Object.entries(docTitles)) {
     const page = await render(path);
@@ -226,12 +305,28 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   const requests = [];
   env.BACKEND_ORIGIN = 'http://mouselab-api.test';
   env.ORIGIN_SHARED_SECRET = 'fixture-only-origin-secret-32-characters';
-  env.BACKEND = { async fetch(input, init) {
-    const request = new Request(input, init);
-    requests.push(request);
-    const filtered = new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
-    return Response.json({ devices: [{id: 'search-result', model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture', brand: 'Fixture', protocol: 'not-declared', identityKind: 'usb-product', identifiers: [{vendorId: 0x373E, productId: 0x006B}]}], stats: {devices: 589, sources: 2}, pagination: {offset: 0, limit: 40, total: 1, hasMore: false} });
-  }};
+  env.BACKEND = {
+    async fetch(input, init) {
+      const request = new Request(input, init);
+      requests.push(request);
+      const filtered =
+        new URL(request.url).searchParams.has('query') || new URL(request.url).searchParams.has('vendorId');
+      return Response.json({
+        devices: [
+          {
+            id: 'search-result',
+            model: filtered ? 'Finalmouse Filtered SSR result' : 'Unfiltered fixture',
+            brand: 'Fixture',
+            protocol: 'not-declared',
+            identityKind: 'usb-product',
+            identifiers: [{ vendorId: 0x373e, productId: 0x006b }]
+          }
+        ],
+        stats: { devices: 589, sources: 2 },
+        pagination: { offset: 0, limit: 40, total: 1, hasMore: false }
+      });
+    }
+  };
   const response = await render('/support?query=Finalmouse');
   assert.equal(response.status, 200);
   assert.ok(requests.length);
@@ -245,9 +340,9 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   assert.equal(hydrated.initialQuery, 'Finalmouse');
   assert.equal(hydrated.initialCatalog.devices.length, 1);
   assert.equal(hydrated.initialCatalog.devices[0].model, 'Finalmouse Filtered SSR result');
-  assert.deepEqual(hydrated.initialCatalog.devices[0].identifiers, [{vendorId:0x373E,productId:0x006B}]);
+  assert.deepEqual(hydrated.initialCatalog.devices[0].identifiers, [{ vendorId: 0x373e, productId: 0x006b }]);
   assert.equal(hydrated.initialCatalog.stats.devices, 589);
-  assert.deepEqual(hydrated.initialCatalog.pagination, {offset:0,limit:40,total:1,hasMore:false});
+  assert.deepEqual(hydrated.initialCatalog.pagination, { offset: 0, limit: 40, total: 1, hasMore: false });
   assert.doesNotMatch(html, /fixture-only-origin-secret/);
   for (const request of requests) {
     const url = new URL(request.url);
@@ -260,10 +355,14 @@ test('catalog search uses the same query in SSR and the hydrated search field', 
   const usb = await render('/support?query=373E%3A006B');
   assert.equal(usb.status, 200);
   assert.ok(requests.length);
-  assert.ok(requests.some(request => {
-    const params = new URL(request.url).searchParams;
-    return params.get('vendorId') === '0x373E' && params.get('productId') === '0x006B' && !params.has('query');
-  }));
+  assert.ok(
+    requests.some(request => {
+      const params = new URL(request.url).searchParams;
+      return (
+        params.get('vendorId') === '0x373E' && params.get('productId') === '0x006B' && !params.has('query')
+      );
+    })
+  );
   const usbHtml = await usb.text();
   assert.match(usbHtml, /value="373E:006B"/);
   assert.equal(catalogProps(usbHtml).initialQuery, '373E:006B');

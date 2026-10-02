@@ -14,8 +14,16 @@ const CATALOG_MARKER = 'compatibility-brand-group';
 export function releaseChecks({ apiOrigin, websiteOrigin }) {
   return [
     { name: 'website renders', url: `${websiteOrigin}/`, accept: body => body.includes('Driverless') },
-    { name: 'API is healthy', url: `${apiOrigin}/api/v1/health`, accept: body => JSON.parse(body).ok === true },
-    { name: 'support catalog is served through the API ingress', url: `${apiOrigin}/support`, accept: body => body.includes(CATALOG_MARKER) },
+    {
+      name: 'API is healthy',
+      url: `${apiOrigin}/api/v1/health`,
+      accept: body => JSON.parse(body).ok === true
+    },
+    {
+      name: 'support catalog is served through the API ingress',
+      url: `${apiOrigin}/support`,
+      accept: body => body.includes(CATALOG_MARKER)
+    }
   ];
 }
 
@@ -24,7 +32,7 @@ async function passes(check, { secret, attempts, delayMs }) {
     try {
       const response = await fetch(check.url, {
         headers: { 'x-mouselab-origin-token': secret },
-        signal: AbortSignal.timeout(5000),
+        signal: AbortSignal.timeout(5000)
       });
       if (response.ok && check.accept(await response.text())) return true;
     } catch {
@@ -41,7 +49,7 @@ export async function checkRelease({
   websiteOrigin = process.env.WEBSITE_ORIGIN ?? 'http://127.0.0.1:3001',
   attempts = ATTEMPTS,
   delayMs = DELAY_MS,
-  log = console.log,
+  log = console.log
 } = {}) {
   if (!secret) throw new Error('ORIGIN_SHARED_SECRET is required to check a release.');
   for (const check of releaseChecks({ apiOrigin, websiteOrigin })) {
