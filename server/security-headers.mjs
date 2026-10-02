@@ -1,0 +1,22 @@
+import { randomBytes } from 'node:crypto';
+
+export const securityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Permissions-Policy': 'hid=(self), camera=(), microphone=(), geolocation=()',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+};
+
+export function createPageSecurityHeaders() {
+  const nonce = randomBytes(16).toString('base64');
+  return {
+    ...securityHeaders,
+    'Content-Security-Policy': securityHeaders['Content-Security-Policy'].replace(
+      "script-src 'self'",
+      `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+    ),
+    'Cache-Control': 'no-store'
+  };
+}

@@ -6,6 +6,7 @@ import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createPageSecurityHeaders, securityHeaders } from './security-headers.mjs';
 
 const packageRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const clientRoot = resolve(packageRoot, 'dist-website/client');
@@ -53,6 +54,7 @@ const contentTypes = {
 };
 
 const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, async (req, res) => {
+  for (const [name, value] of Object.entries(securityHeaders)) res.setHeader(name, value);
   try {
     const rawUrl = req.url ?? '/';
     if (rawUrl.startsWith('//') || rawUrl.startsWith('\\\\')) return sendText(res, 404, 'Not found');
@@ -81,6 +83,10 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
       if (Array.isArray(value)) value.forEach(item => headers.append(name, item));
       else headers.set(name, value);
     }
+    // Vinext reads this request policy and stamps its SSR/bootstrap scripts with
+    // the same nonce. Always replace any policy supplied by the caller.
+    const pageHeaders = createPageSecurityHeaders();
+    headers.set('content-security-policy', pageHeaders['Content-Security-Policy']);
     const abort = new AbortController();
     req.once('aborted', () => abort.abort());
     const request = new Request(url, { method: req.method, headers, signal: abort.signal });
@@ -91,7 +97,7 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
       if (await serveStatic(decodeStaticPath(staticPath), req, res, response.status)) return;
       return sendText(res, 404, 'Not found');
     }
-    await sendResponse(res, req, response);
+    await sendResponse(res, req, response, pageHeaders);
   } catch (error) {
     if (res.destroyed) return;
     console.error('[website] request failed:', error instanceof Error ? error.message : error);
@@ -204,11 +210,12 @@ async function serveStatic(pathname, req, res, statusCode = 200) {
   return true;
 }
 
-async function sendResponse(res, req, response) {
+async function sendResponse(res, req, response, pageHeaders) {
   for (const [name, value] of response.headers) {
     if (hopByHopHeaders.has(name) || name === 'x-vinext-static-file') continue;
     res.setHeader(name, value);
   }
+  for (const [name, value] of Object.entries(pageHeaders)) res.setHeader(name, value);
   res.setHeader('X-Driverless-Renderer', 'vps');
   res.writeHead(response.status);
   if (req.method === 'HEAD' || !response.body) {

@@ -5,6 +5,7 @@ import { once } from 'node:events';
 import { proxyWebsitePage, validateWebsiteOrigin } from '../server/website-proxy.mjs';
 
 const secret = 'website-proxy-test-secret-0000000000000000';
+const pagePolicy = "default-src 'self'; script-src 'nonce-renderer-test' 'strict-dynamic'";
 const start = async handler => {
   const server = createServer(handler);
   server.listen(0, '127.0.0.1');
@@ -22,6 +23,7 @@ test('website proxy authenticates private ingress and streams SSR/RSC without fo
     calls.push({ url: req.url, headers: req.headers });
     res.writeHead(200, {
       'Content-Type': req.headers.rsc ? 'text/x-component' : 'text/html',
+      'Content-Security-Policy': pagePolicy,
       'Set-Cookie': 'secret=1'
     });
     res.end('<main>Rendered on VPS</main>');
@@ -48,6 +50,7 @@ test('website proxy authenticates private ingress and streams SSR/RSC without fo
     assert.equal(await response.text(), '<main>Rendered on VPS</main>');
     assert.equal(response.headers.get('content-type'), 'text/x-component');
     assert.equal(response.headers.get('set-cookie'), null);
+    assert.equal(response.headers.get('content-security-policy'), pagePolicy);
     assert.equal(calls[0].url, '/support?query=CRDRAKO');
     assert.equal(calls[0].headers.rsc, '1');
     for (const key of ['cookie', 'authorization', 'x-forwarded-host'])
