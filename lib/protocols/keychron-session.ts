@@ -1,5 +1,5 @@
 import type { HidCollection, HidDevice } from '../hid';
-import { reportBytes as byteLength } from './core/descriptor';
+import { hasValidCollectionUsage, reportBytes as byteLength } from './core/descriptor';
 import type { DeviceRuntimeState } from './runtime';
 import { DeviceError, OptionalReadFailure } from './core/device-error';
 import { HidSession } from './core/session';
@@ -82,12 +82,7 @@ export function matchKeychronAdapter(device: HidDevice): KeychronM6Match | null 
       !Array.isArray(node.inputReports) ||
       !Array.isArray(node.outputReports) ||
       !Array.isArray(node.featureReports) ||
-      !Number.isInteger(node.usagePage) ||
-      node.usagePage < 0 ||
-      node.usagePage > 65535 ||
-      !Number.isInteger(node.usage) ||
-      node.usage < 0 ||
-      node.usage > 65535
+      !hasValidCollectionUsage(node)
     )
       return null;
     const protectedNode = protectedParent || node.usagePage < 0xff00;
