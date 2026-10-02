@@ -3,7 +3,7 @@ import type { HidCollection, HidDevice } from '../hid';
 import type { DeviceSettingGroup } from './settings-types';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
-import { reportBytes } from './core/descriptor';
+import { hasValidCollectionUsage, reportBytes } from './core/descriptor';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {
@@ -163,15 +163,7 @@ export function matchFinalmouseAdapter(device: HidDevice): FinalmouseAdapterMatc
       !Array.isArray(collection.children)
     )
       return null;
-    if (
-      !Number.isInteger(collection.usagePage) ||
-      collection.usagePage < 0 ||
-      collection.usagePage > 65535 ||
-      !Number.isInteger(collection.usage) ||
-      collection.usage < 0 ||
-      collection.usage > 65535
-    )
-      return null;
+    if (!hasValidCollectionUsage(collection)) return null;
     const inReports = collection.inputReports.filter(report => report?.reportId === inputReportId);
     const outReports = collection.outputReports.filter(report => report?.reportId === outputReportId);
     inputs += inReports.length;

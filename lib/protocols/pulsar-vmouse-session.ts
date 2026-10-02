@@ -1,3 +1,4 @@
+import { hasValidCollectionUsage } from './core/descriptor';
 import type { DeviceSettingGroup } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
 import { PULSAR_DEVICES } from './adapter-metadata';
@@ -175,14 +176,7 @@ export function matchPulsarVAdapter(device: HidDevice): PulsarVAdapterMatch | nu
     ) {
       return null;
     }
-    if (
-      !Number.isInteger(collection.usagePage) ||
-      collection.usagePage < 0 ||
-      collection.usagePage > 65535 ||
-      !Number.isInteger(collection.usage) ||
-      collection.usage < 0 ||
-      collection.usage > 65535
-    ) {
+    if (!hasValidCollectionUsage(collection)) {
       return null;
     }
     const protectedCollection = protectedParent || collection.usagePage < 0xff00;

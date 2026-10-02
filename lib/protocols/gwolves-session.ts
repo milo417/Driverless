@@ -1,5 +1,5 @@
 import type { HidDevice } from '../hid';
-import { reportBytes } from './core/descriptor';
+import { hasValidCollectionUsage, reportBytes } from './core/descriptor';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
@@ -94,12 +94,7 @@ export function matchGwolvesAdapter(device: HidDevice): GwolvesAdapterMatch | nu
       !Array.isArray(top.inputReports) ||
       !Array.isArray(top.outputReports) ||
       !Array.isArray(top.children) ||
-      !Number.isInteger(top.usagePage) ||
-      top.usagePage < 0 ||
-      top.usagePage > 65535 ||
-      !Number.isInteger(top.usage) ||
-      top.usage < 0 ||
-      top.usage > 65535
+      !hasValidCollectionUsage(top)
     )
       return null;
     const ins = top.inputReports.filter(report => report?.reportId === 8);
