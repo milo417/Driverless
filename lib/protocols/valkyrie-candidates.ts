@@ -1,4 +1,5 @@
-import type { HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice } from '../hid';
+import { reportBytes } from './core/descriptor';
 
 export const VALKYRIE_MODEL_SOURCE = 'https://vkhub.valkyrie.com.cn/js/index.a72343d0.js';
 export const VALKYRIE_PROTOCOL_SOURCE = 'https://vkhub.valkyrie.com.cn/js/54f33508.js';
@@ -48,24 +49,6 @@ export const VALKYRIE_CANDIDATES: readonly ValkyrieCandidate[] = Object.freeze(
     }
   ].map(row => Object.freeze(row as ValkyrieCandidate))
 );
-function reportBytes(report: HidReport): number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 1024
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
 export function valkyrieCandidate(device: HidDevice): ValkyrieCandidate | null {
   const candidate =
     device &&

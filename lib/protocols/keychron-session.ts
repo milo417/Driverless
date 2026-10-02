@@ -1,4 +1,5 @@
-import type { HidCollection, HidDevice, HidReport } from '../hid';
+import type { HidCollection, HidDevice } from '../hid';
+import { reportBytes as byteLength } from './core/descriptor';
 import type { DeviceRuntimeState } from './runtime';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
@@ -57,24 +58,6 @@ export interface KeychronM6Session extends EventTarget {
   ): Promise<DeviceRuntimeState>;
   cancel(): void;
   disconnect(): Promise<void>;
-}
-function byteLength(report: HidReport): number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 1024
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
 }
 export function matchKeychronAdapter(device: HidDevice): KeychronM6Match | null {
   if (!device || !Array.isArray(device.collections) || device.collections.length > 64) return null;
