@@ -348,7 +348,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<PulsarCState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'dpi' }, consent, (snapshot, state) =>
       this.dpiPatch(snapshot, state.activeDpiStage!.current, value)
     );
@@ -376,12 +376,12 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       data: encodePulsarCDpi(value, previous.x === previous.y ? value : previous.y, snapshot.identity)
     };
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<PulsarCState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'dpiStage', item: stage }, consent, snapshot =>
       this.dpiPatch(snapshot, stage, value)
     );
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<PulsarCState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'activeDpiStage', item: stage }, consent, (_snapshot, state) => {
       if (!state.activeDpiStage!.options.includes(stage))
         throw this.fail('unavailable', 'DPI stage is not enabled in the displayed settings.', {
@@ -391,7 +391,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       return { address: 4, data: encodePulsarCScalar(stage - 1) };
     });
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<PulsarCState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'pollingRate' }, consent, (_snapshot, state) => {
       if (!state.pollingRate!.options.includes(value))
         throw this.fail('invalid-value', 'Polling rate is not supported by the displayed connection.', {
@@ -404,7 +404,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
   setDpiColor(
     stage: number,
     color: { r: number; g: number; b: number },
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<PulsarCState> {
     const draft = { ...color };
     return this.edit({ setting: 'dpiColor', item: stage }, consent, (_snapshot, state) => {
@@ -416,7 +416,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       return { address: 44 + (stage - 1) * 4, data: encodePulsarCColor(draft) };
     });
   }
-  setDebounce(value: number, consent?: { confirm: true }): Promise<PulsarCState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'debounce' }, consent, (_snapshot, state) => {
       if (!state.debounce || !Number.isInteger(value) || value < 0 || value > state.debounce.max)
         throw this.fail('unavailable', 'Debounce is unavailable or outside the displayed range.', {
@@ -426,7 +426,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       return { address: 169, data: encodePulsarCScalar(value) };
     });
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<PulsarCState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'motionSync' }, consent, (_snapshot, state) => {
       if (!state.motionSync || typeof value !== 'boolean')
         throw this.fail('unavailable', 'Motion Sync is unavailable in the displayed settings.', {
@@ -436,7 +436,7 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       return { address: 171, data: encodePulsarCScalar(value ? 1 : 0) };
     });
   }
-  setAngleSnapping(value: boolean, consent?: { confirm: true }): Promise<PulsarCState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<PulsarCState> {
     return this.edit({ setting: 'angleSnapping' }, consent, (_snapshot, state) => {
       if (!state.angleSnapping || typeof value !== 'boolean')
         throw this.fail('unavailable', 'Angle snapping is unavailable in the displayed settings.', {

@@ -69,13 +69,9 @@ export interface GwolvesSession extends EventTarget {
   connect(): Promise<GwolvesDeviceState>;
   read(): Promise<GwolvesDeviceState>;
   /** Scalar controls edit X only; {x,y} explicitly sets both axes. */
-  setDpi(value: GWolvesDpiValue, consent?: { confirm: true }): Promise<GwolvesDeviceState>;
-  setDpiStage(
-    stage: number,
-    value: GWolvesDpiValue,
-    consent?: { confirm: true }
-  ): Promise<GwolvesDeviceState>;
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<GwolvesDeviceState>;
+  setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<GwolvesDeviceState>;
+  setDpiStage(stage: number, value: GWolvesDpiValue, consent: { confirm: true }): Promise<GwolvesDeviceState>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<GwolvesDeviceState>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -259,7 +255,7 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
     target: WriteTarget,
     operation: 'dpi' | 'polling',
     value: GWolvesDpiValue,
-    consent?: { confirm: true },
+    consent: { confirm: true },
     stage?: number
   ): Promise<GwolvesDeviceState> {
     return this.writeSetting(target, consent, () => {
@@ -306,13 +302,13 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
       };
     });
   }
-  setDpi(value: GWolvesDpiValue, consent?: { confirm: true }): Promise<GwolvesDeviceState> {
+  setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<GwolvesDeviceState> {
     return this.setValue({ setting: 'dpi' }, 'dpi', value, consent);
   }
   setDpiStage(
     stage: number,
     value: GWolvesDpiValue,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<GwolvesDeviceState> {
     if (!Number.isInteger(stage))
       return Promise.reject(
@@ -323,7 +319,7 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
       );
     return this.setValue({ setting: 'dpiStage', item: stage }, 'dpi', value, consent, stage);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<GwolvesDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<GwolvesDeviceState> {
     return this.setValue({ setting: 'pollingRate' }, 'polling', value, consent);
   }
 }

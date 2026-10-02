@@ -215,7 +215,7 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
   private mutate(
     target: WriteTarget,
     change: RoccatChange,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown || this.refreshRequired)
@@ -250,20 +250,20 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     if (!this.shown)
       return Promise.reject(
         this.fail('not-connected', 'Connect the ROCCAT mouse first.', { keepSession: true, setting: 'dpi' })
       );
     return this.mutate({ setting: 'dpi' }, { field: 'dpi', stage: this.shown[17] + 1, value }, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.mutate({ setting: 'dpiStage', item: stage }, { field: 'dpi', stage, value }, consent);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.mutate({ setting: 'activeDpiStage', item: stage }, { field: 'active', stage }, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.mutate({ setting: 'pollingRate' }, { field: 'polling', value }, consent);
   }
 }
