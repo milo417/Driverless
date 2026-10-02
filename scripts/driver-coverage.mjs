@@ -10,7 +10,7 @@ import {
   stableJson,
   textValue,
   uint16
-} from './research-core.mjs';
+} from './research/core.mjs';
 
 export const COVERAGE_VERSION = 'driver-coverage-v1';
 export const INPUT_PATHS = [

@@ -8,6 +8,9 @@ import ts from 'typescript';
 // code: research/ holds unshipped protocol work; scripts/research/ holds its tooling.
 const root = resolve(import.meta.dirname, '..');
 const RESEARCH_DIRECTORIES = [join(root, 'research'), join(root, 'scripts/research')];
+const RESEARCH_ENTRIES = new Set(
+  ['core', 'run', 'collect'].map(name => join(root, `scripts/research-${name}.mjs`))
+);
 const PRODUCT_DIRECTORIES = ['app', 'components', 'server', 'worker', 'shared', 'types', 'lib'];
 const SOURCE_FILE = /\.(?:ts|tsx|mts|mjs|js|jsx)$/;
 const TEST_FILE = /\.test\.[a-z]+$/;
@@ -38,6 +41,8 @@ function resolveSpecifier(file, specifier) {
 }
 
 function isInsideResearch(path) {
+  // Compatibility entry points lead to the same research implementations.
+  if (RESEARCH_ENTRIES.has(path) || RESEARCH_ENTRIES.has(`${path}.mjs`)) return true;
   return RESEARCH_DIRECTORIES.some(directory => {
     const inside = relative(directory, path);
     return inside === '' || (!inside.startsWith('..') && !isAbsolute(inside));

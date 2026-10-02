@@ -52,7 +52,7 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Check committed offline evidence
-        run: node scripts/research-run.mjs --check
+        run: node scripts/research/run.mjs --check
       - name: Check committed driver coverage
         run: node scripts/driver-coverage.mjs --check
       - name: Type-check research protocols
@@ -61,10 +61,10 @@ jobs:
         run: npm run test:research
       - name: Refresh public static source
         if: github.event_name == 'schedule' || inputs.refresh_supported_list
-        run: node scripts/research-collect.mjs --out research/collected/openmouse-supported.json
+        run: node scripts/research/collect.mjs --out research/collected/openmouse-supported.json
       - name: Build refreshed research artifact
         if: github.event_name == 'schedule' || inputs.refresh_supported_list
-        run: node scripts/research-run.mjs --supported research/collected/openmouse-supported.json --out research/latest
+        run: node scripts/research/run.mjs --supported research/collected/openmouse-supported.json --out research/latest
       - name: Upload reviewable results
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
