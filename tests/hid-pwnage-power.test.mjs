@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { PwnageMemoryDevice as Device } from './helpers/pwnage-memory-device.mjs';
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 const timer = globalThis.setTimeout;
 globalThis.setTimeout = (fn, ms, ...args) => timer(fn, ms === 10 ? 1 : ms, ...args);
 after(async () => {
