@@ -2,6 +2,7 @@ import { secretMatches } from '../shared/secret-matches.mjs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
+/** @param {string | undefined} value */
 export function validateWebsiteOrigin(value) {
   if (!value) return null;
   const url = new URL(value);
@@ -11,7 +12,12 @@ export function validateWebsiteOrigin(value) {
   return url.origin;
 }
 
-/** The existing private API ingress also routes page requests to the SSR service. */
+/**
+ * The existing private API ingress also routes page requests to the SSR service.
+ * @param {import('node:http').IncomingMessage} req
+ * @param {import('node:http').ServerResponse} res
+ * @param {{websiteOrigin: string, originSecret: string | null, publicOrigin: string}} options
+ */
 export async function proxyWebsitePage(req, res, { websiteOrigin, originSecret, publicOrigin }) {
   const supplied = req.headers['x-mouselab-origin-token'];
   const trusted =
@@ -21,7 +27,7 @@ export async function proxyWebsitePage(req, res, { websiteOrigin, originSecret, 
     res.end('Unauthorized');
     return;
   }
-  if (!['GET', 'HEAD'].includes(req.method)) {
+  if (!['GET', 'HEAD'].includes(/** @type {string} */ (req.method))) {
     res.writeHead(405, { Allow: 'GET, HEAD' });
     res.end();
     return;
@@ -64,8 +70,10 @@ export async function proxyWebsitePage(req, res, { websiteOrigin, originSecret, 
     delete outgoing['transfer-encoding'];
     outgoing['cache-control'] = 'no-store';
     res.writeHead(upstream.status, outgoing);
-    if (upstream.body && req.method !== 'HEAD') await pipeline(Readable.fromWeb(upstream.body), res);
-    else res.end();
+    if (upstream.body && req.method !== 'HEAD') {
+      const body = /** @type {import('node:stream/web').ReadableStream<Uint8Array>} */ (upstream.body);
+      await pipeline(Readable.fromWeb(body), res);
+    } else res.end();
   } catch {
     if (res.destroyed) return;
     if (!res.headersSent) {

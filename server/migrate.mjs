@@ -3,14 +3,16 @@
 //   DATABASE_URL=postgresql://... node server/migrate.mjs
 import { migratePostgres } from './postgres.mjs';
 
+/** @param {string} message */
 function log(message) {
   console.log(`[migrate ${new Date().toISOString()}] ${message}`);
 }
 
 // Host, port and database name only: the log never contains credentials.
+/** @param {string | undefined} connectionString */
 function describeDatabase(connectionString) {
   try {
-    const url = new URL(connectionString);
+    const url = new URL(/** @type {string} */ (connectionString));
     return `${url.hostname}:${url.port || '5432'}${url.pathname}`;
   } catch {
     return 'an unreadable DATABASE_URL';
@@ -24,7 +26,8 @@ try {
     log(`Committed ${applied.length} migration(s): ${applied.join(', ')}. Schema has ${total} migrations.`);
   else log(`Schema already current (${total} migrations). Nothing applied.`);
 } catch (error) {
-  const code = error.code ? ` (${error.code})` : '';
-  log(`FAILED${code}: ${error.message}. The migration transaction was rolled back; nothing was committed.`);
+  const failure = /** @type {Error & {code?: string}} */ (error);
+  const code = failure.code ? ` (${failure.code})` : '';
+  log(`FAILED${code}: ${failure.message}. The migration transaction was rolled back; nothing was committed.`);
   process.exitCode = 1;
 }

@@ -11,7 +11,7 @@
     "test": "node scripts/verify.mjs",
     "db:migrate": "node server/migrate.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --max-warnings 0",
-    "check:types": "tsc --noEmit --incremental false",
+    "check:types": "tsc --noEmit --incremental false && tsc -p tsconfig.server.json --incremental false",
     "check:types:research": "tsc -p research/protocols/tsconfig.json --noEmit --incremental false",
     "verify": "node scripts/verify.mjs",
     "research": "node scripts/research-run.mjs",
@@ -56,6 +56,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
+    "@types/pg": "8.23.1",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
