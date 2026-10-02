@@ -40,6 +40,7 @@ test('the steps say where a first-time user is', () => {
   assert.deepEqual(states({}), ['choose:done', 'recognize:done', 'settings:active']);
   assert.deepEqual(states({ settings: 'ready' }), ['choose:done', 'recognize:done', 'settings:done']);
   assert.deepEqual(states({ settings: 'failed' }), ['choose:done', 'recognize:done', 'settings:problem']);
+  assert.deepEqual(states({ settings: 'closed' }), ['choose:done', 'recognize:done', 'settings:problem']);
   assert.deepEqual(states({ settings: 'ready', disconnected: true }), [
     'choose:done',
     'recognize:done',

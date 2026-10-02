@@ -58,14 +58,14 @@ function ToggleControl({
   kind,
   onApply
 }: {
-  state: DeviceRuntimeState | null;
+  state: DeviceRuntimeState;
   enabled: boolean;
   kind: 'motionSync' | 'angleSnapping';
   onApply: HardwareControlsProps['onApply'];
 }) {
   const l = useControlText();
   const id = useId();
-  const current = state?.[kind]?.current;
+  const current = state[kind]?.current;
   const label =
     kind === 'motionSync'
       ? l('启用 Motion Sync', 'Enable Motion Sync')
@@ -102,7 +102,7 @@ function SensorControl({
   settingDraftCache,
   sessionId
 }: {
-  state: DeviceRuntimeState | null;
+  state: DeviceRuntimeState;
   enabled: boolean;
   kind: 'liftOffDistance' | 'debounce' | 'angleTuning' | 'sleepTimeout';
   onApply: HardwareControlsProps['onApply'];
@@ -111,7 +111,7 @@ function SensorControl({
 }) {
   const l = useControlText();
   const id = useId();
-  const capability = state?.[kind];
+  const capability = state[kind];
   const current = capability?.current;
   const pending = useSettingDraft(
     settingDraftCache,
@@ -122,11 +122,11 @@ function SensorControl({
   );
   const draft = pending.value,
     setDraft = pending.edit;
-  const editable = enabled && !!capability && state?.writeMode !== 'read-only';
+  const editable = enabled && !!capability && state.writeMode !== 'read-only';
   const valid = draft.trim() !== '' && canApplyHardwareValue(state, kind, Number(draft));
   const label =
     kind === 'liftOffDistance'
-      ? state?.liftOffDistance?.levels
+      ? state.liftOffDistance?.levels
         ? l('停止追踪等级', 'Tracking cutoff level')
         : l('标称停止高度', 'Nominal tracking cutoff')
       : kind === 'debounce'
@@ -142,16 +142,16 @@ function SensorControl({
         : kind === 'angleTuning'
           ? l('应用角度', 'Apply angle')
           : l('应用休眠时间', 'Apply sleep timeout');
-  const range = kind === 'liftOffDistance' ? undefined : state?.[kind];
+  const range = kind === 'liftOffDistance' ? undefined : state[kind];
   const unit = kind === 'angleTuning' ? '°' : kind === 'sleepTimeout' ? l('分钟', 'min') : 'ms';
   const discreteValues =
     kind === 'sleepTimeout'
-      ? state?.sleepTimeout?.values
+      ? state.sleepTimeout?.values
       : kind === 'debounce'
-        ? state?.debounce?.values
+        ? state.debounce?.values
         : undefined;
   const lodLabel = (value: number) => {
-    const levels = state?.liftOffDistance?.levels;
+    const levels = state.liftOffDistance?.levels;
     if (!levels) return `${value} mm`;
     const labels = {
       'ultra-low': l('超低', 'Ultra low'),
@@ -163,7 +163,7 @@ function SensorControl({
   };
   const options =
     kind === 'liftOffDistance'
-      ? state?.liftOffDistance?.options.map(value => ({ value, label: lodLabel(value) }))
+      ? state.liftOffDistance?.options.map(value => ({ value, label: lodLabel(value) }))
       : discreteValues?.map(value => ({
           value,
           label:
@@ -175,7 +175,7 @@ function SensorControl({
                   ? `${Math.round(value * 60)} ${l('秒', 'sec')}`
                   : `${value} ${l('分钟', 'min')}`
         }));
-  const observedSleep = state?.telemetry?.sleepTimeoutSeconds;
+  const observedSleep = state.telemetry?.sleepTimeoutSeconds;
   // Readable raw seconds do not imply a supported minute-based setter.
   const hasObservedSleep =
     kind === 'sleepTimeout' &&
@@ -250,7 +250,7 @@ function ButtonMappingControl({
   settingDraftCache,
   sessionId
 }: {
-  state: DeviceRuntimeState | null;
+  state: DeviceRuntimeState;
   enabled: boolean;
   button: number;
   name: string;
@@ -260,7 +260,7 @@ function ButtonMappingControl({
 }) {
   const l = useControlText();
   const id = useId();
-  const matches = state?.buttonMappings?.buttons.filter(mapping => mapping.id === button);
+  const matches = state.buttonMappings?.buttons.filter(mapping => mapping.id === button);
   const mapping = matches?.length === 1 ? matches[0] : undefined;
   const known =
     mapping &&
@@ -278,7 +278,7 @@ function ButtonMappingControl({
   );
   const draft = pending.value,
     setDraft = pending.edit;
-  const editable = enabled && current !== undefined && state?.writeMode !== 'read-only';
+  const editable = enabled && current !== undefined && state.writeMode !== 'read-only';
   const actions = [
     l('左键', 'Left click'),
     l('右键', 'Right click'),
@@ -343,14 +343,14 @@ function PollingControl({
   enabled,
   onApply
 }: {
-  state: DeviceRuntimeState | null;
+  state: DeviceRuntimeState;
   enabled: boolean;
   onApply: (value: number) => void;
 }) {
   const l = useControlText();
-  const current = state?.pollingRate?.current ?? state?.telemetry?.pollingRateHz;
-  const editable = enabled && !!state?.pollingRate && state.writeMode !== 'read-only';
-  const options = state?.pollingRate?.options ?? (current === undefined ? [] : [current]);
+  const current = state.pollingRate?.current ?? state.telemetry?.pollingRateHz;
+  const editable = enabled && !!state.pollingRate && state.writeMode !== 'read-only';
+  const options = state.pollingRate?.options ?? (current === undefined ? [] : [current]);
   return options.length ? (
     <ChoiceButtons
       label={l('回报率', 'Polling rate')}
@@ -517,16 +517,33 @@ function HardwareControlsBody({
   if (actual) tabs.push({ id: 'config', label: l('其他设置', 'Other settings'), icon: <Info size={17} /> });
   const selected = tabs.some(item => item.id === tab) ? tab : tabs[0]?.id;
   const pollingKey = JSON.stringify([actual?.pollingRate, telemetry?.pollingRateHz]);
+
+  if (!actual)
+    return (
+      <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-empty="true">
+        <p className="hc-controls-empty">
+          {l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.')}
+        </p>
+        <MacroDraftDownloads cache={macroDraftCache} />
+        {deviceTools && (
+          <details className="device-tools-only">
+            <summary>{l('其他设置', 'Other settings')}</summary>
+            {deviceTools}
+          </details>
+        )}
+      </div>
+    );
+
   const sectionGroups = (section: 'performance' | 'buttons' | 'power' | 'lighting') => (
     <div className="hc-setting-group-grid">
       {groups
         .filter(group => group.section === section)
         .map(group => {
-          const blockedByDraft = dpiDraftDirty && actual?.dpiTable?.modeGroupId === group.id;
+          const blockedByDraft = dpiDraftDirty && actual.dpiTable?.modeGroupId === group.id;
           return (
             <SettingGroupControl
               key={group.id}
-              state={actual!}
+              state={actual}
               group={group}
               settingDraftCache={settingDraftCache}
               sessionId={dpiSessionId}
@@ -545,22 +562,6 @@ function HardwareControlsBody({
         })}
     </div>
   );
-
-  if (!actual)
-    return (
-      <div className="mouse-controls hardware-controls" data-hardware-controls="true" data-empty="true">
-        <p className="hc-controls-empty">
-          {l('读取设备后，将显示可用设置。', 'Available settings appear after the device is read.')}
-        </p>
-        <MacroDraftDownloads cache={macroDraftCache} />
-        {deviceTools && (
-          <details className="device-tools-only">
-            <summary>{l('其他设置', 'Other settings')}</summary>
-            {deviceTools}
-          </details>
-        )}
-      </div>
-    );
 
   return (
     <div
