@@ -36,7 +36,10 @@ test('website proxy authenticates private ingress and streams SSR/RSC without fo
     })
   );
   try {
-    assert.equal((await fetch(gateway.origin + '/support')).status, 401);
+    for (const supplied of [undefined, '', `${secret}x`, secret.slice(0, -1), secret.replace(/0$/, '1')]) {
+      const headers = supplied === undefined ? {} : { 'x-mouselab-origin-token': supplied };
+      assert.equal((await fetch(gateway.origin + '/support', { headers })).status, 401);
+    }
     assert.equal(calls.length, 0);
     const headers = {
       'x-mouselab-origin-token': secret,

@@ -12,6 +12,7 @@ import { listCompatibility } from './compatibility.mjs';
 import { matchSupport, recordFeatureEvidence, researchQueue } from './support.mjs';
 import { captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
 import { apiBodyLimit } from '../shared/http-body-limits.mjs';
+import { secretMatches } from '../shared/secret-matches.mjs';
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -86,11 +87,11 @@ function checkOrigin(request, env) {
   if (!origin || origin !== allowed) throw fail('请求来源未获允许。', 403);
   if (request.headers.get('sec-fetch-site') === 'cross-site') throw fail('拒绝跨站请求。', 403);
 }
-async function isAdmin(request, env) {
+function isAdmin(request, env) {
   if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 32)
     throw fail('管理员密钥尚未配置，请设置 ADMIN_TOKEN（至少 32 位）。', 503);
   const token = (request.headers.get('authorization') || '').replace(/^Bearer /, '');
-  return (await sha256(token)) === (await sha256(env.ADMIN_TOKEN));
+  return secretMatches(token, env.ADMIN_TOKEN);
 }
 async function limit(db, request, env, scope, max, seconds) {
   const bucket = Math.floor(Date.now() / 1000 / seconds);
@@ -249,7 +250,7 @@ export async function handleApi(request, env) {
     }
     if (path.startsWith('/api/v1/admin')) {
       await limit(db, request, env, 'admin', 60, 300);
-      if (!(await isAdmin(request, env))) throw fail('管理员密钥不正确或已失效。', 401);
+      if (!isAdmin(request, env)) throw fail('管理员密钥不正确或已失效。', 401);
       if (path === '/api/v1/admin/protocol-captures' && request.method === 'GET') {
         const { rows } = await db.query(
           'SELECT id,fingerprint,content_hash,source_origin,frame_count,consent_version,created_at FROM protocol_captures ORDER BY created_at DESC LIMIT 100'
