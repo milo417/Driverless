@@ -74,14 +74,14 @@ export interface FinalmouseSessionOptions {
 export interface FinalmouseSession extends EventTarget {
   connect(): Promise<FinalmouseDeviceState>;
   read(): Promise<FinalmouseDeviceState>;
-  setDpi(value: number, consent?: { confirm: true }): Promise<FinalmouseDeviceState>;
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<FinalmouseDeviceState>;
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<FinalmouseDeviceState>;
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<FinalmouseDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<FinalmouseDeviceState>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<FinalmouseDeviceState>;
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<FinalmouseDeviceState>;
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<FinalmouseDeviceState>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<FinalmouseDeviceState>;
   cancel(): void;
   disconnect(): Promise<void>;
@@ -661,7 +661,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     target: WriteTarget,
     operation: FinalmouseSetting,
     value: number,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<FinalmouseDeviceState> {
     return this.writeSetting(target, consent, () => {
       encodeFinalmouseWrite(operation, value);
@@ -736,16 +736,16 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<FinalmouseDeviceState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<FinalmouseDeviceState> {
     return this.setValue({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<FinalmouseDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<FinalmouseDeviceState> {
     return this.setValue({ setting: 'pollingRate' }, 'polling-rate', value, consent);
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<FinalmouseDeviceState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<FinalmouseDeviceState> {
     return this.setValue({ setting: 'liftOffDistance' }, 'lift-off-distance', value, consent);
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<FinalmouseDeviceState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<FinalmouseDeviceState> {
     if (typeof value !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Finalmouse MotionSync value.', {
@@ -758,7 +758,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<FinalmouseDeviceState> {
     if (id === 'receiverLedColor') return this.setReceiverLedColor(values, consent);
     if (id === 'tmrClickMode') return this.setTmrClickModes(values, consent);
@@ -801,7 +801,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   }
   private setReceiverLedColor(
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<FinalmouseDeviceState> {
     return this.writeSetting({ setting: 'settingGroup', item: 'receiverLedColor' }, consent, () => {
       if (
@@ -857,7 +857,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   }
   private setTmrClickModes(
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<FinalmouseDeviceState> {
     return this.writeSetting({ setting: 'settingGroup', item: 'tmrClickMode' }, consent, () => {
       if (
@@ -913,7 +913,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
   private setTmrActuation(
     side: 'left' | 'right',
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<FinalmouseDeviceState> {
     const groupId = `tmr${side === 'left' ? 'Left' : 'Right'}Actuation`;
     return this.writeSetting({ setting: 'settingGroup', item: groupId }, consent, () => {

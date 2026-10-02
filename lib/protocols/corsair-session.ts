@@ -295,7 +295,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
   private mutate(
     target: WriteTarget,
     change: (expected: Snapshot) => Uint8Array<ArrayBuffer>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       const displayed = this.shown ? key(this.shown) : undefined;
@@ -332,7 +332,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
   private dpi(
     value: number,
     slot: number | undefined,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (!validCorsairDpi(value) || (slot !== undefined && (!Number.isInteger(slot) || slot < 1 || slot > 5)))
       return Promise.reject(
@@ -361,13 +361,13 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
       consent
     );
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.dpi(value, undefined, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.dpi(value, stage, consent);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     if (!Number.isInteger(stage) || stage < 1 || stage > 5)
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Corsair numbered stage.', {
@@ -391,7 +391,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
       consent
     );
   }
-  setAngleSnapping(enabled: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(enabled: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     if (typeof enabled !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Corsair angle snapping value.', {
@@ -417,7 +417,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     try {
       const edit = parseCorsairDpiEdit(id, values);
