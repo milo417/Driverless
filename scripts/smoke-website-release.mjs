@@ -103,6 +103,14 @@ try {
   assert.notEqual(repeatedNonce, homeNonce, 'HTML responses must not reuse a cached nonce');
   assert.notEqual(repeatedNonce, 'caller-controlled', 'the renderer must own the nonce');
 
+  const mouse = await request(`${origin}/mouse`, { headers: gatewayHeaders });
+  assert.equal(mouse.status, 200);
+  const mouseBody = await mouse.text();
+  assertPagePolicy(mouse, mouseBody);
+  const connectButton = mouseBody.match(/<button\b[^>]*class="[^"]*\bconnect-button\b[^>]*>/)?.[0];
+  assert.ok(connectButton, 'the SSR mouse page must include its connect button');
+  assert.match(connectButton, /\bdisabled(?:=|\s|>)/, 'connect must wait for client capability detection');
+
   const html = await request(`${origin}/support?query=Smoke`, {
     headers: gatewayHeaders
   });
