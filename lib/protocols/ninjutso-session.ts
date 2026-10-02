@@ -1,3 +1,4 @@
+import { hasValidCollectionUsage } from './core/descriptor';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError, type SettingKey } from './core/device-error';
@@ -95,12 +96,7 @@ export function matchNinjutsoAdapter(device: HidDevice): NinjutsoAdapterMatch | 
       !collection ||
       !Array.isArray(collection.children) ||
       !Array.isArray(collection.featureReports) ||
-      !Number.isInteger(collection.usagePage) ||
-      collection.usagePage < 0 ||
-      collection.usagePage > 65535 ||
-      !Number.isInteger(collection.usage) ||
-      collection.usage < 0 ||
-      collection.usage > 65535
+      !hasValidCollectionUsage(collection)
     )
       return null;
     const protectedCollection = protectedParent || collection.usagePage < 0xff00;

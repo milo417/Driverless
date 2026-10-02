@@ -1,4 +1,4 @@
-import type { HidReport } from '../../hid';
+import type { HidCollection, HidReport } from '../../hid';
 
 /** Byte capacity of a bounded report descriptor, or -1 for invalid metadata. */
 export function reportBytes(report: HidReport): number {
@@ -40,4 +40,16 @@ export function reportItemBytes(report: HidReport): number {
     bits += item.reportSize * item.reportCount;
   }
   return bits % 8 ? -1 : bits / 8;
+}
+
+/** Checks usage fields without caching their live descriptor reads. */
+export function hasValidCollectionUsage(collection: HidCollection): boolean {
+  return !(
+    !Number.isInteger(collection.usagePage) ||
+    collection.usagePage < 0 ||
+    collection.usagePage > 65535 ||
+    !Number.isInteger(collection.usage) ||
+    collection.usage < 0 ||
+    collection.usage > 65535
+  );
 }

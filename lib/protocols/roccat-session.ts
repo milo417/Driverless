@@ -1,3 +1,4 @@
+import { hasValidCollectionUsage } from './core/descriptor';
 import { sameBytes as same } from './bytes';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -62,12 +63,7 @@ export function matchRoccatAdapter(device: HidDevice): RuntimeAdapterMatch | nul
       depth > 8 ||
       !Array.isArray(collection.children) ||
       !Array.isArray(collection.featureReports) ||
-      !Number.isInteger(collection.usagePage) ||
-      collection.usagePage < 0 ||
-      collection.usagePage > 65535 ||
-      !Number.isInteger(collection.usage) ||
-      collection.usage < 0 ||
-      collection.usage > 65535
+      !hasValidCollectionUsage(collection)
     )
       return null;
     seen.add(collection);
