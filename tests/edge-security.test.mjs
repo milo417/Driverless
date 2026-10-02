@@ -1,20 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import ts from 'typescript';
+import { loadEdgeWorker } from './helpers/edge-worker.mjs';
 
-// Exercise the real Worker without loading Vinext's build-time router module.
-// Only the unrelated SSR handler import is replaced with a response stub.
-const source = (await readFile(new URL('../worker/edge.ts', import.meta.url), 'utf8')).replace(
-  "import handler from 'vinext/server/app-router-entry';",
-  "const handler = {async fetch() {return new Response('<html>SSR</html>', {headers: {'content-type':'text/html'}});}};"
-);
-const output = ts.transpileModule(source, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 }
-}).outputText;
-const { default: worker, proxyApi } = await import(
-  `data:text/javascript;base64,${Buffer.from(output).toString('base64')}`
-);
+const { default: worker, proxyApi } = await loadEdgeWorker();
 const origin = 'https://mouselab.test';
 const ctx = { waitUntil() {}, passThroughOnException() {} };
 
@@ -290,5 +278,4 @@ test('website pages are forwarded to the VPS with RSC headers and never rendered
     405
   );
   assert.equal(calls.length, 1);
-  assert.doesNotMatch(source, /vinext\/server\/app-router-entry/);
 });

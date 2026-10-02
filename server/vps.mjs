@@ -3,7 +3,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { handleApi } from './api.mjs';
 import { openPostgres } from './postgres.mjs';
 import { proxyWebsitePage, validateWebsiteOrigin } from './website-proxy.mjs';
-import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { apiBodyLimit } from '../shared/http-body-limits.mjs';
 import { securityHeaders } from './security-headers.mjs';
 
 if (!process.env.ADMIN_TOKEN || process.env.ADMIN_TOKEN.length < 32)
@@ -59,8 +59,7 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
       }
       const chunks = [];
       let size = 0;
-      const maxBody =
-        url.pathname.replace(/\/$/, '') === '/api/v1/protocol-captures' ? CAPTURE_MAX_BODY : 65536;
+      const maxBody = apiBodyLimit(url.pathname);
       for await (const chunk of req) {
         size += chunk.length;
         if (size > maxBody) {

@@ -1,4 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
+import { apiBodyLimit } from '../shared/http-body-limits.mjs';
 
 interface StoredObject {
   body: ReadableStream;
@@ -24,10 +25,6 @@ export interface EdgeEnv {
 }
 const json = (value: unknown, status = 200) =>
   Response.json(value, { status, headers: { 'Cache-Control': 'no-store' } });
-const API_BODY_LIMIT = 64 * 1024;
-// Keep aligned with shared/protocol-capture-schema.mjs; the edge/API regression
-// exercises the shared schema through this independently loadable Worker.
-const CAPTURE_BODY_LIMIT = 768 * 1024;
 const BACKUP_BODY_LIMIT = 32 * 1024 * 1024;
 class BodyError extends Error {
   constructor(
@@ -129,8 +126,7 @@ export async function proxyApi(request: Request, env: EdgeEnv) {
   headers.set('x-mouselab-origin-token', env.ORIGIN_SHARED_SECRET);
   headers.set('x-mouselab-client-ip', request.headers.get('cf-connecting-ip') || 'unknown');
   try {
-    const maximum =
-      input.pathname.replace(/\/$/, '') === '/api/v1/protocol-captures' ? CAPTURE_BODY_LIMIT : API_BODY_LIMIT;
+    const maximum = apiBodyLimit(input.pathname);
     const body = writes ? await boundedBody(request, maximum) : undefined;
     const response = await env.BACKEND.fetch(target, {
       method: request.method,

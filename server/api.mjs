@@ -10,7 +10,8 @@ import {
 } from '../shared/device-schema.mjs';
 import { listCompatibility } from './compatibility.mjs';
 import { matchSupport, recordFeatureEvidence, researchQueue } from './support.mjs';
-import { captureSubmissionSchema, CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
+import { apiBodyLimit } from '../shared/http-body-limits.mjs';
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -36,7 +37,8 @@ const reportMatches = (saved, report) =>
   saved.notes === report.context.notes &&
   saved.consent_version === report.consentVersion;
 
-async function parseBody(request, schema, maxBytes = 65536) {
+async function parseBody(request, schema) {
+  const maxBytes = apiBodyLimit(new URL(request.url).pathname);
   if (!request.headers.get('content-type')?.includes('application/json'))
     throw fail('请发送 JSON 数据。', 415);
   if (Number(request.headers.get('content-length') || 0) > maxBytes)
@@ -134,7 +136,7 @@ export async function handleApi(request, env) {
     if (path === '/api/v1/devices' && request.method === 'GET') return json(await listDevices(db));
     if (path === '/api/v1/protocol-captures' && request.method === 'POST') {
       await limit(db, request, env, 'protocol-captures', 10, 3600);
-      const { capture, consentVersion } = await parseBody(request, captureSubmissionSchema, CAPTURE_MAX_BODY);
+      const { capture, consentVersion } = await parseBody(request, captureSubmissionSchema);
       if (isDemoDevice(capture.device)) throw fail('演示设备不能提交真实录制。');
       const payload = JSON.stringify(capture),
         contentHash = await sha256(payload);
