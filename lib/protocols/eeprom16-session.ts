@@ -1,3 +1,4 @@
+import { sameBytes as equal } from './bytes';
 import type {
   DeviceKeyboardBinding,
   DeviceMacroBinding,
@@ -80,7 +81,6 @@ type Snapshot = {
   stagesUsable: boolean;
   issues: string[];
 };
-const equal = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((byte, i) => byte === b[i]);
 const sameRows = (a: Uint8Array[], b: Uint8Array[]) =>
   a.length === b.length && a.every((row, i) => equal(row, b[i]));
 const sameSnapshot = (a: Snapshot, b: Snapshot, includeMacros = true) =>

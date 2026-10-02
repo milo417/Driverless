@@ -1,3 +1,4 @@
+import { sameBytes as equal } from './bytes';
 import type { DeviceRuntimeState } from './runtime';
 import type { DeviceKeyboardBinding } from './settings-types';
 import { PwnageReadUnavailable } from './pwnage-codec';
@@ -36,8 +37,6 @@ export const PWNAGE_KEYBOARD_USAGES = Array.from({ length: 41 }, (_, i) => {
           : ['Enter', 'Escape', 'Backspace', 'Tab', 'Space'][usage - 40];
   return { usage, label: { zh: label, en: label } };
 });
-const equal = (a: readonly number[] | Uint8Array, b: readonly number[] | Uint8Array) =>
-  a.length === b.length && a.every((v, i) => v === b[i]);
 function target(profile: number, button: number): void {
   if (
     !Number.isInteger(profile) ||
