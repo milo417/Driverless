@@ -5,7 +5,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
-import { mount } from './helpers/pro-review-catalog-hook-harness.mjs';
+import { mount } from './helpers/component-hook-harness.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({
