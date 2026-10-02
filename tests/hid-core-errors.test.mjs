@@ -1,17 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  optimizeDeps: { noDiscovery: true, include: [] },
-  root,
-  configFile: false,
-  appType: 'custom',
-  resolve: { alias: { '@': root } },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { DeviceError, ERROR_CATEGORY, SETTING_KEYS, deviceErrorData } = await vite.ssrLoadModule(
   '/lib/protocols/core/device-error.ts'

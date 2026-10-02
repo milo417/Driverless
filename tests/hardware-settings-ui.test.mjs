@@ -1,21 +1,12 @@
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
 import { macroFixture } from './helpers/macro-fixture.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  appType: 'custom',
-  configFile: false,
-  root,
-  optimizeDeps: { noDiscovery: true, include: [] },
-  resolve: { alias: { '@': root } },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
