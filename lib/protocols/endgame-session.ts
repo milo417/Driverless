@@ -71,15 +71,15 @@ export interface EndgameSessionOptions {
 export interface EndgameSession extends EventTarget {
   connect(): Promise<EndgameDeviceState>;
   read(): Promise<EndgameDeviceState>;
-  setDpi(value: number, consent?: { confirm: true }): Promise<never>;
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<EndgameDeviceState>;
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<EndgameDeviceState>;
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<EndgameDeviceState>;
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<EndgameDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<never>;
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<EndgameDeviceState>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<EndgameDeviceState>;
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<EndgameDeviceState>;
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<EndgameDeviceState>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<EndgameDeviceState>;
   cancel(): void;
   disconnect(): Promise<void>;
@@ -423,7 +423,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
     return this.publish(confirmed);
   }
 
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<EndgameDeviceState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<EndgameDeviceState> {
     return this.writeSetting({ setting: 'dpiStage', item: stage }, consent, () => {
       if (!this.state)
         throw this.fail('not-connected', 'Connect the Endgame device first.', {
@@ -445,7 +445,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
         this.write(displayed, config => encodeEndgameDpiStage(config, this.candidate, stage, value));
     });
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<EndgameDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<EndgameDeviceState> {
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => {
       if (!this.state)
         throw this.fail('not-connected', 'Connect the Endgame device first.', {
@@ -468,7 +468,7 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
   private controlChange(
     kind: 'liftOffDistance' | 'motionSync',
     value: number | boolean,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<EndgameDeviceState> {
     return this.writeSetting({ setting: kind }, consent, () => {
       if (!this.state?.[kind] || !this.shown)
@@ -486,16 +486,16 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
       return () => this.write(displayed, build);
     });
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<EndgameDeviceState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<EndgameDeviceState> {
     return this.controlChange('liftOffDistance', value, consent);
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<EndgameDeviceState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<EndgameDeviceState> {
     return this.controlChange('motionSync', value, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<EndgameDeviceState> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const group = this.state?.settingGroups?.find(entry => entry.id === id);

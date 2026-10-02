@@ -377,7 +377,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
   private edit(
     kind: EditKind,
     value: number,
-    consent?: { confirm: true },
+    consent: { confirm: true },
     stage?: number
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(editTarget(kind, value, stage), consent, () => {
@@ -687,7 +687,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     type: number,
     value: number,
     shortcut: Uint8Array | undefined,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       if (!this.shown || !this.model || this.refreshRequired)
@@ -797,11 +797,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
       };
     });
   }
-  setButtonAction(
-    button: number,
-    actionId: string,
-    consent?: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     const action = SCYROX_BUTTON_ACTIONS.find(row => row.id === actionId);
     if (action) return this.editButton('buttonAction', button, action.type, action.value, undefined, consent);
     const media = SCYROX_MEDIA_ACTIONS.find(row => row.id === actionId);
@@ -816,7 +812,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
   setKeyboardBinding(
     button: number,
     binding: DeviceKeyboardBinding,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (!validScyroxKeyboard(binding))
       return Promise.reject(
@@ -830,7 +826,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
   private editMacro(
     target: WriteTarget,
     command: HardwareCommand,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown || !this.state || !this.model || this.refreshRequired)

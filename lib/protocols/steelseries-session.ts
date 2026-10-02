@@ -58,14 +58,14 @@ export interface SteelSeriesSessionOptions {
 export interface SteelSeriesSession extends EventTarget {
   connect(): Promise<SteelSeriesDeviceState>;
   read(): Promise<SteelSeriesDeviceState>;
-  setDpi(value: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState>;
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState>;
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState>;
   setDpiTable(
     stages: { x: number; y: number }[],
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<SteelSeriesDeviceState>;
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState>;
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -297,7 +297,7 @@ class Session extends HidSession<SteelSeriesDeviceState, SteelSeriesConfig> impl
       throw this.fail('not-connected', 'Connect the SteelSeries device first.', { keepSession: true });
     return structuredClone(this.shown);
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState> {
     return this.writeSetting({ setting: 'dpi' }, consent, () => {
       const snapshot = this.snapshot();
       steelSeriesDpiCode(value);
@@ -305,7 +305,7 @@ class Session extends HidSession<SteelSeriesDeviceState, SteelSeriesConfig> impl
       return () => this.write(snapshot, c => encodeSteelSeriesDpi(c, stage, value));
     });
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState> {
     return this.writeSetting({ setting: 'dpiStage', item: stage }, consent, () => {
       const snapshot = this.snapshot();
       encodeSteelSeriesDpi(snapshot, stage, value);
@@ -314,7 +314,7 @@ class Session extends HidSession<SteelSeriesDeviceState, SteelSeriesConfig> impl
   }
   setDpiTable(
     stages: { x: number; y: number }[],
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<SteelSeriesDeviceState> {
     return this.writeSetting({ setting: 'dpiTable' }, consent, () => {
       const snapshot = this.snapshot();
@@ -323,14 +323,14 @@ class Session extends HidSession<SteelSeriesDeviceState, SteelSeriesConfig> impl
       return () => this.write(snapshot, c => encodeSteelSeriesDpiTable(c, requested));
     });
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState> {
     return this.writeSetting({ setting: 'activeDpiStage', item: stage }, consent, () => {
       const snapshot = this.snapshot();
       encodeSteelSeriesActiveStage(snapshot, stage);
       return () => this.write(snapshot, c => encodeSteelSeriesActiveStage(c, stage));
     });
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<SteelSeriesDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<SteelSeriesDeviceState> {
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => {
       const snapshot = this.snapshot();
       encodeSteelSeriesPolling(snapshot, value);

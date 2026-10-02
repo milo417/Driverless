@@ -569,7 +569,7 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
       | 'ripple'
       | 'rotation',
     value: number,
-    consent?: { confirm: true },
+    consent: { confirm: true },
     requestedStage?: number,
     progress?: DpiTransactionProgress
   ): Promise<DeviceRuntimeState> {
@@ -735,10 +735,10 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
       return rejected;
     }
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  async setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  async setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     const offer = dpiSlotOffer(this.dpiOperations.describe(), stage);
     if (!offer || consent?.confirm !== true)
       throw this.fail('unavailable', 'The MCHOSE stage edit is unavailable or unconfirmed.', {
@@ -751,22 +751,22 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
     if (result.kind === 'rejected') throw this.dpiRejections.get(result);
     throw this.fail(result.kind === 'conflict' ? 'stale' : 'write-unconfirmed', result.reason);
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'activeDpiStage', item: stage }, 'stage', stage, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'pollingRate' }, 'rate', value, consent);
   }
-  setDebounce(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'debounce' }, 'debounce', value, consent);
   }
-  setSleepTimeout(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setSleepTimeout(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'sleepTimeout' }, 'sleep', value, consent);
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'liftOffDistance' }, 'lod', value, consent);
   }
-  setMotionSync(value: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return typeof value === 'boolean'
       ? this.set({ setting: 'motionSync' }, 'motion', Number(value), consent)
       : Promise.reject(
@@ -776,7 +776,7 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
           })
         );
   }
-  setAngleSnapping(value: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return typeof value === 'boolean'
       ? this.set({ setting: 'angleSnapping' }, 'angle', Number(value), consent)
       : Promise.reject(
@@ -786,13 +786,13 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
           })
         );
   }
-  setAngleTuning(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleTuning(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set({ setting: 'angleTuning' }, 'rotation', value, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     const yStage = /^mchose-dpi-([1-6])-y$/.exec(id);
     if (yStage) {
@@ -833,7 +833,7 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
     button: number,
     type: number,
     value: number,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.model)
@@ -876,11 +876,7 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
       };
     });
   }
-  setButtonAction(
-    button: number,
-    actionId: string,
-    consent?: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     const action = MCHOSE_BUTTON_ACTIONS.find(row => row.id === actionId);
     if (!action)
       return Promise.reject(
@@ -900,7 +896,7 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
   setKeyboardBinding(
     button: number,
     binding: DeviceKeyboardBinding,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (!validMchoseKeyboardBinding(binding))
       return Promise.reject(

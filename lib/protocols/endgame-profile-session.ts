@@ -180,7 +180,7 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
   private change(
     target: WriteTarget,
     change: EndgameProfileChange,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read the Endgame profile before writing.');
