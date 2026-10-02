@@ -273,16 +273,17 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
     }
     return status;
   }
-  private async consistentStatus(): Promise<KeychronM6Status> {
-    const first = await this.status(),
-      second = await this.status();
-    if (keychronConfigurationKey(first) !== keychronConfigurationKey(second))
-      throw this.fail(
-        'changed-during-read',
-        'Keychron settings changed during reading. Refresh settings.',
-        CHANGED
-      );
-    return second;
+  private consistentStatus(): Promise<KeychronM6Status> {
+    return this.readStable(
+      () => this.status(),
+      (first, second) => keychronConfigurationKey(first) === keychronConfigurationKey(second),
+      () =>
+        this.fail(
+          'changed-during-read',
+          'Keychron settings changed during reading. Refresh settings.',
+          CHANGED
+        )
+    );
   }
   private publish(status: KeychronM6Status): DeviceRuntimeState {
     this.check();

@@ -141,15 +141,16 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
     return { profile: after, settings };
   }
   private async snapshot(): Promise<Snapshot> {
-    const first = await this.once(),
-      second = await this.once();
-    if (snapshotKey(first) !== snapshotKey(second))
-      throw this.fail(
-        'changed-during-read',
-        'ASUS configuration changed while reading. Refresh before editing.',
-        { keepSession: true, refresh: true }
-      );
-    return second;
+    return this.readStable(
+      () => this.once(),
+      (first, second) => snapshotKey(first) === snapshotKey(second),
+      () =>
+        this.fail(
+          'changed-during-read',
+          'ASUS configuration changed while reading. Refresh before editing.',
+          { keepSession: true, refresh: true }
+        )
+    );
   }
   private publish(snapshot: Snapshot): DeviceRuntimeState {
     this.connected();
