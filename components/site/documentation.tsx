@@ -79,14 +79,14 @@ function GettingStarted({ l }: { l: Localize }) {
           </li>
           <li>
             {l(
-              '在「完整功能演示」中切换性能、按键、宏、灯光和电源，调整你想了解的选项。',
-              'In Full feature demo, explore Performance, Buttons, Macros, Lighting and Power, and change the options you want to understand.'
+              '在「虚拟 Scyrox」中切换性能、按键、宏、灯光和电源，体验该模拟配置支持的选项。',
+              'In the virtual Scyrox demo, explore Performance, Buttons, Macros, Lighting and Power using the options supported by its simulated configuration.'
             )}
           </li>
           <li>
             {l(
-              '在「配置」中查看修改，选择「应用到演示」。也可以撤销修改或导出配置文件。',
-              'Review changes under Configuration and choose Apply to demo. You can also revert changes or export a configuration file.'
+              '逐项保存到本页演示。在「其他设置」中可以恢复演示默认值或导出演示配置。',
+              'Save each control to this page’s demo. Other settings lets you restore demo defaults or export the simulated configuration.'
             )}
           </li>
         </ol>
@@ -679,14 +679,14 @@ function Settings({ l }: { l: Localize }) {
       <Section id="lighting-power" title={l('灯光与电源', 'Lighting and power')}>
         <p>
           {l(
-            '真实设备可能提供 DPI 档位颜色，部分 G-Wolves 还提供关闭、常亮和呼吸灯效。可调区域、模式和参数以读回后出现的控件为准；DPI 指示色、接收器状态灯和鼠标 RGB 是不同功能。演示另有颜色循环、亮度和速度等示例。',
-            'Hardware may expose DPI-stage colors, and some G-Wolves devices also offer Off, Static and Breathing effects. Available zones, modes and parameters depend on the controls shown after readback. DPI indicator colors, receiver status LEDs and mouse RGB are separate features. The demo includes additional examples such as color cycling, brightness and speed.'
+            '真实设备可能提供 DPI 档位颜色，部分 G-Wolves 还提供关闭、常亮和呼吸灯效。可调区域、模式和参数以读回后出现的控件为准；DPI 指示色、接收器状态灯和鼠标 RGB 是不同功能。虚拟 Scyrox 演示提供该模拟配置的档位颜色、指示灯模式、亮度和速度。',
+            'Hardware may expose DPI-stage colors, and some G-Wolves devices also offer Off, Static and Breathing effects. Available zones, modes and parameters depend on the controls shown after readback. DPI indicator colors, receiver status LEDs and mouse RGB are separate features. The virtual Scyrox demo offers its modeled stage colors, indicator modes, brightness and speed.'
           )}
         </p>
         <p>
           {l(
-            '休眠时间是无操作后进入低功耗状态的等待时间。支持的真实设备会显示可选时长；未知或特殊值可能保持只读。低电量阈值等其他电源选项目前仅用于演示，演示不预测续航，也不会改变鼠标的电源状态。',
-            'Sleep time is the idle period before entering a low-power state. Supported devices show their allowed durations; unknown or special values may remain read-only. Other power options, such as low-battery thresholds, are demo features only. The demo does not estimate battery life or change your mouse’s power state.'
+            '休眠时间是无操作后进入低功耗状态的等待时间。支持的真实设备会显示可选时长；未知或特殊值可能保持只读。虚拟 Scyrox 演示只模拟可选休眠时长，不预测续航，也不会改变鼠标的电源状态。',
+            'Sleep time is the idle period before entering a low-power state. Supported devices show their allowed durations; unknown or special values may remain read-only. The virtual Scyrox demo only simulates the available sleep durations. It does not estimate battery life or change your mouse’s power state.'
           )}
         </p>
       </Section>
@@ -699,8 +699,8 @@ function Settings({ l }: { l: Localize }) {
         </p>
         <p>
           {l(
-            '「配置」页显示已应用值与草稿的差异。「应用到演示」只更新本页的演示基线；「撤销修改」恢复到这份基线。「恢复演示默认值」载入示例初始值，不是鼠标出厂重置。',
-            'Configuration shows the difference between applied values and your draft. Apply to demo updates the current page’s demo baseline; Revert changes restores that baseline. Restore demo defaults loads the original example values. It is not a factory reset for your mouse.'
+            '演示与设备共用控件，逐项保存只更新本页模拟状态；未保存的输入可以恢复到模拟值。「恢复演示默认值」清除本页草稿并载入模拟初始值，不是鼠标出厂重置。',
+            'The demo shares device controls. Saving a control only updates this page’s simulation; unsaved inputs can be restored to simulated values. Restore demo defaults clears page drafts and loads the initial modeled state. It is not a mouse factory reset.'
           )}
         </p>
         <p>
@@ -1152,8 +1152,8 @@ function About({ l }: { l: Localize }) {
         </p>
         <p>
           {l(
-            '完整设置控件用于本地演示，连接支持的鼠标后可读取和修改真实设置。未知鼠标保持结构只读，设备上传需确认。项目不隶属于任何鼠标厂商；产品图片、目录记录或上游声明均不代表厂商背书或实机验证。',
-            'The complete control set runs as a local demo, with real settings available after connecting a supported mouse. Unknown mice remain descriptor-only, and uploads require consent. The project is independent of manufacturers; images, catalog records and upstream claims do not establish endorsement or hardware validation.'
+            '虚拟 Scyrox 使用设备控件提供本地演示，连接支持的鼠标后可读取和修改真实设置。未知鼠标保持结构只读，设备上传需确认。项目不隶属于任何鼠标厂商；产品图片、目录记录或上游声明均不代表厂商背书或实机验证。',
+            'A virtual Scyrox uses device controls for the local demo, with real settings available after connecting a supported mouse. Unknown mice remain descriptor-only, and uploads require consent. The project is independent of manufacturers; images, catalog records and upstream claims do not establish endorsement or hardware validation.'
           )}
         </p>
         <p>

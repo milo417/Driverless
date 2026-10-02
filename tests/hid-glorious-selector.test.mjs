@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { GloriousProfileDevice } from './helpers/glorious-profile-device.mjs';
 
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const { createGloriousSession } = await vite.ssrLoadModule('/lib/protocols/glorious-session.ts');
 const drafts = await vite.ssrLoadModule('/lib/protocols/setting-drafts.ts');

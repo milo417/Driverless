@@ -1,29 +1,20 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import {
   ScyroxVirtualDevice,
   installScyroxVirtualHid
 } from '../scripts/research/virtual-hid/scyrox-buttons-device.mjs';
 
-const seed = JSON.parse(
-  await readFile(new URL('../research/artifacts/scyrox-virtual-seed-20260909.json', import.meta.url), 'utf8')
-);
+const seed = JSON.parse(await readFile(new URL('../shared/demo/scyrox-seed.json', import.meta.url), 'utf8'));
 const capture = JSON.parse(
   await readFile(
     new URL('../research/artifacts/vendor-virtual-hid-scyrox-20260909.json', import.meta.url),
     'utf8'
   )
 );
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const { createScyroxSession } = await vite.ssrLoadModule('/lib/protocols/scyrox-session.ts');
 const allow = { confirm: true };

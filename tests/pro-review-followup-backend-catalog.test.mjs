@@ -1,18 +1,11 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { openTestDatabase } from './helpers/test-database.mjs';
 import { importCompatibility, listCompatibility } from '../server/compatibility.mjs';
 import { handleApi } from '../server/api.mjs';
 
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const { loadCompleteCatalog } = await vite.ssrLoadModule('/lib/catalog-view.ts');
 const fixture = (id, count = 1) => ({

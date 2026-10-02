@@ -24,10 +24,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 export async function buildVirtualHidHook({ check = false } = {}) {
   const source = await readFile(new URL('./virtual-hid/scyrox-device.mjs', import.meta.url), 'utf8');
   const seed = JSON.parse(
-    await readFile(
-      new URL('../../research/artifacts/scyrox-virtual-seed-20260909.json', import.meta.url),
-      'utf8'
-    )
+    await readFile(new URL('../../shared/demo/scyrox-seed.json', import.meta.url), 'utf8')
   );
   const output = new URL('../../public/research/scyrox-virtual-hid.js', import.meta.url);
   const content = renderScyroxVirtualHook(source, seed);

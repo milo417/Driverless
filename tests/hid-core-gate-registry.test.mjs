@@ -1,3 +1,4 @@
+import { tick as settle } from './helpers/tick.mjs';
 // The write gate, enforced for every registered mouse driver.
 //
 // For every entry in MOUSE_DRIVERS: connect a session to the driver's stub
@@ -60,7 +61,6 @@ after(async () => {
 });
 
 const yes = { confirm: true };
-const settle = () => new Promise(resolve => setImmediate(resolve));
 
 // ----- the setters -----
 
