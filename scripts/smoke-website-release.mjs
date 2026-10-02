@@ -88,7 +88,20 @@ try {
   assert.equal(home.status, 200);
   assert.match(home.headers.get('content-type') ?? '', /^text\/html/);
   assert.equal(home.headers.get('x-driverless-renderer'), 'vps');
-  assert.match(await home.text(), /Driverless/);
+  const homeBody = await home.text();
+  assert.match(homeBody, /Driverless/);
+  const homeNonce = assertPagePolicy(home, homeBody);
+
+  const repeatedHome = await request(`${origin}/`, {
+    headers: {
+      ...gatewayHeaders,
+      'content-security-policy': "script-src 'nonce-caller-controlled'"
+    }
+  });
+  assert.equal(repeatedHome.status, 200);
+  const repeatedNonce = assertPagePolicy(repeatedHome, await repeatedHome.text());
+  assert.notEqual(repeatedNonce, homeNonce, 'HTML responses must not reuse a cached nonce');
+  assert.notEqual(repeatedNonce, 'caller-controlled', 'the renderer must own the nonce');
 
   const html = await request(`${origin}/support?query=Smoke`, {
     headers: gatewayHeaders
@@ -97,6 +110,7 @@ try {
   assert.match(html.headers.get('content-type') ?? '', /^text\/html/);
   assert.equal(html.headers.get('x-driverless-renderer'), 'vps');
   const htmlBody = await html.text();
+  assertPagePolicy(html, htmlBody);
   assert.match(htmlBody, new RegExp(model));
   assert.doesNotMatch(htmlBody, new RegExp(secret));
 
@@ -124,9 +138,32 @@ try {
   assert.ok(catalogQueries.length >= 2);
   assert.ok(catalogQueries.includes('Smoke'));
   assert.ifError(catalogError);
-  console.log('Website release smoke checks passed (health, gateway auth, HTML SSR, catalog SSR, and RSC).');
+  console.log(
+    'Website release smoke checks passed (health, gateway auth, CSP, HTML SSR, catalog SSR, and RSC).'
+  );
 } finally {
   await Promise.all([close(catalog), stopChild(website)]);
+}
+
+function assertPagePolicy(response, html) {
+  const policy = response.headers.get('content-security-policy') ?? '';
+  const nonce = policy.match(/'nonce-([A-Za-z0-9+/]+=*)'/)?.[1];
+  assert.ok(nonce, 'HTML requires a server-generated CSP nonce');
+  assert.equal(Buffer.from(nonce, 'base64').length, 16);
+  assert.match(policy, /script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
+  assert.doesNotMatch(policy, /script-src[^;]*'unsafe-(?:inline|eval)'/);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('x-frame-options'), 'DENY');
+  assert.equal(
+    response.headers.get('permissions-policy'),
+    'hid=(self), camera=(), microphone=(), geolocation=()'
+  );
+  const scripts = [...html.matchAll(/<script\b[^>]*>/gi)];
+  assert.ok(scripts.length > 0, 'the smoke page must include real hydration scripts');
+  for (const [script] of scripts) {
+    assert.equal(script.match(/\bnonce="([^"]+)"/)?.[1], nonce, `untrusted SSR script: ${script}`);
+  }
+  return nonce;
 }
 
 function listen(server) {

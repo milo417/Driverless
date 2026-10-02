@@ -15,10 +15,12 @@ async function rendererFixture(t) {
   await mkdir(join(directory, 'dist-website/server'), { recursive: true });
   await mkdir(join(directory, 'dist-website/client'), { recursive: true });
   await writeFile(join(directory, 'package.json'), '{"type":"module"}');
-  await writeFile(
-    join(directory, 'server/website.mjs'),
-    await readFile(new URL('../server/website.mjs', import.meta.url))
-  );
+  for (const file of ['website.mjs', 'security-headers.mjs']) {
+    await writeFile(
+      join(directory, 'server', file),
+      await readFile(new URL(`../server/${file}`, import.meta.url))
+    );
+  }
   await writeFile(join(directory, 'dist-website/client/fixture.txt'), 'local static fixture');
   await writeFile(
     join(directory, 'dist-website/server/index.js'),

@@ -4,6 +4,7 @@ import { handleApi } from './api.mjs';
 import { openPostgres } from './postgres.mjs';
 import { proxyWebsitePage, validateWebsiteOrigin } from './website-proxy.mjs';
 import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { securityHeaders } from './security-headers.mjs';
 
 if (!process.env.ADMIN_TOKEN || process.env.ADMIN_TOKEN.length < 32)
   throw new Error('Set ADMIN_TOKEN to a random secret of at least 32 characters.');
@@ -30,14 +31,6 @@ const env = {
   ADMIN_TOKEN: process.env.ADMIN_TOKEN,
   RATE_LIMIT_SALT: process.env.RATE_LIMIT_SALT || process.env.ADMIN_TOKEN,
   PUBLIC_ORIGIN: origin.origin
-};
-const securityHeaders = {
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'no-referrer',
-  'Permissions-Policy': 'hid=(self), camera=(), microphone=(), geolocation=()',
-  'X-Frame-Options': 'DENY',
-  'Content-Security-Policy':
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 };
 const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, async (req, res) => {
   try {
