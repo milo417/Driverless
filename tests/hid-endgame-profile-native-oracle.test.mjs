@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
 
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false }
-});
+const vite = await createDefaultWebSocketTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/endgame-profile-codec.ts');
 const { ENDGAME_PROFILE_CANDIDATES } = await vite.ssrLoadModule(
