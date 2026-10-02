@@ -8,17 +8,23 @@ import ts from 'typescript';
 // code: research/ holds unshipped protocol work; scripts/research/ holds its tooling.
 const root = resolve(import.meta.dirname, '..');
 const RESEARCH_DIRECTORIES = [join(root, 'research'), join(root, 'scripts/research')];
-const RESEARCH_ENTRIES = new Set(
-  [
+const RESEARCH_ENTRIES = new Set([
+  ...[
     'research-core',
     'research-run',
     'research-collect',
     'research-tests',
+    'research-harness',
     'driver-coverage',
     'driver-inspect',
     'driver-pipeline'
-  ].map(name => join(root, `scripts/${name}.mjs`))
-);
+  ].map(name => join(root, `scripts/${name}.mjs`)),
+  ...[
+    'check-glorious-protocol-evidence.py',
+    'check-gwolves-native-evidence.py',
+    'extract-glorious-core.py'
+  ].map(name => join(root, 'scripts', name))
+]);
 const PRODUCT_DIRECTORIES = ['app', 'components', 'server', 'worker', 'shared', 'types', 'lib'];
 const SOURCE_FILE = /\.(?:ts|tsx|mts|mjs|js|jsx)$/;
 const TEST_FILE = /\.test\.[a-z]+$/;
@@ -71,6 +77,24 @@ test('no product file imports research code', () => {
     )
   );
   assert.deepEqual(violations, []);
+});
+
+test('Python research tools and their exact compatibility entries stay outside the product', () => {
+  const file = join(root, 'app/research-import-fixture.ts');
+  for (const name of [
+    'check-glorious-protocol-evidence.py',
+    'check-gwolves-native-evidence.py',
+    'extract-glorious-core.py'
+  ]) {
+    for (const directory of ['scripts', 'scripts/research']) {
+      const specifier = `../${directory}/${name}`;
+      assert.deepEqual(researchImports(file, `import '${specifier}';`), [specifier]);
+    }
+  }
+  assert.deepEqual(
+    researchImports(file, "import '../scripts/check-glorious-protocol-evidence-other.py';"),
+    []
+  );
 });
 
 test('the local mouse demo model bundles only pure product code and its modeled facts', async () => {
