@@ -105,11 +105,11 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
   }
   private async snapshot(): Promise<RapooSnapshot> {
     this.connected();
-    const first = await this.readOnce(),
-      second = await this.readOnce();
-    if (!sameRapooSnapshot(first, second))
-      throw this.fail('changed-during-read', 'Rapoo configuration changed during the read.');
-    return second;
+    return this.readStable(
+      () => this.readOnce(),
+      sameRapooSnapshot,
+      () => this.fail('changed-during-read', 'Rapoo configuration changed during the read.')
+    );
   }
   private publish(snapshot: RapooSnapshot): DeviceRuntimeState {
     this.connected();
