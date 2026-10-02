@@ -2,6 +2,8 @@
 
 此文记录当天较早的目录对照阶段。后续已完成九品牌配置适配，当前运行时范围与验证结果见 [后续接入记录](2026-09-08-driver-expansion.md)；下文的 Driverless 能力描述保留为接入前的状态。
 
+2026-10-02 补记：本文的固定版本与当时结论继续保留。当前网页已有原生 WebSocket HID shim，见 [Bridge 补记](openmouse-bridge.md#2026-10-02-补记网页已有-websocket-hid-shim)；`ff43` 也不能单独证明 Bluetooth，见 [HID++ 证据缺口](protocol-discovery.md#2026-10-02-addendum-ff43-is-not-exclusive-bluetooth-evidence)。两项更新均未改变本地准入或写权限。
+
 本次实际修复了目录导入器的上游布局漂移，并更新公开目录。没有新增运行时适配器、接触物理设备或执行上游代码。
 
 ## 版本与真实差异

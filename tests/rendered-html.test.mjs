@@ -257,10 +257,12 @@ test('home, demo and documentation have distinct server-rendered entry points', 
     panels.find(panel => panel.includes(`id="${configPanelId}"`)) || '',
     /\bhidden(?:="")?(?=\s|>)/
   );
-  // Restored demo exposes each DPI stage directly; hardware save controls are separate.
-  assert.equal((demoMarkup.match(/aria-label="档位 [1-5] DPI"/g) || []).length, 5);
+  // The demo uses the same controls and draft UI as device settings.
+  assert.match(demoMarkup, /data-mouse-demo="scyrox"/);
+  assert.match(demoMarkup, /虚拟 Scyrox V8/);
   assert.doesNotMatch(demoMarkup, /应用到演示/);
-  assert.doesNotMatch(demoMarkup, /data-hardware-controls="true"/);
+  assert.match(demoMarkup, /data-hardware-controls="true"/);
+  assert.doesNotMatch(demoMarkup, /device-research|提交设备资料/);
   assert.match(demoMarkup, /role="tablist"/);
 
   const keyboard = await render('/keyboard');

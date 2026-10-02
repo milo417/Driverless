@@ -100,7 +100,11 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   const [devices, setDevices] = useState<HidDevice[]>([]);
   const [selected, setSelected] = useState(0);
   const [demo, setDemo] = useState(initialDemo);
-  const supported = useSyncExternalStore(subscribeToEnvironment, readHidSupport, () => null);
+  const supported = useSyncExternalStore(
+    subscribeToEnvironment,
+    demo ? () => false : readHidSupport,
+    () => null
+  );
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<PanelNotice | null>(null);
   const [identificationOnly, setIdentificationOnly] = useState(false);
@@ -129,7 +133,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     };
   }, []);
   useEffect(() => {
-    if (!active || !supported) return;
+    if (demo || !active || !supported) return;
     let current = true;
     getHid()
       ?.getDevices()
@@ -140,8 +144,9 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     return () => {
       current = false;
     };
-  }, [active, supported]);
+  }, [active, supported, demo]);
   useEffect(() => {
+    if (demo) return;
     const hid = getHid();
     if (!hid) return;
     // The session stays mounted: it knows whether a write was in flight and
@@ -155,7 +160,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     };
     hid.addEventListener('disconnect', markDisconnected);
     return () => hid.removeEventListener('disconnect', markDisconnected);
-  }, []);
+  }, [demo]);
   // The button that led here (Connect mouse, Show all HID devices, Read
   // settings) is usually gone once a device is on screen, and focus would fall
   // back to the page. Keyboard and screen-reader users continue from the result
@@ -238,7 +243,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   }
 
   async function connect(mode: ChooserMode = 'supported', target?: CatalogConnectTarget) {
-    if (connectLock.current) return;
+    if (demo || connectLock.current) return;
     const hid = getHid();
     if (!hid || !window.isSecureContext) {
       setNotice(NO_WEBHID_NOTICE);
@@ -370,28 +375,29 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     !disconnected &&
     (catalogSelectionUnresolved ? busy : stage === 'settings' && steps[2].state === 'active');
 
-  const deviceTools = snapshot ? (
-    <DeviceResearch
-      ref={research}
-      key={`research-${submissionId}`}
-      active={active}
-      demo={demo}
-      snapshot={snapshot}
-      device={device}
-      devices={devices}
-      selected={selected}
-      disconnected={disconnected}
-      submissionId={submissionId}
-      sessionEpoch={sessionEpoch}
-      onSelectDevice={selectInterface}
-      onClear={clear}
-      onSubmitted={() => {
-        setSharedSubmission(submissionId);
-        onSubmitted();
-      }}
-      onSupportMatch={setSupportMatch}
-    />
-  ) : null;
+  const deviceTools =
+    snapshot && !demo ? (
+      <DeviceResearch
+        ref={research}
+        key={`research-${submissionId}`}
+        active={active}
+        demo={demo}
+        snapshot={snapshot}
+        device={device}
+        devices={devices}
+        selected={selected}
+        disconnected={disconnected}
+        submissionId={submissionId}
+        sessionEpoch={sessionEpoch}
+        onSelectDevice={selectInterface}
+        onClear={clear}
+        onSubmitted={() => {
+          setSharedSubmission(submissionId);
+          onSubmitted();
+        }}
+        onSupportMatch={setSupportMatch}
+      />
+    ) : null;
 
   const noticeView = notice && (
     <div className="device-notice" role="status">
@@ -515,7 +521,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
 
   // Step 3: the settings when a driver took the device, otherwise the result card.
   let body: ReactNode;
-  if (demo) body = <MouseControls key={`controls-${submissionId}`} deviceTools={deviceTools} />;
+  if (demo) body = <MouseControls key={`controls-${submissionId}`} />;
   else if (catalogSelectionUnresolved)
     body = (
       <>

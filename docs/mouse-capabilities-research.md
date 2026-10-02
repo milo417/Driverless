@@ -53,7 +53,7 @@ Sakura 产品页明确声明 8000 Hz 无线。该页共用的 ULX 技术概述�
 
 OpenMouse 固定快照的 Finalmouse 测试文档要求核对 DPI、回报率、电池、LOD、Motion Sync、固件与信号质量，并单独核对接收器 LED 和 Tournament Scroll。这个来源给出下一步应验证的功能，不能替代对用户设备的读取。[上游 Finalmouse 测试说明](https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/docs/finalmouse-testing.md)。
 
-目前不能确认 Sakura 在用户固件上的按键/宏写入、通用 RGB、可调休眠及 DPI 档位结构。产品 profile 只保留身份与来源，所有控制能力仍为 `unverified`。不把完整功能演示绑定到 Finalmouse 品牌。
+目前不能确认 Sakura 在用户固件上的按键/宏写入、通用 RGB、可调休眠及 DPI 档位结构。设备目录保留身份与来源，本文不据此解锁控制能力。产品演示使用明确标注的虚拟 Scyrox，不绑定到 Finalmouse 品牌。
 
 ### Logitech 与 Razer：两个能直接说明差异的例子
 
@@ -85,14 +85,13 @@ WebHID 暴露设备的 HID 集合和报告，不给出统一的 DPI/宏命令。
 
 ## 本次实现
 
-`lib/mouse-config.ts` 是独立的纯 TypeScript 模型，没有浏览器 HID、网络请求、硬件命令或第三方驱动导入。
+虚拟 Scyrox 演示现在使用 `lib/demo/scyrox.ts` 的页面内存模型、`shared/demo/scyrox-seed.json` 的既有模拟种子，以及真实设备使用的 `HardwareControls`。独立的 MouseConfig、完整能力表和假品牌演示档案已删除。
 
-- `MouseConfig`：DPI 多档、回报率、LOD、Motion Sync、直线修正、去抖、按键绑定、宏事件、灯光、休眠和低电量阈值。
-- `MouseCapabilities`：每组为 `unverified` 或 `editable`，并提供范围/选项。未知设备的范围为空，不复用演示范围。
-- `DEMO_CAPABILITIES` / `createDemoConfig()`：刻意构造的完整示例集合，不是某只鼠标的能力或读回。每份草稿相互独立，所有变化只作用于本地预览。
-- `MOUSE_PROFILES` / `getProfileCapabilities()`：识别 KO-ONE 与 ULX Sakura 的研究对象、附上来源；它们没有参数默认值，也没有解锁适配器。
-- `validateMouseConfig()`：检查演示草稿的范围与步进、离散档位、宏完整按下/释放、事件容量、引用完整性和主点击保留。
-- `diffMouseConfig()`：按实际值变化输出字段路径；对象字段顺序不造成假修改，恢复原值后不再有差异。
+- `scyroxRuntimeState()` 是真实会话与演示共同使用的纯能力投影；演示没有第二套能力表。
+- 保存经过既有值/命令门禁，再由协议 codec 编码到本页模拟字节并重新解码。它不构造 HID device/session，也不访问浏览器 HID 或提交 API。
+- 演示只提供该虚拟 Scyrox 配置支持的 DPI、传感器、按键、宏、指示灯和休眠，不宣称覆盖所有鼠标功能或实机验证。
+- 导出标明 `demo: true`、`deviceWrite: false`、`hardwareVerified: false`；刷新或恢复默认值清空本页状态。真实上报工具不挂载在演示路径。
+- 研究侧独立虚拟 HID oracle 继续读取同一模拟种子并验证协议行为，不进入产品依赖。
 
 OpenMouse 只用于功能/设备资料研究。本次没有移植其驱动、编码器或 UI。既有目录快照仍固定在 `eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf`；公开可读不能自动当作已获代码再分发授权，已有来源记录见 [upstream-data.md](upstream-data.md)。
 
@@ -104,4 +103,4 @@ OpenMouse 只用于功能/设备资料研究。本次没有移植其驱动、编
 4. 只有明确了范围、目标设备与协议后，逐项修改并回读确认，再断连/重连确认持久化；失败保持原基线，不显示“已保存到鼠标”。
 5. 硬件写入和固件升级分开评估。本轮不包含固件升级器，也不运行模拟验证之外的报文。
 
-模型检查使用 `node --test tests/mouse-config.test.mjs`，覆盖错误步进、连接受限回报率、差异恢复、主点击保留、宏引用/成对事件与格式错误的宏。它们是配置模型测试，不是硬件适配证明。
+演示检查使用 `node --test tests/mouse-demo.test.mjs`，覆盖共享能力/控件、值与命令约束、宏引用、页面状态隔离，以及禁止 HID 访问和网络提交的挂载交互。它们是模拟配置测试，不是硬件适配证明。

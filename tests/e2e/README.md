@@ -130,7 +130,7 @@ The script is rendered by `renderScyroxVirtualHook()` from
 `scripts/research/build-virtual-hid-hook.mjs`, the same function
 `npm run virtual:build` uses. It is built from
 `scripts/research/virtual-hid/scyrox-buttons-device.mjs` with the seed in
-`research/artifacts/scyrox-virtual-seed-20260909.json`. That model imports no
+`shared/demo/scyrox-seed.json`. That model imports no
 Driverless code.
 
 Why not `public/research/scyrox-virtual-hid.js`: it is built from the older
