@@ -24,3 +24,14 @@ export function createAliasedTestServer(testModuleUrl) {
     server: { middlewareMode: true, hmr: false, ws: false }
   });
 }
+
+// Keep Vite's implicit WebSocket default; each caller owns and closes its fresh server.
+export function createDefaultWebSocketTestServer(testModuleUrl) {
+  return createServer({
+    root: fileURLToPath(new URL('..', testModuleUrl)),
+    configFile: false,
+    appType: 'custom',
+    optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, hmr: false }
+  });
+}
