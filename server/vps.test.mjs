@@ -2,16 +2,17 @@ import { spawn, fork } from 'node:child_process';
 import { resolve } from 'node:path';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
-import { request as httpRequest } from 'node:http';
+import { Agent, request as httpRequest } from 'node:http';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTestDatabase } from '../tests/helpers/test-database.mjs';
 import { API_MAX_BODY, CAPTURE_MAX_BODY } from '../shared/http-body-limits.mjs';
 
-function chunkedPost(url, headers, chunks) {
+function chunkedPost(url, headers, chunks, method = 'POST', agent) {
   return new Promise((resolve, reject) => {
     const request = httpRequest(url, {
-      method: 'POST',
+      method,
+      agent,
       headers: { ...headers, 'Transfer-Encoding': 'chunked' }
     });
     request.on('error', reject);
@@ -20,7 +21,9 @@ function chunkedPost(url, headers, chunks) {
       let body = '';
       response.on('error', reject);
       response.on('data', chunk => (body += chunk));
-      response.on('end', () => resolve({ status: response.statusCode, body }));
+      response.on('end', () =>
+        resolve({ status: response.statusCode, body, reusedSocket: request.reusedSocket })
+      );
     });
     for (const chunk of chunks) request.write(chunk);
     request.end();
@@ -28,6 +31,7 @@ function chunkedPost(url, headers, chunks) {
 }
 
 test('VPS API authentication, reporting, body limits and stored rows', { timeout: 15000 }, async () => {
+  const agent = new Agent({ keepAlive: true, maxSockets: 1 });
   const probe = createServer();
   probe.listen(0, '127.0.0.1');
   await once(probe, 'listening');
@@ -201,6 +205,71 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       assert.equal(JSON.parse(response.body).error, `上报内容超过 ${maximum / 1024} KB。`);
     }
     assert.equal((await chunkedPost(origin + '/api/v1/unknown', headers, ['{}'])).status, 404);
+    for (const method of ['GET', 'HEAD']) {
+      const response = await chunkedPost(
+        origin + '/api/v1/health',
+        {},
+        [' '.repeat(API_MAX_BODY), ' '],
+        method
+      );
+      assert.equal(response.status, 413);
+      if (method === 'GET') assert.deepEqual(JSON.parse(response.body), { error: '上报内容超过 64 KB。' });
+    }
+    assert.equal((await fetch(origin + '/api/v1/health')).status, 200);
+    const reusableHealth = () => chunkedPost(origin + '/api/v1/health', {}, [], 'GET', agent);
+    assert.equal((await reusableHealth()).status, 200);
+    assert.equal((await reusableHealth()).reusedSocket, true);
+    assert.equal(
+      (await chunkedPost(origin + '/api/v1/reports', headers, [' '.repeat(API_MAX_BODY), ' '], 'POST', agent))
+        .status,
+      413
+    );
+    assert.equal((await reusableHealth()).status, 200);
+    assert.equal((await reusableHealth()).reusedSocket, true);
+    // Do not finish the upload: size rejection must respond without draining a
+    // declared oversized body or waiting for an already overflowing stream.
+    for (const declared of [true, false]) {
+      const response = await new Promise((resolve, reject) => {
+        let result;
+        let closed = false;
+        const request = httpRequest(origin + '/api/v1/reports', {
+          method: 'POST',
+          agent,
+          headers: {
+            ...headers,
+            ...(declared
+              ? { 'Content-Length': String(API_MAX_BODY + 1) }
+              : { 'Transfer-Encoding': 'chunked' })
+          }
+        });
+        request.on('error', reject);
+        request.on('socket', socket =>
+          socket.once('close', () => {
+            closed = true;
+            if (result) resolve(result);
+          })
+        );
+        request.setTimeout(3000, () => request.destroy(new Error('Size rejection must not drain')));
+        request.on('response', response => {
+          let body = '';
+          response.on('error', reject);
+          response.on('data', chunk => (body += chunk));
+          response.on('end', () => {
+            result = { status: response.statusCode, body, connection: response.headers.connection };
+            if (closed) resolve(result);
+          });
+        });
+        request.write(declared ? ' ' : ' '.repeat(API_MAX_BODY + 1));
+      });
+      assert.equal(response.status, 413);
+      assert.deepEqual(JSON.parse(response.body), { error: '上报内容超过 64 KB。' });
+      assert.equal(response.connection, 'close');
+      assert.equal((await reusableHealth()).status, 200);
+      assert.equal((await reusableHealth()).reusedSocket, true);
+    }
+    const empty = await chunkedPost(origin + '/api/v1/reports', headers, []);
+    assert.equal(empty.status, 400);
+    assert.deepEqual(JSON.parse(empty.body), { error: 'JSON 格式无效。' });
     assert.equal(
       (await chunkedPost(origin + '/api/v1/reports', { ...headers, Origin: 'https://attacker.test' }, ['{}']))
         .status,
@@ -233,6 +302,7 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       await stored.close();
     }
   } finally {
+    agent.destroy();
     if (child.exitCode === null) child.kill('SIGTERM');
     await exited;
     await database.drop();
