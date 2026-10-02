@@ -13,6 +13,7 @@ const RESEARCH_ENTRIES = new Set(
     'research-core',
     'research-run',
     'research-collect',
+    'research-tests',
     'driver-coverage',
     'driver-inspect',
     'driver-pipeline'

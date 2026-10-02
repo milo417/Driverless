@@ -185,7 +185,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
   private change(
     target: WriteTarget,
     change: ZaunkoenigChange,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read Zaunkoenig settings before editing.');
@@ -223,22 +223,22 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       };
     });
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'dpi' }, { kind: 'dpi', value }, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'pollingRate' }, { kind: 'polling', value }, consent);
   }
-  setLiftOffDistance(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'liftOffDistance' }, { kind: 'lod', value }, consent);
   }
-  setAngleSnapping(value: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'angleSnapping' }, { kind: 'angle-snapping', value }, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (id === 'usb-speed') {
       if (

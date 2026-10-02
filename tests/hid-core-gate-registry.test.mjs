@@ -26,20 +26,12 @@ import { tick as settle } from './helpers/tick.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { familyOfModule } from '../scripts/io-trace-diff.mjs';
 import { STUBS } from './helpers/driver-stubs.mjs';
 import { frameBytes, writeFrameClassifier } from './helpers/write-frames.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 const load = id => vite.ssrLoadModule(id);
 const { MOUSE_DRIVERS, resolveMouseDriver } = await load('/lib/protocols/registry.ts');
 const { HidSession } = await load('/lib/protocols/core/session.ts');

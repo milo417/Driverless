@@ -172,7 +172,7 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
   private change(
     target: WriteTarget,
     change: GloriousEternalResearchChange,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read a Glorious stored profile before editing.');
@@ -200,16 +200,16 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
       };
     });
   }
-  setDpiStage(stage: number, dpi: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, dpi: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'dpiStage', item: stage }, { kind: 'dpi-stage', stage, dpi }, consent);
   }
-  setPollingRate(hz: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(hz: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'pollingRate' }, { kind: 'polling', hz }, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (consent?.confirm !== true)
       return Promise.reject(

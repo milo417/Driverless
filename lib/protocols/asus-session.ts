@@ -242,7 +242,7 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
   private mutate(
     target: WriteTarget,
     change: (expected: Snapshot) => Uint8Array<ArrayBuffer>,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       const displayed = this.shown ? snapshotKey(this.shown) : undefined;
@@ -299,7 +299,7 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
     target: WriteTarget,
     value: number,
     stage: number | undefined,
-    consent?: { confirm: true }
+    consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     if (
       !validAsusDpi(value, this.candidate) ||
@@ -331,13 +331,13 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
       consent
     );
   }
-  setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.dpi({ setting: 'dpi' }, value, undefined, consent);
   }
-  setDpiStage(stage: number, value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.dpi({ setting: 'dpiStage', item: stage }, value, stage, consent);
   }
-  setPollingRate(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     if (!ASUS_POLLING_RATES.includes(value))
       return Promise.reject(
         this.fail('invalid-value', 'Unsupported ASUS polling rate.', {
@@ -360,7 +360,7 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
       consent
     );
   }
-  setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     let packet: Uint8Array<ArrayBuffer>;
     try {
       packet = asusActiveStagePacket(stage, this.candidate);
@@ -382,7 +382,7 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
       consent
     );
   }
-  setAngleSnapping(enabled: boolean, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(enabled: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     let packet: Uint8Array<ArrayBuffer>;
     try {
       packet = asusAngleSnappingPacket(enabled, this.candidate);
@@ -410,7 +410,7 @@ class AsusSession extends HidSession<DeviceRuntimeState, Snapshot> implements Mo
       consent
     );
   }
-  setDebounce(milliseconds: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDebounce(milliseconds: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     let packet: Uint8Array<ArrayBuffer>;
     try {
       packet = asusDebouncePacket(milliseconds, this.candidate);

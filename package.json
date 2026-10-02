@@ -20,7 +20,7 @@
     "driver:inspect": "node scripts/research/driver-inspect.mjs",
     "driver:coverage": "node scripts/research/driver-coverage.mjs",
     "driver:coverage:check": "node scripts/research/driver-coverage.mjs --check",
-    "test:research": "node scripts/research-tests.mjs",
+    "test:research": "node scripts/research/tests.mjs",
     "test:drivers": "node --test research/tests/driver-*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
     "driver:pipeline": "node scripts/research/driver-pipeline.mjs",
