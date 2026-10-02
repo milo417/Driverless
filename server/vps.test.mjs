@@ -30,20 +30,23 @@ function chunkedPost(url, headers, chunks, method = 'POST', agent) {
   });
 }
 
-// A rejected upload succeeds only after the complete HTTP response and socket
-// closure were observed. Only a later EPIPE from its upload writer is allowed;
-// its cause is retained, and every error before completion still fails.
+// A rejected upload succeeds only after response end and socket closure. The
+// HTTP parser can finish before buffered body data reaches its listeners, so
+// a write EPIPE is allowed only after parser completion; all other errors fail.
 function closedUploadResponse(url, headers, agent, send) {
   let timer;
   return new Promise((resolve, reject) => {
     let result;
     let closed = false;
+    let observedResponse;
+    const uploadErrors = [];
     const request = httpRequest(url, { method: 'POST', agent, headers });
     request.on('error', error => {
-      if (!result || error.code !== 'EPIPE' || error.syscall !== 'write') reject(error);
+      if (observedResponse?.complete !== true || error.code !== 'EPIPE' || error.syscall !== 'write')
+        reject(error);
       else {
-        result.uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
-        console.info('Upload writer stopped after complete rejection:', result.uploadErrors.at(-1));
+        uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
+        console.info('Upload writer stopped after HTTP parser completion:', uploadErrors.at(-1));
       }
     });
     timer = setTimeout(() => {
@@ -58,6 +61,7 @@ function closedUploadResponse(url, headers, agent, send) {
       })
     );
     request.on('response', response => {
+      observedResponse = response;
       let body = '';
       response.on('error', reject);
       response.on('data', chunk => (body += chunk));
@@ -70,7 +74,7 @@ function closedUploadResponse(url, headers, agent, send) {
           status: response.statusCode,
           body,
           connection: response.headers.connection,
-          uploadErrors: []
+          uploadErrors
         };
         if (closed) resolve(result);
       });
@@ -98,7 +102,8 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       ORIGIN_SHARED_SECRET: '',
       PORT: String(port),
       PUBLIC_ORIGIN: origin,
-      ADMIN_TOKEN: token
+      ADMIN_TOKEN: token,
+      RATE_LIMIT_SALT: 'integration-test-only-rate-salt'
     },
     stdio: ['ignore', 'pipe', 'pipe']
   });
@@ -367,6 +372,7 @@ test(
         HOST: '127.0.0.1',
         PUBLIC_ORIGIN: origin,
         ADMIN_TOKEN: token,
+        RATE_LIMIT_SALT: 'integration-test-only-rate-salt',
         ORIGIN_SHARED_SECRET: originToken
       },
       stdio: ['ignore', 'pipe', 'pipe', 'ipc']
@@ -461,6 +467,7 @@ async function refusedStartup(overrides) {
     PORT: '0',
     HOST: '127.0.0.1',
     ADMIN_TOKEN: 'integration-test-only-admin-token-00000000000000',
+    RATE_LIMIT_SALT: 'integration-test-only-rate-salt',
     ...overrides
   };
   const child = fork(resolve(import.meta.dirname, 'vps.mjs'), [], {
@@ -471,10 +478,49 @@ async function refusedStartup(overrides) {
   child.stderr.on('data', chunk => {
     diagnostics += chunk;
   });
-  child.on('message', () => child.kill('SIGTERM'));
+  let started = false;
+  child.on('message', () => {
+    started = true;
+    child.kill('SIGTERM');
+  });
   const [code] = await once(child, 'exit');
-  return { code, diagnostics };
+  return { code, diagnostics, started };
 }
+
+test(
+  'VPS requires a rate-limit salt before connecting to PostgreSQL or listening',
+  { timeout: 15000 },
+  async () => {
+    let connections = 0;
+    const databaseProbe = createServer(socket => {
+      connections++;
+      socket.destroy();
+    });
+    databaseProbe.listen(0, '127.0.0.1');
+    await once(databaseProbe, 'listening');
+    const databaseUrl = `postgresql://fixture:fixture@127.0.0.1:${databaseProbe.address().port}/fixture`;
+    try {
+      for (const [salt, message] of [
+        [undefined, /Set RATE_LIMIT_SALT/],
+        ['', /Set RATE_LIMIT_SALT/],
+        ['REPLACE_fixture', /Replace example secrets/]
+      ]) {
+        const result = await refusedStartup({
+          DATABASE_URL: databaseUrl,
+          PUBLIC_ORIGIN: 'http://127.0.0.1',
+          ORIGIN_SHARED_SECRET: '',
+          RATE_LIMIT_SALT: salt
+        });
+        assert.notEqual(result.code, 0);
+        assert.match(result.diagnostics, message);
+        assert.equal(result.started, false);
+      }
+      assert.equal(connections, 0);
+    } finally {
+      await new Promise(resolve => databaseProbe.close(resolve));
+    }
+  }
+);
 
 test('a public origin never runs without the Worker shared secret', { timeout: 15000 }, async () => {
   const database = await createTestDatabase();
@@ -515,7 +561,9 @@ test(
       assert.notEqual(exposed.code, 0);
       assert.match(exposed.diagnostics, /Set ORIGIN_SHARED_SECRET/);
       // The same configuration on 127.0.0.1 starts, then stops on SIGTERM.
-      assert.equal((await refusedStartup({ ...local, HOST: '127.0.0.1' })).code, 0);
+      const started = await refusedStartup({ ...local, HOST: '127.0.0.1', RATE_LIMIT_SALT: 'x' });
+      assert.equal(started.code, 0);
+      assert.equal(started.started, true);
     } finally {
       await database.drop();
     }
