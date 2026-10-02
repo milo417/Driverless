@@ -50,7 +50,7 @@ function collapsedCatalog(html) {
 async function expandedCatalog(data) {
   const { createServer } = await import('vite');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { mount } = await import('./helpers/pro-review-catalog-hook-harness.mjs');
+  const { mount } = await import('./helpers/component-hook-harness.mjs');
   const root = fileURLToPath(new URL('..', import.meta.url));
   const vite = await createServer({
     root,

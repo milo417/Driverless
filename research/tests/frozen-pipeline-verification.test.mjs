@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
-import { buildSummary } from '../../scripts/driver-pipeline.mjs';
+import { buildSummary } from '../../scripts/research/driver-pipeline.mjs';
 import { verifyFrozenPipeline } from '../../scripts/research/verify-frozen-pipeline.mjs';
 
 const json = value => `${JSON.stringify(value, null, 2)}\n`;

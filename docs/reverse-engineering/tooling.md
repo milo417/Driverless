@@ -1,15 +1,15 @@
 # Local driver inspection
 
-`scripts/driver-inspect.mjs` performs repeatable static triage of a downloaded driver, web bundle or installer. It uses Node.js built-ins and never imports, executes, installs or unpacks its input. Its findings help choose the next reverse engineering task. They do not register a supported mouse or authorize HID writes.
+`scripts/research/driver-inspect.mjs` performs repeatable static triage of a downloaded driver, web bundle or installer. It uses Node.js built-ins and never imports, executes, installs or unpacks its input. Its findings help choose the next reverse engineering task. They do not register a supported mouse or authorize HID writes.
 
 ## Run
 
 Use Node.js 22.13 or later from the project root:
 
 ```sh
-node scripts/driver-inspect.mjs /path/to/driver.exe
-node scripts/driver-inspect.mjs /path/to/web-driver.js --out /path/to/new-report.json
-node scripts/driver-inspect.mjs /path/to/installer.zip --max-bytes 134217728 --max-findings 512
+node scripts/research/driver-inspect.mjs /path/to/driver.exe
+node scripts/research/driver-inspect.mjs /path/to/web-driver.js --out /path/to/new-report.json
+node scripts/research/driver-inspect.mjs /path/to/installer.zip --max-bytes 134217728 --max-findings 512
 npm run driver:inspect -- /path/to/driver.exe
 npm run test:drivers
 ```

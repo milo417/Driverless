@@ -13,7 +13,7 @@ The Windows ZIP is 391,238,695 bytes, SHA256 `70e924a2caab1885ec47649b13182a33ed
 Reproduce without executing manufacturer code:
 
 ```sh
-python3 scripts/extract-glorious-core.py \
+python3 scripts/research/extract-glorious-core.py \
   .mouselab-local/pipelines/brand-round2-20260908/glorious/installer/GloriousCORE_2.1.21_Setup.exe \
   .mouselab-local/pipelines/brand-round2-20260908/glorious/reproduced
 ```
