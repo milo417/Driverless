@@ -221,7 +221,7 @@ class RoccatSession extends HidSession<DeviceRuntimeState, Uint8Array<ArrayBuffe
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown || this.refreshRequired)
-        throw this.fail('stale', 'Refresh ROCCAT settings before editing.', { keepSession: true });
+        throw this.fail('stale', 'Refresh ROCCAT settings before editing.');
       const before = this.shown.slice(),
         expected = patchRoccatSettings(before, change);
       return async () => {

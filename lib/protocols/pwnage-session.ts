@@ -491,13 +491,11 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     return this.writeSetting(SETTING_TARGETS[kind], consent, () => {
       if (!validPwnageValue(kind, value))
         throw this.fail('invalid-value', 'Invalid Pwnage setting.', {
-          keepSession: true,
           setting: SETTING_TARGETS[kind].setting
         });
       const shown = this.shown ? { ...this.shown } : undefined;
       if (!shown || shown[kind] === undefined || this.refreshRequired)
         throw this.fail('stale', 'Read this Pwnage setting before editing.', {
-          keepSession: true,
           setting: SETTING_TARGETS[kind].setting
         });
       return async () => {
@@ -616,7 +614,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       const draft = validatePwnagePowerDraft(values);
       if (this.shown?.power?.deep === undefined || this.refreshRequired || this.powerIssue)
         throw this.fail('stale', 'Read both Pwnage sleep settings before applying.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const shown = structuredClone(this.shown);
@@ -688,7 +685,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     return this.writeSetting(target, consent, () => {
       if (!this.shown?.buttons || this.refreshRequired)
         throw this.fail('stale', 'Read Pwnage button assignments before editing.', {
-          keepSession: true,
           setting: target.setting
         });
       const shown = structuredClone(this.shown),
@@ -775,7 +771,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     return this.writeSetting(target, consent, () => {
       if (!this.shown?.dpi || this.refreshRequired)
         throw this.fail('stale', 'Read Pwnage DPI before editing.', {
-          keepSession: true,
           setting: target.setting
         });
       const shown = structuredClone(this.shown),

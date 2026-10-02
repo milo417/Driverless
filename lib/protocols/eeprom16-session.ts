@@ -590,14 +590,12 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
           (!Number.isInteger(requestedStage) || requestedStage < 1 || requestedStage > 8))
       )
         throw this.fail('invalid-value', 'Invalid mouse setting value.', {
-          keepSession: true,
           setting: target.setting
         });
       const shownState = this.state ? structuredClone(this.state) : undefined;
       const shown = this.shown ? structuredClone(this.shown) : undefined;
       if (!shownState || !shown)
         throw this.fail('not-connected', 'Connect the mouse first.', {
-          keepSession: true,
           setting: target.setting
         });
       if (kind === 'dpi') {
@@ -609,23 +607,19 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
             : value >= dpi.min && value <= dpi.max && (value - dpi.min) % dpi.step === 0);
         if (!valid)
           throw this.fail('invalid-value', 'DPI is outside the displayed supported values.', {
-            keepSession: true,
             setting: target.setting
           });
         if (requestedStage !== undefined && !dpi?.editableStages?.includes(requestedStage))
           throw this.fail('unavailable', 'DPI stage is not enabled.', {
-            keepSession: true,
             setting: 'dpiStage'
           });
       } else if (kind === 'rate') {
         if (!shownState.pollingRate?.options.includes(value))
           throw this.fail('invalid-value', 'Polling rate is outside the displayed supported values.', {
-            keepSession: true,
             setting: 'pollingRate'
           });
       } else if (!shownState.activeDpiStage?.options.includes(value))
         throw this.fail('unavailable', 'DPI stage is not enabled.', {
-          keepSession: true,
           setting: 'activeDpiStage'
         });
       return async () => {
@@ -715,7 +709,6 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
           : this.state?.[kind];
       if (!shown || !capability)
         throw this.fail('unavailable', 'This control is not supported by the displayed mouse settings.', {
-          keepSession: true,
           setting: target.setting
         });
       const profile = eepromControlProfile(this.match.family, this.sensor, this.identityKey!);
@@ -733,7 +726,6 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
                   : profile.sleepSeconds.some(seconds => seconds / 60 === value));
       if (!valid)
         throw this.fail('invalid-value', 'Value is outside this control’s displayed supported values.', {
-          keepSession: true,
           setting: target.setting
         });
       return async () => {
@@ -852,7 +844,7 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
         throw this.fail(
           'invalid-value',
           'This button or macro edit is outside the displayed supported values.',
-          { keepSession: true, setting: target.setting }
+          { setting: target.setting }
         );
       const request = structuredClone(command);
       return () => this.applyButtonMacro(shown, request);

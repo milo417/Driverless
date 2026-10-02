@@ -175,8 +175,7 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
     consent?: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown)
-        throw this.fail('stale', 'Read a Glorious stored profile before editing.', { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read a Glorious stored profile before editing.');
       const shown = structuredClone(this.shown);
       encodeGloriousEternalWrite(shown, change);
       return async () => {

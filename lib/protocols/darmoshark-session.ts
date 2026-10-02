@@ -679,11 +679,10 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
         throw this.fail(
           'read-only',
           `This Darmoshark device is read-only: ${this.readIssues.map(issue => issue.reason).join('; ')}`,
-          { keepSession: true, setting: 'settingGroup' }
+          { setting: 'settingGroup' }
         );
       if (!this.shown)
         throw this.fail('stale', 'Read Darmoshark settings before selecting a profile.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const shown = structuredClone(this.shown);
@@ -738,7 +737,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
         throw this.fail(
           'read-only',
           `This Darmoshark device is read-only: ${this.readIssues.map(issue => issue.reason).join('; ')}`,
-          { keepSession: true, setting: target.setting }
+          { setting: target.setting }
         );
       if (
         !this.shown?.lightPages ||
@@ -746,7 +745,6 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
         !DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId)
       )
         throw this.fail('unavailable', 'Read the supported Darmoshark lighting mode before editing.', {
-          keepSession: true,
           setting: target.setting
         });
       const shown = structuredClone(this.shown);
@@ -809,8 +807,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
         )
       );
     return this.writeSetting(changeTarget(change), consent, () => {
-      if (!this.shown)
-        throw this.fail('stale', 'Read Darmoshark settings before editing.', { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read Darmoshark settings before editing.');
       const shown = structuredClone(this.shown),
         requested = structuredClone(change);
       planDarmosharkChange(shown, this.candidate, requested);

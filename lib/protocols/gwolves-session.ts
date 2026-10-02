@@ -267,14 +267,11 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
     return this.writeSetting(target, consent, () => {
       if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value))
         throw this.fail('invalid-value', 'Unsupported G-Wolves setting value.', {
-          keepSession: true,
           setting: target.setting
         });
-      if (!this.state)
-        throw this.fail('not-connected', 'Connect the G-Wolves device first.', { keepSession: true });
+      if (!this.state) throw this.fail('not-connected', 'Connect the G-Wolves device first.');
       if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage)))
         throw this.fail('unavailable', 'G-Wolves DPI stage is not enabled.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       // Capture explicit axes before queuing so caller mutation cannot change a SET.

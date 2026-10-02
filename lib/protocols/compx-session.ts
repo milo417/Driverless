@@ -865,10 +865,9 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       const shownSlot = this.state?.macros?.slots.find(s => s.id === slot);
       if (!this.state || !shownSlot?.editable)
-        throw this.fail('read-only', unavailable, { keepSession: true, setting: 'macro' });
+        throw this.fail('read-only', unavailable, { setting: 'macro' });
       if (events === undefined && !shownSlot.deletable)
         throw this.fail('rule-violation', 'Unbind this macro before deleting it.', {
-          keepSession: true,
           setting: 'macro',
           params: { rule: 'unbind-before-delete' }
         });
@@ -964,7 +963,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     const unavailable = 'Classic macro binding is unavailable. Keep a left-click binding.';
     return this.writeSetting({ setting: 'macroBinding', item: button }, consent, () => {
       if (!validClassicMacroBinding(binding, dialect) || !this.state || !available(this.state))
-        throw this.fail('unavailable', unavailable, { keepSession: true, setting: 'macroBinding' });
+        throw this.fail('unavailable', unavailable, { setting: 'macroBinding' });
       const captured = { ...binding },
         shown = structuredClone(this.state),
         signature = this.firmwareSignature;
@@ -1927,8 +1926,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       if (!config || !this.state)
         throw this.fail(
           'read-only',
-          'CompX configuration is read-only. Read a supported configuration before writing.',
-          { keepSession: true }
+          'CompX configuration is read-only. Read a supported configuration before writing.'
         );
       const validValue =
         kind === 'dpi'
@@ -1947,15 +1945,12 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
                       ? this.state.sleepTimeout?.values.includes(value)
                       : !!this.state[kind] && (value === 0 || value === 1);
       if (!validValue)
-        throw this.fail('invalid-value', 'Invalid CompX setting for this model and transport.', {
-          keepSession: true
-        });
+        throw this.fail('invalid-value', 'Invalid CompX setting for this model and transport.');
       if (
         requestedStage !== undefined &&
         (!Number.isInteger(requestedStage) || !this.state.dpi?.editableStages.includes(requestedStage))
       )
         throw this.fail('unavailable', 'CompX DPI stage is not enabled.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       const shown = structuredClone(this.state),
@@ -2217,7 +2212,6 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         )
       )
         throw this.fail('invalid-value', 'Invalid CompX DPI table. Keep the active stage in the table.', {
-          keepSession: true,
           setting: 'dpiTable'
         });
       const captured = stages.map(({ x, y }) => ({ x, y }));
@@ -2278,7 +2272,6 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         )
       )
         throw this.fail('invalid-value', 'Invalid CompX setting group. Supply exactly its complete fields.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const captured = Object.fromEntries(group.fields.map(field => [field.key, values[field.key]]));
@@ -2424,7 +2417,6 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         !validCompxRgb(color)
       )
         throw this.fail('invalid-value', 'Invalid CompX DPI color.', {
-          keepSession: true,
           setting: 'dpiColor'
         });
       const captured = { r: color.r, g: color.g, b: color.b };
@@ -2505,7 +2497,6 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
             JSON.stringify(row.data) !== JSON.stringify([captured.modifiers, captured.usage]))
         )
           throw this.fail('rule-violation', 'Keep at least one CompX left-click binding.', {
-            keepSession: true,
             setting: 'keyboardBinding',
             params: { rule: 'keep-left-click' }
           });
@@ -2558,7 +2549,6 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
         (row.type !== desired.type || JSON.stringify(row.data) !== JSON.stringify(desired.data))
       )
         throw this.fail('rule-violation', 'Keep at least one CompX left-click binding.', {
-          keepSession: true,
           setting: 'buttonParameters',
           params: { rule: 'keep-left-click' }
         });

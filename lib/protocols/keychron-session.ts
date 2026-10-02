@@ -413,11 +413,9 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
                 : ['motion-sync', 'angle-snapping', 'ripple-control'].includes(operation)
                   ? ![0, 1].includes(value)
                   : !validKeychronDpi(value);
-      if (invalid)
-        throw this.fail('invalid-value', 'Unsupported Keychron setting value.', { keepSession: true });
+      if (invalid) throw this.fail('invalid-value', 'Unsupported Keychron setting value.');
       if (operation === 'dpi-stage' && (!Number.isInteger(stage) || stage! < 1 || stage! > 5))
         throw this.fail('invalid-value', 'Unsupported Keychron DPI stage.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       const shown = this.shown ? keychronConfigurationKey(this.shown) : undefined;

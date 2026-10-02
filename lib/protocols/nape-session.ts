@@ -588,12 +588,10 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     return this.writeSetting({ setting: 'dpi' }, consent, () => {
       if (!validNapeDpi(value))
         throw this.fail('invalid-value', 'Nape DPI must be 400–4000 in steps of 50.', {
-          keepSession: true,
           setting: 'dpi'
         });
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
-          keepSession: true,
           setting: 'dpi'
         });
       const stage = this.shown.activeDpiStage;
@@ -605,12 +603,10 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     return this.writeSetting({ setting: 'dpiStage', item: stage }, consent, () => {
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount || !validNapeDpi(value))
         throw this.fail('invalid-value', 'Unsupported Nape DPI stage or value.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       return this.dpiStageWrite(stage - 1, value);
@@ -635,12 +631,10 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     return this.writeSetting({ setting: 'activeDpiStage', item: stage }, consent, () => {
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
-          keepSession: true,
           setting: 'activeDpiStage'
         });
       if (!Number.isInteger(stage) || stage < 1 || stage > this.shown.dpiGearCount)
         throw this.fail('invalid-value', 'Unsupported Nape active DPI stage.', {
-          keepSession: true,
           setting: 'activeDpiStage'
         });
       const target = stage - 1,
@@ -662,14 +656,12 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
       const exponent = napePollingExponent(value);
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       const displayedMask =
         this.shown.connection === 'receiver' ? this.shown.polling.receiverMask : this.shown.polling.usbMask;
       if (!(displayedMask & (1 << exponent)))
         throw this.fail('invalid-value', 'Polling rate is not present in the Nape transport table.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       const shown = napeSnapshotKey(this.shown);
@@ -709,7 +701,6 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
       if (typeof id === 'string' && id.startsWith('nape-')) {
         if (!this.shown)
           throw this.fail('not-connected', 'Connect the Nape device first.', {
-            keepSession: true,
             setting: 'settingGroup'
           });
         const plan = napeBindingPlan(this.shown, id, values);
@@ -726,20 +717,17 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
         !Object.prototype.hasOwnProperty.call(values, field)
       ) {
         throw this.fail('invalid-value', 'Unsupported Nape setting group.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       }
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       if (id === 'activeLayer') {
         const requested = values.layer;
         if (!Number.isInteger(requested) || requested < 1 || requested > this.shown.layerCount)
           throw this.fail('invalid-value', 'Unsupported Nape active layer.', {
-            keepSession: true,
             setting: 'settingGroup'
           });
         const target = requested - 1,

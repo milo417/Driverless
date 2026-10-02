@@ -615,37 +615,30 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
                   : kind === 'active-stage' || (value >= 50 && value <= 42000));
       if (!valid)
         throw this.fail('invalid-value', 'Invalid Pulsar setting value.', {
-          keepSession: true,
           setting: target.setting
         });
       if (!this.state)
         throw this.fail('stale', 'Read the Pulsar configuration before writing.', {
-          keepSession: true,
           setting: target.setting
         });
       if (kind === 'lod' && !this.state.liftOffDistance)
         throw this.fail('unavailable', 'Pulsar LOD is unavailable in the displayed configuration.', {
-          keepSession: true,
           setting: 'liftOffDistance'
         });
       if (kind === 'motion-sync' && (!this.state.motionSync || ![0, 1].includes(value)))
         throw this.fail('unavailable', 'Pulsar MotionSync is unavailable in the displayed configuration.', {
-          keepSession: true,
           setting: 'motionSync'
         });
       if (kind === 'angle-snap' && !this.state.angleSnapping)
         throw this.fail('unavailable', 'Pulsar angle snapping is unavailable.', {
-          keepSession: true,
           setting: 'angleSnapping'
         });
       if (kind === 'angle-tune' && !this.state.angleTuning)
         throw this.fail('unavailable', 'Pulsar angle tuning is unavailable.', {
-          keepSession: true,
           setting: 'angleTuning'
         });
       if (kind === 'sensor-mode' && !this.state.settingGroups?.some(group => group.id === 'sensorMode'))
         throw this.fail('unavailable', 'Pulsar sensor mode is unavailable.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       // writeSetting() refused a read-only state, so every control below was published.
@@ -660,12 +653,10 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         (!Number.isInteger(targetStage) || !this.state.dpi!.editableStages?.includes(targetStage!))
       )
         throw this.fail('unavailable', 'Pulsar DPI stage is not enabled.', {
-          keepSession: true,
           setting: 'dpiStage'
         });
       if (kind === 'active-stage' && !this.state.activeDpiStage!.options.includes(value))
         throw this.fail('unavailable', 'Pulsar DPI stage is not enabled.', {
-          keepSession: true,
           setting: 'activeDpiStage'
         });
       // Bind consent to the published settings now, not when this queue entry runs.
@@ -819,7 +810,6 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         !keys.every(key => Object.hasOwn(values, key))
       )
         throw this.fail('invalid-value', 'Invalid Pulsar lighting fields.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const { enabled, brightness } = values;
@@ -828,12 +818,10 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         (id === 'mouseLed' && (!Number.isInteger(brightness) || brightness < 1 || brightness > 10))
       )
         throw this.fail('invalid-value', 'Invalid Pulsar lighting value.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       if (!this.state)
         throw this.fail('stale', 'Read the Pulsar configuration before writing.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       if (
@@ -841,7 +829,6 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         !this.state.settingGroups?.some(group => group.id === id)
       )
         throw this.fail('unavailable', 'Pulsar lighting is unavailable in the displayed configuration.', {
-          keepSession: true,
           setting: 'settingGroup'
         });
       const displayed = structuredClone(this.state);
@@ -925,7 +912,6 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         )
       )
         throw this.fail('invalid-value', 'Invalid Pulsar DPI color.', {
-          keepSession: true,
           setting: 'dpiColor'
         });
       if (
@@ -935,7 +921,6 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
         stage > this.state.dpiColors.colors.length
       )
         throw this.fail('unavailable', 'Pulsar DPI stage color is unavailable.', {
-          keepSession: true,
           setting: 'dpiColor'
         });
       const displayed = structuredClone(this.state),

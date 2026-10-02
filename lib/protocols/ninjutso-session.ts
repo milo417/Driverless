@@ -592,13 +592,11 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     return this.writeSetting(target, consent, () => {
       if (kind === 'lod' ? !Number.isFinite(value) : !Number.isInteger(value))
         throw this.fail('invalid-value', 'Invalid Ninjutso setting value.', {
-          keepSession: true,
           setting: target.setting
         });
       const shown = this.shown;
       if (!shown)
         throw this.fail('stale', 'Read the Ninjutso configuration before writing.', {
-          keepSession: true,
           setting: target.setting
         });
       const targetStage =
@@ -610,12 +608,10 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       if (kind === 'dpi' || kind === 'dpi-stage') {
         if (!shown.state.dpi || value < 100 || value > shown.maximum || value % 50 !== 0)
           throw this.fail('invalid-value', 'Ninjutso setting is outside the supported range.', {
-            keepSession: true,
             setting: target.setting
           });
         if (!Number.isInteger(targetStage) || !shown.state.dpi.editableStages?.includes(targetStage!))
           throw this.fail('unavailable', 'Ninjutso DPI stage is not enabled.', {
-            keepSession: true,
             setting: target.setting
           });
       } else if (kind === 'angle-tune') {
@@ -623,38 +619,36 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
           throw this.fail(
             'unavailable',
             'Ninjutso angle tuning is unavailable or outside the supported range.',
-            { keepSession: true, setting: 'angleTuning' }
+            { setting: 'angleTuning' }
           );
       } else if (kind === 'button-delay') {
         if (!shown.state.settingGroups?.some(group => group.id === 'slamClick') || ![0, 1, 2].includes(value))
           throw this.fail(
             'unavailable',
             'Ninjutso Slam-Click is unavailable in the displayed configuration.',
-            { keepSession: true, setting: 'settingGroup' }
+            { setting: 'settingGroup' }
           );
       } else if (kind === 'lod') {
         if (!shown.state.liftOffDistance?.options.includes(value))
           throw this.fail(
             'unavailable',
             'Ninjutso LOD setting is unavailable in the displayed configuration.',
-            { keepSession: true, setting: 'liftOffDistance' }
+            { setting: 'liftOffDistance' }
           );
       } else if (kind === 'motion-sync') {
         if (!shown.state.motionSync || ![0, 1].includes(value))
           throw this.fail(
             'unavailable',
             'Ninjutso MotionSync is unavailable in the displayed configuration.',
-            { keepSession: true, setting: 'motionSync' }
+            { setting: 'motionSync' }
           );
       } else if (kind === 'active-stage') {
         if (!shown.state.activeDpiStage?.options.includes(value))
           throw this.fail('unavailable', 'Ninjutso DPI stage is not enabled.', {
-            keepSession: true,
             setting: 'activeDpiStage'
           });
       } else if (!shown.state.pollingRate?.options.includes(value))
         throw this.fail('invalid-value', 'Ninjutso setting is outside the supported range.', {
-          keepSession: true,
           setting: 'pollingRate'
         });
       // Silent preflight/readback snapshots must not replace the displayed baseline.
@@ -800,7 +794,6 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
         actionId.startsWith('custom-')
       )
         throw this.fail('unavailable', 'This Ninjutso button action is unavailable.', {
-          keepSession: true,
           setting
         });
       const displayed = structuredClone(shown),
@@ -928,12 +921,10 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
         (deleting && current.deletable === false)
       )
         throw this.fail('unavailable', 'This Ninjutso macro operation is unavailable.', {
-          keepSession: true,
           setting: 'macro'
         });
       if (!deleting && (!Array.isArray(events) || !events.length))
         throw this.fail('invalid-value', 'Use Delete to remove a Ninjutso macro.', {
-          keepSession: true,
           setting: 'macro'
         });
       const data = encodeNinjutsoMacroEvents(deleting ? [] : events!);

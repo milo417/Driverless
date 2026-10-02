@@ -188,8 +188,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     consent?: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown)
-        throw this.fail('stale', 'Read Zaunkoenig settings before editing.', { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read Zaunkoenig settings before editing.');
       const shown = structuredClone(this.shown);
       const requested = { ...change };
       patchZaunkoenigConfig(shown.config, this.candidate, requested);

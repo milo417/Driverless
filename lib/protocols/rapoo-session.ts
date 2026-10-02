@@ -199,7 +199,7 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
     consent?: { confirm: true }
   ): Promise<DeviceRuntimeState> {
     return this.writeSetting(target, consent, () => {
-      if (!this.shown) throw this.fail('stale', 'Read Rapoo settings before editing.', { keepSession: true });
+      if (!this.shown) throw this.fail('stale', 'Read Rapoo settings before editing.');
       const shown = structuredClone(this.shown),
         requested = structuredClone(change);
       planRapooChange(shown, this.candidate, requested);
