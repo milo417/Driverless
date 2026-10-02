@@ -2,18 +2,9 @@
 // catalog listings the result card reads.
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  resolve: { alias: { '@': root } },
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const flow = await vite.ssrLoadModule('/lib/connect-flow.ts');
 const { catalogListingsFor } = await vite.ssrLoadModule('/lib/catalog-lookup.ts');

@@ -1,20 +1,11 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  resolve: { alias: { '@': root } },
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { createCorsairSession } = await vite.ssrLoadModule('/lib/protocols/corsair-session.ts');
 const { canApplyHardwareCommand, canDispatchHardwareCommand, performHardwareCommand } =

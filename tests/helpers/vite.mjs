@@ -11,3 +11,16 @@ export function createProtocolTestServer(testModuleUrl) {
     server: { middlewareMode: true, hmr: false, ws: false }
   });
 }
+
+// Alias-aware tests also own a fresh server and keep their existing cleanup hook.
+export function createAliasedTestServer(testModuleUrl) {
+  const root = fileURLToPath(new URL('..', testModuleUrl));
+  return createServer({
+    root,
+    configFile: false,
+    appType: 'custom',
+    resolve: { alias: { '@': root } },
+    optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, hmr: false, ws: false }
+  });
+}
