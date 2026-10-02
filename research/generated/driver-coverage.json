@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "ac257f6619bb4a3be8a0499d1a231653db7beebe8613d012a72155dfad548711",
+  "inputDigest": "3830d9f41f0310c476956cf31a06121b969a4dd4edea66e744de58c3092a7698",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1546,7 +1546,7 @@
     },
     {
       "path": "lib/protocols/asus-candidates.ts",
-      "sha256": "06bb575aba349a9438ac49e79958a6ac74a8aafa58bfd98041cfc5d4ff2847ca"
+      "sha256": "ad2aca60488e7ec182304df0c8011d28c36b579802cb13b7dfde519b0abcd14a"
     },
     {
       "path": "lib/protocols/atk-eeprom-candidates.ts",
@@ -1563,6 +1563,10 @@
     {
       "path": "lib/protocols/compx-candidates.ts",
       "sha256": "fc1e6db48d0bc62b57262c75d79714ea4ac60416810b5cf53375ddbda45588d9"
+    },
+    {
+      "path": "lib/protocols/core/descriptor.ts",
+      "sha256": "1af12f5e10338998cd17db41cf1081b6b44dbf9862471dd0f2232dc07e7df5f9"
     },
     {
       "path": "lib/protocols/corsair-codec.ts",
@@ -1662,7 +1666,7 @@
     },
     {
       "path": "lib/protocols/valkyrie-candidates.ts",
-      "sha256": "cfa555f081bb9ebbf359e70406e966274105639e299b0d8997667210db981c9c"
+      "sha256": "50481969d97064b6358e5ed6f47f067e3e5a540c8c0efb977738a0f304b0285c"
     },
     {
       "path": "lib/protocols/vgn-candidates.ts",

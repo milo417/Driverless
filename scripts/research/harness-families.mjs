@@ -81,7 +81,8 @@ export const FAMILIES = Object.freeze(
       files: [
         'lib/protocols/valkyrie-codec.ts',
         'lib/protocols/valkyrie-candidates.ts',
-        'lib/protocols/valkyrie-session.ts'
+        'lib/protocols/valkyrie-session.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-valkyrie.test.mjs']
     },
@@ -118,7 +119,8 @@ export const FAMILIES = Object.freeze(
       files: [
         'lib/protocols/asus-codec.ts',
         'lib/protocols/asus-candidates.ts',
-        'lib/protocols/asus-session.ts'
+        'lib/protocols/asus-session.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-asus.test.mjs']
     },
@@ -156,7 +158,8 @@ export const FAMILIES = Object.freeze(
         'lib/protocols/hidpp-codec.ts',
         'lib/protocols/hidpp-extended-codec.ts',
         'lib/protocols/hidpp-discovery.ts',
-        'lib/protocols/hidpp-routing.ts'
+        'lib/protocols/hidpp-routing.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-runtime.test.mjs']
     },
@@ -276,7 +279,8 @@ export const FAMILIES = Object.freeze(
       files: [
         'lib/protocols/keychron-session.ts',
         'lib/protocols/keychron-codec.ts',
-        'lib/protocols/keychron-candidates.ts'
+        'lib/protocols/keychron-candidates.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-keychron.test.mjs']
     },
@@ -288,7 +292,8 @@ export const FAMILIES = Object.freeze(
       files: [
         'lib/protocols/gwolves-session.ts',
         'lib/protocols/gwolves-codec.ts',
-        'lib/protocols/gwolves-candidates.ts'
+        'lib/protocols/gwolves-candidates.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-gwolves.test.mjs']
     },
@@ -350,7 +355,8 @@ export const FAMILIES = Object.freeze(
       files: [
         'lib/protocols/mchose-codec.ts',
         'lib/protocols/mchose-candidates.ts',
-        'lib/protocols/mchose-session.ts'
+        'lib/protocols/mchose-session.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-mchose.test.mjs'],
       researchCaseId: 'mchose-a7-v2-pro'
@@ -383,7 +389,8 @@ export const FAMILIES = Object.freeze(
       files: [
         'lib/protocols/ksnake-codec.ts',
         'lib/protocols/ksnake-candidates.ts',
-        'lib/protocols/ksnake-session.ts'
+        'lib/protocols/ksnake-session.ts',
+        'lib/protocols/core/descriptor.ts'
       ],
       tests: ['tests/hid-ksnake.test.mjs']
     },

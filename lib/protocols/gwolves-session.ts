@@ -1,4 +1,5 @@
-import type { HidDevice, HidReport } from '../hid';
+import type { HidDevice } from '../hid';
+import { reportBytes } from './core/descriptor';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
@@ -77,24 +78,6 @@ export interface GwolvesSession extends EventTarget {
   setPollingRate(value: number, consent?: { confirm: true }): Promise<GwolvesDeviceState>;
   cancel(): void;
   disconnect(): Promise<void>;
-}
-function reportBytes(report: HidReport): number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (
-      !item ||
-      !Number.isInteger(item.reportSize) ||
-      !Number.isInteger(item.reportCount) ||
-      item.reportSize < 1 ||
-      item.reportSize > 32 ||
-      item.reportCount < 1 ||
-      item.reportCount > 1024
-    )
-      return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
 }
 export function matchGwolvesAdapter(device: HidDevice): GwolvesAdapterMatch | null {
   if (
