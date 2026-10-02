@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, rm, symlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
-import { buildSummary, verifyArtifact, assessRuntimeHash } from '../../scripts/driver-pipeline.mjs';
+import { buildSummary, verifyArtifact, assessRuntimeHash } from '../../scripts/research/driver-pipeline.mjs';
 
 function inputs() {
   return {
