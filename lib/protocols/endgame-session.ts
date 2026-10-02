@@ -170,11 +170,6 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
     return matchEndgameAdapter(this.device)?.productId === this.match.productId;
   }
 
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
-
   private async receive(reportId: number): Promise<Uint8Array> {
     this.connected();
     return this.pollFeature({

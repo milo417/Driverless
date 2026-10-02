@@ -63,10 +63,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       JSON.stringify(getZaunkoenigTransport(this.device)) === this.descriptor
     );
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async snapshot(): Promise<Snapshot> {
     this.connected();
     const version = decodeZaunkoenigVersion(await this.io(() => this.device.receiveFeatureReport!(2)));

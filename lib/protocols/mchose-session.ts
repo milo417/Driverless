@@ -207,10 +207,6 @@ class Session extends HidSession<DeviceRuntimeState, MchoseSettingsBody> impleme
       current.shortBytes === this.match.shortBytes
     );
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   /** Keeps the session and asks for a fresh read before the next edit. */
   private stale(message: string): DeviceError {
     return this.fail('stale', message, { keepSession: true, refresh: true });

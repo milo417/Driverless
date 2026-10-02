@@ -94,10 +94,6 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
   protected kept(): void {
     this.shown = undefined;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async exchange(frame: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
     this.connected();
     await this.sleep(10);

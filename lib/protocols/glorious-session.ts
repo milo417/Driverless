@@ -66,10 +66,6 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
   protected identityHolds(): boolean {
     return matchGloriousAdapter(this.device) !== null;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async readProfile(profile: number): Promise<GloriousEternalSnapshot> {
     this.connected();
     await this.io(() => this.device.sendFeatureReport!(5, encodeGloriousEternalQuery(profile)));

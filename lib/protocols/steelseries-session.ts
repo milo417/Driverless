@@ -126,10 +126,6 @@ class Session extends HidSession<SteelSeriesDeviceState, SteelSeriesConfig> impl
   protected identityHolds(): boolean {
     return matchSteelSeriesAdapter(this.device) !== null;
   }
-  private connected(): void {
-    this.check();
-    this.requireOpen();
-  }
   private async query(command: number, ...parameters: number[]): Promise<Uint8Array> {
     this.connected();
     await this.sleep(10);
