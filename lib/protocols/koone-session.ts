@@ -1,3 +1,4 @@
+import { buttonActionRow, basicButtonRow } from './button-options';
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -699,16 +700,7 @@ class KooneSession extends HidSession implements MouseSession {
       );
       const leftCount = basic.filter(row => row.data[0] === 1).length;
       result.buttonMappings = {
-        buttons: basic.map(row => ({
-          id: row.id,
-          current: row.data[0],
-          options:
-            leftCount === 0
-              ? [...new Set([row.data[0], 1])]
-              : row.data[0] === 1 && leftCount === 1
-                ? [1]
-                : [1, 2, 3, 4, 5]
-        }))
+        buttons: basic.map(row => basicButtonRow(row, leftCount))
       };
       // Source-backed extensions share the exact firmware/profile
       // gate. Unknown assignments remain raw and cannot be overwritten.
@@ -752,15 +744,7 @@ class KooneSession extends HidSession implements MouseSession {
           modifierMask: 15,
           modifierOptions: [...KOONE_KEYBOARD_MODIFIERS]
         },
-        buttons: known.map(row => ({
-          ...row,
-          options:
-            leftCount === 0
-              ? [...new Set([row.current, 'mouse.left'])]
-              : row.current === 'mouse.left' && leftCount === 1
-                ? ['mouse.left']
-                : actions.map(action => action.id)
-        }))
+        buttons: known.map(row => buttonActionRow(row, leftCount, actions))
       };
 
       if (assignments.length === 0) {

@@ -1,3 +1,4 @@
+import { buttonActionRow, basicButtonRow } from './button-options';
 import {
   CLASSIC_MACRO_MAX_BYTES,
   classicMacroSlots,
@@ -1644,27 +1645,10 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
             usages: structuredClone([...GWOLVES_KEYBOARD_USAGES]),
             modifierMask: 15
           },
-          buttons: known.map(row => ({
-            ...row,
-            options:
-              leftCount === 0
-                ? [...new Set([row.current, 'mouse.left'])]
-                : row.current === 'mouse.left' && leftCount === 1
-                  ? ['mouse.left']
-                  : actions.map(action => action.id)
-          }))
+          buttons: known.map(row => buttonActionRow(row, leftCount, actions))
         };
         state.buttonMappings = {
-          buttons: basic.map(row => ({
-            id: row.id,
-            current: row.data[0],
-            options:
-              leftCount === 0
-                ? [...new Set([row.data[0], 1])]
-                : row.data[0] === 1 && leftCount === 1
-                  ? [1]
-                  : [1, 2, 3, 4, 5]
-          }))
+          buttons: basic.map(row => basicButtonRow(row, leftCount))
         };
       }
       if (settings.angleTuning >= -30 && settings.angleTuning <= 30)
@@ -1762,15 +1746,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
               ]
             : [])
         ],
-        buttons: known.map(row => ({
-          ...row,
-          options:
-            leftCount === 0
-              ? [...new Set([row.current, 'mouse.left'])]
-              : row.current === 'mouse.left' && leftCount === 1
-                ? ['mouse.left']
-                : actions.map(action => action.id)
-        }))
+        buttons: known.map(row => buttonActionRow(row, leftCount, actions))
       };
     }
     const hyper = settings.hyperMode,
