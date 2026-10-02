@@ -415,6 +415,23 @@ export abstract class HidSession<
     if (verdict) pending.settle(verdict);
   };
 
+  /** Poll completed feature reads, waiting only between pending replies. Sends stay with the caller. */
+  protected async pollFeature<T>(spec: {
+    reportId: number;
+    attempts: number;
+    accept: (reply: DataView) => T | undefined;
+    wait: () => Promise<void>;
+    exhausted: () => DeviceError;
+  }): Promise<T> {
+    for (let attempt = 0; attempt < spec.attempts; attempt++) {
+      const reply = await this.io(() => this.device.receiveFeatureReport!(spec.reportId));
+      const value = spec.accept(reply);
+      if (value !== undefined) return value;
+      if (attempt + 1 < spec.attempts) await spec.wait();
+    }
+    throw spec.exhausted();
+  }
+
   /** Read twice in order, compare both snapshots, and return the second. Never retry or mask a failure. */
   protected async readStable<T>(
     read: () => Promise<T>,

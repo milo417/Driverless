@@ -19,6 +19,7 @@ export async function mount(path, exportName, props, mocks = {}) {
     mounted = true,
     tree;
   const pendingEffects = [];
+  const updatesAfterUnmount = [];
   const hooks = {
     Fragment: jsx.Fragment,
     useState(initial) {
@@ -27,6 +28,7 @@ export async function mount(path, exportName, props, mocks = {}) {
       return [
         slots[index].value,
         next => {
+          if (!mounted) updatesAfterUnmount.push(index);
           const value = typeof next === 'function' ? next(slots[index].value) : next;
           if (!Object.is(value, slots[index].value)) {
             slots[index].value = value;
@@ -34,6 +36,19 @@ export async function mount(path, exportName, props, mocks = {}) {
           }
         }
       ];
+    },
+    useReducer(reducer, initial, initialize) {
+      const index = cursor++;
+      const slot = (slots[index] ??= { value: initialize ? initialize(initial) : initial });
+      slot.dispatch ??= action => {
+        if (!mounted) updatesAfterUnmount.push(index);
+        const value = reducer(slot.value, action);
+        if (!Object.is(value, slot.value)) {
+          slot.value = value;
+          dirty = true;
+        }
+      };
+      return [slot.value, slot.dispatch];
     },
     useRef(initial) {
       const index = cursor++;
@@ -120,6 +135,7 @@ export async function mount(path, exportName, props, mocks = {}) {
   flush();
   return {
     flush,
+    updatesAfterUnmount: () => [...updatesAfterUnmount],
     nodes: () => nodes(tree),
     find(predicate) {
       flush();
