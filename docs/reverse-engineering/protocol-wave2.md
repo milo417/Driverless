@@ -22,7 +22,9 @@ Ninjutso 的每个结果均为 `offlineOnly:true`、`runtimeEligible:false`、`c
 | [KO-ONE JSON](../../research/artifacts/koone-protocol-audit.json) | 17 个来源指纹，6 条原 capture 响应及重建请求 | `scripts/research/verify-koone-audit.py` |
 | [LAMZU/WLMOUSE JSON](../../research/artifacts/lamzu-wlmouse-protocol-audit.json) | 45 个官方原件；读包、两类配对与型号声明的字节定位 | `scripts/research/verify-lamzu-wlmouse-audit.py` |
 | [Ninjutso JSON](../../research/artifacts/ninjutso-protocol-audit.json) | 11 个原件，27 个字节定位 | `scripts/research/verify-ninjutso-audit.py` |
-| [Glorious JSON](../../research/artifacts/glorious-protocol-audit.json) | 2 个原件、7 个 IL 方法、 31 个证据片段 | `scripts/check-glorious-protocol-evidence.py` |
+| [Glorious JSON](../../research/artifacts/glorious-protocol-audit.json) | 2 个原件、7 个 IL 方法、 31 个证据片段 | `scripts/research/check-glorious-protocol-evidence.py` |
+
+旧 `scripts/check-glorious-protocol-evidence.py`、`scripts/check-gwolves-native-evidence.py` 和 `scripts/extract-glorious-core.py` 路径仍作为 CLI 入口转交到 `scripts/research/`。Python import 或 monkeypatch 请使用新路径；旧入口只保证命令行兼容，不再暴露实现函数和常量。
 
 原件继续保存在 `.mouselab-local/pipelines/eloshapes-20260907/`；厂商完整 JS、程序集、固件和 RF 地址不随源码分发。查验只解析文件，不导入或执行厂商代码。Glorious 使用独立 Python 分析环境中的 `dnfile`/`dncil`，具体版本见该审计文档。
 

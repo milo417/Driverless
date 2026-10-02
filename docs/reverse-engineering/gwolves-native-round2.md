@@ -24,7 +24,7 @@ The newer of this driver's two DPI functions uses SET `03` / GET `83`, route at 
 No runtime code was changed. Do not transfer these commands or model checks into the newer report-8 session. Full provenance, exact method tokens/RVAs/body hashes and six static command/PID table hashes are in [the evidence manifest](../../research/artifacts/gwolves-native-round2.json). A static checker independently decoded and verified **10 methods and 6 tables**:
 
 ```sh
-python scripts/check-gwolves-native-evidence.py \
+python scripts/research/check-gwolves-native-evidence.py \
   '.mouselab-local/pipelines/brand-round2-20260908/root/gwolves-native/Driver Software/G-Wolves_Software_V1.0.20.07( Date 03-20-2024 ).exe'
 ```
 
