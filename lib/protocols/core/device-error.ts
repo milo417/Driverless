@@ -138,6 +138,13 @@ export class DeviceError extends Error {
   }
 }
 
+/** An unavailable optional read. The family catches it, records the gap and keeps reading. */
+export class OptionalReadFailure extends DeviceError {
+  constructor(message: string) {
+    super('unavailable', message);
+  }
+}
+
 function normalizeCode(code: unknown): DeviceErrorCode | undefined {
   return typeof code === 'string' && Object.hasOwn(ERROR_CATEGORY, code)
     ? (code as DeviceErrorCode)

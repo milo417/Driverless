@@ -1,6 +1,6 @@
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { DeviceError } from './core/device-error';
+import { DeviceError, OptionalReadFailure } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -58,12 +58,6 @@ import {
   type DarmosharkSnapshot
 } from './darmoshark-codec';
 
-/** An optional macro or lighting read that failed. The family records the gap and keeps reading. */
-class OptionalDarmosharkRead extends DeviceError {
-  constructor(message: string) {
-    super('unavailable', message);
-  }
-}
 /** What a reply to a packet must echo: its command and subcommand, and the index, sequence or macro page it names. */
 interface ReplyKey {
   command: number;
@@ -186,7 +180,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       return { value: decodeDarmosharkReply(input.data, key.command, key.subcommand) };
     } catch (error) {
       if (!optional) throw error;
-      return { error: new OptionalDarmosharkRead(error instanceof Error ? error.message : String(error)) };
+      return { error: new OptionalReadFailure(error instanceof Error ? error.message : String(error)) };
     }
   }
   private async command(packet: Uint8Array, optional = false): Promise<Uint8Array> {
@@ -206,7 +200,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       onTimeout: sent =>
         optional && sent
           ? {
-              error: new OptionalDarmosharkRead(
+              error: new OptionalReadFailure(
                 'Darmoshark macro read timed out. Refresh to retry this feature.'
               )
             }
@@ -225,16 +219,16 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
         try {
           reader.push(reply);
         } catch (error) {
-          throw new OptionalDarmosharkRead(String(error));
+          throw new OptionalReadFailure(String(error));
         }
       }
       try {
         return reader.finish();
       } catch (error) {
-        throw new OptionalDarmosharkRead(String(error));
+        throw new OptionalReadFailure(String(error));
       }
     } catch (error) {
-      if (!(error instanceof OptionalDarmosharkRead)) throw error;
+      if (!(error instanceof OptionalReadFailure)) throw error;
       this.macroReadIssue = error.message;
       return;
     }
@@ -300,11 +294,11 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       try {
         decodeDarmosharkLightMode(pages);
       } catch (error) {
-        throw new OptionalDarmosharkRead(String(error));
+        throw new OptionalReadFailure(String(error));
       }
       return pages;
     } catch (error) {
-      if (!(error instanceof OptionalDarmosharkRead)) throw error;
+      if (!(error instanceof OptionalReadFailure)) throw error;
       this.lightReadIssue = 'Darmoshark lighting readback is unavailable. Refresh to retry this feature.';
       return;
     }

@@ -1,6 +1,6 @@
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { DeviceError, toDeviceError } from './core/device-error';
+import { DeviceError, OptionalReadFailure, toDeviceError } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -34,12 +34,6 @@ type Snapshot = {
 const settings = Object.keys(AULA_ADDRESSES) as AulaSetting[];
 /** Changes found by a read keep the session and need a new read before the next edit. */
 const CONFLICT = { keepSession: true, refresh: true };
-/** An optional page or profile read that failed. The family records the gap and keeps reading. */
-class OptionalRead extends DeviceError {
-  constructor(message: string) {
-    super('unavailable', message);
-  }
-}
 /** What a single-setting edit changes, as the write gate names it. */
 const SETTING_TARGETS: Record<Exclude<AulaSetting, 'polling-rate' | 'sensor-mode'>, WriteTarget> = {
   'motion-sync': { setting: 'motionSync' },
@@ -166,7 +160,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     try {
       return { value: decodeEepromResponse(input.data, request) };
     } catch (error) {
-      return { error: optional ? new OptionalRead(String(error)) : toDeviceError(error) };
+      return { error: optional ? new OptionalReadFailure(String(error)) : toDeviceError(error) };
     }
   }
   private async command(request: Uint8Array<ArrayBuffer>, optional = false): Promise<Uint8Array> {
@@ -177,7 +171,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       accept: input => this.reply(input, request, optional),
       // An optional read that was sent but got no answer is a gap, not a lost device.
       onTimeout: sent =>
-        optional && sent ? { error: new OptionalRead('AULA optional read timed out.') } : 'end',
+        optional && sent ? { error: new OptionalReadFailure('AULA optional read timed out.') } : 'end',
       firstReplyWins: true
     });
   }
@@ -185,10 +179,10 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     if (this.profileIssue) return;
     try {
       const data = await this.command(encodeEepromSimple('profile'), true);
-      if (data.length < 1 || data[0] > 3) throw new OptionalRead('Unknown AULA profile.');
+      if (data.length < 1 || data[0] > 3) throw new OptionalReadFailure('Unknown AULA profile.');
       return data[0];
     } catch (error) {
-      if (!(error instanceof OptionalRead)) throw error;
+      if (!(error instanceof OptionalReadFailure)) throw error;
       this.profileIssue = error.message;
       return;
     }
@@ -214,7 +208,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         bytes.set(data, address);
         known.fill(1, address, address + 10);
       } catch (error) {
-        if (!(error instanceof OptionalRead)) throw error;
+        if (!(error instanceof OptionalReadFailure)) throw error;
         this.pages.set(address, error.message);
       }
     }

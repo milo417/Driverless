@@ -1,6 +1,6 @@
 import type { HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { DeviceError } from './core/device-error';
+import { DeviceError, OptionalReadFailure } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -257,7 +257,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     try {
       return await read();
     } catch (error) {
-      if (error instanceof FeatureReadFailure) {
+      if (error instanceof OptionalReadFailure) {
         this.issues.set(feature, error.message);
         return;
       }
@@ -267,11 +267,11 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
   private decoded<T>(raw: Uint8Array | null, decode: (raw: Uint8Array) => T, optional = false): T {
     const missing = 'Incott query returned an unavailable or malformed reply.';
     // An optional read's issue keeps the 'Error: ' prefix it had when this was a thrown plain Error.
-    if (!raw) throw optional ? new FeatureReadFailure(`Error: ${missing}`) : this.fail('protocol', missing);
+    if (!raw) throw optional ? new OptionalReadFailure(`Error: ${missing}`) : this.fail('protocol', missing);
     try {
       return decode(raw);
     } catch (error) {
-      if (optional) throw new FeatureReadFailure(String(error));
+      if (optional) throw new OptionalReadFailure(String(error));
       throw error;
     }
   }
@@ -321,7 +321,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
             )
           );
       if (x.some((value, index) => value.rgb.some((byte, i) => byte !== y[index].rgb[i])))
-        throw new FeatureReadFailure(
+        throw new OptionalReadFailure(
           'Incott axis reads disagree on the stage color. Refresh before editing DPI.'
         );
       return x.map((value, index) => ({ x: value, y: y[index] }));
@@ -510,12 +510,6 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
   }
   setActiveDpiStage(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.change({ setting: 'activeDpiStage', item: value }, { kind: 'active', value }, consent);
-  }
-}
-/** An optional feature that could not be read. optional() records its message as an issue and the read goes on. */
-class FeatureReadFailure extends DeviceError {
-  constructor(message: string) {
-    super('unavailable', message);
   }
 }
 export function createIncottSession(device: HidDevice, options: MouseSessionOptions = {}): MouseSession {
