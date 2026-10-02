@@ -77,3 +77,27 @@ test('PostgreSQL: migrations, report races, atomic reviews and catalog rollback'
     await database.drop();
   }
 });
+
+// Retried at once, a serialization failure meets the same conflict while the
+// other transaction is still open (seen in CI: four attempts within 10 ms).
+test('PostgreSQL: a serialization failure is retried after the conflicting transaction had time to finish', {timeout:45000}, async () => {
+  const database = await createTestDatabase();
+  await database.migrate();
+  const DB = await database.open({max:2});
+  try {
+    const conflictEnds = Date.now() + 150;
+    let attempts = 0;
+    const result = await DB.transaction(async client => {
+      attempts++;
+      await client.query('SELECT 1');
+      if (Date.now() < conflictEnds) throw Object.assign(new Error('could not serialize access'), {code:'40001'});
+      return 'committed';
+    });
+    assert.equal(result, 'committed');
+    assert.ok(attempts > 1);
+    await assert.rejects(DB.transaction(async () => { throw Object.assign(new Error('not retryable'), {code:'23505'}); }), /not retryable/);
+  } finally {
+    await DB.close();
+    await database.drop();
+  }
+});

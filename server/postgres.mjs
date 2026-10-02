@@ -1,10 +1,14 @@
 import { readdir, readFile } from 'node:fs/promises';
+import { setTimeout as sleep } from 'node:timers/promises';
 import pg from 'pg';
 
 export const MIGRATIONS_DIRECTORY = new URL('./migrations/postgres/', import.meta.url);
 const MIGRATION_LOCK = "SELECT pg_advisory_xact_lock(hashtext('mouselab-schema-migrations'))";
 const CREATE_LEDGER = 'CREATE TABLE IF NOT EXISTS _mouselab_migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)';
 const UNDEFINED_TABLE = '42P01';
+const RETRYABLE = new Set(['40001', '40P01']);
+/** Waits before each retry of a failed transaction, each scaled by 0.5 to 1.5: at most 1.2 s in all. */
+export const RETRY_DELAYS_MS = [20, 60, 180, 540];
 
 function acquiredClient(client) {
   let connectionError;
@@ -125,7 +129,8 @@ export async function openPostgres(connectionString, { schema, max = 8, director
  * `work(client)` in one serializable transaction and returns what it returns;
  * `client.query` takes pg's arguments and fails once the connection reported
  * an error. A serialization failure or deadlock reruns `work` on a fresh
- * connection, at most four attempts in all.
+ * connection after a wait (RETRY_DELAYS_MS): retried at once, it meets the
+ * same conflict while the other transaction is still open.
  */
 function databaseApi(pool) {
   return {
@@ -134,7 +139,7 @@ function databaseApi(pool) {
       // Serializable transactions give each write a single-writer view: two
       // submissions with the same id cannot create an orphan device, and
       // concurrent reports cannot leave reports_count behind the actual count.
-      for (let attempt = 0; attempt < 4; attempt++) {
+      for (let attempt = 0; ; attempt++) {
         const client = await pool.connect();
         const acquired = acquiredClient(client);
         let releaseError;
@@ -150,8 +155,9 @@ function databaseApi(pool) {
             releaseError = rollbackError;
             throw error;
           }
-          if (acquired.error || !['40001', '40P01'].includes(error.code) || attempt === 3) throw error;
+          if (acquired.error || !RETRYABLE.has(error.code) || attempt === RETRY_DELAYS_MS.length) throw error;
         } finally { acquired.release(releaseError); }
+        await sleep(RETRY_DELAYS_MS[attempt] * (0.5 + Math.random()));
       }
     },
     async close() { await pool.end(); },

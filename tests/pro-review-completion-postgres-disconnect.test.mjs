@@ -3,7 +3,7 @@ import test from 'node:test';
 import {EventEmitter} from 'node:events';
 import {spawnSync} from 'node:child_process';
 import pg from 'pg';
-import {listMigrations, migratePostgres, openPostgres} from '../server/postgres.mjs';
+import {listMigrations, migratePostgres, openPostgres, RETRY_DELAYS_MS} from '../server/postgres.mjs';
 
 const error = (code, message = code) => Object.assign(new Error(message), {code});
 // Startup checks this ledger; the fixture reports every migration as applied.
@@ -82,14 +82,15 @@ test('PG acquired listeners are removed after each healthy use and preserve unre
   } finally {await db.close();}
 });
 
-test('PG healthy 40P01 retries stay bounded at four attempts', async t => {
+test('PG healthy 40P01 retries stay bounded', async t => {
   const primary = error('40P01');
   const f = fixture(t, (_client, text) => {if (text === 'SELECT retry') throw primary;});
   const db = await openPostgres('unused-fixture');
   try {
     await assert.rejects(db.transaction(client => client.query('SELECT retry')), cause => cause === primary);
-    assert.equal(f.clients.length, 5);
-    assert.equal(f.queries.filter(q => q === 'ROLLBACK').length, 4);
+    const attempts = RETRY_DELAYS_MS.length + 1;
+    assert.equal(f.clients.length, attempts + 1);
+    assert.equal(f.queries.filter(q => q === 'ROLLBACK').length, attempts);
     assert.ok(f.releases.every(({reason}) => reason === undefined));
     assert.ok(f.clients.every(client => client.listenerCount('error') === 0));
   } finally {await db.close();}
