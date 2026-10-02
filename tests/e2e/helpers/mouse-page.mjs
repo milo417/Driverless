@@ -332,6 +332,8 @@ export async function connectScyrox(t, { browser, app, deviceScript = virtualScy
 }
 
 class MousePage {
+  clickSequence = 0;
+
   constructor(cdp, sessionId) {
     this.cdp = cdp;
     this.sessionId = sessionId;
@@ -381,6 +383,7 @@ class MousePage {
   // A real mouse click at the element's centre. Fails if the element is
   // missing, disabled, or covered by something else.
   async click(expression) {
+    const click = ++this.clickSequence;
     const point = await this.evaluate(`(() => {
       const el = ${expression};
       if (!el) throw new Error('Nothing to click');
@@ -390,18 +393,29 @@ class MousePage {
       if (!el.contains(document.elementFromPoint(x, y))) throw new Error('Element is covered: ' + el.outerHTML.slice(0, 200));
       return { x, y };
     })()`);
-    await this.send('Input.dispatchMouseEvent', {
-      type: 'mousePressed',
-      button: 'left',
-      clickCount: 1,
-      ...point
-    });
-    await this.send('Input.dispatchMouseEvent', {
-      type: 'mouseReleased',
-      button: 'left',
-      clickCount: 1,
-      ...point
-    });
+    let phase = 'mousePressed';
+    try {
+      await this.send('Input.dispatchMouseEvent', {
+        type: 'mousePressed',
+        button: 'left',
+        clickCount: 1,
+        ...point
+      });
+      phase = 'mouseReleased';
+      await this.send('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        button: 'left',
+        clickCount: 1,
+        ...point
+      });
+    } catch (error) {
+      try {
+        console.error(`Mouse click ${click} failed during ${phase}`);
+      } catch {
+        // Keep the original dispatch failure if diagnostic output fails.
+      }
+      throw error;
+    }
   }
 
   // Replaces the text of an input the way typing does.
