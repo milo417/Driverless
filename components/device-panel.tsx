@@ -339,7 +339,10 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     recognized: !!adapter,
     identificationOnly,
     disconnected,
-    settings: hardwarePhase === 'ready' ? 'ready' : hardwarePhase === 'failed' ? 'failed' : 'working'
+    settings:
+      hardwarePhase === 'ready' || hardwarePhase === 'failed' || hardwarePhase === 'closed'
+        ? hardwarePhase
+        : 'working'
   });
   const stage: ConnectStepId = steps[2].id;
   const statusText = disconnected
@@ -365,12 +368,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
           : '';
   const working =
     !disconnected &&
-    (catalogSelectionUnresolved
-      ? busy
-      : stage === 'settings' &&
-        hardwarePhase !== 'ready' &&
-        hardwarePhase !== 'failed' &&
-        hardwarePhase !== 'closed');
+    (catalogSelectionUnresolved ? busy : stage === 'settings' && steps[2].state === 'active');
 
   const deviceTools = snapshot ? (
     <DeviceResearch
