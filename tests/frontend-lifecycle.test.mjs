@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mount } from './helpers/pro-review-catalog-hook-harness.mjs';
+import { mount } from './helpers/component-hook-harness.mjs';
 
 const deferred = () => {
   let resolve, reject;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
-import { mount } from './helpers/pro-review-catalog-hook-harness.mjs';
+import { mount } from './helpers/component-hook-harness.mjs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
