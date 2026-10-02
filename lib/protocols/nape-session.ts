@@ -2,7 +2,7 @@ import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState } from './runtime';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
-import { reportBytes as descriptorBytes } from './core/descriptor';
+import { hasValidCollectionUsage, reportBytes as descriptorBytes } from './core/descriptor';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import {
   NAPE_BINDING_COMMAND,
@@ -117,12 +117,7 @@ export function matchNapeAdapter(device: HidDevice): NapeAdapterMatch | null {
       ++visited > 64 ||
       depth > 8 ||
       !collection ||
-      !Number.isInteger(collection.usagePage) ||
-      collection.usagePage < 0 ||
-      collection.usagePage > 0xffff ||
-      !Number.isInteger(collection.usage) ||
-      collection.usage < 0 ||
-      collection.usage > 0xffff ||
+      !hasValidCollectionUsage(collection) ||
       !Array.isArray(collection.children) ||
       !Array.isArray(collection.inputReports) ||
       !Array.isArray(collection.outputReports) ||
