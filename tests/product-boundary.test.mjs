@@ -14,6 +14,7 @@ const RESEARCH_ENTRIES = new Set([
     'research-run',
     'research-collect',
     'research-tests',
+    'research-harness',
     'driver-coverage',
     'driver-inspect',
     'driver-pipeline'
