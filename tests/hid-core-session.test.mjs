@@ -710,6 +710,71 @@ test('requireOpen refuses before connect and after the device closed underneath'
   assert.throws(() => session.requireOpen(), { code: 'not-connected' });
 });
 
+// ----- feature polling -----
+
+test('pollFeature accepts the last allowed reply and never waits before the first or after the last receive', async () => {
+  for (const ready of [true, false]) {
+    const { session, device } = await connected();
+    const events = [];
+    let reads = 0;
+    const exhausted = session.fail('device-not-ready', 'Probe stayed busy.');
+    device.receiveFeatureReport = async reportId => {
+      assert.equal(reportId, 7);
+      events.push('get');
+      return new DataView(Uint8Array.of(++reads).buffer);
+    };
+    const polling = session.pollFeature({
+      reportId: 7,
+      attempts: 3,
+      accept: view => (ready && view.getUint8(0) === 3 ? 0 : undefined),
+      wait: async () => {
+        events.push('wait');
+      },
+      exhausted: () => {
+        assert.equal(ready, false);
+        return exhausted;
+      }
+    });
+    if (ready) assert.equal(await polling, 0);
+    else await assert.rejects(polling, error => error === exhausted);
+    assert.deepEqual(events, ['get', 'wait', 'get', 'wait', 'get']);
+    await session.disconnect();
+  }
+});
+
+test('pollFeature does not retry or replace receive, decoder or wait failures', async () => {
+  for (const failureAt of ['receive', 'decode', 'wait']) {
+    const { session, device } = await connected();
+    const failure = new Error(`Probe ${failureAt} failed.`);
+    let reads = 0;
+    let waits = 0;
+    device.receiveFeatureReport = async () => {
+      reads++;
+      if (failureAt === 'receive') throw failure;
+      return new DataView(new ArrayBuffer(1));
+    };
+    await assert.rejects(
+      session.pollFeature({
+        reportId: 1,
+        attempts: 3,
+        accept: () => {
+          if (failureAt === 'decode') throw failure;
+          return undefined;
+        },
+        wait: async () => {
+          waits++;
+          throw failure;
+        },
+        exhausted: () => assert.fail('an earlier failure must propagate')
+      }),
+      error => error === failure
+    );
+    assert.equal(reads, 1);
+    assert.equal(waits, failureAt === 'wait' ? 1 : 0);
+    await session.disconnect();
+  }
+});
+
 // ----- stable reads -----
 
 test('readStable waits for the first read before starting the second and returns the second snapshot', async () => {

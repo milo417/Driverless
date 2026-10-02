@@ -285,9 +285,393 @@ test('a session that ends with a device error shows its sentence and keeps the d
   h.unmount();
 });
 
+const deferredSessionResult = () => {
+  let resolve, reject;
+  const promise = new Promise((yes, no) => {
+    resolve = yes;
+    reject = no;
+  });
+  return { promise, resolve, reject };
+};
+const sessionText = node =>
+  typeof node === 'string'
+    ? node
+    : Array.isArray(node)
+      ? node.map(sessionText).join('')
+      : node?.props
+        ? sessionText(node.props.children)
+        : '';
+const sessionElements = node =>
+  Array.isArray(node)
+    ? node.flatMap(sessionElements)
+    : node?.props
+      ? [node, ...sessionElements(node.props.children)]
+      : [];
+const sessionControls = h => h.find(node => node.type === 'HardwareControls').props;
+function sessionTool(h, label) {
+  const node = sessionElements(sessionControls(h).deviceTools).find(
+    node => node.type === 'Button' && sessionText(node) === label
+  );
+  assert.ok(node, `expected session tool ${label}`);
+  return node;
+}
+async function mountedSession(readback = fixture) {
+  const names = [
+    'control-actions',
+    'dpi-operations',
+    'dpi-drafts',
+    'button-drafts',
+    'setting-drafts',
+    'hardware-commands',
+    'macro-drafts',
+    'session-cleanup',
+    'core/device-error',
+    'core/error-text',
+    'write-progress'
+  ];
+  const mocks = Object.fromEntries(
+    await Promise.all(
+      names.map(async name => [
+        `@/lib/protocols/${name}`,
+        await vite.ssrLoadModule(`/lib/protocols/${name}.ts`)
+      ])
+    )
+  );
+  const calls = [],
+    sessions = [],
+    phases = [];
+  const behavior = {
+    connect: async () => readback,
+    read: async () => readback,
+    write: async value => ({ ...readback, dpi: { ...readback.dpi, current: value } }),
+    close: async () => {},
+    lookup: async () => {
+      throw new Error('No network expected');
+    }
+  };
+  class Session extends EventTarget {
+    connect() {
+      calls.push('connect');
+      return behavior.connect();
+    }
+    read() {
+      calls.push('read');
+      return behavior.read();
+    }
+    setDpi(value, consent) {
+      calls.push(['write', value, consent]);
+      return behavior.write(value);
+    }
+    cancel() {
+      calls.push('cancel');
+      // Cleanup must detach before cancellation can report a second failure.
+      this.dispatchEvent(new CustomEvent('disconnect', { detail: new Error('Cleanup cancellation') }));
+    }
+    disconnect() {
+      calls.push('close');
+      return behavior.close();
+    }
+  }
+  mocks['@/lib/hid'] = {
+    api: (...args) => behavior.lookup(...args),
+    downloadJson() {},
+    createMouseSession() {
+      const current = new Session();
+      sessions.push(current);
+      return current;
+    }
+  };
+  const h = await mount(
+    'components/hardware-session.tsx',
+    'HardwareSession',
+    {
+      device: {},
+      adapter: { adapterId: readback.adapterId, writeMode: readback.writeMode, evidence: [] },
+      snapshot: { vendorId: 1, productId: 2, collections: [] },
+      connected: true,
+      reportedSupport: null,
+      onStatusChange: phase => phases.push(phase)
+    },
+    mocks
+  );
+  await new Promise(resolve => setTimeout(resolve, 0));
+  await h.settle();
+  assert.equal(phases.at(-1), 'ready');
+  return { h, behavior, calls, sessions, phases };
+}
+
+test('the synchronous operation lock blocks a second write and read before React rerenders', async () => {
+  const { h, behavior, calls, sessions, phases } = await mountedSession();
+  const pending = deferredSessionResult();
+  behavior.write = () => pending.promise;
+  const beforeRender = sessionControls(h);
+  const staleRead = sessionTool(h, 'Read settings again').props.onClick;
+  const first = beforeRender.onApply('dpi', 1800);
+  const second = beforeRender.onApply('dpi', 1900);
+  await beforeRender.onApplyDpi({ operationId: 'unknown' });
+  staleRead();
+  h.flush();
+  assert.ok(!h.nodes().some(node => node.props?.role === 'alert'));
+  assert.deepEqual(calls, ['connect', ['write', 1800, { confirm: true }]]);
+  for (const phase of ['checking', 'sending', 'verifying']) {
+    sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: phase }));
+    h.flush();
+    assert.equal(sessionControls(h).busy, true);
+    assert.equal(sessionControls(h).state.dpi.current, 1600);
+    assert.equal(phases.at(-1), phase);
+  }
+  const next = { ...fixture, dpi: { ...fixture.dpi, current: 1800 } };
+  pending.resolve(next);
+  await Promise.all([first, second]);
+  await h.settle();
+  assert.equal(sessionControls(h).busy, false);
+  assert.equal(sessionControls(h).state, next);
+  assert.deepEqual(phases, [
+    'usb-selected',
+    'reading',
+    'ready',
+    'applying',
+    'checking',
+    'sending',
+    'verifying',
+    'ready'
+  ]);
+  h.unmount();
+});
+
+test('a failed close retains ownership until read again retries it and a completed close can reconnect', async () => {
+  const { h, behavior, calls, sessions, phases } = await mountedSession();
+  behavior.close = async () => {
+    throw new Error('Close refused');
+  };
+  sessionTool(h, 'Close session').props.onClick();
+  await h.settle();
+  assert.equal(sessionControls(h).state, null);
+  assert.equal(sessionControls(h).connected, false);
+  assert.equal(sessionControls(h).busy, false);
+  assert.match(sessionText(h.find(node => node.props?.role === 'alert')), /Close refused.*retry closing/);
+  assert.equal(phases.at(-1), 'failed');
+  behavior.close = async () => {};
+  h.find(node => node.type === 'button' && sessionText(node) === 'Read again').props.onClick();
+  await h.settle();
+  assert.equal(sessions.length, 2);
+  assert.deepEqual(calls, ['connect', 'close', 'close', 'connect']);
+  assert.equal(sessionControls(h).connected, true);
+  sessionTool(h, 'Close session').props.onClick();
+  await h.settle();
+  assert.equal(phases.at(-1), 'closed');
+  assert.equal(sessionControls(h).busy, false);
+  assert.equal(sessionControls(h).state, null);
+  sessionTool(h, 'Read settings again').props.onClick();
+  await h.settle();
+  assert.equal(sessions.length, 3);
+  assert.equal(sessionControls(h).state, fixture);
+  assert.deepEqual(phases, [
+    'usb-selected',
+    'reading',
+    'ready',
+    'closing',
+    'failed',
+    'reading',
+    'ready',
+    'closing',
+    'closed',
+    'reading',
+    'ready'
+  ]);
+  h.unmount();
+});
+
+for (const interruption of ['disconnect', 'close'])
+  test(`${interruption} suppresses old write progress and completion without unlocking a new read`, async () => {
+    const { h, behavior, sessions, phases } = await mountedSession();
+    const pendingWrite = deferredSessionResult();
+    behavior.write = () => pendingWrite.promise;
+    const write = sessionControls(h).onApply('dpi', 1800);
+    h.flush();
+    sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: 'sending' }));
+    if (interruption === 'disconnect')
+      sessions[0].dispatchEvent(new CustomEvent('disconnect', { detail: new Error('Lost link') }));
+    else sessionTool(h, 'Cancel and close').props.onClick();
+    await h.settle();
+    const stoppedPhase = phases.at(-1);
+    assert.equal(stoppedPhase, interruption === 'disconnect' ? 'failed' : 'closed');
+    const stoppedText = h.nodes().map(sessionText).join('');
+    assert.match(
+      stoppedText,
+      interruption === 'disconnect' ? /may already be on the mouse/ : /write may have taken effect/
+    );
+    sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: 'verifying' }));
+    assert.equal(phases.at(-1), stoppedPhase);
+    const pendingRead = deferredSessionResult();
+    behavior.connect = () => pendingRead.promise;
+    const readAgain = h.find(node => node.type === 'button' && sessionText(node) === 'Read again').props
+      .onClick;
+    readAgain();
+    await h.settle();
+    assert.equal(sessions.length, 2);
+    assert.equal(sessionControls(h).busy, true);
+    pendingWrite.resolve({ ...fixture, dpi: { ...fixture.dpi, current: 1800 } });
+    await write;
+    await h.settle();
+    readAgain();
+    assert.equal(sessions.length, 2);
+    assert.equal(sessionControls(h).busy, true, 'An old finally must not release the new operation');
+    assert.equal(phases.at(-1), 'reading');
+    const next = { ...fixture, dpi: { ...fixture.dpi, current: 2000 } };
+    pendingRead.resolve(next);
+    await h.settle();
+    assert.equal(sessionControls(h).state, next);
+    assert.equal(sessionControls(h).busy, false);
+    assert.equal(phases.at(-1), 'ready');
+    sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: 'checking' }));
+    assert.equal(phases.at(-1), 'ready');
+    h.unmount();
+  });
+
+test('native DPI conflict and stale offers preserve the current session until a fresh read', async () => {
+  const { createDpiOperationRegistry, makeDpiSlotRequest } = await vite.ssrLoadModule(
+    '/lib/protocols/dpi-operations.ts'
+  );
+  const registry = createDpiOperationRegistry({
+    snapshot: () => ({
+      observed: {
+        target: {
+          kind: 'stored-bank',
+          sessionId: 'native',
+          deviceId: 'device',
+          linkId: 'wired',
+          profileId: '1',
+          bankId: 'dpi'
+        },
+        enabledSlots: [{ id: '1', stage: 1, x: 1600 }]
+      },
+      revision: { config: '1', capability: '1' },
+      rules: [{ slotId: '1', axes: 'x-only', domain: { kind: 'values', values: [1600, 1800] } }]
+    }),
+    write() {
+      throw new Error('No device write expected');
+    }
+  });
+  const state = { ...fixture, dpiControl: registry.describe() };
+  const { h, sessions, calls, phases } = await mountedSession(state);
+  let executions = 0;
+  sessions[0].dpiOperations = {
+    describe: () => registry.describe(),
+    execute: async () => {
+      executions++;
+      return { kind: 'conflict', reason: 'New device preimage' };
+    }
+  };
+  const request = makeDpiSlotRequest(state.dpiControl.operations[0], 1800);
+  await sessionControls(h).onApplyDpi({ ...request, operationId: 'unknown' });
+  await h.settle();
+  assert.equal(executions, 0);
+  assert.equal(phases.at(-1), 'ready', 'Offer validation has no operation status callback');
+  sessionTool(h, 'Read settings again').props.onClick();
+  await h.settle();
+  await sessionControls(h).onApplyDpi(request);
+  await h.settle();
+  assert.equal(executions, 1);
+  assert.equal(sessionControls(h).connected, true);
+  assert.equal(sessionControls(h).readbackStale, true);
+  assert.equal(sessionControls(h).state, state);
+  assert.match(
+    sessionText(h.find(node => node.props?.role === 'alert')),
+    /settings changed before this edit was written/
+  );
+  assert.equal(phases.at(-1), 'failed');
+  assert.ok(!calls.includes('cancel') && !calls.includes('close'));
+  sessionTool(h, 'Read settings again').props.onClick();
+  await h.settle();
+  assert.equal(sessions.length, 1);
+  assert.equal(sessionControls(h).readbackStale, false);
+  h.unmount();
+});
+
+for (const operation of ['read', 'write'])
+  test(`${operation} transport failure preserves readback and diagnostics before detaching and cancelling`, async () => {
+    const { DeviceError } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
+    const { h, behavior, calls, phases } = await mountedSession();
+    const cause = new DeviceError('transport', 'Synthetic transport failure');
+    cause.mayHaveChanged = operation === 'write';
+    behavior[operation] = async () => {
+      throw cause;
+    };
+    if (operation === 'write') await sessionControls(h).onApply('dpi', 1800);
+    else sessionTool(h, 'Read settings again').props.onClick();
+    await h.settle();
+    const controls = sessionControls(h);
+    assert.equal(controls.state, fixture);
+    assert.equal(controls.connected, false);
+    assert.equal(controls.readbackStale, true);
+    assert.equal(controls.busy, false);
+    assert.equal(phases.at(-1), 'failed');
+    const alert = sessionText(h.find(node => node.props?.role === 'alert'));
+    assert.doesNotMatch(alert, /Cleanup cancellation/);
+    if (operation === 'write') assert.match(alert, /device may have changed/);
+    else assert.doesNotMatch(alert, /device may have changed/);
+    const diagnostic = sessionElements(controls.deviceTools).find(
+      node => node.props?.className === 'hs-error-detail'
+    );
+    assert.equal(sessionText(diagnostic), 'Technical detailsSynthetic transport failure');
+    assert.equal(calls.at(-1), 'cancel');
+    h.unmount();
+  });
+
+test('a pending lookup remains valid across an unrelated session operation', async () => {
+  const { h, behavior } = await mountedSession();
+  const pending = deferredSessionResult();
+  behavior.lookup = () => pending.promise;
+  const consent = sessionElements(sessionControls(h).deviceTools).find(
+    node => node.type === 'Checkbox' && node.props.id.endsWith('lookup-consent')
+  );
+  consent.props.onCheckedChange(true);
+  h.flush();
+  sessionTool(h, 'Find candidate models').props.onClick();
+  sessionTool(h, 'Read settings again').props.onClick();
+  await h.settle();
+  pending.resolve({ fingerprint: 'independent-request', candidates: [], knownDescriptor: true });
+  await h.settle();
+  assert.match(sessionText(sessionControls(h).deviceTools), /independent-request/);
+  h.unmount();
+});
+
+for (const outcome of ['resolve', 'reject'])
+  test(`unmount invalidates a lookup ${outcome} independently of the session generation`, async () => {
+    const { h, behavior, sessions, phases } = await mountedSession();
+    const pending = deferredSessionResult();
+    let lookups = 0;
+    behavior.lookup = () => {
+      lookups++;
+      return pending.promise;
+    };
+    const consent = sessionElements(sessionControls(h).deviceTools).find(
+      node => node.type === 'Checkbox' && node.props.id.endsWith('lookup-consent')
+    );
+    consent.props.onCheckedChange(true);
+    h.flush();
+    const staleRead = sessionTool(h, 'Read settings again').props.onClick;
+    sessionTool(h, 'Find candidate models').props.onClick();
+    h.flush();
+    assert.equal(sessionTool(h, 'Looking up').props.disabled, true);
+    const beforeUnmount = [...phases];
+    h.unmount();
+    staleRead();
+    if (outcome === 'resolve')
+      pending.resolve({ fingerprint: 'fixture', candidates: [], knownDescriptor: false });
+    else pending.reject(new Error('Lookup failed after unmount'));
+    await h.settle();
+    sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: 'verifying' }));
+    assert.deepEqual(h.updatesAfterUnmount(), []);
+    assert.deepEqual(phases, beforeUnmount);
+    assert.equal(lookups, 1);
+    assert.equal(sessions.length, 1);
+  });
+
 test('write progress exposes real phases without treating a sent write or readback start as success', () => {
   const current = new EventTarget();
-  const context = { alive: true, generation: 7, session: current, operation: 'write' };
+  const context = { generation: 7, session: current, operation: 'write' };
   const seen = [];
   let status = 'applying';
   const stop = observeHardwareWriteProgress(
@@ -316,7 +700,7 @@ test('write progress exposes real phases without treating a sent write or readba
 
 test('stale write events cannot replace failure, a newer action or a replacement device', () => {
   const current = new EventTarget();
-  const context = { alive: true, generation: 7, session: current, operation: 'write' };
+  const context = { generation: 7, session: current, operation: 'write' };
   let status = 'failed';
   const stop = observeHardwareWriteProgress(
     current,
@@ -328,7 +712,7 @@ test('stale write events cannot replace failure, a newer action or a replacement
   );
   const emit = () => current.dispatchEvent(new CustomEvent('writephasechange', { detail: 'verifying' }));
   for (const [key, value] of [
-    ['alive', false],
+    ['operation', 'unmounted'],
     ['generation', 8],
     ['session', new EventTarget()],
     ['operation', 'close'],

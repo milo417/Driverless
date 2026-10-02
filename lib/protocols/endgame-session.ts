@@ -190,15 +190,16 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
 
   private async receive(reportId: number): Promise<Uint8Array> {
     this.connected();
-    for (let attempt = 0; attempt < 10; attempt++) {
-      const reply = decodeEndgameFeature(
-        await this.io(() => this.device.receiveFeatureReport!(reportId)),
-        reportId
-      );
-      if (reply.status === 'ready') return reply.payload;
-      if (attempt < 9) await this.sleep(100);
-    }
-    throw this.fail('device-not-ready', 'Endgame device stayed busy. Reconnect before retrying.');
+    return this.pollFeature({
+      reportId,
+      attempts: 10,
+      accept: view => {
+        const reply = decodeEndgameFeature(view, reportId);
+        return reply.status === 'ready' ? reply.payload : undefined;
+      },
+      wait: () => this.sleep(100),
+      exhausted: () => this.fail('device-not-ready', 'Endgame device stayed busy. Reconnect before retrying.')
+    });
   }
 
   private async readConfig(): Promise<EndgameConfig> {
