@@ -1,17 +1,9 @@
 import { tick } from './helpers/tick.mjs';
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const { HidSession } = await vite.ssrLoadModule('/lib/protocols/core/session.ts');
 const { DeviceError, isTransportRejection } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
