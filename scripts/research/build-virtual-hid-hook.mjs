@@ -1,12 +1,13 @@
-import {readFile, mkdir, writeFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {ScyroxVirtualDevice} from './virtual-hid/scyrox-device.mjs';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ScyroxVirtualDevice } from './virtual-hid/scyrox-device.mjs';
 
 export function renderScyroxVirtualHook(source, seed) {
   // Constructor validates the explicit seed without opening anything.
   new ScyroxVirtualDevice(seed);
-  if (/^\s*import\b/m.test(source)) throw new Error('The virtual oracle must not import Driverless implementation code.');
+  if (/^\s*import\b/m.test(source))
+    throw new Error('The virtual oracle must not import Driverless implementation code.');
   return `/* Generated virtual WebHID device. No physical HID, USB driver, firmware execution, or network access. */
 (() => {
 ${source.replace(/^export /gm, '')}
@@ -20,17 +21,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 `;
 }
 
-export async function buildVirtualHidHook({check = false} = {}) {
+export async function buildVirtualHidHook({ check = false } = {}) {
   const source = await readFile(new URL('./virtual-hid/scyrox-device.mjs', import.meta.url), 'utf8');
-  const seed = JSON.parse(await readFile(new URL('../../research/artifacts/scyrox-virtual-seed-20260909.json', import.meta.url), 'utf8'));
+  const seed = JSON.parse(
+    await readFile(
+      new URL('../../research/artifacts/scyrox-virtual-seed-20260909.json', import.meta.url),
+      'utf8'
+    )
+  );
   const output = new URL('../../public/research/scyrox-virtual-hid.js', import.meta.url);
   const content = renderScyroxVirtualHook(source, seed);
   if (check) {
-    if (await readFile(output, 'utf8') !== content) throw new Error('Virtual HID hook is stale; run node scripts/research/build-virtual-hid-hook.mjs.');
-  } else { await mkdir(new URL('../../public/research/', import.meta.url), {recursive: true}); await writeFile(output, content); }
+    if ((await readFile(output, 'utf8')) !== content)
+      throw new Error('Virtual HID hook is stale; run node scripts/research/build-virtual-hid-hook.mjs.');
+  } else {
+    await mkdir(new URL('../../public/research/', import.meta.url), { recursive: true });
+    await writeFile(output, content);
+  }
   return output;
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await buildVirtualHidHook({check: process.argv.includes('--check')});
+  await buildVirtualHidHook({ check: process.argv.includes('--check') });
   console.log('Scyrox virtual WebHID hook ready. This does not emulate physical firmware.');
 }

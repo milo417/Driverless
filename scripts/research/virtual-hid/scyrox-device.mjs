@@ -1,20 +1,35 @@
 // Independent protocol oracle for the reviewed Scyrox client. Deliberately
 // imports no Driverless encoder, decoder, session, or unit-test fixture.
 // It models the documented command subset; it is not firmware emulation.
-const BYTE_COUNT = 16, REPORT_ID = 8, MEMORY_SIZE = 0x1b30;
+const BYTE_COUNT = 16,
+  REPORT_ID = 8,
+  MEMORY_SIZE = 0x1b30;
 const scalarAddresses = new Set([0, 4, 8, 10, 169, 171, 173, 175, 177, 181, 183, 185]);
-const faultNames = new Set(['drop-response', 'bad-checksum', 'truncate-response', 'wrong-report-id', 'echo-without-store', 'disconnect-after-write', 'identity-after-write', 'unrelated-byte-after-write', 'transport-error', 'delay-response']);
+const faultNames = new Set([
+  'drop-response',
+  'bad-checksum',
+  'truncate-response',
+  'wrong-report-id',
+  'echo-without-store',
+  'disconnect-after-write',
+  'identity-after-write',
+  'unrelated-byte-after-write',
+  'transport-error',
+  'delay-response'
+]);
 function integer(value, min, max, name) {
   if (!Number.isInteger(value) || value < min || value > max) throw new Error(`Invalid virtual ${name}.`);
   return value;
 }
 function bytesOf(value) {
-  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength).slice();
+  if (ArrayBuffer.isView(value))
+    return new Uint8Array(value.buffer, value.byteOffset, value.byteLength).slice();
   if (value instanceof ArrayBuffer) return new Uint8Array(value).slice();
   throw new Error('Virtual HID requires an ArrayBuffer or view.');
 }
 function fromHex(hex, length, name) {
-  if (typeof hex !== 'string' || hex.length !== length * 2 || !/^[0-9a-f]*$/i.test(hex)) throw new Error(`Invalid virtual ${name}.`);
+  if (typeof hex !== 'string' || hex.length !== length * 2 || !/^[0-9a-f]*$/i.test(hex))
+    throw new Error(`Invalid virtual ${name}.`);
   return Uint8Array.from(hex.match(/../g) || [], byte => parseInt(byte, 16));
 }
 function checkedBytes(value, length, name) {
@@ -22,8 +37,17 @@ function checkedBytes(value, length, name) {
   return value.map(byte => integer(byte, 0, 255, name));
 }
 function reportDescriptor() {
-  const reports = () => [{reportId: REPORT_ID, items: [{reportSize: 8, reportCount: BYTE_COUNT}]}];
-  return [{usagePage: 0xff02, usage: 2, inputReports: reports(), outputReports: reports(), featureReports: [], children: []}];
+  const reports = () => [{ reportId: REPORT_ID, items: [{ reportSize: 8, reportCount: BYTE_COUNT }] }];
+  return [
+    {
+      usagePage: 0xff02,
+      usage: 2,
+      inputReports: reports(),
+      outputReports: reports(),
+      featureReports: [],
+      children: []
+    }
+  ];
 }
 function packet(request, body, status = 0) {
   const result = new Uint8Array(BYTE_COUNT);
@@ -37,60 +61,119 @@ function packet(request, body, status = 0) {
 
 export class ScyroxVirtualDevice extends EventTarget {
   #memory = new Uint8Array(MEMORY_SIZE);
-  #identity; #seed; #sensor; #faults = []; #trace = []; #timers = new Set(); #generation = 0; #sequence = 0; #inFlight = false;
-  #hid; #connected = true; #opened = false;
+  #identity;
+  #seed;
+  #sensor;
+  #faults = [];
+  #trace = [];
+  #timers = new Set();
+  #generation = 0;
+  #sequence = 0;
+  #inFlight = false;
+  #hid;
+  #connected = true;
+  #opened = false;
   productName = 'Scyrox virtual protocol device';
-  opens = 0; closes = 0; oninputreport = null; driverPresent = false;
-  constructor(seed, {delayMs = 1, dataViewOffset = 0} = {}) {
+  opens = 0;
+  closes = 0;
+  oninputreport = null;
+  driverPresent = false;
+  constructor(seed, { delayMs = 1, dataViewOffset = 0 } = {}) {
     super();
     if (!seed || typeof seed !== 'object') throw new Error('Supply an explicit, attributed virtual seed.');
-    if (!['3950', '3955'].includes(seed.sensor)) throw new Error('Declare the virtual sensor layout explicitly.');
+    if (!['3950', '3955'].includes(seed.sensor))
+      throw new Error('Declare the virtual sensor layout explicitly.');
     this.#sensor = seed.sensor;
     this.#identity = {
-      vendorId: integer(seed.vendorId, 0, 65535, 'VID'), productId: integer(seed.productId, 0, 65535, 'PID'),
-      cid: integer(seed.cid, 0, 255, 'CID'), mid: integer(seed.mid, 0, 255, 'MID'), transport: integer(seed.transport, 0, 255, 'transport'),
-      profile: integer(seed.profile, 0, 255, 'profile'), online: integer(seed.online, 0, 1, 'online'),
-      rfid: checkedBytes(seed.rfid, 3, 'RF identity'), identityPrefix: checkedBytes(seed.identityPrefix, 4, 'identity prefix'),
-      firmware: checkedBytes(seed.firmware, 2, 'firmware'), battery: checkedBytes(seed.battery, 4, 'battery'),
+      vendorId: integer(seed.vendorId, 0, 65535, 'VID'),
+      productId: integer(seed.productId, 0, 65535, 'PID'),
+      cid: integer(seed.cid, 0, 255, 'CID'),
+      mid: integer(seed.mid, 0, 255, 'MID'),
+      transport: integer(seed.transport, 0, 255, 'transport'),
+      profile: integer(seed.profile, 0, 255, 'profile'),
+      online: integer(seed.online, 0, 1, 'online'),
+      rfid: checkedBytes(seed.rfid, 3, 'RF identity'),
+      identityPrefix: checkedBytes(seed.identityPrefix, 4, 'identity prefix'),
+      firmware: checkedBytes(seed.firmware, 2, 'firmware'),
+      battery: checkedBytes(seed.battery, 4, 'battery')
     };
     this.#memory.set(fromHex(seed.configHex, 256, 'configuration'));
     if (seed.sensor === '3955') this.#memory.set(fromHex(seed.extendedHex, 48, 'extended DPI'), 0x1b00);
-    else if (seed.extendedHex !== undefined) throw new Error('3950 virtual devices do not have the modeled 3955 DPI region.');
+    else if (seed.extendedHex !== undefined)
+      throw new Error('3950 virtual devices do not have the modeled 3955 DPI region.');
     this.#seed = structuredClone(seed);
     this.delayMs = integer(delayMs, 0, 1000, 'delay');
     this.dataViewOffset = integer(dataViewOffset, 0, 64, 'DataView offset');
-    this.evidence = Object.freeze({basis: 'vendor-source-and-official-client', hardwareVerified: false, firmwareExecuted: false});
+    this.evidence = Object.freeze({
+      basis: 'vendor-source-and-official-client',
+      hardwareVerified: false,
+      firmwareExecuted: false
+    });
   }
-  get vendorId() { return this.#identity.vendorId; }
-  get productId() { return this.#identity.productId; }
-  get collections() { return reportDescriptor(); }
-  get opened() { return this.#opened; }
-  get connected() { return this.#connected; }
-  get trace() { return structuredClone(this.#trace); }
-  get writes() { return this.#trace.filter(row => row.kind === 'send' && row.bytes[0] === 7).map(row => [...row.bytes]); }
+  get vendorId() {
+    return this.#identity.vendorId;
+  }
+  get productId() {
+    return this.#identity.productId;
+  }
+  get collections() {
+    return reportDescriptor();
+  }
+  get opened() {
+    return this.#opened;
+  }
+  get connected() {
+    return this.#connected;
+  }
+  get trace() {
+    return structuredClone(this.#trace);
+  }
+  get writes() {
+    return this.#trace.filter(row => row.kind === 'send' && row.bytes[0] === 7).map(row => [...row.bytes]);
+  }
   snapshot() {
-    return {identity: structuredClone(this.#identity), config: [...this.#memory.slice(0, 256)], extended: this.#sensor === '3955' ? [...this.#memory.slice(0x1b00)] : [], driverPresent: this.driverPresent};
+    return {
+      identity: structuredClone(this.#identity),
+      config: [...this.#memory.slice(0, 256)],
+      extended: this.#sensor === '3955' ? [...this.#memory.slice(0x1b00)] : [],
+      driverPresent: this.driverPresent
+    };
   }
-  seed() { return structuredClone(this.#seed); }
-  memory() { return this.#memory.slice(); }
-  attach(hid) { this.#hid = hid; }
+  seed() {
+    return structuredClone(this.#seed);
+  }
+  memory() {
+    return this.#memory.slice();
+  }
+  attach(hid) {
+    this.#hid = hid;
+  }
   #record(row) {
     if (this.#trace.length >= 50000) throw new Error('Virtual trace bound exceeded.');
-    this.#trace.push({sequence: this.#sequence++, ...row});
+    this.#trace.push({ sequence: this.#sequence++, ...row });
   }
   async open() {
     if (!this.#connected || this.#opened) throw new Error('Virtual device is disconnected or already open.');
-    this.#opened = true; this.opens++; this.#record({kind: 'open'});
+    this.#opened = true;
+    this.opens++;
+    this.#record({ kind: 'open' });
   }
   async close() {
-    this.#opened = false; this.closes++; this.#generation++; this.#inFlight = false;
+    this.#opened = false;
+    this.closes++;
+    this.#generation++;
+    this.#inFlight = false;
     for (const timer of this.#timers) clearTimeout(timer);
-    this.#timers.clear(); this.#record({kind: 'close'});
+    this.#timers.clear();
+    this.#record({ kind: 'close' });
   }
   disconnect() {
-    this.#connected = false; void this.close();
-    const event = new Event('disconnect'); Object.assign(event, {device: this});
-    this.#hid?.dispatchEvent(event); this.#hid?.ondisconnect?.(event);
+    this.#connected = false;
+    void this.close();
+    const event = new Event('disconnect');
+    Object.assign(event, { device: this });
+    this.#hid?.dispatchEvent(event);
+    this.#hid?.ondisconnect?.(event);
   }
   inject(fault) {
     if (!faultNames.has(fault?.kind)) throw new Error('Unknown virtual fault.');
@@ -98,50 +181,89 @@ export class ScyroxVirtualDevice extends EventTarget {
     if (copy.opcode !== undefined) integer(copy.opcode, 0, 255, 'fault opcode');
     if (copy.address !== undefined) integer(copy.address, 0, MEMORY_SIZE - 1, 'fault address');
     if (copy.kind === 'delay-response') integer(copy.delayMs, 0, 10000, 'fault delay');
-    if (copy.afterWrite !== undefined && typeof copy.afterWrite !== 'boolean') throw new Error('Invalid virtual fault arming condition.');
+    if (copy.afterWrite !== undefined && typeof copy.afterWrite !== 'boolean')
+      throw new Error('Invalid virtual fault arming condition.');
     if (copy.afterWrite) copy.minimumWrites = this.writes.length + 1;
     this.#faults.push(copy);
   }
   mutateByte(address, value) {
-    this.#memory[integer(address, 0, MEMORY_SIZE - 1, 'mutation address')] = integer(value, 0, 255, 'mutation value');
+    this.#memory[integer(address, 0, MEMORY_SIZE - 1, 'mutation address')] = integer(
+      value,
+      0,
+      255,
+      'mutation value'
+    );
   }
   mutateIdentity(changes) {
     for (const [key, value] of Object.entries(changes)) {
-      if (['cid', 'mid', 'transport', 'profile', 'online'].includes(key)) this.#identity[key] = integer(value, 0, key === 'online' ? 1 : 255, key);
+      if (['cid', 'mid', 'transport', 'profile', 'online'].includes(key))
+        this.#identity[key] = integer(value, 0, key === 'online' ? 1 : 255, key);
       else if (key === 'rfid') this.#identity.rfid = checkedBytes(value, 3, 'RF identity');
       else throw new Error('Unsupported virtual identity mutation.');
     }
   }
   #faultFor(request) {
     const address = request[2] * 256 + request[3];
-    const index = this.#faults.findIndex(fault => (!fault.afterWrite || this.writes.length >= fault.minimumWrites) && (fault.opcode === undefined || fault.opcode === request[0]) && (fault.address === undefined || fault.address === address));
+    const index = this.#faults.findIndex(
+      fault =>
+        (!fault.afterWrite || this.writes.length >= fault.minimumWrites) &&
+        (fault.opcode === undefined || fault.opcode === request[0]) &&
+        (fault.address === undefined || fault.address === address)
+    );
     return index < 0 ? undefined : this.#faults.splice(index, 1)[0];
   }
   #validate(request, reportId) {
     if (!this.#opened || !this.#connected) throw new Error('Virtual device is not open.');
-    if (reportId !== REPORT_ID || request.length !== BYTE_COUNT) throw new Error('Wrong virtual report ID or byte length.');
-    if (request[1] !== 0 || (request.reduce((sum, byte) => sum + byte, REPORT_ID) & 255) !== 0x55) throw new Error('Invalid virtual frame header or checksum.');
+    if (reportId !== REPORT_ID || request.length !== BYTE_COUNT)
+      throw new Error('Wrong virtual report ID or byte length.');
+    if (request[1] !== 0 || (request.reduce((sum, byte) => sum + byte, REPORT_ID) & 255) !== 0x55)
+      throw new Error('Invalid virtual frame header or checksum.');
     if (request[4] > 10) throw new Error('Unsupported virtual body length or device category.');
-    const opcode = request[0], length = request[4], address = request[2] * 256 + request[3];
+    const opcode = request[0],
+      length = request[4],
+      address = request[2] * 256 + request[3];
     if (![7, 8].includes(opcode) && address !== 0) throw new Error('Reserved virtual address is nonzero.');
     const outboundLength = opcode === 8 ? 0 : length;
-    if (request.slice(5 + outboundLength, 15).some(byte => byte !== 0)) throw new Error('Nonzero reserved virtual payload bytes.');
-    const expected = {1: 8, 2: 1, 3: 0, 4: 0, 14: 0, 18: 0, 21: 0, 23: 0, 25: 0, 29: 0, 45: 0};
-    if (Object.hasOwn(expected, opcode) && length !== expected[opcode]) throw new Error('Wrong virtual command payload length.');
+    if (request.slice(5 + outboundLength, 15).some(byte => byte !== 0))
+      throw new Error('Nonzero reserved virtual payload bytes.');
+    const expected = { 1: 8, 2: 1, 3: 0, 4: 0, 14: 0, 18: 0, 21: 0, 23: 0, 25: 0, 29: 0, 45: 0 };
+    if (Object.hasOwn(expected, opcode) && length !== expected[opcode])
+      throw new Error('Wrong virtual command payload length.');
     if (opcode === 8) {
-      if (length < 1 || !((address < 256 && address + length <= 256) || (this.#sensor === '3955' && address >= 0x1b00 && address + length <= MEMORY_SIZE))) throw new Error('Virtual read range is not modeled for this sensor.');
+      if (
+        length < 1 ||
+        !(
+          (address < 256 && address + length <= 256) ||
+          (this.#sensor === '3955' && address >= 0x1b00 && address + length <= MEMORY_SIZE)
+        )
+      )
+        throw new Error('Virtual read range is not modeled for this sensor.');
     } else if (opcode === 7) {
       const scalar = scalarAddresses.has(address) && length === 2;
-      const narrow = this.#sensor === '3950' && address >= 12 && address <= 40 && (address - 12) % 4 === 0 && length === 4;
-      const wide = this.#sensor === '3955' && address >= 0x1b00 && address <= 0x1b2a && (address - 0x1b00) % 6 === 0 && length === 6;
+      const narrow =
+        this.#sensor === '3950' && address >= 12 && address <= 40 && (address - 12) % 4 === 0 && length === 4;
+      const wide =
+        this.#sensor === '3955' &&
+        address >= 0x1b00 &&
+        address <= 0x1b2a &&
+        (address - 0x1b00) % 6 === 0 &&
+        length === 6;
       if (!scalar && !narrow && !wide) throw new Error('Virtual write range is not modeled.');
-      if ((request.slice(5, 5 + length).reduce((sum, byte) => sum + byte, 0) & 255) !== 85) throw new Error('Invalid virtual setting checksum.');
+      if ((request.slice(5, 5 + length).reduce((sum, byte) => sum + byte, 0) & 255) !== 85)
+        throw new Error('Invalid virtual setting checksum.');
     } else if (!Object.hasOwn(expected, opcode)) throw new Error(`Virtual opcode ${opcode} is not modeled.`);
   }
   #respond(request, fault) {
-    const state = this.#identity, opcode = request[0], address = request[2] * 256 + request[3], length = request[4];
-    if (opcode === 1) return packet(request, [...state.identityPrefix, state.cid, state.mid, state.transport, 0]);
-    if (opcode === 2) { this.driverPresent = request[5] !== 0; return packet(request, [request[5]]); }
+    const state = this.#identity,
+      opcode = request[0],
+      address = request[2] * 256 + request[3],
+      length = request[4];
+    if (opcode === 1)
+      return packet(request, [...state.identityPrefix, state.cid, state.mid, state.transport, 0]);
+    if (opcode === 2) {
+      this.driverPresent = request[5] !== 0;
+      return packet(request, [request[5]]);
+    }
     if (opcode === 3) return packet(request, [state.online, ...state.rfid]);
     if (opcode === 4) return packet(request, state.battery);
     if (opcode === 14) return packet(request, [state.profile]);
@@ -157,45 +279,68 @@ export class ScyroxVirtualDevice extends EventTarget {
     const request = bytesOf(value);
     this.#validate(request, reportId);
     if (this.#inFlight) throw new Error('Concurrent virtual requests need explicit protocol correlation.');
-    this.#record({kind: 'send', reportId, bytes: [...request]});
+    this.#record({ kind: 'send', reportId, bytes: [...request] });
     const fault = this.#faultFor(request);
-    if (fault) this.#record({kind: 'fault', fault});
+    if (fault) this.#record({ kind: 'fault', fault });
     if (fault?.kind === 'transport-error') throw new Error('Injected virtual transport failure.');
     let response = this.#respond(request, fault);
-    if (fault?.kind === 'disconnect-after-write') { this.disconnect(); return; }
+    if (fault?.kind === 'disconnect-after-write') {
+      this.disconnect();
+      return;
+    }
     if (fault?.kind === 'drop-response') return;
     if (fault?.kind === 'bad-checksum') response[15] ^= 1;
     if (fault?.kind === 'truncate-response') response = response.slice(0, 7);
     this.#inFlight = true;
     const generation = this.#generation;
-    const timer = setTimeout(() => {
-      this.#timers.delete(timer); this.#inFlight = false;
-      if (!this.#opened || !this.#connected || generation !== this.#generation) return;
-      const backing = new Uint8Array(response.length + this.dataViewOffset);
-      backing.fill(0xcc); backing.set(response, this.dataViewOffset);
-      const id = fault?.kind === 'wrong-report-id' ? 9 : REPORT_ID;
-      this.#record({kind: 'input', reportId: id, bytes: [...response]});
-      const event = new Event('inputreport'); Object.assign(event, {device: this, reportId: id, data: new DataView(backing.buffer, this.dataViewOffset, response.length)});
-      this.dispatchEvent(event);
-      try { Promise.resolve(this.oninputreport?.(event)).catch(error => this.#record({kind: 'client-error', message: String(error)})); }
-      catch (error) { this.#record({kind: 'client-error', message: String(error)}); }
-    }, fault?.kind === 'delay-response' ? fault.delayMs : this.delayMs);
+    const timer = setTimeout(
+      () => {
+        this.#timers.delete(timer);
+        this.#inFlight = false;
+        if (!this.#opened || !this.#connected || generation !== this.#generation) return;
+        const backing = new Uint8Array(response.length + this.dataViewOffset);
+        backing.fill(0xcc);
+        backing.set(response, this.dataViewOffset);
+        const id = fault?.kind === 'wrong-report-id' ? 9 : REPORT_ID;
+        this.#record({ kind: 'input', reportId: id, bytes: [...response] });
+        const event = new Event('inputreport');
+        Object.assign(event, {
+          device: this,
+          reportId: id,
+          data: new DataView(backing.buffer, this.dataViewOffset, response.length)
+        });
+        this.dispatchEvent(event);
+        try {
+          Promise.resolve(this.oninputreport?.(event)).catch(error =>
+            this.#record({ kind: 'client-error', message: String(error) })
+          );
+        } catch (error) {
+          this.#record({ kind: 'client-error', message: String(error) });
+        }
+      },
+      fault?.kind === 'delay-response' ? fault.delayMs : this.delayMs
+    );
     this.#timers.add(timer);
   }
 }
 
 // Installs only a synthetic WebHID surface; never retains or calls native HID.
 export function installScyroxVirtualHid(device, target = globalThis.navigator) {
-  if (!(device instanceof ScyroxVirtualDevice) || !target) throw new Error('A virtual device and navigator are required.');
-  const hid = new EventTarget(); let authorized = false;
-  hid.requestDevice = async ({filters = []} = {}) => {
-    const matches = filter => ['vendorId', 'productId'].every(key => filter[key] === undefined || filter[key] === device[key]) &&
-      (filter.usagePage === undefined || filter.usagePage === 0xff02) && (filter.usage === undefined || filter.usage === 2);
+  if (!(device instanceof ScyroxVirtualDevice) || !target)
+    throw new Error('A virtual device and navigator are required.');
+  const hid = new EventTarget();
+  let authorized = false;
+  hid.requestDevice = async ({ filters = [] } = {}) => {
+    const matches = filter =>
+      ['vendorId', 'productId'].every(key => filter[key] === undefined || filter[key] === device[key]) &&
+      (filter.usagePage === undefined || filter.usagePage === 0xff02) &&
+      (filter.usage === undefined || filter.usage === 2);
     if (!device.connected || (filters.length && !filters.some(matches))) return [];
-    authorized = true; return [device];
+    authorized = true;
+    return [device];
   };
-  hid.getDevices = async () => authorized && device.connected ? [device] : [];
+  hid.getDevices = async () => (authorized && device.connected ? [device] : []);
   device.attach(hid);
-  Object.defineProperty(target, 'hid', {configurable: true, value: hid});
+  Object.defineProperty(target, 'hid', { configurable: true, value: hid });
   return hid;
 }
