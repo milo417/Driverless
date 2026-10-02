@@ -1,19 +1,12 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
 import {
   EndgameProfileMemoryDevice as Device,
   endgameProfileChannel
 } from './helpers/endgame-profile-memory-device.mjs';
 
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false }
-});
+const vite = await createDefaultWebSocketTestServer(import.meta.url);
 after(() => vite.close());
 const { createEndgameProfileSession, matchEndgameProfileAdapter } = await vite.ssrLoadModule(
   '/lib/protocols/endgame-profile-session.ts'

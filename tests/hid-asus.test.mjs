@@ -1,14 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false }
-});
+import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+const vite = await createDefaultWebSocketTestServer(import.meta.url);
 after(() => vite.close());
 const { ASUS_WIRED_CANDIDATES } = await vite.ssrLoadModule('/lib/protocols/asus-candidates.ts');
 const codec = await vite.ssrLoadModule('/lib/protocols/asus-codec.ts');

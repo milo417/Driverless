@@ -17,7 +17,9 @@ const RESEARCH_ENTRIES = new Set([
     'research-harness',
     'driver-coverage',
     'driver-inspect',
-    'driver-pipeline'
+    'driver-pipeline',
+    'import-openmouse-catalog',
+    'import-vendor-catalog'
   ].map(name => join(root, `scripts/${name}.mjs`)),
   ...[
     'check-glorious-protocol-evidence.py',
@@ -95,6 +97,17 @@ test('Python research tools and their exact compatibility entries stay outside t
     researchImports(file, "import '../scripts/check-glorious-protocol-evidence-other.py';"),
     []
   );
+});
+
+test('catalog import tools and their exact compatibility entries stay outside the product', () => {
+  const file = join(root, 'app/research-import-fixture.ts');
+  for (const name of ['import-openmouse-catalog', 'import-vendor-catalog']) {
+    for (const directory of ['scripts', 'scripts/research']) {
+      const specifier = `../${directory}/${name}.mjs`;
+      assert.deepEqual(researchImports(file, `import '${specifier}';`), [specifier]);
+    }
+    assert.deepEqual(researchImports(file, `import '../scripts/${name}-other.mjs';`), []);
+  }
 });
 
 test('the local mouse demo model bundles only pure product code and its modeled facts', async () => {

@@ -1,14 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false }
-});
+import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+const vite = await createDefaultWebSocketTestServer(import.meta.url);
 after(() => vite.close());
 const { ADAPTER_CANDIDATES, catalogSupport } = await vite.ssrLoadModule('/lib/protocols/adapter-metadata.ts');
 const { MOUSE_DRIVERS, matchRuntimeAdapter } = await vite.ssrLoadModule('/lib/protocols/registry.ts');

@@ -1,14 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false }
-});
+import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+const vite = await createDefaultWebSocketTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/gwolves-htm-codec.ts');
 const { HTM_ENDPOINTS, matchHtmAdapter, createHtmSession } = await vite.ssrLoadModule(

@@ -105,7 +105,7 @@ F=sendFeatureReport，G=receiveFeatureReport，O=sendReport，I=inputreport。�
 复核命令（源码归档须为指定commit，可放任意只读目录；脚本不获取或运行vendor包）：
 
 ```sh
-node scripts/import-openmouse-catalog.mjs --commit 3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4 --source /path/to/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4
+node scripts/research/import-openmouse-catalog.mjs --commit 3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4 --source /path/to/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4
 node scripts/research/openmouse-compare.mjs --source /path/to/mouse-protocol-3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4 --compare research/protocol-extraction/openmouse/official-compare.json --archive /path/to/archive.tar.gz
 ```
 
