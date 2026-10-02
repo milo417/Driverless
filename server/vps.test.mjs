@@ -265,8 +265,8 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
       ).status,
       413
     );
-    // Undici can fail its concurrent upload writer before parsing an early
-    // rejection. Probe the HTTP contract directly, including the full JSON.
+    // A declared oversized body must be rejected from headers alone, before
+    // the client writes body bytes or finishes the upload.
     const oversized = await closedUploadResponse(
       origin + '/api/v1/protocol-captures',
       {
@@ -275,8 +275,8 @@ test('VPS API authentication, reporting, body limits and stored rows', { timeout
         'Content-Length': String(CAPTURE_MAX_BODY + 1)
       },
       agent,
-      request => request.end(' '.repeat(CAPTURE_MAX_BODY + 1)),
-      [CAPTURE_MAX_BODY + 1]
+      request => request.flushHeaders(),
+      []
     );
     assert.equal(oversized.status, 413);
     assert.deepEqual(JSON.parse(oversized.body), { error: '上报内容超过 768 KB。' });
