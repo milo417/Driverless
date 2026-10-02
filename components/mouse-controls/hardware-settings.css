@@ -180,6 +180,9 @@
   white-space: normal;
   flex: 1 1 80px;
 }
+.hc-dpi-conflict > p {
+  flex-basis: 100%;
+}
 .hc-dpi-retained {
   padding: 12px 24px;
   border-top: 1px solid var(--border);

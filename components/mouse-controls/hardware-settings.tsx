@@ -30,6 +30,7 @@ import {
   type DpiDraftSource
 } from '@/lib/protocols/dpi-drafts';
 import { DpiDraftConflict, useDpiDrafts } from './dpi-draft-ui';
+import { DraftConflict } from './draft-conflict';
 import { DpiStagePicker } from './dpi-stage-picker';
 import {
   buttonDraftHasConflict,
@@ -854,26 +855,19 @@ function ButtonActionControl({
           </button>
         </div>
         {conflict && (
-          <div className="hc-macro-delete-confirm" role="status">
-            <p>
-              {l(
-                '设备或配置内容已改变，按键草稿已保留。核对当前目标后可继续使用草稿。',
-                'The device or configuration changed. Your button draft is retained. Review the current target before applying it.'
-              )}
-            </p>
-            <p>{l(`当前目标：${targetLabel}`, `Current target: ${targetLabel}`)}</p>
-            <button
-              type="button"
-              className="mc-button"
-              disabled={!editable}
-              onClick={() => {
-                reviewButtonDraft(cache, button, scope);
-                renderDraft(version => version + 1);
-              }}
-            >
-              {l('已核对，继续使用草稿', 'Reviewed, keep this draft')}
-            </button>
-          </div>
+          <DraftConflict
+            className="hc-macro-delete-confirm"
+            enabled={editable}
+            message={l(
+              '设备或配置内容已改变，按键草稿已保留。核对当前目标后可继续使用草稿。',
+              'The device or configuration changed. Your button draft is retained. Review the current target before applying it.'
+            )}
+            detail={l(`当前目标：${targetLabel}`, `Current target: ${targetLabel}`)}
+            onReview={() => {
+              reviewButtonDraft(cache, button, scope);
+              renderDraft(version => version + 1);
+            }}
+          />
         )}
         {retained && (
           <button

@@ -63,18 +63,24 @@ test('empty and opaque slots are distinct and retained drafts remain downloadabl
   assert.doesNotMatch(emptyHtml, /删除宏<\/button>/);
 });
 
-for (const kind of ['eeprom16', 'ninjutso'])
-  test(`${kind} keeps embedded timing in the matching action row`, () => {
+for (const [name, storageLayout, timing, wheel] of [
+  ['eeprom16 without wheel', { kind: 'eeprom16', wheel: 'none', minDelayMs: 0 }, 'after', false],
+  ['eeprom16 with wheel', { kind: 'eeprom16', wheel: 'paired', minDelayMs: 1 }, 'after', true],
+  ['ninjutso', { kind: 'ninjutso' }, 'before', true],
+  ['darmoshark', { kind: 'darmoshark' }, 'after', true]
+])
+  test(`${name} keeps embedded timing in the matching action row`, () => {
     const state = macroFixture(),
       delay = { type: 'delay', milliseconds: 100 },
       press = { type: 'key', usage: 4, pressed: true },
       release = { type: 'key', usage: 4, pressed: false };
-    state.macros.storageLayout = kind === 'eeprom16' ? { kind, wheel: 'none', minDelayMs: 0 } : { kind };
+    state.macros.storageLayout = storageLayout;
     state.macros.slots[0].events =
-      kind === 'eeprom16' ? [press, delay, release, delay] : [delay, press, delay, release];
+      timing === 'after' ? [press, delay, release, delay] : [delay, press, delay, release];
     const html = render(state);
     assert.equal((html.match(/class="hc-macro-index"/g) ?? []).length, 2);
-    assert.match(html, new RegExp(`aria-label="事件 1 ${kind === 'eeprom16' ? '后' : '前'}等待"`));
+    assert.match(html, new RegExp(`aria-label="事件 1 ${timing === 'after' ? '后' : '前'}等待"`));
     assert.doesNotMatch(html, /aria-label="添加等待"/);
-    if (kind === 'eeprom16') assert.doesNotMatch(html, /aria-label="添加滚轮"/);
+    if (wheel) assert.match(html, /aria-label="添加滚轮"/);
+    else assert.doesNotMatch(html, /aria-label="添加滚轮"/);
   });

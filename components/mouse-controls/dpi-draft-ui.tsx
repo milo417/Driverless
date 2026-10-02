@@ -11,6 +11,7 @@ import {
   type DpiDraftStore
 } from '@/lib/protocols/dpi-drafts';
 import { useControlText } from './primitives';
+import { DraftConflict } from './draft-conflict';
 
 export function useDpiDrafts(store: DpiDraftStore, sources: DpiDraftSource[], fresh: boolean) {
   const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
@@ -32,33 +33,28 @@ export function DpiDraftConflict({
 }) {
   const l = useControlText();
   return (
-    <div className="hc-dpi-conflict hc-settings-actions" role="status">
-      <p className="mc-muted" style={{ flexBasis: '100%' }}>
-        {l(
-          '设备值或编辑规则已改变，草稿仍保留。',
-          'The device value or editing rules changed. Your draft is retained.'
-        )}{' '}
-        {l('当前设备值：', 'Device value: ')}
-        {source.value ?? '—'}
-        {source.linkedY !== undefined && source.linkedY !== source.value ? ` / Y ${source.linkedY}` : ''}
-      </p>
-      <button
-        type="button"
-        className="mc-button"
-        disabled={!enabled}
-        onClick={() => store.dispatch({ type: 'discard', key: dpiDraftKey(source) })}
-      >
-        {l('采用设备值', 'Use device value')}
-      </button>
-      <button
-        type="button"
-        className="mc-button"
-        disabled={!enabled}
-        onClick={() => store.dispatch({ type: 'review', source })}
-      >
-        {l('保留草稿并重新确认', 'Review and keep draft')}
-      </button>
-    </div>
+    <DraftConflict
+      className="hc-dpi-conflict hc-settings-actions"
+      enabled={enabled}
+      messageClassName="mc-muted"
+      message={
+        <>
+          {l(
+            '设备值或编辑规则已改变，草稿仍保留。',
+            'The device value or editing rules changed. Your draft is retained.'
+          )}{' '}
+          {l('当前设备值：', 'Device value: ')}
+          {source.value ?? '—'}
+          {source.linkedY !== undefined && source.linkedY !== source.value ? ` / Y ${source.linkedY}` : ''}
+        </>
+      }
+      discard={{
+        label: l('采用设备值', 'Use device value'),
+        onDiscard: () => store.dispatch({ type: 'discard', key: dpiDraftKey(source) })
+      }}
+      onReview={() => store.dispatch({ type: 'review', source })}
+      reviewLabel={l('保留草稿并重新确认', 'Review and keep draft')}
+    />
   );
 }
 

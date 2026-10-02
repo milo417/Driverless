@@ -17,7 +17,8 @@ import {
   hasHardwareCommandChange,
   type HardwareCommand
 } from '@/lib/protocols/hardware-commands';
-import { macroDraftByteLength } from '@/lib/protocols/macro-actions';
+import { macroDraftByteLength, macroEditorCapabilities } from '@/lib/protocols/macro-actions';
+import { DraftConflict } from './draft-conflict';
 import { ChoiceButtons, NumberField, useControlText } from './primitives';
 import './hardware-macros.css';
 
@@ -176,6 +177,9 @@ function MacroSlotEditor({
 }) {
   const l = useControlText();
   const store = state.macros!;
+  const capability = macroEditorCapabilities(store);
+  const pairedTiming = capability.timing !== undefined;
+  const beforeAction = capability.timing === 'before';
   const [events, setEvents] = useState<DeviceMacroEvent[]>(
     () => (cache.get(slot.id)?.events ?? slot.events)?.map(event => ({ ...event })) ?? []
   );
@@ -224,7 +228,7 @@ function MacroSlotEditor({
     setPage(Math.floor((events.length + newEvents.length - 1) / PAGE_SIZE));
   }
   function move(index: number, delta: number) {
-    const size = store.storageLayout ? 2 : 1;
+    const size = pairedTiming ? 2 : 1;
     const next = index + delta * size;
     if (!editable || next < 0 || next >= events.length) return;
     updateEvents(previous => {
@@ -260,20 +264,19 @@ function MacroSlotEditor({
     { type: 'delay', milliseconds: Math.max(store.delay.min, Math.min(100, store.delay.max)) }
   ];
   const wheel: DeviceMacroEvent[] = [{ type: 'wheel', delta: 1 }];
-  const beforeAction = store.storageLayout?.kind === 'ninjutso';
   const additions = [
     { label: l('按键', 'Key'), events: keyPair },
     { label: l('修饰键', 'Modifier'), events: modifierPair },
     { label: l('鼠标点击', 'Mouse click'), events: mousePair },
     {
       label: l('滚轮', 'Wheel'),
-      events: store.storageLayout?.kind === 'eeprom16' && store.storageLayout.wheel === 'none' ? [] : wheel
+      events: capability.wheel ? wheel : []
     },
-    { label: l('等待', 'Delay'), events: store.storageLayout ? [] : delay }
+    { label: l('等待', 'Delay'), events: pairedTiming ? [] : delay }
   ].map(item => ({
     ...item,
     events:
-      store.storageLayout && item.events[0]?.type !== 'delay'
+      pairedTiming && item.events[0]?.type !== 'delay'
         ? item.events.flatMap(event => {
             const timing: DeviceMacroEvent = { type: 'delay', milliseconds: Math.max(1, store.delay.min) };
             return beforeAction ? [timing, event] : [event, timing];
@@ -285,7 +288,7 @@ function MacroSlotEditor({
       <div className="hc-macro-summary">
         {slot.events !== undefined && (
           <span>
-            {store.storageLayout
+            {pairedTiming
               ? l(`${Math.ceil(events.length / 2)} 个动作`, `${Math.ceil(events.length / 2)} actions`)
               : l(`${events.length} 个事件`, `${events.length} events`)}{' '}
             · {bytes ?? '—'} / {store.maxBytes} B{dirty ? l(' · 未保存', ' · Unsaved') : ''}
@@ -317,9 +320,11 @@ function MacroSlotEditor({
             </p>
           )}
           {conflict && (
-            <div className="hc-macro-delete-confirm" role="status">
-              <p>
-                {targetChanged
+            <DraftConflict
+              className="hc-macro-delete-confirm"
+              enabled={editable}
+              message={
+                targetChanged
                   ? l(
                       '设备或配置目标已改变，草稿已保留。',
                       'The device or configuration target changed. Your draft is retained.'
@@ -327,22 +332,18 @@ function MacroSlotEditor({
                   : l(
                       '设备上的宏已改变，草稿已保留。核对后可继续使用草稿。',
                       'The stored macro changed. Review the retained draft before replacing it.'
-                    )}
-              </p>
-              {targetChanged && <p>{l(`当前目标：${targetLabel}`, `Current target: ${targetLabel}`)}</p>}
-              <button
-                type="button"
-                className="mc-button"
-                disabled={!editable}
-                onClick={() => {
-                  reviewMacroDraft(cache, slot.id, slot.events!, scope);
-                  setReviewVersion(previous => previous + 1);
-                }}
-              >
-                {l('已核对，继续使用草稿', 'Reviewed, keep this draft')}
-              </button>
+                    )
+              }
+              detail={
+                targetChanged ? l(`当前目标：${targetLabel}`, `Current target: ${targetLabel}`) : undefined
+              }
+              onReview={() => {
+                reviewMacroDraft(cache, slot.id, slot.events!, scope);
+                setReviewVersion(previous => previous + 1);
+              }}
+            >
               <MacroDraftDownloads cache={cache} slots={[slot.id]} />
-            </div>
+            </DraftConflict>
           )}
           {!events.length && (
             <p className="hc-macro-empty">
@@ -360,12 +361,12 @@ function MacroSlotEditor({
           <ol className="hc-macro-events" start={first + 1}>
             {events.slice(first, first + PAGE_SIZE).map((event, position) => {
               const index = first + position;
-              if (store.storageLayout && index % 2 === (beforeAction ? 0 : 1)) return null;
-              const pairIndex = store.storageLayout ? Math.floor(index / 2) * 2 : index,
-                shownIndex = store.storageLayout ? pairIndex / 2 : index,
+              if (pairedTiming && index % 2 === (beforeAction ? 0 : 1)) return null;
+              const pairIndex = pairedTiming ? Math.floor(index / 2) * 2 : index,
+                shownIndex = pairedTiming ? pairIndex / 2 : index,
                 delayIndex = beforeAction ? pairIndex : pairIndex + 1,
                 pairedDelay =
-                  store.storageLayout && events[delayIndex]?.type === 'delay'
+                  pairedTiming && events[delayIndex]?.type === 'delay'
                     ? (events[delayIndex] as Extract<DeviceMacroEvent, { type: 'delay' }>)
                     : undefined;
               return (
@@ -373,7 +374,7 @@ function MacroSlotEditor({
                   <span className="hc-macro-index" aria-hidden="true">
                     {shownIndex + 1}
                   </span>
-                  <div className={`hc-macro-event-fields${store.storageLayout ? ' is-timed' : ''}`}>
+                  <div className={`hc-macro-event-fields${pairedTiming ? ' is-timed' : ''}`}>
                     <EventFields
                       event={event}
                       store={store}
@@ -420,7 +421,7 @@ function MacroSlotEditor({
                       type="button"
                       className="mc-icon-button"
                       aria-label={l(`下移事件 ${shownIndex + 1}`, `Move event ${shownIndex + 1} down`)}
-                      disabled={!editable || pairIndex >= events.length - (store.storageLayout ? 2 : 1)}
+                      disabled={!editable || pairIndex >= events.length - (pairedTiming ? 2 : 1)}
                       onClick={() => move(pairIndex, 1)}
                     >
                       <ArrowDown size={16} />
@@ -433,7 +434,7 @@ function MacroSlotEditor({
                       onClick={() =>
                         updateEvents(previous =>
                           previous.filter(
-                            (_, at) => at < pairIndex || at >= pairIndex + (store.storageLayout ? 2 : 1)
+                            (_, at) => at < pairIndex || at >= pairIndex + (pairedTiming ? 2 : 1)
                           )
                         )
                       }
@@ -487,7 +488,7 @@ function MacroSlotEditor({
           </div>
           {(bytes === null || bytes > store.maxBytes) && (
             <p className="hc-macro-error" role="status">
-              {store.storageLayout
+              {pairedTiming
                 ? beforeAction
                   ? l(
                       '每个动作前需要一个等待事件；请检查顺序、时间和容量。',

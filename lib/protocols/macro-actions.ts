@@ -4,6 +4,18 @@ import { eepromMacroRecords } from './eeprom16-events';
 import { encodeNinjutsoMacroEvents } from './ninjutso-macros';
 import { encodeDarmosharkMacroEvents } from './darmoshark-macro-codec';
 
+/** Editing semantics of the selected encoding; absent timing means standalone delay events. */
+export function macroEditorCapabilities(store: DeviceMacroStore): {
+  timing: 'before' | 'after' | undefined;
+  wheel: boolean;
+} {
+  const layout = store.storageLayout;
+  return {
+    timing: layout ? (layout.kind === 'ninjutso' ? 'before' : 'after') : undefined,
+    wheel: !layout || layout.kind !== 'eeprom16' || layout.wheel !== 'none'
+  };
+}
+
 const integer = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value);
 const object = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);

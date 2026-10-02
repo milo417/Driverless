@@ -9,6 +9,7 @@ import {
   type SettingDraftCache
 } from '@/lib/protocols/setting-drafts';
 import { useControlText } from './primitives';
+import { DraftConflict } from './draft-conflict';
 
 export function useSettingDraft<T>(
   store: SettingDraftCache,
@@ -65,13 +66,12 @@ export function SettingDraftReview({
   return (
     <div className="hc-setting-draft-review">
       {draft.conflict && (
-        <div role="status">
-          <p>{l('配置已改变，草稿已保留。', 'Configuration changed. Your draft is retained.')}</p>
-          <p>{l(`当前目标：${target}`, `Current target: ${target}`)}</p>
-          <button type="button" className="mc-button" disabled={!enabled} onClick={draft.review}>
-            {l('已核对，继续使用草稿', 'Reviewed, keep this draft')}
-          </button>
-        </div>
+        <DraftConflict
+          enabled={enabled}
+          message={l('配置已改变，草稿已保留。', 'Configuration changed. Your draft is retained.')}
+          detail={l(`当前目标：${target}`, `Current target: ${target}`)}
+          onReview={draft.review}
+        />
       )}
       <button type="button" className="mc-button" disabled={!enabled} onClick={draft.discard}>
         {l('取消修改', 'Discard changes')}
