@@ -37,6 +37,10 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Check formatting
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
       - name: Check types
         run: npm run check:types
       - name: Build and smoke-test the VPS release

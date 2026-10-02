@@ -10,7 +10,7 @@
     "build": "npm run build:website",
     "test": "node scripts/verify.mjs",
     "db:migrate": "node server/migrate.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --max-warnings 0",
     "check:types": "tsc --noEmit --incremental false",
     "check:types:research": "tsc -p research/protocols/tsconfig.json --noEmit --incremental false",
     "verify": "node scripts/verify.mjs",

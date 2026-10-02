@@ -29,7 +29,6 @@ import {
   encodeNinjutsoV2AngleWrite,
   encodeNinjutsoV2Read,
   inspectNinjutsoV2ControlReply,
-  inspectNinjutsoV2Configuration,
   readNinjutsoV2Configuration,
   type NinjutsoReadIssue,
   normalizeNinjutsoV2Reply,

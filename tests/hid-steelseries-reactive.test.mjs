@@ -20,7 +20,7 @@ const vite = await createServer({
 });
 after(() => vite.close());
 const reactive = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-reactive.ts');
-const codec = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.ts');
+await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.ts');
 const { createMouseSession } = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const { canApplyHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule(
   '/lib/protocols/hardware-commands.ts'
@@ -39,7 +39,6 @@ const frame = (...prefix) => {
   bytes.set(prefix);
   return bytes;
 };
-const fields = bytes => Object.fromEntries(vector.fieldOrder.map((key, index) => [key, bytes[index]]));
 const group = state => state.settingGroups.find(item => item.id === groupId);
 const session = device => createMouseSession(device, { timeoutMs: 1000, hidApi: new EventTarget() });
 const preserve = d => ({

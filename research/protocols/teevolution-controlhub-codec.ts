@@ -325,7 +325,7 @@ export function planConfigEdits(image: Uint8Array, edits: readonly ConfigEdit[],
     if (edit.type === 6) requireValue(decodeMacro(next.slice(0x300 + edit.slot * 0x180, 0x480 + edit.slot * 0x180)), 'UNKNOWN_MACRO');
   }
   patches.sort((a, b) => a.priority - b.priority || a.address - b.address);
-  return { image: next, patches: patches.map(({ priority: _priority, ...patch }) => patch) };
+  return { image: next, patches: patches.map(({ priority, ...patch }) => { void priority; return patch; }) };
 }
 
 export function decodeConfig(image: Uint8Array) {

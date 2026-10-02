@@ -57,7 +57,7 @@ const facts = {
   schemaVersion:1,
   method:'Static TypeScript AST and exact byte spans from official, hash-pinned JavaScript; sources are never executed.',
   hardwareVerified:false,
-  sources:Object.fromEntries(Object.entries(sources).map(([key,{text:_text,...value}]) => [key,value])),
+  sources:Object.fromEntries(Object.entries(sources).map(([key,{text,...value}]) => { void text; return [key,value]; })),
   protocol:{reportId:8,payloadBytes:16,checksumTotal:85,readCommand:8,writeCommand:7,addressEndian:'big',dataOffset:5,maxDataBytes:10,identityCommand:16,handshakeCommand:1,profileCommand:14,onlineCommand:3,dpiAddress:12,dpiStageBytes:4,systemAddress:0,vgnFixedProfileStatus:1,atkAdditionalWiredModes:{6:2000,7:4000},receiverOnlineDataOffset:0,receiverRfIdDataOffsets:[1,2,3]},
   identities,receivers:uniqueReceivers,anchors,
   limits:['Only the five explicitly decoded ATK sensor formats are admitted. VXE R1 is excluded because live and persistent settings differ.','Receiver USB identity alone cannot enable controls: an attached CID/MID from the admitted identity table must be read.','No bootloader, firmware, pairing, profile switch, macro or arbitrary address write API is exposed.','VGN scope is Dragonfly F2 Master transport 3554:fb56/fb57; only 50–26000 DPI is offered.'],

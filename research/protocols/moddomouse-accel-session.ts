@@ -138,6 +138,7 @@ export class ModdoAccelResearchSession {
   }
 
   write(revision: string, _patch: unknown): Promise<never> {
+    void _patch;
     return this.#exclusive(async () => {
       this.#snapshot(revision);
       throw new Error(MODDO_ACCEL_WRITE_BLOCK);

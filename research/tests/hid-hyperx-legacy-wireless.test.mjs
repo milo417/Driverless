@@ -258,7 +258,7 @@ test('forged and other-client baselines are rejected without I/O', async () => {
 });
 
 test('mutating public snapshot buffers cannot alter the stored preimage', async () => {
-  const { port, client } = setup();
+  const { client } = setup();
   const baseline = await client.read();
   baseline.profile.raw.fill(0);
   baseline.firmwareReply.fill(0);

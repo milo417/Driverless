@@ -36,6 +36,7 @@ export function decodeModdoAccelIdentity(value: ModdoBytes) {
   const raw = moddoBytes(value);
   if (raw.length !== 23) throw new Error('moddoMOUSE: complete 23-byte identity required for acceleration research');
   const { writeLayoutEligible: _ordinaryWriteGate, ...identity } = decodeModdoIdentity(raw);
+  void _ordinaryWriteGate;
   if (!identity.mousePresent || identity.mouseProductCode !== 0xa001
       || (identity.receiverPresent && identity.rxProductCode !== 0xa002)) {
     throw new Error('moddoMOUSE: foreign or disconnected acceleration product');

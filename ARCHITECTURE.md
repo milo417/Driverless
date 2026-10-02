@@ -82,3 +82,11 @@ A protocol module counts as product code only when a driver in `registry.ts` (or
 | Add a new kind of control                        | a field in `DeviceRuntimeState`, a setter in `MouseSession`, a validator in `control-actions.ts` or `hardware-commands.ts`, and one generic component in `components/mouse-controls/`                                        |
 | API or storage                                   | `server/api.mjs`, `server/postgres.mjs`, a new file in `server/migrations/postgres/` (add-only, so the previous release keeps working), then `npm run db:migrate` locally                                                    |
 | Edge routing, R2                                 | `worker/edge.ts`, `wrangler.jsonc`                                                                                                                                                                                           |
+
+## Refactoring rules
+
+- Validate untrusted data at the boundary where it enters the system, then rely on established types and invariants inside. Any public or direct-call boundary still validates its own input.
+- Give each invariant one owner: the UI checks input shape and range, the write gate checks capability and setter availability, the session checks fresh device state before a write, and the codec checks whether values can be encoded as bytes.
+- Remove unreachable and provably redundant code. A single caller alone does not make an abstraction unnecessary; inline code only when the abstraction adds no useful contract, and preserve contracts callers rely on.
+- Before a protocol refactor, capture and compare traces for complete family coverage. Require zero unexplained differences in bytes, report IDs, call order, delays, retry counts and session lifetimes. Add flags, fallbacks or `keepSession` markers only for a concrete caller and document why they need them.
+- Preserve MCHOSE `dpiOperations` checks that reject stale session or revision offers before any GET, and preserve the live descriptor validity checks in grouped HID wrappers.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   CONFIG_SIZE, SCALARS, controlRequest, memoryRequest, responseBytes, encodeDpi, decodeDpi,
-  decodeConfig, encodeMacro, decodeMacro, encodeShortcut, decodeShortcut, planConfigEdits, validBlock,
+  decodeConfig, encodeMacro, decodeMacro, encodeShortcut, decodeShortcut, planConfigEdits,
 } from '../protocols/teevolution-controlhub-codec.ts';
 import { ControlhubSession, TEEVOLUTION_MODELS } from '../protocols/teevolution-controlhub-session.ts';
 import { MemoryPort, seedImage, checksumBlock, waitForAbort } from './helpers/teevolution-controlhub-simulator.mjs';
