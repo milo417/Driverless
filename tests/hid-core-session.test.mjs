@@ -1,3 +1,4 @@
+import { tick } from './helpers/tick.mjs';
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +18,6 @@ const { DeviceError, isTransportRejection } = await vite.ssrLoadModule('/lib/pro
 const { groupSelectedFeatureInterfaces } = await vite.ssrLoadModule('/lib/protocols/hid-feature-group.ts');
 const registry = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 
-const tick = () => new Promise(resolve => setImmediate(resolve));
 const yes = { confirm: true };
 const hex = bytes => Buffer.from(Uint8Array.from(bytes)).toString('hex');
 const never = () => new Promise(() => {});
