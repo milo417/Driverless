@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { secretMatches } from '../shared/secret-matches.mjs';
 import { Readable } from 'node:stream';
 import { handleApi } from './api.mjs';
 import { openPostgres } from './postgres.mjs';
@@ -42,12 +42,7 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
     }
     if (url.pathname.startsWith('/api/')) {
       const suppliedSecret = req.headers['x-mouselab-origin-token'];
-      const trustedEdge = Boolean(
-        originSecret &&
-        typeof suppliedSecret === 'string' &&
-        Buffer.byteLength(suppliedSecret) === Buffer.byteLength(originSecret) &&
-        timingSafeEqual(Buffer.from(suppliedSecret), Buffer.from(originSecret))
-      );
+      const trustedEdge = Boolean(originSecret && secretMatches(suppliedSecret, originSecret));
       if (originSecret && !trustedEdge) {
         res.writeHead(401, {
           'Content-Type': 'application/json',

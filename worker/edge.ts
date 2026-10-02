@@ -1,4 +1,4 @@
-import { timingSafeEqual } from 'node:crypto';
+import { secretMatches } from '../shared/secret-matches.mjs';
 import { apiBodyLimit } from '../shared/http-body-limits.mjs';
 
 interface StoredObject {
@@ -86,12 +86,6 @@ function targetAtOrigin(input: URL, origin: string): URL | null {
   } catch {
     return null;
   }
-}
-function matches(actual: string, expected?: string) {
-  if (!expected || expected.length < 32) return false;
-  const a = new TextEncoder().encode(actual),
-    b = new TextEncoder().encode(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
 }
 export async function proxyApi(request: Request, env: EdgeEnv) {
   if (!env.BACKEND_ORIGIN || !env.ORIGIN_SHARED_SECRET || env.ORIGIN_SHARED_SECRET.length < 32)
@@ -198,7 +192,7 @@ async function backup(request: Request, env: EdgeEnv) {
   if (
     !env.BACKUP_TOKEN ||
     env.BACKUP_TOKEN.length < 32 ||
-    !matches(request.headers.get('authorization') || '', `Bearer ${env.BACKUP_TOKEN}`)
+    !secretMatches(request.headers.get('authorization'), `Bearer ${env.BACKUP_TOKEN}`)
   )
     return json({ error: 'Unauthorized' }, 401);
   const name = new URL(request.url).pathname.slice('/internal/backups/'.length);

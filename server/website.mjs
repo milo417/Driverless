@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { secretMatches } from '../shared/secret-matches.mjs';
 import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -65,7 +65,7 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
       return sendJson(res, 200, { ok: true });
     }
 
-    if (!hasValidOriginSecret(req.headers['x-mouselab-origin-token'])) {
+    if (!secretMatches(req.headers['x-mouselab-origin-token'], originSecret)) {
       return sendText(res, 401, 'Origin authentication required');
     }
     if (isRestrictedPublicPath(url.pathname)) return sendText(res, 404, 'Not found');
@@ -136,13 +136,7 @@ function parseOriginSecret(value) {
   if (typeof value !== 'string' || value.length < 32 || value.startsWith('REPLACE_')) {
     throw new Error('ORIGIN_SHARED_SECRET must be a non-placeholder secret of at least 32 characters.');
   }
-  return Buffer.from(value);
-}
-
-function hasValidOriginSecret(value) {
-  if (typeof value !== 'string') return false;
-  const supplied = Buffer.from(value);
-  return supplied.length === originSecret.length && timingSafeEqual(supplied, originSecret);
+  return value;
 }
 
 function decodeStaticPath(value) {
