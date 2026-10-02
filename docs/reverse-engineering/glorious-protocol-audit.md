@@ -36,7 +36,7 @@ Physical descriptor checks, independent RF readback, wrong-model rejection, canc
 Use a local analysis environment with `dnfile==0.18.0`, `dncil==1.0.2` and `pefile==2024.8.26`. From the repository root:
 
 ```sh
-python scripts/check-glorious-protocol-evidence.py \
+python scripts/research/check-glorious-protocol-evidence.py \
   --source-dir .mouselab-local/pipelines/eloshapes-20260907/native/extracted/glorious-pairing.zip-128716.7z
 ```
 
