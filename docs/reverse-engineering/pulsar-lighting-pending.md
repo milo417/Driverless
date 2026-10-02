@@ -2,6 +2,8 @@
 
 2026-09-21 的 R01-014 定向续审已接入 cmd30/31 灯光读写。现有 `tests/hid-pulsar.test.mjs` 原样执行 95/95，通过此前缺失实现的 12 项灯光用例。新增 `tests/pro-review-01-runtime-pulsar-lighting.test.mjs` 57/57。未接触硬件，亮度范围和合成回读均不能证明实际光效或断电持久性。
 
+当前路径说明（2026-10-02）：上述历史文件名和验证结果保持原记录；文件名整理后，`tests/pro-review-01-runtime-pulsar-lighting.test.mjs` 对应 `tests/pulsar-led-write-degradation.test.mjs`，`tests/pro-review-01-runtime-pulsar-color.test.mjs` 对应 `tests/pulsar-dpi-color-write-safety.test.mjs`。本说明仅记录路径变更，不表示重新验证了历史结果。
+
 ## 范围与来源
 
 继续使用既有 vMouse 端点：3710:9604 有线、3710:5602 接收器，实际鼠标 PID 必须为 9604，FF05:0001、Feature14、63 字节配置通道。没有从名称、大小或其他 Pulsar 型号推导新支持范围。
