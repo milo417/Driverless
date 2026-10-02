@@ -148,16 +148,15 @@ class AeroxSession extends HidSession<DeviceRuntimeState, AeroxConfig> implement
       reactive
     };
   }
-  private async stableConfig(): Promise<AeroxConfig> {
-    const first = await this.readConfig();
-    const second = await this.readConfig();
-    if (!sameAeroxConfig(first, second))
-      throw this.fail(
-        'changed-during-read',
-        'Aerox settings changed during read. Read again before editing.',
-        { keepSession: true }
-      );
-    return second;
+  private stableConfig(): Promise<AeroxConfig> {
+    return this.readStable(
+      () => this.readConfig(),
+      sameAeroxConfig,
+      () =>
+        this.fail('changed-during-read', 'Aerox settings changed during read. Read again before editing.', {
+          keepSession: true
+        })
+    );
   }
   private publish(config: AeroxConfig): DeviceRuntimeState {
     this.connected();

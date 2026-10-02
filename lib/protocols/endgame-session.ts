@@ -208,15 +208,16 @@ class Session extends HidSession<EndgameDeviceState, EndgameConfig> implements E
     return readEndgameConfig(await this.receive(ENDGAME_REPORT.config), this.candidate);
   }
 
-  private async stableConfig(): Promise<EndgameConfig> {
-    const before = await this.readConfig();
-    const after = await this.readConfig();
-    if (!sameEndgameConfig(before.bytes, after.bytes))
-      throw this.fail(
-        'changed-during-read',
-        'Endgame configuration changed during the read. Reconnect to refresh.'
-      );
-    return after;
+  private stableConfig(): Promise<EndgameConfig> {
+    return this.readStable(
+      () => this.readConfig(),
+      (before, after) => sameEndgameConfig(before.bytes, after.bytes),
+      () =>
+        this.fail(
+          'changed-during-read',
+          'Endgame configuration changed during the read. Reconnect to refresh.'
+        )
+    );
   }
 
   private publish(config: EndgameConfig): EndgameDeviceState {
