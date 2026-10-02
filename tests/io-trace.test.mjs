@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  compareTest, diffTraces, readAllowList, readManifest, renumberedDevices, splitEvents,
+  compareTest, diffTraces, readAllowList, readManifest, registeredSessionModules, renumberedDevices, splitEvents,
 } from '../scripts/io-trace-diff.mjs';
 import { selectTests, writeManifest } from '../scripts/io-trace-record.mjs';
 
@@ -189,6 +189,14 @@ test('the allow list needs a known kind, a detail and a reason for every entry',
   }
   assert.throws(() => readAllowList(source({ ...complete, kind: 'lost-io' })), /unknown allow kind/);
   assert.throws(() => readAllowList('[]'), /"allow" array/);
+});
+
+test('registry coverage counts driver calls across formatter line breaks', () => {
+  const imports = "import { createIncottSession } from './incott-session';\n";
+  for (const whitespace of ['', ' ', '\n    ']) {
+    assert.deepEqual(registeredSessionModules(`${imports}  driver(${whitespace}'incott', createIncottSession)`), ['incott-session']);
+  }
+  assert.throws(() => registeredSessionModules(imports), /0 drivers but 1 session imports/);
 });
 
 test('a family selects the tests that load its module; HID++ selects the ones that load lib/hid.ts or the registry', () => {

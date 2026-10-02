@@ -107,7 +107,7 @@ export function registeredSessionModules(registrySource) {
   for (const match of registrySource.matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/([\w-]+)'/g)) {
     if (/\bcreate\w*Session\b/.test(match[1])) modules.push(match[2]);
   }
-  const drivers = registrySource.match(/^\s*driver\('/gm)?.length ?? 0;
+  const drivers = registrySource.match(/^\s*driver\(\s*'/gm)?.length ?? 0;
   if (modules.length !== drivers) {
     throw new Error(`registry.ts lists ${drivers} drivers but ${modules.length} session imports were found`);
   }

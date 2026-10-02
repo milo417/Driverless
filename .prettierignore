@@ -1,0 +1,15 @@
+# Historical evidence, generated data and third-party source keep their original layout.
+research/
+vendor/
+public/
+data/
+docs/
+specs/
+.agents/
+.specify/
+
+# shadcn files are maintained verbatim from the upstream registry.
+components/ui/
+
+# Dependency lockfiles and generated capture hooks are not hand-maintained source.
+package-lock.json
