@@ -144,7 +144,7 @@ async function listDevices(db, admin = false) {
   const {
     rows: [stats]
   } = await db.query(
-    "SELECT COUNT(*) AS devices, COALESCE(SUM(reports_count),0) AS reports, COALESCE(SUM(CASE WHEN status='new' THEN 1 ELSE 0 END),0) AS pending, COALESCE(SUM(CASE WHEN status='validated' THEN 1 ELSE 0 END),0) AS validated FROM devices"
+    "SELECT COUNT(*) AS devices, COALESCE(SUM(reports_count),0) AS reports, COUNT(*) FILTER (WHERE status='new') AS pending, COUNT(*) FILTER (WHERE status='validated') AS validated FROM devices"
   );
   return { devices: rows, stats, limit: 200 };
 }

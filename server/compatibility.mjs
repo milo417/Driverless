@@ -216,7 +216,7 @@ export async function listCompatibility(db, params = new URLSearchParams()) {
         ),
         db.query(`SELECT COUNT(*) AS count FROM compatibility_devices d${where}`, values),
         db.query(
-          "SELECT COUNT(*) AS devices, COALESCE(SUM(CASE WHEN upstream_status='verified' THEN 1 ELSE 0 END),0) AS upstream_verified FROM compatibility_devices"
+          "SELECT COUNT(*) AS devices, COUNT(*) FILTER (WHERE upstream_status='verified') AS upstream_verified FROM compatibility_devices"
         )
       ])
     );
