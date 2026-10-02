@@ -1,21 +1,12 @@
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
-import { mount } from './helpers/pro-review-catalog-hook-harness.mjs';
+import { mount } from './helpers/component-hook-harness.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  optimizeDeps: { noDiscovery: true, include: [] },
-  appType: 'custom',
-  configFile: false,
-  root,
-  resolve: { alias: { '@': root } },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { HardwareSession, ReadOnlyTelemetry, observeHardwareWriteProgress } = await vite.ssrLoadModule(
   '/components/hardware-session.tsx'

@@ -1,17 +1,8 @@
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  optimizeDeps: { noDiscovery: true, include: [] },
-  appType: 'custom',
-  configFile: false,
-  root,
-  resolve: { alias: { '@': root } },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const {
   canApplyHardwareCommand,
