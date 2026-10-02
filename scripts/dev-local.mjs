@@ -39,6 +39,7 @@ const localDirectory = resolve(root, '.mouselab-local');
 await mkdir(localDirectory, { recursive: true, mode: 0o700 });
 const tokenPath = resolve(localDirectory, 'admin-token.txt');
 const adminToken = randomBytes(32).toString('hex');
+const originSecret = randomBytes(32).toString('hex');
 await writeFile(tokenPath, adminToken + '\n', { mode: 0o600 });
 await chmod(tokenPath, 0o600);
 const databaseDirectory = resolve(localDirectory, 'postgres');
@@ -72,7 +73,7 @@ const api = spawn(process.execPath, ['server/vps.mjs'], {
     ...process.env,
     // Local development must never inherit production database/origin access.
     DATABASE_URL: database.url,
-    ORIGIN_SHARED_SECRET: '',
+    ORIGIN_SHARED_SECRET: originSecret,
     HOST: host,
     PORT: '0',
     PUBLIC_ORIGIN: origin,
@@ -115,13 +116,22 @@ try {
       else reject(new Error('Unexpected local API startup response.'));
     });
   });
+  // SSR and browser requests use the same local API. These settings are only
+  // read by server modules; the Vite proxy supplies the private origin token.
+  process.env.BACKEND_ORIGIN = `http://${host}:${ready.port}`;
+  process.env.ORIGIN_SHARED_SECRET = originSecret;
   vite = await createServer({
-    configFile: resolve(root, 'vite.vps.config.ts'),
+    configFile: resolve(root, 'vite.ssr.config.ts'),
     server: {
       host,
       port,
       strictPort: true,
-      proxy: { '/api': { target: `http://${host}:${ready.port}` } }
+      proxy: {
+        '/api': {
+          target: process.env.BACKEND_ORIGIN,
+          headers: { 'x-mouselab-origin-token': originSecret }
+        }
+      }
     }
   });
   await vite.listen();
