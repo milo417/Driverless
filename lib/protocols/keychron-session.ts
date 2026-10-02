@@ -1,7 +1,7 @@
 import type { HidCollection, HidDevice } from '../hid';
 import { reportBytes as byteLength } from './core/descriptor';
 import type { DeviceRuntimeState } from './runtime';
-import { DeviceError } from './core/device-error';
+import { DeviceError, OptionalReadFailure } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidHost, type HidTransport, type InputReport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
@@ -139,12 +139,6 @@ export function matchKeychronAdapter(device: HidDevice): KeychronM6Match | null 
     settingsInputBytes: match.input
   };
 }
-/** A sleep read that failed. The family records the gap and keeps reading. */
-class OptionalSleepRead extends DeviceError {
-  constructor(message: string) {
-    super('unavailable', message);
-  }
-}
 /** Reads that saw the device change keep the session and need a new read before the next edit. */
 const CHANGED = { keepSession: true, refresh: true };
 /** The reply an exchange waits for. */
@@ -203,7 +197,8 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
   ): { value: DataView } | { error: DeviceError } | undefined {
     if (input.reportId !== expected.report) return undefined;
     if (!(input.data instanceof DataView) || input.data.byteLength !== expected.length) {
-      if (expected.optionalSleep) return { error: new OptionalSleepRead('Keychron reply length mismatch.') };
+      if (expected.optionalSleep)
+        return { error: new OptionalReadFailure('Keychron reply length mismatch.') };
       throw this.fail('protocol', 'Keychron reply length mismatch.');
     }
     if (
@@ -232,7 +227,9 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
       send: () => this.device.sendReport!(report, packet),
       accept: input => this.reply(input, expected),
       onTimeout: sent =>
-        optionalSleep && sent ? { error: new OptionalSleepRead('Keychron communication timed out.') } : 'end'
+        optionalSleep && sent
+          ? { error: new OptionalReadFailure('Keychron communication timed out.') }
+          : 'end'
     });
   }
   private async receiverIdentity() {
@@ -259,9 +256,9 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
     if (!this.sleepReadIssue) {
       try {
         if (status.raw[18] !== (await this.sleepTimeout()))
-          throw new OptionalSleepRead('Keychron sleep setting changed during reading. Refresh settings.');
+          throw new OptionalReadFailure('Keychron sleep setting changed during reading. Refresh settings.');
       } catch (error) {
-        if (!(error instanceof OptionalSleepRead)) throw error;
+        if (!(error instanceof OptionalReadFailure)) throw error;
         this.sleepReadIssue = error.message;
       }
     }
