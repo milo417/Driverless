@@ -218,6 +218,7 @@ test('a session that ends with a device error shows its sentence and keeps the d
     cancel() {}
     async disconnect() {}
   }
+  mocks['@/lib/connect-flow'] = await vite.ssrLoadModule('/lib/connect-flow.ts');
   mocks['@/lib/hid'] = {
     api() {
       throw new Error('No network expected');
@@ -372,6 +373,7 @@ async function mountedSession(readback = fixture) {
       return behavior.close();
     }
   }
+  mocks['@/lib/connect-flow'] = await vite.ssrLoadModule('/lib/connect-flow.ts');
   mocks['@/lib/hid'] = {
     api: (...args) => behavior.lookup(...args),
     downloadJson() {},

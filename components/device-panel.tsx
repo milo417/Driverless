@@ -14,12 +14,7 @@ import {
 import { Usb, ArrowRight, Info, Unplug, LoaderCircle, ChevronRight, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MouseControls } from '@/components/mouse-controls';
-import {
-  HardwareSession,
-  hardwareSessionPhaseLabel,
-  type HardwareSessionPhase,
-  type SupportMatch
-} from '@/components/hardware-session';
+import { HardwareSession, type SupportMatch } from '@/components/hardware-session';
 import { DeviceResearch, type DeviceResearchHandle } from '@/components/panel/device-research';
 import { DeviceResult } from '@/components/panel/device-result';
 import { ConnectSteps } from '@/components/panel/connect-steps';
@@ -40,10 +35,10 @@ import {
   CATALOG_MATCH_NOTICE,
   NO_WEBHID_NOTICE,
   chooserErrorNotice,
-  connectSteps,
+  connectView,
   emptyChoiceNotice,
   type ChooserMode,
-  type ConnectStepId,
+  type HardwareSessionPhase,
   type PanelNotice
 } from '@/lib/connect-flow';
 import { DEMO_DEVICE, hex } from '@/shared/device-schema.mjs';
@@ -337,43 +332,18 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     [device, sessionEpoch]
   );
 
-  const steps = connectSteps({
-    choosing: busy && catalogSelectionUnresolved,
-    chosen: !!device && !demo,
-    retained: catalogSelectionUnresolved,
-    recognized: !!adapter,
-    identificationOnly,
-    disconnected,
-    settings:
-      hardwarePhase === 'ready' || hardwarePhase === 'failed' || hardwarePhase === 'closed'
-        ? hardwarePhase
-        : 'working'
-  });
-  const stage: ConnectStepId = steps[2].id;
-  const statusText = disconnected
-    ? t('已断开')
-    : catalogSelectionUnresolved
-      ? busy
-        ? l('请在浏览器窗口中选择', 'Pick a device in the browser window')
-        : l('资料已保留', 'Details retained')
-      : identificationOnly
-        ? l('已识别', 'Identified')
-        : hardwarePhase
-          ? hardwareSessionPhaseLabel(hardwarePhase, locale)
-          : hardwareSessionPhaseLabel(adapter ? 'usb-selected' : 'unsupported', locale);
-  const statusTone =
-    disconnected || hardwarePhase === 'failed'
-      ? 'failed'
-      : stage === 'result'
-        ? adapter
-          ? ''
-          : 'unsupported'
-        : hardwarePhase === 'ready'
-          ? 'connected'
-          : '';
-  const working =
-    !disconnected &&
-    (catalogSelectionUnresolved ? busy : stage === 'settings' && steps[2].state === 'active');
+  const { steps, stage, statusText, statusTone, working } = connectView(
+    {
+      busy,
+      chosen: !!device && !demo,
+      retained: catalogSelectionUnresolved,
+      recognized: !!adapter,
+      identificationOnly,
+      disconnected,
+      phase: hardwarePhase
+    },
+    locale
+  );
 
   const deviceTools =
     snapshot && !demo ? (
@@ -457,7 +427,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
             <Button
               className="connect-button"
               onClick={() => connect()}
-              disabled={busy || supported === false}
+              disabled={busy || supported !== true}
             >
               {busy ? <LoaderCircle className="animate-spin" /> : <Usb />}
               {busy ? t('正在连接') : t('连接鼠标')}
@@ -472,7 +442,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
               notice?.action !== 'show-all' && (
                 <p className="device-welcome__all">
                   {l('列表里没有你的鼠标？', 'Mouse not in the list?')}
-                  <button type="button" onClick={() => connect('all')} disabled={busy}>
+                  <button type="button" onClick={() => connect('all')} disabled={busy || supported !== true}>
                     {l('显示全部 HID 设备', 'Show all HID devices')}
                   </button>
                 </p>

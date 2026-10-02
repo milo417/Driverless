@@ -5,34 +5,101 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before } from 'node:test';
+import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
-import { build, preview } from 'vite';
+import { createBuilder } from 'vite';
+import { fork } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { createServer } from 'node:http';
+import { proxyWebsitePage } from '../../../server/website-proxy.mjs';
 import { CDP, chromeArgs, delay, findChrome, launchChrome, stopChrome } from '../../helpers/chrome.mjs';
 import { renderScyroxVirtualHook } from '../../../scripts/research/build-virtual-hid-hook.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const failureDir = join(root, 'outputs/e2e');
 
-// Builds the page bundle with the vite config `npm run dev` uses, then
-// serves it with vite preview: static files plus the SPA fallback that turns
-// /mouse into the app. No API server and no database; the scenarios here never
-// call /api.
+// Build the production App Router shell, then run the existing website runtime.
+// The loopback ingress supplies its private token; no real backend is inherited.
 export async function startApp() {
-  const config = { configFile: join(root, 'vite.vps.config.ts'), root: join(root, 'vps'), logLevel: 'error' };
-  const outDir = await mkdtemp(join(tmpdir(), 'driverless-e2e-page-'));
-  await build({ ...config, build: { outDir, emptyOutDir: true } });
-  const server = await preview({
-    ...config,
-    build: { outDir },
-    preview: { host: '127.0.0.1', port: 0, strictPort: true, open: false }
+  const builder = await createBuilder({
+    configFile: join(root, 'vite.ssr.config.ts'),
+    logLevel: 'error',
+    envDir: false,
+    define: { 'process.env.ORIGIN_SHARED_SECRET': 'undefined' }
   });
-  return {
-    url: `http://127.0.0.1:${server.httpServer.address().port}`,
-    async close() {
-      await server.close();
-      await rm(outDir, { recursive: true, force: true });
+  await builder.buildApp();
+  const originSecret = randomBytes(32).toString('hex');
+  let website, websiteOrigin, url;
+  const ingress = createServer((req, res) => {
+    req.headers['x-mouselab-origin-token'] = originSecret;
+    void proxyWebsitePage(req, res, { websiteOrigin, originSecret, publicOrigin: url });
+  });
+  const close = async () => {
+    await new Promise(resolveClose => {
+      ingress.close(resolveClose);
+      ingress.closeAllConnections();
+    });
+    if (!website?.pid || website.exitCode !== null || website.signalCode !== null) return;
+    const exited = once(website, 'exit');
+    const killTimer = setTimeout(() => website.kill('SIGKILL'), 2000);
+    website.kill('SIGTERM');
+    try {
+      await exited;
+    } finally {
+      clearTimeout(killTimer);
     }
   };
+  try {
+    ingress.listen(0, '127.0.0.1');
+    await once(ingress, 'listening');
+    url = `http://127.0.0.1:${ingress.address().port}`;
+    website = fork(join(root, 'server/website.mjs'), [], {
+      cwd: root,
+      env: {
+        ...process.env,
+        NODE_ENV: 'production',
+        BACKEND_ORIGIN: url,
+        DATABASE_URL: '',
+        ADMIN_TOKEN: '',
+        ORIGIN_SHARED_SECRET: originSecret,
+        HOST: '127.0.0.1',
+        PORT: '0',
+        PUBLIC_ORIGIN: url
+      },
+      silent: true
+    });
+    website.stdout.resume();
+    website.stderr.on('data', chunk => process.stderr.write(chunk));
+    const ready = await new Promise((resolveReady, reject) => {
+      const finish = (error, message) => {
+        clearTimeout(timer);
+        website.off('error', onError);
+        website.off('exit', onExit);
+        website.off('message', onMessage);
+        if (error) reject(error);
+        else resolveReady(message);
+      };
+      const onError = error => finish(error);
+      const onExit = code => finish(new Error(`Website runtime exited before ready (${code}).`));
+      const onMessage = message => {
+        if (message?.type === 'ready') finish(null, message);
+      };
+      const timer = setTimeout(() => finish(new Error('Website runtime did not become ready.')), 15000);
+      website.once('error', onError);
+      website.once('exit', onExit);
+      website.on('message', onMessage);
+    });
+    if (!Number.isInteger(ready.port) || ready.port < 1 || ready.port > 65535)
+      throw new Error('Website runtime sent an invalid ready port.');
+    websiteOrigin = `http://127.0.0.1:${ready.port}`;
+    const response = await fetch(`${url}/mouse`, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error(`SSR mouse page returned ${response.status}`);
+    await response.text();
+    return { url, close };
+  } catch (error) {
+    await close();
+    throw error;
+  }
 }
 
 export async function startBrowser() {
@@ -80,7 +147,7 @@ export function startAppAndBrowser() {
       return starting;
     },
     { timeout: 120000 }
-  ); // site build plus a cold Chrome start on a CI runner
+  ); // production SSR build plus a cold Chrome start on a CI runner
   // When a name pattern leaves no test to run in the file, node runs `after`
   // without waiting for `before` to finish. Wait for it here, or Chrome and
   // the server outlive the file and the run never ends.
@@ -192,7 +259,7 @@ export function catalogFixture(records) {
 // Opens /mouse in a fresh browser context (its own storage and permissions),
 // in English unless `locale` is 'zh', with `deviceScript` and then `scripts`
 // installed before the app starts. With `catalog`, requests to
-// /api/v1/compatibility are answered with it; otherwise they reach the preview
+// /api/v1/compatibility are answered with it; otherwise they reach the website
 // server, which has no API. The page closes after the test; a failed test
 // leaves a screenshot and the page text in outputs/e2e/.
 export async function openMousePage(

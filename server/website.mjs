@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { secretMatches } from '../shared/secret-matches.mjs';
 import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -22,7 +22,9 @@ if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
 
 process.env.NODE_ENV ??= 'production';
 
-const render = (await import(pathToFileURL(entryPath).href)).default;
+const render = /** @type {(request: Request) => Response | Promise<Response>} */ (
+  (await import(pathToFileURL(entryPath).href)).default
+);
 if (typeof render !== 'function') throw new Error('The website build does not export a Fetch handler.');
 
 const hopByHopHeaders = new Set([
@@ -36,6 +38,7 @@ const hopByHopHeaders = new Set([
   'upgrade'
 ]);
 const privateHeaders = new Set(['x-mouselab-origin-token']);
+/** @type {Record<string, string>} */
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.gif': 'image/gif',
@@ -65,12 +68,12 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
       return sendJson(res, 200, { ok: true });
     }
 
-    if (!hasValidOriginSecret(req.headers['x-mouselab-origin-token'])) {
+    if (!secretMatches(req.headers['x-mouselab-origin-token'], originSecret)) {
       return sendText(res, 401, 'Origin authentication required');
     }
     if (isRestrictedPublicPath(url.pathname)) return sendText(res, 404, 'Not found');
 
-    if (!['GET', 'HEAD'].includes(req.method)) {
+    if (!['GET', 'HEAD'].includes(/** @type {string} */ (req.method))) {
       res.setHeader('Allow', 'GET, HEAD');
       return sendText(res, 405, 'Method not allowed');
     }
@@ -117,6 +120,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => server.close(() => process.exit(0)));
 }
 
+/** @param {string} value */
 function parsePort(value) {
   const parsed = Number(value);
   if (!Number.isInteger(parsed) || parsed < 0 || parsed > 65_535)
@@ -124,6 +128,7 @@ function parsePort(value) {
   return parsed;
 }
 
+/** @param {string} value */
 function parsePublicOrigin(value) {
   const parsed = new URL(value);
   if (parsed.origin !== value || !['http:', 'https:'].includes(parsed.protocol)) {
@@ -132,19 +137,15 @@ function parsePublicOrigin(value) {
   return parsed.origin;
 }
 
+/** @param {string | undefined} value */
 function parseOriginSecret(value) {
   if (typeof value !== 'string' || value.length < 32 || value.startsWith('REPLACE_')) {
     throw new Error('ORIGIN_SHARED_SECRET must be a non-placeholder secret of at least 32 characters.');
   }
-  return Buffer.from(value);
+  return value;
 }
 
-function hasValidOriginSecret(value) {
-  if (typeof value !== 'string') return false;
-  const supplied = Buffer.from(value);
-  return supplied.length === originSecret.length && timingSafeEqual(supplied, originSecret);
-}
-
+/** @param {string} value */
 function decodeStaticPath(value) {
   try {
     return decodeURIComponent(value);
@@ -153,6 +154,7 @@ function decodeStaticPath(value) {
   }
 }
 
+/** @param {string} pathname */
 function resolveStaticPath(pathname) {
   let decoded;
   try {
@@ -167,6 +169,7 @@ function resolveStaticPath(pathname) {
   return filename;
 }
 
+/** @param {string} pathname */
 function isRestrictedPublicPath(pathname) {
   let decoded;
   try {
@@ -184,6 +187,12 @@ function isRestrictedPublicPath(pathname) {
   );
 }
 
+/**
+ * @param {string} pathname
+ * @param {import('node:http').IncomingMessage} req
+ * @param {import('node:http').ServerResponse} res
+ * @param {number} [statusCode]
+ */
 async function serveStatic(pathname, req, res, statusCode = 200) {
   const filename = resolveStaticPath(pathname);
   if (!filename) return false;
@@ -210,6 +219,12 @@ async function serveStatic(pathname, req, res, statusCode = 200) {
   return true;
 }
 
+/**
+ * @param {import('node:http').ServerResponse} res
+ * @param {import('node:http').IncomingMessage} req
+ * @param {Response} response
+ * @param {Record<string, string>} pageHeaders
+ */
 async function sendResponse(res, req, response, pageHeaders) {
   for (const [name, value] of response.headers) {
     if (hopByHopHeaders.has(name) || name === 'x-vinext-static-file') continue;
@@ -224,9 +239,15 @@ async function sendResponse(res, req, response, pageHeaders) {
   }
   // pipeline propagates a disconnected HTTP destination back to the renderer
   // stream, instead of leaving its producer running after pipe() detaches.
-  await pipeline(Readable.fromWeb(response.body), res);
+  const body = /** @type {import('node:stream/web').ReadableStream<Uint8Array>} */ (response.body);
+  await pipeline(Readable.fromWeb(body), res);
 }
 
+/**
+ * @param {import('node:http').ServerResponse} res
+ * @param {number} status
+ * @param {unknown} value
+ */
 function sendJson(res, status, value) {
   res.writeHead(status, {
     'Cache-Control': 'no-store',
@@ -237,6 +258,11 @@ function sendJson(res, status, value) {
   res.end(JSON.stringify(value));
 }
 
+/**
+ * @param {import('node:http').ServerResponse} res
+ * @param {number} status
+ * @param {string} value
+ */
 function sendText(res, status, value) {
   res.writeHead(status, {
     'Cache-Control': 'no-store',

@@ -12,6 +12,7 @@ async function rendererFixture(t) {
   // Fetch renderer. No release build or live vinext/Cloudflare service is used.
   const directory = await mkdtemp(join(tmpdir(), 'driverless-review04-website-'));
   await mkdir(join(directory, 'server'));
+  await mkdir(join(directory, 'shared'));
   await mkdir(join(directory, 'dist-website/server'), { recursive: true });
   await mkdir(join(directory, 'dist-website/client'), { recursive: true });
   await writeFile(join(directory, 'package.json'), '{"type":"module"}');
@@ -21,6 +22,10 @@ async function rendererFixture(t) {
       await readFile(new URL(`../server/${file}`, import.meta.url))
     );
   }
+  await writeFile(
+    join(directory, 'shared/secret-matches.mjs'),
+    await readFile(new URL('../shared/secret-matches.mjs', import.meta.url))
+  );
   await writeFile(join(directory, 'dist-website/client/fixture.txt'), 'local static fixture');
   await writeFile(
     join(directory, 'dist-website/server/index.js'),

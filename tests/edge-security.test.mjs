@@ -142,6 +142,15 @@ test('private backups require a strong token, enforce actual stream length and r
   const { env, objects } = fixture();
   const url = origin + '/internal/backups/mouselab-20260906T120000Z.dump';
   assert.equal((await worker.fetch(new Request(url), env, ctx)).status, 401);
+  for (const supplied of [
+    '',
+    env.BACKUP_TOKEN.slice(0, -1),
+    `${env.BACKUP_TOKEN}x`,
+    env.BACKUP_TOKEN.replace(/0$/, '1')
+  ]) {
+    const request = new Request(url, { headers: { Authorization: `Bearer ${supplied}` } });
+    assert.equal((await worker.fetch(request, env, ctx)).status, 401);
+  }
   assert.equal(
     (
       await worker.fetch(

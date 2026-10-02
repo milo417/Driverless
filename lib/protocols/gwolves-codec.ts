@@ -1,3 +1,4 @@
+import { sameBytes } from './bytes';
 export const GWOLVES_REPORT_ID = 8;
 export const GWOLVES_PACKET_BYTES = 16;
 export const GWOLVES_PROFILE_BYTES = 44;
@@ -199,5 +200,5 @@ export function encodeGWolvesPolling(
   return { frame: finish(frame), expected };
 }
 export function sameGWolvesProfile(a: Uint8Array, b: Uint8Array): boolean {
-  return a.length === b.length && a.every((byte, index) => byte === b[index]);
+  return sameBytes(a, b);
 }

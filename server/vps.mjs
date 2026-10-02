@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { timingSafeEqual } from 'node:crypto';
+import { secretMatches } from '../shared/secret-matches.mjs';
 import { Readable } from 'node:stream';
 import { handleApi } from './api.mjs';
 import { openPostgres } from './postgres.mjs';
@@ -42,12 +42,7 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
     }
     if (url.pathname.startsWith('/api/')) {
       const suppliedSecret = req.headers['x-mouselab-origin-token'];
-      const trustedEdge = Boolean(
-        originSecret &&
-        typeof suppliedSecret === 'string' &&
-        Buffer.byteLength(suppliedSecret) === Buffer.byteLength(originSecret) &&
-        timingSafeEqual(Buffer.from(suppliedSecret), Buffer.from(originSecret))
-      );
+      const trustedEdge = Boolean(originSecret && secretMatches(suppliedSecret, originSecret));
       if (originSecret && !trustedEdge) {
         res.writeHead(401, {
           'Content-Type': 'application/json',
@@ -72,11 +67,13 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
       headers.set('x-mouselab-client-ip', String(address).slice(0, 128).split(',')[0].trim());
       const request = {
         url: url.href,
-        method: req.method,
+        method: /** @type {string} */ (req.method),
         headers,
         // Cancelling the API reader must stop reading without destroying the
         // HTTP socket before its rejection response has been sent.
-        body: Readable.toWeb(Readable.from(req.iterator({ destroyOnReturn: false }), { objectMode: false }))
+        body: /** @type {ReadableStream<Uint8Array<ArrayBuffer>>} */ (
+          Readable.toWeb(Readable.from(req.iterator({ destroyOnReturn: false }), { objectMode: false }))
+        )
       };
       const response = await handleApi(request, env);
       // Parsed HTTP framing does not prove the byte stream was consumed. A
@@ -93,13 +90,13 @@ const server = createServer({ requestTimeout: 20000, headersTimeout: 10000 }, as
     res.writeHead(404, securityHeaders);
     res.end('Not found');
   } catch (e) {
-    console.error('Request failed', e.name);
+    console.error('Request failed', /** @type {Error} */ (e).name);
     if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json', ...securityHeaders });
     res.end(JSON.stringify({ error: '服务器暂时不可用。' }));
   }
 });
 server.listen(Number(process.env.PORT || 3000), listenHost, () => {
-  const address = server.address();
+  const address = /** @type {import('node:net').AddressInfo} */ (server.address());
   console.log(`Driverless listening on port ${address.port}`);
   process.send?.({ type: 'ready', port: address.port });
 });
@@ -114,6 +111,11 @@ for (const signal of ['SIGTERM', 'SIGINT'])
 // Deny by default: every public deployment must prove that API and page requests
 // came through the Worker. Only local development (a loopback PUBLIC_ORIGIN,
 // served on a loopback HOST) may run without the shared secret.
+/**
+ * @param {string | undefined} value
+ * @param {boolean} allowMissing
+ * @returns {string | null}
+ */
 function readOriginSecret(value, allowMissing) {
   if (!value) {
     if (allowMissing) return null;
