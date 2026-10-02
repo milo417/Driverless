@@ -1,4 +1,4 @@
-import { timingSafeEqual } from 'node:crypto';
+import { secretMatches } from '../shared/secret-matches.mjs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
@@ -15,11 +15,7 @@ export function validateWebsiteOrigin(value) {
 export async function proxyWebsitePage(req, res, { websiteOrigin, originSecret, publicOrigin }) {
   const supplied = req.headers['x-mouselab-origin-token'];
   const trusted =
-    typeof supplied === 'string' &&
-    typeof originSecret === 'string' &&
-    originSecret.length >= 32 &&
-    Buffer.byteLength(supplied) === Buffer.byteLength(originSecret) &&
-    timingSafeEqual(Buffer.from(supplied), Buffer.from(originSecret));
+    typeof originSecret === 'string' && originSecret.length >= 32 && secretMatches(supplied, originSecret);
   if (!trusted) {
     res.writeHead(401, { 'Cache-Control': 'no-store' });
     res.end('Unauthorized');
