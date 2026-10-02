@@ -1,18 +1,9 @@
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createServer } from 'vite';
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  optimizeDeps: { noDiscovery: true, include: [] },
-  appType: 'custom',
-  configFile: false,
-  root,
-  resolve: { alias: { '@': root } },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+import { createAliasedTestServer } from './helpers/vite.mjs';
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');

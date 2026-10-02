@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import pg from 'pg';
 import { listMigrations, migratePostgres, openPostgres, RETRY_DELAYS_MS } from '../server/postgres.mjs';
 
@@ -16,7 +17,7 @@ function poolFixture(t, { connectError, migrationError, rollbackError, transacti
       const index = connections++;
       events.push(['connect', index]);
       if (connectError) throw connectError;
-      return {
+      return Object.assign(new EventEmitter(), {
         async query(text) {
           events.push(['query', index, text]);
           if (index === 0 && text.startsWith('CREATE TABLE') && migrationError) throw migrationError;
@@ -29,7 +30,7 @@ function poolFixture(t, { connectError, migrationError, rollbackError, transacti
         release(error) {
           events.push(['release', index, error]);
         }
-      };
+      });
     }
     async end() {
       events.push(['end']);

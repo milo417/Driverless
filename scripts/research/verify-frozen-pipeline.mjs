@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, realpath, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildSummary, verifyArtifact } from '../driver-pipeline.mjs';
+import { buildSummary, verifyArtifact } from './driver-pipeline.mjs';
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STAGES = ['discovery', 'web', 'native'];

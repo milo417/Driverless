@@ -24,7 +24,7 @@ function acquiredClient(client) {
   const onError = error => {
     connectionError ??= error;
   };
-  client.on?.('error', onError);
+  client.on('error', onError);
   const check = () => {
     if (connectionError) throw connectionError;
   };
@@ -49,7 +49,7 @@ function acquiredClient(client) {
       try {
         client.release(error ?? connectionError);
       } finally {
-        client.removeListener?.('error', onError);
+        client.removeListener('error', onError);
       }
     }
   };
