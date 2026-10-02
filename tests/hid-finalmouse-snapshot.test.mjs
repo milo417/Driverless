@@ -1,15 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { FinalmouseSnapshotDevice } from './helpers/finalmouse-snapshot-device.mjs';
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const { createFinalmouseSession } = await vite.ssrLoadModule('/lib/protocols/finalmouse-session.ts');
 const consent = { confirm: true };
