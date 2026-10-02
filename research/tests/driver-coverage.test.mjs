@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { ADAPTER_INPUTS, assertCoverageOutput, buildCoverage, coverageMarkdown, DEFAULT_REVIEW_PATH, INPUT_PATHS, LOCAL_ADAPTERS, validateReviews } from '../../scripts/driver-coverage.mjs';
+import { ADAPTER_INPUTS, assertCoverageOutput, buildCoverage, coverageMarkdown, DEFAULT_REVIEW_PATH, INPUT_PATHS, LOCAL_ADAPTERS, validateReviews } from '../../scripts/research/driver-coverage.mjs';
 import { sha256, stableJson } from '../../scripts/research/core.mjs';
 
 const commit = 'a'.repeat(40);
