@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFileSync } from 'node:fs';
 import {
-  decodeMm710Dpi, decodeMm710Snapshot, encodeMm710Axis, mm710Prelude,
+  decodeMm710Snapshot, encodeMm710Axis, mm710Prelude,
   mm710Read, mm710Reply, planMm710Edit, sameMm710Frames,
 } from '../protocols/coolermaster-mm710-codec.ts';
 import {

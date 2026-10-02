@@ -171,7 +171,7 @@ test("Microsoft refresh rejects a changing multi-query view", async t => {
 });
 
 test("Microsoft caller cannot mutate private baseline or command plan", async t => {
-  const { memory, session } = harness(t);
+  const { session } = harness(t);
   const before = await session.refresh();
   before.raw.dpiStages[4] = 0;
   before.raw.angleSnapping[5] = 0;

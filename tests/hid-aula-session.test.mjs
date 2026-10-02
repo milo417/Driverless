@@ -3,7 +3,7 @@ import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import { AulaMemoryDevice, aulaCollection, aulaFrame } from './helpers/aula-memory-device.mjs';
+import { AulaMemoryDevice, aulaCollection } from './helpers/aula-memory-device.mjs';
 
 const vite = await createServer({
   root: fileURLToPath(new URL('..', import.meta.url)),

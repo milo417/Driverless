@@ -184,7 +184,7 @@ for (const family of ['m814-pro', 'm816-std']) {
     }
   });
   run('caller edits cannot change the already-started write', async () => {
-    const { peer, session } = setup(); const before = await session.read(), draft = { ...change };
+    const { session } = setup(); const before = await session.read(), draft = { ...change };
     const work = session.write(draft, before.revision); draft.value = 200;
     assert.equal((await work).snapshot.scalars.debounceRaw, 12); session.close();
   });

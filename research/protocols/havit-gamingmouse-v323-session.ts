@@ -131,6 +131,7 @@ export class HavitV323ReadOnlySession {
   }
 
   writeSettings(_change: unknown): never {
+    void _change;
     throw new HavitV323Error('WRITES_DISABLED', 'Firmware admission and wire response association remain unverified.');
   }
 

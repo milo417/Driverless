@@ -237,11 +237,7 @@ async function backup(request: Request, env: EdgeEnv) {
   return new Response(null, { status: 405, headers: { Allow: 'GET, PUT' } });
 }
 const edge = {
-  async fetch(
-    request: Request,
-    env: EdgeEnv,
-    ctx: { waitUntil(p: Promise<unknown>): void; passThroughOnException(): void }
-  ) {
+  async fetch(request: Request, env: EdgeEnv) {
     const url = new URL(request.url);
     const path = url.pathname;
     if (

@@ -25,7 +25,6 @@ const { ENDGAME_PROFILE_CANDIDATES } = await vite.ssrLoadModule(
 const { canApplyHardwareCommand, canDispatchHardwareCommand } = await vite.ssrLoadModule(
   '/lib/protocols/hardware-commands.ts'
 );
-const { canDispatchHardwareWrite } = await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const create = (device, options = {}) => createEndgameProfileSession(device, { timeoutMs: 1000, ...options });
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const word = (bytes, offset) =>

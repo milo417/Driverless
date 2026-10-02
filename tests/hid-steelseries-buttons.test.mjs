@@ -20,7 +20,7 @@ const vite = await createServer({
 });
 after(() => vite.close());
 const buttons = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-buttons.ts');
-const codec = await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.ts');
+await vite.ssrLoadModule('/lib/protocols/steelseries-aerox-codec.ts');
 const { createMouseSession } = await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const { canApplyHardwareCommand, performHardwareCommand } = await vite.ssrLoadModule(
   '/lib/protocols/hardware-commands.ts'

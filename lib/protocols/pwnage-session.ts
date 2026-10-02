@@ -14,8 +14,7 @@ import {
   PWNAGE_LIGHT_MAX,
   PWNAGE_DEEP_MAX,
   PWNAGE_DEEP_DISABLED,
-  type PwnagePower,
-  type PwnagePowerDraft
+  type PwnagePower
 } from './pwnage-power-codec';
 import {
   decodePwnageReply,

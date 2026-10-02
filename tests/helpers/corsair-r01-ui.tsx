@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareControls } from '../../components/mouse-controls/hardware-controls';
 import { createCorsairSession } from '../../lib/protocols/corsair-session';
@@ -44,14 +44,17 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
   const [trace, setTrace] = useState('');
   const readOnly = caseName === 'read-only',
     busy = working || caseName === 'busy';
-  const observe = () => ({
-    synthetic: true,
-    caseName,
-    configuration: device.observed(),
-    getCount: device.gets.length,
-    writes: device.writes.map(packet => Array.from(packet)),
-    opened: device.opened
-  });
+  const observe = useCallback(
+    () => ({
+      synthetic: true,
+      caseName,
+      configuration: device.observed(),
+      getCount: device.gets.length,
+      writes: device.writes.map(packet => Array.from(packet)),
+      opened: device.opened
+    }),
+    [caseName, device]
+  );
   useEffect(() => {
     let disposed = false;
     const host = window as Window & { corsairR01?: { observe: typeof observe } };
@@ -72,7 +75,7 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
       delete host.corsairR01;
       void session.disconnect();
     };
-  }, [session]);
+  }, [observe, session]);
   async function execute(operation: (session: MouseSession) => Promise<DeviceRuntimeState>, refresh = false) {
     if (busy || readOnly || (stale && !refresh)) return undefined;
     setWorking(true);

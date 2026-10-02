@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareControls } from '../../components/mouse-controls/hardware-controls';
 import { performHardwareCommand } from '../../lib/protocols/hardware-commands';

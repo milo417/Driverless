@@ -100,7 +100,10 @@ const facts = {
     'Static TypeScript AST and exact byte spans from official, hash-pinned JavaScript; sources are never executed.',
   hardwareVerified: false,
   sources: Object.fromEntries(
-    Object.entries(sources).map(([key, { text: _text, ...value }]) => [key, value])
+    Object.entries(sources).map(([key, { text, ...value }]) => {
+      void text;
+      return [key, value];
+    })
   ),
   protocol: {
     reportId: 8,

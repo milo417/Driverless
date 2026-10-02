@@ -39,7 +39,6 @@ const frame = (...prefix) => {
   bytes.set(prefix);
   return bytes;
 };
-const fields = bytes => Object.fromEntries(vector.fieldOrder.map((key, index) => [key, bytes[index]]));
 const group = state => state.settingGroups.find(item => item.id === groupId);
 const session = device => createMouseSession(device, { timeoutMs: 1000, hidApi: new EventTarget() });
 const preserve = d => ({

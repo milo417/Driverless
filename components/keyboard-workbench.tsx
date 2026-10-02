@@ -57,6 +57,9 @@ type KeyboardDraft = {
 type Operation = 'connect' | 'read' | 'write' | 'close' | null;
 const emptySelection = { row: 0, col: 0 };
 const groups = ['all', 'letters', 'numbers', 'navigation', 'modifiers', 'functions'] as const;
+function invalidateGeneration(counter: { current: number }) {
+  counter.current += 1;
+}
 
 /** A refresh may retain the active edit only while its original target is unchanged. */
 export function keyboardDraftMatchesReadback(
@@ -230,7 +233,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     const closing = closingSessions;
     return () => {
       alive.current = false;
-      generation.current++;
+      invalidateGeneration(generation);
       const current = session.current;
       session.current = null;
       if (current) {

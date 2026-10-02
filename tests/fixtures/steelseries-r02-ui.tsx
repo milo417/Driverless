@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareSession, type HardwareSessionPhase } from '../../components/hardware-session';
 import { matchRuntimeAdapter, snapshotDevice } from '../../lib/hid';

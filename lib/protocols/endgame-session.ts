@@ -2,7 +2,6 @@ import type { HidCollection, HidDevice, HidReport } from '../hid';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidHost, type HidTransport } from './core/transport';
-import type { WriteTarget } from './core/write-gate';
 import type { DeviceSettingGroup } from './settings-types';
 import {
   endgameCandidate,
