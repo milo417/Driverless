@@ -1,15 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+import { createProtocolTestServer } from './helpers/vite.mjs';
+const vite = await createProtocolTestServer(import.meta.url);
 const { matchIncottAdapter, createIncottSession } = await vite.ssrLoadModule(
   '/lib/protocols/incott-session.ts'
 );

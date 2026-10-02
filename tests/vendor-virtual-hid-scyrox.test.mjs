@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 
 const capture = JSON.parse(
   await readFile(
@@ -10,13 +9,7 @@ const capture = JSON.parse(
     'utf8'
   )
 );
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/scyrox-codec.ts');
 const { SCYROX_MODELS } = await vite.ssrLoadModule('/lib/protocols/scyrox-candidates.ts');

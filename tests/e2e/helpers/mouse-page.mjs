@@ -100,9 +100,7 @@ export function startAppAndBrowser() {
 // here also lets a test change the seed, for example the USB IDs. The script
 // replaces navigator.hid before any page script runs and exposes the device
 // model as window.DriverlessVirtualHid.
-const seed = JSON.parse(
-  await readFile(join(root, 'research/artifacts/scyrox-virtual-seed-20260909.json'), 'utf8')
-);
+const seed = JSON.parse(await readFile(join(root, 'shared/demo/scyrox-seed.json'), 'utf8'));
 const deviceSource = await readFile(
   join(root, 'scripts/research/virtual-hid/scyrox-buttons-device.mjs'),
   'utf8'

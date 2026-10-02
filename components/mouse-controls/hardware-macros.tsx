@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useContext, useId, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Download, Search, Trash2 } from 'lucide-react';
 import { downloadJson, type DeviceRuntimeState } from '@/lib/hid';
 import {
@@ -18,6 +18,7 @@ import {
   type HardwareCommand
 } from '@/lib/protocols/hardware-commands';
 import { macroDraftByteLength, macroEditorCapabilities } from '@/lib/protocols/macro-actions';
+import { DraftExportContext } from './draft-export-context';
 import { DraftConflict } from './draft-conflict';
 import { ChoiceButtons, NumberField, useControlText } from './primitives';
 import './hardware-macros.css';
@@ -663,6 +664,7 @@ export function HardwareMacrosControl({
 /** Draft export remains available while all device controls and current values are hidden. */
 export function MacroDraftDownloads({ cache, slots }: { cache: MacroDraftCache; slots?: number[] }) {
   const l = useControlText();
+  const exportContext = useContext(DraftExportContext);
   const snapshot = exportMacroDrafts(cache, slots);
   if (!snapshot.drafts.length) return null;
   return (
@@ -676,7 +678,9 @@ export function MacroDraftDownloads({ cache, slots }: { cache: MacroDraftCache; 
       <button
         type="button"
         className="mc-button"
-        onClick={() => downloadJson(exportMacroDrafts(cache, slots), 'mouse-macro-drafts.json')}
+        onClick={() =>
+          downloadJson({ ...exportMacroDrafts(cache, slots), ...exportContext }, 'mouse-macro-drafts.json')
+        }
       >
         <Download size={16} />
         {l('下载宏草稿 JSON', 'Download macro drafts JSON')}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useReducer, useState, type ReactNode } from 'react';
 import {
   Battery,
   CheckCircle2,
@@ -99,19 +99,17 @@ export function hardwareSessionPhaseLabel(phase: HardwareSessionPhase, locale: '
 export function observeHardwareWriteProgress(
   current: EventTarget,
   token: number,
-  context: () => { alive: boolean; generation: number; session: EventTarget | null; operation: Operation },
+  context: () => {
+    generation: number;
+    session: EventTarget | null;
+    operation: Operation | 'unmounted';
+  },
   onPhase: (phase: DeviceWritePhase) => void
 ): () => void {
   let active = true;
   const stop = observeWriteProgress(current, phase => {
     const now = context();
-    if (
-      active &&
-      now.alive &&
-      now.generation === token &&
-      now.session === current &&
-      now.operation === 'write'
-    )
+    if (active && now.generation === token && now.session === current && now.operation === 'write')
       onPhase(phase);
   });
   return () => {
@@ -268,6 +266,65 @@ export function ReadOnlyTelemetry({
  */
 const WRITE_CUT_OFF: unique symbol = Symbol('write cut off');
 
+type SessionNotice = string | typeof WRITE_CUT_OFF;
+type SessionProblem = { message: string; detail: string };
+type SessionView = { readback: DeviceRuntimeState | null } & (
+  | { kind: 'idle' }
+  | { kind: 'reading'; operation: 'connect' | 'read' }
+  | { kind: 'writing'; phase: DeviceWritePhase | null }
+  | { kind: 'closing'; readback: null; notice: string }
+  | { kind: 'failed-open'; problem: SessionProblem; notice: string }
+  | { kind: 'closed'; problem: SessionProblem | null; notice: SessionNotice }
+);
+type SessionViewAction =
+  | { type: 'started'; operation: 'connect' | 'read' | 'write' }
+  | { type: 'write-progress'; phase: DeviceWritePhase }
+  | { type: 'readback-accepted'; readback: DeviceRuntimeState }
+  | { type: 'conflict'; problem: SessionProblem; notice: string }
+  | { type: 'failed'; problem: SessionProblem; notice: string }
+  | { type: 'disconnected'; problem: SessionProblem; interruptedWrite: boolean }
+  | { type: 'invalid-offer'; message: string }
+  | { type: 'close-started'; notice: string }
+  | { type: 'close-finished' }
+  | { type: 'close-failed'; problem: SessionProblem; notice: string };
+
+function sessionViewReducer(view: SessionView, action: SessionViewAction): SessionView {
+  switch (action.type) {
+    case 'started':
+      return action.operation === 'write'
+        ? { kind: 'writing', readback: view.readback, phase: null }
+        : { kind: 'reading', readback: view.readback, operation: action.operation };
+    case 'write-progress':
+      return view.kind === 'writing' ? { ...view, phase: action.phase } : view;
+    case 'readback-accepted':
+      return { kind: 'idle', readback: action.readback };
+    case 'conflict':
+      return { kind: 'failed-open', readback: view.readback, problem: action.problem, notice: action.notice };
+    case 'failed':
+      return { kind: 'closed', readback: view.readback, problem: action.problem, notice: action.notice };
+    case 'disconnected':
+      return {
+        kind: 'closed',
+        readback: view.readback,
+        problem: action.problem,
+        notice: action.interruptedWrite ? WRITE_CUT_OFF : ''
+      };
+    case 'invalid-offer':
+      return {
+        kind: 'failed-open',
+        readback: view.readback,
+        problem: { message: action.message, detail: '' },
+        notice: ''
+      };
+    case 'close-started':
+      return { kind: 'closing', readback: null, notice: action.notice };
+    case 'close-finished':
+      return view.kind === 'closing' ? { ...view, kind: 'closed', problem: null } : view;
+    case 'close-failed':
+      return { kind: 'closed', readback: null, problem: action.problem, notice: action.notice };
+  }
+}
+
 export function HardwareSession({
   device,
   adapter,
@@ -301,19 +358,12 @@ export function HardwareSession({
   const sessionIdentity = useRef('unread');
   const [dpiSessionId, setDpiSessionId] = useState('unread');
   const closingSessions = useMemo(() => retainedMouseSessionsFor(device), [device]);
-  const alive = useRef(true);
   const generation = useRef(0);
-  const operationLock = useRef(false);
-  const activeOperation = useRef<Operation>(null);
+  // React dispatch is asynchronous; this ref admits one operation and blocks stale UI callbacks after unmount.
+  const activeOperation = useRef<Operation | 'unmounted'>(null);
   const writeProgressCleanup = useRef<(() => void) | null>(null);
   const initialRead = useRef(false);
-  const [operation, setOperation] = useState<Operation>(null);
-  const [writePhase, setWritePhase] = useState<DeviceWritePhase | null>(null);
-  const [state, setState] = useState<DeviceRuntimeState | null>(null);
-  const [sessionClosed, setSessionClosed] = useState(false);
-  const [notice, setNotice] = useState<string | typeof WRITE_CUT_OFF>('');
-  const [error, setError] = useState('');
-  const [errorDetail, setErrorDetail] = useState('');
+  const [view, dispatch] = useReducer(sessionViewReducer, { kind: 'idle', readback: null });
   const [lookupConsent, setLookupConsent] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupError, setLookupError] = useState('');
@@ -321,13 +371,24 @@ export function HardwareSession({
   const lookupRequest = useRef(0);
   const lookupLock = useRef(false);
   const support = reportedSupport || lookup;
+  const state = view.readback;
+  const operation: Operation =
+    view.kind === 'reading'
+      ? view.operation
+      : view.kind === 'writing'
+        ? 'write'
+        : view.kind === 'closing'
+          ? 'close'
+          : null;
+  const writePhase = view.kind === 'writing' ? view.phase : null;
+  const sessionClosed = view.kind === 'closing' || view.kind === 'closed';
+  const problem = view.kind === 'closed' || view.kind === 'failed-open' ? view.problem : null;
+  const error = problem ? problem.message : '';
+  const errorDetail = problem ? problem.detail : '';
+  const notice = 'notice' in view ? view.notice : '';
   const available = connected && !sessionClosed;
   const busy = operation !== null;
   const readbackStale = !!state && (!available || !!error || operation === 'connect');
-  const showError = useCallback((message: string, cause?: unknown) => {
-    setError(message);
-    setErrorDetail(cause === undefined ? '' : hardwareSessionErrorDetail(cause));
-  }, []);
 
   useEffect(() => {
     // This is the initial selection phase. Callback/dependency refreshes must
@@ -337,67 +398,65 @@ export function HardwareSession({
   }, [connected, onStatusChange]);
 
   useEffect(() => {
-    alive.current = true;
+    activeOperation.current = null;
     initialRead.current = false;
     return () => {
-      alive.current = false;
+      activeOperation.current = 'unmounted';
       generation.current += 1;
       lookupRequest.current += 1;
       writeProgressCleanup.current?.();
       writeProgressCleanup.current = null;
-      if (session.current) closingSessions.add(session.current);
-      session.current?.cancel();
+      const previous = session.current;
       session.current = null;
+      if (previous) closingSessions.add(previous);
+      previous?.cancel();
       void closeRetainedMouseSessions(closingSessions).catch(() => undefined);
     };
   }, [device, closingSessions]);
 
   const handleDisconnect = useCallback(
     (current: MouseSession, event: Event) => {
-      if (!alive.current || session.current !== current) return;
+      if (session.current !== current) return;
       const interruptedWrite = activeOperation.current === 'write';
       writeProgressCleanup.current?.();
       writeProgressCleanup.current = null;
       generation.current += 1;
-      operationLock.current = false;
       activeOperation.current = null;
       closingSessions.add(current);
       session.current = null;
-      setOperation(null);
-      setWritePhase(null);
-      setSessionClosed(true);
       const cause =
         (event as CustomEvent<DeviceError | undefined>).detail ??
         l('连接已停止，请重试。', 'The connection stopped. Please retry.');
-      showError(hardwareSessionErrorMessage(cause, locale), cause);
-      setNotice(interruptedWrite ? WRITE_CUT_OFF : '');
+      dispatch({
+        type: 'disconnected',
+        problem: {
+          message: hardwareSessionErrorMessage(cause, locale),
+          detail: hardwareSessionErrorDetail(cause)
+        },
+        interruptedWrite
+      });
       onStatusChange('failed');
     },
-    [l, locale, closingSessions, onStatusChange, showError]
+    [l, locale, closingSessions, onStatusChange]
   );
 
   const run = useCallback(
     async (
-      kind: Operation,
+      kind: Exclude<Operation, 'close' | null>,
       action: (current: MouseSession) => Promise<DeviceRuntimeState>,
       onAccepted?: (next: DeviceRuntimeState) => void
     ) => {
-      if (!connected || operationLock.current || (sessionClosed && kind !== 'connect')) return;
-      operationLock.current = true;
+      if (!connected || activeOperation.current !== null || (sessionClosed && kind !== 'connect')) return;
       activeOperation.current = kind;
       const token = ++generation.current;
       let stopObserving: (() => void) | undefined;
-      setOperation(kind);
-      setWritePhase(null);
-      showError('');
-      setNotice('');
+      dispatch({ type: 'started', operation: kind });
       onStatusChange(kind === 'write' ? 'applying' : 'reading');
-      if (kind === 'connect') setSessionClosed(false);
       try {
         if (!session.current) {
           if (kind !== 'connect') throw new Error(l('请重新读取设备。', 'Read the device again.'));
           await closeRetainedMouseSessions(closingSessions);
-          if (!alive.current || token !== generation.current) return;
+          if (token !== generation.current) return;
           const current = createMouseSession(device);
           current.addEventListener('disconnect', event => handleDisconnect(current, event), { once: true });
           session.current = current;
@@ -409,13 +468,12 @@ export function HardwareSession({
             current,
             token,
             () => ({
-              alive: alive.current,
               generation: generation.current,
               session: session.current,
               operation: activeOperation.current
             }),
             phase => {
-              setWritePhase(phase);
+              dispatch({ type: 'write-progress', phase });
               onStatusChange(phase);
             }
           );
@@ -423,34 +481,42 @@ export function HardwareSession({
         }
         const next = await action(current);
         stopObserving?.();
-        if (!alive.current || token !== generation.current) return;
+        if (token !== generation.current) return;
         onAccepted?.(next);
-        setState(next);
+        dispatch({ type: 'readback-accepted', readback: next });
         setDpiSessionId(sessionIdentity.current);
         onStatusChange('ready');
         return next;
       } catch (cause) {
         stopObserving?.();
-        if (!alive.current || token !== generation.current) return;
-        showError(hardwareSessionErrorMessage(cause, locale), cause);
-        onStatusChange('failed');
+        if (token !== generation.current) return;
+        const problem = {
+          message: hardwareSessionErrorMessage(cause, locale),
+          detail: hardwareSessionErrorDetail(cause)
+        };
         if (cause instanceof DpiOperationConflict) {
-          setNotice(
-            l(
+          dispatch({
+            type: 'conflict',
+            problem,
+            notice: l(
               '设备设置已改变，本次尚未写入。请重新读取并确认草稿。',
               'Device settings changed before this edit was written. Read again and review your draft.'
             )
-          );
+          });
+          onStatusChange('failed');
           return;
         }
-        setSessionClosed(true);
-        if (hardwareSessionMayHaveChanged(cause, kind))
-          setNotice(
-            l(
-              '设置操作未完成，请重新读取设备确认当前值。设备可能已改变。',
-              'The settings operation did not finish. The device may have changed. Read it again to check its current values.'
-            )
-          );
+        dispatch({
+          type: 'failed',
+          problem,
+          notice: hardwareSessionMayHaveChanged(cause, kind)
+            ? l(
+                '设置操作未完成，请重新读取设备确认当前值。设备可能已改变。',
+                'The settings operation did not finish. The device may have changed. Read it again to check its current values.'
+              )
+            : ''
+        });
+        onStatusChange('failed');
         // Detach before cancelling, so a cleanup event cannot replace the error.
         const previous = session.current;
         session.current = null;
@@ -459,25 +525,10 @@ export function HardwareSession({
       } finally {
         stopObserving?.();
         if (writeProgressCleanup.current === stopObserving) writeProgressCleanup.current = null;
-        if (alive.current && token === generation.current) {
-          operationLock.current = false;
-          activeOperation.current = null;
-          setOperation(null);
-          setWritePhase(null);
-        }
+        if (token === generation.current) activeOperation.current = null;
       }
     },
-    [
-      connected,
-      device,
-      handleDisconnect,
-      l,
-      locale,
-      sessionClosed,
-      closingSessions,
-      onStatusChange,
-      showError
-    ]
+    [connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange]
   );
 
   useEffect(() => {
@@ -492,54 +543,51 @@ export function HardwareSession({
   }, [connected, run]);
 
   async function closeSession() {
-    if (activeOperation.current === 'close') return;
+    if (activeOperation.current === 'close' || activeOperation.current === 'unmounted') return;
     const interruptedWrite = activeOperation.current === 'write';
     writeProgressCleanup.current?.();
     writeProgressCleanup.current = null;
     const token = ++generation.current;
-    operationLock.current = true;
     activeOperation.current = 'close';
     const previous = session.current;
     session.current = null;
     if (previous) closingSessions.add(previous);
-    setOperation('close');
-    setWritePhase(null);
-    setState(null);
-    setSessionClosed(true);
-    showError('');
-    setNotice(
-      interruptedWrite
+    dispatch({
+      type: 'close-started',
+      notice: interruptedWrite
         ? l(
             '会话已停止，写入可能已经生效。请重新读取确认。',
             'Session stopped. The write may have taken effect. Read again to confirm.'
           )
         : ''
-    );
+    });
     onStatusChange('closing');
     try {
       await closeRetainedMouseSessions(closingSessions);
-      if (alive.current && generation.current === token) onStatusChange('closed');
+      if (generation.current === token) {
+        dispatch({ type: 'close-finished' });
+        onStatusChange('closed');
+      }
     } catch (cause) {
-      if (alive.current && generation.current === token) {
-        showError(
-          cause instanceof Error
-            ? cause.message
-            : l('连接未能关闭，请重试。', 'The connection could not close. Please retry.')
-        );
-        setNotice(
-          l(
+      if (generation.current === token) {
+        dispatch({
+          type: 'close-failed',
+          problem: {
+            message:
+              cause instanceof Error
+                ? cause.message
+                : l('连接未能关闭，请重试。', 'The connection could not close. Please retry.'),
+            detail: ''
+          },
+          notice: l(
             '连接未能关闭，重新读取会先重试关闭旧连接。',
             'The connection could not close. Read again to retry closing it before reconnecting.'
           )
-        );
+        });
         onStatusChange('failed');
       }
     } finally {
-      if (alive.current && generation.current === token) {
-        operationLock.current = false;
-        activeOperation.current = null;
-        setOperation(null);
-      }
+      if (generation.current === token) activeOperation.current = null;
     }
   }
 
@@ -557,14 +605,15 @@ export function HardwareSession({
   }
 
   async function applyDpi(request: DpiOperationRequest) {
-    if (busy || !available || readbackStale || !session.current) return;
+    if (activeOperation.current !== null || !available || readbackStale || !session.current) return;
     if (!canDispatchDpiOperation(state, session.current, request)) {
-      showError(
-        l(
+      dispatch({
+        type: 'invalid-offer',
+        message: l(
           'DPI 编辑目标或设置已改变，请重新读取并确认草稿。',
           'The DPI target or settings changed. Read again and review your draft.'
         )
-      );
+      });
       return;
     }
     const captured = structuredClone(request);
@@ -608,7 +657,7 @@ export function HardwareSession({
   }
 
   async function findCandidates() {
-    if (!lookupConsent || lookupLock.current) return;
+    if (activeOperation.current === 'unmounted' || !lookupConsent || lookupLock.current) return;
     lookupLock.current = true;
     const token = ++lookupRequest.current;
     setLookupBusy(true);
@@ -627,14 +676,14 @@ export function HardwareSession({
           }
         })
       });
-      if (alive.current && token === lookupRequest.current) setLookup(result);
+      if (token === lookupRequest.current) setLookup(result);
     } catch (cause) {
-      if (alive.current && token === lookupRequest.current)
+      if (token === lookupRequest.current)
         setLookupError(
           cause instanceof Error ? cause.message : l('查询失败，请重试。', 'Lookup failed. Please try again.')
         );
     } finally {
-      if (alive.current && token === lookupRequest.current) {
+      if (token === lookupRequest.current) {
         lookupLock.current = false;
         setLookupBusy(false);
       }

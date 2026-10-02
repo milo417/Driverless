@@ -57,3 +57,23 @@ test('no product file imports research code', () => {
   );
   assert.deepEqual(violations, []);
 });
+
+test('the local mouse demo model bundles only pure product code and its modeled facts', async () => {
+  const { build } = await import('esbuild');
+  const bundled = await build({
+    absWorkingDir: root,
+    entryPoints: ['lib/demo/scyrox.ts'],
+    bundle: true,
+    write: false,
+    metafile: true,
+    platform: 'browser',
+    format: 'esm'
+  });
+  const forbidden = Object.keys(bundled.metafile.inputs).filter(path =>
+    /(?:^|\/)(?:research|scripts|server|worker|vps)\/|(?:^|\/)hid\.ts$|(?:^|\/)core\/|session\.tsx?$/.test(
+      path
+    )
+  );
+  assert.deepEqual(forbidden, [], 'simulation must not construct a real HID/session or import research');
+  assert.doesNotMatch(bundled.outputFiles[0].text, /\bnavigator\b|\bfetch\s*\(/);
+});

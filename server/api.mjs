@@ -38,32 +38,37 @@ const reportMatches = (saved, report) =>
   saved.notes === report.context.notes &&
   saved.consent_version === report.consentVersion;
 
-async function parseBody(request, schema) {
+async function readBodyBytes(request) {
   const maxBytes = apiBodyLimit(new URL(request.url).pathname);
-  if (!request.headers.get('content-type')?.includes('application/json'))
-    throw fail('请发送 JSON 数据。', 415);
-  if (Number(request.headers.get('content-length') || 0) > maxBytes)
-    throw fail(`上报内容超过 ${maxBytes / 1024} KB。`, 413);
   const reader = request.body?.getReader();
-  if (!reader) throw fail('缺少请求内容。');
-  let size = 0;
-  const parts = [];
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > maxBytes) {
-      await reader.cancel();
+  try {
+    if (Number(request.headers.get('content-length') || 0) > maxBytes) {
+      await reader?.cancel().catch(() => {});
       throw fail(`上报内容超过 ${maxBytes / 1024} KB。`, 413);
     }
-    parts.push(value);
+    if (!reader) return null;
+    let bytes = new Uint8Array(0);
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return bytes.subarray(0, size);
+      if (value.byteLength > maxBytes - size) {
+        await reader.cancel().catch(() => {});
+        throw fail(`上报内容超过 ${maxBytes / 1024} KB。`, 413);
+      }
+      if (size === 0 && value.byteLength > 0) bytes = new Uint8Array(maxBytes);
+      bytes.set(value, size);
+      size += value.byteLength;
+    }
+  } finally {
+    reader?.releaseLock();
   }
-  const bytes = new Uint8Array(size);
-  let offset = 0;
-  for (const part of parts) {
-    bytes.set(part, offset);
-    offset += part.length;
-  }
+}
+
+function parseBody(request, bytes, schema) {
+  if (!request.headers.get('content-type')?.includes('application/json'))
+    throw fail('请发送 JSON 数据。', 415);
+  if (bytes === null) throw fail('缺少请求内容。');
   let data;
   try {
     data = JSON.parse(new TextDecoder().decode(bytes));
@@ -122,11 +127,17 @@ async function listDevices(db, admin = false) {
   );
   return { devices: rows, stats, limit: 200 };
 }
+/**
+ * @param {Pick<Request, 'url' | 'method' | 'headers' | 'body'>} request
+ * Fetch Requests and Node ingress use the same read-only request fields. Node
+ * supplies the incoming stream even for GET/HEAD, which may carry HTTP bytes.
+ */
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/, '');
-  const db = env.DB;
   try {
+    const bodyBytes = await readBodyBytes(request);
+    const db = env.DB;
     if (!db) throw fail('数据库暂不可用，请稍后重试。', 503);
     if (request.method === 'OPTIONS') return json({ error: '本服务仅接受同源请求。' }, 403);
     if (!['GET', 'HEAD'].includes(request.method)) checkOrigin(request, env);
@@ -137,7 +148,7 @@ export async function handleApi(request, env) {
     if (path === '/api/v1/devices' && request.method === 'GET') return json(await listDevices(db));
     if (path === '/api/v1/protocol-captures' && request.method === 'POST') {
       await limit(db, request, env, 'protocol-captures', 10, 3600);
-      const { capture, consentVersion } = await parseBody(request, captureSubmissionSchema);
+      const { capture, consentVersion } = parseBody(request, bodyBytes, captureSubmissionSchema);
       if (isDemoDevice(capture.device)) throw fail('演示设备不能提交真实录制。');
       const payload = JSON.stringify(capture),
         contentHash = await sha256(payload);
@@ -168,13 +179,13 @@ export async function handleApi(request, env) {
       return json(await listCompatibility(db, url.searchParams));
     if (path === '/api/v1/support/match' && request.method === 'POST') {
       await limit(db, request, env, 'support-lookup', 60, 300);
-      const lookup = await parseBody(request, supportLookupSchema);
+      const lookup = parseBody(request, bodyBytes, supportLookupSchema);
       if (isDemoDevice(lookup.device)) throw fail('演示设备不能查询真实支持状态。');
       return json(await matchSupport(db, lookup.device));
     }
     if (path === '/api/v1/reports' && request.method === 'POST') {
       await limit(db, request, env, 'reports', 20, 3600);
-      const report = await parseBody(request, submissionSchema);
+      const report = parseBody(request, bodyBytes, submissionSchema);
       if (isDemoDevice(report.device)) throw fail('演示设备不能提交到真实数据库。');
       const fingerprint = await sha256(canonicalDevice(report.device));
       const {
@@ -273,7 +284,7 @@ export async function handleApi(request, env) {
         });
       const evidencePath = path.match(/^\/api\/v1\/admin\/devices\/([a-f0-9]{64})\/evidence$/);
       if (evidencePath && request.method === 'POST') {
-        const evidence = await parseBody(request, featureEvidenceSchema);
+        const evidence = parseBody(request, bodyBytes, featureEvidenceSchema);
         const result = await recordFeatureEvidence(db, evidencePath[1], evidence);
         return json(result, result.duplicate ? 200 : 201);
       }
@@ -298,7 +309,7 @@ export async function handleApi(request, env) {
         return json({ device, reports: reports.rows, history: audits.rows, featureEvidence: evidence.rows });
       }
       if (detail && request.method === 'PATCH') {
-        const review = await parseBody(request, reviewSchema);
+        const review = parseBody(request, bodyBytes, reviewSchema);
         const {
           rows: [old]
         } = await db.query('SELECT version,status FROM devices WHERE fingerprint=$1', [detail[1]]);
