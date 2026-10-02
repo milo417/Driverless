@@ -30,20 +30,23 @@ function chunkedPost(url, headers, chunks, method = 'POST', agent) {
   });
 }
 
-// A rejected upload succeeds only after the complete HTTP response and socket
-// closure were observed. Only a later EPIPE from its upload writer is allowed;
-// its cause is retained, and every error before completion still fails.
+// A rejected upload succeeds only after response end and socket closure. The
+// HTTP parser can finish before buffered body data reaches its listeners, so
+// a write EPIPE is allowed only after parser completion; all other errors fail.
 function closedUploadResponse(url, headers, agent, send) {
   let timer;
   return new Promise((resolve, reject) => {
     let result;
     let closed = false;
+    let observedResponse;
+    const uploadErrors = [];
     const request = httpRequest(url, { method: 'POST', agent, headers });
     request.on('error', error => {
-      if (!result || error.code !== 'EPIPE' || error.syscall !== 'write') reject(error);
+      if (observedResponse?.complete !== true || error.code !== 'EPIPE' || error.syscall !== 'write')
+        reject(error);
       else {
-        result.uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
-        console.info('Upload writer stopped after complete rejection:', result.uploadErrors.at(-1));
+        uploadErrors.push({ code: error.code, syscall: error.syscall, message: error.message });
+        console.info('Upload writer stopped after HTTP parser completion:', uploadErrors.at(-1));
       }
     });
     timer = setTimeout(() => {
@@ -58,6 +61,7 @@ function closedUploadResponse(url, headers, agent, send) {
       })
     );
     request.on('response', response => {
+      observedResponse = response;
       let body = '';
       response.on('error', reject);
       response.on('data', chunk => (body += chunk));
@@ -70,7 +74,7 @@ function closedUploadResponse(url, headers, agent, send) {
           status: response.statusCode,
           body,
           connection: response.headers.connection,
-          uploadErrors: []
+          uploadErrors
         };
         if (closed) resolve(result);
       });
