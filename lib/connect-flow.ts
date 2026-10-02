@@ -1,3 +1,5 @@
+import type { DeviceWritePhase } from './protocols/write-progress';
+
 /**
  * The connect panel walks a first-time user through three steps:
  * choose a device, let Driverless recognize it, then either its settings or,
@@ -41,6 +43,75 @@ export function connectSteps(input: ConnectFlowInput): [ConnectStep, ConnectStep
         ? 'done'
         : 'active';
   return [choose, recognize, { id: 'settings', state: settings }];
+}
+
+export type HardwareSessionPhase =
+  | 'usb-selected'
+  | 'reading'
+  | 'ready'
+  | 'applying'
+  | 'unsupported'
+  | 'failed'
+  | 'closing'
+  | 'closed'
+  | DeviceWritePhase;
+
+export function hardwareSessionPhaseLabel(phase: HardwareSessionPhase, locale: 'zh' | 'en'): string {
+  const labels: Record<HardwareSessionPhase, readonly [string, string]> = {
+    'usb-selected': ['USB 已选择', 'USB selected'],
+    reading: ['正在读取设置', 'Reading settings'],
+    ready: ['设置读取成功', 'Settings ready'],
+    applying: ['正在应用设置', 'Applying settings'],
+    checking: ['检查当前设置', 'Checking current settings'],
+    sending: ['发送修改', 'Sending changes'],
+    verifying: ['回读确认', 'Verifying readback'],
+    unsupported: ['当前接口未适配', 'Interface not adapted'],
+    failed: ['设置操作未完成', 'Settings operation failed'],
+    closing: ['正在关闭设置会话', 'Closing settings session'],
+    closed: ['设置会话已关闭', 'Settings session closed']
+  };
+  return labels[phase][locale === 'en' ? 1 : 0];
+}
+
+type ConnectViewInput = Omit<ConnectFlowInput, 'choosing' | 'settings'> & {
+  busy: boolean;
+  phase: HardwareSessionPhase | null;
+};
+
+/** The status line and spinner follow the same steps as the connection panel. */
+export function connectView(input: ConnectViewInput, locale: 'zh' | 'en') {
+  const { busy, phase, ...flow } = input;
+  const steps = connectSteps({
+    ...flow,
+    choosing: busy && flow.retained,
+    settings: phase === 'ready' || phase === 'failed' || phase === 'closed' ? phase : 'working'
+  });
+  const stage = steps[2].id;
+  const label = (zh: string, en: string) => (locale === 'en' ? en : zh);
+  const statusText = flow.disconnected
+    ? label('已断开', 'Disconnected')
+    : flow.retained
+      ? busy
+        ? label('请在浏览器窗口中选择', 'Pick a device in the browser window')
+        : label('资料已保留', 'Details retained')
+      : flow.identificationOnly
+        ? label('已识别', 'Identified')
+        : phase
+          ? hardwareSessionPhaseLabel(phase, locale)
+          : hardwareSessionPhaseLabel(flow.recognized ? 'usb-selected' : 'unsupported', locale);
+  const statusTone =
+    flow.disconnected || phase === 'failed'
+      ? 'failed'
+      : stage === 'result'
+        ? flow.recognized
+          ? ''
+          : 'unsupported'
+        : phase === 'ready'
+          ? 'connected'
+          : '';
+  const working =
+    !flow.disconnected && (flow.retained ? busy : stage === 'settings' && steps[2].state === 'active');
+  return { steps, stage, statusText, statusTone, working };
 }
 
 /** The step that carries the live status line: the furthest one reached. */

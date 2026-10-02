@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useI18n } from '@/lib/i18n';
+import { hardwareSessionPhaseLabel, type HardwareSessionPhase } from '@/lib/connect-flow';
 import {
   api,
   createMouseSession,
@@ -68,34 +69,6 @@ export interface SupportMatch {
 }
 
 type Operation = 'connect' | 'read' | 'write' | 'close' | null;
-export type HardwareSessionPhase =
-  | 'usb-selected'
-  | 'reading'
-  | 'ready'
-  | 'applying'
-  | 'unsupported'
-  | 'failed'
-  | 'closing'
-  | 'closed'
-  | DeviceWritePhase;
-
-export function hardwareSessionPhaseLabel(phase: HardwareSessionPhase, locale: 'zh' | 'en'): string {
-  const labels: Record<HardwareSessionPhase, readonly [string, string]> = {
-    'usb-selected': ['USB 已选择', 'USB selected'],
-    reading: ['正在读取设置', 'Reading settings'],
-    ready: ['设置读取成功', 'Settings ready'],
-    applying: ['正在应用设置', 'Applying settings'],
-    checking: ['检查当前设置', 'Checking current settings'],
-    sending: ['发送修改', 'Sending changes'],
-    verifying: ['回读确认', 'Verifying readback'],
-    unsupported: ['当前接口未适配', 'Interface not adapted'],
-    failed: ['设置操作未完成', 'Settings operation failed'],
-    closing: ['正在关闭设置会话', 'Closing settings session'],
-    closed: ['设置会话已关闭', 'Settings session closed']
-  };
-  return labels[phase][locale === 'en' ? 1 : 0];
-}
-
 export function observeHardwareWriteProgress(
   current: EventTarget,
   token: number,

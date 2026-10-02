@@ -1,4 +1,5 @@
 import { reportItemBytes } from './core/descriptor';
+import { sameBytes } from './bytes';
 import type { HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError, OptionalReadFailure } from './core/device-error';
@@ -44,8 +45,6 @@ interface Write {
   packet: Uint8Array<ArrayBuffer>;
   expected: Snapshot;
 }
-const sameBytes = (a: Uint8Array, b: Uint8Array) =>
-  a.length === b.length && a.every((value, index) => value === b[index]);
 function same(a: Snapshot, b: Snapshot, required?: Change['kind']): boolean {
   if (!sameBytes(a.identity.raw, b.identity.raw) || a.profile !== b.profile) return false;
   if (required === 'rate' && (!a.rate || !b.rate)) return false;

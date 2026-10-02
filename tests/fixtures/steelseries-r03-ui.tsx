@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HardwareSession, type HardwareSessionPhase } from '../../components/hardware-session';
+import { HardwareSession } from '../../components/hardware-session';
+import type { HardwareSessionPhase } from '../../lib/connect-flow';
 import { matchRuntimeAdapter, snapshotDevice } from '../../lib/hid';
 import { AeroxDevice } from '../helpers/steelseries-aerox-device.mjs';
 import vectors from './steelseries-aerox-buttons.json';
