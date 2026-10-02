@@ -6,9 +6,9 @@ import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_MAX_BYTES, HARD_MAX_BYTES, identifyFileType, inspectBuffer, inspectFile } from '../../scripts/driver-inspect.mjs';
+import { DEFAULT_MAX_BYTES, HARD_MAX_BYTES, identifyFileType, inspectBuffer, inspectFile } from '../../scripts/research/driver-inspect.mjs';
 
-const script = fileURLToPath(new URL('../../scripts/driver-inspect.mjs', import.meta.url));
+const script = fileURLToPath(new URL('../../scripts/research/driver-inspect.mjs', import.meta.url));
 async function temporary(t) {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'driver-inspect-'));
   t.after(() => rm(directory, { recursive: true, force: true }));

@@ -9,7 +9,16 @@ import ts from 'typescript';
 const root = resolve(import.meta.dirname, '..');
 const RESEARCH_DIRECTORIES = [join(root, 'research'), join(root, 'scripts/research')];
 const RESEARCH_ENTRIES = new Set(
-  ['core', 'run', 'collect', 'tests', 'harness'].map(name => join(root, `scripts/research-${name}.mjs`))
+  [
+    'research-core',
+    'research-run',
+    'research-collect',
+    'research-tests',
+    'research-harness',
+    'driver-coverage',
+    'driver-inspect',
+    'driver-pipeline'
+  ].map(name => join(root, `scripts/${name}.mjs`))
 );
 const PRODUCT_DIRECTORIES = ['app', 'components', 'server', 'worker', 'shared', 'types', 'lib'];
 const SOURCE_FILE = /\.(?:ts|tsx|mts|mjs|js|jsx)$/;

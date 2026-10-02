@@ -41,8 +41,8 @@
 在项目根目录运行：
 
 ```sh
-node scripts/driver-coverage.mjs
-node scripts/driver-coverage.mjs --check
+node scripts/research/driver-coverage.mjs
+node scripts/research/driver-coverage.mjs --check
 node --test research/tests/driver-coverage.test.mjs
 ```
 
@@ -53,7 +53,7 @@ node --test research/tests/driver-coverage.test.mjs
 额外研究结果需要显式转换为 `driver-coverage-review` 文档后导入。`research/artifacts` 中任意 JSON 不会被自动解释为已经验证。`--reviews` 可以替换默认 sidecar；下面使用独立输出目录保存不同审核集合的结果。
 
 ```sh
-node scripts/driver-coverage.mjs --reviews research/artifacts/model-reviews.json --out research/generated/reviewed
+node scripts/research/driver-coverage.mjs --reviews research/artifacts/model-reviews.json --out research/generated/reviewed
 ```
 
 文档只允许以下字段；多余字段直接拒绝。代码中的 `validateReviews()` 是导入验证器。
