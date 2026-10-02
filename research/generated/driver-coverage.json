@@ -3118,7 +3118,7 @@
       "mode": "experimental-volatile",
       "productId": 50489,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3127,7 +3127,7 @@
       "mode": "experimental-volatile",
       "productId": 50490,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3136,7 +3136,7 @@
       "mode": "experimental-volatile",
       "productId": 50495,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3145,7 +3145,7 @@
       "mode": "experimental-volatile",
       "productId": 50499,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3154,7 +3154,7 @@
       "mode": "experimental-volatile",
       "productId": 50503,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3163,7 +3163,7 @@
       "mode": "experimental-volatile",
       "productId": 50504,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3172,7 +3172,7 @@
       "mode": "experimental-volatile",
       "productId": 50509,
       "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3181,7 +3181,7 @@
       "mode": "experimental-volatile",
       "productId": 49288,
       "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3190,7 +3190,7 @@
       "mode": "experimental-volatile",
       "productId": 49300,
       "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3199,7 +3199,7 @@
       "mode": "experimental-volatile",
       "productId": 49307,
       "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3208,7 +3208,7 @@
       "mode": "experimental-volatile",
       "productId": 49311,
       "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3217,7 +3217,7 @@
       "mode": "experimental-volatile",
       "productId": 49312,
       "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3226,7 +3226,7 @@
       "mode": "experimental-volatile",
       "productId": 49320,
       "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3253,7 +3253,7 @@
       "mode": "experimental-volatile",
       "productId": 49284,
       "requiredDescriptor": "Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3262,7 +3262,7 @@
       "mode": "experimental-volatile",
       "productId": 49298,
       "requiredDescriptor": "Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -3271,7 +3271,7 @@
       "mode": "experimental-volatile",
       "productId": 49309,
       "requiredDescriptor": "Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.",
-      "sourcePath": "lib/protocols/runtime.ts",
+      "sourcePath": "lib/protocols/hidpp-session.ts",
       "vendorId": 1133
     },
     {
@@ -70282,7 +70282,7 @@
           "modelIdentityValidated": false,
           "productId": 49300,
           "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -70411,7 +70411,7 @@
           "modelIdentityValidated": false,
           "productId": 49298,
           "requiredDescriptor": "Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -70482,7 +70482,7 @@
           "modelIdentityValidated": false,
           "productId": 49284,
           "requiredDescriptor": "Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -71198,7 +71198,7 @@
           "modelIdentityValidated": false,
           "productId": 50489,
           "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -71269,7 +71269,7 @@
           "modelIdentityValidated": false,
           "productId": 50503,
           "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -71340,7 +71340,7 @@
           "modelIdentityValidated": false,
           "productId": 50509,
           "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -71411,7 +71411,7 @@
           "modelIdentityValidated": false,
           "productId": 50504,
           "requiredDescriptor": "Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],
@@ -71482,7 +71482,7 @@
           "modelIdentityValidated": false,
           "productId": 49320,
           "requiredDescriptor": "Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.",
-          "sourcePath": "lib/protocols/runtime.ts",
+          "sourcePath": "lib/protocols/hidpp-session.ts",
           "vendorId": 1133
         }
       ],

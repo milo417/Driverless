@@ -7,7 +7,7 @@ const CREATE_SESSION = /export function create\w*Session\s*\(\s*device\b/g;
 
 /**
  * The family a protocol file belongs to, named as the trace names it:
- * incott-session.ts is 'incott', runtime.ts is 'hidpp'.
+ * incott-session.ts is 'incott', hidpp-session.ts is 'hidpp'.
  */
 export function familyOfFile(file) {
   return familyOfModule(file.slice(file.lastIndexOf('/') + 1, -'.ts'.length));

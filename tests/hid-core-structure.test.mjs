@@ -78,7 +78,7 @@ const files = registeredSessionModules(registry).map(module => `lib/protocols/${
 
 test('the scan covers every MOUSE_DRIVERS module, HID++ included', () => {
   assert.ok(files.length > 1);
-  assert.ok(files.includes('lib/protocols/runtime.ts'));
+  assert.ok(files.includes('lib/protocols/hidpp-session.ts'));
   for (const file of files) assert.ok(existsSync(join(root, file)), file);
 });
 
