@@ -7,9 +7,7 @@ import {
   installScyroxVirtualHid
 } from '../scripts/research/virtual-hid/scyrox-buttons-device.mjs';
 
-const seed = JSON.parse(
-  await readFile(new URL('../research/artifacts/scyrox-virtual-seed-20260909.json', import.meta.url), 'utf8')
-);
+const seed = JSON.parse(await readFile(new URL('../shared/demo/scyrox-seed.json', import.meta.url), 'utf8'));
 const capture = JSON.parse(
   await readFile(
     new URL('../research/artifacts/vendor-virtual-hid-scyrox-20260909.json', import.meta.url),

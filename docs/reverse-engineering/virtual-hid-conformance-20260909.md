@@ -9,7 +9,7 @@
 | Scyrox 独立状态机 | 官方源码的命令格式、实际官方界面发出的 SET，以及明确标记的模拟初始状态；支持修改后重新读取 | 模拟 GET 来自真机、实际固件已执行、断电后保存、真实延迟或无线行为 |
 | 通用录制回放器 | 完整匹配选定抓包的调用顺序、report ID 和每个字节，返回原始捕获回复 | 未录制命令的响应、新的参数组合、其他型号或固件版本 |
 
-Scyrox 核心位于 [`scyrox-device.mjs`](../../scripts/research/virtual-hid/scyrox-device.mjs)，没有导入 Driverless 的 encoder、decoder、session 或旧测试 fixture。初始化数据由单独的 [seed](../../research/artifacts/scyrox-virtual-seed-20260909.json) 提供，注明其为模拟数据。它只实现已审查的配置命令子集；未知 opcode、未建模地址、错误长度、校验错误和保留字节错误均拒绝，不能用统一的成功回复掩盖缺口。
+Scyrox 核心位于 [`scyrox-device.mjs`](../../scripts/research/virtual-hid/scyrox-device.mjs)，没有导入 Driverless 的 encoder、decoder、session 或旧测试 fixture。初始化数据由单独的 [seed](../../shared/demo/scyrox-seed.json) 提供，注明其为模拟数据。它只实现已审查的配置命令子集；未知 opcode、未建模地址、错误长度、校验错误和保留字节错误均拒绝，不能用统一的成功回复掩盖缺口。
 
 模型有独立内存、设备身份、配置索引和打开/断开状态；请求数据会复制，输入异步返回，支持非零 DataView 偏移，并清理关闭后的延迟事件。内存、状态和 trace 的读取返回副本。测试可以改变配对身份、配置索引和非目标内存，观察 Driverless 是否拒绝继续修改。
 
