@@ -9,7 +9,15 @@ import ts from 'typescript';
 const root = resolve(import.meta.dirname, '..');
 const RESEARCH_DIRECTORIES = [join(root, 'research'), join(root, 'scripts/research')];
 const RESEARCH_ENTRIES = new Set([
-  ...['core', 'run', 'collect', 'tests'].map(name => join(root, `scripts/research-${name}.mjs`)),
+  ...[
+    'research-core',
+    'research-run',
+    'research-collect',
+    'research-tests',
+    'driver-coverage',
+    'driver-inspect',
+    'driver-pipeline'
+  ].map(name => join(root, `scripts/${name}.mjs`)),
   ...[
     'check-glorious-protocol-evidence.py',
     'check-gwolves-native-evidence.py',
