@@ -1,11 +1,6 @@
 import { getHid, type HidDevice } from '../hid';
-import {
-  createMouseSession as createHidppSession,
-  matchRuntimeAdapter as matchHidppAdapter,
-  type MouseSession,
-  type MouseSessionOptions,
-  type RuntimeAdapterMatch
-} from './runtime';
+import { createHidppSession, matchHidppAdapter } from './hidpp-session';
+import type { MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { createCompxSession, matchCompxAdapter } from './compx-session';
 import { createFinalmouseSession, matchFinalmouseAdapter } from './finalmouse-session';
 import { createRazerSession, matchRazerAdapter } from './razer-session';
