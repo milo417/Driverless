@@ -1,21 +1,13 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { classicDeviceFixture, makeFrame } from './helpers/compx-classic-device.mjs';
 
 // Error sites where giving an error a code could change what the caller sees.
 // Text built with String(error) keeps the 'Error: ' prefix of the plain Error
 // it replaced, and a code names what actually happened at that site.
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({
-  root,
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 // Only vendor pacing is shortened; transport deadlines stay real.
 const realTimeout = globalThis.setTimeout;
 globalThis.setTimeout = (fn, ms, ...args) => realTimeout(fn, [10, 30, 80].includes(ms) ? 1 : ms, ...args);
