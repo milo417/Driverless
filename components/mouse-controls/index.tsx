@@ -46,8 +46,8 @@ function ScyroxDemo({ onReset }: { onReset: () => void }) {
       <h3>{l('演示配置', 'Demo configuration')}</h3>
       <p>
         {l(
-          '导出只包含本页模拟配置，标记为 demo 和 deviceWrite:false。它不是硬件验证或可导入设备的配置文件。',
-          'Exports contain this page’s simulated configuration, marked demo and deviceWrite:false. They are not hardware evidence or device import files.'
+          '下载本页的模拟设置，供你查看和分享。导出文件不能导入鼠标，也不作为硬件验证记录。',
+          'Download this page’s simulated settings to review or share. The file cannot be imported into a mouse and is not a hardware test record.'
         )}
       </p>
       <div className="mc-config-actions">
