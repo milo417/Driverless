@@ -40,8 +40,9 @@ tests/e2e/mouse-page.test.mjs`. The options must come before the file
   names, and `outputs/e2e/` is not emptied.
 - Needs Chrome or Chromium. The usual install paths and `PATH` are searched;
   set `CHROME_BIN` to use another one.
-- The whole run takes about 30 seconds. Each test has a 15 second limit,
-  the overflow sweep 30.
+- Each test has a 15 second limit, the overflow sweep 30. The setup hook
+  builds and starts the production SSR runtime before these scenario deadlines;
+  the total duration depends on build speed.
 - A failed test saves a screenshot and the page text to
   `outputs/e2e/<test name>.png` and `.txt`. Every run starts by emptying that
   folder, so what is in it comes from the last run. In CI the files are kept
@@ -56,14 +57,14 @@ tests/e2e/mouse-page.test.mjs`. The options must come before the file
    The `after` hook waits for the `before` hook to finish: when a name pattern
    leaves no test to run in a file, node runs `after` straight away, and a
    Chrome started later would keep the run from ever ending.
-2. `startApp()` builds the page bundle with `vite.vps.config.ts`, the config
-   `npm run dev` uses, into a temporary folder, and serves it with
-   `vite preview` on a random `127.0.0.1` port. The single-page fallback turns
-   `/mouse` into the app. There is no API server and no database. The one API
-   call these scenarios make, the result card loading the public catalog from
-   `/api/v1/compatibility`, is answered by the test (see `catalog` below). A
-   scenario that needs the support lookup or to submit a report would need
-   `npm run dev` instead.
+2. `startApp()` builds `vite.ssr.config.ts`, then starts the existing
+   `server/website.mjs` production runtime behind the existing page proxy.
+   Both bind random loopback ports. A fresh private origin token stays between
+   those servers; no database or real backend is inherited. This serves the
+   same App Router shell, hydration payload and bundled client as a release,
+   without development HMR or on-demand module compilation. Catalog browser
+   requests are answered by the test (see `catalog` below). A scenario that
+   needs support lookup or report submission needs `npm run dev` instead.
 3. `startBrowser()` starts headless Chrome through `tests/helpers/chrome.mjs`,
    a small DevTools Protocol helper.
 4. `openMousePage()` opens `/mouse` in a new browser context for each test, so

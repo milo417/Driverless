@@ -231,7 +231,6 @@ async function main(args) {
     if (!testsOnly) {
       // Research snapshots and research/tests run in the Protocol research workflow.
       await step('TypeScript', 'node_modules/typescript/bin/tsc', '--noEmit', '--incremental', 'false');
-      await step('VPS client', 'node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vps.config.ts');
       await step('VPS SSR runtime', 'scripts/build-website-release.mjs');
     }
     console.log(
