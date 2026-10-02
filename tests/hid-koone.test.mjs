@@ -2,17 +2,10 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { fastPause } from './helpers/vendor-waits.mjs';
 
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const { createKooneSession, matchKooneAdapter, encodeKooneDpiTable } = await vite.ssrLoadModule(
   '/lib/protocols/koone-session.ts'

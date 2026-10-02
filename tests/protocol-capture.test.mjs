@@ -1,3 +1,4 @@
+import { tick } from './helpers/tick.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -38,7 +39,6 @@ function device() {
     }
   });
 }
-const tick = () => new Promise(resolve => setImmediate(resolve));
 test('selected hook preserves this, arguments, promise identity and typed-array offsets without extra IO', async () => {
   const d = device(),
     calls = [];
