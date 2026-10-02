@@ -69,7 +69,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   );
   useEffect(() => {
     document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
-    document.title = locale === 'zh' ? 'Driverless 鼠标与键盘设置' : 'Driverless Mouse and keyboard settings';
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute(

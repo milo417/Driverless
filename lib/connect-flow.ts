@@ -20,7 +20,7 @@ export interface ConnectFlowInput {
   identificationOnly: boolean;
   disconnected: boolean;
   /** How reading or writing settings is going, once a driver took the device. */
-  settings: 'working' | 'ready' | 'failed';
+  settings: 'working' | 'ready' | 'failed' | 'closed';
 }
 
 export function connectSteps(input: ConnectFlowInput): [ConnectStep, ConnectStep, ConnectStep] {
@@ -35,7 +35,7 @@ export function connectSteps(input: ConnectFlowInput): [ConnectStep, ConnectStep
   }
   const settings: ConnectStepState = !chosen
     ? 'upcoming'
-    : input.disconnected || input.settings === 'failed'
+    : input.disconnected || input.settings === 'failed' || input.settings === 'closed'
       ? 'problem'
       : input.settings === 'ready'
         ? 'done'
