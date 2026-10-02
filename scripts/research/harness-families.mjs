@@ -89,7 +89,7 @@ export const FAMILIES = Object.freeze([
     kind: 'runtime-implementation',
     adapterIds: ['logitech-hidpp20-wired', 'logitech-hidpp20-discovered', 'logitech-hidpp20-receiver'],
     files: [
-      'lib/protocols/runtime.ts',
+      'lib/protocols/hidpp-session.ts',
       'lib/protocols/hidpp-codec.ts',
       'lib/protocols/hidpp-extended-codec.ts',
       'lib/protocols/hidpp-discovery.ts',

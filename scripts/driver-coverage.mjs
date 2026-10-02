@@ -155,11 +155,11 @@ const adapterRequirements = {
     'Official Pulsar3710 cMouse USB candidate with report8 input/output; actual CID/MID identity chooses x1/3950/3955 data format and connection. Repeated checksummed configuration reads and independent post-write readback; no firmware allowlist.'
   ],
   'logitech-hidpp20-receiver': [
-    'runtime.ts',
+    'hidpp-session.ts',
     'Reviewed receiver USB transport and HID++ input/output channel; probe paired slots1..6, require one supported active sensor, confirm live device identity and feature support. Live edits verify attached mouse/settings; no onboard sector writes.'
   ],
   'logitech-hidpp20-discovered': [
-    'runtime.ts',
+    'hidpp-session.ts',
     'Reviewed cable USB transport or HID++ descriptor discovery; discover actual protocol address, mouse identity and sensor features. Device-returned DPI/rate capabilities determine available controls.'
   ],
   'ksnake-x11-config': [
@@ -171,7 +171,7 @@ const adapterRequirements = {
     'M2K 0483:A3CF or M3K 0483:A462; unique vendor FF00 Feature2 firmware and Feature3 configuration roles, valid declared byte lengths when present, parawizard new v0.8 firmware and stable model-valid configuration word; isolated field writes preserve the other bits and require independent complete-word readback.'
   ],
   'logitech-hidpp20-wired': [
-    'runtime.ts',
+    'hidpp-session.ts',
     'Unique FF00/0002 input/output report 11 with 19 payload bytes; discover supported features.'
   ],
   'koone-wired-config': [

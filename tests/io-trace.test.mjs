@@ -378,12 +378,18 @@ test('a family selects the tests that load its module; HID++ selects the ones th
     writeFileSync(join(root, 'tests/b-registry.test.mjs'), load('/lib/protocols/registry.ts'));
     writeFileSync(join(root, 'tests/c-incott.test.mjs'), load('/lib/protocols/incott-session.ts'));
     writeFileSync(join(root, 'tests/d-codec.test.mjs'), load('/lib/protocols/hidpp-codec.ts'));
-    assert.deepEqual(selectTests(root, 'hidpp'), ['tests/a-hid.test.mjs', 'tests/b-registry.test.mjs']);
+    writeFileSync(join(root, 'tests/e-hidpp.test.mjs'), load('/lib/protocols/hidpp-session.ts'));
+    assert.deepEqual(selectTests(root, 'hidpp'), [
+      'tests/a-hid.test.mjs',
+      'tests/b-registry.test.mjs',
+      'tests/e-hidpp.test.mjs'
+    ]);
     assert.deepEqual(selectTests(root, 'incott'), ['tests/c-incott.test.mjs']);
     assert.deepEqual(selectTests(root), [
       'tests/a-hid.test.mjs',
       'tests/b-registry.test.mjs',
-      'tests/c-incott.test.mjs'
+      'tests/c-incott.test.mjs',
+      'tests/e-hidpp.test.mjs'
     ]);
   } finally {
     rmSync(root, { recursive: true, force: true });

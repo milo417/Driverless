@@ -59,7 +59,7 @@ const ENTRY_POINTS = ['/lib/protocols/registry.ts', '/lib/hid.ts'];
 
 /**
  * The paths a test names to reach one family's session. The HID++ session
- * lives in runtime.ts, which the HID++ tests never name: they create it
+ * lives in hidpp-session.ts, which the HID++ tests never name: they create it
  * through createMouseSession in lib/hid.ts.
  */
 function familyNeedles(module) {

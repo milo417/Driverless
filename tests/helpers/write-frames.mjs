@@ -7,7 +7,7 @@
 //
 // Families are named as the I/O trace names them: the session module without
 // "-session" (incott, pulsar-vmouse, steelseries-aerox), and hidpp for
-// runtime.ts. Each rule is derived from the family's own frame builders.
+// hidpp-session.ts. Each rule is derived from the family's own frame builders.
 //
 // Every registered family has a rule. HID++ is the one that also reads the
 // replies, because its feature indices are assigned by the device; gwolves-htm
