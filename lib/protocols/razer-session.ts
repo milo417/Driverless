@@ -291,16 +291,16 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
   private async currentDpiExchange(frame: Uint8Array<ArrayBuffer>) {
     await this.io(() => this.device.sendFeatureReport!(0, frame));
     await this.delay();
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const reply = decodeRazerCurrentDpiReply(
-        await this.io(() => this.device.receiveFeatureReport!(0)),
-        frame,
-        this.match.candidate.profile.dpiMax
-      );
-      if (reply.status === 'ready') return reply;
-      if (attempt < 7) await this.delay();
-    }
-    throw this.fail('device-not-ready', 'The Razer receiver stayed busy. Reconnect and retry.');
+    return this.pollFeature({
+      reportId: 0,
+      attempts: 8,
+      accept: view => {
+        const reply = decodeRazerCurrentDpiReply(view, frame, this.match.candidate.profile.dpiMax);
+        return reply.status === 'ready' ? reply : undefined;
+      },
+      wait: () => this.delay(),
+      exhausted: () => this.fail('device-not-ready', 'The Razer receiver stayed busy. Reconnect and retry.')
+    });
   }
 
   private async readCurrentDpi(): Promise<FamilyConfiguration['dpi']> {
@@ -592,16 +592,16 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       : encodeRazerRead(query, this.match.candidate.profile);
     await this.io(() => this.device.sendFeatureReport!(0, bytes));
     await this.delay();
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const reply = decodeRazerReply(
-        await this.io(() => this.device.receiveFeatureReport!(0)),
-        query,
-        this.match.candidate.profile
-      );
-      if (reply.status === 'ready') return reply.payload;
-      if (attempt < 7) await this.delay();
-    }
-    throw this.fail('device-not-ready', 'The Razer receiver stayed busy. Reconnect and retry.');
+    return this.pollFeature({
+      reportId: 0,
+      attempts: 8,
+      accept: view => {
+        const reply = decodeRazerReply(view, query, this.match.candidate.profile);
+        return reply.status === 'ready' ? reply.payload : undefined;
+      },
+      wait: () => this.delay(),
+      exhausted: () => this.fail('device-not-ready', 'The Razer receiver stayed busy. Reconnect and retry.')
+    });
   }
 
   /** Sends one SET and waits for the device to acknowledge it. */
