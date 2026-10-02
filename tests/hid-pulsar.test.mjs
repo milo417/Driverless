@@ -1,19 +1,11 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { visibleMarkup } from './helpers/visible-markup.mjs';
 
-const vite = await createServer({
-  root: fileURLToPath(new URL('..', import.meta.url)),
-  configFile: false,
-  resolve: { alias: { '@': fileURLToPath(new URL('..', import.meta.url)) } },
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, ws: false }
-});
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-codec.ts');
 const { matchPulsarVAdapter, createPulsarVSession } = await vite.ssrLoadModule(
