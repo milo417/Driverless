@@ -35,19 +35,28 @@ ${rows.join(',\n')}
 `;
 }
 
-export function buildInspector({ mock = false, outputDir = join(root, 'output/native-inspector') } = {}) {
+export function buildInspector({
+  mock = false,
+  outputDir = join(root, 'output/native-inspector'),
+  hidapiIncludeDir,
+  hidapiLibraryPath,
+  deploymentTarget
+} = {}) {
   if (typeof mock !== 'boolean') throw new TypeError('mock must be a boolean');
+  if (!mock && Boolean(hidapiIncludeDir) !== Boolean(hidapiLibraryPath))
+    throw new TypeError('Explicit hidapi include and library paths must be supplied together');
+  if (deploymentTarget !== undefined && !/^\d+\.\d+(?:\.\d+)?$/.test(deploymentTarget))
+    throw new TypeError('deploymentTarget must be a macOS version');
   if (!mock && process.platform !== 'darwin') {
     throw new Error('The native inspector build currently supports macOS only.');
   }
-  const prefix = [
-    '/opt/homebrew/opt/hidapi',
-    '/usr/local/opt/hidapi',
-    '/opt/homebrew',
-    '/usr/local',
-    '/usr'
-  ].find(path => existsSync(join(path, 'include/hidapi/hidapi.h')));
-  if (!mock && !prefix)
+  const prefix =
+    !mock &&
+    !hidapiIncludeDir &&
+    ['/opt/homebrew/opt/hidapi', '/usr/local/opt/hidapi', '/opt/homebrew', '/usr/local', '/usr'].find(path =>
+      existsSync(join(path, 'include/hidapi/hidapi.h'))
+    );
+  if (!mock && !hidapiIncludeDir && !prefix)
     throw new Error('Installed hidapi development headers are required; no dependencies were installed.');
   const directory = resolve(outputDir);
   mkdirSync(directory, { recursive: true });
@@ -65,11 +74,13 @@ export function buildInspector({ mock = false, outputDir = join(root, 'output/na
     '-I',
     directory,
     '-I',
-    mock ? join(root, 'vendor/hidapi') : join(prefix, 'include/hidapi'),
+    mock ? join(root, 'vendor/hidapi') : (hidapiIncludeDir ?? join(prefix, 'include/hidapi')),
     join(root, 'native/inspector.c')
   ];
   if (mock) args.push('-DINSPECTOR_MOCK=1', join(root, 'tests/fixtures/native-inspector-fake.c'));
+  else if (hidapiLibraryPath) args.push(resolve(hidapiLibraryPath));
   else args.push('-L', join(prefix, 'lib'), `-Wl,-rpath,${join(prefix, 'lib')}`, '-lhidapi');
+  if (deploymentTarget) args.push(`-mmacosx-version-min=${deploymentTarget}`);
   args.push('-o', binary);
   let result = spawnSync('clang', args, { encoding: 'utf8', maxBuffer: 1024 * 1024 });
   if (mock && result.error?.code === 'ENOENT') {
