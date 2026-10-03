@@ -47,6 +47,7 @@ import {
   closeRetainedKeyboardSessions,
   retainedKeyboardSessions
 } from '@/lib/protocols/keyboard-session-cleanup';
+import { vial6LayerAction, type KeyboardReadbackLabelContext } from '@/lib/keyboard-readback-label';
 import './keyboard-workbench.css';
 
 const subscribe = () => () => {};
@@ -145,7 +146,8 @@ export function KeyboardCanvas({
   selected,
   onSelect,
   disabled = false,
-  en = false
+  en = false,
+  readbackContext
 }: {
   layout: KeyboardLayout;
   keymap?: number[][];
@@ -153,6 +155,7 @@ export function KeyboardCanvas({
   onSelect: (key: KeyboardKey) => void;
   disabled?: boolean;
   en?: boolean;
+  readbackContext?: KeyboardReadbackLabelContext | null;
 }) {
   return (
     <div
@@ -172,7 +175,8 @@ export function KeyboardCanvas({
         {layout.keys.map(key => {
           const code = keymap?.[key.row]?.[key.col];
           const active = selected.row === key.row && selected.col === key.col;
-          const label = keycodeLabel(code);
+          const layerAction = vial6LayerAction(code, readbackContext);
+          const label = layerAction?.label ?? keycodeLabel(code);
           return (
             <button
               type="button"
@@ -181,7 +185,7 @@ export function KeyboardCanvas({
               aria-pressed={active}
               disabled={disabled}
               onClick={() => onSelect(key)}
-              aria-label={`${en ? 'Row' : '行'} ${key.row}, ${en ? 'column' : '列'} ${key.col}, ${label}`}
+              aria-label={`${en ? 'Row' : '行'} ${key.row}, ${en ? 'column' : '列'} ${key.col}, ${label}${layerAction ? ` · ${layerAction.hex} · ${en ? 'Vial 6 interpretation' : 'Vial 6 编码解读'}` : ''}`}
               style={{
                 left: `${(key.x / layout.width) * 100}%`,
                 top: `${(key.y / layout.height) * 100}%`,
@@ -294,6 +298,8 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   const keymap = demo ? demoMap : state?.keymap;
   const layerCount = demo ? demoMap.length : (state?.layerCount ?? 0);
   const currentCode = keymap?.[layer]?.[selected.row]?.[selected.col];
+  const readbackContext = demo ? null : state;
+  const currentLayerAction = vial6LayerAction(currentCode, readbackContext);
   const busy = operation !== null;
   const reviewContext = {
     state,
@@ -1040,6 +1046,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   onSelect={selectKey}
                   disabled={busy || !keymap}
                   en={en}
+                  readbackContext={readbackContext}
                 />
               </div>
               {!demo && (
@@ -1086,7 +1093,11 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   <div className="kw-change-preview" aria-live="polite">
                     <span>
                       {l('当前', 'Current')}
-                      <strong>{keycodeLabel(currentCode)}</strong>
+                      <strong>
+                        {currentLayerAction
+                          ? `${currentLayerAction.label} · ${currentLayerAction.hex}`
+                          : keycodeLabel(currentCode)}
+                      </strong>
                     </span>
                     <ArrowRight size={16} />
                     <span>
@@ -1094,6 +1105,14 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                       <strong>{draft === null ? l('待选择', 'Choose a key') : keycodeLabel(draft)}</strong>
                     </span>
                   </div>
+                  {currentLayerAction && (
+                    <p className="kw-layer-action-note">
+                      {l(
+                        `Vial 6 编码解读：${currentLayerAction.action === 'momentary' ? '按住时启用' : '切换'}层 ${currentLayerAction.layer}。`,
+                        `Vial 6 interpretation: ${currentLayerAction.action === 'momentary' ? 'while held, enables' : 'toggles'} layer ${currentLayerAction.layer}.`
+                      )}
+                    </p>
+                  )}
                   <Button
                     className="kw-apply"
                     onClick={() => void saveKey()}

@@ -5,6 +5,7 @@ import { mount } from './helpers/component-hook-harness.mjs';
 const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const snapshotLib = await vite.ssrLoadModule('/lib/keyboard-snapshot.ts');
+const readbackLabels = await vite.ssrLoadModule('/lib/keyboard-readback-label.ts');
 const { compareKeyboardSnapshot: compare } = snapshotLib;
 const deferred = () => {
   let resolve, reject;
@@ -81,6 +82,7 @@ async function keyboard() {
     {},
     {
       '@/lib/keyboard-snapshot': snapshotLib,
+      '@/lib/keyboard-readback-label': readbackLabels,
       '@/lib/hid': {
         getHid: () => ({
           requestDevice: async () => {
