@@ -9,6 +9,7 @@ import {
   macroDraftScope,
   rememberMacroDraft,
   reviewMacroDraft,
+  stageImportedMacroDraft,
   type MacroDraftCache
 } from '@/lib/protocols/macro-drafts';
 import type { DeviceMacroEvent, DeviceMacroStore } from '@/lib/protocols/settings-types';
@@ -20,6 +21,7 @@ import {
 import { macroDraftByteLength, macroEditorCapabilities } from '@/lib/protocols/macro-actions';
 import { DraftExportContext } from './draft-export-context';
 import { DraftConflict } from './draft-conflict';
+import { MacroDraftImport } from './macro-draft-import';
 import { ChoiceButtons, NumberField, useControlText } from './primitives';
 import './hardware-macros.css';
 
@@ -308,6 +310,25 @@ function MacroSlotEditor({
           {!slot.editable && (
             <p className="mc-muted">{l('此宏当前只读。', 'This macro is currently read-only.')}</p>
           )}
+          {slot.editable && (
+            <MacroDraftImport
+              store={store}
+              slot={slot.id}
+              scope={scope}
+              enabled={editable}
+              events={events}
+              hasDraft={!!retained || dirty}
+              onStage={draft => {
+                if (!editable) return;
+                stageImportedMacroDraft(cache, slot.id, draft);
+                const next = cache.get(slot.id)!.events;
+                eventsRef.current = next;
+                setEvents(next);
+                setPage(0);
+                setConfirmDelete(false);
+              }}
+            />
+          )}
           {slot.editable && !!slot.references && (dirty || slot.deletable === false) && (
             <p className="mc-muted">
               {dirty
@@ -325,15 +346,20 @@ function MacroSlotEditor({
               className="hc-macro-delete-confirm"
               enabled={editable}
               message={
-                targetChanged
+                retained?.scope === undefined
                   ? l(
-                      '设备或配置目标已改变，草稿已保留。',
-                      'The device or configuration target changed. Your draft is retained.'
+                      '导入或恢复的草稿尚未核对当前来源。',
+                      'Review current contents before using this imported or recovered draft.'
                     )
-                  : l(
-                      '设备上的宏已改变，草稿已保留。核对后可继续使用草稿。',
-                      'The stored macro changed. Review the retained draft before replacing it.'
-                    )
+                  : targetChanged
+                    ? l(
+                        '设备或配置目标已改变，草稿已保留。',
+                        'The device or configuration target changed. Your draft is retained.'
+                      )
+                    : l(
+                        '设备上的宏已改变，草稿已保留。核对后可继续使用草稿。',
+                        'The stored macro changed. Review the retained draft before replacing it.'
+                      )
               }
               detail={
                 targetChanged ? l(`当前目标：${targetLabel}`, `Current target: ${targetLabel}`) : undefined
@@ -343,6 +369,10 @@ function MacroSlotEditor({
                 setReviewVersion(previous => previous + 1);
               }}
             >
+              <details className="hc-macro-import-current">
+                <summary>{l('当前读取的宏内容', 'Currently read macro contents')}</summary>
+                <pre>{JSON.stringify(slot.events, null, 2)}</pre>
+              </details>
               <MacroDraftDownloads cache={cache} slots={[slot.id]} />
             </DraftConflict>
           )}

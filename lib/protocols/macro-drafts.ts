@@ -1,6 +1,7 @@
 import type { DeviceMacroEvent } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
 import type { HardwareCommand } from './hardware-commands';
+import { isMacroEvent } from './macro-actions';
 
 export interface MacroDraft {
   /** The source events the user started from, never a current device snapshot. */
@@ -12,6 +13,83 @@ export interface MacroDraft {
 export type MacroDraftCache = Map<number, MacroDraft>;
 const retained = new WeakMap<object, MacroDraftCache>();
 const copyEvents = (events: DeviceMacroEvent[]): DeviceMacroEvent[] => events.map(event => ({ ...event }));
+export const MAX_MACRO_DRAFT_FILE_BYTES = 1024 * 1024;
+const MAX_IMPORTED_EVENTS = 4096;
+export interface ImportedMacroDrafts {
+  drafts: { slot: number; baseline: DeviceMacroEvent[]; events: DeviceMacroEvent[] }[];
+  demo: boolean;
+}
+
+/** Own-format user intent only. No identity, scope, capability or write permission is imported. */
+export function parseMacroDrafts(text: string): ImportedMacroDrafts {
+  if (typeof text !== 'string' || text.length > MAX_MACRO_DRAFT_FILE_BYTES) throw new Error('size');
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    throw new Error('format');
+  }
+  const exact = (value: unknown, keys: string[]): value is Record<string, unknown> =>
+    !!value &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.keys(value).length === keys.length &&
+    keys.every(key => Object.hasOwn(value, key));
+  const demo = exact(value, ['schemaVersion', 'kind', 'drafts', 'demo', 'deviceWrite']);
+  if (
+    !exact(
+      value,
+      demo ? ['schemaVersion', 'kind', 'drafts', 'demo', 'deviceWrite'] : ['schemaVersion', 'kind', 'drafts']
+    )
+  )
+    throw new Error('format');
+  if (
+    value.schemaVersion !== 1 ||
+    value.kind !== 'driverless-macro-drafts' ||
+    (demo && (value.demo !== true || value.deviceWrite !== false)) ||
+    !Array.isArray(value.drafts) ||
+    !value.drafts.length ||
+    value.drafts.length > 256
+  )
+    throw new Error('format');
+  const slots = new Set<number>();
+  const drafts = value.drafts.map(draft => {
+    if (
+      !exact(draft, ['slot', 'baseline', 'events']) ||
+      typeof draft.slot !== 'number' ||
+      !Number.isSafeInteger(draft.slot) ||
+      draft.slot < 1 ||
+      draft.slot > 0xffff ||
+      slots.has(draft.slot) ||
+      !Array.isArray(draft.baseline) ||
+      !Array.isArray(draft.events) ||
+      draft.baseline.length > MAX_IMPORTED_EVENTS ||
+      draft.events.length > MAX_IMPORTED_EVENTS ||
+      !draft.baseline.every(isMacroEvent) ||
+      !draft.events.every(isMacroEvent)
+    )
+      throw new Error('format');
+    slots.add(draft.slot);
+    return {
+      slot: draft.slot,
+      baseline: copyEvents(draft.baseline),
+      events: copyEvents(draft.events)
+    };
+  });
+  return { drafts, demo };
+}
+
+/** Stage only after explicit selection/overwrite acknowledgement; fresh review is still required. */
+export function stageImportedMacroDraft(
+  cache: MacroDraftCache,
+  targetSlot: number,
+  draft: ImportedMacroDrafts['drafts'][number]
+): void {
+  cache.set(targetSlot, {
+    baseline: copyEvents(draft.baseline),
+    events: copyEvents(draft.events)
+  });
+}
 export const sameMacroEvents = (
   left: DeviceMacroEvent[] | undefined,
   right: DeviceMacroEvent[] | undefined
