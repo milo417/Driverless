@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+import { createProtocolTestServer } from './helpers/vite.mjs';
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const c = await vite.ssrLoadModule('/lib/protocols/gwolves-codec.ts');
 const { matchGwolvesAdapter, createGwolvesSession } = await vite.ssrLoadModule(
