@@ -124,6 +124,7 @@ function Inspector() {
   const [error, setError] = useState<string | null>(null);
   const [disconnected, setDisconnected] = useState(false);
   const connection = useRef<MouseBridgeConnection | null>(null);
+  const pairIntent = useRef<object | null>(null);
   const selected = useRef<Candidate | null>(null);
   const [admitted, setAdmitted] = useState<NativeSelection | null>(null);
   const [admissionError, setAdmissionError] = useState<string | null>(null);
@@ -138,6 +139,7 @@ function Inspector() {
     mounted.current = true;
     return () => {
       mounted.current = false;
+      pairIntent.current = null;
       connection.current?.cancel();
     };
   }, []);
@@ -154,13 +156,18 @@ function Inspector() {
   async function perform(kind: Busy, action: () => Promise<void>) {
     if (busy) return;
     const previousOwner = connection.current;
+    const intent = pairIntent.current;
     setBusy(kind);
     setError(null);
     setDisconnected(false);
     try {
       await action();
     } catch (cause) {
-      if (!mounted.current || (kind !== 'pair' && connection.current !== previousOwner)) return;
+      if (
+        !mounted.current ||
+        (kind === 'pair' ? pairIntent.current !== intent : connection.current !== previousOwner)
+      )
+        return;
       if (
         cause instanceof BridgeError &&
         cause.code === 'invalid_session' &&
@@ -174,7 +181,11 @@ function Inspector() {
       setAdmitted(null);
       setAdmissionError(null);
     } finally {
-      if (mounted.current) setBusy(current => (current === kind ? null : current));
+      if (
+        mounted.current &&
+        (kind === 'pair' ? pairIntent.current === intent : connection.current === previousOwner)
+      )
+        setBusy(current => (current === kind ? null : current));
     }
   }
   async function pair(event: FormEvent<HTMLFormElement>) {
@@ -188,9 +199,12 @@ function Inspector() {
       setError('invalid_pairing_code');
       return;
     }
+    const intent = {};
+    pairIntent.current = intent;
     await perform('pair', async () => {
       // Pair releases the previous owner; its stale settings stay until Open settings.
       await connection.current?.disconnect();
+      if (!mounted.current || pairIntent.current !== intent) return;
       clearEvidence();
       const owner = new MouseBridgeConnection(`http://127.0.0.1:${Number(port)}`);
       connection.current = owner;
@@ -206,7 +220,7 @@ function Inspector() {
         if (mounted.current && connection.current === owner) setCleanupRequired(false);
       });
       const mode = await owner.pair(code.trim());
-      if (!mounted.current || connection.current !== owner) return;
+      if (!mounted.current || pairIntent.current !== intent || connection.current !== owner) return;
       setSource(mode);
       setPaired(true);
       setCleanupRequired(false);
@@ -262,6 +276,7 @@ function Inspector() {
   }
   async function disconnect() {
     if (busy === 'disconnect') return;
+    pairIntent.current = null;
     setBusy('disconnect');
     setPaired(false);
     setUsable(false);
