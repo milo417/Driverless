@@ -1,0 +1,56 @@
+{
+  "source": {
+    "sourceUrl": "https://github.com/openrazer/openrazer/pull/1703",
+    "archiveUrl": "https://github.com/openrazer/openrazer/files/7697919/basilisk-v3-pcaps.zip",
+    "archiveSha256": "96c472e36f8a18c844b694585a8c55c49c8eeee7c3490206e84136ff175d66f6",
+    "captureMember": "tweaking-in-synapse.pcapng",
+    "captureSha256": "8c9ad2e08a267ea4532c6e7262118e7ce7afe343bf83c99175530a46b463954c",
+    "captureOs": "64-bit Windows 10 (21H1), build 19043",
+    "captureYear": 2021
+  },
+  "device": {
+    "vendorId": "0x1532",
+    "productId": "0x0099",
+    "bcdDevice": "0x0200",
+    "identityPackets": [1, 2],
+    "configurationPackets": [3, 4],
+    "configurationByteLength": 109,
+    "usbInterface": 3,
+    "interfaceClass": 3,
+    "interfaceSubclass": 0,
+    "interfaceProtocol": 0,
+    "reportDescriptorByteLength": 22,
+    "featureReportId": 0,
+    "usbFeatureReportType": 3,
+    "reportByteLength": 90
+  },
+  "transactions": [
+    {
+      "id": "asymmetric-dpi-stage-table",
+      "annotation": "changing Y sensitivity to 1000 DPI",
+      "annotationPacket": 53933,
+      "setPackets": [53933, 53934],
+      "acknowledgementPackets": [53957, 53960],
+      "requestHex": "001f00000026040601010500015e03e800000103200320000002064006400000030c800c800000041900190000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009100",
+      "acknowledgementHex": "021f00000026040601010500015e03e800000103200320000002064006400000030c800c800000041900190000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009100"
+    },
+    {
+      "id": "legacy-polling-500hz",
+      "annotation": "polling rate to 500Hz",
+      "annotationPacket": 71319,
+      "setPackets": [71319, 71320],
+      "acknowledgementPackets": [71321, 71322],
+      "requestHex": "001f00000001000502000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600",
+      "acknowledgementHex": "021f00000001000502000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600"
+    },
+    {
+      "id": "overall-brightness-raw160",
+      "annotation": "brightness to 63/100",
+      "annotationPacket": 81647,
+      "setPackets": [81647, 81648],
+      "acknowledgementPackets": [81649, 81650],
+      "requestHex": "001f000000030f040100a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a900",
+      "acknowledgementHex": "021f000000030f040100a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a900"
+    }
+  ]
+}
