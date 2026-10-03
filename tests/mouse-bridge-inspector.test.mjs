@@ -249,6 +249,47 @@ test('disconnect cancels inspection even when busy and suppresses its late resul
   await p.inspect();
 });
 
+test('cancelled inspection cannot clear a newer inspection busy state or publish its late result', async t => {
+  const p = await page(t);
+  await p.pair();
+  await p.list();
+  await p.select();
+  const cancelled = deferred();
+  p.handlers.push(() => cancelled.promise);
+  p.button('Inspect selected interface').click();
+  await until(() => p.button('Inspecting…'));
+  const cancelledRequest = p.requests.at(-1);
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('Disconnected'));
+  assert.equal(cancelledRequest.signal.aborted, true);
+  await p.pair();
+  await p.list();
+  await p.select(1);
+  const current = deferred();
+  p.handlers.push(() => current.promise);
+  p.button('Inspect selected interface').click();
+  await until(() => p.button('Inspecting…'));
+  cancelled.resolve(
+    response({ source: 'mock', inspection: evidence(), selection: null, expiresAt: expiry() })
+  );
+  await delay(20);
+  assert.ok(p.button('Inspecting…'), 'Old finally cannot clear the newer inspection busy state');
+  assert.equal(p.button('List interfaces').disabled, true);
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
+  assert.equal(p.window.document.querySelector('[role="alert"]'), null);
+  assert.equal(p.window.document.querySelector('input[type="radio"]:checked').value, candidates[1].id);
+  const observation = evidence('mock', { capturedAt: '2026-10-03T11:20:30.000Z' });
+  current.resolve(
+    response({ source: 'mock', inspection: observation, selection: null, expiresAt: expiry() })
+  );
+  await until(() => !p.button('Export JSON').disabled);
+  assert.ok(p.button('Inspect selected interface'));
+  assert.equal(p.requests.filter(request => request.url.endsWith('/inspect')).length, 2);
+  p.button('Export JSON').click();
+  assert.deepEqual(JSON.parse(await p.downloads[0].blob.text()), observation);
+});
+
 for (const action of ['cancel', 'unmount']) {
   test(`replacement Pair stops after ${action} while the previous release is pending`, async t => {
     const p = await page(t);

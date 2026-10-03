@@ -181,7 +181,10 @@ function Inspector() {
       setAdmitted(null);
       setAdmissionError(null);
     } finally {
-      if (mounted.current && (kind !== 'pair' || pairIntent.current === intent))
+      if (
+        mounted.current &&
+        (kind === 'pair' ? pairIntent.current === intent : connection.current === previousOwner)
+      )
         setBusy(current => (current === kind ? null : current));
     }
   }
