@@ -1,10 +1,11 @@
-/** Public semantic wire only. Native Feature commands remain private to the companion. */
-export const BRIDGE_PROTOCOL = 2;
+/** Public semantic wire only. Raw native commands and Input frames remain private to the companion. */
+export const BRIDGE_PROTOCOL = 3;
 export const NATIVE_CALL_TIMEOUT_MS = 1800;
 export const SEMANTIC_OPERATION_TIMEOUT_MS = 300000;
 export const CLIENT_OPERATION_TIMEOUT_MS = 305000;
-export const MAX_STREAM_LINE_BYTES = 32768;
-export const MAX_STREAM_BYTES = 262144;
+export const MAX_STATE_BYTES = 122880;
+export const MAX_STREAM_LINE_BYTES = 262144;
+export const MAX_STREAM_BYTES = 524288;
 export const MAX_STREAM_FRAMES = 32;
 export const MAX_OPERATION_IDS = 256;
 export const BRIDGE_ID_PATTERN = /^[a-f0-9]{32}$/;
@@ -28,23 +29,25 @@ const iso = value =>
   Number.isFinite(Date.parse(value));
 const list = (value, member, max = 64) => Array.isArray(value) && value.length <= max && value.every(member);
 const label = value => exactKeys(value, ['zh', 'en']) && text(value.zh) && text(value.en);
-const numericRecord = value =>
-  value !== null &&
-  typeof value === 'object' &&
-  !Array.isArray(value) &&
-  Object.keys(value).length <= 16 &&
-  Object.entries(value).every(([key, item]) => text(key, 120) && integer(item));
 const report = value =>
   exactKeys(value, ['id', 'items']) &&
   integer(value.id) &&
-  list(value.items, item => exactKeys(item, ['size', 'count']) && integer(item.size) && integer(item.count));
+  value.id <= 255 &&
+  list(
+    value.items,
+    item => exactKeys(item, ['size', 'count']) && integer(item.size) && integer(item.count),
+    2048
+  );
 const snapshotCollection = value =>
   exactKeys(value, ['path', 'usagePage', 'usage', 'input', 'output', 'feature']) &&
   typeof value.path === 'string' &&
   /^\d+(?:\.\d+){0,7}$/.test(value.path) &&
   integer(value.usagePage) &&
   integer(value.usage) &&
-  ['input', 'output', 'feature'].every(key => list(value[key], report));
+  ['input', 'output', 'feature'].every(
+    key =>
+      list(value[key], report, 256) && new Set(value[key].map(item => item.id)).size === value[key].length
+  );
 
 function boundedJson(value, depth = 0) {
   if (depth > 12) return false;
@@ -144,11 +147,22 @@ export function isNativeSelection(value) {
     exactKeys(value, ['selectionId', 'snapshot', 'adapter']) &&
     id(value.selectionId) &&
     exactKeys(value.snapshot, ['vendorId', 'productId', 'productName', 'collections']) &&
-    value.snapshot.vendorId === 0x1532 &&
-    [0x0099, 0x00cb].includes(value.snapshot.productId) &&
+    ((value.snapshot.vendorId === 0x1532 && [0x0099, 0x00cb].includes(value.snapshot.productId)) ||
+      (value.snapshot.vendorId === 0x046d && value.snapshot.productId === 0xc092)) &&
     text(value.snapshot.productName, 120) &&
     list(value.snapshot.collections, snapshotCollection) &&
     value.snapshot.collections.length > 0 &&
+    new Set(value.snapshot.collections.map(collection => collection.path)).size ===
+      value.snapshot.collections.length &&
+    value.snapshot.collections.reduce(
+      (total, collection) =>
+        total +
+        ['input', 'output', 'feature'].reduce(
+          (sum, key) => sum + collection[key].reduce((count, report) => count + report.items.length, 0),
+          0
+        ),
+      0
+    ) <= 2048 &&
     exactKeys(value.adapter, [
       'adapterId',
       'model',
@@ -160,13 +174,16 @@ export function isNativeSelection(value) {
       'evidence'
     ]) &&
     text(value.adapter.adapterId, 120) &&
+    (value.snapshot.vendorId !== 0x046d || value.adapter.adapterId === 'logitech-hidpp20-wired') &&
     text(value.adapter.model, 120) &&
     value.adapter.vendorId === value.snapshot.vendorId &&
     value.adapter.productId === value.snapshot.productId &&
     value.adapter.connection === 'wired' &&
-    value.adapter.writeMode === 'experimental-device' &&
+    value.adapter.writeMode ===
+      (value.snapshot.vendorId === 0x046d ? 'experimental-volatile' : 'experimental-device') &&
     value.adapter.hardwareVerified === false &&
-    list(value.adapter.evidence, item => text(item, 2048))
+    list(value.adapter.evidence, item => text(item, 2048)) &&
+    new TextEncoder().encode(JSON.stringify(value)).byteLength <= 131072
   );
 }
 export function isInspectionReply(value, candidate, source) {
@@ -183,7 +200,8 @@ export function isInspectionReply(value, candidate, source) {
         value.selection.snapshot.productId === candidate.productId)) &&
     (value.admissionError === undefined ||
       (value.selection === null &&
-        candidate.vendorId === 0x1532 &&
+        (candidate.vendorId === 0x1532 ||
+          (candidate.vendorId === 0x046d && candidate.productId === 0xc092)) &&
         exactKeys(value.admissionError, ['code', 'message']) &&
         value.admissionError.code === 'native_admission_failed' &&
         text(value.admissionError.message)))
@@ -253,7 +271,7 @@ function isFeatureIssue(value) {
 }
 
 /** Structural wire validation. Capability/range semantics still belong to RazerSession. */
-export function isNativeState(value) {
+function isRazerState(value) {
   if (
     !exactKeys(
       value,
@@ -317,6 +335,81 @@ export function isNativeState(value) {
   return true;
 }
 
+// ExtendedDpiRangeDecoder bounds discrete values at4096. These three explicit
+// fields carry them; arbitrary JSON and every other array retain narrower limits.
+const dpiValues = value => list(value, integer, 4096);
+function isHidppDpi(value) {
+  return (
+    exactKeys(value, ['current', 'min', 'max', 'step', 'default'], ['values', 'axes']) &&
+    ['current', 'min', 'max', 'step', 'default'].every(key => integer(value[key])) &&
+    (value.axes === undefined || value.axes === 'x') &&
+    (value.values === undefined || dpiValues(value.values))
+  );
+}
+function isHidppGroup(value) {
+  return (
+    exactKeys(value, ['id', 'label', 'section', 'description', 'fields']) &&
+    value.id === 'hidpp-2202-dpi' &&
+    value.section === 'performance' &&
+    label(value.label) &&
+    label(value.description) &&
+    list(
+      value.fields,
+      field =>
+        exactKeys(field, ['key', 'label', 'kind', 'current', 'min', 'max', 'step'], ['options']) &&
+        ['x', 'y'].includes(field.key) &&
+        label(field.label) &&
+        field.kind === 'number' &&
+        ['current', 'min', 'max', 'step'].every(key => integer(field[key])) &&
+        (field.options === undefined || dpiValues(field.options)),
+      2
+    ) &&
+    value.fields.length === 2 &&
+    value.fields[0].key === 'x' &&
+    value.fields[1].key === 'y'
+  );
+}
+function isHidppState(value) {
+  return (
+    exactKeys(
+      value,
+      ['adapterId', 'model', 'protocolVersion', 'connection', 'hardwareVerified', 'writeMode'],
+      ['dpi', 'pollingRate', 'settingGroups', 'featureIssues', 'liftOffDistance', 'telemetry']
+    ) &&
+    value.adapterId === 'logitech-hidpp20-wired' &&
+    text(value.model, 120) &&
+    text(value.protocolVersion, 16) &&
+    /^\d{1,3}\.\d{1,3}$/.test(value.protocolVersion) &&
+    value.connection === 'wired' &&
+    value.hardwareVerified === false &&
+    value.writeMode === 'experimental-volatile' &&
+    (value.dpi === undefined || isHidppDpi(value.dpi)) &&
+    (value.pollingRate === undefined ||
+      (exactKeys(value.pollingRate, ['current', 'options']) &&
+        integer(value.pollingRate.current) &&
+        list(value.pollingRate.options, integer, 16))) &&
+    (value.telemetry === undefined ||
+      (exactKeys(value.telemetry, [], ['dpiX', 'dpiY']) && Object.values(value.telemetry).every(integer))) &&
+    (value.settingGroups === undefined || list(value.settingGroups, isHidppGroup, 1)) &&
+    (value.featureIssues === undefined ||
+      list(value.featureIssues, issue => isFeatureIssue(issue) && issue.feature === 'polling-rate', 1)) &&
+    (value.liftOffDistance === undefined ||
+      (exactKeys(value.liftOffDistance, ['current', 'options', 'levels']) &&
+        integer(value.liftOffDistance.current) &&
+        list(value.liftOffDistance.options, integer, 3) &&
+        exactKeys(value.liftOffDistance.levels, ['1', '2', '3']) &&
+        value.liftOffDistance.levels[1] === 'low' &&
+        value.liftOffDistance.levels[2] === 'medium' &&
+        value.liftOffDistance.levels[3] === 'high'))
+  );
+}
+export function isNativeState(value) {
+  return (
+    (isRazerState(value) || isHidppState(value)) &&
+    new TextEncoder().encode(JSON.stringify(value)).byteLength <= MAX_STATE_BYTES
+  );
+}
+
 const categories = {
   request: [
     'consent-required',
@@ -354,10 +447,17 @@ export function isDeviceError(value) {
     typeof value.mayHaveChanged === 'boolean' &&
     typeof value.terminal === 'boolean' &&
     boundedJson(value) &&
+    new TextEncoder().encode(JSON.stringify(value)).byteLength <= 16384 &&
     (value.setting === undefined ||
-      ['dpi', 'dpiStage', 'dpiTable', 'activeDpiStage', 'pollingRate', 'settingGroup'].includes(
-        value.setting
-      )) &&
+      [
+        'dpi',
+        'dpiStage',
+        'dpiTable',
+        'activeDpiStage',
+        'pollingRate',
+        'settingGroup',
+        'liftOffDistance'
+      ].includes(value.setting)) &&
     (value.params === undefined ||
       (value.params !== null &&
         typeof value.params === 'object' &&
@@ -386,8 +486,13 @@ function isIntent(value) {
       integer(value.value)) ||
     (exactKeys(value, ['kind', 'groupId', 'values']) &&
       value.kind === 'settingGroup' &&
-      value.groupId === 'overallBrightness' &&
-      numericRecord(value.values))
+      ((value.groupId === 'overallBrightness' &&
+        exactKeys(value.values, ['level']) &&
+        integer(value.values.level)) ||
+        (value.groupId === 'hidpp-2202-dpi' &&
+          exactKeys(value.values, ['x', 'y']) &&
+          integer(value.values.x) &&
+          integer(value.values.y))))
   );
 }
 export function isWriteResult(value) {
@@ -399,7 +504,8 @@ export function isWriteResult(value) {
         isNativeState(value.transition.before) &&
         text(value.transition.fromTarget) &&
         text(value.transition.toTarget) &&
-        isIntent(value.transition.intent)))
+        isIntent(value.transition.intent))) &&
+    new TextEncoder().encode(JSON.stringify(value)).byteLength <= MAX_STREAM_LINE_BYTES - 512
   );
 }
 function correlated(value, source, operationId, generation) {

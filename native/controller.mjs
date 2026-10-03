@@ -46,7 +46,10 @@ const NATIVE_ERRORS = new Set([
   'native_ineligible',
   'feature_send_failed',
   'feature_receive_failed',
-  'feature_report_id'
+  'feature_report_id',
+  'output_send_failed',
+  'input_read_failed',
+  'input_length'
 ]);
 const ERROR_MESSAGES = Object.freeze({
   invalid_origin: 'The browser origin does not match the controller launch origin.',
@@ -77,15 +80,18 @@ const ERROR_MESSAGES = Object.freeze({
   stale_revision: 'The observed settings changed. Read again before writing.',
   duplicate_operation: 'This operation ID has already been used. The operation was not repeated.',
   operation_limit: 'The operation ledger is full. Disconnect and pair again.',
-  selection_required: 'Inspect and admit a current native Razer interface before connecting.',
+  selection_required: 'Inspect and admit a current native mouse interface before connecting.',
   settings_active: 'Disconnect the settings session before changing its native selection.',
-  native_admission_failed: 'The actual native descriptor does not admit this Razer settings interface.',
+  native_admission_failed: 'The actual native descriptor does not admit this settings interface.',
   busy: 'The native worker already has an open handle.',
   not_open: 'The native handle is not open.',
   native_ineligible: 'The selected native interface is outside the reviewed settings scope.',
   feature_send_failed: 'The native Feature send failed.',
   feature_receive_failed: 'The native Feature receive failed.',
-  feature_report_id: 'The native Feature reply used an unsupported report ID.'
+  feature_report_id: 'The native Feature reply used an unsupported report ID.',
+  output_send_failed: 'The native Output send failed.',
+  input_read_failed: 'The native Input read failed.',
+  input_length: 'The admitted native Input report length is invalid.'
 });
 
 class InspectorError extends Error {
@@ -173,6 +179,9 @@ class InspectorWorker {
     this.onFault = onFault;
     this.buffer = Buffer.alloc(0);
     this.pending = null;
+    this.inputListener = null;
+    this.inputMask = 0;
+    this.drainScheduled = null;
     this.retired = false;
     this.exited = false;
     this.retirement = null;
@@ -194,37 +203,84 @@ class InspectorWorker {
     });
   }
 
+  subscribeInput(listener) {
+    if (this.inputListener || this.retired) throw new InspectorError('worker_protocol_error');
+    this.inputListener = listener;
+    return () => {
+      if (this.inputListener === listener) this.inputListener = null;
+    };
+  }
+
   acceptOutput(chunk) {
     if (this.retired) return;
-    if (!this.pending || chunk.some(byte => byte > 127)) {
+    if (chunk.some(byte => byte > 127) || this.buffer.length + chunk.length > 8 * MAX_WORKER_LINE_BYTES) {
       this.fault(new InspectorError('worker_protocol_error'));
       return;
     }
     this.buffer = Buffer.concat([this.buffer, chunk]);
-    const newline = this.buffer.indexOf(10);
-    if (
-      (newline < 0 && this.buffer.length > MAX_WORKER_LINE_BYTES) ||
-      newline > MAX_WORKER_LINE_BYTES ||
-      (newline >= 0 && newline !== this.buffer.length - 1)
-    ) {
-      this.fault(new InspectorError('worker_protocol_error'));
-      return;
-    }
-    if (newline < 0) return;
-    const pending = this.pending;
-    try {
-      const result = validateWorkerResponse(
-        JSON.parse(this.buffer.subarray(0, newline).toString('ascii')),
-        pending.command,
-        this.source,
-        pending.expectedCandidate
-      );
-      this.pending = null;
-      this.buffer = Buffer.alloc(0);
-      clearTimeout(pending.timer);
-      pending.resolve(result);
-    } catch {
-      this.fault(new InspectorError('worker_protocol_error'));
+    if (!this.drainScheduled) this.drainOutput();
+  }
+
+  drainOutput() {
+    this.drainScheduled = null;
+    let frames = 0;
+    while (!this.retired) {
+      const newline = this.buffer.indexOf(10);
+      if (newline < 0) {
+        if (this.buffer.length > MAX_WORKER_LINE_BYTES)
+          this.fault(new InspectorError('worker_protocol_error'));
+        return;
+      }
+      if (++frames > 64) {
+        this.drainScheduled = setImmediate(() => this.drainOutput());
+        return;
+      }
+      if (newline > MAX_WORKER_LINE_BYTES) {
+        this.fault(new InspectorError('worker_protocol_error'));
+        return;
+      }
+      const line = this.buffer.subarray(0, newline);
+      this.buffer = this.buffer.subarray(newline + 1);
+      try {
+        const value = JSON.parse(line.toString('ascii'));
+        if (value.type === 'input') {
+          const mask = value.reportId === 0x10 ? 1 : value.reportId === 0x11 ? 2 : 0;
+          if (
+            !exactKeys(value, ['type', 'source', 'reportId', 'reportHex']) ||
+            value.source !== this.source ||
+            !(this.inputMask & mask) ||
+            !this.inputListener ||
+            typeof value.reportHex !== 'string' ||
+            !(value.reportId === 0x10 ? /^[a-f0-9]{12}$/ : /^[a-f0-9]{38}$/).test(value.reportHex)
+          )
+            throw new Error('Invalid Input');
+          this.inputListener(value.reportId, value.reportHex);
+          // A synchronous core callback can retire this worker. Never consume later ACKs then.
+          if (this.retired) return;
+          continue;
+        }
+        if (value.type === 'fault') {
+          if (
+            !exactKeys(value, ['type', 'source', 'error']) ||
+            value.source !== this.source ||
+            !['input_read_failed', 'input_length'].includes(value.error)
+          )
+            throw new Error('Invalid fault');
+          this.fault(new InspectorError(value.error));
+          return;
+        }
+        const pending = this.pending;
+        if (!pending) throw new Error('Unexpected reply');
+        const result = validateWorkerResponse(value, pending.command, this.source, pending.expectedCandidate);
+        this.pending = null;
+        clearTimeout(pending.timer);
+        if (pending.command === 'arm' && result.ok) this.inputMask = Number(pending.argument.split(' ')[0]);
+        if (pending.command === 'close' && result.ok) this.inputMask = 0;
+        pending.resolve(result);
+      } catch {
+        this.fault(new InspectorError('worker_protocol_error'));
+        return;
+      }
     }
   }
 
@@ -234,6 +290,7 @@ class InspectorWorker {
     return new Promise((resolveResult, reject) => {
       this.pending = {
         command,
+        argument,
         expectedCandidate,
         resolve: resolveResult,
         reject,
@@ -241,8 +298,8 @@ class InspectorWorker {
       };
       const line = ['inspect', 'open'].includes(command)
         ? `${command} ${expectedCandidate.id}`
-        : command === 'send'
-          ? `send ${argument}`
+        : ['send', 'arm', 'output'].includes(command)
+          ? `${command} ${argument}`
           : command;
       this.child.stdin.write(`${line}\n`);
     });
@@ -265,6 +322,10 @@ class InspectorWorker {
   retire(graceful = false) {
     if (this.retirement) return this.retirement;
     this.retired = true;
+    this.inputListener = null;
+    this.inputMask = 0;
+    clearImmediate(this.drainScheduled);
+    this.drainScheduled = null;
     this.rejectPending(new InspectorError('operation_aborted', 409));
     this.retirement = (async () => {
       if (this.exited) return true;
@@ -404,6 +465,7 @@ function validRequestBody(route, body) {
   switch (body.method) {
     case 'setDpi':
     case 'setPollingRate':
+    case 'setLiftOffDistance':
       return exactKeys(args, ['value']) && number(args.value);
     case 'setDpiStage':
       return exactKeys(args, ['stage', 'value']) && number(args.stage) && number(args.value);
@@ -419,16 +481,26 @@ function validRequestBody(route, body) {
     case 'setSettingGroup':
       return (
         exactKeys(args, ['id', 'values']) &&
-        args.id === 'overallBrightness' &&
-        exactKeys(args.values, ['level']) &&
-        number(args.values.level)
+        ((args.id === 'overallBrightness' &&
+          exactKeys(args.values, ['level']) &&
+          number(args.values.level)) ||
+          (args.id === 'hidpp-2202-dpi' &&
+            exactKeys(args.values, ['x', 'y']) &&
+            number(args.values.x) &&
+            number(args.values.y)))
       );
     default:
       return false;
   }
 }
 
-function dispatchWrite(session, body) {
+function dispatchWrite(session, body, runtime) {
+  if (typeof session[body.method] !== 'function')
+    throw new runtime.DeviceError(
+      'unavailable',
+      'This setting is unavailable on the admitted native mouse.',
+      { keepSession: true }
+    );
   const consent = { confirm: body.confirm };
   switch (body.method) {
     case 'setDpi':
@@ -439,6 +511,8 @@ function dispatchWrite(session, body) {
       return session.setDpiTable(body.args.stages, consent);
     case 'setActiveDpiStage':
       return session.setActiveDpiStage(body.args.stage, consent);
+    case 'setLiftOffDistance':
+      return session.setLiftOffDistance(body.args.value, consent);
     case 'setPollingRate':
       return session.setPollingRate(body.args.value, consent);
     case 'setSettingGroup':
@@ -517,7 +591,7 @@ class WriteStream {
   }
 }
 
-/** The HTTP/lease owner. The runtime reuses the existing Razer protocol session. */
+/** The HTTP/lease owner. The runtime reuses the existing Razer and HID++ protocol sessions. */
 export async function startInspectorController({
   origin,
   mode,
@@ -797,7 +871,7 @@ export async function startInspectorController({
           if (request.url === '/v1/connect') {
             const observed = owner.selection.observed;
             const nativeWorker = ensureWorker();
-            const handle = runtime.createNativeRazerSession(observed, {
+            const handle = runtime.createNativeMouseSession(observed, {
               command: async (command, argument) => {
                 if (session !== owner || nativeWorker.retired)
                   throw new InspectorError('operation_aborted', 409);
@@ -810,6 +884,10 @@ export async function startInspectorController({
                 if (!reply.ok) throw new InspectorError(reply.error);
                 return reply;
               },
+              subscribeInput: listener =>
+                nativeWorker.subscribeInput((reportId, reportHex) => {
+                  if (session === owner && !nativeWorker.retired) listener(reportId, reportHex);
+                }),
               fault: () => {
                 void retireOwner(false);
               }
@@ -843,7 +921,7 @@ export async function startInspectorController({
             };
             settings.session.addEventListener('writephasechange', onPhase);
             try {
-              const result = await dispatchWrite(settings.session, body);
+              const result = await dispatchWrite(settings.session, body, runtime);
               if (session !== owner) throw new InspectorError('operation_aborted', 409);
               if (!isWriteResult(result)) {
                 void retireOwner(false);
@@ -922,6 +1000,8 @@ export async function startInspectorController({
             expectedCandidate,
             operationTimeoutMs
           );
+          // A trailing invalid frame can fault after resolving the first reply in this batch.
+          if (ownedOperation.failure?.code === 'protocol') throw new InspectorError('worker_protocol_error');
           if (session !== owner || nativeWorker.retired || response.destroyed)
             throw new InspectorError('operation_aborted', 409);
           if (!result.ok) throw new InspectorError(result.error);
@@ -953,7 +1033,10 @@ export async function startInspectorController({
             };
             let selection = null;
             let admissionError;
-            if (candidate.vendorId === 0x1532) {
+            if (
+              candidate.vendorId === 0x1532 ||
+              (candidate.vendorId === 0x046d && candidate.productId === 0xc092)
+            ) {
               const runtime = await loadRuntime();
               try {
                 const admitted = runtime.inspectNativeSelection(result);

@@ -97,7 +97,7 @@ async function page(t, source = 'mock', settingsFixture = null) {
     const next = handlers.shift();
     if (next) return next(requests.at(-1));
     const route = new URL(url).pathname;
-    if (route === '/v1/pair') return response({ protocol: 2, source, sessionId: token, expiresAt: expiry() });
+    if (route === '/v1/pair') return response({ protocol: 3, source, sessionId: token, expiresAt: expiry() });
     if (route === '/v1/candidates')
       return response({ source, candidates: settingsFixture?.candidates ?? candidates, expiresAt: expiry() });
     if (route === '/v1/inspect')
@@ -109,7 +109,7 @@ async function page(t, source = 'mock', settingsFixture = null) {
       });
     if (route === '/v1/connect')
       return response({
-        protocol: 2,
+        protocol: 3,
         source,
         generation: '3'.repeat(32),
         operationId: requests.at(-1).body.operationId,
@@ -566,4 +566,100 @@ test('unconfirmed cleanup leaves explicit disconnect retry available', async t =
   p.button('Disconnect / cancel').click();
   await until(() => p.text().includes('Disconnected'));
   assert.equal(p.requests.filter(request => request.url.endsWith('/disconnect')).length, 2);
+});
+
+test('admitted C092 uses the existing settings view with actual independent DPI and named LOD capabilities', async t => {
+  const metadata = {
+    vendorId: 0x046d,
+    productId: 0xc092,
+    usagePage: 0xff00,
+    usage: 2,
+    interfaceNumber: 1,
+    releaseNumber: 0x5200,
+    busType: 1
+  };
+  const snapshot = {
+    vendorId: 0x046d,
+    productId: 0xc092,
+    productName: 'Logitech G102 / G203 LIGHTSYNC',
+    collections: [
+      {
+        path: '0',
+        usagePage: 0xff00,
+        usage: 2,
+        input: [{ id: 17, items: [{ size: 8, count: 19 }] }],
+        output: [{ id: 17, items: [{ size: 8, count: 19 }] }],
+        feature: []
+      }
+    ]
+  };
+  const selection = {
+    selectionId: '2'.repeat(32),
+    snapshot,
+    adapter: {
+      adapterId: 'logitech-hidpp20-wired',
+      model: snapshot.productName,
+      vendorId: 0x046d,
+      productId: 0xc092,
+      connection: 'wired',
+      writeMode: 'experimental-volatile',
+      hardwareVerified: false,
+      evidence: []
+    }
+  };
+  const label = { en: 'Independent DPI', zh: '独立 DPI' };
+  const state = {
+    adapterId: selection.adapter.adapterId,
+    model: snapshot.productName,
+    protocolVersion: '4.2',
+    connection: 'wired',
+    writeMode: 'experimental-volatile',
+    hardwareVerified: false,
+    dpi: { axes: 'x', current: 800, default: 800, min: 100, max: 1600, step: 100 },
+    telemetry: { dpiX: 800, dpiY: 1200 },
+    settingGroups: [
+      {
+        id: 'hidpp-2202-dpi',
+        label,
+        section: 'performance',
+        description: label,
+        fields: ['x', 'y'].map((key, i) => ({
+          key,
+          label: { en: key.toUpperCase() + '-axis DPI', zh: key.toUpperCase() + '轴 DPI' },
+          kind: 'number',
+          current: i ? 1200 : 800,
+          min: 100,
+          max: 1600,
+          step: 100
+        }))
+      }
+    ],
+    liftOffDistance: { current: 1, options: [1, 2, 3], levels: { 1: 'low', 2: 'medium', 3: 'high' } }
+  };
+  const p = await page(t, 'mock', {
+    candidates: [1, 2].map(n => ({ ...metadata, id: String(n).repeat(32) })),
+    inspection: evidence('mock', { candidate: metadata }),
+    selection,
+    state
+  });
+  assert.match(p.text(), /046D:C092/);
+  await p.pair();
+  await p.list();
+  await p.select();
+  await p.inspect();
+  assert.equal(p.requests.length, 3);
+  assert.ok(!p.window.document.querySelector('.hardware-session'));
+  p.button('Open settings').click();
+  await until(() => p.window.document.querySelector('.hs-devicebar'));
+  assert.equal(p.requests.length, 4);
+  assert.match(p.text(), /G102 \/ G203 LIGHTSYNC/);
+  assert.match(p.text(), /X-axis DPI/);
+  assert.match(p.text(), /Y-axis DPI/);
+  assert.match(p.text(), /Low|low/);
+  assert.match(p.text(), /High|high/);
+  assert.match(p.text(), /Mock/);
+  assert.equal(
+    p.requests.some(request => request.url.endsWith('/write')),
+    false
+  );
 });

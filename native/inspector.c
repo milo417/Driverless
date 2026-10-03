@@ -7,6 +7,8 @@
 #include <hidapi_darwin.h>
 #endif
 #include <stdarg.h>
+#include <poll.h>
+#include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,6 +38,8 @@ typedef struct {
     unsigned short vendor, pid, usage_page, usage, release;
     int interface_number;
     hid_bus_type bus;
+    unsigned short alias_page[16], alias_usage[16];
+    size_t alias_count;
 } Candidate;
 
 typedef struct {
@@ -45,7 +49,10 @@ typedef struct {
 static Inventory current;
 static bool initialized;
 static hid_device *held;
-#include "razer-candidates.generated.h"
+static bool held_hidpp;
+static unsigned int input_mask, output_mask;
+static bool input_backlog;
+#include "native-candidates.generated.h"
 static char output[MAX_OUTPUT + 1U];
 static size_t output_length;
 static bool output_valid;
@@ -101,11 +108,13 @@ static bool native_eligible(unsigned short vendor, unsigned short pid, hid_bus_t
             fact->report_bytes == 90U)
             return true;
     }
-    return false;
+    return vendor == native_hidpp_fact.vendor && pid == native_hidpp_fact.pid &&
+           (int)bus == native_hidpp_fact.bus && interface_number == native_hidpp_fact.interface_number;
 }
 
 static bool eligible(const struct hid_device_info *info) {
-    return native_eligible(info->vendor_id, info->product_id, info->bus_type, info->interface_number) ||
+    return (native_eligible(info->vendor_id, info->product_id, info->bus_type, info->interface_number) &&
+            (info->vendor_id != native_hidpp_fact.vendor || (info->usage_page == 0xff00 && info->usage == 2))) ||
            (info->vendor_id == 0x24ae &&
             (info->product_id == 0x1205 || info->product_id == 0x4405) &&
             info->bus_type == HID_API_BUS_USB && info->usage_page == 0xff00 && info->usage == 0x000e);
@@ -113,6 +122,9 @@ static bool eligible(const struct hid_device_info *info) {
 
 /* A single owner closes both temporary inspection and persistent configuration handles. */
 static void close_handle(void) {
+    input_mask = output_mask = 0;
+    input_backlog = false;
+    held_hidpp = false;
     if (held) {
         hid_device *device = held;
         held = NULL;
@@ -169,6 +181,47 @@ static bool initialize(void) {
     return true;
 }
 
+static bool text_equal(const wchar_t *a, const wchar_t *b);
+static bool identity_equal(const Candidate *a, const struct hid_device_info *b);
+
+/* hidapi macOS expands a single RegistryEntryID into usage aliases. Only C092
+   admits this shape, with exact private identity and one long-channel anchor. */
+static bool hidpp_aliases(Candidate *candidate, struct hid_device_info *head, bool whole_chain) {
+    size_t visited = 0;
+    for (struct hid_device_info *info = head; info; info = info->next) {
+        if (++visited > 4096U || !info->path || strnlen(info->path, MAX_PATH + 1U) > MAX_PATH) return false;
+        if (strcmp(candidate->path, info->path)) {
+            if (whole_chain) return false;
+            continue;
+        }
+        Candidate alias = *candidate;
+        alias.usage_page = info->usage_page;
+        alias.usage = info->usage;
+        if (!identity_equal(&alias, info) || candidate->alias_count == 16U) return false;
+        for (size_t i = 0; i < candidate->alias_count; ++i)
+            if (candidate->alias_page[i] == info->usage_page && candidate->alias_usage[i] == info->usage) return false;
+        candidate->alias_page[candidate->alias_count] = info->usage_page;
+        candidate->alias_usage[candidate->alias_count++] = info->usage;
+    }
+    return candidate->alias_count > 0;
+}
+static bool aliases_equal(const Candidate *a, const Candidate *b) {
+    if (a->alias_count != b->alias_count) return false;
+    for (size_t i = 0; i < a->alias_count; ++i) {
+        bool found = false;
+        for (size_t j = 0; j < b->alias_count; ++j)
+            if (a->alias_page[i] == b->alias_page[j] && a->alias_usage[i] == b->alias_usage[j]) found = true;
+        if (!found) return false;
+    }
+    return true;
+}
+static bool opened_identity_equal(const Candidate *selected, struct hid_device_info *info) {
+    if (selected->vendor != native_hidpp_fact.vendor) return identity_equal(selected, info);
+    Candidate actual = *selected;
+    actual.alias_count = 0;
+    return hidpp_aliases(&actual, info, true) && aliases_equal(selected, &actual);
+}
+
 /* NULL enumeration is also hidapi's empty inventory result. No error text is exported. */
 static const char *collect(Inventory *inventory) {
     static const unsigned short pids[] = {0x1205, 0x4405};
@@ -176,9 +229,9 @@ static const char *collect(Inventory *inventory) {
         return "inventory_failed";
     const size_t rapoo_count = sizeof(pids) / sizeof(pids[0]);
     const size_t native_count = sizeof(native_razer_facts) / sizeof(native_razer_facts[0]);
-    for (size_t p = 0; p < rapoo_count + native_count; ++p) {
-        unsigned short vendor = p < rapoo_count ? 0x24ae : native_razer_facts[p - rapoo_count].vendor;
-        unsigned short pid = p < rapoo_count ? pids[p] : native_razer_facts[p - rapoo_count].pid;
+    for (size_t p = 0; p < rapoo_count + native_count + 1U; ++p) {
+        unsigned short vendor = p < rapoo_count ? 0x24ae : p < rapoo_count + native_count ? native_razer_facts[p - rapoo_count].vendor : native_hidpp_fact.vendor;
+        unsigned short pid = p < rapoo_count ? pids[p] : p < rapoo_count + native_count ? native_razer_facts[p - rapoo_count].pid : native_hidpp_fact.pid;
         struct hid_device_info *head = hid_enumerate(vendor, pid);
         const char *failure = NULL;
         size_t visited = 0;
@@ -194,7 +247,8 @@ static const char *collect(Inventory *inventory) {
                 break;
             }
             Candidate *candidate = &inventory->entries[inventory->count++];
-            if (!copy_candidate(candidate, info)) {
+            if (!copy_candidate(candidate, info) ||
+                (vendor == native_hidpp_fact.vendor && !hidpp_aliases(candidate, head, false))) {
                 failure = "inventory_failed";
                 break;
             }
@@ -234,7 +288,7 @@ static bool identity_equal(const Candidate *a, const struct hid_device_info *b) 
 }
 
 static bool candidate_equal(const Candidate *a, const Candidate *b) {
-    return !strcmp(a->path, b->path) && a->vendor == b->vendor && a->pid == b->pid &&
+    return aliases_equal(a, b) && !strcmp(a->path, b->path) && a->vendor == b->vendor && a->pid == b->pid &&
            a->usage_page == b->usage_page && a->usage == b->usage && a->release == b->release &&
            a->interface_number == b->interface_number && a->bus == b->bus &&
            text_equal(a->serial, b->serial) && text_equal(a->manufacturer, b->manufacturer) &&
@@ -328,11 +382,12 @@ static void inspect_candidate(const char *id, bool retain) {
         error_response("open_failed");
         return;
     }
-    if (!identity_equal(selected, hid_get_device_info(held))) {
+    if (!opened_identity_equal(selected, hid_get_device_info(held))) {
         close_handle();
         error_response("identity_changed");
         return;
     }
+    held_hidpp = selected->vendor == native_hidpp_fact.vendor;
     unsigned char descriptor[MAX_DESCRIPTOR];
     int length = hid_get_report_descriptor(held, descriptor, sizeof(descriptor));
     if (!retain)
@@ -371,6 +426,7 @@ static void feature(const char *hex) {
         error_response("not_open");
         return;
     }
+    if (held_hidpp) { error_response("native_ineligible"); return; }
     unsigned char report[91] = {0};
     if (hex) {
         for (size_t i = 0; i < 90U; ++i) {
@@ -407,6 +463,50 @@ static void feature(const char *hex) {
     }
 }
 
+static void input_fault(const char *error) {
+    close_handle();
+    (void)printf("{\"type\":\"fault\",\"source\":\"%s\",\"error\":\"%s\"}\n", SOURCE, error);
+    (void)fflush(stdout);
+}
+static void pump_input(void) {
+    input_backlog = false;
+    if (!held || !input_mask) return;
+    for (size_t turn = 0; turn < 8U && held; ++turn) {
+        unsigned char report[21]; /* one-byte sentinel catches clipped overlength */
+        int length = hid_read_timeout(held, report, sizeof(report), 0);
+        if (length < 0) { input_fault("input_read_failed"); return; }
+        if (!length) return;
+        unsigned int mask = report[0] == 0x10 ? 1U : report[0] == 0x11 ? 2U : 0U;
+        if (!(input_mask & mask)) continue; /* Never export unrelated/protected bytes. */
+        if (length != (report[0] == 0x10 ? 7 : 20)) { input_fault("input_length"); return; }
+        begin_output();
+        append("{\"type\":\"input\",\"source\":\"%s\",\"reportId\":%u,\"reportHex\":\"", SOURCE, (unsigned int)report[0]);
+        for (int i = 1; i < length; ++i) append("%02x", (unsigned int)report[i]);
+        append("\"}");
+        publish();
+    }
+    input_backlog = held != NULL;
+}
+static void output_report(const char *hex) {
+    if (!held) { error_response("not_open"); return; }
+    unsigned int id = hex[1] == '0' ? 0x10U : 0x11U;
+    unsigned int mask = id == 0x10U ? 1U : 2U;
+    if (!held_hidpp || !(output_mask & mask)) { error_response("native_ineligible"); return; }
+    size_t length = id == 0x10U ? 7U : 20U;
+    unsigned char report[20]; report[0] = (unsigned char)id;
+    for (size_t i = 1; i < length; ++i) {
+        const char *byte = hex + 3U + (i - 1U) * 2U;
+        unsigned int value = 0;
+        for (size_t j = 0; j < 2U; ++j) value = value * 16U + (byte[j] <= '9' ? (unsigned int)(byte[j] - '0') : (unsigned int)(byte[j] - 'a') + 10U);
+        report[i] = (unsigned char)value;
+    }
+    if (hid_write(held, report, length) != (int)length) {
+        close_handle(); error_response("output_send_failed"); return;
+    }
+    pump_input(); /* Input can arrive before the Output completion reply. */
+    if (held) success_response();
+}
+
 static bool command(const char *line) {
     if (!strcmp(line, "quit"))
         return false;
@@ -420,6 +520,16 @@ static bool command(const char *line) {
         return true;
     }
     const size_t length = strlen(line);
+    if (length == 7U && !strncmp(line, "arm ", 4U) && (line[4] == '2' || line[4] == '3') && line[5] == ' ' && (line[6] == '2' || line[6] == '3')) {
+        if (!held) error_response("not_open");
+        else if (!held_hidpp || input_mask) error_response("native_ineligible");
+        else { input_mask = (unsigned int)(line[4] - '0'); output_mask = (unsigned int)(line[6] - '0'); success_response(); }
+        return true;
+    }
+    if ((length == 22U || length == 48U) && !strncmp(line, "output 1", 8U) && line[9] == ' ' &&
+        ((line[8] == '0' && length == 22U) || (line[8] == '1' && length == 48U)) && lower_hex(line + 10, length - 10U)) {
+        output_report(line + 7); return true;
+    }
     if (length == 185U && !strncmp(line, "send ", 5U) && lower_hex(line + 5, 180U)) {
         feature(line + 5);
         return true;
@@ -444,31 +554,33 @@ static bool command(const char *line) {
 int main(void) {
     char line[MAX_LINE + 1U];
     size_t length = 0;
-    bool invalid = false;
-    int c;
-    while ((c = getchar()) != EOF) {
-        if (c == '\n') {
-            line[length] = '\0';
-            if (invalid) {
-                close_handle();
-                error_response("unsupported_command");
-            } else if (!command(line))
+    bool invalid = false, done = false, failed = false;
+    while (!done) {
+        struct pollfd input = { .fd = STDIN_FILENO, .events = POLLIN, .revents = 0 };
+        int ready = poll(&input, 1, input_mask ? (input_backlog ? 0 : 10) : -1);
+        if (ready < 0) { if (errno == EINTR) continue; failed = true; break; }
+        if (input.revents & (POLLIN | POLLHUP)) {
+            unsigned char chunk[256];
+            ssize_t count = read(STDIN_FILENO, chunk, sizeof(chunk));
+            if (count < 0) { if (errno == EINTR) continue; failed = true; break; }
+            if (!count) {
+                if (length || invalid) { close_handle(); error_response("unsupported_command"); }
                 break;
-            length = 0;
-            invalid = false;
-        } else if (c < 32 || c > 126 || length == MAX_LINE) {
-            invalid = true;
-        } else if (!invalid) {
-            line[length++] = (char)c;
-        }
+            }
+            for (ssize_t i = 0; i < count && !done; ++i) {
+                unsigned char c = chunk[i];
+                if (c == '\n') {
+                    line[length] = '\0';
+                    if (invalid) { close_handle(); error_response("unsupported_command"); }
+                    else if (!command(line)) done = true;
+                    length = 0; invalid = false;
+                } else if (c < 32 || c > 126 || length == MAX_LINE) invalid = true;
+                else if (!invalid) line[length++] = (char)c;
+            }
+        } else if (input.revents & (POLLERR | POLLNVAL)) { failed = true; break; }
+        if (!done) pump_input();
     }
-    if (c == EOF && (length || invalid)) {
-        close_handle();
-        error_response("unsupported_command");
-    }
-    close_handle();
-    clear_inventory(&current);
-    if (initialized)
-        (void)hid_exit();
-    return ferror(stdin) || ferror(stdout) ? EXIT_FAILURE : EXIT_SUCCESS;
+    close_handle(); clear_inventory(&current);
+    if (initialized) (void)hid_exit();
+    return failed || ferror(stdout) ? EXIT_FAILURE : EXIT_SUCCESS;
 }

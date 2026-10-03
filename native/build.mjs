@@ -8,9 +8,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Build the C boundary from the same facts used by native admission. */
-export function nativeRazerHeader() {
+export function nativeCandidatesHeader() {
   const { outputFiles } = buildSync({
-    entryPoints: [join(root, 'lib/protocols/razer-candidates.ts')],
+    stdin: {
+      contents:
+        "export { RAZER_CANDIDATES } from './lib/protocols/razer-candidates'; export { NATIVE_HIDPP_CANDIDATE } from './native/hidpp-descriptor';",
+      resolveDir: root
+    },
     bundle: true,
     write: false,
     platform: 'node',
@@ -24,7 +28,8 @@ export function nativeRazerHeader() {
     ({ vendorId, productId, nativeAccess: access }) =>
       `    {${vendorId}, ${productId}, ${access.busType}, ${access.interfaceNumber}, ${access.reportId}, ${access.reportBytes}}`
   );
-  return `/* Generated from RazerCandidate.nativeAccess by native/build.mjs. */
+  const hidpp = bundled.exports.NATIVE_HIDPP_CANDIDATE;
+  return `/* Generated from the two concrete native admission facts by native/build.mjs. */
 static const struct NativeRazerFact {
     unsigned short vendor, pid;
     int bus, interface_number;
@@ -32,6 +37,10 @@ static const struct NativeRazerFact {
 } native_razer_facts[] = {
 ${rows.join(',\n')}
 };
+static const struct NativeHidppFact {
+    unsigned short vendor, pid;
+    int bus, interface_number;
+} native_hidpp_fact = {${hidpp.vendorId}, ${hidpp.productId}, ${hidpp.busType}, ${hidpp.interfaceNumber}};
 `;
 }
 
@@ -60,7 +69,7 @@ export function buildInspector({
     throw new Error('Installed hidapi development headers are required; no dependencies were installed.');
   const directory = resolve(outputDir);
   mkdirSync(directory, { recursive: true });
-  writeFileSync(join(directory, 'razer-candidates.generated.h'), nativeRazerHeader());
+  writeFileSync(join(directory, 'native-candidates.generated.h'), nativeCandidatesHeader());
   const binary = join(directory, mock ? 'inspector-mock' : 'inspector');
   const args = [
     '-std=c11',
