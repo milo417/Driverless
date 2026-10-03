@@ -484,6 +484,9 @@ function validRequestBody(route, body) {
         ((args.id === 'overallBrightness' &&
           exactKeys(args.values, ['level']) &&
           number(args.values.level)) ||
+          (args.id === 'scrollSmartReel' &&
+            exactKeys(args.values, ['enabled']) &&
+            [0, 1].includes(args.values.enabled)) ||
           (args.id === 'hidpp-2202-dpi' &&
             exactKeys(args.values, ['x', 'y']) &&
             number(args.values.x) &&

@@ -576,11 +576,23 @@ class NativeMouseSession extends EventTarget implements MouseSession {
     return this.owner.write(this, 'setActiveDpiStage', { stage }, consent);
   }
   setSettingGroup(id: string, values: Record<string, number>, consent: { confirm: true }) {
-    if (!['overallBrightness', 'hidpp-2202-dpi'].includes(id))
+    if (!['overallBrightness', 'scrollSmartReel', 'hidpp-2202-dpi'].includes(id))
       return Promise.reject(
         new DeviceError('unsupported', 'This setting group is outside the admitted native Bridge scope.', {
           keepSession: true
         })
+      );
+    if (
+      id === 'scrollSmartReel' &&
+      (!values ||
+        typeof values !== 'object' ||
+        Array.isArray(values) ||
+        Object.keys(values).length !== 1 ||
+        !Object.hasOwn(values, 'enabled') ||
+        ![0, 1].includes(values.enabled))
+    )
+      return Promise.reject(
+        new DeviceError('invalid-value', 'Invalid Smart Reel preference.', { keepSession: true })
       );
     return this.owner.write(this, 'setSettingGroup', { id, values }, consent);
   }

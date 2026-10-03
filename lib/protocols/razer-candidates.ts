@@ -12,6 +12,11 @@ const BRIGHTNESS_EVIDENCE = Object.freeze([
   'https://github.com/openrazer/openrazer/blob/eea6927e6620a402b3120097baba5077826f8144/driver/razerchromacommon.c#L714',
   'https://github.com/openrazer/openrazer/blob/eea6927e6620a402b3120097baba5077826f8144/driver/razercommon.h#L29'
 ]);
+const SMART_REEL_EVIDENCE = Object.freeze([
+  'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.c#L2971',
+  'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.c#L6670',
+  'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razerchromacommon.c#L1609'
+]);
 export interface RazerCandidate {
   readonly vendorId: 0x1532;
   readonly productId: number;
@@ -25,6 +30,7 @@ export interface RazerCandidate {
   readonly batteryTransaction: number | null;
   readonly chargingTransaction: number | null;
   readonly overallBrightness: boolean;
+  readonly scrollSmartReel: boolean;
   /** Experimental native transport facts; independent of command/brightness support. */
   readonly nativeAccess: Readonly<{
     busType: 1;
@@ -56,6 +62,7 @@ function device(
   extendedMax?: number
 ): RazerCandidate {
   const overallBrightness = productId === 0x0099 || productId === 0x00cb;
+  const scrollSmartReel = productId === 0x0099 || productId === 0x00cb;
   return Object.freeze({
     vendorId: 0x1532,
     productId,
@@ -76,6 +83,7 @@ function device(
     batteryTransaction,
     chargingTransaction,
     overallBrightness,
+    scrollSmartReel,
     nativeAccess:
       productId === 0x0099 || productId === 0x00cb
         ? Object.freeze({ busType: 1, interfaceNumber: 3, reportId: 0, reportBytes: 90 })
@@ -87,9 +95,11 @@ function device(
       ? 'source-confirmed-mouse-feature'
       : 'descriptor-dependent',
     delayMs,
-    evidence: overallBrightness
-      ? Object.freeze([...RAZER_FAMILY_EVIDENCE, ...BRIGHTNESS_EVIDENCE])
-      : RAZER_FAMILY_EVIDENCE
+    evidence: Object.freeze([
+      ...RAZER_FAMILY_EVIDENCE,
+      ...(overallBrightness ? BRIGHTNESS_EVIDENCE : []),
+      ...(scrollSmartReel ? SMART_REEL_EVIDENCE : [])
+    ])
   });
 }
 function v4(productId: number, connection: 'wired' | 'receiver'): RazerCandidate {
@@ -111,6 +121,7 @@ function v4(productId: number, connection: 'wired' | 'receiver'): RazerCandidate
     batteryTransaction: null,
     chargingTransaction: null,
     overallBrightness: false,
+    scrollSmartReel: false,
     nativeAccess: null,
     battery: true,
     charging: true,
