@@ -232,6 +232,22 @@ test('hydrated demo shares controls, supports tabs and local saves without HID a
       '500 Hz'
     );
     assert.match(document.body.textContent, /Saved to this page’s demo/);
+    const stageCountSection = [...document.querySelectorAll('section')].find(
+      section => section.querySelector('h3')?.textContent === 'Enabled DPI stages'
+    );
+    assert.ok(stageCountSection);
+    const stageCountChoice = [...stageCountSection.querySelectorAll('[role="group"] button')].find(
+      button => button.getAttribute('aria-pressed') === 'false'
+    );
+    assert.ok(stageCountChoice);
+    await act(async () => stageCountChoice.click());
+    assert.match(stageCountSection.textContent, /Discard changes/);
+    const saveGroup = [...stageCountSection.querySelectorAll('button')].find(
+      button => button.textContent === 'Save'
+    );
+    await act(async () => saveGroup.click());
+    assert.doesNotMatch(stageCountSection.textContent, /Discard changes|Configuration changed/);
+    assert.equal(saveGroup.disabled, true);
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     tabs[0].focus();
     await act(async () =>

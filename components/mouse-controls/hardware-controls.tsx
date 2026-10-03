@@ -383,7 +383,11 @@ export interface HardwareControlsProps {
     stage?: number
   ) => void | Promise<DeviceRuntimeState | undefined>;
   onApplyDpi: (request: DpiOperationRequest) => Promise<DeviceRuntimeState | undefined>;
-  onApplyCommand: (command: HardwareCommand) => void | Promise<DeviceRuntimeState | undefined>;
+  /** Invoke onAccepted after session acceptance, before publishing the next state can remount controls. */
+  onApplyCommand: (
+    command: HardwareCommand,
+    onAccepted?: (next: DeviceRuntimeState) => void
+  ) => void | Promise<DeviceRuntimeState | undefined>;
   initialTab?: HardwareControlTab;
   deviceTools?: ReactNode;
 }

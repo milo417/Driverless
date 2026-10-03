@@ -336,6 +336,13 @@ async function mountedSession(readback = fixture) {
     connect: async () => readback,
     read: async () => readback,
     write: async value => ({ ...readback, dpi: { ...readback.dpi, current: value } }),
+    command: async (_id, values) => ({
+      ...readback,
+      settingGroups: readback.settingGroups.map(group => ({
+        ...group,
+        fields: group.fields.map(field => ({ ...field, current: values[field.key] }))
+      }))
+    }),
     close: async () => {},
     lookup: async () => {
       throw new Error('No network expected');
@@ -353,6 +360,10 @@ async function mountedSession(readback = fixture) {
     setDpi(value, consent) {
       calls.push(['write', value, consent]);
       return behavior.write(value);
+    }
+    setSettingGroup(id, values, consent) {
+      calls.push(['command', id, values, consent]);
+      return behavior.command(id, values);
     }
     cancel() {
       calls.push('cancel');
@@ -392,6 +403,63 @@ async function mountedSession(readback = fixture) {
   assert.equal(phases.at(-1), 'ready');
   return { h, behavior, calls, sessions, phases };
 }
+
+const commandFixture = {
+  ...fixture,
+  settingGroups: [
+    {
+      id: 'profile-mode',
+      label: { zh: '控制模式', en: 'Control mode' },
+      section: 'performance',
+      draftScope: 'device',
+      fields: [
+        { key: 'mode', label: { zh: '模式', en: 'Mode' }, kind: 'number', current: 1, options: [1, 2] }
+      ]
+    }
+  ]
+};
+const settingCommand = { kind: 'settingGroup', groupId: 'profile-mode', values: { mode: 2 } };
+
+test('a command completion accepts once before the session publishes readback', async () => {
+  const { h, calls } = await mountedSession(commandFixture);
+  const accepted = [];
+  const next = await sessionControls(h).onApplyCommand(settingCommand, result => {
+    accepted.push(result);
+    // Flush any pending parent work: the acceptance boundary still exposes the old readback.
+    assert.equal(sessionControls(h).state, commandFixture);
+    assert.equal(sessionControls(h).busy, true);
+  });
+  await h.settle();
+  assert.deepEqual(accepted, [next]);
+  assert.equal(sessionControls(h).state, next);
+  assert.equal(next.settingGroups[0].fields[0].current, 2);
+  assert.deepEqual(calls, ['connect', ['command', 'profile-mode', { mode: 2 }, { confirm: true }]]);
+  h.unmount();
+});
+
+for (const outcome of ['refused', 'rejected', 'closed', 'unmounted'])
+  test(`${outcome} command completion never accepts its submitted draft`, async () => {
+    const { h, behavior, calls } = await mountedSession(commandFixture);
+    const accepted = [];
+    const pending = deferredSessionResult();
+    behavior.command = () => pending.promise;
+    const close = sessionTool(h, 'Close session').props.onClick;
+    const command = outcome === 'refused' ? { ...settingCommand, values: { mode: 1 } } : settingCommand;
+    const completion = sessionControls(h).onApplyCommand(command, next => accepted.push(next));
+    if (outcome === 'closed') close();
+    if (outcome === 'unmounted') h.unmount();
+    if (outcome === 'rejected') pending.reject(new Error('Independent readback failed'));
+    else pending.resolve(commandFixture);
+    await completion;
+    await h.settle();
+    assert.deepEqual(accepted, []);
+    assert.equal(
+      calls.filter(call => Array.isArray(call) && call[0] === 'command').length,
+      outcome === 'refused' ? 0 : 1
+    );
+    if (outcome === 'unmounted') assert.deepEqual(h.updatesAfterUnmount(), []);
+    else h.unmount();
+  });
 
 test('the synchronous operation lock blocks a second write and read before React rerenders', async () => {
   const { h, behavior, calls, sessions, phases } = await mountedSession();

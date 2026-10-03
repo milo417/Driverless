@@ -76,12 +76,17 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
       void session.disconnect();
     };
   }, [observe, session]);
-  async function execute(operation: (session: MouseSession) => Promise<DeviceRuntimeState>, refresh = false) {
+  async function execute(
+    operation: (session: MouseSession) => Promise<DeviceRuntimeState>,
+    refresh = false,
+    onAccepted?: (next: DeviceRuntimeState) => void
+  ) {
     if (busy || readOnly || (stale && !refresh)) return undefined;
     setWorking(true);
     setError('');
     try {
       const next = await operation(session);
+      onAccepted?.(next);
       setState(next);
       setStale(false);
       return next;
@@ -139,7 +144,9 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
         onApply={(kind, value, stage) =>
           execute(current => performHardwareWrite(current, kind, value, stage))
         }
-        onApplyCommand={command => execute(current => performHardwareCommand(current, command))}
+        onApplyCommand={(command, onAccepted) =>
+          execute(current => performHardwareCommand(current, command), false, onAccepted)
+        }
       />
       <details open>
         <summary>独立传输记录</summary>
