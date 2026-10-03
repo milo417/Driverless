@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { buildSync } from 'esbuild';
 import { nativeRazerHeader } from '../native/build.mjs';
 
@@ -19,7 +21,7 @@ const mouse = [0x05, 1, 0x09, 2, 0xa1, 1];
 const feature = [0x75, 8, 0x95, 90, 0xb1, 2];
 const descriptor = bytes(mouse, feature, 0xc0);
 
-test('both canonical native candidates admit actual Feature0, without changing its declaration', () => {
+test('both canonical native candidates admit a synthetic Feature0 declaration', () => {
   for (const pid of [0x0099, 0x00cb]) {
     const collections = admit(0x1532, pid, descriptor);
     assert.deepEqual(collections, [
@@ -39,6 +41,70 @@ test('both canonical native candidates admit actual Feature0, without changing i
     [0x1532, 0x00e5]
   ])
     assert.throws(() => admit(vid, pid, descriptor));
+});
+
+const captured = JSON.parse(
+  await readFile(new URL('./fixtures/razer-basilisk-v3-captured-descriptors.json', import.meta.url), 'utf8')
+);
+
+test('published Basilisk V3 report descriptor fixture preserves all four complete response payloads', () => {
+  assert.equal(captured.device.vendorId, 0x1532);
+  assert.equal(captured.device.productId, 0x0099);
+  assert.equal(captured.device.bcdDevice, '0x0200');
+  assert.equal(captured.device.vendorFirmwareVersion, null);
+  assert.equal(
+    captured.provenance.archiveSha256,
+    '96c472e36f8a18c844b694585a8c55c49c8eeee7c3490206e84136ff175d66f6'
+  );
+  assert.equal(
+    captured.provenance.captureSha256,
+    'f34ba8a59b47b2b8cb3235798096d253504916c23ddec694b25b683954c1f7d7'
+  );
+  assert.deepEqual(captured.provenance.deviceIdentityPackets, [25, 26]);
+  assert.deepEqual(captured.provenance.configurationPackets, [29, 30]);
+  assert.equal(captured.provenance.configurationByteLength, 109);
+  assert.deepEqual(
+    captured.interfaces.map(entry => [
+      entry.interfaceNumber,
+      entry.requestPacket,
+      entry.responsePacket,
+      entry.requestedLength,
+      entry.byteLength
+    ]),
+    [
+      [0, 55, 56, 143, 79],
+      [1, 61, 62, 223, 159],
+      [2, 67, 68, 125, 61],
+      [3, 73, 74, 86, 22]
+    ]
+  );
+  for (const entry of captured.interfaces) {
+    assert.match(entry.hex, /^[a-f0-9]+$/);
+    const raw = Buffer.from(entry.hex, 'hex');
+    assert.equal(raw.length, entry.byteLength);
+    assert.equal(raw.length, entry.configurationDescriptorLength);
+    assert.equal(createHash('sha256').update(raw).digest('hex'), entry.sha256);
+  }
+});
+
+test('unchanged production admission accepts captured Basilisk V3 interface 3 and refuses interfaces 0, 1 and 2', () => {
+  for (const entry of captured.interfaces) {
+    const raw = Uint8Array.from(Buffer.from(entry.hex, 'hex'));
+    if (entry.interfaceNumber !== 3) {
+      assert.throws(() => admit(captured.device.vendorId, captured.device.productId, raw));
+      continue;
+    }
+    assert.deepEqual(admit(captured.device.vendorId, captured.device.productId, raw), [
+      {
+        usagePage: 0x0c,
+        usage: 0x01,
+        children: [],
+        inputReports: [],
+        outputReports: [],
+        featureReports: [{ reportId: 0, items: [{ reportSize: 8, reportCount: 90 }] }]
+      }
+    ]);
+  }
 });
 
 test('allowlist generated deterministically from canonical native facts', () => {

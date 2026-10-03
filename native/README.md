@@ -2,11 +2,11 @@
 
 This optional local companion connects Driverless to selected macOS HID interfaces. Its experimental Razer settings path reuses the existing mouse controls and Razer session. Its Rapoo path retrieves a descriptor for local inspection only.
 
-| Candidate                                              | Available path                                                                        | Qualification                                   |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Wired Razer Basilisk V3 `1532:0099`                    | Actual USB interface 3, subject to descriptor admission and successful protocol reads | Source-reviewed; physical operation unverified  |
-| Wired Razer Basilisk V3 35K `1532:00cb`                | Same strict native admission                                                          | Source-reviewed; physical operation unverified  |
-| Rapoo `24ae:1205` / `24ae:4405`, USB usage `ff00:000e` | Selected-interface descriptor inspection and local export                             | Candidate evidence only; no settings operations |
+| Candidate                                              | Available path                                                                        | Qualification                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Wired Razer Basilisk V3 `1532:0099`                    | Actual USB interface 3, subject to descriptor admission and successful protocol reads | Published Windows descriptor; macOS physical operation unverified |
+| Wired Razer Basilisk V3 35K `1532:00cb`                | Same strict native admission                                                          | Source-reviewed; physical operation unverified                    |
+| Rapoo `24ae:1205` / `24ae:4405`, USB usage `ff00:000e` | Selected-interface descriptor inspection and local export                             | Candidate evidence only; no settings operations                   |
 
 The existing WebHID Rapoo adapter for `4610/4611/4612` is separate. Receivers, Pro variants, other Razer IDs and other interfaces are outside this native settings scope. A listed interface is a candidate; it does not establish that settings are accessible.
 
@@ -33,6 +33,8 @@ Rapoo inspection ends at step 3. It does not infer setting capabilities or issue
 ## Admission and settings
 
 Razer native admission requires USB bus metadata, one of the two exact product IDs, interface number 3 and a complete raw report descriptor from the selected handle. The parser requires exactly 720 aggregate unnumbered Feature bits in an accepted configuration collection. It rejects protected collection overlap, unsupported or malformed structures, numbered report descriptors, and potentially truncated descriptors. It never substitutes a browser probe or fabricates collection metadata. A real device may fail this deliberately narrow gate; export its observation for review rather than trying another interface automatically.
+
+A [published Windows capture](https://github.com/openrazer/openrazer/pull/1703) supplies a complete 22-byte Basilisk V3 `1532:0099` interface-3 descriptor. Offline replay accepts it with the unchanged parser and refuses the other three captured interface descriptors. The [fixture](../tests/fixtures/razer-basilisk-v3-captured-descriptors.json) and [detailed provenance](../docs/reverse-engineering/native-razer-bridge.md#captured-basilisk-v3-descriptor-evidence) preserve the evidence. This supplies no complete `1532:00cb` descriptor or macOS physical qualification; selected-handle admission remains mandatory for both models.
 
 After admission, the companion runs the existing Razer reader and setters for DPI, stored DPI stages/table, active stage, polling rate and the optional overall-brightness group. Available controls come from actual accepted reads. Overall brightness uses raw integer levels 0–255. No lighting effects, per-zone controls, buttons, firmware or persistence behavior are added by the Bridge.
 

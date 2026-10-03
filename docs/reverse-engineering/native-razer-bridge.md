@@ -1,6 +1,6 @@
 # Experimental macOS native Razer access
 
-The native Bridge targets only wired Basilisk V3 `1532:0099` and Basilisk V3 35K `1532:00cb`. It reuses the existing Razer session through a real HIDAPI transport. Source review and synthetic checks do not establish that either retail mouse passes native descriptor admission or operates correctly on macOS. Physical compatibility, visible lighting behavior and persistence remain unverified.
+The native Bridge targets only wired Basilisk V3 `1532:0099` and Basilisk V3 35K `1532:00cb`. It reuses the existing Razer session through a real HIDAPI transport. A published Windows capture of `1532:0099` now supplies a complete interface-3 report descriptor that passes the unchanged parser offline. This does not establish that either retail mouse passes native admission or operates correctly on macOS. Physical compatibility, visible lighting behavior and persistence remain unverified.
 
 ## Pinned transport facts
 
@@ -11,6 +11,23 @@ The native Bridge targets only wired Basilisk V3 `1532:0099` and Basilisk V3 35K
 The [macOS backend](https://github.com/libusb/hidapi/blob/hidapi-0.15.0/mac/hid.c#L1101) strips the leading zero before the OS SET call and restores the API count for an unnumbered GET. The returned SET count establishes API completion, not a vendor acknowledgement or accepted setting. Existing Razer command/transaction checks and independent GET readback remain necessary. These synchronous Feature calls have no timeout argument; the child process supplies the cancellation boundary.
 
 HIDAPI 0.15 reads the macOS interface number from IOHID metadata or a bounded parent search. Missing interface metadata is rejected. [OpenRazer issue 2919](https://github.com/openrazer/openrazer/issues/2919) includes an interface-3 Linux path for V3 35K, but does not provide the missing usable raw descriptor or qualified macOS exchanges. It is supporting context, not proof of native compatibility.
+
+## Captured Basilisk V3 descriptor evidence
+
+[OpenRazer PR 1703](https://github.com/openrazer/openrazer/pull/1703) includes the public [Basilisk V3 USB capture archive](https://github.com/openrazer/openrazer/files/7697919/basilisk-v3-pcaps.zip). The `plugged-in.pcapng` member records Windows 10 (21H1), build 19043, in 2021. Device descriptor packets 25/26 identify `1532:0099` with USB `bcdDevice=0x0200`; this release field is **not a vendor firmware version**. Configuration packets 29/30 return 109 bytes and declare the report descriptor lengths below.
+
+| USB interface | Report request/response packets | Requested bytes | Returned / configuration-declared bytes |
+| ------------- | ------------------------------- | --------------- | --------------------------------------- |
+| 0             | 55 / 56                         | 143             | 79                                      |
+| 1             | 61 / 62                         | 223             | 159                                     |
+| 2             | 67 / 68                         | 125             | 61                                      |
+| 3             | 73 / 74                         | 86              | 22                                      |
+
+Interface 3's GET_DESCRIPTOR request has `wValue=0x2200`, `wIndex=3` and `wLength=86`. Its 22 returned bytes exactly match the HID descriptor's `wDescriptorLength=22`; the larger requested length does not make this captured descriptor incomplete. Those bytes declare one Consumer `0x0c:0x01` Application collection, with an unnumbered Feature report of 8 bits × 90 fields (720 bits). The Feature's constant flag is preserved in the captured bytes and counted by the existing parser. Offline production admission accepts this interface and refuses the captured descriptors for interfaces 0, 1 and 2 without changing the gate.
+
+The [compact regression fixture](../../tests/fixtures/razer-basilisk-v3-captured-descriptors.json) contains all four exact descriptor payloads, their SHA-256 hashes, packet references and length provenance. Archive SHA-256 is `96c472e36f8a18c844b694585a8c55c49c8eeee7c3490206e84136ff175d66f6`; `plugged-in.pcapng` SHA-256 is `f34ba8a59b47b2b8cb3235798096d253504916c23ddec694b25b683954c1f7d7`. Extraction matches the report GET_DESCRIPTOR requests to their USBPcap responses and checks each actual payload against its configuration-declared length. The fixture excludes the full archive/capture, device paths, serials and captured input events.
+
+This establishes a real captured `0099` descriptor regression, not macOS HIDAPI behavior, current retail firmware coverage, settings read/write success or physical qualification. No complete `1532:00cb` descriptor is supplied by this capture. Both exact models still require the native metadata, descriptor and protocol checks on the selected macOS handle.
 
 ## Native admission
 
