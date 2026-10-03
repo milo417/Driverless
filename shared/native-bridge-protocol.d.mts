@@ -101,7 +101,10 @@ export function isInspectionReply(
   candidate: Candidate,
   source: Source
 ): value is InspectionReply;
-export function isNativeState(value: unknown): value is DeviceRuntimeState;
+export function isNativeState(
+  value: unknown,
+  context?: { adapter: { adapterId: string }; snapshot: { vendorId: number } }
+): value is DeviceRuntimeState;
 export function isDeviceError(value: unknown): value is DeviceErrorData;
 export function isWriteResult(value: unknown): value is WriteResult<DeviceRuntimeState>;
 export function isStateReply(

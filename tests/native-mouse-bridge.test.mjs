@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { createAliasedTestServer } from './helpers/vite.mjs';
-import { isNativeState, isWriteResult } from '../shared/native-bridge-protocol.mjs';
+import { MAX_STATE_BYTES, isNativeState, isWriteResult } from '../shared/native-bridge-protocol.mjs';
 const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { MouseBridgeConnection, BridgeError } = await vite.ssrLoadModule('/lib/native/mouse-bridge.ts');
@@ -97,7 +97,10 @@ const result = body =>
 function stream(value) {
   return new Response(value, { headers: { 'Content-Type': 'application/x-ndjson' } });
 }
-function fixture(t) {
+function fixture(
+  t,
+  { admittedCandidate = candidate, admittedSelection = selection, runtimeState = state } = {}
+) {
   const calls = [],
     handlers = [];
   const owner = new MouseBridgeConnection('http://127.0.0.1:17847', async (url, options) => {
@@ -110,8 +113,17 @@ function fixture(t) {
     if (route === '/v1/pair')
       return json({ protocol: 3, source: 'mock', sessionId: 'b'.repeat(64), expiresAt: expiry() });
     if (route === '/v1/candidates')
-      return json({ source: 'mock', candidates: [candidate], expiresAt: expiry() });
-    if (route === '/v1/inspect') return json({ source: 'mock', inspection, selection, expiresAt: expiry() });
+      return json({ source: 'mock', candidates: [admittedCandidate], expiresAt: expiry() });
+    if (route === '/v1/inspect')
+      return json({
+        source: 'mock',
+        inspection: {
+          ...inspection,
+          candidate: Object.fromEntries(Object.entries(admittedCandidate).filter(([key]) => key !== 'id'))
+        },
+        selection: admittedSelection,
+        expiresAt: expiry()
+      });
     if (route === '/v1/connect' || route === '/v1/read')
       return json({
         protocol: 3,
@@ -119,22 +131,31 @@ function fixture(t) {
         generation: '3'.repeat(32),
         operationId: body.operationId,
         observedRevision: '5'.repeat(32),
-        state,
+        state: runtimeState,
         expiresAt: expiry()
       });
-    if (route === '/v1/write') return stream(JSON.stringify(result(body)) + '\n');
+    if (route === '/v1/write')
+      return stream(
+        JSON.stringify({
+          ...result(body),
+          result: { state: { ...runtimeState, dpi: { ...runtimeState.dpi, current: 2000 } } }
+        }) + '\n'
+      );
     if (route === '/v1/disconnect') return json({ closed: true });
     throw Error('Unexpected route');
   });
   t.after(() => owner.cancel());
-  async function ready() {
+  async function admit() {
     await owner.pair('c'.repeat(64));
     await owner.list();
-    const admitted = await owner.inspect(candidate);
-    const session = owner.createSession(admitted.selection);
+    const admitted = await owner.inspect(admittedCandidate);
+    return owner.createSession(admitted.selection);
+  }
+  async function ready() {
+    const session = await admit();
     return { session, initial: await session.connect() };
   }
-  return { owner, calls, handlers, ready };
+  return { owner, calls, handlers, admit, ready };
 }
 
 test('one memory owner has explicit pair/list/inspect/connect; connect reads fresh correlated state', async t => {
@@ -737,4 +758,218 @@ test('Bridge Smart Reel values reject before fetch and exact writes preserve the
   const accepted = await session.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true });
   assert.deepEqual(accepted.state.settingGroups, [brightnessGroup, smartReelGroup]);
   assert.equal(accepted.transition, undefined);
+});
+
+const hidppState = {
+  adapterId: 'logitech-hidpp20-wired',
+  model: 'Device-reported G203 name',
+  protocolVersion: '2.0',
+  connection: 'wired',
+  hardwareVerified: false,
+  writeMode: 'experimental-volatile',
+  dpi: { current: 1600, min: 200, max: 8000, step: 50, default: 800 },
+  liftOffDistance: { current: 1, options: [1, 2, 3], levels: { 1: 'low', 2: 'medium', 3: 'high' } }
+};
+const hidppCandidate = { ...candidate, vendorId: 0x046d, productId: 0xc092 };
+const hidppSelection = {
+  ...selection,
+  snapshot: { ...selection.snapshot, vendorId: 0x046d, productId: 0xc092, productName: 'G203 LIGHTSYNC' },
+  adapter: {
+    ...selection.adapter,
+    adapterId: hidppState.adapterId,
+    model: 'G203 LIGHTSYNC',
+    vendorId: 0x046d,
+    productId: 0xc092,
+    writeMode: 'experimental-volatile'
+  }
+};
+const hidppFixture = {
+  admittedCandidate: hidppCandidate,
+  admittedSelection: hidppSelection,
+  runtimeState: hidppState
+};
+
+test('context checks schema family and adapter while no-context callers retain the bounded union', () => {
+  const spoofedRazer = { ...state, adapterId: hidppState.adapterId };
+  for (const runtime of [state, hidppState, spoofedRazer]) assert.equal(isNativeState(runtime), true);
+  assert.equal(isNativeState(state, selection), true);
+  assert.equal(isNativeState(hidppState, hidppSelection), true);
+  assert.equal(isNativeState(hidppState, selection), false);
+  assert.equal(isNativeState(spoofedRazer, hidppSelection), false);
+  assert.equal(isNativeState({ ...state, adapterId: 'other-razer-adapter' }, selection), false);
+  // Even matching adapter text cannot admit the other schema family.
+  assert.equal(
+    isNativeState(hidppState, { snapshot: selection.snapshot, adapter: { adapterId: hidppState.adapterId } }),
+    false
+  );
+  for (const runtime of [state, hidppState])
+    assert.equal(
+      isNativeState(runtime, { snapshot: { vendorId: 0x24ae }, adapter: { adapterId: runtime.adapterId } }),
+      false
+    );
+  for (const malformed of [
+    null,
+    {},
+    { ...state, dpiControl: {} },
+    { ...hidppState, protocolVersion: 'bad' }
+  ]) {
+    assert.equal(isNativeState(malformed), false);
+    assert.equal(isNativeState(malformed, selection), false);
+    assert.equal(isNativeState(malformed, hidppSelection), false);
+  }
+  const bounded = {
+    ...state,
+    featureIssues: Array.from({ length: 59 }, () => ({ feature: 'dpi', message: 'x'.repeat(2048) }))
+  };
+  const excess = new TextEncoder().encode(JSON.stringify(bounded)).length - MAX_STATE_BYTES;
+  assert.ok(excess > 0 && excess < 2048);
+  bounded.featureIssues.at(-1).message = 'x'.repeat(2048 - excess);
+  assert.equal(new TextEncoder().encode(JSON.stringify(bounded)).length, MAX_STATE_BYTES);
+  for (const context of [undefined, selection]) {
+    assert.equal(isNativeState(bounded, context), true);
+    const tooLarge = structuredClone(bounded);
+    tooLarge.featureIssues.at(-1).message += 'x';
+    assert.equal(isNativeState(tooLarge, context), false);
+  }
+  assert.equal(
+    isNativeState(
+      { ...hidppState, dpi: { ...hidppState.dpi, values: Array(4097).fill(200) } },
+      hidppSelection
+    ),
+    false
+  );
+});
+
+for (const [label, options, invalidState] of [
+  ['Razer receives HID++', {}, hidppState],
+  [
+    'HID++ receives Razer with its matching adapter',
+    hidppFixture,
+    { ...state, adapterId: hidppState.adapterId }
+  ],
+  ['Razer receives wrong adapter in its own family', {}, { ...state, adapterId: 'other-razer-adapter' }]
+])
+  for (const stage of ['connect', 'read', 'write', 'transition-before'])
+    test(`${stage} rejects ${label} before revision acceptance and releases once`, async t => {
+      const { owner, admit, handlers, calls } = fixture(t, options);
+      const session = await admit();
+      const accepted = [];
+      const accept = session.accept;
+      t.mock.method(session, 'accept', function (generation, revision) {
+        accepted.push({ generation, revision });
+        return accept.call(this, generation, revision);
+      });
+      if (stage !== 'connect') await session.connect();
+      const previousAccepts = accepted.length;
+      const write = stage === 'write' || stage === 'transition-before';
+      let interrupted;
+      session.addEventListener('disconnect', event => (interrupted = event.detail));
+      handlers.push(request => {
+        if (!write)
+          return json({
+            protocol: 3,
+            source: 'mock',
+            generation: '3'.repeat(32),
+            operationId: request.body.operationId,
+            observedRevision: '6'.repeat(32),
+            state: invalidState,
+            expiresAt: expiry()
+          });
+        const terminal = result(request.body);
+        terminal.result.state = stage === 'write' ? invalidState : (options.runtimeState ?? state);
+        if (stage === 'transition-before')
+          terminal.result.transition = {
+            intent: { kind: 'scalar', setting: 'dpi', value: 2000 },
+            before: invalidState,
+            fromTarget: 'old',
+            toTarget: 'new'
+          };
+        return stream(JSON.stringify(terminal) + '\n');
+      });
+      const pending = write
+        ? session.setDpi(2000, { confirm: true })
+        : stage === 'connect'
+          ? session.connect()
+          : session.read();
+      await assert.rejects(pending, cause =>
+        write ? cause.mayHaveChanged === true && cause.terminal === true : cause.code === 'invalid_response'
+      );
+      assert.equal(owner.lastError, 'invalid_response');
+      assert.equal(owner.paired, false);
+      assert.equal(session.generation, null);
+      assert.equal(session.revision, null);
+      assert.equal(accepted.length, previousAccepts);
+      assert.equal(interrupted.mayHaveChanged, write);
+      assert.equal(interrupted.terminal, true);
+      assert.equal(calls.filter(request => request.route === '/v1/write').length, write ? 1 : 0);
+      await owner.disconnect();
+      assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
+      await assert.rejects(session.read(), cause => cause.code === 'invalid_session');
+      if (write)
+        await assert.rejects(
+          session.setDpi(2000, { confirm: true }),
+          cause => cause.code === 'not-connected'
+        );
+      assert.equal(calls.filter(request => request.route === '/v1/write').length, write ? 1 : 0);
+    });
+
+for (const [label, options] of [
+  ['Razer read-only degradation', { runtimeState: { ...state, writeMode: 'read-only' } }],
+  ['HID++ device-reported model', hidppFixture]
+])
+  test(`connect/read/write accept legitimate ${label} without identity-text mirroring`, async t => {
+    const { owner, ready, handlers } = fixture(t, options);
+    const { session, initial } = await ready();
+    assert.deepEqual(initial, options.runtimeState);
+    assert.deepEqual(await session.read(), options.runtimeState);
+    handlers.push(request => {
+      const terminal = result(request.body);
+      terminal.result.state = options.runtimeState;
+      terminal.result.transition = {
+        intent: { kind: 'scalar', setting: 'dpi', value: 2000 },
+        before: options.runtimeState,
+        fromTarget: 'old',
+        toTarget: 'new'
+      };
+      return stream(JSON.stringify(terminal) + '\n');
+    });
+    const accepted = await session.setDpi(2000, { confirm: true });
+    assert.deepEqual(accepted.state, options.runtimeState);
+    assert.deepEqual(accepted.transition.before, options.runtimeState);
+    assert.equal(session.revision, '4'.repeat(32));
+    assert.equal(owner.paired, true);
+  });
+
+test('contradictory write terminal is rejected only after clean EOF and never accepted', async t => {
+  const { ready, owner, calls, handlers } = fixture(t);
+  const { session } = await ready();
+  let control, body;
+  handlers.push(request => {
+    body = request.body;
+    return stream(
+      new ReadableStream({
+        start(value) {
+          control = value;
+        }
+      })
+    );
+  });
+  let settled = false;
+  const pending = session.setDpi(2000, { confirm: true }).finally(() => (settled = true));
+  const rejection = assert.rejects(pending, cause => cause.mayHaveChanged && cause.terminal);
+  await delay(0);
+  const terminal = result(body);
+  terminal.result.state = hidppState;
+  control.enqueue(new TextEncoder().encode(JSON.stringify(terminal) + '\n'));
+  await delay(0);
+  assert.equal(settled, false);
+  assert.equal(owner.paired, true);
+  assert.equal(session.revision, '5'.repeat(32));
+  control.close();
+  await rejection;
+  assert.equal(owner.lastError, 'invalid_response');
+  assert.equal(session.revision, null);
+  await owner.disconnect();
+  assert.equal(calls.filter(request => request.route === '/v1/write').length, 1);
+  assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
 });
