@@ -204,6 +204,12 @@ export function encodeEepromRateScalarWrite(rate: number): Uint8Array<ArrayBuffe
   const value = encodeEepromRate(rate);
   return encodeBoundedWrite(0, Uint8Array.of(value, (85 - value) & 255));
 }
+/** Active-stage selection changes only the index/complement pair, never count or DPI records. */
+export function encodeEepromActiveStageWrite(index: number): Uint8Array<ArrayBuffer> {
+  if (!Number.isInteger(index) || index < 0 || index > 7)
+    throw new Error('Unsupported EEPROM active stage index.');
+  return encodeBoundedWrite(4, Uint8Array.of(index, 85 - index));
+}
 export function encodeEepromSensorModeWrite(mode: number): Uint8Array<ArrayBuffer> {
   if (mode !== 0 && mode !== 1) throw new Error('Unsupported EEPROM sensor mode.');
   return encodeBoundedWrite(185, Uint8Array.of(mode, 85 - mode));

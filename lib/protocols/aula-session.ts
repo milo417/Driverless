@@ -7,6 +7,7 @@ import type { WriteTarget } from './core/write-gate';
 import {
   decodeEepromResponse,
   encodeEepromRead,
+  encodeEepromActiveStageWrite,
   encodeEepromSimple,
   updateEepromScalar
 } from './eeprom16-codec';
@@ -16,6 +17,8 @@ import {
   AULA_ADDRESSES,
   aulaPollingOptions,
   decodeAulaIdentity,
+  decodeAulaActiveStage,
+  type AulaActiveStage,
   decodeAulaSetting,
   encodeAulaIdentityRead,
   encodeAulaSetting,
@@ -30,6 +33,7 @@ type Snapshot = {
   bytes: Uint8Array;
   known: Uint8Array;
   values: Partial<Record<AulaSetting, number>>;
+  stage?: AulaActiveStage;
 };
 const settings = Object.keys(AULA_ADDRESSES) as AulaSetting[];
 /** Changes found by a read keep the session and need a new read before the next edit. */
@@ -128,9 +132,14 @@ function same(a: Snapshot, b: Snapshot): boolean {
     a.bytes.every((byte, i) => !a.known[i] || !b.known[i] || byte === b.bytes[i])
   );
 }
+/** Stage edits must retain every previously observed byte, including optional pages. */
+function preservesKnown(a: Snapshot, b: Snapshot): boolean {
+  return same(a, b) && a.known.every((known, i) => !known || !!b.known[i]);
+}
 class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseSession {
   private pages = new Map<number, string>();
   private profileIssue?: string;
+  private stageIssue?: string;
   private fieldIssues = new Map<AulaSetting, string>();
   constructor(
     device: HidTransport,
@@ -244,7 +253,14 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         'AULA current rate is outside the native endpoint and type options.'
       );
     }
-    return { identity, profile, bytes, known, values };
+    let stage: AulaActiveStage | undefined;
+    try {
+      if (!known.slice(2, 6).every(Boolean)) throw new Error('AULA active DPI stage page is unavailable.');
+      stage = decodeAulaActiveStage(bytes);
+    } catch (error) {
+      this.stageIssue = String(error);
+    }
+    return { identity, profile, bytes, known, values, stage };
   }
   private async snapshot(): Promise<Snapshot> {
     const first = await this.sample(),
@@ -256,6 +272,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         CONFLICT
       );
     for (const setting of settings) if (this.fieldIssues.has(setting)) delete last.values[setting];
+    if (this.stageIssue) delete last.stage;
     return last;
   }
   private publish(snapshot: Snapshot): DeviceRuntimeState {
@@ -311,6 +328,21 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
           }
         ]
       });
+    if (snapshot.stage)
+      groups.push({
+        id: 'aula-active-dpi-stage',
+        label: { zh: '当前 DPI 档位', en: 'Active DPI stage' },
+        section: 'performance',
+        fields: [
+          {
+            key: 'stage',
+            label: { zh: '档位', en: 'Stage' },
+            kind: 'number',
+            current: snapshot.stage.index + 1,
+            options: Array.from({ length: snapshot.stage.count }, (_, i) => i + 1)
+          }
+        ]
+      });
     if (groups.length) state.settingGroups = groups;
     const issues: NonNullable<DeviceRuntimeState['featureIssues']> = [...this.fieldIssues].map(
       ([setting, message]) => ({
@@ -323,6 +355,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         message
       })
     );
+    if (this.stageIssue) issues.push({ feature: 'dpi', message: this.stageIssue });
     if (this.profileIssue) issues.push({ feature: 'profile', message: this.profileIssue });
     if (issues.length) state.featureIssues = issues;
     return this.showState(state, snapshot);
@@ -338,6 +371,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       this.pages.clear();
       this.fieldIssues.clear();
       this.profileIssue = undefined;
+      this.stageIssue = undefined;
       return this.publish(await this.snapshot());
     });
   }
@@ -428,12 +462,58 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
   setDebounce(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.set('debounce', value, consent);
   }
+  private setActiveStage(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+    return this.writeSetting({ setting: 'settingGroup', item: 'aula-active-dpi-stage' }, consent, () => {
+      if (!Number.isInteger(value) || value < 1 || value > (this.shown?.stage?.count ?? 0))
+        throw this.fail('invalid-value', 'Unsupported AULA active DPI stage.', { setting: 'settingGroup' });
+      if (!this.shown?.stage || this.shown.profile === undefined || this.refreshRequired)
+        throw this.fail('stale', 'Refresh the AULA stage and profile before editing.', {
+          setting: 'settingGroup'
+        });
+      const shown = structuredClone(this.shown);
+      return async () => {
+        if (!this.shown || this.refreshRequired || !preservesKnown(shown, this.shown))
+          throw this.fail(
+            'stale',
+            'AULA settings changed since the stage edit was requested. Refresh settings.',
+            CONFLICT
+          );
+        const before = await this.snapshot();
+        if (!before.stage || !preservesKnown(shown, before))
+          throw this.fail(
+            'stale',
+            'AULA stage preflight changed or lost known data. Refresh settings.',
+            CONFLICT
+          );
+        const index = value - 1;
+        if (before.stage.index === index) return this.publish(before);
+        const expected = structuredClone(before);
+        expected.bytes = updateEepromScalar(before.bytes, 4, index);
+        await this.sending(() => this.command(encodeEepromActiveStageWrite(index)));
+        const after = await this.verifying(() => this.snapshot());
+        if (after.stage?.index !== index || !preservesKnown(expected, after))
+          throw this.fail(
+            'readback-mismatch',
+            'AULA independent stage readback did not confirm the write or preserve known data. No SET was repeated; refresh settings.',
+            CONFLICT
+          );
+        return this.publish(after);
+      };
+    });
+  }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
   ): Promise<DeviceRuntimeState> {
-    const field = id === 'aula-ripple' ? 'enabled' : id === 'aula-sleep' ? 'seconds' : undefined;
+    const field =
+      id === 'aula-ripple'
+        ? 'enabled'
+        : id === 'aula-sleep'
+          ? 'seconds'
+          : id === 'aula-active-dpi-stage'
+            ? 'stage'
+            : undefined;
     if (
       !field ||
       !values ||
@@ -448,11 +528,15 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
           setting: 'settingGroup'
         })
       );
+    if (id === 'aula-active-dpi-stage') return this.setActiveStage(values.stage, consent);
     return this.set(id === 'aula-ripple' ? 'ripple' : 'sleep', values[field], consent);
   }
   setDpi(): Promise<DeviceRuntimeState> {
     return Promise.reject(
-      this.fail('unsupported', 'AULA DPI editing is not implemented.', { keepSession: true, setting: 'dpi' })
+      this.fail('unsupported', 'AULA numeric DPI editing is not implemented.', {
+        keepSession: true,
+        setting: 'dpi'
+      })
     );
   }
   setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {

@@ -722,8 +722,8 @@ export function adapterFunctions(adapter: AdapterCandidate, en: boolean) {
       'Four named models and their wired/receiver pairs: valid replies expose DPI stages, polling, sensor, power, colors, buttons and shortcuts with independent readback. No hardware verification.'
     ],
     'aula-native-eeprom': [
-      '先核验 CID/MID、连接及当前配置，再按实际回复开放回报率、LOD、消抖、Motion Sync、直线与波纹修正、休眠和传感器模式。DPI 编辑未实现；共享 USB 编号不证明品牌。未实机验证。',
-      'Verify CID/MID, connection and current profile before exposing polling, LOD, debounce, Motion Sync, angle snapping, ripple, sleep and sensor mode from actual replies. DPI editing is not implemented; shared USB IDs do not establish the brand. No hardware verification.'
+      '先核验 CID/MID、连接及当前配置，再按实际回复开放回报率、LOD、消抖、Motion Sync、直线与波纹修正、休眠和传感器模式。可按读回的档位数选择当前 DPI 档位，数值 DPI 编辑未实现；共享 USB 编号不证明品牌。未实机验证。',
+      'Verify CID/MID, connection and current profile before exposing polling, LOD, debounce, Motion Sync, angle snapping, ripple, sleep and sensor mode from actual replies. Active DPI stage selection uses the returned stage count; numeric DPI editing is not implemented. Shared USB IDs do not establish the brand. No hardware verification.'
     ],
     'gwolves-htm-readback': [
       '旧 HTM 接口仅可读取当前配置、DPI 与回报率，不开放写入。未实机验证。',

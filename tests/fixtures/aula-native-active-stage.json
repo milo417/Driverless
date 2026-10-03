@@ -1,0 +1,74 @@
+{
+  "source": "AULA HUB native Mouse-Btys7r-O.js",
+  "sha256": "68674b3b52da0c9c1de7b24f1c7918e7bdac1dfa51cb077c408e7926cb1fbce6",
+  "method": "Original pinned JS methods executed in isolated VM with recording send stub. No HID or vendor application, no response/persistence claim.",
+  "spans": [
+    {
+      "name": "stageRead",
+      "startByte": 38441,
+      "endByte": 38624,
+      "sha256": "984067a115fe27f7aa9126f93d993dbc44873eaef1bd475f98b7c110a0b9ffb8"
+    },
+    {
+      "name": "stageArray",
+      "startByte": 38624,
+      "endByte": 38748,
+      "sha256": "5258c464c7730e3d316671ffe2807238e1c1622e49873c18ffaf9cf612110b3c"
+    },
+    {
+      "name": "stageWrite",
+      "startByte": 39350,
+      "endByte": 39466,
+      "sha256": "a1c7da66a73a30cf0906c6c1c29e30e75e74a0f4ae4222479565f98382d7a880"
+    },
+    {
+      "name": "scalarWrite",
+      "startByte": 34082,
+      "endByte": 34338,
+      "sha256": "d806fd892f21c9d2ed6ecf61f5a153d163f9aeeeab4e8a204a848caaf14b631f"
+    }
+  ],
+  "vectors": [
+    {
+      "method": "Set_MS_CurrentDPI",
+      "wireIndex": 0,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000040200550000000000000000eb"
+        }
+      ]
+    },
+    {
+      "method": "Set_MS_CurrentDPI",
+      "wireIndex": 1,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000040201540000000000000000eb"
+        }
+      ]
+    },
+    {
+      "method": "Set_MS_CurrentDPI",
+      "wireIndex": 5,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "070000040205500000000000000000eb"
+        }
+      ]
+    },
+    {
+      "method": "Set_MS_CurrentDPI",
+      "wireIndex": 7,
+      "frames": [
+        {
+          "reportId": 8,
+          "hex": "0700000402074e0000000000000000eb"
+        }
+      ]
+    }
+  ],
+  "hardwareVerified": false
+}

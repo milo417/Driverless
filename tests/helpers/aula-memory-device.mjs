@@ -111,7 +111,7 @@ export class AulaMemoryDevice extends EventTarget {
       if (this.failedPages.has(address)) status = 1;
     } else if (q[0] === 7) {
       assert.equal(q[4], 2);
-      assert.ok([0, 10, 169, 171, 173, 175, 177, 185].includes(address));
+      assert.ok([0, 4, 10, 169, 171, 173, 175, 177, 185].includes(address));
       assert.equal((q[5] + q[6]) & 255, 85);
       if (!this.ignoreWrite) this.flash.set(q.slice(5, 7), address);
       await this.afterWrite?.(q);
