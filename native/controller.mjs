@@ -1093,10 +1093,11 @@ export async function startInspectorController({
       resolveListen();
     });
   });
-  expectedHost = `127.0.0.1:${server.address().port}`;
+  const url = `http://127.0.0.1:${server.address().port}`;
+  expectedHost = new URL(url).host;
   let closing;
   return {
-    url: `http://${expectedHost}`,
+    url,
     pairingCode,
     close() {
       if (closing) return closing;
