@@ -10,7 +10,31 @@ This optional local companion connects Driverless to selected macOS HID interfac
 
 The existing WebHID Rapoo adapter for `4610/4611/4612` is separate. Receivers, Pro variants, other Razer IDs and other interfaces are outside this native settings scope. A listed interface is a candidate; it does not establish that settings are accessible.
 
-## Run the companion
+## Foreground folder package
+
+`npm run bridge:package --` builds an arm64 macOS folder from explicit local inputs. It requires a standalone official Node 22.x binary (at least 22.13.0), its complete matching LICENSE and a small provenance JSON, plus hidapi headers, dylib and notices. It downloads and installs nothing. The builder checks actual Node version/architecture, byte hashes and Mach-O dependencies/minimum OS, then uses the existing compiler and runtime bundler. Example maintainer invocation:
+
+```sh
+npm run bridge:package -- \
+  --output output/local-bridge-package \
+  --node /inputs/node/bin/node \
+  --node-license /inputs/node/LICENSE \
+  --node-provenance /inputs/NODE-PROVENANCE.json \
+  --hidapi-include /inputs/hidapi/include/hidapi \
+  --hidapi-library /inputs/hidapi/lib/libhidapi.0.dylib \
+  --hidapi-license /inputs/hidapi/LICENSE.txt \
+  --hidapi-bsd-license /inputs/hidapi/LICENSE-bsd.txt
+```
+
+Provenance has exactly `version`, `architecture`, `archiveUrl`, `archiveSha256`, `binarySha256`, and `licenseSha256`; use the official `https://nodejs.org/dist/v<VERSION>/node-v<VERSION>-darwin-arm64.tar.gz` URL and SHA-256 values. Selecting a current official distribution and verifying its archive precede the build; these fields describe the supplied input and do not certify security. The complete Node and hidapi notices are copied verbatim. Driverless's generated notice identifies its source/revision without granting a license or redistribution rights. This workflow currently creates local private artifacts.
+
+The output path must not exist, even as an empty directory or symlink. A private staging child becomes `Driverless Bridge` only after all checks pass. The package has its own Node, controller, shared modules, worker and bundled Razer runtime; it needs no checkout, compiler, Node installation or external hidapi installation at launch. The production worker loads only its sibling copied hidapi library and system dependencies. Only the copy's ID/RPATH and ad-hoc signature change. The manifest records source/input/output hashes, actual architecture and component OS floors; source hashes describe the selected source trees, not a dependency-closure proof.
+
+Move the ready folder as a whole. From Terminal, run the quoted absolute path to `Start Driverless Bridge.command`, enter the exact page origin, and keep the terminal open for its per-start pairing code. The launcher clears preload/library-search overrides for its process and execs the existing controller; optional arguments such as `--port 0` go to its existing parser. Ctrl+C stops it and retires its child. Add `--mock` at build time for a folder containing only the strict fake worker and no hidapi dylib; that launcher always chooses mock mode.
+
+The supplied production dylib currently requires macOS 26; the compiler target follows the maximum input minimum and the emitted components are inspected. Static minimum-version and signature checks do not establish macOS 26 execution, real dynamic linking, physical HID operation, Finder launch, Gatekeeper, notarization or hosted-browser loopback permission. Node retains its existing signature; ad-hoc worker/library signatures are separate from Developer ID and notarization.
+
+## Run from the checkout
 
 Use macOS, Node.js 22.13 or newer, a C compiler and an existing hidapi 0.15 installation. The build does not install dependencies, request elevated privileges or configure a background service. Run the repository's browser app or use a Driverless page at an origin you control.
 
@@ -64,6 +88,14 @@ npm run bridge:start -- --mock --origin http://127.0.0.1:3000
 ```
 
 Mock mode does not load the native HID library. The page and exports identify mock observations. Only the local launch command chooses the backend; HTTP clients cannot change it. The production controller and Razer session run against the same worker boundary in both modes.
+
+The package checks opt in to supplied runtime inputs containing `node-extracted/bin/node`, `node-extracted/LICENSE` and `NODE-PROVENANCE.json`:
+
+```sh
+DRIVERLESS_PACKAGE_INPUTS_DIR=/absolute/runtime-inputs node --test tests/native-bridge-package.test.mjs
+```
+
+They skip on non-arm64 macOS hosts or when explicit inputs are absent; no runtime is downloaded. The package execution checks use only the strict fake worker and vendored hidapi headers/notices, including relocation, actual loopback HTTP, Razer runtime loading and signal/reap behavior. A production package is compiled and inspected separately without launching it.
 
 Targeted native, controller, descriptor, browser-client and component tests live under `tests/`. Compile the real backend separately without starting it to check the installed library and native symbols. Passing fake-native or component checks does not establish physical compatibility, other operating-system support or browser permission behavior.
 

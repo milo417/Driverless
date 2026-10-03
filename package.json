@@ -10,6 +10,7 @@
     "bridge:build": "node native/build.mjs",
     "bridge:start": "node native/controller.mjs",
     "build": "npm run build:website",
+    "bridge:package": "node native/package.mjs",
     "test": "node scripts/verify.mjs",
     "db:migrate": "node server/migrate.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --max-warnings 0",
