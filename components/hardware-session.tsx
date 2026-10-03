@@ -50,6 +50,11 @@ import { closeRetainedMouseSessions, retainedMouseSessionsFor } from '@/lib/prot
 import { deviceErrorData, type DeviceError } from '@/lib/protocols/core/device-error';
 import { formatDeviceError } from '@/lib/protocols/core/error-text';
 import { observeWriteProgress, type DeviceWritePhase } from '@/lib/protocols/write-progress';
+import {
+  sessionDiagnosticExport,
+  sessionDiagnosticOutcome,
+  type SessionDiagnosticOutcome
+} from '@/lib/session-diagnostic';
 import './hardware-session.css';
 
 export interface SupportMatch {
@@ -241,7 +246,12 @@ const WRITE_CUT_OFF: unique symbol = Symbol('write cut off');
 
 type SessionNotice = string | typeof WRITE_CUT_OFF;
 type SessionProblem = { message: string; detail: string };
-type SessionView = { readback: DeviceRuntimeState | null } & (
+type SessionView = {
+  owner: HidDevice;
+  generation: number;
+  readback: DeviceRuntimeState | null;
+  diagnostic: { readAt: string | null; outcome: SessionDiagnosticOutcome | null };
+} & (
   | { kind: 'idle' }
   | { kind: 'reading'; operation: 'connect' | 'read' }
   | { kind: 'writing'; phase: DeviceWritePhase | null }
@@ -250,51 +260,133 @@ type SessionView = { readback: DeviceRuntimeState | null } & (
   | { kind: 'closed'; problem: SessionProblem | null; notice: SessionNotice }
 );
 type SessionViewAction =
-  | { type: 'started'; operation: 'connect' | 'read' | 'write' }
+  | { type: 'started'; operation: 'connect' | 'read' | 'write'; owner: HidDevice; generation: number }
   | { type: 'write-progress'; phase: DeviceWritePhase }
-  | { type: 'readback-accepted'; readback: DeviceRuntimeState }
-  | { type: 'conflict'; problem: SessionProblem; notice: string }
-  | { type: 'failed'; problem: SessionProblem; notice: string }
-  | { type: 'disconnected'; problem: SessionProblem; interruptedWrite: boolean }
+  | { type: 'readback-accepted'; readback: DeviceRuntimeState; readAt: string }
+  | { type: 'conflict'; problem: SessionProblem; notice: string; outcome: SessionDiagnosticOutcome }
+  | { type: 'failed'; problem: SessionProblem; notice: string; outcome: SessionDiagnosticOutcome }
+  | {
+      type: 'disconnected';
+      problem: SessionProblem;
+      interruptedWrite: boolean;
+      generation: number;
+      outcome: SessionDiagnosticOutcome;
+    }
   | { type: 'invalid-offer'; message: string }
-  | { type: 'close-started'; notice: string }
+  | { type: 'close-started'; notice: string; generation: number; interruptedWrite: boolean }
   | { type: 'close-finished' }
-  | { type: 'close-failed'; problem: SessionProblem; notice: string };
+  | { type: 'close-failed'; problem: SessionProblem; notice: string; outcome: SessionDiagnosticOutcome };
+
+function initialSessionView(owner: HidDevice): SessionView {
+  return { kind: 'idle', owner, generation: 0, readback: null, diagnostic: { readAt: null, outcome: null } };
+}
+
+function diagnosticAfterOutcome(view: SessionView, outcome: SessionDiagnosticOutcome) {
+  return {
+    ...view.diagnostic,
+    outcome: {
+      ...outcome,
+      // Only a successful readback confirms what an interrupted write left on the mouse.
+      mayHaveChanged: outcome.mayHaveChanged || view.diagnostic.outcome?.mayHaveChanged === true
+    }
+  };
+}
 
 function sessionViewReducer(view: SessionView, action: SessionViewAction): SessionView {
+  const base = {
+    owner: view.owner,
+    generation: view.generation,
+    readback: view.readback,
+    diagnostic: view.diagnostic
+  };
   switch (action.type) {
-    case 'started':
+    case 'started': {
+      const previous = view.owner === action.owner ? view : initialSessionView(action.owner);
+      const next = {
+        owner: previous.owner,
+        generation: action.generation,
+        readback: previous.readback,
+        diagnostic: previous.diagnostic
+      };
       return action.operation === 'write'
-        ? { kind: 'writing', readback: view.readback, phase: null }
-        : { kind: 'reading', readback: view.readback, operation: action.operation };
+        ? { ...next, kind: 'writing', phase: null }
+        : { ...next, kind: 'reading', operation: action.operation };
+    }
     case 'write-progress':
       return view.kind === 'writing' ? { ...view, phase: action.phase } : view;
     case 'readback-accepted':
-      return { kind: 'idle', readback: action.readback };
+      return {
+        ...base,
+        kind: 'idle',
+        readback: action.readback,
+        diagnostic: { readAt: action.readAt, outcome: null }
+      };
     case 'conflict':
-      return { kind: 'failed-open', readback: view.readback, problem: action.problem, notice: action.notice };
+      return {
+        ...base,
+        kind: 'failed-open',
+        problem: action.problem,
+        notice: action.notice,
+        diagnostic: diagnosticAfterOutcome(view, action.outcome)
+      };
     case 'failed':
-      return { kind: 'closed', readback: view.readback, problem: action.problem, notice: action.notice };
+      return {
+        ...base,
+        kind: 'closed',
+        problem: action.problem,
+        notice: action.notice,
+        diagnostic: diagnosticAfterOutcome(view, action.outcome)
+      };
     case 'disconnected':
       return {
+        ...base,
         kind: 'closed',
+        generation: action.generation,
         readback: view.readback,
         problem: action.problem,
-        notice: action.interruptedWrite ? WRITE_CUT_OFF : ''
+        notice: action.interruptedWrite ? WRITE_CUT_OFF : '',
+        diagnostic: diagnosticAfterOutcome(view, action.outcome)
       };
     case 'invalid-offer':
       return {
+        ...base,
         kind: 'failed-open',
         readback: view.readback,
         problem: { message: action.message, detail: '' },
-        notice: ''
+        notice: '',
+        diagnostic: diagnosticAfterOutcome(
+          view,
+          sessionDiagnosticOutcome('write', 'invalid-offer', undefined, false)
+        )
       };
     case 'close-started':
-      return { kind: 'closing', readback: null, notice: action.notice };
+      return {
+        ...base,
+        kind: 'closing',
+        generation: action.generation,
+        readback: null,
+        notice: action.notice,
+        diagnostic: {
+          readAt: null,
+          outcome: sessionDiagnosticOutcome(
+            'close',
+            'closed',
+            undefined,
+            action.interruptedWrite || view.diagnostic.outcome?.mayHaveChanged === true
+          )
+        }
+      };
     case 'close-finished':
       return view.kind === 'closing' ? { ...view, kind: 'closed', problem: null } : view;
     case 'close-failed':
-      return { kind: 'closed', readback: null, problem: action.problem, notice: action.notice };
+      return {
+        ...base,
+        kind: 'closed',
+        readback: null,
+        problem: action.problem,
+        notice: action.notice,
+        diagnostic: diagnosticAfterOutcome(view, action.outcome)
+      };
   }
 }
 
@@ -336,7 +428,9 @@ export function HardwareSession({
   const activeOperation = useRef<Operation | 'unmounted'>(null);
   const writeProgressCleanup = useRef<(() => void) | null>(null);
   const initialRead = useRef(false);
-  const [view, dispatch] = useReducer(sessionViewReducer, { kind: 'idle', readback: null });
+  const [storedView, dispatch] = useReducer(sessionViewReducer, device, initialSessionView);
+  // The parent keys device selections. This also hides old evidence if a caller replaces the prop in place.
+  const view = storedView.owner === device ? storedView : initialSessionView(device);
   const [lookupConsent, setLookupConsent] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupError, setLookupError] = useState('');
@@ -362,6 +456,18 @@ export function HardwareSession({
   const available = connected && !sessionClosed;
   const busy = operation !== null;
   const readbackStale = !!state && (!available || !!error || operation === 'connect');
+  const exportScope = useMemo(
+    () => ({ device, snapshot, adapter, connected, view }),
+    [device, snapshot, adapter, connected, view]
+  );
+  const activeExportScope = useRef<typeof exportScope | null>(null);
+
+  useEffect(() => {
+    activeExportScope.current = exportScope;
+    return () => {
+      activeExportScope.current = null;
+    };
+  }, [exportScope]);
 
   useEffect(() => {
     // This is the initial selection phase. Callback/dependency refreshes must
@@ -390,6 +496,7 @@ export function HardwareSession({
   const handleDisconnect = useCallback(
     (current: MouseSession, event: Event) => {
       if (session.current !== current) return;
+      const interruptedOperation = activeOperation.current;
       const interruptedWrite = activeOperation.current === 'write';
       writeProgressCleanup.current?.();
       writeProgressCleanup.current = null;
@@ -406,7 +513,18 @@ export function HardwareSession({
           message: hardwareSessionErrorMessage(cause, locale),
           detail: hardwareSessionErrorDetail(cause)
         },
-        interruptedWrite
+        interruptedWrite,
+        generation: generation.current,
+        outcome: sessionDiagnosticOutcome(
+          interruptedOperation === 'connect' ||
+            interruptedOperation === 'read' ||
+            interruptedOperation === 'write'
+            ? interruptedOperation
+            : 'disconnect',
+          'disconnected',
+          cause,
+          interruptedWrite || hardwareSessionMayHaveChanged(cause, null)
+        )
       });
       onStatusChange('failed');
     },
@@ -423,7 +541,7 @@ export function HardwareSession({
       activeOperation.current = kind;
       const token = ++generation.current;
       let stopObserving: (() => void) | undefined;
-      dispatch({ type: 'started', operation: kind });
+      dispatch({ type: 'started', operation: kind, owner: device, generation: token });
       onStatusChange(kind === 'write' ? 'applying' : 'reading');
       try {
         if (!session.current) {
@@ -456,7 +574,7 @@ export function HardwareSession({
         stopObserving?.();
         if (token !== generation.current) return;
         onAccepted?.(next);
-        dispatch({ type: 'readback-accepted', readback: next });
+        dispatch({ type: 'readback-accepted', readback: next, readAt: new Date().toISOString() });
         setDpiSessionId(sessionIdentity.current);
         onStatusChange('ready');
         return next;
@@ -471,6 +589,7 @@ export function HardwareSession({
           dispatch({
             type: 'conflict',
             problem,
+            outcome: sessionDiagnosticOutcome(kind, 'conflict', undefined, false),
             notice: l(
               '设备设置已改变，本次尚未写入。请重新读取并确认草稿。',
               'Device settings changed before this edit was written. Read again and review your draft.'
@@ -482,6 +601,12 @@ export function HardwareSession({
         dispatch({
           type: 'failed',
           problem,
+          outcome: sessionDiagnosticOutcome(
+            kind,
+            'failed',
+            cause,
+            hardwareSessionMayHaveChanged(cause, kind)
+          ),
           notice: hardwareSessionMayHaveChanged(cause, kind)
             ? l(
                 '设置操作未完成，请重新读取设备确认当前值。设备可能已改变。',
@@ -527,6 +652,8 @@ export function HardwareSession({
     if (previous) closingSessions.add(previous);
     dispatch({
       type: 'close-started',
+      generation: token,
+      interruptedWrite,
       notice: interruptedWrite
         ? l(
             '会话已停止，写入可能已经生效。请重新读取确认。',
@@ -545,6 +672,7 @@ export function HardwareSession({
       if (generation.current === token) {
         dispatch({
           type: 'close-failed',
+          outcome: sessionDiagnosticOutcome('close', 'failed', cause),
           problem: {
             message:
               cause instanceof Error
@@ -663,6 +791,29 @@ export function HardwareSession({
     }
   }
 
+  function downloadSessionDetails() {
+    // A download must not revive IO or export an old callback's device/outcome after a retry or unmount.
+    if (
+      activeOperation.current !== null ||
+      activeExportScope.current !== exportScope ||
+      generation.current !== view.generation
+    )
+      return;
+    downloadJson(
+      sessionDiagnosticExport({
+        snapshot,
+        adapter,
+        phase: view.kind,
+        connected,
+        readback: state,
+        readAt: view.diagnostic.readAt,
+        outcome: view.diagnostic.outcome,
+        exportedAt: new Date().toISOString()
+      }),
+      'driverless-session-diagnostic.json'
+    );
+  }
+
   // Once unplugged, the disconnect says it all; a write it interrupted adds its notice.
   const unplugged = !connected;
   const shownNotice =
@@ -734,6 +885,26 @@ export function HardwareSession({
               {l('重新连接', 'Reconnect')}
             </button>
           )}
+        </div>
+      )}
+      {!busy && (unplugged || sessionClosed || error || readbackStale) && (
+        <div className="hs-diagnostic">
+          <p>
+            {state && view.diagnostic.readAt
+              ? l(
+                  '包含上次成功读取的设置和会话结果。设备当前值尚未确认。',
+                  'Includes the last successful read and the session result. Current device values are unconfirmed.'
+                )
+              : l(
+                  '包含会话结果。没有可导出的保留设置。',
+                  'Includes the session result. No retained settings are available.'
+                )}{' '}
+            {l('文件保存到你的电脑，不会上传。', 'Saves a file on your computer. Nothing is uploaded.')}
+          </p>
+          <Button variant="outline" onClick={downloadSessionDetails}>
+            <Download />
+            {l('下载会话信息', 'Download session details')}
+          </Button>
         </div>
       )}
       {/* A new connection is a new HID device with no drafts: offer unsaved macros for download now. */}

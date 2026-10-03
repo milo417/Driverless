@@ -135,6 +135,11 @@ export async function mount(path, exportName, props, mocks = {}) {
   flush();
   return {
     flush,
+    rerender(nextProps) {
+      props = { ...props, ...nextProps };
+      dirty = true;
+      return flush();
+    },
     updatesAfterUnmount: () => [...updatesAfterUnmount],
     nodes: () => nodes(tree),
     find(predicate) {
