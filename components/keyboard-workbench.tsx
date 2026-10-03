@@ -763,12 +763,14 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       keymap[assignment.layer]?.[assignment.row]?.[assignment.col] !== assignment.value
     )
       return;
-    if (assignment.layer === layer && assignment.row === selected.row && assignment.col === selected.col)
-      return;
-    rememberDraft();
-    setLayer(assignment.layer);
-    setSelected({ row: assignment.row, col: assignment.col });
-    setDraft(null);
+    if (assignment.layer !== layer || assignment.row !== selected.row || assignment.col !== selected.col) {
+      rememberDraft();
+      setLayer(assignment.layer);
+      setSelected({ row: assignment.row, col: assignment.col });
+      setDraft(null);
+    }
+    editor.current?.focus();
+    editor.current?.scrollIntoView?.({ block: 'nearest' });
   }
   function chooseCode(value: number) {
     const pending =

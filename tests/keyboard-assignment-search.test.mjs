@@ -115,6 +115,10 @@ test('real keyboard UI search is local, atomic navigation retains drafts, and op
   const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', {
     url: 'https://driverless.test/keyboard'
   });
+  const scrolls = [];
+  dom.window.HTMLElement.prototype.scrollIntoView = function (options) {
+    scrolls.push({ element: this, options });
+  };
   const device = new ReviewKeyboard();
   device.keymap[1][0][1] = 41;
   const hid = Object.assign(new EventTarget(), { requestDevice: async () => [device] });
@@ -176,6 +180,15 @@ test('real keyboard UI search is local, atomic navigation retains drafts, and op
     assert.match(document.querySelector('.kw-change-preview').textContent, /CurrentAChange toC/);
     assert.match(document.querySelector('.kw-assignment-count').textContent, /1 match; showing 1–1/);
     await click(show(0, 0, 0));
+    assert.equal(document.activeElement, document.querySelector('.kw-editor'));
+    assert.deepEqual(
+      scrolls.at(-1),
+      {
+        element: document.querySelector('.kw-editor'),
+        options: { block: 'nearest' }
+      },
+      'Same-target navigation reveals the editor'
+    );
     assert.match(
       document.querySelector('.kw-change-preview').textContent,
       /CurrentAChange toC/,
@@ -191,6 +204,15 @@ test('real keyboard UI search is local, atomic navigation retains drafts, and op
     await type('esc');
     assert.equal(document.querySelectorAll('.kw-assignment-results li').length, 2);
     await click(show(1, 0, 1));
+    assert.equal(document.activeElement, document.querySelector('.kw-editor'));
+    assert.deepEqual(
+      scrolls.at(-1),
+      {
+        element: document.querySelector('.kw-editor'),
+        options: { block: 'nearest' }
+      },
+      'Changed-target navigation reveals the editor'
+    );
     assert.match(position(), /Layer 1Row 0Column 1/);
     assert.match(document.querySelector('.kw-change-preview').textContent, /CurrentEscChange toChoose a key/);
     assert.equal(document.querySelectorAll('.kw-recovery').length, 1);
@@ -223,12 +245,15 @@ test('real keyboard UI search is local, atomic navigation retains drafts, and op
     await click(button('Refresh'));
     assert.ok([...document.querySelectorAll('.kw-assignment-results button')].every(node => node.disabled));
     const pendingReadReports = device.sent.length;
+    const pendingReadScrolls = scrolls.length;
     await act(async () => oldReadbackClick());
     assert.equal(device.sent.length, pendingReadReports, 'Busy navigation adds no reports');
+    assert.equal(scrolls.length, pendingReadScrolls, 'Busy navigation cannot scroll the editor');
     assert.match(position(), /Layer 0Row 0Column 0/);
     await act(async () => device.reply());
     const afterRead = device.sent.length;
     await act(async () => oldReadbackClick());
+    assert.equal(scrolls.length, pendingReadScrolls, 'An obsolete accepted map cannot scroll the editor');
     assert.match(
       position(),
       /Layer 0Row 0Column 0/,
