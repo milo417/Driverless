@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import {
   MAX_MACRO_DRAFT_FILE_BYTES,
@@ -31,10 +31,13 @@ export function MacroDraftImport({
 }) {
   const l = useControlText();
   const id = useId();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const readContext = useMemo(() => ({ scope, slot, enabled }), [scope, slot, enabled]);
   const [preview, setPreview] = useState<ImportedMacroDrafts>();
   const [source, setSource] = useState(0);
   const [error, setError] = useState(false);
-  const [reading, setReading] = useState(false);
+  const [readingContext, setReadingContext] = useState<typeof readContext>();
+  const reading = readingContext === readContext;
   const [acknowledged, setAcknowledged] = useState<DeviceMacroEvent[]>();
   const [semantics, setSemantics] = useState<{
     draft: ImportedMacroDrafts['drafts'][number];
@@ -69,7 +72,7 @@ export function MacroDraftImport({
     request.current.version++;
     setPreview(undefined);
     setError(false);
-    setReading(false);
+    setReadingContext(undefined);
     setAcknowledged(undefined);
     setSemantics(undefined);
   }
@@ -81,7 +84,7 @@ export function MacroDraftImport({
     setAcknowledged(undefined);
     setSemantics(undefined);
     setError(false);
-    setReading(true);
+    setReadingContext(readContext);
     const active = () =>
       token === request.current.version &&
       current.current.enabled &&
@@ -96,17 +99,27 @@ export function MacroDraftImport({
     } catch {
       if (active()) setError(true);
     } finally {
-      if (active()) setReading(false);
+      if (active()) setReadingContext(undefined);
     }
   }
   return (
     <div className="hc-macro-import">
-      <label className="mc-button" htmlFor={id}>
+      <button
+        type="button"
+        className="mc-button"
+        disabled={!enabled}
+        onClick={() => {
+          if (enabled) fileInput.current?.click();
+        }}
+      >
         <Upload size={16} />
         {l('导入宏草稿 JSON', 'Import macro drafts JSON')}
-      </label>
+      </button>
       <input
         id={id}
+        ref={fileInput}
+        className="sr-only"
+        tabIndex={-1}
         type="file"
         accept=".json,application/json"
         disabled={!enabled}

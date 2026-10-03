@@ -291,3 +291,71 @@ test('oversized/invalid files are rejected before preview and disabled import do
   assert.equal(reads, 0);
   h.unmount();
 });
+
+test('a busy transition clears pending file reading without letting an old completion clear a new read', async () => {
+  const h = await importHarness();
+  const deferred = () => {
+    let resolve;
+    const promise = new Promise(yes => {
+      resolve = yes;
+    });
+    return { promise, resolve };
+  };
+  const old = deferred();
+  await h.file({ size: 200, text: () => old.promise });
+  const isReading = () => h.nodes().some(node => node.props?.children === 'Reading draft file…');
+  assert.equal(isReading(), true);
+  h.props.enabled = false;
+  h.rerender(h.props);
+  assert.equal(isReading(), false);
+  h.props.enabled = true;
+  h.rerender(h.props);
+  assert.equal(isReading(), false, 'reenabling does not revive an invalidated reading state');
+  old.resolve(await sourceFile().text());
+  await h.settle();
+  assert.equal(isReading(), false);
+  assert.ok(!h.nodes().some(node => node.props?.['aria-label'] === 'Review imported draft'));
+
+  const secondOld = deferred(),
+    fresh = deferred();
+  await h.file({ size: 200, text: () => secondOld.promise });
+  h.props.enabled = false;
+  h.rerender(h.props);
+  h.props.enabled = true;
+  h.rerender(h.props);
+  await h.file({ size: 200, text: () => fresh.promise });
+  assert.equal(isReading(), true);
+  secondOld.resolve(await sourceFile().text());
+  await h.settle();
+  assert.equal(isReading(), true, 'old finally must not clear a newer active read');
+  fresh.resolve(await sourceFile().text());
+  await h.settle();
+  assert.equal(isReading(), false);
+  assert.ok(h.nodes().some(node => node.props?.['aria-label'] === 'Review imported draft'));
+  h.unmount();
+});
+
+test('one real import button opens the hidden file picker and respects the edit gate', async () => {
+  const h = await importHarness();
+  let clicks = 0;
+  const input = h.find(node => node.props?.type === 'file');
+  assert.equal(input.props.className, 'sr-only');
+  assert.equal(input.props.tabIndex, -1);
+  input.props.ref.current = {
+    click() {
+      clicks++;
+    }
+  };
+  const button = () =>
+    h.find(node => node.type === 'button' && node.props?.children?.includes?.('Import macro drafts JSON'));
+  assert.equal(button().props.disabled, false);
+  button().props.onClick();
+  assert.equal(clicks, 1);
+  assert.ok(!h.nodes().some(node => node.type === 'label' && node.props?.htmlFor === input.props.id));
+  h.props.enabled = false;
+  h.rerender(h.props);
+  assert.equal(button().props.disabled, true);
+  button().props.onClick();
+  assert.equal(clicks, 1);
+  h.unmount();
+});

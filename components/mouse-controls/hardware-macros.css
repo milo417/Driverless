@@ -11,11 +11,6 @@
 .hc-macro-import {
   margin-block: 12px;
 }
-.hc-macro-import > input[type='file'] {
-  display: block;
-  margin-block: 8px;
-  max-width: 100%;
-}
 .hc-macro-import select {
   display: block;
   max-width: 100%;
