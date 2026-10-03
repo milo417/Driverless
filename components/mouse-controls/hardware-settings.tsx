@@ -43,37 +43,17 @@ import {
   type ButtonDraftValues
 } from '@/lib/protocols/button-drafts';
 import { useSettingDraft, SettingDraftReview } from './setting-draft-ui';
-import { settingGroupDraftState, type SettingDraftCache } from '@/lib/protocols/setting-drafts';
+import {
+  groupColorKeys,
+  fieldsToHex,
+  settingGroupDraftBaseline,
+  settingGroupDraftState,
+  type SettingDraftCache
+} from '@/lib/protocols/setting-drafts';
 import './hardware-settings.css';
 import type { HardwareControlsProps } from './hardware-controls';
 
 type ApplyCommand = HardwareControlsProps['onApplyCommand'];
-
-function groupColorKeys(group: DeviceSettingGroup): string[] | null {
-  if (!group.color) return null;
-  const keys = [group.color.r, group.color.g, group.color.b];
-  return new Set(keys).size === 3 &&
-    keys.every(key => {
-      const fields = group.fields.filter(field => field.key === key);
-      const field = fields[0];
-      return (
-        fields.length === 1 &&
-        field.kind === 'number' &&
-        !field.options &&
-        field.min === 0 &&
-        field.max === 255 &&
-        field.step === 1 &&
-        Number.isInteger(field.current) &&
-        field.current >= 0 &&
-        field.current <= 255
-      );
-    })
-    ? keys
-    : null;
-}
-
-const fieldsToHex = (values: Record<string, number>, keys: string[]) =>
-  `#${keys.map(key => values[key].toString(16).padStart(2, '0')).join('')}`;
 
 export function SettingGroupControl({
   state,
@@ -102,7 +82,7 @@ export function SettingGroupControl({
     `group:${group.id}`,
     settingGroupDraftState(state, group),
     sessionId,
-    { fields: current, color: colorKeys ? fieldsToHex(current, colorKeys) : '' }
+    settingGroupDraftBaseline(group)
   );
   const { fields: fieldValues, color: colorHex } = draft.value;
   const setValues = (
@@ -121,7 +101,11 @@ export function SettingGroupControl({
         )
       }
     : fieldValues;
-  const command: HardwareCommand = { kind: 'settingGroup', groupId: group.id, values };
+  const command: Extract<HardwareCommand, { kind: 'settingGroup' }> = {
+    kind: 'settingGroup',
+    groupId: group.id,
+    values
+  };
   const editable = enabled && state.writeMode !== 'read-only';
   const valid = canApplyHardwareCommand(state, command);
   const presets = group.presets?.filter(preset =>
@@ -132,10 +116,14 @@ export function SettingGroupControl({
       ?.id ?? '';
   function apply() {
     if (!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)) return;
-    return onApply(command, next =>
+    const submittedGroup = structuredClone(group);
+    const submittedCommand = structuredClone(command);
+    return onApply(submittedCommand, next =>
       draft.confirm(
-        settingGroupDraftState(next, group),
-        canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command)
+        settingGroupDraftState(next.state, submittedGroup),
+        canApplyHardwareCommand(next.state, submittedCommand) &&
+          !hasHardwareCommandChange(next.state, submittedCommand),
+        { result: next, group: submittedGroup, values: submittedCommand.values }
       )
     );
   }
@@ -449,8 +437,8 @@ export function DpiTableControl({
       submittedSources.forEach((source, index) => {
         const after =
           source.field === 'table:count'
-            ? dpiTableSource(next, sessionId, 'count')
-            : dpiTableSource(next, sessionId, {
+            ? dpiTableSource(next.state, sessionId, 'count')
+            : dpiTableSource(next.state, sessionId, {
                 stage: Number(source.field.split(':')[1]),
                 axis: source.field.endsWith(':x') ? 'x' : 'y'
               });
@@ -621,7 +609,10 @@ function DpiColorControl({
     if (!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)) return;
     const next = await onApply(command);
     if (next)
-      draft.confirm(next, canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command));
+      draft.confirm(
+        next.state,
+        canApplyHardwareCommand(next.state, command) && !hasHardwareCommandChange(next.state, command)
+      );
   }
   return (
     <div>
@@ -782,7 +773,7 @@ function ButtonActionControl({
     if (!canSave || !retained) return;
     const captured = structuredClone(command);
     const next = await onApply(captured);
-    if (next && confirmButtonDraftWrite(cache, button.id, retained, captured, next, sessionId))
+    if (next && confirmButtonDraftWrite(cache, button.id, retained, captured, next.state, sessionId))
       renderDraft(version => version + 1);
   }
   const names = [

@@ -82,7 +82,7 @@ function ScyroxDemo({ onReset }: { onReset: () => void }) {
           macroDraftCache={drafts.macros}
           onApply={(kind, value, stage) => {
             const next = demo.applyValue(kind, value, stage);
-            setState(next);
+            setState(next.state);
             setSaved(true);
             return Promise.resolve(next);
           }}
@@ -91,9 +91,9 @@ function ScyroxDemo({ onReset }: { onReset: () => void }) {
           }}
           onApplyCommand={(command, onAccepted) => {
             const next = demo.applyCommand(command);
-            confirmMacroDraftWrite(drafts.macros, command, next, dpiSessionId);
+            confirmMacroDraftWrite(drafts.macros, command, next.state, dpiSessionId);
             onAccepted?.(next);
-            setState(next);
+            setState(next.state);
             setSaved(true);
             return Promise.resolve(next);
           }}

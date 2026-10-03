@@ -394,7 +394,7 @@ test('v2 stored keyboard macros appear read-only and bind through the existing c
     ]) {
       const writes = device.writes().length,
         saves = device.saves().length;
-      const after = await client.setMacroBinding(4, { slot: 1, mode, repeat }, yes);
+      const after = (await client.setMacroBinding(4, { slot: 1, mode, repeat }, yes)).state;
       expected[3] = Uint8Array.of(9, repeat, 0, { repeat: 4, hold: 2, toggle: 3 }[mode]);
       assert.deepEqual(device.buttons, expected);
       assert.deepEqual(device.macroBytes, original);
@@ -474,8 +474,8 @@ for (const fault of ['timeout', 'short', 'wrong-page', 'record-length'])
       assert.equal(state.macros, undefined);
       assert.equal(state.featureIssues[0].feature, 'macros');
       assert.equal(state.dpi.current, 800);
-      assert.equal((await client.setDpi(900, yes)).dpi.current, 900);
-      assert.equal((await client.setDebounce(9, yes)).debounce.current, 9);
+      assert.equal((await client.setDpi(900, yes)).state.dpi.current, 900);
+      assert.equal((await client.setDebounce(9, yes)).state.debounce.current, 9);
       assert.equal(disconnects, 0);
       assert.equal(device.sends.filter(q => q[0] === 7).length, 1);
       device.onSend = undefined;
@@ -484,7 +484,7 @@ for (const fault of ['timeout', 'short', 'wrong-page', 'record-length'])
       assert.equal(
         (
           await client.setMacroBinding(4, { slot: 1, mode: 'repeat', repeat: 1 }, yes)
-        ).buttonActions.buttons.find(x => x.id === 4).current,
+        ).state.buttonActions.buttons.find(x => x.id === 4).current,
         'macro'
       );
     } finally {
@@ -526,7 +526,7 @@ test('v2 macro preflight catches changed contents and fresh reads cannot authori
     assert.equal(
       (
         await client.setMacroBinding(4, { slot: 1, mode: 'repeat', repeat: 1 }, yes)
-      ).buttonActions.buttons.find(x => x.id === 4).current,
+      ).state.buttonActions.buttons.find(x => x.id === 4).current,
       'macro'
     );
   } finally {
@@ -545,7 +545,7 @@ test('v2 macro read drift hides only macros while preserving configuration contr
     const state = await client.connect();
     assert.equal(state.macros, undefined);
     assert.match(state.featureIssues[0].message, /changed/);
-    assert.equal((await client.setDpi(900, yes)).dpi.current, 900);
+    assert.equal((await client.setDpi(900, yes)).state.dpi.current, 900);
     assert.equal(device.opened, true);
   } finally {
     await client.disconnect();
@@ -683,7 +683,7 @@ for (const variant of ['dms', 'dms_v2']) {
       const expected = device.sensor.slice(),
         offset = variant === 'dms' ? 12 : 19;
       put16(expected, offset, 900);
-      const state = await client.setDpi(900, yes);
+      const state = (await client.setDpi(900, yes)).state;
       assert.equal(state.dpi.current, 900);
       assert.equal(state.telemetry.dpiY, 1600);
       assert.deepEqual(body(device.sensor), body(expected));
@@ -699,11 +699,11 @@ for (const variant of ['dms', 'dms_v2']) {
   test(`${variant} linked stage edits keep X/Y linked and table resizing retains unused records`, async () => {
     const { device, client } = await connected(variant);
     try {
-      const state = await client.setDpiStage(1, 600, yes);
+      const state = (await client.setDpiStage(1, 600, yes)).state;
       assert.deepEqual(state.telemetry.dpiStages[0], { x: 600, y: 600 });
       const preserved = device.sensor.slice(),
         start = variant === 'dms' ? 8 : 15;
-      const resized = await client.setDpiTable([{ x: 1000, y: 2000 }], yes);
+      const resized = (await client.setDpiTable([{ x: 1000, y: 2000 }], yes)).state;
       assert.deepEqual(resized.telemetry.dpiStages, [{ x: 1000, y: 2000 }]);
       assert.equal(resized.activeDpiStage.current, 1);
       assert.deepEqual(
@@ -719,7 +719,7 @@ for (const variant of ['dms', 'dms_v2']) {
   test(`${variant} active stage is zero based on the wire`, async () => {
     const { device, client } = await connected(variant);
     try {
-      const state = await client.setActiveDpiStage(3, yes);
+      const state = (await client.setActiveDpiStage(3, yes)).state;
       assert.equal(state.dpi.current, 1600);
       assert.equal(device.sensor[variant === 'dms' ? 7 : 13], 2);
     } finally {
@@ -740,7 +740,7 @@ for (const variant of ['dms', 'dms_v2']) {
           system[8] = code;
           if (rate >= 4000) sensor[7] = 1;
         }
-        const state = await client.setPollingRate(rate, yes);
+        const state = (await client.setPollingRate(rate, yes)).state;
         assert.equal(state.pollingRate.current, rate);
         assert.deepEqual(body(device.sensor), body(sensor));
         assert.deepEqual(body(device.system), body(system));
@@ -787,7 +787,7 @@ for (const variant of ['dms', 'dms_v2']) {
       assert.deepEqual(body(v2 ? device.system : device.sensor), body(expected));
       put16(expected, v2 ? 4 : 52, 1200);
       put16(expected, v2 ? 6 : 50, 1200);
-      const state = await client.setSleepTimeout(20, yes);
+      const state = (await client.setSleepTimeout(20, yes)).state;
       assert.equal(state.sleepTimeout.current, 20);
       assert.deepEqual(body(v2 ? device.system : device.sensor), body(expected));
     } finally {
@@ -889,7 +889,7 @@ test('v2 DPI colors change only one RGB triple', async () => {
   try {
     const expected = device.sensor.slice();
     expected.set([1, 22, 233], 46);
-    const state = await client.setDpiColor(2, { r: 1, g: 22, b: 233 }, yes);
+    const state = (await client.setDpiColor(2, { r: 1, g: 22, b: 233 }, yes)).state;
     assert.deepEqual(state.dpiColors.colors[1], { r: 1, g: 22, b: 233 });
     assert.deepEqual(body(device.sensor), body(expected));
   } finally {
@@ -910,7 +910,7 @@ test('reported polling capability restricts options and edits', async () => {
 test('normal sensor mode cannot be selected at 4/8 kHz', async () => {
   const { device, client } = await connected('dms_v2');
   try {
-    const state = await client.setPollingRate(8000, yes);
+    const state = (await client.setPollingRate(8000, yes)).state;
     const values = Object.fromEntries(state.settingGroups[0].fields.map(f => [f.key, f.current]));
     values.performanceMode = 0;
     const count = device.sends.length;
@@ -975,7 +975,7 @@ test('volatile battery changes do not make a displayed configuration stale', asy
   const { device, client } = await connected();
   try {
     device.battery = 71;
-    assert.equal((await client.setDpi(900, yes)).telemetry.batteryPercent, 71);
+    assert.equal((await client.setDpi(900, yes)).state.telemetry.batteryPercent, 71);
   } finally {
     await client.disconnect();
   }
@@ -1051,7 +1051,7 @@ test('input byte one is opaque on the source GET and ACK paths', async () => {
   const client = session(device);
   const state = await client.connect();
   assert.equal(state.dpi.current, 800);
-  assert.equal((await client.setDpi(900, yes)).dpi.current, 900);
+  assert.equal((await client.setDpi(900, yes)).state.dpi.current, 900);
   await client.disconnect();
 });
 test('missing SET acknowledgement prevents SAVE and any retry', async () => {
@@ -1099,7 +1099,7 @@ for (const variant of ['dms', 'dms_v2']) {
           sensor = body(device.sensor),
           system = body(device.system),
           oldCount = device.writes().length;
-        const state = await client.setButtonAction(4, actionId, yes);
+        const state = (await client.setButtonAction(4, actionId, yes)).state;
         before[3] = raw;
         assert.equal(state.buttonActions.buttons.find(row => row.id === 4).current, actionId);
         assert.deepEqual(
@@ -1172,7 +1172,7 @@ for (const variant of ['dms', 'dms_v2']) {
           pending = client.setKeyboardBinding(4, binding, yes);
         binding.usage = 4;
         binding.modifiers = 99;
-        const after = await pending;
+        const after = (await pending).state;
         assert.deepEqual(after.buttonActions.buttons.find(row => row.id === 4).keyboard, {
           usage: 6,
           modifiers

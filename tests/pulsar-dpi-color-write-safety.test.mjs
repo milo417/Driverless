@@ -85,7 +85,7 @@ test('Pulsar color healthy write uses one SET and independent complete readback'
     s = create(d);
   try {
     await s.connect();
-    const next = await edit(s);
+    const next = (await edit(s)).state;
     assert.equal(next.writeMode, 'experimental-device');
     assert.deepEqual(next.dpiColors.colors[0], { r: 1, g: 2, b: 3 });
     assert.equal(d.writes.length, 1);

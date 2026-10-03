@@ -142,7 +142,7 @@ test('openrazer setDpi sends one current-DPI SET with storage 1 and its checksum
       try {
         assert.equal((await session.connect()).dpi.current, 800);
         assert.deepEqual(currentDpiSets(mouse), []);
-        assert.equal((await session.setDpi(1800, { confirm: true })).dpi.current, 1800);
+        assert.equal((await session.setDpi(1800, { confirm: true })).state.dpi.current, 1800);
         assert.deepEqual(currentDpiSets(mouse), [frame]);
       } finally {
         await session.disconnect();
@@ -183,7 +183,7 @@ test('openrazer setDpiStage sends the whole stage table with only the edited row
         assert.deepEqual((await session.connect()).activeDpiStage, { current: 2, options: [1, 2, 3] });
         assert.deepEqual(stageTableSets(mouse), []);
         // Stage 3 is not the active stage: the current DPI stays 800.
-        const inactive = await session.setDpiStage(3, 3200, { confirm: true });
+        const inactive = (await session.setDpiStage(3, 3200, { confirm: true })).state;
         assert.equal(inactive.dpi.current, 800);
         assert.deepEqual(inactive.telemetry.dpiStages, [
           { x: 400, y: 400 },
@@ -191,7 +191,7 @@ test('openrazer setDpiStage sends the whole stage table with only the edited row
           { x: 3200, y: 3200, reserved: [0x12, 0x34] }
         ]);
         // Stage 2 is the active stage: the current DPI follows it.
-        assert.equal((await session.setDpiStage(2, 1200, { confirm: true })).dpi.current, 1200);
+        assert.equal((await session.setDpiStage(2, 1200, { confirm: true })).state.dpi.current, 1200);
         assert.deepEqual(stageTableSets(mouse), [
           expectedFrame(header(transaction) + stage1 + stage2 + stage3At3200, '01'),
           expectedFrame(header(transaction) + stage1 + stage2At1200 + stage3At3200, '01')

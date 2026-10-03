@@ -1,4 +1,5 @@
 import seed from '@/shared/demo/scyrox-seed.json';
+import type { WriteResult } from '../protocols/write-result';
 import type { DeviceRuntimeState } from '../protocols/runtime';
 import { canApplyHardwareValue, type HardwareWriteKind } from '../protocols/control-actions';
 import { canApplyHardwareCommand, type HardwareCommand } from '../protocols/hardware-commands';
@@ -67,13 +68,13 @@ function project(memory: Memory): DeviceRuntimeState {
 export function createScyroxDemo() {
   let memory = initialMemory();
   let current = project(memory);
-  const commit = (change: (next: Memory) => void) => {
+  const commit = (change: (next: Memory) => void): WriteResult => {
     const next = structuredClone(memory);
     change(next);
     const state = project(next);
     memory = next;
     current = state;
-    return structuredClone(state);
+    return { state: structuredClone(state) };
   };
   const scalar = (next: Memory, address: number, value: number) => {
     next.config = updateEepromScalar(next.config, address, value);

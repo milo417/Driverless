@@ -51,7 +51,7 @@ test('demo uses the same seed, capabilities and record semantics as the independ
     await session.setDebounce(6, { confirm: true });
     await session.setSleepTimeout(5, { confirm: true });
     const actual = await session.setAngleSnapping(true, { confirm: true });
-    assert.deepEqual(comparable(demo.state()), comparable(actual));
+    assert.deepEqual(comparable(demo.state()), comparable(actual.state));
     assert.deepEqual(demo.export().memory.config, device.snapshot().config);
   } finally {
     await session.close();
@@ -62,7 +62,11 @@ test('demo states, returned values, exports and resets stay isolated per page', 
   const a = createScyroxDemo(),
     b = createScyroxDemo();
   const initial = b.state();
-  a.applyValue('dpiStage', 1200, 1);
+  const write = a.applyValue('dpiStage', 1200, 1);
+  assert.deepEqual(Object.keys(write), ['state']);
+  assert.equal(write.state.telemetry.dpiStages[0].x, 1200);
+  write.state.model = 'mutated result';
+  assert.notEqual(a.state().model, write.state.model);
   assert.deepEqual(b.state(), initial);
   const state = a.state();
   state.dpi.max = 1;
@@ -106,7 +110,7 @@ test('group changes preserve stored fields and refresh conditional capabilities'
     values: { r: 30, g: 80, b: 150 }
   });
   assert.deepEqual(
-    state.settingGroups.find(row => row.id === 'dpiColor:1').fields.map(row => row.current),
+    state.state.settingGroups.find(row => row.id === 'dpiColor:1').fields.map(row => row.current),
     [30, 80, 150]
   );
   assert.deepEqual(demo.export().memory.config.slice(0, 36), before.slice(0, 36));
@@ -126,7 +130,7 @@ test('button bindings obey primary-click retention and native keyboard semantics
     button: 4,
     binding: { usage: 4, modifiers: 1 }
   });
-  assert.deepEqual(state.buttonActions.buttons.find(row => row.id === 4).keyboard, {
+  assert.deepEqual(state.state.buttonActions.buttons.find(row => row.id === 4).keyboard, {
     usage: 4,
     modifiers: 1
   });
@@ -148,9 +152,9 @@ test('macro saves retain timing and references; deletion releases button binding
     demo.applyCommand({ kind: 'macro', slot: 4, events: [{ type: 'delay', milliseconds: 65536 }] })
   );
   const state = demo.applyCommand({ kind: 'deleteMacro', slot: 4 });
-  assert.deepEqual(state.macros.slots[3].events, []);
-  assert.equal(state.macros.slots[3].references, 0);
-  assert.equal(state.buttonActions.buttons[3].current, 'mouse.disabled');
+  assert.deepEqual(state.state.macros.slots[3].events, []);
+  assert.equal(state.state.macros.slots[3].references, 0);
+  assert.equal(state.state.buttonActions.buttons[3].current, 'mouse.disabled');
 });
 
 test('demo exports make simulation and zero device writes explicit', () => {

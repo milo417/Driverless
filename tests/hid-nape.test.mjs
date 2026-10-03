@@ -268,7 +268,7 @@ test('Nape switches the active layer with A7/2D and preserves every stored layer
       s = session(d);
     const before = await s.connect();
     const orientations = structuredClone(before.orientation.layers);
-    const state = await s.setSettingGroup('activeLayer', { layer: 2 }, { confirm: true });
+    const state = (await s.setSettingGroup('activeLayer', { layer: 2 }, { confirm: true })).state;
     assert.equal(d.layer, 1);
     assert.equal(d.angle, 2);
     assert.equal(state.settingGroups.find(group => group.id === 'activeLayer').fields[0].current, 2);
@@ -336,7 +336,7 @@ test('Nape orientation uses the official global setter for layer zero and preser
     const values = { degrees: 315 };
     const changed = s.setSettingGroup('trackballOrientation', values, { confirm: true });
     values.degrees = 45;
-    const state = await changed;
+    const state = (await changed).state;
     assert.equal(d.angle, 7);
     assert.equal(d.layerAngles[0], 7);
     assert.equal(state.orientation.current, 315);
@@ -356,7 +356,7 @@ test('Nape orientation uses the official per-layer setter for active layers abov
   const s = session(d);
   const before = await s.connect();
   assert.equal(before.orientation.current, 90);
-  const state = await s.setSettingGroup('trackballOrientation', { degrees: 225 }, { confirm: true });
+  const state = (await s.setSettingGroup('trackballOrientation', { degrees: 225 }, { confirm: true })).state;
   assert.equal(d.angle, 5);
   assert.deepEqual(d.layerAngles, [0, 5]);
   assert.equal(state.orientation.current, 225);
@@ -389,7 +389,7 @@ test('Nape source-backed active-stage command works on direct and receiver endpo
     const d = new Device(receiver),
       s = session(d);
     await s.connect();
-    const selected = await s.setActiveDpiStage(3, { confirm: true });
+    const selected = (await s.setActiveDpiStage(3, { confirm: true })).state;
     assert.equal(d.active, 2);
     assert.equal(selected.activeDpiStage.current, 3);
     assert.equal(selected.dpi.current, 1600);
@@ -421,12 +421,12 @@ test('Nape DPI and polling write without a SET ACK and require fresh GET readbac
     const d = new Device(receiver);
     const s = session(d);
     await s.connect();
-    const changed = await s.setDpiStage(1, 1200, { confirm: true });
+    const changed = (await s.setDpiStage(1, 1200, { confirm: true })).state;
     assert.deepEqual(d.stages, [1200, 800, 1600]);
     assert.equal(changed.dpi.current, 800);
     const write = d.sent.findIndex(p => p[0] === 0xa7 && p[1] === 0x23);
     assert.ok(d.sent.slice(write + 1).some(p => p[0] === 0xa7 && p[1] === 0x24));
-    const rate = await s.setPollingRate(500, { confirm: true });
+    const rate = (await s.setPollingRate(500, { confirm: true })).state;
     assert.equal(rate.pollingRate.current, 500);
     assert.equal(d.usb, receiver ? 3 : 4);
     assert.equal(d.rf, receiver ? 4 : 2);
@@ -460,7 +460,7 @@ test('Nape rejects a rate missing from the displayed transport table before I/O 
   await assert.rejects(s.setPollingRate(8000, { confirm: true }), /transport table/);
   assert.equal(d.sent.length, before);
   assert.equal(d.opened, true);
-  const result = await s.setPollingRate(500, { confirm: true });
+  const result = (await s.setPollingRate(500, { confirm: true })).state;
   assert.equal(result.pollingRate.current, 500);
   await s.disconnect();
 });

@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidCollection, HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -292,7 +293,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
     target: WriteTarget,
     change: (expected: Snapshot) => Uint8Array<ArrayBuffer>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       const displayed = this.shown ? key(this.shown) : undefined;
       return async () => {
@@ -329,7 +330,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
     value: number,
     slot: number | undefined,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (!validCorsairDpi(value) || (slot !== undefined && (!Number.isInteger(slot) || slot < 1 || slot > 5)))
       return Promise.reject(
         this.fail('invalid-value', 'Unsupported Corsair DPI value or stage.', {
@@ -357,13 +358,17 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
       consent
     );
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.dpi(value, undefined, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.dpi(value, stage, consent);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     if (!Number.isInteger(stage) || stage < 1 || stage > 5)
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Corsair numbered stage.', {
@@ -387,7 +392,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
       consent
     );
   }
-  setAngleSnapping(enabled: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(enabled: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     if (typeof enabled !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Corsair angle snapping value.', {
@@ -414,7 +419,7 @@ class CorsairSession extends HidSession<DeviceRuntimeState, Snapshot> implements
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     try {
       const edit = parseCorsairDpiEdit(id, values);
       if (edit) {

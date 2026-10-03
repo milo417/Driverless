@@ -218,7 +218,7 @@ test('one field SET and one SAVE are followed by independent full readback, pres
       await s.connect();
       const initial = Uint8Array.from(d.settings),
         start = d.sends.length,
-        state = await s.setDpi(1200, consent);
+        state = (await s.setDpi(1200, consent)).state;
       assert.equal(state.dpi.current, 1200);
       assert.equal(d.settings[6], 11);
       for (let i = 0; i < 64; i++) if (i !== 6 && i !== 7) assert.equal(d.settings[i], initial[i]);
@@ -232,11 +232,11 @@ test('one field SET and one SAVE are followed by independent full readback, pres
       );
       assert.equal(d.writes.length, 2);
       assert.ok(sequence.slice(saveIndex + 1).some(p => p[0] === 0x12 && p[1] === 4));
-      const next = await s.setDpiStage(1, 500, consent);
+      const next = (await s.setDpiStage(1, 500, consent)).state;
       assert.equal(next.dpi.current, 1200);
       assert.equal(next.telemetry.dpiStages[0].x, 500);
       assert.equal(d.profile, 1);
-      assert.equal((await s.setPollingRate(250, consent)).pollingRate.current, 250);
+      assert.equal((await s.setPollingRate(250, consent)).state.pollingRate.current, 250);
       assert.equal(d.settings[6 + candidate.dpiCount * 2], 2);
       assert.equal(d.settings[8 + candidate.dpiCount * 2], 1);
       const writes = d.writes.length;
@@ -255,7 +255,7 @@ test('active-stage choice is source-scoped and may become visible only after SAV
       await s.connect();
       const start = d.sends.length;
       if (candidate.canSelectStage) {
-        const state = await s.setActiveDpiStage(1, consent);
+        const state = (await s.setActiveDpiStage(1, consent)).state;
         assert.equal(state.activeDpiStage.current, 1);
         assert.equal(state.dpi.current, 400);
         assert.deepEqual([...d.writes[0].slice(0, 6)], [81, 49, 9, 0, 1, 0]);
@@ -519,7 +519,7 @@ for (const candidate of ASUS_WIRED_CANDIDATES)
       assert.equal(initial.angleSnapping.current, true);
       const before = d.settings.slice(),
         { field, offset } = snappingLayouts[candidate.productId];
-      const next = await s.setAngleSnapping(false, consent);
+      const next = (await s.setAngleSnapping(false, consent)).state;
       assert.equal(next.angleSnapping.current, false);
       assert.equal(d.writes.length, 2);
       assert.deepEqual([...d.writes[0].slice(0, 6)], [81, 49, field, 0, 0, 0]);
@@ -531,7 +531,7 @@ for (const candidate of ASUS_WIRED_CANDIDATES)
       const count = d.writes.length;
       await s.setAngleSnapping(false, consent);
       assert.equal(d.writes.length, count);
-      assert.equal((await s.setAngleSnapping(true, consent)).angleSnapping.current, true);
+      assert.equal((await s.setAngleSnapping(true, consent)).state.angleSnapping.current, true);
       assert.equal(d.writes.length, count + 2);
     } finally {
       await s.disconnect();
@@ -615,7 +615,7 @@ for (const candidate of ASUS_WIRED_CANDIDATES)
         [12, 2]
       ]) {
         const change = state.debounce.current !== ms;
-        state = await s.setDebounce(ms, consent);
+        state = (await s.setDebounce(ms, consent)).state;
         if (change) writes += 2;
         new DataView(expected.buffer).setUint16(offset, code, true);
         assert.deepEqual(d.settings, expected);

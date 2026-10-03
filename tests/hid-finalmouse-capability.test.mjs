@@ -28,7 +28,7 @@ for (const pid of [0x0100, 0x0300]) {
         });
         assert.equal(device.io.length, count);
         assert.equal(device.writes().length, 0);
-        const next = await session.setDpi(1200, consent);
+        const next = (await session.setDpi(1200, consent)).state;
         assert.equal(next.dpi.current, 1200);
         assert.equal(device.writes().length, 1);
         assert.equal(device.led, condition === 'unknown' ? 99 : 1);
@@ -47,7 +47,7 @@ for (const pid of [0x0100, 0x0300]) {
       for (const value of group.fields[0].options) {
         const writes = device.writes().length,
           previous = device.led;
-        const state = await session.setSettingGroup('receiverLedMode', { mode: value }, consent);
+        const state = (await session.setSettingGroup('receiverLedMode', { mode: value }, consent)).state;
         assert.equal(state.settingGroups.find(row => row.id === 'receiverLedMode').fields[0].current, value);
         assert.equal(device.writes().length, writes + Number(previous !== value));
         assert.equal(state.dpi.current, 1600);

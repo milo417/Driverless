@@ -190,7 +190,7 @@ test('sparse mask writes and re-enabling an initialized stage confirm every obse
     assert.equal(canApplyHardwareCommand(state, cmd), true);
     assert.equal(canDispatchHardwareCommand(state, s, cmd), true);
     const gets = d.gets.length,
-      next = await performHardwareCommand(s, cmd);
+      next = (await performHardwareCommand(s, cmd)).state;
     assert.deepEqual(d.observed(), { ...before, mask: 11 });
     assert.equal(d.gets.length - gets, 44);
     assert.equal(d.writes.length, 1);
@@ -226,7 +226,7 @@ test('held Sniper remains selected while the numbered enable table changes', asy
     async (d, s, state) => {
       const before = d.observed();
       assert.equal(state.dpi, undefined);
-      const next = await s.setSettingGroup(enabledId, flags(0, 1, 0), consent);
+      const next = (await s.setSettingGroup(enabledId, flags(0, 1, 0), consent)).state;
       assert.deepEqual(d.observed(), { ...before, mask: 5 });
       assert.equal(next.dpi, undefined);
       assert.deepEqual(
@@ -285,7 +285,7 @@ test('X/Y edits encode little-endian values, retain RGB and update active teleme
         cmd = command(axesId(2), { x: 3200, y: 3600 }),
         gets = d.gets.length;
       assert.equal(canApplyHardwareCommand(state, cmd), true);
-      const next = await performHardwareCommand(s, cmd),
+      const next = (await performHardwareCommand(s, cmd)).state,
         expected = structuredClone(before);
       expected.stages[2] = { ...expected.stages[2], x: 3200, y: 3600 };
       assert.deepEqual(d.observed(), expected);

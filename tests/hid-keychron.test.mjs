@@ -186,7 +186,7 @@ test('M6 processing controls round-trip independently on wired and receiver endp
     ]) {
       const baseline = (await s.read())[key].current;
       m.sends = [];
-      const changed = await s[method](!baseline, { confirm: true });
+      const changed = (await s[method](!baseline, { confirm: true })).state;
       assert.equal(changed[key].current, !baseline);
       const writes = m.sends.filter(x => x.bytes[0] === 0x42);
       assert.equal(writes.length, 1);
@@ -195,7 +195,7 @@ test('M6 processing controls round-trip independently on wired and receiver endp
       assert.deepEqual(m.status, original);
     }
     m.sends = [];
-    const off = await s.setSettingGroup('keychron-ripple', { enabled: 0 }, { confirm: true });
+    const off = (await s.setSettingGroup('keychron-ripple', { enabled: 0 }, { confirm: true })).state;
     assert.equal(off.settingGroups[0].fields[0].current, 0);
     assert.equal(m.sends.filter(x => x.bytes[0] === 0x42).length, 1);
     await s.setSettingGroup('keychron-ripple', { enabled: 1 }, { confirm: true });
@@ -236,7 +236,7 @@ test('M6 processing validates input, consent and source-defined LOD before any I
     assert.equal(state.settingGroups, undefined);
     await assert.rejects(x.setMotionSync(false, { confirm: true }), { code: 'unavailable' });
     assert.equal(unknown.sends.length, 0);
-    assert.equal((await x.setDpi(1200, { confirm: true })).dpi.current, 1200);
+    assert.equal((await x.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
     await x.disconnect();
   }
 });
@@ -267,8 +267,8 @@ test('M6 optional sleep reply failures leave core controls live on both endpoint
       assert.equal(disconnected, 0);
       assert.equal(m.opened, true);
       await assert.rejects(s.setSleepTimeout(30, { confirm: true }), { code: 'unavailable' });
-      assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
-      assert.equal((await s.setMotionSync(false, { confirm: true })).motionSync.current, false);
+      assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
+      assert.equal((await s.setMotionSync(false, { confirm: true })).state.motionSync.current, false);
       assert.equal(m.sends.filter(x => x.bytes[0] === 0x0a && x.bytes[1] === 2).length, 1);
       assert.equal(
         m.sends.some(x => x.bytes[0] === 0x0a && x.bytes[1] === 1),
@@ -278,7 +278,7 @@ test('M6 optional sleep reply failures leave core controls live on both endpoint
       const recovered = await s.read();
       assert.equal(recovered.sleepTimeout.current, 10);
       assert.equal(recovered.featureIssues, undefined);
-      assert.equal((await s.setSleepTimeout(30, { confirm: true })).sleepTimeout.current, 30);
+      assert.equal((await s.setSleepTimeout(30, { confirm: true })).state.sleepTimeout.current, 30);
       assert.equal(disconnected, 0);
       await s.disconnect();
     }
@@ -331,7 +331,7 @@ test('M6 lost independent sleep readback after SET is uncertain, local and never
   const actual = await s.read();
   assert.equal(actual.sleepTimeout, undefined);
   assert.equal(actual.featureIssues[0].feature, 'power');
-  assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+  assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
   m.onSend = undefined;
   assert.equal((await s.read()).sleepTimeout.current, 30);
   await s.disconnect();
@@ -487,12 +487,12 @@ for (const fault of ['dpi', 'polling'])
     if (fault !== 'dpi')
       await assert.rejects(s.setPollingRate(1000, { confirm: true }), { code: 'unavailable' });
     assert.equal(m.sends.length, sent);
-    const changed = await s.setMotionSync(false, { confirm: true });
+    const changed = (await s.setMotionSync(false, { confirm: true })).state;
     assert.equal(changed.motionSync.current, false);
     const expected = before.slice();
     expected[15] &= ~0x10;
     assert.deepEqual(m.status, expected);
-    assert.equal((await s.setSleepTimeout(20, { confirm: true })).sleepTimeout.current, 20);
+    assert.equal((await s.setSleepTimeout(20, { confirm: true })).state.sleepTimeout.current, 20);
     expected[18] = 20;
     assert.deepEqual(m.status, expected);
     m.status = original.slice();
@@ -532,7 +532,7 @@ test('M6 LOD uses the exact kc_lite B3/42 packet and preserves sensor settings o
     await s.connect();
     m.sends = [];
     const before = m.status.slice();
-    const state = await s.setLiftOffDistance(2, { confirm: true });
+    const state = (await s.setLiftOffDistance(2, { confirm: true })).state;
     const writes = m.sends.filter(row => row.id === 0xb3 && row.bytes[0] === 0x42);
     assert.equal(writes.length, 1);
     assert.deepEqual([...writes[0].bytes.slice(0, 10)], [0x42, 2, 1, 2, 1, 0, 2, 0, 2, 0]);
@@ -592,14 +592,14 @@ test('both M6 endpoints edit an inactive stage and select it with one full-table
     const s = session(m);
     await s.connect();
     m.sends = [];
-    const edited = await s.setDpiStage(3, 1200, { confirm: true });
+    const edited = (await s.setDpiStage(3, 1200, { confirm: true })).state;
     assert.equal(edited.dpi.current, 400);
     assert.equal(edited.activeDpiStage.current, 1);
     assert.deepEqual(
       edited.telemetry.dpiStages.map(row => row.x),
       [400, 800, 1200, 3200, 5000]
     );
-    const selected = await s.setActiveDpiStage(3, { confirm: true });
+    const selected = (await s.setActiveDpiStage(3, { confirm: true })).state;
     assert.equal(selected.dpi.current, 1200);
     assert.equal(selected.activeDpiStage.current, 3);
     assert.deepEqual(selected.telemetry.dpiStages, edited.telemetry.dpiStages);
@@ -633,9 +633,9 @@ test('wired and receiver reversible writes preserve inactive table and all other
     const s = session(m);
     await s.connect();
     for (const value of [1200, 400])
-      assert.equal((await s.setDpi(value, { confirm: true })).dpi.current, value);
+      assert.equal((await s.setDpi(value, { confirm: true })).state.dpi.current, value);
     for (const value of [1000, 500])
-      assert.equal((await s.setPollingRate(value, { confirm: true })).pollingRate.current, value);
+      assert.equal((await s.setPollingRate(value, { confirm: true })).state.pollingRate.current, value);
     assert.deepEqual([...m.status], [...initial()]);
     assert.equal(settings(m).length, 4);
     await s.disconnect();
@@ -649,7 +649,7 @@ test('wired and authenticated receiver expose and verify 1-240 minute sleep time
     const connected = await s.connect();
     assert.equal(connected.sleepTimeout.current, 10);
     m.sends = [];
-    const changed = await s.setSleepTimeout(30, { confirm: true });
+    const changed = (await s.setSleepTimeout(30, { confirm: true })).state;
     assert.equal(changed.sleepTimeout.current, 30);
     assert.equal(m.status[18], 30);
     const writes = m.sends.filter(row => row.id === 0xb5 && row.bytes[0] === 0x0a && row.bytes[1] === 1);
@@ -689,7 +689,7 @@ test('sleep validation and B4/direct-GET disagreement fail before unsafe writes'
     drift.sends.some(row => row.bytes[0] === 0x0a && row.bytes[1] === 1),
     false
   );
-  assert.equal((await mismatched.setDpi(1200, { confirm: true })).dpi.current, 1200);
+  assert.equal((await mismatched.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
   await mismatched.disconnect();
 });
 test('unknown raw sleep values stay preserved while DPI and polling remain usable', async () => {
@@ -703,8 +703,8 @@ test('unknown raw sleep values stay preserved while DPI and polling remain usabl
     assert.equal(connected.pollingRate.current, 500);
     assert.equal(codec.decodeKeychronSleep(new DataView(Uint8Array.of(0x0a, 2, raw).buffer)), raw);
     m.sends = [];
-    assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
-    assert.equal((await s.setPollingRate(1000, { confirm: true })).pollingRate.current, 1000);
+    assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
+    assert.equal((await s.setPollingRate(1000, { confirm: true })).state.pollingRate.current, 1000);
     assert.equal(m.status[18], raw);
     const sends = m.sends.length;
     await assert.rejects(s.setSleepTimeout(30, { confirm: true }), { code: 'unavailable' });
@@ -778,7 +778,7 @@ test('stale active stage, inactive value, polling and unknown settings block SET
       assert.equal(m.sends.length, count);
       await s.read();
       assert.equal(
-        (await s[op](1000, { confirm: true }))[op === 'setDpi' ? 'dpi' : 'pollingRate'].current,
+        (await s[op](1000, { confirm: true })).state[op === 'setDpi' ? 'dpi' : 'pollingRate'].current,
         1000
       );
       await s.disconnect();
@@ -806,7 +806,7 @@ test('battery fluctuations are excluded from stale and write confirmation compar
     m.status[19] = 0x80 | 60;
     m.respond(id, b);
   };
-  const result = await s.setDpi(1200, { confirm: true });
+  const result = (await s.setDpi(1200, { confirm: true })).state;
   assert.equal(result.telemetry.batteryPercent, 60);
   assert.equal(result.telemetry.charging, true);
   await s.disconnect();
@@ -900,7 +900,7 @@ test('DataView offsets are honored and caller-mutated returned state never alter
   const state = await s.connect();
   state.telemetry.dpiStages[0].x = 12000;
   state.dpi.current = 12000;
-  assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+  assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
   await s.disconnect();
 });
 
@@ -909,9 +909,9 @@ test('same-value actions validate freshness but issue no settings write', async 
     s = session(m);
   await s.connect();
   m.sends = [];
-  assert.equal((await s.setDpi(400, { confirm: true })).dpi.current, 400);
-  assert.equal((await s.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
-  assert.equal((await s.setLiftOffDistance(1, { confirm: true })).liftOffDistance.current, 1);
+  assert.equal((await s.setDpi(400, { confirm: true })).state.dpi.current, 400);
+  assert.equal((await s.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
+  assert.equal((await s.setLiftOffDistance(1, { confirm: true })).state.liftOffDistance.current, 1);
   assert.equal(settings(m).length, 0);
   assert.equal(m.sends.filter(row => row.bytes[0] === 0x42).length, 0);
   assert.equal(m.sends.length, 12);
@@ -934,7 +934,7 @@ test('B6 E4 notifications at actual declared sizes are followed by independent s
       ack[0] = 0xe4;
       m.emit(0xb6, ack);
     };
-    assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+    assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
     assert.equal(settings(m)[0].bytes.length, 20);
     await s.disconnect();
   }
@@ -1032,8 +1032,8 @@ test('receiver status is bracketed by paired-M6 identity queries and SET remains
     ]
   );
   assert.equal(settings(m).length, 0);
-  assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
-  assert.equal((await s.setPollingRate(1000, { confirm: true })).pollingRate.current, 1000);
+  assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
+  assert.equal((await s.setPollingRate(1000, { confirm: true })).state.pollingRate.current, 1000);
   assert.ok(m.sends.filter(row => row.id === 0xb5).every(row => row.bytes.length === 20));
   await s.disconnect();
   const short = new Mouse();

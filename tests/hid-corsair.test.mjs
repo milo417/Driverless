@@ -200,15 +200,15 @@ test('DPI edits preserve independent Y, RGB, Sniper and all unrelated slots with
     const initial = structuredClone(d.stages);
     await s.setDpi(1200, consent);
     assert.deepEqual(d.stages[1], { ...initial[1], x: 1200, y: 1200 });
-    const state = await s.setDpiStage(2, 3200, consent);
+    const state = (await s.setDpiStage(2, 3200, consent)).state;
     assert.deepEqual(d.stages[2], { ...initial[2], x: 3200 });
     assert.equal(state.telemetry.dpiStages[1].y, 2600);
     for (const slot of [0, 3, 4, 5]) assert.deepEqual(d.stages[slot], initial[slot]);
     assert.equal(d.writes.length, 2);
-    assert.equal((await s.setActiveDpiStage(2, consent)).dpi.current, 3200);
-    assert.equal((await s.setAngleSnapping(true, consent)).angleSnapping.current, true);
+    assert.equal((await s.setActiveDpiStage(2, consent)).state.dpi.current, 3200);
+    assert.equal((await s.setAngleSnapping(true, consent)).state.angleSnapping.current, true);
     assert.equal(
-      (await s.setSettingGroup('corsairLiftHeight', { level: 5 }, consent)).settingGroups[0].fields[0]
+      (await s.setSettingGroup('corsairLiftHeight', { level: 5 }, consent)).state.settingGroups[0].fields[0]
         .current,
       5
     );

@@ -217,7 +217,7 @@ test('Aerox shared whole-table command uses 2D, independent GETs and SAVE 11', a
       command = { kind: 'dpiTable', stages: pairs(200, 400, 800, 1600, 8500) };
     assert.equal(canApplyHardwareCommand(initial, command), true);
     assert.equal(canDispatchHardwareCommand(initial, s, command), true);
-    const state = await performHardwareCommand(s, command);
+    const state = (await performHardwareCommand(s, command)).state;
     assert.deepEqual(d.codes, [4, 8, 18, 36, 197]);
     assert.equal(d.active, 1);
     assert.deepEqual(state.telemetry.dpiStages, command.stages);
@@ -237,13 +237,13 @@ test('Aerox stage editing, selection and polling use their own native frame shap
     s = session(d);
   try {
     await s.connect();
-    let state = await s.setDpiStage(1, 200, consent);
+    let state = (await s.setDpiStage(1, 200, consent)).state;
     assert.equal(state.dpi.current, 800);
-    state = await s.setActiveDpiStage(1, consent);
+    state = (await s.setActiveDpiStage(1, consent)).state;
     assert.equal(state.dpi.current, 200);
-    state = await s.setDpi(400, consent);
+    state = (await s.setDpi(400, consent)).state;
     assert.equal(state.dpi.current, 400);
-    state = await s.setPollingRate(500, consent);
+    state = (await s.setPollingRate(500, consent)).state;
     assert.equal(state.pollingRate.current, 500);
     assert.deepEqual(d.codes.slice(3), [245, 0]);
     assert.deepEqual(
@@ -267,7 +267,7 @@ test('Aerox shared brightness group preserves DPI, polling, buttons and the curr
       command = groupCommand(25);
     assert.equal(canApplyHardwareCommand(initial, command), true);
     assert.equal(canDispatchHardwareCommand(initial, s, command), true);
-    const state = await performHardwareCommand(s, command);
+    const state = (await performHardwareCommand(s, command)).state;
     assert.equal(state.settingGroups[0].fields[0].current, 25);
     assert.equal(d.poll, 1);
     assert.deepEqual(d.codes, codes);
@@ -317,7 +317,7 @@ test('Aerox freezes submitted data and rejects queued edits from an older displa
     values.pop();
     const results = await Promise.allSettled([first, second]);
     assert.equal(results[0].status, 'fulfilled');
-    assert.equal(results[0].value.dpi.current, 1600);
+    assert.equal(results[0].value.state.dpi.current, 1600);
     assert.equal(results[1].status, 'rejected');
     assert.equal(d.count, 4);
     assert.equal(d.poll, 1);
@@ -354,7 +354,7 @@ test('Aerox well-framed optional domain failures remain local and recover on a f
     await assert.rejects(s.setPollingRate(500, consent));
     await assert.rejects(s.setSettingGroup(codec.AEROX3_BRIGHTNESS_GROUP, { brightness: 50 }, consent));
     assert.equal(d.sent.length, sent);
-    state = await s.setDpi(1600, consent);
+    state = (await s.setDpi(1600, consent)).state;
     assert.equal(state.dpi.current, 1600);
     assert.equal(d.poll, 9);
     assert.equal(d.brightness, 101);

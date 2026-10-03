@@ -172,7 +172,7 @@ for (const mode of [0, 1])
         assert.equal(state.angleTuning.current, 1);
         assert.equal(rippleValue(state), 1);
         assert.equal(commands.canDispatchHardwareCommand(state, s, ripple(false)), true);
-        const off = await commands.performHardwareCommand(s, ripple(false));
+        const off = (await commands.performHardwareCommand(s, ripple(false))).state;
         const expected = initial.slice();
         expected[17] &= ~4;
         assert.deepEqual(d.raw, expected);
@@ -180,7 +180,7 @@ for (const mode of [0, 1])
         const offOracle = oracle.advanced.find(row => row.kind === 'ripple' && row.lod === 1 && !row.enabled);
         assert.deepEqual(d.writes()[0], offOracle.frames[0]);
         assert.equal(actions.canDispatchHardwareWrite(off, s, 'angleTuning', -30), true);
-        const rotated = await actions.performHardwareWrite(s, 'angleTuning', -30);
+        const rotated = (await actions.performHardwareWrite(s, 'angleTuning', -30)).state;
         expected[49] = 226;
         assert.deepEqual(d.raw, expected);
         assert.equal(rotated.angleTuning.current, -30);
@@ -194,7 +194,7 @@ for (const mode of [0, 1])
           ),
           true
         );
-        const restored = await commands.performHardwareCommand(s, ripple(true));
+        const restored = (await commands.performHardwareCommand(s, ripple(true))).state;
         expected[17] |= 4;
         assert.deepEqual(d.raw, expected);
         assert.equal(rippleValue(restored), 1);
@@ -212,7 +212,7 @@ test('firmware observation changes do not remove source-backed scalar capabiliti
   const changed = await s.read();
   assert.equal(changed.telemetry.firmware, '0x12345678');
   assert.equal(changed.angleTuning.current, 1);
-  const state = await s.setAngleTuning(0, { confirm: true });
+  const state = (await s.setAngleTuning(0, { confirm: true })).state;
   assert.equal(state.hardwareVerified, false);
   assert.equal(state.angleTuning.current, 0);
 });
@@ -229,10 +229,10 @@ test('unknown angle is unavailable without disabling ripple or DPI', async t => 
   await assert.rejects(s.setAngleTuning(1, { confirm: true }), { code: 'unavailable' });
   assert.equal(d.sent.length, readCount);
   assert.equal(d.opened, true);
-  const off = await commands.performHardwareCommand(s, ripple(false));
+  const off = (await commands.performHardwareCommand(s, ripple(false))).state;
   assert.equal(rippleValue(off), 0);
   assert.equal(d.raw[49], 200);
-  const dpi = await s.setDpi(1250, { confirm: true });
+  const dpi = (await s.setDpi(1250, { confirm: true })).state;
   assert.equal(dpi.dpi.current, 1250);
   assert.equal(d.raw[49], 200);
 });
@@ -265,7 +265,7 @@ test('fresh profile conflict prevents SET and allows an explicit reread', async 
   assert.equal(d.opened, true);
   const latest = await s.read();
   assert.equal(latest.telemetry.activeProfile, 2);
-  assert.equal((await s.setAngleTuning(2, { confirm: true })).angleTuning.current, 2);
+  assert.equal((await s.setAngleTuning(2, { confirm: true })).state.angleTuning.current, 2);
 });
 
 test('unchanged scalar values do not issue SET', async t => {

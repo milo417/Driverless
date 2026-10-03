@@ -1,3 +1,4 @@
+import { verifiedWriteTransition, type WriteResult } from './write-result';
 import type { DeviceRuntimeState } from './runtime';
 import { getHardwareDpiAxes } from './control-actions';
 import { dpiSlotOffer, dpiTargetKey } from './dpi-operations';
@@ -23,7 +24,13 @@ export type DpiDraftAction =
   | { type: 'edit'; source: DpiDraftSource; raw: string }
   | { type: 'observe'; sources: DpiDraftSource[] }
   | { type: 'review'; source: DpiDraftSource }
-  | { type: 'confirm'; submission: DpiDraft; source: DpiDraftSource }
+  | {
+      type: 'confirm';
+      submission: DpiDraft;
+      source: DpiDraftSource;
+      result?: WriteResult;
+      sessionId?: string;
+    }
   | { type: 'discard'; key: string }
   | { type: 'discard-scope'; scope: string };
 export const emptyDpiDrafts = (): DpiDraftState => ({ version: 0, cells: {} });
@@ -100,6 +107,36 @@ export function dpiDraftReducer(state: DpiDraftState, action: DpiDraftAction): D
     ) {
       if (cell.version === submission.version && cell.raw === submission.raw) put(key);
       else put(key, { ...cell, source: structuredClone(source) });
+    } else if (
+      cell &&
+      action.result &&
+      action.sessionId !== undefined &&
+      cell.version === submission.version &&
+      cell.raw === submission.raw &&
+      cell.source.binding === submission.source.binding &&
+      submission.source.field.startsWith('current:')
+    ) {
+      const before = verifiedWriteTransition(action.result, {
+        kind: 'scalar',
+        setting: 'dpi',
+        value: Number(submission.raw)
+      });
+      if (before) {
+        const fresh = dpiScalarSource(before, action.sessionId);
+        const after = dpiScalarSource(action.result.state, action.sessionId);
+        if (
+          key === dpiDraftKey(fresh) &&
+          submission.source.binding === fresh.binding &&
+          sameReading(submission.source, fresh) &&
+          fresh.binding === after.binding &&
+          fresh.field === after.field &&
+          dpiDraftKey(source) === dpiDraftKey(after) &&
+          source.binding === after.binding &&
+          sameReading(source, after) &&
+          converged(submission.raw, after)
+        )
+          put(key);
+      }
     }
   } else if (action.type === 'discard') {
     if (cells[action.key]) put(action.key);

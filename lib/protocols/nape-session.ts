@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -73,15 +74,19 @@ export interface NapeSessionOptions {
 export interface NapeSession extends EventTarget {
   connect(): Promise<NapeDeviceState>;
   read(): Promise<NapeDeviceState>;
-  setDpi(value: number, consent: { confirm: true }): Promise<NapeDeviceState>;
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<NapeDeviceState>;
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<NapeDeviceState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<NapeDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<NapeDeviceState>>;
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<NapeDeviceState>>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<NapeDeviceState>>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<NapeDeviceState>>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<NapeDeviceState>;
+  ): Promise<WriteResult<NapeDeviceState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -558,7 +563,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     return this.publish(after);
   }
 
-  setDpi(value: number, consent: { confirm: true }): Promise<NapeDeviceState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<NapeDeviceState>> {
     return this.writeSetting({ setting: 'dpi' }, consent, () => {
       if (!validNapeDpi(value))
         throw this.fail('invalid-value', 'Nape DPI must be 400–4000 in steps of 50.', {
@@ -573,7 +578,11 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     });
   }
 
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<NapeDeviceState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<NapeDeviceState>> {
     return this.writeSetting({ setting: 'dpiStage', item: stage }, consent, () => {
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
@@ -601,7 +610,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
       });
   }
 
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<NapeDeviceState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<NapeDeviceState>> {
     return this.writeSetting({ setting: 'activeDpiStage', item: stage }, consent, () => {
       if (!this.shown)
         throw this.fail('not-connected', 'Connect the Nape device first.', {
@@ -625,7 +634,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     });
   }
 
-  setPollingRate(value: number, consent: { confirm: true }): Promise<NapeDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<NapeDeviceState>> {
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => {
       const exponent = napePollingExponent(value);
       if (!this.shown)
@@ -670,7 +679,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<NapeDeviceState> {
+  ): Promise<WriteResult<NapeDeviceState>> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       if (typeof id === 'string' && id.startsWith('nape-')) {
         if (!this.shown)

@@ -288,7 +288,7 @@ for (const [name, run, address, expected] of [
     const { d, s } = await connected();
     const before = d.memory.slice();
     try {
-      const state = await run(s);
+      const state = (await run(s)).state;
       assert.equal(d.writes().length, 1);
       const q = d.writes()[0];
       assert.equal(q[3], address);
@@ -406,7 +406,7 @@ test('VGN fixed profile connects and verifies a write without inventing active p
   try {
     assert.equal(state.telemetry.activeProfile, undefined);
     assert.equal(d.writes().length, 0);
-    const next = await s.setDpi(1200, consent);
+    const next = (await s.setDpi(1200, consent)).state;
     assert.equal(next.dpi.current, 1200);
     assert.equal(next.telemetry.activeProfile, undefined);
   } finally {
@@ -431,7 +431,7 @@ for (const [transport, maxRate] of [
       assert.equal(state.connection, 'wired');
       assert.equal(state.pollingRate.options.at(-1), maxRate);
       assert.equal(d.writes().length, 0);
-      assert.equal((await s.setPollingRate(maxRate, consent)).pollingRate.current, maxRate);
+      assert.equal((await s.setPollingRate(maxRate, consent)).state.pollingRate.current, maxRate);
     } finally {
       await s.disconnect();
     }
@@ -504,7 +504,7 @@ for (const kind of ['offline', 're-paired'])
 test('receiver stable identity permits a verified write', async () => {
   const { d, s } = await connected({ productId: 0xfb56, transport: 0 });
   try {
-    assert.equal((await s.setDpi(1200, consent)).dpi.current, 1200);
+    assert.equal((await s.setDpi(1200, consent)).state.dpi.current, 1200);
     assert.equal(d.writes().length, 1);
     assert.ok(d.sends.filter(q => q[0] === 3).length >= 3);
   } finally {
@@ -548,7 +548,7 @@ for (const [family, opts] of [
       const expected = d.memory.slice();
       try {
         expected.set(scalar(code), address + offset);
-        const result = await s[`set${kind}`](value, consent);
+        const result = (await s[`set${kind}`](value, consent)).state;
         assert.equal(result[kind[0].toLowerCase() + kind.slice(1)].current, value);
         assert.deepEqual(d.memory, expected);
         assert.equal(d.writes().length, 1);
@@ -565,7 +565,7 @@ for (const [family, opts] of [
     try {
       expected.set(scalar(12), 173);
       if (family === 'ATK') expected.set(scalar(12), 183);
-      const next = await s.setSleepTimeout(2, consent);
+      const next = (await s.setSleepTimeout(2, consent)).state;
       assert.equal(next.sleepTimeout.current, 2);
       assert.deepEqual(d.memory, expected);
       assert.deepEqual(
@@ -732,7 +732,7 @@ for (const [name, opts, current, value, code] of [
     const { d, s, state } = await connected(opts);
     try {
       assert.equal(state.liftOffDistance.current, current);
-      assert.equal((await s.setLiftOffDistance(value, consent)).liftOffDistance.current, value);
+      assert.equal((await s.setLiftOffDistance(value, consent)).state.liftOffDistance.current, value);
       assert.deepEqual([...d.memory.slice(10, 12)], scalar(code));
     } finally {
       await s.disconnect();
@@ -745,7 +745,7 @@ test('ATK no-zero model omits zero debounce and blocks it before I/O', async () 
     const count = d.sends.length;
     await assert.rejects(s.setDebounce(0, consent));
     assert.equal(d.sends.length, count);
-    assert.equal((await s.setDebounce(1, consent)).debounce.current, 1);
+    assert.equal((await s.setDebounce(1, consent)).state.debounce.current, 1);
   } finally {
     await s.disconnect();
   }
@@ -784,7 +784,7 @@ for (const [cid, mid] of [
       assert.equal(d.opened, true);
       // This fix gates only the newly introduced controls; existing native DPI
       // admission remains unchanged and still verifies its separate readback.
-      assert.equal((await s.setDpi(1200, consent)).dpi.current, 1200);
+      assert.equal((await s.setDpi(1200, consent)).state.dpi.current, 1200);
       assert.deepEqual(
         d.writes().map(q => q[3]),
         [12]
@@ -801,7 +801,7 @@ test('both explicitly mapped VGN CID families retain advanced controls', async (
       assert.equal(state.motionSync.current, false);
       assert.equal(state.angleSnapping.current, false);
       assert.equal(state.sleepTimeout.current, 1);
-      assert.equal((await s.setMotionSync(true, consent)).motionSync.current, true);
+      assert.equal((await s.setMotionSync(true, consent)).state.motionSync.current, true);
       assert.deepEqual(
         d.writes().map(q => q[3]),
         [171]
@@ -820,7 +820,7 @@ test('VGN fb57 CID 109 source debounce and ripple write only their checksum pair
     for (const value of [0, 1, 2, 4, 8, 10, 15, 20]) {
       const expected = d.memory.slice();
       expected.set(scalar(value), 169);
-      const result = await s.setDebounce(value, consent);
+      const result = (await s.setDebounce(value, consent)).state;
       assert.equal(result.debounce.current, value);
       assert.deepEqual(d.memory, expected);
       assert.deepEqual(d.writes().at(-1).slice(0, 7), [7, 0, 0, 169, 2, ...scalar(value)]);
@@ -828,7 +828,7 @@ test('VGN fb57 CID 109 source debounce and ripple write only their checksum pair
     for (const enabled of [1, 0]) {
       const expected = d.memory.slice();
       expected.set(scalar(enabled), 177);
-      const result = await s.setSettingGroup('rippleControl', { enabled }, consent);
+      const result = (await s.setSettingGroup('rippleControl', { enabled }, consent)).state;
       assert.equal(result.settingGroups[0].fields[0].current, enabled);
       assert.deepEqual(d.memory, expected);
       assert.deepEqual(d.writes().at(-1).slice(0, 7), [7, 0, 0, 177, 2, ...scalar(enabled)]);
@@ -941,7 +941,7 @@ for (const [options, modes] of [
       for (const mode of [...modes.slice(1), 0]) {
         const expected = d.memory.slice();
         expected.set(scalar(mode), 185);
-        const next = await s.setSettingGroup('sensorMode', { mode }, consent);
+        const next = (await s.setSettingGroup('sensorMode', { mode }, consent)).state;
         assert.deepEqual(d.memory, expected);
         assert.equal(next.settingGroups.find(g => g.id === 'sensorMode').fields[0].current, mode);
         assert.equal(next.sleepTimeout.current, 1);
@@ -1165,7 +1165,7 @@ for (const family of ['atk', 'vgn'])
       await assert.rejects(s.setKeyboardBinding(1, { usage: 4, modifiers: 0 }, consent));
       assert.equal(d.sends.length, count);
       const before = d.memory.slice(),
-        next = await s.setButtonAction(4, 'mouse.forward', consent);
+        next = (await s.setButtonAction(4, 'mouse.forward', consent)).state;
       before.set([1, 16, 0, 68], 108);
       assert.deepEqual(d.memory, before);
       assert.equal(next.buttonActions.buttons[3].current, 'mouse.forward');
@@ -1182,7 +1182,7 @@ for (const family of ['atk', 'vgn'])
     try {
       await s.connect();
       const before = d.memory.slice(),
-        state = await s.setKeyboardBinding(4, { usage: 6, modifiers: 3 }, consent);
+        state = (await s.setKeyboardBinding(4, { usage: 6, modifiers: 3 }, consent)).state;
       before.set([5, 0, 0, 80], 108);
       before.set(advanced.encodeEepromShortcut({ usage: 6, modifiers: 3 }), 352);
       assert.deepEqual(d.memory, before);
@@ -1201,7 +1201,7 @@ for (const family of ['atk', 'vgn'])
     try {
       await s.connect();
       const before = d.memory.slice();
-      let state = await s.setMacro(2, macroEvents, consent);
+      let state = (await s.setMacro(2, macroEvents, consent)).state;
       assert.deepEqual(state.macros.slots[1].events, macroEvents);
       assert.deepEqual(d.memory.slice(1183, 1195), macroVector);
       const changed = d.memory.slice();
@@ -1216,7 +1216,7 @@ for (const family of ['atk', 'vgn'])
         assert.equal(d.sends.length, count);
       }
       const button = family === 'atk' ? 4 : 2;
-      state = await s.setMacroBinding(button, { slot: 2, mode: 'repeat', repeat: 3 }, consent);
+      state = (await s.setMacroBinding(button, { slot: 2, mode: 'repeat', repeat: 3 }, consent)).state;
       assert.deepEqual(state.buttonActions.buttons[button - 1].macro, { slot: 2, mode: 'repeat', repeat: 3 });
     } finally {
       await s.disconnect();
@@ -1235,7 +1235,7 @@ for (const family of ['atk', 'vgn'])
       assert.equal(state.macros.slots[3].editable, true);
       const events = macroEvents.map(event => (event.type === 'key' ? { ...event, usage: 6 } : event)),
         before = d.memory.slice();
-      state = await s.setMacro(4, events, consent);
+      state = (await s.setMacro(4, events, consent)).state;
       assert.deepEqual(state.macros.slots[3].events, events);
       assert.deepEqual([...d.memory.slice(108, 112)], [6, 3, 254, 78]);
       assert.deepEqual(d.writes()[0].slice(5, 9), [0, 0, 0, 85]);
@@ -1243,7 +1243,7 @@ for (const family of ['atk', 'vgn'])
       const restored = d.memory.slice();
       restored.set(before.slice(1920, 2304), 1920);
       assert.deepEqual(restored, before);
-      state = await s.deleteMacro(4, consent);
+      state = (await s.deleteMacro(4, consent)).state;
       assert.equal(state.macros.slots[3].byteLength, 0);
       assert.deepEqual(state.macros.slots[3].events, []);
       assert.equal(state.buttonActions.buttons[3].current, 'mouse.disabled');
@@ -1365,7 +1365,7 @@ for (const family of ['atk', 'vgn'])
       await assert.rejects(s.setMacro(4, macroEvents, consent));
       await assert.rejects(s.deleteMacro(4, consent));
       assert.equal(d.sends.length, count);
-      state = await s.setButtonAction(4, 'mouse.back', consent);
+      state = (await s.setButtonAction(4, 'mouse.back', consent)).state;
       assert.equal(state.buttonActions.buttons[3].current, 'mouse.back');
       assert.equal(state.macros.slots[3].editable, true);
     } finally {
@@ -1462,7 +1462,7 @@ test('ATK twelve full macro slots record bounded transaction I/O', async t => {
       { type: 'key', usage: 5, pressed: true },
       { type: 'delay', milliseconds: 1 }
     ]).flat();
-    const result = await s.setMacro(1, events, consent);
+    const result = (await s.setMacro(1, events, consent)).state;
     assert.deepEqual(result.macros.slots[0].events, events);
     const io = d.sends.slice(start),
       gets = io.filter(q => q[0] === 8);

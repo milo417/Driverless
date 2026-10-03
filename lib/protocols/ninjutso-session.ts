@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import { hasValidCollectionUsage } from './core/descriptor';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -584,7 +585,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     value: number,
     consent: { confirm: true },
     requestedStage?: number
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (kind === 'lod' ? !Number.isFinite(value) : !Number.isInteger(value))
         throw this.fail('invalid-value', 'Invalid Ninjutso setting value.', {
@@ -779,7 +780,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     actionId: string,
     record: Uint8Array<ArrayBuffer>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       const shown = this.shown,
         row = shown?.state.buttonActions?.buttons.find(row => row.id === button);
@@ -905,7 +906,7 @@ class NinjutsoSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     slot: number,
     events: DeviceMacroEvent[] | undefined,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       const shown = this.shown,
         current = shown?.state.macros?.slots.find(row => row.id === slot),

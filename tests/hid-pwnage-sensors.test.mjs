@@ -64,7 +64,7 @@ for (const pid of [0x2001, 0x2002])
       try {
         assert.deepEqual(state.liftOffDistance.options, [0.7, 1, 2]);
         assert.deepEqual(state.pollingRate.options, [125, 250, 500, 1000, 2000, 4000, 8000]);
-        let after = await s.setLiftOffDistance(0.7, yes);
+        let after = (await s.setLiftOffDistance(0.7, yes)).state;
         assert.equal(after.liftOffDistance.current, 0.7);
         assert.equal(after.pollingRate.current, 1000);
         assert.equal(d.writes().length, 1);
@@ -73,7 +73,7 @@ for (const pid of [0x2001, 0x2002])
           oracle.vectors.find(v => v.name === 'set_lod_setting' && v.args[0] === profile && v.args[1] === 0.7)
             .hex
         );
-        after = await s.setPollingRate(8000, yes);
+        after = (await s.setPollingRate(8000, yes)).state;
         assert.equal(after.pollingRate.current, 8000);
         assert.equal(after.liftOffDistance.current, 0.7);
         assert.equal(after.telemetry.sleepTimeoutSeconds, 30);

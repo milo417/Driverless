@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidHost } from './core/transport';
 import type { DpiOperationPort, DpiProjection } from './dpi-operations';
 import type {
@@ -126,51 +127,47 @@ export interface MouseSession extends EventTarget {
   dpiOperations?: DpiOperationPort;
   connect(): Promise<DeviceRuntimeState>;
   read(): Promise<DeviceRuntimeState>;
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setDpiStage?(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setDpiTable?(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<DeviceRuntimeState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult>;
+  setDpiStage?(stage: number, value: number, consent: { confirm: true }): Promise<WriteResult>;
+  setDpiTable?(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<WriteResult>;
   setDpiColor?(
     stage: number,
     color: { r: number; g: number; b: number },
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
+  ): Promise<WriteResult>;
   setSettingGroup?(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
-  setActiveDpiStage?(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setLiftOffDistance?(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setDebounce?(milliseconds: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setMotionSync?(enabled: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setAngleSnapping?(enabled: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setAngleTuning?(degrees: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setSleepTimeout?(minutes: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setButtonMapping?(button: number, action: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setButtonAction?(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState>;
+  ): Promise<WriteResult>;
+  setActiveDpiStage?(stage: number, consent: { confirm: true }): Promise<WriteResult>;
+  setLiftOffDistance?(value: number, consent: { confirm: true }): Promise<WriteResult>;
+  setDebounce?(milliseconds: number, consent: { confirm: true }): Promise<WriteResult>;
+  setMotionSync?(enabled: boolean, consent: { confirm: true }): Promise<WriteResult>;
+  setAngleSnapping?(enabled: boolean, consent: { confirm: true }): Promise<WriteResult>;
+  setAngleTuning?(degrees: number, consent: { confirm: true }): Promise<WriteResult>;
+  setSleepTimeout?(minutes: number, consent: { confirm: true }): Promise<WriteResult>;
+  setButtonMapping?(button: number, action: number, consent: { confirm: true }): Promise<WriteResult>;
+  setButtonAction?(button: number, actionId: string, consent: { confirm: true }): Promise<WriteResult>;
   setKeyboardBinding?(
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
+  ): Promise<WriteResult>;
   setButtonParameters?(
     button: number,
     actionId: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
-  setMacro?(
-    slot: number,
-    events: DeviceMacroEvent[],
-    consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
-  deleteMacro?(slot: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
+  ): Promise<WriteResult>;
+  setMacro?(slot: number, events: DeviceMacroEvent[], consent: { confirm: true }): Promise<WriteResult>;
+  deleteMacro?(slot: number, consent: { confirm: true }): Promise<WriteResult>;
   setMacroBinding?(
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
+  ): Promise<WriteResult>;
   cancel(): void;
   disconnect(): Promise<void>;
 }

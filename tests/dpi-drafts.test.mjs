@@ -209,3 +209,74 @@ test('scalar active-stage targets and table axis strings retain distinct baselin
   assert.equal(get(store, dpiTableSource(state, 'one', { stage: 1, axis: 'y' })).raw, '450');
   assert.notEqual(dpiTableSource(state, 'two', 'count').scope, x.scope);
 });
+
+test('cross-target scalar proof preserves newer edits, stages, source/rule changes and siblings', () => {
+  const before = {
+    adapterId: 'fixture',
+    model: 'mouse',
+    connection: 'receiver',
+    settingsTarget: 'onboard:3',
+    dpi: { current: 800, min: 100, max: 3200, step: 50, axes: 'x' },
+    telemetry: { activeProfile: 3, dpiX: 800 }
+  };
+  const after = {
+    ...before,
+    settingsTarget: 'software',
+    dpi: { ...before.dpi, current: 1600 },
+    telemetry: { dpiX: 1600, battery: 45 }
+  };
+  const result = {
+    state: after,
+    transition: {
+      before,
+      fromTarget: before.settingsTarget,
+      toTarget: after.settingsTarget,
+      intent: { kind: 'scalar', setting: 'dpi', value: 1600 }
+    }
+  };
+  for (const scenario of [
+    'own',
+    'newer',
+    'away-back',
+    'stage',
+    'changed-before-value',
+    'changed-before-rule',
+    'changed-after-rule',
+    'changed-session',
+    'changed-link',
+    'changed-intent',
+    'wrong-destination',
+    'missing-proof'
+  ]) {
+    const store = createDpiDraftStore();
+    const original =
+      scenario === 'stage'
+        ? { ...dpiScalarSource(before, 'same'), field: 'stage:1' }
+        : dpiScalarSource(before, 'same');
+    edit(store, original, '1600');
+    const submission = captureDpiSubmission(store, original);
+    const sibling = { ...original, field: 'table:1:x' };
+    edit(store, sibling, '2000');
+    if (scenario === 'newer' || scenario === 'away-back') edit(store, original, '2000');
+    if (scenario === 'away-back') edit(store, original, '1600');
+    const accepted = structuredClone(result);
+    if (scenario === 'changed-before-value') accepted.transition.before.dpi.current = 1200;
+    if (scenario === 'changed-before-rule') accepted.transition.before.dpi.step = 100;
+    if (scenario === 'changed-after-rule') accepted.state.dpi.step = 100;
+    if (scenario === 'changed-link') accepted.state.connection = 'wired';
+    if (scenario === 'changed-intent')
+      accepted.transition.intent = { kind: 'settingGroup', groupId: 'xy', values: { x: 1600 } };
+    if (scenario === 'wrong-destination') accepted.transition.toTarget = 'different';
+    if (scenario === 'missing-proof') delete accepted.transition;
+    const sessionId = scenario === 'changed-session' ? 'different' : 'same';
+    store.dispatch({
+      type: 'confirm',
+      submission,
+      source: dpiScalarSource(accepted.state, sessionId),
+      result: accepted,
+      sessionId
+    });
+    assert.equal(!!store.getSnapshot().cells[dpiDraftKey(original)], scenario !== 'own', scenario);
+    assert.ok(store.getSnapshot().cells[dpiDraftKey(sibling)], `${scenario}: table sibling`);
+  }
+});

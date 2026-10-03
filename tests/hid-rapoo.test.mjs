@@ -234,7 +234,7 @@ test('independent-axis DPI writes exactly the active X pair and verifies preserv
   const { device, client } = await connected();
   const expected = device.memory.slice();
   try {
-    const state = await client.setDpi(1200, yes);
+    const state = (await client.setDpi(1200, yes)).state;
     assert.equal(state.dpi.current, 1200);
     assert.equal(state.telemetry.dpiY, 1600);
     assert.equal(device.writes().length, 1);
@@ -250,7 +250,7 @@ test('coupled stage edits write X and Y separately with verification between wri
   const { device, client } = await connected();
   const expected = device.memory.slice();
   try {
-    const state = await client.setDpiStage(1, 600, yes);
+    const state = (await client.setDpiStage(1, 600, yes)).state;
     assert.deepEqual(state.telemetry.dpiStages[0], { x: 600, y: 600 });
     assert.equal(state.dpi.current, 800);
     const writes = device.writes();
@@ -273,7 +273,7 @@ test('coupled stage edits write X and Y separately with verification between wri
 test('8000 Hz uses the official one-byte rate code with readback', async () => {
   const { device, client } = await connected();
   try {
-    const state = await client.setPollingRate(8000, yes);
+    const state = (await client.setPollingRate(8000, yes)).state;
     assert.equal(state.pollingRate.current, 8000);
     assert.deepEqual([...device.writes()[0]], [255, 165, 1, 128, 16, 0, 0, 129]);
   } finally {
@@ -284,7 +284,7 @@ test('8000 Hz uses the official one-byte rate code with readback', async () => {
 test('active stage is zero based on the wire and one based in the UI', async () => {
   const { device, client } = await connected();
   try {
-    const state = await client.setActiveDpiStage(3, yes);
+    const state = (await client.setActiveDpiStage(3, yes)).state;
     assert.equal(state.activeDpiStage.current, 3);
     assert.equal(state.dpi.current, 1600);
     assert.deepEqual([...device.writes()[0]], [255, 165, 1, 152, 16, 0, 0, 2]);

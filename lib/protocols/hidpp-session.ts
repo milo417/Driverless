@@ -1,3 +1,4 @@
+import { sameWriteIdentity, type WriteResult, type TransitionIntent } from './write-result';
 import { DeviceError } from './core/device-error';
 import { HidSession } from './core/session';
 import { requireTransport, type HidTransport, type InputReport } from './core/transport';
@@ -604,19 +605,47 @@ class HidppSession extends HidSession implements MouseSession {
     return true;
   }
 
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  private hostControlTarget(): string {
+    return `hidpp:${this.target}:${this.identity?.key ?? 'sensor'}:2:0`;
+  }
+
+  private confirmImplicitTransition(
+    intent: TransitionIntent,
+    before: DeviceRuntimeState,
+    after: DeviceRuntimeState,
+    toTarget: string | undefined
+  ): void {
+    if (
+      !toTarget ||
+      !before.settingsTarget ||
+      before.settingsTarget === toTarget ||
+      after.settingsTarget !== toTarget ||
+      !sameWriteIdentity(before, after)
+    )
+      return;
+    this.attachWriteTransition({ intent, before, fromTarget: before.settingsTarget, toTarget });
+  }
+
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult> {
     return this.writeSetting({ setting: 'dpi' }, consent, () => async () => {
       const baseline = await this.readState();
-      if (this.extendedDpiFeature) return this.writeExtendedDpi({ x: value }, baseline);
+      const intent: TransitionIntent = { kind: 'scalar', setting: 'dpi', value };
+      if (this.extendedDpiFeature)
+        return this.writeExtendedDpi({ x: value }, baseline, { intent, before: baseline });
       if (!baseline.dpi || !this.dpiFeature || !validDpi(value, baseline.dpi))
         throw this.fail('invalid-value', 'DPI 超出设备实际报告的范围或步进。', { setting: 'dpi' });
       if (baseline.dpi.current === value) return baseline;
       try {
+        let toTarget: string | undefined;
         if (await this.ensureHostControl()) {
+          toTarget = this.hostControlTarget();
           const live = await this.readState(false);
           if (!live.dpi || !validDpi(value, live.dpi))
             throw this.fail('invalid-value', '软件模式的 DPI 范围不接受此值。', { setting: 'dpi' });
-          if (live.dpi.current === value) return this.publish(live);
+          if (live.dpi.current === value) {
+            this.confirmImplicitTransition(intent, baseline, live, toTarget);
+            return this.publish(live);
+          }
         }
         const response = await this.sending(() =>
           this.command(this.dpiFeature, 0x30, [0, value >> 8, value & 0xff])
@@ -631,6 +660,7 @@ class HidppSession extends HidSession implements MouseSession {
             expected: value,
             observed: after.dpi?.current
           });
+        this.confirmImplicitTransition(intent, baseline, after, toTarget);
         return this.publish(after);
       } catch (error) {
         this.end(error);
@@ -641,7 +671,8 @@ class HidppSession extends HidSession implements MouseSession {
 
   private async writeExtendedDpi(
     values: Partial<Pick<ExtendedDpiParameters, 'x' | 'y' | 'lod'>>,
-    baseline: DeviceRuntimeState
+    baseline: DeviceRuntimeState,
+    context?: { intent: TransitionIntent; before: DeviceRuntimeState; toTarget?: string }
   ): Promise<DeviceRuntimeState> {
     const before = this.extendedDpi;
     if (!before || !extendedDpiWritable(before))
@@ -666,10 +697,15 @@ class HidppSession extends HidSession implements MouseSession {
       target.x === before.parameters.x &&
       target.y === before.parameters.y &&
       target.lod === before.parameters.lod
-    )
+    ) {
+      if (context) this.confirmImplicitTransition(context.intent, context.before, baseline, context.toTarget);
       return baseline;
+    }
     try {
-      if (await this.ensureHostControl()) return this.writeExtendedDpi(values, await this.readState(false));
+      if (await this.ensureHostControl()) {
+        if (context) context.toTarget = this.hostControlTarget();
+        return this.writeExtendedDpi(values, await this.readState(false), context);
+      }
       const parameters = encodeExtendedParameters(target, before.capabilities);
       const response = await this.sending(() => this.command(this.extendedDpiFeature, 0x60, parameters));
       if (response.length < 1 || response[0] !== 0)
@@ -705,6 +741,7 @@ class HidppSession extends HidSession implements MouseSession {
           'readback-mismatch',
           '扩展 DPI 整组回读与目标值或保留参数不一致。写入可能已部分生效，请重连检查。'
         );
+      if (context) this.confirmImplicitTransition(context.intent, context.before, after, context.toTarget);
       return this.publish(after);
     } catch (error) {
       this.end(error);
@@ -716,7 +753,7 @@ class HidppSession extends HidSession implements MouseSession {
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const draft = { ...values };
       return async () => {
@@ -753,12 +790,15 @@ class HidppSession extends HidSession implements MouseSession {
         )
           throw this.fail('invalid-value', '未知或不完整的 DPI 设置组。', { setting: 'settingGroup' });
         const baseline = await this.readState();
-        return this.writeExtendedDpi(draft, baseline);
+        return this.writeExtendedDpi(draft, baseline, {
+          intent: { kind: 'settingGroup', groupId: id, values: draft },
+          before: baseline
+        });
       };
     });
   }
 
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult> {
     return this.writeSetting({ setting: 'liftOffDistance' }, consent, () => async () => {
       if (!this.extendedDpiFeature)
         throw this.fail('unavailable', '此设备未提供可写的扩展 LOD 功能。', { setting: 'liftOffDistance' });
@@ -767,7 +807,7 @@ class HidppSession extends HidSession implements MouseSession {
     });
   }
 
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult> {
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => async () => {
       const baseline = await this.readState();
       if (

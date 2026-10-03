@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import { sameBytes as equal } from './bytes';
 import { scyroxRuntimeState } from './scyrox-state';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
@@ -379,7 +380,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     value: number,
     consent: { confirm: true },
     stage?: number
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(editTarget(kind, value, stage), consent, () => {
       if (!this.shown || !this.state || !this.model || this.refreshRequired)
         throw this.fail('stale', 'Refresh Scyrox settings before editing.');
@@ -561,25 +562,29 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('dpi', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('stage', stage, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('rate', value, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('lod', value, consent);
   }
-  setDebounce(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('debounce', value, consent);
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.edit('motion', Number(value), consent)
       : Promise.reject(
@@ -589,7 +594,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
           })
         );
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.edit('angle', Number(value), consent)
       : Promise.reject(
@@ -599,14 +604,14 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
           })
         );
   }
-  setSleepTimeout(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setSleepTimeout(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit('sleep', value, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (/^dpiColor:[1-5]$/.test(id)) {
       if (
         !values ||
@@ -688,7 +693,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     value: number,
     shortcut: Uint8Array | undefined,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       if (!this.shown || !this.model || this.refreshRequired)
         throw this.fail('stale', 'Refresh Scyrox settings before editing.', { setting });
@@ -797,7 +802,11 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
       };
     });
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     const action = SCYROX_BUTTON_ACTIONS.find(row => row.id === actionId);
     if (action) return this.editButton('buttonAction', button, action.type, action.value, undefined, consent);
     const media = SCYROX_MEDIA_ACTIONS.find(row => row.id === actionId);
@@ -813,7 +822,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (!validScyroxKeyboard(binding))
       return Promise.reject(
         this.fail('invalid-value', 'Unsupported Scyrox keyboard binding.', {
@@ -827,7 +836,7 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     target: WriteTarget,
     command: HardwareCommand,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown || !this.state || !this.model || this.refreshRequired)
         throw this.fail('stale', 'Refresh Scyrox settings before editing.', {
@@ -1028,17 +1037,17 @@ class ScyroxSession extends HidSession<DeviceRuntimeState, ScyroxSnapshot> imple
     slot: number,
     events: DeviceMacroEvent[],
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editMacro({ setting: 'macro', item: slot }, { kind: 'macro', slot, events }, consent);
   }
-  deleteMacro(slot: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  deleteMacro(slot: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editMacro({ setting: 'macro', item: slot }, { kind: 'deleteMacro', slot }, consent);
   }
   setMacroBinding(
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editMacro(
       { setting: 'macroBinding', item: button },
       { kind: 'macroBinding', button, binding },

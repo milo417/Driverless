@@ -44,7 +44,7 @@ function App() {
     try {
       const result = await performHardwareCommand(session, command);
       onAccepted?.(result);
-      update(result);
+      update(result.state);
       events.push({ type: 'confirmed', command });
       return result;
     } catch (failure) {
@@ -139,7 +139,7 @@ Object.assign(window, {
       update(await session.read());
     },
     switchLayer: async (layer: number) => {
-      update(await session.setSettingGroup('activeLayer', { layer }, { confirm: true }));
+      update((await session.setSettingGroup('activeLayer', { layer }, { confirm: true })).state);
     }
   }
 });

@@ -61,14 +61,14 @@ for (const row of oracle.identities)
       for (const field of ['macros', 'buttonActions', 'motionSync', 'sleepTimeout'])
         assert.equal(state[field], undefined);
       const before = d.memory.slice();
-      const changed = await s.setDpiStage(1, 800, yes);
+      const changed = (await s.setDpiStage(1, 800, yes)).state;
       assert.equal(changed.telemetry.dpiStages[0].x, 800);
       assert.equal(changed.telemetry.dpiStages[0].y, 800);
       assert.equal(d.writes().length, 1);
       assert.deepEqual([...d.memory.slice(16)], [...before.slice(16)]);
       assert.deepEqual([...d.memory.slice(0, 12)], [...before.slice(0, 12)]);
-      assert.equal((await s.setActiveDpiStage(1, yes)).activeDpiStage.current, 1);
-      assert.equal((await s.setPollingRate(1000, yes)).pollingRate.current, 1000);
+      assert.equal((await s.setActiveDpiStage(1, yes)).state.activeDpiStage.current, 1);
+      assert.equal((await s.setPollingRate(1000, yes)).state.pollingRate.current, 1000);
       assert.equal(d.writes().length, 3);
       assert.ok(d.sends.filter(q => q[0] === 8).every(q => ((q[2] << 8) | q[3]) <= 36));
       assert.deepEqual([...d.memory.slice(44)], [...before.slice(44)]);

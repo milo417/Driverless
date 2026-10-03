@@ -60,12 +60,12 @@ for (const model of evidence.models.filter(row => Array.isArray(row.light)))
     try {
       let state = await s.connect();
       for (let p = 0; p < 5; p++) {
-        state = await s.setSettingGroup('darmoshark-profile', { profile: p + 1 }, yes);
+        state = (await s.setSettingGroup('darmoshark-profile', { profile: p + 1 }, yes)).state;
         for (const mode of [0, 2]) {
           const color = { r: p, g: 128 + mode, b: 255 - p },
             cmd = { kind: 'settingGroup', groupId: group(mode), values: color };
           assert.equal(commands.canDispatchHardwareCommand(state, s, cmd), true);
-          state = await commands.performHardwareCommand(s, cmd);
+          state = (await commands.performHardwareCommand(s, cmd)).state;
           expected[p].lightPages[mode === 0 ? 0 : 1].set(Object.values(color), mode === 0 ? 13 : 10);
           assert.deepEqual(d.banks, expected);
           assert.equal(state.telemetry.activeProfile, p + 1);
@@ -110,7 +110,7 @@ test('unknown record constants hide only their own color editor and never normal
       assert.equal(d.sends.length, n);
       await change(s, 2);
       assert.deepEqual(d.current.lightPages[0], original[0]);
-      assert.equal((await s.setDpi(1250, yes)).dpi.current, 1250);
+      assert.equal((await s.setDpi(1250, yes)).state.dpi.current, 1250);
     } finally {
       await s.disconnect();
     }
@@ -173,7 +173,7 @@ test('invalid RGB, unsupported effect, missing consent and no-op cannot send a c
     const color = { r: 1, g: 2, b: 3 },
       pending = change(s, 0, color);
     color.r = 255;
-    const next = await pending;
+    const next = (await pending).state;
     assert.equal(next.settingGroups.find(g => g.id === group(0)).fields[0].current, 1);
   } finally {
     await s.disconnect();

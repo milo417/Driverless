@@ -154,7 +154,7 @@ test('Rival 3 full-table command is routed through the unified editor and verifi
     });
     assert.equal(canApplyHardwareCommand(initial, command), true);
     assert.equal(canDispatchHardwareCommand(initial, s, command), true);
-    const state = await performHardwareCommand(s, command);
+    const state = (await performHardwareCommand(s, command)).state;
     assert.equal(state.dpi.current, 400);
     assert.equal(state.activeDpiStage.current, 2);
     assert.deepEqual(state.telemetry.dpiStages, command.stages);
@@ -182,7 +182,7 @@ test('Rival 3 table shrink retains hidden values and stage selection remains exp
   try {
     await s.connect();
     const original = [...d.codes];
-    let state = await s.setDpiTable(pairs(400, 800), consent);
+    let state = (await s.setDpiTable(pairs(400, 800), consent)).state;
     assert.equal(d.count, 2);
     assert.equal(d.active, 2);
     assert.deepEqual(d.codes, original);
@@ -191,7 +191,7 @@ test('Rival 3 table shrink retains hidden values and stage selection remains exp
     await assert.rejects(s.setDpiTable(pairs(400), consent));
     assert.equal(d.sent.length, sent);
     await s.setActiveDpiStage(1, consent);
-    state = await s.setDpiTable(pairs(400), consent);
+    state = (await s.setDpiTable(pairs(400), consent)).state;
     assert.equal(state.activeDpiStage.current, 1);
     assert.equal(d.count, 1);
     assert.deepEqual(d.codes, original);
@@ -239,7 +239,7 @@ test('Rival 3 table captures input at invocation and rejects queued edits agains
     requested.pop();
     const results = await Promise.allSettled([first, second]);
     assert.equal(results[0].status, 'fulfilled');
-    assert.equal(results[0].value.dpi.current, 1600);
+    assert.equal(results[0].value.state.dpi.current, 1600);
     assert.equal(d.count, 4);
     assert.equal(results[1].status, 'rejected');
     assert.equal(d.poll, 1);

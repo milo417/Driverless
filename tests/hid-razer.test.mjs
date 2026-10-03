@@ -554,7 +554,7 @@ test('DPI write preserves inactive independent axes and confirms the fresh devic
   const s = session(m);
   await s.connect();
   m.sends = [];
-  const result = await s.setDpi(1234, { confirm: true });
+  const result = (await s.setDpi(1234, { confirm: true })).state;
   assert.deepEqual(result.telemetry.dpiStages, [
     { x: 400, y: 800 },
     { x: 1234, y: 1234 }
@@ -575,7 +575,7 @@ test('polling writes serialize and confirm all six capture-backed codes', async 
   await s.connect();
   const results = [];
   for (const value of [125, 500, 1000, 2000, 4000, 8000])
-    results.push(await s.setPollingRate(value, { confirm: true }));
+    results.push((await s.setPollingRate(value, { confirm: true })).state);
   assert.deepEqual(
     results.map(r => r.pollingRate.current),
     [125, 500, 1000, 2000, 4000, 8000]
@@ -645,7 +645,7 @@ test('busy SET responses are polled without repeating the mutation', async () =>
     }
     return m.respond(q);
   };
-  const state = await s.setPollingRate(2000, { confirm: true });
+  const state = (await s.setPollingRate(2000, { confirm: true })).state;
   assert.equal(state.pollingRate.current, 2000);
   assert.equal(m.sends.filter(q => q[7] === 64).length, 1);
   await s.disconnect();
@@ -655,7 +655,7 @@ test('official Viper V4 UI lower bound 100 DPI is accepted and independently rea
   const m = new Mouse();
   const s = session(m);
   await s.connect();
-  assert.equal((await s.setDpi(100, { confirm: true })).dpi.current, 100);
+  assert.equal((await s.setDpi(100, { confirm: true })).state.dpi.current, 100);
   await s.disconnect();
 });
 
@@ -679,7 +679,7 @@ test('external stage, inactive axes and rate changes reject both setters without
       assert.equal(events, 0);
       assert.equal(m.opened, true);
       await s.read();
-      const state = await s[operation](value, { confirm: true });
+      const state = (await s[operation](value, { confirm: true })).state;
       assert.equal(operation === 'setDpi' ? state.dpi.current : state.pollingRate.current, value);
       await s.disconnect();
     }
@@ -722,7 +722,7 @@ test('battery and charging fluctuations do not make configuration stale', async 
     q[6] === 7 && [128, 132].includes(q[7])
       ? reply(q, Uint8Array.of(0, q[7] === 128 ? 200 : 0))
       : m.respond(q);
-  const result = await s.setDpi(1200, { confirm: true });
+  const result = (await s.setDpi(1200, { confirm: true })).state;
   assert.equal(result.dpi.current, 1200);
   assert.equal(result.telemetry.batteryPercent, 78);
   assert.equal(result.telemetry.charging, false);
@@ -893,13 +893,13 @@ test('every declared Razer endpoint runs real session reads, DPI writes, rate wr
       assert.equal(before.dpi.max, candidate.profile.dpiMax);
       assert.equal(Object.hasOwn(before.telemetry, 'batteryPercent'), candidate.battery);
       assert.equal(Object.hasOwn(before.telemetry, 'charging'), candidate.charging);
-      const dpi = await s.setDpi(2400, { confirm: true });
+      const dpi = (await s.setDpi(2400, { confirm: true })).state;
       assert.deepEqual(dpi.telemetry.dpiStages, [
         { x: 400, y: 800 },
         { x: 2400, y: 2400 }
       ]);
       const rate = candidate.profile.pollingRates.at(-1),
-        result = await s.setPollingRate(rate, { confirm: true });
+        result = (await s.setPollingRate(rate, { confirm: true })).state;
       assert.equal(result.pollingRate.current, rate);
       if (candidate.profile.format === 'openrazer') {
         assert.ok(
@@ -976,10 +976,10 @@ test('all classic Razer identities connect and edit actual current DPI without a
         mouse.sends.every(q => (q[7] & 128) !== 0),
         'connect sends GETs only'
       );
-      const changed = await s.setDpi(1800, { confirm: true });
+      const changed = (await s.setDpi(1800, { confirm: true })).state;
       assert.equal(changed.dpi.current, 1800);
       assert.equal(changed.telemetry.dpiY, 1800);
-      const rate = await s.setPollingRate(500, { confirm: true });
+      const rate = (await s.setPollingRate(500, { confirm: true })).state;
       assert.equal(rate.pollingRate.current, 500);
       assert.equal(mouse.sends.filter(q => q[6] === 4 && q[7] === 5).length, 1);
       assert.equal(mouse.sends.filter(q => q[6] === 4 && q[7] === 6).length, 0);
@@ -1023,7 +1023,7 @@ test('an unusable optional table reply cannot suppress independently readable cu
   mouse.onRead = q => (q[6] === 4 && q[7] === 134 ? reply(q, Array(38).fill(0)) : mouse.respond(q));
   const s = session(mouse);
   assert.equal((await s.connect()).dpi.current, 800);
-  assert.equal((await s.setDpi(1600, { confirm: true })).dpi.current, 1600);
+  assert.equal((await s.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
   await s.disconnect();
 });
 
@@ -1038,7 +1038,7 @@ test('family DPI reserved words survive active edits while unused slots are not 
   mouse.table[37] = 99;
   const before = await s.connect();
   assert.deepEqual(before.telemetry.dpiStages[0].reserved, [2, 3]);
-  const after = await s.setDpi(2000, { confirm: true });
+  const after = (await s.setDpi(2000, { confirm: true })).state;
   assert.deepEqual(after.telemetry.dpiStages, [
     { x: 400, y: 800, reserved: [2, 3] },
     { x: 2000, y: 2000, reserved: [4, 5] }
@@ -1057,7 +1057,7 @@ test('fixed-transaction family preflight rejects changed settings and requires a
   await assert.rejects(s.setPollingRate(8000, { confirm: true }), /changed since.*displayed/);
   assert.equal(mouse.sends.filter(q => (q[6] === 4 && q[7] === 6) || (q[6] === 0 && q[7] === 64)).length, 0);
   await s.read();
-  assert.equal((await s.setPollingRate(8000, { confirm: true })).pollingRate.current, 8000);
+  assert.equal((await s.setPollingRate(8000, { confirm: true })).state.pollingRate.current, 8000);
   await s.disconnect();
 });
 
@@ -1122,13 +1122,13 @@ test('family stored-stage edits and active-stage switching share preflight and p
       }
       await assert.rejects(s.setDpiStage(1, undefined, { confirm: true }));
       assert.equal(mouse.sends.length, sent);
-      const edited = await s.setDpiStage(1, 1200, { confirm: true });
+      const edited = (await s.setDpiStage(1, 1200, { confirm: true })).state;
       assert.equal(edited.activeDpiStage.current, 2);
       assert.deepEqual(edited.telemetry.dpiStages, [
         { x: 1200, y: 1200 },
         { x: 1600, y: 1200 }
       ]);
-      const active = await s.setActiveDpiStage(1, { confirm: true });
+      const active = (await s.setActiveDpiStage(1, { confirm: true })).state;
       assert.equal(active.dpi.current, 1200);
       assert.equal(active.activeDpiStage.current, 1);
       assert.deepEqual(active.telemetry.dpiStages, edited.telemetry.dpiStages);
@@ -1247,7 +1247,7 @@ test('smart tracking height writes all three levels on both exact V4 endpoints a
     before.telemetry.smartTracking.configuration[2] = 0;
     for (const height of [1, 2, 3]) {
       m.sends = [];
-      const state = await s.setSettingGroup('smartTracking', { height }, { confirm: true });
+      const state = (await s.setSettingGroup('smartTracking', { height }, { confirm: true })).state;
       assert.equal(state.settingGroups[0].fields[0].current, height);
       assert.deepEqual(state.telemetry.smartTracking, { ...original, liftHeight: height - 1 });
       assert.deepEqual(state.telemetry.dpiStages, [
@@ -1288,7 +1288,7 @@ test('unknown smart prerequisites remain raw, hide the group and survive ordinar
       code: 'unavailable'
     });
     assert.equal(m.sends.length, sent);
-    assert.deepEqual((await s.setDpi(1200, { confirm: true })).telemetry.smartTracking, raw);
+    assert.deepEqual((await s.setDpi(1200, { confirm: true })).state.telemetry.smartTracking, raw);
     assert.equal(m.sends.filter(q => q[6] === 11 && q[7] < 128).length, 0);
     await s.disconnect();
   }
@@ -1332,7 +1332,7 @@ test('smart height validation and caller snapshot prevent extra fields, blind mo
   const queued = s.setDpi(1200, { confirm: true });
   const results = await Promise.allSettled([p, queued]);
   assert.equal(results[0].status, 'fulfilled');
-  assert.equal(results[0].value.settingGroups[0].fields[0].current, 3);
+  assert.equal(results[0].value.state.settingGroups[0].fields[0].current, 3);
   assert.equal(results[1].status, 'rejected');
   assert.match(results[1].reason.message, /changed since.*displayed/);
   assert.equal(m.sends.filter(q => q[6] === 4 && q[7] === 6).length, 0);
@@ -1526,7 +1526,7 @@ test('V4 independent axes and stage count preserve active stage and all power/ca
     const pending = s.setDpiTable(rows, { confirm: true });
     rows[0].x = 999;
     rows.pop();
-    const after = await pending;
+    const after = (await pending).state;
     assert.deepEqual(after.telemetry.dpiStages, expected);
     assert.equal(after.telemetry.activeStage, 2);
     assert.deepEqual(after.telemetry.v4Settings, before.telemetry.v4Settings);
@@ -1545,9 +1545,10 @@ test('V4 independent axes and stage count preserve active stage and all power/ca
       await assert.rejects(s.setDpiTable(invalid, { confirm: true }), /Invalid/);
     assert.equal(m.sends.length, sent);
     await s.setActiveDpiStage(1, { confirm: true });
-    assert.deepEqual((await s.setDpiTable([{ x: 100, y: 50000 }], { confirm: true })).telemetry.dpiStages, [
-      { x: 100, y: 50000 }
-    ]);
+    assert.deepEqual(
+      (await s.setDpiTable([{ x: 100, y: 50000 }], { confirm: true })).state.telemetry.dpiStages,
+      [{ x: 100, y: 50000 }]
+    );
     await s.disconnect();
   }
 });
@@ -1563,7 +1564,7 @@ test('V4 sleep uses minutes, accepts empty ACK payload semantics, and preserves 
   await assert.rejects(s.setSleepTimeout(1), /confirmation/);
   assert.equal(m.sends.length, sent);
   for (const minutes of [1, 15]) {
-    const state = await s.setSleepTimeout(minutes, { confirm: true });
+    const state = (await s.setSleepTimeout(minutes, { confirm: true })).state;
     assert.equal(state.sleepTimeout.current, minutes);
     assert.equal(state.telemetry.sleepTimeoutSeconds, minutes * 60);
     assert.deepEqual(state.telemetry.dpiStages, before.telemetry.dpiStages);
@@ -1578,7 +1579,7 @@ test('V4 sleep uses minutes, accepts empty ACK payload semantics, and preserves 
     const sent = m.sends.length;
     await assert.rejects(s.setSleepTimeout(5, { confirm: true }), { code: 'unavailable' });
     assert.equal(m.sends.length, sent);
-    assert.equal((await s.setDpi(800, { confirm: true })).telemetry.v4Settings.sleepSeconds, seconds);
+    assert.equal((await s.setDpi(800, { confirm: true })).state.telemetry.v4Settings.sleepSeconds, seconds);
     await s.disconnect();
   }
 });
@@ -1588,7 +1589,7 @@ test('V4 low-power threshold follows source rounding and the 1000 Hz availabilit
     s = session(m);
   await s.connect();
   for (const percent of [5, 30, 55, 100]) {
-    const state = await s.setSettingGroup('lowPowerThreshold', { percent }, { confirm: true });
+    const state = (await s.setSettingGroup('lowPowerThreshold', { percent }, { confirm: true })).state;
     assert.equal(
       state.settingGroups.find(group => group.id === 'lowPowerThreshold').fields[0].current,
       percent
@@ -1596,7 +1597,7 @@ test('V4 low-power threshold follows source rounding and the 1000 Hz availabilit
     assert.equal(state.telemetry.v4Settings.criticalLevel, Math.ceil((percent / 100) * 255));
     assert.equal(state.telemetry.v4Settings.sleepSeconds, 300);
   }
-  const high = await s.setPollingRate(2000, { confirm: true });
+  const high = (await s.setPollingRate(2000, { confirm: true })).state;
   assert.equal(
     high.settingGroups.some(group => group.id === 'lowPowerThreshold'),
     false
@@ -1607,7 +1608,7 @@ test('V4 low-power threshold follows source rounding and the 1000 Hz availabilit
   });
   assert.equal(m.sends.length, sent);
   assert.ok(
-    (await s.setPollingRate(1000, { confirm: true })).settingGroups.some(
+    (await s.setPollingRate(1000, { confirm: true })).state.settingGroups.some(
       group => group.id === 'lowPowerThreshold'
     )
   );
@@ -1617,7 +1618,7 @@ test('V4 low-power threshold follows source rounding and the 1000 Hz availabilit
     raw.settingGroups.some(group => group.id === 'lowPowerThreshold'),
     false
   );
-  assert.equal((await s.setSleepTimeout(1, { confirm: true })).telemetry.v4Settings.criticalLevel, 17);
+  assert.equal((await s.setSleepTimeout(1, { confirm: true })).state.telemetry.v4Settings.criticalLevel, 17);
   await s.disconnect();
 });
 
@@ -1639,7 +1640,7 @@ test('receiver indicators support all five source choices and require a complete
     const draft = { led1, led2: 4, led3: 0 };
     const pending = s.setSettingGroup('receiverIndicators', draft, { confirm: true });
     draft.led2 = 99;
-    const state = await pending;
+    const state = (await pending).state;
     assert.deepEqual(state.telemetry.v4Settings.indicators, [led1, 4, 0]);
     assert.equal(state.telemetry.v4Settings.sleepSeconds, 300);
     assert.deepEqual(state.telemetry.dpiStages, [
@@ -1652,7 +1653,10 @@ test('receiver indicators support all five source choices and require a complete
     (await s.read()).settingGroups.some(group => group.id === 'receiverIndicators'),
     false
   );
-  assert.deepEqual((await s.setDpi(800, { confirm: true })).telemetry.v4Settings.indicators, [255, 1, 3]);
+  assert.deepEqual(
+    (await s.setDpi(800, { confirm: true })).state.telemetry.v4Settings.indicators,
+    [255, 1, 3]
+  );
   await s.disconnect();
   const wired = new Mouse(),
     a = session(wired);
@@ -1704,7 +1708,7 @@ test('new V4 settings participate in every preflight and require refresh after o
     await assert.rejects(s.setSleepTimeout(1, { confirm: true }), /changed since.*displayed/);
     assert.equal(m.sends.length, sent);
     await s.read();
-    assert.equal((await s.setSleepTimeout(1, { confirm: true })).sleepTimeout.current, 1);
+    assert.equal((await s.setSleepTimeout(1, { confirm: true })).state.sleepTimeout.current, 1);
     await s.disconnect();
   }
 });
@@ -1895,7 +1899,7 @@ test('V4 rotation retains independent enabled and degree values plus complete fi
       const expected = { ...draft },
         pending = s.setSettingGroup('rotation', draft, { confirm: true });
       draft.degrees = 99;
-      const after = await pending;
+      const after = (await pending).state;
       assert.deepEqual(after.telemetry.v4Settings.rotation, {
         state: expected.enabled,
         rawAngle: expected.degrees & 255
@@ -1954,7 +1958,7 @@ test('V4 rotation firmware gate never substitutes dock firmware or writes unknow
       code: 'unavailable'
     });
     assert.equal(m.sends.length, count);
-    const after = await s.setSleepTimeout(1, { confirm: true });
+    const after = (await s.setSleepTimeout(1, { confirm: true })).state;
     assert.deepEqual(after.telemetry.v4Settings.mouseFirmware, state.telemetry.v4Settings.mouseFirmware);
     assert.deepEqual(after.telemetry.v4Settings.rotation, state.telemetry.v4Settings.rotation);
     await s.disconnect();
@@ -2052,7 +2056,7 @@ for (const [operation, key, missingGroup] of [
     } else assert.equal(before.pollingRate.current, 1000);
     if (operation === 'battery') assert.equal(before.telemetry.batteryPercent, undefined);
     if (operation === 'charging') assert.equal(before.telemetry.charging, undefined);
-    const after = await s.setDpiStage(1, 900, { confirm: true });
+    const after = (await s.setDpiStage(1, 900, { confirm: true })).state;
     assert.equal(after.telemetry.dpiStages[0].x, 900);
     assert.deepEqual(after.telemetry.v4Settings, before.telemetry.v4Settings);
     assert.deepEqual(after.telemetry.smartTracking, before.telemetry.smartTracking);
@@ -2149,7 +2153,7 @@ test('classic wired and receiver polling can be unsupported without hiding curre
       const count = m.sends.length;
       await assert.rejects(s.setPollingRate(500, { confirm: true }), { code: 'unavailable' });
       assert.equal(m.sends.length, count);
-      const after = await s.setDpi(2000, { confirm: true });
+      const after = (await s.setDpi(2000, { confirm: true })).state;
       assert.equal(after.dpi.current, 2000);
       assert.equal(after.pollingRate, undefined);
       await s.disconnect();

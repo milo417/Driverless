@@ -321,10 +321,14 @@ for (const productId of [0x006a, 0x006b])
         if (sensor === 1) await assert.rejects(s.setLiftOffDistance(0.7, { confirm: true }));
         assert.equal(d.sends.length, count);
         assert.equal(d.opened, true);
-        assert.equal((await s.setDpi(max, { confirm: true })).dpi.current, max);
+        assert.equal((await s.setDpi(max, { confirm: true })).state.dpi.current, max);
         if (sensor === 1)
-          assert.equal((await s.setLiftOffDistance(2, { confirm: true })).liftOffDistance.current, 2);
-        else assert.equal((await s.setLiftOffDistance(0.7, { confirm: true })).liftOffDistance.current, 0.7);
+          assert.equal((await s.setLiftOffDistance(2, { confirm: true })).state.liftOffDistance.current, 2);
+        else
+          assert.equal(
+            (await s.setLiftOffDistance(0.7, { confirm: true })).state.liftOffDistance.current,
+            0.7
+          );
       } finally {
         await s.disconnect();
       }
@@ -438,10 +442,10 @@ test('wired DPI and polling writes replay their own ACKs and preserve the captur
   const s = create(d);
   try {
     await s.connect();
-    assert.equal((await s.setDpi(1700, { confirm: true })).dpi.current, 1700);
-    assert.equal((await s.setDpi(1600, { confirm: true })).dpi.current, 1600);
-    assert.equal((await s.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
-    assert.equal((await s.setPollingRate(1000, { confirm: true })).pollingRate.current, 1000);
+    assert.equal((await s.setDpi(1700, { confirm: true })).state.dpi.current, 1700);
+    assert.equal((await s.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
+    assert.equal((await s.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
+    assert.equal((await s.setPollingRate(1000, { confirm: true })).state.pollingRate.current, 1000);
     assert.deepEqual(d.data, wiredWriteCapture.baseline);
     const writes = d.sends.filter(q => q[5] < 128);
     assert.equal(writes.length, 4);
@@ -517,12 +521,12 @@ test('DPI table matches real transmitted bytes; webpage session preserves other 
       [...encodeKooneDpiTable(expected)],
       capture.frames.find(f => f.label === 'write-dpi-1700').request
     );
-    assert.equal((await s.setDpi(1700, { confirm: true })).dpi.current, 1700);
+    assert.equal((await s.setDpi(1700, { confirm: true })).state.dpi.current, 1700);
     assert.deepEqual(
       d.data.table,
       capture.frames.find(f => f.label === 'verify-dpi-1700').responses[0].slice(6, 28)
     );
-    assert.equal((await s.setDpi(1600, { confirm: true })).dpi.current, 1600);
+    assert.equal((await s.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
     assert.deepEqual(d.data.table, baseline.table);
   } finally {
     await s.disconnect();
@@ -534,8 +538,8 @@ test('polling notification is accepted only with an independent successful readb
     s = create(d);
   try {
     await s.connect();
-    assert.equal((await s.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
-    assert.equal((await s.setPollingRate(1000, { confirm: true })).pollingRate.current, 1000);
+    assert.equal((await s.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
+    assert.equal((await s.setPollingRate(1000, { confirm: true })).state.pollingRate.current, 1000);
     assert.deepEqual(d.data.table, baseline.table);
     assert.deepEqual(d.data.stage, baseline.stage);
   } finally {
@@ -568,7 +572,7 @@ test('a newer firmware on the same model keeps writes enabled', async () => {
       assert.equal(state.dpi.current, 1600);
       assert.equal(state.activeDpiStage.current, 3);
       assert.equal(state.pollingRate.current, 1000);
-      assert.equal((await s.setDpi(1700, { confirm: true })).dpi.current, 1700);
+      assert.equal((await s.setDpi(1700, { confirm: true })).state.dpi.current, 1700);
     } finally {
       await s.disconnect();
     }
@@ -645,14 +649,14 @@ test('wired performance edits replay captured ACKs and restore every setting', a
   const s = create(d);
   try {
     await s.connect();
-    assert.equal((await s.setDebounce(7, { confirm: true })).debounce.current, 7);
-    assert.equal((await s.setDebounce(5, { confirm: true })).debounce.current, 5);
-    assert.equal((await s.setLiftOffDistance(2, { confirm: true })).liftOffDistance.current, 2);
-    assert.equal((await s.setLiftOffDistance(1, { confirm: true })).liftOffDistance.current, 1);
-    const switched = await s.setActiveDpiStage(4, { confirm: true });
+    assert.equal((await s.setDebounce(7, { confirm: true })).state.debounce.current, 7);
+    assert.equal((await s.setDebounce(5, { confirm: true })).state.debounce.current, 5);
+    assert.equal((await s.setLiftOffDistance(2, { confirm: true })).state.liftOffDistance.current, 2);
+    assert.equal((await s.setLiftOffDistance(1, { confirm: true })).state.liftOffDistance.current, 1);
+    const switched = (await s.setActiveDpiStage(4, { confirm: true })).state;
     assert.equal(switched.activeDpiStage.current, 4);
     assert.equal(switched.dpi.current, 3200);
-    assert.equal((await s.setActiveDpiStage(3, { confirm: true })).dpi.current, 1600);
+    assert.equal((await s.setActiveDpiStage(3, { confirm: true })).state.dpi.current, 1600);
     assert.deepEqual(d.data, performanceCapture.baseline);
     assert.equal(d.sends.filter(q => q[5] < 128).length, 6);
   } finally {
@@ -669,7 +673,7 @@ test('inactive stage writes use captured whole-table frames without switching th
   const s = create(d);
   try {
     await s.connect();
-    const changed = await s.setDpiStage(1, 450, { confirm: true });
+    const changed = (await s.setDpiStage(1, 450, { confirm: true })).state;
     assert.equal(changed.telemetry.dpiStages[0].x, 450);
     assert.equal(changed.activeDpiStage.current, 3);
     assert.equal(changed.dpi.current, 1600);
@@ -699,7 +703,7 @@ test('receiver exposes all read DPI slots and applies inactive first/last slots 
     const expected = structuredClone(before.telemetry.dpiStages);
     for (const vector of receiverStages.vectors) {
       expected[vector.stage - 1] = { x: vector.value, y: vector.value };
-      const after = await s.setDpiStage(vector.stage, vector.value, { confirm: true });
+      const after = (await s.setDpiStage(vector.stage, vector.value, { confirm: true })).state;
       assert.deepEqual(after.telemetry.dpiStages, expected);
       assert.equal(after.telemetry.activeStage, 2);
       assert.equal(after.dpi.current, 800);
@@ -738,7 +742,7 @@ test('receiver selects stored DPI slots without changing their values using inde
   try {
     const before = await s.connect();
     for (const vector of vectors) {
-      const after = await s.setActiveDpiStage(vector.stage, { confirm: true });
+      const after = (await s.setActiveDpiStage(vector.stage, { confirm: true })).state;
       assert.deepEqual(after.activeDpiStage, { current: vector.stage, options: [1, 2, 3, 4, 5] });
       assert.equal(after.telemetry.activeStage, vector.stage);
       assert.equal(after.dpi.current, vector.x);
@@ -842,7 +846,7 @@ test('LOD 0.7 mm matches actual browser write/ACK bytes and preserves fractional
   const s = create(d);
   try {
     await s.connect();
-    assert.equal((await s.setLiftOffDistance(0.7, { confirm: true })).liftOffDistance.current, 0.7);
+    assert.equal((await s.setLiftOffDistance(0.7, { confirm: true })).state.liftOffDistance.current, 0.7);
     assert.deepEqual(d.sends.find(q => q[5] === 8).slice(0, 8), [0, 0, 2, 2, 1, 8, 1, 0x87]);
     await s.setLiftOffDistance(1, { confirm: true });
   } finally {
@@ -1017,7 +1021,7 @@ for (const [field, kind, payload, setter, value] of [
       assert.equal(d.sends.length, sends);
       assert.ok(d.sends.every(q => q[5] >= 128));
       if (kind === 'debounce') {
-        const after = await s.setMotionSync(true, { confirm: true });
+        const after = (await s.setMotionSync(true, { confirm: true })).state;
         assert.equal(after.motionSync.current, true);
         assert.equal(after.debounce, undefined);
         assert.deepEqual(after.telemetry.koonePerformanceReads.debounce.payload, payload);
@@ -1082,16 +1086,16 @@ test('extended settings replay all eight real write ACKs and preserve the comple
   const s = create(d);
   try {
     await s.connect();
-    assert.equal((await s.setMotionSync(true, { confirm: true })).motionSync.current, true);
-    assert.equal((await s.setMotionSync(false, { confirm: true })).motionSync.current, false);
-    assert.equal((await s.setAngleSnapping(true, { confirm: true })).angleSnapping.current, true);
-    assert.equal((await s.setAngleSnapping(false, { confirm: true })).angleSnapping.current, false);
-    assert.equal((await s.setAngleTuning(5, { confirm: true })).angleTuning.current, 5);
-    assert.equal((await s.setAngleTuning(0, { confirm: true })).angleTuning.current, 0);
-    const sleep = await s.setSleepTimeout(6, { confirm: true });
+    assert.equal((await s.setMotionSync(true, { confirm: true })).state.motionSync.current, true);
+    assert.equal((await s.setMotionSync(false, { confirm: true })).state.motionSync.current, false);
+    assert.equal((await s.setAngleSnapping(true, { confirm: true })).state.angleSnapping.current, true);
+    assert.equal((await s.setAngleSnapping(false, { confirm: true })).state.angleSnapping.current, false);
+    assert.equal((await s.setAngleTuning(5, { confirm: true })).state.angleTuning.current, 5);
+    assert.equal((await s.setAngleTuning(0, { confirm: true })).state.angleTuning.current, 0);
+    const sleep = (await s.setSleepTimeout(6, { confirm: true })).state;
     assert.equal(sleep.sleepTimeout.current, 6);
     assert.equal(sleep.telemetry.sleepTimeoutSeconds, 360);
-    assert.equal((await s.setSleepTimeout(5, { confirm: true })).sleepTimeout.current, 5);
+    assert.equal((await s.setSleepTimeout(5, { confirm: true })).state.sleepTimeout.current, 5);
     assert.deepEqual(d.data, extendedCapture.baseline);
     assert.equal(d.sends.filter(q => q[5] < 128).length, 8);
   } finally {
@@ -1169,7 +1173,7 @@ test('angle encoding handles negative values, and unchanged false/zero settings 
     await s.setAngleTuning(0, { confirm: true });
     await s.setSleepTimeout(5, { confirm: true });
     assert.equal(d.sends.filter(q => q[5] < 128).length, 0);
-    assert.equal((await s.setAngleTuning(-5, { confirm: true })).angleTuning.current, -5);
+    assert.equal((await s.setAngleTuning(-5, { confirm: true })).state.angleTuning.current, -5);
     assert.equal(d.sends.find(q => q[5] === 0x14)[7], 251);
     await s.setAngleTuning(0, { confirm: true });
   } finally {
@@ -1210,8 +1214,14 @@ test('basic buttons replay captured reads and write ACKs, restore, and retain a 
       [1, 2, 3, 4, 5]
     );
     assert.deepEqual(before.buttonMappings.buttons[0].options, [1]);
-    assert.equal((await s.setButtonMapping(4, 5, { confirm: true })).buttonMappings.buttons[3].current, 5);
-    assert.equal((await s.setButtonMapping(4, 4, { confirm: true })).buttonMappings.buttons[3].current, 4);
+    assert.equal(
+      (await s.setButtonMapping(4, 5, { confirm: true })).state.buttonMappings.buttons[3].current,
+      5
+    );
+    assert.equal(
+      (await s.setButtonMapping(4, 4, { confirm: true })).state.buttonMappings.buttons[3].current,
+      4
+    );
     assert.deepEqual(d.data, buttonCapture.baseline);
     await s.setButtonMapping(4, 4, { confirm: true });
     assert.equal(d.sends.filter(q => q[5] < 128).length, 2);
@@ -1338,9 +1348,9 @@ test('left action can move only after another basic button already preserves it'
   const s = create(d);
   try {
     await s.connect();
-    const duplicated = await s.setButtonMapping(4, 1, { confirm: true });
+    const duplicated = (await s.setButtonMapping(4, 1, { confirm: true })).state;
     assert.deepEqual(duplicated.buttonMappings.buttons[0].options, [1, 2, 3, 4, 5]);
-    const moved = await s.setButtonMapping(1, 2, { confirm: true });
+    const moved = (await s.setButtonMapping(1, 2, { confirm: true })).state;
     assert.deepEqual(moved.buttonMappings.buttons[3].options, [1]);
     const count = d.sends.length;
     await assert.rejects(s.setButtonMapping(4, 5, { confirm: true }), { code: 'unavailable' });
@@ -1373,7 +1383,7 @@ test('no known left action permits only a basic-button repair or a no-op', async
       assert.equal(d.sends.length, count);
       await s.setButtonMapping(4, 4, { confirm: true });
       assert.equal(d.sends.filter(q => q[5] < 128).length, 0);
-      const repaired = await s.setButtonMapping(4, 1, { confirm: true });
+      const repaired = (await s.setButtonMapping(4, 1, { confirm: true })).state;
       assert.equal(repaired.buttonMappings.buttons.find(row => row.id === 4).current, 1);
       assert.deepEqual(repaired.buttonMappings.buttons.find(row => row.id === 4).options, [1]);
       assert.deepEqual(repaired.buttonMappings.buttons.find(row => row.id === 5).options, [1, 2, 3, 4, 5]);
@@ -1424,7 +1434,7 @@ test('wired source-defined DPI colors, ripple, competitive mode, and wheel scrol
     assert.deepEqual(d.sends.find(q => q[4] === 0 && q[5] === 0x99).slice(0, 7), [0, 0, 2, 4, 0, 0x99, 1]);
 
     assert.deepEqual(
-      (await s.setDpiColor(3, { r: 12, g: 34, b: 56 }, { confirm: true })).dpiColors.colors[2],
+      (await s.setDpiColor(3, { r: 12, g: 34, b: 56 }, { confirm: true })).state.dpiColors.colors[2],
       { r: 12, g: 34, b: 56 }
     );
     const colorWrite = d.sends.find(q => q[4] === 2 && q[5] === 1);
@@ -1434,17 +1444,18 @@ test('wired source-defined DPI colors, ripple, competitive mode, and wheel scrol
     );
     await s.setDpiColor(3, { r: 0, g: 0, b: 255 }, { confirm: true });
 
-    let changed = await s.setSettingGroup('rippleControl', { enabled: 1 }, { confirm: true });
+    let changed = (await s.setSettingGroup('rippleControl', { enabled: 1 }, { confirm: true })).state;
     assert.equal(changed.settingGroups.find(group => group.id === 'rippleControl').fields[0].current, 1);
     assert.deepEqual(d.sends.find(q => q[4] === 1 && q[5] === 0x0a).slice(0, 8), [0, 0, 2, 2, 1, 0x0a, 1, 1]);
     await s.setSettingGroup('rippleControl', { enabled: 0 }, { confirm: true });
 
-    changed = await s.setSettingGroup('competitiveMode', { enabled: 1 }, { confirm: true });
+    changed = (await s.setSettingGroup('competitiveMode', { enabled: 1 }, { confirm: true })).state;
     assert.equal(changed.settingGroups.find(group => group.id === 'competitiveMode').fields[0].current, 1);
     assert.deepEqual(d.sends.find(q => q[4] === 1 && q[5] === 0x13).slice(0, 8), [0, 0, 2, 2, 1, 0x13, 1, 1]);
     await s.setSettingGroup('competitiveMode', { enabled: 0 }, { confirm: true });
 
-    changed = await s.setSettingGroup('wheelScroll', { roller: 3, windowTime: 500 }, { confirm: true });
+    changed = (await s.setSettingGroup('wheelScroll', { roller: 3, windowTime: 500 }, { confirm: true }))
+      .state;
     assert.deepEqual(
       changed.settingGroups.find(group => group.id === 'wheelScroll').fields.map(field => field.current),
       [3, 500]
@@ -1722,7 +1733,7 @@ test('wired named actions write every official fixed payload and preserve all ot
     assert.equal(before.buttonActions.keyboard.usages.length, 93);
     assert.deepEqual(before.buttonActions.buttons[0].options, ['mouse.left']);
     for (const action of KOONE_BUTTON_ACTIONS) {
-      const after = await s.setButtonAction(4, action.id, { confirm: true });
+      const after = (await s.setButtonAction(4, action.id, { confirm: true })).state;
       const row = after.buttonActions.buttons.find(row => row.id === 4);
       assert.equal(row.current, action.id);
       assert.deepEqual(
@@ -1736,7 +1747,7 @@ test('wired named actions write every official fixed payload and preserve all ot
       assert.deepEqual(after.telemetry.dpiStages, before.telemetry.dpiStages);
       for (const id of [1, 2, 3, 5]) assert.deepEqual(d.data.buttons[id], otherButtons[id]);
     }
-    const restored = await s.setButtonAction(4, 'mouse.back', { confirm: true });
+    const restored = (await s.setButtonAction(4, 'mouse.back', { confirm: true })).state;
     assert.deepEqual(restored.telemetry.buttonAssignments, before.telemetry.buttonAssignments);
     assert.deepEqual(d.data.buttons, otherButtons);
     assert.equal(d.sends.filter(q => q[4] === 3 && q[5] === 0).length, 27);
@@ -1772,7 +1783,7 @@ test('keyboard setter captures caller data, exposes decoded binding, preserves u
       pending = s.setKeyboardBinding(4, binding, { confirm: true });
     binding.usage = 99;
     binding.modifiers = 8;
-    const after = await pending;
+    const after = (await pending).state;
     assert.deepEqual(after.buttonActions.buttons.find(row => row.id === 4).keyboard, {
       usage: 4,
       modifiers: 1
@@ -1788,14 +1799,14 @@ test('keyboard setter captures caller data, exposes decoded binding, preserves u
       [88, 4],
       [99, 8]
     ]) {
-      const result = await s.setKeyboardBinding(4, { usage, modifiers }, { confirm: true });
+      const result = (await s.setKeyboardBinding(4, { usage, modifiers }, { confirm: true })).state;
       assert.deepEqual(result.buttonActions.buttons.find(row => row.id === 4).keyboard, { usage, modifiers });
       assert.deepEqual(d.data.buttons[5], rawUnknown);
     }
     const count = d.sends.filter(q => q[4] === 3 && q[5] === 0).length;
     await s.setKeyboardBinding(4, { usage: 99, modifiers: 8 }, { confirm: true });
     assert.equal(d.sends.filter(q => q[4] === 3 && q[5] === 0).length, count);
-    const restored = await s.setButtonAction(4, 'mouse.back', { confirm: true });
+    const restored = (await s.setButtonAction(4, 'mouse.back', { confirm: true })).state;
     assert.deepEqual(restored.telemetry.buttonAssignments, before.telemetry.buttonAssignments);
   } finally {
     await s.disconnect();
@@ -1894,7 +1905,7 @@ test('named actions preserve the final left click and can repair a layout that l
   try {
     await s.connect();
     await s.setButtonAction(4, 'mouse.left', { confirm: true });
-    const changed = await s.setKeyboardBinding(1, { usage: 4, modifiers: 1 }, { confirm: true });
+    const changed = (await s.setKeyboardBinding(1, { usage: 4, modifiers: 1 }, { confirm: true })).state;
     assert.deepEqual(changed.buttonActions.buttons.find(row => row.id === 4).options, ['mouse.left']);
     const count = d.sends.length;
     await assert.rejects(s.setButtonAction(4, 'mouse.disabled', { confirm: true }), /unavailable/);
@@ -1904,7 +1915,7 @@ test('named actions preserve the final left click and can repair a layout that l
     const writes = d.sends.filter(q => q[4] === 3 && q[5] === 0).length;
     await s.setKeyboardBinding(1, { usage: 4, modifiers: 1 }, { confirm: true });
     assert.equal(d.sends.filter(q => q[4] === 3 && q[5] === 0).length, writes);
-    const repaired = await s.setButtonAction(1, 'mouse.left', { confirm: true });
+    const repaired = (await s.setButtonAction(1, 'mouse.left', { confirm: true })).state;
     assert.deepEqual(repaired.buttonActions.buttons[0].options, ['mouse.left']);
   } finally {
     await s.disconnect();
@@ -2040,7 +2051,7 @@ test('KO-ONE DPI Lock captures the complete draft, applies independently, preser
       values = { dpi: 1500 },
       p = s.setButtonParameters(4, 'dpi.lock', values, { confirm: true });
     values.dpi = 30000;
-    const after = await p,
+    const after = (await p).state,
       expected = structuredClone(original);
     expected.buttonAssignments.find(r => r.id === 4).type = 7;
     expected.buttonAssignments.find(r => r.id === 4).data = [5, 5, 220, 5, 220];
@@ -2099,7 +2110,7 @@ test('KO-ONE DPI Lock stays wired and model/profile gated, preserves left click 
             before.buttonActions.buttons.some(r => r.id === 4),
             false
           );
-          const after = await s.setDpi(1800, { confirm: true });
+          const after = (await s.setDpi(1800, { confirm: true })).state;
           assert.deepEqual(after.telemetry.buttonAssignments, before.telemetry.buttonAssignments);
         }
       } finally {
@@ -2173,10 +2184,10 @@ test('receiver source-backed controls use real replies for buttons, performance 
     assert.equal(before.buttonActions.buttons.length, 5);
     assert.equal(before.sleepTimeout.current, 5);
     assert.equal(before.motionSync.current, false);
-    assert.equal((await s.setSleepTimeout(7, { confirm: true })).telemetry.sleepTimeoutSeconds, 420);
-    assert.equal((await s.setDebounce(4, { confirm: true })).debounce.current, 4);
+    assert.equal((await s.setSleepTimeout(7, { confirm: true })).state.telemetry.sleepTimeoutSeconds, 420);
+    assert.equal((await s.setDebounce(4, { confirm: true })).state.debounce.current, 4);
     assert.equal(
-      (await s.setButtonAction(4, 'media.mute', { confirm: true })).buttonActions.buttons.find(
+      (await s.setButtonAction(4, 'media.mute', { confirm: true })).state.buttonActions.buttons.find(
         row => row.id === 4
       ).current,
       'media.mute'
@@ -2184,10 +2195,10 @@ test('receiver source-backed controls use real replies for buttons, performance 
     assert.deepEqual(
       (
         await s.setKeyboardBinding(5, { usage: 4, modifiers: 1 }, { confirm: true })
-      ).buttonActions.buttons.find(row => row.id === 5).keyboard,
+      ).state.buttonActions.buttons.find(row => row.id === 5).keyboard,
       { usage: 4, modifiers: 1 }
     );
-    const after = await s.setMotionSync(true, { confirm: true });
+    const after = (await s.setMotionSync(true, { confirm: true })).state;
     assert.equal(after.motionSync.current, true);
     assert.deepEqual(after.telemetry.dpiStages, before.telemetry.dpiStages);
     assert.deepEqual(
@@ -2364,7 +2375,7 @@ test('KO-ONE references to empty, opaque or unread macros remain visible and can
       assert.equal(row.current, 'macro.binding');
       assert.equal(row.macro.slot, 1);
       await assert.rejects(s.setMacroBinding(5, { slot: 1, mode: 'hold', repeat: 1 }, { confirm: true }));
-      const after = await s.setButtonAction(4, 'mouse.back', { confirm: true });
+      const after = (await s.setButtonAction(4, 'mouse.back', { confirm: true })).state;
       assert.equal(after.buttonActions.buttons.find(b => b.id === 4).current, 'mouse.back');
       assert.deepEqual(d.data.macros[1], kind === 'empty' ? [] : [255, 1]);
       const writes = d.sends.filter(q => q[5] < 128);
@@ -2382,7 +2393,7 @@ test('KO-ONE macro upload crosses 51-byte chunks, independently reads every chun
     events = Array.from({ length: 28 }, () => ({ type: 'delay', milliseconds: 1 }));
   try {
     const before = await s.connect(),
-      after = await s.setMacro(2, events, { confirm: true });
+      after = (await s.setMacro(2, events, { confirm: true })).state;
     assert.deepEqual(after.macros.slots[1].events, events);
     assert.deepEqual(after.telemetry.dpiStages, before.telemetry.dpiStages);
     const writes = d.sends.filter(q => q[5] < 128);
@@ -2400,7 +2411,8 @@ test('KO-ONE macro upload crosses 51-byte chunks, independently reads every chun
         assert.equal(next[5], 131);
         assert.equal(next[4], 4);
       }
-    const bound = await s.setMacroBinding(4, { slot: 2, mode: 'toggle', repeat: 1 }, { confirm: true });
+    const bound = (await s.setMacroBinding(4, { slot: 2, mode: 'toggle', repeat: 1 }, { confirm: true }))
+      .state;
     assert.equal(bound.macros.slots[1].editable, true);
     assert.equal(bound.macros.slots[1].deletable, false);
     assert.equal(bound.macros.slots[1].references, 1);
@@ -2408,7 +2420,7 @@ test('KO-ONE macro upload crosses 51-byte chunks, independently reads every chun
     await assert.rejects(s.deleteMacro(2, { confirm: true }), /remove its button bindings/);
     assert.equal(d.sends.length, count);
     await s.setButtonAction(4, 'mouse.back', { confirm: true });
-    assert.deepEqual((await s.deleteMacro(2, { confirm: true })).macros.slots[1].events, []);
+    assert.deepEqual((await s.deleteMacro(2, { confirm: true })).state.macros.slots[1].events, []);
     assert.deepEqual(d.data.macros[1], macroBytes);
   } finally {
     await s.disconnect();
@@ -2431,8 +2443,11 @@ test('KO-ONE hidden-profile references permit content replacement but prevent de
       { type: 'key', usage: 5, pressed: true },
       { type: 'key', usage: 5, pressed: false }
     ];
-    assert.deepEqual((await s.setMacro(1, events, { confirm: true })).macros.slots[0].events, events);
-    assert.equal((await s.setButtonAction(4, 'media.mute', { confirm: true })).macros.slots[0].references, 1);
+    assert.deepEqual((await s.setMacro(1, events, { confirm: true })).state.macros.slots[0].events, events);
+    assert.equal(
+      (await s.setButtonAction(4, 'media.mute', { confirm: true })).state.macros.slots[0].references,
+      1
+    );
     assert.deepEqual(d.data.otherButtons[2][4], [2, 4, 0, 17, 2, 0, 1, ...Array(8).fill(0)]);
   } finally {
     await s.disconnect();
@@ -2717,7 +2732,7 @@ test('write progress follows KO-ONE preflight, SET acknowledgement and full read
       }
     );
     if (ignoreWrite) await assert.rejects(pending, /readback/);
-    else assert.equal((await pending).dpi.current, 1700);
+    else assert.equal((await pending).state.dpi.current, 1700);
     assert.equal(settled, true);
     assert.deepEqual(phases, ['checking', 'sending', 'verifying']);
     const at = traffic.findIndex(row => row.write);

@@ -1,3 +1,4 @@
+import type { WriteResult, VerifiedTargetTransition } from '../write-result';
 import type { HidDevice } from '../../hid';
 import { createHidCloser } from '../hid-close';
 import { hidDeviceIncludes } from '../hid-feature-group';
@@ -93,6 +94,7 @@ interface PendingRequest {
 }
 
 interface Writing {
+  transition?: VerifiedTargetTransition;
   target: WriteTarget;
   sent: boolean;
 }
@@ -479,7 +481,7 @@ export abstract class HidSession<
     target: WriteTarget,
     consent: { confirm: true } | undefined,
     prepare: () => () => Promise<R>
-  ): Promise<R> {
+  ): Promise<WriteResult<R>> {
     if (this.ended) return Promise.reject(this.ended);
     const refused = { keepSession: true, setting: target.setting };
     if (consent?.confirm !== true) {
@@ -500,7 +502,8 @@ export abstract class HidSession<
       const writing: Writing = { target, sent: false };
       this.writing = writing;
       try {
-        return await body();
+        const state = await body();
+        return writing.transition ? { state, transition: writing.transition } : { state };
       } catch (thrown) {
         const error = toDeviceError(thrown);
         if (writing.sent) error.mayHaveChanged = true;
@@ -509,6 +512,16 @@ export abstract class HidSession<
         this.writing = undefined;
       }
     });
+  }
+
+  /** Evidence belongs only to this queued write and is discarded on failure. */
+  protected attachWriteTransition(transition: VerifiedTargetTransition): void {
+    if (!this.writing)
+      throw this.fail(
+        'internal',
+        `${this.config.label} tried to attach a transition outside writeSetting().`
+      );
+    this.writing.transition = structuredClone(transition);
   }
 
   /** Wraps the code that lets a write frame out. The gate is checked here, against the last shown state. */

@@ -164,16 +164,16 @@ test('DPI, individual stages, selection, polling and LOD preserve the full known
     s = session(mouse);
   await s.connect();
   const original = codec.decodeKsnakeConfig(new DataView(mouse.config.buffer));
-  let state = await s.setDpi(2400, consent);
+  let state = (await s.setDpi(2400, consent)).state;
   assert.equal(state.dpi.current, 2400);
-  state = await s.setDpiStage(1, 600, consent);
+  state = (await s.setDpiStage(1, 600, consent)).state;
   assert.equal(state.telemetry.dpiStages[0].x, 600);
   assert.equal(state.dpi.current, 2400);
-  state = await s.setActiveDpiStage(1, consent);
+  state = (await s.setActiveDpiStage(1, consent)).state;
   assert.equal(state.dpi.current, 600);
-  state = await s.setPollingRate(250, consent);
+  state = (await s.setPollingRate(250, consent)).state;
   assert.equal(state.pollingRate.current, 250);
-  state = await s.setLiftOffDistance(2, consent);
+  state = (await s.setLiftOffDistance(2, consent)).state;
   assert.equal(state.liftOffDistance.current, 2);
   const current = codec.decodeKsnakeConfig(new DataView(mouse.config.buffer));
   for (const field of [
@@ -199,7 +199,7 @@ test('button writes use corrected wire offset8, retain opaque references and kee
     s = session(mouse);
   await s.connect();
   const before = mouse.keys.slice(8, 36);
-  const state = await s.setButtonAction(2, 'forward', consent);
+  const state = (await s.setButtonAction(2, 'forward', consent)).state;
   assert.equal(state.buttonActions.buttons[1].current, 'forward');
   const sent = mouse.sends.find(frame => frame[1] === 9);
   assert.deepEqual([...sent.slice(8, 16)], [32, 1, 0, 0, 32, 16, 0, 0]);
@@ -223,7 +223,7 @@ test('button editing preserves the actual last left click and can restore a map 
   await assert.rejects(() => s.setButtonAction(2, 'disabled', consent), /left-click/);
   assert.equal(mouse.sends.length, sends);
   await s.setButtonAction(3, 'left', consent);
-  const changed = await s.setButtonAction(2, 'disabled', consent);
+  const changed = (await s.setButtonAction(2, 'disabled', consent)).state;
   assert.equal(changed.buttonActions.buttons[1].current, 'disabled');
   assert.equal(changed.buttonActions.buttons[2].current, 'left');
   assert.deepEqual(changed.buttonActions.buttons[2].options, ['left']);
@@ -236,7 +236,7 @@ test('button editing preserves the actual last left click and can restore a map 
   assert.ok(
     before.buttonActions.buttons.slice(1).every(button => JSON.stringify(button.options) === '["left"]')
   );
-  const repaired = await repair.setButtonAction(2, 'left', consent);
+  const repaired = (await repair.setButtonAction(2, 'left', consent)).state;
   assert.equal(repaired.buttonActions.buttons[1].current, 'left');
   await repair.disconnect();
 });
@@ -281,7 +281,7 @@ test('a firmware string outside2.1.7 or unavailable optional metadata does not b
     state = await s.connect();
   assert.equal(state.telemetry.firmware, '3.0.1');
   assert.equal(state.buttonActions, undefined);
-  assert.equal((await s.setDpi(1800, consent)).dpi.current, 1800);
+  assert.equal((await s.setDpi(1800, consent)).state.dpi.current, 1800);
   await s.disconnect();
 });
 
@@ -411,7 +411,7 @@ for (const [phase, command] of [
       assert.equal(state.activeDpiStage.current, 1);
       assert.equal(state.dpi.current, 800);
       assert.equal(publications, 1);
-      assert.equal((await s.setDpi(1800, consent)).dpi.current, 1800);
+      assert.equal((await s.setDpi(1800, consent)).state.dpi.current, 1800);
     } finally {
       await s.disconnect();
     }

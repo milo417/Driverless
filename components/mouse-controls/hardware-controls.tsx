@@ -1,5 +1,7 @@
 'use client';
 
+import type { WriteResult } from '@/lib/protocols/write-result';
+
 import { MouseDeviceLayout } from '@/components/panel/mouse-device-layout';
 
 import { useId, useRef, useState, type ReactNode } from 'react';
@@ -197,7 +199,7 @@ function SensorControl({
   async function apply() {
     if (!editable || !valid || pending.conflict || Number(draft) === current) return;
     const next = await onApply(kind, Number(draft));
-    if (next) pending.confirm(next, next[kind]?.current === Number(draft));
+    if (next) pending.confirm(next.state, next.state[kind]?.current === Number(draft));
   }
   return (
     <div>
@@ -295,8 +297,8 @@ function ButtonMappingControl({
     const next = await onApply('buttonMapping', Number(draft), button);
     if (next)
       pending.confirm(
-        next,
-        next.buttonMappings?.buttons.find(item => item.id === button)?.current === Number(draft)
+        next.state,
+        next.state.buttonMappings?.buttons.find(item => item.id === button)?.current === Number(draft)
       );
   }
   return (
@@ -381,13 +383,13 @@ export interface HardwareControlsProps {
     kind: HardwareWriteKind,
     value: number,
     stage?: number
-  ) => void | Promise<DeviceRuntimeState | undefined>;
-  onApplyDpi: (request: DpiOperationRequest) => Promise<DeviceRuntimeState | undefined>;
+  ) => void | Promise<WriteResult | undefined>;
+  onApplyDpi: (request: DpiOperationRequest) => Promise<WriteResult | undefined>;
   /** Invoke onAccepted after session acceptance, before publishing the next state can remount controls. */
   onApplyCommand: (
     command: HardwareCommand,
-    onAccepted?: (next: DeviceRuntimeState) => void
-  ) => void | Promise<DeviceRuntimeState | undefined>;
+    onAccepted?: (next: WriteResult) => void
+  ) => void | Promise<WriteResult | undefined>;
   initialTab?: HardwareControlTab;
   deviceTools?: ReactNode;
 }
