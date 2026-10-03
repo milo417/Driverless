@@ -2,6 +2,44 @@
 
 每节是当时一次验证的记录。节中的驱动、运行时和 USB 端点数量是那次验证时的快照；当前数量以 [README 的支持范围](../README.md#支持范围) 为准，该表由代码生成。
 
+## 2026-10-02：可读性重构与验证范围
+
+本批整理协议共用逻辑、界面状态、测试加载器与研究入口，并加入持续格式、lint 和类型检查。原始基线为 `0149c4fd6d01b18285b1ba8726e7607df84d2eb0`，格式化边界为 `13f8d35ab6f23556d7eaa2965d9a6daa59c12146`。相关变更见 [#59](https://github.com/milo417/Driverless/pull/59)、[#62](https://github.com/milo417/Driverless/pull/62)。各项验证对应固定提交及选定范围，不能把早期全量结果延伸为最终主分支的全量证明。
+
+本节记录的已合并主分支为 `4f436d848dae6db47e6e5ada22ca1c6a7cadb882`（包含 #113、#114、#115）。下列历史测量和录制边界分别注明，未重新记为该主分支的全量验证。
+
+以下语法计数固定于 `d7f42f53d60938afc8603bba3cb92e76b7dccbac`，早于 #113、#114；不是本批最终 main 的计数。
+
+| 指标 | 原始基线 | main 在 d7f42f53 |
+|---|---:|---:|
+| 协议可选 consent 声明 | 331 | 0 |
+| 协议 `keepSession: true` 属性 | 348 | 191 |
+| 顶层测试模块直接调用 Vite 工厂 | 112 | 17 |
+| 顶层 `pro-review-*` 测试文件名 | 17 | 0 |
+
+同一测量边界的协议源码比格式化边界少 384 行；这不是与原始紧凑源码比较。可选 consent 的消除收紧了类型调用要求，既有运行时拒绝规则保留；157 个 keepSession 属性只在已证明无作用的同步准备路径移除。见 [#65](https://github.com/milo417/Driverless/pull/65)、[#93](https://github.com/milo417/Driverless/pull/93)。加载器共用与测试改名保留测试行为和生命周期，计数不代表断言减少或验证加速；见 [#110](https://github.com/milo417/Driverless/pull/110)、[#111](https://github.com/milo417/Driverless/pull/111)。
+
+初始完整格式化比较覆盖 31 个家族，双方各有 2,553,802 个记录事件，严格比较没有差异、豁免或设备重编号。该结果只属于当时的格式化比较边界。后续切片有各自的固定输入、原始记录和验证范围，不共同组成一次最终全量运行。
+
+| 后续固定比较 | 双方各通过测试 | 双方各唯一原始记录 | 双方各事件 |
+|---|---:|---:|---:|
+| #113：当时实际 main d7f42f53 → 0fb3e5a6 | 241 | 247 | 24,408 |
+| #115：d7f42f53 → 固定候选 3e3f8ddb | 59 | 62 | 14,877 |
+
+[#113](https://github.com/milo417/Driverless/pull/113) 的新录制覆盖 Keychron、ASUS、Rapoo、Finalmouse 四家，均有正向设备调用。完整原始行及事件顺序相等，严格比较零差异。最初候选虽通过测试，却多出六个关闭计时器；该失败证据保留，接受版本的 Keychron/Finalmouse 方法直接返回共用 helper 的 Promise。诊断运行没有拼接进最终比较，私有函数反射与调用栈仍可不同。较早的稳定读取共用见 [#70](https://github.com/milo417/Driverless/pull/70)。
+
+[#115](https://github.com/milo417/Driverless/pull/115) 的固定候选只复用 NAPE 的既有 collection usage 判断；独立复核确认 794 项 matcher 对照通过，三文件选区的完整原始记录相等且严格比较零差异。与 `befdb34e` 集成后的 PR head 为 `a81619d9`，唯一改动源码与固定候选字节相同；这项源码检查不是新协议录制。该 head 的 8 项 CI 检查全部成功后，PR 于 2026-10-02 19:39 UTC 合并。
+
+[#114](https://github.com/milo417/Driverless/pull/114) 的 Catalog 明细状态整理通过 30 项已有定向测试和静态检查。实际 TSX 的确定性 harness 验证非空内容与过期响应准入；API/UI 边界为模拟，结果不建立并发 React 或浏览器 DOM 的等价性。
+
+以上测试、原始记录和事件计数范围有重叠，不能相加为本批唯一总量，也不能据此宣称所有协议或全部设备完成验证。
+
+实时 matcher/身份重查、MCHOSE 过期 offer 准入、不同会话寿命和 descriptor 上限继续保留。六项 SessionConfig 策略、AULA 回复选择、影响 I/O 前后检查与时序的 hook 也保留；尚未得到安全删除证明的路径不按数值目标删减。浏览器中的虚拟 HID 验证只证明其模拟场景，不提高实机验证等级。
+
+数据库继续保留 TEXT 时间戳/JSON 和 pool 范围的安全 int8 解析。原生类型转换会影响既有 JSON 消费和时间精度，未来迁移还须兼容部署迁移期间继续运行的旧应用；本批没有执行该迁移。旧域名、备份迁移与重定向截止决定仍待处理。
+
+本批没有操作物理设备、生产部署或生产配置；原六阶段计划仍未全部完成。
+
 ## 2026-09-09 14:38 起：批量控件与官方虚拟设备验证
 
 本批在原有 13 个鼠标运行时家族内继续补齐 LAMZU/WLMOUSE 模式与按键参数、KO-ONE DPI Lock、Razer DPI/电源/旋转、Pulsar 角度/颜色/传感器模式、Ninjutso 3950 角度、ATK 模式/ripple、M6 LOD、Nape 方向/层切换及 XM2 Force max Sensor FPS。精确型号、固件开关和保留规则见 [本批交付](../research/notes/audit/direct-batch-2h-20260909/README.md)。本批没有增加 USB 准入身份，也没有提高实机验证等级。
