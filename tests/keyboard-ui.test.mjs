@@ -146,11 +146,72 @@ test('an Owlab Vento80 coordinate fragment retains the documented backslash matr
 
 test('key palette includes only stable basic keycodes and preserves unknown values for display', () => {
   assert.equal(new Set(KEYCODE_OPTIONS.map(key => key.value)).size, KEYCODE_OPTIONS.length);
+  assert.equal(new Set(KEYCODE_OPTIONS.map(key => key.name)).size, KEYCODE_OPTIONS.length);
   assert.ok(KEYCODE_OPTIONS.every(key => key.value <= 231 && key.value >= 0));
   assert.equal(keycodeLabel(4), 'A');
   assert.equal(keycodeLabel(224), 'Ctrl');
+  assert.equal(keycodeLabel(0x0101), '0x0101');
+  assert.equal(keycodeLabel(0x00a5), '0x00A5');
   assert.equal(keycodeLabel(0x7c00), '0x7C00');
   assert.equal(keycodeLabel(undefined), '?');
+});
+
+test('key palette exposes documented keypad, extended function and navigation codes', () => {
+  // Independent QMK basic-key facts, verified at 7a1bbf37c5c07da4ea0a162bb139083a46ef40a1.
+  const expected = [
+    [0x0053, 'KC_NUM_LOCK', 'Num Lock', 'numbers'],
+    [0x0054, 'KC_KP_SLASH', 'KP /', 'numbers'],
+    [0x0055, 'KC_KP_ASTERISK', 'KP *', 'numbers'],
+    [0x0056, 'KC_KP_MINUS', 'KP -', 'numbers'],
+    [0x0057, 'KC_KP_PLUS', 'KP +', 'numbers'],
+    [0x0058, 'KC_KP_ENTER', 'KP Enter', 'numbers'],
+    [0x0059, 'KC_KP_1', 'KP 1', 'numbers'],
+    [0x005a, 'KC_KP_2', 'KP 2', 'numbers'],
+    [0x005b, 'KC_KP_3', 'KP 3', 'numbers'],
+    [0x005c, 'KC_KP_4', 'KP 4', 'numbers'],
+    [0x005d, 'KC_KP_5', 'KP 5', 'numbers'],
+    [0x005e, 'KC_KP_6', 'KP 6', 'numbers'],
+    [0x005f, 'KC_KP_7', 'KP 7', 'numbers'],
+    [0x0060, 'KC_KP_8', 'KP 8', 'numbers'],
+    [0x0061, 'KC_KP_9', 'KP 9', 'numbers'],
+    [0x0062, 'KC_KP_0', 'KP 0', 'numbers'],
+    [0x0063, 'KC_KP_DOT', 'KP .', 'numbers'],
+    [0x0067, 'KC_KP_EQUAL', 'KP =', 'numbers'],
+    [0x0068, 'KC_F13', 'F13', 'functions'],
+    [0x0069, 'KC_F14', 'F14', 'functions'],
+    [0x006a, 'KC_F15', 'F15', 'functions'],
+    [0x006b, 'KC_F16', 'F16', 'functions'],
+    [0x006c, 'KC_F17', 'F17', 'functions'],
+    [0x006d, 'KC_F18', 'F18', 'functions'],
+    [0x006e, 'KC_F19', 'F19', 'functions'],
+    [0x006f, 'KC_F20', 'F20', 'functions'],
+    [0x0070, 'KC_F21', 'F21', 'functions'],
+    [0x0071, 'KC_F22', 'F22', 'functions'],
+    [0x0072, 'KC_F23', 'F23', 'functions'],
+    [0x0073, 'KC_F24', 'F24', 'functions'],
+    [0x0046, 'KC_PRINT_SCREEN', 'Print Screen', 'navigation'],
+    [0x0047, 'KC_SCROLL_LOCK', 'Scroll Lock', 'navigation'],
+    [0x0048, 'KC_PAUSE', 'Pause', 'navigation']
+  ];
+  for (const [value, name, label, group] of expected) {
+    assert.deepEqual(
+      KEYCODE_OPTIONS.find(key => key.value === value),
+      { value, name, label, group }
+    );
+    assert.equal(keycodeLabel(value), label);
+  }
+  const option = name => KEYCODE_OPTIONS.find(key => key.name === name);
+  for (const [main, keypad] of [
+    ['KC_ENT', 'KC_KP_ENTER'],
+    ['KC_MINS', 'KC_KP_MINUS'],
+    ['KC_EQL', 'KC_KP_EQUAL'],
+    ['KC_DOT', 'KC_KP_DOT'],
+    ['KC_SLSH', 'KC_KP_SLASH'],
+    ...Array.from({ length: 10 }, (_, digit) => [`KC_${digit}`, `KC_KP_${digit}`])
+  ]) {
+    assert.notEqual(option(main).value, option(keypad).value);
+    assert.notEqual(option(main).label, option(keypad).label);
+  }
 });
 
 test('canvas uses matrix coordinates for selection and exposes button accessibility state', () => {
