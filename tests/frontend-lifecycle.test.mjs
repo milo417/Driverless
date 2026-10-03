@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { after } from 'node:test';
 import { mount } from './helpers/component-hook-harness.mjs';
+import { createAliasedTestServer } from './helpers/vite.mjs';
+
+const vite = await createAliasedTestServer(import.meta.url);
+after(() => vite.close());
+const readbackLabels = await vite.ssrLoadModule('/lib/keyboard-readback-label.ts');
 
 const deferred = () => {
   let resolve, reject;
@@ -305,6 +310,7 @@ async function keyboard() {
     'KeyboardContent',
     {},
     {
+      '@/lib/keyboard-readback-label': readbackLabels,
       '@/lib/keyboard-snapshot': {},
       '@/lib/hid': { getHid: () => ({ requestDevice: async () => [{}] }), downloadJson() {} },
       '@/lib/protocols/via-session': {
