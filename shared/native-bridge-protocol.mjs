@@ -416,10 +416,24 @@ function isHidppState(value) {
         integer(value.pollingRate.current) &&
         list(value.pollingRate.options, integer, 16))) &&
     (value.telemetry === undefined ||
-      (exactKeys(value.telemetry, [], ['dpiX', 'dpiY']) && Object.values(value.telemetry).every(integer))) &&
+      (exactKeys(value.telemetry, [], ['dpiX', 'dpiY', 'firmware']) &&
+        Object.entries(value.telemetry).every(([key, item]) =>
+          key === 'firmware'
+            ? typeof item === 'string' &&
+              /^[A-Za-z]{3} [0-9]{2}\.[0-9]{2}\.B[0-9]{4}$/.test(item) &&
+              item.length === 15
+            : integer(item)
+        ))) &&
     (value.settingGroups === undefined || list(value.settingGroups, isHidppGroup, 1)) &&
     (value.featureIssues === undefined ||
-      list(value.featureIssues, issue => isFeatureIssue(issue) && issue.feature === 'polling-rate', 1)) &&
+      (list(
+        value.featureIssues,
+        issue =>
+          isFeatureIssue(issue) &&
+          (issue.feature === 'polling-rate' || (issue.feature === 'sensor' && issue.kind === 'read')),
+        2
+      ) &&
+        new Set(value.featureIssues.map(issue => issue.feature)).size === value.featureIssues.length)) &&
     (value.liftOffDistance === undefined ||
       (exactKeys(value.liftOffDistance, ['current', 'options', 'levels']) &&
         integer(value.liftOffDistance.current) &&

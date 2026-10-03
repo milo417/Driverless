@@ -13,6 +13,8 @@ import type { HidDevice } from '../hid';
 import {
   decodeDpi,
   decodeDpiLimits,
+  decodeFirmwareCount,
+  decodeFirmwareVersion,
   decodePollingOptions,
   decodePollingRate,
   encodeHidpp,
@@ -50,6 +52,7 @@ import {
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 
 const SOURCE = 'https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/';
+const FIRMWARE_READ_ISSUE = 'HID++ active application firmware is unavailable.';
 
 export function matchHidppAdapter(device: HidDevice): RuntimeAdapterMatch | null {
   const known =
@@ -130,6 +133,7 @@ class HidppSession extends HidSession implements MouseSession {
   private rateFeature = 0;
   private extendedRateFeature = 0;
   private identityFeature = 0;
+  private firmwareFeature = 0;
   private nameFeature = 0;
   private profileFeature = 0;
   private profileMode?: number;
@@ -311,6 +315,21 @@ class HidppSession extends HidSession implements MouseSession {
         this.profileFeature
       ].filter(Boolean);
       if (new Set(indexes).size !== indexes.length) throw this.fail('protocol', '设备返回了冲突的功能索引。');
+      if (this.firmwareTarget()) {
+        try {
+          const firmware = await this.command(0, 0, [0, 3], { optionalReply: true });
+          const index = firmware[0];
+          // A valid raw index must not alias an existing owner, even when the
+          // firmware version is excluded. Never query Root as firmware.
+          if (index > 0 && index < 0xfe) {
+            if (indexes.includes(index)) throw this.fail('protocol', '设备返回了冲突的功能索引。');
+            if (firmware[2] >= 1 && firmware[2] <= 4) this.firmwareFeature = index;
+          }
+        } catch (error) {
+          this.check();
+          if (!(error instanceof HidppProbeFailure)) throw error;
+        }
+      }
       return protocol;
     }
     throw this.fail('device-not-ready', '没有配对槽位返回可用的 DPI 传感器。请唤醒鼠标后重连。');
@@ -322,6 +341,44 @@ class HidppSession extends HidSession implements MouseSession {
     if (this.identity && identity.key !== this.identity.key)
       throw this.fail('identity-changed', '接收器配对设备已改变，请重新连接后检查设置。');
     this.identity = identity;
+  }
+
+  private firmwareTarget(): boolean {
+    return (
+      !this.routed &&
+      this.target === 0xff &&
+      this.device.vendorId === 0x046d &&
+      this.device.productId === 0xc092
+    );
+  }
+
+  private async readFirmware(next: DeviceRuntimeState): Promise<void> {
+    next.telemetry = { ...next.telemetry };
+    delete next.telemetry.firmware;
+    if (!Object.keys(next.telemetry).length) delete next.telemetry;
+    next.featureIssues = next.featureIssues?.filter(
+      issue => !(issue.feature === 'sensor' && issue.kind === 'read' && issue.message === FIRMWARE_READ_ISSUE)
+    );
+    if (!next.featureIssues?.length) delete next.featureIssues;
+    if (!this.firmwareFeature) return;
+    let firmware: string | undefined;
+    try {
+      const count = decodeFirmwareCount(
+        await this.command(this.firmwareFeature, 0, [], { optionalReply: true })
+      );
+      if (count !== undefined) {
+        const entities: Uint8Array[] = [];
+        for (let index = 0; index < count; index++)
+          entities.push(await this.command(this.firmwareFeature, 0x10, [index], { optionalReply: true }));
+        firmware = decodeFirmwareVersion(entities);
+      }
+    } catch (error) {
+      this.check();
+      if (!(error instanceof HidppProbeFailure)) throw error;
+    }
+    this.check();
+    if (firmware) next.telemetry = { ...next.telemetry, firmware };
+    else (next.featureIssues ??= []).push({ feature: 'sensor', kind: 'read', message: FIRMWARE_READ_ISSUE });
   }
 
   private async deviceName(): Promise<string | undefined> {
@@ -577,6 +634,7 @@ class HidppSession extends HidSession implements MouseSession {
         ];
         next.telemetry = { ...next.telemetry, activeProfile };
       }
+      if (this.firmwareTarget()) await this.readFirmware(next);
       const profileAfter = await this.readProfileTarget();
       if (profileAfter?.mode !== profile?.mode || profileAfter?.activeProfile !== profile?.activeProfile)
         throw this.fail(

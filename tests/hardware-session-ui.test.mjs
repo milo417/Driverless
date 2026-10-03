@@ -2228,3 +2228,29 @@ test('existing Firmware display shows a fresh canonical observation and omits un
     /1\.12/
   );
 });
+
+test('both existing Firmware readers show canonical HID++ case/build and clear the unavailable value', () => {
+  const observed = {
+    ...fixture,
+    adapterId: 'logitech-hidpp20-wired',
+    telemetry: { ...fixture.telemetry, firmware: 'aBc 34.56.B0000' }
+  };
+  assert.match(renderControls(observed, { initialTab: 'config' }), /aBc 34\.56\.B0000/);
+  assert.match(
+    renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: observed.telemetry })),
+    /aBc 34\.56\.B0000/
+  );
+  const omitted = {
+    ...observed,
+    telemetry: { ...observed.telemetry },
+    featureIssues: [
+      { feature: 'sensor', kind: 'read', message: 'HID++ active application firmware is unavailable.' }
+    ]
+  };
+  delete omitted.telemetry.firmware;
+  assert.doesNotMatch(renderControls(omitted, { initialTab: 'config' }), /aBc 34\.56\.B0000/);
+  assert.doesNotMatch(
+    renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: omitted.telemetry })),
+    /aBc 34\.56\.B0000/
+  );
+});

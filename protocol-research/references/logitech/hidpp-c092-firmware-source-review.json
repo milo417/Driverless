@@ -1,0 +1,50 @@
+{
+  "scope": "Existing direct 046d:c092 target ff optional observation only",
+  "researchRound": "R54",
+  "implementationBase": "6aa30d9ff56f1b8ad978835e3ab12ca4d4dd9e4a",
+  "sources": [
+    {
+      "role": "vendor-linked authoritative Fn0/Fn1/Table3 and history",
+      "url": "https://drive.google.com/file/d/15-QuLJmICowrO4GjP70ekuh7boqBR1uH/view",
+      "sha256": "5497e483049193bfed5042350f80cadbd45cd118f370e4c7e94c1a2e6eb5b741"
+    },
+    {
+      "role": "official Root feature discovery/backward compatibility",
+      "url": "https://github.com/Logitech/cpg-docs/blob/f9107a4e3190d798f9be8c5d596f255f5e5741d2/hidpp20/features/0x0000-IRoot.rst",
+      "sha256": "0136b0508af5831ac22a97f66998db742106a2145c139951022f7d392f0d01ae"
+    },
+    {
+      "role": "corroborating entity enumeration and packed-digit rendering",
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py#L1771",
+      "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7"
+    }
+  ],
+  "payloadOffsets": {
+    "type": 0,
+    "prefix": [1, 3],
+    "number": 4,
+    "revision": 5,
+    "build": [6, 7],
+    "active": 8,
+    "transportPid": [9, 10]
+  },
+  "featureVersions": [1, 2, 3, 4],
+  "versionSupportBasis": "Common Fn1 layout and v4 history/backward compatibility, not independently acquired versions 1..4",
+  "count": {
+    "min": 1,
+    "max": 16,
+    "basis": "Application workload policy; no vendor maximum or C092 measurement"
+  },
+  "selection": "Complete list; exact active 0/1 flags; reviewed types0..9; exactly one active entity, type0, PIDc092",
+  "grammar": "^[A-Za-z]{3} [0-9]{2}\\.[0-9]{2}\\.B[0-9]{4}$",
+  "displayLength": 15,
+  "formatPolicy": "Validate packed BCD, retain prefix case and zero build; space/.B are display conventions",
+  "failurePolicy": {
+    "discovery": "Absent/invalid index, excluded version or correlated rejection omit quietly; valid raw index collision remains terminal",
+    "negotiatedRead": "Unusable metadata or correlated rejection clears firmware with one owned sensor/read issue; other failures terminal after lifecycle checks"
+  },
+  "physicalEvidence": "None; actual C092 availability/version/prefix, hardware/macOS behavior and persistence remain unverified",
+  "settingReadback": "Existing complete independent comparisons retained; firmware is diagnostic metadata only",
+  "sourceVerification": "R54 ROOT-SOURCE-VERIFICATION.json and original frozen evidence retained; no new network acquisition",
+  "entityParameterBytes": 16
+}
