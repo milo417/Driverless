@@ -576,6 +576,11 @@ function HardwareControlsBody({
       data-readback-stale={readbackStale || undefined}
       aria-label={readbackStale ? l('上次读取的设置', 'Last read settings') : undefined}
     >
+      {connected && !readbackStale && actual.writeMode === 'read-only' && (
+        <p className="hc-controls-empty">
+          {l('本次会话为只读，无法修改设置。', 'This session is read-only. Changes are disabled.')}
+        </p>
+      )}
       <div
         className="mc-tabs"
         role="tablist"
