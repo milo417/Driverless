@@ -7,11 +7,83 @@
   "packet_bytes": 32,
   "padding": 0,
   "vectors": [
-    { "name": "keysRead", "args": [2], "prefix": [18, 0, 28, 14] },
-    { "name": "key", "args": [2, 4, 4660], "prefix": [5, 2, 0, 4, 18, 52] },
-    { "name": "encoderRead", "args": [1, 1], "prefix": [20, 1, 0, 1] },
-    { "name": "encoder", "args": [1, 0, 4660], "prefix": [21, 1, 0, 0, 18, 52] },
-    { "name": "gesturesRead", "args": [], "prefix": [167, 42] },
-    { "name": "gestures", "args": [[4660, 209, 0, 220]], "prefix": [167, 41, 52, 18, 209, 0, 0, 0, 220, 0] }
-  ]
+    {
+      "name": "keysRead",
+      "args": [1],
+      "prefix": [18, 0, 14, 14]
+    },
+    {
+      "name": "keysRead",
+      "args": [8],
+      "prefix": [18, 0, 112, 14]
+    },
+    {
+      "name": "key",
+      "args": [1, 0, 213],
+      "prefix": [5, 1, 0, 0, 0, 213]
+    },
+    {
+      "name": "key",
+      "args": [8, 0, 213],
+      "prefix": [5, 8, 0, 0, 0, 213]
+    },
+    {
+      "name": "encoderRead",
+      "args": [8, 1],
+      "prefix": [20, 8, 0, 1]
+    },
+    {
+      "name": "encoder",
+      "args": [8, 0, 219],
+      "prefix": [21, 8, 0, 0, 0, 219]
+    },
+    {
+      "name": "keysRead",
+      "args": [2],
+      "prefix": [18, 0, 28, 14]
+    },
+    {
+      "name": "key",
+      "args": [2, 4, 4660],
+      "prefix": [5, 2, 0, 4, 18, 52]
+    },
+    {
+      "name": "encoderRead",
+      "args": [1, 1],
+      "prefix": [20, 1, 0, 1]
+    },
+    {
+      "name": "encoder",
+      "args": [1, 0, 4660],
+      "prefix": [21, 1, 0, 0, 18, 52]
+    },
+    {
+      "name": "gesturesRead",
+      "args": [],
+      "prefix": [167, 42]
+    },
+    {
+      "name": "gestures",
+      "args": [[4660, 209, 0, 220]],
+      "prefix": [167, 41, 52, 18, 209, 0, 0, 0, 220, 0]
+    }
+  ],
+  "layer_address_review": {
+    "source": "research/protocol-extraction/keychron/nape-orientation-source-review.json",
+    "spans": [
+      "trackball-route-chunk-431",
+      "ui-click-emits-raw",
+      "ui-click-one-based",
+      "current-layer-raw-get",
+      "layer-set-raw-byte",
+      "orientation-set-address",
+      "keys-offset",
+      "key-set-address",
+      "encoder-get-address",
+      "encoder-set-address",
+      "bindings-current-layer-owner",
+      "openmouse-raw-layer-contract"
+    ],
+    "contract": "Literal wire IDs 1\u20138; first/eighth keymap offsets are 14/112; source-derived synthetic vectors, not captures."
+  }
 }

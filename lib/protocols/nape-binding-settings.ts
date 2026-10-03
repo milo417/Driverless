@@ -57,7 +57,7 @@ function field(
 export function napeBindingGroups(snapshot: NapeSnapshot): DeviceSettingGroup[] {
   const groups: DeviceSettingGroup[] = [];
   const target = snapshot.currentLayer;
-  const keys = snapshot.buttonKeymaps?.[target];
+  const keys = snapshot.buttonKeymaps?.[target - 1];
   if (keys) {
     const leftCount = keys.slice(0, 6).filter(value => value === 209).length;
     NAPE_BUTTON_IDS.forEach((id, column) => {
@@ -65,7 +65,7 @@ export function napeBindingGroups(snapshot: NapeSnapshot): DeviceSettingGroup[] 
       groups.push({
         id: `nape-button-${id}`,
         section: 'buttons',
-        label: { zh: `按键 ${id}（第 ${target + 1} 层）`, en: `Button ${id} (layer ${target + 1})` },
+        label: { zh: `按键 ${id}（第 ${target} 层）`, en: `Button ${id} (layer ${target})` },
         ...(locked
           ? {
               description: {
@@ -79,14 +79,14 @@ export function napeBindingGroups(snapshot: NapeSnapshot): DeviceSettingGroup[] 
             'code',
             keys[column],
             { zh: `按键 ${id} 功能`, en: `Button ${id} action` },
-            target > 0,
+            target > 1,
             locked
           )
         ]
       });
     });
   }
-  snapshot.encoderKeymaps?.[target]?.forEach((value, direction) => {
+  snapshot.encoderKeymaps?.[target - 1]?.forEach((value, direction) => {
     const name = direction === 0 ? 'ccw' : 'cw';
     const label =
       direction === 0
@@ -95,8 +95,8 @@ export function napeBindingGroups(snapshot: NapeSnapshot): DeviceSettingGroup[] 
     groups.push({
       id: `nape-encoder-${name}`,
       section: 'buttons',
-      label: { zh: `${label.zh}（第 ${target + 1} 层）`, en: `${label.en} (layer ${target + 1})` },
-      fields: [field('code', value, label, target > 0)]
+      label: { zh: `${label.zh}（第 ${target} 层）`, en: `${label.en} (layer ${target})` },
+      fields: [field('code', value, label, target > 1)]
     });
   });
   if (snapshot.gestures)
@@ -143,7 +143,7 @@ export function napeBindingPlan(
   const layer = snapshot.currentLayer;
   const column = NAPE_BUTTON_IDS.findIndex(button => id === `nape-button-${button}`);
   if (column >= 0) {
-    expected.buttonKeymaps![layer][column] = values.code;
+    expected.buttonKeymaps![layer - 1][column] = values.code;
     return {
       packet: encodeNapeKey(layer, column, values.code),
       expected,
@@ -152,7 +152,7 @@ export function napeBindingPlan(
   }
   if (id === 'nape-encoder-ccw' || id === 'nape-encoder-cw') {
     const direction = id === 'nape-encoder-ccw' ? 0 : 1;
-    expected.encoderKeymaps![layer][direction] = values.code;
+    expected.encoderKeymaps![layer - 1][direction] = values.code;
     return {
       packet: encodeNapeEncoder(layer, direction, values.code),
       expected,
