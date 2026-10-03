@@ -15,7 +15,9 @@ export function createPageSecurityHeaders() {
     ...securityHeaders,
     'Content-Security-Policy': securityHeaders['Content-Security-Policy'].replace(
       "script-src 'self'",
-      `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+      // Vial's XZ decoder compiles WebAssembly. Allow it on every SSR document,
+      // including documents that navigate to /keyboard, without allowing JS eval.
+      `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'`
     ),
     'Cache-Control': 'no-store'
   };
