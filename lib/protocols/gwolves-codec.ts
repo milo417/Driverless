@@ -143,7 +143,8 @@ export function readGWolvesProfile(bytes: Uint8Array): GWolvesProfileReading {
 }
 /**
  * Strict contract, required by every write path: a record with any unreadable field
- * is refused outright, because an edit rewrites bytes this decoder did not understand.
+ * is refused outright. Every write checks the complete 44-byte expected image;
+ * unrelated and opaque bytes must remain unchanged.
  * Expressed on the tolerant reader so the two can never disagree about a field.
  */
 export function decodeGWolvesProfile(bytes: Uint8Array): GWolvesProfile {
@@ -197,6 +198,20 @@ export function encodeGWolvesPolling(
   expected[1] = (0x55 - expected[0]) & 255;
   const frame = request(7, 0, 2);
   frame.set(expected.subarray(0, 2), 5);
+  return { frame: finish(frame), expected };
+}
+export function encodeGWolvesActiveStage(
+  profile: GWolvesProfile,
+  stage: number
+): { frame: Uint8Array<ArrayBuffer>; expected: Uint8Array } {
+  const current = decodeGWolvesProfile(profile.bytes);
+  if (!Number.isInteger(stage) || stage < 1 || stage > current.stages.length)
+    throw new Error('G-Wolves DPI stage is not enabled.');
+  const expected = Uint8Array.from(current.bytes);
+  expected[4] = stage - 1;
+  expected[5] = 86 - stage;
+  const frame = request(7, 4, 2);
+  frame.set(expected.subarray(4, 6), 5);
   return { frame: finish(frame), expected };
 }
 export function sameGWolvesProfile(a: Uint8Array, b: Uint8Array): boolean {
