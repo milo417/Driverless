@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { fastPause } from './helpers/vendor-waits.mjs';
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/compx-codec.ts');
 const { createCompxSession, matchCompxAdapter } = await vite.ssrLoadModule('/lib/protocols/compx-session.ts');
