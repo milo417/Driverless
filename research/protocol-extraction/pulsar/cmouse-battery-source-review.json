@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-03",
+  "scope": "Optional raw device-reported percentage on existing 3710:3414 CID87 MID1 only. Current official source read as inert text; no vendor execution.",
+  "sources": [
+    {
+      "url": "https://bbb.pulsar.gg/cMouse/",
+      "sha256": "0a23b9e3499a0621d08278cfdcc56b381894e6589936d1a1451c19dd70a98989",
+      "bytes": 1553
+    },
+    {
+      "url": "https://bbb.pulsar.gg/cMouse/cfg.json",
+      "sha256": "2be8ae7c0c0373808e55cf3ea1c1b16c29b7532f1d724d2817eb108136880e17",
+      "bytes": 99671
+    },
+    {
+      "url": "https://bbb.pulsar.gg/cMouse/sensor.json",
+      "sha256": "72c4b019ad255c2ca0f5b66599e43df1798b9299d380dc108eff81245185cdb6",
+      "bytes": 12767
+    },
+    {
+      "url": "https://bbb.pulsar.gg/cMouse/js/app.6842ab2c.js",
+      "sha256": "6d509369a761f3b57c8dd9588c17df45dd524e96062dc1a2809dd55449e69cfd",
+      "bytes": 299953
+    },
+    {
+      "url": "https://bbb.pulsar.gg/cMouse/devicename.json",
+      "sha256": "46da1a5d2341ec47dc628af378d66001b73c1c27c4bb563557b5f3e3bf449460",
+      "bytes": 9534
+    }
+  ],
+  "literalSpans": [
+    {
+      "label": "battery command04",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 34855,
+      "byteEndExclusive": 34869,
+      "sha256": "a7ee04d46592c7b56f98503538523b88e5a7262cafb8f8ab29a27ba1909649af",
+      "literal": "BatteryLevel:4"
+    },
+    {
+      "label": "channel-constant",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 36356,
+      "byteEndExclusive": 36366,
+      "sha256": "00884b21d0a0a8e09087a7ee49768ccd7b404b9e2652b5b49c475d2d52dfc3c0",
+      "literal": "gt=8,ft=[]"
+    },
+    {
+      "label": "raw SOC reply byte5",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 42488,
+      "byteEndExclusive": 42531,
+      "sha256": "d167e9708c120b1f381688f6c4348aa8341ba02a8091da78dc0787841567d2ca",
+      "literal": "case rt.BatteryLevel:Vt.battery.level=xt[5]"
+    },
+    {
+      "label": "payload-free simple GET",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 46756,
+      "byteEndExclusive": 46863,
+      "sha256": "3942b0b6cd90f5f45444a7958acf2fbe8cff6337e38d9d29727b0884142da9b3",
+      "literal": "async function rs(e){let t=Uint8Array.of(e,0,0,0,0,0,0,0,0,0,0,0,0,0,0,239),s=ns(t);t[15]=s-gt,await as(t)}"
+    },
+    {
+      "label": "checksum without report ID",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 46496,
+      "byteEndExclusive": 46575,
+      "sha256": "b49911f7427a0a7cc7185c2f9dfe5b7ecee99e0139307cd8863b7fb985f8b8b5",
+      "literal": "function ns(e){for(var t=0,s=0;s<e.length-1;s++)t+=e[s];return t&=255,t=85-t,t}"
+    },
+    {
+      "label": "submit on report8",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 46291,
+      "byteEndExclusive": 46316,
+      "sha256": "5780dba092f5b98e1a99e7d6753b9f217ee63ccfb6217678cf99a9157cedb8a1",
+      "literal": "await it.sendReport(gt,e)"
+    },
+    {
+      "label": "independent-battery-get",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 48199,
+      "byteEndExclusive": 48602,
+      "sha256": "df38f808f11a776eb11b70e25816561f3e3cb3f426e9f39cc4a55ac7542552ad",
+      "literal": "async function gs(e){var t=!0;let s=Uint8Array.of(rt.DeviceOnLine,0,0,0,0,0,0,0,0,0,0,0,0,0,0,239);s[5]=e;let i=ns(s);s[15]=i-gt;while(t)await as(s),t=1===xt[9],t&&await is(10);return 1===xt[5]}async function fs(){if(Lt){var e=await gs(1);1==e?(await rs(rt.BatteryLevel),Vt.supportRSSIValue&&await Xs(),await gs(0)):(Lt=!1,Vt.batteryOptimize=!1,clearInterval(yt),yt=setInterval(si,1500))}}function vs(e)"
+    },
+    {
+      "label": "connect-calls-battery",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 55129,
+      "byteEndExclusive": 55558,
+      "sha256": "40a7f7490b79f30fabbb95af91e1b4961cbfbe1054398584e225465bd6ab2514",
+      "literal": "async function si(){var e=await gs(!0);if(e){clearInterval(yt),$t=0,mt=setInterval(ii,1e3),\"undefined\"!=typeof Rt&&Rt&&await hs(1);try{await Js(),Lt=!0,await fs(),await xs(),await Ds(),\"undefined\"!=typeof Vt.mouseCfg.defaultLongDistance?Vt.isWired?Vt.mouseCfg.supportLongDistance=!1:await ks():Vt.mouseCfg.supportLongDistance=!1,Vt.connectState=ht.Connected}catch(t){ts()}mt&&clearInterval(mt)}return await gs(!1),e}function ii()"
+    },
+    {
+      "label": "exact-identity-config-routing",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 90608,
+      "byteEndExclusive": 91703,
+      "sha256": "a6b050fc48b02a5c9869eab4f95244ce95095f21da2cd5b1bde3d35367a7c81b",
+      "literal": "var i,a,n,o=\"demo.png\",r=!1,l=!0;i=this.driverCfg.mouse,a=this.driverCfg.keyboard;for(var c=0;c<e.length;c++){r=!1;var u=\"0x\"+Number(e[c].device.vendorId).toString(16).toUpperCase();if(this.driverCfg.vid.includes(u)){var h=\"0x\"+Number(e[c].device.productId).toString(16).toUpperCase();this.driverCfg.pid.mouse.wireless.includes(h)||this.driverCfg.pid.mouse.wired.includes(h)?(n=i,r=!0,l=!0):(this.driverCfg.pid.keyboard.wireless.includes(h)||this.driverCfg.pid.keyboard.wired.includes(h))&&(n=a,r=!0,l=!1)}if(r)for(t=0;t<n.length;t++)if(e[c].cid===n[t].cid)for(var d=0;d<n[t].cfg.length;d++){var p=!1;if(Array.isArray(n[t].cfg[d].mid)?n[t].cfg[d].mid.includes(e[c].mid)&&(p=!0):e[c].mid===n[t].cfg[d].mid&&(p=!0),p){var g=!1;s=window.location.href+\"img/devices/\"+(l?\"mouse/\":\"keyboard/\")+e[c].cid.toString(16).padStart(2,\"0\")+e[c].mid.toString(16).padStart(2,\"0\")+\".png\";try{const e=await La.A.get(s);g=e.status>=200&&e.status<300}catch(f){}0==g&&(s=window.location.href+\"img/devices/mouse/demo.png\"),o={online:s,offline:s},e[c][\"path\"]=o,this.historyDevices.push(e[c])}}}}}},upgradeFailDevice()"
+    },
+    {
+      "label": "VID and wired endpoint3414",
+      "file": "sources/pulsar-cfg.json",
+      "byteStart": 92,
+      "byteEndExclusive": 277,
+      "sha256": "445faabefaca19e0358d9af92cec8c75f20df904449240722533936da0a750ab",
+      "literal": "\"vid\": [\"0x3710\", \"0x3554\"],\r\n  \"pid\": {\r\n    \"mouse\": {\r\n      \"wireless\": [\"0x5406\", \"0x5502\", \"0x5501\", \"0x5504\", \"0x5407\", \"0xF517\", \"0x5601\", \"0x5603\"],\r\n      \"wired\": [\"0x3414\", "
+    },
+    {
+      "label": "CID87 group includes MID1",
+      "file": "sources/pulsar-cfg.json",
+      "byteStart": 7996,
+      "byteEndExclusive": 8163,
+      "sha256": "10a9a678495144184926e77a465f5fe5d5a34876c2a302ba1d7778fda8ee3830",
+      "literal": "\"mouse\": [\r\n    {\r\n      \"cid\": 87,\r\n      \"cfg\": [\r\n        {\r\n          \"mid\": [1, 2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15, 16, 41, 42, 43, 44, 85, 95, 96],\r\n          "
+    },
+    {
+      "label": "same group device metadata names3710:3414",
+      "file": "sources/pulsar-cfg.json",
+      "byteStart": 10904,
+      "byteEndExclusive": 10944,
+      "sha256": "d59ca2340484a04b315ed1b02e6fde74ac27f344ec7538688220308e93a982df",
+      "literal": "Mouse-DM161-3710-3414-63CC886F-V3.05.bin"
+    },
+    {
+      "label": "model-name",
+      "file": "sources/pulsar-devicename.json",
+      "byteStart": 32,
+      "byteEndExclusive": 87,
+      "sha256": "1e12f8f7cc8368236c8c1f79e83334fb0ff7b73b6c564c664be42ba1b06cbe39",
+      "literal": "\"cid\": 87,\n      \"name\": [\n        \"X2 CrazyLight Mini\""
+    },
+    {
+      "label": "local-3414",
+      "file": "sources/local/lib/protocols/pulsar-cmouse-candidates.ts",
+      "byteStart": 697,
+      "byteEndExclusive": 797,
+      "sha256": "30bbf04c3820585069d37c6887bcc217c55912b9deb6ee0b7aa53bd835a674d1",
+      "literal": "Object.freeze({ vendorId: 0x3710, productId: 0x3414, model: 'Pulsar cMouse', connection: 'wired' }),"
+    },
+    {
+      "label": "local-cid87mid1",
+      "file": "sources/local/lib/protocols/pulsar-cmouse-candidates.ts",
+      "byteStart": 7392,
+      "byteEndExclusive": 7480,
+      "sha256": "641a7fc3b6a339726e435550d9d19d57eb4cc682afca756850a01c31ace70a58",
+      "literal": "Object.freeze({ cid: 87, mid: 1, sensor: 'pulsar x1', dpiMax: 32000, debounceMax: 15 }),"
+    },
+    {
+      "label": "raw SOC zero endpoint",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 23586,
+      "byteEndExclusive": 23603,
+      "sha256": "86e40029939dc1ac78b599c2226f14c6ee902a7a74495849a01ef74e9bd73054",
+      "literal": "0==e.level&&(D=0)"
+    },
+    {
+      "label": "raw SOC100 endpoint",
+      "file": "sources/pulsar-current.js",
+      "byteStart": 23687,
+      "byteEndExclusive": 23700,
+      "sha256": "c2ecbcfb5b690b37763a5c29d5ce96603b492f6dcd3ab0d1b5d9e2dd081a1594",
+      "literal": "100==e.level?"
+    }
+  ],
+  "findings": {
+    "get": {
+      "reportId": 8,
+      "command": 4,
+      "bytes": [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 73]
+    },
+    "soc": "Successful input command04 uses reply byte5. Preserve distinct0..100;101..255 unavailable. No voltage/charging/count/reserved-byte requirement.",
+    "echoPolicy": "Withhold a full sixteen-byte request echo as ambiguous, including a successful all-zero battery reply equal to that request. This is local conservative policy, not a proven firmware discriminator.",
+    "optional": "Use established generic frame validation and optional status1. Missing/corrupt/hanging/rejected sends remain fatal; unsupported/unknown/echo only withhold power telemetry.",
+    "owner": "One GET04 during controlled connect/read after stable settings; full handshake identity comparison then release-address check before fresh synchronous publication. Ephemeral reading is outside Snapshot.",
+    "writes": "No battery GET during stable/preflight/write/readback/no-op; resulting write publications clear unsampled battery. Power issue appended after configuration writeMode.",
+    "evidenceLimit": "First-party endpoint/config/CID87/MID1 metadata establishes the existing family route, not physical firmware support or perfectly fresh transaction correlation."
+  },
+  "historicalPins": "Existing September9 documentation and candidate source pins retained. Historical app.7df3eacb.js returned404 in R43 and contributes no new battery claim.",
+  "reviewReceipts": {
+    "ROOT-DECISION.json": "767abdfeb24e090dd5d5ff2e8b35d07369bee56acd7a4a8da80c4b86cc2e96d2",
+    "DESIGN-REVIEW.md": "e38c2dd9223e79fbb6af30e205bfb7e002d623dc29393fbc6f27641d1cb1e835",
+    "ROOT-SOURCE-VERIFICATION.json": "300b07ff538ac5fde23d6fe13c58a0a3ea9639d4871a81a8e274ef8c42af51f1",
+    "SOURCE-SPANS.json": "f8ea3d60033df7149977803d534ec437c9b965e57ae4f8d210cb868522155d8b",
+    "SOURCE-MANIFEST.json": "4b6ec8cc6592a795b0e53f1afddb12b85ea1f9686ec78f4295e0d762319f8e35"
+  },
+  "verification": {
+    "literalSpansVerified": 24,
+    "rootOfficialDownloadsVerified": 5,
+    "hardwareVerified": false,
+    "firmwareCompatibilityVerified": false,
+    "vendorExecuted": false
+  },
+  "structureDecision": {
+    "delete": "No obsolete implementation identified.",
+    "refactor": "Consolidate only the two connect/read controlled workflows in the existing family owner.",
+    "retain": "Snapshot/sample/stable equality, existing generic codec, identity/online/release, queue/transport/admission and all write paths."
+  },
+  "sourceSpanPolicy": "Compact exact UTF-8 subspans of the root-verified24source spans. Each byte interval and hash rechecked against preserved inert sources; no copied vendor execution."
+}

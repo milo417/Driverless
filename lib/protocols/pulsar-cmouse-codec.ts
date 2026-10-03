@@ -57,6 +57,11 @@ export function decodePulsarCReply(view: DataView, request: Uint8Array, optional
     throw new Error('Pulsar flash reply address/count mismatch.');
   return bytes;
 }
+/** Interpret an already validated optional reply; a full request echo is ambiguous. */
+export function decodePulsarCBattery(reply: Uint8Array | null, request: Uint8Array): number | null {
+  if (!reply || reply.every((byte, index) => byte === request[index])) return null;
+  return reply[5] <= 100 ? reply[5] : null;
+}
 export interface PulsarCDeviceIdentity extends PulsarCIdentity {
   type: number;
   dongleType: number;
