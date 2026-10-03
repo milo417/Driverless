@@ -117,7 +117,12 @@ async function keyboard() {
           group: 'letters'
         })),
         keycodeLabel: String,
-        parseKeyboardLayout: () => geometry
+        parseKeyboardLayout: () => ({
+          matrix: definition.matrix,
+          identity: 'fixture',
+          physical: { width: geometry.width, height: geometry.height, fixedKeys: geometry.keys, groups: [] }
+        }),
+        resolveKeyboardLayout: () => geometry
       },
       '@/lib/protocols/keyboard-session-cleanup': {
         retainedKeyboardSessions: () => closing,

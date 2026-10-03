@@ -328,7 +328,12 @@ async function keyboard() {
         DEMO_KEYBOARD_DEFINITION: definition,
         KEYCODE_OPTIONS: [],
         keycodeLabel: String,
-        parseKeyboardLayout: () => geometry
+        parseKeyboardLayout: () => ({
+          matrix: definition.matrix,
+          identity: 'fixture',
+          physical: null
+        }),
+        resolveKeyboardLayout: () => geometry
       },
       '@/lib/protocols/keyboard-session-cleanup': {
         retainedKeyboardSessions: () => closing,
