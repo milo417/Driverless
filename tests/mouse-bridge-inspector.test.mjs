@@ -249,6 +249,31 @@ test('disconnect cancels inspection even when busy and suppresses its late resul
   await p.inspect();
 });
 
+test('same-owner cancellation stays disconnected without an alert after late inspection settlement', async t => {
+  const p = await page(t);
+  await p.pair();
+  await p.list();
+  await p.select();
+  const pending = deferred();
+  p.handlers.push(() => pending.promise);
+  p.button('Inspect selected interface').click();
+  await until(() => p.button('Inspecting…'));
+  const request = p.requests.at(-1);
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('Disconnected'));
+  assert.equal(request.signal.aborted, true);
+  pending.resolve(response({ source: 'mock', inspection: evidence(), selection: null, expiresAt: expiry() }));
+  await until(() => p.button('Inspect selected interface'));
+  await delay(20);
+  assert.match(p.text(), /Disconnected/);
+  assert.equal(p.window.document.querySelector('[role="alert"]'), null);
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.equal(p.button('List interfaces').disabled, true);
+  assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
+  assert.equal(p.requests.filter(request => request.url.endsWith('/pair')).length, 1);
+  assert.equal(p.requests.filter(request => request.url.endsWith('/disconnect')).length, 1);
+});
+
 test('cancelled inspection cannot clear a newer inspection busy state or publish its late result', async t => {
   const p = await page(t);
   await p.pair();
