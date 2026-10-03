@@ -80,7 +80,10 @@ test('only nested Vial 6 on the Vial adapter interprets values within the read l
 });
 
 test('board buttons retain accessible raw hex and default context leaves advanced values raw', () => {
-  const layout = layoutLib.parseKeyboardLayout({}, { rows: 1, cols: 3 });
+  const layout = layoutLib.resolveKeyboardLayout(layoutLib.parseKeyboardLayout({}, { rows: 1, cols: 3 }), {
+    kind: 'matrix',
+    choices: []
+  });
   for (const en of [false, true]) {
     const props = {
       layout,

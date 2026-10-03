@@ -15,6 +15,21 @@ export interface KeyboardLayout {
   height: number;
   reason?: string;
 }
+export interface KeyboardLayoutModel {
+  matrix: { rows: number; cols: number };
+  identity: string;
+  physical: null | {
+    width: number;
+    height: number;
+    fixedKeys: KeyboardKey[];
+    groups: { label: string; choices: { label: string; keys: KeyboardKey[] }[] }[];
+  };
+  reason?: string;
+}
+export interface KeyboardLayoutView {
+  kind: 'physical' | 'matrix';
+  choices: number[];
+}
 export interface KeycodeOption {
   value: number;
   label: string;
@@ -164,12 +179,12 @@ function validMatrix(matrix: { rows: number; cols: number }): void {
     throw new Error('Invalid keyboard matrix.');
 }
 
-function matrixLayout(matrix: { rows: number; cols: number }, reason: string): KeyboardLayout {
+function matrixLayout(matrix: { rows: number; cols: number }, reason?: string): KeyboardLayout {
   return {
     kind: 'matrix',
     width: matrix.cols,
     height: matrix.rows,
-    reason,
+    ...(reason ? { reason } : {}),
     keys: Array.from({ length: matrix.rows * matrix.cols }, (_, i) => ({
       id: `${Math.floor(i / matrix.cols)},${i % matrix.cols}`,
       row: Math.floor(i / matrix.cols),
@@ -194,7 +209,7 @@ function keyCorners(key: KeyboardKey, inset = 0): { x: number; y: number }[] {
   ].map(([x, y]) => ({ x: key.x + x * cos - y * sin, y: key.y + x * sin + y * cos }));
 }
 
-function keysOverlap(a: KeyboardKey, b: KeyboardKey): boolean {
+function keysOverlap(a: KeyboardKey, b: KeyboardKey, tolerance = 0.001): boolean {
   // Rotated KLE footprints may meet slightly; the rendered keycap has an inset gap.
   const inset = a.rotation || b.rotation ? 0.02 : 0;
   const corners = [keyCorners(a, inset), keyCorners(b, inset)];
@@ -207,14 +222,148 @@ function keysOverlap(a: KeyboardKey, b: KeyboardKey): boolean {
       if (
         Math.min(Math.max(...projections[0]), Math.max(...projections[1])) -
           Math.max(Math.min(...projections[0]), Math.min(...projections[1])) <=
-        0.001
+        tolerance
       )
         return false;
     }
   return true;
 }
 
-export function parseKeyboardLayout(input: unknown, matrix: { rows: number; cols: number }): KeyboardLayout {
+// Local renderer metadata limits, independent of the VIA definition schema.
+const MAX_LAYOUT_GROUPS = 128;
+const MAX_LAYOUT_CHOICES = 256;
+const MAX_LAYOUT_LABEL_LENGTH = 120;
+// Options use a small absolute numerical tolerance, independent of footprint size.
+// The legacy no-option overlap boundary remains the helper's default 0.001.
+const GEOMETRY_TOLERANCE = 1e-9;
+
+function layoutModel(
+  matrix: { rows: number; cols: number },
+  physical: KeyboardLayoutModel['physical'],
+  reason?: string
+): KeyboardLayoutModel {
+  const content = {
+    matrix: { rows: matrix.rows, cols: matrix.cols },
+    physical,
+    ...(reason ? { reason } : {})
+  };
+  return { ...content, identity: JSON.stringify(content) };
+}
+
+function layoutGroups(labels: unknown): NonNullable<KeyboardLayoutModel['physical']>['groups'] {
+  if (labels === undefined) return [];
+  if (!Array.isArray(labels) || labels.length > MAX_LAYOUT_GROUPS)
+    throw new Error('Unsupported layout option labels.');
+  let choiceCount = 0;
+  return labels.map(label => {
+    const names = typeof label === 'string' ? [label, 'Off', 'On'] : label;
+    if (
+      !Array.isArray(names) ||
+      names.length < 3 ||
+      names.length > MAX_LAYOUT_CHOICES + 1 ||
+      names.some(name => typeof name !== 'string' || !name.trim() || name.length > MAX_LAYOUT_LABEL_LENGTH)
+    )
+      throw new Error('Unsupported layout option labels.');
+    choiceCount += names.length - 1;
+    if (choiceCount > MAX_LAYOUT_CHOICES) throw new Error('Too many layout choices.');
+    return { label: names[0], choices: names.slice(1).map(name => ({ label: name, keys: [] })) };
+  });
+}
+
+function optionLegends(item: string, alignment: number): { coordinate: string; option?: number[] } {
+  // Only alignments 0 and 4 put the serialized first/fourth legends at top-left/bottom-right.
+  // Other alignments center the matrix legend and are outside the ordinary-key subset.
+  const legends = item.split('\n');
+  if (
+    ![0, 4].includes(alignment) ||
+    legends.length > 12 ||
+    legends.some((legend, index) => index !== 0 && index !== 3 && legend !== '') ||
+    !/^\d{1,2},\d{1,2}$/.test(legends[0]) ||
+    (legends[3] && !/^\d{1,3},\d{1,3}$/.test(legends[3]))
+  )
+    throw new Error('Layout labels must identify a matrix position and optional layout choice.');
+  return { coordinate: legends[0], ...(legends[3] ? { option: legends[3].split(',').map(Number) } : {}) };
+}
+
+function bounds(keys: KeyboardKey[]): { x: number; y: number; width: number; height: number } {
+  const corners = keys.flatMap(key => keyCorners(key));
+  const x = Math.min(...corners.map(point => point.x));
+  const y = Math.min(...corners.map(point => point.y));
+  return {
+    x,
+    y,
+    width: Math.max(...corners.map(point => point.x)) - x,
+    height: Math.max(...corners.map(point => point.y)) - y
+  };
+}
+
+function validateKeys(keys: KeyboardKey[]): void {
+  const occupied = new Set<string>();
+  for (const [index, key] of keys.entries()) {
+    if (occupied.has(key.id)) throw new Error('Ambiguous or out-of-range key position.');
+    const overlap = keys.slice(0, index).find(other => keysOverlap(key, other, GEOMETRY_TOLERANCE));
+    if (overlap) throw new Error(`Overlapping physical keys: ${overlap.id} and ${key.id}.`);
+    occupied.add(key.id);
+  }
+}
+
+function normalizeGroups(
+  fixedKeys: KeyboardKey[],
+  groups: NonNullable<KeyboardLayoutModel['physical']>['groups']
+): void {
+  validateKeys(fixedKeys);
+  const occupied = new Set(fixedKeys.map(key => key.id));
+  const footprints: KeyboardKey[] = [];
+  for (const group of groups) {
+    const groupIds = new Set<string>();
+    if (group.choices.some(choice => !choice.keys.length))
+      throw new Error('Every layout choice must contain keys.');
+    const anchor = bounds(group.choices[0].keys);
+    for (const choice of group.choices) {
+      validateKeys(choice.keys);
+      const box = bounds(choice.keys);
+      const area = choice.keys.reduce((sum, key) => sum + key.w * key.h, 0);
+      if (Math.abs(area - box.width * box.height) > GEOMETRY_TOLERANCE)
+        throw new Error('Layout choices must completely tile a rectangle.');
+      if (
+        Math.abs(box.width - anchor.width) > GEOMETRY_TOLERANCE ||
+        Math.abs(box.height - anchor.height) > GEOMETRY_TOLERANCE ||
+        (Math.abs(box.x - anchor.x) > GEOMETRY_TOLERANCE && Math.abs(box.y - anchor.y) > GEOMETRY_TOLERANCE)
+      )
+        throw new Error('Layout choices must have equal coverage and horizontal or vertical alignment.');
+      choice.keys = choice.keys.map(key => ({
+        ...key,
+        x: key.x + anchor.x - box.x,
+        y: key.y + anchor.y - box.y
+      }));
+      for (const key of choice.keys) {
+        if (occupied.has(key.id)) throw new Error('Matrix positions cannot be shared across layout groups.');
+        if (fixedKeys.some(other => keysOverlap(key, other, GEOMETRY_TOLERANCE)))
+          throw new Error('Layout choices overlap fixed keys.');
+        groupIds.add(key.id);
+      }
+    }
+    // Every choice tiles this footprint, so disjoint footprints validate all combinations at once.
+    const footprint = {
+      id: group.label,
+      row: 0,
+      col: 0,
+      x: anchor.x,
+      y: anchor.y,
+      w: anchor.width,
+      h: anchor.height
+    };
+    if (footprints.some(other => keysOverlap(footprint, other, GEOMETRY_TOLERANCE)))
+      throw new Error('Layout groups overlap.');
+    footprints.push(footprint);
+    for (const id of groupIds) occupied.add(id);
+  }
+}
+
+export function parseKeyboardLayout(
+  input: unknown,
+  matrix: { rows: number; cols: number }
+): KeyboardLayoutModel {
   validMatrix(matrix);
   const source =
     input && typeof input === 'object' && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
@@ -223,19 +372,20 @@ export function parseKeyboardLayout(input: unknown, matrix: { rows: number; cols
       ? (source.layouts as Record<string, unknown>)
       : {};
   const rows = layouts.keymap;
-  if (!Array.isArray(rows) || !rows.length) return matrixLayout(matrix, 'No physical layout was provided.');
+  if (!Array.isArray(rows) || !rows.length)
+    return layoutModel(matrix, null, 'No physical layout was provided.');
   try {
-    if (
-      rows.length > 64 ||
-      (layouts.labels !== undefined && (!Array.isArray(layouts.labels) || layouts.labels.length > 0))
-    )
-      throw new Error('Layout options need a dedicated renderer.');
-    const keys: KeyboardKey[] = [];
+    if (rows.length > 64) throw new Error('Layout options need a dedicated renderer.');
+    const groups = layoutGroups(layouts.labels);
+    const options = groups.length > 0;
+    const fixedKeys: KeyboardKey[] = [];
     const occupied = new Set<string>();
+    let rawKeyCount = 0;
     let y = 0;
     let rotation = 0;
     let rx = 0;
     let ry = 0;
+    let alignment = 4;
     for (const row of rows) {
       if (!Array.isArray(row) || !row.length || row.length > 512) throw new Error('Unsupported layout row.');
       let x = rx;
@@ -259,6 +409,15 @@ export function parseKeyboardLayout(input: unknown, matrix: { rows: number; cols
                 Math.abs(properties[name] as number) > (name === 'r' ? 180 : 32))
             )
               throw new Error('Invalid key geometry.');
+          if (options && properties.a !== undefined) {
+            if (
+              !Number.isInteger(properties.a) ||
+              (properties.a as number) < 0 ||
+              (properties.a as number) > 7
+            )
+              throw new Error('Invalid legend alignment.');
+            alignment = properties.a as number;
+          }
           if (['r', 'rx', 'ry'].some(name => properties[name] !== undefined) && index !== 0)
             throw new Error('Rotation clusters must start a row.');
           // KLE resets both coordinates when either rotation origin changes.
@@ -279,15 +438,18 @@ export function parseKeyboardLayout(input: unknown, matrix: { rows: number; cols
           h = (properties.h as number | undefined) ?? h;
           continue;
         }
-        // A coordinate followed by blank legends is safe; encoder/variant legends are not ordinary keys.
-        if (typeof item !== 'string' || !/^\d{1,2},\d{1,2}\n*$/.test(item))
+        if (typeof item !== 'string') throw new Error('Layout labels must identify one matrix position.');
+        if (!options && !/^\d{1,2},\d{1,2}\n*$/.test(item))
           throw new Error('Layout labels must identify one matrix position.');
-        const [r, c] = item.trimEnd().split(',').map(Number);
+        const legends = options
+          ? optionLegends(item, alignment)
+          : { coordinate: item.trimEnd(), option: undefined };
+        const [r, c] = legends.coordinate.split(',').map(Number);
         const id = `${r},${c}`;
         if (
           r >= matrix.rows ||
           c >= matrix.cols ||
-          occupied.has(id) ||
+          (!options && occupied.has(id)) ||
           w < 0.25 ||
           w > 8 ||
           h < 0.25 ||
@@ -296,6 +458,7 @@ export function parseKeyboardLayout(input: unknown, matrix: { rows: number; cols
           Math.abs(y) > 64
         )
           throw new Error('Ambiguous or out-of-range key position.');
+        if (options && rotation) throw new Error('Rotated layout options are not rendered.');
         const angle = (rotation * Math.PI) / 180;
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
@@ -309,33 +472,66 @@ export function parseKeyboardLayout(input: unknown, matrix: { rows: number; cols
           h,
           ...(rotation ? { rotation } : {})
         };
-        const overlap = keys.find(other => keysOverlap(key, other));
-        if (overlap) throw new Error(`Overlapping physical keys: ${overlap.id} and ${key.id}.`);
-        keys.push(key);
-        occupied.add(id);
+        if (legends.option) {
+          const [group, choice] = legends.option;
+          if (!groups[group]?.choices[choice]) throw new Error('Unknown layout group or choice.');
+          groups[group].choices[choice].keys.push(key);
+        } else {
+          if (!options) {
+            const overlap = fixedKeys.find(other => keysOverlap(key, other));
+            if (overlap) throw new Error(`Overlapping physical keys: ${overlap.id} and ${key.id}.`);
+            occupied.add(id);
+          }
+          fixedKeys.push(key);
+        }
         x += w;
         w = 1;
         h = 1;
-        if (keys.length > 256) throw new Error('Too many physical keys.');
+        if (++rawKeyCount > 256) throw new Error('Too many physical keys.');
       }
       y += 1;
     }
-    if (!keys.length) throw new Error('The physical layout contains no keys.');
-    const corners = keys.flatMap(key => keyCorners(key));
-    const minX = Math.min(...corners.map(point => point.x));
-    const minY = Math.min(...corners.map(point => point.y));
-    const width = Math.max(...corners.map(point => point.x)) - minX;
-    const height = Math.max(...corners.map(point => point.y)) - minY;
-    if (width > 64 || height > 64) throw new Error('The physical layout exceeds the display limits.');
-    return {
-      kind: 'physical',
-      width,
-      height,
-      keys: keys.map(key => ({ ...key, x: key.x - minX, y: key.y - minY }))
-    };
+    if (!rawKeyCount) throw new Error('The physical layout contains no keys.');
+    if (options) normalizeGroups(fixedKeys, groups);
+    const box = bounds([...fixedKeys, ...groups.flatMap(group => group.choices[0].keys)]);
+    if (box.width > 64 || box.height > 64) throw new Error('The physical layout exceeds the display limits.');
+    const normalize = (key: KeyboardKey) => ({ ...key, x: key.x - box.x, y: key.y - box.y });
+    return layoutModel(matrix, {
+      width: box.width,
+      height: box.height,
+      fixedKeys: fixedKeys.map(normalize),
+      groups: groups.map(group => ({
+        ...group,
+        choices: group.choices.map(choice => ({ ...choice, keys: choice.keys.map(normalize) }))
+      }))
+    });
   } catch (error) {
-    return matrixLayout(matrix, error instanceof Error ? error.message : 'Unsupported physical layout.');
+    return layoutModel(matrix, null, error instanceof Error ? error.message : 'Unsupported physical layout.');
   }
+}
+
+export function resolveKeyboardLayout(model: KeyboardLayoutModel, view: KeyboardLayoutView): KeyboardLayout {
+  const groups = model.physical?.groups ?? [];
+  if (
+    !view ||
+    !['physical', 'matrix'].includes(view.kind) ||
+    !Array.isArray(view.choices) ||
+    view.choices.length !== groups.length ||
+    Array.from({ length: groups.length }, (_, index) => view.choices[index]).some(
+      (choice, index) => !Number.isInteger(choice) || choice < 0 || choice >= groups[index].choices.length
+    )
+  )
+    throw new Error('Invalid local display layout choices.');
+  if (!model.physical || view.kind === 'matrix') return matrixLayout(model.matrix, model.reason);
+  return {
+    kind: 'physical',
+    width: model.physical.width,
+    height: model.physical.height,
+    keys: [
+      ...model.physical.fixedKeys,
+      ...groups.flatMap((group, index) => group.choices[view.choices[index]].keys)
+    ]
+  };
 }
 
 const demoRows = [

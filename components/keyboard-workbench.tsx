@@ -42,8 +42,11 @@ import {
   KEYCODE_OPTIONS,
   keycodeLabel,
   parseKeyboardLayout,
+  resolveKeyboardLayout,
   type KeyboardKey,
-  type KeyboardLayout
+  type KeyboardLayout,
+  type KeyboardLayoutModel,
+  type KeyboardLayoutView
 } from '@/lib/keyboard-layout';
 import {
   closeRetainedKeyboardSessions,
@@ -65,6 +68,13 @@ type KeyboardDraft = {
 };
 type Operation = 'connect' | 'read' | 'write' | 'close' | null;
 const emptySelection = { row: 0, col: 0 };
+type KeyboardDisplay = { model: KeyboardLayoutModel; view: KeyboardLayoutView };
+function initialKeyboardDisplay(model: KeyboardLayoutModel): KeyboardDisplay {
+  return {
+    model,
+    view: { kind: model.physical ? 'physical' : 'matrix', choices: model.physical?.groups.map(() => 0) ?? [] }
+  };
+}
 const groups = ['all', 'letters', 'numbers', 'navigation', 'modifiers', 'functions', 'media'] as const;
 function invalidateGeneration(counter: { current: number }) {
   counter.current += 1;
@@ -261,9 +271,17 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   const [definition, setDefinition] = useState<ViaDefinition | null>(
     initialDemo ? parseViaDefinition(DEMO_KEYBOARD_DEFINITION) : null
   );
-  const [layout, setLayout] = useState<KeyboardLayout | null>(
-    initialDemo ? parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix) : null
+  const [display, setDisplay] = useState<KeyboardDisplay | null>(() =>
+    initialDemo
+      ? initialKeyboardDisplay(parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix))
+      : null
   );
+  const layout = useMemo(
+    () => (display ? resolveKeyboardLayout(display.model, display.view) : null),
+    [display]
+  );
+  // Fence handlers from an obsolete local view without invalidating device readback.
+  const displayOwner = useRef(display);
   const [demoMap, setDemoMap] = useState(createDemoKeymap);
   // Fence obsolete result handlers synchronously, including a refresh of the same session.
   const acceptedKeymap = useRef<number[][][] | null>(initialDemo ? demoMap : null);
@@ -342,6 +360,10 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     };
   }, [closingSessions]);
 
+  function publishDisplay(next: KeyboardDisplay | null) {
+    displayOwner.current = next;
+    setDisplay(next);
+  }
   function rememberDraft() {
     const pending = latestDraft.current;
     if (pending) setFailedDrafts(previous => retainKeyboardDraft(previous, pending));
@@ -405,6 +427,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     session.current = null;
     if (current) {
       closingSessions.add(current);
+      if (display) publishDisplay(initialKeyboardDisplay(display.model));
       rememberDraft();
       clearReadback();
     }
@@ -423,6 +446,11 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     writing.current = false;
     closingSessions.add(current);
     setPendingClose(true);
+    const currentDisplay = displayOwner.current;
+    if (currentDisplay) {
+      const reset = initialKeyboardDisplay(currentDisplay.model);
+      publishDisplay(reset);
+    }
     rememberDraft();
     setOperation(null);
     clearReadback();
@@ -466,14 +494,15 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       if (!alive.current || token !== generation.current) return;
       const raw: unknown = JSON.parse(text);
       const parsed = parseViaDefinition(raw);
-      const geometry = parseKeyboardLayout(raw, parsed.matrix);
+      const nextDisplay = initialKeyboardDisplay(parseKeyboardLayout(raw, parsed.matrix));
+      const geometry = resolveKeyboardLayout(nextDisplay.model, nextDisplay.view);
       await release();
       if (!alive.current || token !== generation.current) return;
       rememberDraft();
       clearReadback();
       setDemo(false);
       setDefinition(parsed);
-      setLayout(geometry);
+      publishDisplay(nextDisplay);
       setLayer(0);
       setSelected(geometry.keys[0]);
     } catch (cause) {
@@ -504,7 +533,9 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       clearReadback();
       setDemo(true);
       setDefinition(parseViaDefinition(DEMO_KEYBOARD_DEFINITION));
-      setLayout(parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix));
+      publishDisplay(
+        initialKeyboardDisplay(parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix))
+      );
       const next = createDemoKeymap();
       acceptedKeymap.current = next;
       setDemoMap(next);
@@ -540,7 +571,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       if (!alive.current || token !== generation.current) return;
       setDemo(false);
       setDefinition(null);
-      setLayout(null);
+      publishDisplay(null);
       setLayer(0);
       setSelected(emptySelection);
       setError(
@@ -585,6 +616,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     setError('');
     try {
       if (connect) {
+        if (display) publishDisplay(initialKeyboardDisplay(display.model));
         rememberDraft();
         clearReadback();
         await release();
@@ -625,16 +657,23 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       if (!current) throw new Error(l('请先连接键盘。', 'Connect the keyboard first.'));
       const next = connect ? await current.connect() : await current.read();
       if (!alive.current || token !== generation.current) return;
-      const geometry =
-        next.adapterId === 'vial-keyboard' ? parseKeyboardLayout(next.definition, next.matrix) : layout;
-      if (next.adapterId === 'vial-keyboard') {
-        setDefinition(null);
-        setLayout(geometry);
-      }
+      const model =
+        next.adapterId === 'vial-keyboard'
+          ? parseKeyboardLayout(next.definition, next.matrix)
+          : display?.model;
+      const sameDisplay =
+        !connect && readingSession === current && model?.identity === display?.model.identity;
+      const nextDisplay = model
+        ? sameDisplay && display
+          ? { model, view: display.view }
+          : initialKeyboardDisplay(model)
+        : null;
+      const geometry = nextDisplay ? resolveKeyboardLayout(nextDisplay.model, nextDisplay.view) : null;
+      if (next.adapterId === 'vial-keyboard') setDefinition(null);
+      publishDisplay(nextDisplay);
       const pending = latestDraft.current;
       const retain =
-        !connect &&
-        readingSession === current &&
+        sameDisplay &&
         pending &&
         pending.layer === layer &&
         pending.row === selected.row &&
@@ -676,7 +715,20 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   }
 
   async function saveKey() {
-    if (busy || lock.current || draft === null || currentCode === undefined || draft === currentCode) return;
+    if (
+      !alive.current ||
+      busy ||
+      lock.current ||
+      pendingClose ||
+      closingSessions.size > 0 ||
+      displayOwner.current !== display ||
+      acceptedKeymap.current !== keymap ||
+      !layout?.keys.some(key => key.row === selected.row && key.col === selected.col) ||
+      draft === null ||
+      currentCode === undefined ||
+      draft === currentCode
+    )
+      return;
     if (demo) {
       const next = structuredClone(demoMap);
       next[layer][selected.row][selected.col] = draft;
@@ -740,7 +792,47 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     }
   }
 
+  function changeView(view: KeyboardLayoutView) {
+    if (
+      !alive.current ||
+      busy ||
+      lock.current ||
+      pendingClose ||
+      closingSessions.size > 0 ||
+      !display ||
+      displayOwner.current !== display ||
+      !display.model.physical
+    )
+      return;
+    const nextDisplay = { model: display.model, view };
+    let nextLayout: KeyboardLayout;
+    try {
+      nextLayout = resolveKeyboardLayout(nextDisplay.model, view);
+    } catch {
+      // The geometry owner rejects malformed transitions; keep the last valid view.
+      return;
+    }
+    if (!nextLayout.keys.some(key => key.row === selected.row && key.col === selected.col)) {
+      rememberDraft();
+      setDraft(null);
+      const first = nextLayout.keys[0];
+      setSelected({ row: first.row, col: first.col });
+    }
+    publishDisplay(nextDisplay);
+  }
   function selectKey(key: KeyboardKey) {
+    if (
+      !alive.current ||
+      busy ||
+      lock.current ||
+      pendingClose ||
+      closingSessions.size > 0 ||
+      displayOwner.current !== display ||
+      !keymap ||
+      acceptedKeymap.current !== keymap ||
+      !layout?.keys.some(visible => visible.row === key.row && visible.col === key.col)
+    )
+      return;
     if (key.row === selected.row && key.col === selected.col) return;
     rememberDraft();
     setSelected({ row: key.row, col: key.col });
@@ -759,6 +851,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       lock.current ||
       pendingClose ||
       closingSessions.size > 0 ||
+      displayOwner.current !== display ||
       !keymap ||
       acceptedKeymap.current !== keymap ||
       (!demo && (!session.current || visibleSessionId !== sessionId.current)) ||
@@ -776,6 +869,18 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     editor.current?.scrollIntoView?.({ block: 'nearest' });
   }
   function chooseCode(value: number) {
+    if (
+      !alive.current ||
+      busy ||
+      lock.current ||
+      pendingClose ||
+      closingSessions.size > 0 ||
+      displayOwner.current !== display ||
+      !keymap ||
+      acceptedKeymap.current !== keymap ||
+      !layout?.keys.some(key => key.row === selected.row && key.col === selected.col)
+    )
+      return;
     const pending =
       state && currentCode !== undefined && value !== currentCode
         ? {
@@ -796,7 +901,8 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       ...reviewContext,
       sessionId: sessionId.current,
       live: alive.current && !demo && session.current !== null,
-      blocked: busy || lock.current || pendingClose || closingSessions.size > 0,
+      blocked:
+        busy || lock.current || pendingClose || closingSessions.size > 0 || displayOwner.current !== display,
       activePosition: latestDraft.current
     });
   }
@@ -1043,6 +1149,66 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   {comparisonError}
                 </p>
               )}
+              {display?.model.physical && (
+                <fieldset className="kw-display-layout" disabled={busy || pendingClose}>
+                  <legend>{l('本地显示布局', 'Local display layout')}</legend>
+                  <p>
+                    {l(
+                      '选择与键盘相符的排列。此处只改变页面显示。',
+                      'Choose the arrangement that matches your keyboard. Changes here affect only this view.'
+                    )}
+                  </p>
+                  <div className="kw-display-controls">
+                    <label>
+                      {l('视图', 'View')}
+                      <select
+                        aria-label={l('本地显示视图', 'Local display view')}
+                        value={display.view.kind}
+                        onChange={event =>
+                          changeView({
+                            kind: event.currentTarget.value as KeyboardLayoutView['kind'],
+                            choices: display.view.choices
+                          })
+                        }
+                      >
+                        <option value="physical">{l('物理视图', 'Physical view')}</option>
+                        <option value="matrix">{l('矩阵视图', 'Matrix view')}</option>
+                      </select>
+                    </label>
+                    {display.model.physical.groups.map((option, index) => (
+                      <label key={index}>
+                        {option.label}
+                        <select
+                          aria-label={`${l('本地显示布局', 'Local display layout')}: ${option.label}`}
+                          value={display.view.choices[index]}
+                          disabled={display.view.kind === 'matrix'}
+                          onChange={event =>
+                            changeView({
+                              kind: 'physical',
+                              choices: display.view.choices.map((choice, group) =>
+                                group === index ? Number(event.currentTarget.value) : choice
+                              )
+                            })
+                          }
+                        >
+                          {option.choices.map((choice, value) => (
+                            <option key={value} value={value}>
+                              {choice.label}
+                              {value === 0 ? l(' · 定义默认值', ' · Definition default') : ''}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                  <p>
+                    {l(
+                      '使用矩阵视图查找隐藏位置，并明确查看保留的修改。',
+                      'Use Matrix view to reach hidden positions and explicitly review retained edits.'
+                    )}
+                  </p>
+                </fieldset>
+              )}
               <div className="kw-layer-row">
                 <span>
                   <Layers size={15} />
@@ -1077,7 +1243,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   onShow={showAssignment}
                 />
               )}
-              {layout.kind === 'matrix' && (
+              {layout.kind === 'matrix' && !display?.model.physical && (
                 <p className="kw-layout-warning">
                   {l(
                     '物理布局暂无法显示，按矩阵行列排列。',

@@ -11,10 +11,12 @@ after(() => vite.close());
 const { findKeyboardAssignments, KEYBOARD_ASSIGNMENT_PAGE_SIZE } = await vite.ssrLoadModule(
   '/lib/keyboard-assignment-search.ts'
 );
-const { parseKeyboardLayout } = await vite.ssrLoadModule('/lib/keyboard-layout.ts');
+const { parseKeyboardLayout, resolveKeyboardLayout } = await vite.ssrLoadModule('/lib/keyboard-layout.ts');
 const { KeyboardAssignmentSearch } = await vite.ssrLoadModule('/components/keyboard-assignment-search.tsx');
 const { KeyboardWorkbench } = await vite.ssrLoadModule('/components/keyboard-workbench.tsx');
-const sparseLayout = parseKeyboardLayout({ layouts: { keymap: [['0,0', '0,1']] } }, { rows: 2, cols: 2 });
+const resolved = (input, matrix) =>
+  resolveKeyboardLayout(parseKeyboardLayout(input, matrix), { kind: 'physical', choices: [] });
+const sparseLayout = resolved({ layouts: { keymap: [['0,0', '0,1']] } }, { rows: 2, cols: 2 });
 const map = [
   [
     [41, 0x7c00],
@@ -53,7 +55,7 @@ test('assignment search preserves duplicates, hidden matrix coordinates and raw 
     assert.ok(result.matches.every(match => match.value === value && match.row === 1 && match.col === col));
     assert.ok(result.matches.every(match => !match.displayed));
   }
-  const matrixLayout = parseKeyboardLayout({}, { rows: 2, cols: 2 });
+  const matrixLayout = resolved({}, { rows: 2, cols: 2 });
   assert.ok(findKeyboardAssignments(map, matrixLayout, '0x0001').matches.every(match => match.displayed));
   const numericName = findKeyboardAssignments([[[30, 1]]], sparseLayout, '1');
   assert.equal(numericName.total, 1);
@@ -72,7 +74,7 @@ test('assignment search preserves duplicates, hidden matrix coordinates and raw 
 
 test('assignment search recognizes all seven stored media values by ordinary and canonical names', () => {
   const mediaMap = [[[0x00a8, 0x00a9, 0x00aa, 0x00ab, 0x00ac, 0x00ad, 0x00ae, 0x0048, 0x00af]]];
-  const layout = parseKeyboardLayout({}, { rows: 1, cols: 9 });
+  const layout = resolved({}, { rows: 1, cols: 9 });
   for (const [query, values] of [
     ['mute', [0x00a8]],
     ['volume', [0x00a9, 0x00aa]],

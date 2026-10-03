@@ -19,10 +19,30 @@ const {
   retainKeyboardDraft,
   removeKeyboardDraft
 } = await vite.ssrLoadModule('/components/keyboard-workbench.tsx');
-const { parseKeyboardLayout, createDemoKeymap, DEMO_KEYBOARD_DEFINITION, KEYCODE_OPTIONS, keycodeLabel } =
-  await vite.ssrLoadModule('/lib/keyboard-layout.ts');
+const {
+  parseKeyboardLayout,
+  resolveKeyboardLayout,
+  createDemoKeymap,
+  DEMO_KEYBOARD_DEFINITION,
+  KEYCODE_OPTIONS,
+  keycodeLabel
+} = await vite.ssrLoadModule('/lib/keyboard-layout.ts');
 const matrix = { rows: 3, cols: 4 };
-const parse = keymap => parseKeyboardLayout({ layouts: { keymap } }, matrix);
+const resolved = (input, size) => {
+  const model = parseKeyboardLayout(input, size);
+  return resolveKeyboardLayout(model, {
+    kind: 'physical',
+    choices: model.physical?.groups.map(() => 0) ?? []
+  });
+};
+const parse = keymap => resolved({ layouts: { keymap } }, matrix);
+
+// Factual definition from the-via/keyboards 9e3e9f4aa9f50f9439fdebc747560f51aaf109a0,
+// v3/olkb/planck/rev6/olkb-planck-rev6.1.json; unchanged fixture bytes, no hardware claim.
+const planck = JSON.parse(
+  await readFile(new URL('./fixtures/planck-rev6.1-9e3e9f4.json', import.meta.url), 'utf8')
+);
+const planckModel = parseKeyboardLayout(planck, planck.matrix);
 
 test('KLE coordinates identify electrical positions independently of visual order', () => {
   const layout = parse([
@@ -43,7 +63,7 @@ test('KLE coordinates identify electrical positions independently of visual orde
 });
 
 test('safe spacing and variable key sizes render a complete local 60 percent demo', () => {
-  const layout = parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix);
+  const layout = resolved(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix);
   assert.equal(layout.kind, 'physical');
   assert.equal(layout.width, 15);
   assert.equal(layout.height, 5);
@@ -73,10 +93,10 @@ test('unsupported KLE shape and layout options explicitly fall back to matrix', 
     assert.ok(result.reason);
   }
   assert.equal(
-    parseKeyboardLayout({ layouts: { labels: ['Split backspace'], keymap: [['0,0']] } }, matrix).kind,
+    resolved({ layouts: { labels: ['Split backspace'], keymap: [['0,0']] } }, matrix).kind,
     'matrix'
   );
-  assert.equal(parseKeyboardLayout({ layouts: { labels: [], keymap: [['0,0']] } }, matrix).kind, 'physical');
+  assert.equal(resolved({ layouts: { labels: [], keymap: [['0,0']] } }, matrix).kind, 'physical');
 });
 
 test('duplicate matrix aliases, overlapping keys and out-of-range positions fail closed', () => {
@@ -99,7 +119,7 @@ test('duplicate matrix aliases, overlapping keys and out-of-range positions fail
 });
 
 test('no physical layout produces a visibly distinguishable electrical matrix', () => {
-  const layout = parseKeyboardLayout({}, matrix);
+  const layout = resolved({}, matrix);
   assert.equal(layout.kind, 'matrix');
   assert.equal(layout.width, 4);
   assert.equal(layout.height, 3);
@@ -107,7 +127,7 @@ test('no physical layout produces a visibly distinguishable electrical matrix', 
 });
 
 test('an Owlab Vento80 coordinate fragment retains the documented backslash matrix position', () => {
-  const layout = parseKeyboardLayout(
+  const layout = resolved(
     {
       layouts: {
         keymap: [
@@ -240,7 +260,7 @@ test('media palette uses the seven documented consumer assignments and keeps key
   }
   assert.equal(keycodeLabel(0x0048), 'Pause');
   assert.equal(keycodeLabel(0x00af), '0x00AF');
-  const layout = parseKeyboardLayout({}, { rows: 1, cols: 8 });
+  const layout = resolved({}, { rows: 1, cols: 8 });
   const html = renderToStaticMarkup(
     React.createElement(KeyboardCanvas, {
       layout,
@@ -289,7 +309,7 @@ test('Vial Crkbd renders its physical split layout including the rotated thumb c
   const definition = JSON.parse(
     await readFile(new URL('./fixtures/crkbd-vial.json', import.meta.url), 'utf8')
   );
-  const layout = parseKeyboardLayout(definition, definition.matrix);
+  const layout = resolved(definition, definition.matrix);
   assert.equal(layout.kind, 'physical', layout.reason);
   assert.equal(layout.keys.length, 42);
   assert.deepEqual(
@@ -328,6 +348,301 @@ test('blank legends are harmless but encoder and variant labels are never expose
   assert.equal(parse([['0,0\n\n']]).kind, 'physical');
   assert.equal(parse([['0,0\n\n\n\ne']]).kind, 'matrix');
   assert.equal(parse([['0,0\n\n\n\n\n\n\n\n1,0']]).kind, 'matrix');
+});
+
+const optionsDefinition = (labels, keymap) => ({ layouts: { labels, keymap } });
+const binaryRows = () => [['0,0\n\n\n0,0'], ['0,1\n\n\n0,1']];
+
+test('pinned Planck resolves all four physical alternatives with one 12 by 4 board', () => {
+  assert.ok(planckModel.physical, planckModel.reason);
+  assert.equal(planckModel.physical.fixedKeys.length, 42);
+  assert.equal(planckModel.physical.groups[0].label, 'Layout');
+  assert.deepEqual(
+    planckModel.physical.groups[0].choices.map(choice => choice.label),
+    ['MIT (1x2u)', 'Grid (2x1u)', '2x2u', '3x3u']
+  );
+  for (const [choice, count] of [47, 48, 46, 44].entries()) {
+    const layout = resolveKeyboardLayout(planckModel, { kind: 'physical', choices: [choice] });
+    assert.equal(layout.kind, 'physical');
+    assert.equal(layout.keys.length, count);
+    assert.equal(layout.width, 12);
+    assert.equal(layout.height, 4);
+    assert.equal(new Set(layout.keys.map(key => key.id)).size, count);
+    assert.ok(
+      layout.keys.every(key => key.x >= 0 && key.y >= 0 && key.x + key.w <= 12 && key.y + key.h <= 4)
+    );
+    assert.equal(resolveKeyboardLayout(planckModel, { kind: 'matrix', choices: [choice] }).keys.length, 48);
+  }
+  const mit = resolveKeyboardLayout(planckModel, { kind: 'physical', choices: [0] });
+  const grid = resolveKeyboardLayout(planckModel, { kind: 'physical', choices: [1] });
+  const point = key => [key.x, key.y, key.w];
+  assert.deepEqual(point(mit.keys.find(key => key.id === '7,0')), [5, 3, 2]);
+  assert.equal(
+    mit.keys.some(key => key.id === '7,5'),
+    false
+  );
+  assert.deepEqual(point(grid.keys.find(key => key.id === '7,5')), [5, 3, 1]);
+  assert.deepEqual(point(grid.keys.find(key => key.id === '7,0')), [6, 3, 1]);
+  assert.deepEqual(
+    planckModel.physical.groups[0].choices[3].keys.map(key => key.w),
+    [3, 3]
+  );
+});
+
+test('binary nonempty choices and independent groups validate every legal selection', () => {
+  const definition = optionsDefinition(
+    ['Split', ['Right', 'Whole', 'Split']],
+    [
+      [{ a: 0 }, '0,0\n\n\n0,0', '0,2\n\n\n1,0'],
+      ['0,1\n\n\n0,1', '0,3\n\n\n1,1']
+    ]
+  );
+  const model = parseKeyboardLayout(definition, matrix);
+  assert.ok(model.physical, model.reason);
+  assert.deepEqual(
+    model.physical.groups[0].choices.map(choice => choice.label),
+    ['Off', 'On']
+  );
+  for (const choices of [
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+  ]) {
+    const layout = resolveKeyboardLayout(model, { kind: 'physical', choices });
+    assert.deepEqual(
+      layout.keys.map(key => [key.x, key.y]),
+      [
+        [0, 0],
+        [1, 0]
+      ]
+    );
+    assert.deepEqual(
+      layout.keys.map(key => key.id),
+      [choices[0] ? '0,1' : '0,0', choices[1] ? '0,3' : '0,2']
+    );
+  }
+  // A horizontal alternative is as valid as the vertical alternatives above.
+  const horizontal = parseKeyboardLayout(
+    optionsDefinition(['Split'], [['0,0\n\n\n0,0', { x: 1 }, '0,1\n\n\n0,1']]),
+    matrix
+  );
+  assert.ok(horizontal.physical, horizontal.reason);
+  assert.equal(resolveKeyboardLayout(horizontal, { kind: 'physical', choices: [1] }).keys[0].x, 0);
+});
+
+test('normalized identity compares cloned content and includes matrix, labels, geometry and fallback reason', () => {
+  assert.equal(parseKeyboardLayout(structuredClone(planck), planck.matrix).identity, planckModel.identity);
+  assert.equal(
+    parseKeyboardLayout({ ...planck, name: 'Other name', vendorId: '0xffff' }, planck.matrix).identity,
+    planckModel.identity
+  );
+  const renamed = structuredClone(planck);
+  renamed.layouts.labels[0][1] = 'Changed label';
+  assert.notEqual(parseKeyboardLayout(renamed, planck.matrix).identity, planckModel.identity);
+  const shifted = structuredClone(planck);
+  shifted.layouts.keymap[0].unshift({ x: 0.25 });
+  assert.notEqual(parseKeyboardLayout(shifted, planck.matrix).identity, planckModel.identity);
+  assert.notEqual(parseKeyboardLayout(planck, { rows: 9, cols: 6 }).identity, planckModel.identity);
+  assert.notEqual(
+    parseKeyboardLayout({}, matrix).identity,
+    parseKeyboardLayout(optionsDefinition(['Split'], [['0,0']]), matrix).identity
+  );
+});
+
+test('resolver requires exact integer choices in physical and matrix views', () => {
+  for (const kind of ['physical', 'matrix']) {
+    for (const choices of [undefined, [], [4], [-1], [0.5], [NaN], ['1'], [0, 1], new Array(1)])
+      assert.throws(
+        () => resolveKeyboardLayout(planckModel, { kind, choices }),
+        /Invalid local display layout choices/
+      );
+  }
+  assert.throws(() => resolveKeyboardLayout(planckModel, { kind: 'unknown', choices: [0] }));
+  const fallback = parseKeyboardLayout({}, matrix);
+  assert.equal(resolveKeyboardLayout(fallback, { kind: 'physical', choices: [] }).kind, 'matrix');
+  assert.throws(() => resolveKeyboardLayout(fallback, { kind: 'matrix', choices: [0] }));
+});
+
+test('option metadata, alignment and legends reject malformed or unsupported members as a whole', () => {
+  const badDefinitions = [
+    ...[
+      null,
+      'Split',
+      [''],
+      [['Only', 'One']],
+      [['Split', '', 'On']],
+      [['Split', 'Off', 1]],
+      ['x'.repeat(121)],
+      Array(129).fill('Split'),
+      [Array(258).fill('Name')],
+      [Array(130).fill('Name'), Array(130).fill('Name')]
+    ].map(labels => optionsDefinition(labels, binaryRows())),
+    optionsDefinition(['Split'], [['0,0\n\n\n2,0'], ['0,1\n\n\n0,1']]),
+    optionsDefinition(['Split'], [['0,0\n\n\n0,2'], ['0,1\n\n\n0,1']]),
+    optionsDefinition(['Split'], [['0,1\n\n\n0,1']]),
+    optionsDefinition(['Split'], [['0,0\n\n\n0,0']]),
+    ...[1, 2, 3, 5, 6, 7, -1, 8, 0.5, '0'].map(a =>
+      optionsDefinition(['Split'], [[{ a }, ...binaryRows()[0]], binaryRows()[1]])
+    ),
+    optionsDefinition(['Split'], [[{ a: 3 }, '1,0'], binaryRows()[0], binaryRows()[1]]),
+    ...[
+      '0,0\nencoder\n\n0,0',
+      '0,0\n\n\n0,x',
+      '0,0\n\n\n0,0\ne0',
+      '0,0\n\n\n0,0' + '\n'.repeat(9),
+      '00,00\n\n\n0,0\nLED'
+    ].map(legend => optionsDefinition(['Split'], [[legend], binaryRows()[1]])),
+    ...[{ r: 15 }, { x2: 1 }, { w2: 2 }, { d: true }, { e: 0 }, { unknown: true }].map(properties =>
+      optionsDefinition(['Split'], [[properties, ...binaryRows()[0]], binaryRows()[1]])
+    ),
+    optionsDefinition(['Split'], [['0,0\n\n\n0,0', '00,00\n\n\n0,0'], ['0,1\n\n\n0,1']])
+  ];
+  for (const definition of badDefinitions) {
+    const model = parseKeyboardLayout(definition, matrix);
+    assert.equal(model.physical, null, JSON.stringify(definition));
+    const layout = resolveKeyboardLayout(model, { kind: 'physical', choices: [] });
+    assert.equal(layout.kind, 'matrix');
+    assert.equal(layout.keys.length, 12);
+    assert.ok(layout.reason);
+  }
+  const aligned = parseKeyboardLayout(
+    optionsDefinition(['Split'], [[{ a: 4 }, ...binaryRows()[0]], binaryRows()[1]]),
+    matrix
+  );
+  assert.ok(aligned.physical, aligned.reason);
+});
+
+test('option coverage, translation and coexisting coordinates reject unsafe combinations', () => {
+  const badDefinitions = [
+    optionsDefinition(['Split'], [['0,0', '0,0\n\n\n0,0'], ['0,1\n\n\n0,1']]),
+    optionsDefinition(['Split'], [['0,0\n\n\n0,0'], [{ x: 1 }, '0,1\n\n\n0,1']]),
+    optionsDefinition(['Split'], [[{ w: 2 }, '0,0\n\n\n0,0'], ['0,1\n\n\n0,1']]),
+    optionsDefinition(
+      ['Split'],
+      [
+        ['0,0\n\n\n0,0', '0,1\n\n\n0,0', '0,2\n\n\n0,0'],
+        ['0,0\n\n\n0,1', { x: 1 }, '0,2\n\n\n0,1']
+      ]
+    ),
+    optionsDefinition(['Split'], [['0,0\n\n\n0,0', { x: -0.5 }, '0,1\n\n\n0,0'], ['0,2\n\n\n0,1']]),
+    optionsDefinition(
+      ['Left', 'Right'],
+      [
+        ['0,0\n\n\n0,0', '0,2\n\n\n1,0'],
+        ['0,1\n\n\n0,1', '0,1\n\n\n1,1']
+      ]
+    ),
+    optionsDefinition(
+      ['Left', 'Right'],
+      [
+        ['0,0\n\n\n0,0', { x: -1 }, '0,2\n\n\n1,0'],
+        ['0,1\n\n\n0,1', { x: -1 }, '0,3\n\n\n1,1']
+      ]
+    ),
+    optionsDefinition(['Split'], [['0,2', { x: -1 }, '0,0\n\n\n0,0'], ['0,1\n\n\n0,1']])
+  ];
+  for (const definition of badDefinitions) {
+    const model = parseKeyboardLayout(definition, matrix);
+    assert.equal(model.physical, null, JSON.stringify(definition));
+    assert.ok(model.reason);
+  }
+  // Explicit aliases across mutually exclusive alternatives normalize to the same coordinate.
+  const aliases = parseKeyboardLayout(
+    optionsDefinition(['Split'], [['00,00\n\n\n0,0'], ['0,0\n\n\n0,1']]),
+    matrix
+  );
+  assert.ok(aliases.physical, aliases.reason);
+});
+
+test('option tiling rejects a visible hole even at the largest board and raw-key limits', () => {
+  // Root's concrete counterexample: 256 raw keys, 64 × 48 footprint, area 3072 versus 3069.
+  const largeDefinition = hole =>
+    optionsDefinition(
+      [['Area', 'Full', 'Hole']],
+      [0, 1].flatMap(choice =>
+        Array.from({ length: 16 }, (_, row) => [
+          ...(row ? [{ y: 2 }] : choice ? [{ y: -23 }, { y: -23 }] : []),
+          ...Array.from({ length: 8 }, (_, col) => [
+            {
+              w: hole && choice === 1 && row === 0 && col === 0 ? 7 : 8,
+              h: 3,
+              ...(hole && choice === 1 && row === 0 && col === 1 ? { x: 1 } : {})
+            },
+            `${row},${col}\n\n\n0,${choice}`
+          ]).flat()
+        ])
+      )
+    );
+  const full = parseKeyboardLayout(largeDefinition(false), { rows: 16, cols: 8 });
+  assert.ok(full.physical, full.reason);
+  assert.deepEqual([full.physical.width, full.physical.height], [64, 48]);
+  const hole = parseKeyboardLayout(largeDefinition(true), { rows: 16, cols: 8 });
+  assert.equal(hole.physical, null);
+  assert.equal(hole.reason, 'Layout choices must completely tile a rectangle.');
+});
+
+test('option overlaps cannot cancel a hole while ordinary fractional tiling stays valid', () => {
+  // Equal areas alone miss the 0.0005 overlap and equally wide hole in choice one.
+  const cancellation = parseKeyboardLayout(
+    optionsDefinition(
+      ['Split'],
+      [
+        [{ w: 3 }, '0,0\n\n\n0,0'],
+        ['0,0\n\n\n0,1', { x: -0.0005 }, '0,1\n\n\n0,1', { x: 0.0005 }, '0,2\n\n\n0,1']
+      ]
+    ),
+    matrix
+  );
+  assert.equal(cancellation.physical, null);
+  assert.match(cancellation.reason, /Overlapping physical keys/);
+  const fractional = parseKeyboardLayout(
+    optionsDefinition(
+      ['Split'],
+      [
+        [{ w: 0.3 }, '0,0\n\n\n0,0', { w: 0.6 }, '0,1\n\n\n0,0'],
+        [{ w: 0.9 }, '0,2\n\n\n0,1']
+      ]
+    ),
+    matrix
+  );
+  assert.ok(fractional.physical, fractional.reason);
+  // This tiny meeting remains admitted by the old no-option overlap tolerance.
+  assert.equal(parse([['0,0', { x: -0.0005 }, '0,1']]).kind, 'physical');
+});
+
+test('raw key, row and extent budgets apply across all alternatives', () => {
+  const definition = width =>
+    optionsDefinition(
+      ['Split'],
+      [
+        Array.from({ length: width }, (_, col) => `0,${col}\n\n\n0,0`),
+        ...Array.from({ length: 8 }, (_, row) => [
+          { y: -1 },
+          ...Array.from({ length: 32 }, (_, col) => `${row},${col}\n\n\n0,1`)
+        ])
+      ]
+    );
+  const atBudget = parseKeyboardLayout(
+    optionsDefinition(
+      ['Split'],
+      Array.from({ length: 8 }, (_, row) =>
+        Array.from({ length: 32 }, (_, col) => `${row % 4},${col}\n\n\n0,${Math.floor(row / 4)}`)
+      )
+    ),
+    { rows: 4, cols: 32 }
+  );
+  assert.ok(atBudget.physical, atBudget.reason);
+  assert.equal(resolveKeyboardLayout(atBudget, { kind: 'physical', choices: [1] }).keys.length, 128);
+  const overBudget = parseKeyboardLayout(definition(1), { rows: 8, cols: 32 });
+  assert.equal(overBudget.physical, null);
+  assert.equal(overBudget.reason, 'Too many physical keys.');
+  for (const keymap of [
+    Array.from({ length: 65 }, () => ['0,0']),
+    [Array(513).fill({ c: '#ccc' })],
+    [[{ x: -32 }, '0,0', { x: 32 }, '0,1', { x: 32 }, '0,2']]
+  ])
+    assert.equal(parseKeyboardLayout({ layouts: { keymap } }, matrix).physical, null);
 });
 
 test('an unfinished edit offers review only when the live review gate permits it', () => {
