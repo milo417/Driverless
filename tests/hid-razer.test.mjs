@@ -6,6 +6,10 @@ import { createProtocolTestServer } from './helpers/vite.mjs';
 const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
+const currentDpiCodec = await vite.ssrLoadModule('/lib/protocols/razer-current-dpi.ts');
+const capturedDeathAdderReadback = JSON.parse(
+  await readFile(new URL('./fixtures/razer-deathadder-v3-pro-readback.json', import.meta.url), 'utf8')
+);
 const capturedBasiliskWire = JSON.parse(
   await readFile(new URL('./fixtures/razer-basilisk-v3-captured-wire.json', import.meta.url), 'utf8')
 );
@@ -954,6 +958,77 @@ for (const { id, write, read, getCommand } of [
     }
   });
 }
+
+test('DeathAdder V3 Pro report transcript separates current DPI SET ACK from actual 800-DPI GET', () => {
+  const candidate = getRazerCandidate(0x1532, 0x00b6);
+  const capture = capturedDeathAdderReadback.sequences.find(sequence => sequence.id === 'dpi-800');
+  const [setRequest, setAck, getRequest, getReply] = capture.records.map(record => {
+    assert.match(record.bodyHex, /^[0-9a-f]{180}$/);
+    return Uint8Array.from(Buffer.from(record.bodyHex, 'hex'));
+  });
+  const set = currentDpiCodec.encodeRazerCurrentDpiWrite(candidate.dpiTransaction, { x: 800, y: 800 }, 1);
+  const get = currentDpiCodec.encodeRazerCurrentDpiRead(candidate.dpiTransaction, 1);
+  assert.equal(candidate.dpiTransaction, 0x1f);
+  assert.deepEqual(set, setRequest);
+  assert.deepEqual(get, getRequest);
+  const acknowledgement = currentDpiCodec.decodeRazerCurrentDpiReply(
+    new DataView(setAck.buffer),
+    set,
+    candidate.profile.dpiMax
+  );
+  assert.deepEqual(acknowledgement, {
+    status: 'ready',
+    payload: Uint8Array.from([1, 3, 32, 3, 32, 0, 0])
+  });
+  assert.equal(Object.hasOwn(acknowledgement, 'x'), false);
+  assert.equal(Object.hasOwn(acknowledgement, 'y'), false);
+  assert.deepEqual(
+    currentDpiCodec.decodeRazerCurrentDpiReply(new DataView(getReply.buffer), get, candidate.profile.dpiMax),
+    { status: 'ready', payload: Uint8Array.from([1, 3, 32, 3, 32, 0, 0]), x: 800, y: 800 }
+  );
+  assert.throws(
+    () =>
+      currentDpiCodec.decodeRazerCurrentDpiReply(new DataView(setAck.buffer), get, candidate.profile.dpiMax),
+    /transaction or command mismatch/
+  );
+  assert.throws(
+    () =>
+      currentDpiCodec.decodeRazerCurrentDpiReply(
+        new DataView(getReply.buffer),
+        set,
+        candidate.profile.dpiMax
+      ),
+    /transaction or command mismatch/
+  );
+});
+
+test('DeathAdder V3 Pro report transcript separates legacy polling SET ACK from actual 125-Hz GET', () => {
+  const candidate = getRazerCandidate(0x1532, 0x00b6);
+  const capture = capturedDeathAdderReadback.sequences.find(sequence => sequence.id === 'polling-125');
+  const [setRequest, setAck, getRequest, getReply] = capture.records.map(record => {
+    assert.match(record.bodyHex, /^[0-9a-f]{180}$/);
+    return Uint8Array.from(Buffer.from(record.bodyHex, 'hex'));
+  });
+  const set = { operation: 'set-polling-rate', transaction: candidate.pollingTransaction, value: 125 };
+  const get = { operation: 'polling-rate', transaction: candidate.pollingTransaction };
+  assert.equal(candidate.pollingTransaction, 0x1f);
+  assert.deepEqual(codec.encodeRazerWrite(set, candidate.profile), setRequest);
+  assert.deepEqual(codec.encodeRazerRead(get, candidate.profile), getRequest);
+  const acknowledgement = codec.decodeRazerReply(new DataView(setAck.buffer), set, candidate.profile);
+  assert.deepEqual(acknowledgement, { status: 'ready', payload: Uint8Array.from([8]) });
+  assert.equal(Object.hasOwn(acknowledgement, 'rate'), false);
+  const reading = codec.decodeRazerReply(new DataView(getReply.buffer), get, candidate.profile);
+  assert.equal(reading.status, 'ready');
+  assert.deepEqual(codec.readRazerPolling(reading.payload, candidate.profile), { rate: 125, raw: 8 });
+  assert.throws(
+    () => codec.decodeRazerReply(new DataView(setAck.buffer), get, candidate.profile),
+    /transaction or command mismatch/
+  );
+  assert.throws(
+    () => codec.decodeRazerReply(new DataView(getReply.buffer), set, candidate.profile),
+    /transaction or command mismatch/
+  );
+});
 
 test('every declared Razer endpoint runs real session reads, DPI writes, rate writes and independent readback over synthetic transport', async () => {
   await Promise.all(
