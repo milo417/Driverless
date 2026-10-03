@@ -363,6 +363,50 @@ test('busy and read-only states lock structured controls and disconnection remov
   }
 });
 
+test('fresh read-only sessions explain their scope above every settings category, including while busy', () => {
+  const state = {
+    ...fixture,
+    writeMode: 'read-only',
+    macros: macroFixture().macros,
+    sleepTimeout: { current: 30, min: 1, max: 60, step: 1 },
+    featureIssues: [
+      { feature: 'polling-rate', message: 'Private read failure' },
+      {
+        feature: 'lighting',
+        kind: 'limitation',
+        message: 'Private implementation detail',
+        label: { zh: '灯光设置暂不可修改。', en: 'Lighting settings cannot currently be changed.' }
+      }
+    ]
+  };
+  const note = '<p class="hc-controls-empty">本次会话为只读，无法修改设置。</p>';
+  for (const busy of [false, true]) {
+    for (const initialTab of ['performance', 'buttons', 'macros', 'lighting', 'power', 'config']) {
+      const html = render(state, { initialTab, busy });
+      assert.equal(html.split(note).length - 1, 1);
+      assert.ok(html.indexOf(note) < html.indexOf('role="tablist"'));
+      assert.ok(inputs(html).every(input => input.includes('disabled=""')));
+      if (initialTab === 'performance') assert.match(html, /回报率读取失败/);
+      if (initialTab === 'lighting') assert.match(html, /灯光设置暂不可修改/);
+      assert.doesNotMatch(html, /Private read failure|Private implementation detail/);
+    }
+  }
+});
+
+test('the read-only explanation is absent without a fresh connected read-only runtime state', () => {
+  const readonly = { ...fixture, writeMode: 'read-only' };
+  for (const [state, props] of [
+    [fixture, {}],
+    [fixture, { busy: true }],
+    [readonly, { connected: false }],
+    [readonly, { readbackStale: true }],
+    [readonly, { connected: false, readbackStale: true }],
+    [null, {}]
+  ]) {
+    assert.doesNotMatch(render(state, props), /本次会话为只读|This session is read-only/);
+  }
+});
+
 test('category panels stay mounted to preserve independent unsaved drafts', () => {
   const html = renderRaw(fixture);
   assert.match(html, /<div hidden="" class="mc-tab-panel"[^>]*panel-buttons/);
