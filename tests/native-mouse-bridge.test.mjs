@@ -973,3 +973,86 @@ test('contradictory write terminal is rejected only after clean EOF and never ac
   assert.equal(calls.filter(request => request.route === '/v1/write').length, 1);
   assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
 });
+
+test('Razer canonical firmware survives state, correlated reply, write result and memory client boundaries', async t => {
+  const { isStateReply, isWriteFrame } = await import('../shared/native-bridge-protocol.mjs');
+  for (const firmware of ['0.0', '1.12', '255.255', '0.255', '255.0']) {
+    const observed = { ...state, telemetry: { ...state.telemetry, firmware } };
+    assert.equal(isNativeState(observed, selection), true);
+    assert.equal(isNativeState(observed, hidppSelection), false);
+    assert.equal(isWriteResult({ state: observed }), true);
+    const generation = '3'.repeat(32),
+      operationId = '9'.repeat(32);
+    assert.equal(
+      isStateReply(
+        {
+          protocol: 3,
+          source: 'mock',
+          generation,
+          operationId,
+          state: observed,
+          observedRevision: '5'.repeat(32),
+          expiresAt: expiry()
+        },
+        'mock',
+        operationId,
+        generation
+      ),
+      true
+    );
+    assert.equal(
+      isWriteFrame(
+        {
+          protocol: 3,
+          source: 'mock',
+          generation,
+          operationId,
+          type: 'result',
+          result: { state: observed },
+          observedRevision: '5'.repeat(32),
+          expiresAt: expiry()
+        },
+        'mock',
+        generation,
+        operationId
+      ),
+      true
+    );
+    const { ready } = fixture(t, { runtimeState: observed });
+    const { session } = await ready();
+    assert.equal((await session.read()).telemetry.firmware, firmware);
+  }
+  for (const firmware of [
+    'v1.12',
+    '01.12',
+    '1.012',
+    '1.12\n',
+    '1.12\r',
+    ' 1.12',
+    '1.12 ',
+    '1.12\0',
+    '+1.12',
+    '-1.12',
+    '1e1.12',
+    '1.2.3',
+    '256.0',
+    '0.256',
+    '',
+    '1.',
+    '.1',
+    1,
+    [],
+    {},
+    null
+  ]) {
+    const bad = { ...state, telemetry: { ...state.telemetry, firmware } };
+    assert.equal(isNativeState(bad), false, JSON.stringify(firmware));
+    assert.equal(isWriteResult({ state: bad }), false);
+  }
+  assert.equal(isNativeState({ ...state, telemetry: { firmware: '1.12', extra: 0 } }), false);
+  assert.equal(isNativeState(hidppState, hidppSelection), true);
+  assert.equal(
+    isNativeState({ ...hidppState, telemetry: { dpiX: 1600, dpiY: 1600, firmware: '1.12' } }),
+    false
+  );
+});

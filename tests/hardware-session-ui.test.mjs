@@ -2115,3 +2115,19 @@ test('native ownership loss keeps disabled stale controls and diagnostic export 
   assert.equal(downloads[0].data.lastSuccessfulReadback.values.dpi, 1600);
   h.unmount();
 });
+
+test('existing Firmware display shows a fresh canonical observation and omits unavailable firmware', () => {
+  const observed = { ...fixture, telemetry: { ...fixture.telemetry, firmware: '1.12' } };
+  assert.match(renderControls(observed, { initialTab: 'config' }), /1\.12/);
+  const omitted = { ...observed, telemetry: { ...observed.telemetry } };
+  delete omitted.telemetry.firmware;
+  assert.doesNotMatch(renderControls(omitted, { initialTab: 'config' }), /1\.12/);
+  assert.match(
+    renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: observed.telemetry })),
+    /1\.12/
+  );
+  assert.doesNotMatch(
+    renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry: omitted.telemetry })),
+    /1\.12/
+  );
+});
